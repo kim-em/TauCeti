@@ -12,60 +12,67 @@ public import TauCeti.Topology.Algebra.Group.OpenSubgroup.Basic
 import Mathlib.Topology.Algebra.ClopenNhdofOne
 import Mathlib.Topology.Separation.Connected
 import TauCeti.Topology.Algebra.Nonarchimedean.OpenSubgroupBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact open subgroups and van Dantzig's theorem
 
-A Hausdorff topological group is *locally profinite* (an *l-group*) when its compact open
+A Hausdorff topological group is _locally profinite_ (an _l-group_) when its compact open
 subgroups form a basis of neighbourhoods of the identity. Van Dantzig's theorem says that this
 happens exactly when the group is locally compact and totally disconnected, and also exactly when
 it is locally compact and nonarchimedean. Locally profinite groups are the groups whose smooth
-representations are studied in the representation theory of `p`-adic groups: there a vector is
+representations are studied in the representation theory of $`p`-adic groups: there a vector is
 smooth when it is fixed by a compact open subgroup, so the basis of compact open subgroups is what
 makes smoothness and invariants under compact open subgroups interchangeable.
 
-The argument is the translation stabilizer of a compact open set `C`. Compactness of `C` and
-continuity of multiplication give an identity neighbourhood `V` with `V * C ⊆ C`, so `C` is
-stabilised by `V ∩ V⁻¹` and its stabilizer `{g | g • C = C}` is an open subgroup. When `1 ∈ C`
-the stabilizer lies inside `C`, hence is compact, being closed. In a zero-dimensional, weakly
-locally compact group, such as a Hausdorff, totally disconnected, weakly locally compact group,
-the compact clopen sets form a basis at the identity, so every identity neighbourhood contains a
-compact open subgroup.
+The argument is the translation stabilizer of a compact open set $`C`. Compactness of $`C` and
+continuity of multiplication give an identity neighbourhood $`V` with $`V \cdot C \subseteq C`, so
+$`C` is stabilised by $`V \cap V^{-1}` and its stabilizer $`\{g \mid g \cdot C = C\}` is an open
+subgroup. When $`1 \in C` the stabilizer lies inside $`C`, hence is compact, being closed. In a
+zero-dimensional, weakly locally compact group, such as a Hausdorff, totally disconnected, weakly
+locally compact group, the compact clopen sets form a basis at the identity, so every identity
+neighbourhood contains a compact open subgroup.
 
 ## Main results
 
-* `IsCompact.isOpen_stabilizer`: the left translation stabilizer of a compact open set is open.
-* `IsCompact.exists_openSubgroup_subset`: a compact open set containing the identity contains a
-  compact open subgroup.
-* `TauCeti.IsTopologicalGroup.nonarchimedeanGroup_of_weaklyLocallyCompactSpace`: a
+* {forward}`IsCompact.isOpen_stabilizer`: the left translation stabilizer of a compact open set is
+  open.
+* {forward}`IsCompact.exists_openSubgroup_subset`: a compact open set containing the identity
+  contains a compact open subgroup.
+* {forward}`TauCeti.IsTopologicalGroup.nonarchimedeanGroup_of_weaklyLocallyCompactSpace`: a
   zero-dimensional, weakly locally compact topological group is nonarchimedean. This covers
   Hausdorff, totally disconnected, locally compact groups, and in particular profinite groups.
-* `NonarchimedeanGroup.nhds_one_hasBasis_isCompact_openSubgroup`: in a weakly locally compact
-  nonarchimedean group the compact open subgroups form a basis of neighbourhoods of the identity.
-* `NonarchimedeanGroup.nhds_hasBasis_isCompact_openSubgroup`,
-  `NonarchimedeanGroup.isCoinitial_isCompact_openSubgroup`: left cosets of compact open subgroups
-  form a basis at every point, and the compact open subgroups are coinitial among open subgroups.
-* `NonarchimedeanGroup.eq_one_of_forall_mem_isCompact_openSubgroup`,
-  `NonarchimedeanGroup.discreteTopology_of_forall_isCompact_openSubgroup_le`: in a T1 such group
-  the compact open subgroups meet in `{1}`, so an open subgroup inside all of them makes the
-  group discrete.
-* `Subgroup.isOpen_iff_exists_isCompact_openSubgroup_le`: in such a group a subgroup is open
-  exactly when it contains a compact open subgroup.
-* `OpenSubgroup.directedOn_isCompact`: the compact open subgroups are directed under reverse
-  inclusion.
-* `OpenSubgroup.nhds_one_hasBasis_isCompact_and_le`,
-  `OpenSubgroup.exists_isCompact_le_normal_of_mem_nhds_one`: the compact open subgroups inside a
-  compact open subgroup `U₀` form a basis at the identity, and can be chosen normal in `U₀`.
-* `TauCeti.IsTopologicalGroup.locallyCompact_totallyDisconnected_tfae`: van Dantzig's theorem,
-  the equivalence of the three descriptions of a locally profinite group.
+* {forward}`NonarchimedeanGroup.nhds_one_hasBasis_isCompact_openSubgroup`: in a weakly locally
+  compact nonarchimedean group the compact open subgroups form a basis of neighbourhoods of the
+  identity.
+* {forward}`NonarchimedeanGroup.nhds_hasBasis_isCompact_openSubgroup`,
+  {forward}`NonarchimedeanGroup.isCoinitial_isCompact_openSubgroup`: left cosets of compact open
+  subgroups form a basis at every point, and the compact open subgroups are coinitial among open
+  subgroups.
+* {forward}`NonarchimedeanGroup.eq_one_of_forall_mem_isCompact_openSubgroup`,
+  {forward}`NonarchimedeanGroup.discreteTopology_of_forall_isCompact_openSubgroup_le`: in a T1 such
+  group the compact open subgroups meet in $`\{1\}`, so an open subgroup inside all of them makes
+  the group discrete.
+* {forward}`Subgroup.isOpen_iff_exists_isCompact_openSubgroup_le`: in such a group a subgroup is
+  open exactly when it contains a compact open subgroup.
+* {forward}`OpenSubgroup.directedOn_isCompact`: the compact open subgroups are directed under
+  reverse inclusion.
+* {forward}`OpenSubgroup.nhds_one_hasBasis_isCompact_and_le`,
+  {forward}`OpenSubgroup.exists_isCompact_le_normal_of_mem_nhds_one`: the compact open subgroups
+  inside a compact open subgroup $`U_0` form a basis at the identity, and can be chosen normal in
+  $`U_0`.
+* {forward}`TauCeti.IsTopologicalGroup.locallyCompact_totallyDisconnected_tfae`: van Dantzig's
+  theorem, the equivalence of the three descriptions of a locally profinite group.
 
 All results have additive versions.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.1, p. 7.
-* L. Kramer, *Locally Compact Groups and Lie Groups*, Chapter 1, version of 19 May 2020,
+* L. Kramer, _Locally Compact Groups and Lie Groups_, Chapter 1, version of 19 May 2020,
   Lemma 1.41, Proposition 1.43 and Theorem 1.44, pp. 17–19. Lemma 1.41 is the translation
   stabilizer argument, with right translations where this file uses left translations.
 -/
@@ -81,10 +88,10 @@ section Stabilizer
 
 variable [IsTopologicalGroup G] {C : Set G}
 
-/-- In a topological group, the left translation stabilizer `{g | g • C = C}` of a compact open
-set `C` is open. -/
+/-- In a topological group, the left translation stabilizer $`\{g \mid g \cdot C = C\}` of a compact
+open set {lean}`C` is open. -/
 @[to_additive IsCompact.isOpen_addStabilizer /-- In a topological additive group, the translation
-stabilizer `{g | g +ᵥ C = C}` of a compact open set `C` is open. -/]
+stabilizer $`\{g \mid g + C = C\}` of a compact open set {lean}`C` is open. -/]
 theorem IsCompact.isOpen_stabilizer (hC : IsCompact C) (hCo : IsOpen C) :
     IsOpen (MulAction.stabilizer G C : Set G) := by
   obtain ⟨V, hV, hVC⟩ := compact_open_separated_mul_left hC hCo subset_rfl
@@ -94,7 +101,7 @@ theorem IsCompact.isOpen_stabilizer (hC : IsCompact C) (hCo : IsOpen C) :
   refine MulAction.mem_stabilizer_iff.2 ((hsub g hg).antisymm fun c hc ↦ ?_)
   exact ⟨g⁻¹ • c, hsub g⁻¹ hg' (smul_mem_smul_set hc), smul_inv_smul g c⟩
 
-/-- **Compact open subgroups inside compact open sets.** In a topological group, a compact open
+/-- *Compact open subgroups inside compact open sets.* In a topological group, a compact open
 set containing the identity contains a compact open subgroup: its left translation stabilizer. -/
 @[to_additive /-- In a topological additive group, a compact open set containing zero contains a
 compact open additive subgroup: its translation stabilizer. -/]
@@ -133,9 +140,9 @@ namespace NonarchimedeanGroup
 variable [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G]
 
 /-- In a weakly locally compact nonarchimedean group, left cosets of compact open subgroups form a
-neighbourhood basis at every point `g : G`. -/
+neighbourhood basis at every point $`g : G`. -/
 @[to_additive /-- In a weakly locally compact nonarchimedean additive group, left cosets of compact
-open additive subgroups form a neighbourhood basis at every point `g : G`. -/]
+open additive subgroups form a neighbourhood basis at every point $`g : G`. -/]
 theorem nhds_hasBasis_isCompact_openSubgroup (g : G) :
     (𝓝 g).HasBasis (fun H : OpenSubgroup G ↦ IsCompact (H : Set G)) fun H ↦ g • (H : Set G) := by
   have h := (nhds_one_hasBasis_isCompact_openSubgroup (G := G)).map (Homeomorph.mulLeft g)
@@ -143,9 +150,11 @@ theorem nhds_hasBasis_isCompact_openSubgroup (g : G) :
   simpa [← Set.image_smul, smul_eq_mul] using h
 
 /-- In a weakly locally compact nonarchimedean group, the compact open subgroups are coinitial in
-`OpenSubgroup G` (cofinal under reverse inclusion `≥`). -/
+{lean}`OpenSubgroup G` (cofinal under reverse inclusion $`\ge`). -/
 @[to_additive /-- In a weakly locally compact nonarchimedean additive group, the compact open
-additive subgroups are coinitial in `OpenAddSubgroup G` (cofinal under reverse inclusion `≥`). -/]
+additive subgroups are coinitial in {lean}`OpenAddSubgroup G` (cofinal under reverse inclusion
+$`\ge`).
+-/]
 theorem isCoinitial_isCompact_openSubgroup :
     IsCoinitial {V : OpenSubgroup G | IsCompact (V : Set G)} := fun W ↦
   (nhds_one_hasBasis_isCompact_openSubgroup (G := G)).mem_iff.1 W.mem_nhds_one
@@ -163,10 +172,10 @@ theorem eq_one_of_forall_mem_isCompact_openSubgroup {g : G}
     (isOpen_compl_singleton.mem_nhds (Ne.symm hne))
   exact hVg (h V hVc) rfl
 
-/-- A T1, weakly locally compact nonarchimedean group is discrete as soon as some open subgroup `U`
-lies in every compact open subgroup. -/
+/-- A T1, weakly locally compact nonarchimedean group is discrete as soon as some open subgroup
+{lean}`U` lies in every compact open subgroup. -/
 @[to_additive /-- A T1, weakly locally compact nonarchimedean additive group is discrete as soon
-as some open additive subgroup `U` lies in every compact open additive subgroup. -/]
+as some open additive subgroup {lean}`U` lies in every compact open additive subgroup. -/]
 theorem discreteTopology_of_forall_isCompact_openSubgroup_le {U : OpenSubgroup G}
     (h : ∀ V : OpenSubgroup G, IsCompact (V : Set G) → U ≤ V) : DiscreteTopology G := by
   refine discreteTopology_of_isOpen_singleton_one ?_
@@ -189,10 +198,11 @@ theorem Subgroup.isOpen_iff_exists_isCompact_openSubgroup_le [NonarchimedeanGrou
 namespace OpenSubgroup
 
 /-- In a nonarchimedean group (in particular, in any locally profinite group), the compact open
-subgroups contained in a given compact open subgroup `U₀` form a basis of `𝓝 (1 : G)`. -/
+subgroups contained in a given compact open subgroup {lean}`U₀` form a basis of {lean}`𝓝 (1 : G)`.
+-/
 @[to_additive /-- In a nonarchimedean additive group (in particular, in any locally profinite
 additive group), the compact open additive subgroups contained in a given compact open additive
-subgroup `U₀` form a basis of `𝓝 (0 : G)`. -/]
+subgroup {lean}`U₀` form a basis of {lean}`𝓝 (0 : G)`. -/]
 theorem nhds_one_hasBasis_isCompact_and_le [NonarchimedeanGroup G] {U₀ : OpenSubgroup G}
     (hU₀ : IsCompact (U₀ : Set G)) :
     (𝓝 (1 : G)).HasBasis (fun V : OpenSubgroup G ↦ IsCompact (V : Set G) ∧ V ≤ U₀)
@@ -200,14 +210,16 @@ theorem nhds_one_hasBasis_isCompact_and_le [NonarchimedeanGroup G] {U₀ : OpenS
   (NonarchimedeanGroup.nhds_one_hasBasis_openSubgroup G).to_hasBasis'
     (fun W _ ↦ isCoinitial_isCompact_and_le hU₀ W) fun V _ ↦ V.mem_nhds_one
 
-/-- **Profinite normal refinement inside a compact open subgroup.** Because a compact open subgroup
-`U₀` of a totally disconnected topological group is profinite, every identity neighbourhood of `G`
-contains a compact open subgroup `V ≤ U₀` whose trace `V.toSubgroup.subgroupOf U₀.toSubgroup` is
-normal in `U₀`. -/
-@[to_additive /-- **Profinite normal refinement inside a compact open additive subgroup.** Because
-a compact open additive subgroup `U₀` of a totally disconnected topological additive group is
-profinite, every neighbourhood of `0` in `G` contains a compact open additive subgroup `V ≤ U₀`
-whose trace `V.toAddSubgroup.addSubgroupOf U₀.toAddSubgroup` is normal in `U₀`. -/]
+/-- *Profinite normal refinement inside a compact open subgroup.* Because a compact open subgroup
+{lean}`U₀` of a totally disconnected topological group is profinite, every identity neighbourhood of
+{lean}`G` contains a compact open subgroup $`V \le U_0` whose trace $`V \cap U_0`, viewed as a
+subgroup of $`U_0` via {name}`Subgroup.subgroupOf`, is normal in {lean}`U₀`. -/
+@[to_additive /-- *Profinite normal refinement inside a compact open additive subgroup.* Because a
+compact open additive subgroup {lean}`U₀` of a totally disconnected topological additive group is
+profinite, every neighbourhood of $`0` in {lean}`G` contains a compact open additive subgroup
+$`V \le U_0` whose trace $`V \cap U_0`, viewed as an additive subgroup of $`U_0`, is normal in
+{lean}`U₀`.
+-/]
 theorem exists_isCompact_le_normal_of_mem_nhds_one [IsTopologicalGroup G]
     [TotallyDisconnectedSpace G] {U₀ : OpenSubgroup G} (hU₀ : IsCompact (U₀ : Set G)) {s : Set G}
     (hs : s ∈ 𝓝 (1 : G)) :
@@ -247,13 +259,13 @@ end OpenSubgroup
 
 namespace TauCeti
 
-/-- **Van Dantzig's theorem**, in instance form: a zero-dimensional, weakly locally compact
+/-- *Van Dantzig's theorem*, in instance form: a zero-dimensional, weakly locally compact
 topological group is nonarchimedean. This covers Hausdorff, totally disconnected, weakly locally
 compact groups, which are zero-dimensional, and in particular profinite groups. Every
 neighbourhood of the identity contains in fact a compact open subgroup, by
-`NonarchimedeanGroup.nhds_one_hasBasis_isCompact_openSubgroup`. -/
+{name}`NonarchimedeanGroup.nhds_one_hasBasis_isCompact_openSubgroup`. -/
 @[to_additive IsTopologicalAddGroup.nonarchimedeanAddGroup_of_weaklyLocallyCompactSpace
-/-- **Van Dantzig's theorem**, in instance form: a zero-dimensional, weakly locally compact
+/-- *Van Dantzig's theorem*, in instance form: a zero-dimensional, weakly locally compact
 topological additive group is nonarchimedean. This covers Hausdorff, totally disconnected, weakly
 locally compact additive groups, and in particular compact totally disconnected ones. -/]
 instance (priority := 100) IsTopologicalGroup.nonarchimedeanGroup_of_weaklyLocallyCompactSpace
@@ -266,15 +278,15 @@ instance (priority := 100) IsTopologicalGroup.nonarchimedeanGroup_of_weaklyLocal
       |>.exists_openSubgroup_subset hCc.isOpen hC1
     exact ⟨H, hHC.trans (hCUK.trans inter_subset_left)⟩
 
-/-- **Van Dantzig's theorem.** For a Hausdorff topological group `G` the following are
+/-- *Van Dantzig's theorem.* For a Hausdorff topological group {lean}`G` the following are
 equivalent:
-1. `G` is locally compact and totally disconnected;
-2. `G` is locally compact and nonarchimedean;
+1. {lean}`G` is locally compact and totally disconnected;
+2. {lean}`G` is locally compact and nonarchimedean;
 3. every neighbourhood of the identity contains a compact open subgroup.
 
-Such a group is called *locally profinite*. -/
+Such a group is called _locally profinite_. -/
 @[to_additive IsTopologicalAddGroup.locallyCompact_totallyDisconnected_tfae
-/-- **Van Dantzig's theorem.** For a Hausdorff topological additive group `G` the following are
+/-- *Van Dantzig's theorem.* For a Hausdorff topological additive group `G` the following are
 equivalent:
 1. `G` is locally compact and totally disconnected;
 2. `G` is locally compact and nonarchimedean;

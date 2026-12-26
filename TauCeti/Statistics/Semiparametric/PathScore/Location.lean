@@ -11,21 +11,25 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Sqrt
 import TauCeti.MeasureTheory.Function.Lp.Convolution.Interval
 import TauCeti.MeasureTheory.Function.Lp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic mean differentiability of location families from the right
 
-A translate of a density `η` has location score `-η' / η` in the centred coordinate.
-Absolute continuity of `η` and finite Fisher information suffice, so the result applies
+A translate of a density $`\eta` has location score $`-\eta' / \eta` in the centred coordinate.
+Absolute continuity of $`\eta` and finite Fisher information suffice, so the result applies
 to the Laplace density and also allows densities with zeros. The path score needs no
-normalization. Both `Filter.EventuallyLE.isProbabilityMeasure_locationLaw` and the
-squared Hellinger bound assume that `η` has integral one.
+normalization. Both {name}`Filter.EventuallyLE.isProbabilityMeasure_locationLaw` and the
+squared Hellinger bound assume that $`\eta` has integral one.
 
-* `TauCeti.hasPathScore_location` identifies the score. The backward difference quotient of
-  the square root is a moving average of its derivative, which converges in `L²` by
-  `MeasureTheory.MemLp.tendsto_eLpNorm_inv_smul_intervalIntegral_sub`.
-* `TauCeti.sqHellinger_locationLaw_le` in `TauCeti.InformationTheory.Hellinger.Location`
-  bounds the squared Hellinger distance between translates of a probability density.
+* {forward}`TauCeti.hasPathScore_location` identifies the score. The backward difference quotient of
+  the square root is a moving average of its derivative, which converges in $`L^2` by
+  {name}`MeasureTheory.MemLp.tendsto_eLpNorm_inv_smul_intervalIntegral_sub`.
+* {name (scope := "TauCeti.InformationTheory.Hellinger.Location")}`TauCeti.sqHellinger_locationLaw_le`
+  in {module -checked}`TauCeti.InformationTheory.Hellinger.Location` bounds the squared Hellinger
+  distance between translates of a probability density.
 
 ## References
 
@@ -45,10 +49,10 @@ namespace TauCeti
 
 variable {η η' : ℝ → ℝ}
 
-/-- **Location score.** Translating a nonnegative absolutely continuous function of finite
-Fisher integral gives a path that is differentiable in quadratic mean from the right
-as `t ↓ 0`, with score `-η' / η` in the centred coordinate. At zeros the quotient is zero.
-No continuity of the derivative or normalization of the density is needed. -/
+/-- *Location score.* Translating a nonnegative absolutely continuous function of finite Fisher
+integral gives a path that is differentiable in quadratic mean from the right as $`t \downarrow 0`,
+with score $`-\eta' / \eta` in the centred coordinate. At zeros the quotient is zero. No continuity
+of the derivative or normalization of the density is needed. -/
 theorem hasPathScore_location (hη : ∀ x, 0 ≤ η x)
     (hη' : ∀ a b, IntervalIntegrable η' volume a b)
     (hac : ∀ x, η x = η 0 + ∫ y in (0 : ℝ)..x, η' y)

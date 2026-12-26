@@ -7,23 +7,26 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the even part of a Spin element
 
 A Spin group carries the subtype topology inside its Clifford algebra, which has the module
-topology. This file proves that the even part `CliffordAlgebra.spinGroupToEven Q` of a Spin element
-depends continuously on it, and deduces a continuity criterion for maps of Spin groups whose
+topology. This file proves that the even part {name}`CliffordAlgebra.spinGroupToEven` $`Q` of a Spin
+element depends continuously on it, and deduces a continuity criterion for maps of Spin groups whose
 Clifford values are a linear function of the even part. Every linear map out of an even Clifford
-subalgebra is continuous (`CliffordAlgebra.continuous_even_linearMap`), so no finiteness or
+subalgebra is continuous ({name}`CliffordAlgebra.continuous_even_linearMap`), so no finiteness or
 invertibility assumption is needed.
 
 ## Main results
 
-* `CliffordAlgebra.continuous_spinGroupToEven` proves continuity of the even part of a Spin
+* {forward}`CliffordAlgebra.continuous_spinGroupToEven` proves continuity of the even part of a Spin
   element.
-* `CliffordAlgebra.continuous_spinGroup_of_coe_eq` proves continuity of a map of Spin groups whose
-  Clifford values are a linear function of the even part.
+* {forward}`CliffordAlgebra.continuous_spinGroup_of_coe_eq` proves continuity of a map of Spin
+  groups whose Clifford values are a linear function of the even part.
 -/
 
 public section
@@ -32,8 +35,8 @@ namespace CliffordAlgebra
 
 variable {R V : Type*} [CommRing R] [TopologicalSpace R] [AddCommGroup V] [Module R V]
 
-/-- The even part `spinGroupToEven Q` of a Spin element depends continuously on it, for the subtype
-topologies. -/
+/-- The even part {lean}`spinGroupToEven Q` of a Spin element depends continuously on it, for the
+subtype topologies. -/
 @[fun_prop]
 theorem continuous_spinGroupToEven (Q : QuadraticForm R V) : Continuous (spinGroupToEven Q) :=
   continuous_induced_rng.mpr

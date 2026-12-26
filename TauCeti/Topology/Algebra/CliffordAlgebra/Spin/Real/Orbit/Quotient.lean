@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Orbit.Basic
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Compact
 
+set_option doc.verso true
+
 /-!
 # The compact Spin orbit map as a quotient map
 

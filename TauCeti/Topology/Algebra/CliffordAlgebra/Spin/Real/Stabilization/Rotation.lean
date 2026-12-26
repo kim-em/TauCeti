@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Stabilization.Basic
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Rotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open one-block rotation path in compact real Spin stabilization
 
-Under the left one-block embedding `g ↦ diag(g, I_m)` into `SO(k + m)`, a full `2π` rotation loop
-in the ordered `(e_i, e_j)` coordinate plane lifts to an explicit continuous path in `Spin(k + m)`
-starting at `1` and ending at `-1 ≠ 1`.
+Under the left one-block embedding $`g \mapsto \operatorname{diag}(g, I_m)` into
+$`\operatorname{SO}(k + m)`, a full $`2\pi` rotation loop in the ordered $`(e_i, e_j)` coordinate
+plane lifts to an explicit continuous path in $`\operatorname{Spin}(k + m)` starting at $`1` and
+ending at $`-1 \ne 1`.
 
 ## Main definitions
 
-* `TauCeti.realCliffordSpinBlockInlRotationPath`: explicit open path lift from `1` to `-1` of a
-  full `2π` coordinate-plane rotation under the left one-block embedding `g ↦ diag(g, I_m)`.
+* {forward}`TauCeti.realCliffordSpinBlockInlRotationPath`: explicit open path lift from $`1` to
+  $`-1` of a full $`2\pi` coordinate-plane rotation under the left one-block embedding
+  $`g \mapsto \operatorname{diag}(g, I_m)`.
 
 ## Main results
 
-* `TauCeti.realCliffordSpinBlockInlRotationPath_apply` and
-  `TauCeti.spinToSpecialOrthogonal_realCliffordSpinBlockInlRotationPath`: evaluation and projection
-  of the open left one-block rotation path lift.
+* {forward}`TauCeti.realCliffordSpinBlockInlRotationPath_apply` and
+  {forward}`TauCeti.spinToSpecialOrthogonal_realCliffordSpinBlockInlRotationPath`: evaluation and
+  projection of the open left one-block rotation path lift.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -39,8 +44,9 @@ open _root_.CliffordAlgebra TauCeti.CliffordAlgebra TauCeti.QuadraticMap
 
 noncomputable section
 
-/-- **Open path lift of a full `2π` coordinate-plane rotation under the left one-block embedding
-`g ↦ diag(g, I_m)`**: starting at `1`, the lifted path in `Spin(k + m)` ends at `-1 ≠ 1`. -/
+/-- *Open path lift of a full $`2\pi` coordinate-plane rotation under the left one-block embedding
+$`g \mapsto \operatorname{diag}(g, I_m)`*: starting at $`1`, the lifted path in
+$`\operatorname{Spin}(k + m)` ends at $`-1 \ne 1`. -/
 def realCliffordSpinBlockInlRotationPath {k : ℕ} (m : ℕ) {i j : Fin k} (hij : i ≠ j) :
     Path (1 : realCliffordSpinGroupZero (k + m))
       (spinGroup.negOne (realCliffordForm (k + m) 0) (by
@@ -56,8 +62,8 @@ def realCliffordSpinBlockInlRotationPath {k : ℕ} (m : ℕ) {i j : Fin k} (hij 
       rw [realCliffordSpinBlockSum_mk_one]
       exact ((realCliffordSpinBlockInlIsometry k m).spinGroupMap_negOne _).symm)
 
-/-- Evaluating `realCliffordSpinBlockInlRotationPath` at `t` embeds the coordinate-plane rotation
-at Spin angle `π t` into the left block of `Spin(k + m)`. -/
+/-- Evaluating {name}`realCliffordSpinBlockInlRotationPath` at {lean}`t` embeds the coordinate-plane
+rotation at Spin angle $`\pi t` into the left block of $`\operatorname{Spin}(k + m)`. -/
 @[simp]
 theorem realCliffordSpinBlockInlRotationPath_apply {k : ℕ} (m : ℕ) {i j : Fin k} (hij : i ≠ j)
     (t : unitInterval) :
@@ -68,10 +74,10 @@ theorem realCliffordSpinBlockInlRotationPath_apply {k : ℕ} (m : ℕ) {i j : Fi
           (isOrtho_realCliffordForm_single (p := k) (q := 0) hij 1 1) (Real.pi * (t : ℝ)), 1) := by
   simp [realCliffordSpinBlockInlRotationPath]
 
-/-- The open path `realCliffordSpinBlockInlRotationPath` projects to the left one-block embedding
-`t ↦ diag(R(−2π t), I_m)` of the full-turn rotation loop in the ordered `(e_i, e_j)` coordinate
-plane (where `Q(e_i) = Q(e_j) = 1`, so `spinRotation` at Spin angle `π t` projects to
-`R(−2π t)`). -/
+/-- The open path {name}`realCliffordSpinBlockInlRotationPath` projects to the left one-block
+embedding $`t \mapsto \operatorname{diag}(R(-2\pi t), I_m)` of the full-turn rotation loop in the
+ordered $`(e_i, e_j)` coordinate plane (where $`Q(e_i) = Q(e_j) = 1`, so {name}`spinRotation` at
+Spin angle $`\pi t` projects to $`R(-2\pi t)`). -/
 theorem spinToSpecialOrthogonal_realCliffordSpinBlockInlRotationPath {k : ℕ} (m : ℕ)
     {i j : Fin k} (hij : i ≠ j) (t : unitInterval) :
     spinToSpecialOrthogonal (realCliffordForm (k + m) 0)

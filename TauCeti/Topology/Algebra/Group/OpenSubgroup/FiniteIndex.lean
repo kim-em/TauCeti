@@ -13,24 +13,29 @@ import TauCeti.GroupTheory.Index.Coatom
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 import Mathlib.Tactic.Group
 import TauCeti.GroupTheory.Index.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open subgroups of compact groups
 
-Mathlib already knows the coset space of an open subgroup `U` of a compact group `G` to be
-finite: `G ⧸ U` is compact and discrete, and that is registered as an instance. The step from
-there to `Subgroup.FiniteIndex` is `Subgroup.finiteIndex_of_finite_quotient`, which Mathlib
-keeps a theorem rather than an instance — its converse `Subgroup.finite_quotient_of_finiteIndex`
-is an instance, so instance search would be free to run the two against each other. The
-consequence is that instance search closes `Finite (G ⧸ U.toSubgroup)` on its own but fails on
-`U.toSubgroup.FiniteIndex`, so a development that hands an open subgroup of a compact group to
-an API stated for `[H.FiniteIndex]` — a sum over cosets, a corestriction — has to supply the
-bridge by hand.
+Mathlib already knows the coset space of an open subgroup $`U` of a compact group $`G` to be finite:
+$`G / U` is compact and discrete, and that is registered as an instance. The step from there to
+{name}`Subgroup.FiniteIndex` is {name}`Subgroup.finiteIndex_of_finite_quotient`, which Mathlib keeps
+a theorem rather than an instance — its converse {name}`Subgroup.finite_quotient_of_finiteIndex` is
+an instance, so instance search would be free to run the two against each other. The consequence is
+that instance search closes {name}`Finite` of the quotient of $`G` by
+{name}`OpenSubgroup.toSubgroup` of $`U` on its own but fails on {name}`Subgroup.FiniteIndex` of
+{name}`OpenSubgroup.toSubgroup` of $`U`, so a development that hands an open subgroup of a compact
+group to an API stated for a {name}`Subgroup.FiniteIndex` instance on $`H` — a sum over cosets, a
+corestriction — has to supply the bridge by hand.
 
-This file installs it once. The cycle cannot bite here because the hypothesis is discharged by
-the structural `Finite (G ⧸ U.toSubgroup)` instance for a bundled `OpenSubgroup`, not by a
-`FiniteIndex` hypothesis. Only separate continuity of multiplication is assumed, matching the
-hypotheses of the Mathlib instance being used.
+This file installs it once. The cycle cannot bite here because the hypothesis is discharged by the
+structural {name}`Finite` of the quotient of $`G` by {name}`OpenSubgroup.toSubgroup` of $`U`
+instance for a bundled {name}`OpenSubgroup`, not by a {name}`Subgroup.FiniteIndex` hypothesis. Only
+separate continuity of multiplication is assumed, matching the hypotheses of the Mathlib instance
+being used.
 
 The same bundling supplies the other instance an open subgroup of a compact group needs when it
 is handed to an API stated for a compact group, such as the profinite theory of a closed subgroup:
@@ -38,7 +43,7 @@ an open subgroup is closed, so it is compact.
 
 When multiplication is separately continuous, every proper open subgroup of finite index, in
 particular every proper open subgroup of a compact group, lies in a maximal subgroup, which is then
-open. The maximal subgroup comes from `Subgroup.exists_isCoatom_le_of_finiteIndex`.
+open. The maximal subgroup comes from {name}`Subgroup.exists_isCoatom_le_of_finiteIndex`.
 
 The normal core of an open subgroup is open as soon as its normalizer has finite index; so an open
 subgroup of finite index contains an open normal subgroup of finite index, and every open normal
@@ -47,42 +52,44 @@ This needs no compactness.
 
 ## Main results
 
-* `OpenSubgroup.finiteIndex_toSubgroup`: the underlying subgroup of an open subgroup of a
+* {forward}`OpenSubgroup.finiteIndex_toSubgroup`: the underlying subgroup of an open subgroup of a
   compact group has finite index.
-* `OpenSubgroup.compactSpace_toSubgroup`: the underlying subgroup of an open subgroup of a
+* {forward}`OpenSubgroup.compactSpace_toSubgroup`: the underlying subgroup of an open subgroup of a
   compact group is compact.
-* `Subgroup.relIndex_ne_zero_of_isOpen_of_isCompact`: an open subgroup has finite index in every
-  compact subgroup; `Subgroup.isFiniteRelIndex_of_isOpen_of_isCompact` is the same fact as a
-  `Subgroup.IsFiniteRelIndex` statement.
-* `Subgroup.Commensurable.of_isCompact_of_isOpen`: two compact open subgroups are commensurable.
-* `Subgroup.Commensurable.commensurator_eq_top_of_isCompact_of_isOpen`: a compact open subgroup is
-  commensurated by every element of the group.
-* `OpenSubgroup.finiteIndex_comap`: the preimage of an open subgroup of finite index under a
-  continuous homomorphism has finite index.
-* `Subgroup.isOpen_normalCore`: the normal core of an open subgroup whose normalizer has finite
-  index is open; `OpenSubgroup.isOpen_normalCore` is the case of an open subgroup of finite index.
-* `OpenSubgroup.exists_openNormalSubgroup_le`: an open subgroup of finite index
+* {forward}`Subgroup.relIndex_ne_zero_of_isOpen_of_isCompact`: an open subgroup has finite index in
+  every compact subgroup; {forward}`Subgroup.isFiniteRelIndex_of_isOpen_of_isCompact` is the same
+  fact as a {name}`Subgroup.IsFiniteRelIndex` statement.
+* {forward}`Subgroup.Commensurable.of_isCompact_of_isOpen`: two compact open subgroups are
+  commensurable.
+* {forward}`Subgroup.Commensurable.commensurator_eq_top_of_isCompact_of_isOpen`: a compact open
+  subgroup is commensurated by every element of the group.
+* {forward}`OpenSubgroup.finiteIndex_comap`: the preimage of an open subgroup of finite index under
+  a continuous homomorphism has finite index.
+* {forward}`Subgroup.isOpen_normalCore`: the normal core of an open subgroup whose normalizer has
+  finite index is open; {forward}`OpenSubgroup.isOpen_normalCore` is the case of an open subgroup of
+  finite index.
+* {forward}`OpenSubgroup.exists_openNormalSubgroup_le`: an open subgroup of finite index
   contains an open normal subgroup of finite index.
-* `OpenNormalSubgroup.exists_le_map_subtype`: an open normal subgroup of an open subgroup of
-  finite index contains an open normal subgroup of the ambient group.
-* `Subgroup.exists_isOpen_isCoatom_le_of_isOpen`: if multiplication is separately continuous, a
-  proper open subgroup of finite index lies in a maximal subgroup, which is open.
+* {forward}`OpenNormalSubgroup.exists_le_map_subtype`: an open normal subgroup of an open subgroup
+  of finite index contains an open normal subgroup of the ambient group.
+* {forward}`Subgroup.exists_isOpen_isCoatom_le_of_isOpen`: if multiplication is separately
+  continuous, a proper open subgroup of finite index lies in a maximal subgroup, which is open.
 -/
 
 public section
 
-/-- **An open subgroup of a compact group has finite index.** Its coset space is compact and
+/-- *An open subgroup of a compact group has finite index.* Its coset space is compact and
 discrete, hence finite. -/
-@[to_additive /-- **An open additive subgroup of a compact additive group has finite index.**
+@[to_additive /-- *An open additive subgroup of a compact additive group has finite index.*
 Its coset space is compact and discrete, hence finite. -/]
 instance OpenSubgroup.finiteIndex_toSubgroup {G : Type*} [Group G] [TopologicalSpace G]
     [SeparatelyContinuousMul G] [CompactSpace G] (U : OpenSubgroup G) :
     U.toSubgroup.FiniteIndex :=
   Subgroup.finiteIndex_of_finite_quotient
 
-/-- **An open subgroup of a compact group is compact.** It is closed, being the complement of the
+/-- *An open subgroup of a compact group is compact.* It is closed, being the complement of the
 union of its other cosets, and a closed subset of a compact space is compact. -/
-@[to_additive /-- **An open additive subgroup of a compact additive group is compact.** It is
+@[to_additive /-- *An open additive subgroup of a compact additive group is compact.* It is
 closed, being the complement of the union of its other cosets, and a closed subset of a compact
 space is compact. -/]
 instance OpenSubgroup.compactSpace_toSubgroup {G : Type*} [Group G] [TopologicalSpace G]
@@ -90,12 +97,12 @@ instance OpenSubgroup.compactSpace_toSubgroup {G : Type*} [Group G] [Topological
     CompactSpace U.toSubgroup :=
   isCompact_iff_compactSpace.mp U.isClosed.isCompact
 
-/-- **An open subgroup has finite index in every compact subgroup.** The intersection `U' ∩ U` is
-an open subgroup of the compact group `U`, so its coset space in `U` is finite. No containment
-`U' ≤ U` is assumed. -/
-@[to_additive /-- **An open additive subgroup has finite index in every compact additive
-subgroup.** The intersection `U' ∩ U` is an open additive subgroup of the compact additive group
-`U`, so its coset space in `U` is finite. No containment `U' ≤ U` is assumed. -/]
+/-- *An open subgroup has finite index in every compact subgroup.* The intersection $`U' \cap U` is
+an open subgroup of the compact group {lean}`U`, so its coset space in {lean}`U` is finite. No
+containment $`U' \le U` is assumed. -/
+@[to_additive /-- *An open additive subgroup has finite index in every compact additive
+subgroup.* The intersection $`U' \cap U` is an open additive subgroup of the compact additive group
+{lean}`U`, so its coset space in {lean}`U` is finite. No containment $`U' \le U` is assumed. -/]
 theorem Subgroup.relIndex_ne_zero_of_isOpen_of_isCompact {G : Type*} [Group G]
     [TopologicalSpace G] [SeparatelyContinuousMul G] {U U' : Subgroup G}
     (hU' : IsOpen (U' : Set G)) (hU : IsCompact (U : Set G)) : U'.relIndex U ≠ 0 := by
@@ -105,19 +112,20 @@ theorem Subgroup.relIndex_ne_zero_of_isOpen_of_isCompact {G : Type*} [Group G]
   rw [Subgroup.relIndex]
   exact Subgroup.index_ne_zero_of_finite
 
-/-- **An open subgroup has finite relative index in every compact subgroup**, in the form of the
-`Subgroup.IsFiniteRelIndex` class. No containment is assumed. -/
-@[to_additive /-- **An open additive subgroup has finite relative index in every compact additive
-subgroup**, in the form of the `AddSubgroup.IsFiniteRelIndex` class. No containment is assumed. -/]
+/-- *An open subgroup has finite relative index in every compact subgroup*, in the form of the
+{name}`Subgroup.IsFiniteRelIndex` class. No containment is assumed. -/
+@[to_additive /-- *An open additive subgroup has finite relative index in every compact additive
+subgroup*, in the form of the {name}`AddSubgroup.IsFiniteRelIndex` class. No containment is assumed.
+-/]
 theorem Subgroup.isFiniteRelIndex_of_isOpen_of_isCompact {G : Type*} [Group G]
     [TopologicalSpace G] [SeparatelyContinuousMul G] {U U' : Subgroup G}
     (hU' : IsOpen (U' : Set G)) (hU : IsCompact (U : Set G)) : U'.IsFiniteRelIndex U :=
   ⟨relIndex_ne_zero_of_isOpen_of_isCompact hU' hU⟩
 
-/-- **Compact open subgroups are commensurable.** Each of `U` and `V` is open, so it has finite
-index in the other, which is compact. -/
-@[to_additive /-- **Compact open additive subgroups are commensurable.** Each of `U` and `V` is
-open, so it has finite index in the other, which is compact. -/]
+/-- *Compact open subgroups are commensurable.* Each of {lean}`U` and {lean}`V` is open, so it has
+finite index in the other, which is compact. -/
+@[to_additive /-- *Compact open additive subgroups are commensurable.* Each of {lean}`U` and
+{lean}`V` is open, so it has finite index in the other, which is compact. -/]
 theorem Subgroup.Commensurable.of_isCompact_of_isOpen {G : Type*} [Group G] [TopologicalSpace G]
     [SeparatelyContinuousMul G] {U V : Subgroup G} (hUc : IsCompact (U : Set G))
     (hUo : IsOpen (U : Set G)) (hVc : IsCompact (V : Set G)) (hVo : IsOpen (V : Set G)) :
@@ -125,8 +133,8 @@ theorem Subgroup.Commensurable.of_isCompact_of_isOpen {G : Type*} [Group G] [Top
   ⟨isFiniteRelIndex_of_isOpen_of_isCompact hUo hVc, isFiniteRelIndex_of_isOpen_of_isCompact hVo hUc⟩
 
 open scoped Pointwise in
-/-- **A compact open subgroup is commensurated by every element.** Each conjugate `g U g⁻¹` is
-open, so it has finite index in the compact group `U`. -/
+/-- *A compact open subgroup is commensurated by every element.* Each conjugate $`g U g^{-1}` is
+open, so it has finite index in the compact group {lean}`U`. -/
 theorem Subgroup.Commensurable.commensurator_eq_top_of_isCompact_of_isOpen {G : Type*} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] {U : Subgroup G} (hc : IsCompact (U : Set G))
     (ho : IsOpen (U : Set G)) : commensurator U = ⊤ := by
@@ -138,12 +146,12 @@ theorem Subgroup.Commensurable.commensurator_eq_top_of_isCompact_of_isOpen {G : 
   rw [this]
   exact ho.preimage (by fun_prop)
 
-/-- **The preimage of an open subgroup of finite index has finite index.** Mathlib's instance
-for `Subgroup.comap` does not fire on `OpenSubgroup.comap` directly, since instance search does not
-unfold it. -/
-@[to_additive /-- **The preimage of an open additive subgroup of finite index has finite index.**
-Mathlib's instance for `AddSubgroup.comap` does not fire on `OpenAddSubgroup.comap` directly, since
-instance search does not unfold it. -/]
+/-- *The preimage of an open subgroup of finite index has finite index.* Mathlib's instance for
+{name}`Subgroup.comap` does not fire on {name}`OpenSubgroup.comap` directly, since instance search
+does not unfold it. -/
+@[to_additive /-- *The preimage of an open additive subgroup of finite index has finite index.*
+Mathlib's instance for {name}`AddSubgroup.comap` does not fire on {name}`OpenAddSubgroup.comap`
+directly, since instance search does not unfold it. -/]
 instance OpenSubgroup.finiteIndex_comap {G N : Type*} [Group G] [TopologicalSpace G] [Group N]
     [TopologicalSpace N] (U : OpenSubgroup N) [U.toSubgroup.FiniteIndex] (f : G →* N)
     (hf : Continuous f) : (U.comap f hf).toSubgroup.FiniteIndex :=
@@ -153,12 +161,13 @@ section MaximalOpenSubgroup
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
 
-/-- **A proper open subgroup of finite index lies in a maximal subgroup, which is open**, when
+/-- *A proper open subgroup of finite index lies in a maximal subgroup, which is open*, when
 multiplication is separately continuous. In a compact group every open subgroup has finite index
-(`OpenSubgroup.finiteIndex_toSubgroup`), so this applies to every proper open subgroup there. -/
-@[to_additive /-- **A proper open additive subgroup of finite index lies in a maximal additive
-subgroup, which is open**, when addition is separately continuous. In a compact additive group every
-open additive subgroup has finite index (`OpenAddSubgroup.finiteIndex_toAddSubgroup`), so this
+({name}`OpenSubgroup.finiteIndex_toSubgroup`), so this applies to every proper open subgroup there.
+-/
+@[to_additive /-- *A proper open additive subgroup of finite index lies in a maximal additive
+subgroup, which is open*, when addition is separately continuous. In a compact additive group every
+open additive subgroup has finite index ({name}`OpenAddSubgroup.finiteIndex_toAddSubgroup`), so this
 applies to every proper open additive subgroup there. -/]
 theorem Subgroup.exists_isOpen_isCoatom_le_of_isOpen {K : Subgroup G} [K.FiniteIndex]
     (hKo : IsOpen (K : Set G)) (hK : K ≠ ⊤) :
@@ -172,13 +181,13 @@ section NormalCore
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
 
-/-- The normal core of an open subgroup `K` whose normalizer has finite index is open. For
-representatives `t` of the finitely many right cosets of the normalizer, every conjugate of `K`
-is one of the open subgroups `t⁻¹ K t`, so the normal core is a finite intersection of open
-sets. -/
-@[to_additive /-- The normal core of an open additive subgroup `K` whose normalizer has finite
-index is open. For representatives `t` of the finitely many right cosets of the normalizer, every
-conjugate of `K` is one of the open subgroups `-t + K + t`, so the normal core is a finite
+/-- The normal core of an open subgroup {lean}`K` whose normalizer has finite index is open. For
+representatives $`t` of the finitely many right cosets of the normalizer, every conjugate of
+{lean}`K` is one of the open subgroups $`t^{-1} K t`, so the normal core is a finite intersection of
+open sets. -/
+@[to_additive /-- The normal core of an open additive subgroup {lean}`K` whose normalizer has finite
+index is open. For representatives $`t` of the finitely many right cosets of the normalizer, every
+conjugate of {lean}`K` is one of the open subgroups $`-t + K + t`, so the normal core is a finite
 intersection of open sets. -/]
 theorem Subgroup.isOpen_normalCore {K : Subgroup G} (hK : IsOpen (K : Set G))
     [(normalizer (K : Set G)).FiniteIndex] : IsOpen (K.normalCore : Set G) := by
@@ -217,12 +226,13 @@ theorem OpenSubgroup.exists_openNormalSubgroup_le (U : OpenSubgroup G)
   ⟨{ toSubgroup := U.toSubgroup.normalCore, isOpen' := U.isOpen_normalCore },
     Subgroup.normalCore_le _, inferInstance⟩
 
-/-- An open normal subgroup `W` of an open subgroup `H` of finite index contains an open normal
-subgroup of the ambient group, namely the normal core of the image of `W`. No compactness is
-needed: `H` normalizes the image of `W`, so its normalizer has finite index. -/
-@[to_additive /-- An open normal additive subgroup `W` of an open additive subgroup `H` of finite
-index contains an open normal additive subgroup of the ambient group, namely the normal core of
-the image of `W`. -/]
+/-- An open normal subgroup {lean}`W` of an open subgroup {lean}`H` of finite index contains an open
+normal subgroup of the ambient group, namely the normal core of the image of {lean}`W`. No
+compactness is needed: {lean}`H` normalizes the image of {lean}`W`, so its normalizer has finite
+index. -/
+@[to_additive /-- An open normal additive subgroup {lean}`W` of an open additive subgroup {lean}`H`
+of finite index contains an open normal additive subgroup of the ambient group, namely the normal
+core of the image of {lean}`W`. -/]
 theorem OpenNormalSubgroup.exists_le_map_subtype {H : Subgroup G} (hH : IsOpen (H : Set G))
     [H.FiniteIndex] (W : OpenNormalSubgroup H) :
     ∃ V : OpenNormalSubgroup G, V.toSubgroup ≤ W.toSubgroup.map H.subtype := by

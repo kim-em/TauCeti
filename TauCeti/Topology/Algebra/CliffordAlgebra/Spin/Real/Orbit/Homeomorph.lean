@@ -9,16 +9,18 @@ public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Orbit.Basic
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Compact
 import TauCeti.Topology.Algebra.GroupAction.Transitive
 
+set_option doc.verso true
+
 /-!
 # The compact Spin sphere as a homogeneous quotient
 
-For `n ≥ 2`, the compact real Spin action on its unit quadratic level is transitive and continuous.
-This file packages the resulting quotient by a point stabilizer as a homeomorphism with the unit
-level. The characteristic representative and equivariance equations are the interface used by
-local-section charts and the subsequent sphere-bundle construction.
+For $`n \ge 2`, the compact real Spin action on its unit quadratic level is transitive and
+continuous. This file packages the resulting quotient by a point stabilizer as a homeomorphism with
+the unit level. The characteristic representative and equivariance equations are the interface used
+by local-section charts and the subsequent sphere-bundle construction.
 
-The construction is a specialization of `TauCeti.quotientStabilizerHomeomorph`; compactness of the
-quotient comes from the compact Spin carrier and Hausdorffness from the subtype topology.
+The construction is a specialization of {name}`TauCeti.quotientStabilizerHomeomorph`; compactness of
+the quotient comes from the compact Spin carrier and Hausdorffness from the subtype topology.
 -/
 
 public section

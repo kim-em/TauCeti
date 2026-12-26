@@ -9,19 +9,23 @@ public import Mathlib.Analysis.Quaternion
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Four
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of the compact `Spin(4)` equivalence with pairs of unit quaternions
+# Continuity of the compact $`\operatorname{Spin}(4)` equivalence with pairs of unit quaternions
 
-The algebraic equivalence `TauCeti.realSpinFourEquivQuaternionUnitaryProd` of the compact Spin group
-`Spin(4)` with `Sp(1) × Sp(1)` has a continuous inverse, for the subtype topology of `Spin(4)` in
-its Clifford algebra and the subtype topology of the unit quaternions in `ℍ`: the Clifford value of
-the inverse is a linear function of the pair of quaternions.
+The algebraic equivalence {name}`TauCeti.realSpinFourEquivQuaternionUnitaryProd` of the compact Spin
+group $`\operatorname{Spin}(4)` with $`\operatorname{Sp}(1) \times \operatorname{Sp}(1)` has a
+continuous inverse, for the subtype topology of $`\operatorname{Spin}(4)` in its Clifford algebra
+and the subtype topology of the unit quaternions in $`\mathbb{H}`: the Clifford value of the inverse
+is a linear function of the pair of quaternions.
 
 ## Main results
 
-* `TauCeti.continuous_realSpinFourEquivQuaternionUnitaryProd_symm`: the inverse equivalence
-  `Sp(1) × Sp(1) → Spin(4)` is continuous.
+* {forward}`TauCeti.continuous_realSpinFourEquivQuaternionUnitaryProd_symm`: the inverse equivalence
+  $`\operatorname{Sp}(1) \times \operatorname{Sp}(1) \to \operatorname{Spin}(4)` is continuous.
 -/
 
 public section
@@ -31,8 +35,8 @@ open scoped Quaternion
 
 namespace TauCeti
 
-/-- The inverse of the compact `Spin(4)` equivalence with pairs of unit quaternions is
-continuous. -/
+/-- The inverse of the compact $`\operatorname{Spin}(4)` equivalence with pairs of unit quaternions
+is continuous. -/
 @[fun_prop]
 theorem continuous_realSpinFourEquivQuaternionUnitaryProd_symm :
     Continuous realSpinFourEquivQuaternionUnitaryProd.symm := by

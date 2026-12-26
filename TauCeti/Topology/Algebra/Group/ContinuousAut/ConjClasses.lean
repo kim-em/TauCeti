@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
 public import TauCeti.Algebra.Group.Conj
 
+set_option doc.verso true
+
 /-!
 # Continuous outer automorphisms acting on conjugacy classes
 
@@ -16,8 +18,8 @@ automorphisms fix every conjugacy class, so this action factors through the cont
 outer automorphism group. These actions are the basic interface for transporting
 conjugacy-invariant data along outer actions of extensions.
 
-The actions are algebraic: they require a topology on `G` to specify continuous
-automorphisms, but no topology on `ContinuousAut G` or `ContinuousOut G`.
+The actions are algebraic: they require a topology on $`G` to specify continuous automorphisms, but
+no topology on $`\operatorname{ContinuousAut}(G)` or $`\operatorname{ContinuousOut}(G)`.
 -/
 
 public section

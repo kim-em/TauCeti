@@ -8,33 +8,39 @@ module
 public import TauCeti.Analysis.Matrix.DesignCol
 public import TauCeti.Statistics.HighDimensional.Lasso.Basic
 public import TauCeti.Statistics.Nonparametric.GaussianSequence.SoftThreshold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lasso and ridge regression for an orthogonal design
 
-A design `X : Matrix (Fin n) ι ℝ` is orthogonal when `XᵀX / n = I`. Then the lasso objective
-`‖y - Xβ‖² / (2n) + λ ‖β‖₁` is `‖y‖² / (2n) + ∑ⱼ (βⱼ² / 2 - zⱼ βⱼ + λ |βⱼ|)` with
-`z = Xᵀy / n`, a sum of strictly convex one-dimensional problems, each solved by soft
-thresholding `η_λ(zⱼ) = sign zⱼ (|zⱼ| - λ)₊`.
+A design $`X : \operatorname{Matrix}(\operatorname{Fin}(n), \iota, \mathbb{R})` is orthogonal when
+$`X^TX / n = I`. Then the lasso objective $`\|y - X\beta\|^2 / (2n) + \lambda \|\beta\|_1` is
+$`\|y\|^2 / (2n) + \sum_j (\beta_j^2 / 2 - z_j \beta_j + \lambda |\beta_j|)` with $`z = X^Ty / n`, a
+sum of strictly convex one-dimensional problems, each solved by soft thresholding
+$`\eta_\lambda(z_j) = \operatorname{sign}(z_j) (|z_j| - \lambda)_+`.
 
 ## Main results
 
-* `TauCeti.isLassoSolution_iff_softThreshold`: for an orthogonal design and `λ ≥ 0`, `β̂` is a
-  lasso solution iff `β̂ⱼ = η_λ(⟪X_j, y⟫ / n)` for every `j`; in particular the lasso solution is
-  unique.
-* `TauCeti.ridge_apply_of_orthogonal`: for an orthogonal design and every `λ`, the ridge
-  estimator `(XᵀX + λI)⁻¹Xᵀy` has coordinates `n zⱼ / (n + λ)`, so it shrinks every coordinate of
-  `z` by the same factor. At `λ = -n` both sides are `0`, the inverse of the singular matrix
-  `XᵀX + λI = 0` being `0`.
+* {forward}`TauCeti.isLassoSolution_iff_softThreshold`: for an orthogonal design and
+  $`\lambda \ge 0`, $`\hat{\beta}` is a lasso solution iff
+  $`\hat{\beta}_j = \eta_\lambda(\langle X_j, y \rangle / n)` for every $`j`; in particular the
+  lasso solution is unique.
+* {forward}`TauCeti.ridge_apply_of_orthogonal`: for an orthogonal design and every $`\lambda`, the
+  ridge estimator $`(X^TX + \lambda I)^{-1}X^Ty` has coordinates $`n z_j / (n + \lambda)`, so it
+  shrinks every coordinate of $`z` by the same factor. At $`\lambda = -n` both sides are $`0`, the
+  inverse of the singular matrix $`X^TX + \lambda I = 0` being $`0`.
 
-The proof of the first result reads the optimality conditions `TauCeti.isLassoSolution_iff`
-coordinatewise: for an orthogonal design `(Xᵀ(y - Xβ̂))ⱼ / n = zⱼ - β̂ⱼ`, and
-`TauCeti.eq_softThreshold_iff` characterizes `η_λ(zⱼ)` by the subgradient condition.
+The proof of the first result reads the optimality conditions {name}`TauCeti.isLassoSolution_iff`
+coordinatewise: for an orthogonal design $`(X^T(y - X\hat{\beta}))_j / n = z_j - \hat{\beta}_j`, and
+{name}`TauCeti.eq_softThreshold_iff` characterizes $`\eta_\lambda(z_j)` by the subgradient
+condition.
 
 ## References
 
-* C. Giraud, *Introduction to High-Dimensional Statistics*, 2nd ed., CRC Press, 2022, §5.2.2
-  and (5.7), pp. 92–94 (for the criterion `‖Y - Xβ‖² + λ |β|₁` with `XᵀX = I`).
+* C. Giraud, _Introduction to High-Dimensional Statistics_, 2nd ed., CRC Press, 2022, §5.2.2
+  and (5.7), pp. 92–94 (for the criterion $`\|Y - X\beta\|^2 + \lambda |\beta|_1` with $`X^TX = I`).
 -/
 
 public section
@@ -48,7 +54,8 @@ namespace TauCeti
 variable {n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι] {X : Matrix (Fin n) ι ℝ}
 
 omit [Fintype ι] in
-/-- An orthogonal design has `XᵀX = n I`. For `n = 0` the hypothesis forces `ι` to be empty. -/
+/-- An orthogonal design has $`X^TX = n I`. For $`n = 0` the hypothesis forces {lean}`ι` to be
+empty. -/
 private theorem transpose_mul_self_eq_smul_one (hX : (n : ℝ)⁻¹ • (Xᵀ * X) = 1) :
     Xᵀ * X = (n : ℝ) • 1 := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -65,7 +72,9 @@ private theorem cast_ne_zero_of_orthogonal (hX : (n : ℝ)⁻¹ • (Xᵀ * X) =
   have h := congr_fun (congr_fun hX j) j
   simp [hn] at h
 
-/-- For an orthogonal design the `j`-th coordinate of `Xᵀ(y - Xβ) / n` is `⟪X_j, y⟫ / n - βⱼ`. -/
+/-- For an orthogonal design the {lean}`j`-th coordinate of $`X^T(y - X\beta) / n` is
+$`\langle X_j, y \rangle / n - \beta_j`.
+-/
 private theorem toEuclideanLin_transpose_sub_apply_div (hX : (n : ℝ)⁻¹ • (Xᵀ * X) = 1)
     (y : EuclideanSpace ℝ (Fin n)) (β : EuclideanSpace ℝ ι) (j : ι) :
     Matrix.toEuclideanLin Xᵀ (y - Matrix.toEuclideanLin X β) j / n =
@@ -77,9 +86,10 @@ private theorem toEuclideanLin_transpose_sub_apply_div (hX : (n : ℝ)⁻¹ • 
   rw [map_sub, hXX, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, ← Matrix.inner_designCol]
   field_simp
 
-/-- **The lasso for an orthogonal design is soft thresholding.** If `XᵀX / n = I` and `λ ≥ 0`,
-then `β̂` is a lasso solution iff `β̂ⱼ = η_λ(⟪X_j, y⟫ / n)` for every `j`, where `X_j` is the
-`j`-th column of `X`. In particular the lasso solution is unique. -/
+/-- *The lasso for an orthogonal design is soft thresholding.* If $`X^TX / n = I` and
+$`\lambda \ge 0`, then $`\hat{\beta}` is a lasso solution iff
+$`\hat{\beta}_j = \eta_\lambda(\langle X_j, y \rangle / n)` for every $`j`, where $`X_j` is the
+$`j`-th column of {lean}`X`. In particular the lasso solution is unique. -/
 theorem isLassoSolution_iff_softThreshold (hX : (n : ℝ)⁻¹ • (Xᵀ * X) = 1)
     (y : EuclideanSpace ℝ (Fin n)) {lam : ℝ} (hlam : 0 ≤ lam) (βh : EuclideanSpace ℝ ι) :
     IsLassoSolution X y lam βh ↔ ∀ j, βh j = softThreshold lam (⟪X.designCol j, y⟫ / n) := by
@@ -87,9 +97,11 @@ theorem isLassoSolution_iff_softThreshold (hX : (n : ℝ)⁻¹ • (Xᵀ * X) = 
   refine forall_congr' fun j ↦ ?_
   rw [toEuclideanLin_transpose_sub_apply_div hX, eq_softThreshold_iff hlam]
 
-/-- **Ridge regression for an orthogonal design.** If `XᵀX / n = I`, the ridge estimator
-`(XᵀX + λI)⁻¹Xᵀy` has `j`-th coordinate `n / (n + λ) · ⟪X_j, y⟫ / n`, for every `λ`: it shrinks
-every coordinate of `z = Xᵀy / n` by the factor `n / (n + λ)`. At `λ = -n` both sides are `0`. -/
+/-- *Ridge regression for an orthogonal design.* If $`X^TX / n = I`, the ridge estimator
+$`(X^TX + \lambda I)^{-1}X^Ty` has {lean}`j`-th coordinate
+$`n / (n + \lambda) \cdot \langle X_j, y \rangle / n`, for every $`\lambda`: it shrinks every
+coordinate of $`z = X^Ty / n` by the factor $`n / (n + \lambda)`. At $`\lambda = -n` both sides are
+$`0`. -/
 theorem ridge_apply_of_orthogonal (hX : (n : ℝ)⁻¹ • (Xᵀ * X) = 1)
     (y : EuclideanSpace ℝ (Fin n)) (lam : ℝ) (j : ι) :
     Matrix.toEuclideanLin (Xᵀ * X + lam • 1)⁻¹ (Matrix.toEuclideanLin Xᵀ y) j =

@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Topology.Algebra.Module.Basic
 
+set_option doc.verso true
+
 /-!
 # The product topology on a forced unitization
 

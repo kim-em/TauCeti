@@ -9,55 +9,60 @@ public import Mathlib.Topology.Algebra.Monoid.Defs
 public import TauCeti.GroupTheory.Coset.CoverMultiplicity
 import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cuts with cover multiplicities dividing a power of `q`
+# Cuts with cover multiplicities dividing a power of $`q`
 
-Let `G` be a group with a topology in which multiplication is separately continuous (for instance
-a topological group), `S` a subgroup and `A`, `J` compact open subgroups, such as levels in the
-finite adelic points of a reductive group. For a finite set `T` of left cosets of `J`, the cover
-multiplicity `Subgroup.coverMultiplicity S A T t` of a coset `t` counts the classes of `r ∈ S`
-modulo `S ∩ A` having at least one representative `r` with `r⁻¹ • t ∈ T`. This file shows that it
-is a genuine count: only finitely many classes qualify
-(`Subgroup.finite_orbitWeightCosets_subgroupOf`), so it vanishes only when no translate of `T` by
-`S` contains `t`.
+Let $`G` be a group with a topology in which multiplication is separately continuous (for instance a
+topological group), $`S` a subgroup and $`A`, $`J` compact open subgroups, such as levels in the
+finite adelic points of a reductive group. For a finite set $`T` of left cosets of $`J`, the cover
+multiplicity $`\operatorname{coverMultiplicity}(S, A, T, t)` of a coset $`t` counts the classes of
+$`r \in S` modulo $`S \cap A` having at least one representative $`r` with $`r^{-1} \cdot t \in T`.
+This file shows that it is a genuine count: only finitely many classes qualify
+({forward}`Subgroup.finite_orbitWeightCosets_subgroupOf`), so it vanishes only when no translate of
+$`T` by $`S` contains $`t`.
 
-Given a compact set `D ⊆ G` such that for every `x ∈ D` and `u ∈ J` some power
-`(x u x⁻¹) ^ q ^ n` lies in `A`, there is a finite set `T` of cosets of `J`, stable under `S ∩ A`
-and made of `(S ∩ A)`-translates of cosets of points of `D`, such that the cover multiplicity is
-nonzero and divides a power of `q` at every coset whose `S`-orbit meets the image of `D` (in
-particular at every point of `T`). The set `T` is the union of the `(S ∩ A)`-orbits of one coset
-of a point of `D` in each `S`-orbit meeting the image of `D`: it is finite because `D` meets
-finitely many cosets of the open subgroup `J` and `A` is compact, and at each chosen coset `x J`
-the multiplicity is the relative index `A.relIndex H`, the index of `A ∩ H` in the stabiliser
-`H = S ∩ x J x⁻¹` of `x J` in `S` (`Subgroup.coverMultiplicity_eq_relIndex`), all of whose elements
-have a `q`-power power in `A`.
+Given a compact set $`D \subseteq G` such that for every $`x \in D` and $`u \in J` some power
+$`(x u x^{-1})^{q^n}` lies in $`A`, there is a finite set $`T` of cosets of $`J`, stable under
+$`S \cap A` and made of $`(S \cap A)`-translates of cosets of points of $`D`, such that the cover
+multiplicity is nonzero and divides a power of $`q` at every coset whose $`S`-orbit meets the image
+of $`D` (in particular at every point of $`T`). The set $`T` is the union of the
+$`(S \cap A)`-orbits of one coset of a point of $`D` in each $`S`-orbit meeting the image of $`D`:
+it is finite because $`D` meets finitely many cosets of the open subgroup $`J` and $`A` is compact,
+and at each chosen coset $`x J` the multiplicity is the relative index {name}`Subgroup.relIndex` of
+$`A` and $`H`, the index of $`A \cap H` in the stabiliser $`H = S \cap x J x^{-1}` of $`x J` in $`S`
+({name}`Subgroup.coverMultiplicity_eq_relIndex`), all of whose elements have a $`q`-power power in
+$`A`.
 
-What the cut guarantees is coverage and divisibility: every coset whose `S`-orbit meets the image
-of `D` lies in a translate `r • T` with `r ∈ S`, so its multiplicity is nonzero and the inverse
-weight `1 / mult(t)` is defined there, and that multiplicity divides a power of `q`, so the weight
-is a unit in any ring where `q` is a unit.
+What the cut guarantees is coverage and divisibility: every coset whose $`S`-orbit meets the image
+of $`D` lies in a translate $`r \cdot T` with $`r \in S`, so its multiplicity is nonzero and the
+inverse weight $`1 / \operatorname{mult}(t)` is defined there, and that multiplicity divides a power
+of $`q`, so the weight is a unit in any ring where $`q` is a unit.
 
 ## Main results
 
-* `Subgroup.finite_orbitWeightCosets_subgroupOf`: for `A` open, `J` compact and `T` finite, the
-  classes counted by the cover multiplicity form a finite set.
-* `Subgroup.coverMultiplicity_ne_zero_iff`: in that situation, the cover multiplicity of `t` is
-  nonzero exactly when some translate of `T` by `S` contains `t`.
-* `Subgroup.exists_finset_coverMultiplicity_dvd_pow`: the existence of the finite set `T` above.
-* `Subgroup.exists_finset_coverMultiplicity_dvd_pow_of_le`: the same for levels `J ≤ A`, with `T`
-  inside a subgroup `B ⊇ A` containing `D`, at the points of `T` and at the points satisfying a
-  property `W` that forces their `S`-orbit to meet `D`.
+* {forward}`Subgroup.finite_orbitWeightCosets_subgroupOf`: for $`A` open, $`J` compact and $`T`
+  finite, the classes counted by the cover multiplicity form a finite set.
+* {forward}`Subgroup.coverMultiplicity_ne_zero_iff`: in that situation, the cover multiplicity of
+  $`t` is nonzero exactly when some translate of $`T` by $`S` contains $`t`.
+* {forward}`Subgroup.exists_finset_coverMultiplicity_dvd_pow`: the existence of the finite set $`T`
+  above.
+* {forward}`Subgroup.exists_finset_coverMultiplicity_dvd_pow_of_le`: the same for levels $`J \le A`,
+  with $`T` inside a subgroup $`B \supseteq A` containing $`D`, at the points of $`T` and at the
+  points satisfying a property $`W` that forces their $`S`-orbit to meet $`D`.
 
 ## References
 
-* B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), 61–93, for the class sets of
+* B. H. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), 61–93, for the class sets of
   groups compact at infinity weighted by inverse orders of stabilisers.
-* `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/New/UpperBound/Seesaw/IntegralAsCosetSum.lean` (declaration
-  `New.Seesaw.exists_finset_coverMultiplicity_dvd_pow`); Apache 2.0, Copyright 2026 Anthropic, PBC.
-  The construction of `T` from representatives of the orbits meeting a compact set follows the
-  method of this proof.
+* grh-lean, https://github.com/lsernau/grh-lean, file
+  src/New/UpperBound/Seesaw/IntegralAsCosetSum.lean (declaration the source's counterpart of
+  {forward}`Subgroup.exists_finset_coverMultiplicity_dvd_pow`); Apache 2.0, Copyright 2026
+  Anthropic, PBC. The construction of $`T` from representatives of the orbits meeting a compact set
+  follows the method of this proof.
 -/
 
 public section
@@ -70,11 +75,12 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
   {S A J : Subgroup G}
 
 variable (S) in
-/-- **The cover multiplicity is a finite count.** For `A` open, `J` compact and `T` a finite set of
-left cosets of `J`, only finitely many classes of `r ∈ S` modulo `S ∩ A` have a representative
-`r` with `r⁻¹ • t ∈ T`: the cosets counted by `Subgroup.coverMultiplicity S A T t` form a finite
-set, so the orbit-weight results that assume this, such as
-`Subgroup.orbitWeight_eq_finsum_relIndex`, apply to the cover multiplicity. -/
+/-- *The cover multiplicity is a finite count.* For {lean}`A` open, {lean}`J` compact and {lean}`T`
+a finite set of left cosets of {lean}`J`, only finitely many classes of $`r \in S` modulo
+$`S \cap A` have a representative $`r` with $`r^{-1} \cdot t \in T`: the cosets counted by
+{lean}`Subgroup.coverMultiplicity S A T t` form a finite set, so the orbit-weight results that
+assume this, such as {name}`Subgroup.orbitWeight_eq_finsum_relIndex`, apply to the cover
+multiplicity. -/
 theorem finite_orbitWeightCosets_subgroupOf (hA : IsOpen (A : Set G))
     (hJ : IsCompact (J : Set G)) {T : Set (G ⧸ J)} (hT : T.Finite) (t : G ⧸ J) :
     ((A.subgroupOf S).orbitWeightCosets T t).Finite := by
@@ -91,9 +97,9 @@ theorem finite_orbitWeightCosets_subgroupOf (hA : IsOpen (A : Set G))
     ((hT.isCompact_biUnion fun τ _ ↦ (hJ.smul x).image (continuous_mul_const _)).image
       QuotientGroup.continuous_mk).finite_of_discrete.subset (Set.image_mono hsub)
 
-/-- **Nonvanishing of the cover multiplicity.** For `A` open, `J` compact and `T` a finite set of
-left cosets of `J`, the cover multiplicity of `t` is nonzero exactly when some `r ∈ S` has
-`r⁻¹ • t ∈ T`. -/
+/-- *Nonvanishing of the cover multiplicity.* For {lean}`A` open, {lean}`J` compact and {lean}`T` a
+finite set of left cosets of {lean}`J`, the cover multiplicity of {lean}`t` is nonzero exactly when
+some $`r \in S` has $`r^{-1} \cdot t \in T`. -/
 theorem coverMultiplicity_ne_zero_iff (hA : IsOpen (A : Set G)) (hJ : IsCompact (J : Set G))
     {T : Set (G ⧸ J)} (hT : T.Finite) {t : G ⧸ J} :
     S.coverMultiplicity A T t ≠ 0 ↔ ∃ r ∈ S, r⁻¹ • t ∈ T := by
@@ -104,16 +110,17 @@ theorem coverMultiplicity_ne_zero_iff (hA : IsOpen (A : Set G)) (hJ : IsCompact 
 
 -- `S` is explicit: no hypothesis of the next theorem determines it.
 variable (S) in
-/-- **Cuts with cover multiplicities dividing a power of `q`.** Let `A` and `J` be compact open
-subgroups of `G`, `S` a subgroup, `D ⊆ G` compact and `q : ℕ`, and suppose that for every `x ∈ D`
-and `u ∈ J` some power `(x u x⁻¹) ^ q ^ n` lies in `A` (`n` may depend on `x` and `u`). Then there
-is a finite set `T` of left cosets of `J` such that
+/-- *Cuts with cover multiplicities dividing a power of {lean}`q`.* Let {lean}`A` and {lean}`J` be
+compact open subgroups of {lean}`G`, {lean}`S` a subgroup, $`D \subseteq G` compact and
+$`q : \mathbb{N}`, and suppose that for every $`x \in D` and $`u \in J` some power
+$`(x u x^{-1})^{q^n}` lies in {lean}`A` ($`n` may depend on $`x` and $`u`). Then there is a finite
+set $`T` of left cosets of {lean}`J` such that
 
-* `T` is stable under `S ∩ A`;
-* every coset in `T` is an `(S ∩ A)`-translate of the coset of a point of `D`, so the cosets in
-  `T` lie in every subgroup containing `A`, `J` and `D`;
-* at every coset `t` in `T`, or whose `S`-orbit meets the cosets of the points of `D`, the cover
-  multiplicity of `t` is nonzero and divides a power of `q`. -/
+* $`T` is stable under $`S \cap A`;
+* every coset in $`T` is an $`(S \cap A)`-translate of the coset of a point of {lean}`D`, so the
+  cosets in $`T` lie in every subgroup containing {lean}`A`, {lean}`J` and {lean}`D`;
+* at every coset $`t` in $`T`, or whose {lean}`S`-orbit meets the cosets of the points of {lean}`D`,
+  the cover multiplicity of $`t` is nonzero and divides a power of {lean}`q`. -/
 theorem exists_finset_coverMultiplicity_dvd_pow (hA : IsCompact (A : Set G))
     (hAo : IsOpen (A : Set G)) (hJ : IsCompact (J : Set G)) (hJo : IsOpen (J : Set G))
     {D : Set G} (hD : IsCompact D) {q : ℕ}
@@ -170,16 +177,18 @@ theorem exists_finset_coverMultiplicity_dvd_pow (hA : IsCompact (A : Set G))
     ((TauCeti.smul_quotientGroup_mk_eq_self_iff J g y).1 (mem_stabilizer_iff.1 hg.2))
   exact ⟨n, by simpa [mul_assoc] using hn⟩
 
-/-- **Cuts for levels `J ≤ A` inside a subgroup `B`.** Let `J ≤ A` be open subgroups of `G` with
-`A` compact, `B` a subgroup containing `A`, `D ⊆ B` compact, and `W` a property such that the
-`S`-orbit of every point satisfying `W` meets `D`. Suppose that for every `x ∈ D` and `u ∈ J` some
-power `(x u x⁻¹) ^ q ^ n` lies in `A`. Then there is a finite set `T` of left cosets of `J`,
-stable under `S ∩ A`, whose cosets lie in `B`, such that the cover multiplicity of `x J` is
-nonzero and divides a power of `q` whenever `x J ∈ T` or `W x`.
+/-- *Cuts for levels $`J \le A` inside a subgroup {lean}`B`.* Let $`J \le A` be open subgroups of
+{lean}`G` with {lean}`A` compact, {lean}`B` a subgroup containing {lean}`A`, $`D \subseteq B`
+compact, and {lean}`W` a property such that the {lean}`S`-orbit of every point satisfying {lean}`W`
+meets {lean}`D`. Suppose that for every $`x \in D` and $`u \in J` some power $`(x u x^{-1})^{q^n}`
+lies in {lean}`A`. Then there is a finite set $`T` of left cosets of {lean}`J`, stable under
+$`S \cap A`, whose cosets lie in {lean}`B`, such that the cover multiplicity of $`x J` is nonzero
+and divides a power of {lean}`q` whenever $`x J \in T` or {lean}`W` holds at $`x`.
 
-This is the form in which cuts are built in groups of finite adelic points, with `B` the points
-integral at the relevant places; `Subgroup.exists_finset_coverMultiplicity_dvd_pow` is the general
-statement, for compact open `A` and `J` without `B`, `W` or `J ≤ A`. -/
+This is the form in which cuts are built in groups of finite adelic points, with {lean}`B` the
+points integral at the relevant places; {name}`Subgroup.exists_finset_coverMultiplicity_dvd_pow` is
+the general statement, for compact open {lean}`A` and {lean}`J` without {lean}`B`, {lean}`W` or
+$`J \le A`. -/
 theorem exists_finset_coverMultiplicity_dvd_pow_of_le (hA : IsCompact (A : Set G))
     (hJo : IsOpen (J : Set G)) (hJA : J ≤ A) {B : Subgroup G} (hAB : A ≤ B) {D : Set G}
     (hD : IsCompact D) (hDB : D ⊆ B) {q : ℕ}

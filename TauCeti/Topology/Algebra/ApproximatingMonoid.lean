@@ -12,63 +12,77 @@ public import Mathlib.Topology.MetricSpace.UniformConvergence
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 import Mathlib.Topology.Algebra.UniformMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating monoids
 
-Let `K` be a ring with a uniform structure, `l` a filter on a type `Λ`, and `ι η` a finite type
-for each `η : Λ`; write `I = Σ η, ι η`. A submonoid `N` of `K × (I → K)`, with the componentwise
-product, is *approximating* along `l` for coefficients `c η i ∈ K` if it is closed and the finite
-combinations `∑ i, c η i * φ ⟨η, i⟩` tend to `t` along `l`, uniformly over `(t, φ) ∈ N`.
+Let $`K` be a ring with a uniform structure, $`l` a filter on a type $`\Lambda`, and $`\iota \eta` a
+finite type for each $`\eta : \Lambda`; write $`I = \Sigma \eta, \iota \eta`. A submonoid $`N` of
+$`K \times (I \to K)`, with the componentwise product, is _approximating_ along $`l` for
+coefficients $`c \eta i \in K` if it is closed and the finite combinations
+$`\sum_i c(\eta, i) \cdot \varphi(\langle \eta, i \rangle)` tend to $`t` along $`l`, uniformly over
+$`(t, \varphi) \in N`.
 
-Approximating monoids record the uniform approximation of one eigenfunction by linear
-combinations of others. Let `K` be a normed field and `f ≠ 0` a function `X → K` in the closure,
-for uniform convergence, of the span of a set `S` of functions. Then there are an approximating
-`N` along `atTop` on `ℕ` and functions `y i ∈ S` such that, for every `K`-linear operator `T` on
-functions `X → K` that does not increase the sup norm, with `T f = t • f` and
-`T (y i) = φ i • y i` for all `i`, the pair `(t, φ)` lies in `N`. So the eigenvalue of `T` on `f`
-is the limit of the same combinations of its eigenvalues on the `y i`, at a rate independent of
-`T`, and since `N` is a closed monoid the same holds for limits of such pairs and for polynomial
-expressions in several of them. This is how a limit of eigenvalue systems of eigenfunctions
-approximating `f` is controlled, for instance to pass trace identities to a limit.
+Approximating monoids record the uniform approximation of one eigenfunction by linear combinations
+of others. Let $`K` be a normed field and $`f \ne 0` a function $`X \to K` in the closure, for
+uniform convergence, of the span of a set $`S` of functions. Then there are an approximating $`N`
+along {name}`Filter.atTop` on $`\mathbb{N}` and functions $`y i \in S` such that, for every
+$`K`-linear operator $`T` on functions $`X \to K` that does not increase the sup norm, with
+$`T f = t \cdot f` and $`T(y(i)) = \varphi(i) \cdot y(i)` for all $`i`, the pair $`(t, \varphi)`
+lies in $`N`. So the eigenvalue of $`T` on $`f` is the limit of the same combinations of its
+eigenvalues on the $`y(i)`, at a rate independent of $`T`, and since $`N` is a closed monoid the
+same holds for limits of such pairs and for polynomial expressions in several of them. This is how a
+limit of eigenvalue systems of eigenfunctions approximating $`f` is controlled, for instance to pass
+trace identities to a limit.
 
 ## Main definitions
 
-* `Submonoid.IsApproximating`: a closed submonoid of `K × (I → K)` on which the combinations
-  `∑ i, c η i * φ ⟨η, i⟩` converge to the first component uniformly.
+* {forward}`Submonoid.IsApproximating`: a closed submonoid of $`K \times (I \to K)` on which the
+  combinations $`\sum_i c(\eta, i) \cdot \varphi(\langle \eta, i \rangle)` converge to the first
+  component uniformly.
 
 ## Main results
 
-* `Submonoid.isApproximating_topologicalClosure_iff`: the closure of a submonoid is
+* {forward}`Submonoid.isApproximating_topologicalClosure_iff`: the closure of a submonoid is
   approximating exactly when the combinations converge uniformly on the submonoid.
-* `Submonoid.IsApproximating.continuous_fst_comp`: for a family `v : G → K × (I → K)` taking
-  values in `N`, continuity of each coordinate `g ↦ (v g).snd x` implies continuity of
-  `g ↦ (v g).fst`.
-* `Submonoid.IsApproximating.cauchy_map_fst`: if every coordinate `p ↦ p.snd x` is Cauchy along a
-  nontrivial filter `F` eventually in `N`, then `Prod.fst` is Cauchy along `F`.
-* `Submonoid.IsApproximating.exists_tendsto_fst_and_mem`: if `p.fst` eventually lies in a complete
-  set `L` and each `p.snd x` tends to `φ x`, then `p.fst` tends to some `t ∈ L` with `(t, φ) ∈ N`.
-* `Submonoid.IsApproximating.tendstoUniformlyOn_eval`: for a polynomial `B` and a family `v` of
-  elements of an approximating monoid, `∑ i, c η i * B (v.2 ⟨η, i⟩)` tends to `B (v.1)`, uniformly
-  in `v`.
-* `Submonoid.IsApproximating.eval_eq_zero_of_forall_eval_eq_zero`: polynomial identities holding on
-  every coordinate `g ↦ (v g).snd x` pass to `g ↦ (v g).fst`.
-* `TauCeti.exists_isApproximating_of_mem_closure_span`: every nonzero uniform limit of linear
-  combinations of functions in `S` has an approximating monoid containing the pairs of
+* {forward}`Submonoid.IsApproximating.continuous_fst_comp`: for a family
+  $`v : G \to K \times (I \to K)` taking values in $`N`, continuity of each coordinate
+  $`g \mapsto v(g)_2(x)` implies continuity of $`g \mapsto v(g)_1`.
+* {forward}`Submonoid.IsApproximating.cauchy_map_fst`: if every coordinate $`p \mapsto p_2(x)` is
+  Cauchy along a nontrivial filter $`F` eventually in $`N`, then {name}`Prod.fst` is Cauchy along
+  $`F`.
+* {forward}`Submonoid.IsApproximating.exists_tendsto_fst_and_mem`: if $`p_1` eventually lies in a
+  complete set $`L` and each $`p_2(x)` tends to $`\varphi x`, then $`p_1` tends to some $`t \in L`
+  with $`(t, \varphi) \in N`.
+* {forward}`Submonoid.IsApproximating.tendstoUniformlyOn_eval`: for a polynomial $`B` and a family
+  $`v` of elements of an approximating monoid,
+  $`\sum_i c(\eta, i) \cdot B(v_2(\langle \eta, i \rangle))` tends to $`B(v_1)`, uniformly in $`v`.
+* {forward}`Submonoid.IsApproximating.eval_eq_zero_of_forall_eval_eq_zero`: polynomial identities
+  holding on every coordinate $`g \mapsto v(g)_2(x)` pass to $`g \mapsto v(g)_1`.
+* {forward}`TauCeti.exists_isApproximating_of_mem_closure_span`: every nonzero uniform limit of
+  linear combinations of functions in $`S` has an approximating monoid containing the pairs of
   eigenvalues of the operators that do not increase the sup norm.
 
 ## References
 
-* `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean` (commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`; declarations `New.IsApproximatingMonoid`,
-  `New.exists_isApproximatingMonoid_of_mem_uniformClosure`,
-  `New.IsApproximatingMonoid.tendstoUniformly_eval`, and the continuity, Cauchy, limit, and
-  polynomial-vanishing steps of `New.GaloisRep.exists_continuous_isTraceNondeg_of_tendsto_trace`);
-  Apache 2.0, Copyright 2026 Anthropic, PBC. The notion of an approximating monoid, the
-  construction of one by normalising `f` at a point where it does not vanish and closing the monoid
-  of pairs of eigenvalues, and the passage of continuity, limits, and polynomial identities to the
-  first coordinate follow the method of these declarations.
+* grh-lean, https://github.com/lsernau/grh-lean, file
+  [src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean][Pseudorepresentations] (commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]; declarations
+  New.IsApproximatingMonoid, the source's existence theorem for approximating monoids from
+  membership in a uniform closure, the source's uniform polynomial-evaluation lemma for
+  approximating monoids, and the continuity, Cauchy, limit, and polynomial-vanishing steps of
+  the source's [trace-nondegeneracy theorem][grh-tracenondeg]); Apache 2.0, Copyright 2026
+  Anthropic, PBC. The notion of an approximating monoid, the construction of one by normalising $`f`
+  at a point where it does not vanish and closing the monoid of pairs of eigenvalues, and the
+  passage of continuity, limits, and polynomial identities to the first coordinate follow the method
+  of these declarations.
+
+[Pseudorepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[grh-tracenondeg]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean#L656
 -/
 
 public section
@@ -81,19 +95,23 @@ section Defs
 
 variable {K Λ : Type*} {ι : Λ → Type*} [∀ η, Fintype (ι η)] [Semiring K] [UniformSpace K]
 
-/-- A submonoid `N` of `K × (I → K)`, where `I = Σ η, ι η` has finite fibres `ι η`, is
-*approximating* along a filter `l` on `Λ` for the coefficients `c η i` if it is closed and the
-finite combinations `∑ i, c η i * φ ⟨η, i⟩` tend to `t` along `l`, uniformly over `(t, φ) ∈ N`. -/
+/-- A submonoid {lean}`N` of $`K \times (I \to K)`, where $`I = \Sigma \eta, \iota \eta` has finite
+fibres $`\iota \eta`, is _approximating_ along a filter {lean}`l` on {lean}`Λ` for the coefficients
+$`c \eta i` if it is closed and the finite combinations
+$`\sum_i c(\eta, i) \cdot \varphi(\langle \eta, i \rangle)` tend to $`t` along {lean}`l`, uniformly
+over $`(t, \varphi) \in N`. -/
 structure IsApproximating (N : Submonoid (K × ((Σ η, ι η) → K))) (l : Filter Λ)
     (c : ∀ η, ι η → K) : Prop where
   /-- An approximating monoid is closed. -/
   isClosed : IsClosed (N : Set (K × ((Σ η, ι η) → K)))
-  /-- The combinations `∑ i, c η i * φ ⟨η, i⟩` tend to `t` uniformly over `(t, φ) ∈ N`. -/
+  /-- The combinations $`\sum_i c(\eta, i) \cdot \varphi(\langle \eta, i \rangle)` tend to $`t`
+  uniformly over $`(t, \varphi) \in N`. -/
   tendstoUniformlyOn :
     TendstoUniformlyOn (fun η (p : K × ((Σ η, ι η) → K)) ↦ ∑ i, c η i * p.2 ⟨η, i⟩) Prod.fst l N
 
-/-- The closure of a submonoid `N` of `K × (I → K)` is approximating exactly when the
-combinations `∑ i, c η i * φ ⟨η, i⟩` tend to `t` uniformly over `(t, φ) ∈ N`. -/
+/-- The closure of a submonoid {lean}`N` of $`K \times (I \to K)` is approximating exactly when the
+combinations $`\sum_i c(\eta, i) \cdot \varphi(\langle \eta, i \rangle)` tend to $`t` uniformly over
+$`(t, \varphi) \in N`. -/
 theorem isApproximating_topologicalClosure_iff [IsTopologicalSemiring K]
     {N : Submonoid (K × ((Σ η, ι η) → K))} {l : Filter Λ} {c : ∀ η, ι η → K} :
     N.topologicalClosure.IsApproximating l c ↔
@@ -119,8 +137,10 @@ variable {K Λ : Type*} {ι : Λ → Type*} [∀ η, Fintype (ι η)] [Semiring 
   [IsTopologicalSemiring K] {N : Submonoid (K × ((Σ η, ι η) → K))}
   {l : Filter Λ} {c : ∀ η, ι η → K}
 
-/-- If a family `v : G → K × ((Σ η, ι η) → K)` takes values in an approximating monoid `N` and
-every coordinate `g ↦ (v g).snd x` is continuous, then `g ↦ (v g).fst` is continuous. -/
+/-- If a family {lean}`v : G → K × ((Σ η, ι η) → K)` takes values in an approximating monoid
+{lean}`N` and every coordinate $`g \mapsto v(g)_2(x)` is continuous, then $`g \mapsto v(g)_1` is
+continuous.
+-/
 theorem continuous_fst_comp [l.NeBot] (hN : N.IsApproximating l c) {G : Type*}
     [TopologicalSpace G] {v : G → K × ((Σ η, ι η) → K)} (hv : ∀ g, v g ∈ N)
     (hcont : ∀ x, Continuous fun g ↦ (v g).snd x) :
@@ -140,8 +160,9 @@ variable {K Λ : Type*} {ι : Λ → Type*} [∀ η, Fintype (ι η)] [Ring K] [
   [IsUniformAddGroup K] [IsTopologicalRing K] {N : Submonoid (K × ((Σ η, ι η) → K))}
   {l : Filter Λ} {c : ∀ η, ι η → K}
 
-/-- If a nontrivial filter `F` is eventually supported in an approximating monoid `N` and every
-coordinate `p ↦ p.snd x` is Cauchy along `F`, then `Prod.fst` is Cauchy along `F`. -/
+/-- If a nontrivial filter {lean}`F` is eventually supported in an approximating monoid {lean}`N`
+and every coordinate $`p \mapsto p_2(x)` is Cauchy along {lean}`F`, then {name}`Prod.fst` is Cauchy
+along {lean}`F`. -/
 theorem cauchy_map_fst [l.NeBot] (hN : N.IsApproximating l c)
     {F : Filter (K × ((Σ η, ι η) → K))} [F.NeBot] (hFN : ∀ᶠ p in F, p ∈ N)
     (h_cauchy : ∀ x, Cauchy (F.map fun p ↦ p.snd x)) :
@@ -177,9 +198,9 @@ theorem cauchy_map_fst [l.NeBot] (hN : N.IsApproximating l c)
     (IsUniformAddGroup.cauchy_map_iff_tendsto F' fun p : N ↦ p.val.fst).mpr ⟨hF'_ne, hdiff⟩
   simpa only [← hmap, Filter.map_map, Function.comp_def] using hF'_cauchy
 
-/-- If `F` is a nontrivial filter eventually in an approximating monoid `N` whose first component
-eventually lies in a complete set `L` and whose coordinates `p.snd x` tend to `φ x`, then `p.fst`
-converges to some `t ∈ L` with `(t, φ) ∈ N`. -/
+/-- If {lean}`F` is a nontrivial filter eventually in an approximating monoid {lean}`N` whose first
+component eventually lies in a complete set {lean}`L` and whose coordinates $`p_2(x)` tend to
+$`\varphi x`, then $`p_1` converges to some $`t \in L` with $`(t, \varphi) \in N`. -/
 theorem exists_tendsto_fst_and_mem [l.NeBot] (hN : N.IsApproximating l c)
     {F : Filter (K × ((Σ η, ι η) → K))} [F.NeBot] (hFN : ∀ᶠ p in F, p ∈ N)
     {L : Set K} (hL : IsComplete L) (hFL : ∀ᶠ p in F, p.fst ∈ L)
@@ -199,9 +220,11 @@ variable {K Λ : Type*} {ι : Λ → Type*} [∀ η, Fintype (ι η)] [CommRing 
   [IsUniformAddGroup K] [IsTopologicalRing K] {N : Submonoid (K × ((Σ η, ι η) → K))}
   {l : Filter Λ} {c : ∀ η, ι η → K}
 
-/-- In an approximating monoid the approximation passes to polynomials: for a polynomial `B` in
-variables indexed by `σ`, the combinations `∑ i, c η i * B ((v x).2 ⟨η, i⟩)_x` tend to
-`B ((v x).1)_x`, uniformly over families `v : σ → K × (I → K)` of elements of `N`. -/
+/-- In an approximating monoid the approximation passes to polynomials: for a polynomial {lean}`B`
+in variables indexed by {lean}`σ`, the combinations
+$`\sum_i c(\eta, i) \cdot B\big((v(x)_2(\langle \eta, i \rangle))_x\big)` tend to
+$`B\big((v(x)_1)_x\big)`, uniformly over families $`v : \sigma \to K \times (I \to K)` of elements
+of {lean}`N`. -/
 theorem tendstoUniformlyOn_eval (hN : N.IsApproximating l c) {σ : Type*}
     (B : MvPolynomial σ K) :
     TendstoUniformlyOn
@@ -230,8 +253,9 @@ theorem tendstoUniformlyOn_eval (hN : N.IsApproximating l c) {σ : Type*}
     · ext v
       simp
 
-/-- A polynomial identity satisfied by every coordinate `g ↦ (v g).snd x` of a family taking values
-in an approximating monoid `N` also holds for the first component `g ↦ (v g).fst`. -/
+/-- A polynomial identity satisfied by every coordinate $`g \mapsto v(g)_2(x)` of a family taking
+values in an approximating monoid {lean}`N` also holds for the first component $`g \mapsto v(g)_1`.
+-/
 theorem eval_eq_zero_of_forall_eval_eq_zero [l.NeBot] [T2Space K] (hN : N.IsApproximating l c)
     {σ : Type*} {v : σ → K × ((Σ η, ι η) → K)} (hv : ∀ g, v g ∈ N)
     (B : MvPolynomial σ K) (hB : ∀ x, MvPolynomial.eval (fun g ↦ (v g).snd x) B = 0) :
@@ -254,9 +278,9 @@ namespace TauCeti
 
 variable {K X I : Type*} [NormedField K]
 
-/-- The pairs `(t, φ)` for which some `K`-linear operator `T` on functions `X → K` that does not
-increase the sup norm has `T f = t • f` and `T (y i) = φ i • y i` for all `i`. They form a
-submonoid, since such operators compose. -/
+/-- The pairs $`(t, \varphi)` for which some {lean}`K`-linear operator $`T` on functions $`X \to K`
+that does not increase the sup norm has $`T f = t \cdot f` and $`T(y(i)) = \varphi(i) \cdot y(i)`
+for all $`i`. They form a submonoid, since such operators compose. -/
 private def eigenvaluePairs (f : X → K) (y : I → X → K) : Submonoid (K × (I → K)) where
   carrier := {p | ∃ T : (X → K) →ₗ[K] X → K,
     (∀ (h : X → K) (C : ℝ), (∀ x, ‖h x‖ ≤ C) → ∀ x, ‖T h x‖ ≤ C) ∧
@@ -268,9 +292,10 @@ private def eigenvaluePairs (f : X → K) (y : I → X → K) : Submonoid (K × 
     · simp [hTy, hT'y, smul_smul, mul_comm]
   one_mem' := ⟨LinearMap.id, fun _ _ hC ↦ hC, by simp, fun _ ↦ by simp⟩
 
-/-- If `f` is within `δ` of the combination `∑ j, a j • y (e j)` everywhere and `f x₀ ≠ 0`, then
-for every pair `(t, φ)` of eigenvalues, `∑ j, (a j * y (e j) x₀ / f x₀) * φ (e j)` is within
-`δ / ‖f x₀‖` of `t`: apply the operator to the difference and evaluate at `x₀`. -/
+/-- If {lean}`f` is within {lean}`δ` of the combination {lean}`∑ j, a j • y (e j)` everywhere and
+{lean}`f x₀ ≠ 0`, then for every pair $`(t, \varphi)` of eigenvalues,
+$`\sum_j \frac{a(j) \, y(e(j))(x_0)}{f(x_0)} \cdot \varphi(e(j))` is within {lean}`δ / ‖f x₀‖` of
+$`t`: apply the operator to the difference and evaluate at {lean}`x₀`. -/
 private lemma norm_sum_sub_le_of_mem_eigenvaluePairs {J : Type*} [Fintype J] {f : X → K}
     {y : I → X → K} {p : K × (I → K)} (hp : p ∈ eigenvaluePairs f y) {x₀ : X}
     (hx₀ : f x₀ ≠ 0) {e : J → I} (a : J → K) {δ : ℝ}
@@ -288,12 +313,13 @@ private lemma norm_sum_sub_le_of_mem_eigenvaluePairs {J : Type*} [Fintype J] {f 
   rw [heq, norm_div, norm_neg]
   exact div_le_div_of_nonneg_right key (norm_nonneg _)
 
-/-- Let `f ≠ 0` be a function `X → K`, `K` a normed field, in the closure, for uniform
-convergence, of the span of a set `S` of functions. Then there are `s : ℕ → ℕ`, coefficients
-`c n i`, functions `y ⟨n, i⟩ ∈ S` for `i < s n` and a monoid `N` approximating along `atTop` for
-`c`, such that for every `K`-linear operator `T` on functions `X → K` that does not increase the
-sup norm (it maps functions bounded by `C` to functions bounded by `C`), with `T f = t • f` and
-`T (y i) = φ i • y i` for all `i`, the pair `(t, φ)` lies in `N`. -/
+/-- Let $`f \ne 0` be a function $`X \to K`, {lean}`K` a normed field, in the closure, for uniform
+convergence, of the span of a set {lean}`S` of functions. Then there are
+$`s : \mathbb{N} \to \mathbb{N}`, coefficients $`c(n, i)`, functions $`y \langle n, i\rangle \in S`
+for $`i < s(n)` and a monoid $`N` approximating along {name}`atTop` for $`c`, such that for every
+{lean}`K`-linear operator $`T` on functions $`X \to K` that does not increase the sup norm (it maps
+functions bounded by $`C` to functions bounded by $`C`), with $`T f = t \cdot f` and
+$`T(y(i)) = \varphi(i) \cdot y(i)` for all $`i`, the pair $`(t, \varphi)` lies in $`N`. -/
 theorem exists_isApproximating_of_mem_closure_span {S : Set (X → K)} {f : X → K} (hf₀ : f ≠ 0)
     (hf : UniformFun.ofFun f ∈
       closure (UniformFun.ofFun '' (Submodule.span K S : Set (X → K)))) :

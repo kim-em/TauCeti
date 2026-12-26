@@ -7,40 +7,43 @@ module
 
 public import TauCeti.Statistics.Learning.Risk.Basic
 import TauCeti.Statistics.Samples.Concentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite classes and hold-out selection
 
-For a finite family of functions `g j : Z → ℝ` with values in `[0, 1]` and an i.i.d. sample of
-size `n` from a probability law `P`, Hoeffding's inequality and a union bound control all the
-deviations of the empirical means from the means at once: some `|empiricalMean (g j) z - P g j|`
-reaches `ε` with probability at most `2 N exp (-2 n ε²)`, where `N` is the number of functions.
-For the `0`–`1` losses of `N` measurable classifiers this is the uniform deviation bound for a
-finite class of classifiers. The bounds for functions are
-`TauCeti.measureReal_abs_empiricalMean_sub_integral_ge_le` and
-`TauCeti.measureReal_exists_abs_empiricalMean_sub_integral_ge_le` in
-`TauCeti.Statistics.Samples.Concentration`.
+For a finite family of functions $`g j : Z \to \mathbb{R}` with values in $`[0, 1]` and an i.i.d.
+sample of size $`n` from a probability law $`P`, Hoeffding's inequality and a union bound control
+all the deviations of the empirical means from the means at once: some
+$`|\operatorname{empiricalMean}(g j, z) - P g j|` reaches $`\varepsilon` with probability at most
+$`2 N \exp (-2 n \varepsilon^2)`, where $`N` is the number of functions. For the $`0`–$`1` losses of
+$`N` measurable classifiers this is the uniform deviation bound for a finite class of classifiers.
+The bounds for functions are {name}`TauCeti.measureReal_abs_empiricalMean_sub_integral_ge_le` and
+{name}`TauCeti.measureReal_exists_abs_empiricalMean_sub_integral_ge_le` in
+{module}`TauCeti.Statistics.Samples.Concentration`.
 
-On the event that every deviation is below `t`, the member of smallest empirical mean has mean at
-most `min_j P g j + 2 t`. Choosing `t` so that the union bound equals `δ` gives hold-out selection:
-among `N` candidates fixed before a hold-out sample of size `l ≥ 1` is drawn, the one of smallest
-hold-out error has error within `√(2 log (2N / δ) / l)` of the best candidate, with probability at
-least `1 - δ`. In practice the candidates are computed from an independent training sample, and
-the statement applies conditionally on it.
+On the event that every deviation is below $`t`, the member of smallest empirical mean has mean at
+most $`\min_j P g j + 2 t`. Choosing $`t` so that the union bound equals $`\delta` gives hold-out
+selection: among $`N` candidates fixed before a hold-out sample of size $`l \ge 1` is drawn, the one
+of smallest hold-out error has error within $`\sqrt{2 \log(2N / \delta) / l}` of the best candidate,
+with probability at least $`1 - \delta`. In practice the candidates are computed from an independent
+training sample, and the statement applies conditionally on it.
 
 ## Main results
 
-* `TauCeti.measureReal_exists_integral_add_sqrt_lt_integral_le`: selection of the member of
+* {forward}`TauCeti.measureReal_exists_integral_add_sqrt_lt_integral_le`: selection of the member of
   smallest empirical mean.
-* `TauCeti.measureReal_exists_abs_empiricalError_sub_classificationError_ge_le`,
-  `TauCeti.measureReal_exists_classificationError_add_sqrt_lt_classificationError_le`: the same
-  two statements for the errors of finitely many measurable classifiers.
+* {forward}`TauCeti.measureReal_exists_abs_empiricalError_sub_classificationError_ge_le`,
+  {forward}`TauCeti.measureReal_exists_classificationError_add_sqrt_lt_classificationError_le`: the
+  same two statements for the errors of finitely many measurable classifiers.
 
 ## References
 
-* L. Devroye, L. Györfi, G. Lugosi, *A Probabilistic Theory of Pattern Recognition*, Springer,
+* L. Devroye, L. Györfi, G. Lugosi, _A Probabilistic Theory of Pattern Recognition_, Springer,
   1996: Thm. 8.3 (p. 127) for the finite-class bound, and Chapter 22 for hold-out selection.
-* W. Hoeffding, *Probability inequalities for sums of bounded random variables*, J. Amer.
+* W. Hoeffding, _Probability inequalities for sums of bounded random variables_, J. Amer.
   Statist. Assoc. 58 (1963).
 -/
 
@@ -54,12 +57,12 @@ section Functions
 
 variable {Z ι : Type*} [MeasurableSpace Z] {P : Measure Z} [IsProbabilityMeasure P]
 
-/-- **Selection by smallest empirical mean.** Let `g j`, for `j` in a finite type of cardinality
-`N`, be functions with values in `[0, 1]`, and let `sel z` pick a member of smallest empirical mean
-on each sample `z` of size `l ≥ 1`. For an i.i.d. sample from a probability law `P` and `δ > 0`,
-with probability at least `1 - δ` the selected member has mean at most
-`P g j + √(2 log (2N / δ) / l)` for every `j`. The selection rule need not be measurable: the
-probability is an outer probability. -/
+/-- *Selection by smallest empirical mean.* Let $`g j`, for $`j` in a finite type of cardinality
+$`N`, be functions with values in $`[0, 1]`, and let $`\operatorname{sel}(z)` pick a member of
+smallest empirical mean on each sample $`z` of size $`l \ge 1`. For an i.i.d. sample from a
+probability law {lean}`P` and $`\delta > 0`, with probability at least $`1 - \delta` the selected
+member has mean at most $`P g j + \sqrt{2 \log(2N / \delta) / l}` for every $`j`. The selection rule
+need not be measurable: the probability is an outer probability. -/
 theorem measureReal_exists_integral_add_sqrt_lt_integral_le [Fintype ι] {l : ℕ} (hl : 0 < l)
     {g : ι → Z → ℝ} (hgm : ∀ j, AEMeasurable (g j) P) (hg : ∀ j, ∀ᵐ w ∂P, g j w ∈ Icc 0 1)
     (sel : (Fin l → Z) → ι) (hsel : ∀ z j, empiricalMean (g (sel z)) z ≤ empiricalMean (g j) z)
@@ -88,11 +91,11 @@ section Classifiers
 variable {X ι : Type*} [MeasurableSpace X] (P : Measure (X × Bool)) [IsProbabilityMeasure P]
   {n : ℕ}
 
-/-- **Finite classes of classifiers** (Devroye–Györfi–Lugosi, Thm. 8.3). For finitely many
-measurable classifiers `φ j` and an i.i.d. sample of size `n` from a probability law `P` on
-`X × Bool`, the probability that the empirical error of some `φ j` deviates from its
-misclassification probability by at least `ε ≥ 0` is at most `2 N exp (-2 n ε²)`, where `N` is the
-number of classifiers. -/
+/-- *Finite classes of classifiers* (Devroye–Györfi–Lugosi, Thm. 8.3). For finitely many measurable
+classifiers $`\varphi j` and an i.i.d. sample of size {lean}`n` from a probability law {lean}`P` on
+{lean}`X × Bool`, the probability that the empirical error of some $`\varphi j` deviates from its
+misclassification probability by at least $`\varepsilon \ge 0` is at most
+$`2 N \exp (-2 n \varepsilon^2)`, where $`N` is the number of classifiers. -/
 theorem measureReal_exists_abs_empiricalError_sub_classificationError_ge_le [Fintype ι]
     {φ : ι → X → Bool} (hφ : ∀ j, Measurable (φ j)) {ε : ℝ} (hε : 0 ≤ ε) :
     (Measure.pi fun _ : Fin n ↦ P).real
@@ -104,12 +107,13 @@ theorem measureReal_exists_abs_empiricalError_sub_classificationError_ge_le [Fin
       (fun j ↦ (measurable_zeroOneLoss (hφ j)).aemeasurable)
       (fun j ↦ ae_of_all _ (zeroOneLoss_mem_Icc (φ j))) hε
 
-/-- **Hold-out selection.** Let `φ j`, for `j` in a finite type of cardinality `N`, be measurable
-classifiers fixed in advance, and let `sel z` pick one of smallest empirical error on each
-hold-out sample `z` of size `l ≥ 1`. For an i.i.d. hold-out sample from a probability law `P` on
-`X × Bool` and `δ > 0`, with probability at least `1 - δ` the selected classifier has
-misclassification probability at most `classificationError P (φ j) + √(2 log (2N / δ) / l)` for
-every `j`. The selection rule need not be measurable: the probability is an outer probability. -/
+/-- *Hold-out selection.* Let $`\varphi j`, for $`j` in a finite type of cardinality $`N`, be
+measurable classifiers fixed in advance, and let $`\operatorname{sel}(z)` pick one of smallest
+empirical error on each hold-out sample $`z` of size $`l \ge 1`. For an i.i.d. hold-out sample from
+a probability law {lean}`P` on {lean}`X × Bool` and $`\delta > 0`, with probability at least
+$`1 - \delta` the selected classifier has misclassification probability at most
+$`\operatorname{classificationError}(P, \varphi j) + \sqrt{2 \log(2N / \delta) / l}` for every $`j`.
+The selection rule need not be measurable: the probability is an outer probability. -/
 theorem measureReal_exists_classificationError_add_sqrt_lt_classificationError_le [Fintype ι]
     {l : ℕ} (hl : 0 < l) {φ : ι → X → Bool} (hφ : ∀ j, Measurable (φ j))
     (sel : (Fin l → X × Bool) → ι)

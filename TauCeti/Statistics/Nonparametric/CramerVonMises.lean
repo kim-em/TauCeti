@@ -9,37 +9,45 @@ public import TauCeti.Statistics.Nonparametric.GoodnessOfFit
 import TauCeti.Algebra.BigOperators.Fin.IncreasingPairs
 import TauCeti.Probability.Distributions.Uniform.Basic
 import TauCeti.Probability.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order-statistic formula for the Cramér–von Mises statistic
 
-For a probability law `P` on the line with continuous distribution function `F` and a sample `x`
-of size `n`, the Cramér–von Mises statistic `n ∫ (F_x - F)² dP` is a polynomial in the values
-`F (x i)`. For a sorted sample `x 0 ≤ ⋯ ≤ x (n - 1)` it is
-`1 / (12 n) + ∑ᵢ (F (x i) - (2 i + 1) / (2 n))²`, with a zero-based index `i`.
+For a probability law $`P` on the line with continuous distribution function $`F` and a sample $`x`
+of size $`n`, the Cramér–von Mises statistic $`n \int (F_x - F)^2 \, dP` is a polynomial in the
+values $`F(x(i))`. For a sorted sample $`x 0 \le \cdots \le x (n - 1)` it is
+$`\frac{1}{12 n} + \sum_i \left(F(x(i)) - \frac{2 i + 1}{2 n}\right)^2`, with a zero-based index
+$`i`.
 
-The proof substitutes `u = F t`. For continuous `F` the law of `F` under `P` is the uniform law on
-`[0, 1]`, and `P`-almost every `t` has `F t ≠ F (x i)` for all `i`, so that `x i ≤ t` exactly when
-`F (x i) ≤ F t`: the empirical distribution function of `x` at `t` is that of the transformed
-sample `F ∘ x` at `F t`. The statistic of a sample `c` in `[0, 1]` for the uniform law is computed
-by expanding the square: `∫₀¹ (1[a ≤ v] - v) (1[b ≤ v] - v) dv = 1/3 + (a² + b²)/2 - max a b`.
+The proof substitutes $`u = F(t)`. For continuous $`F` the law of $`F` under $`P` is the uniform law
+on $`[0, 1]`, and $`P`-almost every $`t` has $`F(t) \ne F(x(i))` for all $`i`, so that $`x i \le t`
+exactly when $`F(x(i)) \le F(t)`: the empirical distribution function of $`x` at $`t` is that of the
+transformed sample $`F \circ x` at $`F(t)`. The statistic of a sample $`c` in $`[0, 1]` for the
+uniform law is computed by expanding the square:
+$`\int_0^1 (1[a \le v] - v)(1[b \le v] - v) \, dv = \frac{1}{3} + \frac{a^2 + b^2}{2} - \max(a, b)`.
 
 ## Main results
 
-* `MeasureTheory.Measure.empiricalCdf_cdf_comp_ae_eq`: for continuous `F`, the empirical
-  distribution function of `F ∘ x` at `F t` is that of `x` at `t`, for `P`-almost every `t`.
-* `MeasureTheory.Measure.cvmStatistic_eq_cvmStatistic_cdf_comp`: for continuous `F`, the
-  Cramér–von Mises statistic of `x` for `P` is the statistic of `F ∘ x` for the uniform law on
-  `[0, 1]`.
-* `TauCeti.cvmStatistic_volume_restrict_Icc`: for a sample `c` in `[0, 1]` of size `n`, the
-  statistic for the uniform law is `∑ᵢ c i ² + n / 3 - n⁻¹ ∑ᵢ ∑ⱼ max (c i) (c j)`.
-* `MeasureTheory.Measure.cvmStatistic_eq`: the order-statistic formula
-  `1 / (12 n) + ∑ᵢ (F (x i) - (2 i + 1) / (2 n))²` for a sorted sample. For `n = 0` both sides
-  are `0`, the left by definition and the right through the junk value `1 / 0 = 0`.
+* {forward}`MeasureTheory.Measure.empiricalCdf_cdf_comp_ae_eq`: for continuous $`F`, the empirical
+  distribution function of $`F \circ x` at $`F(t)` is that of $`x` at $`t`, for $`P`-almost every
+  $`t`.
+* {forward}`MeasureTheory.Measure.cvmStatistic_eq_cvmStatistic_cdf_comp`: for continuous $`F`, the
+  Cramér–von Mises statistic of $`x` for $`P` is the statistic of $`F \circ x` for the uniform law
+  on $`[0, 1]`.
+* {forward}`TauCeti.cvmStatistic_volume_restrict_Icc`: for a sample $`c` in $`[0, 1]` of size $`n`,
+  the statistic for the uniform law is
+  $`\sum_i c(i)^2 + \frac{n}{3} - n^{-1} \sum_i \sum_j \max(c(i), c(j))`.
+* {forward}`MeasureTheory.Measure.cvmStatistic_eq`: the order-statistic formula
+  $`\frac{1}{12 n} + \sum_i \left(F(x(i)) - \frac{2 i + 1}{2 n}\right)^2` for a sorted sample. For
+  $`n = 0` both sides are $`0`, the left by definition and the right through the junk value
+  $`1 / 0 = 0`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Example 12.13,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Example 12.13,
   pp. 170–171.
 -/
 
@@ -53,8 +61,8 @@ variable {κ : Type*} [Fintype κ]
 
 namespace TauCeti
 
-/-- On `[0, 1]`, the integral of `f` over the levels at least `c ∈ [0, 1]` is its interval
-integral from `c` to `1`. -/
+/-- On $`[0, 1]`, the integral of {lean}`f` over the levels at least $`c \in [0, 1]` is its interval
+integral from {lean}`c` to $`1`. -/
 private theorem integral_Icc_indicator_Ici {c : ℝ} (hc : c ∈ Icc (0 : ℝ) 1) (f : ℝ → ℝ) :
     ∫ v in Icc (0 : ℝ) 1, (Ici c).indicator f v = ∫ v in c..1, f v := by
   have hs : Icc (0 : ℝ) 1 ∩ Ici c = Icc c 1 := by
@@ -76,7 +84,7 @@ private theorem indicator_sub_mul_indicator_sub (a b : ℝ) :
     ite_true, ite_false] <;> ring
 
 /-- The product of two centred indicator terms of the empirical distribution function is
-integrable on `[0, 1]`. -/
+integrable on $`[0, 1]`. -/
 private theorem integrableOn_indicator_sub_mul (a b : ℝ) :
     IntegrableOn (fun v ↦ ((Ici a).indicator 1 v - v) * ((Ici b).indicator 1 v - v))
       (Icc (0 : ℝ) 1) := by
@@ -86,8 +94,10 @@ private theorem integrableOn_indicator_sub_mul (a b : ℝ) :
   exact (((hc.indicator measurableSet_Ici).sub (hid.indicator measurableSet_Ici)).sub
     (hid.indicator measurableSet_Ici)).add (continuous_pow 2).integrableOn_Icc
 
-/-- The integral over `[0, 1]` of the product of two centred indicator terms of the empirical
-distribution function: `∫₀¹ (1[a ≤ v] - v) (1[b ≤ v] - v) dv = 1/3 + (a² + b²)/2 - max a b`. -/
+/-- The integral over $`[0, 1]` of the product of two centred indicator terms of the empirical
+distribution function:
+$`\int_0^1 (1[a \le v] - v)(1[b \le v] - v) \, dv = \frac{1}{3} + \frac{a^2 + b^2}{2} - \max(a, b)`.
+-/
 private theorem integral_Icc_indicator_sub_mul {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1)
     (hb : b ∈ Icc (0 : ℝ) 1) :
     ∫ v in Icc (0 : ℝ) 1, ((Ici a).indicator 1 v - v) * ((Ici b).indicator 1 v - v) =
@@ -109,9 +119,10 @@ private theorem integral_Icc_indicator_sub_mul {a b : ℝ} (ha : a ∈ Icc (0 : 
     smul_eq_mul]
   ring
 
-/-- **The Cramér–von Mises statistic for the uniform law.** For a sample `c` of size `n` with
-values in `[0, 1]`, the Cramér–von Mises statistic for the uniform law on `[0, 1]` is
-`∑ᵢ c i ² + n / 3 - n⁻¹ ∑ᵢ ∑ⱼ max (c i) (c j)`. For the empty sample both sides are `0`. -/
+/-- *The Cramér–von Mises statistic for the uniform law.* For a sample {lean}`c` of size $`n` with
+values in $`[0, 1]`, the Cramér–von Mises statistic for the uniform law on $`[0, 1]` is
+$`\sum_i c(i)^2 + \frac{n}{3} - n^{-1} \sum_i \sum_j \max(c(i), c(j))`. For the empty sample both
+sides are $`0`. -/
 theorem cvmStatistic_volume_restrict_Icc (c : κ → ℝ) (hc : ∀ i, c i ∈ Icc (0 : ℝ) 1) :
     cvmStatistic (volume.restrict (Icc (0 : ℝ) 1)) c =
       ∑ i, c i ^ 2 + Fintype.card κ / 3 -
@@ -158,10 +169,10 @@ namespace MeasureTheory.Measure
 
 open TauCeti
 
-/-- For a probability law `P` with continuous distribution function `F`, the empirical
-distribution function of the transformed sample `F ∘ x` at `F t` is the empirical distribution
-function of `x` at `t`, for `P`-almost every `t`: almost surely `F t` differs from every
-`F (x i)`, and then `x i ≤ t` exactly when `F (x i) ≤ F t`. -/
+/-- For a probability law {lean}`P` with continuous distribution function $`F`, the empirical
+distribution function of the transformed sample $`F \circ x` at $`F(t)` is the empirical
+distribution function of {lean}`x` at $`t`, for {lean}`P`-almost every $`t`: almost surely $`F(t)`
+differs from every $`F(x(i))`, and then $`x i \le t` exactly when $`F(x(i)) \le F(t)`. -/
 theorem empiricalCdf_cdf_comp_ae_eq (P : Measure ℝ) [IsProbabilityMeasure P]
     (hP : Continuous (cdf P)) (x : κ → ℝ) :
     (fun t ↦ empiricalCdf (fun i ↦ cdf P (x i)) (cdf P t)) =ᵐ[P] empiricalCdf x := by
@@ -177,10 +188,10 @@ theorem empiricalCdf_cdf_comp_ae_eq (P : Measure ℝ) [IsProbabilityMeasure P]
   by_contra hlt
   exact ht i (le_antisymm (monotone_cdf P (not_le.1 hlt).le) h)
 
-/-- **The Cramér–von Mises statistic after the probability integral transform.** For a
-probability law `P` with continuous distribution function `F`, the Cramér–von Mises statistic of
-a sample `x` for `P` is the statistic of the transformed sample `F ∘ x` for the uniform law on
-`[0, 1]`. -/
+/-- *The Cramér–von Mises statistic after the probability integral transform.* For a probability law
+{lean}`P` with continuous distribution function $`F`, the Cramér–von Mises statistic of a sample
+{lean}`x` for {lean}`P` is the statistic of the transformed sample $`F \circ x` for the uniform law
+on $`[0, 1]`. -/
 theorem cvmStatistic_eq_cvmStatistic_cdf_comp (P : Measure ℝ) [IsProbabilityMeasure P]
     (hP : Continuous (cdf P)) (x : κ → ℝ) :
     cvmStatistic P x = cvmStatistic (volume.restrict (Icc (0 : ℝ) 1)) (fun i ↦ cdf P (x i)) := by
@@ -201,10 +212,11 @@ theorem cvmStatistic_eq_cvmStatistic_cdf_comp (P : Measure ℝ) [IsProbabilityMe
         (integral_map (cdf P).mono.measurable.aemeasurable hg.aestronglyMeasurable).symm
     _ = ∫ v, g v ∂U := by rw [cdf_map_eq_volume_restrict]
 
-/-- **The order-statistic formula for the Cramér–von Mises statistic.** For a probability law
-`P` with continuous distribution function `F` and a sorted sample `x 0 ≤ ⋯ ≤ x (n - 1)`, the
-Cramér–von Mises statistic is `1 / (12 n) + ∑ᵢ (F (x i) - (2 i + 1) / (2 n))²`, with a zero-based
-index `i`. For `n = 0` both sides are `0`, the right one through the junk value `1 / 0 = 0`. -/
+/-- *The order-statistic formula for the Cramér–von Mises statistic.* For a probability law
+{lean}`P` with continuous distribution function $`F` and a sorted sample
+$`x 0 \le \cdots \le x (n - 1)`, the Cramér–von Mises statistic is
+$`\frac{1}{12 n} + \sum_i \left(F(x(i)) - \frac{2 i + 1}{2 n}\right)^2`, with a zero-based index
+$`i`. For $`n = 0` both sides are $`0`, the right one through the junk value $`1 / 0 = 0`. -/
 theorem cvmStatistic_eq {n : ℕ} (P : Measure ℝ) [IsProbabilityMeasure P]
     (hP : Continuous (cdf P)) (x : Fin n → ℝ) (hx : Monotone x) :
     cvmStatistic P x = 1 / (12 * n) + ∑ i : Fin n, (cdf P (x i) - (2 * i + 1) / (2 * n)) ^ 2 := by

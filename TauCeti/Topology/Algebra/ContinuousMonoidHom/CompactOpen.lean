@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Topology.Algebra.Group.CompactOpen
 public import TauCeti.Topology.CompactOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact-open topology on continuous homomorphisms
 
-Mathlib's `ContinuousMonoidHom.compLeft E f` and `ContinuousMonoidHom.compRight A f` bundle
-precomposition `g ↦ g.comp f` and postcomposition `g ↦ f.comp g` as continuous homomorphisms
-between spaces of continuous homomorphisms, but carry no evaluation lemmas. This file records
-them, together with their additive versions.
+Mathlib's {name}`ContinuousMonoidHom.compLeft` $`E` $`f` and {name}`ContinuousMonoidHom.compRight`
+$`A` $`f` bundle precomposition $`g \mapsto g \circ f` and postcomposition $`g \mapsto f \circ g` as
+continuous homomorphisms between spaces of continuous homomorphisms, but carry no evaluation lemmas.
+This file records them, together with their additive versions.
 
 It also records that the continuous homomorphisms from a compact monoid to a discrete one form a
-discrete space (`ContinuousMonoidHom.discreteTopology`), since their topology is induced from the
-discrete space `C(A, B)` (`ContinuousMap.discreteTopology`). The continuous dual of a profinite
-abelian group with coefficients in a discrete group is therefore discrete.
+discrete space ({forward}`ContinuousMonoidHom.discreteTopology`), since their topology is induced
+from the discrete space $`C(A, B)` ({name}`ContinuousMap.discreteTopology`). The continuous dual of
+a profinite abelian group with coefficients in a discrete group is therefore discrete.
 -/
 
 public section
@@ -29,13 +32,13 @@ namespace ContinuousMonoidHom
 variable {A B E : Type*} [Monoid A] [Monoid B] [CommGroup E]
   [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace E] [IsTopologicalGroup E]
 
-/-- `ContinuousMonoidHom.compLeft E f` sends `g` to `g.comp f`. -/
+/-- {lean}`ContinuousMonoidHom.compLeft E f` sends {lean}`g` to {lean}`g.comp f`. -/
 @[to_additive (attr := simp)
 /-- `ContinuousAddMonoidHom.compLeft E f` sends `g` to `g.comp f`. -/]
 theorem compLeft_apply (f : A →ₜ* B) (g : B →ₜ* E) : compLeft E f g = g.comp f :=
   rfl
 
-/-- `ContinuousMonoidHom.compRight A f` sends `g` to `f.comp g`. -/
+/-- {lean}`ContinuousMonoidHom.compRight A f` sends {lean}`g` to {lean}`f.comp g`. -/
 @[to_additive (attr := simp)
 /-- `ContinuousAddMonoidHom.compRight A f` sends `g` to `f.comp g`. -/]
 theorem compRight_apply {C : Type*} [CommGroup C] [TopologicalSpace C] [IsTopologicalGroup C]
@@ -43,7 +46,7 @@ theorem compRight_apply {C : Type*} [CommGroup C] [TopologicalSpace C] [IsTopolo
   rfl
 
 /-- The compact-open topology on the continuous homomorphisms from a compact monoid to a discrete
-monoid is discrete: it is induced from the discrete space `C(A, B)`. -/
+monoid is discrete: it is induced from the discrete space $`C(A, B)`. -/
 @[to_additive
 /-- The compact-open topology on the continuous additive homomorphisms from a compact additive
 monoid to a discrete additive monoid is discrete: it is induced from the discrete space

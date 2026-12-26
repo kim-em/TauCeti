@@ -10,42 +10,50 @@ public import TauCeti.NumberTheory.Padics.PrincipalUnits
 public import TauCeti.Topology.Algebra.Group.Generation.ModKer
 
 import TauCeti.NumberTheory.Padics.ProcyclicSubgroups
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Generators modulo the kernel of `ℓ`-adic characters of compact groups
+# Generators modulo the kernel of $`\mathcal{l}`-adic characters of compact groups
 
-For a continuous `ℓ`-adic character `κ : Γ →* ℤ_[ℓ]ˣ` of a compact group `Γ`, an element `γ : Γ`
-generating `Γ` modulo `κ.ker` (`MonoidHom.IsGeneratorModKer κ γ`, defined in
-`TauCeti/Topology/Algebra/Group/Generation/ModKer.lean`) always exists when `ℓ` is odd, and for
-`ℓ = 2` whenever `(-1 : ℤ_[2]ˣ) ∉ κ.range` or `κ.range ⊓ U^(2) = ⊥`
-(`MonoidHom.exists_isGeneratorModKer`).
+For a continuous $`\mathcal{l}`-adic character $`\kappa`, a monoid homomorphism from $`\Gamma` to
+$`\mathbb{Z}_{\mathcal{l}}^\times`, of a compact group $`\Gamma`, an element $`\gamma : \Gamma`
+generating $`\Gamma` modulo $`\ker \kappa` ($`\operatorname{IsGeneratorModKer}(\kappa, \gamma)`,
+defined in {module}`TauCeti.Topology.Algebra.Group.Generation.ModKer`) always exists when
+$`\mathcal{l}` is odd, and for $`\mathcal{l} = 2` whenever
+$`(-1 : \mathbb{Z}_2^\times) \notin \operatorname{range}(\kappa)` or
+$`\operatorname{range}(\kappa) \sqcap U^{(2)} = \bot`
+({forward}`MonoidHom.exists_isGeneratorModKer`).
 
 This is used in Selmer-module and Galois-representation arguments to control the image of an
-`ℓ`-adic character by a single topological generator modulo its kernel.
+$`\mathcal{l}`-adic character by a single topological generator modulo its kernel.
 
 ## Main results
 
-* `MonoidHom.exists_isGeneratorModKer`: existence of a generator modulo `κ.ker` for a continuous
-  character `κ : Γ →* ℤ_[ℓ]ˣ` of a compact group `Γ` (under the sharp procyclicity condition when
-  `ℓ = 2`).
+* {forward}`MonoidHom.exists_isGeneratorModKer`: existence of a generator modulo $`\ker \kappa` for
+  a continuous character $`\kappa`, a monoid homomorphism from $`\Gamma` to
+  $`\mathbb{Z}_{\mathcal{l}}^\times`, of a compact group $`\Gamma` (under the sharp procyclicity
+  condition when $`\mathcal{l} = 2`).
 
 ## Provenance
 
-Adapted from `New.Selmer.exists_isGeneratorModKer` in `src/Lib/General/Topology.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to
-the sharp 2-adic condition via TauCeti's
-`TauCeti.exists_topologicalClosure_zpowers_eq_iff_of_isClosed`, `PadicInt.unitsToZModPow`, and
-Mathlib's `ZMod.isCyclic_units_of_prime_pow`.
+Adapted from the source's analogous theorem in src/Lib/General/Topology.lean of
+[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized to the sharp 2-adic condition via TauCeti's
+{name}`TauCeti.exists_topologicalClosure_zpowers_eq_iff_of_isClosed`,
+{name}`PadicInt.unitsToZModPow`, and Mathlib's {name}`ZMod.isCyclic_units_of_prime_pow`.
 -/
 
 public section
 
 namespace MonoidHom
 
-/-- **Existence of a generator modulo the kernel of an `ℓ`-adic character of a compact group.**
-A continuous character `κ : Γ →* ℤ_[ℓ]ˣ` from a compact group `Γ` admits `γ : Γ` such that every
-closed subgroup containing `γ` and `κ.ker` is `⊤`, unconditionally for odd `ℓ` and whenever
-`-1 ∉ κ.range` or `κ.range ⊓ U^(2) = ⊥` for `ℓ = 2`. -/
+/-- *Existence of a generator modulo the kernel of an {lean}`ℓ`-adic character of a compact group.*
+A continuous character {lean}`κ : Γ →* ℤ_[ℓ]ˣ` from a compact group {lean}`Γ` admits
+$`\gamma : \Gamma` such that every closed subgroup containing $`\gamma` and {lean}`κ.ker` is
+{lean}`(⊤ : Subgroup Γ)`, unconditionally for odd {lean}`ℓ` and whenever {lean}`-1 ∉ κ.range` or
+$`\operatorname{range}(\kappa) \sqcap U^{(2)} = \bot` for $`\mathcal{l} = 2`. -/
 theorem exists_isGeneratorModKer {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     [TopologicalSpace Γ] [CompactSpace Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (hκ : Continuous κ)
     (hκ_two : ℓ = 2 → (-1 : ℤ_[ℓ]ˣ) ∉ κ.range ∨ κ.range ⊓ TauCeti.unitsPrincipal ℓ 2 = ⊥) :

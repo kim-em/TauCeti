@@ -11,35 +11,41 @@ public import Mathlib.InformationTheory.Hamming
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.InformationTheory.Hamming
 import TauCeti.Statistics.HighDimensional.Minimax.SparseRegression.Packing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimax lower bound for sparse regression
 
-Let `X` be a linear design with `p` columns such that `clo ‖β‖ ≤ ‖X β‖ ≤ chi ‖β‖` for every `β`
-with at most `2 D` nonzero coordinates. In the Gaussian model `Y = f + σ ξ` with `f = X β` for a
-`β` with exactly `D` nonzero coordinates, the minimax risk for the loss `‖f̂ - f‖²` is at least
-`c (clo / chi)² σ² D log (p / (5 D))` with the universal constant `c = 1 / (128 log 2)`.
+Let $`X` be a linear design with $`p` columns such that
+$`\mathrm{clo} \|\beta\| \le \|X \beta\| \le \mathrm{chi} \|\beta\|` for every $`\beta` with at most
+$`2 D` nonzero coordinates. In the Gaussian model $`Y = f + \sigma \xi` with $`f = X \beta` for a
+$`\beta` with exactly $`D` nonzero coordinates, the minimax risk for the loss $`\|\hat{f} - f\|^2`
+is at least $`c (\mathrm{clo} / \mathrm{chi})^2 \sigma^2 D \log(p / (5 D))` with the universal
+constant $`c = 1 / (128 \log 2)`.
 
-The proof has two regimes. If `(D / 2) log (p / (5 D)) ≥ 4 log 2`, Fano's method is applied to
-the images `X (a ω)` of a packing `ω` of the `D`-sparse binary vectors, with
-`a² = σ² log (p / (5 D)) / (4 chi²)`: the images have squared distances greater than `clo² a² D`,
-their divergence to the law at `0` is at most a quarter of the logarithm of their number, and there
-are at least `16` of them, which gives the risk `(clo / chi)² σ² D log (p / (5 D)) / 32`. Otherwise
-`D log (p / (5 D)) < 8 log 2`, and Le Cam's two-point method is applied to `X β₀` and
-`X (β₀ + (|σ| / chi) eⱼ)` with `j` in the support of `β₀`, of divergence at most `1 / 2`, which
-gives the risk `(clo / chi)² σ² / 16`.
+The proof has two regimes. If $`(D / 2) \log (p / (5 D)) \ge 4 \log 2`, Fano's method is applied to
+the images $`X(a \omega)` of a packing $`\omega` of the $`D`-sparse binary vectors, with
+$`a^2 = \sigma^2 \log(p / (5 D)) / (4 \mathrm{chi}^2)`: the images have squared distances greater
+than $`\mathrm{clo}^2 a^2 D`, their divergence to the law at $`0` is at most a quarter of the
+logarithm of their number, and there are at least $`16` of them, which gives the risk
+$`(\mathrm{clo} / \mathrm{chi})^2 \sigma^2 D \log(p / (5 D)) / 32`. Otherwise
+$`D \log(p / (5 D)) < 8 \log 2`, and Le Cam's two-point method is applied to $`X \beta_0` and
+$`X(\beta_0 + (|\sigma| / \mathrm{chi}) e_j)` with $`j` in the support of $`\beta_0`, of divergence
+at most $`1 / 2`, which gives the risk $`(\mathrm{clo} / \mathrm{chi})^2 \sigma^2 / 16`.
 
 ## Main results
 
-* `LinearMap.ofReal_le_minimaxRisk_sparse_image`: the lower bound for a linear design between
-  Euclidean spaces, with the constant `1 / (128 log 2)`.
-* `TauCeti.sparse_regression_lower`: the lower bound for a matrix design with a universal
+* {forward}`LinearMap.ofReal_le_minimaxRisk_sparse_image`: the lower bound for a linear design
+  between Euclidean spaces, with the constant $`1 / (128 \log 2)`.
+* {forward}`TauCeti.sparse_regression_lower`: the lower bound for a matrix design with a universal
   constant.
 
 ## References
 
-* C. Giraud, *Introduction to High-Dimensional Statistics*, 2nd ed., Chapman and Hall/CRC, 2021,
-  Theorem 3.5, p. 64, where the constant is `e / (4 (2 e + 1)²)` and the proof uses Birgé's
+* C. Giraud, _Introduction to High-Dimensional Statistics_, 2nd ed., Chapman and Hall/CRC, 2021,
+  Theorem 3.5, p. 64, where the constant is $`e / (4 (2 e + 1)^2)` and the proof uses Birgé's
   lemma in place of Fano's method.
 -/
 
@@ -52,7 +58,7 @@ open TauCeti MeasureTheory ProbabilityTheory
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
   (X : EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ κ) {D : ℕ} {clo chi σ : ℝ}
 
-/-- If `log (p / (5 D))` is positive then `0 < D`, `5 D < p` and `D ≤ p`. -/
+/-- If $`\log(p / (5 D))` is positive then $`0 < D`, $`5 D < p` and $`D \le p`. -/
 private theorem pos_and_five_mul_lt_of_log_pos {p D : ℕ} (h : 0 < Real.log (p / (5 * D))) :
     (0 : ℝ) < D ∧ (5 * D : ℝ) < p ∧ D ≤ p := by
   have hD : (0 : ℝ) < D := by
@@ -90,8 +96,8 @@ private theorem sparse_fano_arith {clo chi σ L d ℓ a : ℝ} (hchi : 0 < chi) 
         gcongr
         linarith
 
-/-- The Fano regime of the lower bound for sparse regression, given `log (p / (5 D)) > 0`,
-`0 < D`, `5 D < p` and `D ≤ p`. -/
+/-- The Fano regime of the lower bound for sparse regression, given $`\log(p / (5 D)) > 0`,
+$`0 < D`, $`5 D < p` and $`D \le p`. -/
 private theorem ofReal_le_minimaxRisk_sparse_of_log_ge (hclo : 0 < clo) (hchi : 0 < chi)
     (hσ : σ ≠ 0)
     (hX : ∀ β : EuclideanSpace ℝ ι, hammingNorm (WithLp.ofLp β) ≤ 2 * D →
@@ -169,12 +175,13 @@ private theorem ofReal_le_minimaxRisk_sparse_two_point (hclo : 0 ≤ clo) (hchi 
           pow_le_pow_left₀ (norm_nonneg _) hs.2 2
       _ = 1 / 2 * (2 * σ ^ 2) := by rw [sq_abs]; ring
 
-/-- **The minimax lower bound for sparse regression.** Let `X` be a linear design with
-`clo ‖β‖ ≤ ‖X β‖ ≤ chi ‖β‖` for every `β` with at most `2 D` nonzero coordinates, `0 ≤ clo`.
-In the Gaussian model `Y = f + σ ξ` with `f = X β` for a `β` with exactly `D` nonzero
-coordinates, the minimax risk for the squared distance is at least
-`(clo / chi) ^ 2 σ ^ 2 D log (p / (5 D)) / (128 log 2)`, where `p` is the number of columns. The
-bound is `0` when `p ≤ 5 D`. -/
+/-- *The minimax lower bound for sparse regression.* Let {lean}`X` be a linear design with
+$`\mathrm{clo} \|\beta\| \le \|X \beta\| \le \mathrm{chi} \|\beta\|` for every $`\beta` with at most
+$`2 D` nonzero coordinates, {lean}`0 ≤ clo`. In the Gaussian model $`Y = f + \sigma \xi` with
+$`f = X \beta` for a $`\beta` with exactly {lean}`D` nonzero coordinates, the minimax risk for the
+squared distance is at least
+$`(\mathrm{clo} / \mathrm{chi})^2 \sigma^2 D \log(p / (5 D)) / (128 \log 2)`, where $`p` is the
+number of columns. The bound is $`0` when $`p \le 5 D`. -/
 theorem ofReal_le_minimaxRisk_sparse_image (hclo : 0 ≤ clo)
     (hX : ∀ β : EuclideanSpace ℝ ι, hammingNorm (WithLp.ofLp β) ≤ 2 * D →
       clo * ‖β‖ ≤ ‖X β‖ ∧ ‖X β‖ ≤ chi * ‖β‖) (σ : ℝ) :
@@ -229,12 +236,13 @@ namespace TauCeti
 
 open MeasureTheory ProbabilityTheory
 
-/-- **The minimax lower bound for sparse regression** (Giraud, Theorem 3.5, with a universal
-constant). There is a universal `c > 0` such that, for `0 < clo`, `0 < σ`, every `n × p` design
-`X` with `clo ‖β‖ ≤ ‖X β‖ ≤ chi ‖β‖` on the vectors with at most `2 Dmax` nonzero coordinates,
-`5 Dmax ≤ p` and every `1 ≤ D ≤ Dmax`, the minimax risk for the loss `‖f̂ - f‖²` in the model
-`Y = f + σ ξ`, with `f = X β` for a `β` with exactly `D` nonzero coordinates, is at least
-`c (clo / chi)² σ² D log (p / (5 D))`. -/
+/-- *The minimax lower bound for sparse regression* (Giraud, Theorem 3.5, with a universal
+constant). There is a universal $`c > 0` such that, for $`0 < \mathrm{clo}`, $`0 < \sigma`, every
+$`n \times p` design $`X` with $`\mathrm{clo} \|\beta\| \le \|X \beta\| \le \mathrm{chi} \|\beta\|`
+on the vectors with at most $`2 \mathrm{Dmax}` nonzero coordinates, $`5 \mathrm{Dmax} \le p` and
+every $`1 \le D \le \mathrm{Dmax}`, the minimax risk for the loss $`\|\hat{f} - f\|^2` in the model
+$`Y = f + \sigma \xi`, with $`f = X \beta` for a $`\beta` with exactly $`D` nonzero coordinates, is
+at least $`c (\mathrm{clo} / \mathrm{chi})^2 \sigma^2 D \log(p / (5 D))`. -/
 theorem sparse_regression_lower :
     ∃ c : ℝ, 0 < c ∧
       ∀ (n p D Dmax : ℕ) (X : Matrix (Fin n) (Fin p) ℝ) (clo chi σ : ℝ), 0 < clo → 0 < σ →

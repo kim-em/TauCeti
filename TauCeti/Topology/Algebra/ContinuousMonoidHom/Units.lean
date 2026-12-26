@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous homomorphisms of unit groups
 
-A continuous monoid homomorphism `f : M →ₜ* N` induces the continuous homomorphism
-`Units.map f : Mˣ →ₜ* Nˣ` of unit groups, continuous by Mathlib's `Continuous.units_map`. Mathlib
-bundles the induced map only for continuous multiplicative equivalences
-(`Units.mapContinuousMulEquiv`).
+A continuous monoid homomorphism $`f` from $`M` to $`N` induces a continuous homomorphism
+$`M^\times \to N^\times` of unit groups, namely {name}`Units.map` of $`f`, continuous by Mathlib's
+{name}`Continuous.units_map`.
+Mathlib bundles the induced map only for continuous multiplicative equivalences
+({name (scope := "Mathlib.Topology.Algebra.Group.Units")}`Units.mapContinuousMulEquiv`).
 
 ## Main definitions
 
-* `ContinuousMonoidHom.unitsVal`: a units-valued homomorphism viewed in the ambient monoid.
-* `ContinuousMonoidHom.unitsMap`: the continuous homomorphism of unit groups induced by a
+* {forward}`ContinuousMonoidHom.unitsVal`: a units-valued homomorphism viewed in the ambient monoid.
+* {forward}`ContinuousMonoidHom.unitsMap`: the continuous homomorphism of unit groups induced by a
   continuous monoid homomorphism.
 -/
 
@@ -55,8 +59,8 @@ theorem unitsVal_inj {χ ψ : M →ₜ* Nˣ} : χ.unitsVal = ψ.unitsVal ↔ χ 
 theorem unitsVal_eq_one {χ : M →ₜ* Nˣ} : χ.unitsVal = 1 ↔ χ = 1 := by
   rw [← unitsVal_one, unitsVal_inj]
 
-/-- The continuous homomorphism `Units.map f : Mˣ →ₜ* Nˣ` of unit groups induced by a continuous
-monoid homomorphism `f : M →ₜ* N`. -/
+/-- The continuous homomorphism {lean}`Mˣ →ₜ* Nˣ` of unit groups, with underlying homomorphism
+{lean}`Units.map (f : M →* N)`, induced by a continuous monoid homomorphism {lean}`f : M →ₜ* N`. -/
 def unitsMap (f : M →ₜ* N) : Mˣ →ₜ* Nˣ :=
   ⟨Units.map (f : M →* N), Continuous.units_map _ (map_continuous f)⟩
 

@@ -10,47 +10,52 @@ public import TauCeti.Analysis.Normed.Algebra.NoSmallSubgroups
 import Mathlib.Topology.Algebra.ClopenNhdofOne
 import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological groups with no small subgroups
 
-A topological group `G` has **no small subgroups** (`TauCeti.HasNoSmallSubgroups G`), or satisfies
-the **NSS property** of Gleason–Montgomery–Zippin, when some identity neighbourhood `U ∈ 𝓝 1`
-contains no nontrivial subgroup of `G`.
+A topological group $`G` has *no small subgroups* ({forward}`TauCeti.HasNoSmallSubgroups` of $`G`),
+or satisfies the *NSS property* of Gleason–Montgomery–Zippin, when some identity neighbourhood
+$`U \in \mathcal{N} 1` contains no nontrivial subgroup of $`G`.
 
-Equivalently, `U` contains no nontrivial cyclic subgroup: an element all of whose integer powers
-lie in `U` must equal `1` (`TauCeti.hasNoSmallSubgroups_iff_forall_zpow_mem`). When inversion is
-continuous, intersecting `U` with `U⁻¹` reduces this further to natural-number powers
-(`TauCeti.hasNoSmallSubgroups_iff_forall_pow_mem`).
+Equivalently, $`U` contains no nontrivial cyclic subgroup: an element all of whose integer powers
+lie in $`U` must equal $`1` ({forward}`TauCeti.hasNoSmallSubgroups_iff_forall_zpow_mem`). When
+inversion is continuous, intersecting $`U` with $`U^{-1}` reduces this further to natural-number
+powers ({forward}`TauCeti.hasNoSmallSubgroups_iff_forall_pow_mem`).
 
 The predicate passes to subgroups and pulls back along any injective homomorphism continuous at the
-identity (`TauCeti.HasNoSmallSubgroups.of_injective`), is invariant under continuous group
-isomorphisms, and is preserved under binary products (`TauCeti.hasNoSmallSubgroups_prod_iff`).
-Groups of units `Aˣ` of normed rings with integer norm homogeneity satisfy
-`TauCeti.HasNoSmallSubgroups Aˣ` (`TauCeti.hasNoSmallSubgroups_units`), while a profinite group has
-no small subgroups if and only if it is discrete
-(`TauCeti.hasNoSmallSubgroups_iff_discreteTopology`).
+identity ({forward}`TauCeti.HasNoSmallSubgroups.of_injective`), is invariant under continuous group
+isomorphisms, and is preserved under binary products
+({forward}`TauCeti.hasNoSmallSubgroups_prod_iff`). Groups of units $`A^\times` of normed rings with
+integer norm homogeneity satisfy {forward}`TauCeti.HasNoSmallSubgroups` for $`A^\times`
+({forward}`TauCeti.hasNoSmallSubgroups_units`), while a profinite group has no small subgroups if
+and only if it is discrete ({forward}`TauCeti.hasNoSmallSubgroups_iff_discreteTopology`).
 
 ## Main definitions and results
 
-* `TauCeti.HasNoSmallSubgroups`, `TauCeti.HasNoSmallAddSubgroups`: existence of an identity
-  neighbourhood containing only the trivial subgroup.
-* `TauCeti.hasNoSmallSubgroups_iff_forall_zpow_mem`,
-  `TauCeti.hasNoSmallSubgroups_iff_forall_pow_mem`: cyclic power characterizations.
-* `TauCeti.HasNoSmallSubgroups.of_injective`, `TauCeti.HasNoSmallSubgroups.subgroup`,
-  `ContinuousMulEquiv.hasNoSmallSubgroups_iff`, `TauCeti.hasNoSmallSubgroups_prod_iff`:
-  hereditary and invariance properties.
-* `TauCeti.hasNoSmallSubgroups_units`, `TauCeti.hasNoSmallAddSubgroups_of_normedAddCommGroup`:
-  units of normed rings with integer norm homogeneity have no small subgroups, and normed additive
-  groups with integer norm homogeneity have no small additive subgroups.
-* `ContinuousMonoidHom.isOpen_ker_of_hasNoSmallSubgroups`,
-  `TauCeti.hasNoSmallSubgroups_iff_discreteTopology`: continuous homomorphisms out of profinite
-  groups into NSS groups have open kernel, so an NSS profinite group is discrete.
+* {forward}`TauCeti.HasNoSmallSubgroups`, {forward}`TauCeti.HasNoSmallAddSubgroups`: existence of an
+  identity neighbourhood containing only the trivial subgroup.
+* {forward}`TauCeti.hasNoSmallSubgroups_iff_forall_zpow_mem`,
+  {forward}`TauCeti.hasNoSmallSubgroups_iff_forall_pow_mem`: cyclic power characterizations.
+* {forward}`TauCeti.HasNoSmallSubgroups.of_injective`,
+  {forward}`TauCeti.HasNoSmallSubgroups.subgroup`,
+  {forward}`ContinuousMulEquiv.hasNoSmallSubgroups_iff`,
+  {forward}`TauCeti.hasNoSmallSubgroups_prod_iff`: hereditary and invariance properties.
+* {forward}`TauCeti.hasNoSmallSubgroups_units`,
+  {forward}`TauCeti.hasNoSmallAddSubgroups_of_normedAddCommGroup`: units of normed rings with
+  integer norm homogeneity have no small subgroups, and normed additive groups with integer norm
+  homogeneity have no small additive subgroups.
+* {forward}`ContinuousMonoidHom.isOpen_ker_of_hasNoSmallSubgroups`,
+  {forward}`TauCeti.hasNoSmallSubgroups_iff_discreteTopology`: continuous homomorphisms out of
+  profinite groups into NSS groups have open kernel, so an NSS profinite group is discrete.
 
 ## References
 
-* D. Montgomery and L. Zippin, *Topological Transformation Groups*, Interscience (1955), Chapter II.
-* T. Tao, *Hilbert's Fifth Problem and Related Topics*, AMS GSM 153 (2014), §1.2.
+* D. Montgomery and L. Zippin, _Topological Transformation Groups_, Interscience (1955), Chapter II.
+* T. Tao, _Hilbert's Fifth Problem and Related Topics_, AMS GSM 153 (2014), §1.2.
 -/
 
 public section
@@ -64,24 +69,26 @@ section General
 
 variable {G G' : Type*} [Group G] [TopologicalSpace G] [Group G'] [TopologicalSpace G']
 
-/-- A topological group `G` has **no small subgroups** when some neighbourhood of `1` contains no
-nontrivial subgroup of `G`. -/
-@[to_additive HasNoSmallAddSubgroups /-- A topological additive group `G` has **no small additive
-subgroups** when some neighbourhood of `0` contains no nontrivial additive subgroup of `G`. -/]
+/-- A topological group {lean}`G` has *no small subgroups* when some neighbourhood of $`1` contains
+no nontrivial subgroup of {lean}`G`. -/
+@[to_additive HasNoSmallAddSubgroups /-- A topological additive group {lean}`G` has *no small
+additive subgroups* when some neighbourhood of $`0` contains no nontrivial additive subgroup of
+{lean}`G`. -/]
 def HasNoSmallSubgroups (G : Type*) [Group G] [TopologicalSpace G] : Prop :=
   ∃ U ∈ 𝓝 (1 : G), ∀ H : Subgroup G, (H : Set G) ⊆ U → H = ⊥
 
-/-- Unfolding characterization of `TauCeti.HasNoSmallSubgroups`. -/
+/-- Unfolding characterization of {name}`TauCeti.HasNoSmallSubgroups`. -/
 @[to_additive hasNoSmallAddSubgroups_iff]
 theorem hasNoSmallSubgroups_iff :
     HasNoSmallSubgroups G ↔ ∃ U ∈ 𝓝 (1 : G), ∀ H : Subgroup G, (H : Set G) ⊆ U → H = ⊥ :=
   Iff.rfl
 
 /-- A topological group has no small subgroups if and only if there is an identity neighbourhood
-`U ∈ 𝓝 1` such that `1` is the only element all of whose integer powers lie in `U`. -/
+$`U \in \mathcal{N} 1` such that $`1` is the only element all of whose integer powers lie in $`U`.
+-/
 @[to_additive /-- A topological additive group has no small additive subgroups if and only if there
-is a neighbourhood `U ∈ 𝓝 0` such that `0` is the only element all of whose integer multiples lie
-in `U`. -/]
+is a neighbourhood $`U \in \mathcal{N} 0` such that $`0` is the only element all of whose integer
+multiples lie in $`U`. -/]
 theorem hasNoSmallSubgroups_iff_forall_zpow_mem :
     HasNoSmallSubgroups G ↔ ∃ U ∈ 𝓝 (1 : G), ∀ g : G, (∀ n : ℤ, g ^ n ∈ U) → g = 1 := by
   refine ⟨?_, ?_⟩
@@ -95,10 +102,11 @@ theorem hasNoSmallSubgroups_iff_forall_zpow_mem :
     refine ⟨U, hU, fun H hH ↦ (Subgroup.eq_bot_iff_forall H).mpr fun g hg ↦ ?_⟩
     exact hpow g fun n ↦ hH (H.zpow_mem hg n)
 
-/-- If some neighbourhood `U ∈ 𝓝 1` has the property that `1` is the only element all of whose
-natural-number powers lie in `U`, then `G` has no small subgroups. -/
-@[to_additive /-- If some neighbourhood `U ∈ 𝓝 0` has the property that `0` is the only element all
-of whose natural-number multiples lie in `U`, then `G` has no small additive subgroups. -/]
+/-- If some neighbourhood $`U \in \mathcal{N} 1` has the property that $`1` is the only element all
+of whose natural-number powers lie in $`U`, then {lean}`G` has no small subgroups. -/
+@[to_additive /-- If some neighbourhood $`U \in \mathcal{N} 0` has the property that $`0` is the
+only element all of whose natural-number multiples lie in $`U`, then {lean}`G` has no small additive
+subgroups. -/]
 theorem HasNoSmallSubgroups.of_forall_pow_mem
     (h : ∃ U ∈ 𝓝 (1 : G), ∀ g : G, (∀ n : ℕ, g ^ n ∈ U) → g = 1) :
     HasNoSmallSubgroups G := by
@@ -107,11 +115,11 @@ theorem HasNoSmallSubgroups.of_forall_pow_mem
     ⟨U, hU, fun g hg ↦ hpow g fun n ↦ by simpa using hg n⟩
 
 /-- When inversion is continuous, having no small subgroups is equivalent to the existence of a
-neighbourhood `U ∈ 𝓝 1` such that `1` is the only element all of whose natural-number powers lie in
-`U`. -/
+neighbourhood $`U \in \mathcal{N} 1` such that $`1` is the only element all of whose natural-number
+powers lie in $`U`. -/
 @[to_additive /-- When negation is continuous, having no small additive subgroups is equivalent to
-the existence of a neighbourhood `U ∈ 𝓝 0` such that `0` is the only element all of whose
-natural-number multiples lie in `U`. -/]
+the existence of a neighbourhood $`U \in \mathcal{N} 0` such that $`0` is the only element all of
+whose natural-number multiples lie in $`U`. -/]
 theorem hasNoSmallSubgroups_iff_forall_pow_mem [ContinuousInv G] :
     HasNoSmallSubgroups G ↔ ∃ U ∈ 𝓝 (1 : G), ∀ g : G, (∀ n : ℕ, g ^ n ∈ U) → g = 1 := by
   refine ⟨fun hG ↦ ?_, HasNoSmallSubgroups.of_forall_pow_mem⟩
@@ -124,9 +132,9 @@ theorem hasNoSmallSubgroups_iff_forall_pow_mem [ContinuousInv G] :
   | ofNat k => simpa using (hg k).1
   | negSucc k => simpa [zpow_negSucc] using (hg (k + 1)).2
 
-/-- Having no small subgroups pulls back along any injective homomorphism continuous at `1`. -/
+/-- Having no small subgroups pulls back along any injective homomorphism continuous at $`1`. -/
 @[to_additive /-- Having no small additive subgroups pulls back along any injective additive
-homomorphism continuous at `0`. -/]
+homomorphism continuous at $`0`. -/]
 theorem HasNoSmallSubgroups.of_injective {F : Type*} [FunLike F G G'] [MonoidHomClass F G G']
     (hG' : HasNoSmallSubgroups G') (f : F) (hf_cont : ContinuousAt f 1)
     (hf_inj : Function.Injective f) : HasNoSmallSubgroups G := by
@@ -199,11 +207,11 @@ namespace ContinuousMonoidHom
 
 variable {G G' : Type*} [Group G] [TopologicalSpace G] [Group G'] [TopologicalSpace G']
 
-/-- **A continuous homomorphism into a group with no small subgroups kills every small subgroup.**
+/-- *A continuous homomorphism into a group with no small subgroups kills every small subgroup.*
 There is an identity neighbourhood in the source such that every subgroup contained in it lies in
 the kernel. -/
-@[to_additive /-- **A continuous additive homomorphism into an additive group with no small additive
-subgroups kills every small additive subgroup.** -/]
+@[to_additive /-- *A continuous additive homomorphism into an additive group with no small additive
+subgroups kills every small additive subgroup.* -/]
 theorem exists_mem_nhds_one_forall_le_ker_of_hasNoSmallSubgroups
     (f : G →ₜ* G') (hG' : TauCeti.HasNoSmallSubgroups G') :
     ∃ N ∈ 𝓝 (1 : G), ∀ H : Subgroup G, (H : Set G) ⊆ N → H ≤ f.ker := by
@@ -234,7 +242,7 @@ end ContinuousMonoidHom
 
 namespace TauCeti
 
-/-- **The units of a normed ring with integer norm homogeneity have no small subgroups.** -/
+/-- *The units of a normed ring with integer norm homogeneity have no small subgroups.* -/
 theorem hasNoSmallSubgroups_units (A : Type*) [NormedRing A] [NormSMulClass ℤ A] :
     HasNoSmallSubgroups Aˣ := by
   obtain ⟨N, hN, hker⟩ := (ContinuousMonoidHom.id Aˣ).exists_mem_nhds_one_forall_le_ker
@@ -242,7 +250,7 @@ theorem hasNoSmallSubgroups_units (A : Type*) [NormedRing A] [NormSMulClass ℤ 
   intro u hu
   exact Subgroup.mem_bot.mpr (MonoidHom.mem_ker.mp (hker H hH hu))
 
-/-- **A normed additive group with integer norm homogeneity has no small additive subgroups.** -/
+/-- *A normed additive group with integer norm homogeneity has no small additive subgroups.* -/
 theorem hasNoSmallAddSubgroups_of_normedAddCommGroup (E : Type*) [NormedAddCommGroup E]
     [NormSMulClass ℤ E] : HasNoSmallAddSubgroups E := by
   refine HasNoSmallAddSubgroups.of_forall_nsmul_mem ⟨Metric.ball 0 1, Metric.ball_mem_nhds 0
@@ -254,10 +262,10 @@ theorem hasNoSmallAddSubgroups_of_normedAddCommGroup (E : Type*) [NormedAddCommG
   rw [norm_smul, Int.norm_natCast] at hlt
   exact hlt.not_ge ((div_lt_iff₀ hpos).mp hn).le
 
-/-- **A profinite group has no small subgroups if and only if it is discrete.** -/
+/-- *A profinite group has no small subgroups if and only if it is discrete.* -/
 @[to_additive hasNoSmallAddSubgroups_iff_discreteTopology
-  /-- **A profinite additive group has no small additive subgroups if and only if it is
-discrete.** -/]
+  /-- *A profinite additive group has no small additive subgroups if and only if it is
+discrete.* -/]
 theorem hasNoSmallSubgroups_iff_discreteTopology {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G] :
     HasNoSmallSubgroups G ↔ DiscreteTopology G := by

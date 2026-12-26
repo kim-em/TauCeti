@@ -8,29 +8,35 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Reproducing
 public import TauCeti.Statistics.Learning.Rademacher.Basic
 import TauCeti.Analysis.Normed.Module.RademacherSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rademacher complexity of linear classes and of kernel balls
 
-A class of functions `u ↦ ⟪w t, φ u⟫` on a real inner product space, with weights `w t` of norm
-at most `B` and a feature map `φ`, has empirical Rademacher complexity at most
-`(B / n) √(∑ i, ‖φ (z i)‖ ^ 2)` on a sample `z` of size `n`, and at most `B r / √n` when the
-features of the sample have norm at most `r`. By the reproducing property, the ball of radius
-`B` of a reproducing kernel Hilbert space of real functions is such a class, with feature map
-`x ↦ K(·, x)`, so its complexity is at most `(B / n) √(∑ i, ‖K(x i, x i)‖)`.
+A class of functions $`u \mapsto \langle w(t), \varphi(u) \rangle` on a real inner product space,
+with weights $`w(t)` of norm at most $`B` and a feature map $`\varphi`, has empirical Rademacher
+complexity at most $`(B / n) \sqrt{\sum_i \|\varphi(z(i))\|^2}` on a sample $`z` of size $`n`, and
+at most $`B r / \sqrt{n}` when the features of the sample have norm at most $`r`. By the reproducing
+property, the ball of radius $`B` of a reproducing kernel Hilbert space of real functions is such a
+class, with feature map $`x \mapsto K(\cdot, x)`, so its complexity is at most
+$`(B / n) \sqrt{\sum_i \|K(x(i), x(i))\|}`.
 
 ## Main results
 
-* `TauCeti.expect_norm_sum_labelSign_smul_le`: in a real inner product space the average over
-  the sign vectors `σ : ι → Bool` of `‖∑ i, σ_i y i‖` is at most `√(∑ i, ‖y i‖ ^ 2)`.
-* `TauCeti.empiricalRademacherComplexity_inner_le`,
-  `TauCeti.empiricalRademacherComplexity_inner_le_of_norm_le`: the two bounds for a linear class.
-* `TauCeti.empiricalRademacherComplexity_closedBall_le`: the two bounds for the ball of radius
-  `B` of a reproducing kernel Hilbert space.
+* {forward}`TauCeti.expect_norm_sum_labelSign_smul_le`: in a real inner product space the average
+  over the sign vectors $`\sigma : \iota \to \operatorname{Bool}` of $`\|\sum_i \sigma_i y(i)\|` is
+  at most $`\sqrt{\sum_i \|y(i)\|^2}`.
+* {forward}`TauCeti.empiricalRademacherComplexity_inner_le`,
+  {forward}`TauCeti.empiricalRademacherComplexity_inner_le_of_norm_le`: the two bounds for a linear
+  class.
+* {forward}`TauCeti.empiricalRademacherComplexity_closedBall_le`: the two bounds for the ball of
+  radius $`B` of a reproducing kernel Hilbert space.
 
 ## References
 
-* M. Mohri, A. Rostamizadeh and A. Talwalkar, *Foundations of Machine Learning*, 2nd ed., MIT
+* M. Mohri, A. Rostamizadeh and A. Talwalkar, _Foundations of Machine Learning_, 2nd ed., MIT
   Press, 2018, Thm. 6.12 (p. 118).
 -/
 
@@ -45,9 +51,10 @@ namespace TauCeti
 
 /-! ### Rademacher sums in an inner product space -/
 
-/-- In a real inner product space the average over the sign vectors `σ : ι → Bool` of the norm
-of the signed sum `∑ i, σ_i y i` is at most `√(∑ i, ‖y i‖ ^ 2)`: the first Rademacher moment is
-at most the second, which is the `ℓ²` norm of the family. -/
+/-- In a real inner product space the average over the sign vectors
+$`\sigma : \iota \to \operatorname{Bool}` of the norm of the signed sum $`\sum_i \sigma_i y(i)` is
+at most {lean}`√(∑ i, ‖y i‖ ^ 2)`: the first Rademacher moment is at most the second, which is the
+$`\mathcal{l}^2` norm of the family. -/
 theorem expect_norm_sum_labelSign_smul_le {ι H : Type*} [Fintype ι] [DecidableEq ι]
     [SeminormedAddCommGroup H] [InnerProductSpace ℝ H] (y : ι → H) :
     𝔼 σ : ι → Bool, ‖∑ i, labelSign (σ i) • y i‖ ≤ √(∑ i, ‖y i‖ ^ 2) := by
@@ -67,10 +74,11 @@ section Linear
 
 variable {T Z H : Type*} [SeminormedAddCommGroup H] [InnerProductSpace ℝ H] {n : ℕ} {B : ℝ}
 
-/-- **Rademacher complexity of a linear class.** The class of the functions `u ↦ ⟪w t, φ u⟫`,
-for weights `w t` of norm at most `B` in a real inner product space and a feature map `φ`, has
-empirical Rademacher complexity at most `(B / n) √(∑ i, ‖φ (z i)‖ ^ 2)` on a sample `z` of size
-`n`. For `n = 0` the bound is `0`, and for the empty class the complexity is `⊥`. -/
+/-- *Rademacher complexity of a linear class.* The class of the functions
+$`u \mapsto \langle w(t), \varphi(u) \rangle`, for weights $`w(t)` of norm at most {lean}`B` in a
+real inner product space and a feature map {lean}`φ`, has empirical Rademacher complexity at most
+$`(B / n) \sqrt{\sum_i \|\varphi(z(i))\|^2}` on a sample {lean}`z` of size {lean}`n`. For $`n = 0`
+the bound is $`0`, and for the empty class the complexity is {lean}`(⊥ : EReal)`. -/
 theorem empiricalRademacherComplexity_inner_le (w : T → H) (hw : ∀ t, ‖w t‖ ≤ B) (φ : Z → H)
     (z : Fin n → Z) :
     empiricalRademacherComplexity (fun t u ↦ ⟪w t, φ u⟫) z ≤
@@ -101,9 +109,9 @@ theorem empiricalRademacherComplexity_inner_le (w : T → H) (hw : ∀ t, ‖w t
           ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (expect_norm_sum_labelSign_smul_le _) (by positivity)
 
-/-- A linear class with weights of norm at most `B` has empirical Rademacher complexity at most
-`B r / √n` on a sample of size `n` whose features have norm at most `r`. For `n = 0` the bound
-is `0`. -/
+/-- A linear class with weights of norm at most {lean}`B` has empirical Rademacher complexity at
+most $`B r / \sqrt{n}` on a sample of size {lean}`n` whose features have norm at most {lean}`r`. For
+$`n = 0` the bound is $`0`. -/
 theorem empiricalRademacherComplexity_inner_le_of_norm_le (w : T → H) (hw : ∀ t, ‖w t‖ ≤ B)
     (φ : Z → H) (z : Fin n → Z) {r : ℝ} (hφ : ∀ i, ‖φ (z i)‖ ≤ r) :
     empiricalRademacherComplexity (fun t u ↦ ⟪w t, φ u⟫) z ≤ ((B * r / √n : ℝ) : EReal) := by
@@ -132,11 +140,11 @@ end Linear
 /-! ### Kernel balls -/
 
 open Metric in
-/-- **Rademacher complexity of a kernel ball.** The ball of radius `B` of a reproducing kernel
-Hilbert space `H` of real functions on `X`, with kernel `K`, has empirical Rademacher complexity
-at most `(B / n) √(∑ i, ‖K(x i, x i)‖)` on a sample `x` of size `n`, and at most `B r / √n` when
-`‖K(x i, x i)‖ ≤ r ^ 2` on the sample with `r ≥ 0`. For `B < 0` the ball is empty and the
-complexity is `⊥`. -/
+/-- *Rademacher complexity of a kernel ball.* The ball of radius {lean}`B` of a reproducing kernel
+Hilbert space {lean}`H` of real functions on {lean}`X`, with kernel $`K`, has empirical Rademacher
+complexity at most $`(B / n) \sqrt{\sum_i \|K(x(i), x(i))\|}` on a sample {lean}`x` of size
+{lean}`n`, and at most $`B r / \sqrt{n}` when $`\|K(x i, x i)\| \le r^2` on the sample with
+$`r \ge 0`. For $`B < 0` the ball is empty and the complexity is {lean}`(⊥ : EReal)`. -/
 theorem empiricalRademacherComplexity_closedBall_le {X H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [RKHS ℝ H X ℝ] {n : ℕ} (B : ℝ) (x : Fin n → X) :
     empiricalRademacherComplexity (fun (h : closedBall (0 : H) B) (w : X) ↦ (h : H) w) x ≤

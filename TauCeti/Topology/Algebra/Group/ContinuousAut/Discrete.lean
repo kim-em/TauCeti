@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous automorphisms of a discrete group
 
-For a discrete topology every map is continuous, so every abstract automorphism of `G` is a
+For a discrete topology every map is continuous, so every abstract automorphism of $`G` is a
 continuous automorphism and forgetting continuity is an isomorphism
-`ContinuousAut G ≃* MulAut G`. It carries the continuous inner automorphisms onto the inner
-automorphisms, so for a discrete group the continuous outer automorphism group
-`TauCeti.ContinuousOut G` is the outer automorphism group `TauCeti.OuterAut G` of the underlying
-abstract group. For a nondiscrete topology the two groups differ in general: for the additive
-reals with their usual topology the continuous automorphisms are the dilations, while a
-`ℚ`-linear exchange of two elements of a Hamel basis is an abstract automorphism that is not
-continuous.
+{forward_lean (ns := TauCeti)}`∀ (G : Type) [Group G] [TopologicalSpace G], ContinuousAut G ≃* MulAut G`.
+It carries the continuous inner automorphisms onto the inner automorphisms, so for a discrete group
+the continuous outer automorphism group {name}`TauCeti.ContinuousOut` $`G` is the outer automorphism
+group {name}`TauCeti.OuterAut` $`G` of the underlying abstract group. For a nondiscrete topology the
+two groups differ in general: for the additive reals with their usual topology the continuous
+automorphisms are the dilations, while a $`\mathbb{Q}`-linear exchange of two elements of a Hamel
+basis is an abstract automorphism that is not continuous.
 
 ## Main definitions
 
-* `TauCeti.ContinuousAut.mulEquivMulAutOfDiscrete`: for discrete `G`, the forgetful map
-  `ContinuousAut G →* MulAut G` as an isomorphism.
-* `TauCeti.ContinuousOut.mulEquivOuterAutOfDiscrete`: for a discrete group `G`,
-  `ContinuousOut G ≃* OuterAut G`.
+* {forward}`TauCeti.ContinuousAut.mulEquivMulAutOfDiscrete`: for discrete $`G`, the forgetful map
+  {forward_lean (ns := TauCeti)}`∀ (G : Type) [Group G] [TopologicalSpace G], ContinuousAut G →* MulAut G`
+  as an isomorphism.
+* {forward}`TauCeti.ContinuousOut.mulEquivOuterAutOfDiscrete`: for a discrete group $`G`,
+  $`\operatorname{ContinuousOut}(G) \simeq_{*} \operatorname{OuterAut}(G)`.
 
 ## Main results
 
-* `TauCeti.ContinuousAut.map_mulEquivMulAutOfDiscrete_range_conj`: the forgetful isomorphism
-  carries the continuous inner automorphisms onto the inner automorphisms.
+* {forward}`TauCeti.ContinuousAut.map_mulEquivMulAutOfDiscrete_range_conj`: the forgetful
+  isomorphism carries the continuous inner automorphisms onto the inner automorphisms.
 -/
 
 public section

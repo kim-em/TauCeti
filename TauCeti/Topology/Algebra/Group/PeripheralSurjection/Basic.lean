@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Maps.Basic
 public import TauCeti.GroupTheory.GroupAction.PeripheralSurjection.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuous surjections nontrivial on a peripheral set
 
@@ -20,7 +22,7 @@ discrete targets. The kernel condition only involves continuous surjections.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   Invent. Math. 221 (2020), §7.3, proof of Lemma 7.4.
 -/
 

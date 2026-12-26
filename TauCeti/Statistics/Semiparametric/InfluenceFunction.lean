@@ -10,23 +10,27 @@ public import TauCeti.Analysis.Normed.Lp.PiLp.Topology
 public import TauCeti.Statistics.Semiparametric.ModelPaths
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import TauCeti.Analysis.InnerProductSpace.Projection.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pathwise derivatives and efficient influence functions
 
-For a family of paths through `P`, a pathwise derivative reads the right derivative of a
+For a family of paths through $`P`, a pathwise derivative reads the right derivative of a
 parameter along each path as a continuous linear function of that path's score. An influence
 function represents that linear function by inner products on the tangent space.
 
 The efficient influence function, or canonical gradient, is the unique such representer in the
 tangent space. It depends only on the parameter values along the paths, by
-`HasPathwiseDerivative.efficientInfluence_eq`. Projecting any influence function onto the tangent
-space recovers it. The discarded component is orthogonal to the tangent space, which gives the
-Pythagorean identity for squared norms and the Loewner lower bound on second-moment matrices.
+{forward (full := TauCeti.HasPathwiseDerivative.efficientInfluence_eq)}`HasPathwiseDerivative.efficientInfluence_eq`.
+Projecting any influence function onto the tangent space recovers it. The discarded component is
+orthogonal to the tangent space, which gives the Pythagorean identity for squared norms and the
+Loewner lower bound on second-moment matrices.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §25.3,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §25.3,
   in particular the canonical gradient on p. 363 and Lemma 25.19 on p. 365.
 -/
 
@@ -47,9 +51,9 @@ section PathwiseDerivative
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
   {value : ι → ℝ → E} {ψ' : Lp ℝ 2 P →L[ℝ] E}
 
-/-- The parameter values `value i t` have right derivative at zero along each path, given by
-applying `ψ'` to that path's score. For a parameter on probability laws these values come from
-evaluating the parameter at `F.path i t`. -/
+/-- The parameter values $`\operatorname{value}(i, t)` have right derivative at zero along each
+path, given by applying {lean}`ψ'` to that path's score. For a parameter on probability laws these
+values come from evaluating the parameter at the law {lean}`F.path` $`(i, t)`. -/
 def HasPathwiseDerivative (F : PathFamily 𝓜 P ν ι) (value : ι → ℝ → E)
     (ψ' : Lp ℝ 2 P →L[ℝ] E) : Prop :=
   ∀ i, HasDerivWithinAt (value i) (ψ' (F.score i)) (Ici 0) 0
@@ -204,7 +208,7 @@ theorem posSemidef_gram_sub_efficientCovariance (hφ : IsInfluenceFunction F ψ'
     ← Measure.informationMatrix_def (P := P) φ, sub_sub_cancel]
   exact Measure.posSemidef_efficientInformationMatrix _ _
 
-/-- In a nonzero tangent space the squared norm of the `j`-th canonical-gradient coordinate is
+/-- In a nonzero tangent space the squared norm of the {lean}`j`-th canonical-gradient coordinate is
 the least upper bound of the squared coordinate derivative divided by the squared norm over all
 nonzero directions in the closed tangent space. When a direction is a path score, this ratio is
 the one-dimensional Cramér–Rao bound for that coordinate along the path. -/

@@ -14,53 +14,58 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.CrossedHom
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.PadicModule
 public import TauCeti.NumberTheory.Padics.TwistedUnits
 import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Labute.RelatorCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Labute's normal form for the dyadic Demushkin groups of even rank with image `{±1} × U^(f)`
+# Labute's normal form for the dyadic Demushkin groups of even rank with image
+$`\{\pm 1\} \times U^{(f)}`
 
-Let `G` be a Demushkin group at `p = 2` of even rank `n` whose canonical character has image
-`V^(f) = {±1} × U^(f)` for a finite `f ≥ 2`. Then `n ≥ 4`, since this image is not procyclic and
-so does not occur at rank two
-(`TauCeti.IsDemushkin.three_lt_demushkinRank_of_even_of_range_eq_unitsPlusMinus`), and
-Labute's Theorem 6 says that `G` is presented on `n` generators by the single relator
-`x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, the normal-form word
-`TauCeti.demushkinWordTwoEven 0 f n`; in particular two such groups with the same rank and the same
-`f` are topologically isomorphic. This file proves that theorem, from the exact
-normal form of the dyadic relators of even rank
-(`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Exact`), the values of
-the canonical character forced by that normal form, the symplectic transvection pair
-`TauCeti.freeProP.symplecticTransvection` of
-`TauCeti.Topology.Algebra.Group.Profinite.Free.ElementaryAutomorphism`, which adjusts the
-character value at `x₂`, and the constrained successive approximation of
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Approximation`.
+Let $`G` be a Demushkin group at $`p = 2` of even rank $`n` whose canonical character has image
+$`V^{(f)} = \{\pm 1\} \times U^{(f)}` for a finite $`f \ge 2`. Then $`n \ge 4`, since this image is
+not procyclic and so does not occur at rank two
+({name}`TauCeti.IsDemushkin.three_lt_demushkinRank_of_even_of_range_eq_unitsPlusMinus`), and
+Labute's Theorem 6 says that $`G` is presented on $`n` generators by the single relator
+$`x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`, the normal-form word
+{name}`TauCeti.demushkinWordTwoEven` applied to $`0`, $`f` and $`n`; in particular two such groups
+with the same rank and the same $`f` are topologically isomorphic. This file proves that theorem,
+from the exact normal form of the dyadic relators of even rank
+({module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Exact`), the values
+of the canonical character forced by that normal form, the symplectic transvection pair
+{name}`TauCeti.freeProP.symplecticTransvection` of
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Free.ElementaryAutomorphism`, which adjusts the
+character value at $`x_2`, and the constrained successive approximation of
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Approximation`.
 
 ## Main results
 
-* `TauCeti.freeProP.gradedMap_symplecticTransvection_gradedMk_demushkinWordNeTwo`: the symplectic
-  transvection pair `x₂ ↦ x₂ x₄^c`, `x₃ ↦ x₃ x₁^{-c}` fixes the class of
-  `x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` in `gr_1(F)`.
-* `TauCeti.freeProP.apply_eq_of_forall_isCrossedHom_eq_zero_padicPow_mul_labuteComm_mul`: the
-  values of a character of `F` all of whose continuous crossed homomorphisms kill the exact
-  normal-form relator `x₁^{2+α} (x₁, x₂) x₃^{q} (x₃, x₄) ⋯ (x_{n-1}, x_n)`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordTwoEven_of_range_eq`:
-  **Labute's Theorem 6, relator form**: a relator of `F` presenting a Demushkin group of even rank
-  `n` whose canonical character has image `{±1} × U^(f)` is carried to
-  `x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` by a continuous automorphism of `F`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_presentedProP_demushkinWordTwoEven_of_range_eq`
+* {forward}`TauCeti.freeProP.gradedMap_symplecticTransvection_gradedMk_demushkinWordNeTwo`: the
+  symplectic transvection pair $`x_2 \mapsto x_2 x_4^c`, $`x_3 \mapsto x_3 x_1^{-c}` fixes the class
+  of $`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` in $`gr_1(F)`.
+* {forward}`TauCeti.freeProP.apply_eq_of_forall_isCrossedHom_eq_zero_padicPow_mul_labuteComm_mul`:
+  the values of a character of $`F` all of whose continuous crossed homomorphisms kill the exact
+  normal-form relator $`x_1^{2+\alpha} (x_1, x_2) x_3^q (x_3, x_4) \cdots (x_{n-1}, x_n)`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordTwoEven_of_range_eq`:
+  *Labute's Theorem 6, relator form*: a relator of $`F` presenting a Demushkin group of even rank
+  $`n` whose canonical character has image $`\{\pm 1\} \times U^{(f)}` is carried to
+  $`x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` by a continuous automorphism of
+  $`F`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_presentedProP_demushkinWordTwoEven_of_range_eq`
   and its intrinsic form
-  `TauCeti.IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordTwoEven_of_range_eq`:
+  {forward}`TauCeti.IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordTwoEven_of_range_eq`:
   such a Demushkin group is topologically isomorphic to
-  `⟨x₁, …, x_n ∣ x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)⟩` on `n = demushkinRank hG`
-  generators.
-* `TauCeti.IsDemushkin.nonempty_continuousMulEquiv_of_even_demushkinRank_of_range_eq_unitsPlusMinus`
-  is **uniqueness**: two Demushkin groups at `p = 2` of the same even rank whose canonical
-  characters have the same image `{±1} × U^(f)` are topologically isomorphic.
+  $`\langle x_1, \ldots, x_n \mid x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)\rangle`
+  on $`n` = {name}`TauCeti.demushkinRank` of $`hG` generators.
+* {forward}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_of_even_demushkinRank_of_range_eq_unitsPlusMinus`
+  is *uniqueness*: two Demushkin groups at $`p = 2` of the same even rank whose canonical characters
+  have the same image $`\{\pm 1\} \times U^{(f)}` are topologically isomorphic.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §4,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §4,
   Theorem 6.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.9.19).
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.9.19).
 -/
 
 public section
@@ -81,8 +86,9 @@ section SymplecticTransvection
 
 variable {p : ℕ} [Fact p.Prime] (hn3 : 3 < n) (c : ℤ_[p])
 
-/-- **The symplectic transvection pair fixes the class of the normal-form word**
-`x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` in `gr_1(F)`, for `n ≥ 4` and `p ∣ q`. -/
+/-- *The symplectic transvection pair fixes the class of the normal-form word*
+$`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` in $`gr_1(F)`, for $`n \ge 4` and $`p \mid q`.
+-/
 theorem gradedMap_symplecticTransvection_gradedMk_demushkinWordNeTwo {q : ℕ} (hq : p ∣ q) :
     gradedMap p
         (symplecticTransvection hn3 c).toContinuousMonoidHom.toMonoidHom
@@ -144,7 +150,7 @@ variable {χ : freeProP 2 (Fin n) →ₜ* ℤ_[2]ˣ} {α : ℤ_[2]} {q : ℕ}
 include hkill
 
 /-- Under the hypotheses of the character-values theorem, the character is trivial at the generator
-`x₁`: the Kronecker crossed homomorphism `D_2` reads `χ(x₁) = 1` off the relator. -/
+$`x_1`: the Kronecker crossed homomorphism $`D_2` reads $`\chi(x_1) = 1` off the relator. -/
 private theorem apply_freeProPGen_zero_eq_one (hn3 : 3 < n) : χ (freeProPGen 2 n 0) = 1 := by
   have hD := isCrossedHom_crossedHom χ (Pi.single (⟨1, by omega⟩ : Fin n) 1)
   have hv : ∀ j : ℕ, j ≠ 1 → crossedHom χ (Pi.single (⟨1, by omega⟩ : Fin n) 1)
@@ -157,9 +163,9 @@ private theorem apply_freeProPGen_zero_eq_one (hn3 : 3 < n) : χ (freeProPGen 2 
   exact hD.eq_one_of_map_labuteComm_eq_zero_right (hv 0 (by omega))
     (crossedHom_single_freeProPGen_self χ _) ((Units.mul_right_eq_zero _).1 h)
 
-/-- A Kronecker crossed homomorphism `D_k`, `k ∈ {2 i₀ + 2, 2 i₀ + 3}` and `k ≠ 2` (the `0`-based
-index of the generator `x_{k+1}`), kills the `i₀`-th commutator factor
-`(x_{2 i₀ + 3}, x_{2 i₀ + 4})` of the relator. -/
+/-- A Kronecker crossed homomorphism $`D_k`, $`k \in \{2 i_0 + 2, 2 i_0 + 3\}` and $`k \ne 2` (the
+$`0`-based index of the generator $`x_{k+1}`), kills the {lean}`i₀`-th commutator factor
+$`(x_{2 i_0 + 3}, x_{2 i_0 + 4})` of the relator. -/
 private theorem crossedHom_single_labuteComm_eq_zero {i₀ : ℕ} (hi₀ : i₀ < (n - 2) / 2) (k : Fin n)
     (hk : (k : ℕ) = 2 * i₀ + 2 ∨ (k : ℕ) = 2 * i₀ + 3) (hk₂ : (k : ℕ) ≠ 2) :
     crossedHom χ (Pi.single k 1)
@@ -176,9 +182,10 @@ private theorem crossedHom_single_labuteComm_eq_zero {i₀ : ℕ} (hi₀ : i₀ 
     hv 2 fun h ↦ hk₂ h.symm] at h
   simpa [mul_eq_zero, Units.ne_zero] using h
 
-/-- Under the hypotheses of the character-values theorem, the character is trivial at `x_{2 i₀ + 3}`
-for every `i₀` (the generator `freeProPGen 2 n (2 i₀ + 2)`): the Kronecker crossed homomorphism at
-its partner `x_{2 i₀ + 4}` reads it off. -/
+/-- Under the hypotheses of the character-values theorem, the character is trivial at
+$`x_{2 i_0 + 3}` for every {lean}`i₀` (the generator
+$`\operatorname{freeProPGen}(2, n, 2 i_0 + 2)`): the Kronecker crossed homomorphism at its partner
+$`x_{2 i_0 + 4}` reads it off. -/
 private theorem apply_freeProPGen_eq_one_right {i₀ : ℕ} (hi₀ : i₀ < (n - 2) / 2) :
     χ (freeProPGen 2 n (2 * i₀ + 2)) = 1 :=
   (isCrossedHom_crossedHom χ
@@ -189,8 +196,9 @@ private theorem apply_freeProPGen_eq_one_right {i₀ : ℕ} (hi₀ : i₀ < (n -
       (by simp only; omega))
 
 /-- Under the hypotheses of the character-values theorem, the character is trivial at
-`x_{2 i₀ + 4}` for every `i₀ ≥ 1` (the generator `freeProPGen 2 n (2 i₀ + 3)`): the Kronecker
-crossed homomorphism at its partner `x_{2 i₀ + 3}` reads it off. -/
+$`x_{2 i_0 + 4}` for every $`i_0 \ge 1` (the generator
+$`\operatorname{freeProPGen}(2, n, 2 i_0 + 3)`): the Kronecker crossed homomorphism at its partner
+$`x_{2 i_0 + 3}` reads it off. -/
 private theorem apply_freeProPGen_eq_one_left {i₀ : ℕ} (hi₀ : i₀ < (n - 2) / 2) (hi₁ : 1 ≤ i₀) :
     χ (freeProPGen 2 n (2 * i₀ + 3)) = 1 :=
   (isCrossedHom_crossedHom χ
@@ -201,7 +209,8 @@ private theorem apply_freeProPGen_eq_one_left {i₀ : ℕ} (hi₀ : i₀ < (n - 
       (by simp only; omega))
 
 /-- Under the hypotheses of the character-values theorem, the character is trivial at
-`freeProPGen 2 n j` (the generator `x_{j+1}`) for every `4 ≤ j < n`, when `n` is even. -/
+{lean}`freeProPGen 2 n j` (the generator $`x_{j+1}`) for every $`4 \le j < n`, when {lean}`n` is
+even. -/
 private theorem apply_freeProPGen_eq_one_of_four_le (hn : Even n) {j : ℕ} (hj₄ : 4 ≤ j)
     (hjn : j < n) : χ (freeProPGen 2 n j) = 1 := by
   obtain ⟨m, hm⟩ := hn
@@ -211,8 +220,8 @@ private theorem apply_freeProPGen_eq_one_of_four_le (hn : Even n) {j : ℕ} (hj�
   · have := apply_freeProPGen_eq_one_left hkill (i₀ := i - 1) (by omega) (by omega)
     rwa [show 2 * (i - 1) + 3 = 2 * i + 1 by omega] at this
 
-/-- The Kronecker crossed homomorphism `D_1` reads `χ(x₂) (1 + α) = -1` off the relator, once
-`χ(x₁) = 1`. -/
+/-- The Kronecker crossed homomorphism $`D_1` reads $`\chi(x_2) (1 + \alpha) = -1` off the relator,
+once $`\chi(x_1) = 1`. -/
 private theorem apply_freeProPGen_one_mul_one_add (hn3 : 3 < n) (h0 : χ (freeProPGen 2 n 0) = 1) :
     (χ (freeProPGen 2 n 1) : ℤ_[2]) * (1 + α) = -1 := by
   have hD := isCrossedHom_crossedHom χ (Pi.single (⟨0, by omega⟩ : Fin n) 1)
@@ -234,8 +243,8 @@ private theorem apply_freeProPGen_one_mul_one_add (hn3 : 3 < n) (h0 : χ (freePr
   simp only [Units.val_one, one_mul, mul_zero, zero_add] at h
   linear_combination (χ (freeProPGen 2 n 1) : ℤ_[2]) * h - hc
 
-/-- The Kronecker crossed homomorphism `D_3` reads `χ(x₄) (1 - q) = 1` off the relator, once
-`χ(x₃) = 1`. -/
+/-- The Kronecker crossed homomorphism $`D_3` reads $`\chi(x_4) (1 - q) = 1` off the relator, once
+$`\chi(x_3) = 1`. -/
 private theorem apply_freeProPGen_three_mul_one_sub (hn3 : 3 < n)
     (h2 : χ (freeProPGen 2 n 2) = 1) : (χ (freeProPGen 2 n 3) : ℤ_[2]) * (1 - q) = 1 := by
   have hD := isCrossedHom_crossedHom χ (Pi.single (⟨2, by omega⟩ : Fin n) 1)
@@ -261,11 +270,12 @@ end CharacterValues
 
 /-! ### The character values forced by the exact normal form -/
 
-/-- **The character values forced by the exact dyadic relator of even rank** (Labute, Theorem 4,
-read on the exact normal form). Let `n ≥ 4` be even and let `χ` be a continuous character of the
-free pro-`2` group on `n` generators all of whose continuous crossed homomorphisms kill
-`x₁^{2+α} (x₁, x₂) x₃^{q} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, with `α ∈ ℤ₂` and `q : ℕ`. Then
-`χ(x₂) (1 + α) = -1`, `χ(x₄) (1 - q) = 1`, and `χ(x_i) = 1` for every other generator. -/
+/-- *The character values forced by the exact dyadic relator of even rank* (Labute, Theorem 4, read
+on the exact normal form). Let $`n \ge 4` be even and let {lean}`χ` be a continuous character of the
+free pro-$`2` group on {lean}`n` generators all of whose continuous crossed homomorphisms kill
+$`x_1^{2+\alpha} (x_1, x_2) x_3^q (x_3, x_4) \cdots (x_{n-1}, x_n)`, with $`\alpha \in \mathbb{Z}_2`
+and $`q : \mathbb{N}`. Then $`\chi(x_2) (1 + \alpha) = -1`, $`\chi(x_4) (1 - q) = 1`, and
+$`\chi(x_i) = 1` for every other generator. -/
 theorem apply_eq_of_forall_isCrossedHom_eq_zero_padicPow_mul_labuteComm_mul (hn : Even n)
     (hn3 : 3 < n) (χ : freeProP 2 (Fin n) →ₜ* ℤ_[2]ˣ) (α : ℤ_[2]) (q : ℕ)
     (hkill : ∀ D : freeProP 2 (Fin n) → ℤ_[2], Continuous D → IsCrossedHom χ D →
@@ -287,10 +297,10 @@ theorem apply_eq_of_forall_isCrossedHom_eq_zero_padicPow_mul_labuteComm_mul (hn 
     · exact apply_freeProPGen_eq_one_of_four_le hkill hn hj₄ hjn
   · rw [freeProPGen_eq_one_of_le 2 (not_lt.1 hjn), map_one]
 
-/-! ### Characters of the free pro-`2` group and the transvection pair -/
+/-! ### Characters of the free pro-$`2` group and the transvection pair -/
 
-/-- **The image of a character of the free pro-`2` group** which is trivial at every generator
-but `x₂` and `x₄` is the closed subgroup generated by its values there. -/
+/-- *The image of a character of the free pro-$`2` group* which is trivial at every generator
+but $`x_2` and $`x_4` is the closed subgroup generated by its values there. -/
 theorem range_eq_topologicalClosure_zpowers_sup_zpowers
     (χ : freeProP 2 (Fin n) →ₜ* ℤ_[2]ˣ) (hv : ∀ j : ℕ, j ≠ 1 → j ≠ 3 → χ (freeProPGen 2 n j) = 1) :
     χ.toMonoidHom.range = (zpowers (χ (freeProPGen 2 n 1)) ⊔
@@ -310,9 +320,10 @@ theorem range_eq_topologicalClosure_zpowers_sup_zpowers
   rw [hv j hj₁ hj₃]
   exact one_mem _
 
-/-- **The symplectic transvection pair `x₂ ↦ x₂ x₄^d`, `x₃ ↦ x₃ x₁^{-d}`** turns a character `χ`
-which is trivial away from `x₂` and `x₄` into one taking the value `-1` at `x₂`, when
-`χ(x₄)^d = (-χ(x₂))⁻¹`; the value at `x₄` and the triviality at the other generators persist. -/
+/-- *The symplectic transvection pair $`x_2 \mapsto x_2 x_4^d`, $`x_3 \mapsto x_3 x_1^{-d}`* turns a
+character {lean}`χ` which is trivial away from $`x_2` and $`x_4` into one taking the value $`-1` at
+$`x_2`, when $`\chi(x_4)^d = (-\chi(x_2))^{-1}`; the value at $`x_4` and the triviality at the other
+generators persist. -/
 private theorem apply_freeProPGen_of_forall_apply_eq_symplecticTransvection (hn3 : 3 < n)
     {χ χ₂ : freeProP 2 (Fin n) →ₜ* ℤ_[2]ˣ} {d : ℤ_[2]}
     (hχ₂ : ∀ y, χ₂ y = χ (symplecticTransvection hn3 d y))
@@ -336,8 +347,9 @@ private theorem apply_freeProPGen_of_forall_apply_eq_symplecticTransvection (hn3
     · rw [hχ₂, symplecticTransvection_freeProPGen_of_ne hn3 d j hj₁ hj₂]
       exact hv j hj₁ hj₃
 
-/-- The kernel of the exponent sum at `x₄` is the kernel of `χ²`, for a character `χ` with
-`χ(x₂) = -1`, trivial at the other generators but `x₄`, and with `χ(x₄)` of exact level `g`. -/
+/-- The kernel of the exponent sum at $`x_4` is the kernel of $`\chi^2`, for a character {lean}`χ`
+with $`\chi(x_2) = -1`, trivial at the other generators but $`x_4`, and with $`\chi(x_4)` of exact
+level {lean}`g`. -/
 private theorem exponentSumKer_eq_ker_pow_two (hn3 : 3 < n) {g : ℕ} (hg : 2 ≤ g)
     (χ : freeProP 2 (Fin n) →ₜ* ℤ_[2]ˣ) (h₁ : χ (freeProPGen 2 n 1) = -1)
     (hv : ∀ j : ℕ, j ≠ 1 → j ≠ 3 → χ (freeProPGen 2 n j) = 1)
@@ -360,10 +372,11 @@ private theorem exponentSumKer_eq_ker_pow_two (hn3 : 3 < n) {g : ℕ} (hg : 2 �
 
 /-! ### The graded classes of the normal-form words -/
 
-/-- **The relator of the `q = 2^g` normal form has the class of the `q = 2` word in `gr_1(F)`**
-(`demushkinWordNeTwo 2 n`, which has no `x₃²` factor):
-`x₁^{2+α} (x₁, x₂) x₃^{2^g} (x₃, x₄) ⋯` and `x₁² (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` have the same
-class modulo `λ₂(F)`, when `4 ∣ α` and `g ≥ 2`. -/
+/-- *The relator of the $`q = 2^g` normal form has the class of the $`q = 2` word in $`gr_1(F)`*
+($`\operatorname{demushkinWordNeTwo}(2, n)`, which has no $`x_3^2` factor):
+$`x_1^{2+\alpha} (x_1, x_2) x_3^{2^g} (x_3, x_4) \cdots` and
+$`x_1^2 (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` have the same class modulo $`\lambda_2(F)`, when
+$`4 \mid \alpha` and $`g \ge 2`. -/
 private theorem gradedMk_padicPow_mul_labuteComm_mul_eq_gradedMk_demushkinWordNeTwo (hn3 : 3 < n)
     {α : ℤ_[2]} (hα : 4 ∣ α) {g : ℕ} (hg : 2 ≤ g) {r : freeProP 2 (Fin n)}
     (hr : r = (isProP_freeProP 2 (Fin n)).padicPow (freeProPGen 2 n 0) (2 + α) *
@@ -393,10 +406,11 @@ private theorem gradedMk_padicPow_mul_labuteComm_mul_eq_gradedMk_demushkinWordNe
     demushkinWordNeTwo_def 0, pow_zero, one_mul]
   simp only [QuotientGroup.mk_mul, hPα, hT2, mul_one, one_mul]
 
-/-- **The exact even-rank normal form has the class of the transvected relator**: if a relator `r`
-has the class of the word `x₁² (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` in `gr_1(F)`, then the exact word
-`x₁² (x₁, x₂) x₃^{2^g} (x₃, x₄) ⋯` of `demushkinWordTwoEven` has the class of `τ⁻¹ r` for the
-symplectic transvection pair `τ`. -/
+/-- *The exact even-rank normal form has the class of the transvected relator*: if a relator
+{lean}`r` has the class of the word $`x_1^2 (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` in
+$`gr_1(F)`, then the exact word $`x_1^2 (x_1, x_2) x_3^{2^g} (x_3, x_4) \cdots` of
+{name}`demushkinWordTwoEven` has the class of $`\tau^{-1} r` for the symplectic transvection pair
+$`\tau`. -/
 private theorem gradedMk_demushkinWordTwoEven_eq_gradedMk_symm (hn3 : 3 < n) (d : ℤ_[2]) {g : ℕ}
     (hg : 2 ≤ g) {r : freeProP 2 (Fin n)} (hr₁ : r ∈ pLowerCentralSeries 2 (freeProP 2 (Fin n)) 1)
     (hr₂₁ : (symplecticTransvection hn3 d).symm r ∈ pLowerCentralSeries 2 (freeProP 2 (Fin n)) 1)
@@ -427,10 +441,11 @@ private theorem gradedMk_demushkinWordTwoEven_eq_gradedMk_symm (hn3 : 3 < n) (d 
 
 /-! ### The steps of Labute's Theorem 6 -/
 
-/-- **The values of the character at the marked generators**: let `χ` be a character of the free
-pro-`2` group on `n` generators with image `V^(f) = {±1} × U^(f)`, `f ≥ 2`, trivial away from the
-generators `x₂`, `x₄`, with `χ(x₂) (1 + α) = -1` and `χ(x₄) (1 - q) = 1`, `4 ∣ α` and
-`q ∈ {0} ∪ {2^g : g ≥ 2}`. Then `q = 2^f` and `χ(x₄)^d = (-χ(x₂))⁻¹` for some `d ∈ ℤ₂`. -/
+/-- *The values of the character at the marked generators*: let {lean}`χ` be a character of the free
+pro-$`2` group on {lean}`n` generators with image $`V^{(f)} = \{\pm 1\} \times U^{(f)}`, $`f \ge 2`,
+trivial away from the generators $`x_2`, $`x_4`, with $`\chi(x_2) (1 + \alpha) = -1` and
+$`\chi(x_4) (1 - q) = 1`, $`4 \mid \alpha` and $`q \in \{0\} \cup \{2^g : g \ge 2\}`. Then
+$`q = 2^f` and $`\chi(x_4)^d = (-\chi(x_2))^{-1}` for some $`d \in \mathbb{Z}_2`. -/
 private theorem eq_two_pow_and_exists_padicPow_eq_neg_inv_of_range_eq {f : ℕ} (hf : 2 ≤ f)
     {χ : freeProP 2 (Fin n) →ₜ* ℤ_[2]ˣ} {α : ℤ_[2]} {q : ℕ} (hα : 4 ∣ α)
     (hq : q = 0 ∨ ∃ g, 2 ≤ g ∧ q = 2 ^ g)
@@ -475,12 +490,14 @@ private theorem eq_two_pow_and_exists_padicPow_eq_neg_inv_of_range_eq {f : ℕ} 
     ← zpowers_eq_closure, hgen]
   exact inv_mem hnegf
 
-/-- **The exact even-rank relator is carried to the normal form
-`x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯`**: let `χ` be a character of the free pro-`2` group with the
-marked values of the dyadic case (`χ(x₄)` of exact level `f`, `χ(x₄)^d = (-χ(x₂))⁻¹`, trivial
-elsewhere), such that every continuous crossed homomorphism for `χ` kills the relator
-`x₁^{2+α} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯` of `Φ(F)`, which `χ` trivialises. Then a continuous
-automorphism of `F` carries this relator to `x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯`. -/
+/-- *The exact even-rank relator is carried to the normal form
+$`x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots`*: let {lean}`χ` be a character of the free pro-$`2`
+group with the marked values of the dyadic case ($`\chi(x_4)` of exact level {lean}`f`,
+$`\chi(x_4)^d = (-\chi(x_2))^{-1}`, trivial elsewhere), such that every continuous crossed
+homomorphism for {lean}`χ` kills the relator
+$`x_1^{2+\alpha} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots` of $`\Phi(F)`, which {lean}`χ` trivialises.
+Then a continuous automorphism of $`F` carries this relator to
+$`x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots`. -/
 private theorem exists_continuousMulEquiv_apply_eq_demushkinWordTwoEven_of_isCrossedHom_eq_zero
     (hn : Even n) (hn3 : 3 < n) {f : ℕ} (hf : 2 ≤ f) {α : ℤ_[2]} (hα : 4 ∣ α)
     {χ : freeProP 2 (Fin n) →ₜ* ℤ_[2]ˣ} {d : ℤ_[2]}
@@ -549,12 +566,13 @@ private theorem exists_continuousMulEquiv_apply_eq_demushkinWordTwoEven_of_isCro
 
 /-! ### Labute's Theorem 6 -/
 
-/-- **Labute's normal form for the dyadic Demushkin groups of even rank with image `{±1} × U^(f)`**
-(Labute, Theorem 6). Let `r` be a relator of the free pro-`2` group on an even number `n` of
-generators presenting a Demushkin group `G = ⟨x₁, …, x_n ∣ r⟩` whose canonical character has image
-`V^(f) = {±1} × U^(f)` for a finite `f ≥ 2` (such a relator automatically lies in `Φ(F)`, and
-`n ≥ 4`). Then a continuous automorphism of `F` carries `r` to
-`x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form for the dyadic Demushkin groups of even rank with image
+$`\{\pm 1\} \times U^{(f)}`* (Labute, Theorem 6). Let {lean}`r` be a relator of the free pro-$`2`
+group on an even number {lean}`n` of generators presenting a Demushkin group
+$`G = \langle x_1, \ldots, x_n \mid r\rangle` whose canonical character has image
+$`V^{(f)} = \{\pm 1\} \times U^{(f)}` for a finite $`f \ge 2` (such a relator automatically lies in
+$`\Phi(F)`, and $`n \ge 4`). Then a continuous automorphism of $`F` carries {lean}`r` to
+$`x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`. -/
 theorem exists_continuousMulEquiv_apply_eq_demushkinWordTwoEven_of_range_eq
     {r : freeProP 2 (Fin n)} (hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r})) (hn : Even n)
     {f : ℕ} (hf : 2 ≤ f) (hA : (demushkinCharacter hG).toMonoidHom.range = unitsPlusMinus f) :
@@ -602,11 +620,13 @@ theorem exists_continuousMulEquiv_apply_eq_demushkinWordTwoEven_of_range_eq
       hf hα hv h₃ hd hrex hrex₁ hkill₁ hχ₁rex
   exact ⟨e₀.trans e₃, by rw [ContinuousMulEquiv.trans_apply, he₀]; exact he₃⟩
 
-/-- **Labute's normal form for a one-relator dyadic Demushkin group of even rank with image
-`{±1} × U^(f)`.** Let `r` be a relator of the free pro-`2` group on an even number `n`
-of generators presenting a Demushkin group whose canonical character has image `V^(f)`, `f ≥ 2`
-finite. Then `⟨x₁, …, x_n ∣ r⟩` is topologically isomorphic to
-`⟨x₁, …, x_n ∣ x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)⟩`. -/
+/-- *Labute's normal form for a one-relator dyadic Demushkin group of even rank with image
+$`\{\pm 1\} \times U^{(f)}`.* Let {lean}`r` be a relator of the free pro-$`2` group on an even
+number {lean}`n` of generators presenting a Demushkin group whose canonical character has image
+$`V^f`, $`f \ge 2` finite. Then $`\langle x_1, \ldots, x_n \mid r\rangle` is topologically
+isomorphic to
+$`\langle x_1, \ldots, x_n \mid x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)\rangle`.
+-/
 theorem exists_continuousMulEquiv_presentedProP_demushkinWordTwoEven_of_range_eq
     {r : freeProP 2 (Fin n)} (hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r})) (hn : Even n)
     {f : ℕ} (hf : 2 ≤ f) (hA : (demushkinCharacter hG).toMonoidHom.range = unitsPlusMinus f) :
@@ -620,11 +640,12 @@ end freeProP
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G]
 
-/-- **Labute's normal form for a dyadic Demushkin group of even rank with image `{±1} × U^(f)`,
-intrinsic form** (Labute, Theorem 6). A Demushkin group `G` at `p = 2` of even rank `n` whose
-canonical character has image `V^(f) = {±1} × U^(f)` for a finite `f ≥ 2` is topologically
-isomorphic to `⟨x₁, …, x_n ∣ x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)⟩` on
-`n = demushkinRank hG` generators. -/
+/-- *Labute's normal form for a dyadic Demushkin group of even rank with image
+$`\{\pm 1\} \times U^{(f)}`, intrinsic form* (Labute, Theorem 6). A Demushkin group {lean}`G` at
+$`p = 2` of even rank $`n` whose canonical character has image $`V^{(f)} = \{\pm 1\} \times U^{(f)}`
+for a finite $`f \ge 2` is topologically isomorphic to
+$`\langle x_1, \ldots, x_n \mid x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)\rangle`
+on $`n` = {name}`TauCeti.demushkinRank` of $`hG` generators. -/
 theorem IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordTwoEven_of_range_eq
     (hG : IsDemushkin 2 G) (hn : Even (demushkinRank hG)) {f : ℕ} (hf : 2 ≤ f)
     (hA : (demushkinCharacter hG).toMonoidHom.range = unitsPlusMinus f) :
@@ -641,9 +662,10 @@ theorem IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordTwoEven
     freeProP.exists_continuousMulEquiv_presentedProP_demushkinWordTwoEven_of_range_eq hG' hn hf hA'
   exact ⟨e.symm.trans e'⟩
 
-/-- **Uniqueness of the dyadic Demushkin groups of even rank with image `{±1} × U^(f)`** (Labute,
-Theorem 6). Two Demushkin groups at `p = 2` of the same even rank whose canonical characters have
-the same image `V^(f) = {±1} × U^(f)`, `f ≥ 2` finite, are topologically isomorphic. -/
+/-- *Uniqueness of the dyadic Demushkin groups of even rank with image $`\{\pm 1\} \times U^{(f)}`*
+(Labute, Theorem 6). Two Demushkin groups at $`p = 2` of the same even rank whose canonical
+characters have the same image $`V^{(f)} = \{\pm 1\} \times U^{(f)}`, $`f \ge 2` finite, are
+topologically isomorphic. -/
 theorem IsDemushkin.nonempty_continuousMulEquiv_of_even_demushkinRank_of_range_eq_unitsPlusMinus
     {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
     [TotallyDisconnectedSpace H] (hG : IsDemushkin 2 G) (hH : IsDemushkin 2 H)

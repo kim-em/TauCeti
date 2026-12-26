@@ -8,54 +8,61 @@ module
 public import Mathlib.Topology.Algebra.ClopenNhdofOne
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Profinite groups: quotients by normal subgroups, and open subgroups
 
-The foundational layer for profinite groups in the unbundled classes: `G` is a group with a
+The foundational layer for profinite groups in the unbundled classes: $`G` is a group with a
 topology making it a topological group, compact and totally disconnected. The separation chain
-itself needs no new work — Mathlib derives `T1Space`, `T2Space` and `T3Space` on such a `G` from
-`TotallyDisconnectedSpace.t1Space` and `IsTopologicalGroup.regularSpace` — so no statement of
-the profinite and pro-`p` development has to carry a `[T2Space G]` hypothesis.
+itself needs no new work — Mathlib derives {name}`T1Space`, {name}`T2Space` and {name}`T3Space` on
+such a $`G` from {name}`TotallyDisconnectedSpace.t1Space` and
+{name}`IsTopologicalGroup.regularSpace` — so no statement of the profinite and pro-$`p` development
+has to carry a {name}`T2Space` $`G` hypothesis.
 
-What is genuinely missing is total disconnectedness of a quotient by a *closed* normal
+What is genuinely missing is total disconnectedness of a quotient by a _closed_ normal
 subgroup. We prove it through the clopen-image argument: the quotient map sends the open
-normal subgroups of `G` to clopen neighbourhoods of the identity in `G ⧸ N`, their
-intersection is the image of `N`, and in a compact Hausdorff group the connected component of
+normal subgroups of $`G` to clopen neighbourhoods of the identity in $`G / N`, their
+intersection is the image of $`N`, and in a compact Hausdorff group the connected component of
 the identity is the intersection of its clopen neighbourhoods. With the compactness,
-topological-group and separation instances, `G ⧸ N` is then a profinite group again.
+topological-group and separation instances, $`G / N` is then a profinite group again.
 
-Closedness of `N` is needed only for the total-disconnectedness results: a quotient by a
-non-closed subgroup is not even `T1` (take `ℤ̂ ⧸ ℤ` with `ℤ` dense), so
-`QuotientGroup.connectedComponent_one` and `QuotientGroup.instTotallyDisconnectedSpace`
+Closedness of $`N` is needed only for the total-disconnectedness results: a quotient by a non-closed
+subgroup is not even $`T_1` (take $`\hat{\mathbb{Z}} / \mathbb{Z}` with $`\mathbb{Z}` dense), so
+{forward (full := TauCeti.QuotientGroup.connectedComponent_one)}`QuotientGroup.connectedComponent_one`
+and
+{forward (full := TauCeti.QuotientGroup.instTotallyDisconnectedSpace)}`QuotientGroup.instTotallyDisconnectedSpace`
 carry the hypothesis, while the clopen-image statement is valid for an arbitrary normal subgroup.
 
 ## Main results
 
-* `Subgroup.eq_iInf_sup_openNormalSubgroup`: a closed subgroup is the infimum of the
-  subgroups `N ⊔ U` with `U` open normal, and
-  `Subgroup.topologicalClosure_eq_iInf_sup_openNormalSubgroup`: the closure of any subgroup `H`
-  is the infimum of the `H ⊔ U`.
-* `Subgroup.exists_le_of_iInf_le_of_directed`: in a compact group, a directed family of closed
-  subgroups whose infimum lies in an open subgroup has a member lying in it.
-* `Subgroup.exists_openSubgroup_le_subset_of_isClosed`: an open set containing a closed subgroup
-  contains an open subgroup containing it.
-* `Subgroup.exists_openNormalSubgroup_comap_le`: open normal subgroups of a subgroup are
+* {forward}`Subgroup.eq_iInf_sup_openNormalSubgroup`: a closed subgroup is the infimum of the
+  subgroups $`N \sqcup U` with $`U` open normal, and
+  {forward}`Subgroup.topologicalClosure_eq_iInf_sup_openNormalSubgroup`: the closure of any subgroup
+  $`H` is the infimum of the $`H \sqcup U`.
+* {forward}`Subgroup.exists_le_of_iInf_le_of_directed`: in a compact group, a directed family of
+  closed subgroups whose infimum lies in an open subgroup has a member lying in it.
+* {forward}`Subgroup.exists_openSubgroup_le_subset_of_isClosed`: an open set containing a closed
+  subgroup contains an open subgroup containing it.
+* {forward}`Subgroup.exists_openNormalSubgroup_comap_le`: open normal subgroups of a subgroup are
   refined by pullbacks of ambient open normal subgroups.
-* `QuotientGroup.connectedComponent_one`, `QuotientGroup.instTotallyDisconnectedSpace`:
+* {forward (full := TauCeti.QuotientGroup.connectedComponent_one)}`QuotientGroup.connectedComponent_one`,
+  {forward (full := TauCeti.QuotientGroup.instTotallyDisconnectedSpace)}`QuotientGroup.instTotallyDisconnectedSpace`:
   the quotient of a profinite group by a closed normal subgroup is totally disconnected.
-* `exists_openNormalSubgroup_lt_card_quotient`: an infinite profinite group has finite
-  quotients of arbitrarily large order.
-* `Subgroup.iInf_openNormalSubgroup_eq_bot`: the infimum of the open normal subgroups of a
+* {forward (full := TauCeti.exists_openNormalSubgroup_lt_card_quotient)}`exists_openNormalSubgroup_lt_card_quotient`:
+  an infinite profinite group has finite quotients of arbitrarily large order.
+* {forward}`Subgroup.iInf_openNormalSubgroup_eq_bot`: the infimum of the open normal subgroups of a
   profinite group is trivial.
-* `Subgroup.exists_openNormalSubgroup_inf_eq_bot`: a finite subgroup of a profinite group meets
-  some open normal subgroup trivially.
-* `Subgroup.isOpen_of_index_sup_openNormalSubgroup_le`: a closed subgroup whose joins with
+* {forward}`Subgroup.exists_openNormalSubgroup_inf_eq_bot`: a finite subgroup of a profinite group
+  meets some open normal subgroup trivially.
+* {forward}`Subgroup.isOpen_of_index_sup_openNormalSubgroup_le`: a closed subgroup whose joins with
   the open normal subgroups have uniformly bounded index is open.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Proposition 1.1.4 and Theorem 1.1.6.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Proposition 1.1.4 and Theorem 1.1.6.
 -/
 
 public section
@@ -82,10 +89,10 @@ theorem _root_.Subgroup.map_topologicalClosure_quotient_eq (H : Subgroup G)
         (QuotientGroup.continuous_mk (N := N.toSubgroup))
   · exact Subgroup.map_mono H.le_topologicalClosure
 
-/-- A closed subgroup of a profinite group is the infimum of the subgroups `N ⊔ U`, over the
-open normal subgroups `U` of `G`: the open normal subgroups are cofinal among the open
-subgroups containing `N`. This is the saturation statement behind the clopen-image argument
-for quotients, and the form of `ProfiniteGrp.closedSubgroup_eq_sInf_open` that the pro-`p`
+/-- A closed subgroup of a profinite group is the infimum of the subgroups $`N \sqcup U`, over the
+open normal subgroups $`U` of {lean}`G`: the open normal subgroups are cofinal among the open
+subgroups containing {lean}`N`. This is the saturation statement behind the clopen-image argument
+for quotients, and the form of {name}`ProfiniteGrp.closedSubgroup_eq_sInf_open` that the pro-$`p`
 development uses. -/
 theorem _root_.Subgroup.eq_iInf_sup_openNormalSubgroup (N : Subgroup G)
     (hN : IsClosed (N : Set G)) :
@@ -107,8 +114,8 @@ theorem _root_.Subgroup.eq_iInf_sup_openNormalSubgroup (N : Subgroup G)
     ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one hKopen (Subgroup.one_mem K)
   exact hxK ((sup_le hKN fun y hy => hU₀ hy) (Subgroup.mem_iInf.mp hx U₀))
 
-/-- The closure of an arbitrary subgroup `H` of a profinite group is the infimum of the subgroups
-`H ⊔ U`, over the open normal subgroups `U` of `G`. -/
+/-- The closure of an arbitrary subgroup {lean}`H` of a profinite group is the infimum of the
+subgroups $`H \sqcup U`, over the open normal subgroups $`U` of {lean}`G`. -/
 theorem _root_.Subgroup.topologicalClosure_eq_iInf_sup_openNormalSubgroup (H : Subgroup G) :
     H.topologicalClosure = ⨅ U : OpenNormalSubgroup G, H ⊔ U.toSubgroup := by
   rw [Subgroup.eq_iInf_sup_openNormalSubgroup _ H.isClosed_topologicalClosure]
@@ -118,8 +125,8 @@ theorem _root_.Subgroup.topologicalClosure_eq_iInf_sup_openNormalSubgroup (H : S
       U.toOpenSubgroup.isOpen))) le_sup_right) (sup_le_sup_right H.le_topologicalClosure _)
 
 omit [IsTopologicalGroup G] [TotallyDisconnectedSpace G] in
-/-- **Compactness for directed families of closed subgroups.** In a compact group, if the
-infimum of a downward directed family of closed subgroups lies in an open subgroup `M`, then
+/-- *Compactness for directed families of closed subgroups.* In a compact group, if the
+infimum of a downward directed family of closed subgroups lies in an open subgroup {lean}`M`, then
 already one member of the family does. -/
 theorem _root_.Subgroup.exists_le_of_iInf_le_of_directed {ι : Type*} [Nonempty ι]
     {U : ι → Subgroup G} (hU : ∀ i, IsClosed (U i : Set G)) (hdir : Directed (· ≥ ·) U)
@@ -132,9 +139,9 @@ theorem _root_.Subgroup.exists_le_of_iInf_le_of_directed {ι : Type*} [Nonempty 
       ⟨SetLike.coe_subset_coe.mpr hk.1, SetLike.coe_subset_coe.mpr hk.2⟩)
   exact ⟨i, fun x hx ↦ by_contra fun hxM ↦ hi.notMem_of_mem_left hxM hx⟩
 
-/-- **An open neighbourhood of a closed subgroup contains an open subgroup containing it.** In a
-profinite group, every open set containing a closed subgroup `H` contains an open subgroup
-`V ≥ H`. -/
+/-- *An open neighbourhood of a closed subgroup contains an open subgroup containing it.* In a
+profinite group, every open set containing a closed subgroup {lean}`H` contains an open subgroup
+$`V \ge H`. -/
 theorem _root_.Subgroup.exists_openSubgroup_le_subset_of_isClosed (H : Subgroup G)
     (hH : IsClosed (H : Set G)) {W : Set G} (hW : IsOpen W) (hHW : (H : Set G) ⊆ W) :
     ∃ V : OpenSubgroup G, H ≤ V ∧ (V : Set G) ⊆ W := by
@@ -169,7 +176,7 @@ theorem _root_.Subgroup.exists_openNormalSubgroup_comap_le (H : Subgroup G)
   have : (x : G) ∈ s := hN hx
   exact hpre.subset this
 
-/-- In a profinite group, an element that lies in every open normal subgroup is `1`. -/
+/-- In a profinite group, an element that lies in every open normal subgroup is $`1`. -/
 theorem _root_.Subgroup.eq_one_of_mem_iInf_openNormalSubgroup {x : G}
     (hx : ∀ U : OpenNormalSubgroup G, x ∈ U.toSubgroup) : x = 1 := by
   by_contra hxone
@@ -186,8 +193,8 @@ theorem _root_.Subgroup.iInf_openNormalSubgroup_eq_bot :
   simpa using (Subgroup.eq_iInf_sup_openNormalSubgroup (⊥ : Subgroup G)
     isClosed_singleton).symm
 
-/-- **A finite subgroup of a profinite group meets some open normal subgroup trivially**: the
-finite set of its nontrivial elements is closed and misses `1`, so its complement contains an open
+/-- *A finite subgroup of a profinite group meets some open normal subgroup trivially*: the
+finite set of its nontrivial elements is closed and misses $`1`, so its complement contains an open
 normal subgroup. -/
 theorem _root_.Subgroup.exists_openNormalSubgroup_inf_eq_bot {N : Subgroup G}
     (hN : (N : Set G).Finite) : ∃ W : OpenNormalSubgroup G, W.toSubgroup ⊓ N = ⊥ := by
@@ -197,8 +204,8 @@ theorem _root_.Subgroup.exists_openNormalSubgroup_inf_eq_bot {N : Subgroup G}
   by_contra hx1
   exact hW hx.1 ⟨hx.2, hx1⟩
 
-/-- **An infinite profinite group has arbitrarily large finite quotients.** For every `n` there
-is an open normal subgroup `U` with `n < |G ⧸ U|`. -/
+/-- *An infinite profinite group has arbitrarily large finite quotients.* For every {lean}`n` there
+is an open normal subgroup $`U` with $`n < |G / U|`. -/
 theorem exists_openNormalSubgroup_lt_card_quotient [Infinite G] (n : ℕ) :
     ∃ U : OpenNormalSubgroup G, n < Nat.card (G ⧸ U.toSubgroup) := by
   classical
@@ -229,11 +236,11 @@ theorem exists_openNormalSubgroup_lt_card_quotient [Infinite G] (n : ℕ) :
       rw [Nat.card_eq_fintype_card]
       exact Finset.card_le_univ _
 
-/-- A closed subgroup `H` of a profinite group whose joins `H ⊔ N` with the open normal
-subgroups `N` have uniformly bounded index is open.
+/-- A closed subgroup {lean}`H` of a profinite group whose joins $`H \sqcup N` with the open normal
+subgroups $`N` have uniformly bounded index is open.
 
-This is the criterion that turns a bound on the indices of the open subgroups above `H` into
-openness of `H` itself, as in the characterization of the open subgroups as the closed
+This is the criterion that turns a bound on the indices of the open subgroups above {lean}`H` into
+openness of {lean}`H` itself, as in the characterization of the open subgroups as the closed
 subgroups of natural index. -/
 theorem _root_.Subgroup.isOpen_of_index_sup_openNormalSubgroup_le {H : Subgroup G} {m : ℕ}
     (hH : IsClosed (H : Set G))
@@ -282,9 +289,10 @@ namespace QuotientGroup
 
 variable {N : Subgroup G} [N.Normal]
 
-/-- In the quotient of a profinite group by a closed normal subgroup, the connected
-component of the identity is trivial: it is contained in every clopen image `mk '' U`, and
-the intersection of those images is the image of `N`, a single point. -/
+/-- In the quotient of a profinite group by a closed normal subgroup, the connected component of the
+identity is trivial: it is contained in every clopen image $`\operatorname{mk}(U)` under
+{name}`QuotientGroup.mk`, and the intersection of those images is the image of {lean}`N`, a single
+point. -/
 theorem connectedComponent_one (hN : IsClosed (N : Set G)) :
     connectedComponent (1 : G ⧸ N) = {1} := by
   have key : ⋂ U : OpenNormalSubgroup G, (QuotientGroup.mk : G → G ⧸ N) '' (U : Set G) =
@@ -331,7 +339,7 @@ theorem connectedComponent_one (hN : IsClosed (N : Set G)) :
 
 /-- The quotient of a profinite group by a closed normal subgroup is totally disconnected.
 Together with the compactness, topological-group and separation instances, this says that
-`G ⧸ N` is a profinite group again. -/
+$`G / N` is a profinite group again. -/
 instance instTotallyDisconnectedSpace [hN : IsClosed (N : Set G)] :
     TotallyDisconnectedSpace (G ⧸ N) :=
   totallyDisconnectedSpace_iff_connectedComponent_one.mpr (connectedComponent_one hN)

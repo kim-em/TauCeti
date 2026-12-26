@@ -16,35 +16,43 @@ import TauCeti.Probability.Concentration.SubgaussianTail
 import TauCeti.Probability.Moments.SubGaussian.Basic
 import TauCeti.Probability.Moments.SubGaussian.Gaussian.Real
 import TauCeti.Probability.Moments.SubGaussian.LinearForms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The probability of the lasso noise event
 
-For a design `X : Matrix (Fin n) ι ℝ` with `p` columns and a random noise vector `ε`, the lasso
-noise event `TauCeti.LassoNoiseEvent X ε λ` says that `2 |⟪X_j, ε⟫| / n ≤ λ` for every column
-`X_j`; on it the lasso rates of `TauCeti.Statistics.HighDimensional.Lasso.Rates` hold. This file
-bounds its probability: if the coordinates `εᵢ` are independent with sub-Gaussian variance proxy
-`σ²` and every column satisfies `‖X_j‖² / n ≤ b`, then at
+For a design $`X \in \operatorname{Matrix}(\operatorname{Fin}(n), \iota, \mathbb{R})` with $`p`
+columns and a random noise vector $`\varepsilon`, the lasso noise event
+{name}`TauCeti.LassoNoiseEvent` X ε λ (written
+$`\operatorname{LassoNoiseEvent}(X, \varepsilon, \lambda)`) says that
+$`2 |\langle X_j, \varepsilon \rangle| / n \le \lambda` for every column $`X_j`; on it the lasso
+rates of {module}`TauCeti.Statistics.HighDimensional.Lasso.Rates` hold. This file bounds its
+probability: if the coordinates $`\varepsilon_i` are independent with sub-Gaussian variance proxy
+$`\sigma^2` and every column satisfies $`\|X_j\|^2 / n \le b`, then at
 
-`λ = 2σ √(2b (log p + t) / n)`
+$`\lambda = 2\sigma \sqrt{2b (\log p + t) / n}`
 
-the noise event has probability at least `1 - 2 e^{-t}`. Each `⟪X_j, ε⟫` has variance proxy
-`∑ᵢ Xᵢⱼ² σ² ≤ n b σ²`, and the maximal inequality `TauCeti.measure_max_abs_gt_le` (a union bound
-over the `p` columns) concludes. Gaussian noise `ε ~ N(0, σ² Iₙ)` is the case of independent
-`N(0, σ²)` coordinates, which have proxy `σ²`. Column normalization is `b = 1`.
+the noise event has probability at least $`1 - 2 e^{-t}`. Each $`\langle X_j, \varepsilon \rangle`
+has variance proxy $`\sum_i X_{ij}^2 \sigma^2 \le n b \sigma^2`, and the maximal inequality
+{name}`TauCeti.measure_max_abs_gt_le` (a union bound over the $`p` columns) concludes. Gaussian
+noise $`\varepsilon \sim N(0, \sigma^2 I_n)` is the case of independent $`N(0, \sigma^2)`
+coordinates, which have proxy $`\sigma^2`. Column normalization is $`b = 1`.
 
 ## Main results
 
-* `TauCeti.measure_lassoNoiseEvent_ge_of_isSubgaussianVector`: the noise event for a sub-Gaussian
-  noise vector.
-* `TauCeti.measure_lassoNoiseEvent_ge`: the noise event for noise with independent sub-Gaussian
-  coordinates.
-* `TauCeti.measure_lassoNoiseEvent_ge_of_hasLaw_gaussianReal`: the noise event for Gaussian noise.
+* {forward}`TauCeti.measure_lassoNoiseEvent_ge_of_isSubgaussianVector`: the noise event for a
+  sub-Gaussian noise vector.
+* {forward}`TauCeti.measure_lassoNoiseEvent_ge`: the noise event for noise with independent
+  sub-Gaussian coordinates.
+* {forward}`TauCeti.measure_lassoNoiseEvent_ge_of_hasLaw_gaussianReal`: the noise event for Gaussian
+  noise.
 
 ## References
 
-* M. J. Wainwright, *High-Dimensional Statistics: A Non-Asymptotic Viewpoint*, Cambridge
-  University Press, 2019, Example 7.14, p. 211 (with `b = C²`).
+* M. J. Wainwright, _High-Dimensional Statistics: A Non-Asymptotic Viewpoint_, Cambridge
+  University Press, 2019, Example 7.14, p. 211 (with $`b = C^2`).
 -/
 
 public section
@@ -58,11 +66,13 @@ namespace TauCeti
 
 variable {n : ℕ} {ι : Type*} [Fintype ι] {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- **The noise event for a sub-Gaussian noise vector**: if the noise `ε` is a sub-Gaussian vector
-with variance proxy `σ²` (every `⟪u, ε⟫` has proxy `σ² ‖u‖²`), every column of the design satisfies
-`‖X_j‖² / n ≤ b`, and `λ = 2σ √(2b (log p + t) / n)` with `p` the number of columns, then the noise
-event `∀ j, 2 |⟪X_j, ε⟫| / n ≤ λ` has probability at least `1 - 2 e^{-t}`. The bound is trivial
-for `log p + t < 0`, so `t` is any real number; with `n = 0` or no columns the event is sure. -/
+/-- *The noise event for a sub-Gaussian noise vector*: if the noise {lean}`ε` is a sub-Gaussian
+vector with variance proxy $`\sigma^2` (every $`\langle u, \varepsilon \rangle` has proxy
+$`\sigma^2 \|u\|^2`), every column of the design satisfies $`\|X_j\|^2 / n \le b`, and
+$`\lambda = 2\sigma \sqrt{2b (\log p + t) / n}` with $`p` the number of columns, then the noise
+event $`\forall j,\ 2 |\langle X_j, \varepsilon \rangle| / n \le \lambda` has probability at least
+$`1 - 2 e^{-t}`. The bound is trivial for $`\log p + t < 0`, so {lean}`t` is any real number; with
+$`n = 0` or no columns the event is sure. -/
 theorem measure_lassoNoiseEvent_ge_of_isSubgaussianVector [IsProbabilityMeasure μ]
     {X : Matrix (Fin n) ι ℝ} {b : ℝ} (hX : ∀ j, ‖X.designCol j‖ ^ 2 / n ≤ b)
     {ε : Ω → EuclideanSpace ℝ (Fin n)} {σ : ℝ≥0} (hε : IsSubgaussianVector ε (σ ^ 2) μ) (t : ℝ) :
@@ -115,10 +125,11 @@ theorem measure_lassoNoiseEvent_ge_of_isSubgaussianVector [IsProbabilityMeasure 
   rw [lt_div_iff₀ hn'] at hj
   linarith
 
-/-- **The noise event for sub-Gaussian noise**: if the coordinates `εᵢ` of the noise are
-independent with variance proxy `σ²`, every column of the design satisfies `‖X_j‖² / n ≤ b`, and
-`λ = 2σ √(2b (log p + t) / n)` with `p` the number of columns, then the noise event
-`∀ j, 2 |⟪X_j, ε⟫| / n ≤ λ` has probability at least `1 - 2 e^{-t}`, for every real `t`. -/
+/-- *The noise event for sub-Gaussian noise*: if the coordinates $`\varepsilon_i` of the noise are
+independent with variance proxy $`\sigma^2`, every column of the design satisfies
+$`\|X_j\|^2 / n \le b`, and $`\lambda = 2\sigma \sqrt{2b (\log p + t) / n}` with $`p` the number of
+columns, then the noise event $`\forall j,\ 2 |\langle X_j, \varepsilon \rangle| / n \le \lambda`
+has probability at least $`1 - 2 e^{-t}`, for every real {lean}`t`. -/
 theorem measure_lassoNoiseEvent_ge {X : Matrix (Fin n) ι ℝ} {b : ℝ}
     (hX : ∀ j, ‖X.designCol j‖ ^ 2 / n ≤ b) {ε : Ω → EuclideanSpace ℝ (Fin n)} {σ : ℝ≥0}
     (hind : iIndepFun (fun i ω ↦ ε ω i) μ)
@@ -128,10 +139,10 @@ theorem measure_lassoNoiseEvent_ge {X : Matrix (Fin n) ι ℝ} {b : ℝ}
   have : IsProbabilityMeasure μ := hind.isProbabilityMeasure
   measure_lassoNoiseEvent_ge_of_isSubgaussianVector hX (hind.isSubgaussianVector hsub) t
 
-/-- **The noise event for Gaussian noise**: if the coordinates of the noise are independent
-`N(0, σ²)` variables (that is, `ε ~ N(0, σ² Iₙ)`), every column of the design satisfies
-`‖X_j‖² / n ≤ b`, and `λ = 2σ √(2b (log p + t) / n)`, then the noise event has probability at
-least `1 - 2 e^{-t}`. -/
+/-- *The noise event for Gaussian noise*: if the coordinates of the noise are independent
+$`N(0, \sigma^2)` variables (that is, $`\varepsilon \sim N(0, \sigma^2 I_n)`), every column of the
+design satisfies $`\|X_j\|^2 / n \le b`, and $`\lambda = 2\sigma \sqrt{2b (\log p + t) / n}`, then
+the noise event has probability at least $`1 - 2 e^{-t}`. -/
 theorem measure_lassoNoiseEvent_ge_of_hasLaw_gaussianReal {X : Matrix (Fin n) ι ℝ} {b : ℝ}
     (hX : ∀ j, ‖X.designCol j‖ ^ 2 / n ≤ b) {ε : Ω → EuclideanSpace ℝ (Fin n)} {σ : ℝ≥0}
     (hind : iIndepFun (fun i ω ↦ ε ω i) μ)

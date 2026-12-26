@@ -14,29 +14,31 @@ import Mathlib.Topology.Metrizable.CompletelyMetrizable
 import TauCeti.Topology.Algebra.Group.Pointwise
 import TauCeti.Topology.Baire.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Pettis's category theorem and automatic continuity of group homomorphisms
 
-In a topological group `G` that is a Baire space, **Pettis's theorem** asserts that for every
-nonmeagre set `s` with the Baire property (`BaireMeasurableSet s`), the difference sets `s * s⁻¹`,
-`s / s`, and `s⁻¹ * s` are neighbourhoods of the identity: `s` differs from a nonempty open set `U`
-by a meagre set, and for every `x ∈ U * U⁻¹` the nonempty open intersection `U ∩ (x • U)` is
-nonmeagre, hence meets `s ∩ (x • s)`.
+In a topological group $`G` that is a Baire space, *Pettis's theorem* asserts that for every
+nonmeagre set $`s` with the Baire property ({name}`BaireMeasurableSet` $`s`), the difference
+sets $`s s^{-1}`, $`s / s`, and $`s^{-1} s` are neighbourhoods of the identity: $`s` differs from
+a nonempty open set $`U` by a meagre set, and for every $`x \in U U^{-1}` the nonempty open
+intersection $`U \cap xU` is nonmeagre, hence meets $`s \cap xs`.
 
-From Pettis's theorem follows **automatic continuity** of Baire-measurable and Borel-measurable
-homomorphisms: every group homomorphism `f : G → K` from a Baire topological group `G` to a
-separable topological group `K` whose preimages of open sets have the Baire property is continuous.
-Neither metrizability nor Hausdorffness of `K` is needed: for any open symmetric neighbourhood `W`
-of `1` in `K`, the translates `d • W` along a countable dense subset `D ⊆ K` cover `K` (since each
-`y • W⁻¹` is open and nonempty), so one preimage `f ⁻¹' (d • W)` is nonmeagre in `G`; translating
-back by a single point of that preimage places it inside a translate of `f ⁻¹' (W⁻¹ * W)`, to which
-Pettis's theorem applies.
+From Pettis's theorem follows *automatic continuity* of Baire-measurable and Borel-measurable
+homomorphisms: every group homomorphism $`f : G \to K` from a Baire topological group $`G` to a
+separable topological group $`K` whose preimages of open sets have the Baire property is
+continuous. Neither metrizability nor Hausdorffness of $`K` is needed: for any open symmetric
+neighbourhood $`W` of $`1` in $`K`, the translates $`dW` along a countable dense subset
+$`D \subseteq K` cover $`K` (since each $`yW^{-1}` is open and nonempty), so one preimage
+$`f^{-1}(dW)` is nonmeagre in $`G`; translating back by a single point of that preimage places it
+inside a translate of $`f^{-1}(W^{-1} W)`, to which Pettis's theorem applies.
 
-Since every Borel set has the Baire property (`MeasurableSet.baireMeasurableSet`) and both
+Since every Borel set has the Baire property ({name}`MeasurableSet.baireMeasurableSet`) and both
 completely pseudometrizable (in particular Polish) spaces and locally compact Hausdorff spaces are
 Baire spaces, every Borel-measurable homomorphism from a Polish or locally compact Hausdorff group
-to a separable topological group with `OpensMeasurableSpace` (such as a Polish group or a separable
-metrizable Borel group) is automatically continuous.
+to a separable topological group with {name}`OpensMeasurableSpace` (such as a Polish group or a
+separable metrizable Borel group) is automatically continuous.
 
 The Baire hypothesis is also met by every complete uniform group whose neighbourhood
 filter at the identity is countably generated: its uniformity is then countably generated, so it is
@@ -45,28 +47,30 @@ first-countable groups and topological vector spaces use the Baire category theo
 
 ## Main results
 
-* `BaireMeasurableSet.mul_inv_mem_nhds_one`, `BaireMeasurableSet.div_mem_nhds_one`,
-  `BaireMeasurableSet.inv_mul_mem_nhds_one` (and additive forms): Pettis's theorem in a Baire
-  topological group.
-* `TauCeti.continuous_of_baireMeasurableSet_preimage_monoidHom` /
-  `TauCeti.continuous_of_baireMeasurableSet_preimage_addMonoidHom`: a group homomorphism from a
-  Baire topological group to a separable topological group whose preimages of open sets have the
-  Baire property is continuous.
-* `TauCeti.continuous_of_measurable_monoidHom` / `TauCeti.continuous_of_measurable_addMonoidHom`:
-  every Borel-measurable group homomorphism from a Baire Borel topological group (in particular any
-  Polish group or any locally compact Hausdorff group) to a separable topological group with
-  measurable open sets is continuous.
-* `TauCeti.baireSpace_of_complete_isUniformGroup` /
-  `TauCeti.baireSpace_of_complete_isUniformAddGroup`: a complete uniform group with countably
-  generated neighbourhood filter at the identity is a Baire space.
+* {forward}`BaireMeasurableSet.mul_inv_mem_nhds_one`,
+  {forward}`BaireMeasurableSet.div_mem_nhds_one`,
+  {forward}`BaireMeasurableSet.inv_mul_mem_nhds_one` (and additive forms): Pettis's theorem in a
+  Baire topological group.
+* {forward}`TauCeti.continuous_of_baireMeasurableSet_preimage_monoidHom` /
+  {forward}`TauCeti.continuous_of_baireMeasurableSet_preimage_addMonoidHom`: a group homomorphism
+  from a Baire topological group to a separable topological group whose preimages of open sets
+  have the Baire property is continuous.
+* {forward}`TauCeti.continuous_of_measurable_monoidHom` /
+  {forward}`TauCeti.continuous_of_measurable_addMonoidHom`: every Borel-measurable group
+  homomorphism from a Baire Borel topological group (in particular any Polish group or any locally
+  compact Hausdorff group) to a separable topological group with measurable open sets is
+  continuous.
+* {forward}`TauCeti.baireSpace_of_complete_isUniformGroup` /
+  {forward}`TauCeti.baireSpace_of_complete_isUniformAddGroup`: a complete uniform group with
+  countably generated neighbourhood filter at the identity is a Baire space.
 
 ## References
 
-* B. J. Pettis, *On continuity and openness of homomorphisms in topological groups*, Ann. of Math.
-  (2) **52** (1950), 293–308.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* B. J. Pettis, _On continuity and openness of homomorphisms in topological groups_, Ann. of Math.
+  (2) *52* (1950), 293–308.
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, Theorems 9.9 and 9.10.
-* D. P. Williams, *Crossed Products of C*-Algebras*, Mathematical Surveys and Monographs 134, AMS,
+* D. P. Williams, _Crossed Products of C\*-Algebras_, Mathematical Surveys and Monographs 134, AMS,
   2007, Theorem D.11 and Lemmas D.15–D.16.
 -/
 
@@ -80,10 +84,10 @@ namespace BaireMeasurableSet
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [BaireSpace G]
   {s : Set G}
 
-/-- **Pettis's theorem**: in a Baire topological group, if `s` has the Baire property and is not
-meagre, then `s * s⁻¹` is a neighbourhood of `1`. -/
-@[to_additive /-- **Pettis's theorem**: in a Baire topological additive group, if `s` has the Baire
-property and is not meagre, then `s + -s` is a neighbourhood of `0`. -/]
+/-- *Pettis's theorem*: in a Baire topological group, if {lean}`s` has the Baire property and is not
+meagre, then $`s \cdot s^{-1}` is a neighbourhood of $`1`. -/
+@[to_additive /-- *Pettis's theorem*: in a Baire topological additive group, if {lean}`s` has the
+Baire property and is not meagre, then $`s + -s` is a neighbourhood of $`0`. -/]
 theorem mul_inv_mem_nhds_one (hs : BaireMeasurableSet s) (hnm : ¬ IsMeagre s) :
     s * s⁻¹ ∈ 𝓝 (1 : G) := by
   obtain ⟨U, hUo, hsU⟩ := hs.residualEq_isOpen
@@ -111,18 +115,18 @@ theorem mul_inv_mem_nhds_one (hs : BaireMeasurableSet s) (hnm : ¬ IsMeagre s) :
   refine mem_mul.2 ⟨y, hys, z⁻¹, Set.inv_mem_inv.2 hzs, ?_⟩
   simp [← hyz, φ, mul_assoc]
 
-/-- **Pettis's theorem** (division form): if `s` has the Baire property and is not meagre in a
-Baire topological group, then `s / s` is a neighbourhood of `1`. -/
-@[to_additive /-- **Pettis's theorem** (subtraction form): if `s` has the Baire property and is not
-meagre in a Baire topological additive group, then `s - s` is a neighbourhood of `0`. -/]
+/-- *Pettis's theorem* (division form): if {lean}`s` has the Baire property and is not meagre in a
+Baire topological group, then $`s / s` is a neighbourhood of $`1`. -/
+@[to_additive /-- *Pettis's theorem* (subtraction form): if {lean}`s` has the Baire property and is
+not meagre in a Baire topological additive group, then $`s - s` is a neighbourhood of $`0`. -/]
 theorem div_mem_nhds_one (hs : BaireMeasurableSet s) (hnm : ¬ IsMeagre s) :
     s / s ∈ 𝓝 (1 : G) := by
   simpa only [div_eq_mul_inv] using hs.mul_inv_mem_nhds_one hnm
 
-/-- **Pettis's theorem** (`s⁻¹ * s` form): if `s` has the Baire property and is not meagre in a
-Baire topological group, then `s⁻¹ * s` is a neighbourhood of `1`. -/
-@[to_additive /-- **Pettis's theorem** (`-s + s` form): if `s` has the Baire property and is not
-meagre in a Baire topological additive group, then `-s + s` is a neighbourhood of `0`. -/]
+/-- *Pettis's theorem* ($`s^{-1} \cdot s` form): if {lean}`s` has the Baire property and is not
+meagre in a Baire topological group, then $`s^{-1} \cdot s` is a neighbourhood of $`1`. -/
+@[to_additive /-- *Pettis's theorem* ($`-s + s` form): if {lean}`s` has the Baire property and is
+not meagre in a Baire topological additive group, then $`-s + s` is a neighbourhood of $`0`. -/]
 theorem inv_mul_mem_nhds_one (hs : BaireMeasurableSet s) (hnm : ¬ IsMeagre s) :
     s⁻¹ * s ∈ 𝓝 (1 : G) := by
   have hpre_inv : ∀ t : Set G, (Homeomorph.inv G) ⁻¹' t = t⁻¹ := fun t => by
@@ -157,13 +161,14 @@ variable {G K F : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [
   [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [SeparableSpace K]
   [FunLike F G K] [MonoidHomClass F G K]
 
-/-- **Automatic continuity of Baire-measurable homomorphisms.** Every group homomorphism from a
-Baire topological group `G` to a separable topological group `K` whose preimages of open sets have
-the Baire property is continuous. Neither metrizability nor Hausdorffness of `K` is needed. -/
-@[to_additive /-- **Automatic continuity of Baire-measurable additive homomorphisms.** Every
-additive group homomorphism from a Baire topological additive group `G` to a separable topological
-additive group `K` whose preimages of open sets have the Baire property is continuous. Neither
-metrizability nor Hausdorffness of `K` is needed. -/]
+/-- *Automatic continuity of Baire-measurable homomorphisms.* Every group homomorphism from a Baire
+topological group {lean}`G` to a separable topological group {lean}`K` whose preimages of open sets
+have the Baire property is continuous. Neither metrizability nor Hausdorffness of {lean}`K` is
+needed. -/
+@[to_additive /-- *Automatic continuity of Baire-measurable additive homomorphisms.* Every additive
+group homomorphism from a Baire topological additive group {lean}`G` to a separable topological
+additive group {lean}`K` whose preimages of open sets have the Baire property is continuous. Neither
+metrizability nor Hausdorffness of {lean}`K` is needed. -/]
 theorem continuous_of_baireMeasurableSet_preimage_monoidHom (f : F)
     (hf : ∀ U : Set K, IsOpen U → BaireMeasurableSet (f ⁻¹' U)) :
     Continuous f := by
@@ -199,14 +204,14 @@ theorem continuous_of_baireMeasurableSet_preimage_monoidHom (f : F)
   rw [mem_preimage, map_mul, hfb]
   exact hUU_sub (mul_mem_mul ha (hUinv ▸ Set.inv_mem_inv.2 hb))
 
-/-- **Automatic continuity of Borel-measurable group homomorphisms.** Every Borel-measurable group
+/-- *Automatic continuity of Borel-measurable group homomorphisms.* Every Borel-measurable group
 homomorphism from a Baire Borel topological group (in particular any Polish group or any locally
-compact Hausdorff group) to a separable topological group with `OpensMeasurableSpace` (such as a
-Polish group or a separable metrizable Borel group) is continuous. -/
-@[to_additive /-- **Automatic continuity of Borel-measurable additive group homomorphisms.** Every
+compact Hausdorff group) to a separable topological group with {name}`OpensMeasurableSpace` (such as
+a Polish group or a separable metrizable Borel group) is continuous. -/
+@[to_additive /-- *Automatic continuity of Borel-measurable additive group homomorphisms.* Every
 Borel-measurable additive group homomorphism from a Baire Borel topological additive group (in
 particular any Polish additive group or any locally compact Hausdorff additive group) to a
-separable topological additive group with `OpensMeasurableSpace` is continuous. -/]
+separable topological additive group with {name}`OpensMeasurableSpace` is continuous. -/]
 theorem continuous_of_measurable_monoidHom [MeasurableSpace G] [BorelSpace G]
     [MeasurableSpace K] [OpensMeasurableSpace K] (f : F) (hf : Measurable f) :
     Continuous f :=

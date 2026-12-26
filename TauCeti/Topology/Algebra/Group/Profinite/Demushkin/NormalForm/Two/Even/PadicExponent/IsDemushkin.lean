@@ -10,24 +10,26 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.QInvariant
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.IsDemushkin
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.PadicExponent.Basic
 
-/-!
-# Demushkin recognition for the dyadic word with a `2`-adic exponent
+set_option doc.verso true
 
-The relator `x₁^{2+α} (x₁, x₂) x₃^q (x₃, x₄) ⋯` defines a Demushkin group of rank `n`
-when `n ≥ 2` is even and `α` and `q` are even. This includes both the finite levels
-`q = 2^f`, `f ≥ 1`, and the infinite level `q = 0`.
+/-!
+# Demushkin recognition for the dyadic word with a $`2`-adic exponent
+
+The relator $`x_1^{2+\alpha} (x_1, x_2) x_3^q (x_3, x_4) \cdots` defines a Demushkin group of rank
+$`n` when $`n \ge 2` is even and $`\alpha` and $`q` are even. This includes both the finite levels
+$`q = 2^f`, $`f \ge 1`, and the infinite level $`q = 0`.
 
 Reducing the exponents modulo four identifies its degree-one class with that of an existing
 natural-exponent even dyadic word. Its degree-one form is therefore nondegenerate, and Labute's
-criterion `TauCeti.isDemushkin_of_nondegenerate_degreeOneForm` applies to the presented group.
-When `α ∈ 4ℤ₂` and `q` is even, its torsion invariant is `q(G) = 2`: the exponent sum
-`2 + α` at the first generator is divisible by two but not by four. Its canonical character
-and the classification by orientation image can therefore be used without assuming that
-it is Demushkin.
+criterion {name}`TauCeti.isDemushkin_of_nondegenerate_degreeOneForm` applies to the presented group.
+When $`\alpha \in 4\mathbb{Z}_2` and $`q` is even, its torsion invariant is $`q(G) = 2`: the
+exponent sum $`2 + \alpha` at the first generator is divisible by two but not by four. Its canonical
+character and the classification by orientation image can therefore be used without assuming that it
+is Demushkin.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967),
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967),
   106–132, Proposition 3 and Theorem 3.
 -/
 
@@ -68,8 +70,9 @@ section Recognition
 
 variable {α : ℤ_[2]} {q n : ℕ}
 
-/-- The even dyadic normal form with a genuine `2`-adic exponent defines a Demushkin group
-of rank `n`, for `n ≥ 2` even and even `α` and `q`. The value `q = 0` is the infinite level. -/
+/-- The even dyadic normal form with a genuine $`2`-adic exponent defines a Demushkin group of rank
+{lean}`n`, for $`n \ge 2` even and even {lean}`α` and {lean}`q`. The value $`q = 0` is the infinite
+level. -/
 theorem isDemushkin_presentedProP_demushkinWordTwoEvenPadic (hn : Even n) (hn0 : n ≠ 0)
     (hα : 2 ∣ α) (hq : 2 ∣ q) :
     IsDemushkin 2 (presentedProP 2 (Fin n)
@@ -104,8 +107,8 @@ theorem isDemushkin_presentedProP_demushkinWordTwoEvenPadic (hn : Even n) (hn0 :
     (dvd_mul_right 2 β) (dvd_mul_right 2 c) ha hf hαa hqf]
   exact freeProP.nondegenerate_degreeOneForm_demushkinWordTwoEven hn ha hf
 
-/-- The rank of a Demushkin group presented by the even `2`-adic word is the number of
-generators whenever `α` and `q` are even: its presentation is minimal. -/
+/-- The rank of a Demushkin group presented by the even $`2`-adic word is the number of
+generators whenever {lean}`α` and {lean}`q` are even: its presentation is minimal. -/
 @[simp]
 theorem demushkinRank_presentedProP_demushkinWordTwoEvenPadic (hα : 2 ∣ α) (hq : 2 ∣ q)
     (hG : IsDemushkin 2 (presentedProP 2 (Fin n)
@@ -114,8 +117,8 @@ theorem demushkinRank_presentedProP_demushkinWordTwoEvenPadic (hα : 2 ∣ α) (
   simpa using demushkinRank_presentedProP (Set.singleton_subset_iff.2
     (demushkinWordTwoEvenPadic_mem_proPFrattini _ _ _ _ _ hα hq)) hG
 
-/-- The genuine `2`-adic normal form with `α ∈ 4ℤ₂` has torsion invariant
-`q(G) = 2`. -/
+/-- The genuine $`2`-adic normal form with $`\alpha \in 4\mathbb{Z}_2` has torsion invariant
+$`q(G) = 2`. -/
 @[simp]
 theorem demushkinQ_presentedProP_demushkinWordTwoEvenPadic (hα : 4 ∣ α)
     (hG : IsDemushkin 2 (presentedProP 2 (Fin n)

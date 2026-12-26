@@ -8,57 +8,70 @@ module
 public import TauCeti.Probability.Kernel.CondDistrib
 public import TauCeti.MeasureTheory.Measure.ProductKernel
 public import TauCeti.Probability.PopulationSampling.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonparametric bootstrap: the resampling kernel
 
-Given a sample `x : Fin n → E` of size `n > 0`, Efron's nonparametric bootstrap draws a resample
-`y : Fin m → E` of `m` independent values from the empirical distribution of `x`, that is, with
-replacement and uniformly from the sample points. The resampling kernel `bootstrapKernel n m` is
-this law as a kernel from the sample space `Fin n → E` to the resample space `Fin m → E`: the
-composite of the empirical measure `x ↦ empiricalMeasureOfFintype x` with the i.i.d. block kernel
-`P ↦ P^{⊗m}`. For `n = 0` there is no sample point to draw from, and the kernel is `0`.
+Given a sample {forward_lean (ns := TauCeti)}`(x : Fin n → E)` of size $`n > 0`, Efron's
+nonparametric bootstrap draws a resample {forward_lean (ns := TauCeti)}`(y : Fin m → E)` of $`m`
+independent values from the empirical distribution of $`x`, that is, with replacement and uniformly
+from the sample points. The resampling kernel {forward}`TauCeti.bootstrapKernel` applied to $`n` and
+$`m` is this law as a kernel from the sample space {forward_lean}`Fin n → E` to the resample space
+{forward_lean}`Fin m → E`: the composite of the empirical measure
+$`x \mapsto \operatorname{empiricalMeasureOfFintype}(x)` with the i.i.d. block kernel
+$`P \mapsto P^{\otimes m}`. For $`n = 0` there is no sample point to draw from, and the kernel is
+$`0`.
 
-The bootstrap law of a statistic `R x y` of the sample and the resample is the image
-`bootstrapLaw n m R x = (bootstrapKernel n m x).map (R x)`. Since the resampling law is carried by
-the `nᵐ` points `x ∘ k`, `k : Fin m → Fin n`, every map is almost everywhere measurable for it
-when `E` has measurable singletons, and then the bootstrap law is a finite average of Dirac masses
-over the index maps `k`, with no measurability hypothesis on `R`. When the value space `Y` of `R`
-also has measurable singletons, integrals against the bootstrap law are the corresponding finite
-averages.
+The bootstrap law of a statistic $`R(x, y)` of the sample and the resample is the image
+$`\operatorname{bootstrapLaw}(n, m, R, x) = R(x)_* \operatorname{bootstrapKernel}(n, m)(x)`
+({forward}`TauCeti.bootstrapLaw_def`). Since the resampling law is carried by
+the $`n^m` points $`x \circ k`, {forward_lean (ns := TauCeti)}`(k : Fin m → Fin n)`, every map is
+almost everywhere measurable for it when $`E` has measurable singletons, and then the bootstrap law
+is a finite average of Dirac masses over the index maps $`k`, with no measurability hypothesis on
+$`R`. When the value space $`Y` of $`R` also has measurable singletons, integrals against the
+bootstrap law are the corresponding finite averages.
 
-Under the joint law `Pⁿ ⊗ₘ bootstrapKernel n m` of the sample and the resample, the conditional
-distribution of the resample given the sample is the resampling kernel, so bootstrap laws are
-conditional laws given the data.
+Under the joint law $`P^n \otimes_{\mathrm{m}} \operatorname{bootstrapKernel}(n, m)` of the sample
+and the resample, the conditional distribution of the resample given the sample is the resampling
+kernel, so bootstrap laws are conditional laws given the data.
 
 ## Main definitions
 
-* `TauCeti.bootstrapKernel n m`: the resampling kernel `(Fin n → E) → (Fin m → E)`.
-* `TauCeti.bootstrapLaw n m R x`: the bootstrap law of the statistic `R` at the sample `x`.
+* {forward}`TauCeti.bootstrapKernel` applied to $`n` and $`m`: the resampling kernel
+  {forward_lean}`(Fin n → E) → (Fin m → E)`.
+* {forward}`TauCeti.bootstrapLaw` applied to $`n`, $`m`, $`R` and $`x`: the bootstrap law of the
+  statistic $`R` at the sample $`x`.
 
 ## Main results
 
-* `TauCeti.bootstrapKernel_apply`, `TauCeti.bootstrapKernel_zero`: the kernel at a sample is the
-  product of `m` copies of the empirical measure of the sample; for `n = 0` it is `0`.
-* `TauCeti.isMarkovKernel_bootstrapKernel`: the resampling kernel is a Markov kernel for `n ≠ 0`.
-* `TauCeti.bootstrapKernel_eq_map_uniformOn` and
-  `TauCeti.bootstrapKernel_eq_empiricalMeasureOfFintype`: the index form, the image of the
-  uniform law on `Fin m → Fin n` under `k ↦ x ∘ k`, which is the empirical measure of the `nᵐ`
-  resamples `x ∘ k`.
-* `TauCeti.aemeasurable_bootstrapKernel`: every map of the resample is almost everywhere
-  measurable when `E` has measurable singletons.
-* `TauCeti.bootstrapLaw_eq_empiricalMeasureOfFintype`, `TauCeti.bootstrapLaw_eq_sum_dirac`,
-  `TauCeti.integral_bootstrapLaw`, `TauCeti.isProbabilityMeasure_bootstrapLaw`: the bootstrap law
-  is the average `n^{-m} ∑_k δ_{R x (x ∘ k)}`, a probability measure, and, when `Y` has measurable
+* {forward}`TauCeti.bootstrapKernel_apply`, {forward}`TauCeti.bootstrapKernel_zero`: the kernel at a
+  sample is the product of $`m` copies of the empirical measure of the sample; for $`n = 0` it is
+  $`0`.
+* {forward}`TauCeti.isMarkovKernel_bootstrapKernel`: the resampling kernel is a Markov kernel for
+  $`n \ne 0`.
+* {forward}`TauCeti.bootstrapKernel_eq_map_uniformOn` and
+  {forward}`TauCeti.bootstrapKernel_eq_empiricalMeasureOfFintype`: the index form, the image of the
+  uniform law on {forward_lean}`Fin m → Fin n` under $`k \mapsto x \circ k`, which is the empirical
+  measure of the $`n^m` resamples $`x \circ k`.
+* {forward}`TauCeti.aemeasurable_bootstrapKernel`: every map of the resample is almost everywhere
+  measurable when $`E` has measurable singletons.
+* {forward}`TauCeti.bootstrapLaw_eq_empiricalMeasureOfFintype`,
+  {forward}`TauCeti.bootstrapLaw_eq_sum_dirac`, {forward}`TauCeti.integral_bootstrapLaw`,
+  {forward}`TauCeti.isProbabilityMeasure_bootstrapLaw`: the bootstrap law is the average
+  $`n^{-m} \sum_k \delta_{R x (x \circ k)}`, a probability measure, and, when $`Y` has measurable
   singletons, integrals against it are the corresponding finite averages.
-* `TauCeti.bootstrapKernel_index_form`: the index form together with these formulas.
-* `TauCeti.condDistrib_snd_fst_bootstrap`: the conditional distribution of the resample given
-  the sample under `Pⁿ ⊗ₘ bootstrapKernel n m` is the resampling kernel.
+* {forward}`TauCeti.bootstrapKernel_index_form`: the index form together with these formulas.
+* {forward}`TauCeti.condDistrib_snd_fst_bootstrap`: the conditional distribution of the resample
+  given the sample under $`P^n \otimes_{\mathrm{m}} \operatorname{bootstrapKernel}(n, m)` is the
+  resampling kernel.
 
 ## References
 
-* B. Efron, *Bootstrap methods: another look at the jackknife*, Ann. Statist. 7 (1979), 1–26.
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §23.1.
+* B. Efron, _Bootstrap methods: another look at the jackknife_, Ann. Statist. 7 (1979), 1–26.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §23.1.
 -/
 
 public section
@@ -72,22 +85,23 @@ namespace TauCeti
 
 variable {E Y : Type*} [MeasurableSpace E]
 
-/-- The nonparametric resampling kernel: at a sample `x : Fin n → E` of size `n > 0`, the law of
-`m` independent draws from the empirical distribution of `x`, that is, the product of `m` copies
-of `empiricalMeasureOfFintype x`. For `n = 0` it is the zero kernel. -/
+/-- The nonparametric resampling kernel: at a sample {forward_lean (ns := TauCeti)}`(x : Fin n → E)`
+of size $`n > 0`, the law of {lean}`m` independent draws from the empirical distribution of $`x`,
+that is, the product of {lean}`m` copies of $`\operatorname{empiricalMeasureOfFintype}(x)`. For
+$`n = 0` it is the zero kernel. -/
 def bootstrapKernel (n m : ℕ) : Kernel (Fin n → E) (Fin m → E) :=
   if h : n = 0 then 0 else
     have : NeZero n := ⟨h⟩
     (TauCeti.MeasureTheory.iidBlockKernel (Fin m)).comap empiricalMeasureOfFintype
       measurable_empiricalMeasureOfFintype
 
-/-- For an empty sample the resampling kernel is `0`. -/
+/-- For an empty sample the resampling kernel is $`0`. -/
 @[simp]
 theorem bootstrapKernel_zero (m : ℕ) : bootstrapKernel (E := E) 0 m = 0 := by
   simp [bootstrapKernel]
 
-/-- At a sample `x` of size `n ≠ 0`, the resampling kernel is the product of `m` copies of the
-empirical measure of `x`. -/
+/-- At a sample {lean}`x` of size $`n \ne 0`, the resampling kernel is the product of {lean}`m`
+copies of the empirical measure of {lean}`x`. -/
 theorem bootstrapKernel_apply {n : ℕ} [NeZero n] (m : ℕ) (x : Fin n → E) :
     bootstrapKernel n m x =
       (ProbabilityMeasure.pi fun _ : Fin m ↦ empiricalMeasureOfFintype x).toMeasure := by
@@ -98,7 +112,7 @@ theorem bootstrapKernel_apply {n : ℕ} [NeZero n] (m : ℕ) (x : Fin n → E) :
 instance {n : ℕ} [NeZero n] (m : ℕ) : IsMarkovKernel (bootstrapKernel (E := E) n m) :=
   ⟨fun x ↦ by rw [bootstrapKernel_apply]; infer_instance⟩
 
-/-- The resampling kernel is `0` for an empty sample and a Markov kernel otherwise. -/
+/-- The resampling kernel is $`0` for an empty sample and a Markov kernel otherwise. -/
 instance (n m : ℕ) : IsZeroOrMarkovKernel (bootstrapKernel (E := E) n m) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · rw [bootstrapKernel_zero]
@@ -106,28 +120,30 @@ instance (n m : ℕ) : IsZeroOrMarkovKernel (bootstrapKernel (E := E) n m) := by
   · have : NeZero n := ⟨hn.ne'⟩
     infer_instance
 
-/-- The resampling kernel is a Markov kernel for samples of size `n ≠ 0`; for `n = 0` it is the
-zero kernel (`bootstrapKernel_zero`). -/
+/-- The resampling kernel is a Markov kernel for samples of size $`n \ne 0`; for $`n = 0` it is the
+zero kernel ({name}`bootstrapKernel_zero`). -/
 theorem isMarkovKernel_bootstrapKernel (n m : ℕ) (hn : n ≠ 0) :
     IsMarkovKernel (bootstrapKernel (E := E) n m) :=
   have : NeZero n := ⟨hn⟩
   inferInstance
 
-/-- **Index form** of the resampling kernel: for a sample `x` of size `n ≠ 0`, it is the image of
-the uniform law on the index maps `k : Fin m → Fin n` under `k ↦ x ∘ k`. -/
+/-- *Index form* of the resampling kernel: for a sample {lean}`x` of size $`n \ne 0`, it is the
+image of the uniform law on the index maps {forward_lean (ns := TauCeti)}`(k : Fin m → Fin n)` under
+$`k \mapsto x \circ k`. -/
 theorem bootstrapKernel_eq_map_uniformOn {n : ℕ} [NeZero n] (m : ℕ) (x : Fin n → E) :
     bootstrapKernel n m x = (uniformOn (Set.univ : Set (Fin m → Fin n))).map (fun k ↦ x ∘ k) := by
   rw [bootstrapKernel_apply, pi_empiricalMeasureOfFintype_eq_map_uniformOn]
   simp only [Function.comp_def]
 
-/-- For a sample `x` of size `n ≠ 0`, the resampling kernel at `x` is the empirical measure of
-the `nᵐ` resamples `x ∘ k`, `k : Fin m → Fin n`, counted with multiplicity. -/
+/-- For a sample {lean}`x` of size $`n \ne 0`, the resampling kernel at {lean}`x` is the empirical
+measure of the $`n^m` resamples $`x \circ k`, {forward_lean (ns := TauCeti)}`(k : Fin m → Fin n)`,
+counted with multiplicity. -/
 theorem bootstrapKernel_eq_empiricalMeasureOfFintype {n : ℕ} [NeZero n] (m : ℕ) (x : Fin n → E) :
     bootstrapKernel n m x = empiricalMeasureOfFintype fun k : Fin m → Fin n ↦ x ∘ k := by
   rw [bootstrapKernel_eq_map_uniformOn, empiricalMeasureOfFintype_eq_map_uniformOn]
 
-/-- When `E` has measurable singletons, every map of the resample is almost everywhere measurable
-for the resampling law, which is carried by finitely many points. -/
+/-- When {lean}`E` has measurable singletons, every map of the resample is almost everywhere
+measurable for the resampling law, which is carried by finitely many points. -/
 @[fun_prop]
 theorem aemeasurable_bootstrapKernel [MeasurableSingletonClass E] [MeasurableSpace Y] (n m : ℕ)
     (x : Fin n → E) (F : (Fin m → E) → Y) : AEMeasurable F (bootstrapKernel n m x) := by
@@ -137,15 +153,15 @@ theorem aemeasurable_bootstrapKernel [MeasurableSingletonClass E] [MeasurableSpa
     rw [bootstrapKernel_eq_empiricalMeasureOfFintype]
     exact aemeasurable_empiricalMeasureOfFintype _ F
 
-/-- The bootstrap law of a statistic `R x y` of the sample `x` and the resample `y`: the image of
-the resampling law at `x` under `R x`. As a `Measure.map`, it is `0` when `R x` is not almost
-everywhere measurable for the resampling law, which cannot happen when `E` has measurable
-singletons (`aemeasurable_bootstrapKernel`). -/
+/-- The bootstrap law of a statistic $`R(x, y)` of the sample {lean}`x` and the resample $`y`: the
+image of the resampling law at {lean}`x` under {lean}`R x`. As a {name}`Measure.map`, it is $`0`
+when {lean}`R x` is not almost everywhere measurable for the resampling law, which cannot happen
+when {lean}`E` has measurable singletons ({name}`aemeasurable_bootstrapKernel`). -/
 def bootstrapLaw [MeasurableSpace Y] (n m : ℕ) (R : (Fin n → E) → (Fin m → E) → Y)
     (x : Fin n → E) : Measure Y :=
   (bootstrapKernel n m x).map (R x)
 
-/-- The defining formula of `TauCeti.bootstrapLaw`. -/
+/-- The defining formula of {name}`TauCeti.bootstrapLaw`. -/
 theorem bootstrapLaw_def [MeasurableSpace Y] (n m : ℕ) (R : (Fin n → E) → (Fin m → E) → Y)
     (x : Fin n → E) : bootstrapLaw n m R x = (bootstrapKernel n m x).map (R x) :=
   (rfl)
@@ -154,9 +170,9 @@ section MeasurableSingletonClass
 
 variable [MeasurableSingletonClass E] [MeasurableSpace Y]
 
-/-- When `E` has measurable singletons, the bootstrap law at a sample of size `n ≠ 0` is the
-empirical measure of the `nᵐ` values `R x (x ∘ k)`, `k : Fin m → Fin n`, for every statistic
-`R`. -/
+/-- When {lean}`E` has measurable singletons, the bootstrap law at a sample of size $`n \ne 0` is
+the empirical measure of the $`n^m` values $`R x (x \circ k)`,
+{forward_lean (ns := TauCeti)}`(k : Fin m → Fin n)`, for every statistic {lean}`R`. -/
 theorem bootstrapLaw_eq_empiricalMeasureOfFintype {n : ℕ} [NeZero n] (m : ℕ)
     (R : (Fin n → E) → (Fin m → E) → Y) (x : Fin n → E) :
     bootstrapLaw n m R x = empiricalMeasureOfFintype fun k : Fin m → Fin n ↦ R x (x ∘ k) := by
@@ -164,17 +180,17 @@ theorem bootstrapLaw_eq_empiricalMeasureOfFintype {n : ℕ} [NeZero n] (m : ℕ)
     map_empiricalMeasureOfFintype_of_measurableSingletonClass]
   simp only [Function.comp_def]
 
-/-- When `E` has measurable singletons, the bootstrap law of every statistic at a sample of size
-`n ≠ 0` is a probability measure. -/
+/-- When {lean}`E` has measurable singletons, the bootstrap law of every statistic at a sample of
+size $`n \ne 0` is a probability measure. -/
 instance isProbabilityMeasure_bootstrapLaw {n : ℕ} [NeZero n] (m : ℕ)
     (R : (Fin n → E) → (Fin m → E) → Y) (x : Fin n → E) :
     IsProbabilityMeasure (bootstrapLaw n m R x) := by
   rw [bootstrapLaw_eq_empiricalMeasureOfFintype]
   infer_instance
 
-/-- When `E` has measurable singletons, the bootstrap law at a sample of size `n ≠ 0` is the
-average `n^{-m} ∑_k δ_{R x (x ∘ k)}` of the Dirac masses at the `nᵐ` resampled values. For
-`n = m = 0` the left side is `0` and the right side is a Dirac mass. -/
+/-- When {lean}`E` has measurable singletons, the bootstrap law at a sample of size $`n \ne 0` is
+the average $`n^{-m} \sum_k \delta_{R x (x \circ k)}` of the Dirac masses at the $`n^m` resampled
+values. For $`n = m = 0` the left side is $`0` and the right side is a Dirac mass. -/
 theorem bootstrapLaw_eq_sum_dirac {n : ℕ} (hn : n ≠ 0) (m : ℕ)
     (R : (Fin n → E) → (Fin m → E) → Y) (x : Fin n → E) :
     bootstrapLaw n m R x =
@@ -184,9 +200,9 @@ theorem bootstrapLaw_eq_sum_dirac {n : ℕ} (hn : n ≠ 0) (m : ℕ)
     Finset.smul_sum]
   simp
 
-/-- When `E` and `Y` have measurable singletons, the integral of any function `h` against the
-bootstrap law at a sample of size `n ≠ 0` is the finite average `n^{-m} ∑_k h (R x (x ∘ k))`; no
-measurability of `h` or `R` is needed. -/
+/-- When {lean}`E` and {lean}`Y` have measurable singletons, the integral of any function {lean}`h`
+against the bootstrap law at a sample of size $`n \ne 0` is the finite average
+$`n^{-m} \sum_k h (R x (x \circ k))`; no measurability of {lean}`h` or {lean}`R` is needed. -/
 theorem integral_bootstrapLaw [MeasurableSingletonClass Y] {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] {n : ℕ} (hn : n ≠ 0) (m : ℕ)
     (R : (Fin n → E) → (Fin m → E) → Y) (x : Fin n → E) (h : Y → G) :
@@ -197,12 +213,13 @@ theorem integral_bootstrapLaw [MeasurableSingletonClass Y] {G : Type*} [NormedAd
     integral_empiricalFiniteMeasure_of_measurableSingletonClass]
   simp
 
-/-- **Index form and resampling formulas.** For a sample `x` of size `n ≠ 0`, the resampling law
-at `x` is the image of the uniform law on the index maps `Fin m → Fin n` under `k ↦ x ∘ k`. When
-`E` and `Y` have measurable singletons, moreover every map of the resample is almost everywhere
-measurable for it, the bootstrap law of a statistic `R` is the average of the Dirac masses at
-the `nᵐ` resampled values `R x (x ∘ k)`, and real integrals against it are the corresponding
-finite averages; none of this needs a measurability hypothesis on `R`. -/
+/-- *Index form and resampling formulas.* For a sample {lean}`x` of size $`n \ne 0`, the resampling
+law at {lean}`x` is the image of the uniform law on the index maps {lean}`Fin m → Fin n` under
+$`k \mapsto x \circ k`. When {lean}`E` and {lean}`Y` have measurable singletons, moreover every map
+of the resample is almost everywhere measurable for it, the bootstrap law of a statistic {lean}`R`
+is the average of the Dirac masses at the $`n^m` resampled values $`R x (x \circ k)`, and real
+integrals against it are the corresponding finite averages; none of this needs a measurability
+hypothesis on {lean}`R`. -/
 theorem bootstrapKernel_index_form [MeasurableSingletonClass Y] (n m : ℕ) (hn : n ≠ 0)
     (R : (Fin n → E) → (Fin m → E) → Y) (x : Fin n → E) :
     bootstrapKernel n m x = (uniformOn (Set.univ : Set (Fin m → Fin n))).map (fun k ↦ x ∘ k) ∧
@@ -217,11 +234,12 @@ theorem bootstrapKernel_index_form [MeasurableSingletonClass Y] (n m : ℕ) (hn 
 
 end MeasurableSingletonClass
 
-/-- **The bootstrap law is a conditional law.** For a standard Borel space `E` and a finite
-measure `P` on `E`, under the joint law `Pⁿ ⊗ₘ bootstrapKernel n m` of the sample and the
-resample, the conditional distribution of the resample given the sample is the resampling kernel,
-`Pⁿ`-almost everywhere. The Markov instance holds exactly for `n ≠ 0`
-(`isMarkovKernel_bootstrapKernel`). -/
+/-- *The bootstrap law is a conditional law.* For a standard Borel space {lean}`E` and a finite
+measure {lean}`P` on {lean}`E`, under the joint law
+$`P^n \otimes_{\mathrm{m}} \operatorname{bootstrapKernel}(n, m)` of the sample and the resample, the
+conditional distribution of the resample given the sample is the resampling kernel, $`P^n`-almost
+everywhere. The Markov instance holds exactly for $`n \ne 0`
+({name}`isMarkovKernel_bootstrapKernel`). -/
 theorem condDistrib_snd_fst_bootstrap [StandardBorelSpace E] [Nonempty E] (n m : ℕ)
     [IsMarkovKernel (bootstrapKernel (E := E) n m)] (P : Measure E) [IsFiniteMeasure P] :
     let J := (Measure.pi fun _ : Fin n ↦ P) ⊗ₘ bootstrapKernel n m

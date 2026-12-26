@@ -12,76 +12,93 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import TauCeti.GroupTheory.Automorphism.Outer.Basic
 public import TauCeti.Topology.Algebra.Group.Basic
 import TauCeti.GroupTheory.GroupAction.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous automorphisms and continuous outer automorphisms
 
-For a topological magma `G`, the continuous multiplicative self-isomorphisms `G ≃ₜ* G` form a
-group under composition, `ContinuousAut G`. Its multiplication is `(φ * ψ) x = φ (ψ x)`, matching
-Mathlib's `MulAut`, and forgetting continuity is an injective homomorphism
-`ContinuousAut.toMulAut : ContinuousAut G →* MulAut G`.
+For a topological magma $`G`, the continuous multiplicative self-isomorphisms of $`G` (elements of
+{name}`ContinuousMulEquiv` from $`G` to itself) form a group under composition,
+{forward}`TauCeti.ContinuousAut` of $`G`. Its multiplication is
+$`(\varphi \cdot \psi)(x) = \varphi(\psi(x))`, matching Mathlib's {name}`MulAut`, and forgetting
+continuity is an injective homomorphism {forward}`TauCeti.ContinuousAut.toMulAut` from
+{forward}`TauCeti.ContinuousAut` of $`G` to {name}`MulAut` of $`G`.
 
-The group `ContinuousAut G` acts faithfully on `G` by evaluation. This is a
-`MulDistribMulAction`, and each individual automorphism acts continuously.
+The group {forward}`TauCeti.ContinuousAut` of $`G` acts faithfully on $`G` by evaluation. This is a
+{name}`MulDistribMulAction`, and each individual automorphism acts continuously.
 
-When `G` is a group whose multiplication is separately continuous, every inner automorphism
-`x ↦ g * x * g⁻¹` is continuous, which gives the homomorphism
-`ContinuousAut.conj : G →* ContinuousAut G`, lifting `MulAut.conj`. Its kernel is the centre of `G`
-and its range is normal, so the quotient `ContinuousOut G` is the group of continuous outer
-automorphisms. An automorphism that is inner as an abstract automorphism is the continuous inner
-automorphism by the same element, so its class in `ContinuousOut G` is trivial.
+When $`G` is a group whose multiplication is separately continuous, every inner automorphism
+$`x \mapsto g \cdot x \cdot g^{-1}` is continuous, which gives the homomorphism
+{forward}`TauCeti.ContinuousAut.conj` from $`G` to {forward}`TauCeti.ContinuousAut` of $`G`,
+lifting {name}`MulAut.conj`. Its kernel is the centre of $`G` and its range is normal, so the
+quotient {forward}`TauCeti.ContinuousOut` of $`G` is the group of continuous outer automorphisms.
+An automorphism that is inner as an abstract automorphism is the continuous inner automorphism by
+the same element, so its class in {forward}`TauCeti.ContinuousOut` of $`G` is trivial.
 
-More generally, conjugation by `g` restricts to a continuous automorphism of every normal subgroup
-`N`, which gives `ContinuousAut.conjNormal : G →* ContinuousAut N`, lifting `MulAut.conjNormal`,
-with kernel the centralizer of `N`.
+More generally, conjugation by $`g` restricts to a continuous automorphism of every normal subgroup
+$`N`, which gives {forward}`TauCeti.ContinuousAut.conjNormal`, a monoid homomorphism from $`G` to
+{forward}`TauCeti.ContinuousAut` of $`N`, lifting {name}`MulAut.conjNormal`, with kernel the
+centralizer of $`N`.
 
-For a profinite group an abstract automorphism need not be continuous, so `ContinuousAut G` can be
-a proper subgroup of `MulAut G`. It is the group on which the congruence topology of a
-profinite group is placed, and `ContinuousOut G` is the target of outer actions such as the
-outer Galois action on a profinite fundamental group.
+For a profinite group an abstract automorphism need not be continuous, so
+{forward}`TauCeti.ContinuousAut` of $`G` can be a proper subgroup of {name}`MulAut` of $`G`. It is
+the group on which the congruence topology of a profinite group is placed, and
+{forward}`TauCeti.ContinuousOut` of $`G` is the target of outer actions such as the outer Galois
+action on a profinite fundamental group.
 
 ## Main definitions
 
-* `TauCeti.ContinuousAut G`: the group `G ≃ₜ* G` of continuous automorphisms.
-* `TauCeti.ContinuousAut.toMulAut`: the forgetful homomorphism `ContinuousAut G →* MulAut G`.
-* `TauCeti.ContinuousAut.smul_def`: the action of a continuous automorphism is evaluation.
-* `TauCeti.ContinuousAut.conj`: the inner automorphisms, `conj g x = g * x * g⁻¹`.
-* `TauCeti.ContinuousAut.conjNormal`: conjugation on a normal subgroup,
-  `conjNormal g n = g * n * g⁻¹`.
-* `TauCeti.ContinuousOut G`: the quotient of `ContinuousAut G` by the inner automorphisms, with
-  quotient map `TauCeti.ContinuousOut.mk`.
-* `TauCeti.ContinuousOut.mulEquivOfIsMulCommutative`: for commutative `G`, the outer automorphism
-  group is the automorphism group.
+* {forward}`TauCeti.ContinuousAut` of $`G`: the group of continuous automorphisms
+  ({name}`ContinuousMulEquiv` from $`G` to itself).
+* {forward}`TauCeti.ContinuousAut.toMulAut`: the forgetful homomorphism from
+  {forward}`TauCeti.ContinuousAut` of $`G` to {name}`MulAut` of $`G`.
+* {forward}`TauCeti.ContinuousAut.smul_def`: the action of a continuous automorphism is evaluation.
+* {forward}`TauCeti.ContinuousAut.conj`: the inner automorphisms,
+  $`\operatorname{conj}(g)(x) = g \cdot x \cdot g^{-1}`.
+* {forward}`TauCeti.ContinuousAut.conjNormal`: conjugation on a normal subgroup,
+  $`\operatorname{conjNormal}(g)(n) = g \cdot n \cdot g^{-1}`.
+* {forward}`TauCeti.ContinuousOut` of $`G`: the quotient of
+  {forward}`TauCeti.ContinuousAut` of $`G` by the inner automorphisms, with quotient map
+  {forward}`TauCeti.ContinuousOut.mk`.
+* {forward}`TauCeti.ContinuousOut.mulEquivOfIsMulCommutative`: for commutative $`G`, the outer
+  automorphism group is the automorphism group.
 
 ## Main results
 
-* `TauCeti.ContinuousAut.toMulAut_injective`: a continuous automorphism is determined by its
-  underlying abstract automorphism.
-* `TauCeti.ContinuousAut.ker_conj`: the kernel of `conj` is the centre of `G`, so `conj` is
-  injective exactly when the centre is trivial (`conj_injective_iff`) and trivial exactly when `G`
-  is commutative (`range_conj_eq_bot_iff`).
-* `TauCeti.ContinuousAut.ker_conjNormal`: the kernel of conjugation on a normal subgroup `N` is
-  the centralizer of `N`.
-* `TauCeti.ContinuousAut.conjNormal_coe`: conjugation by an element of `N` is the inner
-  automorphism of `N` by that element.
-* `TauCeti.ContinuousAut.mul_conj_mul_inv`: `φ * conj g * φ⁻¹ = conj (φ g)`, so the range of
-  `conj` is normal.
-* `TauCeti.ContinuousAut.eq_conj_of_toMulAut_eq_conj`: an automorphism that is inner as an abstract
-  automorphism is the continuous inner automorphism.
-* `TauCeti.ContinuousOut.mk_eq_one_iff`: the class of `φ` in `ContinuousOut G` is trivial exactly
-  when the underlying abstract automorphism is inner.
+* {forward}`TauCeti.ContinuousAut.toMulAut_injective`: a continuous automorphism is determined by
+  its underlying abstract automorphism.
+* {forward}`TauCeti.ContinuousAut.ker_conj`: the kernel of
+  {forward (full := TauCeti.ContinuousAut.conj)}`conj` is the centre of $`G`, so
+  {forward (full := TauCeti.ContinuousAut.conj)}`conj` is injective exactly when the centre is
+  trivial ({forward (full := TauCeti.ContinuousAut.conj_injective_iff)}`conj_injective_iff`) and
+  trivial exactly when $`G` is commutative
+  ({forward (full := TauCeti.ContinuousAut.range_conj_eq_bot_iff)}`range_conj_eq_bot_iff`).
+* {forward}`TauCeti.ContinuousAut.ker_conjNormal`: the kernel of conjugation on a normal subgroup
+  $`N` is the centralizer of $`N`.
+* {forward}`TauCeti.ContinuousAut.conjNormal_coe`: conjugation by an element of $`N` is the inner
+  automorphism of $`N` by that element.
+* {forward}`TauCeti.ContinuousAut.mul_conj_mul_inv`:
+  $`\varphi \cdot \operatorname{conj}(g) \cdot \varphi^{-1} = \operatorname{conj}(\varphi(g))`, so
+  the range of {forward (full := TauCeti.ContinuousAut.conj)}`conj` is normal.
+* {forward}`TauCeti.ContinuousAut.eq_conj_of_toMulAut_eq_conj`: an automorphism that is inner as an
+  abstract automorphism is the continuous inner automorphism.
+* {forward}`TauCeti.ContinuousOut.mk_eq_one_iff`: the class of $`\varphi` in
+  {forward}`TauCeti.ContinuousOut` of $`G` is trivial exactly when the underlying abstract
+  automorphism is inner.
 
 ## References
 
-* L. Ribes, P. Zalesskii, *Profinite Groups*, 2nd ed., §4.4.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, 2nd ed., §4.4.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The group of continuous automorphisms of a topological magma `G`: the continuous
-multiplicative isomorphisms `G ≃ₜ* G`, under composition. -/
+/-- The group of continuous automorphisms of a topological magma {lean}`G`: the continuous
+multiplicative isomorphisms {lean}`G ≃ₜ* G`, under composition. -/
 abbrev ContinuousAut (G : Type*) [Mul G] [TopologicalSpace G] :=
   G ≃ₜ* G
 
@@ -91,8 +108,9 @@ section Mul
 
 variable (G : Type*) [Mul G] [TopologicalSpace G]
 
-/-- Continuous automorphisms form a group under composition: `φ * ψ = ψ.trans φ`, so that
-`(φ * ψ) x = φ (ψ x)` as for `MulAut`. -/
+/-- Continuous automorphisms form a group under composition: $`\varphi \cdot \psi` is
+{name}`ContinuousMulEquiv.trans` applied to $`\psi` and $`\varphi`, so that
+$`(\varphi \cdot \psi)(x) = \varphi(\psi(x))` as for {name}`MulAut`. -/
 instance : Group (ContinuousAut G) where
   mul φ ψ := ψ.trans φ
   one := ContinuousMulEquiv.refl G
@@ -181,7 +199,8 @@ section Group
 variable {G : Type*} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 /-- The inner automorphisms of a group with separately continuous multiplication:
-`conj g x = g * x * g⁻¹`. This lifts `MulAut.conj` along `toMulAut` (`toMulAut_conj`). -/
+$`\operatorname{conj}(g)(x) = g \cdot x \cdot g^{-1}`. This lifts {name}`MulAut.conj` along
+{name}`toMulAut` ({forward}`toMulAut_conj`). -/
 def conj : G →* ContinuousAut G where
   toFun g :=
     { MulAut.conj g with
@@ -214,7 +233,7 @@ theorem toMulAut_conj (g : G) : toMulAut (conj g) = MulAut.conj g :=
   (rfl)
 
 /-- Forgetting continuity of an inner automorphism gives abstract conjugation. This form
-applies to the underlying equivalence without unfolding `toMulAut`. -/
+applies to the underlying equivalence without unfolding {name}`toMulAut`. -/
 @[simp]
 theorem toMulEquiv_conj (g : G) : (conj g : G ≃* G) = MulAut.conj g :=
   toMulAut_conj g
@@ -229,14 +248,14 @@ theorem conj_injective_iff :
     Function.Injective (conj : G →* ContinuousAut G) ↔ Subgroup.center G = ⊥ := by
   rw [← MonoidHom.ker_eq_bot_iff, ker_conj]
 
-/-- Every inner automorphism is trivial exactly when `G` is commutative. -/
+/-- Every inner automorphism is trivial exactly when {lean}`G` is commutative. -/
 theorem range_conj_eq_bot_iff :
     (conj : G →* ContinuousAut G).range = ⊥ ↔ IsMulCommutative G := by
   rw [MonoidHom.range_eq_bot_iff, ← MonoidHom.ker_eq_top_iff, ker_conj,
     Subgroup.center_eq_top_iff]
 
-/-- Conjugating an inner automorphism by a continuous automorphism `φ` gives the inner
-automorphism by the image under `φ`. -/
+/-- Conjugating an inner automorphism by a continuous automorphism {lean}`φ` gives the inner
+automorphism by the image under {lean}`φ`. -/
 theorem mul_conj_mul_inv (φ : ContinuousAut G) (g : G) : φ * conj g * φ⁻¹ = conj (φ g) := by
   ext x
   simp
@@ -263,9 +282,9 @@ section Normal
 
 variable {N : Subgroup G} [N.Normal]
 
-/-- Conjugation of `G` on a normal subgroup `N`, as continuous automorphisms of `N` with the
-subspace topology: `conjNormal g n = g * n * g⁻¹`. This lifts `MulAut.conjNormal` along `toMulAut`
-(`toMulAut_conjNormal`). -/
+/-- Conjugation of {lean}`G` on a normal subgroup {lean}`N`, as continuous automorphisms of
+{lean}`N` with the subspace topology: $`\operatorname{conjNormal}(g)(n) = g \cdot n \cdot g^{-1}`.
+This lifts {name}`MulAut.conjNormal` along {name}`toMulAut` ({forward}`toMulAut_conjNormal`). -/
 def conjNormal : G →* ContinuousAut N where
   toFun g :=
     { MulAut.conjNormal g with
@@ -294,12 +313,13 @@ theorem toMulAut_conjNormal (g : G) :
     toMulAut (conjNormal g : ContinuousAut N) = MulAut.conjNormal g :=
   (rfl)
 
-/-- Conjugation by an element of `N` is the inner automorphism of `N` by that element. -/
+/-- Conjugation by an element of {lean}`N` is the inner automorphism of {lean}`N` by that element.
+-/
 @[simp]
 theorem conjNormal_coe (n : N) : conjNormal (n : G) = conj n :=
   ContinuousMulEquiv.ext fun m ↦ Subtype.ext (by simp)
 
-/-- The kernel of conjugation on a normal subgroup `N` is the centralizer of `N`. -/
+/-- The kernel of conjugation on a normal subgroup {lean}`N` is the centralizer of {lean}`N`. -/
 theorem ker_conjNormal :
     (conjNormal : G →* ContinuousAut N).ker = Subgroup.centralizer (N : Set G) := by
   rw [← MonoidHom.ker_comp_of_injective _ _ toMulAut_injective,
@@ -312,8 +332,8 @@ end Group
 
 end ContinuousAut
 
-/-- The group of continuous outer automorphisms of `G`: continuous automorphisms modulo the inner
-ones. -/
+/-- The group of continuous outer automorphisms of {lean}`G`: continuous automorphisms modulo the
+inner ones. -/
 abbrev ContinuousOut (G : Type*) [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G] :=
   ContinuousAut G ⧸ (ContinuousAut.conj : G →* ContinuousAut G).range
 
@@ -330,15 +350,15 @@ abbrev mk : ContinuousAut G →* ContinuousOut G :=
 theorem mk_conj (g : G) : ((ContinuousAut.conj g : ContinuousAut G) : ContinuousOut G) = 1 :=
   (QuotientGroup.eq_one_iff _).mpr ⟨g, rfl⟩
 
-/-- The class of a continuous automorphism in `ContinuousOut G` is trivial exactly when its
+/-- The class of a continuous automorphism in {lean}`ContinuousOut G` is trivial exactly when its
 underlying abstract automorphism is inner. -/
 theorem mk_eq_one_iff {φ : ContinuousAut G} :
     mk φ = 1 ↔ ContinuousAut.toMulAut φ ∈ (MulAut.conj : G →* MulAut G).range := by
   rw [ContinuousAut.toMulAut_mem_range_conj_iff]
   exact QuotientGroup.eq_one_iff φ
 
-/-- For commutative `G` every inner automorphism is trivial, so the continuous outer automorphism
-group is the continuous automorphism group. -/
+/-- For commutative {lean}`G` every inner automorphism is trivial, so the continuous outer
+automorphism group is the continuous automorphism group. -/
 def mulEquivOfIsMulCommutative [IsMulCommutative G] : ContinuousOut G ≃* ContinuousAut G :=
   (QuotientGroup.quotientMulEquivOfEq
     (ContinuousAut.range_conj_eq_bot_iff.mpr inferInstance)).trans QuotientGroup.quotientBot

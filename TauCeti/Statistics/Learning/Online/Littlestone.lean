@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.Set.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shattered mistake trees
 
-`Set.IsShatteredTree` expresses that a class of Boolean classifiers realizes every answer path
-through a tree to a given depth. Paths are represented as tuples and converted to lists by
-`List.ofFn`. Shattering is preserved by enlarging the class (`Set.IsShatteredTree.mono`) and by
-decreasing the depth (`Set.IsShatteredTree.of_le`).
+{forward}`Set.IsShatteredTree` expresses that a class of Boolean classifiers realizes every answer
+path through a tree to a given depth. Paths are represented as tuples and converted to lists by
+{name}`List.ofFn`. Shattering is preserved by enlarging the class
+({forward}`Set.IsShatteredTree.mono`) and by decreasing the depth
+({forward}`Set.IsShatteredTree.of_le`).
 -/
 
 public section
@@ -23,10 +27,10 @@ namespace Set
 
 variable {X : Type*}
 
-/-- A class `H` shatters the tree `t` to depth `d` if every Boolean path `y` is realized by some
-`h ∈ H`: at step `i`, the node is indexed by the first `i` answers and `h` gives the next
-answer `y i`. See Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014),
-Definition 21.4. -/
+/-- A class {lean}`H` shatters the tree {lean}`t` to depth {lean}`d` if every Boolean path $`y` is
+realized by some $`h \in H`: at step $`i`, the node is indexed by the first $`i` answers and $`h`
+gives the next answer $`y(i)`. See Shalev-Shwartz and Ben-David, _Understanding Machine Learning_
+(2014), Definition 21.4. -/
 def IsShatteredTree (H : Set (X → Bool)) (d : ℕ) (t : List Bool → X) : Prop :=
   ∀ y : Fin d → Bool, ∃ h ∈ H, ∀ i : Fin d, h (t ((List.ofFn y).take i)) = y i
 
@@ -39,8 +43,9 @@ theorem IsShatteredTree.iff_forall :
       ∀ y : Fin d → Bool, ∃ h ∈ H, ∀ i : Fin d, h (t ((List.ofFn y).take i)) = y i :=
   Iff.rfl
 
-/-- If all nodes at level `i < d` carry `x i`, shattering the tree to depth `d` is equivalent
-to realizing every labelling of `x`. The values of the tree from level `d` onwards are free. -/
+/-- If all nodes at level $`i < d` carry $`x(i)`, shattering the tree to depth {lean}`d` is
+equivalent to realizing every labelling of {lean}`x`. The values of the tree from level {lean}`d`
+onwards are free. -/
 theorem isShatteredTree_iff_of_constant_on_levels {x : Fin d → X}
     (ht : ∀ (i : Fin d) (l : List Bool), l.length = i → t l = x i) :
     H.IsShatteredTree d t ↔ ∀ y : Fin d → Bool, ∃ h ∈ H, ∀ i, h (x i) = y i := by
@@ -48,10 +53,10 @@ theorem isShatteredTree_iff_of_constant_on_levels {x : Fin d → X}
     ht i _ (by simp [List.length_take])
   simp only [IsShatteredTree.iff_forall, hnode]
 
-/-- A shattered tree constant on each level below `d` exists exactly when there is an instance
-for the root and a sequence of `d` instances on which `H` realizes every labelling.
+/-- A shattered tree constant on each level below {lean}`d` exists exactly when there is an instance
+for the root and a sequence of {lean}`d` instances on which {lean}`H` realizes every labelling.
 The root condition matters only at depth zero. For the construction from a sequence, see
-Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), Theorem 21.9. -/
+Shalev-Shwartz and Ben-David, _Understanding Machine Learning_ (2014), Theorem 21.9. -/
 theorem exists_isShatteredTree_constant_on_levels_iff :
     (∃ t, H.IsShatteredTree d t ∧
       ∀ l r : List Bool, l.length < d → l.length = r.length → t l = t r) ↔
@@ -69,7 +74,7 @@ theorem exists_isShatteredTree_constant_on_levels_iff :
     intro i l hl
     simpa only [Function.comp_apply, hl] using congrFun hf i
 
-/-- At depth zero, shattering requires only that the class `H` have a member. -/
+/-- At depth zero, shattering requires only that the class {lean}`H` have a member. -/
 @[simp]
 theorem isShatteredTree_zero_iff : H.IsShatteredTree 0 t ↔ H.Nonempty := by
   rw [IsShatteredTree.iff_forall]
@@ -80,7 +85,8 @@ theorem isShatteredTree_zero_iff : H.IsShatteredTree 0 t ↔ H.Nonempty := by
   · rintro ⟨h, hh⟩ _
     exact ⟨h, hh, fun i ↦ Fin.elim0 i⟩
 
-/-- A tree shattered by `H` to depth `d` is also shattered by any superclass `K`. -/
+/-- A tree shattered by {lean}`H` to depth {lean}`d` is also shattered by any superclass {lean}`K`.
+-/
 theorem IsShatteredTree.mono (ht : H.IsShatteredTree d t) (hHK : H ⊆ K) :
     K.IsShatteredTree d t := by
   rw [IsShatteredTree.iff_forall] at ht ⊢
@@ -88,7 +94,8 @@ theorem IsShatteredTree.mono (ht : H.IsShatteredTree d t) (hHK : H ⊆ K) :
   obtain ⟨h, hh, hy⟩ := ht y
   exact ⟨h, hHK hh, hy⟩
 
-/-- If `H` shatters `t` to depth `d`, then it shatters the same tree to every depth `e ≤ d`. -/
+/-- If {lean}`H` shatters {lean}`t` to depth {lean}`d`, then it shatters the same tree to every
+depth $`e \le d`. -/
 theorem IsShatteredTree.of_le {e : ℕ} (ht : H.IsShatteredTree d t) (hed : e ≤ d) :
     H.IsShatteredTree e t := by
   have truncateSucc {n : ℕ} (hs : H.IsShatteredTree (n + 1) t) : H.IsShatteredTree n t := by

@@ -6,51 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous multiplication on subgroups, closed centers, and compact conjugation
 
 A subgroup inherits continuous or separately continuous multiplication for the subspace topology.
 Mathlib provides these instances for submonoids, but instance search does not see a subgroup as a
-submonoid, so the subgroup instances are registered separately. Likewise, every `SubgroupClass`
-subobject of a topological group inherits `IsTopologicalGroup`.
+submonoid, so the subgroup instances are registered separately. Likewise, every
+{name}`SubgroupClass` subobject of a topological group inherits {name}`IsTopologicalGroup`.
 
 In a Hausdorff magma with separately continuous multiplication the center is closed, next to
-Mathlib's `Set.isClosed_centralizer`: each defining identity of a central element is an
+Mathlib's {name}`Set.isClosed_centralizer`: each defining identity of a central element is an
 equality of continuous functions of it.
 
 Over a compact subset of a topological group, conjugation is equicontinuous at the identity: for
-every identity neighbourhood `U`, a smaller identity neighbourhood `V` satisfies
-`x * y * x⁻¹ ∈ U` for all `x` in the compact set and `y ∈ V`.
+every identity neighbourhood $`U`, a smaller identity neighbourhood $`V` satisfies
+$`x \cdot y \cdot x^{-1} \in U` for all $`x` in the compact set and $`y \in V`.
 
-If the quotient `(x, y) ↦ u₁ x / u₂ y` of two maps from nonempty spaces is continuous, each map is
-continuous, being recovered from it by fixing the other variable.
+If the quotient $`(x, y) \mapsto u_1 x / u_2 y` of two maps from nonempty spaces is continuous, each
+map is continuous, being recovered from it by fixing the other variable.
 
 ## Main results
 
-* `Subgroup.separatelyContinuousMul`: a subgroup inherits `SeparatelyContinuousMul`.
-* `Subgroup.continuousMul`: a subgroup inherits `ContinuousMul`, without continuity of inversion.
-* `SubgroupClass.isTopologicalGroup` / `AddSubgroupClass.isTopologicalAddGroup`: every
-  `SubgroupClass` (or `AddSubgroupClass`) subobject of a topological group inherits
-  `IsTopologicalGroup` (or `IsTopologicalAddGroup`).
-* `Set.isClosed_center`: the center of a Hausdorff magma with separately continuous
+* {forward}`Subgroup.separatelyContinuousMul`: a subgroup inherits {name}`SeparatelyContinuousMul`.
+* {forward}`Subgroup.continuousMul`: a subgroup inherits {name}`ContinuousMul`, without continuity
+  of inversion.
+* {forward}`SubgroupClass.isTopologicalGroup` / {forward}`AddSubgroupClass.isTopologicalAddGroup`:
+  every {name}`SubgroupClass` (or {name}`AddSubgroupClass`) subobject of a topological group
+  inherits {name}`IsTopologicalGroup` (or {name}`IsTopologicalAddGroup`).
+* {forward}`Set.isClosed_center`: the center of a Hausdorff magma with separately continuous
   multiplication is closed.
-* `IsCompact.exists_nhds_one_conj_subset` / `IsCompact.exists_nhds_zero_conj_subset`:
-  equicontinuity of conjugation over a compact set at the identity.
-* `TauCeti.continuous_and_continuous_of_continuous_div` /
-  `TauCeti.continuous_and_continuous_of_continuous_sub`: maps whose quotient (or difference) on a
-  product of nonempty spaces is continuous are continuous.
-* `TauCeti.tendsto_of_tendsto_map_nhds`: convergence `Filter.Tendsto a l (𝓝 (c x))` along an
-  arbitrary filter `l` when `Filter.Tendsto frob l (Filter.map j (𝓝 x))`, `c` is continuous at `x`,
-  and for each neighborhood `U` of `0`, eventually `c z - a y ∈ U` along `l` for every `z` with
-  `j z = frob y`.
+* {forward}`IsCompact.exists_nhds_one_conj_subset` /
+  {forward}`IsCompact.exists_nhds_zero_conj_subset`: equicontinuity of conjugation over a compact
+  set at the identity.
+* {forward}`TauCeti.continuous_and_continuous_of_continuous_div` /
+  {forward}`TauCeti.continuous_and_continuous_of_continuous_sub`: maps whose quotient (or
+  difference) on a product of nonempty spaces is continuous are continuous.
+* {forward}`TauCeti.tendsto_of_tendsto_map_nhds`: convergence
+  $`\operatorname{Tendsto}(a, l, \mathcal{N}(c(x)))` along an arbitrary filter $`l` when
+  $`\operatorname{Tendsto}(\operatorname{frob}, l, \operatorname{map}(j, \mathcal{N}(x)))`, $`c` is
+  continuous at $`x`, and for each neighborhood $`U` of $`0`, eventually $`c z - a y \in U` along
+  $`l` for every $`z` with $`j(z) = \operatorname{frob}(y)`.
 
 ## References
 
-* `TauCeti.tendsto_of_tendsto_map_nhds` is extracted and generalized from
-  `New.GaloisRep.Attached.tendsto_charpoly_coeff` in
-  `grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean` of
-  https://github.com/lsernau/grh-lean (Apache 2.0, Copyright 2026 Anthropic, PBC).
+* {forward}`TauCeti.tendsto_of_tendsto_map_nhds` is extracted and generalized from
+  {name (scope := "TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.MostFrobenii.Attached.Basic")}`New.GaloisRep.Attached.tendsto_charpoly_coeff`
+  in
+  [grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean)
+  of https://github.com/lsernau/grh-lean (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -92,10 +99,10 @@ section
 open Filter Set
 open scoped Topology
 
-/-- Over a compact subset `C` of a topological group, conjugation sends a sufficiently small
+/-- Over a compact subset {lean}`C` of a topological group, conjugation sends a sufficiently small
 identity neighbourhood into any prescribed identity neighbourhood. -/
-@[to_additive /-- Over a compact subset `C` of a topological additive group, conjugation sends a
-sufficiently small neighbourhood of zero into any prescribed neighbourhood of zero. -/]
+@[to_additive /-- Over a compact subset {lean}`C` of a topological additive group, conjugation sends
+a sufficiently small neighbourhood of zero into any prescribed neighbourhood of zero. -/]
 theorem IsCompact.exists_nhds_one_conj_subset {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] {C U : Set G} (hC : IsCompact C) (hU : U ∈ 𝓝 (1 : G)) :
     ∃ V ∈ 𝓝 (1 : G), ∀ x ∈ C, ∀ y ∈ V, x * y * x⁻¹ ∈ U := by
@@ -114,10 +121,10 @@ end
 
 namespace TauCeti
 
-/-- If `(x, y) ↦ u₁ x / u₂ y` is continuous on a product of nonempty spaces, then `u₁` and `u₂`
-are continuous. -/
-@[to_additive /-- If `(x, y) ↦ u₁ x - u₂ y` is continuous on a product of nonempty spaces, then
-`u₁` and `u₂` are continuous. -/]
+/-- If $`(x, y) \mapsto u_1 x / u_2 y` is continuous on a product of nonempty spaces, then
+{lean}`u₁` and {lean}`u₂` are continuous. -/
+@[to_additive /-- If $`(x, y) \mapsto u_1 x - u_2 y` is continuous on a product of nonempty spaces,
+then {lean}`u₁` and {lean}`u₂` are continuous. -/]
 theorem continuous_and_continuous_of_continuous_div {X Y G : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [Nonempty X] [Nonempty Y] [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] {u₁ : X → G} {u₂ : Y → G}
@@ -131,9 +138,10 @@ theorem continuous_and_continuous_of_continuous_div {X Y G : Type*} [Topological
 
 open Filter in
 open scoped Topology in
-/-- If `Tendsto frob l (map j (𝓝 x))`, `c : H → α` is continuous at `x` into a topological additive
-group, and for each neighborhood `U` of `0` eventually `c z - a y ∈ U` along `l` for every `z : H`
-with `j z = frob y`, then `a` tends to `c x` along `l`. -/
+/-- If {lean}`Tendsto frob l (map j (𝓝 x))`, $`c : H \to \alpha` is continuous at {lean}`x` into a
+topological additive group, and for each neighborhood {lean}`U` of $`0` eventually
+$`c z - a y \in U` along {lean}`l` for every $`z : H` with $`j(z) = \operatorname{frob}(y)`, then
+{lean}`a` tends to {lean}`c x` along {lean}`l`. -/
 theorem tendsto_of_tendsto_map_nhds {D G H α : Type*} [TopologicalSpace H]
     [AddGroup α] [TopologicalSpace α] [IsTopologicalAddGroup α]
     {l : Filter D} {frob : D → G} {j : H → G} {x : H}

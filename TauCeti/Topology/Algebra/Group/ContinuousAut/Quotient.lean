@@ -8,16 +8,19 @@ module
 public import TauCeti.GroupTheory.QuotientGroup.Map
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Characteristic
 
+set_option doc.verso true
+
 /-!
 # Automorphisms of characteristic quotients
 
 A continuous automorphism of a group with a topology induces an abstract automorphism of each
 quotient by a topologically characteristic normal subgroup. These quotient automorphisms are
-the coordinates used in the congruence topology on `ContinuousAut G`. Two automorphisms share a
-coordinate exactly when they agree modulo the subgroup at every point, and the formula on quotient
+the coordinates used in the congruence topology on
+{name (full := TauCeti.ContinuousAut)}`ContinuousAut` of $`G`. Two automorphisms share a coordinate
+exactly when they agree modulo the subgroup at every point, and the formula on quotient
 classes also shows that inner automorphisms descend to inner automorphisms.
 
-See Ribes–Zalesskii, *Profinite Groups*, §4.4.
+See Ribes–Zalesskii, _Profinite Groups_, §4.4.
 -/
 
 public section
@@ -47,7 +50,7 @@ def mapQuotient [N.Normal] : ContinuousAut G →* MulAut (G ⧸ N) where
       MulAut.mul_apply]
     exact congrArg (QuotientGroup.mk' N) (ContinuousAut.mul_apply φ ψ x)
 
-/-- The quotient automorphism sends the class of `x` to the class of `φ x`. -/
+/-- The quotient automorphism sends the class of {lean}`x` to the class of {lean}`φ x`. -/
 @[simp]
 theorem mapQuotient_mk [N.Normal] (φ : ContinuousAut G) (x : G) :
     mapQuotient hN φ (x : G ⧸ N) = (φ x : G ⧸ N) :=
@@ -64,7 +67,8 @@ theorem mapQuotient_eq_iff [N.Normal] {φ ψ : ContinuousAut G} :
     simpa using h x
 
 /-- The quotient automorphisms induced by one continuous automorphism on two characteristic
-quotients `G ⧸ N` and `G ⧸ M`, `N ≤ M`, are compatible with the quotient map `G ⧸ N → G ⧸ M`. -/
+quotients $`G / N` and $`G / M`, $`N \le M`, are compatible with the quotient map
+$`G / N \to G / M`. -/
 theorem mapOfLE_mapQuotient {M : Subgroup G} [N.Normal] [M.Normal] (hM : IsTopCharacteristic G M)
     (hle : N ≤ M) (φ : ContinuousAut G) (q : G ⧸ N) :
     QuotientGroup.mapOfLE hle (mapQuotient hN φ q) =
@@ -72,8 +76,8 @@ theorem mapOfLE_mapQuotient {M : Subgroup G} [N.Normal] [M.Normal] (hM : IsTopCh
   induction q using QuotientGroup.induction_on with
   | H x => simp
 
-/-- The coordinate of a continuous automorphism on a characteristic quotient `G ⧸ N` determines its
-coordinate on every characteristic quotient `G ⧸ M` with `N ≤ M`. -/
+/-- The coordinate of a continuous automorphism on a characteristic quotient $`G / N` determines its
+coordinate on every characteristic quotient $`G / M` with $`N \le M`. -/
 theorem mapQuotient_eq_mapQuotient_of_le {M : Subgroup G} [N.Normal] [M.Normal]
     (hM : IsTopCharacteristic G M) (hle : N ≤ M) {φ ψ : ContinuousAut G}
     (h : mapQuotient hN φ = mapQuotient hN ψ) : mapQuotient hM φ = mapQuotient hM ψ := by
@@ -81,7 +85,7 @@ theorem mapQuotient_eq_mapQuotient_of_le {M : Subgroup G} [N.Normal] [M.Normal]
   intro x
   simpa using congrArg (QuotientGroup.mapOfLE hle) (h x)
 
-/-- The quotient coordinate carries conjugation by `g` to conjugation by its class. -/
+/-- The quotient coordinate carries conjugation by {lean}`g` to conjugation by its class. -/
 @[simp]
 theorem mapQuotient_conj [SeparatelyContinuousMul G] (g : G) :
     letI := IsTopCharacteristic.normal hN

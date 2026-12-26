@@ -9,25 +9,28 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.Topology.Algebra.Algebra
 
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological algebra basics
 
 This file collects basic topological algebra facts:
 
-* `ContinuousAlgHom.isClosed_ker`: the kernel of a continuous algebra homomorphism into a `T₁`
-  space is closed (the algebra counterpart of `ContinuousLinearMap.isClosed_ker`, stated as an
-  instance so that quotients of normed algebras by kernels of continuous homomorphisms inherit
-  normed algebra structures).
-* `Algebra.mem_elemental_iff`: membership in `Algebra.elemental R w` is equivalent to membership
-  in the topological closure of `Algebra.adjoin R {w}`.
+* {forward}`ContinuousAlgHom.isClosed_ker`: the kernel of a continuous algebra homomorphism into a
+  $`T_1` space is closed (the algebra counterpart of {name}`ContinuousLinearMap.isClosed_ker`,
+  stated as an instance so that quotients of normed algebras by kernels of continuous homomorphisms
+  inherit normed algebra structures).
+* {forward}`Algebra.mem_elemental_iff`: membership in {name}`Algebra.elemental` $`R` $`w` is
+  equivalent to membership in the topological closure of {name}`Algebra.adjoin` $`R` $`\{w\}`.
 -/
 
 public section
 
 namespace ContinuousAlgHom
 
-/-- The kernel of a continuous algebra homomorphism into a `T₁` space is closed. -/
+/-- The kernel of a continuous algebra homomorphism into a $`T_1` space is closed. -/
 instance isClosed_ker {R A B : Type*} [CommSemiring R] [Semiring A] [TopologicalSpace A]
     [Semiring B] [TopologicalSpace B] [T1Space B] [Algebra R A] [Algebra R B] (f : A →A[R] B) :
     IsClosed (RingHom.ker (f : A →+* B) : Set A) :=
@@ -37,8 +40,8 @@ end ContinuousAlgHom
 
 namespace Algebra
 
-/-- Membership in `Algebra.elemental R w` is equivalent to membership in the topological closure
-of `Algebra.adjoin R {w}`. -/
+/-- Membership in {lean}`Algebra.elemental R w` is equivalent to membership in the topological
+closure of {lean}`Algebra.adjoin R {w}`. -/
 theorem mem_elemental_iff {R A : Type*} [CommSemiring R] [Semiring A] [TopologicalSpace A]
     [Algebra R A] [IsSemitopologicalSemiring A] {w x : A} :
     x ∈ elemental R w ↔ x ∈ closure (adjoin R {w} : Set A) := by

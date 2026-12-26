@@ -7,55 +7,60 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classes of the Demushkin normal-form words in degree one
 
-Let `H` be a profinite group, `p` a prime and `λ_k = λ_k(H)` its lower `p`-series, with graded
-pieces `gr_k(H) = λ_k ⧸ λ_{k+1}`. The three normal-form relator words of the classification of
-Demushkin groups,
+Let $`H` be a profinite group, $`p` a prime and $`\lambda_k = \lambda_k(H)` its lower $`p`-series,
+with graded pieces $`gr_k(H) = \lambda_k / \lambda_{k+1}`. The three normal-form relator words of
+the classification of Demushkin groups,
 
-* `x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` for `p ∣ q`,
-* `x₁² x₂^{2^f} (x₂, x₃)(x₄, x₅) ⋯ (x_{n-1}, x_n)` for `f ≥ 2`,
-* `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` for `4 ∣ a` and `f ≥ 2`,
+* $`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` for $`p \mid q`,
+* $`x_1^2 x_2^{2^f} (x_2, x_3)(x_4, x_5) \cdots (x_{n-1}, x_n)` for $`f \ge 2`,
+* $`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` for $`4 \mid a` and $`f \ge 2`,
 
-together with the odd word at level `f = ∞`, `x₁² (x₂, x₃)(x₄, x₅) ⋯ (x_{n-1}, x_n)`,
-read on any tuple `x : ℕ → H`, are products of `p`-th powers and Labute commutators
-`(x, y) = x⁻¹y⁻¹xy`, so they lie in `λ_1(H)`, the pro-`p` Frattini subgroup; for this membership
-alone the weaker hypotheses `f ≥ 1` and `2 ∣ a` suffice, and the classes are computed under
-these weaker hypotheses. This file computes
-their classes in `gr_1(H)`: the class of a Labute commutator is the bracket of the degree-zero
-classes, the class of a `p`-th power `g ^ (p c)` is `c` times the `p`-power class `π ⟦g⟧`, and so
-the class of a normal-form word is the sum of the brackets of its commutator pairs, plus
-`(q / p) • π ξ₁` for the first word, `π ξ₁ + 2^{f-1} • π ξ₂` for the odd dyadic word,
-`(1 + a/2) • π ξ₁ + 2^{f-1} • π ξ₃` for the even one and `π ξ₁` for the odd word at `f = ∞`, where
-`ξ_i ∈ gr_0(H)` is the class of `x_i`. The factors `x₂^{2^f}` and `x₃^{2^f}` with `f ≥ 2`, and
-`x₁^a` with `4 ∣ a`, are fourth powers and lie in `λ_2`, so under the normal-form hypotheses they
-do not contribute; in particular the odd word at a finite level `f ≥ 2` and the odd word at
-`f = ∞` have the same class.
+together with the odd word at level $`f = \infty`,
+$`x_1^2 (x_2, x_3)(x_4, x_5) \cdots (x_{n-1}, x_n)`, read on any tuple $`x : \mathbb{N} \to H`, are
+products of $`p`-th powers and Labute commutators $`(x, y) = x^{-1}y^{-1}xy`, so they lie in
+$`\lambda_1(H)`, the pro-$`p` Frattini subgroup; for this membership alone the weaker hypotheses
+$`f \ge 1` and $`2 \mid a` suffice, and the classes are computed under these weaker hypotheses. This
+file computes their classes in $`gr_1(H)`: the class of a Labute commutator is the bracket of the
+degree-zero classes, the class of a $`p`-th power $`g^{p c}` is $`c` times the $`p`-power class
+$`\pi [g]`, and so the class of a normal-form word is the sum of the brackets of its commutator
+pairs, plus $`(q / p) \cdot \pi \xi_1` for the first word, $`\pi \xi_1 + 2^{f-1} \cdot \pi \xi_2`
+for the odd dyadic word, $`(1 + a/2) \cdot \pi \xi_1 + 2^{f-1} \cdot \pi \xi_3` for the even one and
+$`\pi \xi_1` for the odd word at $`f = \infty`, where $`\xi_i \in gr_0(H)` is the class of $`x_i`.
+The factors $`x_2^{2^f}` and $`x_3^{2^f}` with $`f \ge 2`, and $`x_1^a` with $`4 \mid a`, are fourth
+powers and lie in $`\lambda_2`, so under the normal-form hypotheses they do not contribute; in
+particular the odd word at a finite level $`f \ge 2` and the odd word at $`f = \infty` have the same
+class.
 
-These are the classes of the normal-form relators modulo `λ_2` (Labute, Proposition 4); the
+These are the classes of the normal-form relators modulo $`\lambda_2` (Labute, Proposition 4); the
 theorem that a relator whose degree-one form is nondegenerate is carried into one of them by a
-change of basis of the free pro-`p` group is proved in
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.DegreeOneForm`.
+change of basis of the free pro-$`p` group is proved in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.DegreeOneForm`.
 
 ## Main results
 
-* `TauCeti.demushkinWordNeTwo_mem_pLowerCentralSeries_one`,
-  `TauCeti.demushkinWordTwoOdd_mem_pLowerCentralSeries_one`,
-  `TauCeti.demushkinWordTwoEven_mem_pLowerCentralSeries_one`,
-  `TauCeti.demushkinWordTwoOddTop_mem_pLowerCentralSeries_one`: the words lie in `λ_1`.
-* `TauCeti.gradedMk_labuteComm`: the class of `(x, y)` in `gr_1(H)` is the bracket `[ξ, η]` of the
-  classes of `x` and `y`.
-* `TauCeti.gradedMk_demushkinWordNeTwo`, `TauCeti.gradedMk_demushkinWordTwoOdd`,
-  `TauCeti.gradedMk_demushkinWordTwoEven`, `TauCeti.gradedMk_demushkinWordTwoOddTop`: the classes
-  of the four words in `gr_1(H)`;
-  `TauCeti.gradedMk_demushkinWordTwoOdd_eq_gradedMk_demushkinWordTwoOddTop`: for `f ≥ 2` the odd
-  word and the odd word at `f = ∞` have the same class.
+* {forward}`TauCeti.demushkinWordNeTwo_mem_pLowerCentralSeries_one`,
+  {forward}`TauCeti.demushkinWordTwoOdd_mem_pLowerCentralSeries_one`,
+  {forward}`TauCeti.demushkinWordTwoEven_mem_pLowerCentralSeries_one`,
+  {forward}`TauCeti.demushkinWordTwoOddTop_mem_pLowerCentralSeries_one`: the words lie in
+  $`\lambda_1`.
+* {forward}`TauCeti.gradedMk_labuteComm`: the class of $`(x, y)` in $`gr_1(H)` is the bracket
+  $`[\xi, \eta]` of the classes of $`x` and $`y`.
+* {forward}`TauCeti.gradedMk_demushkinWordNeTwo`, {forward}`TauCeti.gradedMk_demushkinWordTwoOdd`,
+  {forward}`TauCeti.gradedMk_demushkinWordTwoEven`,
+  {forward}`TauCeti.gradedMk_demushkinWordTwoOddTop`: the classes of the four words in $`gr_1(H)`;
+  {forward}`TauCeti.gradedMk_demushkinWordTwoOdd_eq_gradedMk_demushkinWordTwoOddTop`: for $`f \ge 2`
+  the odd word and the odd word at $`f = \infty` have the same class.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132,
   Proposition 4.
 -/
 
@@ -68,32 +73,34 @@ open scoped commutatorElement
 
 universe u
 
-/-! ### The words lie in `λ_1` -/
+/-! ### The words lie in $`\lambda_1` -/
 
 section Membership
 
 variable {p : ℕ} [Fact p.Prime] {H : Type u} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [CompactSpace H] [TotallyDisconnectedSpace H]
 
-/-- For `p ∣ q`, the `q ≠ 2` normal-form word lies in `λ_1`. -/
+/-- For $`p \mid q`, the $`q \ne 2` normal-form word lies in $`\lambda_1`. -/
 theorem demushkinWordNeTwo_mem_pLowerCentralSeries_one {q : ℕ} (hq : p ∣ q) (n : ℕ) (x : ℕ → H) :
     demushkinWordNeTwo q n x ∈ pLowerCentralSeries p H 1 := by
   rw [pLowerCentralSeries_one_eq_proPFrattini Fact.out]
   exact demushkinWordNeTwo_mem_proPFrattini Fact.out hq n x
 
-/-- For `f ≥ 1`, the `q = 2`, `n` odd normal-form word lies in `λ_1`. -/
+/-- For $`f \ge 1`, the $`q = 2`, {lean}`n` odd normal-form word lies in $`\lambda_1`. -/
 theorem demushkinWordTwoOdd_mem_pLowerCentralSeries_one {f : ℕ} (hf : 0 < f) (n : ℕ) (x : ℕ → H) :
     demushkinWordTwoOdd f n x ∈ pLowerCentralSeries 2 H 1 := by
   rw [pLowerCentralSeries_one_eq_proPFrattini Nat.prime_two]
   exact demushkinWordTwoOdd_mem_proPFrattini hf n x
 
-/-- The `q = 2`, `n` odd normal-form word at level `f = ∞` lies in `λ_1`. -/
+/-- The $`q = 2`, {lean}`n` odd normal-form word at level $`f = \infty` lies in $`\lambda_1`. -/
 theorem demushkinWordTwoOddTop_mem_pLowerCentralSeries_one (n : ℕ) (x : ℕ → H) :
     demushkinWordTwoOddTop n x ∈ pLowerCentralSeries 2 H 1 := by
   rw [pLowerCentralSeries_one_eq_proPFrattini Nat.prime_two]
   exact demushkinWordTwoOddTop_mem_proPFrattini n x
 
-/-- For `a` even and `f ≥ 1`, the `q = 2`, `n` even normal-form word lies in `λ_1`. -/
+/-- For {lean}`a` even and $`f \ge 1`, the $`q = 2`, {lean}`n` even normal-form word lies in
+$`\lambda_1`.
+-/
 theorem demushkinWordTwoEven_mem_pLowerCentralSeries_one {a f : ℕ} (ha : 2 ∣ a) (hf : 0 < f)
     (n : ℕ) (x : ℕ → H) : demushkinWordTwoEven a f n x ∈ pLowerCentralSeries 2 H 1 := by
   rw [pLowerCentralSeries_one_eq_proPFrattini Nat.prime_two]
@@ -104,8 +111,9 @@ end Membership
 /-! ### The classes of commutators and of the words -/
 
 variable {p : ℕ} {H : Type u} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] in
-/-- **The class of a Labute commutator** `(x, y) = x⁻¹ y⁻¹ x y` in `gr_1(H)` is the bracket of the
-classes of `x` and `y`: it is the group commutator `⁅x⁻¹, y⁻¹⁆`, and the bracket is bilinear. -/
+/-- *The class of a Labute commutator* $`(x, y) = x^{-1} y^{-1} x y` in $`gr_1(H)` is the bracket of
+the classes of {lean}`x` and {lean}`y`: it is the group commutator {lean}`⁅x⁻¹, y⁻¹⁆`, and the
+bracket is bilinear. -/
 theorem gradedMk_labuteComm (x y : H) (h : labuteComm x y ∈ pLowerCentralSeries p H 1) :
     gradedMk p H 1 ⟨labuteComm x y, h⟩ =
       gradedBracket p H 0 0 (gradedMkZero p H x) (gradedMkZero p H y) := by
@@ -126,7 +134,7 @@ section GradedClass
 variable {p : ℕ} [Fact p.Prime] {H : Type u} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [CompactSpace H] [TotallyDisconnectedSpace H]
 
-/-- The class in `gr_1(H)` of a product of Labute commutators is the sum of the brackets. -/
+/-- The class in $`gr_1(H)` of a product of Labute commutators is the sum of the brackets. -/
 theorem gradedMk_list_prod_labuteComm (N : ℕ) (a b : ℕ → H)
     (h : ((List.range N).map fun i ↦ labuteComm (a i) (b i)).prod ∈ pLowerCentralSeries p H 1) :
     gradedMk p H 1 ⟨_, h⟩ =
@@ -144,8 +152,9 @@ theorem gradedMk_list_prod_labuteComm (N : ℕ) (a b : ℕ → H)
   refine List.map_congr_left fun i _ ↦ ?_
   exact gradedMk_labuteComm (a i) (b i) (hmem i)
 
-/-- **The class of the `q ≠ 2` normal-form word** `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` in `gr_1`, for
-`p ∣ q`: `(q / p) • π ξ₁ + [ξ₁, ξ₂] + ⋯ + [ξ_{n-1}, ξ_n]`. -/
+/-- *The class of the $`q \ne 2` normal-form word* $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` in
+$`gr_1`, for $`p \mid q`: $`(q / p) \cdot \pi \xi_1 + [\xi_1, \xi_2] + \cdots + [\xi_{n-1}, \xi_n]`.
+-/
 theorem gradedMk_demushkinWordNeTwo {q : ℕ} (hq : p ∣ q) (n : ℕ) (x : ℕ → H) :
     gradedMk p H 1 ⟨demushkinWordNeTwo q n x,
         demushkinWordNeTwo_mem_pLowerCentralSeries_one hq n x⟩ =
@@ -169,10 +178,11 @@ theorem gradedMk_demushkinWordNeTwo {q : ℕ} (hq : p ∣ q) (n : ℕ) (x : ℕ 
       ⟨x 0 ^ (p * c), h1⟩ * ⟨_, h2⟩ := Subtype.ext (demushkinWordNeTwo_def _ _ _)
   rw [this, gradedMk_mul, gradedMk_pow_mul, gradedMk_list_prod_labuteComm]
 
-/-- **The class of the `q = 2`, `n` odd normal-form word** `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)`
-in `gr_1`, for `f ≥ 1`: `π ξ₁ + 2^{f-1} π ξ₂ + [ξ₂, ξ₃] + ⋯ + [ξ_{n-1}, ξ_n]`. The factor
-`x₂^{2^f}` contributes `π ξ₂` when `f = 1` and nothing when `f ≥ 2`, being then a fourth power,
-hence in `λ_2`. -/
+/-- *The class of the $`q = 2`, {lean}`n` odd normal-form word*
+$`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)` in $`gr_1`, for $`f \ge 1`:
+$`\pi \xi_1 + 2^{f-1} \pi \xi_2 + [\xi_2, \xi_3] + \cdots + [\xi_{n-1}, \xi_n]`. The factor
+$`x_2^{2^f}` contributes $`\pi \xi_2` when $`f = 1` and nothing when $`f \ge 2`, being then a fourth
+power, hence in $`\lambda_2`. -/
 theorem gradedMk_demushkinWordTwoOdd {f : ℕ} (hf : 0 < f) (n : ℕ) (x : ℕ → H) :
     gradedMk 2 H 1 ⟨demushkinWordTwoOdd f n x,
         demushkinWordTwoOdd_mem_pLowerCentralSeries_one hf n x⟩ =
@@ -205,8 +215,9 @@ theorem gradedMk_demushkinWordTwoOdd {f : ℕ} (hf : 0 < f) (n : ℕ) (x : ℕ �
   rw [this, gradedMk_mul, gradedMk_mul, gradedMk_pow_mul, gradedMk_pow_mul,
     gradedMk_list_prod_labuteComm, one_nsmul]
 
-/-- **The class of the `q = 2`, `n` odd normal-form word at level `f = ∞`**
-`x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` in `gr_1`: `π ξ₁ + [ξ₂, ξ₃] + ⋯ + [ξ_{n-1}, ξ_n]`. -/
+/-- *The class of the $`q = 2`, {lean}`n` odd normal-form word at level $`f = \infty`*
+$`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` in $`gr_1`:
+$`\pi \xi_1 + [\xi_2, \xi_3] + \cdots + [\xi_{n-1}, \xi_n]`. -/
 theorem gradedMk_demushkinWordTwoOddTop (n : ℕ) (x : ℕ → H) :
     gradedMk 2 H 1 ⟨demushkinWordTwoOddTop n x,
         demushkinWordTwoOddTop_mem_pLowerCentralSeries_one n x⟩ =
@@ -230,10 +241,10 @@ theorem gradedMk_demushkinWordTwoOddTop (n : ℕ) (x : ℕ → H) :
       exact demushkinWordTwoOddTop_def n x)
   rw [this, gradedMk_mul, gradedMk_pow_mul, gradedMk_list_prod_labuteComm, one_nsmul]
 
-/-- **For `f ≥ 2` the odd word and the odd word at `f = ∞` have the same class in `gr_1`**: the
-factor `x₂^{2^f}` is a fourth power and lies in `λ_2`. This is the sense in which
-`x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` is the normal form of `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)`
-modulo `λ_2`. -/
+/-- *For $`f \ge 2` the odd word and the odd word at $`f = \infty` have the same class in $`gr_1`*:
+the factor $`x_2^{2^f}` is a fourth power and lies in $`\lambda_2`. This is the sense in which
+$`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` is the normal form of
+$`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)` modulo $`\lambda_2`. -/
 theorem gradedMk_demushkinWordTwoOdd_eq_gradedMk_demushkinWordTwoOddTop {f : ℕ} (hf : 2 ≤ f)
     (n : ℕ) (x : ℕ → H) :
     gradedMk 2 H 1 ⟨demushkinWordTwoOdd f n x,
@@ -249,11 +260,13 @@ theorem gradedMk_demushkinWordTwoOdd_eq_gradedMk_demushkinWordTwoOddTop {f : ℕ
   -- `rw [add_zero]` fails on the dependent index `gradedPiece 2 H (0 + 1)`.
   simp
 
-/-- **The class of the `q = 2`, `n` even normal-form word**
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` in `gr_1`, for `a` even and `f ≥ 1`:
-`(1 + a/2) π ξ₁ + [ξ₁, ξ₂] + 2^{f-1} π ξ₃ + [ξ₃, ξ₄] + ⋯ + [ξ_{n-1}, ξ_n]`. For `4 ∣ a` and `f ≥ 2`
-the factors `x₁^a` and `x₃^{2^f}` are fourth powers, hence in `λ_2`, and the class is
-`π ξ₁ + [ξ₁, ξ₂] + [ξ₃, ξ₄] + ⋯ + [ξ_{n-1}, ξ_n]`. -/
+/-- *The class of the $`q = 2`, {lean}`n` even normal-form word*
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` in $`gr_1`, for {lean}`a` even
+and $`f \ge 1`:
+$`(1 + a/2) \pi \xi_1 + [\xi_1, \xi_2] + 2^{f-1} \pi \xi_3 + [\xi_3, \xi_4] + \cdots + [\xi_{n-1}, \xi_n]`.
+For $`4 \mid a` and $`f \ge 2` the factors $`x_1^a` and $`x_3^{2^f}` are fourth powers, hence in
+$`\lambda_2`, and the class is
+$`\pi \xi_1 + [\xi_1, \xi_2] + [\xi_3, \xi_4] + \cdots + [\xi_{n-1}, \xi_n]`. -/
 theorem gradedMk_demushkinWordTwoEven {a f : ℕ} (ha : 2 ∣ a) (hf : 0 < f) (n : ℕ) (x : ℕ → H) :
     gradedMk 2 H 1 ⟨demushkinWordTwoEven a f n x,
         demushkinWordTwoEven_mem_pLowerCentralSeries_one ha hf n x⟩ =
@@ -291,10 +304,11 @@ theorem gradedMk_demushkinWordTwoEven {a f : ℕ} (ha : 2 ∣ a) (hf : 0 < f) (n
   rw [this, gradedMk_mul, gradedMk_mul, gradedMk_mul, gradedMk_pow_mul, gradedMk_pow_mul,
     gradedMk_labuteComm, gradedMk_list_prod_labuteComm, Nat.mul_div_cancel_left b two_pos]
 
-/-- **For `f ≥ 2` the even-rank dyadic word has the class of the `q ≠ 2` word with `q = 2 + a`**:
-the factor `x₃^{2^f}` is a fourth power, hence lies in `λ_2`, so for `n ≥ 2` and `a` even the
-classes in `gr_1` of `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` and of
-`x₁^{2+a} (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` agree. -/
+/-- *For $`f \ge 2` the even-rank dyadic word has the class of the $`q \ne 2` word with
+$`q = 2 + a`*: the factor $`x_3^{2^f}` is a fourth power, hence lies in $`\lambda_2`, so for
+$`n \ge 2` and {lean}`a` even the classes in $`gr_1` of
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` and of
+$`x_1^{2+a} (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` agree. -/
 theorem gradedMk_demushkinWordTwoEven_eq_gradedMk_demushkinWordNeTwo {a f : ℕ} (ha : 2 ∣ a)
     (hf : 2 ≤ f) {n : ℕ} (hn : 2 ≤ n) (x : ℕ → H) :
     gradedMk 2 H 1 ⟨demushkinWordTwoEven a f n x,

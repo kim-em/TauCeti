@@ -9,46 +9,52 @@ public import TauCeti.Probability.Kernel.Composition.Tilted
 public import TauCeti.Statistics.ExponentialFamily.Joint
 
 import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional exponential families
 
-Let `ν` be a measure and `(T, S)` a joint sufficient statistic with natural parameter
-`p = (η, ζ)`, so that the exponential family `P_p` has density proportional to
-`exp (⟪η, T⟫ + ⟪ζ, S⟫)` with respect to `ν`. Conditioning on `S` removes the parameter `ζ`: the
-conditional law of `T` given `S = s` is the exponential family with natural parameter `η` over a
-base measure `κ s` that does not depend on `p`.
+Let $`\nu` be a measure and $`(T, S)` a joint sufficient statistic with natural parameter
+$`p = (\eta, \zeta)`, so that the exponential family $`P_p` has density proportional to
+$`\exp(\langle \eta, T\rangle + \langle \zeta, S\rangle)` with respect to $`\nu`. Conditioning on
+$`S` removes the parameter $`\zeta`: the conditional law of $`T` given $`S = s` is the exponential
+family with natural parameter $`\eta` over a base measure $`\kappa s` that does not depend on $`p`.
 
-The conditional laws are described by the kernel `conditionalExponentialKernel κ η`, which tilts
-each fibre `κ s` by `t ↦ ⟪η, t⟫` and normalizes it. On a fibre where `exp ⟪η, ·⟫` is not
-integrable the normalizer is `0` (Bochner junk value), and the kernel returns the unnormalized
-tilt; this never matters on the support of the marginal law of `S`.
+The conditional laws are described by the kernel
+{forward}`ProbabilityTheory.Kernel.conditionalExponentialKernel` applied to κ and η, which tilts
+each fibre $`\kappa s` by $`t \mapsto \langle \eta, t\rangle` and normalizes it. On a fibre where
+$`\exp\langle \eta, \cdot\rangle` is not integrable the normalizer is $`0` (Bochner junk value), and
+the kernel returns the unnormalized tilt; this never matters on the support of the marginal law of
+$`S`.
 
 ## Main definitions
 
-* `ProbabilityTheory.Kernel.conditionalExponentialKernel κ η`: the fibrewise normalized
-  exponential tilt of `κ`.
+* {forward}`ProbabilityTheory.Kernel.conditionalExponentialKernel` applied to κ and η: the fibrewise
+  normalized exponential tilt of $`\kappa`.
 
 ## Main results
 
-* `ProbabilityTheory.Kernel.conditionalExponentialKernel_apply_of_integrable`: on a fibre with an
-  integrable weight, the kernel is Mathlib's normalized tilt `(κ s).tilted ⟪η, ·⟫`.
-* `ProbabilityTheory.Kernel.conditionalExponentialKernel_withDensity_exp`: tilting the base kernel
-  by `⟪η₀, ·⟫` shifts the natural parameter by `η₀`.
-* `MeasureTheory.Measure.exists_kernel_conditional_exponential_family`: for a joint statistic
-  `(T, S)` with `T` valued in a standard Borel (for instance finite-dimensional) inner product
-  space, there is one s-finite kernel `κ` such that, for every natural parameter `p = (η, ζ)`,
-  the joint law of `(S, T)` under `P_p` is the law of `S` composed with
-  `conditionalExponentialKernel κ η`. Its normalizer is positive almost everywhere under that
-  law of `S`.
+* {forward}`ProbabilityTheory.Kernel.conditionalExponentialKernel_apply_of_integrable`: on a fibre
+  with an integrable weight, the kernel is Mathlib's normalized tilt
+  {name}`MeasureTheory.Measure.tilted` of κ s by ⟪η, ·⟫.
+* {forward}`ProbabilityTheory.Kernel.conditionalExponentialKernel_withDensity_exp`: tilting the base
+  kernel by $`\langle \eta_0, \cdot\rangle` shifts the natural parameter by $`\eta_0`.
+* {forward}`MeasureTheory.Measure.exists_kernel_conditional_exponential_family`: for a joint
+  statistic $`(T, S)` with $`T` valued in a standard Borel (for instance finite-dimensional) inner
+  product space, there is one s-finite kernel $`\kappa` such that, for every natural parameter
+  $`p = (\eta, \zeta)`, the joint law of $`(S, T)` under $`P_p` is the law of $`S` composed with
+  {forward}`ProbabilityTheory.Kernel.conditionalExponentialKernel` applied to κ and η. Its
+  normalizer is positive almost everywhere under that law of $`S`.
 
 ## References
 
-* L. D. Brown, *Fundamentals of Statistical Exponential Families*, IMS Lecture Notes 9, 1986,
+* L. D. Brown, _Fundamentals of Statistical Exponential Families_, IMS Lecture Notes 9, 1986,
   Theorem 1.15.
 
-The development is adapted from B. Braams, `lean-CKSD`
-(https://github.com/bjbraams/lean-CKSD).
+The development is adapted from B. Braams,
+[lean-CKSD](https://github.com/bjbraams/lean-CKSD).
 -/
 
 public section
@@ -64,9 +70,11 @@ section Kernel
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [MeasurableSpace F]
 
-/-- The **conditional exponential kernel**: each fibre `κ s` is tilted by `t ↦ ⟪η, t⟫` and divided
-by its normalizer `∫ exp ⟪η, t⟫ ∂κ s`. On fibres where the normalizer is `0` (in particular where
-`exp ⟪η, ·⟫` is not integrable) the fibre is tilted without normalization. -/
+/-- The *conditional exponential kernel*: each fibre $`\kappa s` is tilted by
+$`t \mapsto \langle \eta, t\rangle` and divided by its normalizer
+$`\int \exp\langle \eta, t\rangle \, \partial \kappa s`. On fibres where the normalizer is $`0` (in
+particular where $`\exp\langle \eta, \cdot\rangle` is not integrable) the fibre is tilted without
+normalization. -/
 noncomputable def conditionalExponentialKernel (κ : Kernel F E) [IsSFiniteKernel κ] (η : E) :
     Kernel F E :=
   κ.expTilt fun t ↦ inner ℝ η t
@@ -75,7 +83,7 @@ noncomputable def conditionalExponentialKernel (κ : Kernel F E) [IsSFiniteKerne
 theorem conditionalExponentialKernel_eq_expTilt (κ : Kernel F E) [IsSFiniteKernel κ] (η : E) :
     conditionalExponentialKernel κ η = κ.expTilt (fun t ↦ ⟪η, t⟫_ℝ) := (rfl)
 
-/-- Unfolding lemma for `conditionalExponentialKernel`. -/
+/-- Unfolding lemma for {name}`conditionalExponentialKernel`. -/
 theorem conditionalExponentialKernel_def (κ : Kernel F E) [IsSFiniteKernel κ] (η : E) :
     conditionalExponentialKernel κ η = κ.withDensity fun s t ↦
       ENNReal.ofReal (exp (⟪η, t⟫_ℝ - log (∫ t', exp ⟪η, t'⟫_ℝ ∂κ s))) := by
@@ -95,15 +103,15 @@ theorem conditionalExponentialKernel_apply (κ : Kernel F E) [IsSFiniteKernel κ
   have ha : Measurable fun t : E ↦ ⟪η, t⟫_ℝ := (continuous_const.inner continuous_id).measurable
   exact κ.expTilt_apply ha s
 
-/-- On a fibre where `exp ⟪η, ·⟫` is integrable, the conditional exponential kernel is the
-normalized exponential tilt of the fibre. -/
+/-- On a fibre where $`\exp\langle \eta, \cdot\rangle` is integrable, the conditional exponential
+kernel is the normalized exponential tilt of the fibre. -/
 theorem conditionalExponentialKernel_apply_of_integrable (κ : Kernel F E) [IsSFiniteKernel κ]
     {η : E} {s : F} (hη : Integrable (fun t ↦ exp ⟪η, t⟫_ℝ) (κ s)) :
     conditionalExponentialKernel κ η s = (κ s).tilted fun t ↦ ⟪η, t⟫_ℝ :=
   κ.expTilt_apply_of_integrable (continuous_const.inner continuous_id).measurable hη
 
-/-- On a fibre `κ s ≠ 0` where `exp ⟪η, ·⟫` is integrable, the conditional exponential kernel is
-a probability measure. -/
+/-- On a fibre {lean}`κ s ≠ 0` where $`\exp\langle \eta, \cdot\rangle` is integrable, the
+conditional exponential kernel is a probability measure. -/
 theorem isProbabilityMeasure_conditionalExponentialKernel_apply (κ : Kernel F E)
     [IsSFiniteKernel κ] {η : E} {s : F} [NeZero (κ s)]
     (hη : Integrable (fun t ↦ exp ⟪η, t⟫_ℝ) (κ s)) :
@@ -111,8 +119,8 @@ theorem isProbabilityMeasure_conditionalExponentialKernel_apply (κ : Kernel F E
   rw [conditionalExponentialKernel_eq_expTilt]
   exact κ.isProbabilityMeasure_expTilt_apply (continuous_const.inner continuous_id).measurable hη
 
-/-- On a fibre where `exp ⟪η, ·⟫` is not integrable, the normalizer is `0` and the conditional
-exponential kernel is the unnormalized tilt of the fibre. -/
+/-- On a fibre where $`\exp\langle \eta, \cdot\rangle` is not integrable, the normalizer is $`0` and
+the conditional exponential kernel is the unnormalized tilt of the fibre. -/
 theorem conditionalExponentialKernel_apply_of_not_integrable (κ : Kernel F E) [IsSFiniteKernel κ]
     {η : E} {s : F} (hη : ¬Integrable (fun t ↦ exp ⟪η, t⟫_ℝ) (κ s)) :
     conditionalExponentialKernel κ η s =
@@ -144,8 +152,8 @@ theorem conditionalExponentialKernel_apply_eq_zero (κ : Kernel F E) [IsSFiniteK
   rw [conditionalExponentialKernel_eq_expTilt]
   exact κ.expTilt_apply_eq_zero _ hs
 
-/-- Tilting the base kernel by `⟪η₀, ·⟫` shifts the natural parameter of the conditional
-exponential kernel by `η₀`. -/
+/-- Tilting the base kernel by $`\langle \eta_0, \cdot\rangle` shifts the natural parameter of the
+conditional exponential kernel by {lean}`η₀`. -/
 theorem conditionalExponentialKernel_withDensity_exp (κ : Kernel F E) [IsSFiniteKernel κ]
     (η₀ η : E) :
     conditionalExponentialKernel (κ.withDensity fun _ t ↦ (exp ⟪η₀, t⟫_ℝ).toNNReal) η =
@@ -170,13 +178,14 @@ variable {X E F : Type*} [MeasurableSpace X] [NormedAddCommGroup E] [InnerProduc
   [MeasurableSpace E] [OpensMeasurableSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [MeasurableSpace F] [OpensMeasurableSpace F]
 
-/-- **Conditional exponential families.** For a joint statistic `(T, S)` with values in real
-inner product spaces, `T` taking values in a standard Borel space (for instance a
-finite-dimensional one), there is a single s-finite kernel `κ` such that, for every natural
-parameter `p = (η, ζ)`, the joint law of `(S, T)` under the exponential family `P_p` is the law of
-`S` composed with `conditionalExponentialKernel κ η`: given `S`, the statistic `T` follows an
-exponential family with natural parameter `η` alone. The same witness has a positive
-normalizing integral at almost every value of `S`, at each natural parameter. -/
+/-- *Conditional exponential families.* For a joint statistic $`(T, S)` with values in real inner
+product spaces, {lean}`T` taking values in a standard Borel space (for instance a finite-dimensional
+one), there is a single s-finite kernel $`\kappa` such that, for every natural parameter
+$`p = (\eta, \zeta)`, the joint law of $`(S, T)` under the exponential family $`P_p` is the law of
+{lean}`S` composed with {forward}`ProbabilityTheory.Kernel.conditionalExponentialKernel` applied to
+κ and η: given {lean}`S`, the statistic {lean}`T` follows an exponential family with natural
+parameter $`\eta` alone. The same witness has a positive normalizing integral at almost every value
+of {lean}`S`, at each natural parameter. -/
 theorem exists_kernel_conditional_exponential_family [StandardBorelSpace E] (ν : Measure X)
     (T : X → E) (S : X → F) (hT : AEMeasurable T ν) (hS : AEMeasurable S ν) :
     ∃ (κ : Kernel F E) (_ : IsSFiniteKernel κ),

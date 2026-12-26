@@ -10,50 +10,61 @@ public import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import TauCeti.MeasureTheory.MeasurableSpace.Metric
 
 import TauCeti.MeasureTheory.Integral.Lebesgue.Dist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of estimation to testing
 
-Let `(Y, d)` be a pseudometric space, `θ : ι → Y` a family of parameters with
-`2 s ≤ d (θ i) (θ j)` for `i ≠ j`, and `P : ι → Measure X` the corresponding observation laws.
-An estimator is a Markov kernel `κ : Kernel X Y`. The open balls of radius `s` around the
-parameters are pairwise disjoint, so sending a point of `Y` to the index of the ball containing it
-(and to a fixed index `i₀` outside all balls) is a measurable map `ballIndex θ s i₀ : Y → ι`
-(`TauCeti.ballIndex`, in `TauCeti.Topology.MetricSpace.SeparatedBalls`, and
-`TauCeti.measurable_ballIndex`, in `TauCeti.MeasureTheory.MeasurableSpace.Metric`).
-Composing `κ` with it gives a test `ψ : Kernel X ι` whose error under `P i` is at most the
-probability that the estimate is at distance at least `s` from `θ i`:
-`(ψ ∘ₘ P i) {i}ᶜ ≤ (κ ∘ₘ P i) {y | s ≤ d y (θ i)}`.
-Together with Markov's inequality for a monotone loss of the distance
-(`TauCeti.mul_measure_le_lintegral_edist`, in `TauCeti.MeasureTheory.Integral.Lebesgue.Dist`),
-this turns lower bounds for the error of tests into lower bounds for the risk of estimators. In
-particular, if every estimator misses `g θ` by at least `s ≥ 0` with probability at least `b`
-under `P θ` for some `θ`, then Mathlib's minimax risk `ProbabilityTheory.minimaxRisk` under the
-squared distance loss `ofReal (d y (g θ) ^ 2)` is at least `s² b`.
+Let $`(Y, d)` be a pseudometric space, $`\theta : \iota \to Y` a family of parameters with
+$`2 s \le d(\theta(i), \theta(j))` for $`i \ne j`, and $`P : \iota \to \operatorname{Measure}(X)`
+the corresponding observation laws. An estimator is a Markov kernel
+$`\kappa : \operatorname{Kernel}(X, Y)`. The open balls of radius $`s` around the parameters are
+pairwise disjoint, so sending a point of $`Y` to the index of the ball containing it (and to a fixed
+index $`i_0` outside all balls) is a measurable map
+$`\operatorname{ballIndex}(\theta, s, i_0) : Y \to \iota` ({name}`TauCeti.ballIndex`, in
+{module}`TauCeti.Topology.MetricSpace.SeparatedBalls`, and {name}`TauCeti.measurable_ballIndex`, in
+{module}`TauCeti.MeasureTheory.MeasurableSpace.Metric`). Composing $`\kappa` with it gives a test
+$`\psi : \operatorname{Kernel}(X, \iota)` whose error under $`P(i)` is at most the probability that
+the estimate is at distance at least $`s` from $`\theta i`:
+$`(\psi \circ P(i))(\{i\}^c) \le (\kappa \circ P(i))(\{y \mid s \le d(y, \theta(i))\})`. Together
+with Markov's inequality for a monotone loss of the distance
+({name}`TauCeti.mul_measure_le_lintegral_edist`, in
+{module}`TauCeti.MeasureTheory.Integral.Lebesgue.Dist`), this turns lower bounds for the error of
+tests into lower bounds for the risk of estimators. In particular, if every estimator misses
+$`g \theta` by at least $`s \ge 0` with probability at least $`b` under $`P \theta` for some
+$`\theta`, then Mathlib's minimax risk {name}`ProbabilityTheory.minimaxRisk` under the squared
+distance loss $`\operatorname{ofReal}(d(y, g(\theta))^2)` is at least $`s^2 b`.
 
 No finiteness or countability of the index set is needed: a union of open balls is open, so every
-preimage under `ballIndex` is the union of an open set and a closed set.
+preimage under {name (full := TauCeti.ballIndex)}`ballIndex` is the union of an open set and a
+closed set.
 
 For a finite, nonempty, linearly ordered index set and parameters that need not be separated,
-`TauCeti.nearestIndex θ y`, in `TauCeti.Topology.MetricSpace.NearestIndex`, is the least
-index of a nearest parameter to `y` (measurable by `TauCeti.measurable_nearestIndex`, in
-`TauCeti.MeasureTheory.MeasurableSpace.Metric`), and
-`dist (θ (nearestIndex θ y)) (θ j) ≤ 2 * dist y (θ j)` for every `j`.
+$`\operatorname{nearestIndex}(\theta, y)`, in {module}`TauCeti.Topology.MetricSpace.NearestIndex`,
+is the least index of a nearest parameter to $`y` (measurable by
+{name}`TauCeti.measurable_nearestIndex`, in {module}`TauCeti.MeasureTheory.MeasurableSpace.Metric`),
+and
+$`\operatorname{dist}(\theta(\operatorname{nearestIndex}(\theta, y)), \theta(j)) \le 2 \cdot \operatorname{dist}(y, \theta(j))`
+for every $`j`.
 
 ## Main results
 
-* `TauCeti.comp_map_ballIndex_compl_le`: the error of the test `κ.map (ballIndex θ s i₀)`, for
-  parameters whose balls of radius `s` are pairwise disjoint.
-* `TauCeti.exists_isMarkovKernel_measure_compl_le_measure_dist_ge`: every estimator is dominated
-  by a test.
-* `TauCeti.ofReal_sq_mul_le_minimaxRisk`: a lower bound for the probability that the estimate
-  misses by at least `s` gives a lower bound for the minimax risk under squared distance loss.
+* {forward}`TauCeti.comp_map_ballIndex_compl_le`: the error of the test obtained by mapping
+  $`\kappa` along $`\operatorname{ballIndex}(\theta, s, i_0)`, for parameters whose balls of radius
+  $`s` are pairwise disjoint.
+* {forward}`TauCeti.exists_isMarkovKernel_measure_compl_le_measure_dist_ge`: every estimator is
+  dominated by a test.
+* {forward}`TauCeti.ofReal_sq_mul_le_minimaxRisk`: a lower bound for the probability that the
+  estimate misses by at least $`s` gives a lower bound for the minimax risk under squared distance
+  loss.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer (2009), (2.5) and (2.8),
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer (2009), (2.5) and (2.8),
   pp. 79–80.
-* M. J. Wainwright, *High-Dimensional Statistics*, Cambridge University Press (2019),
+* M. J. Wainwright, _High-Dimensional Statistics_, Cambridge University Press (2019),
   Proposition 15.1, pp. 487–488.
 -/
 
@@ -71,9 +82,9 @@ variable {ι X Y : Type*} [PseudoMetricSpace Y] [MeasurableSpace X] [MeasurableS
   [OpensMeasurableSpace Y] [MeasurableSpace ι] [MeasurableSingletonClass ι]
 
 open Function in
-/-- If the balls of radius `s` around the parameters are pairwise disjoint, the error of the test
-`κ.map (ballIndex θ s i₀)` at `i` is at most the probability that the estimate `κ` is at distance
-at least `s` from `θ i`. -/
+/-- If the balls of radius {lean}`s` around the parameters are pairwise disjoint, the error of the
+test {lean}`κ.map (ballIndex θ s i₀)` at {lean}`i` is at most the probability that the estimate
+{lean}`κ` is at distance at least {lean}`s` from {lean}`θ i`. -/
 theorem comp_map_ballIndex_compl_le {θ : ι → Y} {s : ℝ}
     (hθ : Pairwise (Disjoint on fun i ↦ ball (θ i) s)) (i₀ : ι) (κ : Kernel X Y) (μ : Measure X)
     (i : ι) : (κ.map (ballIndex θ s i₀) ∘ₘ μ) {i}ᶜ ≤ (κ ∘ₘ μ) {y | s ≤ dist y (θ i)} := by
@@ -81,9 +92,10 @@ theorem comp_map_ballIndex_compl_le {θ : ι → Y} {s : ℝ}
     Measure.map_apply (measurable_ballIndex hθ i₀) (measurableSet_singleton i).compl]
   exact measure_mono fun y hy ↦ le_dist_of_ballIndex_ne hθ hy
 
-/-- **Reduction of estimation to testing.** For `2 s`-separated parameters `θ i`, every
-estimator `κ` is dominated by a test `ψ`: the error of `ψ` under `P i` is at most the probability
-under `P i` that the estimate is at distance at least `s` from `θ i`. -/
+/-- *Reduction of estimation to testing.* For {lean}`2 * s`-separated parameters $`\theta i`, every
+estimator {lean}`κ` is dominated by a test $`\psi`: the error of $`\psi` under $`P(i)` is at most
+the probability under $`P(i)` that the estimate is at distance at least {lean}`s` from $`\theta i`.
+-/
 theorem exists_isMarkovKernel_measure_compl_le_measure_dist_ge [Nonempty ι] (P : ι → Measure X)
     (θ : ι → Y) {s : ℝ} (hs : ∀ i j, i ≠ j → 2 * s ≤ dist (θ i) (θ j)) (κ : Kernel X Y)
     [IsMarkovKernel κ] :
@@ -93,10 +105,10 @@ theorem exists_isMarkovKernel_measure_compl_le_measure_dist_ge [Nonempty ι] (P 
   ⟨κ.map (ballIndex θ s (Classical.arbitrary ι)), Kernel.IsMarkovKernel.map κ
     (measurable_ballIndex hd _), fun i ↦ comp_map_ballIndex_compl_le hd _ κ (P i) i⟩
 
-/-- **From the probability of missing to the minimax risk.** For a data generating kernel
-`P : Kernel Θ X`, a map `g : Θ → Y` and `0 ≤ s`, if every estimator `κ` misses `g θ` by at least
-`s` with probability at least `b` under `P θ` for some `θ`, then Mathlib's minimax risk under the
-squared distance loss is at least `s² b`. -/
+/-- *From the probability of missing to the minimax risk.* For a data generating kernel
+{lean}`P : Kernel Θ X`, a map $`g : \Theta \to Y` and $`0 \le s`, if every estimator $`\kappa`
+misses $`g \theta` by at least {lean}`s` with probability at least {lean}`b` under $`P \theta` for
+some $`\theta`, then Mathlib's minimax risk under the squared distance loss is at least $`s^2 b`. -/
 theorem ofReal_sq_mul_le_minimaxRisk {Θ : Type*} [MeasurableSpace Θ] (P : Kernel Θ X)
     (g : Θ → Y) {s b : ℝ} (hs0 : 0 ≤ s)
     (h : ∀ κ : Kernel X Y, IsMarkovKernel κ → ∃ θ, b ≤ (κ ∘ₘ P θ).real {y | s ≤ dist y (g θ)}) :

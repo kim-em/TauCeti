@@ -10,17 +10,19 @@ public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.Data.Nat.Prime.Defs
 
+set_option doc.verso true
+
 /-!
 # p-valuations on topological groups
 
-A `p`-valuation is an extended real weight on a group. Its finite superlevel sets
+A $`p`-valuation is an extended real weight on a group. Its finite superlevel sets
 are a neighbourhood basis at the identity, and the group is complete for its group uniformity.
-Saturation says that elements of weight strictly greater than `p / (p - 1)` have `p`-th roots.
+Saturation says that elements of weight strictly greater than $`p / (p - 1)` have $`p`-th roots.
 
 ## References
 
-* M. Lazard, *Groupes analytiques p-adiques*, III.2.1.2.
-* P. Schneider, *p-Adic Lie Groups*, §§23–26.
+* M. Lazard, _Groupes analytiques p-adiques_, III.2.1.2.
+* P. Schneider, _p-Adic Lie Groups_, §§23–26.
 -/
 
 public section
@@ -30,21 +32,22 @@ open scoped ENNReal Topology commutatorElement
 
 namespace TauCeti
 
-/-- A `p`-valuation inducing the given complete group topology. Its value increases by one
-under the `p`-th power map, and the value of a commutator is at least the sum of the values. -/
+/-- A {lean}`p`-valuation inducing the given complete group topology. Its value increases by one
+under the {lean}`p`-th power map, and the value of a commutator is at least the sum of the values.
+-/
 structure PValuation (p : ℕ) [Fact p.Prime] (G : Type*) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] where
   /-- The weight, with infinite value at the identity. -/
   toFun : G → ℝ≥0∞
   /-- The identity is the only element of infinite weight. -/
   eq_top_iff' : ∀ x, toFun x = ⊤ ↔ x = 1
-  /-- Every weight is strictly greater than `1 / (p - 1)`. -/
+  /-- Every weight is strictly greater than $`1 / (p - 1)`. -/
   inv_lt' : ∀ x, ((↑(p - 1 : ℕ) : ℝ≥0∞)⁻¹) < toFun x
   /-- The valuation inequality for right division. -/
   min_le_mul_inv' : ∀ x y, min (toFun x) (toFun y) ≤ toFun (x * y⁻¹)
   /-- The commutator raises weights additively. -/
   add_le_commutator' : ∀ x y, toFun x + toFun y ≤ toFun ⁅x, y⁆
-  /-- The exact change in weight under the `p`-th power map. -/
+  /-- The exact change in weight under the {lean}`p`-th power map. -/
   map_pow' : ∀ x, toFun (x ^ p) = toFun x + 1
   /-- Finite weight superlevel sets determine the topology at the identity. -/
   hasBasis_nhds_one' : (𝓝 (1 : G)).HasBasis (fun r : ℝ≥0∞ ↦ r ≠ ⊤)
@@ -91,7 +94,7 @@ theorem eq_top_iff (x : G) : v x = ⊤ ↔ x = 1 :=
 theorem map_one : v (1 : G) = ⊤ :=
   (v.eq_top_iff 1).2 rfl
 
-/-- The lower bound on weights of a `p`-valuation. -/
+/-- The lower bound on weights of a {lean}`p`-valuation. -/
 theorem inv_lt (x : G) : (↑(p - 1 : ℕ) : ℝ≥0∞)⁻¹ < v x :=
   v.inv_lt' x
 
@@ -103,7 +106,7 @@ theorem min_le_mul_inv (x y : G) : min (v x) (v y) ≤ v (x * y⁻¹) :=
 theorem add_le_commutator (x y : G) : v x + v y ≤ v ⁅x, y⁆ :=
   v.add_le_commutator' x y
 
-/-- The `p`-th power increases the weight by one. -/
+/-- The {lean}`p`-th power increases the weight by one. -/
 @[simp]
 theorem map_pow (x : G) : v (x ^ p) = v x + 1 :=
   v.map_pow' x
@@ -117,7 +120,7 @@ theorem min_le_mul (x y : G) : min (v x) (v y) ≤ v (x * y) := by
   simpa using v.min_le_mul_inv x y⁻¹
 
 include v in
-/-- A group carrying a `p`-valuation has no element of order `p`. -/
+/-- A group carrying a {lean}`p`-valuation has no element of order {lean}`p`. -/
 theorem pow_eq_one_iff (x : G) : x ^ p = 1 ↔ x = 1 := by
   rw [← v.eq_top_iff (x ^ p), v.map_pow]
   simp [ENNReal.add_eq_top]
@@ -156,7 +159,7 @@ theorem hasBasis_nhds_one : (𝓝 (1 : G)).HasBasis (fun r : ℝ≥0∞ ↦ r �
   v.hasBasis_nhds_one'
 
 /-- The valuation is saturated if every element above the Lazard threshold admits a
-`p`-th root. The weight of such a root is determined by `PValuation.map_pow`. -/
+{lean}`p`-th root. The weight of such a root is determined by {name}`PValuation.map_pow`. -/
 def IsSaturated : Prop :=
   ∀ x, (p : ℝ≥0∞) / (↑(p - 1 : ℕ) : ℝ≥0∞) < v x → ∃ y, y ^ p = x
 
@@ -164,7 +167,7 @@ theorem isSaturated_iff :
     v.IsSaturated ↔ ∀ x, (p : ℝ≥0∞) / (↑(p - 1 : ℕ) : ℝ≥0∞) < v x → ∃ y, y ^ p = x :=
   (Iff.rfl)
 
-/-- In a saturated group an element above the Lazard threshold has a `p`-th root of
+/-- In a saturated group an element above the Lazard threshold has a {lean}`p`-th root of
 weight one less. -/
 theorem IsSaturated.exists_pow_eq_and_apply_eq_sub_one (hv : v.IsSaturated) {x : G}
     (hx : (p : ℝ≥0∞) / (↑(p - 1 : ℕ) : ℝ≥0∞) < v x) :

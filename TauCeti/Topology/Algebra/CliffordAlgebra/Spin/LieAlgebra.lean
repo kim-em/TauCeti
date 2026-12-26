@@ -12,6 +12,9 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Star
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Normed
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Closed
 import TauCeti.Geometry.Lie.Adjoint.InvariantSubmodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebras of the real and complex Spin groups
@@ -25,26 +28,28 @@ Consequently, the canonical coordinates on the Lie algebra of the ambient unit g
 Lie algebra of the closed real Spin subgroup with the quadratic Lie subalgebra.
 
 The same holds for the Spin group of a nondegenerate quadratic form on a complex coordinate space
-`ℂⁿ`, viewed as a closed subgroup of the units of the finite-dimensional real normed algebra
-`CliffordAlgebra Q`. The exponential lines are still real, `t ↦ exp (t • x)` with `t : ℝ`, but
-the Lie algebra they cut out is the complex quadratic Lie subalgebra. In particular it is stable
-under complex scalars, so the real Lie algebra of the complex Spin group is the underlying real Lie
-algebra of a complex one. (Every finite-dimensional nondegenerate complex quadratic space is
-isometric to such a coordinate space; this remark is not formalized here.)
+$`\mathbb{C}^n`, viewed as a closed subgroup of the units of the finite-dimensional real normed
+algebra {name}`CliffordAlgebra` of $`Q`. The exponential lines are still real,
+$`t \mapsto \exp (t \cdot x)` with $`t : \mathbb{R}`, but the Lie algebra they cut out is the
+complex quadratic Lie subalgebra. In particular it is stable under complex scalars, so the real Lie
+algebra of the complex Spin group is the underlying real Lie algebra of a complex one. (Every
+finite-dimensional nondegenerate complex quadratic space is isometric to such a coordinate space;
+this remark is not formalized here.)
 
 ## Main results
 
-* `CliffordAlgebra.forall_expUnit_smul_mem_realCliffordSpinGroup_iff_mem_quadraticLieSubalgebra`
+* {forward}`CliffordAlgebra.forall_expUnit_smul_mem_realCliffordSpinGroup_iff_mem_quadraticLieSubalgebra`
   characterizes the exponential lines contained in a real Spin subgroup.
-* `unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_quadraticLieSubalgebra`
+* {forward (full := CliffordAlgebra.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_quadraticLieSubalgebra)}`unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_quadraticLieSubalgebra`
   identifies its closed-subgroup Lie algebra in Clifford-algebra coordinates.
-* `CliffordAlgebra.forall_expUnit_smul_mem_complexSpinGroup_iff_mem_quadraticLieSubalgebra` and
-  `unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_quadraticLieSubalgebra_complex`
-  are the same two statements for a nondegenerate quadratic form on `ℂⁿ`.
+* {forward}`CliffordAlgebra.forall_expUnit_smul_mem_complexSpinGroup_iff_mem_quadraticLieSubalgebra`
+  and
+  {forward (full := CliffordAlgebra.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_quadraticLieSubalgebra_complex)}`unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_quadraticLieSubalgebra_complex`
+  are the same two statements for a nondegenerate quadratic form on $`\mathbb{C}^n`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -127,10 +132,10 @@ section Complex
 
 variable {n : ℕ} (Q : QuadraticForm ℂ (Fin n → ℂ))
 
-/-- An exponential line in the Clifford algebra of a nondegenerate quadratic form on `ℂⁿ` stays in
-its Spin group exactly when its generator is even, is negated by reversal, and brackets every
-generating vector back into the generating-vector subspace. The exponential line is real:
-`t` ranges over `ℝ`. -/
+/-- An exponential line in the Clifford algebra of a nondegenerate quadratic form on $`\mathbb{C}^n`
+stays in its Spin group exactly when its generator is even, is negated by reversal, and brackets
+every generating vector back into the generating-vector subspace. The exponential line is real: $`t`
+ranges over $`\mathbb{R}`. -/
 theorem
 forall_expUnit_smul_mem_complexSpinGroup_iff_mem_even_and_reverse_eq_neg_and_lie_ι_mem_range_ι
     (hQ : Q.Nondegenerate) (x : CliffordAlgebra Q) :
@@ -149,8 +154,8 @@ forall_expUnit_smul_mem_complexSpinGroup_iff_mem_even_and_reverse_eq_neg_and_lie
       (Submodule.isClosed_of_isModuleTopology (LinearMap.range (ι Q))) x).trans
         (mem_even_and_star_eq_neg_and_commutator_mem_iff Q x)
 
-/-- An exponential line lies in the Spin group of a nondegenerate quadratic form on `ℂⁿ` exactly
-when its generator is a quadratic Clifford element. -/
+/-- An exponential line lies in the Spin group of a nondegenerate quadratic form on $`\mathbb{C}^n`
+exactly when its generator is a quadratic Clifford element. -/
 -- Normalize the whole exponential-line predicate before range membership expands.
 @[simp↓]
 theorem forall_expUnit_smul_mem_complexSpinGroup_iff_mem_quadraticLieSubalgebra
@@ -162,8 +167,8 @@ forall_expUnit_smul_mem_complexSpinGroup_iff_mem_even_and_reverse_eq_neg_and_lie
       Q hQ, mem_quadraticLieSubalgebra_iff_mem_even_and_reverse_eq_neg_and_lie_ι_mem_range_ι Q hQ]
 
 /-- In canonical units coordinates, the real Lie algebra of the closed Spin subgroup of a
-nondegenerate quadratic form on `ℂⁿ` is the complex quadratic Lie subalgebra of its Clifford
-algebra. In particular it is stable under complex scalars. -/
+nondegenerate quadratic form on $`\mathbb{C}^n` is the complex quadratic Lie subalgebra of its
+Clifford algebra. In particular it is stable under complex scalars. -/
 @[simp↓]
 theorem
     unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_quadraticLieSubalgebra_complex

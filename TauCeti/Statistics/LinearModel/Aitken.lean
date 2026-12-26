@@ -8,47 +8,53 @@ module
 public import TauCeti.Probability.Moments.SecondOrder
 import TauCeti.Analysis.InnerProductSpace.Positive.OrthogonalTranslate
 import TauCeti.MeasureTheory.Function.L2Space.RealQuadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aitken's theorem: best linear unbiased estimation with correlated errors
 
-Let `Y = μ + ε`, where the error `ε` has mean zero and covariance operator `S` in a real inner
-product space `F`, and the mean `μ` lies in a subspace `L`. The functional `⟪a, μ⟫` of the mean
-is estimated by an affine function `⟪b, Y⟫ + t` of the observation. This is unbiased for every
-`μ ∈ L` exactly when `t = 0` and `b - a ∈ Lᗮ`, so the unbiased affine estimators are the `⟪b, Y⟫`
-with `b` in the translate `a + Lᗮ`.
+Let $`Y = \mu + \varepsilon`, where the error $`\varepsilon` has mean zero and covariance operator
+$`S` in a real inner product space $`F`, and the mean $`\mu` lies in a subspace $`L`. The functional
+$`\langle a, \mu \rangle` of the mean is estimated by an affine function $`\langle b, Y \rangle + t`
+of the observation. This is unbiased for every $`\mu \in L` exactly when $`t = 0` and
+$`b - a \in L^\perp`, so the unbiased affine estimators are the $`\langle b, Y \rangle` with $`b` in
+the translate $`a + L^\perp`.
 
-Aitken's theorem says that, when `F` is finite-dimensional, this translate contains a vector `b₀`
-with `S b₀ ∈ L`, and that the variance of every unbiased `⟪b, Y⟫` exceeds that of `⟪b₀, Y⟫` by
-`⟪b - b₀, S (b - b₀)⟫`. The covariance operator may be singular. So `⟪b₀, Y⟫` is a best linear
-unbiased estimator: it has least variance among the unbiased affine estimators. When `L` has an
-orthogonal projection, for instance when `F` is finite-dimensional, an unbiased linear estimator
-`⟪b, Y⟫` has least variance exactly when `S b ∈ L`, and the least-squares estimators `⟪P_L a, Y⟫`
-all have least variance exactly when `S` maps `L` into itself. It does so for compound-symmetric
-errors, with equal variances and equal correlations, and the line of constant vectors. Two
-unbiased linear estimators of least variance agree almost surely.
+Aitken's theorem says that, when $`F` is finite-dimensional, this translate contains a vector $`b_0`
+with $`S b_0 \in L`, and that the variance of every unbiased $`\langle b, Y \rangle` exceeds that of
+$`\langle b_0, Y \rangle` by $`\langle b - b_0, S(b - b_0) \rangle`. The covariance operator may be
+singular. So $`\langle b_0, Y \rangle` is a best linear unbiased estimator: it has least variance
+among the unbiased affine estimators. When $`L` has an orthogonal projection, for instance when $`F`
+is finite-dimensional, an unbiased linear estimator $`\langle b, Y \rangle` has least variance
+exactly when $`S b \in L`, and the least-squares estimators $`\langle P_L a, Y \rangle` all have
+least variance exactly when $`S` maps $`L` into itself. It does so for compound-symmetric errors,
+with equal variances and equal correlations, and the line of constant vectors. Two unbiased linear
+estimators of least variance agree almost surely.
 
 ## Main results
 
-* `TauCeti.IsCenteredWithCovariance.forall_integral_inner_add_add_const_eq_iff`: the unbiased
-  affine estimators, using the mean
-  `TauCeti.IsCenteredWithCovariance.integral_inner_add_add_const` of an affine estimator.
-* `TauCeti.IsCenteredWithCovariance.exists_forall_variance_inner_eq_add`: Aitken's theorem.
-* `TauCeti.IsCenteredWithCovariance.forall_variance_inner_le_iff_apply_mem`: the criterion for
-  least variance.
-* `TauCeti.IsCenteredWithCovariance.inner_ae_eq_inner_of_apply_mem`: almost sure uniqueness.
-* `TauCeti.IsCenteredWithCovariance.forall_variance_inner_starProjection_le_iff`: when least
-  squares is best.
+* {forward}`TauCeti.IsCenteredWithCovariance.forall_integral_inner_add_add_const_eq_iff`: the
+  unbiased affine estimators, using the mean
+  {name}`TauCeti.IsCenteredWithCovariance.integral_inner_add_add_const` of an affine estimator.
+* {forward}`TauCeti.IsCenteredWithCovariance.exists_forall_variance_inner_eq_add`: Aitken's theorem.
+* {forward}`TauCeti.IsCenteredWithCovariance.forall_variance_inner_le_iff_apply_mem`: the criterion
+  for least variance.
+* {forward}`TauCeti.IsCenteredWithCovariance.inner_ae_eq_inner_of_apply_mem`: almost sure
+  uniqueness.
+* {forward}`TauCeti.IsCenteredWithCovariance.forall_variance_inner_starProjection_le_iff`: when
+  least squares is best.
 
-The coefficient vector `b₀` is unique when the kernel of `S` meets `Lᗮ` only in zero, for instance
-when `S` is injective, by
-`LinearMap.IsPositive.existsUnique_sub_mem_orthogonal_apply_mem`.
+The coefficient vector $`b_0` is unique when the kernel of $`S` meets $`L^\perp` only in zero, for
+instance when $`S` is injective, by
+{name}`LinearMap.IsPositive.existsUnique_sub_mem_orthogonal_apply_mem`.
 
 ## References
 
-* A. C. Aitken, *On least squares and linear combination of observations*, Proceedings of the
+* A. C. Aitken, _On least squares and linear combination of observations_, Proceedings of the
   Royal Society of Edinburgh 55 (1935), 42–48.
-* C. R. Shalizi, *The Truth About Linear Regression*, draft of 20 October 2025, §21.3,
+* C. R. Shalizi, _The Truth About Linear Regression_, draft of 20 October 2025, §21.3,
   eqs. (21.19)–(21.26), for an invertible covariance matrix and a design of full column rank.
 -/
 
@@ -64,9 +70,9 @@ variable {Ω F : Type*} [MeasurableSpace Ω] [NormedAddCommGroup F] [InnerProduc
 
 /-! ### Unbiased estimators -/
 
-/-- **The unbiased affine estimators.** For a centred error `ε` and a subspace `L`, the affine
-function `⟪b, Y⟫ + t` of the observation `Y = μ + ε` has mean `⟪a, μ⟫` for every `μ ∈ L` exactly
-when `t = 0` and `b - a ∈ Lᗮ`. -/
+/-- *The unbiased affine estimators.* For a centred error {lean}`ε` and a subspace {lean}`L`, the
+affine function $`\langle b, Y \rangle + t` of the observation $`Y = \mu + \varepsilon` has mean
+$`\langle a, \mu \rangle` for every $`\mu \in L` exactly when $`t = 0` and {lean}`b - a ∈ Lᗮ`. -/
 theorem forall_integral_inner_add_add_const_eq_iff (h : IsCenteredWithCovariance ε S P)
     {a b : F} {t : ℝ} :
     (∀ μ ∈ L, ∫ ω, (⟪b, μ + ε ω⟫ + t) ∂P = ⟪a, μ⟫) ↔ t = 0 ∧ b - a ∈ Lᗮ := by
@@ -77,9 +83,9 @@ theorem forall_integral_inner_add_add_const_eq_iff (h : IsCenteredWithCovariance
 
 /-! ### Aitken's theorem -/
 
-/-- If `S b₀ ∈ L`, then the variance of `⟪b, Y⟫`, for any `b` with `b - b₀ ∈ Lᗮ`, is the variance
-of `⟪b₀, Y⟫` plus `⟪b - b₀, S (b - b₀)⟫`, where `Y = μ + ε` and `S` is the covariance operator of
-`ε`. -/
+/-- If {lean}`S b₀ ∈ L`, then the variance of $`\langle b, Y \rangle`, for any {lean}`b` with
+{lean}`b - b₀ ∈ Lᗮ`, is the variance of $`\langle b_0, Y \rangle` plus {lean}`⟪b - b₀, S (b - b₀)⟫`,
+where $`Y = \mu + \varepsilon` and {lean}`S` is the covariance operator of {lean}`ε`. -/
 theorem variance_inner_eq_add_of_apply_mem (h : IsCenteredWithCovariance ε S P) {b₀ b : F}
     (hb₀ : S b₀ ∈ L) (hb : b - b₀ ∈ Lᗮ) (μ : F) :
     Var[fun ω ↦ ⟪b, μ + ε ω⟫; P] =
@@ -87,11 +93,12 @@ theorem variance_inner_eq_add_of_apply_mem (h : IsCenteredWithCovariance ε S P)
   rw [h.variance_inner_add, h.variance_inner_add,
     h.isSymmetric.inner_apply_self_eq_add_of_sub_mem_orthogonal hb₀ hb]
 
-/-- **Aitken's theorem.** Let `ε` be a centred error with covariance operator `S`, possibly
-singular, in a finite-dimensional space, let `L` be a subspace and `a`, `μ` vectors, and put
-`Y = μ + ε`. There is a `b₀` with
-`b₀ - a ∈ Lᗮ` and `S b₀ ∈ L` such that the variance of `⟪b, Y⟫`, for every `b` with
-`b - a ∈ Lᗮ`, is the variance of `⟪b₀, Y⟫` plus `⟪b - b₀, S (b - b₀)⟫`. -/
+/-- *Aitken's theorem.* Let {lean}`ε` be a centred error with covariance operator {lean}`S`,
+possibly singular, in a finite-dimensional space, let {lean}`L` be a subspace and {lean}`a`,
+{lean}`μ` vectors, and put $`Y = \mu + \varepsilon`. There is a $`b_0` with $`b_0 - a \in L^\perp`
+and $`S b_0 \in L` such that the variance of $`\langle b, Y \rangle`, for every $`b` with
+$`b - a \in L^\perp`, is the variance of $`\langle b_0, Y \rangle` plus
+$`\langle b - b_0, S(b - b_0) \rangle`. -/
 theorem exists_forall_variance_inner_eq_add [FiniteDimensional ℝ F]
     (h : IsCenteredWithCovariance ε S P) (L : Submodule ℝ F) (a μ : F) :
     ∃ b₀, b₀ - a ∈ Lᗮ ∧ S b₀ ∈ L ∧ ∀ b, b - a ∈ Lᗮ →
@@ -101,11 +108,12 @@ theorem exists_forall_variance_inner_eq_add [FiniteDimensional ℝ F]
   exact ⟨b₀, ha, hb₀, fun b hb ↦
     h.variance_inner_eq_add_of_apply_mem hb₀ (by simpa using Lᗮ.sub_mem hb ha) μ⟩
 
-/-- **The criterion for least variance.** Let `Y = μ + ε`, where `ε` is centred with covariance
-operator `S`, and let `L` be a subspace with an orthogonal projection, for instance any subspace of
-a finite-dimensional space. The estimator `⟪b, Y⟫` has least variance among the `⟪b', Y⟫` with
-`b' - b ∈ Lᗮ`, which are the linear estimators with the same mean as `⟪b, Y⟫` for every mean
-vector in `L`, exactly when `S b ∈ L`. -/
+/-- *The criterion for least variance.* Let $`Y = \mu + \varepsilon`, where {lean}`ε` is centred
+with covariance operator {lean}`S`, and let {lean}`L` be a subspace with an orthogonal projection,
+for instance any subspace of a finite-dimensional space. The estimator $`\langle b, Y \rangle` has
+least variance among the $`\langle b', Y \rangle` with $`b' - b \in L^\perp`, which are the linear
+estimators with the same mean as $`\langle b, Y \rangle` for every mean vector in {lean}`L`, exactly
+when {lean}`S b ∈ L`. -/
 theorem forall_variance_inner_le_iff_apply_mem [L.HasOrthogonalProjection]
     (h : IsCenteredWithCovariance ε S P) {b : F} (μ : F) :
     (∀ b', b' - b ∈ Lᗮ → Var[fun ω ↦ ⟪b, μ + ε ω⟫; P] ≤ Var[fun ω ↦ ⟪b', μ + ε ω⟫; P]) ↔
@@ -127,9 +135,10 @@ theorem forall_variance_inner_le_iff_apply_mem [L.HasOrthogonalProjection]
     exact h.isPositive.inner_nonneg_right _
 
 omit [IsProbabilityMeasure P] in
-/-- **Almost sure uniqueness of the best linear unbiased estimator.** Let `Y = μ + ε` with
-`μ ∈ L` and `ε` centred with covariance operator `S`. If `b - b' ∈ Lᗮ` and both `S b` and `S b'`
-lie in `L`, then `⟪b, Y⟫ = ⟪b', Y⟫` almost surely. -/
+/-- *Almost sure uniqueness of the best linear unbiased estimator.* Let $`Y = \mu + \varepsilon`
+with $`\mu \in L` and {lean}`ε` centred with covariance operator {lean}`S`. If {lean}`b - b' ∈ Lᗮ`
+and both {lean}`S b` and {lean}`S b'` lie in {lean}`L`, then
+$`\langle b, Y \rangle = \langle b', Y \rangle` almost surely. -/
 theorem inner_ae_eq_inner_of_apply_mem (h : IsCenteredWithCovariance ε S P) {b b' μ : F}
     (hμ : μ ∈ L) (hb : S b ∈ L) (hb' : S b' ∈ L) (hbb' : b - b' ∈ Lᗮ) :
     (fun ω ↦ ⟪b, μ + ε ω⟫) =ᵐ[P] fun ω ↦ ⟪b', μ + ε ω⟫ := by
@@ -144,11 +153,12 @@ theorem inner_ae_eq_inner_of_apply_mem (h : IsCenteredWithCovariance ε S P) {b 
     Submodule.inner_left_of_mem_orthogonal hμ hbb', zero_add]
   exact sq_eq_zero_iff.1 hω
 
-/-- **When least squares is best.** Let `Y = μ + ε`, where `ε` is centred with covariance operator
-`S`, and let `L` be a subspace with an orthogonal projection, for instance any subspace of a
-finite-dimensional space. The least-squares estimator `⟪P_L a, Y⟫` has least variance among the
-unbiased linear estimators `⟪b, Y⟫`, `b - a ∈ Lᗮ`, for every `a`, exactly when `S` maps `L` into
-itself. -/
+/-- *When least squares is best.* Let $`Y = \mu + \varepsilon`, where {lean}`ε` is centred with
+covariance operator {lean}`S`, and let {lean}`L` be a subspace with an orthogonal projection, for
+instance any subspace of a finite-dimensional space. The least-squares estimator
+$`\langle P_L a, Y \rangle` has least variance among the unbiased linear estimators
+$`\langle b, Y \rangle`, $`b - a \in L^\perp`, for every $`a`, exactly when {lean}`S` maps {lean}`L`
+into itself. -/
 theorem forall_variance_inner_starProjection_le_iff [L.HasOrthogonalProjection]
     (h : IsCenteredWithCovariance ε S P) (μ : F) :
     (∀ a b, b - a ∈ Lᗮ → Var[fun ω ↦ ⟪L.starProjection a, μ + ε ω⟫; P] ≤

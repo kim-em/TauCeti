@@ -6,39 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.Sparsity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compatibility constant and the restricted eigenvalue condition
 
-A design `X : Matrix (Fin n) ι ℝ` acts on `EuclideanSpace ℝ ι` by `Matrix.toEuclideanLin X`. The
-error bounds of `ℓ¹`-penalized estimators such as the lasso compare `‖δ_S‖₁` with the prediction
-error `‖Xδ‖² / n` on the cone `C_L(S) = {δ | ‖δ_{Sᶜ}‖₁ ≤ L ‖δ_S‖₁}`, where `‖δ_S‖₁` is the
-restricted `ℓ¹` norm `EuclideanSpace.restrictedL1Norm δ S`. This file defines the two design
-constants on the cone used for this comparison.
+A design $`X` of type {forward_lean}`Matrix (Fin n) ι ℝ` acts on {forward_lean}`EuclideanSpace ℝ ι`
+by {name}`Matrix.toEuclideanLin` applied to $`X`. The error bounds of $`\mathcal{l}^1`-penalized
+estimators such as the lasso compare $`\|\delta_S\|_1` with the prediction error
+$`\|X\delta\|^2 / n` on the cone
+$`C_L(S) = \{\delta \mid \|\delta_{S^c}\|_1 \le L \|\delta_S\|_1\}`, where $`\|\delta_S\|_1` is the
+restricted $`\mathcal{l}^1` norm {forward_lean}`EuclideanSpace.restrictedL1Norm δ S`. This file
+defines the two design constants on the cone used for this comparison.
 
 ## Main definitions
 
-* `Matrix.compatibilityConstant X S L`: the compatibility constant `φ(S, L)`, the infimum of
-  `|S| ‖Xδ‖² / (n ‖δ_S‖₁²)` over the nonzero `δ ∈ C_L(S)` (van de Geer, Def 2.1, where it is
-  `φ̂²(L, S)`). It is `0` for `S = ∅` (`Matrix.compatibilityConstant_empty`).
-* `Matrix.HasRestrictedEigenvalue X S L κ`: the restricted eigenvalue condition
-  `κ ‖δ‖² ≤ ‖Xδ‖² / n` for every `δ ∈ C_L(S)` (Wainwright, Def 7.12).
+* {forward}`Matrix.compatibilityConstant` of $`X`, $`S` and $`L`: the compatibility constant
+  $`\varphi(S, L)`, the infimum of $`|S| \|X\delta\|^2 / (n \|\delta_S\|_1^2)` over the nonzero
+  $`\delta \in C_L(S)` (van de Geer, Def 2.1, where it is $`\hat{\varphi}^2(L, S)`). It is $`0` for
+  $`S = \emptyset` ({forward}`Matrix.compatibilityConstant_empty`).
+* {forward}`Matrix.HasRestrictedEigenvalue` of $`X`, $`S`, $`L` and $`\kappa`: the restricted
+  eigenvalue condition $`\kappa \|\delta\|^2 \le \|X\delta\|^2 / n` for every
+  $`\delta \in C_L(S)` (Wainwright, Def 7.12).
 
 ## Main results
 
-* `Matrix.compatibilityConstant_mul_sq_le`, `Matrix.le_compatibilityConstant_iff`: for nonempty
-  `S` and `L ≥ 0`, the compatibility constant is the largest `c` with
-  `c ‖δ_S‖₁² ≤ |S| ‖Xδ‖² / n` on `C_L(S)`.
-* `Matrix.compatibilityConstant_anti`, `Matrix.HasRestrictedEigenvalue.mono`: both constants
-  weaken as the cone grows.
-* `Matrix.HasRestrictedEigenvalue.le_compatibilityConstant`: for nonempty `S` and `L ≥ 0`, the
-  restricted eigenvalue constant is at most `φ(S, L)`, since `‖δ_S‖₁² ≤ |S| ‖δ‖²`.
+* {forward}`Matrix.compatibilityConstant_mul_sq_le`, {forward}`Matrix.le_compatibilityConstant_iff`:
+  for nonempty $`S` and $`L \ge 0`, the compatibility constant is the largest $`c` with
+  $`c \|\delta_S\|_1^2 \le |S| \|X\delta\|^2 / n` on $`C_L(S)`.
+* {forward}`Matrix.compatibilityConstant_anti`, {forward}`Matrix.HasRestrictedEigenvalue.mono`: both
+  constants weaken as the cone grows.
+* {forward}`Matrix.HasRestrictedEigenvalue.le_compatibilityConstant`: for nonempty $`S` and
+  $`L \ge 0`, the restricted eigenvalue constant is at most $`\varphi(S, L)`, since
+  $`\|\delta_S\|_1^2 \le |S| \|\delta\|^2`.
 
 ## References
 
-* M. J. Wainwright, *High-Dimensional Statistics: A Non-Asymptotic Viewpoint*, Cambridge
+* M. J. Wainwright, _High-Dimensional Statistics: A Non-Asymptotic Viewpoint_, Cambridge
   University Press, 2019, §7.3: Def 7.12 (p. 208).
-* S. van de Geer, *Estimation and Testing Under Sparsity*, Lecture Notes in Mathematics 2159,
+* S. van de Geer, _Estimation and Testing Under Sparsity_, Lecture Notes in Mathematics 2159,
   Springer, 2016, §2.4: Def 2.1 (p. 11).
 -/
 
@@ -52,15 +60,16 @@ namespace Matrix
 
 variable {n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The compatibility constant `φ(S, L)` of the design `X`: the infimum of
-`|S| ‖Xδ‖² / (n ‖δ_S‖₁²)` over the nonzero `δ` in the cone `‖δ_{Sᶜ}‖₁ ≤ L ‖δ_S‖₁`. If there is
-no such `δ`, as for `S = ∅`, it is `0`. -/
+/-- The compatibility constant $`\varphi(S, L)` of the design {lean}`X`: the infimum of
+$`|S| \|X\delta\|^2 / (n \|\delta_S\|_1^2)` over the nonzero $`\delta` in the cone
+$`\|\delta_{S^c}\|_1 \le L \|\delta_S\|_1`. If there is no such $`\delta`, as for $`S = \emptyset`,
+it is $`0`. -/
 def compatibilityConstant (X : Matrix (Fin n) ι ℝ) (S : Finset ι) (L : ℝ) : ℝ :=
   ⨅ δ : {δ : EuclideanSpace ℝ ι // δ ≠ 0 ∧ δ.restrictedL1Norm Sᶜ ≤ L * δ.restrictedL1Norm S},
     #S * ‖toEuclideanLin X δ‖ ^ 2 / (n * (δ : EuclideanSpace ℝ ι).restrictedL1Norm S ^ 2)
 
-/-- The compatibility constant is the infimum of `|S| ‖Xδ‖² / (n ‖δ_S‖₁²)` over the nonzero `δ`
-of the cone `C_L(S)`. -/
+/-- The compatibility constant is the infimum of $`|S| \|X\delta\|^2 / (n \|\delta_S\|_1^2)` over
+the nonzero $`\delta` of the cone $`C_L(S)`. -/
 theorem compatibilityConstant_def (X : Matrix (Fin n) ι ℝ) (S : Finset ι) (L : ℝ) :
     X.compatibilityConstant S L =
       ⨅ δ : {δ : EuclideanSpace ℝ ι // δ ≠ 0 ∧
@@ -73,7 +82,7 @@ theorem compatibilityConstant_nonneg (X : Matrix (Fin n) ι ℝ) (S : Finset ι)
     0 ≤ X.compatibilityConstant S L :=
   Real.iInf_nonneg fun _ ↦ by positivity
 
-/-- The compatibility constant on the empty set is `0`: the cone `C_L(∅)` is `{0}`. -/
+/-- The compatibility constant on the empty set is $`0`: the cone $`C_L(\emptyset)` is $`\{0\}`. -/
 @[simp]
 theorem compatibilityConstant_empty (X : Matrix (Fin n) ι ℝ) (L : ℝ) :
     X.compatibilityConstant ∅ L = 0 := by
@@ -83,13 +92,14 @@ theorem compatibilityConstant_empty (X : Matrix (Fin n) ι ℝ) (L : ℝ) :
       (restrictedL1Norm_empty _)⟩
   exact Real.iInf_of_isEmpty _
 
-/-- If the compatibility constant is positive, then `S` is nonempty. -/
+/-- If the compatibility constant is positive, then {lean}`S` is nonempty. -/
 theorem nonempty_of_compatibilityConstant_pos {X : Matrix (Fin n) ι ℝ} {S : Finset ι} {L : ℝ}
     (h : 0 < X.compatibilityConstant S L) : S.Nonempty :=
   ne_empty_iff_nonempty.1 fun hS ↦ by simp [hS] at h
 
-/-- **The compatibility inequality.** Every `δ` in the cone `‖δ_{Sᶜ}‖₁ ≤ L ‖δ_S‖₁` satisfies
-`φ(S, L) ‖δ_S‖₁² ≤ |S| ‖Xδ‖² / n`. -/
+/-- *The compatibility inequality.* Every {lean}`δ` in the cone
+$`\|\delta_{S^c}\|_1 \le L \|\delta_S\|_1` satisfies
+$`\varphi(S, L) \|\delta_S\|_1^2 \le |S| \|X\delta\|^2 / n`. -/
 theorem compatibilityConstant_mul_sq_le (X : Matrix (Fin n) ι ℝ) {S : Finset ι} {L : ℝ}
     {δ : EuclideanSpace ℝ ι} (hδ : δ.restrictedL1Norm Sᶜ ≤ L * δ.restrictedL1Norm S) :
     X.compatibilityConstant S L * δ.restrictedL1Norm S ^ 2 ≤
@@ -108,8 +118,9 @@ theorem compatibilityConstant_mul_sq_le (X : Matrix (Fin n) ι ℝ) {S : Finset 
     _ = #S * ‖toEuclideanLin X δ‖ ^ 2 / n := by
         rw [← div_div, div_mul_cancel₀ _ (by positivity)]
 
-/-- For nonempty `S` and `L ≥ 0`, `c ≤ φ(S, L)` iff `c ‖δ_S‖₁² ≤ |S| ‖Xδ‖² / n` for every `δ` in
-the cone `‖δ_{Sᶜ}‖₁ ≤ L ‖δ_S‖₁`. -/
+/-- For nonempty {lean}`S` and $`L \ge 0`, $`c \le \varphi(S, L)` iff
+$`c \|\delta_S\|_1^2 \le |S| \|X\delta\|^2 / n` for every $`\delta` in the cone
+$`\|\delta_{S^c}\|_1 \le L \|\delta_S\|_1`. -/
 theorem le_compatibilityConstant_iff (X : Matrix (Fin n) ι ℝ) {S : Finset ι} (hS : S.Nonempty)
     {L : ℝ} (hL : 0 ≤ L) {c : ℝ} :
     c ≤ X.compatibilityConstant S L ↔ ∀ δ : EuclideanSpace ℝ ι,
@@ -132,8 +143,8 @@ theorem le_compatibilityConstant_iff (X : Matrix (Fin n) ι ℝ) {S : Finset ι}
   rw [← div_div, le_div_iff₀ (by positivity)]
   exact H δ δ.property.2
 
-/-- The compatibility constant is antitone in `L ≥ 0`: a larger cone gives a smaller constant,
-`φ(S, L') ≤ φ(S, L)` for `0 ≤ L ≤ L'`. -/
+/-- The compatibility constant is antitone in $`L \ge 0`: a larger cone gives a smaller constant,
+$`\varphi(S, L') \le \varphi(S, L)` for $`0 \le L \le L'`. -/
 theorem compatibilityConstant_anti (X : Matrix (Fin n) ι ℝ) (S : Finset ι) {L L' : ℝ}
     (hL0 : 0 ≤ L) (hL : L ≤ L') : X.compatibilityConstant S L' ≤ X.compatibilityConstant S L := by
   rcases S.eq_empty_or_nonempty with rfl | hS
@@ -141,21 +152,23 @@ theorem compatibilityConstant_anti (X : Matrix (Fin n) ι ℝ) (S : Finset ι) {
   exact (X.le_compatibilityConstant_iff hS hL0).2 fun δ hδ ↦ X.compatibilityConstant_mul_sq_le
     (hδ.trans (mul_le_mul_of_nonneg_right hL (restrictedL1Norm_nonneg _ _)))
 
-/-- The restricted eigenvalue condition with constant `κ` on the cone `C_L(S)`:
-`κ ‖δ‖² ≤ ‖Xδ‖² / n` for every `δ` with `‖δ_{Sᶜ}‖₁ ≤ L ‖δ_S‖₁`. -/
+/-- The restricted eigenvalue condition with constant {lean}`κ` on the cone $`C_L(S)`:
+$`\kappa \|\delta\|^2 \le \|X\delta\|^2 / n` for every $`\delta` with
+$`\|\delta_{S^c}\|_1 \le L \|\delta_S\|_1`. -/
 def HasRestrictedEigenvalue (X : Matrix (Fin n) ι ℝ) (S : Finset ι) (L κ : ℝ) : Prop :=
   ∀ δ : EuclideanSpace ℝ ι, δ.restrictedL1Norm Sᶜ ≤ L * δ.restrictedL1Norm S →
     κ * ‖δ‖ ^ 2 ≤ ‖toEuclideanLin X δ‖ ^ 2 / n
 
-/-- The restricted eigenvalue condition says that `κ ‖δ‖² ≤ ‖Xδ‖² / n` on the cone `C_L(S)`. -/
+/-- The restricted eigenvalue condition says that $`\kappa \|\delta\|^2 \le \|X\delta\|^2 / n` on
+the cone $`C_L(S)`. -/
 theorem hasRestrictedEigenvalue_def (X : Matrix (Fin n) ι ℝ) (S : Finset ι) (L κ : ℝ) :
     X.HasRestrictedEigenvalue S L κ ↔ ∀ δ : EuclideanSpace ℝ ι,
       δ.restrictedL1Norm Sᶜ ≤ L * δ.restrictedL1Norm S →
         κ * ‖δ‖ ^ 2 ≤ ‖toEuclideanLin X δ‖ ^ 2 / n :=
   Iff.rfl
 
-/-- Under the restricted eigenvalue condition, `κ ‖δ‖² ≤ ‖Xδ‖² / n` for every `δ` in the cone
-`‖δ_{Sᶜ}‖₁ ≤ L ‖δ_S‖₁`. -/
+/-- Under the restricted eigenvalue condition, $`\kappa \|\delta\|^2 \le \|X\delta\|^2 / n` for
+every {lean}`δ` in the cone $`\|\delta_{S^c}\|_1 \le L \|\delta_S\|_1`. -/
 theorem HasRestrictedEigenvalue.mul_norm_sq_le {X : Matrix (Fin n) ι ℝ} {S : Finset ι}
     {L κ : ℝ} (h : X.HasRestrictedEigenvalue S L κ) {δ : EuclideanSpace ℝ ι}
     (hδ : δ.restrictedL1Norm Sᶜ ≤ L * δ.restrictedL1Norm S) :
@@ -163,15 +176,16 @@ theorem HasRestrictedEigenvalue.mul_norm_sq_le {X : Matrix (Fin n) ι ℝ} {S : 
   h δ hδ
 
 /-- The restricted eigenvalue condition passes to smaller cones and smaller constants: it holds
-for `L' ≤ L` and `κ' ≤ κ` if it holds for `L` and `κ`. -/
+for $`L' \le L` and $`\kappa' \le \kappa` if it holds for {lean}`L` and {lean}`κ`. -/
 theorem HasRestrictedEigenvalue.mono {X : Matrix (Fin n) ι ℝ} {S : Finset ι} {L L' κ κ' : ℝ}
     (h : X.HasRestrictedEigenvalue S L κ) (hL : L' ≤ L) (hκ : κ' ≤ κ) :
     X.HasRestrictedEigenvalue S L' κ' := fun δ hδ ↦
   (mul_le_mul_of_nonneg_right hκ (sq_nonneg _)).trans
     (h δ (hδ.trans (mul_le_mul_of_nonneg_right hL (restrictedL1Norm_nonneg _ _))))
 
-/-- For nonempty `S` and `L ≥ 0`, the restricted eigenvalue constant is at most the compatibility
-constant: `κ ≤ φ(S, L)`, since `‖δ_S‖₁² ≤ |S| ‖δ‖²`. -/
+/-- For nonempty {lean}`S` and $`L \ge 0`, the restricted eigenvalue constant is at most the
+compatibility constant: $`\kappa \le \varphi(S, L)`, since $`\|\delta_S\|_1^2 \le |S| \|\delta\|^2`.
+-/
 theorem HasRestrictedEigenvalue.le_compatibilityConstant {X : Matrix (Fin n) ι ℝ}
     {S : Finset ι} {L κ : ℝ} (h : X.HasRestrictedEigenvalue S L κ) (hS : S.Nonempty)
     (hL : 0 ≤ L) : κ ≤ X.compatibilityConstant S L := by

@@ -6,19 +6,26 @@ Authors: Codex
 module
 
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogenization of continuous affine maps
 
-`ContinuousAffineMap.homogenize` extends an affine map `g : V →ᴬ[R] W` to the continuous
-linear map on `V × R` sending `(x, t)` to `g.contLinear x + t • g 0`. Its height-one slice
-recovers `g`; over a division ring, a nonzero-height value is `t • g (t⁻¹ • x)`.
-This construction supplies the linear functionals used to homogenize affine inequalities
-and the linear pieces used to extend piecewise-affine maps to geometric cones.
+{forward}`ContinuousAffineMap.homogenize` extends a continuous affine map $`g \colon V \to W` to the
+continuous linear map on $`V \times R` sending $`(x, t)` to
+$`\operatorname{contLinear}(g)(x) + t \cdot g(0)`. Its height-one slice recovers $`g`; over a
+division ring, a nonzero-height value is $`t \cdot g (t^{-1} \cdot x)`. This construction supplies
+the linear functionals used to homogenize affine inequalities and the linear pieces used to extend
+piecewise-affine maps to geometric cones.
 
-Adapted from `Mei/Geometry/Convex/Homogenization/Inequalities.lean` in
+Adapted from [Mei/Geometry/Convex/Homogenization/Inequalities.lean][Inequalities] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`, licensed under Apache 2.0.
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8], licensed under Apache 2.0.
+
+[Inequalities]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Homogenization/Inequalities.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -32,8 +39,8 @@ variable {R V W : Type*} [Ring R] [TopologicalSpace R]
   [AddCommGroup W] [Module R W] [TopologicalSpace W] [IsTopologicalAddGroup W]
   [ContinuousSMul R W]
 
-/-- The linear map on `V × R` homogenizing an affine map `g`: it sends `(x, t)` to
-`g.contLinear x + t • g 0`. -/
+/-- The linear map on $`V \times R` homogenizing an affine map {lean}`g`: it sends $`(x, t)` to
+$`\operatorname{contLinear}(g)(x) + t \cdot g(0)`. -/
 def homogenize (g : V →ᴬ[R] W) : (V × R) →L[R] W :=
   g.contLinear.comp (ContinuousLinearMap.fst R V R) +
     (ContinuousLinearMap.snd R V R).smulRight (g 0)
@@ -43,7 +50,7 @@ theorem homogenize_def (g : V →ᴬ[R] W) :
     g.homogenize = g.contLinear.comp (ContinuousLinearMap.fst R V R) +
       (ContinuousLinearMap.snd R V R).smulRight (g 0) := (rfl)
 
-/-- At height `t`, homogenization adds `t` times the value of the affine map at zero. -/
+/-- At height {lean}`t`, homogenization adds {lean}`t` times the value of the affine map at zero. -/
 @[simp]
 theorem homogenize_apply (g : V →ᴬ[R] W) (x : V) (t : R) :
     g.homogenize (x, t) = g.contLinear x + t • g 0 := (rfl)
@@ -102,8 +109,8 @@ theorem _root_.ContinuousLinearMap.homogenize_toContinuousAffineMap (g : V →L[
 
 end Ring
 
-/-- At a nonzero height `t`, the homogenized map is `t` times the affine map at
-`t⁻¹ • x`. -/
+/-- At a nonzero height {lean}`t`, the homogenized map is {lean}`t` times the affine map at
+$`t^{-1} \cdot x`. -/
 theorem homogenize_apply_of_ne_zero
     {R V W : Type*} [DivisionRing R] [TopologicalSpace R]
     [AddCommGroup V] [Module R V] [TopologicalSpace V] [IsTopologicalAddGroup V]

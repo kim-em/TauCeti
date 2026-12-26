@@ -9,64 +9,71 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.CupSquare
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.NeTwo
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Approximation
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labute's normal form for the dyadic Demushkin groups of even rank
 
-Let `F = freeProP 2 (Fin n)` be the free pro-`2` group on an even number `n` of generators and let
-`r` be a relator presenting a Demushkin group `G = ⟨x₁, …, x_n ∣ r⟩` with `q(G) = 2`; such a
-relator automatically lies in `Φ(F)`.
-Labute's Theorem 3 says that a continuous automorphism of `F` carries `r` to one of the words
+Let {forward_lean (ns := TauCeti.IsDemushkin)}`F = freeProP 2 (Fin n)` be the free pro-$`2` group on
+an even number $`n` of generators and let $`r` be a relator presenting a Demushkin group
+$`G = \langle x_1, \ldots, x_n \mid r\rangle` with $`q(G) = 2`; such a relator automatically lies in
+$`\Phi(F)`. Labute's Theorem 3 says that a continuous automorphism of $`F` carries $`r` to one of
+the words
 
-  `x₁^{2+α} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, `2 ≤ f < ∞`, or
-  `x₁^{2+α} (x₁, x₂) (x₃, x₄) ⋯ (x_{n-1}, x_n)`, the value `f = ∞`,
+  $`x_1^{2+\alpha} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`, $`2 \le f < \infty`, or
+  $`x_1^{2+\alpha} (x_1, x_2) (x_3, x_4) \cdots (x_{n-1}, x_n)`, the value $`f = \infty`,
 
-with a `2`-adic exponent `α ∈ 4ℤ₂`, so that `G` is presented by that word. This file proves it, by
-Labute's route (pp. 118–119). Since `q(G) = 2`, the cup form of `G` is not alternating, and the
-normal form modulo `λ_2(F)` carries the class of `r` to that of `x₁² (x₁, x₂) ⋯ (x_{n-1}, x_n)`
-(`TauCeti.IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoEven`); the
-successive approximation with tails then carries `r` itself to the intermediate form
-`x₁^{2+α} (x₁, x₂) · ((x₃, x₄) ⋯ (x_{n-1}, x_n) x₃^{α₃} ⋯ x_n^{α_n})` with `2`-adic exponents
-divisible by `4`
-(`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_padicPow_mul_labuteComm_mul`). At rank
-`n = 2` there is no tail relator and the theorem is proved. For `n ≥ 4`, the tail relator
-`r' = (x₃, x₄) ⋯ (x_{n-1}, x_n) x₃^{α₃} ⋯ x_n^{α_n}` is a word in `x₃, …, x_n` alone. Read in the
-free pro-`2` group on those `n - 2 ≥ 2` generators, `r'` has the class of
-`(x₃, x₄) ⋯ (x_{n-1}, x_n)` in `gr_1`, so it presents a Demushkin group whose `q`-invariant is not
-`2`, and the normal-form theorem for `q ≠ 2`
-(`TauCeti.freeProP.exists_continuousMulEquiv_apply_demushkinWordNeTwo_zero_mul_eq`) carries `r'`
-to `x₃^{q'} (x₃, x₄) ⋯ (x_{n-1}, x_n)` with `q' = 0` or `q' = 2^f`, `f ≥ 2`. Extending that
-automorphism to `F` by fixing `x₁` and `x₂` (`TauCeti.freeProP.finSuccExtend`, twice) gives the
-theorem.
+with a $`2`-adic exponent $`\alpha \in 4\mathbb{Z}_2`, so that $`G` is presented by that word. This
+file proves it, by Labute's route (pp. 118–119). Since $`q(G) = 2`, the cup form of $`G` is not
+alternating, and the normal form modulo $`\lambda_2(F)` carries the class of $`r` to that of
+$`x_1^2 (x_1, x_2) \cdots (x_{n-1}, x_n)`
+({name}`TauCeti.IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoEven`);
+the successive approximation with tails then carries $`r` itself to the intermediate form
+$`x_1^{2+\alpha} (x_1, x_2) \cdot ((x_3, x_4) \cdots (x_{n-1}, x_n) x_3^{\alpha_3} \cdots x_n^{\alpha_n})`
+with $`2`-adic exponents divisible by $`4`
+({name}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_padicPow_mul_labuteComm_mul`). At rank
+$`n = 2` there is no tail relator and the theorem is proved. For $`n \ge 4`, the tail relator
+$`r' = (x_3, x_4) \cdots (x_{n-1}, x_n) x_3^{\alpha_3} \cdots x_n^{\alpha_n}` is a word in
+$`x_3, \ldots, x_n` alone. Read in the free pro-$`2` group on those $`n - 2 \ge 2` generators, $`r'`
+has the class of $`(x_3, x_4) \cdots (x_{n-1}, x_n)` in $`gr_1`, so it presents a Demushkin group
+whose $`q`-invariant is not $`2`, and the normal-form theorem for $`q \ne 2`
+({name}`TauCeti.freeProP.exists_continuousMulEquiv_apply_demushkinWordNeTwo_zero_mul_eq`) carries
+$`r'` to $`x_3^{q'} (x_3, x_4) \cdots (x_{n-1}, x_n)` with $`q' = 0` or $`q' = 2^f`, $`f \ge 2`.
+Extending that automorphism to $`F` by fixing $`x_1` and $`x_2`
+({name}`TauCeti.freeProP.finSuccExtend`, twice) gives the theorem.
 
-The exponent `α` is a genuine `2`-adic integer, so the normal form is written with the `2`-adic
-power `x₁ ^ (2 + α)` of `TauCeti.IsProP.padicPow` rather than as the word
-`TauCeti.demushkinWordTwoEven`, whose exponent is a natural number. The parameters `α` and `f` are
-not identified here: by the corollary to Labute's Theorem 4, the image of the canonical character
-of `G` is `{±1} × U^(f)` when `2^f ∣ α` and the twisted subgroup `U^[v₂(α)]` otherwise, which is
-how the classification pins them, and this file proves only the existence of the normal form.
+The exponent $`\alpha` is a genuine $`2`-adic integer, so the normal form is written with the
+$`2`-adic power $`x_1^{2 + \alpha}` of {name}`TauCeti.IsProP.padicPow` rather than as the word
+{name}`TauCeti.demushkinWordTwoEven`, whose exponent is a natural number. The parameters $`\alpha`
+and $`f` are not identified here: by the corollary to Labute's Theorem 4, the image of the canonical
+character of $`G` is $`\{\pm 1\} \times U^{(f)}` when $`2^f \mid \alpha` and the twisted subgroup
+$`U^{[v_2(\alpha)]}` otherwise, which is how the classification pins them, and this file proves only
+the existence of the normal form.
 
 ## Main results
 
-* `exists_continuousMulEquiv_apply_eq_padicPow_mul_labuteComm_mul_demushkinWordNeTwo`, in the
-  namespace `TauCeti.freeProP`: a relator of `F` with the class of `x₁² (x₁, x₂) ⋯ (x_{n-1}, x_n)`
-  in `gr_1(F)`, `n` even, is carried by a continuous automorphism of `F` to
-  `x₁^{2+α} (x₁, x₂) x₃^{q'} (x₃, x₄) ⋯ (x_{n-1}, x_n)` with `4 ∣ α` in `ℤ₂` and `q' = 0` or
-  `q' = 2^f` for some `f ≥ 2`.
-* `exists_continuousMulEquiv_apply_eq_padicPow_mul_labuteComm_mul_demushkinWordNeTwo`, in the
-  namespace `TauCeti.IsDemushkin`: **Labute's Theorem 3 for `q = 2` and even rank**, the previous
-  statement for a relator presenting a Demushkin group with `q = 2` on an even number of
-  generators (such a relator automatically lies in `Φ(F)`).
-* `exists_continuousMulEquiv_presentedProP_padicPow_mul_labuteComm_mul_demushkinWordNeTwo`, in the
-  namespace `TauCeti.IsDemushkin`: a Demushkin group at `p = 2` of even rank `n` with `q = 2` is
-  topologically isomorphic to
-  `⟨x₁, …, x_n ∣ x₁^{2+α} (x₁, x₂) x₃^{q'} (x₃, x₄) ⋯ (x_{n-1}, x_n)⟩` for such `α` and `q'`.
+* {forward_lean (ns := TauCeti.IsDemushkin)}`exists_continuousMulEquiv_apply_eq_padicPow_mul_labuteComm_mul_demushkinWordNeTwo`,
+  in the namespace {name}`TauCeti.freeProP`: a relator of $`F` with the class of
+  $`x_1^2 (x_1, x_2) \cdots (x_{n-1}, x_n)` in $`gr_1(F)`, $`n` even, is carried by a continuous
+  automorphism of $`F` to $`x_1^{2+\alpha} (x_1, x_2) x_3^{q'} (x_3, x_4) \cdots (x_{n-1}, x_n)`
+  with $`4 \mid \alpha` in $`\mathbb{Z}_2` and $`q' = 0` or $`q' = 2^f` for some $`f \ge 2`.
+* {forward_lean (ns := TauCeti.IsDemushkin)}`exists_continuousMulEquiv_apply_eq_padicPow_mul_labuteComm_mul_demushkinWordNeTwo`,
+  in the namespace {name}`TauCeti.IsDemushkin`: *Labute's Theorem 3 for $`q = 2` and even rank*, the
+  previous statement for a relator presenting a Demushkin group with $`q = 2` on an even number of
+  generators (such a relator automatically lies in $`\Phi(F)`).
+* {forward (full := TauCeti.IsDemushkin.exists_continuousMulEquiv_presentedProP_padicPow_mul_labuteComm_mul_demushkinWordNeTwo)}`exists_continuousMulEquiv_presentedProP_padicPow_mul_labuteComm_mul_demushkinWordNeTwo`,
+  in the namespace {name}`TauCeti.IsDemushkin`: a Demushkin group at $`p = 2` of even rank $`n` with
+  $`q = 2` is topologically isomorphic to
+  $`\langle x_1, \ldots, x_n \mid x_1^{2+\alpha} (x_1, x_2) x_3^{q'} (x_3, x_4) \cdots (x_{n-1}, x_n)\rangle`
+  for such $`\alpha` and $`q'`.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §3,
+* J. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §3,
   Theorem 3, case (3).
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §4.5.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §4.5.
 -/
 
 public section
@@ -79,8 +86,8 @@ namespace freeProP
 
 variable {k : ℕ}
 
-/-- `freeProP.map Fin.succ` carries a `2`-adic power of a generator of the free pro-`2` group on
-`k` generators to the same `2`-adic power of the shifted generator. -/
+/-- {lean}`freeProP.map Fin.succ` carries a $`2`-adic power of a generator of the free pro-$`2`
+group on {lean}`k` generators to the same $`2`-adic power of the shifted generator. -/
 private theorem map_succ_padicPow (j : Fin k) (c : ℤ_[2]) :
     map (Fin.succ : Fin k → Fin (k + 1)) ((isProP_freeProP 2 (Fin k)).padicPow (of j) c) =
       (isProP_freeProP 2 (Fin (k + 1))).padicPow (of j.succ) c := by
@@ -89,19 +96,20 @@ private theorem map_succ_padicPow (j : Fin k) (c : ℤ_[2]) :
     (by exact (map Fin.succ).continuous) (of j) c
   rwa [MonoidHom.coe_ofClass, map_of] at h
 
-/-- The generators `x₃, …, x_{k+2}` of the free pro-`2` group on `k + 2` generators are the images
-of the generators `x₁, …, x_k` of the free pro-`2` group on `k` generators under
-`freeProP.map Fin.succ`, applied twice. -/
+/-- The generators $`x_3, \ldots, x_{k+2}` of the free pro-$`2` group on $`k + 2` generators are the
+images of the generators $`x_1, \ldots, x_k` of the free pro-$`2` group on {lean}`k` generators
+under {lean}`freeProP.map Fin.succ`, applied twice. -/
 private theorem map_succ_map_succ_freeProPGen (i : ℕ) :
     map (Fin.succ : Fin (k + 1) → Fin (k + 2)) (map (Fin.succ : Fin k → Fin (k + 1))
       (freeProPGen 2 k i)) = freeProPGen 2 (k + 2) (i + 2) := by
   rw [map_succ_freeProPGen, map_succ_freeProPGen]
 
-/-- **The tail relator, read on `x₁, …, x_{n-2}`.** For a family of `2`-adic exponents `a` on the
-generators of the free pro-`2` group on `k + 2` generators, the tail relator
-`(x₃, x₄) ⋯ (x_{k+1}, x_{k+2}) x₃^{a₃} ⋯ x_{k+2}^{a_{k+2}}` is the image under
-`freeProP.map Fin.succ`, applied twice, of the relator
-`(x₁, x₂) ⋯ (x_{k-1}, x_k) x₁^{a₃} ⋯ x_k^{a_{k+2}}` of the free pro-`2` group on `k` generators. -/
+/-- *The tail relator, read on $`x_1, \ldots, x_{n-2}`.* For a family of $`2`-adic exponents
+{lean}`a` on the generators of the free pro-$`2` group on $`k + 2` generators, the tail relator
+$`(x_3, x_4) \cdots (x_{k+1}, x_{k+2}) x_3^{a_3} \cdots x_{k+2}^{a_{k+2}}` is the image under
+{lean}`freeProP.map Fin.succ`, applied twice, of the relator
+$`(x_1, x_2) \cdots (x_{k-1}, x_k) x_1^{a_3} \cdots x_k^{a_{k+2}}` of the free pro-$`2` group on
+{lean}`k` generators. -/
 private theorem demushkinWordNeTwo_mul_prod_tail_eq (a : Fin (k + 2) → ℤ_[2]) :
     demushkinWordNeTwo 0 k (fun i ↦ freeProPGen 2 (k + 2) (i + 2)) *
         (((List.finRange (k + 2)).drop 2).map fun i ↦
@@ -114,11 +122,12 @@ private theorem demushkinWordNeTwo_mul_prod_tail_eq (a : Fin (k + 2) → ℤ_[2]
     map_succ_map_succ_freeProPGen, map_succ_padicPow, List.finRange_succ, List.map_cons,
     List.drop_succ_cons, List.drop_zero]
 
-/-- **Extending the tail normalisation to the first two generators.** Let `e'` be an automorphism
-of the free pro-`2` group on `k` generators carrying the tail relator `w₀ · T` to `w_q`. Then an
-automorphism `E` of the free pro-`2` group on `k + 2` generators fixes the head
-`x₁^{2+α} (x₁, x₂)` and carries the embedded tail relator to `x₃^{q} (x₃, x₄) ⋯ (x_{n-1}, x_n)`,
-so it carries their product to the product of the head with that word. -/
+/-- *Extending the tail normalisation to the first two generators.* Let {lean}`e'` be an
+automorphism of the free pro-$`2` group on {lean}`k` generators carrying the tail relator
+$`w_0 \cdot T` to $`w_q`. Then an automorphism $`E` of the free pro-$`2` group on $`k + 2`
+generators fixes the head $`x_1^{2+\alpha} (x_1, x_2)` and carries the embedded tail relator to
+$`x_3^q (x_3, x_4) \cdots (x_{n-1}, x_n)`, so it carries their product to the product of the head
+with that word. -/
 private theorem exists_continuousMulEquiv_apply_head_mul_map_succ_succ (α : ℤ_[2])
     (T : freeProP 2 (Fin k)) (q : ℕ) (e' : freeProP 2 (Fin k) ≃ₜ* freeProP 2 (Fin k))
     (he' : e' (demushkinWordNeTwo 0 k (freeProPGen 2 k) * T) =
@@ -155,14 +164,16 @@ private theorem exists_continuousMulEquiv_apply_head_mul_map_succ_succ (α : ℤ
     simp only [map_demushkinWordNeTwo, Function.comp_def, map_succ_map_succ_freeProPGen]
   exact ⟨E, by rw [map_mul, hEhead, hEtail]⟩
 
-/-- **The exact form of the dyadic relators of even rank.** Let `n` be even and let
-`r ∈ λ_1(F)` be a relator of the free pro-`2` group `F` on `n` generators with the class of
-`x₁² (x₁, x₂) (x₃, x₄) ⋯ (x_{n-1}, x_n)` in `gr_1(F)`. Then a continuous automorphism of `F` carries
-`r` to `x₁^{2+α} (x₁, x₂) x₃^{q} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, where `α ∈ ℤ₂` is divisible by `4` and
-`q = 0`, Labute's level `f = ∞`, or `q = 2^f` for some `f ≥ 2`. The last factor is the `q ≠ 2` word
-`x₃^{q} (x₃, x₄) ⋯ (x_{n-1}, x_n)` on `n - 2` letters, read on the generators shifted by two. The
-theorem assumes only the degree-one class of `r`, not that `r` is the relator of a Demushkin
-group. -/
+/-- *The exact form of the dyadic relators of even rank.* Let {lean}`n` be even and let
+$`r \in \lambda_1(F)` be a relator of the free pro-$`2` group $`F` on {lean}`n` generators with the
+class of $`x_1^2 (x_1, x_2) (x_3, x_4) \cdots (x_{n-1}, x_n)` in $`gr_1(F)`. Then a continuous
+automorphism of $`F` carries {lean}`r` to
+$`x_1^{2+\alpha} (x_1, x_2) x_3^q (x_3, x_4) \cdots (x_{n-1}, x_n)`, where
+$`\alpha \in \mathbb{Z}_2` is divisible by $`4` and $`q = 0`, Labute's level $`f = \infty`, or
+$`q = 2^f` for some $`f \ge 2`. The last factor is the $`q \ne 2` word
+$`x_3^q (x_3, x_4) \cdots (x_{n-1}, x_n)` on $`n - 2` letters, read on the generators shifted by
+two. The theorem assumes only the degree-one class of {lean}`r`, not that {lean}`r` is the relator
+of a Demushkin group. -/
 theorem exists_continuousMulEquiv_apply_eq_padicPow_mul_labuteComm_mul_demushkinWordNeTwo {n : ℕ}
     (hn : Even n) (r : pLowerCentralSeries 2 (freeProP 2 (Fin n)) 1)
     (h : gradedMk 2 (freeProP 2 (Fin n)) 1 r = gradedMk 2 (freeProP 2 (Fin n)) 1
@@ -212,13 +223,15 @@ end freeProP
 
 namespace IsDemushkin
 
-/-- **Labute's normal form for `q = 2` and even rank** (Labute, Theorem 3, case (3)). Let
-`r` be a relator of the free pro-`2` group on an even number `n` of generators presenting a
-Demushkin group `G = ⟨x₁, …, x_n ∣ r⟩` with `q(G) = 2`. Then a continuous automorphism of `F`
-carries `r` to `x₁^{2+α} (x₁, x₂) x₃^{q'} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, where `α ∈ ℤ₂` is divisible
-by `4` and `q' = 0`, Labute's level `f = ∞`, or `q' = 2^f` for some `f ≥ 2`. The last factor is the
-`q ≠ 2` word `x₃^{q'} (x₃, x₄) ⋯ (x_{n-1}, x_n)` on `n - 2` letters, read on the generators shifted
-by two. -/
+/-- *Labute's normal form for $`q = 2` and even rank* (Labute, Theorem 3, case (3)). Let {lean}`r`
+be a relator of the free pro-$`2` group on an even number {lean}`n` of generators presenting a
+Demushkin group $`G = \langle x_1, \ldots, x_n \mid r\rangle` with $`q(G) = 2`. Then a continuous
+automorphism of $`F` carries {lean}`r` to
+$`x_1^{2+\alpha} (x_1, x_2) x_3^{q'} (x_3, x_4) \cdots (x_{n-1}, x_n)`, where
+$`\alpha \in \mathbb{Z}_2` is divisible by $`4` and $`q' = 0`, Labute's level $`f = \infty`, or
+$`q' = 2^f` for some $`f \ge 2`. The last factor is the $`q \ne 2` word
+$`x_3^{q'} (x_3, x_4) \cdots (x_{n-1}, x_n)` on $`n - 2` letters, read on the generators shifted by
+two. -/
 theorem exists_continuousMulEquiv_apply_eq_padicPow_mul_labuteComm_mul_demushkinWordNeTwo {n : ℕ}
     (hn : Even n) {r : freeProP 2 (Fin n)}
     (hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r})) (hq : demushkinQ hG = 2) :
@@ -261,11 +274,11 @@ theorem exists_continuousMulEquiv_apply_eq_padicPow_mul_labuteComm_mul_demushkin
       ⟨e₀ r, hmem⟩ h
   exact ⟨e₀.trans e, α, q, hα, hq', by rw [ContinuousMulEquiv.trans_apply]; exact he⟩
 
-/-- **Labute's normal form for a Demushkin group of even rank with `q = 2`, intrinsic form**
-(Labute, Theorem 3, case (3)). A Demushkin group `G` at `p = 2` of even rank `n = demushkinRank hG`
-with `q(G) = 2` is topologically isomorphic to
-`⟨x₁, …, x_n ∣ x₁^{2+α} (x₁, x₂) x₃^{q'} (x₃, x₄) ⋯ (x_{n-1}, x_n)⟩` for some `α ∈ 4ℤ₂` and some
-`q'` which is `0` or `2^f` with `f ≥ 2`. -/
+/-- *Labute's normal form for a Demushkin group of even rank with $`q = 2`, intrinsic form* (Labute,
+Theorem 3, case (3)). A Demushkin group {lean}`G` at $`p = 2` of even rank $`n` =
+{lean}`demushkinRank hG` with $`q(G) = 2` is topologically isomorphic to
+$`\langle x_1, \ldots, x_n \mid x_1^{2+\alpha} (x_1, x_2) x_3^{q'} (x_3, x_4) \cdots (x_{n-1}, x_n)\rangle`
+for some $`\alpha \in 4\mathbb{Z}_2` and some $`q'` which is $`0` or $`2^f` with $`f \ge 2`. -/
 theorem exists_continuousMulEquiv_presentedProP_padicPow_mul_labuteComm_mul_demushkinWordNeTwo
     {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     [TotallyDisconnectedSpace G] (hG : IsDemushkin 2 G) (hn : Even (demushkinRank hG))

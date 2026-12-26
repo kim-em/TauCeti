@@ -14,95 +14,113 @@ public import Mathlib.Order.Filter.Extr
 import TauCeti.Analysis.Calculus.Gradient.LocalExtr
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.MeasureTheory.Measure.LogLikelihoodRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The EM algorithm at fixed observed data
 
-The observed data are fixed. The missing part `z` of one complete observation ranges over a
-measurable space `Z` with a reference measure `ρ`, and `f θ z` is the complete-data density at
-the fixed observed data and the missing part `z`, for the parameter `θ`.
+The observed data are fixed. The missing part $`z` of one complete observation ranges over a
+measurable space $`Z` with a reference measure $`\rho`, and $`f \theta z` is the complete-data
+density at the fixed observed data and the missing part $`z`, for the parameter $`\theta`.
 
-The observed-data likelihood is `L(θ) = ∫ f θ dρ`, and the conditional law of the missing part
-given the observed data is `ρ` weighted by the density `f θ / L(θ)`. The EM criterion
-`Q(θ | θ')` is the integral of `log f θ` under the conditional law at `θ'`, and an EM step from
-`θ'` over a parameter set `Θ` is a maximizer of `Q(· | θ')` over `Θ`.
+The observed-data likelihood is $`L(\theta) = \int f \theta \, d\rho`, and the conditional law of
+the missing part given the observed data is $`\rho` weighted by the density $`f \theta / L(\theta)`.
+The EM criterion $`Q(\theta | \theta')` is the integral of $`\log f \theta` under the conditional
+law at $`\theta'`, and an EM step from $`\theta'` over a parameter set $`\Theta` is a maximizer of
+$`Q(\cdot | \theta')` over $`\Theta`.
 
-There are two separate junk values. The integrals are Bochner integrals and so take the value `0`
-off integrability: when `f θ` is not integrable `L(θ) = 0`, and then the conditional law at `θ` is
-the zero measure. Independently, Lean's `Real.log` is totalized by `Real.log 0 = 0`, so `log f θ`
-is `0`, not `-∞`, where `f θ` vanishes, and `log L(θ)` is `0` both when the likelihood is
-genuinely zero and when it is the Bochner fallback. The definitions below are these totalized
-quantities. They have their statistical meaning only under side conditions:
+There are two separate junk values. The integrals are Bochner integrals and so take the value $`0`
+off integrability: when $`f \theta` is not integrable $`L(\theta) = 0`, and then the conditional law
+at $`\theta` is the zero measure. Independently, Lean's {name}`Real.log` is totalized by
+{lean}`Real.log 0 = 0`, so $`\log f \theta` is $`0`, not $`-\infty`, where $`f \theta` vanishes, and
+$`\log L(\theta)` is $`0` both when the likelihood is genuinely zero and when it is the Bochner
+fallback. The definitions below are these totalized quantities. They have their statistical meaning
+only under side conditions:
 
-* `missingLaw ρ f θ'` is the conditional law of the missing part when `f θ'` is a density slice:
-  almost everywhere nonnegative and integrable with positive integral `L(θ')` (for instance when
-  `f θ'` is integrable, almost everywhere positive, and `ρ ≠ 0`); it is then a probability
-  measure.
-* `Q(θ | θ')` is the conditional expectation of the complete-data log-likelihood only when
-  moreover `0 < f θ` almost everywhere under `missingLaw ρ f θ'` and `log f θ` is integrable
-  under it. Integrability alone is not enough: if `f θ` vanishes on a set of positive
-  conditional probability, the statistical criterion is `-∞`, while the totalized `Q(θ | θ')`
+* $`\operatorname{missingLaw}(\rho, f, \theta')` is the conditional law of the missing part when
+  $`f \theta'` is a density slice: almost everywhere nonnegative and integrable with positive
+  integral $`L(\theta')` (for instance when $`f \theta'` is integrable, almost everywhere positive,
+  and $`\rho \ne 0`); it is then a probability measure.
+* $`Q(\theta | \theta')` is the conditional expectation of the complete-data log-likelihood only
+  when moreover $`0 < f \theta` almost everywhere under
+  $`\operatorname{missingLaw}(\rho, f, \theta')` and $`\log f \theta` is integrable under it.
+  Integrability alone is not enough: if $`f \theta` vanishes on a set of positive conditional
+  probability, the statistical criterion is $`-\infty`, while the totalized $`Q(\theta | \theta')`
   may still be a finite integral of an integrable function.
-* If these conditions hold for every candidate `θ ∈ Θ`, they guarantee that the totalized and
-  the statistical criteria agree on `Θ`, so an EM step is the statistical EM step. Without them
-  the two criteria, and hence their maximizers, may differ: an EM step maximizes the totalized
-  criterion, junk values included.
+* If these conditions hold for every candidate $`\theta \in \Theta`, they guarantee that the
+  totalized and the statistical criteria agree on $`\Theta`, so an EM step is the statistical EM
+  step. Without them the two criteria, and hence their maximizers, may differ: an EM step maximizes
+  the totalized criterion, junk values included.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.obsLikelihood ρ f θ`: the observed-data likelihood `∫ f θ dρ`.
-* `MeasureTheory.Measure.obsLogLikelihood ρ f θ`: its logarithm, with `Real.log 0 = 0`.
-* `MeasureTheory.Measure.missingLaw ρ f θ`: the conditional law `ρ.withDensity (f θ / L(θ))` of
-  the missing part given the observed data.
-* `MeasureTheory.Measure.emQ ρ f θ θ'`: the EM criterion `Q(θ | θ') = ∫ log f θ d(missingLaw θ')`.
-* `MeasureTheory.Measure.IsEMStep ρ Θ f θ' θ''`: `θ'' ∈ Θ` maximizes `Q(· | θ')` over `Θ`.
+* $`\operatorname{obsLikelihood}(\rho, f, \theta)`: the observed-data likelihood
+  $`\int f \theta \, d\rho`.
+* $`\operatorname{obsLogLikelihood}(\rho, f, \theta)`: its logarithm, with {lean}`Real.log 0 = 0`.
+* $`\operatorname{missingLaw}(\rho, f, \theta)`: the conditional law $`\rho` weighted by the density
+  $`f \theta / L(\theta)` of the missing part given the observed data.
+* $`\operatorname{emQ}(\rho, f, \theta, \theta')`: the EM criterion
+  $`Q(\theta | \theta') = \int \log f \theta \, d(\operatorname{missingLaw} \theta')`.
+* $`\operatorname{IsEMStep}(\rho, \Theta, f, \theta', \theta'')`: $`\theta'' \in \Theta` maximizes
+  $`Q(\cdot | \theta')` over $`\Theta`.
 
 ## Main results
 
-* `MeasureTheory.Measure.isProbabilityMeasure_missingLaw`: the conditional law is a probability
-  measure when `f θ` is almost everywhere nonnegative and `L(θ) ≠ 0`; in particular
-  (`isProbabilityMeasure_missingLaw_of_pos`) when `f θ` is integrable and almost everywhere
-  positive and `ρ ≠ 0`.
-* `MeasureTheory.Measure.integral_missingLaw`: `∫ g d(missingLaw θ) = L(θ)⁻¹ ∫ f θ • g dρ` when
-  `f θ` is almost everywhere nonnegative.
-* `MeasureTheory.Measure.emQ_eq_inv_mul_integral`:
-  `Q(θ | θ') = L(θ')⁻¹ ∫ f θ' log f θ dρ` when `f θ'` is almost everywhere nonnegative.
-* `MeasureTheory.Measure.isEMStep_iff_isMaxOn`: an EM step is a maximizer of the totalized
-  criterion `Q(· | θ')` on `Θ`.
-* `MeasureTheory.Measure.absolutelyContinuous_missingLaw`: every conditional law `k_θ'` is
-  absolutely continuous with respect to `k_θ` when `f θ` is integrable and almost everywhere
-  positive.
-* `MeasureTheory.Measure.llr_missingLaw_ae_eq`: when `k_θ' ≪ k_θ`, the log-likelihood ratio of
-  the conditional laws at `θ'` and `θ` is `log f θ' - log f θ + log L(θ) - log L(θ')`, almost
-  everywhere under `k_θ'`.
-* `MeasureTheory.Measure.emQ_sub_le_obsLogLikelihood_sub`: the EM identity
-  `log L(θ) - log L(θ') = Q(θ | θ') - Q(θ' | θ') + KL(k_θ' ‖ k_θ)` and the resulting inequality,
-  where `k_θ` is the conditional law at `θ`, when `f θ`, `f θ'` are almost everywhere
-  nonnegative, `L(θ') ≠ 0` (unless `ρ = 0`), `k_θ' ≪ k_θ`, and `log f θ`, `log f θ'` are
-  `k_θ'`-integrable.
-* `MeasureTheory.Measure.obsLogLikelihood_le_of_isEMStep`: under the same conditions at the
-  starting point `θ' ∈ Θ` and the EM step `θ''`, the step does not decrease the observed-data
-  log-likelihood, and at equality the conditional laws and the criteria agree.
-* `MeasureTheory.Measure.IsEMStep.hasFDerivAt_obsLogLikelihood_zero`,
-  `MeasureTheory.Measure.IsEMStep.hasGradientAt_obsLogLikelihood_zero`: an interior fixed point
-  of EM at which Fisher's identity `∇ log L(θ) = ∇₁Q(θ | θ)` holds is a stationary point of the
-  observed-data log-likelihood, `∇ log L(θ) = 0`.
+* {forward}`MeasureTheory.Measure.isProbabilityMeasure_missingLaw`: the conditional law is a
+  probability measure when $`f \theta` is almost everywhere nonnegative and $`L(\theta) \ne 0`; in
+  particular
+  ({forward (full := MeasureTheory.Measure.isProbabilityMeasure_missingLaw_of_pos)}`isProbabilityMeasure_missingLaw_of_pos`)
+  when $`f \theta` is integrable and almost everywhere positive and $`\rho \ne 0`.
+* {forward}`MeasureTheory.Measure.integral_missingLaw`:
+  $`\int g \, d(\operatorname{missingLaw} \theta) = L(\theta)^{-1} \int f \theta \bullet g \, d\rho`
+  when $`f \theta` is almost everywhere nonnegative.
+* {forward}`MeasureTheory.Measure.emQ_eq_inv_mul_integral`:
+  $`Q(\theta | \theta') = L(\theta')^{-1} \int f \theta' \log f \theta \, d\rho` when $`f \theta'`
+  is almost everywhere nonnegative.
+* {forward}`MeasureTheory.Measure.isEMStep_iff_isMaxOn`: an EM step is a maximizer of the totalized
+  criterion $`Q(\cdot | \theta')` on $`\Theta`.
+* {forward}`MeasureTheory.Measure.absolutelyContinuous_missingLaw`: every conditional law
+  $`k_{\theta}'` is absolutely continuous with respect to $`k_{\theta}` when $`f \theta` is
+  integrable and almost everywhere positive.
+* {forward}`MeasureTheory.Measure.llr_missingLaw_ae_eq`: when $`k_{\theta}' \ll k_{\theta}`, the
+  log-likelihood ratio of the conditional laws at $`\theta'` and $`\theta` is
+  $`\log f \theta' - \log f \theta + \log L(\theta) - \log L(\theta')`, almost everywhere under
+  $`k_{\theta}'`.
+* {forward}`MeasureTheory.Measure.emQ_sub_le_obsLogLikelihood_sub`: the EM identity
+  $`\log L(\theta) - \log L(\theta') = Q(\theta | \theta') - Q(\theta' | \theta') + \operatorname{KL}(k_{\theta}' \| k_{\theta})`
+  and the resulting inequality, where $`k_{\theta}` is the conditional law at $`\theta`, when
+  $`f \theta`, $`f \theta'` are almost everywhere nonnegative, $`L(\theta') \ne 0` (unless
+  $`\rho = 0`), $`k_{\theta}' \ll k_{\theta}`, and $`\log f \theta`, $`\log f \theta'` are
+  $`k_{\theta}'`-integrable.
+* {forward}`MeasureTheory.Measure.obsLogLikelihood_le_of_isEMStep`: under the same conditions at the
+  starting point $`\theta' \in \Theta` and the EM step $`\theta''`, the step does not decrease the
+  observed-data log-likelihood, and at equality the conditional laws and the criteria agree.
+* {forward}`MeasureTheory.Measure.IsEMStep.hasFDerivAt_obsLogLikelihood_zero`,
+  {forward}`MeasureTheory.Measure.IsEMStep.hasGradientAt_obsLogLikelihood_zero`: an interior fixed
+  point of EM at which Fisher's identity $`\nabla \log L(\theta) = \nabla_1 Q(\theta | \theta)`
+  holds is a stationary point of the observed-data log-likelihood, $`\nabla \log L(\theta) = 0`.
 
 A closing example on a two-point missing part exhibits an EM step and rejects a competing
 candidate.
 
 ## Implementation notes
 
-The Kullback–Leibler step of the EM identity follows `CKSD/Bayes/Evidence/Bounds.lean` of the
-lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>): the log-likelihood ratio of the two
-conditional laws is computed from their densities (`TauCeti.llr_withDensity_ofReal_ae_eq`) and
-integrated against the first, which turns Mathlib's `toReal_klDiv_of_measure_eq` into the
-identity. No σ-finiteness instance on `ρ` is assumed: the conditional laws are finite measures
-(`isFiniteMeasure_missingLaw`), which is all the density step needs.
+The Kullback–Leibler step of the EM identity follows
+[CKSD/Bayes/Evidence/Bounds.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Bayes/Evidence/Bounds.lean)
+of the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`): the log-likelihood ratio of
+the two conditional laws is computed from their densities
+({name}`TauCeti.llr_withDensity_ofReal_ae_eq`) and integrated against the first, which turns
+Mathlib's {name (full := InformationTheory.toReal_klDiv_of_measure_eq)}`toReal_klDiv_of_measure_eq`
+into the identity. No σ-finiteness instance on $`\rho` is assumed: the conditional laws are finite
+measures
+({forward (full := MeasureTheory.Measure.isFiniteMeasure_missingLaw)}`isFiniteMeasure_missingLaw`),
+which is all the density step needs.
 
 ## References
 
-* R. J. A. Little and D. B. Rubin, *Statistical Analysis with Missing Data*, 3rd ed., Wiley
+* R. J. A. Little and D. B. Rubin, _Statistical Analysis with Missing Data_, 3rd ed., Wiley
   (2019), Section 8.4.1, (8.13)–(8.18), pp. 193–194, and Theorems 8.1–8.2, pp. 194–195.
 -/
 
@@ -123,36 +141,41 @@ section Definitions
 
 variable (f : E → Z → ℝ)
 
-/-- The **observed-data likelihood** `L(θ) = ∫ f θ dρ`: the complete-data density at the fixed
-observed data, integrated over the missing part. -/
+/-- The *observed-data likelihood* $`L(\theta) = \int f \theta \, d\rho`: the complete-data density
+at the fixed observed data, integrated over the missing part. -/
 def obsLikelihood (θ : E) : ℝ := ∫ z, f θ z ∂ρ
 
-/-- The **observed-data log-likelihood** `log L(θ)`. It is the statistical log-likelihood when
-`f θ` is a density slice: almost everywhere nonnegative with `0 < L(θ)` (which forces `f θ` to be
-integrable), as in `missingLaw`. For a signed slice a positive integral `L(θ)` need not be a
-likelihood. When `L(θ) = 0`, whether the likelihood is genuinely zero (statistically `-∞`) or
-`f θ` is not integrable (the Bochner fallback), it is the junk value `Real.log 0 = 0`. -/
+/-- The *observed-data log-likelihood* $`\log L(\theta)`. It is the statistical log-likelihood when
+{lean}`f θ` is a density slice: almost everywhere nonnegative with $`0 < L(\theta)` (which forces
+{lean}`f θ` to be integrable), as in {forward}`missingLaw`. For a signed slice a positive integral
+$`L(\theta)` need not be a likelihood. When $`L(\theta) = 0`, whether the likelihood is genuinely
+zero (statistically $`-\infty`) or {lean}`f θ` is not integrable (the Bochner fallback), it is the
+junk value {lean}`Real.log 0 = 0`. -/
 def obsLogLikelihood (θ : E) : ℝ := Real.log (ρ.obsLikelihood f θ)
 
-/-- The **conditional law of the missing part** given the observed data, at the parameter `θ`:
-the reference measure weighted by the density `f θ / L(θ)`. It is the conditional law when `f θ`
-is a density slice, almost everywhere nonnegative and integrable with `0 < L(θ)`; for other real
-inputs it is only a totalized measure (the zero measure when `L(θ) = 0`). -/
+/-- The *conditional law of the missing part* given the observed data, at the parameter {lean}`θ`:
+the reference measure weighted by the density $`f \theta / L(\theta)`. It is the conditional law
+when {lean}`f θ` is a density slice, almost everywhere nonnegative and integrable with
+$`0 < L(\theta)`; for other real inputs it is only a totalized measure (the zero measure when
+$`L(\theta) = 0`). -/
 def missingLaw (θ : E) : Measure Z :=
   ρ.withDensity fun z ↦ ENNReal.ofReal (f θ z / ρ.obsLikelihood f θ)
 
-/-- The **EM criterion** `Q(θ | θ') = ∫ log f θ d(missingLaw θ')`, a totalized Bochner integral
-of the totalized `Real.log`. When `f θ'` is a density slice (almost everywhere nonnegative and
-integrable with `0 < L(θ')`), `0 < f θ` almost everywhere under `missingLaw ρ f θ'`, and `log f θ`
-is integrable under it, this is the conditional expectation of the complete-data log-likelihood
-at `θ` given the observed data, under the parameter `θ'`. Otherwise it need not be: it may be the
-junk value `0`, or a finite value where the statistical criterion is `-∞`. -/
+/-- The *EM criterion*
+$`Q(\theta | \theta') = \int \log f \theta \, d(\operatorname{missingLaw} \theta')`, a totalized
+Bochner integral of the totalized {name}`Real.log`. When {lean}`f θ'` is a density slice (almost
+everywhere nonnegative and integrable with $`0 < L(\theta')`), {lean}`0 < f θ` almost everywhere
+under {lean}`missingLaw ρ f θ'`, and $`\log f \theta` is integrable under it, this is the
+conditional expectation of the complete-data log-likelihood at {lean}`θ` given the observed data,
+under the parameter {lean}`θ'`. Otherwise it need not be: it may be the junk value $`0`, or a finite
+value where the statistical criterion is $`-\infty`. -/
 def emQ (θ θ' : E) : ℝ := ∫ z, Real.log (f θ z) ∂ρ.missingLaw f θ'
 
-/-- `θ''` is an **EM step** from `θ'` over the parameter set `Θ`: `θ'' ∈ Θ` maximizes the
-totalized criterion `Q(· | θ')` over `Θ`. It is the statistical EM step when `f θ'` is a density
-slice (almost everywhere nonnegative and integrable with `0 < L(θ')`) and, for every `θ ∈ Θ`,
-`0 < f θ` almost everywhere under `missingLaw ρ f θ'` and `log f θ` is integrable under it. -/
+/-- {lean}`θ''` is an *EM step* from {lean}`θ'` over the parameter set {lean}`Θ`:
+$`\theta'' \in \Theta` maximizes the totalized criterion $`Q(\cdot | \theta')` over {lean}`Θ`. It is
+the statistical EM step when {lean}`f θ'` is a density slice (almost everywhere nonnegative and
+integrable with $`0 < L(\theta')`) and, for every $`\theta \in \Theta`, $`0 < f \theta` almost
+everywhere under {lean}`missingLaw ρ f θ'` and $`\log f \theta` is integrable under it. -/
 def IsEMStep (Θ : Set E) (f : E → Z → ℝ) (θ' θ'' : E) : Prop :=
   θ'' ∈ Θ ∧ ∀ θ ∈ Θ, ρ.emQ f θ θ' ≤ ρ.emQ f θ'' θ'
 
@@ -187,7 +210,7 @@ theorem obsLogLikelihood_zero_measure (f : E → Z → ℝ) (θ : E) :
     (0 : Measure Z).obsLogLikelihood f θ = 0 := by
   simp [obsLogLikelihood_def]
 
-/-- Off integrability the observed-data likelihood is the Bochner junk value `0`. -/
+/-- Off integrability the observed-data likelihood is the Bochner junk value $`0`. -/
 theorem obsLikelihood_of_not_integrable (hi : ¬Integrable (f θ) ρ) : ρ.obsLikelihood f θ = 0 := by
   rw [obsLikelihood_def, integral_undef hi]
 
@@ -209,8 +232,8 @@ theorem obsLikelihood_pos [NeZero ρ] (hi : Integrable (f θ) ρ) (hpos : ∀ᵐ
 theorem missingLaw_absolutelyContinuous (θ : E) : ρ.missingLaw f θ ≪ ρ :=
   withDensity_absolutelyContinuous _ _
 
-/-- When the observed-data likelihood vanishes (in particular when `f θ` is not integrable), the
-conditional law is the junk value `0`. -/
+/-- When the observed-data likelihood vanishes (in particular when {lean}`f θ` is not integrable),
+the conditional law is the junk value $`0`. -/
 theorem missingLaw_of_obsLikelihood_eq_zero (h : ρ.obsLikelihood f θ = 0) :
     ρ.missingLaw f θ = 0 := by
   simp [missingLaw_def, h]
@@ -220,9 +243,9 @@ theorem missingLaw_zero_measure (f : E → Z → ℝ) (θ : E) :
     (0 : Measure Z).missingLaw f θ = 0 :=
   withDensity_zero_left _
 
-/-- Integration under the conditional law is integration of the `f θ`-weighted integrand against
-the reference measure, divided by the observed-data likelihood. No integrability or measurability
-is needed: off integrability both sides are `0`. -/
+/-- Integration under the conditional law is integration of the {lean}`f θ`-weighted integrand
+against the reference measure, divided by the observed-data likelihood. No integrability or
+measurability is needed: off integrability both sides are $`0`. -/
 theorem integral_missingLaw (h : 0 ≤ᵐ[ρ] f θ) (g : Z → F) :
     ∫ z, g z ∂ρ.missingLaw f θ = (ρ.obsLikelihood f θ)⁻¹ • ∫ z, f θ z • g z ∂ρ := by
   by_cases hi : Integrable (f θ) ρ
@@ -233,8 +256,8 @@ theorem integral_missingLaw (h : 0 ≤ᵐ[ρ] f θ) (g : Z → F) :
   · have hL : ρ.obsLikelihood f θ = 0 := obsLikelihood_of_not_integrable hi
     simp [missingLaw_of_obsLikelihood_eq_zero hL, hL]
 
-/-- Integrability under the conditional law is integrability of the `f θ`-weighted function
-against the reference measure, for an integrable and almost everywhere nonnegative `f θ`. -/
+/-- Integrability under the conditional law is integrability of the {lean}`f θ`-weighted function
+against the reference measure, for an integrable and almost everywhere nonnegative {lean}`f θ`. -/
 theorem integrable_missingLaw_iff (h : 0 ≤ᵐ[ρ] f θ) (hi : Integrable (f θ) ρ) (g : Z → F) :
     Integrable g (ρ.missingLaw f θ) ↔ Integrable (fun z ↦ f θ z • g z) ρ := by
   by_cases hL : ρ.obsLikelihood f θ = 0
@@ -268,7 +291,8 @@ theorem isProbabilityMeasure_missingLaw_of_pos [NeZero ρ] (hi : Integrable (f �
 /-! ### The EM criterion and EM steps -/
 
 /-- The EM criterion as an integral against the reference measure:
-`Q(θ | θ') = L(θ')⁻¹ ∫ f θ' log f θ dρ` when `f θ'` is almost everywhere nonnegative. -/
+$`Q(\theta | \theta') = L(\theta')^{-1} \int f \theta' \log f \theta \, d\rho` when {lean}`f θ'` is
+almost everywhere nonnegative. -/
 theorem emQ_eq_inv_mul_integral (h : 0 ≤ᵐ[ρ] f θ') (θ : E) :
     ρ.emQ f θ θ' = (ρ.obsLikelihood f θ')⁻¹ * ∫ z, f θ' z * Real.log (f θ z) ∂ρ :=
   integral_missingLaw h _
@@ -277,13 +301,13 @@ theorem emQ_eq_inv_mul_integral (h : 0 ≤ᵐ[ρ] f θ') (θ : E) :
 theorem emQ_zero_measure (f : E → Z → ℝ) (θ θ' : E) : (0 : Measure Z).emQ f θ θ' = 0 := by
   simp [emQ_def]
 
-/-- When the observed-data likelihood at `θ'` vanishes, the criterion `Q(θ | θ')` is the junk
-value `0`. -/
+/-- When the observed-data likelihood at {lean}`θ'` vanishes, the criterion $`Q(\theta | \theta')`
+is the junk value $`0`. -/
 theorem emQ_of_obsLikelihood_eq_zero (h : ρ.obsLikelihood f θ' = 0) (θ : E) :
     ρ.emQ f θ θ' = 0 := by
   simp [emQ_def, missingLaw_of_obsLikelihood_eq_zero h]
 
-/-- An EM step is a maximizer over `Θ` of the totalized criterion `Q(· | θ')`. -/
+/-- An EM step is a maximizer over {lean}`Θ` of the totalized criterion $`Q(\cdot | \theta')`. -/
 theorem isEMStep_iff_isMaxOn :
     ρ.IsEMStep Θ f θ' θ'' ↔ θ'' ∈ Θ ∧ IsMaxOn (fun θ ↦ ρ.emQ f θ θ') Θ θ'' := by
   rw [isEMStep_iff, isMaxOn_iff]
@@ -293,8 +317,8 @@ namespace IsEMStep
 theorem mem (h : ρ.IsEMStep Θ f θ' θ'') : θ'' ∈ Θ :=
   h.1
 
-/-- An EM step does not decrease the totalized criterion `Q(· | θ')` relative to any candidate
-in `Θ`. -/
+/-- An EM step does not decrease the totalized criterion $`Q(\cdot | \theta')` relative to any
+candidate in {lean}`Θ`. -/
 theorem le (h : ρ.IsEMStep Θ f θ' θ'') (hθ : θ ∈ Θ) : ρ.emQ f θ θ' ≤ ρ.emQ f θ'' θ' :=
   h.2 θ hθ
 
@@ -305,8 +329,9 @@ end IsEMStep
 
 /-! ### Monotonicity of EM -/
 
-/-- The conditional law of the missing part is always a finite measure: when `f θ` is integrable
-its density `f θ / L(θ)` is integrable, and otherwise it is the junk value `0`. -/
+/-- The conditional law of the missing part is always a finite measure: when {lean}`f θ` is
+integrable its density $`f \theta / L(\theta)` is integrable, and otherwise it is the junk value
+$`0`. -/
 instance isFiniteMeasure_missingLaw : IsFiniteMeasure (ρ.missingLaw f θ) := by
   by_cases hi : Integrable (f θ) ρ
   · rw [missingLaw_def]
@@ -314,8 +339,8 @@ instance isFiniteMeasure_missingLaw : IsFiniteMeasure (ρ.missingLaw f θ) := by
   · rw [missingLaw_of_obsLikelihood_eq_zero (obsLikelihood_of_not_integrable hi)]
     infer_instance
 
-/-- Every conditional law of the missing part is absolutely continuous with respect to the one at
-a parameter `θ` where the complete-data density is integrable and almost everywhere positive. -/
+/-- Every conditional law of the missing part is absolutely continuous with respect to the one at a
+parameter {lean}`θ` where the complete-data density is integrable and almost everywhere positive. -/
 theorem absolutelyContinuous_missingLaw (hi : Integrable (f θ) ρ)
     (hpos : ∀ᵐ z ∂ρ, 0 < f θ z) (θ' : E) : ρ.missingLaw f θ' ≪ ρ.missingLaw f θ := by
   rcases eq_zero_or_neZero ρ with rfl | _
@@ -327,11 +352,12 @@ theorem absolutelyContinuous_missingLaw (hi : Integrable (f θ) ρ)
   filter_upwards [hpos] with z hz
   simpa using div_pos hz hL
 
-/-- The log-likelihood ratio of the conditional laws `k_θ'`, `k_θ` of the missing part is,
-`k_θ'`-almost everywhere, the difference of the complete-data log-likelihoods minus that of the
-observed-data log-likelihoods: `log (dk_θ' / dk_θ) = log f θ' - log f θ + log L(θ) - log L(θ')`,
-whenever `k_θ' ≪ k_θ` (for instance when `f θ` is integrable and almost everywhere positive,
-`absolutelyContinuous_missingLaw`). -/
+/-- The log-likelihood ratio of the conditional laws $`k_{\theta}'`, $`k_{\theta}` of the missing
+part is, $`k_{\theta}'`-almost everywhere, the difference of the complete-data log-likelihoods minus
+that of the observed-data log-likelihoods:
+$`\log (dk_{\theta}' / dk_{\theta}) = \log f \theta' - \log f \theta + \log L(\theta) - \log L(\theta')`,
+whenever $`k_{\theta}' \ll k_{\theta}` (for instance when {lean}`f θ` is integrable and almost
+everywhere positive, {name}`absolutelyContinuous_missingLaw`). -/
 theorem llr_missingLaw_ae_eq (hac : ρ.missingLaw f θ' ≪ ρ.missingLaw f θ) :
     llr (ρ.missingLaw f θ') (ρ.missingLaw f θ) =ᵐ[ρ.missingLaw f θ'] fun z ↦
       Real.log (f θ' z) - Real.log (f θ z) +
@@ -361,9 +387,9 @@ theorem llr_missingLaw_ae_eq (hac : ρ.missingLaw f θ' ≪ ρ.missingLaw f θ) 
   rw [hz, obsLogLikelihood_def, obsLogLikelihood_def, Real.log_div hf' hL', Real.log_div hf hL]
   ring
 
-/-- The Kullback–Leibler divergence between two conditional laws `k_θ'`, `k_θ` of the missing
-part is finite when `k_θ' ≪ k_θ` and the complete-data log-likelihoods at `θ` and `θ'` are
-integrable under `k_θ'`. -/
+/-- The Kullback–Leibler divergence between two conditional laws $`k_{\theta}'`, $`k_{\theta}` of
+the missing part is finite when $`k_{\theta}' \ll k_{\theta}` and the complete-data log-likelihoods
+at {lean}`θ` and {lean}`θ'` are integrable under $`k_{\theta}'`. -/
 theorem klDiv_missingLaw_ne_top (hac : ρ.missingLaw f θ' ≪ ρ.missingLaw f θ)
     (hQ : Integrable (fun z ↦ Real.log (f θ z)) (ρ.missingLaw f θ'))
     (hQ' : Integrable (fun z ↦ Real.log (f θ' z)) (ρ.missingLaw f θ')) :
@@ -371,13 +397,14 @@ theorem klDiv_missingLaw_ne_top (hac : ρ.missingLaw f θ' ≪ ρ.missingLaw f �
   InformationTheory.klDiv_ne_top hac
     (((hQ'.sub hQ).add (integrable_const _)).congr (llr_missingLaw_ae_eq hac).symm)
 
-/-- **The EM identity and inequality**: the gain in observed-data log-likelihood is the gain in
-the EM criterion plus a Kullback–Leibler divergence,
-`log L(θ) - log L(θ') = Q(θ | θ') - Q(θ' | θ') + KL(k_θ' ‖ k_θ)` with `k_θ = missingLaw ρ f θ`,
-so the gain in `Q` bounds it (Little–Rubin, (8.17)–(8.18), p. 194). The conditions: `f θ` and
-`f θ'` are almost everywhere nonnegative, `L(θ') ≠ 0` unless `ρ = 0` (so `k_θ'` and, by
-`k_θ' ≪ k_θ`, also `k_θ` are probability measures), and `log f θ`, `log f θ'` are
-`k_θ'`-integrable. -/
+/-- *The EM identity and inequality*: the gain in observed-data log-likelihood is the gain in the EM
+criterion plus a Kullback–Leibler divergence,
+$`\log L(\theta) - \log L(\theta') = Q(\theta | \theta') - Q(\theta' | \theta') + \operatorname{KL}(k_{\theta}' \| k_{\theta})`
+with $`k_{\theta} = \operatorname{missingLaw}(\rho, f, \theta)`, so the gain in $`Q` bounds it
+(Little–Rubin, (8.17)–(8.18), p. 194). The conditions: {lean}`f θ` and {lean}`f θ'` are almost
+everywhere nonnegative, $`L(\theta') \ne 0` unless $`\rho = 0` (so $`k_{\theta}'` and, by
+$`k_{\theta}' \ll k_{\theta}`, also $`k_{\theta}` are probability measures), and $`\log f \theta`,
+$`\log f \theta'` are $`k_{\theta}'`-integrable. -/
 theorem emQ_sub_le_obsLogLikelihood_sub (h : 0 ≤ᵐ[ρ] f θ) (h' : 0 ≤ᵐ[ρ] f θ')
     (hL' : ρ ≠ 0 → ρ.obsLikelihood f θ' ≠ 0) (hac : ρ.missingLaw f θ' ≪ ρ.missingLaw f θ)
     (hQ : Integrable (fun z ↦ Real.log (f θ z)) (ρ.missingLaw f θ'))
@@ -403,12 +430,13 @@ theorem emQ_sub_le_obsLogLikelihood_sub (h : 0 ≤ᵐ[ρ] f θ) (h' : 0 ≤ᵐ[�
   constructor <;> linarith [ENNReal.toReal_nonneg (a := InformationTheory.klDiv
     (ρ.missingLaw f θ') (ρ.missingLaw f θ))]
 
-/-- **Monotonicity of EM** (Little–Rubin, Theorem 8.1, p. 194): an EM step `θ''` from a starting
-point `θ' ∈ Θ` does not decrease the observed-data log-likelihood, and at equality the
-conditional laws of the missing part and the values of the EM criterion agree. The conditions
-are those of `emQ_sub_le_obsLogLikelihood_sub` at the two compared parameters: `f θ'` and
-`f θ''` almost everywhere nonnegative, `L(θ') ≠ 0` unless `ρ = 0`, `k_θ' ≪ k_θ''`, and
-`log f θ'`, `log f θ''` integrable under `k_θ'`. -/
+/-- *Monotonicity of EM* (Little–Rubin, Theorem 8.1, p. 194): an EM step {lean}`θ''` from a starting
+point $`\theta' \in \Theta` does not decrease the observed-data log-likelihood, and at equality the
+conditional laws of the missing part and the values of the EM criterion agree. The conditions are
+those of {name}`emQ_sub_le_obsLogLikelihood_sub` at the two compared parameters: {lean}`f θ'` and
+{lean}`f θ''` almost everywhere nonnegative, $`L(\theta') \ne 0` unless $`\rho = 0`,
+$`k_{\theta}' \ll k_{\theta}''`, and $`\log f \theta'`, $`\log f \theta''` integrable under
+$`k_{\theta}'`. -/
 theorem obsLogLikelihood_le_of_isEMStep (hθ' : θ' ∈ Θ) (h : ρ.IsEMStep Θ f θ' θ'')
     (h' : 0 ≤ᵐ[ρ] f θ') (hL' : ρ ≠ 0 → ρ.obsLikelihood f θ' ≠ 0) (h'' : 0 ≤ᵐ[ρ] f θ'')
     (hac : ρ.missingLaw f θ' ≪ ρ.missingLaw f θ'')
@@ -431,11 +459,11 @@ theorem obsLogLikelihood_le_of_isEMStep (hθ' : θ' ∈ Θ) (h : ρ.IsEMStep Θ 
 
 section Stationarity
 
-/-- **Stationarity of EM**, Fréchet form (Little–Rubin, Theorem 8.2, p. 195, by the same
-argument): at an interior fixed point `θ` of EM, if `Q(· | θ)` and the observed-data
-log-likelihood `log L` have the same Fréchet derivative `D` at `θ` (Fisher's identity
-`D log L(θ) = D₁Q(θ | θ)`, assumed), then `θ` is a stationary point of `log L`:
-`D log L(θ) = 0`. -/
+/-- *Stationarity of EM*, Fréchet form (Little–Rubin, Theorem 8.2, p. 195, by the same argument): at
+an interior fixed point {lean}`θ` of EM, if $`Q(\cdot | \theta)` and the observed-data
+log-likelihood $`\log L` have the same Fréchet derivative {lean}`D` at {lean}`θ` (Fisher's identity
+$`D \log L(\theta) = D_1Q(\theta | \theta)`, assumed), then {lean}`θ` is a stationary point of
+$`\log L`: $`D \log L(\theta) = 0`. -/
 theorem IsEMStep.hasFDerivAt_obsLogLikelihood_zero [NormedAddCommGroup E] [NormedSpace ℝ E]
     (h : ρ.IsEMStep Θ f θ θ) (hΘ : Θ ∈ 𝓝 θ) {D : StrongDual ℝ E}
     (hQ : HasFDerivAt (fun θ'' ↦ ρ.emQ f θ'' θ) D θ)
@@ -443,11 +471,13 @@ theorem IsEMStep.hasFDerivAt_obsLogLikelihood_zero [NormedAddCommGroup E] [Norme
     HasFDerivAt (ρ.obsLogLikelihood f) (0 : StrongDual ℝ E) θ := by
   rwa [(h.isMaxOn.isLocalMax hΘ).hasFDerivAt_eq_zero hQ] at hL
 
-/-- **Stationarity of EM**, gradient form (Little–Rubin, Theorem 8.2, p. 195, by the same
-argument): at an interior fixed point `θ` of EM, if `Q(· | θ)` has gradient `g` at `θ` and the
-observed-data log-likelihood `log L` has the same gradient there (Fisher's identity
-`∇ log L(θ) = ∇₁Q(θ | θ)`, with `Q` differentiated in its first argument, assumed), then `θ` is a
-stationary point of the observed-data log-likelihood: `∇ log L(θ) = 0`. -/
+/-- *Stationarity of EM*, gradient form (Little–Rubin, Theorem 8.2, p. 195, by the same argument):
+at an interior fixed point {lean}`θ` of EM, if $`Q(\cdot | \theta)` has gradient {lean}`g` at
+{lean}`θ` and the observed-data log-likelihood $`\log L` has the same gradient there (Fisher's
+identity $`\nabla \log L(\theta) = \nabla_1 Q(\theta | \theta)`, with $`Q` differentiated in its
+first argument, assumed), then {lean}`θ` is a stationary point of the observed-data log-likelihood:
+$`\nabla \log L(\theta) = 0`.
+-/
 theorem IsEMStep.hasGradientAt_obsLogLikelihood_zero [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] (h : ρ.IsEMStep Θ f θ θ) (hΘ : Θ ∈ 𝓝 θ) {g : E}
     (hQ : HasGradientAt (fun θ'' ↦ ρ.emQ f θ'' θ) g θ)
@@ -459,10 +489,10 @@ end Stationarity
 
 /-! ### Example: a two-point missing part
 
-The missing part is `z : Bool` under counting measure, with complete-data density `θ` at `true`
-and `1 - θ` at `false`. Then `L ≡ 1`, the conditional law at `1/2` is uniform on `Bool`, and
-`Q(θ | 1/2) = log (θ (1 - θ)) / 2` on `(0, 1)`. The EM step from `1/2` over `(0, 1)` is `1/2`,
-and `1/4` is not an EM step. -/
+The missing part is $`z` of type {name}`Bool` under counting measure, with complete-data density
+$`\theta` at {name}`true` and $`1 - \theta` at {name}`false`. Then $`L \equiv 1`, the conditional
+law at $`1/2` is uniform on {name}`Bool`, and $`Q(\theta | 1/2) = \log (\theta (1 - \theta)) / 2` on
+$`(0, 1)`. The EM step from $`1/2` over $`(0, 1)` is $`1/2`, and $`1/4` is not an EM step. -/
 
 example : (count : Measure Bool).IsEMStep (Set.Ioo 0 1)
       (fun θ b ↦ if b then θ else 1 - θ) (1 / 2) (1 / 2) ∧

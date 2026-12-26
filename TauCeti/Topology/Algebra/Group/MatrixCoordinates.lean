@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Matrix.Coordinates
 public import Mathlib.Topology.Algebra.Group.Matrix
 
+set_option doc.verso true
+
 /-!
 # Continuous matrix coordinates
 

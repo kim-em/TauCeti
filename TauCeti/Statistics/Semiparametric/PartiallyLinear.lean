@@ -10,37 +10,42 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 import TauCeti.MeasureTheory.Function.ConditionalExpectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partially linear regression: identification
 
-In the partially linear regression model a response `Y` depends on a regressor `D` with values
-in `ℝ^d` and a covariate `X` through `E[Y | D, X] = Dᵀβ + g(X)`, with an unknown function `g`.
-Here the covariate and the pair `(D, X)` enter only through σ-algebras `mX ≤ mDX`, and `g` is an
-a.e. `mX`-measurable function on the sample space.
+In the partially linear regression model a response $`Y` depends on a regressor $`D` with values in
+$`\mathbb{R}^d` and a covariate $`X` through $`E[Y | D, X] = D^T\beta + g(X)`, with an unknown
+function $`g`. Here the covariate and the pair $`(D, X)` enter only through σ-algebras
+$`\mathrm{mX} \le \mathrm{mDX}`, and $`g` is an a.e. $`\mathrm{mX}`-measurable function on the
+sample space.
 
 Partialling out the covariate identifies the coefficient. With the residuals
-`V = D - E[D | X]` and `Q = E[V Vᵀ]`, for a finite measure and a square-integrable `Y`,
+$`V = D - E[D | X]` and $`Q = E[V V^T]`, for a finite measure and a square-integrable $`Y`,
 
-  `Q β = E[V (Y - E[Y | X])]`,
+  $`Q \beta = E[V (Y - E[Y | X])]`,
 
-so `β = Q⁻¹ E[V (Y - E[Y | X])]` when `Q` is positive definite. Indeed
-`Y - E[Y | X] - Vᵀβ` is the sum of the residual `Y - E[Y | D, X]`, which is orthogonal to the
-`mDX`-measurable `V`, and the `mX`-measurable function `g + E[D | X]ᵀβ - E[Y | X]`, which is
-orthogonal to each residual `V j = D j - E[D j | X]`. The normal equations need the residuals
-`V j` to be square integrable; under positive definiteness of `Q` this is automatic, since a
-diagonal entry `E[(V j)²]` that is not the junk value `0` of a non-integrable function makes
-`(V j)²` integrable. No square integrability of `D` itself is assumed.
+so $`\beta = Q^{-1} E[V (Y - E[Y | X])]` when $`Q` is positive definite. Indeed
+$`Y - E[Y | X] - V^T\beta` is the sum of the residual $`Y - E[Y | D, X]`, which is orthogonal to the
+$`\mathrm{mDX}`-measurable $`V`, and the $`\mathrm{mX}`-measurable function
+$`g + E[D | X]^T\beta - E[Y | X]`, which is orthogonal to each residual $`V_j = D_j - E[D_j | X]`.
+The normal equations need the residuals $`V_j` to be square integrable; under positive definiteness
+of $`Q` this is automatic, since a diagonal entry $`E[(V j)^2]` that is not the junk value $`0` of a
+non-integrable function makes $`(V j)^2` integrable. No square integrability of $`D` itself is
+assumed.
 
 ## Main results
 
-* `TauCeti.partiallyLinear_mulVec`: the normal equations `Q β = E[V (Y - E[Y | X])]`.
-* `TauCeti.partiallyLinear_identification`: `β = Q⁻¹ E[V (Y - E[Y | X])]` for positive definite
-  `Q`.
+* {forward}`TauCeti.partiallyLinear_mulVec`: the normal equations $`Q \beta = E[V (Y - E[Y | X])]`.
+* {forward}`TauCeti.partiallyLinear_identification`: $`\beta = Q^{-1} E[V (Y - E[Y | X])]` for
+  positive definite $`Q`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §25.11.3.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §25.11.3.
 * P. J. Bickel, C. A. J. Klaassen, Y. Ritov and J. A. Wellner, *Efficient and Adaptive
   Estimation for Semiparametric Models*, Johns Hopkins University Press, 1993, §4.3, Example 5.
 -/
@@ -55,8 +60,8 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {d : ℕ}
 
-/-- Under the partially linear model, `Y - E[Y | X]` is `(Y - E[Y | D, X]) + Vᵀβ + h` for a
-square-integrable, a.e. `mX`-measurable `h`. -/
+/-- Under the partially linear model, $`Y - E[Y | X]` is $`(Y - E[Y | D, X]) + V^T\beta + h` for a
+square-integrable, a.e. {lean}`mX`-measurable $`h`. -/
 private lemma partiallyLinear_exists_decomposition {D : Ω → EuclideanSpace ℝ (Fin d)}
     {Y : Ω → ℝ} {mX mDX : MeasurableSpace Ω}
     (hV2 : ∀ j, MemLp (fun ω ↦ D ω j - μ[fun ω ↦ D ω j | mX] ω) 2 μ) (hY : MemLp Y 2 μ)
@@ -84,9 +89,10 @@ private lemma partiallyLinear_exists_decomposition {D : Ω → EuclideanSpace �
     simp only [Pi.sub_apply]
     linarith
 
-/-- **Normal equations of partially linear regression.** If `E[Y | D, X] = Dᵀβ + g(X)` with `g`
-a.e. `mX`-measurable and the residuals `V j = D j - E[D j | X]` are square integrable, then the
-vector `β` solves `∑ i, E[V j V i] β i = E[V j (Y - E[Y | X])]` for every `j`. -/
+/-- *Normal equations of partially linear regression.* If $`E[Y | D, X] = D^T\beta + g(X)` with
+{lean}`g` a.e. {lean}`mX`-measurable and the residuals $`V_j = D_j - E[D_j | X]` are square
+integrable, then the vector {lean}`β` solves $`\sum_i E[V_j V_i] \beta_i = E[V_j (Y - E[Y | X])]`
+for every $`j`. -/
 theorem partiallyLinear_mulVec [IsFiniteMeasure μ] {D : Ω → EuclideanSpace ℝ (Fin d)} {Y : Ω → ℝ}
     {mX mDX : MeasurableSpace Ω} (hmDX : mDX ≤ mΩ) (hXDX : mX ≤ mDX)
     (hV2 : ∀ j, MemLp (fun ω ↦ D ω j - μ[fun ω ↦ D ω j | mX] ω) 2 μ) (hY : MemLp Y 2 μ)
@@ -132,9 +138,9 @@ theorem partiallyLinear_mulVec [IsFiniteMeasure μ] {D : Ω → EuclideanSpace �
     exact Finset.sum_congr rfl fun i _ ↦ integral_congr_ae (ae_of_all _ fun ω ↦ by ring)
   simpa [Matrix.mulVec, dotProduct] using hres.symm
 
-/-- **Identification in partially linear regression.** If `E[Y | D, X] = Dᵀβ + g(X)` with `g`
-a.e. `mX`-measurable, `V = D - E[D | X]` and `Q = E[V Vᵀ]` is positive definite, then
-`β = Q⁻¹ E[V (Y - E[Y | X])]`. -/
+/-- *Identification in partially linear regression.* If $`E[Y | D, X] = D^T\beta + g(X)` with
+{lean}`g` a.e. {lean}`mX`-measurable, $`V = D - E[D | X]` and $`Q = E[V V^T]` is positive definite,
+then $`\beta = Q^{-1} E[V (Y - E[Y | X])]`. -/
 theorem partiallyLinear_identification [IsFiniteMeasure μ] {D : Ω → EuclideanSpace ℝ (Fin d)}
     {Y : Ω → ℝ} {mX mDX : MeasurableSpace Ω} (hmDX : mDX ≤ mΩ) (hXDX : mX ≤ mDX) (hY : MemLp Y 2 μ)
     (hDm : AEStronglyMeasurable[mDX] D μ) {β : EuclideanSpace ℝ (Fin d)} {g : Ω → ℝ}

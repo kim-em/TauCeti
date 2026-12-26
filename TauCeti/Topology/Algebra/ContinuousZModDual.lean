@@ -15,39 +15,47 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.Instances.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The continuous `ZMod n`-dual of a topological group
+# The continuous {forward_lean}`ZMod n`-dual of a topological group
 
 The continuous characters of a topological group with values in the multiplicative encoding
-`Multiplicative (ZMod n)` of `ZMod n` form a commutative group, written additively as the
-**continuous `ZMod n`-dual** `TauCeti.continuousZModDual n G`. Scalar `n` kills the target, hence
-the character group as well, so the dual is a `ZMod n`-module; for a prime `p` it is an
-`𝔽_p`-vector space, the discrete companion of a compact `𝔽_p`-vector group.
+{forward_lean}`Multiplicative (ZMod n)` of {forward_lean}`ZMod n` form a commutative group, written
+additively as the *continuous {forward_lean}`ZMod n`-dual*
+{forward}`TauCeti.continuousZModDual` of $`n` and $`G`. Scalar $`n` kills the target, hence the
+character group as well, so the dual is a {forward_lean}`ZMod n`-module; for a prime $`p` it is an
+$`\mathbb{F}_p`-vector space, the discrete companion of a compact $`\mathbb{F}_p`-vector group.
 
-When the group is itself commutative with a `ZMod p`-module structure on its additive copy — for a
-prime `p`, an elementary abelian group — a continuous character of it is in particular a linear
-functional on that module, so `TauCeti.continuousZModDualToDual` reads the continuous dual inside
-the algebraic dual, injectively.
+When the group is itself commutative with a {forward_lean}`ZMod p`-module structure on its additive
+copy — for a prime $`p`, an elementary abelian group — a continuous character of it is in particular
+a linear functional on that module, so {forward}`TauCeti.continuousZModDualToDual` reads the
+continuous dual inside the algebraic dual, injectively.
 
 ## Main definitions
 
-* `TauCeti.continuousZModDual`: the group of continuous `ZMod n`-valued characters of a topological
-  group, written additively; for a prime `p` it is the continuous `𝔽_p`-dual.
-* `TauCeti.continuousZModDualKer`: the common kernel of the continuous `ZMod n`-characters, when
-  there are finitely many of them, as an open normal subgroup.
-* `TauCeti.continuousZModDual.evalₗ`: evaluation at a point, as a linear functional on the dual.
-* `TauCeti.continuousZModHom.evalₗ`: evaluation at a point, as a linear map on continuous
-  homomorphisms into a `ZMod n`-module.
-* `TauCeti.continuousZModDualTensorEquiv`: for a finite free discrete `ZMod n`-module `A` (for
-  prime `n = p`, any finite-dimensional discrete `𝔽_p`-vector space), evaluation identifies
-  `continuousZModDual n G ⊗ A` with the continuous homomorphisms `G → A`.
-* `ContinuousMonoidHom.continuousZModDualMap`: precomposition with a continuous homomorphism, the
-  transpose map between continuous duals.
-  The transpose of a topological group isomorphism is bijective
-  (`ContinuousMulEquiv.continuousZModDualMap_bijective`).
-* `TauCeti.continuousZModDualToDual`: a continuous `ZMod p`-valued character of a commutative group
-  whose additive copy is a `ZMod p`-module, read as a linear functional on that module.
+* {forward}`TauCeti.continuousZModDual`: the group of continuous {forward_lean}`ZMod n`-valued
+  characters of a topological group, written additively; for a prime $`p` it is the continuous
+  $`\mathbb{F}_p`-dual.
+* {forward}`TauCeti.continuousZModDualKer`: the common kernel of the continuous
+  {forward_lean}`ZMod n`-characters, when there are finitely many of them, as an open normal
+  subgroup.
+* {forward}`TauCeti.continuousZModDual.evalₗ`: evaluation at a point, as a linear functional on the
+  dual.
+* {forward}`TauCeti.continuousZModHom.evalₗ`: evaluation at a point, as a linear map on continuous
+  homomorphisms into a {forward_lean}`ZMod n`-module.
+* {forward}`TauCeti.continuousZModDualTensorEquiv`: for a finite free discrete
+  {forward_lean}`ZMod n`-module $`A` (for prime $`n = p`, any finite-dimensional discrete
+  $`\mathbb{F}_p`-vector space), evaluation identifies
+  $`\operatorname{continuousZModDual}(n, G) \otimes A` with the continuous homomorphisms $`G \to A`.
+* {forward}`ContinuousMonoidHom.continuousZModDualMap`: precomposition with a continuous
+  homomorphism, the transpose map between continuous duals. The transpose of a topological group
+  isomorphism is bijective ({forward}`ContinuousMulEquiv.continuousZModDualMap_bijective`).
+* {forward}`TauCeti.continuousZModDualToDual`: a continuous {forward_lean}`ZMod p`-valued character
+  of a commutative group whose additive copy is a {forward_lean}`ZMod p`-module, read as a linear
+  functional on that module.
 -/
 
 public section
@@ -60,15 +68,16 @@ section ZModDual
 
 variable {n : ℕ} {G : Type u} [Group G] [TopologicalSpace G]
 
-/-- The **continuous `ZMod n`-dual** of a topological group: its group of continuous characters
-with values in `ZMod n`, written additively so that it is a `ZMod n`-module. For a prime `p` it is
-the continuous `𝔽_p`-dual, an `𝔽_p`-vector space. -/
+/-- The *continuous {lean}`ZMod n`-dual* of a topological group: its group of continuous characters
+with values in {lean}`ZMod n`, written additively so that it is a {lean}`ZMod n`-module. For a prime
+$`p` it is the continuous $`\mathbb{F}_p`-dual, an $`\mathbb{F}_p`-vector space. -/
 abbrev continuousZModDual (n : ℕ) (G : Type u) [Group G] [TopologicalSpace G] : Type u :=
   Additive (G →ₜ* Multiplicative (ZMod n))
 
-/-- Continuous homomorphisms into a topological `ZMod n`-module `A` form a `ZMod n`-module
-pointwise: `n` kills `A`, hence also the homomorphism group. For `A = ZMod n` this is the
-`ZMod n`-module structure on the continuous `ZMod n`-dual. -/
+/-- Continuous homomorphisms into a topological {lean}`ZMod n`-module {lean}`A` form a
+{lean}`ZMod n`-module pointwise: {lean}`n` kills {lean}`A`, hence also the homomorphism group. For
+{forward_lean}`A = ZMod n` this is the {lean}`ZMod n`-module structure on the continuous
+{lean}`ZMod n`-dual. -/
 instance instModuleContinuousZModHom {A : Type*} [AddCommGroup A] [Module (ZMod n) A]
     [TopologicalSpace A] [IsTopologicalAddGroup A] :
     Module (ZMod n) (Additive (G →ₜ* Multiplicative A)) :=
@@ -80,15 +89,16 @@ instance instModuleContinuousZModHom {A : Type*} [AddCommGroup A] [Module (ZMod 
     apply Multiplicative.toAdd.injective
     simpa using ZModModule.char_nsmul_eq_zero n (Multiplicative.toAdd (Additive.toMul x g))
 
-/-- **Evaluation at a point** `g : G`, as a `ZMod n`-linear functional on the continuous
-`ZMod n`-dual of `G`: a character `χ` goes to its value at `g`, read additively. -/
+/-- *Evaluation at a point* $`g : G`, as a {lean}`ZMod n`-linear functional on the continuous
+{lean}`ZMod n`-dual of {lean}`G`: a character $`\chi` goes to its value at {lean}`g`, read
+additively. -/
 def continuousZModDual.evalₗ (g : G) : continuousZModDual n G →ₗ[ZMod n] ZMod n :=
   AddMonoidHom.toZModLinearMap n
     { toFun χ := Multiplicative.toAdd (Additive.toMul χ g)
       map_zero' := by simp
       map_add' := fun χ ψ ↦ by simp [toMul_add] }
 
-/-- Evaluation at `g` sends a character to its value at `g`. -/
+/-- Evaluation at {lean}`g` sends a character to its value at {lean}`g`. -/
 @[simp]
 theorem continuousZModDual.evalₗ_apply (g : G) (χ : continuousZModDual n G) :
     continuousZModDual.evalₗ g χ = Multiplicative.toAdd (Additive.toMul χ g) := by
@@ -96,8 +106,9 @@ theorem continuousZModDual.evalₗ_apply (g : G) (χ : continuousZModDual n G) :
 
 variable {H : Type*} [Group H] [TopologicalSpace H]
 
-/-- **Precomposition with a continuous homomorphism** `f : G →ₜ* H`, as a `ZMod n`-linear map from
-the continuous `ZMod n`-dual of `H` to that of `G`: the transpose of `f`. -/
+/-- *Precomposition with a continuous homomorphism* {lean}`f : G →ₜ* H`, as a {lean}`ZMod n`-linear
+map from the continuous {lean}`ZMod n`-dual of {lean}`H` to that of {lean}`G`: the transpose of
+{lean}`f`. -/
 def _root_.ContinuousMonoidHom.continuousZModDualMap (f : G →ₜ* H) :
     continuousZModDual n H →ₗ[ZMod n] continuousZModDual n G :=
   AddMonoidHom.toZModLinearMap n
@@ -106,12 +117,12 @@ def _root_.ContinuousMonoidHom.continuousZModDualMap (f : G →ₜ* H) :
       map_add' := fun χ ψ ↦ congrArg Additive.ofMul (ContinuousMonoidHom.ext fun g ↦ by
         simp [toMul_add, mul_apply]) }
 
-/-- The transpose of `f` precomposes a character of `H` with `f`. -/
+/-- The transpose of {lean}`f` precomposes a character of {lean}`H` with {lean}`f`. -/
 theorem _root_.ContinuousMonoidHom.toMul_continuousZModDualMap (f : G →ₜ* H)
     (χ : continuousZModDual n H) : (f.continuousZModDualMap χ).toMul = χ.toMul.comp f := by
   rfl
 
-/-- The transpose of `f` evaluates a character of `H` along `f`. -/
+/-- The transpose of {lean}`f` evaluates a character of {lean}`H` along {lean}`f`. -/
 @[simp]
 theorem _root_.ContinuousMonoidHom.toMul_continuousZModDualMap_apply (f : G →ₜ* H)
     (χ : continuousZModDual n H) (g : G) : (f.continuousZModDualMap χ).toMul g = χ.toMul (f g) := by
@@ -132,15 +143,15 @@ theorem _root_.ContinuousMonoidHom.continuousZModDualMap_comp (g : H →ₜ* K) 
       f.continuousZModDualMap.comp g.continuousZModDualMap :=
   LinearMap.ext fun _ ↦ Additive.toMul.injective (ContinuousMonoidHom.ext fun _ ↦ rfl)
 
-/-- **The transpose of a surjective continuous homomorphism is injective**: a character of `H` is
-determined by its values on the image of `f`. -/
+/-- *The transpose of a surjective continuous homomorphism is injective*: a character of {lean}`H`
+is determined by its values on the image of {lean}`f`. -/
 theorem _root_.ContinuousMonoidHom.continuousZModDualMap_injective_of_surjective {f : G →ₜ* H}
     (hf : Function.Surjective f) : Function.Injective (f.continuousZModDualMap (n := n)) :=
   fun _ _ h ↦ Additive.toMul.injective <| ContinuousMonoidHom.ext fun x ↦ by
     obtain ⟨g, rfl⟩ := hf x
     exact DFunLike.congr_fun (congrArg Additive.toMul h) g
 
-/-- **The transpose of a topological group isomorphism is bijective**: its inverse is the
+/-- *The transpose of a topological group isomorphism is bijective*: its inverse is the
 transpose of the inverse isomorphism. -/
 theorem _root_.ContinuousMulEquiv.continuousZModDualMap_bijective (e : G ≃ₜ* H) :
     Function.Bijective (e.toContinuousMonoidHom.continuousZModDualMap (n := n)) :=
@@ -154,8 +165,9 @@ section Kernel
 
 variable (n : ℕ) (G : Type u) [Group G] [TopologicalSpace G] [Finite (continuousZModDual n G)]
 
-/-- The **common kernel** of the continuous characters `G → ZMod n`, when there are only finitely
-many of them: an open normal subgroup of `G`, open as a finite intersection of open kernels. -/
+/-- The *common kernel* of the continuous characters {lean}`G → ZMod n`, when there are only
+finitely many of them: an open normal subgroup of {lean}`G`, open as a finite intersection of open
+kernels. -/
 def continuousZModDualKer : OpenNormalSubgroup G where
   toSubgroup := ⨅ χ : continuousZModDual n G, (χ.toMul : G →* Multiplicative (ZMod n)).ker
   isOpen' := by
@@ -166,8 +178,8 @@ def continuousZModDualKer : OpenNormalSubgroup G where
 
 variable {n G}
 
-/-- An element lies in the common kernel of the continuous `ZMod n`-characters exactly when every
-such character is trivial on it. -/
+/-- An element lies in the common kernel of the continuous {lean}`ZMod n`-characters exactly when
+every such character is trivial on it. -/
 @[simp]
 theorem mem_continuousZModDualKer_iff {g : G} :
     g ∈ continuousZModDualKer n G ↔ ∀ χ : continuousZModDual n G, χ.toMul g = 1 :=
@@ -188,7 +200,7 @@ section
 
 variable [IsTopologicalAddGroup A]
 
-/-- **Evaluation of a continuous homomorphism at a point**, as a `ZMod n`-linear map. -/
+/-- *Evaluation of a continuous homomorphism at a point*, as a {lean}`ZMod n`-linear map. -/
 def continuousZModHom.evalₗ (g : G) :
     Additive (G →ₜ* Multiplicative A) →ₗ[ZMod n] A :=
   AddMonoidHom.toZModLinearMap n
@@ -262,12 +274,14 @@ private def continuousZModDualTensorBilinear :
       map_add' := fun x y ↦ LinearMap.ext fun a ↦
         continuousZModDualTensorPure_add_left x y a }
 
-/-- The canonical evaluation map `continuousZModDual n G ⊗ A → Hom_cont(G, A)`. -/
+/-- The canonical evaluation map
+$`\operatorname{continuousZModDual}(n, G) \otimes A \to \operatorname{Hom}_{\mathrm{cont}}(G, A)`.
+-/
 def continuousZModDualTensorMap :
     continuousZModDual n G ⊗[ZMod n] A →ₗ[ZMod n] Additive (G →ₜ* Multiplicative A) :=
   TensorProduct.lift continuousZModDualTensorBilinear
 
-/-- The evaluation map sends `x ⊗ a` to `g ↦ x(g) • a`. -/
+/-- The evaluation map sends $`x \otimes a` to $`g \mapsto x(g) \cdot a`. -/
 @[simp]
 theorem continuousZModDualTensorMap_tmul_apply
     (x : continuousZModDual n G) (a : A) (g : G) :
@@ -278,7 +292,8 @@ theorem continuousZModDualTensorMap_tmul_apply
 
 variable [DiscreteTopology A] {ι : Type*}
 
-/-- The `i`-th coordinate, in the basis `b` of `A`, of a continuous homomorphism `G → A`. -/
+/-- The {lean}`i`-th coordinate, in the basis {lean}`b` of {lean}`A`, of a continuous homomorphism
+$`G \to A`. -/
 private noncomputable def continuousZModHomCoord (b : Module.Basis ι (ZMod n) A)
     (f : Additive (G →ₜ* Multiplicative A)) (i : ι) : continuousZModDual n G :=
   Additive.ofMul
@@ -367,25 +382,26 @@ private theorem continuousZModDualTensorInv_map (x : continuousZModDual n G ⊗[
         TensorProduct.smul_tmul, ← TensorProduct.tmul_sum,
         (Module.Free.chooseBasis (ZMod n) A).sum_repr]
 
-/-- For finite free `A` with the discrete topology, the canonical evaluation map from the tensor
-product to the space of continuous `A`-valued homomorphisms is bijective. -/
+/-- For finite free {lean}`A` with the discrete topology, the canonical evaluation map from the
+tensor product to the space of continuous {lean}`A`-valued homomorphisms is bijective. -/
 theorem continuousZModDualTensorMap_bijective :
     Function.Bijective (continuousZModDualTensorMap (n := n) (G := G) (A := A)) :=
   Function.bijective_iff_has_inverse.2 ⟨continuousZModDualTensorInv,
     continuousZModDualTensorInv_map, continuousZModDualTensorMap_inv⟩
 
-/-- **Tensoring the continuous `ZMod n`-dual with a finite free module.** For a finite free
-`ZMod n`-module `A` with the discrete topology (for prime `n = p`: any finite-dimensional
-`𝔽_p`-vector space), evaluation is the canonical equivalence
-`Hom_cont(G, ZMod n) ⊗ A ≃ Hom_cont(G, A)`. The inverse uses a basis only to prove
-bijectivity; the exported forward map is basis-independent. -/
+/-- *Tensoring the continuous {lean}`ZMod n`-dual with a finite free module.* For a finite free
+{lean}`ZMod n`-module {lean}`A` with the discrete topology (for prime $`n = p`: any
+finite-dimensional $`\mathbb{F}_p`-vector space), evaluation is the canonical equivalence
+$`\operatorname{Hom}_{\mathrm{cont}}(G, \operatorname{ZMod}(n)) \otimes A \simeq \operatorname{Hom}_{\mathrm{cont}}(G, A)`.
+The inverse uses a basis only to prove bijectivity; the exported forward map is basis-independent.
+-/
 noncomputable def continuousZModDualTensorEquiv :
     continuousZModDual n G ⊗[ZMod n] A ≃ₗ[ZMod n]
       Additive (G →ₜ* Multiplicative A) :=
   LinearEquiv.ofBijective continuousZModDualTensorMap
     continuousZModDualTensorMap_bijective
 
-/-- The forward map of `continuousZModDualTensorEquiv` is canonical evaluation. -/
+/-- The forward map of {name}`continuousZModDualTensorEquiv` is canonical evaluation. -/
 @[simp]
 theorem continuousZModDualTensorEquiv_apply (x : continuousZModDual n G ⊗[ZMod n] A) :
     continuousZModDualTensorEquiv x = continuousZModDualTensorMap x :=
@@ -398,11 +414,11 @@ section ToDual
 variable {p : ℕ} {W : Type u} [CommGroup W] [TopologicalSpace W]
   [Module (ZMod p) (Additive W)]
 
-/-- A continuous `ZMod p`-valued character of a commutative group `W` whose additive copy is a
-`ZMod p`-module, read as a linear functional on that module; for a prime `p` and an elementary
-abelian `W` this is a functional on the `𝔽_p`-vector space `Additive W`. It is injective
-(`TauCeti.continuousZModDualToDual_injective`), so the continuous dual is a subspace of the
-algebraic dual. -/
+/-- A continuous {lean}`ZMod p`-valued character of a commutative group {lean}`W` whose additive
+copy is a {lean}`ZMod p`-module, read as a linear functional on that module; for a prime {lean}`p`
+and an elementary abelian {lean}`W` this is a functional on the $`\mathbb{F}_p`-vector space
+{lean}`Additive W`. It is injective ({forward}`TauCeti.continuousZModDualToDual_injective`), so the
+continuous dual is a subspace of the algebraic dual. -/
 def continuousZModDualToDual :
     continuousZModDual p W →ₗ[ZMod p] Module.Dual (ZMod p) (Additive W) :=
   AddMonoidHom.toZModLinearMap p

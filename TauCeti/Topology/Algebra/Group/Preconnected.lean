@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.OpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms and preconnected topological groups
@@ -17,11 +20,12 @@ preconnected group is central.
 
 ## Main results
 
-* `MonoidHomClass.eq_of_eventuallyEq_one`: agreement near the identity gives global equality.
-* `MonoidHom.surjective_of_isOpenMap` and `AddMonoidHom.surjective_of_isOpenMap`: an open
-  homomorphism into a preconnected group is onto.
-* `Subgroup.le_center_of_discreteTopology`: a discrete normal subgroup of a preconnected group is
-  central.
+* {forward}`MonoidHomClass.eq_of_eventuallyEq_one`: agreement near the identity gives global
+  equality.
+* {forward}`MonoidHom.surjective_of_isOpenMap` and {forward}`AddMonoidHom.surjective_of_isOpenMap`:
+  an open homomorphism into a preconnected group is onto.
+* {forward}`Subgroup.le_center_of_discreteTopology`: a discrete normal subgroup of a preconnected
+  group is central.
 -/
 
 public section
@@ -55,7 +59,7 @@ theorem MonoidHom.surjective_of_isOpenMap {G K : Type*} [Group G] [TopologicalSp
   have hfull := hclopen.eq_univ ⟨1, f.range.one_mem⟩
   exact Set.range_eq_univ.mp hfull
 
-/-- **A discrete normal subgroup of a preconnected topological group is central.** -/
+/-- *A discrete normal subgroup of a preconnected topological group is central.* -/
 @[to_additive /-- A discrete normal additive subgroup of a preconnected additive topological group
 is central. -/]
 theorem Subgroup.le_center_of_discreteTopology {G : Type*} [Group G] [TopologicalSpace G]

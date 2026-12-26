@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.BracketSpan
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pivot-constrained span statement for basis modifications
 
-Let `F = freeProP p X` be the free pro-`p` group on a finite linearly ordered type, and let
-`ρ ∈ gr_1(F)` be a class without `p`-power part whose partial derivatives `∂_i ρ` span `gr_0(F)`,
-the class of a relator `x₀^q (x₀, x₁) (x₂, x₃) ⋯` with `q ≠ p` in which every generator occurs in a
-commutator. The image of the basis-modification map `δ_ρ : gr_m(F)^X → gr_{m+1}(F)` is the
-commutator part `[gr_m(F), gr_0(F)]` of `gr_{m+1}(F)`
-(`TauCeti.freeProP.range_basisModificationDelta_eq_span_of_repr_inl_eq_zero`). The successive
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` be the free pro-$`p` group on a finite
+linearly ordered type, and let $`\rho \in gr_1(F)` be a class without $`p`-power part whose partial
+derivatives $`\partial_i \rho` span $`gr_0(F)`, the class of a relator
+$`x_0^q (x_0, x_1) (x_2, x_3) \cdots` with $`q \ne p` in which every generator occurs in a
+commutator. The image of the basis-modification map $`\delta_{\rho} : gr_m(F)^X \to gr_{m+1}(F)` is
+the commutator part $`[gr_m(F), gr_0(F)]` of $`gr_{m+1}(F)`
+({name}`TauCeti.freeProP.range_basisModificationDelta_eq_span_of_repr_inl_eq_zero`). The successive
 approximation of such a relator has to keep its exponent vector fixed, so its basis corrections
-`x_i ↦ x_i w_i` must take `w_{x₀}` in the commutator subgroup at the pivot `x₀` carrying the
-`p`-power: the correction is allowed to be arbitrary at the other generators only.
+$`x_i \mapsto x_i w_i` must take $`w_{x_0}` in the commutator subgroup at the pivot $`x_0` carrying
+the $`p`-power: the correction is allowed to be arbitrary at the other generators only.
 
-This file shows that the constraint costs nothing: **every element of `Im δ_ρ` is `δ_ρ(ω)` for a
-family `ω` whose component at any prescribed generator `x₀` lies in the bracket span
-`C_m(F) = [gr_{m-1}(F), gr_0(F)]`**
-(`TauCeti.freeProP.exists_apply_mem_gradedBracketSpan_basisModificationDelta_eq`), hence is the
-class of an element of `λ_m(F)` in the commutator subgroup
-(`TauCeti.freeProP.exists_apply_mem_commutator_basisModificationDelta_eq_of_mem_range`). No
-hypothesis on `x₀` is needed.
+This file shows that the constraint costs nothing: *every element of
+$`\operatorname{Im} \delta_{\rho}` is $`\delta_{\rho}(\omega)` for a family $`\omega` whose
+component at any prescribed generator $`x_0` lies in the bracket span
+$`C_m(F) = [gr_{m-1}(F), gr_0(F)]`*
+({forward}`TauCeti.freeProP.exists_apply_mem_gradedBracketSpan_basisModificationDelta_eq`), hence is
+the class of an element of $`\lambda_m(F)` in the commutator subgroup
+({forward}`TauCeti.freeProP.exists_apply_mem_commutator_basisModificationDelta_eq_of_mem_range`). No
+hypothesis on $`x_0` is needed.
 
 ## Main results
 
-* `TauCeti.freeProP.exists_apply_mem_gradedBracketSpan_basisModificationDelta_eq`: every element
-  of `Im δ_ρ` is `δ_ρ(ω)` with `ω_{x₀} ∈ C_m(F)`.
-* `TauCeti.freeProP.exists_apply_mem_commutator_basisModificationDelta_eq_of_mem_range`: every
-  element of `Im δ_ρ` is `δ_ρ(⟦ω⟧)` for a family `ω : X → λ_m(F)` with `ω_{x₀}` in the commutator
-  subgroup of `F`.
-* `TauCeti.freeProP.exists_mem_topologicalClosure_commutator_basisModificationDelta_eq`: the class
-  of an element of `λ_{m+1}(F)` in the closed commutator subgroup is `δ_ρ(⟦ω⟧)` with `ω_{x₀}` in
-  the closed commutator subgroup.
+* {forward}`TauCeti.freeProP.exists_apply_mem_gradedBracketSpan_basisModificationDelta_eq`: every
+  element of $`\operatorname{Im} \delta_{\rho}` is $`\delta_{\rho}(\omega)` with
+  $`\omega_{x_0} \in C_m(F)`.
+* {forward}`TauCeti.freeProP.exists_apply_mem_commutator_basisModificationDelta_eq_of_mem_range`:
+  every element of $`\operatorname{Im} \delta_{\rho}` is $`\delta_{\rho}([\omega])` for a family
+  $`\omega : X \to \lambda_m(F)` with $`\omega_{x_0}` in the commutator subgroup of $`F`.
+* {forward}`TauCeti.freeProP.exists_mem_topologicalClosure_commutator_basisModificationDelta_eq`:
+  the class of an element of $`\lambda_{m+1}(F)` in the closed commutator subgroup is
+  $`\delta_{\rho}([\omega])` with $`\omega_{x_0}` in the closed commutator subgroup.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canadian J. Math. 19 (1967), §3,
+* J. Labute, _Classification of Demushkin groups_, Canadian J. Math. 19 (1967), §3,
   Proposition 5 and the proof of Theorem 3.
 -/
 
@@ -55,8 +61,9 @@ open Subgroup Submodule
 universe u
 
 variable {p : ℕ} {X : Type u} {m : ℕ} [Fact p.Prime] [Finite X] [LinearOrder X]
-/-- Brackets `[c, z]` with `c ∈ C_{k+1}(F)` are values `δ_ρ(b • c)` with pivot component in `C`, so
-they lie in any submodule `W` containing all `δ_ρ(ω)` with `ω_{x₀} ∈ C_{k+1}(F)`. -/
+/-- Brackets $`[c, z]` with $`c \in C_{k+1}(F)` are values $`\delta_{\rho}(b \cdot c)` with pivot
+component in $`C`, so they lie in any submodule {lean}`W` containing all $`\delta_{\rho}(\omega)`
+with $`\omega_{x_0} \in C_{k+1}(F)`. -/
 private theorem gradedBracket_mem_of_mem_gradedBracketSpan_of_forall_mem {k : ℕ}
     {ρ : gradedPiece p (freeProP p X) 1}
     (hρ : span (ZMod p) (Set.range fun i ↦ degreeOneDeriv p X i ρ) = ⊤)
@@ -74,8 +81,8 @@ private theorem gradedBracket_mem_of_mem_gradedBracketSpan_of_forall_mem {k : �
   rw [basisModificationDelta_smul, hb] at h
   simpa only [hc, mul_zero, Finset.sum_const_zero, zero_smul, zero_add] using h
 
-/-- For every `u ∈ gr_0(F)`, the bracket `[π^{k+1} ∂_{x₀} ρ, u]` lies in any submodule `W`
-containing all `δ_ρ(ω)` with `ω_{x₀} ∈ C_{k+1}(F)`. -/
+/-- For every $`u \in gr_0(F)`, the bracket $`[\pi^{k+1} \partial_{x_0} \rho, u]` lies in any
+submodule {lean}`W` containing all $`\delta_{\rho}(\omega)` with $`\omega_{x_0} \in C_{k+1}(F)`. -/
 private theorem gradedBracket_gradedPowIter_degreeOneDeriv_mem_of_forall_mem {k : ℕ}
     {ρ : gradedPiece p (freeProP p X) 1}
     (hρ : span (ZMod p) (Set.range fun i ↦ degreeOneDeriv p X i ρ) = ⊤)
@@ -107,8 +114,8 @@ private theorem gradedBracket_gradedPowIter_degreeOneDeriv_mem_of_forall_mem {k 
   rw [Pi.sub_apply, Pi.single_eq_same, sub_self]
   exact zero_mem _
 
-/-- For every `u ∈ gr_{k+1}(F)`, the bracket `[u, ∂_{x₀} ρ]` lies in any submodule `W` containing
-all `δ_ρ(ω)` with `ω_{x₀} ∈ C_{k+1}(F)`. -/
+/-- For every $`u \in gr_{k+1}(F)`, the bracket $`[u, \partial_{x_0} \rho]` lies in any submodule
+{lean}`W` containing all $`\delta_{\rho}(\omega)` with $`\omega_{x_0} \in C_{k+1}(F)`. -/
 private theorem gradedBracket_degreeOneDeriv_mem_of_forall_mem {k : ℕ}
     {ρ : gradedPiece p (freeProP p X) 1}
     (hρ : span (ZMod p) (Set.range fun i ↦ degreeOneDeriv p X i ρ) = ⊤)
@@ -152,10 +159,11 @@ private theorem gradedBracket_degreeOneDeriv_mem_of_forall_mem {k : ℕ}
   have h := hle ht
   rwa [Submodule.mem_comap, LinearMap.flip_apply, gradedBracketLinear_apply] at h
 
-/-- **The pivot-constrained span statement, graded form.** Let `ρ ∈ gr_1(F)` have no `p`-power part
-and partial derivatives spanning `gr_0(F)`. Every element of the image of
-`δ_ρ : gr_{k+1}(F)^X → gr_{k+2}(F)` is `δ_ρ(ω)` for a family `ω` whose component at the prescribed
-generator `x₀` lies in the bracket span `C_{k+1}(F) = [gr_k(F), gr_0(F)]`. -/
+/-- *The pivot-constrained span statement, graded form.* Let $`\rho \in gr_1(F)` have no
+{lean}`p`-power part and partial derivatives spanning $`gr_0(F)`. Every element of the image of
+$`\delta_{\rho} : gr_{k+1}(F)^X \to gr_{k+2}(F)` is $`\delta_{\rho}(\omega)` for a family $`\omega`
+whose component at the prescribed generator {lean}`x₀` lies in the bracket span
+$`C_{k+1}(F) = [gr_k(F), gr_0(F)]`. -/
 theorem exists_apply_mem_gradedBracketSpan_basisModificationDelta_eq {k : ℕ}
     {ρ : gradedPiece p (freeProP p X) 1}
     (hρ : span (ZMod p) (Set.range fun i ↦ degreeOneDeriv p X i ρ) = ⊤)
@@ -190,12 +198,13 @@ theorem exists_apply_mem_gradedBracketSpan_basisModificationDelta_eq {k : ℕ}
   rw [Pi.sub_apply, Pi.single_eq_same, sub_self]
   exact zero_mem _
 
-/-- **The pivot-constrained span statement.** Let `ρ ∈ gr_1(F)` have no `p`-power part and partial
-derivatives spanning `gr_0(F)`, and let `m ≥ 1`. Every element of the image of
-`δ_ρ : gr_m(F)^X → gr_{m+1}(F)` is `δ_ρ(⟦ω⟧)` for a family `ω : X → λ_m(F)` whose component at the
-prescribed generator `x₀` lies in the commutator subgroup of `F`. For a relator whose exponent
-vector is supported at `x₀`, the basis modification `x_i ↦ x_i ω_i` therefore preserves the exponent
-vector while moving the relator by the class `δ_ρ(⟦ω⟧)`. -/
+/-- *The pivot-constrained span statement.* Let $`\rho \in gr_1(F)` have no {lean}`p`-power part and
+partial derivatives spanning $`gr_0(F)`, and let $`m \ge 1`. Every element of the image of
+$`\delta_{\rho} : gr_m(F)^X \to gr_{m+1}(F)` is $`\delta_{\rho}([\omega])` for a family
+$`\omega : X \to \lambda_m(F)` whose component at the prescribed generator {lean}`x₀` lies in the
+commutator subgroup of $`F`. For a relator whose exponent vector is supported at {lean}`x₀`, the
+basis modification $`x_i \mapsto x_i \omega_i` therefore preserves the exponent vector while moving
+the relator by the class $`\delta_{\rho}([\omega])`. -/
 theorem exists_apply_mem_commutator_basisModificationDelta_eq_of_mem_range (hm : 1 ≤ m)
     {ρ : gradedPiece p (freeProP p X) 1}
     (hρ : span (ZMod p) (Set.range fun i ↦ degreeOneDeriv p X i ρ) = ⊤)
@@ -218,10 +227,11 @@ theorem exists_apply_mem_commutator_basisModificationDelta_eq_of_mem_range (hm :
   · rw [h, hzω]
   · exact hw _
 
-/-- **Corrections in the closed commutator subgroup.** Let `ρ ∈ gr_1(F)` have no `p`-power part and
-partial derivatives spanning `gr_0(F)`, let `m ≥ 1`, and let `z ∈ λ_{m+1}(F)` lie in the closure of
-the commutator subgroup. Then the class of `z` is `δ_ρ(⟦ω⟧)` for a family `ω : X → λ_m(F)` whose
-component at the prescribed generator `x₀` lies in the closure of the commutator subgroup. -/
+/-- *Corrections in the closed commutator subgroup.* Let $`\rho \in gr_1(F)` have no {lean}`p`-power
+part and partial derivatives spanning $`gr_0(F)`, let $`m \ge 1`, and let $`z \in \lambda_{m+1}(F)`
+lie in the closure of the commutator subgroup. Then the class of {lean}`z` is
+$`\delta_{\rho}([\omega])` for a family $`\omega : X \to \lambda_m(F)` whose component at the
+prescribed generator {lean}`x₀` lies in the closure of the commutator subgroup. -/
 theorem exists_mem_topologicalClosure_commutator_basisModificationDelta_eq (hm : 1 ≤ m)
     {ρ : gradedPiece p (freeProP p X) 1}
     (hρ : span (ZMod p) (Set.range fun i ↦ degreeOneDeriv p X i ρ) = ⊤)

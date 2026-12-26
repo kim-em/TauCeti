@@ -23,48 +23,52 @@ import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Polar
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Orbit.Bundle
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Two
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-connectedness of compact and complex Spin groups
 
-Compact `Spin(3)` is isomorphic as a topological group to the unit Hamilton quaternions and is
-simply connected. It is also homeomorphic to the unit sphere in the four-dimensional real space
-`ℍ`.
+Compact $`\operatorname{Spin}(3)` is isomorphic as a topological group to the unit Hamilton
+quaternions and is simply connected. It is also homeomorphic to the unit sphere in the
+four-dimensional real space $`\mathbb{H}`.
 
 For higher dimensions, two trivializations of the sphere bundle
-`Spin(n) → Spin(n + 1) → Sⁿ`, centred at antipodal points, cover the total group. Each chart is a
-product of `Spin(n)` with a punctured sphere, while their overlap retracts to the equator. The
-two-set van Kampen theorem therefore gives the inductive step and proves that compact `Spin(n)` is
-simply connected for every `n ≥ 3`.
+$`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1) \to S^n`, centred at antipodal points, cover
+the total group. Each chart is a product of $`\operatorname{Spin}(n)` with a punctured sphere, while
+their overlap retracts to the equator. The two-set van Kampen theorem therefore gives the inductive
+step and proves that compact $`\operatorname{Spin}(n)` is simply connected for every $`n \ge 3`.
 
-Over `ℂ`, a nondegenerate quadratic form on a space of dimension `n` is isometric to the
-complexification of the positive-definite form on `ℝⁿ`. The polar deformation `g ↦ g (g† g)^(-t/2)`
-retracts the Spin group of that complexification onto its unitary part, which extension of scalars
-identifies with compact `Spin(n)`. Hence complex Spin groups are simply connected for `n ≥ 3`.
-The bound is sharp: in dimension one the Spin group is `{±1}`, which is not path-connected, and in
-dimension two it is isomorphic to `ℂˣ`. In dimension zero it is trivial.
+Over $`\mathbb{C}`, a nondegenerate quadratic form on a space of dimension $`n` is isometric to the
+complexification of the positive-definite form on $`\mathbb{R}^n`. The polar deformation
+$`g \mapsto g (g^\dagger g)^{-t/2}` retracts the Spin group of that complexification onto its
+unitary part, which extension of scalars identifies with compact $`\operatorname{Spin}(n)`. Hence
+complex Spin groups are simply connected for $`n \ge 3`. The bound is sharp: in dimension one the
+Spin group is $`\{\pm 1\}`, which is not path-connected, and in dimension two it is isomorphic to
+$`\mathbb{C}^x`. In dimension zero it is trivial.
 
 ## Main results
 
-* `TauCeti.realSpinThreeContinuousMulEquivQuaternionUnitary` upgrades the quaternion model of
-  compact `Spin(3)` to an equivalence of topological groups.
-* `TauCeti.realSpinThreeHomeomorphQuaternionSphere` identifies compact `Spin(3)` with the unit
-  quaternion sphere.
-* `CliffordAlgebra.simplyConnectedSpace_realCliffordSpinGroupZero_three` proves that compact
-  `Spin(3)` is simply connected.
-* `CliffordAlgebra.simplyConnectedSpace_realCliffordSpinGroupZero_succ` is the sphere-bundle
-  induction step.
-* `CliffordAlgebra.simplyConnectedSpace_realCliffordSpinGroupZero` proves the result for every
-  dimension at least three.
-* `CliffordAlgebra.simplyConnectedSpace_spinGroup_of_three_le_finrank`: the Spin group of a
+* {forward}`TauCeti.realSpinThreeContinuousMulEquivQuaternionUnitary` upgrades the quaternion model
+  of compact $`\operatorname{Spin}(3)` to an equivalence of topological groups.
+* {forward}`TauCeti.realSpinThreeHomeomorphQuaternionSphere` identifies compact
+  $`\operatorname{Spin}(3)` with the unit quaternion sphere.
+* {forward}`CliffordAlgebra.simplyConnectedSpace_realCliffordSpinGroupZero_three` proves that
+  compact $`\operatorname{Spin}(3)` is simply connected.
+* {forward}`CliffordAlgebra.simplyConnectedSpace_realCliffordSpinGroupZero_succ` is the
+  sphere-bundle induction step.
+* {forward}`CliffordAlgebra.simplyConnectedSpace_realCliffordSpinGroupZero` proves the result for
+  every dimension at least three.
+* {forward}`CliffordAlgebra.simplyConnectedSpace_spinGroup_of_three_le_finrank`: the Spin group of a
   nondegenerate complex quadratic form is simply connected in every dimension at least three.
-* `CliffordAlgebra.simplyConnectedSpace_spinGroup_iff`: a complex Spin group is simply connected
-  exactly when the dimension is zero or at least three.
+* {forward}`CliffordAlgebra.simplyConnectedSpace_spinGroup_iff`: a complex Spin group is simply
+  connected exactly when the dimension is zero or at least three.
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §6.
-* A. Hatcher, *Algebraic Topology* (2002), Theorem 1.20.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §6.
+* A. Hatcher, _Algebraic Topology_ (2002), Theorem 1.20.
 -/
 
 public section
@@ -74,8 +78,8 @@ open scoped Quaternion
 
 namespace TauCeti
 
-/-- The algebraic equivalence from compact `Spin(3)` to the unit Hamilton quaternions is
-continuous. -/
+/-- The algebraic equivalence from compact $`\operatorname{Spin}(3)` to the unit Hamilton
+quaternions is continuous. -/
 theorem continuous_realSpinThreeEquivQuaternionUnitary :
     Continuous (realSpinThreeEquivQuaternionUnitary :
       spinGroup (realCliffordForm 3 0) → unitary ℍ[ℝ]) := by
@@ -108,8 +112,8 @@ theorem continuous_realSpinThreeEquivQuaternionUnitary :
   exact realCliffordThreeZeroEvenEquivQuaternion.toLinearMap.continuous_of_finiteDimensional.comp
     hinner
 
-/-- Compact `Spin(3)` is continuously multiplicatively equivalent to the unit Hamilton
-quaternions. -/
+/-- Compact $`\operatorname{Spin}(3)` is continuously multiplicatively equivalent to the unit
+Hamilton quaternions. -/
 noncomputable def realSpinThreeContinuousMulEquivQuaternionUnitary :
     spinGroup (realCliffordForm 3 0) ≃ₜ* unitary ℍ[ℝ] :=
   ContinuousMulEquiv.mk realSpinThreeEquivQuaternionUnitary
@@ -137,14 +141,15 @@ theorem realSpinThreeContinuousMulEquivQuaternionUnitary_symm_apply
   rw [realSpinThreeContinuousMulEquivQuaternionUnitary]
   rfl
 
-/-- Compact `Spin(3)` is homeomorphic to the unit sphere in the real quaternion space. -/
+/-- Compact $`\operatorname{Spin}(3)` is homeomorphic to the unit sphere in the real quaternion
+space. -/
 noncomputable def realSpinThreeHomeomorphQuaternionSphere :
     spinGroup (realCliffordForm 3 0) ≃ₜ sphere (0 : ℍ[ℝ]) 1 :=
   realSpinThreeContinuousMulEquivQuaternionUnitary.toHomeomorph.trans
     Quaternion.unitaryHomeomorphSphere
 
-/-- The homeomorphism from compact `Spin(3)` to the quaternion sphere applies the existing
-quaternion equivalence to the underlying element. -/
+/-- The homeomorphism from compact $`\operatorname{Spin}(3)` to the quaternion sphere applies the
+existing quaternion equivalence to the underlying element. -/
 @[simp]
 theorem coe_realSpinThreeHomeomorphQuaternionSphere_apply
     (s : spinGroup (realCliffordForm 3 0)) :
@@ -167,8 +172,8 @@ theorem realSpinThreeHomeomorphQuaternionSphere_symm_apply
   exact realSpinThreeContinuousMulEquivQuaternionUnitary_symm_apply
     (Quaternion.unitaryHomeomorphSphere.symm q)
 
-/-- The homeomorphism from compact `Spin(3)` to the unit quaternion sphere sends the identity to
-the quaternion `1`. -/
+/-- The homeomorphism from compact $`\operatorname{Spin}(3)` to the unit quaternion sphere sends the
+identity to the quaternion $`1`. -/
 @[simp]
 theorem realSpinThreeHomeomorphQuaternionSphere_one :
     realSpinThreeHomeomorphQuaternionSphere 1 = 1 := by
@@ -176,8 +181,8 @@ theorem realSpinThreeHomeomorphQuaternionSphere_one :
   rw [coe_realSpinThreeHomeomorphQuaternionSphere_apply, map_one]
   rfl
 
-/-- The inverse homeomorphism from the unit quaternion sphere to compact `Spin(3)` sends the
-quaternion `1` to the identity. -/
+/-- The inverse homeomorphism from the unit quaternion sphere to compact $`\operatorname{Spin}(3)`
+sends the quaternion $`1` to the identity. -/
 theorem realSpinThreeHomeomorphQuaternionSphere_symm_one :
     realSpinThreeHomeomorphQuaternionSphere.symm 1 = 1 :=
   realSpinThreeHomeomorphQuaternionSphere.symm_apply_eq.mpr
@@ -270,9 +275,9 @@ private theorem simplyConnectedSpace_realCliffordSpinOrbitTrivialization_source
   let _ : SimplyConnectedSpace (e.baseSet × realCliffordSpinGroupZero n) := inferInstance
   exact e.sourceHomeomorphBaseSetProd.toHomotopyEquiv.simplyConnectedSpace
 
-/-- If compact `Spin(n)` is simply connected for `n ≥ 2`, then compact `Spin(n + 1)` is simply
-connected. This is the induction step from the sphere bundle
-`Spin(n) → Spin(n + 1) → Sⁿ`. -/
+/-- If compact $`\operatorname{Spin}(n)` is simply connected for $`n \ge 2`, then compact
+$`\operatorname{Spin}(n + 1)` is simply connected. This is the induction step from the sphere bundle
+$`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1) \to S^n`. -/
 theorem simplyConnectedSpace_realCliffordSpinGroupZero_succ (n : ℕ) (hn : 2 ≤ n)
     [SimplyConnectedSpace (realCliffordSpinGroupZero n)] :
     SimplyConnectedSpace (realCliffordSpinGroupZero (n + 1)) := by
@@ -338,10 +343,10 @@ section Complex
 
 open Module
 
-/-- **The complexified compact Spin group is simply connected**: for `n ≥ 3`, the Spin group of
-the complexification of the positive-definite form on `ℝⁿ` is simply connected. It is homotopy
-equivalent to its unitary part (`CliffordAlgebra.spinPolarHomotopyEquiv`), which is compact
-`Spin(n)` (`CliffordAlgebra.spinGroupHomeomorphUnitary`). -/
+/-- *The complexified compact Spin group is simply connected*: for $`n \ge 3`, the Spin group of the
+complexification of the positive-definite form on $`\mathbb{R}^n` is simply connected. It is
+homotopy equivalent to its unitary part ({name}`CliffordAlgebra.spinPolarHomotopyEquiv`), which is
+compact $`\operatorname{Spin}(n)` ({name}`CliffordAlgebra.spinGroupHomeomorphUnitary`). -/
 theorem simplyConnectedSpace_spinGroup_baseChange_realCliffordForm_zero (n : ℕ) (hn : 3 ≤ n) :
     SimplyConnectedSpace (spinGroup ((realCliffordForm n 0).baseChange ℂ)) := by
   have := simplyConnectedSpace_realCliffordSpinGroupZero n hn
@@ -350,10 +355,10 @@ theorem simplyConnectedSpace_spinGroup_baseChange_realCliffordForm_zero (n : ℕ
   exact (spinPolarHomotopyEquiv (isOrthoᵢ_associated_realCliffordForm n 0)
     fun i ↦ by simp).symm.simplyConnectedSpace
 
-/-- **Complex Spin groups are simply connected** in every dimension at least three: the Spin group
-of a nondegenerate quadratic form on a complex vector space of dimension `n ≥ 3` is simply
+/-- *Complex Spin groups are simply connected* in every dimension at least three: the Spin group
+of a nondegenerate quadratic form on a complex vector space of dimension $`n \ge 3` is simply
 connected. Such a form is isometric to the complexification of the positive-definite form on
-`ℝⁿ`. -/
+$`\mathbb{R}^n`. -/
 theorem simplyConnectedSpace_spinGroup_of_three_le_finrank {V : Type*} [AddCommGroup V]
     [Module ℂ V] [FiniteDimensional ℂ V] {Q : QuadraticForm ℂ V} (hQ : Q.Nondegenerate)
     (hV : 3 ≤ finrank ℂ V) : SimplyConnectedSpace (spinGroup Q) := by
@@ -363,10 +368,10 @@ theorem simplyConnectedSpace_spinGroup_of_three_le_finrank {V : Type*} [AddCommG
     (QuadraticForm.Nondegenerate.baseChange (nondegenerate_realCliffordForm _ 0)) (by simp)
   exact e.spinGroupContinuousMulEquiv.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace
 
-/-- **Simple connectivity of complex Spin groups**: the Spin group of a nondegenerate quadratic
-form on a finite-dimensional complex space is simply connected exactly when the dimension is zero
-or at least three. In dimension one it is the two-point group `{±1}`, and in dimension two it is
-isomorphic to `ℂˣ` as a topological group. -/
+/-- *Simple connectivity of complex Spin groups*: the Spin group of a nondegenerate quadratic form
+on a finite-dimensional complex space is simply connected exactly when the dimension is zero or at
+least three. In dimension one it is the two-point group $`\{\pm 1\}`, and in dimension two it is
+isomorphic to $`\mathbb{C}^x` as a topological group. -/
 theorem simplyConnectedSpace_spinGroup_iff {V : Type*} [AddCommGroup V] [Module ℂ V]
     [FiniteDimensional ℂ V] {Q : QuadraticForm ℂ V} (hQ : Q.Nondegenerate) :
     SimplyConnectedSpace (spinGroup Q) ↔ finrank ℂ V = 0 ∨ 3 ≤ finrank ℂ V := by

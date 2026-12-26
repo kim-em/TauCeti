@@ -12,20 +12,22 @@ import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.Likelihood
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 
+set_option doc.verso true
+
 /-!
 # The Pitman estimator for Gaussian samples
 
-For a nonempty sample of size `n` with common Gaussian variance `v > 0`, the likelihood as a
+For a nonempty sample of size $`n` with common Gaussian variance $`v > 0`, the likelihood as a
 function of location is proportional to the Gaussian density with mean the sample mean and
-variance `v / n`. Thus the flat-prior posterior has a finite first moment for every sample,
+variance $`v / n`. Thus the flat-prior posterior has a finite first moment for every sample,
 and its mean, the Pitman estimator of location, is the sample mean.
 
 This identifies the estimator in the minimum equivariant risk theorem
-`TauCeti.pitmanEstimator_risk_zero_le_of_equivariant` for Gaussian location families.
+{name}`TauCeti.pitmanEstimator_risk_zero_le_of_equivariant` for Gaussian location families.
 
 ## References
 
-* M. J. Schervish, *Theory of Statistics* (1995), Theorem 6.10.
+* M. J. Schervish, _Theory of Statistics_ (1995), Theorem 6.10.
 -/
 
 public section

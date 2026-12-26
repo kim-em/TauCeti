@@ -14,53 +14,68 @@ import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.LinearAlgebra.Matrix.QuadraticForm
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kriging with a variogram
 
-For sites `x : ι → G` in an additive group, a target site `x₀` and weights `λ : ι → ℝ` summing to
-`1`, the mean squared error of the predictor `∑ λᵢ Z(xᵢ)` of `Z(x₀)` for an intrinsically
-stationary field `Z` with semivariogram `γ` is
-`variogramMSE γ x x₀ λ = 2 ∑ λᵢ γ(x₀ - xᵢ) - ∑ λᵢ λⱼ γ(xᵢ - xⱼ)`.
-No mean or variance of `Z(t)` itself enters.
+For sites $`x : \iota \to G` in an additive group, a target site $`x_0` and weights
+$`\lambda : \iota \to \mathbb{R}` summing to $`1`, the mean squared error of the predictor
+$`\sum_i \lambda_i Z(x_i)` of $`Z(x_0)` for an intrinsically stationary field $`Z` with
+semivariogram $`\gamma` is
+$`\operatorname{variogramMSE}(\gamma, x, x_0, \lambda) = 2 \sum_i \lambda_i \gamma(x_0 - x_i) - \sum_{i,j} \lambda_i \lambda_j \gamma(x_i - x_j)`.
+No mean or variance of $`Z(t)` itself enters.
 
-For an even conditionally negative definite `γ` the function `variogramMSE γ x x₀` is bounded
-below by `γ 0` on the weights summing to `1`. For a nonempty family of sites it attains
-its minimum there. The minimizers are the solutions of the variogram kriging system
-`∑ⱼ λⱼ γ(xᵢ - xⱼ) + μ = γ(x₀ - xᵢ)`. Write `Γ = (γ(xᵢ - xⱼ))`, `g = (γ(x₀ - xᵢ))ᵢ` and `one`
-for the vector of ones. When `Γ` is nonsingular and `oneᵀ Γ⁻¹ one ≠ 0` the minimizer and the
-minimum have a closed form.
+For an even conditionally negative definite $`\gamma` the function
+$`\operatorname{variogramMSE}(\gamma, x, x_0)` is bounded below by $`\gamma 0` on the weights
+summing to $`1`. For a nonempty family of sites it attains its minimum there. The minimizers are the
+solutions of the variogram kriging system
+$`\sum_j \lambda_j \gamma(x_i - x_j) + \mu = \gamma(x_0 - x_i)`. Write
+$`\Gamma = (\gamma(x_i - x_j))`, $`g = (\gamma(x_0 - x_i))_i` and $`\operatorname{one}` for the
+vector of ones. When $`\Gamma` is nonsingular and
+$`\operatorname{one}^T \Gamma^{-1} \operatorname{one} \ne 0` the minimizer and the minimum have a
+closed form.
 
 ## Main definitions
 
-* `TauCeti.variogramMSE`: the variogram form `2 ∑ λᵢ γ(x₀ - xᵢ) - ∑ λᵢ λⱼ γ(xᵢ - xⱼ)` of the
-  mean squared error, equal to it for weights summing to `1`.
+* {forward}`TauCeti.variogramMSE`: the variogram form
+  $`2 \sum_i \lambda_i \gamma(x_0 - x_i) - \sum_{i,j} \lambda_i \lambda_j \gamma(x_i - x_j)` of the
+  mean squared error, equal to it for weights summing to $`1`.
 
 ## Main results
 
-* `TauCeti.variogramMSE_eq_dotProduct`: the matrix form `2 λ ⬝ g - λ ⬝ Γ λ`.
-* `TauCeti.variogramMSE_add_smul`: the expansion along a line `λ + t d`, for an even `γ`.
-* `TauCeti.integral_sq_sub_eq_variogramMSE`: for an intrinsically stationary field and weights
-  summing to `1`, `E (Z(x₀) - ∑ λᵢ Z(xᵢ))² = variogramMSE (semivariogram Z P) x x₀ λ`.
-* `TauCeti.le_variogramMSE`: `γ 0 ≤ variogramMSE γ x x₀ λ` for an even conditionally negative
-  definite `γ` and weights summing to `1`.
-* `TauCeti.variogramMSE_add_const`: replacing `γ` by `γ + c` adds `c` on the weights summing to
-  `1`.
-* `TauCeti.variogram_kriging_system_add_const_iff`: for weights summing to `1`, replacing `γ` by
-  `γ + c` does not change the kriging system: the same pairs `(λ, μ)` solve it.
-* `TauCeti.variogramMSE_eq_sum_add`: at a solution `(λ, μ)` of the kriging system the value is
-  `∑ λᵢ γ(x₀ - xᵢ) + μ`.
-* `TauCeti.isMinOn_variogramMSE_iff`: feasible weights minimize the error exactly when they
+* {forward}`TauCeti.variogramMSE_eq_dotProduct`: the matrix form
+  $`2 \lambda \cdot g - \lambda \cdot \Gamma \lambda`.
+* {forward}`TauCeti.variogramMSE_add_smul`: the expansion along a line $`\lambda + t d`, for an even
+  $`\gamma`.
+* {forward}`TauCeti.integral_sq_sub_eq_variogramMSE`: for an intrinsically stationary field and
+  weights summing to $`1`,
+  $`E (Z(x_0) - \sum_i \lambda_i Z(x_i))^2 = \operatorname{variogramMSE}(\operatorname{semivariogram}(Z, P), x, x_0, \lambda)`.
+* {forward}`TauCeti.le_variogramMSE`:
+  $`\gamma(0) \le \operatorname{variogramMSE}(\gamma, x, x_0, \lambda)` for an even conditionally
+  negative definite $`\gamma` and weights summing to $`1`.
+* {forward}`TauCeti.variogramMSE_add_const`: replacing $`\gamma` by $`\gamma + c` adds $`c` on the
+  weights summing to $`1`.
+* {forward}`TauCeti.variogram_kriging_system_add_const_iff`: for weights summing to $`1`, replacing
+  $`\gamma` by $`\gamma + c` does not change the kriging system: the same pairs $`(\lambda, \mu)`
+  solve it.
+* {forward}`TauCeti.variogramMSE_eq_sum_add`: at a solution $`(\lambda, \mu)` of the kriging system
+  the value is $`\sum_i \lambda_i \gamma(x_0 - x_i) + \mu`.
+* {forward}`TauCeti.isMinOn_variogramMSE_iff`: feasible weights minimize the error exactly when they
   solve the variogram kriging system for some multiplier.
-* `TauCeti.exists_isMinOn_variogramMSE`: for a nonempty family of sites a minimizer exists.
-* `TauCeti.variogramMSE_closedForm`: the minimizer `Γ⁻¹(g - μ one)` and the minimum
-  `gᵀΓ⁻¹g - (oneᵀΓ⁻¹g - 1)² / (oneᵀΓ⁻¹one)` when `Γ` is nonsingular and `oneᵀΓ⁻¹one ≠ 0`.
+* {forward}`TauCeti.exists_isMinOn_variogramMSE`: for a nonempty family of sites a minimizer exists.
+* {forward}`TauCeti.variogramMSE_closedForm`: the minimizer
+  $`\Gamma^{-1}(g - \mu \operatorname{one})` and the minimum
+  $`g^T \Gamma^{-1} g - (\operatorname{one}^T \Gamma^{-1} g - 1)^2 / (\operatorname{one}^T \Gamma^{-1} \operatorname{one})`
+  when $`\Gamma` is nonsingular and $`\operatorname{one}^T \Gamma^{-1} \operatorname{one} \ne 0`.
 
 ## References
 
-* N. Cressie, *Statistics for Spatial Data*, revised edition, Wiley, 1993, §3.2, (3.2.4)–(3.2.12),
+* N. Cressie, _Statistics for Spatial Data_, revised edition, Wiley, 1993, §3.2, (3.2.4)–(3.2.12),
   pp. 120–122.
-* J.-P. Chilès and P. Delfiner, *Geostatistics: Modeling Spatial Uncertainty*, 2nd edition,
+* J.-P. Chilès and P. Delfiner, _Geostatistics: Modeling Spatial Uncertainty_, 2nd edition,
   Wiley, 2012, (3.19), p. 164.
 -/
 
@@ -72,15 +87,16 @@ namespace TauCeti
 
 variable {ι G : Type*} [Fintype ι]
 
-/-- The **variogram form of the mean squared error**: for weights `λ`, sites `x` and a target site
-`x₀`, the number `2 ∑ λᵢ γ(x₀ - xᵢ) - ∑ λᵢ λⱼ γ(xᵢ - xⱼ)`. When `∑ λᵢ = 1` and `γ` is the
-semivariogram of an intrinsically stationary field `Z`, it equals the mean squared error of the
-predictor `∑ λᵢ Z(xᵢ)` of `Z(x₀)` (see `integral_sq_sub_eq_variogramMSE`); for other weights it
-need not. -/
+/-- The *variogram form of the mean squared error*: for weights $`\lambda`, sites {lean}`x` and a
+target site {lean}`x₀`, the number
+$`2 \sum_i \lambda_i \gamma(x_0 - x_i) - \sum_{i,j} \lambda_i \lambda_j \gamma(x_i - x_j)`. When
+$`\sum_i \lambda_i = 1` and {lean}`γ` is the semivariogram of an intrinsically stationary field
+$`Z`, it equals the mean squared error of the predictor $`\sum_i \lambda_i Z(x_i)` of $`Z(x_0)` (see
+{forward}`integral_sq_sub_eq_variogramMSE`); for other weights it need not. -/
 def variogramMSE [Sub G] (γ : G → ℝ) (x : ι → G) (x₀ : G) (lam : ι → ℝ) : ℝ :=
   2 * ∑ i, lam i * γ (x₀ - x i) - ∑ i, ∑ j, lam i * lam j * γ (x i - x j)
 
-/-- The defining formula for `variogramMSE`. -/
+/-- The defining formula for {name}`variogramMSE`. -/
 theorem variogramMSE_def [Sub G] (γ : G → ℝ) (x : ι → G) (x₀ : G) (lam : ι → ℝ) :
     variogramMSE γ x x₀ lam =
       2 * ∑ i, lam i * γ (x₀ - x i) - ∑ i, ∑ j, lam i * lam j * γ (x i - x j) := (rfl)
@@ -89,8 +105,9 @@ section MSE
 
 variable {Ω : Type*} [MeasurableSpace Ω] [AddCommGroup G] {P : Measure Ω} {Z : G → Ω → ℝ}
 
-/-- **Mean squared error through the semivariogram**: for an intrinsically stationary field and
-weights summing to `1`, `E (Z(x₀) - ∑ λᵢ Z(xᵢ))²` is `variogramMSE` of the semivariogram. -/
+/-- *Mean squared error through the semivariogram*: for an intrinsically stationary field and
+weights summing to $`1`, $`E (Z(x_0) - \sum_i \lambda_i Z(x_i))^2` is {name}`variogramMSE` of the
+semivariogram. -/
 theorem integral_sq_sub_eq_variogramMSE (hZ : IsIntrinsicallyStationary Z P) (x : ι → G)
     (x₀ : G) {lam : ι → ℝ} (hlam : ∑ i, lam i = 1) :
     ∫ ω, (Z x₀ ω - ∑ i, lam i * Z (x i) ω) ^ 2 ∂P =
@@ -127,8 +144,8 @@ section System
 
 variable {γ : G → ℝ} (x : ι → G) (x₀ : G)
 
-/-- `variogramMSE` in matrix form: `2 λ ⬝ᵥ g - λ ⬝ᵥ Γ λ`, with `g = (γ(x₀ - xᵢ))ᵢ` and
-`Γ = (γ(xᵢ - xⱼ))`. -/
+/-- {name}`variogramMSE` in matrix form: $`2 \lambda \cdot g - \lambda \cdot \Gamma \lambda`, with
+$`g = (\gamma(x_0 - x_i))_i` and $`\Gamma = (\gamma(x_i - x_j))`. -/
 theorem variogramMSE_eq_dotProduct [Sub G] (lam : ι → ℝ) :
     variogramMSE γ x x₀ lam = 2 * (lam ⬝ᵥ fun i ↦ γ (x₀ - x i)) -
       lam ⬝ᵥ (Matrix.of fun i j ↦ γ (x i - x j)) *ᵥ lam := by
@@ -136,12 +153,13 @@ theorem variogramMSE_eq_dotProduct [Sub G] (lam : ι → ℝ) :
   congr 1
   exact sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ by ring
 
-/-- The rows of `Γ λ`, with `Γ = (γ(xᵢ - xⱼ))`, in the order of the kriging system. -/
+/-- The rows of $`\Gamma \lambda`, with $`\Gamma = (\gamma(x_i - x_j))`, in the order of the kriging
+system. -/
 private theorem mulVec_of_sub_apply [Sub G] (lam : ι → ℝ) (i : ι) :
     ((Matrix.of fun i j ↦ γ (x i - x j)) *ᵥ lam) i = ∑ j, lam j * γ (x i - x j) := by
   simp only [mulVec, dotProduct, of_apply, mul_comm]
 
-/-- Expansion of `variogramMSE` along the line `λ + t d`, for an even `γ`. -/
+/-- Expansion of {name}`variogramMSE` along the line $`\lambda + t d`, for an even {lean}`γ`. -/
 theorem variogramMSE_add_smul [SubtractionMonoid G] (heven : ∀ h, γ (-h) = γ h)
     (lam d : ι → ℝ) (t : ℝ) :
     variogramMSE γ x x₀ (lam + t • d) = variogramMSE γ x x₀ lam +
@@ -152,8 +170,8 @@ theorem variogramMSE_add_smul [SubtractionMonoid G] (heven : ∀ h, γ (-h) = γ
     add_dotProduct, smul_dotProduct, smul_eq_mul, dotProduct_sub]
   ring
 
-/-- **Lower bound**: for an even conditionally negative definite `γ` and weights summing to `1`,
-`γ 0 ≤ variogramMSE γ x x₀ λ`. -/
+/-- *Lower bound*: for an even conditionally negative definite {lean}`γ` and weights summing to
+$`1`, $`\gamma(0) \le \operatorname{variogramMSE}(\gamma, x, x_0, \lambda)`. -/
 theorem le_variogramMSE [AddCommGroup G] (hγ : IsCondNegDef γ) (heven : ∀ h, γ (-h) = γ h)
     {lam : ι → ℝ} (hlam : ∑ i, lam i = 1) : γ 0 ≤ variogramMSE γ x x₀ lam := by
   -- Apply the defining inequality to the sites `x₀, x₁, …` with coefficients `1, -λ₁, …`.
@@ -166,7 +184,8 @@ theorem le_variogramMSE [AddCommGroup G] (hγ : IsCondNegDef γ) (heven : ∀ h,
   rw [variogramMSE_def]
   linarith
 
-/-- Adding a constant `c` to `γ` adds `c` to `variogramMSE` on the weights summing to `1`. -/
+/-- Adding a constant {lean}`c` to {lean}`γ` adds {lean}`c` to {name}`variogramMSE` on the weights
+summing to $`1`. -/
 theorem variogramMSE_add_const [Sub G] (γ : G → ℝ) (c : ℝ) {lam : ι → ℝ}
     (hlam : ∑ i, lam i = 1) :
     variogramMSE (fun h ↦ γ h + c) x x₀ lam = variogramMSE γ x x₀ lam + c := by
@@ -177,8 +196,9 @@ theorem variogramMSE_add_const [Sub G] (γ : G → ℝ) (c : ℝ) {lam : ι → 
   rw [h1, h2]
   ring
 
-/-- **Invariance of the kriging system**: for weights `λ` summing to `1`, the pair `(λ, μ)` solves
-the kriging system of `γ + c` if and only if it solves that of `γ`, with the same multiplier. -/
+/-- *Invariance of the kriging system*: for weights $`\lambda` summing to $`1`, the pair
+$`(\lambda, \mu)` solves the kriging system of $`\gamma + c` if and only if it solves that of
+{lean}`γ`, with the same multiplier. -/
 theorem variogram_kriging_system_add_const_iff [Sub G] (γ : G → ℝ) (c : ℝ) {lam : ι → ℝ}
     (hlam : ∑ i, lam i = 1) (μ : ℝ) :
     (∀ i, ∑ j, lam j * (γ (x i - x j) + c) + μ = γ (x₀ - x i) + c) ↔
@@ -186,8 +206,11 @@ theorem variogram_kriging_system_add_const_iff [Sub G] (γ : G → ℝ) (c : ℝ
   simp only [mul_add, sum_add_distrib, ← sum_mul, hlam, one_mul, add_right_comm _ c μ,
     add_left_inj]
 
-/-- **Value at a solution of the kriging system**: if `∑ⱼ λⱼ γ(xᵢ - xⱼ) + μ = γ(x₀ - xᵢ)` for
-all `i` and `∑ λᵢ = 1`, then `variogramMSE γ x x₀ λ = ∑ λᵢ γ(x₀ - xᵢ) + μ`. -/
+/-- *Value at a solution of the kriging system*: if
+$`\sum_j \lambda_j \gamma(x_i - x_j) + \mu = \gamma(x_0 - x_i)` for all $`i` and
+$`\sum_i \lambda_i = 1`, then
+$`\operatorname{variogramMSE}(\gamma, x, x_0, \lambda) = \sum_i \lambda_i \gamma(x_0 - x_i) + \mu`.
+-/
 theorem variogramMSE_eq_sum_add [Sub G] {lam : ι → ℝ} (hlam : ∑ i, lam i = 1) {μ : ℝ}
     (h : ∀ i, ∑ j, lam j * γ (x i - x j) + μ = γ (x₀ - x i)) :
     variogramMSE γ x x₀ lam = ∑ i, lam i * γ (x₀ - x i) + μ := by
@@ -199,10 +222,10 @@ theorem variogramMSE_eq_sum_add [Sub G] {lam : ι → ℝ} (hlam : ∑ i, lam i 
 
 variable [AddCommGroup G]
 
-/-- **First-order condition**: for an even conditionally negative definite `γ`, weights `λ`
-summing to `1` minimize `variogramMSE` on the weights summing to `1` if and only if the kriging
-residual `g - Γ λ`, which is half the gradient at `λ`, is orthogonal to the directions summing to
-`0`. -/
+/-- *First-order condition*: for an even conditionally negative definite {lean}`γ`, weights
+$`\lambda` summing to $`1` minimize {name}`variogramMSE` on the weights summing to $`1` if and only
+if the kriging residual $`g - \Gamma \lambda`, which is half the gradient at $`\lambda`, is
+orthogonal to the directions summing to $`0`. -/
 private theorem isMinOn_variogramMSE_iff_forall (hγ : IsCondNegDef γ)
     (heven : ∀ h, γ (-h) = γ h) {lam : ι → ℝ} (hlam : ∑ i, lam i = 1) :
     IsMinOn (variogramMSE γ x x₀) {l | ∑ i, l i = 1} lam ↔ ∀ d : ι → ℝ, ∑ i, d i = 0 →
@@ -227,8 +250,8 @@ private theorem isMinOn_variogramMSE_iff_forall (hγ : IsCondNegDef γ)
     have hC := hγ.dotProduct_mulVec_nonpos x hd
     linarith
 
-/-- The kriging system as orthogonality of the kriging residual `g - Γ λ` to the directions summing
-to `0`. -/
+/-- The kriging system as orthogonality of the kriging residual $`g - \Gamma \lambda` to the
+directions summing to $`0`. -/
 private theorem exists_system_iff (lam : ι → ℝ) :
     (∃ μ : ℝ, ∀ i, ∑ j, lam j * γ (x i - x j) + μ = γ (x₀ - x i)) ↔ ∀ d : ι → ℝ,
       ∑ i, d i = 0 →
@@ -243,8 +266,9 @@ private theorem exists_system_iff (lam : ι → ℝ) :
   · intro h
     exact ⟨γ (x₀ - x i₀) - ∑ j, lam j * γ (x i₀ - x j), fun i ↦ by linarith [h i]⟩
 
-/-- The kernel of the bordered kriging matrix is orthogonal to the right-hand side `(g, 1)`:
-along a kernel direction `v` the function `variogramMSE` is affine, and it is bounded below. -/
+/-- The kernel of the bordered kriging matrix is orthogonal to the right-hand side $`(g, 1)`: along
+a kernel direction {lean}`v` the function {name}`variogramMSE` is affine, and it is bounded below.
+-/
 private theorem dotProduct_add_eq_zero_of_mem_ker [Nonempty ι] (hγ : IsCondNegDef γ)
     (heven : ∀ h, γ (-h) = γ h) {v : ι → ℝ} {s : ℝ} (hv : ∑ i, v i = 0)
     (hs : ∀ i, ∑ j, v j * γ (x i - x j) + s = 0) :
@@ -273,8 +297,8 @@ private theorem dotProduct_add_eq_zero_of_mem_ker [Nonempty ι] (hγ : IsCondNeg
     field_simp
   linarith
 
-/-- **Existence** of a solution of the variogram kriging system with weights summing to `1`, for
-an even conditionally negative definite `γ` and a nonempty set of sites. -/
+/-- *Existence* of a solution of the variogram kriging system with weights summing to $`1`, for
+an even conditionally negative definite {lean}`γ` and a nonempty set of sites. -/
 private theorem exists_system [Nonempty ι] (hγ : IsCondNegDef γ) (heven : ∀ h, γ (-h) = γ h) :
     ∃ lam : ι → ℝ, ∑ i, lam i = 1 ∧
       ∃ μ : ℝ, ∀ i, ∑ j, lam j * γ (x i - x j) + μ = γ (x₀ - x i) := by
@@ -313,28 +337,32 @@ private theorem exists_system [Nonempty ι] (hγ : IsCondNegDef γ) (heven : ∀
   · rw [← hsome, hw]
     rfl
 
-/-- **The variogram kriging system**. For an even conditionally negative definite `γ`, weights
-summing to `1` minimize `variogramMSE` exactly when they solve the system for some `μ`.
-The minimum is then given by `variogramMSE_eq_sum_add`. -/
+/-- *The variogram kriging system*. For an even conditionally negative definite {lean}`γ`, weights
+summing to $`1` minimize {name}`variogramMSE` exactly when they solve the system for some $`\mu`.
+The minimum is then given by {name}`variogramMSE_eq_sum_add`. -/
 theorem isMinOn_variogramMSE_iff (hγ : IsCondNegDef γ) (heven : ∀ h, γ (-h) = γ h)
     {lam : ι → ℝ} (hlam : ∑ i, lam i = 1) :
     IsMinOn (variogramMSE γ x x₀) {l | ∑ i, l i = 1} lam ↔
       ∃ μ : ℝ, ∀ i, ∑ j, lam j * γ (x i - x j) + μ = γ (x₀ - x i) := by
   rw [isMinOn_variogramMSE_iff_forall x x₀ hγ heven hlam, exists_system_iff]
 
-/-- For a nonempty family of sites and an even conditionally negative definite `γ`,
-`variogramMSE` attains its minimum over the weights summing to `1`. -/
+/-- For a nonempty family of sites and an even conditionally negative definite {lean}`γ`,
+{name}`variogramMSE` attains its minimum over the weights summing to $`1`. -/
 theorem exists_isMinOn_variogramMSE [Nonempty ι] (hγ : IsCondNegDef γ)
     (heven : ∀ h, γ (-h) = γ h) :
     ∃ lam, IsMinOn (variogramMSE γ x x₀) {l | ∑ i, l i = 1} lam ∧ ∑ i, lam i = 1 := by
   obtain ⟨lam, hlam, hsys⟩ := exists_system x x₀ hγ heven
   exact ⟨lam, (isMinOn_variogramMSE_iff x x₀ hγ heven hlam).2 hsys, hlam⟩
 
-/-- **Closed form** (Cressie, p. 122): for an even conditionally negative definite `γ`, with
-`Γ = (γ(xᵢ - xⱼ))`, `g = (γ(x₀ - xᵢ))ᵢ` and `one` the vector of ones, if `oneᵀΓ⁻¹one ≠ 0` (which
-makes `Γ` nonsingular, since a singular `Γ` has `Γ⁻¹ = 0` by convention), the minimum of
-`variogramMSE` over the weights summing to `1` is `gᵀΓ⁻¹g - (oneᵀΓ⁻¹g - 1)² / (oneᵀΓ⁻¹one)`,
-attained at `Γ⁻¹(g - μ one)` with `μ = (oneᵀΓ⁻¹g - 1) / (oneᵀΓ⁻¹one)`. -/
+/-- *Closed form* (Cressie, p. 122): for an even conditionally negative definite {lean}`γ`, with
+$`\Gamma = (\gamma(x_i - x_j))`, $`g = (\gamma(x_0 - x_i))_i` and {name}`one` the vector of ones, if
+$`\operatorname{one}^T \Gamma^{-1} \operatorname{one} \ne 0` (which makes $`\Gamma` nonsingular,
+since a singular $`\Gamma` has $`\Gamma^{-1} = 0` by convention), the minimum of
+{name}`variogramMSE` over the weights summing to $`1` is
+$`g^T \Gamma^{-1} g - (\operatorname{one}^T \Gamma^{-1} g - 1)^2 / (\operatorname{one}^T \Gamma^{-1} \operatorname{one})`,
+attained at $`\Gamma^{-1}(g - \mu \operatorname{one})` with
+$`\mu = (\operatorname{one}^T \Gamma^{-1} g - 1) / (\operatorname{one}^T \Gamma^{-1} \operatorname{one})`.
+-/
 theorem variogramMSE_closedForm [DecidableEq ι] (hγ : IsCondNegDef γ)
     (heven : ∀ h, γ (-h) = γ h) :
     let Γ : Matrix ι ι ℝ := Matrix.of fun i j ↦ γ (x i - x j)

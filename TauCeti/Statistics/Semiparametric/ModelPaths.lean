@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Statistics.Semiparametric.PathScore.Basic
 public import TauCeti.Statistics.Semiparametric.ScoreSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of differentiable paths in a statistical model
 
-A `TauCeti.PathFamily` consists of probability paths through the same law, each differentiable
-in quadratic mean from the right and locally in the model. The closed span of their scores
-is the tangent space used to define pathwise derivatives and efficiency bounds. The choice of
+A {forward}`TauCeti.PathFamily` consists of probability paths through the same law, each
+differentiable in quadratic mean from the right and locally in the model. The closed span of their
+scores is the tangent space used to define pathwise derivatives and efficiency bounds. The choice of
 paths is part of the data, so different families in the same model can give different bounds.
 
-See A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §25.3,
+See A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §25.3,
 pp. 362–365, for tangent sets of chosen submodels.
 -/
 
@@ -30,9 +33,9 @@ namespace TauCeti
 
 variable {X ι : Type*} [MeasurableSpace X] {𝓜 : Set (Measure X)} {P ν : Measure X}
 
-/-- An indexed family of differentiable probability paths through `P`. Each path locally takes
-values in the model `𝓜` on the right of zero, including zero itself. The common reference
-measure `ν` is σ-finite and dominates every law on every path. -/
+/-- An indexed family of differentiable probability paths through {lean}`P`. Each path locally takes
+values in the model {lean}`𝓜` on the right of zero, including zero itself. The common reference
+measure {lean}`ν` is σ-finite and dominates every law on every path. -/
 structure PathFamily (𝓜 : Set (Measure X)) (P ν : Measure X) [SigmaFinite ν] (ι : Type*) where
   /-- The indexed paths of measures. -/
   path : ι → ℝ → Measure X

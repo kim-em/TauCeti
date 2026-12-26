@@ -9,18 +9,22 @@ import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 public import TauCeti.GroupTheory.QuotientGroup.Map
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Solutions
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite levels of a lifting problem
 
-For a continuous surjection `α : A → B`, an open normal subgroup `U` of `A`
-gives the quotient map `A/U → B/α(U)`. The map induced by `f : G → B` need
-not be surjective. Accordingly `levelProblem` restricts the quotient map to the
+For a continuous surjection $`\alpha : A \to B`, an open normal subgroup $`U` of $`A` gives the
+quotient map $`A/U \to B/\alpha(U)`. The map induced by $`f : G \to B` need not be surjective.
+Accordingly {forward (full := TauCeti.levelProblem)}`levelProblem` restricts the quotient map to the
 preimage of that map's range.
 
-`LevelSolution` records the equivalent lift into `A/U`. Solvability follows
-from `HasPGroupSolutions`, and topological finite generation of `G` makes each
-level's solution set finite.
+{forward (full := TauCeti.LevelSolution)}`LevelSolution` records the equivalent lift into $`A/U`.
+Solvability follows from
+{forward_lean (ns := TauCeti.IsTopologicallyFinitelyGenerated)}`HasPGroupSolutions`, and topological
+finite generation of $`G` makes each level's solution set finite.
 -/
 
 public section
@@ -56,7 +60,7 @@ theorem levelImage_toSubgroup (α : A →ₜ* B) (hα : Function.Surjective α)
     (levelImage α hα U).toSubgroup = U.toSubgroup.map α.toMonoidHom :=
   (rfl)
 
-/-- The finite quotient map induced by `α` at `U`. -/
+/-- The finite quotient map induced by {lean}`α` at {lean}`U`. -/
 def levelMap (α : A →ₜ* B) (hα : Function.Surjective α) (U : OpenNormalSubgroup A) :
     A ⧸ U.toSubgroup →* B ⧸ (levelImage α hα U).toSubgroup :=
   QuotientGroup.map _ _ α.toMonoidHom (Subgroup.le_comap_map _ _)
@@ -73,7 +77,8 @@ theorem levelMap_surjective (α : A →ₜ* B) (hα : Function.Surjective α)
   QuotientGroup.map_surjective_of_surjective _ _ _
     ((QuotientGroup.mk'_surjective _).comp hα) _
 
-/-- The finite embedding problem obtained by restricting to the image of `G` in `B/α(U)`. -/
+/-- The finite embedding problem obtained by restricting to the image of {lean}`G` in
+$`B/\alpha(U)`. -/
 abbrev levelProblem (α : A →ₜ* B) (hα : Function.Surjective α) (f : G →ₜ* B)
     (U : OpenNormalSubgroup A) : FiniteEmbeddingProblem G :=
   FiniteEmbeddingProblem.ofSurjective (levelMap α hα U) (levelMap_surjective α hα U)
@@ -81,14 +86,14 @@ abbrev levelProblem (α : A →ₜ* B) (hα : Function.Surjective α) (f : G →
     (MonoidHom.continuous_iff_isOpen_ker _ |>.mp
       (QuotientGroup.continuous_mk.comp f.continuous))
 
-/-- A continuous lift of `f` at the finite quotient `A/U`. -/
+/-- A continuous lift of {lean}`f` at the finite quotient $`A/U`. -/
 abbrev LevelSolution (α : A →ₜ* B) (hα : Function.Surjective α) (f : G →ₜ* B)
     (U : OpenNormalSubgroup A) :=
   {β : G →ₜ* A ⧸ U.toSubgroup //
     ∀ g, levelMap α hα U (β g) =
       QuotientGroup.mk' (levelImage α hα U).toSubgroup (f g)}
 
-/-- Range restriction identifies solutions of the embedding problem with lifts into `A/U`. -/
+/-- Range restriction identifies solutions of the embedding problem with lifts into $`A/U`. -/
 def levelSolutionEquiv (α : A →ₜ* B) (hα : Function.Surjective α) (f : G →ₜ* B)
     (U : OpenNormalSubgroup A) :
     {β : G →* (levelProblem α hα f U).E // (levelProblem α hα f U).IsSolution β} ≃
@@ -115,7 +120,7 @@ def levelSolutionEquiv (α : A →ₜ* B) (hα : Function.Surjective α) (f : G 
     ext g
     rfl
 
-/-- The lift into `A/U` associated with a solution has the same underlying map. -/
+/-- The lift into $`A/U` associated with a solution has the same underlying map. -/
 -- Not `@[simp]`: the `simpNF` linter rewrites the coercions inside the domain type of
 -- `levelSolutionEquiv`, so the left-hand side is not in simp-normal form.
 theorem levelSolutionEquiv_apply_coe (α : A →ₜ* B) (hα : Function.Surjective α) (f : G →ₜ* B)
@@ -124,14 +129,14 @@ theorem levelSolutionEquiv_apply_coe (α : A →ₜ* B) (hα : Function.Surjecti
     (levelSolutionEquiv α hα f U β).val g = (β.val g : A ⧸ U.toSubgroup) :=
   (rfl)
 
-/-- The solution associated with a lift into `A/U` has the same underlying map. -/
+/-- The solution associated with a lift into $`A/U` has the same underlying map. -/
 -- Not `@[simp]`, for the same reason as `levelSolutionEquiv_apply_coe`.
 theorem levelSolutionEquiv_symm_apply_coe (α : A →ₜ* B) (hα : Function.Surjective α)
     (f : G →ₜ* B) (U : OpenNormalSubgroup A) (β : LevelSolution α hα f U) (g : G) :
     (((levelSolutionEquiv α hα f U).symm β).val g : A ⧸ U.toSubgroup) = β.val g :=
   (rfl)
 
-/-- Every finite level has a solution when all finite `p`-kernel embedding problems do. -/
+/-- Every finite level has a solution when all finite {lean}`p`-kernel embedding problems do. -/
 theorem nonempty_isSolution_levelProblem {p : ℕ} (hG : HasPGroupSolutions p G)
     (hA : IsProP p A) (α : A →ₜ* B) (hα : Function.Surjective α) (f : G →ₜ* B)
     (U : OpenNormalSubgroup A) :
@@ -143,7 +148,8 @@ theorem nonempty_isSolution_levelProblem {p : ℕ} (hG : HasPGroupSolutions p G)
   obtain ⟨β, hβ⟩ := hG.exists_isSolution (levelProblem α hα f U) (hE.to_subgroup _)
   exact ⟨β, hβ⟩
 
-/-- Solvability of all finite `p`-kernel embedding problems gives a solution at every level. -/
+/-- Solvability of all finite {lean}`p`-kernel embedding problems gives a solution at every level.
+-/
 theorem nonempty_levelSolution {p : ℕ} (hG : HasPGroupSolutions p G) (hA : IsProP p A)
     (α : A →ₜ* B) (hα : Function.Surjective α) (f : G →ₜ* B) (U : OpenNormalSubgroup A) :
     Nonempty (LevelSolution α hα f U) :=

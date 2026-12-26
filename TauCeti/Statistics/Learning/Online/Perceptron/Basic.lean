@@ -6,44 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The perceptron and Novikoff's bound
 
-For instances `x : ℕ → E` in a real inner product space and labels `y : ℕ → ℝ`, the perceptron
-keeps a weight vector `w t`. It starts at `w 0 = 0`. In round `t` it updates the weight to
-`w t + y t • x t` when `y t * ⟪w t, x t⟫ ≤ 0`, and keeps it otherwise. Novikoff's bound says
-that, if the labels have absolute value at most `1` (for example `±1`), the instances have norm
-at most `R`, and some `u` satisfies `γ ≤ y t * ⟪u, x t⟫` in every round for a margin `γ > 0`,
-then the number of update rounds is at most `(R * ‖u‖ / γ) ^ 2`, whatever the dimension of `E`.
+For instances $`x : \mathbb{N} \to E` in a real inner product space and labels
+$`y : \mathbb{N} \to \mathbb{R}`, the perceptron keeps a weight vector $`w t`. It starts at
+$`w 0 = 0`. In round $`t` it updates the weight to $`w t + y t \cdot x t` when
+$`y t \cdot \langle w t, x t \rangle \le 0`, and keeps it otherwise. Novikoff's bound says that, if
+the labels have absolute value at most $`1` (for example $`\pm1`), the instances have norm at most
+$`R`, and some $`u` satisfies $`\gamma \le y t \cdot \langle u, x t \rangle` in every round for a
+margin $`\gamma > 0`, then the number of update rounds is at most $`(R \cdot \|u\| / \gamma)^2`,
+whatever the dimension of $`E`.
 
 ## Main definitions
 
-* `TauCeti.perceptronWeight x y t`: the perceptron weight `w t` before round `t`.
-* `TauCeti.perceptronUpdates x y T`: the update rounds among the first `T` rounds.
+* {forward}`TauCeti.perceptronWeight` applied to $`x`, $`y` and $`t`: the perceptron weight $`w t`
+  before round $`t`.
+* {forward}`TauCeti.perceptronUpdates` applied to $`x`, $`y` and $`T`: the update rounds among the
+  first $`T` rounds.
 
 ## Main results
 
-* `TauCeti.perceptronWeight_eq_sum`: `w T` is the sum of `y t • x t` over the update rounds
-  `t < T`.
-* `TauCeti.mul_card_perceptronUpdates_le_inner`: with `M` update rounds and margin `γ` on them,
-  `γ * M ≤ ⟪u, w T⟫`.
-* `TauCeti.norm_perceptronWeight_sq_le`: `‖w T‖ ^ 2 ≤ R ^ 2 * M` when `‖y t • x t‖ ≤ R` on the
-  update rounds.
-* `TauCeti.card_perceptronUpdates_le_of_forall_mem`: Novikoff's bound `M ≤ (R * ‖u‖ / γ) ^ 2`
-  with hypotheses only on the update rounds.
-* `TauCeti.card_perceptronUpdates_le`: Novikoff's bound with hypotheses on all rounds.
+* {forward}`TauCeti.perceptronWeight_eq_sum`: $`w T` is the sum of $`y t \cdot x t` over the update
+  rounds $`t < T`.
+* {forward}`TauCeti.mul_card_perceptronUpdates_le_inner`: with $`M` update rounds and margin
+  $`\gamma` on them, $`\gamma \cdot M \le \langle u, w T \rangle`.
+* {forward}`TauCeti.norm_perceptronWeight_sq_le`: $`\|w T\|^2 \le R^2 \cdot M` when
+  $`\|y t \cdot x t\| \le R` on the update rounds.
+* {forward}`TauCeti.card_perceptronUpdates_le_of_forall_mem`: Novikoff's bound
+  $`M \le (R \cdot \|u\| / \gamma)^2` with hypotheses only on the update rounds.
+* {forward}`TauCeti.card_perceptronUpdates_le`: Novikoff's bound with hypotheses on all rounds.
 
 ## References
 
 * F. Rosenblatt, *The perceptron: a probabilistic model for information storage and
   organization in the brain*, Psychological Review 65 (1958), 386–408. This paper introduces the
   perceptron algorithm.
-* A. B. J. Novikoff, *On convergence proofs on perceptrons*, Symposium on the Mathematical
+* A. B. J. Novikoff, _On convergence proofs on perceptrons_, Symposium on the Mathematical
   Theory of Automata 12 (1962), 615–622.
-* S. Shalev-Shwartz and S. Ben-David, *Understanding Machine Learning*, Cambridge University
+* S. Shalev-Shwartz and S. Ben-David, _Understanding Machine Learning_, Cambridge University
   Press (2014), §21.4, Theorem 21.16.
-* M. Mohri, A. Rostamizadeh and A. Talwalkar, *Foundations of Machine Learning*, second
+* M. Mohri, A. Rostamizadeh and A. Talwalkar, _Foundations of Machine Learning_, second
   edition, MIT Press (2018), equation (8.23) and Theorem 8.8.
 -/
 
@@ -56,16 +63,17 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The perceptron weights for instances `x` and labels `y`: `w 0 = 0`, and
-`w (t + 1) = w t + y t • x t` when `y t * ⟪w t, x t⟫ ≤ 0`, `w (t + 1) = w t` otherwise. -/
+/-- The perceptron weights for instances {lean}`x` and labels {lean}`y`: $`w 0 = 0`, and
+$`w (t + 1) = w t + y t \cdot x t` when $`y t \cdot \langle w t, x t \rangle \le 0`,
+$`w (t + 1) = w t` otherwise. -/
 noncomputable def perceptronWeight (x : ℕ → E) (y : ℕ → ℝ) : ℕ → E
   | 0 => 0
   | t + 1 =>
     if y t * ⟪perceptronWeight x y t, x t⟫ ≤ 0 then perceptronWeight x y t + y t • x t
     else perceptronWeight x y t
 
-/-- The update rounds of the perceptron among the first `T` rounds: the `t < T` with
-`y t * ⟪w t, x t⟫ ≤ 0`. -/
+/-- The update rounds of the perceptron among the first {lean}`T` rounds: the $`t < T` with
+$`y t \cdot \langle w t, x t \rangle \le 0`. -/
 noncomputable def perceptronUpdates (x : ℕ → E) (y : ℕ → ℝ) (T : ℕ) : Finset ℕ :=
   {t ∈ range T | y t * ⟪perceptronWeight x y t, x t⟫ ≤ 0}
 
@@ -85,7 +93,7 @@ theorem perceptronWeight_succ (t : ℕ) :
 
 variable {x y}
 
-/-- At an update round the weight moves by `y t • x t`. -/
+/-- At an update round the weight moves by {lean}`y t • x t`. -/
 @[simp]
 theorem perceptronWeight_succ_of_nonpos {t : ℕ} (h : y t * ⟪perceptronWeight x y t, x t⟫ ≤ 0) :
     perceptronWeight x y (t + 1) = perceptronWeight x y t + y t • x t := by
@@ -97,29 +105,29 @@ theorem perceptronWeight_succ_of_pos {t : ℕ} (h : 0 < y t * ⟪perceptronWeigh
     perceptronWeight x y (t + 1) = perceptronWeight x y t := by
   simp [perceptronWeight_succ, h.not_ge]
 
-/-- A round `t` is an update round among the first `T` when `t < T` and
-`y t * ⟪w t, x t⟫ ≤ 0`. -/
+/-- A round {lean}`t` is an update round among the first {lean}`T` when $`t < T` and
+$`y t \cdot \langle w t, x t \rangle \le 0`. -/
 @[simp]
 theorem mem_perceptronUpdates {T t : ℕ} :
     t ∈ perceptronUpdates x y T ↔ t < T ∧ y t * ⟪perceptronWeight x y t, x t⟫ ≤ 0 := by
   simp [perceptronUpdates]
 
 variable (x y) in
-/-- There are no update rounds among the first `0` rounds. -/
+/-- There are no update rounds among the first $`0` rounds. -/
 @[simp]
 theorem perceptronUpdates_zero : perceptronUpdates x y 0 = ∅ := by
   simp [perceptronUpdates]
 
-/-- If round `T` is an update round, the update rounds among the first `T + 1` rounds are those
-among the first `T` together with `T`. -/
+/-- If round {lean}`T` is an update round, the update rounds among the first $`T + 1` rounds are
+those among the first {lean}`T` together with {lean}`T`. -/
 @[simp]
 theorem perceptronUpdates_succ_of_nonpos {T : ℕ}
     (h : y T * ⟪perceptronWeight x y T, x T⟫ ≤ 0) :
     perceptronUpdates x y (T + 1) = insert T (perceptronUpdates x y T) := by
   simp [perceptronUpdates, range_add_one, filter_insert, h]
 
-/-- If round `T` is not an update round, the update rounds among the first `T + 1` rounds are
-those among the first `T`. -/
+/-- If round {lean}`T` is not an update round, the update rounds among the first $`T + 1` rounds are
+those among the first {lean}`T`. -/
 @[simp]
 theorem perceptronUpdates_succ_of_pos {T : ℕ}
     (h : 0 < y T * ⟪perceptronWeight x y T, x T⟫) :
@@ -131,7 +139,7 @@ example {T : ℕ} (hT : 0 < T) : 0 ∈ perceptronUpdates x y T := by
   simp [hT]
 
 variable (x y) in
-/-- The perceptron weight `w T` is the sum of `y t • x t` over the update rounds `t < T`. -/
+/-- The perceptron weight $`w T` is the sum of $`y t \cdot x t` over the update rounds $`t < T`. -/
 theorem perceptronWeight_eq_sum (T : ℕ) :
     perceptronWeight x y T = ∑ t ∈ perceptronUpdates x y T, y t • x t := by
   rw [perceptronUpdates, sum_filter]
@@ -141,8 +149,8 @@ theorem perceptronWeight_eq_sum (T : ℕ) :
     rw [sum_range_succ, ← ih, perceptronWeight_succ]
     split_ifs <;> simp
 
-/-- If `u` has margin `γ` on the update rounds among the first `T`, then `γ` times the number of
-these rounds is at most `⟪u, w T⟫`. -/
+/-- If {lean}`u` has margin {lean}`γ` on the update rounds among the first {lean}`T`, then {lean}`γ`
+times the number of these rounds is at most $`\langle u, w T \rangle`. -/
 theorem mul_card_perceptronUpdates_le_inner {T : ℕ} {γ : ℝ} {u : E}
     (hmargin : ∀ t ∈ perceptronUpdates x y T, γ ≤ y t * ⟪u, x t⟫) :
     γ * #(perceptronUpdates x y T) ≤ ⟪u, perceptronWeight x y T⟫ := by
@@ -151,8 +159,8 @@ theorem mul_card_perceptronUpdates_le_inner {T : ℕ} {γ : ℝ} {u : E}
   rw [real_inner_smul_right]
   exact hmargin t ht
 
-/-- If `‖y t • x t‖ ≤ R` on the update rounds among the first `T`, then `‖w T‖ ^ 2` is at most
-`R ^ 2` times the number of these rounds. -/
+/-- If $`\|y t \cdot x t\| \le R` on the update rounds among the first {lean}`T`, then $`\|w T\|^2`
+is at most $`R^2` times the number of these rounds. -/
 theorem norm_perceptronWeight_sq_le {T : ℕ} {R : ℝ}
     (hR : ∀ t ∈ perceptronUpdates x y T, ‖y t • x t‖ ≤ R) :
     ‖perceptronWeight x y T‖ ^ 2 ≤ R ^ 2 * #(perceptronUpdates x y T) := by
@@ -173,9 +181,9 @@ theorem norm_perceptronWeight_sq_le {T : ℕ} {R : ℝ}
       rw [perceptronWeight_succ_of_pos h, perceptronUpdates_succ_of_pos h]
       exact ih hR
 
-/-- **Novikoff's bound**, with hypotheses only on the update rounds. If `‖y t • x t‖ ≤ R` and
-`γ ≤ y t * ⟪u, x t⟫` for a margin `γ > 0` on the update rounds among the first `T`, then there
-are at most `(R * ‖u‖ / γ) ^ 2` such rounds. -/
+/-- *Novikoff's bound*, with hypotheses only on the update rounds. If $`\|y t \cdot x t\| \le R` and
+$`\gamma \le y t \cdot \langle u, x t \rangle` for a margin $`\gamma > 0` on the update rounds among
+the first {lean}`T`, then there are at most $`(R \cdot \|u\| / \gamma)^2` such rounds. -/
 theorem card_perceptronUpdates_le_of_forall_mem {T : ℕ} {R γ : ℝ} {u : E}
     (hR : ∀ t ∈ perceptronUpdates x y T, ‖y t • x t‖ ≤ R) (hγ : 0 < γ)
     (hmargin : ∀ t ∈ perceptronUpdates x y T, γ ≤ y t * ⟪u, x t⟫) :
@@ -197,9 +205,10 @@ theorem card_perceptronUpdates_le_of_forall_mem {T : ℕ} {R γ : ℝ} {u : E}
   · rw [div_pow, le_div_iff₀ (pow_pos hγ 2)]
     nlinarith
 
-/-- **Novikoff's bound.** If the labels have absolute value at most `1` (for example `±1`), the
-instances have norm at most `R` and `u` separates the first `T` examples with margin `γ > 0`,
-then the perceptron updates at most `(R * ‖u‖ / γ) ^ 2` times in the first `T` rounds. -/
+/-- *Novikoff's bound.* If the labels have absolute value at most $`1` (for example $`\pm1`), the
+instances have norm at most {lean}`R` and {lean}`u` separates the first {lean}`T` examples with
+margin $`\gamma > 0`, then the perceptron updates at most $`(R \cdot \|u\| / \gamma)^2` times in the
+first {lean}`T` rounds. -/
 theorem card_perceptronUpdates_le {T : ℕ} {R γ : ℝ} {u : E} (hy : ∀ t < T, |y t| ≤ 1)
     (hR : ∀ t < T, ‖x t‖ ≤ R) (hγ : 0 < γ) (hmargin : ∀ t < T, γ ≤ y t * ⟪u, x t⟫) :
     (#(perceptronUpdates x y T) : ℝ) ≤ (R * ‖u‖ / γ) ^ 2 := by

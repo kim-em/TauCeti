@@ -9,56 +9,64 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.OddP
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.QInvariant
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.BracketSpan
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.ElementaryAutomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Labute's normal form for `q ≠ 2`
+# Labute's normal form for $`q \ne 2`
 
-Let `F = freeProP p (Fin n)` be the free pro-`p` group on `n` generators and let `r ∈ Φ(F)` be a
-relator presenting a Demushkin group `G = ⟨x₁, …, x_n ∣ r⟩` with `q`-invariant `q = q(G)`. Labute's
-Theorem 3 says that for `q ≠ 2` a continuous automorphism of `F` carries `r` to the normal-form word
-`x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`, so that `G` is presented by that word. The case `q = p` at
-an odd prime is proved in `TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.OddPrime`,
-where the basis-modification map `δ_ρ` is onto in every degree. This file proves the remaining
-cases `q ≠ p`, that is `q = 0` and `q = p^f` with `f ≥ 2`, for every prime `p` including `p = 2`,
-and assembles the theorem for every `q ≠ 2`.
+Let {forward_lean (ns := TauCeti.IsDemushkin)}`F = freeProP p (Fin n)` be the free pro-$`p` group on
+$`n` generators and let $`r \in \Phi(F)` be a relator presenting a Demushkin group
+$`G = \langle x_1, \ldots, x_n \mid r\rangle` with $`q`-invariant $`q = q(G)`. Labute's Theorem 3
+says that for $`q \ne 2` a continuous automorphism of $`F` carries $`r` to the normal-form word
+$`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`, so that $`G` is presented by that word. The
+case $`q = p` at an odd prime is proved in
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.OddPrime`, where the
+basis-modification map $`\delta_{\rho}` is onto in every degree. This file proves the remaining
+cases $`q \ne p`, that is $`q = 0` and $`q = p^f` with $`f \ge 2`, for every prime $`p` including
+$`p = 2`, and assembles the theorem for every $`q \ne 2`.
 
-For `q ≠ p` every exponent sum of `r` is divisible by `p ^ 2`, so the class of `r` in `gr_1(F)` has
-no `p`-power part and the basis-modification map `δ_ρ` is no longer onto in every degree: the
-successive approximation cannot change the exponent vector of the relator, and has to be run with
-that vector held fixed. The normal form is therefore first proved for a relator whose exponent
-vector is already `q e₁`, with `p ^ 2 ∣ q` and nondegenerate degree-one form. The elementary
-automorphisms of `TauCeti.Topology.Algebra.Group.Profinite.Free.ElementaryAutomorphism` carry the
-exponent vector of any relator presenting a Demushkin group with `q(G) ≠ p` to `q(G) e₁`, which
-gives the theorem for `q(G) ≠ p`; together with the case `q = p` this is Labute's Theorem 3 for
-every `q ≠ 2`. The normal form is the input to the uniqueness theorem of
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Uniqueness`: two Demushkin groups
-with the same rank and the same `q`-invariant `q ≠ 2` are topologically isomorphic.
+For $`q \ne p` every exponent sum of $`r` is divisible by $`p^2`, so the class of $`r` in $`gr_1(F)`
+has no $`p`-power part and the basis-modification map $`\delta_{\rho}` is no longer onto in every
+degree: the successive approximation cannot change the exponent vector of the relator, and has to be
+run with that vector held fixed. The normal form is therefore first proved for a relator whose
+exponent vector is already $`q e_1`, with $`p^2 \mid q` and nondegenerate degree-one form. The
+elementary automorphisms of
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Free.ElementaryAutomorphism` carry the exponent
+vector of any relator presenting a Demushkin group with $`q(G) \ne p` to $`q(G) e_1`, which gives
+the theorem for $`q(G) \ne p`; together with the case $`q = p` this is Labute's Theorem 3 for every
+$`q \ne 2`. The normal form is the input to the uniqueness theorem of
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Uniqueness`: two
+Demushkin groups with the same rank and the same $`q`-invariant $`q \ne 2` are topologically
+isomorphic.
 
 ## Main results
 
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_toAdd_exponentSum_eq`:
-  a relator with nondegenerate degree-one form and exponent vector `q e₁`, `p ^ 2 ∣ q`, is carried
-  to `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` by a continuous automorphism of `F`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne`: a
-  relator presenting a Demushkin group with `q(G) ≠ p` (it lies in `Φ(F)` automatically) is carried
-  to `x₁^{q(G)} (x₁, x₂) ⋯ (x_{n-1}, x_n)`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_demushkinWordNeTwo_zero_mul_eq`: a relator
-  `(x₁, x₂) ⋯ (x_{n-1}, x_n) T` with `T ∈ λ_2(F)` and `n` even presents a Demushkin group with
-  `q(G) ≠ p`, and is carried to `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` with `q = 0` or `q = p^k`,
-  `k ≥ 2`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne_two`:
-  **Labute's Theorem 3 for `q ≠ 2`**, the same for every `q(G) ≠ 2`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_presentedProP_demushkinWordNeTwo_of_demushkinQ_ne_two`
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_toAdd_exponentSum_eq`:
+  a relator with nondegenerate degree-one form and exponent vector $`q e_1`, $`p^2 \mid q`, is
+  carried to $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` by a continuous automorphism of $`F`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne`:
+  a relator presenting a Demushkin group with $`q(G) \ne p` (it lies in $`\Phi(F)` automatically) is
+  carried to $`x_1^{q(G)} (x_1, x_2) \cdots (x_{n-1}, x_n)`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_demushkinWordNeTwo_zero_mul_eq`: a
+  relator $`(x_1, x_2) \cdots (x_{n-1}, x_n) T` with $`T \in \lambda_2(F)` and $`n` even presents a
+  Demushkin group with $`q(G) \ne p`, and is carried to $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)`
+  with $`q = 0` or $`q = p^k`, $`k \ge 2`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne_two`:
+  *Labute's Theorem 3 for $`q \ne 2`*, the same for every $`q(G) \ne 2`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_presentedProP_demushkinWordNeTwo_of_demushkinQ_ne_two`
   and its intrinsic form
-  `IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordNeTwo_of_demushkinQ_ne_two`:
-  a Demushkin group with `q(G) ≠ 2` is topologically isomorphic to
-  `⟨x₁, …, x_n ∣ x₁^{q(G)} (x₁, x₂) ⋯ (x_{n-1}, x_n)⟩` on `n = demushkinRank hG` generators.
+  {forward (full := TauCeti.IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordNeTwo_of_demushkinQ_ne_two)}`IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordNeTwo_of_demushkinQ_ne_two`:
+  a Demushkin group with $`q(G) \ne 2` is topologically isomorphic to
+  $`\langle x_1, \ldots, x_n \mid x_1^{q(G)} (x_1, x_2) \cdots (x_{n-1}, x_n)\rangle` on $`n` equal
+  to {name (full := TauCeti.demushkinRank)}`demushkinRank` of $`hG` generators.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §3,
+* J. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §3,
   Proposition 5 and Theorem 3.
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §4.5.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §4.5.
 -/
 
 public section
@@ -75,8 +83,8 @@ namespace freeProP
 
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
 
-/-- The `p`-power coordinates of the class of a relator with exponent vector `q e₁`, `p ^ 2 ∣ q`,
-vanish. -/
+/-- The {lean}`p`-power coordinates of the class of a relator with exponent vector $`q e_1`,
+$`p^2 \mid q`, vanish. -/
 private theorem degreeOneBasis_repr_gradedMk_inl_eq_zero_of_toAdd_exponentSum_eq
     (r : pLowerCentralSeries p (freeProP p (Fin n)) 1) {q : ℕ} (hq : p ^ 2 ∣ q)
     (hv : ∀ k : Fin n, (exponentSum p (Fin n) (r : freeProP p (Fin n))).toAdd k =
@@ -87,9 +95,9 @@ private theorem degreeOneBasis_repr_gradedMk_inl_eq_zero_of_toAdd_exponentSum_eq
   · simpa using Nat.cast_dvd_cast (α := ℤ_[p]) hq
   · exact dvd_zero _
 
-/-- The elementary automorphism step: some automorphism `e₁` carries a relator with exponent
-vector `q e₁` to an element with the same class in `gr_1(F)` and the same exponent vector as the
-normal-form word, and its class has derivatives spanning `gr_0(F)`. -/
+/-- The elementary automorphism step: some automorphism $`e_1` carries a relator with exponent
+vector $`q e_1` to an element with the same class in $`gr_1(F)` and the same exponent vector as the
+normal-form word, and its class has derivatives spanning $`gr_0(F)`. -/
 private theorem exists_continuousMulEquiv_gradedMk_eq_demushkinWordNeTwo
     (r : pLowerCentralSeries p (freeProP p (Fin n)) 1)
     (hnd : (degreeOneForm (gradedMk p (freeProP p (Fin n)) 1 r)).Nondegenerate)
@@ -140,11 +148,12 @@ private theorem exists_continuousMulEquiv_gradedMk_eq_demushkinWordNeTwo
     rw [span_range_degreeOneDeriv_eq_top_iff_nondegenerate_degreeOneForm, hr']
     exact (nondegenerate_degreeOneForm_gradedMap_iff e₁ _).2 hnd
 
-/-- **Labute's normal form for a relator with exponent vector `q e₁`, `p ^ 2 ∣ q`.** Let `F` be the
-free pro-`p` group on `n` generators and let `r ∈ λ_1(F)` be a relator whose class in `gr_1(F)` has
-nondegenerate degree-one form, and whose exponent sums are `q` at `x₁` and `0` at the other
-generators, for some `q` divisible by `p ^ 2`. Then a continuous automorphism of `F` carries `r` to
-`x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form for a relator with exponent vector $`q e_1`, $`p^2 \mid q`.* Let $`F` be
+the free pro-{lean}`p` group on {lean}`n` generators and let $`r \in \lambda_1(F)` be a relator
+whose class in $`gr_1(F)` has nondegenerate degree-one form, and whose exponent sums are {lean}`q`
+at $`x_1` and $`0` at the other generators, for some {lean}`q` divisible by $`p^2`. Then a
+continuous automorphism of $`F` carries {lean}`r` to
+$`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`. -/
 theorem exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_toAdd_exponentSum_eq
     (r : pLowerCentralSeries p (freeProP p (Fin n)) 1)
     (hnd : (degreeOneForm (gradedMk p (freeProP p (Fin n)) 1 r)).Nondegenerate)
@@ -183,11 +192,11 @@ theorem exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_toAdd_exponentS
       exact ⟨ω, fun i hi ↦ by obtain rfl := hz i hi; exact hω₀, hω⟩)
   exact ⟨e₁.trans e₂, he₂⟩
 
-/-- **Labute's normal form for `q ≠ p`** (Labute, Theorem 3, the cases `q = 0` and `q = p^f` with
-`f ≥ 2`). Let `r` be a relator of the free pro-`p` group on `n` generators presenting a
-Demushkin group `G = ⟨x₁, …, x_n ∣ r⟩` with `q`-invariant `q(G) ≠ p` (then `r ∈ Φ(F)`
-automatically). Then a continuous automorphism of `F` carries `r` to
-`x₁^{q(G)} (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form for $`q \ne p`* (Labute, Theorem 3, the cases $`q = 0` and $`q = p^f` with
+$`f \ge 2`). Let {lean}`r` be a relator of the free pro-{lean}`p` group on {lean}`n` generators
+presenting a Demushkin group $`G = \langle x_1, \ldots, x_n \mid r\rangle` with $`q`-invariant
+$`q(G) \ne p` (then $`r \in \Phi(F)` automatically). Then a continuous automorphism of $`F` carries
+{lean}`r` to $`x_1^{q(G)} (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`. -/
 theorem exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne
     {r : freeProP p (Fin n)}
     (hG : IsDemushkin p (presentedProP p (Fin n) {r})) (hq : demushkinQ hG ≠ p) :
@@ -248,11 +257,11 @@ theorem exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne
       hnd hq2 hv'
   exact ⟨e₁₂.trans e₃, he₃⟩
 
-/-- **A relator with the class of `(x₁, x₂) ⋯ (x_{m-1}, x_m)` is normalised by the case `q ≠ p`.**
-Let `m` be even and positive and let `T ∈ λ_2(F)` in the free pro-`p` group `F` on `m` generators.
-Then `(x₁, x₂) ⋯ (x_{m-1}, x_m) T` presents a Demushkin group with `q`-invariant `q ≠ p`, and a
-continuous automorphism of `F` carries it to `x₁^q (x₁, x₂) ⋯ (x_{m-1}, x_m)`, where `q = 0` or
-`q = p^k` with `k ≥ 2`. -/
+/-- *A relator with the class of $`(x_1, x_2) \cdots (x_{m-1}, x_m)` is normalised by the case
+$`q \ne p`.* Let $`m` be even and positive and let $`T \in \lambda_2(F)` in the free pro-{lean}`p`
+group $`F` on $`m` generators. Then $`(x_1, x_2) \cdots (x_{m-1}, x_m) T` presents a Demushkin group
+with $`q`-invariant $`q \ne p`, and a continuous automorphism of $`F` carries it to
+$`x_1^q (x_1, x_2) \cdots (x_{m-1}, x_m)`, where $`q = 0` or $`q = p^k` with $`k \ge 2`. -/
 theorem exists_continuousMulEquiv_apply_demushkinWordNeTwo_zero_mul_eq (hn : Even n) (hn0 : n ≠ 0)
     {T : freeProP p (Fin n)} (hT : T ∈ pLowerCentralSeries p (freeProP p (Fin n)) 2) :
     ∃ (e : freeProP p (Fin n) ≃ₜ* freeProP p (Fin n)) (q : ℕ),
@@ -293,10 +302,11 @@ theorem exists_continuousMulEquiv_apply_demushkinWordNeTwo_zero_mul_eq (hn : Eve
   · exact Or.inl h0
   exact Or.inr (hG.exists_two_le_demushkinQ_eq_pow_of_ne h0 hq)
 
-/-- **Labute's normal form for `q ≠ 2`** (Labute, Theorem 3, the case `q ≠ 2`). Let `r` be a
-relator of the free pro-`p` group on `n` generators presenting a Demushkin group
-`G = ⟨x₁, …, x_n ∣ r⟩` with `q`-invariant `q(G) ≠ 2` (then `r ∈ Φ(F)` automatically). Then a
-continuous automorphism of `F` carries `r` to `x₁^{q(G)} (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form for $`q \ne 2`* (Labute, Theorem 3, the case $`q \ne 2`). Let {lean}`r` be
+a relator of the free pro-{lean}`p` group on {lean}`n` generators presenting a Demushkin group
+$`G = \langle x_1, \ldots, x_n \mid r\rangle` with $`q`-invariant $`q(G) \ne 2` (then
+$`r \in \Phi(F)` automatically). Then a continuous automorphism of $`F` carries {lean}`r` to
+$`x_1^{q(G)} (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`. -/
 theorem exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne_two
     {r : freeProP p (Fin n)}
     (hG : IsDemushkin p (presentedProP p (Fin n) {r})) (hq : demushkinQ hG ≠ 2) :
@@ -313,10 +323,11 @@ theorem exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne_t
       ((demushkinQ_presentedProP_eq_iff_exists_degreeOneBasis_repr_inl_ne_zero hG).1 hqp)
   · exact exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne hG hqp
 
-/-- **Labute's normal form for a one-relator Demushkin group with `q ≠ 2`.** Let `r` be a
-relator of the free pro-`p` group on `n` generators presenting a Demushkin group with
-`q`-invariant `q(G) ≠ 2` (then `r ∈ Φ(F)` automatically). Then `⟨x₁, …, x_n ∣ r⟩` is
-topologically isomorphic to `⟨x₁, …, x_n ∣ x₁^{q(G)} (x₁, x₂) ⋯ (x_{n-1}, x_n)⟩`. -/
+/-- *Labute's normal form for a one-relator Demushkin group with $`q \ne 2`.* Let {lean}`r` be a
+relator of the free pro-{lean}`p` group on {lean}`n` generators presenting a Demushkin group with
+$`q`-invariant $`q(G) \ne 2` (then $`r \in \Phi(F)` automatically). Then
+$`\langle x_1, \ldots, x_n \mid r\rangle` is topologically isomorphic to
+$`\langle x_1, \ldots, x_n \mid x_1^{q(G)} (x_1, x_2) \cdots (x_{n-1}, x_n)\rangle`. -/
 theorem exists_continuousMulEquiv_presentedProP_demushkinWordNeTwo_of_demushkinQ_ne_two
     {r : freeProP p (Fin n)}
     (hG : IsDemushkin p (presentedProP p (Fin n) {r})) (hq : demushkinQ hG ≠ 2) :
@@ -328,10 +339,11 @@ theorem exists_continuousMulEquiv_presentedProP_demushkinWordNeTwo_of_demushkinQ
 
 end freeProP
 
-/-- **Labute's normal form for a Demushkin group with `q ≠ 2`, intrinsic form** (Labute,
-Theorem 3, the case `q ≠ 2`). A Demushkin group `G` with `q`-invariant `q(G) ≠ 2` is topologically
-isomorphic to `⟨x₁, …, x_n ∣ x₁^{q(G)} (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)⟩` on `n = demushkinRank hG`
-generators. -/
+/-- *Labute's normal form for a Demushkin group with $`q \ne 2`, intrinsic form* (Labute, Theorem 3,
+the case $`q \ne 2`). A Demushkin group {lean}`G` with $`q`-invariant $`q(G) \ne 2` is topologically
+isomorphic to
+$`\langle x_1, \ldots, x_n \mid x_1^{q(G)} (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)\rangle` on
+$`n` equal to {name (full := TauCeti.demushkinRank)}`demushkinRank` of $`hG` generators. -/
 theorem IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordNeTwo_of_demushkinQ_ne_two
     {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [TotallyDisconnectedSpace G] (hG : IsDemushkin p G) (hq : demushkinQ hG ≠ 2) :

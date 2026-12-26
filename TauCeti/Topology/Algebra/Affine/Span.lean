@@ -7,20 +7,25 @@ module
 
 public import Mathlib.Topology.Algebra.AffineSubspace
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure and affine span
 
 In a Hausdorff topological vector space over a complete nontrivially normed field, a
-finite-dimensional subspace is closed (`Submodule.isClosed_of_finiteDimensional`), and an affine
-subspace is closed exactly when its direction is (`AffineSubspace.isClosed_direction_iff`). Hence
-the closure of a set with finite-dimensional vector span lies in its affine span
-(`TauCeti.closure_subset_affineSpan`). In a finite-dimensional space this holds for every set.
+finite-dimensional subspace is closed ({name}`Submodule.isClosed_of_finiteDimensional`), and an
+affine subspace is closed exactly when its direction is
+({name}`AffineSubspace.isClosed_direction_iff`). Hence the closure of a set with finite-dimensional
+vector span lies in its affine span ({forward}`TauCeti.closure_subset_affineSpan`). In a
+finite-dimensional space this holds for every set.
 
 ## Main results
 
-* `TauCeti.closure_subset_affineSpan`: `closure s ⊆ affineSpan 𝕜 s` when `vectorSpan 𝕜 s` is
-  finite-dimensional.
+* {forward}`TauCeti.closure_subset_affineSpan`:
+  $`\operatorname{closure}(s) \subseteq \operatorname{affineSpan}(\mathbb{k}, s)` when
+  $`\operatorname{vectorSpan}(\mathbb{k}, s)` is finite-dimensional.
 -/
 
 public section

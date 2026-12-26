@@ -8,49 +8,55 @@ module
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ℤ_p`-bilinear graded bracket of a pro-`p` group
+# The $`\mathbb{Z}_p`-bilinear graded bracket of a pro-$`p` group
 
-Let `G` be a pro-`p` group and `λ_n` the lower `q`-series of `G`, for any `q`. Each graded piece
-`λ_n / λ_{n+1}` is an abelian pro-`p` group, hence carries a canonical `ℤ_p`-module structure.
-Taking a `p`-adic power in either argument of a commutator acts on its class by the same `p`-adic
-exponent, so the graded bracket is `ℤ_p`-bilinear.
+Let $`G` be a pro-$`p` group and $`\lambda_n` the lower $`q`-series of $`G`, for any $`q`. Each
+graded piece $`\lambda_n / \lambda_{n+1}` is an abelian pro-$`p` group, hence carries a canonical
+$`\mathbb{Z}_p`-module structure. Taking a $`p`-adic power in either argument of a commutator acts
+on its class by the same $`p`-adic exponent, so the graded bracket is $`\mathbb{Z}_p`-bilinear.
 
 ## Main definitions
 
-* `TauCeti.IsProP.gradedPieceModule`: the canonical `ℤ_p`-module structure on a graded piece.
-* `TauCeti.IsProP.gradedPieceModule_def`: its identification with the canonical module on the
-  underlying abelian pro-`p` quotient.
+* {forward}`TauCeti.IsProP.gradedPieceModule`: the canonical $`\mathbb{Z}_p`-module structure on a
+  graded piece.
+* {forward}`TauCeti.IsProP.gradedPieceModule_def`: its identification with the canonical module on
+  the underlying abelian pro-$`p` quotient.
 
 ## Main results
 
-* `TauCeti.IsProP.mk_padicPow_eq_of_pow_dvd_sub`: exponents congruent modulo `p ^ k` give
-  the same power modulo the `k`-th term of the lower `p`-series;
-  `TauCeti.IsProP.padicPow_mem_pLowerCentralSeries`: exponents divisible by `p ^ k` give powers in
-  that term.
-* `TauCeti.IsProP.gradedMk_padicPow`, `TauCeti.IsProP.gradedMkZero_padicPow`: a `p`-adic power
-  becomes scalar multiplication on a graded piece.
-* `TauCeti.IsProP.gradedMkZero_padicPow_eq_toZMod_smul`: in degree zero of the lower `p`-series
-  the exponent acts through its residue modulo `p`.
-* `TauCeti.IsProP.mk_commutatorElement_padicPow_left`,
-  `TauCeti.IsProP.mk_commutatorElement_padicPow_right`: modulo `λ_{j+k+2}`, a `p`-adic power in
-  either input of a commutator is the same power of the commutator.
-* `TauCeti.IsProP.gradedBracket_padicPow_left`, `TauCeti.IsProP.gradedBracket_padicPow_right`:
-  the same statements for classes in the graded pieces.
-* `TauCeti.IsProP.gradedBracket_smul_left`, `TauCeti.IsProP.gradedBracket_smul_right`: the graded
-  bracket is `ℤ_p`-linear in each variable.
-* `TauCeti.IsProP.gradedMap_smul`: the graded map of a continuous homomorphism of pro-`p` groups
-  is `ℤ_p`-linear.
-* `TauCeti.IsProP.gradedBracket_gradedMkZero_padicPow_neg_add`: the brackets `[a^{-u}, b]` and
-  `[a, b^u]` of degree-zero classes cancel.
-* `TauCeti.IsProP.gradedMk_commutatorElement_inv_conj_padicPow_inv`: the commutator of the inverse
-  of a conjugated `p`-adic power `c⁻¹ y ^ u c` with `x⁻¹` has class `u` times the graded bracket
-  of the classes of `y` and `x`.
+* {forward}`TauCeti.IsProP.mk_padicPow_eq_of_pow_dvd_sub`: exponents congruent modulo $`p^k` give
+  the same power modulo the $`k`-th term of the lower $`p`-series;
+  {forward}`TauCeti.IsProP.padicPow_mem_pLowerCentralSeries`: exponents divisible by $`p^k` give
+  powers in that term.
+* {forward}`TauCeti.IsProP.gradedMk_padicPow`, {forward}`TauCeti.IsProP.gradedMkZero_padicPow`: a
+  $`p`-adic power becomes scalar multiplication on a graded piece.
+* {forward}`TauCeti.IsProP.gradedMkZero_padicPow_eq_toZMod_smul`: in degree zero of the lower
+  $`p`-series the exponent acts through its residue modulo $`p`.
+* {forward}`TauCeti.IsProP.mk_commutatorElement_padicPow_left`,
+  {forward}`TauCeti.IsProP.mk_commutatorElement_padicPow_right`: modulo $`\lambda_{j+k+2}`, a
+  $`p`-adic power in either input of a commutator is the same power of the commutator.
+* {forward}`TauCeti.IsProP.gradedBracket_padicPow_left`,
+  {forward}`TauCeti.IsProP.gradedBracket_padicPow_right`: the same statements for classes in the
+  graded pieces.
+* {forward}`TauCeti.IsProP.gradedBracket_smul_left`,
+  {forward}`TauCeti.IsProP.gradedBracket_smul_right`: the graded bracket is $`\mathbb{Z}_p`-linear
+  in each variable.
+* {forward}`TauCeti.IsProP.gradedMap_smul`: the graded map of a continuous homomorphism of pro-$`p`
+  groups is $`\mathbb{Z}_p`-linear.
+* {forward}`TauCeti.IsProP.gradedBracket_gradedMkZero_padicPow_neg_add`: the brackets $`[a^{-u}, b]`
+  and $`[a, b^u]` of degree-zero classes cancel.
+* {forward}`TauCeti.IsProP.gradedMk_commutatorElement_inv_conj_padicPow_inv`: the commutator of the
+  inverse of a conjugated $`p`-adic power $`c^{-1} y^u c` with $`x^{-1}` has class $`u` times the
+  graded bracket of the classes of $`y` and $`x`.
 
 ## References
 
-* M. Lazard, *Sur les groupes nilpotents et les anneaux de Lie*, Ann. Sci. École Norm. Sup. 71
+* M. Lazard, _Sur les groupes nilpotents et les anneaux de Lie_, Ann. Sci. École Norm. Sup. 71
   (1954).
 -/
 
@@ -66,8 +72,8 @@ universe u
 variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- In a pro-`p` group, exponents congruent modulo `p ^ k` give the same `p`-adic power
-modulo the `k`-th term of the lower `p`-series. -/
+/-- In a pro-{lean}`p` group, exponents congruent modulo $`p^k` give the same {lean}`p`-adic power
+modulo the {lean}`k`-th term of the lower {lean}`p`-series. -/
 theorem IsProP.mk_padicPow_eq_of_pow_dvd_sub (hG : IsProP p G) (g : G) (k : ℕ)
     {u v : ℤ_[p]} (huv : (p : ℤ_[p]) ^ k ∣ u - v) :
     QuotientGroup.mk' (pLowerCentralSeries p G k) (hG.padicPow g u) =
@@ -82,30 +88,32 @@ theorem IsProP.mk_padicPow_eq_of_pow_dvd_sub (hG : IsProP p G) (g : G) (k : ℕ)
   rw [hu, hG.padicPow_add, hG.padicPow_mul, ← Nat.cast_pow, hG.padicPow_natCast,
     map_mul, haq, mul_one]
 
-/-- In a pro-`p` group, a `p`-adic power whose exponent is divisible by `p ^ k` lies in the `k`-th
-term of the lower `p`-series. -/
+/-- In a pro-{lean}`p` group, a {lean}`p`-adic power whose exponent is divisible by $`p^k` lies in
+the {lean}`k`-th term of the lower {lean}`p`-series. -/
 theorem IsProP.padicPow_mem_pLowerCentralSeries (hG : IsProP p G) (g : G) {k : ℕ} {u : ℤ_[p]}
     (hu : (p : ℤ_[p]) ^ k ∣ u) : hG.padicPow g u ∈ pLowerCentralSeries p G k := by
   have h := hG.mk_padicPow_eq_of_pow_dvd_sub g k (u := u) (v := 0) (by rwa [sub_zero])
   rwa [hG.padicPow_zero, map_one, QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff] at h
 
-/-- The canonical `ℤ_p`-module structure on a graded piece of the lower `q`-series of a pro-`p`
-group. It is the module structure on the abelian pro-`p` quotient `λ_n / λ_{n+1}`. -/
+/-- The canonical $`\mathbb{Z}_p`-module structure on a graded piece of the lower {lean}`q`-series
+of a pro-{lean}`p` group. It is the module structure on the abelian pro-{lean}`p` quotient
+$`\lambda_n / \lambda_{n+1}`. -/
 @[instance_reducible]
 noncomputable def IsProP.gradedPieceModule (hG : IsProP p G) (q n : ℕ) :
     Module ℤ_[p] (gradedPiece q G n) :=
   ((hG.subgroup (pLowerCentralSeries q G n)).quotient
     ((pLowerCentralSeries q G (n + 1)).subgroupOf (pLowerCentralSeries q G n))).module
 
-/-- The graded-piece module is the canonical module on its underlying abelian pro-`p` quotient. -/
+/-- The graded-piece module is the canonical module on its underlying abelian pro-{lean}`p`
+quotient. -/
 theorem IsProP.gradedPieceModule_def (hG : IsProP p G) (q n : ℕ) :
     hG.gradedPieceModule q n =
       ((hG.subgroup (pLowerCentralSeries q G n)).quotient
         ((pLowerCentralSeries q G (n + 1)).subgroupOf (pLowerCentralSeries q G n))).module :=
   (rfl)
 
-/-- In a pro-`p` group, the class of a `p`-adic power in a graded piece of the lower `q`-series is
-the corresponding `ℤ_p`-scalar multiple. -/
+/-- In a pro-{lean}`p` group, the class of a {lean}`p`-adic power in a graded piece of the lower
+{lean}`q`-series is the corresponding $`\mathbb{Z}_p`-scalar multiple. -/
 @[simp]
 theorem IsProP.gradedMk_padicPow (hG : IsProP p G) {q n : ℕ}
     (x : pLowerCentralSeries q G n) (u : ℤ_[p]) :
@@ -129,17 +137,17 @@ theorem IsProP.gradedMk_padicPow (hG : IsProP p G) {q n : ℕ}
   rw [← hpow]
   exact hR.ofMul_mk_padicPow_quotient N x u
 
-/-- In a pro-`p` group, the degree-zero class of a `p`-adic power is the corresponding
-`ℤ_p`-scalar multiple. -/
+/-- In a pro-{lean}`p` group, the degree-zero class of a {lean}`p`-adic power is the corresponding
+$`\mathbb{Z}_p`-scalar multiple. -/
 @[simp]
 theorem IsProP.gradedMkZero_padicPow (hG : IsProP p G) (q : ℕ) (x : G) (u : ℤ_[p]) :
     letI := hG.gradedPieceModule q 0
     gradedMkZero q G (hG.padicPow x u) = u • gradedMkZero q G x := by
   simpa only [gradedMk_zero] using hG.gradedMk_padicPow ⟨x, mem_pLowerCentralSeries_zero q x⟩ u
 
-/-- In a pro-`p` group, the degree-zero class of a `p`-adic power in the lower `p`-series is the
-multiple of the class of the base by the residue of the exponent modulo `p`, for the canonical
-`ZMod p`-module structure on `gr_0(G)`. -/
+/-- In a pro-{lean}`p` group, the degree-zero class of a {lean}`p`-adic power in the lower
+{lean}`p`-series is the multiple of the class of the base by the residue of the exponent modulo
+{lean}`p`, for the canonical {lean}`ZMod p`-module structure on $`gr_0(G)`. -/
 theorem IsProP.gradedMkZero_padicPow_eq_toZMod_smul (hG : IsProP p G) (x : G) (u : ℤ_[p]) :
     gradedMkZero p G (hG.padicPow x u) = PadicInt.toZMod u • gradedMkZero p G x := by
   -- The exponent is congruent modulo `p` to the natural number representing its residue.
@@ -151,8 +159,8 @@ theorem IsProP.gradedMkZero_padicPow_eq_toZMod_smul (hG : IsProP p G) (x : G) (u
     hG.padicPow_natCast, gradedMkZero_pow] at hmk
   rw [hmk, ← Nat.cast_smul_eq_nsmul (ZMod p), ZMod.natCast_zmod_val]
 
-/-- Modulo `λ_{j+k+2}`, taking a `p`-adic power in the left input of a commutator is the same
-as taking that power of the commutator. -/
+/-- Modulo $`\lambda_{j+k+2}`, taking a {lean}`p`-adic power in the left input of a commutator is
+the same as taking that power of the commutator. -/
 theorem IsProP.mk_commutatorElement_padicPow_left (hG : IsProP p G) {q j k : ℕ}
     (x : pLowerCentralSeries q G j) (y : pLowerCentralSeries q G k) (u : ℤ_[p]) :
     ((⁅hG.padicPow (x : G) u, (y : G)⁆ : G) :
@@ -185,8 +193,8 @@ theorem IsProP.mk_commutatorElement_padicPow_left (hG : IsProP p G) {q j k : ℕ
   rw [map_commutatorElement, map_pow]
   exact (hcomm.commutatorElement_pow_left n).symm
 
-/-- Modulo `λ_{j+k+2}`, taking a `p`-adic power in the right input of a commutator is the same
-as taking that power of the commutator. -/
+/-- Modulo $`\lambda_{j+k+2}`, taking a {lean}`p`-adic power in the right input of a commutator is
+the same as taking that power of the commutator. -/
 theorem IsProP.mk_commutatorElement_padicPow_right (hG : IsProP p G) {q j k : ℕ}
     (x : pLowerCentralSeries q G j) (y : pLowerCentralSeries q G k) (u : ℤ_[p]) :
     ((⁅(x : G), hG.padicPow (y : G) u⁆ : G) :
@@ -219,8 +227,8 @@ theorem IsProP.mk_commutatorElement_padicPow_right (hG : IsProP p G) {q j k : �
   rw [map_commutatorElement, map_pow]
   exact (hcomm.commutatorElement_pow_right n).symm
 
-/-- Taking a `p`-adic power in the first argument of the graded bracket takes the same power of
-the bracket class. This is `ℤ_p`-linearity in the first variable on representatives. -/
+/-- Taking a {lean}`p`-adic power in the first argument of the graded bracket takes the same power
+of the bracket class. This is $`\mathbb{Z}_p`-linearity in the first variable on representatives. -/
 theorem IsProP.gradedBracket_padicPow_left (hG : IsProP p G) {q j k : ℕ}
     (x : pLowerCentralSeries q G j) (y : pLowerCentralSeries q G k) (u : ℤ_[p]) :
     gradedBracket q G j k
@@ -233,8 +241,9 @@ theorem IsProP.gradedBracket_padicPow_left (hG : IsProP p G) {q j k : ℕ}
   rw [gradedBracket_gradedMk, gradedMk_eq_gradedMk_iff]
   exact hG.mk_commutatorElement_padicPow_left x y u
 
-/-- Taking a `p`-adic power in the second argument of the graded bracket takes the same power of
-the bracket class. This is `ℤ_p`-linearity in the second variable on representatives. -/
+/-- Taking a {lean}`p`-adic power in the second argument of the graded bracket takes the same power
+of the bracket class. This is $`\mathbb{Z}_p`-linearity in the second variable on representatives.
+-/
 theorem IsProP.gradedBracket_padicPow_right (hG : IsProP p G) {q j k : ℕ}
     (x : pLowerCentralSeries q G j) (y : pLowerCentralSeries q G k) (u : ℤ_[p]) :
     gradedBracket q G j k (gradedMk q G j x)
@@ -246,7 +255,7 @@ theorem IsProP.gradedBracket_padicPow_right (hG : IsProP p G) {q j k : ℕ}
   rw [gradedBracket_gradedMk, gradedMk_eq_gradedMk_iff]
   exact hG.mk_commutatorElement_padicPow_right x y u
 
-/-- The graded bracket of a pro-`p` group is `ℤ_p`-linear in its first argument. -/
+/-- The graded bracket of a pro-{lean}`p` group is $`\mathbb{Z}_p`-linear in its first argument. -/
 theorem IsProP.gradedBracket_smul_left (hG : IsProP p G) {q j k : ℕ} (u : ℤ_[p])
     (x : gradedPiece q G j) (y : gradedPiece q G k) :
     letI := hG.gradedPieceModule q j
@@ -262,7 +271,7 @@ theorem IsProP.gradedBracket_smul_left (hG : IsProP p G) {q j k : ℕ} (u : ℤ_
     gradedBracket_gradedMk]
   exact hG.gradedMk_padicPow ⟨_, commutator_mem_pLowerCentralSeries x.property y.property⟩ u
 
-/-- The graded bracket of a pro-`p` group is `ℤ_p`-linear in its second argument. -/
+/-- The graded bracket of a pro-{lean}`p` group is $`\mathbb{Z}_p`-linear in its second argument. -/
 theorem IsProP.gradedBracket_smul_right (hG : IsProP p G) {q j k : ℕ} (u : ℤ_[p])
     (x : gradedPiece q G j) (y : gradedPiece q G k) :
     letI := hG.gradedPieceModule q j
@@ -278,8 +287,8 @@ theorem IsProP.gradedBracket_smul_right (hG : IsProP p G) {q j k : ℕ} (u : ℤ
     gradedBracket_gradedMk]
   exact hG.gradedMk_padicPow ⟨_, commutator_mem_pLowerCentralSeries x.property y.property⟩ u
 
-/-- The graded map of a continuous homomorphism of pro-`p` groups is `ℤ_p`-linear on every graded
-piece, because continuous homomorphisms commute with `p`-adic powers. -/
+/-- The graded map of a continuous homomorphism of pro-{lean}`p` groups is $`\mathbb{Z}_p`-linear on
+every graded piece, because continuous homomorphisms commute with {lean}`p`-adic powers. -/
 theorem IsProP.gradedMap_smul {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     [CompactSpace H] [TotallyDisconnectedSpace H] (hG : IsProP p G) (hH : IsProP p H)
     (f : G →* H) (hf : Continuous f) {q n : ℕ} (u : ℤ_[p]) (z : gradedPiece q G n) :
@@ -292,8 +301,8 @@ theorem IsProP.gradedMap_smul {H : Type*} [Group H] [TopologicalSpace H] [IsTopo
   rw [← hG.gradedMk_padicPow, gradedMap_gradedMk, gradedMap_gradedMk, ← hH.gradedMk_padicPow]
   exact congrArg _ (Subtype.ext (hG.map_padicPow hH f hf x u))
 
-/-- **The brackets `[a^{-u}, b]` and `[a, b^u]` of degree-zero classes cancel**: both are the
-`p`-adic power, with opposite exponents, of the class of the commutator `⁅a, b⁆`. -/
+/-- *The brackets $`[a^{-u}, b]` and $`[a, b^u]` of degree-zero classes cancel*: both are the
+{lean}`p`-adic power, with opposite exponents, of the class of the commutator {lean}`⁅a, b⁆`. -/
 theorem IsProP.gradedBracket_gradedMkZero_padicPow_neg_add (hG : IsProP p G) (q : ℕ) (a b : G)
     (u : ℤ_[p]) :
     gradedBracket q G 0 0 (gradedMkZero q G (hG.padicPow a (-u))) (gradedMkZero q G b) +
@@ -303,8 +312,9 @@ theorem IsProP.gradedBracket_gradedMkZero_padicPow_neg_add (hG : IsProP p G) (q 
   rw [hG.gradedMkZero_padicPow, hG.gradedMkZero_padicPow, hG.gradedBracket_smul_left,
     hG.gradedBracket_smul_right, neg_smul, neg_add_cancel]
 
-/-- The class of the commutator of the inverse of a conjugated `p`-adic power `c⁻¹ y ^ u c` with
-the inverse of `x ∈ λ_m` is `u` times the graded bracket of the classes of `y` and `x`. -/
+/-- The class of the commutator of the inverse of a conjugated {lean}`p`-adic power $`c^{-1} y^u c`
+with the inverse of $`x \in \lambda_m` is {lean}`u` times the graded bracket of the classes of
+{lean}`y` and {lean}`x`. -/
 theorem IsProP.gradedMk_commutatorElement_inv_conj_padicPow_inv (hG : IsProP p G) {q m : ℕ}
     (y c : G) (x : pLowerCentralSeries q G m) (u : ℤ_[p]) :
     letI := hG.gradedPieceModule q (0 + m + 1)

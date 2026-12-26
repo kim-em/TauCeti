@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Topology.Instances.RealVectorSpace
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous automorphisms of the real line
 
-The continuous automorphisms of the additive group of `ℝ`, written multiplicatively as
-`Multiplicative ℝ`, are the multiplications `x ↦ c x` by nonzero reals `c`: a continuous additive
-map `ℝ → ℝ` is `ℝ`-linear (Mathlib's `map_real_smul`), so it is multiplication by its value
-`TauCeti.ContinuousAut.realScale φ` at `1`. This gives
+The continuous automorphisms of the additive group of $`\mathbb{R}`, written multiplicatively as
+{lean}`Multiplicative ℝ`, are the multiplications $`x \mapsto c x` by nonzero reals $`c`: a
+continuous additive map $`\mathbb{R} \to \mathbb{R}` is $`\mathbb{R}`-linear (Mathlib's
+{name}`map_real_smul`), so it is multiplication by its value
+{forward_lean}`TauCeti.ContinuousAut.realScale φ` at $`1`. This gives
 
-`TauCeti.Real.continuousAutEquivUnits : ContinuousAut (Multiplicative ℝ) ≃* ℝˣ`,
+{forward_lean (ns := TauCeti.Real)}`(TauCeti.Real.continuousAutEquivUnits : ContinuousAut (Multiplicative ℝ) ≃* ℝˣ)`,
 
-with inverse `TauCeti.Real.continuousAutOfUnit`, and, the group being commutative,
-`TauCeti.Real.continuousOutEquivUnits : ContinuousOut (Multiplicative ℝ) ≃* ℝˣ`.
+with inverse {forward}`TauCeti.Real.continuousAutOfUnit`, and, the group being commutative,
+{forward_lean (ns := TauCeti.Real)}`(TauCeti.Real.continuousOutEquivUnits : ContinuousOut (Multiplicative ℝ) ≃* ℝˣ)`.
 -/
 
 public section
@@ -28,12 +32,13 @@ noncomputable section
 
 namespace TauCeti.ContinuousAut
 
-/-- The scaling factor of a continuous automorphism of `Multiplicative ℝ`: its value at `1`,
-read in `ℝ`. -/
+/-- The scaling factor of a continuous automorphism of {lean}`Multiplicative ℝ`: its value at $`1`,
+read in $`\mathbb{R}`. -/
 def realScale (φ : ContinuousAut (Multiplicative ℝ)) : ℝ :=
   (φ (Multiplicative.ofAdd 1)).toAdd
 
-/-- A continuous automorphism of `Multiplicative ℝ` is multiplication by its scaling factor. -/
+/-- A continuous automorphism of {lean}`Multiplicative ℝ` is multiplication by its scaling factor.
+-/
 @[simp]
 theorem apply_eq_realScale_mul (φ : ContinuousAut (Multiplicative ℝ)) (x : Multiplicative ℝ) :
     (φ x).toAdd = realScale φ * x.toAdd := by
@@ -60,7 +65,7 @@ theorem realScale_mul (φ ψ : ContinuousAut (Multiplicative ℝ)) :
   conv_lhs => rw [realScale, mul_apply]
   rw [apply_eq_realScale_mul, apply_eq_realScale_mul, toAdd_ofAdd, mul_one]
 
-/-- The scaling factor of the identity is `1`. -/
+/-- The scaling factor of the identity is $`1`. -/
 @[simp]
 theorem realScale_one : realScale 1 = 1 := by
   rw [realScale, one_apply, toAdd_ofAdd]
@@ -77,7 +82,7 @@ namespace TauCeti.Real
 
 open ContinuousAut
 
-/-- Multiplication by a nonzero real, as a continuous automorphism of `Multiplicative ℝ`. -/
+/-- Multiplication by a nonzero real, as a continuous automorphism of {lean}`Multiplicative ℝ`. -/
 def continuousAutOfUnit (c : ℝˣ) : ContinuousAut (Multiplicative ℝ) where
   toFun x := Multiplicative.ofAdd ((c : ℝ) * x.toAdd)
   invFun x := Multiplicative.ofAdd (((c⁻¹ : ℝˣ) : ℝ) * x.toAdd)
@@ -87,24 +92,24 @@ def continuousAutOfUnit (c : ℝˣ) : ContinuousAut (Multiplicative ℝ) where
   continuous_toFun := continuous_ofAdd.comp (continuous_const.mul continuous_toAdd)
   continuous_invFun := continuous_ofAdd.comp (continuous_const.mul continuous_toAdd)
 
-/-- `continuousAutOfUnit c` is `x ↦ c x`. -/
+/-- {lean}`continuousAutOfUnit c` is $`x \mapsto c x`. -/
 @[simp]
 theorem continuousAutOfUnit_apply (c : ℝˣ) (x : Multiplicative ℝ) :
     continuousAutOfUnit c x = Multiplicative.ofAdd ((c : ℝ) * x.toAdd) :=
   (rfl)
 
-/-- The inverse of `continuousAutOfUnit c` is `x ↦ c⁻¹ x`. -/
+/-- The inverse of {lean}`continuousAutOfUnit c` is $`x \mapsto c^{-1} x`. -/
 @[simp]
 theorem continuousAutOfUnit_symm_apply (c : ℝˣ) (x : Multiplicative ℝ) :
     (continuousAutOfUnit c).symm x = Multiplicative.ofAdd (((c⁻¹ : ℝˣ) : ℝ) * x.toAdd) :=
   (rfl)
 
-/-- The scaling factor of `continuousAutOfUnit c` is `c`. -/
+/-- The scaling factor of {lean}`continuousAutOfUnit c` is {lean}`c`. -/
 @[simp]
 theorem realScale_continuousAutOfUnit (c : ℝˣ) : realScale (continuousAutOfUnit c) = c := by
   rw [realScale, continuousAutOfUnit_apply, toAdd_ofAdd, toAdd_ofAdd, mul_one]
 
-/-- **The continuous automorphisms of `ℝ` are the multiplications by nonzero reals.** The
+/-- *The continuous automorphisms of $`\mathbb{R}` are the multiplications by nonzero reals.* The
 isomorphism sends a continuous automorphism to its scaling factor. -/
 def continuousAutEquivUnits : ContinuousAut (Multiplicative ℝ) ≃* ℝˣ where
   toFun φ := Units.mk0 (realScale φ) (realScale_ne_zero φ)
@@ -116,25 +121,25 @@ def continuousAutEquivUnits : ContinuousAut (Multiplicative ℝ) ≃* ℝˣ wher
   map_mul' φ ψ := Units.ext (by rw [Units.val_mk0, Units.val_mul, Units.val_mk0,
     Units.val_mk0, realScale_mul])
 
-/-- `continuousAutEquivUnits` sends a continuous automorphism to its scaling factor. -/
+/-- {name}`continuousAutEquivUnits` sends a continuous automorphism to its scaling factor. -/
 @[simp]
 theorem coe_continuousAutEquivUnits_apply (φ : ContinuousAut (Multiplicative ℝ)) :
     (continuousAutEquivUnits φ : ℝ) = realScale φ :=
   (rfl)
 
-/-- The inverse of `continuousAutEquivUnits` is multiplication. -/
+/-- The inverse of {name}`continuousAutEquivUnits` is multiplication. -/
 @[simp]
 theorem continuousAutEquivUnits_symm_apply (c : ℝˣ) :
     continuousAutEquivUnits.symm c = continuousAutOfUnit c :=
   (rfl)
 
-/-- **The continuous outer automorphism group of `ℝ` is `ℝˣ`**: the group is commutative, so
-its continuous outer automorphisms are its continuous automorphisms, the multiplications by
-nonzero reals. -/
+/-- *The continuous outer automorphism group of $`\mathbb{R}` is $`\mathbb{R}^x`*: the group is
+commutative, so its continuous outer automorphisms are its continuous automorphisms, the
+multiplications by nonzero reals. -/
 def continuousOutEquivUnits : ContinuousOut (Multiplicative ℝ) ≃* ℝˣ :=
   ContinuousOut.mulEquivOfIsMulCommutative.trans continuousAutEquivUnits
 
-/-- `continuousOutEquivUnits` sends the class of a continuous automorphism to its scaling
+/-- {name}`continuousOutEquivUnits` sends the class of a continuous automorphism to its scaling
 factor. -/
 @[simp]
 theorem coe_continuousOutEquivUnits_mk (φ : ContinuousAut (Multiplicative ℝ)) :
@@ -142,7 +147,8 @@ theorem coe_continuousOutEquivUnits_mk (φ : ContinuousAut (Multiplicative ℝ))
   rw [continuousOutEquivUnits, MulEquiv.trans_apply,
     ContinuousOut.mulEquivOfIsMulCommutative_mk, coe_continuousAutEquivUnits_apply]
 
-/-- The inverse of `continuousOutEquivUnits` sends `c` to the class of multiplication by `c`. -/
+/-- The inverse of {name}`continuousOutEquivUnits` sends {lean}`c` to the class of multiplication by
+{lean}`c`. -/
 @[simp]
 theorem continuousOutEquivUnits_symm_apply (c : ℝˣ) :
     continuousOutEquivUnits.symm c =

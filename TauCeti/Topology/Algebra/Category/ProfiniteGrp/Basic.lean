@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact subgroups as profinite groups
@@ -16,9 +19,9 @@ compact open subgroups of a locally profinite group.
 
 ## Main definitions
 
-* `ProfiniteGrp.ofCompactSubgroup`: a compact subgroup of a totally disconnected topological
-  group, as a profinite group.
-* `ProfiniteGrp.coe_ofCompactSubgroup`: its underlying type is the subgroup.
+* {forward}`ProfiniteGrp.ofCompactSubgroup`: a compact subgroup of a totally disconnected
+  topological group, as a profinite group.
+* {forward}`ProfiniteGrp.coe_ofCompactSubgroup`: its underlying type is the subgroup.
 
 Both have additive versions.
 -/
@@ -36,9 +39,9 @@ def ProfiniteGrp.ofCompactSubgroup (H : Subgroup G) (hH : IsCompact (H : Set G))
   letI : CompactSpace H := isCompact_iff_compactSpace.mp hH
   ProfiniteGrp.of H
 
-/-- The underlying type of `ProfiniteGrp.ofCompactSubgroup H hH` is `H`. -/
+/-- The underlying type of {lean}`ProfiniteGrp.ofCompactSubgroup H hH` is {lean}`H`. -/
 @[to_additive (attr := simp) /-- The underlying type of
-`ProfiniteAddGrp.ofCompactAddSubgroup H hH` is `H`. -/]
+{lean}`ProfiniteAddGrp.ofCompactAddSubgroup H hH` is {lean}`H`. -/]
 lemma ProfiniteGrp.coe_ofCompactSubgroup (H : Subgroup G) (hH : IsCompact (H : Set G)) :
     (ProfiniteGrp.ofCompactSubgroup H hH : Type _) = H :=
   rfl

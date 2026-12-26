@@ -9,39 +9,42 @@ public import TauCeti.Statistics.HighDimensional.SparseRecovery.RestrictedIsomet
 public import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.Analysis.Complex.Exponential
 import TauCeti.Probability.Moments.SubGaussian.IsotropicRows
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted isometry and exact recovery for sub-Gaussian designs
 
-Let the `n × p` design `X` have independent entries, each sub-Gaussian with variance proxy `K²`
-and of second moment `1`. Once `n ≥ C δ⁻² s log (e p / s)`, the rescaled design `n^{-1/2} X` has
-the restricted isometry property of order `s` with constant `δ`, except on an event of
-probability at most `2 exp (-c δ² n)`, for constants `C, c > 0` depending only on `K`. At order
-`2s` with `δ = 1/4` this gives the restricted nullspace property for every set of at most `s`
-coordinates, so that basis pursuit recovers every vector with at most `s` nonzero coordinates
-from its noiseless measurements, with probability at least `1 - 2 exp (-c n)` once
-`n ≥ C s log (e p / s)`.
+Let the $`n \times p` design $`X` have independent entries, each sub-Gaussian with variance proxy
+$`K^2` and of second moment $`1`. Once $`n \ge C \delta^{-2} s \log(e p / s)`, the rescaled design
+$`n^{-1/2} X` has the restricted isometry property of order $`s` with constant $`\delta`, except on
+an event of probability at most $`2 \exp(-c \delta^2 n)`, for constants $`C, c > 0` depending only
+on $`K`. At order $`2s` with $`\delta = 1/4` this gives the restricted nullspace property for every
+set of at most $`s` coordinates, so that basis pursuit recovers every vector with at most $`s`
+nonzero coordinates from its noiseless measurements, with probability at least $`1 - 2 \exp(-c n)`
+once $`n \ge C s \log(e p / s)`.
 
 The proof applies the Gram-matrix concentration of independent isotropic sub-Gaussian rows to
-the column submatrix `X_T` on each set `T` of at most `s` columns, and takes the union bound over
-the `∑_{i ≤ s} C(p, i) ≤ (e p / s)^s` such sets.
+the column submatrix $`X_T` on each set $`T` of at most $`s` columns, and takes the union bound over
+the $`\sum_{i \le s} C(p, i) \le (e p / s)^s` such sets.
 
 ## Main results
 
-* `TauCeti.rip_of_subgaussian`: the restricted isometry property of `n^{-1/2} X` of order `s`
-  with constant `δ ∈ (0, 1)`, with probability at least `1 - 2 exp (-c δ² n)`, once
-  `C δ⁻² s log (e p / s) ≤ n` and `s ≤ p`.
-* `TauCeti.basisPursuit_of_subgaussian`: with probability at least `1 - 2 exp (-c n)`, every
-  vector supported on a set of at most `s` coordinates is the unique basis pursuit solution for
-  its measurements, once `C s log (e p / s) ≤ n` and `s ≤ p`.
+* {forward}`TauCeti.rip_of_subgaussian`: the restricted isometry property of $`n^{-1/2} X` of order
+  $`s` with constant $`\delta \in (0, 1)`, with probability at least $`1 - 2 \exp(-c \delta^2 n)`,
+  once $`C \delta^{-2} s \log(e p / s) \le n` and $`s \le p`.
+* {forward}`TauCeti.basisPursuit_of_subgaussian`: with probability at least $`1 - 2 \exp(-c n)`,
+  every vector supported on a set of at most $`s` coordinates is the unique basis pursuit solution
+  for its measurements, once $`C s \log(e p / s) \le n` and $`s \le p`.
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Birkhäuser,
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Birkhäuser,
   2013, Thm 9.2 (p. 273). The proof here differs from theirs: on each support it applies the
   Gram-matrix bound for matrices with independent isotropic sub-Gaussian rows (R. Vershynin,
-  *High-Dimensional Probability*, 2018, Thm 4.6.1).
-* M. J. Wainwright, *High-Dimensional Statistics: A Non-Asymptotic Viewpoint*, Cambridge
+  _High-Dimensional Probability_, 2018, Thm 4.6.1).
+* M. J. Wainwright, _High-Dimensional Statistics: A Non-Asymptotic Viewpoint_, Cambridge
   University Press, 2019, §7.2, for exact recovery from the restricted nullspace property.
 -/
 
@@ -52,9 +55,10 @@ open scoped NNReal Matrix.Norms.L2Operator
 
 namespace TauCeti
 
-/-- For a design with independent entries as in `rip_of_subgaussian`, the Gram deviation of the
-column submatrix on `T` exceeds the threshold of `measureReal_gram_sub_smul_one_gt_le_of_entries`
-with probability at most `2 exp (-t²)`. -/
+/-- For a design with independent entries as in {forward}`rip_of_subgaussian`, the Gram deviation of
+the column submatrix on {lean}`T` exceeds the threshold of
+{name (full := ProbabilityTheory.iIndepFun.measureReal_gram_sub_smul_one_gt_le_of_entries)}`measureReal_gram_sub_smul_one_gt_le_of_entries`
+with probability at most $`2 \exp (-t^2)`. -/
 private lemma measureReal_gram_submatrix_gt_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {n p : ℕ} {X : Ω → Matrix (Fin n) (Fin p) ℝ} {K : ℝ≥0}
     (hindep : iIndepFun (fun ij : Fin n × Fin p ↦ fun ω ↦ X ω ij.1 ij.2) μ)
@@ -72,10 +76,10 @@ private lemma measureReal_gram_submatrix_gt_le {Ω : Type*} [MeasurableSpace Ω]
     hent.measureReal_gram_sub_smul_one_gt_le_of_entries (fun i j ↦ hsub i j.val)
       (fun i j ↦ hvar i j.val) ht
 
-/-- The union bound over the supports of size at most `s`: if the threshold of
-`measureReal_gram_submatrix_gt_le` at deviation `t` is at most `δ n` for supports of size `s`, then
-`n^{-1/2} X` has the restricted isometry property of order `s` with constant `δ`, except on an
-event of probability at most `(e p / s)^s · 2 exp (-t²)`. -/
+/-- The union bound over the supports of size at most {lean}`s`: if the threshold of
+{name}`measureReal_gram_submatrix_gt_le` at deviation {lean}`t` is at most $`\delta n` for supports
+of size {lean}`s`, then $`n^{-1/2} X` has the restricted isometry property of order {lean}`s` with
+constant {lean}`δ`, except on an event of probability at most $`(e p / s)^s \cdot 2 \exp (-t^2)`. -/
 private lemma measureReal_hasRIP_ge {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {n p s : ℕ} {X : Ω → Matrix (Fin n) (Fin p) ℝ} {K : ℝ≥0} {δ t : ℝ}
     (hindep : iIndepFun (fun ij : Fin n × Fin p ↦ fun ω ↦ X ω ij.1 ij.2) μ)
@@ -124,9 +128,10 @@ private lemma measureReal_hasRIP_ge {Ω : Type*} [MeasurableSpace Ω] {μ : Meas
   rw [probReal_univ] at hunion
   linarith
 
-/-- The choice of the deviation in `rip_of_subgaussian`: if `32 a² L ≤ δ² n` with `s ≤ L`,
-`a ≥ 1` and `0 < δ < 1`, then `t = δ √n / (2a) - √s` is nonnegative, puts the threshold
-`a (√n (√s + t) + (√s + t)²)` below `δ n`, and has `L - t² ≤ -δ² n / (32 a²)`. -/
+/-- The choice of the deviation in {forward}`rip_of_subgaussian`: if $`32 a^2 L \le \delta^2 n` with
+$`s \le L`, $`a \ge 1` and $`0 < \delta < 1`, then $`t = \delta \sqrt{n} / (2a) - \sqrt{s}` is
+nonnegative, puts the threshold $`a (\sqrt{n} (\sqrt{s} + t) + (\sqrt{s} + t)^2)` below $`\delta n`,
+and has $`L - t^2 \le -\delta^2 n / (32 a^2)`. -/
 private lemma rip_deviation_bounds {a δ n s L t : ℝ} (ha : 1 ≤ a) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hn : 0 < n) (hs : 0 ≤ s) (hsL : s ≤ L) (hL : 32 * a ^ 2 * L ≤ δ ^ 2 * n)
     (ht : t = δ * √n / (2 * a) - √s) :
@@ -159,11 +164,11 @@ private lemma rip_deviation_bounds {a δ n s L t : ℝ} (ha : 1 ≤ a) (hδ : 0 
     have h16 : δ ^ 2 * n / (16 * a ^ 2) = 2 * (δ ^ 2 * n / (32 * a ^ 2)) := by field_simp; ring
     linarith
 
-/-- **Restricted isometry of sub-Gaussian designs** (Foucart–Rauhut, Thm 9.2). There are
-constants `C, c > 0` depending only on `K` such that, if the design `X` has independent entries,
-each sub-Gaussian with variance proxy `K²` and of second moment `1`, `0 < δ < 1`, `s ≤ p` and
-`C δ⁻² s log (e p / s) ≤ n`, then `n^{-1/2} X` has the restricted isometry property of order `s`
-with constant `δ` with probability at least `1 - 2 exp (-c δ² n)`. -/
+/-- *Restricted isometry of sub-Gaussian designs* (Foucart–Rauhut, Thm 9.2). There are constants
+$`C, c > 0` depending only on {lean}`K` such that, if the design $`X` has independent entries, each
+sub-Gaussian with variance proxy $`K^2` and of second moment $`1`, $`0 < \delta < 1`, $`s \le p` and
+$`C \delta^{-2} s \log(e p / s) \le n`, then $`n^{-1/2} X` has the restricted isometry property of
+order $`s` with constant $`\delta` with probability at least $`1 - 2 \exp(-c \delta^2 n)`. -/
 theorem rip_of_subgaussian (K : ℝ≥0) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (n p s : ℕ)
@@ -218,11 +223,11 @@ theorem rip_of_subgaussian (K : ℝ≥0) :
         rw [sub_eq_add_neg L, exp_add]; ring
     _ = _ := by rw [hpow]
 
-/-- **Exact recovery from sub-Gaussian designs.** There are constants `C, c > 0` depending only
-on `K` such that, if the design `X` has independent entries, each sub-Gaussian with variance
-proxy `K²` and of second moment `1`, `s ≤ p` and `C s log (e p / s) ≤ n`, then with probability
-at least `1 - 2 exp (-c n)` every vector supported on a set of at most `s` coordinates is the
-unique basis pursuit solution for its measurements. -/
+/-- *Exact recovery from sub-Gaussian designs.* There are constants $`C, c > 0` depending only on
+{lean}`K` such that, if the design $`X` has independent entries, each sub-Gaussian with variance
+proxy $`K^2` and of second moment $`1`, $`s \le p` and $`C s \log(e p / s) \le n`, then with
+probability at least $`1 - 2 \exp(-c n)` every vector supported on a set of at most $`s` coordinates
+is the unique basis pursuit solution for its measurements. -/
 theorem basisPursuit_of_subgaussian (K : ℝ≥0) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (n p s : ℕ)

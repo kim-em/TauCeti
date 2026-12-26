@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuity of the graded commutator
 
 The commutator on a topological group descends to a jointly continuous bracket on the graded
-pieces of its lower `p`-series. In the closed lower central series (`p = 0`), this permits
+pieces of its lower $`p`-series. In the closed lower central series ($`p = 0`), this permits
 closed-subgroup arguments with brackets even when the graded pieces are not discrete.
 -/
 

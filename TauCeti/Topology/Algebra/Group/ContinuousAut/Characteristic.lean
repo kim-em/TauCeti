@@ -10,53 +10,57 @@ public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.TopologicallyFinitelyGenerated
 public import TauCeti.Topology.Algebra.Group.Profinite.Basic
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topologically characteristic subgroups
 
-A subgroup of a topological group is **topologically characteristic** if every continuous
-automorphism preserves it. This is weaker than Mathlib's `Subgroup.Characteristic`, which tests
-all abstract automorphisms. The distinction matters for profinite groups, whose abstract
-automorphisms need not be continuous.
+A subgroup of a topological group is *topologically characteristic* if every continuous automorphism
+preserves it. This is weaker than Mathlib's {name}`Subgroup.Characteristic`, which tests all
+abstract automorphisms. The distinction matters for profinite groups, whose abstract automorphisms
+need not be continuous.
 
-The predicate `TauCeti.IsTopCharacteristic G N` is expressed by the image equation
-`N.map φ = N`. Its equivalent image and preimage inclusion criteria make it convenient to prove,
-and it is stable under arbitrary suprema and infima. A topologically characteristic subgroup is
-normal as soon as inner automorphisms are continuous, and so is a topologically characteristic
-subgroup of a normal subgroup.
+The predicate {forward}`TauCeti.IsTopCharacteristic` of $`G` and $`N` is expressed by the image
+equation $`\operatorname{map}(\varphi, N) = N`. Its equivalent image and preimage inclusion criteria
+make it convenient to prove, and it is stable under arbitrary suprema and infima. A topologically
+characteristic subgroup is normal as soon as inner automorphisms are continuous, and so is a
+topologically characteristic subgroup of a normal subgroup.
 
 In a topologically finitely generated compact group the topologically characteristic open normal
 subgroups are cofinal among the open subgroups: an open subgroup has finite index, there are
-finitely many open subgroups of that index, and their intersection is preserved by every
-continuous automorphism. When the group is moreover totally disconnected, these subgroups form a
-neighbourhood basis of the identity. This is what makes the congruence topology on
-`ContinuousAut G` behave well for a topologically finitely generated profinite group `G`.
+finitely many open subgroups of that index, and their intersection is preserved by every continuous
+automorphism. When the group is moreover totally disconnected, these subgroups form a neighbourhood
+basis of the identity. This is what makes the congruence topology on {name}`TauCeti.ContinuousAut`
+of $`G` behave well for a topologically finitely generated profinite group $`G`.
 
 The characterizations and lattice API parallel Mathlib's API for
-`Subgroup.Characteristic` in `Mathlib.Algebra.Group.Subgroup.Basic`.
+{name}`Subgroup.Characteristic` in {module}`Mathlib.Algebra.Group.Subgroup.Basic`.
 
 ## Main definitions
 
-* `TauCeti.IsTopCharacteristic`: invariance of a subgroup under every continuous automorphism.
+* {forward}`TauCeti.IsTopCharacteristic`: invariance of a subgroup under every continuous
+  automorphism.
 
 ## Main results
 
-* `Subgroup.Characteristic.isTopCharacteristic`: every abstractly characteristic subgroup is
-  topologically characteristic.
-* `TauCeti.IsTopCharacteristic.normal`: a topologically characteristic subgroup is normal when
-  inner automorphisms are continuous.
-* `TauCeti.IsTopCharacteristic.map_subtype_normal`: a topologically characteristic subgroup of a
-  normal subgroup is normal in the ambient group.
-* `TauCeti.IsTopologicallyFinitelyGenerated.exists_isTopCharacteristic_le`: in a topologically
-  finitely generated compact group, every open subgroup contains a topologically characteristic
-  open normal subgroup.
-* `TauCeti.IsTopologicallyFinitelyGenerated.exists_isTopCharacteristic_subset`: in a topologically
-  finitely generated profinite group, every neighbourhood of the identity contains a topologically
+* {forward}`Subgroup.Characteristic.isTopCharacteristic`: every abstractly characteristic subgroup
+  is topologically characteristic.
+* {forward}`TauCeti.IsTopCharacteristic.normal`: a topologically characteristic subgroup is normal
+  when inner automorphisms are continuous.
+* {forward}`TauCeti.IsTopCharacteristic.map_subtype_normal`: a topologically characteristic subgroup
+  of a normal subgroup is normal in the ambient group.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.exists_isTopCharacteristic_le`: in a
+  topologically finitely generated compact group, every open subgroup contains a topologically
   characteristic open normal subgroup.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.exists_isTopCharacteristic_subset`: in a
+  topologically finitely generated profinite group, every neighbourhood of the identity contains a
+  topologically characteristic open normal subgroup.
 
 ## References
 
-* L. Ribes, P. Zalesskii, *Profinite Groups*, 2nd ed., §4.4.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, 2nd ed., §4.4.
 -/
 
 public section
@@ -67,8 +71,8 @@ universe u
 
 variable (G : Type u) [Group G] [TopologicalSpace G]
 
-/-- A subgroup is **topologically characteristic** if every continuous automorphism maps it onto
-itself. This is weaker than `Subgroup.Characteristic`, which quantifies over all abstract
+/-- A subgroup is *topologically characteristic* if every continuous automorphism maps it onto
+itself. This is weaker than {name}`Subgroup.Characteristic`, which quantifies over all abstract
 automorphisms. -/
 def IsTopCharacteristic (N : Subgroup G) : Prop :=
   ∀ φ : ContinuousAut G, N.map φ.toMulEquiv.toMonoidHom = N
@@ -182,9 +186,10 @@ theorem normal [SeparatelyContinuousMul G] (hN : IsTopCharacteristic G N) : N.No
     rw [← ContinuousAut.conj_apply]
     exact Subgroup.mem_map_of_mem (ContinuousAut.conj g).toMulEquiv.toMonoidHom hn
 
-/-- A topologically characteristic subgroup of a normal subgroup is normal in the ambient group
-when inner automorphisms are continuous. This is the topological analogue of
-`Subgroup.normal_of_characteristic_of_normal`. -/
+/-- A topologically characteristic subgroup of a normal subgroup is normal in the ambient group when
+inner automorphisms are continuous. This is the topological analogue of
+{name (scope := "Mathlib.GroupTheory.GroupAction.ConjAct")}`Subgroup.normal_of_characteristic_of_normal`.
+-/
 theorem map_subtype_normal [SeparatelyContinuousMul G] {H : Subgroup G} [H.Normal]
     {K : Subgroup H} (hK : IsTopCharacteristic H K) : (K.map H.subtype).Normal where
   conj_mem := by
@@ -198,9 +203,9 @@ section Cofinal
 
 variable [IsTopologicalGroup G] [CompactSpace G]
 
-/-- In a topologically finitely generated compact group, every open subgroup `U` contains a
+/-- In a topologically finitely generated compact group, every open subgroup {lean}`U` contains a
 topologically characteristic open normal subgroup: the intersection of the finitely many open
-subgroups of the same index as `U`. -/
+subgroups of the same index as {lean}`U`. -/
 theorem IsTopologicallyFinitelyGenerated.exists_isTopCharacteristic_le
     (hG : IsTopologicallyFinitelyGenerated G) (U : OpenSubgroup G) :
     ∃ N : OpenNormalSubgroup G, IsTopCharacteristic G N ∧ (N : Subgroup G) ≤ U := by

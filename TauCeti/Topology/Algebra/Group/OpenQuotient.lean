@@ -6,34 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open quotients of topological groups
 
-Let `f : G → H` be a homomorphism which is an open quotient map (`IsOpenQuotientMap`): it is
-surjective, continuous and open, so `H` carries the quotient topology of `G`. If `G` is a
-topological group, then so is `H` (`IsOpenQuotientMap.isTopologicalGroup`), since the composites
-of multiplication and inversion on `H` with the open quotient maps `f × f` and `f` are continuous.
-This is the counterpart for groups of `IsOpenQuotientMap.isTopologicalRing`. Every surjective
-homomorphism out of a topological group is an open quotient map for the topology it coinduces on
-its target, by Mathlib's `MonoidHom.isOpenQuotientMap_of_isQuotientMap`.
+Let $`f : G \to H` be a homomorphism which is an open quotient map ({name}`IsOpenQuotientMap`): it
+is surjective, continuous and open, so $`H` carries the quotient topology of $`G`. If $`G` is a
+topological group, then so is $`H` ({forward}`IsOpenQuotientMap.isTopologicalGroup`), since the
+composites of multiplication and inversion on $`H` with the open quotient maps $`f \times f` and
+$`f` are continuous. This is the counterpart for groups of
+{name (scope := "TauCeti.Topology.Algebra.Ring.Ideal")}`IsOpenQuotientMap.isTopologicalRing`. Every
+surjective homomorphism out of a topological group is an open quotient map for the topology it
+coinduces on its target, by Mathlib's
+{name (scope := "Mathlib.Topology.Algebra.Group.Neighborhood")}`MonoidHom.isOpenQuotientMap_of_isQuotientMap`.
 
 ## Main results
 
-* `IsOpenQuotientMap.isTopologicalGroup`, `IsOpenQuotientMap.isTopologicalAddGroup`: the target
-  of an open quotient homomorphism out of a topological group is a topological group.
+* {forward}`IsOpenQuotientMap.isTopologicalGroup`,
+  {forward}`IsOpenQuotientMap.isTopologicalAddGroup`: the target of an open quotient homomorphism
+  out of a topological group is a topological group.
 -/
 
 public section
 
-/-- **An open quotient of a topological group is a topological group.** If `f : G → H` is a
-homomorphism that is an open quotient map and `G` is a topological group, then multiplication and
-inversion on `H` are continuous, because their composites with the open quotient map `f × f`
-(resp. `f`) are continuous. -/
-@[to_additive /-- **An open quotient of a topological additive group is a topological additive
-group.** If `f : G → H` is an additive homomorphism that is an open quotient map and `G` is a
-topological additive group, then addition and negation on `H` are continuous, because their
-composites with the open quotient map `f × f` (resp. `f`) are continuous. -/]
+/-- *An open quotient of a topological group is a topological group.* If $`f : G \to H` is a
+homomorphism that is an open quotient map and {lean}`G` is a topological group, then multiplication
+and inversion on {lean}`H` are continuous, because their composites with the open quotient map
+$`f \times f` (resp. {lean}`f`) are continuous. -/
+@[to_additive /-- *An open quotient of a topological additive group is a topological additive
+group.* If $`f : G \to H` is an additive homomorphism that is an open quotient map and {lean}`G` is
+a topological additive group, then addition and negation on {lean}`H` are continuous, because their
+composites with the open quotient map $`f \times f` (resp. {lean}`f`) are continuous. -/]
 theorem IsOpenQuotientMap.isTopologicalGroup {F G H : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [Group H] [TopologicalSpace H] [FunLike F G H] [MonoidHomClass F G H]
     {f : F} (hf : IsOpenQuotientMap f) : IsTopologicalGroup H := by

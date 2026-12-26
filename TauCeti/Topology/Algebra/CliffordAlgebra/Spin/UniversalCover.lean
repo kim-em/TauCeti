@@ -13,49 +13,58 @@ public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SimplyConnected
 import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Connected
 import TauCeti.Topology.Homotopy.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact Spin group as a universal covering group
 
-For `n ≥ 3`, the compact real Spin group is simply connected and its projection to the
+For $`n \ge 3`, the compact real Spin group is simply connected and its projection to the
 positive-definite special orthogonal group is a covering homomorphism. Consequently it is the
-universal covering group of `SO(n)`. This file identifies it with the path-class construction
-`UniversalCover 1` by a continuous multiplicative equivalence commuting with both projections.
+universal covering group of $`\operatorname{SO}(n)`. This file identifies it with the path-class
+construction {forward_lean (ns := TauCeti)}`UniversalCover 1` by a continuous multiplicative
+equivalence commuting with both projections.
 
-The dimension bound excludes `Spin(2)`, which is a circle and is not simply connected. The result
-is topological; it makes no assertion about algebraic simple connectedness of complex Spin groups.
+The dimension bound excludes $`\operatorname{Spin}(2)`, which is a circle and is not simply
+connected. The result is topological; it makes no assertion about algebraic simple connectedness of
+complex Spin groups.
 
-The kernel `{±1}` of a simply connected covering group is the fundamental group of its base, so
-`π₁(SO(n), 1)` is cyclic of order two for `n ≥ 3`. Its nontrivial element is the projection to
-`SO(n)` of a path from `1` to `-1` in `Spin(n)`. Separately, for every `n ≥ 2` the projection is a
-covering map with two-point fibres from a path-connected space, and a path-connected covering space
-of a simply connected space is injective over it, so `SO(n)` is not simply connected. Both
-statements are transported to the matrix group `Matrix.specialOrthogonalGroup (Fin n) ℝ`; for
-`n = 3` this is the classical fact that the rotation group `SO(3)` is not simply connected.
+The kernel $`\{\pm 1\}` of a simply connected covering group is the fundamental group of its base,
+so $`\pi_1(\operatorname{SO}(n), 1)` is cyclic of order two for $`n \ge 3`. Its nontrivial element
+is the projection to $`\operatorname{SO}(n)` of a path from $`1` to $`-1` in
+$`\operatorname{Spin}(n)`. Separately, for every $`n \ge 2` the projection is a covering map with
+two-point fibres from a path-connected space, and a path-connected covering space of a simply
+connected space is injective over it, so $`\operatorname{SO}(n)` is not simply connected. Both
+statements are transported to the matrix group
+{forward_lean}`Matrix.specialOrthogonalGroup (Fin n) ℝ`; for $`n = 3` this is the classical fact
+that the rotation group $`\operatorname{SO}(3)` is not simply connected.
 
 ## Main definitions
 
-* `CliffordAlgebra.realCliffordSpinUniversalCoverEquivZero`: the continuous group equivalence
-  from compact `Spin(n)` to the universal cover of compact `SO(n)`, for `n ≥ 3`.
-* `CliffordAlgebra.realSpecialOrthogonalFundamentalGroupMulEquiv`: `π₁(SO(n), 1) ≃* ℤ/2` for
-  `n ≥ 3`.
-* `TauCeti.specialOrthogonalGroupFundamentalGroupMulEquiv`: the same isomorphism for the matrix
-  group `Matrix.specialOrthogonalGroup (Fin n) ℝ`.
+* {forward}`CliffordAlgebra.realCliffordSpinUniversalCoverEquivZero`: the continuous group
+  equivalence from compact $`\operatorname{Spin}(n)` to the universal cover of compact
+  $`\operatorname{SO}(n)`, for $`n \ge 3`.
+* {forward}`CliffordAlgebra.realSpecialOrthogonalFundamentalGroupMulEquiv`:
+  $`\pi_1(\operatorname{SO}(n), 1) \simeq_{*} \mathbb{Z}/2` for $`n \ge 3`.
+* {forward}`TauCeti.specialOrthogonalGroupFundamentalGroupMulEquiv`: the same isomorphism for the
+  matrix group {forward_lean}`Matrix.specialOrthogonalGroup (Fin n) ℝ`.
 
 ## Main statements
 
-* `CliffordAlgebra.realSpecialOrthogonalFundamentalGroupMulEquiv_symm_ofAdd_one`: the nontrivial
-  element of `π₁(SO(n), 1)` is the projection of a path from `1` to `-1` in `Spin(n)`.
-* `CliffordAlgebra.not_simplyConnectedSpace_realSpecialOrthogonal`: `SO(n)` is not simply
-  connected for `n ≥ 2`.
-* `TauCeti.specialOrthogonalGroupFundamentalGroupMulEquiv_symm_ofAdd_one` and
-  `TauCeti.not_simplyConnectedSpace_specialOrthogonalGroup`: the same two facts for the matrix group
-  `Matrix.specialOrthogonalGroup (Fin n) ℝ`.
+* {forward}`CliffordAlgebra.realSpecialOrthogonalFundamentalGroupMulEquiv_symm_ofAdd_one`: the
+  nontrivial element of $`\pi_1(\operatorname{SO}(n), 1)` is the projection of a path from $`1` to
+  $`-1` in $`\operatorname{Spin}(n)`.
+* {forward}`CliffordAlgebra.not_simplyConnectedSpace_realSpecialOrthogonal`: $`\operatorname{SO}(n)`
+  is not simply connected for $`n \ge 2`.
+* {forward}`TauCeti.specialOrthogonalGroupFundamentalGroupMulEquiv_symm_ofAdd_one` and
+  {forward}`TauCeti.not_simplyConnectedSpace_specialOrthogonalGroup`: the same two facts for the
+  matrix group {forward_lean}`Matrix.specialOrthogonalGroup (Fin n) ℝ`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed. (2015), Chapter 5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed. (2015), Chapter 5.
 -/
 
 public section
@@ -105,9 +114,9 @@ local instance realSpecialOrthogonalSemilocallySimplyConnectedSpace (n : ℕ) [N
     (isCoveringMap_realCliffordSpinDoubleCoverZero_rightHom n)
     (realCliffordSpinDoubleCoverZero n).rightHom_surjective
 
-/-- For `n ≥ 3`, compact `Spin(n)` is continuously isomorphic to the universal covering group of
-compact `SO(n)`. Under this equivalence, the endpoint projection is the existing concrete Spin
-projection. -/
+/-- For $`n \ge 3`, compact $`\operatorname{Spin}(n)` is continuously isomorphic to the universal
+covering group of compact $`\operatorname{SO}(n)`. Under this equivalence, the endpoint projection
+is the existing concrete Spin projection. -/
 noncomputable def realCliffordSpinUniversalCoverEquivZero (n : ℕ) (hn : 3 ≤ n) :
     realCliffordSpinGroupZero n ≃ₜ*
       UniversalCover
@@ -150,7 +159,7 @@ theorem realCliffordSpinUniversalCoverEquivZero_apply_proj
       rw [realCliffordSpinProjectionZero_apply, realCliffordSpinDoubleCoverZero_rightHom]
 
 /-- Projecting the inverse image of a universal-cover point under the compact Spin comparison
-recovers its endpoint in `SO(n)`. -/
+recovers its endpoint in $`\operatorname{SO}(n)`. -/
 @[simp]
 theorem spinToSpecialOrthogonal_realCliffordSpinUniversalCoverEquivZero_symm_apply
     (n : ℕ) (hn : 3 ≤ n)
@@ -168,12 +177,13 @@ theorem spinToSpecialOrthogonal_realCliffordSpinUniversalCoverEquivZero_symm_app
     (p := realCliffordSpinProjectionZero n)
     (isCoveringMap_realCliffordSpinProjectionZero n) x
 
-/-! ### The fundamental group of `SO(n)` -/
+/-! ### The fundamental group of $`\operatorname{SO}(n)` -/
 
-/-- **The fundamental group of `SO(n)` is `ℤ/2` for `n ≥ 3`.** The compact Spin group is a simply
-connected covering group of the positive-definite special orthogonal group with kernel `{±1}`, so
-`π₁(SO(n), 1)` is that kernel. The generator is the projection of a path from `1` to `-1` in
-`Spin(n)` (`CliffordAlgebra.realSpecialOrthogonalFundamentalGroupMulEquiv_symm_ofAdd_one`). -/
+/-- *The fundamental group of $`\operatorname{SO}(n)` is $`\mathbb{Z}/2` for $`n \ge 3`.* The
+compact Spin group is a simply connected covering group of the positive-definite special orthogonal
+group with kernel $`\{\pm 1\}`, so $`\pi_1(\operatorname{SO}(n), 1)` is that kernel. The generator
+is the projection of a path from $`1` to $`-1` in $`\operatorname{Spin}(n)`
+({forward}`CliffordAlgebra.realSpecialOrthogonalFundamentalGroupMulEquiv_symm_ofAdd_one`). -/
 noncomputable def realSpecialOrthogonalFundamentalGroupMulEquiv (n : ℕ) (hn : 3 ≤ n) :
     FundamentalGroup (QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)) 1 ≃*
       Multiplicative (ZMod 2) := by
@@ -186,8 +196,9 @@ noncomputable def realSpecialOrthogonalFundamentalGroupMulEquiv (n : ℕ) (hn : 
       rw [coeMonoidHom_realCliffordSpinProjectionZero, ← S.range_inl_eq_ker_rightHom]))).trans
     (MonoidHom.ofInjective S.inl_injective).symm
 
-/-- The nontrivial element of `π₁(SO(n), 1)`, `n ≥ 3`, is the class of the loop obtained by
-projecting to `SO(n)` any path from `1` to `-1` in the compact Spin group. -/
+/-- The nontrivial element of $`\pi_1(\operatorname{SO}(n), 1)`, $`n \ge 3`, is the class of the
+loop obtained by projecting to $`\operatorname{SO}(n)` any path from $`1` to $`-1` in the compact
+Spin group. -/
 theorem realSpecialOrthogonalFundamentalGroupMulEquiv_symm_ofAdd_one (n : ℕ) [NeZero n]
     (hn : 3 ≤ n) (γ : Path 1
       (spinGroup.negOne (realCliffordForm n 0) (nondegenerate_realCliffordForm n 0).ne_zero)) :
@@ -209,9 +220,10 @@ theorem realSpecialOrthogonalFundamentalGroupMulEquiv_symm_ofAdd_one (n : ℕ) [
   congr 1
   exact Subtype.ext (by simp [MonoidHom.ofInjective_apply])
 
-/-- **`SO(n)` is not simply connected for `n ≥ 2`.** The compact Spin group is a path-connected
-covering space of the positive-definite special orthogonal group whose fibres have two points,
-whereas a path-connected covering space of a simply connected space is injective over it. -/
+/-- *$`\operatorname{SO}(n)` is not simply connected for $`n \ge 2`.* The compact Spin group is a
+path-connected covering space of the positive-definite special orthogonal group whose fibres have
+two points, whereas a path-connected covering space of a simply connected space is injective over
+it. -/
 theorem not_simplyConnectedSpace_realSpecialOrthogonal (n : ℕ) (hn : 2 ≤ n) :
     ¬ SimplyConnectedSpace (QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)) := by
   intro _
@@ -226,11 +238,11 @@ end CliffordAlgebra
 
 namespace TauCeti
 
-/-- **The fundamental group of the matrix group `SO(n)` is `ℤ/2` for `n ≥ 3`.** The real
-special-orthogonal matrices form a topological group isomorphic to the special orthogonal group of
-`realCliffordForm n 0`, whose fundamental group is computed by
-`CliffordAlgebra.realSpecialOrthogonalFundamentalGroupMulEquiv`. The generator is described by
-`TauCeti.specialOrthogonalGroupFundamentalGroupMulEquiv_symm_ofAdd_one`. -/
+/-- *The fundamental group of the matrix group $`\operatorname{SO}(n)` is $`\mathbb{Z}/2` for
+$`n \ge 3`.* The real special-orthogonal matrices form a topological group isomorphic to the special
+orthogonal group of {lean}`realCliffordForm n 0`, whose fundamental group is computed by
+{name}`CliffordAlgebra.realSpecialOrthogonalFundamentalGroupMulEquiv`. The generator is described by
+{forward}`TauCeti.specialOrthogonalGroupFundamentalGroupMulEquiv_symm_ofAdd_one`. -/
 noncomputable def specialOrthogonalGroupFundamentalGroupMulEquiv (n : ℕ) (hn : 3 ≤ n) :
     FundamentalGroup (Matrix.specialOrthogonalGroup (Fin n) ℝ) 1 ≃* Multiplicative (ZMod 2) :=
   (FundamentalGroup.homeomorphMulEquivOfEq
@@ -238,9 +250,10 @@ noncomputable def specialOrthogonalGroupFundamentalGroupMulEquiv (n : ℕ) (hn :
     (map_one (QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm n))).trans
     (_root_.CliffordAlgebra.realSpecialOrthogonalFundamentalGroupMulEquiv n hn)
 
-/-- The nontrivial element of `π₁(SO(n), 1)` for the matrix group, `n ≥ 3`, is the class of the
-loop of matrices obtained from any path from `1` to `-1` in the compact Spin group by projecting
-to the special orthogonal group of `realCliffordForm n 0` and passing to matrices. -/
+/-- The nontrivial element of $`\pi_1(\operatorname{SO}(n), 1)` for the matrix group, $`n \ge 3`, is
+the class of the loop of matrices obtained from any path from $`1` to $`-1` in the compact Spin
+group by projecting to the special orthogonal group of {lean}`realCliffordForm n 0` and passing to
+matrices. -/
 theorem specialOrthogonalGroupFundamentalGroupMulEquiv_symm_ofAdd_one (n : ℕ) [NeZero n]
     (hn : 3 ≤ n) (γ : Path 1 (_root_.CliffordAlgebra.spinGroup.negOne (realCliffordForm n 0)
       (nondegenerate_realCliffordForm n 0).ne_zero)) :
@@ -257,7 +270,7 @@ theorem specialOrthogonalGroupFundamentalGroupMulEquiv_symm_ofAdd_one (n : ℕ) 
   -- `π` the Spin projection; the endpoint casts differ only in their proofs.
   rfl
 
-/-- **The matrix group `SO(n)` is not simply connected for `n ≥ 2`.** -/
+/-- *The matrix group $`\operatorname{SO}(n)` is not simply connected for $`n \ge 2`.* -/
 theorem not_simplyConnectedSpace_specialOrthogonalGroup (n : ℕ) (hn : 2 ≤ n) :
     ¬ SimplyConnectedSpace (Matrix.specialOrthogonalGroup (Fin n) ℝ) := by
   have h := _root_.CliffordAlgebra.not_simplyConnectedSpace_realSpecialOrthogonal n hn

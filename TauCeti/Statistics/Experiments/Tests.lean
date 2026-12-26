@@ -19,31 +19,41 @@ set_option doc.verso true
 
 A randomized test on an observation space $`X` is a measurable function $`\varphi : X \to [0, 1]`,
 the probability of rejecting the null hypothesis at the observation $`x`. For a family of laws
-`P : Θ → Measure X`, its power function is `θ ↦ ∫ φ dP θ`. A test has level $`\alpha` on the null
-hypothesis $`H_0` when its power is at most $`\alpha` at every $`\theta \in H_0`; this is stated
-pointwise, so no supremum over a possibly empty $`H_0` is taken. A test is similar of size $`\alpha`
-on $`B` when its power is $`\alpha` on $`B`. Uniformly most powerful tests maximize the power on the
-alternative $`H_1` among all level-$`\alpha` tests; uniformly most powerful unbiased tests do so
-among the unbiased level-$`\alpha` tests, those with power at least $`\alpha` on $`H_1`.
+$`P : \Theta \to \operatorname{Measure}(X)`, its power function is
+$`\theta \mapsto \int \varphi \, dP_\theta`. A test has level $`\alpha` on the null hypothesis
+$`H_0` when its power is at most $`\alpha` at every $`\theta \in H_0`; this is stated pointwise, so
+no supremum over a possibly empty $`H_0` is taken. A test is similar of size $`\alpha` on $`B` when
+its power is $`\alpha` on $`B`. Uniformly most powerful tests maximize the power on the alternative
+$`H_1` among all level-$`\alpha` tests; uniformly most powerful unbiased tests do so among the
+unbiased level-$`\alpha` tests, those with power at least $`\alpha` on $`H_1`.
 
 The one-sided threshold test rejects when a statistic exceeds a constant, and the two-sided
 interval test rejects inside an interval, both with randomization at the endpoints.
 
 ## Main definitions
 
-* `TauCeti.IsStatisticalTest φ`: $`\varphi` is a measurable $`[0, 1]`-valued function.
-* `TauCeti.testPower P φ θ`: the power `∫ φ dP θ`.
-* `TauCeti.HasTestLevel P H₀ α φ`: $`\varphi` is a test of level $`\alpha` on $`H_0`.
-* `TauCeti.IsSimilarTest P B α φ`: $`\varphi` is a test of power $`\alpha` at every $`\theta \in B`.
-* `TauCeti.IsUniformlyMostPowerfulTest P H₀ H₁ α φ`,
-  `TauCeti.IsUniformlyMostPowerfulUnbiasedTest P H₀ H₁ α φ`: optimal tests.
-* `TauCeti.thresholdTest T c γ`, {forward_lean}`TauCeti.intervalTest t c₁ c₂ γ₁ γ₂`: the one-sided
-  and the two-sided randomized tests.
+* {forward}`TauCeti.IsStatisticalTest` of $`\varphi`: $`\varphi` is a measurable $`[0, 1]`-valued
+  function.
+* {forward}`TauCeti.testPower` of $`P`, $`\varphi`, $`\theta`: the power
+  $`\int \varphi \, dP_\theta`.
+* {forward}`TauCeti.HasTestLevel` of $`P`, $`H_0`, $`\alpha`, $`\varphi`: $`\varphi` is a test of
+  level $`\alpha` on $`H_0`.
+* {forward}`TauCeti.IsSimilarTest` of $`P`, $`B`, $`\alpha`, $`\varphi`: $`\varphi` is a test of
+  power $`\alpha` at every $`\theta \in B`.
+* {forward}`TauCeti.IsUniformlyMostPowerfulTest` and
+  {forward}`TauCeti.IsUniformlyMostPowerfulUnbiasedTest`, of $`P`, $`H_0`, $`H_1`, $`\alpha`,
+  $`\varphi`: optimal tests.
+* {forward}`TauCeti.thresholdTest` of $`T`, $`c`, $`\gamma`,
+  {forward_lean}`TauCeti.intervalTest t c₁ c₂ γ₁ γ₂`: the one-sided and the two-sided randomized
+  tests.
 
 The predicates are not exposed: each has a characteristic lemma
 ({forward (full := TauCeti.isStatisticalTest_iff)}`isStatisticalTest_iff`,
-{forward (full := TauCeti.hasTestLevel_iff)}`hasTestLevel_iff`, ...), a constructor `mk` and
-accessors such as {forward (full := TauCeti.HasTestLevel.testPower_le)}`HasTestLevel.testPower_le`,
+{forward (full := TauCeti.hasTestLevel_iff)}`hasTestLevel_iff`, ...), a constructor mk
+({forward}`TauCeti.IsStatisticalTest.mk`, {forward}`TauCeti.HasTestLevel.mk`,
+{forward}`TauCeti.IsSimilarTest.mk`, {forward}`TauCeti.IsUniformlyMostPowerfulTest.mk`,
+{forward}`TauCeti.IsUniformlyMostPowerfulUnbiasedTest.mk`) and accessors such as
+{forward (full := TauCeti.HasTestLevel.testPower_le)}`HasTestLevel.testPower_le`,
 {forward (full := TauCeti.IsSimilarTest.testPower_eq)}`IsSimilarTest.testPower_eq` and
 {forward (full := TauCeti.IsUniformlyMostPowerfulUnbiasedTest.le_testPower)}`IsUniformlyMostPowerfulUnbiasedTest.le_testPower`.
 The threshold and interval tests are evaluated by {tactic}`simp` lemmas such as
@@ -82,9 +92,12 @@ The threshold and interval tests are evaluated by {tactic}`simp` lemmas such as
 * M. J. Schervish, _Theory of Statistics_, Springer (1995), Definitions 4.4, 4.34 and 4.91.
 
 The definitions and lemmas are adapted from the lean-CKSD project
-({url}`https://github.com/bjbraams/lean-CKSD`), files `CKSD/Inference/Basic.lean`,
-`CKSD/Inference/Model.lean`, `CKSD/Inference/Testing.lean` and
-`CKSD/Inference/NeymanPearson.lean`.
+({url}`https://github.com/bjbraams/lean-CKSD`), files
+[CKSD/Inference/Basic.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/Basic.lean),
+[CKSD/Inference/Model.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/Model.lean),
+[CKSD/Inference/Testing.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/Testing.lean)
+and
+[CKSD/Inference/NeymanPearson.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/NeymanPearson.lean).
 -/
 
 public section
@@ -102,7 +115,8 @@ rejecting the null hypothesis at each observation. -/
 def IsStatisticalTest (φ : X → ℝ) : Prop :=
   Measurable φ ∧ ∀ x, φ x ∈ Icc 0 1
 
-/-- The *power function* `θ ↦ ∫ φ dP θ` of a test {lean}`φ` in the family {lean}`P`. -/
+/-- The *power function* $`\theta \mapsto \int \varphi \, dP_\theta` of a test {lean}`φ` in the
+family {lean}`P`. -/
 def testPower (P : Θ → Measure X) (φ : X → ℝ) (θ : Θ) : ℝ := ∫ x, φ x ∂P θ
 
 theorem testPower_def (P : Θ → Measure X) (φ : X → ℝ) (θ : Θ) :
@@ -187,8 +201,9 @@ theorem integrable_sub_mul (hφ : IsStatisticalTest φ) (hψ : IsStatisticalTest
   rw [h]
   exact (hφ.integrable_mul hf).sub (hψ.integrable_mul hf)
 
-/-- The integral of $`(\varphi - \psi) \cdot f` splits as `∫ φ * f - ∫ ψ * f` for tests {lean}`φ`,
-{lean}`ψ` and integrable {lean}`f`. -/
+/-- The integral of $`(\varphi - \psi) \cdot f` splits as
+$`\int \varphi \cdot f - \int \psi \cdot f` for tests {lean}`φ`, {lean}`ψ` and integrable {lean}`f`.
+-/
 theorem integral_sub_mul_eq (hφ : IsStatisticalTest φ) (hψ : IsStatisticalTest ψ)
     (μ : Measure X) {f : X → ℝ} (hf : Integrable f μ) :
     ∫ x, (φ x - ψ x) * f x ∂μ = ∫ x, φ x * f x ∂μ - ∫ x, ψ x * f x ∂μ := by
@@ -209,8 +224,8 @@ theorem integral_one_sub (hφ : IsStatisticalTest φ) (μ : Measure X) [IsProbab
 
 end IsStatisticalTest
 
-/-- The nonrandomized test `s.indicator 1`, rejecting exactly on {lean}`s`, is a test iff its
-rejection region {lean}`s` is measurable. -/
+/-- The nonrandomized test {lean}`s.indicator (1 : X → ℝ)`, rejecting exactly on {lean}`s`, is a
+test iff its rejection region {lean}`s` is measurable. -/
 @[simp]
 theorem isStatisticalTest_indicator_one_iff {s : Set X} :
     IsStatisticalTest (s.indicator (1 : X → ℝ)) ↔ MeasurableSet s := by
@@ -401,13 +416,14 @@ theorem isStatisticalTest_thresholdTest [TopologicalSpace α] [OrderClosedTopolo
   .mk (measurable_thresholdTest hT c γ) (thresholdTest_mem_Icc hγ)
 
 /-- *The integral of a threshold test.* For a measure {lean}`P` under which the rejection region
-`{T > c}` and the boundary `{T = c}` are null-measurable sets of finite measure, the integral of
-{lean}`thresholdTest T c γ` is $`P(T > c) + \gamma P(T = c)`. When {lean}`α` carries a measurable
-structure in which {lean}`Ioi c` and `{c}` are measurable (such as the Borel σ-algebra of an
-order-closed topology), an almost everywhere measurable {lean}`T` and a finite {lean}`P` satisfy
-these hypotheses. When moreover {lean}`P` is a probability law, {lean}`T` is measurable and
-$`\gamma \in [0, 1]`, the threshold test is a test ({name}`TauCeti.isStatisticalTest_thresholdTest`)
-and this integral is its rejection probability under {lean}`P`. -/
+$`\{T > c\}` and the boundary $`\{T = c\}` are null-measurable sets of finite measure, the integral
+of {lean}`thresholdTest T c γ` is $`P(T > c) + \gamma P(T = c)`. When {lean}`α` carries a measurable
+structure in which {lean}`Ioi c` and {lean}`({c} : Set α)` are measurable (such as the Borel
+σ-algebra of an order-closed topology), an almost everywhere measurable {lean}`T` and a finite
+{lean}`P` satisfy these hypotheses. When moreover {lean}`P` is a probability law, {lean}`T` is
+measurable and $`\gamma \in [0, 1]`, the threshold test is a test
+({name}`TauCeti.isStatisticalTest_thresholdTest`) and this integral is its rejection probability
+under {lean}`P`. -/
 @[simp]
 theorem integral_thresholdTest {P : Measure X} {T : X → α} {c : α}
     (hs : NullMeasurableSet (T ⁻¹' Ioi c) P) (ht : NullMeasurableSet (T ⁻¹' {c}) P)

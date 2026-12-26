@@ -14,16 +14,18 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.MeasureTheory.Function.Lp.Abs
 import TauCeti.MeasureTheory.Function.L2Space
 
+set_option doc.verso true
+
 /-!
 # Realizing square-integrable scores
 
-Every mean-zero square-integrable real function is the score of a probability path through its
-base law. We use the density `(1 + t g / 2)² / (1 + t² ∫ g² / 4)`. Its square root contains an
-absolute value, whose first-order remainder tends to zero in `L²` by dominated convergence.
-The scalar normalizer has derivative zero at the origin, so it preserves the score.
+Every mean-zero square-integrable real function is the score of a probability path through its base
+law. We use the density $`\frac{(1 + t g / 2)^2}{1 + t^2 \int g^2 / 4}`. Its square root contains an
+absolute value, whose first-order remainder tends to zero in $`L^2` by dominated convergence. The
+scalar normalizer has derivative zero at the origin, so it preserves the score.
 
-This realizes all of `L²₀(P)` without a boundedness assumption on the score. The result is the
-score-realization assertion of van der Vaart, *Asymptotic Statistics* (1998), Example 25.16,
+This realizes all of $`L^2_0(P)` without a boundedness assumption on the score. The result is the
+score-realization assertion of van der Vaart, _Asymptotic Statistics_ (1998), Example 25.16,
 p. 364; the squared affine density is an alternative to the bounded logistic construction.
 -/
 
@@ -163,8 +165,8 @@ private theorem hasPathScore_scorePath [IsFiniteMeasure P] (hg : MemLp g 2 P) :
     rw [eLpNorm_congr_ae hae, eLpNorm_const_smul,
       Real.eNorm_eq_ofReal (inv_nonneg.mpr ht.le)]
 
-/-- A real function is the score of a dominated probability path through `P` exactly when it is
-square integrable and has mean zero. No pointwise measurability or boundedness is required. -/
+/-- A real function is the score of a dominated probability path through {lean}`P` exactly when it
+is square integrable and has mean zero. No pointwise measurability or boundedness is required. -/
 theorem exists_hasPathScore_iff [IsProbabilityMeasure P] :
     (∃ Q : ℝ → Measure X, Q 0 = P ∧ (∀ t, IsProbabilityMeasure (Q t)) ∧ HasPathScore P Q g) ↔
       MemLp g 2 P ∧ ∫ x, g x ∂P = 0 := by
@@ -177,8 +179,8 @@ theorem exists_hasPathScore_iff [IsProbabilityMeasure P] :
     exact ⟨scorePath P g, scorePath_zero P g, isProbabilityMeasure_scorePath hg hmean,
       hasPathScore_scorePath hg⟩
 
-/-- Every element of `L²₀(P)` is the score, relative to `P`, of a path of probability measures
-through `P`, all absolutely continuous with respect to `P`. -/
+/-- Every element of $`L^2_0(P)` is the score, relative to {lean}`P`, of a path of probability
+measures through {lean}`P`, all absolutely continuous with respect to {lean}`P`. -/
 theorem exists_hasPathScore_of_mem_meanZeroL2 [IsProbabilityMeasure P] {g : Lp ℝ 2 P}
     (hg : g ∈ P.meanZeroL2 ℝ) :
     ∃ Q : ℝ → Measure X, Q 0 = P ∧ (∀ t, IsProbabilityMeasure (Q t)) ∧ HasPathScore P Q g :=

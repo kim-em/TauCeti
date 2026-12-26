@@ -12,56 +12,64 @@ public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Elementa
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Extension
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Pullback
 public import TauCeti.Topology.Algebra.GroupExtension.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous cohomology obstruction to a finite embedding problem
 
-For `G → Q ← E` with abelian kernel `N`, conjugation gives a `Q`-action on `N`, restricted to
-`G` along `π`. The obstruction is the class of the pullback extension in canonical continuous
-`H²(G, N)`. It vanishes exactly when the embedding problem has a solution with open kernel.
+For $`G \to Q \leftarrow E` with abelian kernel $`N`, conjugation gives a $`Q`-action on $`N`,
+restricted to $`G` along $`\pi`. The obstruction is the class of the pullback extension in canonical
+continuous $`H^2(G, N)`. It vanishes exactly when the embedding problem has a solution with open
+kernel.
 
-If canonical continuous `H²(G, M)` vanishes for every finite discrete abelian `G`-module
-annihilated by `p`, then `HasElementaryAbelianSolutions p G` holds. This is the cohomological
-input for solvability of embedding problems with finite `p`-group kernel.
+If canonical continuous $`H^2(G, M)` vanishes for every finite discrete abelian $`G`-module
+annihilated by $`p`, then {name}`TauCeti.HasElementaryAbelianSolutions` holds for $`p` and $`G`.
+This is the cohomological input for solvability of embedding problems with finite $`p`-group
+kernel.
 
-In the other direction, let `G` be a projective pro-`p` group (`TauCeti.IsProjective`). Every
-profinite extension of `G` by a pro-`p` group splits
-(`GroupExtension.exists_splitting_continuous_of_isProjective`), and read through the
-classification of profinite extensions by continuous `H²` this is the vanishing of the second
-continuous cohomology of `G` with coefficients in any profinite pro-`p` abelian `G`-module `M`
-(`TauCeti.IsProjective.subsingleton_H2`): every class of the explicit `H²(G, M)` is the class of a
-profinite extension of `G` by `M`, and the class of a split extension is zero. The extension
-dictionary reads its abelian kernel multiplicatively, so the vanishing is first stated for a
-`CommGroup` `M`; an `AddCommGroup` `M` is `Additive (Multiplicative M)`, and
-`TauCeti.IsProjective.subsingleton_H2_of_isAddPGroup` restates the vanishing for it.
-Transported through the degree-two comparison with Mathlib's `continuousCohomology`, the
-statement takes its canonical form for a finite discrete `p`-primary `G`-module
-(`TauCeti.IsProjective.subsingleton_continuousCohomology_two_of_isAddPGroup`), which is the
-input to `cd_p G ≤ 1` in
-`TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.CohomologicalDimension`. The vanishing
-of `H²` of a free pro-`p` group in `TauCeti.Topology.Algebra.Group.Profinite.Free.Cohomology` is
-the instance of these statements at `freeProP p X`.
+In the other direction, let $`G` be a projective pro-$`p` group ({name}`TauCeti.IsProjective`).
+Every profinite extension of $`G` by a pro-$`p` group splits
+({name}`GroupExtension.exists_splitting_continuous_of_isProjective`), and read through the
+classification of profinite extensions by continuous $`H^2` this is the vanishing of the second
+continuous cohomology of $`G` with coefficients in any profinite pro-$`p` abelian $`G`-module $`M`
+({forward}`TauCeti.IsProjective.subsingleton_H2`): every class of the explicit $`H^2(G, M)` is the
+class of a profinite extension of $`G` by $`M`, and the class of a split extension is zero. The
+extension dictionary reads its abelian kernel multiplicatively, so the vanishing is first stated for
+a {name}`CommGroup` $`M`; an {name}`AddCommGroup` $`M` is
+{forward_lean}`Additive (Multiplicative M)`, and
+{forward}`TauCeti.IsProjective.subsingleton_H2_of_isAddPGroup` restates the vanishing for it.
+Transported through the degree-two comparison with Mathlib's {name}`continuousCohomology`, the
+statement takes its canonical form for a finite discrete $`p`-primary $`G`-module
+({forward}`TauCeti.IsProjective.subsingleton_continuousCohomology_two_of_isAddPGroup`), which is the
+input to $`cd_p G \le 1` in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.CohomologicalDimension`.
+The vanishing of $`H^2` of a free pro-$`p` group in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Free.Cohomology` is the instance of these
+statements at $`\operatorname{freeProP}(p, X)`.
 
 ## Main results
 
-* `TauCeti.FiniteEmbeddingProblem.obstruction`,
-  `TauCeti.FiniteEmbeddingProblem.exists_isSolution_iff_obstruction_eq_zero`: the class of the
-  pullback extension in `H²(G, ker α)` vanishes exactly when the embedding problem is solvable.
-* `TauCeti.hasElementaryAbelianSolutions_of_subsingleton_continuousCohomology_two`: vanishing of
-  `H²` on finite discrete modules killed by `p` solves the embedding problems with elementary
-  abelian `p`-kernel.
-* `TauCeti.IsProjective.subsingleton_H2`: **`H²(G, M) = 0`** for `G` projective pro-`p` and `M` a
-  profinite pro-`p` abelian `G`-module.
-* `TauCeti.IsProjective.subsingleton_H2_of_isAddPGroup`: the same for a profinite
-  `p`-primary torsion abelian `G`-module written additively.
-* `TauCeti.IsProjective.subsingleton_continuousCohomology_two_of_isAddPGroup`: the same in
-  Mathlib's continuous cohomology, for a finite discrete `p`-primary `G`-module.
+* {forward}`TauCeti.FiniteEmbeddingProblem.obstruction`,
+  {forward}`TauCeti.FiniteEmbeddingProblem.exists_isSolution_iff_obstruction_eq_zero`: the class of
+  the pullback extension in $`H^2(G, \ker \alpha)` vanishes exactly when the embedding problem is
+  solvable.
+* {forward}`TauCeti.hasElementaryAbelianSolutions_of_subsingleton_continuousCohomology_two`:
+  vanishing of $`H^2` on finite discrete modules killed by $`p` solves the embedding problems with
+  elementary abelian $`p`-kernel.
+* {forward}`TauCeti.IsProjective.subsingleton_H2`: *$`H^2(G, M) = 0`* for $`G` projective pro-$`p`
+  and $`M` a profinite pro-$`p` abelian $`G`-module.
+* {forward}`TauCeti.IsProjective.subsingleton_H2_of_isAddPGroup`: the same for a profinite
+  $`p`-primary torsion abelian $`G`-module written additively.
+* {forward}`TauCeti.IsProjective.subsingleton_continuousCohomology_two_of_isAddPGroup`: the same in
+  Mathlib's continuous cohomology, for a finite discrete $`p`-primary $`G`-module.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §3.4 and §5.9.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. III, §5.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, 2nd ed., Section 7.6.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §3.4 and §5.9.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. III, §5.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, 2nd ed., Section 7.6.
 -/
 
 public section
@@ -82,8 +90,8 @@ variable (P : FiniteEmbeddingProblem.{u, v, u} G)
   [TopologicalSpace P.Q] [DiscreteTopology P.Q]
   (hcomm : ∀ x ∈ P.α.ker, ∀ y ∈ P.α.ker, x * y = y * x)
 
-/-- The class of the pullback extension in canonical continuous `H²(G, ker α)`, with the
-conjugation action restricted along `π`. -/
+/-- The class of the pullback extension in canonical continuous $`H^2(G, \ker \alpha)`, with the
+conjugation action restricted along {name}`π`. -/
 noncomputable def obstruction :
     haveI := IsMulCommutative.of_setLike_mul_comm hcomm
     letI := P.kernelAction hcomm
@@ -95,7 +103,7 @@ noncomputable def obstruction :
     (P.pullbackExtension hcomm).contCohomologyClass
 
 /-- The obstruction is the image of the pullback extension's cohomology class under the
-comparison isomorphism from explicit continuous `H²` to canonical continuous `H²`. -/
+comparison isomorphism from explicit continuous $`H^2` to canonical continuous $`H^2`. -/
 theorem obstruction_def :
     P.obstruction hcomm =
       haveI := IsMulCommutative.of_setLike_mul_comm hcomm
@@ -128,7 +136,7 @@ theorem exists_isSolution_iff_obstruction_eq_zero :
       exact (AddEquiv.map_eq_zero_iff e).symm
 
 omit [TopologicalSpace P.Q] [DiscreteTopology P.Q] in
-/-- Vanishing of canonical continuous `H²` for the actual kernel module solves the embedding
+/-- Vanishing of canonical continuous $`H^2` for the actual kernel module solves the embedding
 problem. -/
 theorem exists_isSolution_of_subsingleton_continuousCohomology_two
     (h : haveI := IsMulCommutative.of_setLike_mul_comm hcomm
@@ -143,9 +151,10 @@ theorem exists_isSolution_of_subsingleton_continuousCohomology_two
 
 end FiniteEmbeddingProblem
 
-/-- If canonical continuous `H²(G, M)` vanishes for every finite discrete abelian `G`-module
-annihilated by `p`, then every finite embedding problem for `G` with commutative kernel killed
-by `p` has a solution. For prime `p` these are the elementary abelian `p`-primary modules. -/
+/-- If canonical continuous $`H^2(G, M)` vanishes for every finite discrete abelian {lean}`G`-module
+annihilated by {lean}`p`, then every finite embedding problem for {lean}`G` with commutative kernel
+killed by {lean}`p` has a solution. For prime {lean}`p` these are the elementary abelian
+{lean}`p`-primary modules. -/
 theorem hasElementaryAbelianSolutions_of_subsingleton_continuousCohomology_two {p : ℕ}
     (h : ∀ (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M] [Finite M]
       [DistribMulAction G M] [ContinuousSMul G M], (∀ m : M, p • m = 0) →
@@ -166,7 +175,7 @@ theorem hasElementaryAbelianSolutions_of_subsingleton_continuousCohomology_two {
   rw [← ofMul_toMul m, ← ofMul_pow, ofMul_eq_zero]
   exact Subtype.ext (hpow m.toMul m.toMul.property)
 
-/-! ### The vanishing of `H²` of a projective pro-`p` group -/
+/-! ### The vanishing of $`H^2` of a projective pro-$`p` group -/
 
 namespace IsProjective
 
@@ -179,10 +188,10 @@ section Cohomology
 variable {M : Type v} [CommGroup M] [TopologicalSpace M] [IsTopologicalGroup M] [CompactSpace M]
   [TotallyDisconnectedSpace M] [MulDistribMulAction G M] [ContinuousSMul G M]
 
-/-- **`H²` of a projective pro-`p` group vanishes.** For `G` projective pro-`p` and `M` a profinite
-pro-`p` abelian group with a continuous action of `G`, the explicit second continuous cohomology
-group `H²(G, M)` is zero: every class is the class of a profinite extension of `G` by `M`, which
-splits. -/
+/-- *$`H^2` of a projective pro-{lean}`p` group vanishes.* For {lean}`G` projective pro-{lean}`p`
+and {lean}`M` a profinite pro-{lean}`p` abelian group with a continuous action of {lean}`G`, the
+explicit second continuous cohomology group $`H^2(G, M)` is zero: every class is the class of a
+profinite extension of {lean}`G` by {lean}`M`, which splits. -/
 theorem subsingleton_H2 (hproj : IsProjective.{u, max u v, u} p G) (hG : IsProP p G)
     (hM : IsProP p M) : Subsingleton (H2 G (Additive M)) :=
   ProfiniteGroupExtension.subsingleton_H2_of_forall_exists_splitting fun Y ↦
@@ -196,9 +205,10 @@ section Additive
 variable {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [CompactSpace M] [TotallyDisconnectedSpace M] [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- **`H²` of a projective pro-`p` group vanishes, additive form.** For `G` projective pro-`p` and
-`M` a profinite `p`-primary torsion abelian group, written additively, with a continuous action of
-`G`, the explicit second continuous cohomology group `H²(G, M)` is zero. -/
+/-- *$`H^2` of a projective pro-{lean}`p` group vanishes, additive form.* For {lean}`G` projective
+pro-{lean}`p` and {lean}`M` a profinite {lean}`p`-primary torsion abelian group, written additively,
+with a continuous action of {lean}`G`, the explicit second continuous cohomology group $`H^2(G, M)`
+is zero. -/
 theorem subsingleton_H2_of_isAddPGroup (hproj : IsProjective.{u, max u v, u} p G)
     (hG : IsProP p G) (hM : IsAddPGroup p M) : Subsingleton (H2 G M) :=
   -- `Additive (Multiplicative M)` is `M` with the same instances, so the multiplicative statement
@@ -208,10 +218,11 @@ theorem subsingleton_H2_of_isAddPGroup (hproj : IsProjective.{u, max u v, u} p G
 
 end Additive
 
-/-- **`H²` of a projective pro-`p` group vanishes on finite coefficients**, in Mathlib's continuous
-cohomology: for `G` projective pro-`p` and `M` a finite discrete `p`-primary torsion abelian group
-with a continuous action of `G`, the canonical `continuousCohomology 2` of the topological
-representation attached to `M` is zero. -/
+/-- *$`H^2` of a projective pro-{lean}`p` group vanishes on finite coefficients*, in Mathlib's
+continuous cohomology: for {lean}`G` projective pro-{lean}`p` and {lean}`M` a finite discrete
+{lean}`p`-primary torsion abelian group with a continuous action of {lean}`G`, the canonical
+$`\operatorname{continuousCohomology}(2)` of the topological representation attached to {lean}`M` is
+zero. -/
 theorem subsingleton_continuousCohomology_two_of_isAddPGroup
     (hproj : IsProjective.{u, u, u} p G) (hG : IsProP p G) (M : Type u) [AddCommGroup M]
     [TopologicalSpace M] [DiscreteTopology M] [Finite M] [DistribMulAction G M]

@@ -9,46 +9,53 @@ public import TauCeti.Analysis.SpecialFunctions.Exp.Chord
 public import TauCeti.Probability.Quantile.IntervalWeight
 public import TauCeti.Statistics.ExponentialFamily.Basic
 public import TauCeti.Statistics.Testing.NeymanPearson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly most powerful interval tests
 
-In a one-parameter exponential family `P_η = exponentialFamilyMeasure ν T η` with a real
-statistic `T` that is not `ν`-almost everywhere constant, fix two natural parameters `η₁ < η₂` and
-a level `α ∈ (0, 1)`. Consider testing `η ≤ η₁ ∨ η ≥ η₂` against `η₁ < η < η₂`. The interval test
-`intervalTest (T x) c₁ c₂ γ₁ γ₂`, which rejects when `c₁ < T < c₂` and randomizes at the
-endpoints, can be chosen of size exactly `α` at both `η₁` and `η₂`, and it is then uniformly most
-powerful of level `α`.
+In a one-parameter exponential family
+$`P_{\eta} = \operatorname{exponentialFamilyMeasure}(\nu, T, \eta)` with a real statistic $`T` that
+is not $`\nu`-almost everywhere constant, fix two natural parameters $`\eta_1 < \eta_2` and a level
+$`\alpha \in (0, 1)`. Consider testing $`\eta \le \eta_1 \lor \eta \ge \eta_2` against
+$`\eta_1 < \eta < \eta_2`. The interval test
+$`\operatorname{intervalTest}(T(x), c_1, c_2, \gamma_1, \gamma_2)`, which rejects when
+$`c_1 < T < c_2` and randomizes at the endpoints, can be chosen of size exactly $`\alpha` at both
+$`\eta_1` and $`\eta_2`, and it is then uniformly most powerful of level $`\alpha`.
 
-The test is the interval weight of a window `(a, a + α)` of levels of the law `μ` of `T` under
-`P_{η₁}`: its size at `η₁` is the length `α` of the window, and its size at `η₂` is the average
-over the window of the increasing likelihood ratio `exp ((η₂ - η₁) T)`, which the intermediate value
-theorem makes equal to its overall average.
+The test is the interval weight of a window $`(a, a + \alpha)` of levels of the law $`\mu` of $`T`
+under $`P_{\eta_1}`: its size at $`\eta_1` is the length $`\alpha` of the window, and its size at
+$`\eta_2` is the average over the window of the increasing likelihood ratio
+$`\exp ((\eta_2 - \eta_1) T)`, which the intermediate value theorem makes equal to its overall
+average.
 
-Optimality is the generalized Neyman–Pearson lemma with the two constraints at `η₁` and `η₂`. At
-an alternative `η₁ < η < η₂`, a positive combination of `exp (η₁ t)` and `exp (η₂ t)` lies below
-`exp (η t)` on `[c₁, c₂]` and above it outside `(c₁, c₂)`, so the interval test maximizes the power
-at `η` among tests of size at most `α` at `η₁` and `η₂`. At a null parameter `η < η₁` or `η > η₂`
-the roles of the three exponentials are exchanged: the complementary test maximizes the power at
-`η` among tests with the same sizes at `η₁` and `η₂`, and comparison with the constant test
-`1 - α` gives the level.
+Optimality is the generalized Neyman–Pearson lemma with the two constraints at $`\eta_1` and
+$`\eta_2`. At an alternative $`\eta_1 < \eta < \eta_2`, a positive combination of $`\exp(\eta_1(t))`
+and $`\exp(\eta_2(t))` lies below $`\exp(\eta(t))` on $`[c_1, c_2]` and above it outside
+$`(c_1, c_2)`, so the interval test maximizes the power at $`\eta` among tests of size at most
+$`\alpha` at $`\eta_1` and $`\eta_2`. At a null parameter $`\eta < \eta_1` or $`\eta > \eta_2` the
+roles of the three exponentials are exchanged: the complementary test maximizes the power at $`\eta`
+among tests with the same sizes at $`\eta_1` and $`\eta_2`, and comparison with the constant test
+$`1 - \alpha` gives the level.
 
 ## Main results
 
-* `TauCeti.exists_intervalTest_integral_eq`: an interval test in `T` of size exactly `α` at `η₁`
-  and at `η₂`.
-* `TauCeti.isUniformlyMostPowerfulTest_intervalTest`: every interval test with size `α` at `η₁`
-  and at `η₂` is uniformly most powerful of level `α` for `η ≤ η₁ ∨ η ≥ η₂` against
-  `η₁ < η < η₂`.
-* `TauCeti.exists_ump_interval_test`: the uniformly most powerful interval test exists.
+* {forward}`TauCeti.exists_intervalTest_integral_eq`: an interval test in $`T` of size exactly
+  $`\alpha` at $`\eta_1` and at $`\eta_2`.
+* {forward}`TauCeti.isUniformlyMostPowerfulTest_intervalTest`: every interval test with size
+  $`\alpha` at $`\eta_1` and at $`\eta_2` is uniformly most powerful of level $`\alpha` for
+  $`\eta \le \eta_1 \lor \eta \ge \eta_2` against $`\eta_1 < \eta < \eta_2`.
+* {forward}`TauCeti.exists_ump_interval_test`: the uniformly most powerful interval test exists.
 
 ## References
 
-* M. J. Schervish, *Theory of Statistics*, Springer (1995), Lemma 4.81 and Theorem 4.82.
-* E. L. Lehmann and J. P. Romano, *Testing Statistical Hypotheses*, Section 3.7.
+* M. J. Schervish, _Theory of Statistics_, Springer (1995), Lemma 4.81 and Theorem 4.82.
+* E. L. Lehmann and J. P. Romano, _Testing Statistical Hypotheses_, Section 3.7.
 
-The construction follows the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>), file
-`CKSD/Inference/IntervalTestConstruction.lean`.
+The construction follows the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Inference/IntervalTestConstruction.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/IntervalTestConstruction.lean).
 -/
 
 public section
@@ -62,8 +69,8 @@ namespace TauCeti
 variable {X : Type*} [MeasurableSpace X] {ν : Measure X} {T : X → ℝ}
 
 omit [MeasurableSpace X] in
-/-- If `F ≤ G` on `[c₁, c₂]` and `G ≤ F` outside `(c₁, c₂)`, an interval test is `1` where
-`F < G` and `0` where `G < F`. -/
+/-- If $`F \le G` on $`[c_1, c_2]` and $`G \le F` outside $`(c_1, c_2)`, an interval test is $`1`
+where $`F < G` and $`0` where $`G < F`. -/
 private lemma intervalTest_threshold {c₁ c₂ : ℝ} (hc : c₁ ≤ c₂) (γ₁ γ₂ : ℝ) {F G : ℝ → ℝ}
     (hin : ∀ t, c₁ ≤ t → t ≤ c₂ → F t ≤ G t) (hout : ∀ t, t ≤ c₁ ∨ c₂ ≤ t → G t ≤ F t)
     (t : ℝ) :
@@ -81,21 +88,22 @@ private lemma intervalTest_threshold {c₁ c₂ : ℝ} (hc : c₁ ≤ c₂) (γ�
   · rintro rfl
     exact (hin t hc le_rfl).not_gt h
 
-/-- `w ≤ A⁻¹ u - A⁻¹ B v` is `A w + B v ≤ u`, for `A > 0`. -/
+/-- $`w \le A^{-1} u - A^{-1} B v` is $`A w + B v \le u`, for $`A > 0`. -/
 private lemma le_inv_mul_add_iff {A B u v w : ℝ} (hA : 0 < A) :
     w ≤ A⁻¹ * u + -(A⁻¹ * B) * v ↔ A * w + B * v ≤ u := by
   rw [show A⁻¹ * u + -(A⁻¹ * B) * v = A⁻¹ * (u - B * v) by ring, le_inv_mul_iff₀ hA]
   constructor <;> intro h <;> linarith
 
-/-- `A⁻¹ u - A⁻¹ B v ≤ w` is `u ≤ A w + B v`, for `A > 0`. -/
+/-- $`A^{-1} u - A^{-1} B v \le w` is $`u \le A w + B v`, for $`A > 0`. -/
 private lemma inv_mul_add_le_iff {A B u v w : ℝ} (hA : 0 < A) :
     A⁻¹ * u + -(A⁻¹ * B) * v ≤ w ↔ u ≤ A * w + B * v := by
   rw [show A⁻¹ * u + -(A⁻¹ * B) * v = A⁻¹ * (u - B * v) by ring, inv_mul_le_iff₀ hA]
   constructor <;> intro h <;> linarith
 
-/-- **Power at an alternative.** Let `φ` be `1` where `exp (η T)` exceeds the nonnegative
-combination `k₁ exp (η₁ T) + k₂ exp (η₂ T)` and `0` where it falls below. Every test `ψ` whose power
-at `η₁` and at `η₂` is at most that of `φ` has power at most that of `φ` at `η`. -/
+/-- *Power at an alternative.* Let {lean}`φ` be $`1` where $`\exp(\eta(T))` exceeds the nonnegative
+combination {lean}`fun x => k₁ * exp (η₁ * T x) + k₂ * exp (η₂ * T x)` and $`0` where it falls
+below. Every test {lean}`ψ` whose power at {lean}`η₁` and at {lean}`η₂` is at most that of {lean}`φ`
+has power at most that of {lean}`φ` at {lean}`η`. -/
 private lemma integral_le_of_threshold_alternative [NeZero ν] {η₁ η₂ η : ℝ}
     (hη₁ : η₁ ∈ naturalParameterSpace ν T) (hη₂ : η₂ ∈ naturalParameterSpace ν T)
     {φ ψ : X → ℝ} (hφ : IsStatisticalTest φ) (hψ : IsStatisticalTest ψ) {k₁ k₂ : ℝ}
@@ -124,9 +132,10 @@ private lemma integral_le_of_threshold_alternative [NeZero ν] {η₁ η₂ η :
   simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
   exact add_le_add (mul_le_mul_of_nonneg_left h₁ hk₁) (mul_le_mul_of_nonneg_left h₂ hk₂)
 
-/-- **Power at a null parameter.** Let `φ` be a test of size `α` at `η₁` and at `η₂` that is `0`
-where `exp (η T)` exceeds the combination `k₁ exp (η₁ T) + k₂ exp (η₂ T)` and `1` where it falls
-below. Then the power of `φ` at `η` is at most `α`. -/
+/-- *Power at a null parameter.* Let {lean}`φ` be a test of size {lean}`α` at {lean}`η₁` and at
+{lean}`η₂` that is $`0` where $`\exp(\eta(T))` exceeds the combination
+{lean}`fun x => k₁ * exp (η₁ * T x) + k₂ * exp (η₂ * T x)` and $`1` where it falls below. Then the
+power of {lean}`φ` at {lean}`η` is at most {lean}`α`. -/
 private lemma integral_le_of_threshold_null [NeZero ν] {η₁ η₂ η α : ℝ}
     (hη₁ : η₁ ∈ naturalParameterSpace ν T) (hη₂ : η₂ ∈ naturalParameterSpace ν T)
     {φ : X → ℝ} (hφ : IsStatisticalTest φ) (hα : α ∈ Icc (0 : ℝ) 1) {k₁ k₂ : ℝ}
@@ -170,8 +179,8 @@ private lemma integral_le_of_threshold_null [NeZero ν] {η₁ η₂ η α : ℝ
   linarith
 
 omit [MeasurableSpace X] in
-/-- A weight equal to `1` on `(c₁, c₂)` and to `0` outside `[c₁, c₂]` is the interval test with
-its own endpoint values as randomizations. -/
+/-- A weight equal to $`1` on $`(c_1, c_2)` and to $`0` outside $`[c_1, c_2]` is the interval test
+with its own endpoint values as randomizations. -/
 private lemma intervalTest_eq_of_weight {w : ℝ → ℝ} {c₁ c₂ : ℝ} (hw1 : ∀ t ∈ Ioo c₁ c₂, w t = 1)
     (hw0 : ∀ t ∉ Icc c₁ c₂, w t = 0) (t : ℝ) : intervalTest t c₁ c₂ (w c₁) (w c₂) = w t := by
   by_cases h : t ∈ Ioo c₁ c₂
@@ -183,10 +192,12 @@ private lemma intervalTest_eq_of_weight {w : ℝ → ℝ} {c₁ c₂ : ℝ} (hw1
   rw [intervalTest_of_notMem_Ioo h h₁ h₂,
     hw0 t fun ht ↦ h ⟨lt_of_le_of_ne ht.1 (Ne.symm h₁), lt_of_le_of_ne ht.2 h₂⟩]
 
-/-- **Interval tests of prescribed size at two parameters.** For a measurable real statistic `T`
-that is not `ν`-almost everywhere constant, natural parameters `η₁ < η₂` and `0 < α < 1`, some
-interval test `intervalTest (T x) c₁ c₂ γ₁ γ₂` with `c₁ ≤ c₂` and randomizations in `[0, 1]` has
-size exactly `α` under both `P_{η₁}` and `P_{η₂}`. -/
+/-- *Interval tests of prescribed size at two parameters.* For a measurable real statistic {lean}`T`
+that is not {lean}`ν`-almost everywhere constant, natural parameters $`\eta_1 < \eta_2` and
+$`0 < \alpha < 1`, some interval test
+$`\operatorname{intervalTest}(T(x), c_1, c_2, \gamma_1, \gamma_2)` with $`c_1 \le c_2` and
+randomizations in $`[0, 1]` has size exactly {lean}`α` under both $`P_{\eta_1}` and $`P_{\eta_2}`.
+-/
 theorem exists_intervalTest_integral_eq (ν : Measure X) (T : X → ℝ) (hT : Measurable T)
     (hnc : ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, T x = c) {η₁ η₂ : ℝ} (hη₁ : η₁ ∈ naturalParameterSpace ν T)
     (hη₂ : η₂ ∈ naturalParameterSpace ν T) (hη : η₁ < η₂) {α : ℝ} (hα : α ∈ Ioo 0 1) :
@@ -236,8 +247,8 @@ theorem exists_intervalTest_integral_eq (ν : Measure X) (T : X → ℝ) (hT : M
     rw [integral_div, div_eq_iff hZ.ne', hmap (f := fun t ↦ exp ((η₂ - η₁) * t) * w t)
       (by fun_prop), hwint _ hi, hwin, hmap (f := fun t ↦ exp ((η₂ - η₁) * t)) (by fun_prop)]
 
-/-- An interval test of size `α` at `η₁ < η₂` has power at most `α` at every `θ < η₁`: there
-`exp (η₁ t)` is the middle exponential. -/
+/-- An interval test of size {lean}`α` at $`\eta_1 < \eta_2` has power at most {lean}`α` at every
+$`\theta < \eta_1`: there $`\exp(\eta_1(t))` is the middle exponential. -/
 private lemma integral_intervalTest_le_of_lt [NeZero ν] {η₁ η₂ α c₁ c₂ γ₁ γ₂ θ : ℝ}
     (hη₁ : η₁ ∈ naturalParameterSpace ν T) (hη₂ : η₂ ∈ naturalParameterSpace ν T) (hη : η₁ < η₂)
     (hc : c₁ ≤ c₂) (hφ : IsStatisticalTest fun x ↦ intervalTest (T x) c₁ c₂ γ₁ γ₂)
@@ -253,8 +264,8 @@ private lemma integral_intervalTest_le_of_lt [NeZero ν] {η₁ η₂ α c₁ c�
     (fun t h₁ h₂ ↦ (le_inv_mul_add_iff hA).2 ((hk t).1 h₁ h₂))
     (fun t h ↦ (inv_mul_add_le_iff hA).2 ((hk t).2 h)) (T x)).symm
 
-/-- An interval test of size `α` at `η₁ < η₂` has power at most `α` at every `θ > η₂`: there
-`exp (η₂ t)` is the middle exponential. -/
+/-- An interval test of size {lean}`α` at $`\eta_1 < \eta_2` has power at most {lean}`α` at every
+$`\theta > \eta_2`: there $`\exp(\eta_2(t))` is the middle exponential. -/
 private lemma integral_intervalTest_le_of_gt [NeZero ν] {η₁ η₂ α c₁ c₂ γ₁ γ₂ θ : ℝ}
     (hη₁ : η₁ ∈ naturalParameterSpace ν T) (hη₂ : η₂ ∈ naturalParameterSpace ν T) (hη : η₁ < η₂)
     (hc : c₁ ≤ c₂) (hφ : IsStatisticalTest fun x ↦ intervalTest (T x) c₁ c₂ γ₁ γ₂)
@@ -273,11 +284,13 @@ private lemma integral_intervalTest_le_of_gt [NeZero ν] {η₁ η₂ α c₁ c�
     (fun t h₁ h₂ ↦ (le_inv_mul_add_iff hB).2 (by linarith [(hk t).1 h₁ h₂]))
     (fun t h ↦ (inv_mul_add_le_iff hB).2 (by linarith [(hk t).2 h])) (T x)).symm
 
-/-- **Interval tests are uniformly most powerful.** In the one-parameter exponential family
-`P_η = exponentialFamilyMeasure ν T η`, with parameters ranging over any set `U` of reals, let
-`η₁ < η₂` be natural parameters in `U`. An interval test `intervalTest (T x) c₁ c₂ γ₁ γ₂` with
-`c₁ ≤ c₂` and randomizations in `[0, 1]`, of size `α` at `η₁` and at `η₂`, is uniformly most
-powerful of level `α` for `η ≤ η₁ ∨ η ≥ η₂` against `η₁ < η < η₂`. -/
+/-- *Interval tests are uniformly most powerful.* In the one-parameter exponential family
+$`P_{\eta} = \operatorname{exponentialFamilyMeasure}(\nu, T, \eta)`, with parameters ranging over
+any set {lean}`U` of reals, let $`\eta_1 < \eta_2` be natural parameters in {lean}`U`. An interval
+test $`\operatorname{intervalTest}(T(x), c_1, c_2, \gamma_1, \gamma_2)` with $`c_1 \le c_2` and
+randomizations in $`[0, 1]`, of size {lean}`α` at {lean}`η₁` and at {lean}`η₂`, is uniformly most
+powerful of level {lean}`α` for $`\eta \le \eta_1 \lor \eta \ge \eta_2` against
+$`\eta_1 < \eta < \eta_2`. -/
 theorem isUniformlyMostPowerfulTest_intervalTest (ν : Measure X) (T : X → ℝ)
     (hT : Measurable T) (U : Set ℝ) (η₁ η₂ : U) (hη₁ : (η₁ : ℝ) ∈ naturalParameterSpace ν T)
     (hη₂ : (η₂ : ℝ) ∈ naturalParameterSpace ν T) (hη : (η₁ : ℝ) < η₂) {α c₁ c₂ γ₁ γ₂ : ℝ}
@@ -320,12 +333,13 @@ theorem isUniformlyMostPowerfulTest_intervalTest (ν : Measure X) (T : X → ℝ
     · rw [h₂]
       simpa only [testPower_def] using hψ.testPower_le (.inr le_rfl)
 
-/-- **The uniformly most powerful interval test.** In the one-parameter exponential family
-`P_η = exponentialFamilyMeasure ν T η` of a measurable real statistic `T` that is not
-`ν`-almost everywhere constant, with parameters ranging over any set `U` of reals, let `η₁ < η₂`
-be natural parameters in `U` and `0 < α < 1`. Some interval test in `T` has size exactly `α` at
-`η₁` and at `η₂` and is uniformly most powerful of level `α` for `η ≤ η₁ ∨ η ≥ η₂` against
-`η₁ < η < η₂`. -/
+/-- *The uniformly most powerful interval test.* In the one-parameter exponential family
+$`P_{\eta} = \operatorname{exponentialFamilyMeasure}(\nu, T, \eta)` of a measurable real statistic
+{lean}`T` that is not {lean}`ν`-almost everywhere constant, with parameters ranging over any set
+{lean}`U` of reals, let $`\eta_1 < \eta_2` be natural parameters in {lean}`U` and $`0 < \alpha < 1`.
+Some interval test in {lean}`T` has size exactly {lean}`α` at {lean}`η₁` and at {lean}`η₂` and is
+uniformly most powerful of level {lean}`α` for $`\eta \le \eta_1 \lor \eta \ge \eta_2` against
+$`\eta_1 < \eta < \eta_2`. -/
 theorem exists_ump_interval_test (ν : Measure X) (T : X → ℝ) (hT : Measurable T)
     (hnc : ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, T x = c) (U : Set ℝ) (η₁ η₂ : U)
     (hη₁ : (η₁ : ℝ) ∈ naturalParameterSpace ν T) (hη₂ : (η₂ : ℝ) ∈ naturalParameterSpace ν T)

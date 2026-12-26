@@ -6,37 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Statistics.Semiparametric.InfluenceFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two calculus rules for pathwise derivatives
 
-The **chain rule**: if `ψ'` is a pathwise derivative of the parameter values `value i t ∈ ℝᵏ`
-along a path family, and `h : ℝᵏ → ℝᵐ` is differentiable at the common value `θ = value i 0` with
-derivative `Dh`, then `Dh ∘ ψ'` is a pathwise derivative of `h ∘ value`, and the efficient
-influence function of `h ∘ value` is `Dh` applied to that of `value`
-(`TauCeti.hasPathwiseDerivative_comp`).
+The *chain rule*: if $`\psi'` is a pathwise derivative of the parameter values
+$`\operatorname{value}(i, t) \in \mathbb{R}^k` along a path family, and
+$`h : \mathbb{R}^k \to \mathbb{R}^m` is differentiable at the common value
+$`\theta = \operatorname{value}(i, 0)` with derivative $`Dh`, then $`Dh \circ \psi'` is a pathwise
+derivative of $`h \circ \operatorname{value}`, and the efficient influence function of
+$`h \circ \operatorname{value}` is $`Dh` applied to that of $`\operatorname{value}`
+({forward}`TauCeti.hasPathwiseDerivative_comp`).
 
-**Score operators**: for a path family indexed by a real Hilbert space `H` whose path in direction
-`b` has score `A b`, for a continuous linear score operator `A : H →L L²(P)`, a real parameter
-with derivative `⟪χ, b⟫` along `b` is pathwise differentiable iff `χ` is in the range of the
-adjoint `A†`. Its efficient influence function `ψ*` then satisfies `A† ψ* = χ`; it is `A b₀` when
-`χ = A† A b₀`, and `A (A† A)⁻¹ χ` when `A† A` is invertible
-(`TauCeti.exists_hasPathwiseDerivative_iff_mem_range_adjoint`). A continuous functional on
-`L²(P)` is `⟪r, ·⟫`, and `⟪r, A b⟫ = ⟪A† r, b⟫`; uniqueness holds because a vector of the tangent
-space orthogonal to all scores vanishes.
+*Score operators*: for a path family indexed by a real Hilbert space $`H` whose path in direction
+$`b` has score $`A b`, for a continuous linear score operator $`A : H \to L L^2(P)`, a real
+parameter with derivative $`\langle \chi, b \rangle` along $`b` is pathwise differentiable iff
+$`\chi` is in the range of the adjoint $`A^\dagger`. Its efficient influence function $`\psi^*` then
+satisfies $`A^\dagger \psi^* = \chi`; it is $`A b_0` when $`\chi = A^\dagger A b_0`, and
+$`A (A^\dagger A)^{-1} \chi` when $`A^\dagger A` is invertible
+({forward}`TauCeti.exists_hasPathwiseDerivative_iff_mem_range_adjoint`). A continuous functional on
+$`L^2(P)` is $`\langle r, \cdot \rangle`, and
+$`\langle r, A b \rangle = \langle A^\dagger r, b \rangle`; uniqueness holds because a vector of the
+tangent space orthogonal to all scores vanishes.
 
 ## Main results
 
-* `TauCeti.HasPathwiseDerivative.comp_hasFDerivAt`: the chain rule for pathwise derivatives.
-* `TauCeti.efficientInfluence_comp`: the efficient influence function of `Dh ∘ ψ'`.
-* `TauCeti.hasPathwiseDerivative_comp`: both together.
-* `TauCeti.exists_hasPathwiseDerivative_iff_mem_range_adjoint`: the score-operator calculus.
+* {forward}`TauCeti.HasPathwiseDerivative.comp_hasFDerivAt`: the chain rule for pathwise
+  derivatives.
+* {forward}`TauCeti.efficientInfluence_comp`: the efficient influence function of $`Dh \circ \psi'`.
+* {forward}`TauCeti.hasPathwiseDerivative_comp`: both together.
+* {forward}`TauCeti.exists_hasPathwiseDerivative_iff_mem_range_adjoint`: the score-operator
+  calculus.
 
 ## References
 
 * P. J. Bickel, C. A. J. Klaassen, Y. Ritov, J. A. Wellner, *Efficient and Adaptive Estimation for
   Semiparametric Models*, Johns Hopkins University Press, 1993, §3.3, Corollary 2, p. 63.
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Theorem 25.31,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Theorem 25.31,
   p. 373.
 -/
 
@@ -50,8 +59,8 @@ namespace TauCeti
 variable {X ι : Type*} [MeasurableSpace X] {𝓜 : Set (Measure X)} {P ν : Measure X}
   [SigmaFinite ν]
 
-/-- **Chain rule for pathwise derivatives.** Composing the parameter values with a map that is
-differentiable at their common value at `0` composes the pathwise derivative. -/
+/-- *Chain rule for pathwise derivatives.* Composing the parameter values with a map that is
+differentiable at their common value at $`0` composes the pathwise derivative. -/
 theorem HasPathwiseDerivative.comp_hasFDerivAt {E G : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup G] [NormedSpace ℝ G] {F : PathFamily 𝓜 P ν ι}
     {value : ι → ℝ → E} {ψ' : Lp ℝ 2 P →L[ℝ] E} (hψ : HasPathwiseDerivative F value ψ') {θ : E}
@@ -61,8 +70,8 @@ theorem HasPathwiseDerivative.comp_hasFDerivAt {E G : Type*} [NormedAddCommGroup
     rw [ContinuousLinearMap.comp_apply]
     exact ((hval i).symm ▸ hh).comp_hasDerivWithinAt 0 (hψ.hasDerivWithinAt i)
 
-/-- The efficient influence function of `Dh ∘ ψ'` is `Dh` applied to that of `ψ'`:
-`φ*_{Dh ∘ ψ'} j = ∑ l, Dh eₗ j • φ*_{ψ'} l`. -/
+/-- The efficient influence function of {lean}`Dh ∘ ψ'` is {lean}`Dh` applied to that of {lean}`ψ'`:
+$`\varphi^*_{Dh \circ \psi'}(j) = \sum_l Dh(e_l)(j) \cdot \varphi^*_{\psi'}(l)`. -/
 theorem efficientInfluence_comp {k m : Type*} [Fintype k] [DecidableEq k]
     (F : PathFamily 𝓜 P ν ι) (ψ' : Lp ℝ 2 P →L[ℝ] EuclideanSpace ℝ k)
     (Dh : EuclideanSpace ℝ k →L[ℝ] EuclideanSpace ℝ m) (j : m) :
@@ -86,9 +95,9 @@ theorem efficientInfluence_comp {k m : Type*} [Fintype k] [DecidableEq k]
       F.tangentSpace.toSubmodule.smul_mem _ (efficientInfluence_mem F ψ' l)
   exact congrFun (hφ.eq_efficientInfluence hmem).symm j
 
-/-- **Chain rule** (Bickel–Klaassen–Ritov–Wellner, §3.3, Corollary 2): composing with a map
+/-- *Chain rule* (Bickel–Klaassen–Ritov–Wellner, §3.3, Corollary 2): composing with a map
 differentiable at the common value composes the pathwise derivative, and the efficient influence
-function becomes `Dh φ*`. -/
+function becomes $`Dh \, \varphi^*`. -/
 theorem hasPathwiseDerivative_comp {k m : ℕ} (F : PathFamily 𝓜 P ν ι)
     (value : ι → ℝ → EuclideanSpace ℝ (Fin k)) (ψ' : Lp ℝ 2 P →L[ℝ] EuclideanSpace ℝ (Fin k))
     (hψ : HasPathwiseDerivative F value ψ') (θ : EuclideanSpace ℝ (Fin k))
@@ -103,10 +112,11 @@ section ScoreOperator
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- **Score operators** (van der Vaart, Theorem 25.31): for paths indexed by a Hilbert space `H`
-with scores `A b`, a parameter with derivative `⟪χ, b⟫` along `b` is pathwise differentiable iff
-`χ ∈ range A†`; then `A† ψ* = χ`, `ψ* = A b₀` when `χ = A† A b₀`, and `ψ* = A (A† A)⁻¹ χ` when
-`A† A` is invertible. -/
+/-- *Score operators* (van der Vaart, Theorem 25.31): for paths indexed by a Hilbert space {lean}`H`
+with scores $`A b`, a parameter with derivative $`\langle \chi, b \rangle` along $`b` is pathwise
+differentiable iff $`\chi \in \operatorname{range} A^\dagger`; then $`A^\dagger \psi^* = \chi`,
+$`\psi^* = A b_0` when $`\chi = A^\dagger A b_0`, and $`\psi^* = A (A^\dagger A)^{-1} \chi` when
+$`A^\dagger A` is invertible. -/
 theorem exists_hasPathwiseDerivative_iff_mem_range_adjoint (F : PathFamily 𝓜 P ν H)
     (A : H →L[ℝ] Lp ℝ 2 P) (hA : ∀ b, F.score b = A b)
     (value : H → ℝ → EuclideanSpace ℝ (Fin 1)) (χ : H)

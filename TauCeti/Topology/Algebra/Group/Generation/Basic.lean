@@ -9,14 +9,18 @@ public import Mathlib.GroupTheory.Finiteness
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 public import TauCeti.Topology.Algebra.Group.Subgroup
 import Mathlib.GroupTheory.Schreier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological generation of a topological group
 
-A subset of a topological group *generates it topologically* when the subgroup it generates is
-dense, that is when `(Subgroup.closure s).topologicalClosure = ⊤`. This file introduces the
-predicate `IsTopologicallyFinitelyGenerated`, asking for a *finite* topological generating set,
-and its basic API.
+A subset of a topological group _generates it topologically_ when the subgroup it generates is
+dense, that is when $`\overline{\operatorname{closure}(s)} = \top`. This file introduces the
+predicate
+{forward (full := TauCeti.IsTopologicallyFinitelyGenerated)}`IsTopologicallyFinitelyGenerated`,
+asking for a _finite_ topological generating set, and its basic API.
 
 The predicate is covariant: a topological generating set is carried to a topological generating
 set by any continuous homomorphism with dense range, hence in particular by a continuous
@@ -27,50 +31,53 @@ homomorphism with open kernel into an arbitrary monoid. Counting the latter over
 is what bounds the supply of open subgroups of a compact group.
 
 For a profinite group topological finite generation is detected by the finite quotients; that
-criterion is in `TauCeti/Topology/Algebra/Group/Profinite/Generation.lean`.
+criterion is in {module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Generation`.
 
 ## Main results
 
-* `TauCeti.IsTopologicallyFinitelyGenerated`: some finite subset generates a dense subgroup.
-* `TauCeti.topologicalClosure_closure_image_eq_top`: the image of a topological generating set
-  under a continuous homomorphism with dense range is a topological generating set.
-* `TauCeti.IsTopologicallyFinitelyGenerated.of_denseRange`,
-  `TauCeti.IsTopologicallyFinitelyGenerated.of_surjective`,
-  `TauCeti.IsTopologicallyFinitelyGenerated.quotient`: topological finite generation passes along
-  continuous homomorphisms with dense range, along continuous surjections, and to quotients.
-* `TauCeti.topologicalClosure_closure_sup_eq_top_iff`: a subset together with a normal subgroup
-  `K` topologically generates `G` exactly when its image topologically generates `G ⧸ K`.
-* `MonoidHom.ker_eq_topologicalClosure_normalClosure_insert_pow_of_orderOf_eq`: if a character
-  kills all but one topological generator, whose image has finite order `m > 0`, its kernel is the
-  closed normal closure of the killed generators and the `m`-th power of the remaining one.
-* `TauCeti.IsTopologicallyFinitelyGenerated.prod`: topological finite generation passes to binary
-  products.
-* `TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup_of_finiteIndex`,
-  `TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup`: topological finite generation
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated`: some finite subset generates a dense
+  subgroup.
+* {forward}`TauCeti.topologicalClosure_closure_image_eq_top`: the image of a topological generating
+  set under a continuous homomorphism with dense range is a topological generating set.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.of_denseRange`,
+  {forward}`TauCeti.IsTopologicallyFinitelyGenerated.of_surjective`,
+  {forward}`TauCeti.IsTopologicallyFinitelyGenerated.quotient`: topological finite generation passes
+  along continuous homomorphisms with dense range, along continuous surjections, and to quotients.
+* {forward}`TauCeti.topologicalClosure_closure_sup_eq_top_iff`: a subset together with a normal
+  subgroup $`K` topologically generates $`G` exactly when its image topologically generates
+  $`G / K`.
+* {forward}`MonoidHom.ker_eq_topologicalClosure_normalClosure_insert_pow_of_orderOf_eq`: if a
+  character kills all but one topological generator, whose image has finite order $`m > 0`, its
+  kernel is the closed normal closure of the killed generators and the $`m`-th power of the
+  remaining one.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.prod`: topological finite generation passes to
+  binary products.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup_of_finiteIndex`,
+  {forward}`TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup`: topological finite generation
   passes to open finite-index subgroups, in particular to open subgroups of compact groups.
-* `MonoidHom.eqOn_topologicalClosure_closure` and
-  `MonoidHom.eq_of_eqOn_of_topologicalClosure_closure_eq_top`: continuous homomorphisms into a
-  Hausdorff monoid agreeing on a set agree on the closed subgroup it generates, so such a
+* {forward}`MonoidHom.eqOn_topologicalClosure_closure` and
+  {forward}`MonoidHom.eq_of_eqOn_of_topologicalClosure_closure_eq_top`: continuous homomorphisms
+  into a Hausdorff monoid agreeing on a set agree on the closed subgroup it generates, so such a
   homomorphism is determined by its values on a topological generating set.
-* `MonoidHom.eq_of_eqOn_of_isOpen_ker`: the same uniqueness statement for a homomorphism with
-  open kernel, for which the target carries no topology.
-* `TauCeti.IsTopologicallyFinitelyGenerated.finite_monoidHom_isOpen_ker`: only finitely many
-  homomorphisms with open kernel go from a topologically finitely generated group to a fixed
+* {forward}`MonoidHom.eq_of_eqOn_of_isOpen_ker`: the same uniqueness statement for a homomorphism
+  with open kernel, for which the target carries no topology.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.finite_monoidHom_isOpen_ker`: only finitely
+  many homomorphisms with open kernel go from a topologically finitely generated group to a fixed
   finite monoid.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Corollary 3.6.3.
-* Mathlib's `Subgroup.fg_of_index_ne_zero` and
-  `DenseRange.subset_closure_image_preimage_of_isOpen`.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Corollary 3.6.3.
+* Mathlib's {name}`Subgroup.fg_of_index_ne_zero` and
+  {name}`DenseRange.subset_closure_image_preimage_of_isOpen`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Topological finite generation**: some finite subset of `G` generates a dense subgroup.
-For a profinite group this is the notion of finite generation that all of the pro-`p` theory
+/-- *Topological finite generation*: some finite subset of {lean}`G` generates a dense subgroup.
+For a profinite group this is the notion of finite generation that all of the pro-$`p` theory
 uses; abstract finite generation is strictly stronger and is never meant. -/
 def IsTopologicallyFinitelyGenerated (G : Type*) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] : Prop :=
@@ -79,23 +86,24 @@ def IsTopologicallyFinitelyGenerated (G : Type*) [Group G] [TopologicalSpace G]
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- The defining property of `IsTopologicallyFinitelyGenerated`, available to modules that only
-see the declaration and not its body. -/
+/-- The defining property of {name}`IsTopologicallyFinitelyGenerated`, available to modules that
+only see the declaration and not its body. -/
 @[simp]
 theorem isTopologicallyFinitelyGenerated_iff :
     IsTopologicallyFinitelyGenerated G ↔
       ∃ s : Finset G, (Subgroup.closure (s : Set G)).topologicalClosure = ⊤ :=
   Iff.rfl
 
-/-- A finite topological generating set, presented as a set rather than as a `Finset`, witnesses
-topological finite generation. -/
+/-- A finite topological generating set, presented as a set rather than as a {name}`Finset`,
+witnesses topological finite generation. -/
 theorem _root_.Set.Finite.isTopologicallyFinitelyGenerated {s : Set G} (hs : s.Finite)
     (hgen : (Subgroup.closure s).topologicalClosure = ⊤) :
     IsTopologicallyFinitelyGenerated G :=
   ⟨hs.toFinset, by rwa [hs.coe_toFinset]⟩
 
 /-- A finitely generated group, in any group topology, is topologically finitely generated: an
-algebraic generating set is a topological one. Via `Group.fg_of_finite` this covers the finite
+algebraic generating set is a topological one. Via
+{name (scope := "Mathlib.GroupTheory.Finiteness")}`Group.fg_of_finite` this covers the finite
 groups, and so all the finite quotients of a profinite group. -/
 theorem isTopologicallyFinitelyGenerated_of_fg [Group.FG G] :
     IsTopologicallyFinitelyGenerated G := by
@@ -122,9 +130,10 @@ theorem closure_image_eq_top_of_discreteTopology [DiscreteTopology H] {s : Set G
   simpa only [Subgroup.topologicalClosure_coe, (isClosed_discrete _).closure_eq] using
     congrArg (fun S : Subgroup H ↦ (S : Set H)) h
 
-/-- **The kernel of a character whose marked value has finite order.** If the topological group
-`G` is topologically generated by `insert a S`, `χ` has closed kernel, kills `S`, and `χ a` has
-order `m > 0`, then `ker χ` is the closed normal closure of `S` together with `a ^ m`. -/
+/-- *The kernel of a character whose marked value has finite order.* If the topological group
+{lean}`G` is topologically generated by {lean}`insert a S`, {lean}`χ` has closed kernel, kills
+{lean}`S`, and {lean}`χ a` has order $`m > 0`, then $`\ker \chi` is the closed normal closure of
+{lean}`S` together with $`a^m`. -/
 theorem _root_.MonoidHom.ker_eq_topologicalClosure_normalClosure_insert_pow_of_orderOf_eq
     {A : Type*} [Group A] (χ : G →* A) (hker : IsClosed (χ.ker : Set G))
     {S : Set G} {a : G} {m : ℕ} (hgen : (Subgroup.closure (insert a S)).topologicalClosure = ⊤)
@@ -222,10 +231,10 @@ theorem _root_.MonoidHom.range_le_iff_of_topologicalClosure_closure_eq_top {s : 
   rintro _ ⟨x, rfl⟩
   exact htop (Subgroup.mem_top x)
 
-/-- The closed range of a continuous homomorphism is the closure of a subgroup `T` as soon as a
-topological generating set of the source maps into that closure and `T` lies in the range. Out
-of a compact group into a Hausdorff group the range is closed by
-`MonoidHom.isClosed_range_of_continuous`. -/
+/-- The closed range of a continuous homomorphism is the closure of a subgroup {lean}`T` as soon as
+a topological generating set of the source maps into that closure and {lean}`T` lies in the range.
+Out of a compact group into a Hausdorff group the range is closed by
+{name}`MonoidHom.isClosed_range_of_continuous`. -/
 theorem _root_.MonoidHom.range_eq_topologicalClosure_of_topologicalClosure_closure_eq_top
     {s : Set G} (hs : (Subgroup.closure s).topologicalClosure = ⊤) {f : G →* H}
     (hf : Continuous f) (hf' : IsClosed (f.range : Set H)) {T : Subgroup H}
@@ -254,10 +263,10 @@ theorem IsTopologicallyFinitelyGenerated.quotient (hG : IsTopologicallyFinitelyG
     (N : Subgroup G) [N.Normal] : IsTopologicallyFinitelyGenerated (G ⧸ N) :=
   hG.of_surjective QuotientGroup.continuous_mk (QuotientGroup.mk'_surjective N)
 
-/-- **Generation modulo a normal subgroup.** A subset `s` together with a normal subgroup `K`
-topologically generates `G` exactly when the image of `s` topologically generates the quotient
-`G ⧸ K`. Neither compactness of `G` nor closedness of `K` is needed: the quotient map is open, so
-it exchanges preimages and closures. -/
+/-- *Generation modulo a normal subgroup.* A subset {lean}`s` together with a normal subgroup
+{lean}`K` topologically generates {lean}`G` exactly when the image of {lean}`s` topologically
+generates the quotient $`G / K`. Neither compactness of {lean}`G` nor closedness of {lean}`K` is
+needed: the quotient map is open, so it exchanges preimages and closures. -/
 theorem topologicalClosure_closure_sup_eq_top_iff {s : Set G} {K : Subgroup G} [K.Normal] :
     (Subgroup.closure s ⊔ K).topologicalClosure = ⊤ ↔
       (Subgroup.closure (QuotientGroup.mk' K '' s)).topologicalClosure = ⊤ := by
@@ -300,9 +309,9 @@ theorem isTopologicallyFinitelyGenerated_congr (e : G ≃ₜ* H) :
   ⟨fun hG ↦ hG.of_surjective (f := (e : G →* H)) e.continuous e.surjective,
     fun hH ↦ hH.of_surjective (f := (e.symm : H →* G)) e.symm.continuous e.symm.surjective⟩
 
-/-- **Topological finite generation passes to binary products**: the images of topological
-generating sets of the two factors under the inclusions `g ↦ (g, 1)` and `h ↦ (1, h)` together
-generate `G × H` topologically. -/
+/-- *Topological finite generation passes to binary products*: the images of topological generating
+sets of the two factors under the inclusions $`g \mapsto (g, 1)` and $`h \mapsto (1, h)` together
+generate $`G \times H` topologically. -/
 theorem IsTopologicallyFinitelyGenerated.prod (hG : IsTopologicallyFinitelyGenerated G)
     (hH : IsTopologicallyFinitelyGenerated H) : IsTopologicallyFinitelyGenerated (G × H) := by
   classical
@@ -335,7 +344,7 @@ section OpenKernel
 /-- A homomorphism whose kernel is open is determined by its values on a topological generating
 set. The target monoid carries no topology, making this usable for a target such as a permutation
 group with no topology to hand; compare
-`MonoidHom.eq_of_eqOn_of_topologicalClosure_closure_eq_top`, which asks for continuity into a
+{name}`MonoidHom.eq_of_eqOn_of_topologicalClosure_closure_eq_top`, which asks for continuity into a
 Hausdorff target. -/
 theorem _root_.MonoidHom.eq_of_eqOn_of_isOpen_ker {F : Type*} [Monoid F] {s : Set G}
     (hs : (Subgroup.closure s).topologicalClosure = ⊤) {f g : G →* F}
@@ -346,7 +355,7 @@ theorem _root_.MonoidHom.eq_of_eqOn_of_isOpen_ker {F : Type*} [Monoid F] {s : Se
   exact MonoidHom.eq_of_eqOn_of_topologicalClosure_closure_eq_top hs
     (f.continuous_of_isOpen_ker hf) (g.continuous_of_isOpen_ker hg) hfg
 
-/-- **A topologically finitely generated group has few homomorphisms to a finite monoid.** There
+/-- *A topologically finitely generated group has few homomorphisms to a finite monoid.* There
 are only finitely many homomorphisms with open kernel from a topologically finitely generated
 topological group to a fixed finite monoid, because such a homomorphism is determined by its
 values on a finite topological generating set. -/

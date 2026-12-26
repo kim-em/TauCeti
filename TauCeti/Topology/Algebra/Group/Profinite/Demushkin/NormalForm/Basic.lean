@@ -6,72 +6,82 @@ Authors: The Tau Ceti contributors
 module
 public import TauCeti.Algebra.Group.LabuteComm
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.MinimalPresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relator words of the Demushkin normal forms
 
-Labute's classification of Demushkin groups puts every finite-rank Demushkin group in one of
-three normal forms, each a pro-`p` group presented on `n` generators `x₁, …, xₙ` by a single
+Labute's classification of Demushkin groups puts every finite-rank Demushkin group in one of three
+normal forms, each a pro-$`p` group presented on $`n` generators $`x_1, \ldots, x_n` by a single
 relator word. This file presents these forms by the words
 
-* `x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`, for `q ≠ 2` and `n` even;
-* `x₁² x₂^{2^f} (x₂, x₃)(x₄, x₅) ⋯ (x_{n-1}, x_n)`, for `q = 2` and `n` odd;
-* `x₁^{2+α} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, for `q = 2` and `n` even,
+* $`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`, for $`q \ne 2` and $`n` even;
+* $`x_1^2 x_2^{2^f} (x_2, x_3)(x_4, x_5) \cdots (x_{n-1}, x_n)`, for $`q = 2` and $`n` odd;
+* $`x_1^{2+\alpha} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`, for $`q = 2` and $`n`
+  even,
 
-where `(x, y) = x⁻¹y⁻¹xy` is Labute's commutator. In the two `q = 2` forms Labute also allows
-`f = ∞`, meaning that the factor `x₂^{2^f}`, resp. `x₃^{2^f}`, is absent. The first word above
-takes a natural number `q`, and the two `q = 2` words take a natural-number level `f`; two
-`f = ∞` forms have words of their own, with no level: the odd form
-`x₁² (x₂, x₃)(x₄, x₅) ⋯ (x_{n-1}, x_n)` is `demushkinWordTwoOddTop`, and the even form of rank two,
-`x₁^{2+α} (x₁, x₂)`, where `x₃ = 1` makes the even word read the same for every `f`, is
-`demushkinWordTwoRankTwo`. The even `f = ∞` form of rank at least four is not presented here.
-This file defines the five words on an arbitrary tuple `x : ℕ → H` of group
-elements, so that the same word can be read in a free pro-`p` group and in any group that
-receives it. Read on the `ℕ`-indexed generators `TauCeti.freeProPGen` and
-`TauCeti.presentedProPGen`, which are `1` out of range, the words carry no index-bound side
-conditions.
+where $`(x, y) = x^{-1}y^{-1}xy` is Labute's commutator. In the two $`q = 2` forms Labute also
+allows $`f = \infty`, meaning that the factor $`x_2^{2^f}`, resp. $`x_3^{2^f}`, is absent. The first
+word above takes a natural number $`q`, and the two $`q = 2` words take a natural-number level $`f`;
+two $`f = \infty` forms have words of their own, with no level: the odd form
+$`x_1^2 (x_2, x_3)(x_4, x_5) \cdots (x_{n-1}, x_n)` is
+{forward (full := TauCeti.demushkinWordTwoOddTop)}`demushkinWordTwoOddTop`, and the even form of
+rank two, $`x_1^{2+\alpha} (x_1, x_2)`, where $`x_3 = 1` makes the even word read the same for every
+$`f`, is {forward (full := TauCeti.demushkinWordTwoRankTwo)}`demushkinWordTwoRankTwo`. The even
+$`f = \infty` form of rank at least four is not presented here. This file defines the five words on
+an arbitrary tuple $`x : \mathbb{N} \to H` of group elements, so that the same word can be read in a
+free pro-$`p` group and in any group that receives it. Read on the $`\mathbb{N}`-indexed generators
+{name}`TauCeti.freeProPGen` and {name}`TauCeti.presentedProPGen`, which are $`1` out of range, the
+words carry no index-bound side conditions.
 
-Under the conditions `p ∣ q` for the first word, `0 < f` for the second, `2 ∣ a` together with
-`0 < f` for the third, `2 ∣ a` for the rank-two word, and no condition for the odd word at
-`f = ∞`, each word is a product of `p`-th powers and commutators, so it lies in the
-pro-`p` Frattini subgroup of every topological group, in particular of the free pro-`p` group.
-Hence, under the same conditions, the presentation of a normal form on `n` generators is minimal:
-the presented group has topological generator rank exactly `n`.
+Under the conditions $`p \mid q` for the first word, $`0 < f` for the second, $`2 \mid a` together
+with $`0 < f` for the third, $`2 \mid a` for the rank-two word, and no condition for the odd word at
+$`f = \infty`, each word is a product of $`p`-th powers and commutators, so it lies in the pro-$`p`
+Frattini subgroup of every topological group, in particular of the free pro-$`p` group. Hence, under
+the same conditions, the presentation of a normal form on $`n` generators is minimal: the presented
+group has topological generator rank exactly $`n`.
 
 ## Main definitions
 
-* `TauCeti.demushkinWordNeTwo`, `TauCeti.demushkinWordTwoOdd`, `TauCeti.demushkinWordTwoEven`:
-  the three normal-form relator words, on an arbitrary tuple; `TauCeti.demushkinWordTwoOddTop`:
-  the odd word at level `f = ∞`, `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)`;
-  `TauCeti.demushkinWordTwoRankTwo`: the even word of rank two, `x₁^{2+α} (x₁, x₂)`, with no
-  level; `TauCeti.demushkinWordTwoOdd_eq_demushkinWordTwoOddTop` reads the odd word as the odd word
-  at `f = ∞` when `x₂^{2^f} = 1`, `TauCeti.demushkinWordTwoEven_two` reads the even word at rank
-  two as the rank-two word, `TauCeti.demushkinWordTwoRankTwo_eq_demushkinWordNeTwo` reads the
-  rank-two word as the `q ≠ 2` word at `q = 2 + α`, and `TauCeti.demushkinWordTwoOdd_one` and
-  `TauCeti.demushkinWordTwoOddTop_one` read the two odd words at rank one as `x₁²`.
+* {forward}`TauCeti.demushkinWordNeTwo`, {forward}`TauCeti.demushkinWordTwoOdd`,
+  {forward}`TauCeti.demushkinWordTwoEven`: the three normal-form relator words, on an arbitrary
+  tuple; {forward}`TauCeti.demushkinWordTwoOddTop`: the odd word at level $`f = \infty`,
+  $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)`; {forward}`TauCeti.demushkinWordTwoRankTwo`: the even
+  word of rank two, $`x_1^{2+\alpha} (x_1, x_2)`, with no level;
+  {forward}`TauCeti.demushkinWordTwoOdd_eq_demushkinWordTwoOddTop` reads the odd word as the odd
+  word at $`f = \infty` when $`x_2^{2^f} = 1`, {forward}`TauCeti.demushkinWordTwoEven_two` reads the
+  even word at rank two as the rank-two word,
+  {forward}`TauCeti.demushkinWordTwoRankTwo_eq_demushkinWordNeTwo` reads the rank-two word as the
+  $`q \ne 2` word at $`q = 2 + \alpha`, and {forward}`TauCeti.demushkinWordTwoOdd_one` and
+  {forward}`TauCeti.demushkinWordTwoOddTop_one` read the two odd words at rank one as $`x_1^2`.
 
 ## Main results
 
-* `TauCeti.demushkinWordNeTwo_presentedProPGen_eq_one` and its four companions: the generators of
-  the normal-form presentation satisfy its defining relation.
-* `TauCeti.demushkinWordNeTwo_mem_proPFrattini`, `TauCeti.demushkinWordTwoOdd_mem_proPFrattini`,
-  `TauCeti.demushkinWordTwoEven_mem_proPFrattini`,
-  `TauCeti.demushkinWordTwoRankTwo_mem_proPFrattini`,
-  `TauCeti.demushkinWordTwoOddTop_mem_proPFrattini`: each word lies in the pro-`p` Frattini
-  subgroup, for `p ∣ q`, resp. `0 < f`, resp. `2 ∣ a` and `0 < f`, resp. `2 ∣ a`, resp. always.
-* `TauCeti.topologicalGeneratorRankNat_presentedProP_demushkinWordNeTwo` and its four
-  companions: under the same conditions, the normal-form presentation on `n` generators, resp. on
+* {forward}`TauCeti.demushkinWordNeTwo_presentedProPGen_eq_one` and its four companions: the
+  generators of the normal-form presentation satisfy its defining relation.
+* {forward}`TauCeti.demushkinWordNeTwo_mem_proPFrattini`,
+  {forward}`TauCeti.demushkinWordTwoOdd_mem_proPFrattini`,
+  {forward}`TauCeti.demushkinWordTwoEven_mem_proPFrattini`,
+  {forward}`TauCeti.demushkinWordTwoRankTwo_mem_proPFrattini`,
+  {forward}`TauCeti.demushkinWordTwoOddTop_mem_proPFrattini`: each word lies in the pro-$`p`
+  Frattini subgroup, for $`p \mid q`, resp. $`0 < f`, resp. $`2 \mid a` and $`0 < f`, resp.
+  $`2 \mid a`, resp. always.
+* {forward}`TauCeti.topologicalGeneratorRankNat_presentedProP_demushkinWordNeTwo` and its four
+  companions: under the same conditions, the normal-form presentation on $`n` generators, resp. on
   two generators, is minimal.
-* `TauCeti.map_demushkinWordNeTwo_eq_one` and its four companions: a character into a
+* {forward}`TauCeti.map_demushkinWordNeTwo_eq_one` and its four companions: a character into a
   commutative group kills the word as soon as its values on the generators carrying a power have
-  trivial power: `χ(x₁)^q = 1`, resp. `χ(x₁)² = 1` and `χ(x₂)^{2^f} = 1`, resp. `χ(x₁)^{2+a} = 1`
-  and `χ(x₃)^{2^f} = 1`, resp. `χ(x₁)^{2+a} = 1`, resp. `χ(x₁)² = 1`.
+  trivial power: $`\chi(x_1)^q = 1`, resp. $`\chi(x_1)^2 = 1` and $`\chi(x_2)^{2^f} = 1`, resp.
+  $`\chi(x_1)^{2+a} = 1` and $`\chi(x_3)^{2^f} = 1`, resp. $`\chi(x_1)^{2+a} = 1`, resp.
+  $`\chi(x_1)^2 = 1`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132,
   Theorems 1–4.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Theorem 3.9.19.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Theorem 3.9.19.
 -/
 
 public section
@@ -86,7 +96,7 @@ section LabuteComm
 
 variable {H : Type*} [Group H]
 
-/-- Labute's commutator lies in the pro-`p` Frattini subgroup of a topological group. -/
+/-- Labute's commutator lies in the pro-{lean}`p` Frattini subgroup of a topological group. -/
 theorem labuteComm_mem_proPFrattini [TopologicalSpace H] {p : ℕ} (hp : p.Prime) (x y : H) :
     labuteComm x y ∈ proPFrattini p H :=
   commutator_le_proPFrattini hp (labuteComm_mem_commutator x y)
@@ -99,35 +109,35 @@ section Words
 
 variable {H : Type*} [Group H]
 
-/-- The `q ≠ 2` normal-form word `x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`, on an arbitrary tuple
-`x : ℕ → H`, with `x 0` playing the role of `x₁`. The classification uses it for `n` even; the
-word has `n / 2` commutator factors. -/
+/-- The $`q \ne 2` normal-form word $`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`, on an
+arbitrary tuple $`x : \mathbb{N} \to H`, with {lean}`x 0` playing the role of $`x_1`. The
+classification uses it for {lean}`n` even; the word has $`n / 2` commutator factors. -/
 def demushkinWordNeTwo (q n : ℕ) (x : ℕ → H) : H :=
   x 0 ^ q * ((List.range (n / 2)).map fun i ↦ labuteComm (x (2 * i)) (x (2 * i + 1))).prod
 
-/-- The defining equation of `TauCeti.demushkinWordNeTwo`. -/
+/-- The defining equation of {name}`TauCeti.demushkinWordNeTwo`. -/
 theorem demushkinWordNeTwo_def (q n : ℕ) (x : ℕ → H) :
     demushkinWordNeTwo q n x =
       x 0 ^ q * ((List.range (n / 2)).map fun i ↦ labuteComm (x (2 * i)) (x (2 * i + 1))).prod :=
   (rfl)
 
-/-- At rank zero the `q ≠ 2` word is `x₁ ^ q`: the commutator product is empty. -/
+/-- At rank zero the $`q \ne 2` word is $`x_1^q`: the commutator product is empty. -/
 @[simp]
 theorem demushkinWordNeTwo_zero (q : ℕ) (x : ℕ → H) :
     demushkinWordNeTwo q 0 x = x 0 ^ q := by
   simp [demushkinWordNeTwo_def]
 
-/-- At `q = 0` and rank two the word is the single commutator `(x₁, x₂)`, the surface relation of
-`ℤ_p × ℤ_p`. -/
+/-- At $`q = 0` and rank two the word is the single commutator $`(x_1, x_2)`, the surface relation
+of $`\mathbb{Z}_p \times \mathbb{Z}_p`. -/
 @[simp]
 theorem demushkinWordNeTwo_zero_two (x : ℕ → H) :
     demushkinWordNeTwo 0 2 x = labuteComm (x 0) (x 1) := by
   simp [demushkinWordNeTwo_def]
 
-/-- For `n ≥ 2` the `q ≠ 2` word splits off its first commutator factor: it is
-`x₁^q (x₁, x₂)` times the `q = 0` word `(x₃, x₄) ⋯ (x_{n-1}, x_n)` on `n - 2` letters, read on the
-tuple shifted by two. This is the shape of Labute's intermediate form for the dyadic relators of
-even rank, whose tail relator is a word in `x₃, …, x_n`. -/
+/-- For $`n \ge 2` the $`q \ne 2` word splits off its first commutator factor: it is
+$`x_1^q (x_1, x_2)` times the $`q = 0` word $`(x_3, x_4) \cdots (x_{n-1}, x_n)` on $`n - 2` letters,
+read on the tuple shifted by two. This is the shape of Labute's intermediate form for the dyadic
+relators of even rank, whose tail relator is a word in $`x_3, \ldots, x_n`. -/
 theorem demushkinWordNeTwo_eq_pow_mul_labuteComm_mul (q : ℕ) {n : ℕ} (hn : 2 ≤ n) (x : ℕ → H) :
     demushkinWordNeTwo q n x =
       x 0 ^ q * labuteComm (x 0) (x 1) * demushkinWordNeTwo 0 (n - 2) (fun i ↦ x (i + 2)) := by
@@ -142,62 +152,65 @@ theorem demushkinWordNeTwo_eq_pow_mul_labuteComm_mul (q : ℕ) {n : ℕ} (hn : 2
   rw [demushkinWordNeTwo_def, demushkinWordNeTwo_def, hk, hk', pow_zero, one_mul,
     List.range_succ_eq_map, List.map_cons, List.prod_cons, List.map_map, h0, hmap, mul_assoc]
 
-/-- The `q = 2`, `n` odd normal-form word `x₁² x₂^{2^f} (x₂, x₃)(x₄, x₅) ⋯ (x_{n-1}, x_n)`, on an
-arbitrary tuple `x : ℕ → H`, with `x 0` playing the role of `x₁`. The parameter `f` is finite;
-the word has `n / 2` commutator factors. -/
+/-- The $`q = 2`, {lean}`n` odd normal-form word
+$`x_1^2 x_2^{2^f} (x_2, x_3)(x_4, x_5) \cdots (x_{n-1}, x_n)`, on an arbitrary tuple
+$`x : \mathbb{N} \to H`, with {lean}`x 0` playing the role of $`x_1`. The parameter {lean}`f` is
+finite; the word has $`n / 2` commutator factors. -/
 def demushkinWordTwoOdd (f n : ℕ) (x : ℕ → H) : H :=
   x 0 ^ 2 * x 1 ^ 2 ^ f *
     ((List.range (n / 2)).map fun i ↦ labuteComm (x (2 * i + 1)) (x (2 * i + 2))).prod
 
-/-- The defining equation of `TauCeti.demushkinWordTwoOdd`. -/
+/-- The defining equation of {name}`TauCeti.demushkinWordTwoOdd`. -/
 theorem demushkinWordTwoOdd_def (f n : ℕ) (x : ℕ → H) :
     demushkinWordTwoOdd f n x =
       x 0 ^ 2 * x 1 ^ 2 ^ f *
         ((List.range (n / 2)).map fun i ↦ labuteComm (x (2 * i + 1)) (x (2 * i + 2))).prod :=
   (rfl)
 
-/-- At rank one the odd word is `x₁²`, whatever the level `f`: the factor `x₂^{2^f}` is `1` because
-the second generator is out of range, and the commutator product is empty. -/
+/-- At rank one the odd word is $`x_1^2`, whatever the level {lean}`f`: the factor $`x_2^{2^f}` is
+$`1` because the second generator is out of range, and the commutator product is empty. -/
 @[simp]
 theorem demushkinWordTwoOdd_one (f : ℕ) (x : ℕ → H) (hx : x 1 = 1) :
     demushkinWordTwoOdd f 1 x = x 0 ^ 2 := by
   simp [demushkinWordTwoOdd_def, hx]
 
-/-- The `q = 2`, `n` odd normal-form word at Labute's level `f = ∞`,
-`x₁² (x₂, x₃)(x₄, x₅) ⋯ (x_{n-1}, x_n)`, on an arbitrary tuple `x : ℕ → H`, with `x 0` playing the
-role of `x₁`: the odd word with the factor `x₂^{2^f}` absent. It carries no level, and the word
-has `n / 2` commutator factors. On a tuple with `x₂^{2^f} = 1` it agrees with
-`demushkinWordTwoOdd f n x` (`TauCeti.demushkinWordTwoOdd_eq_demushkinWordTwoOddTop`). -/
+/-- The $`q = 2`, {lean}`n` odd normal-form word at Labute's level $`f = \infty`,
+$`x_1^2 (x_2, x_3)(x_4, x_5) \cdots (x_{n-1}, x_n)`, on an arbitrary tuple $`x : \mathbb{N} \to H`,
+with {lean}`x 0` playing the role of $`x_1`: the odd word with the factor $`x_2^{2^f}` absent. It
+carries no level, and the word has $`n / 2` commutator factors. On a tuple with $`x_2^{2^f} = 1` it
+agrees with {name}`TauCeti.demushkinWordTwoOdd` applied to $`f`, {lean}`n` and {lean}`x`
+({forward}`TauCeti.demushkinWordTwoOdd_eq_demushkinWordTwoOddTop`). -/
 def demushkinWordTwoOddTop (n : ℕ) (x : ℕ → H) : H :=
   x 0 ^ 2 * ((List.range (n / 2)).map fun i ↦ labuteComm (x (2 * i + 1)) (x (2 * i + 2))).prod
 
-/-- The defining equation of `TauCeti.demushkinWordTwoOddTop`. -/
+/-- The defining equation of {name}`TauCeti.demushkinWordTwoOddTop`. -/
 theorem demushkinWordTwoOddTop_def (n : ℕ) (x : ℕ → H) :
     demushkinWordTwoOddTop n x =
       x 0 ^ 2 *
         ((List.range (n / 2)).map fun i ↦ labuteComm (x (2 * i + 1)) (x (2 * i + 2))).prod :=
   (rfl)
 
-/-- The odd word at a finite level `f` is the odd word at level `f = ∞` on every tuple whose
-second entry has trivial `2^f`-th power, in particular when the second generator is out of
+/-- The odd word at a finite level {lean}`f` is the odd word at level $`f = \infty` on every tuple
+whose second entry has trivial $`2^f`-th power, in particular when the second generator is out of
 range. -/
 theorem demushkinWordTwoOdd_eq_demushkinWordTwoOddTop (f n : ℕ) {x : ℕ → H}
     (hx : x 1 ^ 2 ^ f = 1) : demushkinWordTwoOdd f n x = demushkinWordTwoOddTop n x := by
   rw [demushkinWordTwoOdd_def, demushkinWordTwoOddTop_def, hx, mul_one]
 
-/-- At rank one the odd word at level `f = ∞` is `x₁²`: the commutator product is empty. -/
+/-- At rank one the odd word at level $`f = \infty` is $`x_1^2`: the commutator product is empty. -/
 @[simp]
 theorem demushkinWordTwoOddTop_one (x : ℕ → H) : demushkinWordTwoOddTop 1 x = x 0 ^ 2 := by
   simp [demushkinWordTwoOddTop_def]
 
-/-- At rank zero the odd word at level `f = ∞` is `x₁²`: the commutator product is empty. -/
+/-- At rank zero the odd word at level $`f = \infty` is $`x_1^2`: the commutator product is empty.
+-/
 @[simp]
 theorem demushkinWordTwoOddTop_zero (x : ℕ → H) : demushkinWordTwoOddTop 0 x = x 0 ^ 2 := by
   simp [demushkinWordTwoOddTop_def]
 
-/-- The odd word `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{2m}, x_{2m+1})` on `2m + 1` letters is `x₁²` times
-the `q ≠ 2` word `x₂^{2^f} (x₂, x₃) ⋯ (x_{2m}, x_{2m+1})` on the `2m` letters `x₂, …, x_{2m+1}`,
-read on the tuple shifted by one. -/
+/-- The odd word $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{2m}, x_{2m+1})` on $`2m + 1` letters is
+$`x_1^2` times the $`q \ne 2` word $`x_2^{2^f} (x_2, x_3) \cdots (x_{2m}, x_{2m+1})` on the $`2m`
+letters $`x_2, \ldots, x_{2m+1}`, read on the tuple shifted by one. -/
 theorem demushkinWordTwoOdd_eq_sq_mul_demushkinWordNeTwo (f m : ℕ) (x : ℕ → H) :
     demushkinWordTwoOdd f (2 * m + 1) x =
       x 0 ^ 2 * demushkinWordNeTwo (2 ^ f) (2 * m) fun i ↦ x (i + 1) := by
@@ -205,9 +218,9 @@ theorem demushkinWordTwoOdd_eq_sq_mul_demushkinWordNeTwo (f m : ℕ) (x : ℕ �
   have h2 : 2 * m / 2 = m := by omega
   rw [demushkinWordTwoOdd_def, demushkinWordNeTwo_def, h1, h2, mul_assoc]
 
-/-- The odd word at level `f = ∞`, `x₁² (x₂, x₃) ⋯ (x_{2m}, x_{2m+1})` on `2m + 1` letters, is
-`x₁²` times the `q ≠ 2` word at `q = 0`, `(x₂, x₃) ⋯ (x_{2m}, x_{2m+1})`, on the `2m` letters
-`x₂, …, x_{2m+1}`, read on the tuple shifted by one. -/
+/-- The odd word at level $`f = \infty`, $`x_1^2 (x_2, x_3) \cdots (x_{2m}, x_{2m+1})` on $`2m + 1`
+letters, is $`x_1^2` times the $`q \ne 2` word at $`q = 0`, $`(x_2, x_3) \cdots (x_{2m}, x_{2m+1})`,
+on the $`2m` letters $`x_2, \ldots, x_{2m+1}`, read on the tuple shifted by one. -/
 theorem demushkinWordTwoOddTop_eq_sq_mul_demushkinWordNeTwo (m : ℕ) (x : ℕ → H) :
     demushkinWordTwoOddTop (2 * m + 1) x =
       x 0 ^ 2 * demushkinWordNeTwo 0 (2 * m) fun i ↦ x (i + 1) := by
@@ -215,19 +228,21 @@ theorem demushkinWordTwoOddTop_eq_sq_mul_demushkinWordNeTwo (m : ℕ) (x : ℕ �
   have h2 : 2 * m / 2 = m := by omega
   rw [demushkinWordTwoOddTop_def, demushkinWordNeTwo_def, h1, h2, pow_zero, one_mul]
 
-/-- The `q = 2`, `n` even normal-form word `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`,
-on an arbitrary tuple `x : ℕ → H`, with `x 0` playing the role of `x₁`. The exponent `2 + a` is
-a natural number standing for Labute's `2 + α`, `α ∈ 4ℤ₂`: on an arbitrary group only natural
-powers make sense, and no normal form is lost, because the presented pro-`2` group is determined
-up to isomorphism by `n` and the image of its orientation (Labute, Theorem 2), which depends on
-`α` only through `v₂(α)`: it is `{±1} × U^(f)` for `v₂(α) ≥ f` and `U^[v₂(α)]` otherwise
-(corollary to Labute's Theorem 4), so `a = 0` and `a = 2^g` with `2 ≤ g < f` already realize
-every class. The word has `n / 2 - 1` commutator factors after `(x₁, x₂)`. -/
+/-- The $`q = 2`, {lean}`n` even normal-form word
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`, on an arbitrary tuple
+$`x : \mathbb{N} \to H`, with {lean}`x 0` playing the role of $`x_1`. The exponent $`2 + a` is a
+natural number standing for Labute's $`2 + \alpha`, $`\alpha \in 4\mathbb{Z}_2`: on an arbitrary
+group only natural powers make sense, and no normal form is lost, because the presented pro-$`2`
+group is determined up to isomorphism by {lean}`n` and the image of its orientation (Labute, Theorem
+2), which depends on $`\alpha` only through $`v_2(\alpha)`: it is $`\{\pm 1\} \times U^{(f)}` for
+$`v_2(\alpha) \ge f` and $`U^{[v_2(\alpha)]}` otherwise (corollary to Labute's Theorem 4), so
+$`a = 0` and $`a = 2^g` with $`2 \le g < f` already realize every class. The word has $`n / 2 - 1`
+commutator factors after $`(x_1, x_2)`. -/
 def demushkinWordTwoEven (a f n : ℕ) (x : ℕ → H) : H :=
   x 0 ^ (2 + a) * labuteComm (x 0) (x 1) * x 2 ^ 2 ^ f *
     ((List.range (n / 2 - 1)).map fun i ↦ labuteComm (x (2 * i + 2)) (x (2 * i + 3))).prod
 
-/-- The defining equation of `TauCeti.demushkinWordTwoEven`. -/
+/-- The defining equation of {name}`TauCeti.demushkinWordTwoEven`. -/
 theorem demushkinWordTwoEven_def (a f n : ℕ) (x : ℕ → H) :
     demushkinWordTwoEven a f n x =
       x 0 ^ (2 + a) * labuteComm (x 0) (x 1) * x 2 ^ 2 ^ f *
@@ -235,45 +250,46 @@ theorem demushkinWordTwoEven_def (a f n : ℕ) (x : ℕ → H) :
           labuteComm (x (2 * i + 2)) (x (2 * i + 3))).prod :=
   (rfl)
 
-/-- The `q = 2` normal-form word of rank two, `x₁^{2+a} (x₁, x₂)`, on an arbitrary tuple
-`x : ℕ → H`, with `x 0` playing the role of `x₁`. It is the `n = 2` member of the even family
-with the factor `x₃^{2^f}` absent, Labute's level `f = ∞`, so it carries no level: on a tuple with
-`x 2 = 1` it agrees with `demushkinWordTwoEven a f 2 x` for every `f`
-(`TauCeti.demushkinWordTwoEven_two`). -/
+/-- The $`q = 2` normal-form word of rank two, $`x_1^{2+a} (x_1, x_2)`, on an arbitrary tuple
+$`x : \mathbb{N} \to H`, with {lean}`x 0` playing the role of $`x_1`. It is the $`n = 2` member of
+the even family with the factor $`x_3^{2^f}` absent, Labute's level $`f = \infty`, so it carries no
+level: on a tuple with {lean}`x 2 = 1` it agrees with {name}`TauCeti.demushkinWordTwoEven` applied
+to {lean}`a`, $`f`, $`2` and {lean}`x` for every $`f` ({forward}`TauCeti.demushkinWordTwoEven_two`).
+-/
 def demushkinWordTwoRankTwo (a : ℕ) (x : ℕ → H) : H :=
   x 0 ^ (2 + a) * labuteComm (x 0) (x 1)
 
-/-- The defining equation of `TauCeti.demushkinWordTwoRankTwo`. -/
+/-- The defining equation of {name}`TauCeti.demushkinWordTwoRankTwo`. -/
 theorem demushkinWordTwoRankTwo_def (a : ℕ) (x : ℕ → H) :
     demushkinWordTwoRankTwo a x = x 0 ^ (2 + a) * labuteComm (x 0) (x 1) :=
   (rfl)
 
-/-- At rank `2` the even word is the rank-two word: the factor `x₃^{2^f}` is `1` because the third
-generator is out of range, and the commutator product beyond `(x₁, x₂)` is empty. -/
+/-- At rank $`2` the even word is the rank-two word: the factor $`x_3^{2^f}` is $`1` because the
+third generator is out of range, and the commutator product beyond $`(x_1, x_2)` is empty. -/
 @[simp]
 theorem demushkinWordTwoEven_two (a f : ℕ) (x : ℕ → H) (hx : x 2 = 1) :
     demushkinWordTwoEven a f 2 x = demushkinWordTwoRankTwo a x := by
   simp [demushkinWordTwoEven_def, demushkinWordTwoRankTwo_def, hx]
 
-/-- The rank-two word `x₁^{2+a} (x₁, x₂)` is the `q ≠ 2` word at `q = 2 + a` on two generators,
-where that word has the single commutator factor `(x₁, x₂)`: Labute's level `f = ∞` of the even
-family at rank two is the `q ≠ 2` form with `q = 2 + α`. -/
+/-- The rank-two word $`x_1^{2+a} (x_1, x_2)` is the $`q \ne 2` word at $`q = 2 + a` on two
+generators, where that word has the single commutator factor $`(x_1, x_2)`: Labute's level
+$`f = \infty` of the even family at rank two is the $`q \ne 2` form with $`q = 2 + \alpha`. -/
 theorem demushkinWordTwoRankTwo_eq_demushkinWordNeTwo (a : ℕ) (x : ℕ → H) :
     demushkinWordTwoRankTwo a x = demushkinWordNeTwo (2 + a) 2 x := by
   simp [demushkinWordTwoRankTwo_def, demushkinWordNeTwo_def]
 
-/-- The `q ≠ 2` word lies in a normal subgroup `N` as soon as its power factor `x₁^q` and the left
-entries `x₁, x₃, …, x_{2m-1}` of its `m = n / 2` commutator factors do: a commutator with left
-entry in `N` lies in `N`. -/
+/-- The $`q \ne 2` word lies in a normal subgroup {lean}`N` as soon as its power factor $`x_1^q` and
+the left entries $`x_1, x_3, \ldots, x_{2m-1}` of its $`m = n / 2` commutator factors do: a
+commutator with left entry in {lean}`N` lies in {lean}`N`. -/
 theorem demushkinWordNeTwo_mem {N : Subgroup H} [N.Normal] (q n : ℕ) {x : ℕ → H}
     (h₀ : x 0 ^ q ∈ N) (hx : ∀ i < n / 2, x (2 * i) ∈ N) : demushkinWordNeTwo q n x ∈ N :=
   mul_mem h₀ <| Subgroup.list_prod_mem _ <| by
     simpa only [List.forall_mem_map, List.mem_range] using
       fun i hi ↦ labuteComm_mem_of_mem_left (hx i hi) _
 
-/-- The `q = 2`, `n` odd word lies in a normal subgroup `N` as soon as its power factors `x₁²`,
-`x₂^{2^f}` and the left entries `x₂, x₄, …, x_{2m}` of its `m = n / 2` commutator factors do: a
-commutator with left entry in `N` lies in `N`. -/
+/-- The $`q = 2`, {lean}`n` odd word lies in a normal subgroup {lean}`N` as soon as its power
+factors $`x_1^2`, $`x_2^{2^f}` and the left entries $`x_2, x_4, \ldots, x_{2m}` of its $`m = n / 2`
+commutator factors do: a commutator with left entry in {lean}`N` lies in {lean}`N`. -/
 theorem demushkinWordTwoOdd_mem {N : Subgroup H} [N.Normal] (f n : ℕ) {x : ℕ → H}
     (h₀ : x 0 ^ 2 ∈ N) (h₁ : x 1 ^ 2 ^ f ∈ N) (hx : ∀ i < n / 2, x (2 * i + 1) ∈ N) :
     demushkinWordTwoOdd f n x ∈ N :=
@@ -281,20 +297,20 @@ theorem demushkinWordTwoOdd_mem {N : Subgroup H} [N.Normal] (f n : ℕ) {x : ℕ
     simpa only [List.forall_mem_map, List.mem_range] using
       fun i hi ↦ labuteComm_mem_of_mem_left (hx i hi) _
 
-/-- The `q = 2`, `n` odd word at level `f = ∞` lies in a normal subgroup `N` as soon as its power
-factor `x₁²` and the left entries `x₂, x₄, …, x_{2m}` of its `m = n / 2` commutator factors do: a
-commutator with left entry in `N` lies in `N`. -/
+/-- The $`q = 2`, {lean}`n` odd word at level $`f = \infty` lies in a normal subgroup {lean}`N` as
+soon as its power factor $`x_1^2` and the left entries $`x_2, x_4, \ldots, x_{2m}` of its
+$`m = n / 2` commutator factors do: a commutator with left entry in {lean}`N` lies in {lean}`N`. -/
 theorem demushkinWordTwoOddTop_mem {N : Subgroup H} [N.Normal] (n : ℕ) {x : ℕ → H}
     (h₀ : x 0 ^ 2 ∈ N) (hx : ∀ i < n / 2, x (2 * i + 1) ∈ N) : demushkinWordTwoOddTop n x ∈ N :=
   mul_mem h₀ <| Subgroup.list_prod_mem _ <| by
     simpa only [List.forall_mem_map, List.mem_range] using
       fun i hi ↦ labuteComm_mem_of_mem_left (hx i hi) _
 
-/-- The `q = 2`, `n` even word lies in a normal subgroup `N` as soon as `x₁`, the left entry of
-its first commutator `(x₁, x₂)`, its power factor `x₃^{2^f}` and the left entries
-`x₃, x₅, …, x_{2m-1}` of its `m - 1 = n / 2 - 1` further commutator factors do: a commutator with
-left entry in `N` lies in `N`. For `n ≤ 3` there is no further commutator, and the last
-hypothesis is vacuous. -/
+/-- The $`q = 2`, {lean}`n` even word lies in a normal subgroup {lean}`N` as soon as $`x_1`, the
+left entry of its first commutator $`(x_1, x_2)`, its power factor $`x_3^{2^f}` and the left entries
+$`x_3, x_5, \ldots, x_{2m-1}` of its $`m - 1 = n / 2 - 1` further commutator factors do: a
+commutator with left entry in {lean}`N` lies in {lean}`N`. For $`n \le 3` there is no further
+commutator, and the last hypothesis is vacuous. -/
 theorem demushkinWordTwoEven_mem {N : Subgroup H} [N.Normal] (a f n : ℕ) {x : ℕ → H}
     (h₀ : x 0 ∈ N) (h₂ : x 2 ^ 2 ^ f ∈ N) (hx : ∀ i < n / 2 - 1, x (2 * i + 2) ∈ N) :
     demushkinWordTwoEven a f n x ∈ N :=
@@ -303,43 +319,44 @@ theorem demushkinWordTwoEven_mem {N : Subgroup H} [N.Normal] (a f n : ℕ) {x : 
       simpa only [List.forall_mem_map, List.mem_range] using
         fun i hi ↦ labuteComm_mem_of_mem_left (hx i hi) _
 
-/-- The rank-two `q = 2` word lies in a normal subgroup `N` as soon as `x₁`, the left entry of
-its commutator `(x₁, x₂)`, does. -/
+/-- The rank-two $`q = 2` word lies in a normal subgroup {lean}`N` as soon as $`x_1`, the left entry
+of its commutator $`(x_1, x_2)`, does. -/
 theorem demushkinWordTwoRankTwo_mem {N : Subgroup H} [N.Normal] (a : ℕ) {x : ℕ → H}
     (h₀ : x 0 ∈ N) : demushkinWordTwoRankTwo a x ∈ N :=
   mul_mem (pow_mem h₀ _) (labuteComm_mem_of_mem_left h₀ _)
 
 variable {K F : Type*} [Group K] [FunLike F H K] [MonoidHomClass F H K] (φ : F)
 
-/-- A homomorphism reads the `q ≠ 2` word on the image tuple. -/
+/-- A homomorphism reads the $`q \ne 2` word on the image tuple. -/
 @[simp]
 theorem map_demushkinWordNeTwo (q n : ℕ) (x : ℕ → H) :
     φ (demushkinWordNeTwo q n x) = demushkinWordNeTwo q n (φ ∘ x) := by
   simp only [demushkinWordNeTwo_def, map_mul, map_pow, map_list_prod, List.map_map,
     Function.comp_def, map_labuteComm]
 
-/-- A homomorphism reads the `q = 2`, `n` odd word on the image tuple. -/
+/-- A homomorphism reads the $`q = 2`, {lean}`n` odd word on the image tuple. -/
 @[simp]
 theorem map_demushkinWordTwoOdd (f n : ℕ) (x : ℕ → H) :
     φ (demushkinWordTwoOdd f n x) = demushkinWordTwoOdd f n (φ ∘ x) := by
   simp only [demushkinWordTwoOdd_def, map_mul, map_pow, map_list_prod, List.map_map,
     Function.comp_def, map_labuteComm]
 
-/-- A homomorphism reads the `q = 2`, `n` odd word at level `f = ∞` on the image tuple. -/
+/-- A homomorphism reads the $`q = 2`, {lean}`n` odd word at level $`f = \infty` on the image tuple.
+-/
 @[simp]
 theorem map_demushkinWordTwoOddTop (n : ℕ) (x : ℕ → H) :
     φ (demushkinWordTwoOddTop n x) = demushkinWordTwoOddTop n (φ ∘ x) := by
   simp only [demushkinWordTwoOddTop_def, map_mul, map_pow, map_list_prod, List.map_map,
     Function.comp_def, map_labuteComm]
 
-/-- A homomorphism reads the `q = 2`, `n` even word on the image tuple. -/
+/-- A homomorphism reads the $`q = 2`, {lean}`n` even word on the image tuple. -/
 @[simp]
 theorem map_demushkinWordTwoEven (a f n : ℕ) (x : ℕ → H) :
     φ (demushkinWordTwoEven a f n x) = demushkinWordTwoEven a f n (φ ∘ x) := by
   simp only [demushkinWordTwoEven_def, map_mul, map_pow, map_list_prod, List.map_map,
     Function.comp_def, map_labuteComm]
 
-/-- A homomorphism reads the rank-two `q = 2` word on the image tuple. -/
+/-- A homomorphism reads the rank-two $`q = 2` word on the image tuple. -/
 @[simp]
 theorem map_demushkinWordTwoRankTwo (a : ℕ) (x : ℕ → H) :
     φ (demushkinWordTwoRankTwo a x) = demushkinWordTwoRankTwo a (φ ∘ x) := by
@@ -347,31 +364,31 @@ theorem map_demushkinWordTwoRankTwo (a : ℕ) (x : ℕ → H) :
 
 variable {A : Type*} [CommGroup A]
 
-/-- In a commutative group the `q ≠ 2` word is `x₁^q`. -/
+/-- In a commutative group the $`q \ne 2` word is $`x_1^q`. -/
 @[simp]
 theorem demushkinWordNeTwo_eq_of_commGroup (q n : ℕ) (x : ℕ → A) :
     demushkinWordNeTwo q n x = x 0 ^ q := by
   simp [demushkinWordNeTwo_def]
 
-/-- In a commutative group the `q = 2`, `n` odd word is `x₁² x₂^{2^f}`. -/
+/-- In a commutative group the $`q = 2`, {lean}`n` odd word is $`x_1^2 x_2^{2^f}`. -/
 @[simp]
 theorem demushkinWordTwoOdd_eq_of_commGroup (f n : ℕ) (x : ℕ → A) :
     demushkinWordTwoOdd f n x = x 0 ^ 2 * x 1 ^ 2 ^ f := by
   simp [demushkinWordTwoOdd_def]
 
-/-- In a commutative group the `q = 2`, `n` odd word at level `f = ∞` is `x₁²`. -/
+/-- In a commutative group the $`q = 2`, {lean}`n` odd word at level $`f = \infty` is $`x_1^2`. -/
 @[simp]
 theorem demushkinWordTwoOddTop_eq_of_commGroup (n : ℕ) (x : ℕ → A) :
     demushkinWordTwoOddTop n x = x 0 ^ 2 := by
   simp [demushkinWordTwoOddTop_def]
 
-/-- In a commutative group the `q = 2`, `n` even word is `x₁^{2+a} x₃^{2^f}`. -/
+/-- In a commutative group the $`q = 2`, {lean}`n` even word is $`x_1^{2+a} x_3^{2^f}`. -/
 @[simp]
 theorem demushkinWordTwoEven_eq_of_commGroup (a f n : ℕ) (x : ℕ → A) :
     demushkinWordTwoEven a f n x = x 0 ^ (2 + a) * x 2 ^ 2 ^ f := by
   simp [demushkinWordTwoEven_def]
 
-/-- In a commutative group the rank-two `q = 2` word is `x₁^{2+a}`. -/
+/-- In a commutative group the rank-two $`q = 2` word is $`x_1^{2+a}`. -/
 @[simp]
 theorem demushkinWordTwoRankTwo_eq_of_commGroup (a : ℕ) (x : ℕ → A) :
     demushkinWordTwoRankTwo a x = x 0 ^ (2 + a) := by
@@ -379,66 +396,66 @@ theorem demushkinWordTwoRankTwo_eq_of_commGroup (a : ℕ) (x : ℕ → A) :
 
 variable {G : Type*} [Group G] {F' : Type*} [FunLike F' G A] [MonoidHomClass F' G A] (χ : F')
 
-/-- A character into a commutative group whose value on `x₁` has trivial `q`-th power kills the
-`q ≠ 2` word. -/
+/-- A character into a commutative group whose value on $`x_1` has trivial {lean}`q`-th power kills
+the $`q \ne 2` word. -/
 theorem map_demushkinWordNeTwo_eq_one (q n : ℕ) {x : ℕ → G} (h₀ : χ (x 0) ^ q = 1) :
     χ (demushkinWordNeTwo q n x) = 1 := by
   rw [map_demushkinWordNeTwo, demushkinWordNeTwo_eq_of_commGroup, Function.comp_apply, h₀]
 
-/-- A character into a commutative group whose value on `x₁` squares to `1` and whose value on
-`x₂` has trivial `2^f`-th power kills the `q = 2`, `n` odd word. -/
+/-- A character into a commutative group whose value on $`x_1` squares to $`1` and whose value on
+$`x_2` has trivial $`2^f`-th power kills the $`q = 2`, {lean}`n` odd word. -/
 theorem map_demushkinWordTwoOdd_eq_one (f n : ℕ) {x : ℕ → G} (h₀ : χ (x 0) ^ 2 = 1)
     (h₁ : χ (x 1) ^ 2 ^ f = 1) : χ (demushkinWordTwoOdd f n x) = 1 := by
   rw [map_demushkinWordTwoOdd, demushkinWordTwoOdd_eq_of_commGroup, Function.comp_apply,
     Function.comp_apply, h₀, h₁, one_mul]
 
-/-- A character into a commutative group whose value on `x₁` squares to `1` kills the `q = 2`,
-`n` odd word at level `f = ∞`. -/
+/-- A character into a commutative group whose value on $`x_1` squares to $`1` kills the $`q = 2`,
+{lean}`n` odd word at level $`f = \infty`. -/
 theorem map_demushkinWordTwoOddTop_eq_one (n : ℕ) {x : ℕ → G} (h₀ : χ (x 0) ^ 2 = 1) :
     χ (demushkinWordTwoOddTop n x) = 1 := by
   rw [map_demushkinWordTwoOddTop, demushkinWordTwoOddTop_eq_of_commGroup, Function.comp_apply, h₀]
 
-/-- A character into a commutative group whose value on `x₁` has trivial `(2 + a)`-th power and
-whose value on `x₃` has trivial `2^f`-th power kills the `q = 2`, `n` even word. -/
+/-- A character into a commutative group whose value on $`x_1` has trivial $`(2 + a)`-th power and
+whose value on $`x_3` has trivial $`2^f`-th power kills the $`q = 2`, {lean}`n` even word. -/
 theorem map_demushkinWordTwoEven_eq_one (a f n : ℕ) {x : ℕ → G} (h₀ : χ (x 0) ^ (2 + a) = 1)
     (h₂ : χ (x 2) ^ 2 ^ f = 1) : χ (demushkinWordTwoEven a f n x) = 1 := by
   rw [map_demushkinWordTwoEven, demushkinWordTwoEven_eq_of_commGroup, Function.comp_apply,
     Function.comp_apply, h₀, h₂, one_mul]
 
-/-- A character into a commutative group whose value on `x₁` has trivial `(2 + a)`-th power kills
-the rank-two `q = 2` word. -/
+/-- A character into a commutative group whose value on $`x_1` has trivial $`(2 + a)`-th power kills
+the rank-two $`q = 2` word. -/
 theorem map_demushkinWordTwoRankTwo_eq_one (a : ℕ) {x : ℕ → G} (h₀ : χ (x 0) ^ (2 + a) = 1) :
     χ (demushkinWordTwoRankTwo a x) = 1 := by
   rw [map_demushkinWordTwoRankTwo, demushkinWordTwoRankTwo_eq_of_commGroup, Function.comp_apply,
     h₀]
 
-/-- The `q ≠ 2` word lies in the kernel of a character into a commutative group whose value on
-`x₁` has trivial `q`-th power. -/
+/-- The $`q \ne 2` word lies in the kernel of a character into a commutative group whose value on
+$`x_1` has trivial {lean}`q`-th power. -/
 theorem demushkinWordNeTwo_mem_ker (q n : ℕ) {x : ℕ → G} (h₀ : χ (x 0) ^ q = 1) :
     demushkinWordNeTwo q n x ∈ MonoidHom.ker (χ : G →* A) :=
   MonoidHom.mem_ker.mpr (map_demushkinWordNeTwo_eq_one χ q n h₀)
 
-/-- The `q = 2`, `n` odd word lies in the kernel of a character into a commutative group whose
-value on `x₁` squares to `1` and whose value on `x₂` has trivial `2^f`-th power. -/
+/-- The $`q = 2`, {lean}`n` odd word lies in the kernel of a character into a commutative group
+whose value on $`x_1` squares to $`1` and whose value on $`x_2` has trivial $`2^f`-th power. -/
 theorem demushkinWordTwoOdd_mem_ker (f n : ℕ) {x : ℕ → G} (h₀ : χ (x 0) ^ 2 = 1)
     (h₁ : χ (x 1) ^ 2 ^ f = 1) : demushkinWordTwoOdd f n x ∈ MonoidHom.ker (χ : G →* A) :=
   MonoidHom.mem_ker.mpr (map_demushkinWordTwoOdd_eq_one χ f n h₀ h₁)
 
-/-- The `q = 2`, `n` odd word at level `f = ∞` lies in the kernel of a character into a
-commutative group whose value on `x₁` squares to `1`. -/
+/-- The $`q = 2`, {lean}`n` odd word at level $`f = \infty` lies in the kernel of a character into a
+commutative group whose value on $`x_1` squares to $`1`. -/
 theorem demushkinWordTwoOddTop_mem_ker (n : ℕ) {x : ℕ → G} (h₀ : χ (x 0) ^ 2 = 1) :
     demushkinWordTwoOddTop n x ∈ MonoidHom.ker (χ : G →* A) :=
   MonoidHom.mem_ker.mpr (map_demushkinWordTwoOddTop_eq_one χ n h₀)
 
-/-- The `q = 2`, `n` even word lies in the kernel of a character into a commutative group whose
-value on `x₁` has trivial `(2 + a)`-th power and whose value on `x₃` has trivial `2^f`-th
-power. -/
+/-- The $`q = 2`, {lean}`n` even word lies in the kernel of a character into a commutative group
+whose value on $`x_1` has trivial $`(2 + a)`-th power and whose value on $`x_3` has trivial
+$`2^f`-th power. -/
 theorem demushkinWordTwoEven_mem_ker (a f n : ℕ) {x : ℕ → G} (h₀ : χ (x 0) ^ (2 + a) = 1)
     (h₂ : χ (x 2) ^ 2 ^ f = 1) : demushkinWordTwoEven a f n x ∈ MonoidHom.ker (χ : G →* A) :=
   MonoidHom.mem_ker.mpr (map_demushkinWordTwoEven_eq_one χ a f n h₀ h₂)
 
-/-- The rank-two `q = 2` word lies in the kernel of a character into a commutative group whose
-value on `x₁` has trivial `(2 + a)`-th power. -/
+/-- The rank-two $`q = 2` word lies in the kernel of a character into a commutative group whose
+value on $`x_1` has trivial $`(2 + a)`-th power. -/
 theorem demushkinWordTwoRankTwo_mem_ker (a : ℕ) {x : ℕ → G} (h₀ : χ (x 0) ^ (2 + a) = 1) :
     demushkinWordTwoRankTwo a x ∈ MonoidHom.ker (χ : G →* A) :=
   MonoidHom.mem_ker.mpr (map_demushkinWordTwoRankTwo_eq_one χ a h₀)
@@ -451,8 +468,8 @@ section Relation
 
 variable (p : ℕ)
 
-/-- The `ℕ`-indexed generators of the `q ≠ 2` normal-form presentation satisfy its defining
-relation `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n) = 1`. -/
+/-- The $`\mathbb{N}`-indexed generators of the $`q \ne 2` normal-form presentation satisfy its
+defining relation $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n) = 1`. -/
 @[simp]
 theorem demushkinWordNeTwo_presentedProPGen_eq_one (q n : ℕ) :
     demushkinWordNeTwo q n (presentedProPGen p n {demushkinWordNeTwo q n (freeProPGen p n)}) =
@@ -460,8 +477,8 @@ theorem demushkinWordNeTwo_presentedProPGen_eq_one (q n : ℕ) :
   rw [← presentedProP.mk_comp_freeProPGen, ← map_demushkinWordNeTwo]
   exact presentedProP.mk_relator _ (Set.mem_singleton _)
 
-/-- The `ℕ`-indexed generators of the `q = 2`, `n` odd normal-form presentation satisfy its
-defining relation `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n) = 1`. -/
+/-- The $`\mathbb{N}`-indexed generators of the $`q = 2`, {lean}`n` odd normal-form presentation
+satisfy its defining relation $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n) = 1`. -/
 @[simp]
 theorem demushkinWordTwoOdd_presentedProPGen_eq_one (f n : ℕ) :
     demushkinWordTwoOdd f n (presentedProPGen p n {demushkinWordTwoOdd f n (freeProPGen p n)}) =
@@ -469,8 +486,8 @@ theorem demushkinWordTwoOdd_presentedProPGen_eq_one (f n : ℕ) :
   rw [← presentedProP.mk_comp_freeProPGen, ← map_demushkinWordTwoOdd]
   exact presentedProP.mk_relator _ (Set.mem_singleton _)
 
-/-- The `ℕ`-indexed generators of the `q = 2`, `n` odd normal-form presentation at level `f = ∞`
-satisfy its defining relation `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n) = 1`. -/
+/-- The $`\mathbb{N}`-indexed generators of the $`q = 2`, {lean}`n` odd normal-form presentation at
+level $`f = \infty` satisfy its defining relation $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n) = 1`. -/
 @[simp]
 theorem demushkinWordTwoOddTop_presentedProPGen_eq_one (n : ℕ) :
     demushkinWordTwoOddTop n (presentedProPGen p n {demushkinWordTwoOddTop n (freeProPGen p n)}) =
@@ -478,8 +495,9 @@ theorem demushkinWordTwoOddTop_presentedProPGen_eq_one (n : ℕ) :
   rw [← presentedProP.mk_comp_freeProPGen, ← map_demushkinWordTwoOddTop]
   exact presentedProP.mk_relator _ (Set.mem_singleton _)
 
-/-- The `ℕ`-indexed generators of the `q = 2`, `n` even normal-form presentation satisfy its
-defining relation `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n) = 1`. -/
+/-- The $`\mathbb{N}`-indexed generators of the $`q = 2`, {lean}`n` even normal-form presentation
+satisfy its defining relation
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n) = 1`. -/
 @[simp]
 theorem demushkinWordTwoEven_presentedProPGen_eq_one (a f n : ℕ) :
     demushkinWordTwoEven a f n
@@ -487,8 +505,8 @@ theorem demushkinWordTwoEven_presentedProPGen_eq_one (a f n : ℕ) :
   rw [← presentedProP.mk_comp_freeProPGen, ← map_demushkinWordTwoEven]
   exact presentedProP.mk_relator _ (Set.mem_singleton _)
 
-/-- The `ℕ`-indexed generators of the rank-two `q = 2` normal-form presentation satisfy its
-defining relation `x₁^{2+a} (x₁, x₂) = 1`. -/
+/-- The $`\mathbb{N}`-indexed generators of the rank-two $`q = 2` normal-form presentation satisfy
+its defining relation $`x_1^{2+a} (x_1, x_2) = 1`. -/
 @[simp]
 theorem demushkinWordTwoRankTwo_presentedProPGen_eq_one (a : ℕ) :
     demushkinWordTwoRankTwo a
@@ -504,30 +522,31 @@ section Frattini
 
 variable {H : Type*} [Group H] [TopologicalSpace H]
 
-/-- For `p ∣ q`, the `q ≠ 2` word lies in the pro-`p` Frattini subgroup: `x₁^q` is a `p`-th power
-and the remaining factors are commutators. This covers `q = 0`. -/
+/-- For $`p \mid q`, the $`q \ne 2` word lies in the pro-{lean}`p` Frattini subgroup: $`x_1^q` is a
+{lean}`p`-th power and the remaining factors are commutators. This covers $`q = 0`. -/
 theorem demushkinWordNeTwo_mem_proPFrattini {p q : ℕ} (hp : p.Prime) (hq : p ∣ q) (n : ℕ)
     (x : ℕ → H) : demushkinWordNeTwo q n x ∈ proPFrattini p H := by
   refine mul_mem (pow_mem_proPFrattini_of_dvd hq _) (Subgroup.list_prod_mem _ ?_)
   simpa only [List.forall_mem_map] using fun i _ ↦ labuteComm_mem_proPFrattini hp _ _
 
-/-- For `f ≥ 1`, the `q = 2`, `n` odd word lies in the pro-`2` Frattini subgroup: `x₁²` and
-`x₂^{2^f}` are squares and the remaining factors are commutators. -/
+/-- For $`f \ge 1`, the $`q = 2`, {lean}`n` odd word lies in the pro-$`2` Frattini subgroup:
+$`x_1^2` and $`x_2^{2^f}` are squares and the remaining factors are commutators. -/
 theorem demushkinWordTwoOdd_mem_proPFrattini {f : ℕ} (hf : 0 < f) (n : ℕ) (x : ℕ → H) :
     demushkinWordTwoOdd f n x ∈ proPFrattini 2 H := by
   refine mul_mem (mul_mem (pow_mem_proPFrattini _)
     (pow_mem_proPFrattini_of_dvd (dvd_pow_self 2 hf.ne') _)) (Subgroup.list_prod_mem _ ?_)
   simpa only [List.forall_mem_map] using fun i _ ↦ labuteComm_mem_proPFrattini Nat.prime_two _ _
 
-/-- The `q = 2`, `n` odd word at level `f = ∞` lies in the pro-`2` Frattini subgroup: `x₁²` is a
-square and the remaining factors are commutators. -/
+/-- The $`q = 2`, {lean}`n` odd word at level $`f = \infty` lies in the pro-$`2` Frattini subgroup:
+$`x_1^2` is a square and the remaining factors are commutators. -/
 theorem demushkinWordTwoOddTop_mem_proPFrattini (n : ℕ) (x : ℕ → H) :
     demushkinWordTwoOddTop n x ∈ proPFrattini 2 H := by
   refine mul_mem (pow_mem_proPFrattini _) (Subgroup.list_prod_mem _ ?_)
   simpa only [List.forall_mem_map] using fun i _ ↦ labuteComm_mem_proPFrattini Nat.prime_two _ _
 
-/-- For `a` even and `f ≥ 1`, the `q = 2`, `n` even word lies in the pro-`2` Frattini subgroup:
-`x₁^{2+a}` and `x₃^{2^f}` are squares and the remaining factors are commutators. -/
+/-- For {lean}`a` even and $`f \ge 1`, the $`q = 2`, {lean}`n` even word lies in the pro-$`2`
+Frattini subgroup: $`x_1^{2+a}` and $`x_3^{2^f}` are squares and the remaining factors are
+commutators. -/
 theorem demushkinWordTwoEven_mem_proPFrattini {a f : ℕ} (ha : 2 ∣ a) (hf : 0 < f) (n : ℕ)
     (x : ℕ → H) : demushkinWordTwoEven a f n x ∈ proPFrattini 2 H := by
   refine mul_mem (mul_mem (mul_mem (pow_mem_proPFrattini_of_dvd (dvd_add (dvd_refl 2) ha) _)
@@ -535,8 +554,8 @@ theorem demushkinWordTwoEven_mem_proPFrattini {a f : ℕ} (ha : 2 ∣ a) (hf : 0
     (pow_mem_proPFrattini_of_dvd (dvd_pow_self 2 hf.ne') _)) (Subgroup.list_prod_mem _ ?_)
   simpa only [List.forall_mem_map] using fun i _ ↦ labuteComm_mem_proPFrattini Nat.prime_two _ _
 
-/-- For `a` even, the rank-two `q = 2` word lies in the pro-`2` Frattini subgroup: `x₁^{2+a}` is a
-square and `(x₁, x₂)` is a commutator. -/
+/-- For {lean}`a` even, the rank-two $`q = 2` word lies in the pro-$`2` Frattini subgroup:
+$`x_1^{2+a}` is a square and $`(x_1, x_2)` is a commutator. -/
 theorem demushkinWordTwoRankTwo_mem_proPFrattini {a : ℕ} (ha : 2 ∣ a) (x : ℕ → H) :
     demushkinWordTwoRankTwo a x ∈ proPFrattini 2 H :=
   mul_mem (pow_mem_proPFrattini_of_dvd (dvd_add (dvd_refl 2) ha) _)
@@ -550,8 +569,9 @@ section Minimal
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **The `q ≠ 2` normal-form presentation is minimal**: for `p ∣ q`, the pro-`p` group presented
-on `n` generators by `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` has topological generator rank `n`. -/
+/-- *The $`q \ne 2` normal-form presentation is minimal*: for $`p \mid q`, the pro-{lean}`p` group
+presented on {lean}`n` generators by $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` has topological
+generator rank {lean}`n`. -/
 theorem topologicalGeneratorRankNat_presentedProP_demushkinWordNeTwo {q : ℕ} (hq : p ∣ q)
     (n : ℕ) :
     topologicalGeneratorRankNat
@@ -561,9 +581,9 @@ theorem topologicalGeneratorRankNat_presentedProP_demushkinWordNeTwo {q : ℕ} (
     {demushkinWordNeTwo q n (freeProPGen p n)}).mpr
     (Set.singleton_subset_iff.mpr (demushkinWordNeTwo_mem_proPFrattini Fact.out hq n _))
 
-/-- **The `q = 2`, `n` odd normal-form presentation is minimal**: for `f ≥ 1`, the pro-`2` group
-presented on `n` generators by `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)` has topological generator
-rank `n`. -/
+/-- *The $`q = 2`, {lean}`n` odd normal-form presentation is minimal*: for $`f \ge 1`, the pro-$`2`
+group presented on {lean}`n` generators by $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)` has
+topological generator rank {lean}`n`. -/
 theorem topologicalGeneratorRankNat_presentedProP_demushkinWordTwoOdd {f : ℕ} (hf : 0 < f)
     (n : ℕ) :
     topologicalGeneratorRankNat
@@ -573,9 +593,9 @@ theorem topologicalGeneratorRankNat_presentedProP_demushkinWordTwoOdd {f : ℕ} 
     {demushkinWordTwoOdd f n (freeProPGen 2 n)}).mpr
     (Set.singleton_subset_iff.mpr (demushkinWordTwoOdd_mem_proPFrattini hf n _))
 
-/-- **The `q = 2`, `n` odd normal-form presentation at level `f = ∞` is minimal**: the pro-`2`
-group presented on `n` generators by `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` has topological generator
-rank `n`. -/
+/-- *The $`q = 2`, {lean}`n` odd normal-form presentation at level $`f = \infty` is minimal*: the
+pro-$`2` group presented on {lean}`n` generators by $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` has
+topological generator rank {lean}`n`. -/
 theorem topologicalGeneratorRankNat_presentedProP_demushkinWordTwoOddTop (n : ℕ) :
     topologicalGeneratorRankNat
       (presentedProP 2 (Fin n) {demushkinWordTwoOddTop n (freeProPGen 2 n)})
@@ -584,9 +604,10 @@ theorem topologicalGeneratorRankNat_presentedProP_demushkinWordTwoOddTop (n : �
     {demushkinWordTwoOddTop n (freeProPGen 2 n)}).mpr
     (Set.singleton_subset_iff.mpr (demushkinWordTwoOddTop_mem_proPFrattini n _))
 
-/-- **The `q = 2`, `n` even normal-form presentation is minimal**: for `a` even and `f ≥ 1`, the
-pro-`2` group presented on `n` generators by `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`
-has topological generator rank `n`. -/
+/-- *The $`q = 2`, {lean}`n` even normal-form presentation is minimal*: for {lean}`a` even and
+$`f \ge 1`, the pro-$`2` group presented on {lean}`n` generators by
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` has topological generator rank
+{lean}`n`. -/
 theorem topologicalGeneratorRankNat_presentedProP_demushkinWordTwoEven {a f : ℕ} (ha : 2 ∣ a)
     (hf : 0 < f) (n : ℕ) :
     topologicalGeneratorRankNat
@@ -596,8 +617,8 @@ theorem topologicalGeneratorRankNat_presentedProP_demushkinWordTwoEven {a f : �
     {demushkinWordTwoEven a f n (freeProPGen 2 n)}).mpr
     (Set.singleton_subset_iff.mpr (demushkinWordTwoEven_mem_proPFrattini ha hf n _))
 
-/-- **The rank-two `q = 2` normal-form presentation is minimal**: for `a` even, the pro-`2` group
-presented on two generators by `x₁^{2+a} (x₁, x₂)` has topological generator rank `2`. -/
+/-- *The rank-two $`q = 2` normal-form presentation is minimal*: for {lean}`a` even, the pro-$`2`
+group presented on two generators by $`x_1^{2+a} (x_1, x_2)` has topological generator rank $`2`. -/
 theorem topologicalGeneratorRankNat_presentedProP_demushkinWordTwoRankTwo {a : ℕ} (ha : 2 ∣ a) :
     topologicalGeneratorRankNat
       (presentedProP 2 (Fin 2) {demushkinWordTwoRankTwo a (freeProPGen 2 2)})

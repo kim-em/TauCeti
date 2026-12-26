@@ -9,48 +9,65 @@ public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.Algebra.Lie.Basic
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.PadicModule
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The graded Lie ring of the lower `p`-series
+# The graded Lie ring of the lower $`p`-series
 
-For a topological group `G` and `p : ℕ`, the graded pieces `gr_k(G) = λ_k ⧸ λ_{k+1}` of the lower
-`p`-series carry the bracket `TauCeti.gradedBracket p G j k : gr_j(G) →+ gr_k(G) →+ gr_{j+k+1}(G)`
-induced by the group commutator, alternating and satisfying the Jacobi identity degree by degree.
-This file assembles these brackets into a Lie ring structure on the direct sum
+For a topological group $`G` and $`p : \mathbb{N}`, the graded pieces
+$`\operatorname{gr}_k(G) = \lambda_k / \lambda_{k+1}` of the lower $`p`-series carry the bracket
+{name}`TauCeti.gradedBracket`, an additive bilinear map
+$`\operatorname{gr}_j(G) \to_{+} \operatorname{gr}_k(G) \to_{+}
+\operatorname{gr}_{j+k+1}(G)` induced by the group commutator, alternating and satisfying the
+Jacobi identity degree by degree. This file assembles these brackets into a Lie ring
+structure on the direct sum
 
-  `⨁ k, gr_k(G)`,
+  $`\bigoplus k, gr_k(G)`,
 
-on which the bracket of homogeneous elements of degrees `j` and `k` is their graded bracket, of
-degree `j + k + 1` (`TauCeti.of_lie_of`); the shift by one is because the series is `0`-based.
-Every graded piece is killed by `p`, so the direct sum is a Lie algebra over `ZMod p`. For `p = 0`
-this is the graded Lie ring `⨁ n, γ_n(G) ⧸ γ_{n+1}(G)` of the closed lower central series, whose
-pieces are `TauCeti.lcsGradedPiece G n = gradedPiece 0 G n`, as a Lie algebra over `ZMod 0 = ℤ`.
+on which the bracket of homogeneous elements of degrees $`j` and $`k` is their graded bracket, of
+degree $`j + k + 1` ({forward}`TauCeti.of_lie_of`); the shift by one is because the series is
+$`0`-based. Every graded piece is killed by $`p`, so the direct sum is a Lie algebra over
+{forward_lean}`ZMod p`. For $`p = 0` this is the graded Lie ring
+$`\bigoplus n, \gamma_n(G) / \gamma_{n+1}(G)` of the closed lower central series, whose pieces
+{name (scope := "TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Closed")}`TauCeti.lcsGradedPiece`
+of $`G` at $`n` are by definition {name}`TauCeti.gradedPiece` at $`p = 0`, as a Lie
+algebra over {lean}`ZMod 0 = ℤ`.
 
-A continuous homomorphism `G →* H` induces a Lie algebra homomorphism of the graded Lie rings
-(`TauCeti.gradedLieHom`), functorially.
+A continuous homomorphism from $`G` to $`H` induces a Lie algebra homomorphism of the graded Lie
+rings ({forward}`TauCeti.gradedLieHom`), functorially.
 
-When `G` is a pro-`ℓ` group for a prime `ℓ`, each graded piece is an abelian pro-`ℓ` group, hence a
-`ℤ_ℓ`-module (`TauCeti.IsProP.gradedPieceModule`), and the graded bracket is `ℤ_ℓ`-bilinear. The
-direct sum of these modules is then a Lie algebra over `ℤ_ℓ` (`TauCeti.IsProP.gradedLieAlgebra`).
+When $`G` is a pro-$`\mathcal{l}` group for a prime $`\mathcal{l}`, each graded piece is an abelian
+pro-$`\mathcal{l}` group, hence a $`\mathbb{Z}_{\mathcal{l}}`-module
+({name}`TauCeti.IsProP.gradedPieceModule`), and the graded bracket is
+$`\mathbb{Z}_{\mathcal{l}}`-bilinear. The direct sum of these modules is then a Lie algebra over
+$`\mathbb{Z}_{\mathcal{l}}` ({forward}`TauCeti.IsProP.gradedLieAlgebra`).
 
 ## Main definitions
 
-* The `LieRing (⨁ k, gradedPiece p G k)` and `LieAlgebra (ZMod p) (⨁ k, gradedPiece p G k)`
+* The
+  {forward_lean (ns := TauCeti)}`∀ (p : ℕ) (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G], LieRing (DirectSum ℕ fun k => gradedPiece p G k)`
+  and
+  {forward_lean (ns := TauCeti)}`∀ (p : ℕ) (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G], LieAlgebra (ZMod p) (DirectSum ℕ fun k => gradedPiece p G k)`
   instances.
-* `TauCeti.gradedLieHom`: the Lie algebra homomorphism induced by a continuous homomorphism.
-* `TauCeti.IsProP.gradedLieAlgebra`: the `ℤ_ℓ`-Lie algebra structure for a pro-`ℓ` group.
+* {forward}`TauCeti.gradedLieHom`: the Lie algebra homomorphism induced by a continuous
+  homomorphism.
+* {forward}`TauCeti.IsProP.gradedLieAlgebra`: the $`\mathbb{Z}_{\mathcal{l}}`-Lie algebra structure
+  for a pro-$`\mathcal{l}` group.
 
 ## Main results
 
-* `TauCeti.of_lie_of`: the bracket of homogeneous elements is the graded bracket.
-* `TauCeti.gradedLieHom_of`, `TauCeti.gradedLieHom_id`, `TauCeti.gradedLieHom_comp`: the induced
-  homomorphism is the graded map in each degree, and is functorial.
+* {forward}`TauCeti.of_lie_of`: the bracket of homogeneous elements is the graded bracket.
+* {forward}`TauCeti.gradedLieHom_of`, {forward}`TauCeti.gradedLieHom_id`,
+  {forward}`TauCeti.gradedLieHom_comp`: the induced homomorphism is the graded map in each degree,
+  and is functorial.
 
 ## References
 
-* M. Lazard, *Sur les groupes nilpotents et les anneaux de Lie*, Ann. Sci. École Norm. Sup. 71
+* M. Lazard, _Sur les groupes nilpotents et les anneaux de Lie_, Ann. Sci. École Norm. Sup. 71
   (1954).
-* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, *Analytic pro-`p` groups*, Section 1.2.
+* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, _Analytic pro-$`p` groups_, Section 1.2.
 -/
 
 public section
@@ -74,42 +91,44 @@ theorem of_gradedCast {j k : ℕ} (h : j = k) (x : gradedPiece p G j) :
 /-! ### The bracket on the direct sum -/
 
 variable (p G) in
-/-- **The graded bracket on the direct sum** `⨁ k, gr_k(G)`, as a biadditive map: the biadditive
-extension of the graded brackets, which on homogeneous elements of degrees `j` and `k` is
-`TauCeti.gradedBracket p G j k`, landing in degree `j + k + 1` (`TauCeti.of_lie_of`). It is the
-bracket of the graded Lie ring (`TauCeti.gradedLieBracket_apply`). -/
+/-- *The graded bracket on the direct sum* $`\bigoplus k, gr_k(G)`, as a biadditive map: the
+biadditive extension of the graded brackets, which on homogeneous elements of degrees $`j` and $`k`
+is {lean}`TauCeti.gradedBracket p G` at degrees $`j` and $`k`, landing in degree $`j + k + 1`
+({forward}`TauCeti.of_lie_of`). It is the bracket of the graded Lie ring
+({forward}`TauCeti.gradedLieBracket_apply`). -/
 def gradedLieBracket :
     (⨁ k, gradedPiece p G k) →+ (⨁ k, gradedPiece p G k) →+ ⨁ k, gradedPiece p G k :=
   toAddMonoid fun j => (toAddMonoid fun k =>
     ((gradedBracket p G j k).compr₂ (of (gradedPiece p G) (j + k + 1))).flip).flip
 
-/-- The bracket of the graded Lie ring `⨁ k, gr_k(G)`, given by `TauCeti.gradedLieBracket`. -/
+/-- The bracket of the graded Lie ring $`\bigoplus k, gr_k(G)`, given by
+{name}`TauCeti.gradedLieBracket`. -/
 instance : Bracket (⨁ k, gradedPiece p G k) (⨁ k, gradedPiece p G k) where
   bracket x y := gradedLieBracket p G x y
 
-/-- The biadditive map `TauCeti.gradedLieBracket` is the bracket of the graded Lie ring. -/
+/-- The biadditive map {name}`TauCeti.gradedLieBracket` is the bracket of the graded Lie ring. -/
 @[simp]
 theorem gradedLieBracket_apply (x y : ⨁ k, gradedPiece p G k) :
     gradedLieBracket p G x y = ⁅x, y⁆ :=
   rfl
 
-/-- **The bracket of homogeneous elements** of degrees `j` and `k` is their graded bracket, of
-degree `j + k + 1`. -/
+/-- *The bracket of homogeneous elements* of degrees {lean}`j` and {lean}`k` is their graded
+bracket, of degree $`j + k + 1`. -/
 @[simp]
 theorem of_lie_of {j k : ℕ} (x : gradedPiece p G j) (y : gradedPiece p G k) :
     ⁅of (gradedPiece p G) j x, of (gradedPiece p G) k y⁆ =
       of (gradedPiece p G) (j + k + 1) (gradedBracket p G j k x y) := by
   simp [← gradedLieBracket_apply, gradedLieBracket]
 
-/-- **Skew-symmetry** of the graded bracket on the direct sum: `[y, x] = -[x, y]`. -/
+/-- *Skew-symmetry* of the graded bracket on the direct sum: $`[y, x] = -[x, y]`. -/
 theorem gradedLieBracket_flip : (gradedLieBracket p G).flip = -gradedLieBracket p G :=
   addHom_ext fun j x => addHom_ext fun k y => by
     rw [AddMonoidHom.flip_apply, AddMonoidHom.neg_apply, AddMonoidHom.neg_apply,
       gradedLieBracket_apply, gradedLieBracket_apply, of_lie_of, of_lie_of,
       ← of_gradedCast (by omega : k + j + 1 = j + k + 1), gradedCast_gradedBracket_swap, map_neg]
 
-/-- The graded Lie ring `⨁ k, gr_k(G)` of the lower `p`-series: the graded brackets are
-alternating and satisfy the Jacobi identity degree by degree, hence so does their biadditive
+/-- The graded Lie ring $`\bigoplus k, gr_k(G)` of the lower {lean}`p`-series: the graded brackets
+are alternating and satisfy the Jacobi identity degree by degree, hence so does their biadditive
 extension to the direct sum. -/
 instance : LieRing (⨁ k, gradedPiece p G k) where
   add_lie x y z := by simp only [← gradedLieBracket_apply, map_add, AddMonoidHom.add_apply]
@@ -162,8 +181,8 @@ instance : LieRing (⨁ k, gradedPiece p G k) where
             ← of_gradedCast (by omega : k + i + 1 + j + 1 = i + j + k + 2), ← map_add, ← map_add,
             gradedBracket_jacobi, map_zero]
 
-/-- Every graded piece is a `ZMod p`-module and the graded bracket is biadditive, so the graded
-Lie ring is a Lie algebra over `ZMod p`. -/
+/-- Every graded piece is a {lean}`ZMod p`-module and the graded bracket is biadditive, so the
+graded Lie ring is a Lie algebra over {lean}`ZMod p`. -/
 instance : LieAlgebra (ZMod p) (⨁ k, gradedPiece p G k) where
   lie_smul c x y := ZMod.map_smul (gradedLieBracket p G x) c y
 
@@ -175,10 +194,10 @@ variable {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 variable {K : Type w} [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
 
 variable (p) in
-/-- **The graded Lie homomorphism of a continuous homomorphism** `f : G →* H`: the graded maps
-`TauCeti.gradedMap p f hf k` of all degrees, assembled into a homomorphism of graded Lie algebras
-`⨁ k, gr_k(G) →ₗ⁅ZMod p⁆ ⨁ k, gr_k(H)`. Its value on homogeneous elements is
-`TauCeti.gradedLieHom_of`. -/
+/-- *The graded Lie homomorphism of a continuous homomorphism* {lean}`f : G →* H`: the graded maps
+{lean}`fun k => TauCeti.gradedMap p f hf k` of all degrees, assembled into a homomorphism of graded
+Lie algebras from $`\bigoplus k, \operatorname{gr}_k(G)` to $`\bigoplus k, \operatorname{gr}_k(H)`
+over {lean}`ZMod p`. Its value on homogeneous elements is {forward}`TauCeti.gradedLieHom_of`. -/
 def gradedLieHom (f : G →* H) (hf : Continuous f) :
     (⨁ k, gradedPiece p G k) →ₗ⁅ZMod p⁆ ⨁ k, gradedPiece p H k where
   toLinearMap := (DirectSum.map fun k => gradedMap p f hf k).toZModLinearMap p
@@ -193,14 +212,14 @@ def gradedLieHom (f : G →* H) (hf : Continuous f) :
       | add y y' hy hy' => simp only [map_add, hy, hy']
       | of k b => simp only [gradedLieBracket_apply, of_lie_of, map_of, gradedMap_gradedBracket]
 
-/-- The graded Lie homomorphism of `f` is the graded map of `f` in each degree. -/
+/-- The graded Lie homomorphism of {lean}`f` is the graded map of {lean}`f` in each degree. -/
 @[simp]
 theorem gradedLieHom_of (f : G →* H) (hf : Continuous f) (k : ℕ) (x : gradedPiece p G k) :
     gradedLieHom p f hf (of (gradedPiece p G) k x) =
       of (gradedPiece p H) k (gradedMap p f hf k x) := by
   simp only [← LieHom.coe_toLinearMap, gradedLieHom, AddMonoidHom.coe_toZModLinearMap, map_of]
 
-/-- The identity of `G` induces the identity of the graded Lie ring. -/
+/-- The identity of {lean}`G` induces the identity of the graded Lie ring. -/
 @[simp]
 theorem gradedLieHom_id :
     gradedLieHom p (MonoidHom.id G) continuous_id = LieHom.id := by
@@ -226,17 +245,19 @@ theorem gradedLieHom_comp (g : H →* K) (hg : Continuous g) (f : G →* H) (hf 
 
 end Functoriality
 
-/-! ### The `ℤ_ℓ`-Lie algebra of a pro-`ℓ` group -/
+/-! ### The $`\mathbb{Z}_{\mathcal{l}}`-Lie algebra of a pro-$`\mathcal{l}` group -/
 
 section PadicInt
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] [CompactSpace G] [TotallyDisconnectedSpace G]
 
 variable (p) in
-/-- **The `ℤ_ℓ`-Lie algebra of a pro-`ℓ` group.** For a pro-`ℓ` group `G`, the graded Lie ring
-`⨁ k, gr_k(G)` of the lower `p`-series is a Lie algebra over `ℤ_ℓ`, for the `ℤ_ℓ`-module structure
-which in each degree is `TauCeti.IsProP.gradedPieceModule`: the graded bracket is `ℤ_ℓ`-bilinear.
-For `p = 0` this is the `ℤ_ℓ`-Lie algebra of the closed lower central series. -/
+/-- *The $`\mathbb{Z}_{\mathcal{l}}`-Lie algebra of a pro-{lean}`ℓ` group.* For a pro-{lean}`ℓ`
+group {lean}`G`, the graded Lie ring $`\bigoplus k, gr_k(G)` of the lower {lean}`p`-series is a Lie
+algebra over $`\mathbb{Z}_{\mathcal{l}}`, for the $`\mathbb{Z}_{\mathcal{l}}`-module structure which
+in each degree is {name}`TauCeti.IsProP.gradedPieceModule`: the graded bracket is
+$`\mathbb{Z}_{\mathcal{l}}`-bilinear. For $`p = 0` this is the $`\mathbb{Z}_{\mathcal{l}}`-Lie
+algebra of the closed lower central series. -/
 @[instance_reducible]
 noncomputable def IsProP.gradedLieAlgebra (hG : IsProP ℓ G) :
     letI := fun k => hG.gradedPieceModule p k

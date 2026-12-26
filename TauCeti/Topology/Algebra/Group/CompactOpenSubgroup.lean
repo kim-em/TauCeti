@@ -7,46 +7,50 @@ module
 
 public import Mathlib.CategoryTheory.Filtered.Final
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The refinement index of compact open subgroups
 
-For a locally profinite group `G`, such as the `p`-adic points of a reductive group, the
-compact open subgroups `K ⊆ G` are the levels of a tower of arithmetic quotients: a refinement
-`U ⊆ K` gives a covering from level `U` to level `K`, and cohomology of the tower is a diagram
-indexed by the opposite of the inclusion order. This file sets up that index.
+For a locally profinite group $`G`, such as the $`p`-adic points of a reductive group, the compact
+open subgroups $`K \subseteq G` are the levels of a tower of arithmetic quotients: a refinement
+$`U \subseteq K` gives a covering from level $`U` to level $`K`, and cohomology of the tower is a
+diagram indexed by the opposite of the inclusion order. This file sets up that index.
 
-* `TauCeti.CompactOpenSubgroup G` is the type of compact open subgroups, ordered by inclusion.
-  Two of them have their intersection as common refinement, so the index is codirected; when
-  `G` is locally profinite the index is nonempty, hence cofiltered, and its members form a basis
-  of neighbourhoods of the identity.
+* {forward}`TauCeti.CompactOpenSubgroup` of $`G` is the type of compact open subgroups, ordered by
+  inclusion. Two of them have their intersection as common refinement, so the index is codirected;
+  when $`G` is locally profinite the index is nonempty, hence cofiltered, and its members form a
+  basis of neighbourhoods of the identity.
 * A family of compact open subgroups indexed by a codirected order is an initial functor into the
   index exactly when it is a neighbourhood basis of the identity. Hence the opposite of such a
   family is final, and a colimit over all levels may be computed along it
-  (`CategoryTheory.Functor.Final.colimitIso`). The same holds inside the levels below a fixed
-  compact open `K₀`.
+  ({name}`CategoryTheory.Functor.Final.colimitIso`). The same holds inside the levels below a fixed
+  compact open $`K_0`.
 * A topological group isomorphism transports compact open subgroups, as an order isomorphism of
   the indices. The resulting action of continuous automorphisms, in particular conjugation, and
   the normal bases below a fixed level are in
-  `TauCeti.Topology.Algebra.Group.ContinuousAut.CompactOpenSubgroup`.
+  {module -checked}`TauCeti.Topology.Algebra.Group.ContinuousAut.CompactOpenSubgroup`.
 
 ## Main definitions
 
-* `TauCeti.CompactOpenSubgroup G`: the compact open subgroups of `G`, with additive version
-  `TauCeti.CompactOpenAddSubgroup G`.
-* `TauCeti.CompactOpenSubgroup.mapOpenSubgroup`: an open subgroup of a compact open subgroup, as a
-  compact open subgroup of the ambient group.
-* `ContinuousMulEquiv.compactOpenSubgroupOrderIso`: transport of compact open subgroups along an
-  isomorphism of topological groups.
+* {forward}`TauCeti.CompactOpenSubgroup` of $`G`: the compact open subgroups of $`G`, with additive
+  version {forward}`TauCeti.CompactOpenAddSubgroup` of $`G`.
+* {forward}`TauCeti.CompactOpenSubgroup.mapOpenSubgroup`: an open subgroup of a compact open
+  subgroup, as a compact open subgroup of the ambient group.
+* {forward}`ContinuousMulEquiv.compactOpenSubgroupOrderIso`: transport of compact open subgroups
+  along an isomorphism of topological groups.
 
 ## Main results
 
-* `TauCeti.CompactOpenSubgroup.nhds_one_hasBasis`: in a locally profinite group the compact open
-  subgroups form a basis of neighbourhoods of the identity.
-* `TauCeti.CompactOpenSubgroup.initial_functor_iff`: a monotone codirected family of compact
-  open subgroups is initial in the index exactly when it is a neighbourhood basis of the identity;
-  `TauCeti.CompactOpenSubgroup.initial_functor_of_forall_mem_nhds` is the unconditional direction,
-  and `TauCeti.CompactOpenSubgroup.initial_functor_Iic_of_forall_mem_nhds` its version below a
+* {forward}`TauCeti.CompactOpenSubgroup.nhds_one_hasBasis`: in a locally profinite group the compact
+  open subgroups form a basis of neighbourhoods of the identity.
+* {forward}`TauCeti.CompactOpenSubgroup.initial_functor_iff`: a monotone codirected family of
+  compact open subgroups is initial in the index exactly when it is a neighbourhood basis of the
+  identity; {forward}`TauCeti.CompactOpenSubgroup.initial_functor_of_forall_mem_nhds` is the
+  unconditional direction, and
+  {forward}`TauCeti.CompactOpenSubgroup.initial_functor_Iic_of_forall_mem_nhds` its version below a
   fixed level.
 
 ## References
@@ -55,7 +59,7 @@ indexed by the opposite of the inclusion order. This file sets up that index.
   eigenforms*, author draft of 2 January 2006, §2.1 opening, p. 20, and §2.2, pp. 27–28: the
   tower of levels, computing its colimit along a normal compact basis, and the transport of
   levels by the group action.
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.1, p. 7, for compact open subgroups of locally profinite groups.
 -/
 
@@ -208,11 +212,12 @@ section MapOpenSubgroup
 
 variable [SeparatelyContinuousMul G]
 
-/-- An open subgroup `W` of a compact open subgroup `U`, viewed in the ambient group through the
-inclusion of `U`, is a compact open subgroup: it is open since `U` is, and compact since it is
-a closed subset of the compact set `U`. -/
-@[to_additive /-- An open additive subgroup `W` of a compact open additive subgroup `U`, viewed in
-the ambient group through the inclusion of `U`, is a compact open additive subgroup. -/]
+/-- An open subgroup {lean}`W` of a compact open subgroup {lean}`U`, viewed in the ambient group
+through the inclusion of {lean}`U`, is a compact open subgroup: it is open since {lean}`U` is, and
+compact since it is a closed subset of the compact set {lean}`U`. -/
+@[to_additive /-- An open additive subgroup {lean}`W` of a compact open additive subgroup {lean}`U`,
+viewed in the ambient group through the inclusion of {lean}`U`, is a compact open additive subgroup.
+-/]
 def mapOpenSubgroup (W : OpenSubgroup U.toSubgroup) : CompactOpenSubgroup G :=
   let N : OpenSubgroup G := ⟨W.toSubgroup.map U.toSubgroup.subtype, by
     -- Restate the carrier through the set coercion, which `Subgroup.coe_map` computes as an image.
@@ -231,26 +236,26 @@ theorem coe_mapOpenSubgroup (W : OpenSubgroup U.toSubgroup) :
     (U.mapOpenSubgroup W : Set G) = Subtype.val '' (W : Set U.toSubgroup) :=
   Subgroup.coe_map _ _
 
-/-- An element of `G` lies in the image of an open subgroup `W` of `U` exactly when it lies in `U`
-and, as an element of `U`, in `W`. -/
-@[to_additive /-- An element lies in the image of an open additive subgroup `W` of `U` exactly
-when it lies in `U` and, as an element of `U`, in `W`. -/]
+/-- An element of {lean}`G` lies in the image of an open subgroup {lean}`W` of {lean}`U` exactly
+when it lies in {lean}`U` and, as an element of {lean}`U`, in {lean}`W`. -/
+@[to_additive /-- An element lies in the image of an open additive subgroup {lean}`W` of {lean}`U`
+exactly when it lies in {lean}`U` and, as an element of {lean}`U`, in {lean}`W`. -/]
 theorem mem_mapOpenSubgroup_iff {W : OpenSubgroup U.toSubgroup} {x : G} :
     x ∈ U.mapOpenSubgroup W ↔ ∃ hx : x ∈ U, (⟨x, hx⟩ : U.toSubgroup) ∈ W := by
   rw [← SetLike.mem_coe, coe_mapOpenSubgroup]
   exact ⟨fun ⟨y, hy, hyx⟩ ↦ hyx ▸ ⟨y.property, hy⟩, fun ⟨hx, h⟩ ↦ ⟨_, h, rfl⟩⟩
 
-/-- An element of `U` lies in the image of an open subgroup `W` of `U` exactly when it lies in
-`W`. -/
-@[to_additive (attr := simp) /-- An element of `U` lies in the image of an open additive subgroup
-`W` of `U` exactly when it lies in `W`. -/]
+/-- An element of {lean}`U` lies in the image of an open subgroup {lean}`W` of {lean}`U` exactly
+when it lies in {lean}`W`. -/
+@[to_additive (attr := simp) /-- An element of {lean}`U` lies in the image of an open additive
+subgroup {lean}`W` of {lean}`U` exactly when it lies in {lean}`W`. -/]
 theorem coe_mem_mapOpenSubgroup_iff {W : OpenSubgroup U.toSubgroup} {x : U.toSubgroup} :
     (x : G) ∈ U.mapOpenSubgroup W ↔ x ∈ W := by
   rw [mem_mapOpenSubgroup_iff]
   exact ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨x.property, h⟩⟩
 
-/-- The image of an open subgroup of `U` is contained in `U`. -/
-@[to_additive /-- The image of an open additive subgroup of `U` is contained in `U`. -/]
+/-- The image of an open subgroup of {lean}`U` is contained in {lean}`U`. -/
+@[to_additive /-- The image of an open additive subgroup of {lean}`U` is contained in {lean}`U`. -/]
 theorem mapOpenSubgroup_le (W : OpenSubgroup U.toSubgroup) : U.mapOpenSubgroup W ≤ U :=
   (toSubgroup_le _ _).1 (Subgroup.map_subtype_le _)
 
@@ -319,20 +324,20 @@ theorem initial_functor_iff [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G
   obtain ⟨i, hi⟩ := hU.initial_functor_iff.1 h V
   exact ⟨i, (SetLike.coe_subset_coe.2 hi).trans hVs⟩
 
-/-- Below a fixed compact open subgroup `K₀`, a monotone codirected family of compact open
-subgroups contained in `K₀` which is a neighbourhood basis of the identity is an initial functor
-into the compact open subgroups contained in `K₀`. -/
-@[to_additive /-- Below a fixed compact open additive subgroup `K₀`, a monotone codirected family
-of compact open additive subgroups contained in `K₀` which is a neighbourhood basis of zero is an
-initial functor into the compact open additive subgroups contained in `K₀`. -/]
+/-- Below a fixed compact open subgroup {lean}`K₀`, a monotone codirected family of compact open
+subgroups contained in {lean}`K₀` which is a neighbourhood basis of the identity is an initial
+functor into the compact open subgroups contained in {lean}`K₀`. -/
+@[to_additive /-- Below a fixed compact open additive subgroup {lean}`K₀`, a monotone codirected
+family of compact open additive subgroups contained in {lean}`K₀` which is a neighbourhood basis of
+zero is an initial functor into the compact open additive subgroups contained in {lean}`K₀`. -/]
 theorem initial_functor_Iic_of_forall_mem_nhds {K₀ : CompactOpenSubgroup G}
     {U : ι → Set.Iic K₀} (hU : Monotone U)
     (h : ∀ s ∈ 𝓝 (1 : G), ∃ i, ((U i : CompactOpenSubgroup G) : Set G) ⊆ s) :
     hU.functor.Initial :=
   hU.initial_functor_iff.2 fun V ↦ h _ (V : CompactOpenSubgroup G).mem_nhds_one
 
-/-- The compact open subgroups contained in a fixed one, `K₀`, form an initial subcategory of all
-compact open subgroups: every compact open subgroup `V` contains `V ⊓ K₀`. -/
+/-- The compact open subgroups contained in a fixed one, {lean}`K₀`, form an initial subcategory of
+all compact open subgroups: every compact open subgroup $`V` contains $`V \sqcap K_0`. -/
 @[to_additive /-- The compact open additive subgroups contained in a fixed one form an initial
 subcategory of all compact open additive subgroups. -/]
 instance initial_functor_coe_Iic [SeparatelyContinuousMul G] (K₀ : CompactOpenSubgroup G) :
@@ -385,8 +390,8 @@ def compactOpenSubgroupOrderIso (e : G ≃ₜ* H) :
       (e.toMulEquiv.mapSubgroup.right_inv V.toSubgroup)
   map_rel_iff' := e.toMulEquiv.mapSubgroup.map_rel_iff
 
-/-- The underlying subgroup transported by `ContinuousMulEquiv.compactOpenSubgroupOrderIso` is the
-image of the original subgroup. -/
+/-- The underlying subgroup transported by {name}`ContinuousMulEquiv.compactOpenSubgroupOrderIso` is
+the image of the original subgroup. -/
 @[simp]
 theorem compactOpenSubgroupOrderIso_apply_toSubgroup (e : G ≃ₜ* H)
     (U : TauCeti.CompactOpenSubgroup G) :
@@ -429,8 +434,9 @@ theorem mem_compactOpenSubgroupOrderIso_symm (e : G ≃ₜ* H) (V : TauCeti.Comp
   Subgroup.mem_map_equiv
 
 /-- The image of an element lies in a transported compact open subgroup exactly when the element
-lies in the original one. This is not marked `@[simp]`: `simp` already reaches `g ∈ U` through
-`ContinuousMulEquiv.mem_compactOpenSubgroupOrderIso` and `ContinuousMulEquiv.symm_apply_apply`. -/
+lies in the original one. This is not marked {attr}`@[simp]`: {tactic}`simp` already reaches
+$`g \in U` through {name}`ContinuousMulEquiv.mem_compactOpenSubgroupOrderIso` and
+{name}`ContinuousMulEquiv.symm_apply_apply`. -/
 theorem apply_mem_compactOpenSubgroupOrderIso (e : G ≃ₜ* H) (U : TauCeti.CompactOpenSubgroup G)
     {g : G} : e g ∈ e.compactOpenSubgroupOrderIso U ↔ g ∈ U := by
   rw [e.mem_compactOpenSubgroupOrderIso, e.symm_apply_apply]

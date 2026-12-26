@@ -7,25 +7,33 @@ module
 
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Congruence
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.ConjClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outer action of an extension
 
-Let `E` be a topological group and `N` a normal subgroup of `E`, with the subspace topology.
-Conjugation gives `ContinuousAut.conjNormal : E →* ContinuousAut N`, where `conjNormal e` sends `n`
-to `e * n * e⁻¹`. Conjugation by an element of `N` is an inner automorphism of `N`
-(`ContinuousAut.conjNormal_coe`), so composing
-with the quotient map to `ContinuousOut N` kills `N`, and the result descends to the **outer
-action** `TauCeti.outerAction : E ⧸ N →* ContinuousOut N`, sending `e N` to the class of
-conjugation by `e` (`TauCeti.outerAction_mk`). Its kernel is the image of `N ⊔ C_E(N)`: the classes
-of the elements of `E` that act on `N` as an element of `N` does.
+Let $`E` be a topological group and $`N` a normal subgroup of $`E`, with the subspace topology.
+Conjugation gives {name (full := TauCeti.ContinuousAut.conjNormal)}`ContinuousAut.conjNormal`, a
+group homomorphism from $`E` to {name (full := TauCeti.ContinuousAut)}`ContinuousAut` $`N`, where
+$`\operatorname{conjNormal}(e)` sends $`n` to $`e \cdot n \cdot e^{-1}`. Conjugation by an element
+of $`N` is an inner automorphism of $`N`
+({name (full := TauCeti.ContinuousAut.conjNormal_coe)}`ContinuousAut.conjNormal_coe`), so composing
+with the quotient map to {name (full := TauCeti.ContinuousOut)}`ContinuousOut` $`N` kills $`N`, and
+the result descends to the *outer action* {forward}`TauCeti.outerAction`, a group homomorphism from
+$`E / N` to {name (full := TauCeti.ContinuousOut)}`ContinuousOut` $`N`, sending $`e N` to the class
+of conjugation by $`e` ({forward}`TauCeti.outerAction_mk`). Its kernel is the image of
+$`N \sqcup C_E(N)`: the classes of the elements of $`E` that act on $`N` as an element of $`N` does.
 
-When `N` is compact, `ContinuousAut.conjNormal` is continuous for the congruence topology on
-`ContinuousAut N`: on each characteristic open quotient `N ⧸ U`, which is finite, the induced
-automorphism is determined by the classes `e * n * e⁻¹ U` of finitely many representatives `n`,
-each locally constant in `e`. Hence the outer action is continuous for the quotient topologies.
-Neither finite generation nor total disconnectedness of `N` is needed for continuity; they are what
-make `ContinuousAut N` and `ContinuousOut N` profinite.
+When $`N` is compact, {name (full := TauCeti.ContinuousAut.conjNormal)}`ContinuousAut.conjNormal` is
+continuous for the congruence topology on {name (full := TauCeti.ContinuousAut)}`ContinuousAut`
+$`N`: on each characteristic open quotient $`N / U`, which is finite, the induced automorphism is
+determined by the classes $`e \cdot n \cdot e^{-1}(U)` of finitely many representatives $`n`, each
+locally constant in $`e`. Hence the outer action is continuous for the quotient topologies. Neither
+finite generation nor total disconnectedness of $`N` is needed for continuity; they are what make
+{name (full := TauCeti.ContinuousAut)}`ContinuousAut` $`N` and
+{name (full := TauCeti.ContinuousOut)}`ContinuousOut` $`N` profinite.
 
 The case of interest is a closed normal subgroup of a profinite group, such as the geometric
 fundamental group inside an arithmetic fundamental group, where the outer action is the outer
@@ -33,20 +41,22 @@ Galois action. The construction does not use closedness, so no closedness hypoth
 
 ## Main definitions
 
-* `TauCeti.outerAction`: the outer action `E ⧸ N →* ContinuousOut N`.
+* {forward}`TauCeti.outerAction`: the outer action a group homomorphism from $`E / N` to
+  {name (full := TauCeti.ContinuousOut)}`ContinuousOut` $`N`.
 
 ## Main results
 
-* `TauCeti.outerAction_mk`: the outer action of `e N` is the class of conjugation by `e`.
-* `TauCeti.ker_outerAction`: the kernel of the outer action is the image of `N ⊔ C_E(N)`.
-* `TauCeti.outerAction_smul_conjClasses_mk`: the outer action on conjugacy classes of `N` is
-  induced by conjugation.
-* `TauCeti.ContinuousAut.continuous_conjNormal`, `TauCeti.continuous_outerAction`: for compact `N`,
-  both maps are continuous for the congruence topology and its quotient.
+* {forward}`TauCeti.outerAction_mk`: the outer action of $`e N` is the class of conjugation by $`e`.
+* {forward}`TauCeti.ker_outerAction`: the kernel of the outer action is the image of
+  $`N \sqcup C_E(N)`.
+* {forward}`TauCeti.outerAction_smul_conjClasses_mk`: the outer action on conjugacy classes of $`N`
+  is induced by conjugation.
+* {forward}`TauCeti.ContinuousAut.continuous_conjNormal`, {forward}`TauCeti.continuous_outerAction`:
+  for compact $`N`, both maps are continuous for the congruence topology and its quotient.
 
 ## References
 
-* L. Ribes, P. Zalesskii, *Profinite Groups*, 2nd ed., §4.4.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, 2nd ed., §4.4.
 -/
 
 public section
@@ -60,23 +70,24 @@ section Algebraic
 variable [SeparatelyContinuousMul E]
 
 variable (N) in
-/-- The **outer action** of `E ⧸ N` on a normal subgroup `N`: the class of `e` acts by the outer
-class of conjugation by `e` (`outerAction_mk`). It is well defined because conjugation by an
-element of `N` is inner. -/
+/-- The *outer action* of $`E / N` on a normal subgroup {lean}`N`: the class of $`e` acts by the
+outer class of conjugation by $`e` ({forward}`outerAction_mk`). It is well defined because
+conjugation by an element of {lean}`N` is inner. -/
 def outerAction : E ⧸ N →* ContinuousOut N :=
   QuotientGroup.lift N (ContinuousOut.mk.comp ContinuousAut.conjNormal) fun n hn ↦
     (congrArg ContinuousOut.mk (ContinuousAut.conjNormal_coe ⟨n, hn⟩)).trans
       (ContinuousOut.mk_conj _)
 
-/-- The outer action of the class of `e` is the outer class of conjugation by `e`. -/
+/-- The outer action of the class of {lean}`e` is the outer class of conjugation by {lean}`e`. -/
 @[simp]
 theorem outerAction_mk (e : E) :
     outerAction N (e : E ⧸ N) =
       ((ContinuousAut.conjNormal e : ContinuousAut N) : ContinuousOut N) :=
   (rfl)
 
-/-- The kernel of the outer action is the image of `N ⊔ C_E(N)`: the class of `e` acts trivially
-exactly when conjugation by `e` agrees on `N` with conjugation by an element of `N`. -/
+/-- The kernel of the outer action is the image of $`N \sqcup C_E(N)`: the class of $`e` acts
+trivially exactly when conjugation by $`e` agrees on {lean}`N` with conjugation by an element of
+{lean}`N`. -/
 theorem ker_outerAction :
     (outerAction N).ker = (N ⊔ Subgroup.centralizer (N : Set E)).map (QuotientGroup.mk' N) := by
   ext q
@@ -99,8 +110,8 @@ theorem ker_outerAction :
     rw [map_mul, map_mul, map_mul, hc, mul_one, ContinuousAut.conjNormal_coe,
       ContinuousAut.conjNormal_coe]
 
-/-- The outer action on conjugacy classes of `N` is induced by conjugation: the class of `e` sends
-the conjugacy class of `n` to that of `e * n * e⁻¹`. -/
+/-- The outer action on conjugacy classes of {lean}`N` is induced by conjugation: the class of
+{lean}`e` sends the conjugacy class of {lean}`n` to that of $`e \cdot n \cdot e^{-1}`. -/
 theorem outerAction_smul_conjClasses_mk (e : E) (n : N) :
     outerAction N (e : E ⧸ N) • ConjClasses.mk n =
       ConjClasses.mk (ContinuousAut.conjNormal e n) := by
@@ -112,9 +123,10 @@ section Continuity
 
 variable [IsTopologicalGroup E] [CompactSpace N]
 
-/-- For compact `N`, conjugation `E → ContinuousAut N` is continuous for the congruence topology:
-on each characteristic open quotient `N ⧸ U`, which is finite, the induced automorphism is
-determined by the locally constant classes of `e * n * e⁻¹` for finitely many `n`. -/
+/-- For compact {lean}`N`, conjugation {lean}`E → ContinuousAut N` is continuous for the congruence
+topology: on each characteristic open quotient $`N / U`, which is finite, the induced automorphism
+is determined by the locally constant classes of $`e \cdot n \cdot e^{-1}` for finitely many $`n`.
+-/
 theorem ContinuousAut.continuous_conjNormal : Continuous (conjNormal : E → ContinuousAut N) := by
   refine continuous_iff_forall_continuous_mapQuotient.mpr fun ⟨U, hU⟩ ↦ ?_
   let _ : TopologicalSpace (MulAut (N ⧸ (U : Subgroup N))) := ⊥
@@ -139,8 +151,8 @@ theorem ContinuousAut.continuous_conjNormal : Continuous (conjNormal : E → Con
   rw [hker]
   exact isOpen_iInter_of_finite fun q ↦ (hcont q.out).isOpen_preimage {q} (isOpen_discrete _)
 
-/-- For compact `N`, the outer action `E ⧸ N → ContinuousOut N` is continuous for the quotient
-topologies. -/
+/-- For compact {lean}`N`, the outer action {lean}`E ⧸ N → ContinuousOut N` is continuous for the
+quotient topologies. -/
 theorem continuous_outerAction : Continuous (outerAction N) :=
   (QuotientGroup.isQuotientMap_mk _).continuous_iff.mpr <|
     (QuotientGroup.continuous_mk.comp ContinuousAut.continuous_conjNormal).congr

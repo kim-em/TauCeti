@@ -11,6 +11,8 @@ public import TauCeti.Probability.Distributions.StudentT.ChiSquared
 
 import TauCeti.Probability.Distributions.Gaussian.Affine
 
+set_option doc.verso true
+
 /-!
 # Sample mean and residuals of a Gaussian sample
 
@@ -22,7 +24,7 @@ then gives Student's statistic.
 
 ## References
 
-* G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Theorem 5.3.1 and §5.3.2.
+* G. Casella and R. L. Berger, _Statistical Inference_, 2nd ed., Theorem 5.3.1 and §5.3.2.
 -/
 
 public section
@@ -67,8 +69,8 @@ theorem residualSumSquares_fin_two (x : Fin 2 → ℝ) :
   norm_num [residualSumSquares_def, finiteMean_eq_inv_smul_sum, Fin.sum_univ_two]
   ring
 
-/-- The Student statistic for a sample mean centered at `m` uses residual degrees of freedom
-`card ι - 1` and Lean's totalized division. -/
+/-- The Student statistic for a sample mean centered at {lean}`m` uses residual degrees of freedom
+$`\operatorname{card} \iota - 1` and Lean's totalized division. -/
 def studentizedMean (m : ℝ) (x : ι → ℝ) : ℝ :=
   Real.sqrt (Fintype.card ι : ℝ) * (finiteMean ℝ x - m) /
     Real.sqrt (residualSumSquares x / (Fintype.card ι - 1 : ℕ))

@@ -11,42 +11,50 @@ public import Mathlib.Topology.Covering.Quotient
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Proper
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.SpinorNorm
 import TauCeti.LinearAlgebra.QuadraticForm.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The two topological double covers of `Spinᶜ`
+# The two topological double covers of $`\operatorname{Spin}^c`
 
-The quotient map `Spin(Q) × Circle → Spinᶜ(Q)` is a covering map with two-element fibres for
-the quotient topology on the existing group `CliffordAlgebra.spinCGroup`. Its kernel is the
-diagonal subgroup `{1, (-1, -1)}`.
+The quotient map $`\operatorname{Spin}(Q) \times \operatorname{Circle} \to \operatorname{Spin}^c(Q)`
+is a covering map with two-element fibres for the quotient topology on the existing group
+{name}`CliffordAlgebra.spinCGroup`. Its kernel is the diagonal subgroup $`\{1, (-1, -1)\}`.
 
-There is a different double cover `Spinᶜ(n) → SO(n) × Circle`, sending `[s, z]` to `(π(s), z²)`.
-For definite real coordinate forms in positive dimension, this file proves that the
-actual product of the rotation homomorphism and determinant character is a covering map for the
-native coordinate topology on `SO(n)`. Its kernel is `{1, [1, -1]}`. The determinant character
-and rotation map are continuous; compactness of `Spin(n)` makes their surjective product a
-quotient map, and its finite kernel gives the covering. Charge conjugation `[s, z] ↦ [s, z⁻¹]`
-is a continuous automorphism (`CliffordAlgebra.spinCGroup.chargeConjContinuousMulEquiv`), and the
-homomorphism `[s, z] ↦ [f s, z]` induced by a quadratic isometry `f` is continuous
-(`QuadraticMap.Isometry.continuous_spinCGroupMap`).
+There is a different double cover
+$`\operatorname{Spin}^c(n) \to \operatorname{SO}(n) \times \operatorname{Circle}`, sending $`[s, z]`
+to $`(\pi(s), z^2)`. For definite real coordinate forms in positive dimension, this file proves that
+the actual product of the rotation homomorphism and determinant character is a covering map for the
+native coordinate topology on $`\operatorname{SO}(n)`. Its kernel is $`\{1, [1, -1]\}`. The
+determinant character and rotation map are continuous; compactness of $`\operatorname{Spin}(n)`
+makes their surjective product a quotient map, and its finite kernel gives the covering. Charge
+conjugation $`[s, z] \mapsto [s, z^{-1}]` is a continuous automorphism
+({forward}`CliffordAlgebra.spinCGroup.chargeConjContinuousMulEquiv`), and the homomorphism
+$`[s, z] \mapsto [f s, z]` induced by a quadratic isometry $`f` is continuous
+({forward}`QuadraticMap.Isometry.continuous_spinCGroupMap`).
 
-For a positive- or negative-definite form on a finite-dimensional real space, `Spinᶜ(Q)` is
-compact (`CliffordAlgebra.spinCGroup.compactSpace_of_posDef_or_negDef`), as a quotient of the
-compact group `Spin(Q) × U(1)`. The quotient map
-(`CliffordAlgebra.spinCGroup.continuous_mk`), the inclusions `s ↦ [s, 1]` and `z ↦ [1, z]`
-(`CliffordAlgebra.spinCGroup.continuous_ofSpin`, `CliffordAlgebra.spinCGroup.continuous_ofCircle`)
-and the map `[s, z] ↦ [f s, z]` induced by a quadratic isometry `f`
-(`QuadraticMap.Isometry.continuous_spinCGroupMap`) are continuous. On any finite-dimensional real
-space, the rotation map `Spinᶜ(Q) → SO(Q)` is continuous for the topology of `SO(Q)` as a
-subgroup of the linear automorphisms (`CliffordAlgebra.spinCGroup.continuous_toSpecialOrthogonal`);
-for coordinate forms, `CliffordAlgebra.spinCGroup.continuous_toSpecialOrthogonal_pi` is the same
-statement for the native coordinate topology on `SO(n)`.
+For a positive- or negative-definite form on a finite-dimensional real space,
+$`\operatorname{Spin}^c(Q)` is compact
+({forward}`CliffordAlgebra.spinCGroup.compactSpace_of_posDef_or_negDef`), as a quotient of the
+compact group $`\operatorname{Spin}(Q) \times U(1)`. The quotient map
+({forward}`CliffordAlgebra.spinCGroup.continuous_mk`), the inclusions $`s \mapsto [s, 1]` and
+$`z \mapsto [1, z]` ({forward}`CliffordAlgebra.spinCGroup.continuous_ofSpin`,
+{forward}`CliffordAlgebra.spinCGroup.continuous_ofCircle`) and the map $`[s, z] \mapsto [f s, z]`
+induced by a quadratic isometry $`f` ({forward}`QuadraticMap.Isometry.continuous_spinCGroupMap`) are
+continuous. On any finite-dimensional real space, the rotation map
+$`\operatorname{Spin}^c(Q) \to \operatorname{SO}(Q)` is continuous for the topology of
+$`\operatorname{SO}(Q)` as a subgroup of the linear automorphisms
+({forward}`CliffordAlgebra.spinCGroup.continuous_toSpecialOrthogonal`); for coordinate forms,
+{forward}`CliffordAlgebra.spinCGroup.continuous_toSpecialOrthogonal_pi` is the same statement for
+the native coordinate topology on $`\operatorname{SO}(n)`.
 
 These are topological group covers. No smoothness or covering statement about classifying
 spaces is asserted.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Appendix D.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
 -/
@@ -63,19 +71,21 @@ variable {M : Type*} [AddCommGroup M] [Module ℝ M] (Q : QuadraticForm ℝ M) (
 
 namespace spinCGroup
 
-/-- The quotient topology on `Spinᶜ(Q)` is Hausdorff when Clifford multiplication is continuous. -/
+/-- The quotient topology on $`\operatorname{Spin}^c(Q)` is Hausdorff when Clifford multiplication
+is continuous. -/
 instance instT2Space [ContinuousMul (CliffordAlgebra Q)] : T2Space (spinCGroup Q hQ) := by
   let : IsClosed (spinCKernel Q hQ : Set (spinGroup Q × Circle)) :=
     (finite_spinCKernel Q hQ).isClosed
   infer_instance
 
-/-- The finite diagonal kernel has the discrete topology inherited from `Spin(Q) × Circle`. -/
+/-- The finite diagonal kernel has the discrete topology inherited from
+$`\operatorname{Spin}(Q) \times \operatorname{Circle}`. -/
 instance instDiscreteTopologySpinCKernel :
     DiscreteTopology (spinCKernel Q hQ) :=
   isDiscrete_iff_discreteTopology.mp (finite_spinCKernel Q hQ).isDiscrete
 
-/-- The actual quotient map from `Spin(Q) × Circle` to `Spinᶜ(Q)` is a quotient covering map
-by its diagonal order-two kernel. -/
+/-- The actual quotient map from $`\operatorname{Spin}(Q) \times \operatorname{Circle}` to
+$`\operatorname{Spin}^c(Q)` is a quotient covering map by its diagonal order-two kernel. -/
 theorem isQuotientCoveringMap_mk [ContinuousMul (CliffordAlgebra Q)] :
     IsQuotientCoveringMap (mk Q hQ) (spinCKernel Q hQ) := by
   have hquot : IsQuotientMap (mk Q hQ) := by
@@ -88,7 +98,7 @@ theorem isQuotientCoveringMap_mk [ContinuousMul (CliffordAlgebra Q)] :
       rw [ker_mk]
       exact (finite_spinCKernel Q hQ).isDiscrete)
 
-/-- The determinant character `[s, z] ↦ z²` is continuous for the quotient topology. -/
+/-- The determinant character $`[s, z] \mapsto z^2` is continuous for the quotient topology. -/
 @[fun_prop]
 theorem continuous_det : Continuous (det Q hQ) := by
   apply (QuotientGroup.isQuotientMap_mk (spinCKernel Q hQ)).continuous_iff.mpr
@@ -96,27 +106,30 @@ theorem continuous_det : Continuous (det Q hQ) := by
   -- Function powers are pointwise, so this is the square of the second projection.
   exact continuous_snd.pow 2
 
-/-- The inverse determinant character `g ↦ (det g)⁻¹` is continuous. It is stated for the
+/-- The inverse determinant character $`g \mapsto (\det g)^{-1}` is continuous. It is stated for the
 inverse in the group of homomorphisms, the form in which it is passed to constructions such as the
 extension of structure group along this character. -/
 @[fun_prop]
 theorem continuous_inv_det : Continuous ⇑(det Q hQ)⁻¹ :=
   (continuous_det Q hQ).inv
 
-/-- The character `(g, w) ↦ (det g * w)⁻¹` of `Spinᶜ(Q) × U(1)` is continuous. -/
+/-- The character $`(g, w) \mapsto (\det g \cdot w)^{-1}` of $`\operatorname{Spin}^c(Q) \times U(1)`
+is continuous. -/
 @[fun_prop]
 theorem continuous_inv_det_comp_fst_mul_snd :
     Continuous ⇑((det Q hQ).comp (MonoidHom.fst (spinCGroup Q hQ) Circle) *
       MonoidHom.snd (spinCGroup Q hQ) Circle)⁻¹ :=
   (((continuous_det Q hQ).comp continuous_fst).mul continuous_snd).inv
 
-/-- The quotient map `Spin(Q) × U(1) → Spinᶜ(Q)`, `(s, z) ↦ [s, z]`, is continuous. -/
+/-- The quotient map $`\operatorname{Spin}(Q) \times U(1) \to \operatorname{Spin}^c(Q)`,
+$`(s, z) \mapsto [s, z]`, is continuous. -/
 @[fun_prop]
 theorem continuous_mk : Continuous (mk Q hQ) := by
   rw [coe_mk]
   exact (QuotientGroup.isQuotientMap_mk (spinCKernel Q hQ)).continuous
 
-/-- The inclusion `Spin(Q) → Spinᶜ(Q)`, `s ↦ [s, 1]`, is continuous for the quotient topology. -/
+/-- The inclusion $`\operatorname{Spin}(Q) \to \operatorname{Spin}^c(Q)`, $`s \mapsto [s, 1]`, is
+continuous for the quotient topology. -/
 @[fun_prop]
 theorem continuous_ofSpin : Continuous (ofSpin Q hQ) :=
   ((continuous_mk Q hQ).comp (continuous_id.prodMk continuous_const)).congr
@@ -135,7 +148,7 @@ theorem continuous_mulCircle [ContinuousMul (spinCGroup Q hQ)] : Continuous (mul
     continuous_fst.mul ((continuous_ofCircle Q hQ).comp continuous_snd)
   exact h.congr fun g ↦ (mulCircle_apply Q hQ g.1 g.2).symm
 
-/-- Charge conjugation `[s, z] ↦ [s, z⁻¹]` is continuous for the quotient topology. -/
+/-- Charge conjugation $`[s, z] \mapsto [s, z^{-1}]` is continuous for the quotient topology. -/
 @[fun_prop]
 theorem continuous_chargeConj : Continuous (chargeConj Q hQ) := by
   apply (QuotientGroup.isQuotientMap_mk (spinCKernel Q hQ)).continuous_iff.mpr
@@ -190,16 +203,17 @@ theorem detContinuousMonoidHom_comp_ofCircleContinuousMonoidHom :
   ext z
   simp [pow_apply, det_ofCircle]
 
-/-- **`Spinᶜ(Q)` is compact** for a positive- or negative-definite form on a finite-dimensional
-real space, such as `Q v = -‖v‖²`: it is a quotient of `Spin(Q) × U(1)`, and `Spin(Q)` is
-compact (`CliffordAlgebra.compactSpace_spinGroup_of_posDef_or_negDef`). -/
+/-- *$`\operatorname{Spin}^c(Q)` is compact* for a positive- or negative-definite form on a
+finite-dimensional real space, such as $`Q(v) = -\|v\|^2`: it is a quotient of
+$`\operatorname{Spin}(Q) \times U(1)`, and $`\operatorname{Spin}(Q)` is compact
+({name}`CliffordAlgebra.compactSpace_spinGroup_of_posDef_or_negDef`). -/
 theorem compactSpace_of_posDef_or_negDef [FiniteDimensional ℝ M] (hdef : Q.PosDef ∨ (-Q).PosDef) :
     CompactSpace (spinCGroup Q hQ) := by
   have := compactSpace_spinGroup_of_posDef_or_negDef Q hdef
   infer_instance
 
-/-- The rotation map on `Spinᶜ(Q)` is continuous into the special orthogonal group with its
-topology as a subgroup of the linear automorphisms. -/
+/-- The rotation map on $`\operatorname{Spin}^c(Q)` is continuous into the special orthogonal group
+with its topology as a subgroup of the linear automorphisms. -/
 @[fun_prop]
 theorem continuous_toSpecialOrthogonal [FiniteDimensional ℝ M] :
     Continuous (toSpecialOrthogonal Q hQ) := by
@@ -211,15 +225,15 @@ section Coordinates
 
 variable {ι : Type*} [Fintype ι] (Q : QuadraticForm ℝ (ι → ℝ)) (hQ : Q ≠ 0)
 
-/-- The rotation map on `Spinᶜ(Q)` is continuous into the special orthogonal group with its
-native coordinate topology. -/
+/-- The rotation map on $`\operatorname{Spin}^c(Q)` is continuous into the special orthogonal group
+with its native coordinate topology. -/
 @[fun_prop]
 theorem continuous_toSpecialOrthogonal_pi : Continuous (toSpecialOrthogonal Q hQ) := by
   apply (QuotientGroup.isQuotientMap_mk (spinCKernel Q hQ)).continuous_iff.mpr
   simpa only [Function.comp_def, ← mk_apply, toSpecialOrthogonal_mk] using
     (continuous_spinToSpecialOrthogonal_pi Q).comp continuous_fst
 
-/-- The frame-and-determinant map `[s, z] ↦ (π(s), z²)` is continuous. -/
+/-- The frame-and-determinant map $`[s, z] \mapsto (\pi(s), z^2)` is continuous. -/
 @[fun_prop]
 theorem continuous_toSpecialOrthogonal_prod_det :
     Continuous ((toSpecialOrthogonal Q hQ).prod (det Q hQ)) :=
@@ -228,7 +242,7 @@ theorem continuous_toSpecialOrthogonal_prod_det :
 end Coordinates
 
 /-- For a positive- or negative-definite real coordinate form in positive dimension, the
-frame-and-determinant map is a quotient covering map by `{1, [1, -1]}`. Compactness and
+frame-and-determinant map is a quotient covering map by $`\{1, [1, -1]\}`. Compactness and
 surjectivity follow from definiteness. The topologies are the native Clifford subtype, quotient,
 and special orthogonal coordinate topologies. -/
 theorem isQuotientCoveringMap_toSpecialOrthogonal_prod_det
@@ -261,8 +275,8 @@ open CliffordAlgebra
 variable {M N : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Module ℝ N]
   {Q : QuadraticForm ℝ M} {P : QuadraticForm ℝ N} (f : Q →qᵢ P) (hQ : Q ≠ 0) (hP : P ≠ 0)
 
-/-- The homomorphism `[s, z] ↦ [f s, z]` of `Spinᶜ` groups induced by a quadratic isometry `f` is
-continuous for the quotient topologies. -/
+/-- The homomorphism $`[s, z] \mapsto [f s, z]` of $`\operatorname{Spin}^c` groups induced by a
+quadratic isometry {lean}`f` is continuous for the quotient topologies. -/
 @[fun_prop]
 theorem continuous_spinCGroupMap : Continuous (f.spinCGroupMap hQ hP) := by
   apply (QuotientGroup.isQuotientMap_mk (spinCKernel Q hQ)).continuous_iff.mpr

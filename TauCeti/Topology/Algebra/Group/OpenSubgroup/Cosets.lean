@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso true
+
 /-!
 # Finite sets meeting cosets of open subgroups
 

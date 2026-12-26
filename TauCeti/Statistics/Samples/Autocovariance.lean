@@ -10,6 +10,8 @@ public import Mathlib.Data.Nat.Dist
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Algebra.Order.Star.Real
 
+set_option doc.verso true
+
 /-!
 # Sample autocovariance
 
@@ -17,7 +19,7 @@ Using the same divisor at every lag makes the sample autocovariances a positive 
 sequence. In particular they give valid covariance matrices even for windows longer than the
 sample, with zero entries at lags beyond the data.
 
-See Brockwell and Davis, *Time Series: Theory and Methods*, 2nd ed., §7.2, pp. 220–221.
+See Brockwell and Davis, _Time Series: Theory and Methods_, 2nd ed., §7.2, pp. 220–221.
 -/
 
 public section
@@ -26,8 +28,8 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- Sample autocovariance at lag `h`, with divisor `n` and mean taken over the entire sample.
-An empty sample or a lag with no overlapping observations gives zero. -/
+/-- Sample autocovariance at lag {lean}`h`, with divisor {lean}`n` and mean taken over the entire
+sample. An empty sample or a lag with no overlapping observations gives zero. -/
 noncomputable def sampleAutocovariance (x : Fin n → ℝ) (h : ℕ) : ℝ :=
   (n : ℝ)⁻¹ * ∑ i : Fin (n - h),
     (x ⟨i.val + h, by omega⟩ - finiteMean ℝ x) * (x ⟨i.val, by omega⟩ - finiteMean ℝ x)
@@ -52,7 +54,7 @@ theorem sampleAutocovariance_eq_zero_of_le (x : Fin n → ℝ) {h : ℕ} (hh : n
   simp [sampleAutocovariance_def]
 
 /-- The Toeplitz matrix of sample autocovariances is positive semidefinite for every order
-`k`, including `k > n`. -/
+{lean}`k`, including $`k > n`. -/
 theorem posSemidef_sampleAutocovariance (x : Fin n → ℝ) (k : ℕ) :
     (Matrix.of fun i j : Fin k ↦ sampleAutocovariance x (Nat.dist i.val j.val)).PosSemidef := by
   -- Row i is the centered sample starting in column i, padded with zeros on both sides.

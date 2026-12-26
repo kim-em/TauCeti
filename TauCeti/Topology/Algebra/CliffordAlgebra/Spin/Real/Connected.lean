@@ -12,47 +12,52 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Kernel
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Factorization
 import TauCeti.LinearAlgebra.QuadraticForm.Real
 import TauCeti.Topology.Algebra.QuadraticForm.LevelSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path-connectedness of real Spin groups of indefinite signature
 
-The real Spin group `Spin(p, q)` is path-connected as soon as `2 ≤ p` or `2 ≤ q`, in particular
-whenever `p + q ≥ 3`. The two remaining nonzero signatures are genuine exceptions: `Spin(1, 0)`
-and `Spin(0, 1)` are `{1, -1}`, and `Spin(1, 1)` has two components.
+The real Spin group $`\operatorname{Spin}(p, q)` is path-connected as soon as $`2 \le p` or
+$`2 \le q`, in particular whenever $`p + q \ge 3`. The two remaining nonzero signatures are genuine
+exceptions: $`\operatorname{Spin}(1, 0)` and $`\operatorname{Spin}(0, 1)` are $`\{1, -1\}`, and
+$`\operatorname{Spin}(1, 1)` has two components.
 
-The argument is more generally about the Spin group of a quadratic form `Q` on a real vector
-space. Every Spin element is a product of an even number of vectors of norm `±1` whose norms
-multiply to `1` (`CliffordAlgebra.exists_normalized_list_of_spinGroup`). Moving a single factor
-inside its level set `Q = ±1` keeps the product in the Spin group
-(`CliffordAlgebra.joined_of_coe_eq_prod_mul_ι_mul_prod`), and inside a level set every vector is
-joined to `a` or to `-a` for any other vector `a` of the same norm
-(`QuadraticMap.joinedIn_setOf_apply_eq_or_joinedIn_neg`). This removes two factors at a time,
-up to the sign `±1`:
+The argument is more generally about the Spin group of a quadratic form $`Q` on a real vector space.
+Every Spin element is a product of an even number of vectors of norm $`\pm1` whose norms multiply to
+$`1` ({name}`CliffordAlgebra.exists_normalized_list_of_spinGroup`). Moving a single factor inside
+its level set $`Q = \pm1` keeps the product in the Spin group
+({name}`CliffordAlgebra.joined_of_coe_eq_prod_mul_ι_mul_prod`), and inside a level set every vector
+is joined to $`a` or to $`-a` for any other vector $`a` of the same norm
+({name}`QuadraticMap.joinedIn_setOf_apply_eq_or_joinedIn_neg`). This removes two factors at a time,
+up to the sign $`\pm1`:
 
-* if the first two factors `a, b` have the same norm, move `b` to `±a`, so that
-  `ι a * ι b ↦ ±Q a = ±1`;
-* otherwise the third factor `c` has the norm of `a` or of `b`. Moving it to `±b` turns
-  `ι a * ι b * ι c` into `±Q b • ι a`, and moving it to `±a` turns it into `±ι a * ι b * ι a`,
-  which is again a single vector of norm `Q b`.
+* if the first two factors $`a, b` have the same norm, move $`b` to $`\pm a`, so that
+  $`\iota(a) \cdot \iota(b) \mapsto \pm Q(a) = \pm 1`;
+* otherwise the third factor $`c` has the norm of $`a` or of $`b`. Moving it to $`\pm b` turns
+  $`\iota(a) \cdot \iota(b) \cdot \iota(c)` into $`\pm Q b \cdot \iota a`, and moving it to $`\pm a`
+  turns it into $`\pm\iota(a) \cdot \iota(b) \cdot \iota(a)`, which is again a single vector of norm
+  $`Q(b)`.
 
-The level sets themselves need not be path-connected; for `p = 1` the level set `Q = 1` is a
-hyperboloid of two sheets exchanged by `v ↦ -v`. The remaining sign is absorbed by the hypothesis
-that the Spin group joins `1` to `-1`: given orthogonal vectors `e` and `f` of the same norm
-`±1`, moving `e` to `-e` inside its level set joins `ι e * ι e = Q e` to `-Q e`. Such a pair is
-obtained by rescaling any two orthogonal vectors whose norms are nonzero of the same sign; in
-signature `(p, q)` these exist exactly when `2 ≤ p` or `2 ≤ q`.
+The level sets themselves need not be path-connected; for $`p = 1` the level set $`Q = 1` is a
+hyperboloid of two sheets exchanged by $`v \mapsto -v`. The remaining sign is absorbed by the
+hypothesis that the Spin group joins $`1` to $`-1`: given orthogonal vectors $`e` and $`f` of the
+same norm $`\pm1`, moving $`e` to $`-e` inside its level set joins $`\iota(e) \cdot \iota(e) = Q(e)`
+to $`-Q(e)`. Such a pair is obtained by rescaling any two orthogonal vectors whose norms are nonzero
+of the same sign; in signature $`(p, q)` these exist exactly when $`2 \le p` or $`2 \le q`.
 
 ## Main results
 
-* `CliffordAlgebra.pathConnectedSpace_spinGroup_of_isOrtho`: the Spin group of a real quadratic
-  form is path-connected when the form has two orthogonal vectors whose norms are nonzero of the
-  same sign.
-* `CliffordAlgebra.pathConnectedSpace_realCliffordSpinGroup`: `Spin(p, q)` is path-connected when
-  `2 ≤ p` or `2 ≤ q`.
+* {forward}`CliffordAlgebra.pathConnectedSpace_spinGroup_of_isOrtho`: the Spin group of a real
+  quadratic form is path-connected when the form has two orthogonal vectors whose norms are nonzero
+  of the same sign.
+* {forward}`CliffordAlgebra.pathConnectedSpace_realCliffordSpinGroup`: $`\operatorname{Spin}(p, q)`
+  is path-connected when $`2 \le p` or $`2 \le q`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2 and §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2 and §5.
 -/
 
 public section
@@ -63,8 +68,8 @@ open TauCeti
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {Q : QuadraticForm ℝ V}
 
-/-- The first move: inside its level set, `b` is joined to some `a' = ±a`, and then
-`ι a * ι a' = ±1`. -/
+/-- The first move: inside its level set, {lean}`b` is joined to some $`a' = \pm a`, and then
+$`\iota(a) \cdot \iota(a') = \pm1`. -/
 private theorem exists_joinedIn_ι_mul_ι_eq_algebraMap [TopologicalSpace V] [ContinuousAdd V]
     [ContinuousSMul ℝ V] {a b : V} (ha : Q a = 1 ∨ Q a = -1) (hab : Q b = Q a) :
     ∃ a' : V, JoinedIn {v | Q v = Q b} b a' ∧
@@ -76,8 +81,9 @@ private theorem exists_joinedIn_ι_mul_ι_eq_algebraMap [TopologicalSpace V] [Co
   · refine ⟨-a, h, -Q a, ?_, by rw [map_neg, mul_neg, ι_sq_scalar, map_neg]⟩
     rcases ha with h | h <;> simp [h]
 
-/-- The second move: inside its level set, `c` is joined to some `a' = ±a`, and then
-`ι a * ι b * ι a' = ±ι w` for a vector `w` of the same norm as `b`. -/
+/-- The second move: inside its level set, {lean}`c` is joined to some $`a' = \pm a`, and then
+$`\iota(a) \cdot \iota(b) \cdot \iota(a') = \pm\iota(w)` for a vector $`w` of the same norm as
+{lean}`b`. -/
 private theorem exists_joinedIn_ι_mul_ι_mul_ι_eq_smul_ι [TopologicalSpace V] [ContinuousAdd V]
     [ContinuousSMul ℝ V] {a b c : V} (ha : Q a = 1 ∨ Q a = -1) (hca : Q c = Q a) :
     ∃ a' : V, JoinedIn {v | Q v = Q c} c a' ∧ ∃ s : ℝ, (s = 1 ∨ s = -1) ∧
@@ -96,8 +102,8 @@ private theorem exists_joinedIn_ι_mul_ι_mul_ι_eq_smul_ι [TopologicalSpace V]
 
 variable [ContinuousMul (CliffordAlgebra Q)]
 
-/-- If `-1` lies in the identity path component of the Spin group, then that component contains
-`±z` along with every element `z`. -/
+/-- If $`-1` lies in the identity path component of the Spin group, then that component contains
+$`\pm z` along with every element {lean}`z`. -/
 private theorem exists_mem_pathComponentOne_coe_eq_algebraMap_mul (hQ : Q ≠ 0)
     (hneg : spinGroup.negOne Q hQ ∈ Subgroup.pathComponentOne (spinGroup Q)) {s : ℝ}
     (hs : s = 1 ∨ s = -1) {z : spinGroup Q} (hz : z ∈ Subgroup.pathComponentOne (spinGroup Q)) :
@@ -110,8 +116,9 @@ private theorem exists_mem_pathComponentOne_coe_eq_algebraMap_mul (hQ : Q ≠ 0)
 
 variable [TopologicalSpace V] [IsModuleTopology ℝ V]
 
-/-- The peeling step when the first two factors have the same norm: move `b` to `±a`, after which
-the first two factors become `±1`. The shorter product is supplied by `hshort`. -/
+/-- The peeling step when the first two factors have the same norm: move {lean}`b` to $`\pm a`,
+after which the first two factors become $`\pm1`. The shorter product is supplied by {lean}`hshort`.
+-/
 private theorem mem_pathComponentOne_cons_cons_of_apply_eq (hQ : Q ≠ 0)
     (hneg : spinGroup.negOne Q hQ ∈ Subgroup.pathComponentOne (spinGroup Q)) {n : ℕ}
     (he : Even n) {a b : V} {t : List V} (hn : t.length + 1 + 1 = n)
@@ -139,9 +146,9 @@ private theorem mem_pathComponentOne_cons_cons_of_apply_eq (hQ : Q ≠ 0)
   · simp [hx, mul_assoc]
   · simp [hyc, hzc, ← has]
 
-/-- The peeling step when the first two factors have opposite norms and the third factor `c` has
-the norm of `a`: move `c` to `±a`, after which the first three factors become `±` a single vector
-of norm `Q b`. The shorter product is supplied by `hshort`. -/
+/-- The peeling step when the first two factors have opposite norms and the third factor {lean}`c`
+has the norm of {lean}`a`: move {lean}`c` to $`\pm a`, after which the first three factors become
+$`\pm` a single vector of norm {lean}`Q b`. The shorter product is supplied by {lean}`hshort`. -/
 private theorem mem_pathComponentOne_cons_cons_cons_of_apply_eq_left (hQ : Q ≠ 0)
     (hneg : spinGroup.negOne Q hQ ∈ Subgroup.pathComponentOne (spinGroup Q)) {n : ℕ}
     {a b c : V} {t : List V} (hlen : Even ([a, b].length + t.length + 1))
@@ -175,9 +182,9 @@ private theorem mem_pathComponentOne_cons_cons_cons_of_apply_eq_left (hQ : Q ≠
   simp only [hyc, hzc, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
   rw [haw, mul_assoc]
 
-/-- The peeling step when the first two factors have opposite norms and the third factor `c` has
-the norm of `b`: move `c` to `±b`, after which the factors `b, c` become `±1`. The shorter product
-is supplied by `hshort`. -/
+/-- The peeling step when the first two factors have opposite norms and the third factor {lean}`c`
+has the norm of {lean}`b`: move {lean}`c` to $`\pm b`, after which the factors $`b, c` become
+$`\pm1`. The shorter product is supplied by {lean}`hshort`. -/
 private theorem mem_pathComponentOne_cons_cons_cons_of_apply_eq_right (hQ : Q ≠ 0)
     (hneg : spinGroup.negOne Q hQ ∈ Subgroup.pathComponentOne (spinGroup Q)) {n : ℕ}
     {a b c : V} {t : List V} (hlen : Even ([a, b].length + t.length + 1))
@@ -210,9 +217,9 @@ private theorem mem_pathComponentOne_cons_cons_cons_of_apply_eq_right (hQ : Q �
   simp only [hyc, hzc, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
   rw [mul_assoc (ι Q a), hbs, ← Algebra.commutes, mul_assoc]
 
-/-- The peeling step when the first two factors have opposite norms: the third factor `c` has the
-norm of `a` or of `b`, and the corresponding move reaches a shorter product, supplied by
-`hshort`. -/
+/-- The peeling step when the first two factors have opposite norms: the third factor $`c` has the
+norm of {lean}`a` or of {lean}`b`, and the corresponding move reaches a shorter product, supplied by
+{lean}`hshort`. -/
 private theorem mem_pathComponentOne_cons_cons_of_apply_ne (hQ : Q ≠ 0)
     (hneg : spinGroup.negOne Q hQ ∈ Subgroup.pathComponentOne (spinGroup Q)) {n : ℕ}
     (he : Even n) {a b : V} {t : List V} (hn : t.length + 1 + 1 = n)
@@ -259,9 +266,10 @@ private theorem mem_pathComponentOne_cons_cons_of_apply_ne (hQ : Q ≠ 0)
     · exact sub_eq_zero.mp h
     · exact absurd (sub_eq_zero.mp h) hca
 
-/-- **The peeling induction.** If `-1` is in the identity path component of the Spin group, then
-so is every product of an even number `n` of vectors of norm `±1` whose norms multiply to one. Each
-step moves one factor inside its level set to reach `±` a product of `n - 2` such vectors. -/
+/-- *The peeling induction.* If $`-1` is in the identity path component of the Spin group, then so
+is every product of an even number {lean}`n` of vectors of norm $`\pm1` whose norms multiply to one.
+Each step moves one factor inside its level set to reach $`\pm` a product of $`n - 2` such vectors.
+-/
 private theorem mem_pathComponentOne_of_coe_eq_prod_map_ι (hQ : Q ≠ 0)
     (hneg : spinGroup.negOne Q hQ ∈ Subgroup.pathComponentOne (spinGroup Q)) (n : ℕ) :
     ∀ l : List V, l.length = n → (∀ v ∈ l, Q v = 1 ∨ Q v = -1) → Even n →
@@ -294,7 +302,7 @@ private theorem mem_pathComponentOne_of_coe_eq_prod_map_ι (hQ : Q ≠ 0)
   · exact mem_pathComponentOne_cons_cons_of_apply_eq hQ hneg he hn ha hab ht hshort hQl hx
   exact mem_pathComponentOne_cons_cons_of_apply_ne hQ hneg he hn ha hb hab ht hshort hQl hx
 
-/-- **Real Spin groups with a definite plane are path-connected.** The Spin group of a quadratic
+/-- *Real Spin groups with a definite plane are path-connected.* The Spin group of a quadratic
 form on a real vector space is path-connected when the form has two orthogonal vectors whose norms
 are nonzero of the same sign, that is, when it is definite on some plane. -/
 theorem pathConnectedSpace_spinGroup_of_isOrtho {e f : V} (hef : Q.IsOrtho e f)
@@ -318,8 +326,8 @@ theorem pathConnectedSpace_spinGroup_of_isOrtho {e f : V} (hef : Q.IsOrtho e f)
   obtain ⟨l, hl, hlen, hQl, hx⟩ := exists_normalized_list_of_spinGroup x
   exact mem_pathComponentOne_of_coe_eq_prod_map_ι hQ hneg l.length l rfl hl hlen hQl x hx
 
-/-- **`Spin(p, q)` is path-connected** as soon as `2 ≤ p` or `2 ≤ q`, in particular whenever
-`p + q ≥ 3`. -/
+/-- *$`\operatorname{Spin}(p, q)` is path-connected* as soon as $`2 \le p` or $`2 \le q`, in
+particular whenever $`p + q \ge 3`. -/
 theorem pathConnectedSpace_realCliffordSpinGroup {p q : ℕ} (h : 2 ≤ p ∨ 2 ≤ q) :
     PathConnectedSpace (realCliffordSpinGroup p q) := by
   rcases h with h | h

@@ -7,28 +7,31 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negation and the chosen limit
 
-`limUnder f G` is the limit of `G` along `f` when it exists and an arbitrary fixed junk value
-otherwise. Negating `G` negates the limit when it exists, and does not change the junk value when
-it does not exist, since `G` and `-G` converge together. Hence vanishing of the chosen limit is
-preserved by negation, with no convergence hypothesis.
+$`\operatorname{limUnder}(f, G)` is the limit of $`G` along $`f` when it exists and an arbitrary
+fixed junk value otherwise. Negating $`G` negates the limit when it exists, and does not change the
+junk value when it does not exist, since $`G` and $`-G` converge together. Hence vanishing of the
+chosen limit is preserved by negation, with no convergence hypothesis.
 
 ## Main results
 
-* `Filter.limUnder_neg_eq_zero`: if the chosen limit of `G` along a filter that is not trivial is
-  `0`, so is that of `-G`, in a Hausdorff additive group with continuous negation.
+* {forward}`Filter.limUnder_neg_eq_zero`: if the chosen limit of $`G` along a filter that is not
+  trivial is $`0`, so is that of $`-G`, in a Hausdorff additive group with continuous negation.
 -/
 
 public section
 
 open Filter Topology
 
-/-- In a Hausdorff additive group with continuous negation, if the chosen limit of `G` along a
-nontrivial filter is `0`, so is the chosen limit of `-G`. If `G` converges, `-G` converges to the
-negative of the limit. Otherwise neither converges, and both chosen limits are the same junk
+/-- In a Hausdorff additive group with continuous negation, if the chosen limit of {lean}`G` along a
+nontrivial filter is $`0`, so is the chosen limit of $`-G`. If {lean}`G` converges, $`-G` converges
+to the negative of the limit. Otherwise neither converges, and both chosen limits are the same junk
 value. -/
 theorem Filter.limUnder_neg_eq_zero {α X : Type*} [AddGroup X] [TopologicalSpace X]
     [ContinuousNeg X] [T2Space X] {f : Filter α} [f.NeBot] {G : α → X}

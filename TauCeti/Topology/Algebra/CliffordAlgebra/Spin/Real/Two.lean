@@ -11,61 +11,72 @@ public import TauCeti.Topology.Algebra.QuadraticForm.RealSpecialOrthogonal
 import Mathlib.Analysis.Complex.Isometry
 import TauCeti.LinearAlgebra.CliffordAlgebra.LowRank.Two
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real Spin group in dimension two and the squaring map
 
-Let `Q = realCliffordForm 2 0` be the positive-definite form `x₀² + x₁²` on the plane, and write
-`J = e₀ e₁`, so that `J * J = -1`. The compact Spin group `Spin(2)` consists of the elements
-`u + v J` with `u² + v² = 1`. This file identifies both `Spin(2)` and the special orthogonal group
-`SO(2)` of `Q` with Mathlib's `Circle` as topological groups, and shows that under these
-identifications the Spin double cover `Spin(2) → SO(2)` is the squaring map `z ↦ z²`.
+Let $`Q = \operatorname{realCliffordForm}(2, 0)` be the positive-definite form $`x_0^2 + x_1^2` on
+the plane, and write $`J = e_0 e_1`, so that $`J \cdot J = -1`. The compact Spin group
+$`\operatorname{Spin}(2)` consists of the elements $`u + v J` with $`u^2 + v^2 = 1`. This file
+identifies both $`\operatorname{Spin}(2)` and the special orthogonal group $`\operatorname{SO}(2)`
+of $`Q` with Mathlib's {name}`Circle` as topological groups, and shows that under these
+identifications the Spin double cover $`\operatorname{Spin}(2) \to \operatorname{SO}(2)` is the
+squaring map $`z \mapsto z^2`.
 
 The conventions are pinned as follows.
 
-* `Spin(2) ≃ₜ* Circle` sends `u + v J` to `u - v i`. Thus `cos θ - sin θ e₀e₁` goes to
-  `exp (i θ)`.
-* `SO(2) ≃ₜ* Circle` sends `z` back to multiplication by `z` in the complex coordinate
-  `m ↦ m₀ + m₁ i` of the plane, so a rotation by the angle `φ` goes to `exp (i φ)`.
+* $`\operatorname{Spin}(2)` and $`\operatorname{Circle}` are isomorphic as topological groups sends
+  $`u + v J` to $`u - v i`. Thus $`\cos \theta - \sin \theta e_0e_1` goes to $`\exp(i(\theta))`.
+* $`\operatorname{SO}(2)` and $`\operatorname{Circle}` are isomorphic as topological groups sends
+  $`z` back to multiplication by $`z` in the complex coordinate $`m \mapsto m_0 + m_1 i` of the
+  plane, so a rotation by the angle $`\varphi` goes to $`\exp(i(\varphi))`.
 
-With these choices the Spin element `cos θ - sin θ e₀e₁` acts on the plane as the rotation by the
-angle `2θ`. The sign is forced by the Clifford relations:
-`(u + v J) e₀ (u - v J) = (u² - v²) e₀ - 2 u v e₁`.
+With these choices the Spin element $`\cos \theta - \sin \theta e_0e_1` acts on the plane as the
+rotation by the angle $`2\theta`. The sign is forced by the Clifford relations:
+$`(u + v J) e_0 (u - v J) = (u^2 - v^2) e_0 - 2 u v e_1`.
 
 ## Main definitions
 
-* `CliffordAlgebra.realCliffordSpinTwoContinuousMulEquivCircle`: `Spin(2) ≃ₜ* Circle`.
-* `CliffordAlgebra.realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle`: `SO(2) ≃ₜ* Circle`.
+* {forward}`CliffordAlgebra.realCliffordSpinTwoContinuousMulEquivCircle`: $`\operatorname{Spin}(2)`
+  and $`\operatorname{Circle}` are isomorphic as topological groups.
+* {forward}`CliffordAlgebra.realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle`:
+  $`\operatorname{SO}(2)` and $`\operatorname{Circle}` are isomorphic as topological groups.
 
 ## Main results
 
-* `CliffordAlgebra.coe_realCliffordSpinTwoContinuousMulEquivCircle_symm_apply`: the Spin element
-  attached to `z` is `Re z - (Im z) e₀e₁`, and
-  `CliffordAlgebra.coe_realCliffordSpinTwoContinuousMulEquivCircle_apply_of_coe_eq_ι_mul_ι`: a
-  product `ι a * ι b` goes to `(a₀ + a₁ i) (b₀ - b₁ i)`.
-* `CliffordAlgebra.coe_realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_apply` and
-  `CliffordAlgebra.realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply`: the two
-  directions of the identification of `SO(2)` with the circle, in the complex coordinate, with
-  the coordinate forms `realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply_zero`
-  and `realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply_one`.
-* `realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_spinToSpecialOrthogonal`:
-  the Spin projection, which is the covering map `realCliffordSpinProjectionZero 2`, becomes
-  `z ↦ z²`.
+* {forward}`CliffordAlgebra.coe_realCliffordSpinTwoContinuousMulEquivCircle_symm_apply`: the Spin
+  element attached to $`z` is $`\operatorname{Re} z - (\operatorname{Im} z) e_0e_1`, and
+  {forward}`CliffordAlgebra.coe_realCliffordSpinTwoContinuousMulEquivCircle_apply_of_coe_eq_ι_mul_ι`:
+  a product $`\iota(a) \cdot \iota(b)` goes to $`(a_0 + a_1 i) (b_0 - b_1 i)`.
+* {forward}`CliffordAlgebra.coe_realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_apply` and
+  {forward}`CliffordAlgebra.realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply`:
+  the two directions of the identification of $`\operatorname{SO}(2)` with the circle, in the
+  complex coordinate, with the coordinate forms
+  {forward (full := CliffordAlgebra.realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply_zero)}`realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply_zero`
+  and
+  {forward (full := CliffordAlgebra.realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply_one)}`realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply_one`.
+* {forward (full := CliffordAlgebra.realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_spinToSpecialOrthogonal)}`realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_spinToSpecialOrthogonal`:
+  the Spin projection, which is the covering map
+  $`\operatorname{realCliffordSpinProjectionZero}(2)`, becomes $`z \mapsto z^2`.
 
 ## Implementation notes
 
-The Clifford algebra of the plane acts on `ℂ` by letting a vector `m` act as `w ↦ m * conj w`, in
-the complex coordinate of `m`; since `m * conj (m * conj w) = |m|² w`, this is a representation. An
-even element acts by multiplication by its value at `1`, reversal conjugates that value, and so
-the Spin action `m ↦ x m x⋆` becomes multiplication by the square of the value of `x`. Injectivity
-uses that every even element is `ι e₀ * ι w` for a vector `w`
-(`CliffordAlgebra.mem_even_iff_exists_ι_mul_ι_of_finrank_eq_two`), surjectivity onto `SO(2)` the
-surjectivity of the Spin projection, and the continuity of the inverses the compactness of
-`Spin(2)` and of the circle.
+The Clifford algebra of the plane acts on $`\mathbb{C}` by letting a vector $`m` act as
+$`w \mapsto m \cdot \overline{w}`, in the complex coordinate of $`m`; since
+$`m \cdot \overline{m \cdot \overline{w}} = |m|^2 w`, this is a representation. An even element acts
+by multiplication by its value at $`1`, reversal conjugates that value, and so the Spin action
+$`m \mapsto x m x^\star` becomes multiplication by the square of the value of $`x`. Injectivity uses
+that every even element is $`\iota(e_0) \cdot \iota(w)` for a vector $`w`
+({name}`CliffordAlgebra.mem_even_iff_exists_ι_mul_ι_of_finrank_eq_two`), surjectivity onto
+$`\operatorname{SO}(2)` the surjectivity of the Spin projection, and the continuity of the inverses
+the compactness of $`\operatorname{Spin}(2)` and of the circle.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -78,7 +89,7 @@ open TauCeti
 
 noncomputable section
 
-/-- The complex coordinate `m ↦ m₀ + m₁ i` of the Euclidean plane. -/
+/-- The complex coordinate $`m \mapsto m_0 + m_1 i` of the Euclidean plane. -/
 private def planeCoord : (Fin (2 + 0) → ℝ) ≃ₗ[ℝ] ℂ := Complex.basisOneI.equivFun.symm
 
 private theorem planeCoord_apply (m : Fin (2 + 0) → ℝ) :
@@ -90,8 +101,8 @@ private theorem realCliffordForm_two_apply (m : Fin (2 + 0) → ℝ) :
   rw [realCliffordForm_zero_eq_weightedSumSquares_one, planeCoord_apply]
   simp [QuadraticMap.weightedSumSquares_apply, Fin.sum_univ_two, normSq_apply]
 
-/-- The Clifford algebra of the Euclidean plane acting on `ℂ`: a vector `m` acts by
-`w ↦ m * conj w`, in the complex coordinate of `m`. -/
+/-- The Clifford algebra of the Euclidean plane acting on $`\mathbb{C}`: a vector $`m` acts by
+$`w \mapsto m \cdot \overline{w}`, in the complex coordinate of $`m`. -/
 private def planeAction : CliffordAlgebra (realCliffordForm 2 0) →ₐ[ℝ] Module.End ℝ ℂ :=
   lift _ ⟨((LinearMap.mul ℝ ℂ).compl₂ conjAe.toLinearMap).comp planeCoord.toLinearMap,
     fun m ↦ by
@@ -106,14 +117,14 @@ private theorem planeAction_ι_apply (m : Fin (2 + 0) → ℝ) (w : ℂ) :
     planeAction (ι _ m) w = planeCoord m * conj w := by
   simp [planeAction]
 
-/-- The value at `1` of the action on `ℂ`; on even elements it is the action itself. -/
+/-- The value at $`1` of the action on $`\mathbb{C}`; on even elements it is the action itself. -/
 private def planeValue : CliffordAlgebra (realCliffordForm 2 0) →ₗ[ℝ] ℂ :=
   LinearMap.applyₗ (1 : ℂ) ∘ₗ planeAction.toLinearMap
 
 private theorem planeValue_apply (x : CliffordAlgebra (realCliffordForm 2 0)) :
     planeValue x = planeAction x 1 := rfl
 
-/-- An even element acts on `ℂ` by multiplication by its value at `1`. -/
+/-- An even element acts on $`\mathbb{C}` by multiplication by its value at $`1`. -/
 private theorem planeAction_apply_of_mem_even {x : CliffordAlgebra (realCliffordForm 2 0)}
     (hx : x ∈ evenOdd (realCliffordForm 2 0) 0) (w : ℂ) :
     planeAction x w = planeValue x * w := by
@@ -168,8 +179,8 @@ private theorem norm_planeValue (x : realCliffordSpinGroupZero 2) :
   simpa [mul_conj, planeValue_one, normSq_eq_norm_sq, ← ofReal_pow,
     pow_eq_one_iff_of_nonneg (norm_nonneg _)] using h
 
-/-- In complex coordinates, a Spin element `x` acts on the plane by multiplication by the square
-of its value. -/
+/-- In complex coordinates, a Spin element {lean}`x` acts on the plane by multiplication by the
+square of its value. -/
 private theorem planeCoord_spinVectorAction (x : realCliffordSpinGroupZero 2)
     (m : Fin (2 + 0) → ℝ) :
     planeCoord (spinVectorAction _ x m) =
@@ -181,7 +192,8 @@ private theorem planeCoord_spinVectorAction (x : realCliffordSpinGroupZero 2)
     planeValue_reverse_of_mem_even hx] at h
   linear_combination -h
 
-/-- The value of `ι e₀ * ι w` is the conjugate of the complex coordinate of `w`. -/
+/-- The value of $`\iota(e_0) \cdot \iota(w)` is the conjugate of the complex coordinate of
+{lean}`w`. -/
 private theorem planeValue_ι_single_mul_ι (w : Fin (2 + 0) → ℝ) :
     planeValue (ι _ (Pi.single 0 1 : Fin (2 + 0) → ℝ) * ι _ w) = conj (planeCoord w) := by
   rw [planeValue_ι_mul_ι, planeCoord_single_zero, one_mul]
@@ -196,7 +208,7 @@ private def spinTwoToCircle : realCliffordSpinGroupZero 2 →* Circle where
 private theorem coe_spinTwoToCircle (x : realCliffordSpinGroupZero 2) :
     (spinTwoToCircle x : ℂ) = planeValue (x : CliffordAlgebra (realCliffordForm 2 0)) := rfl
 
-/-- Every Spin element is `ι e₀ * ι w` for a vector `w`. -/
+/-- Every Spin element is $`\iota(e_0) \cdot \iota(w)` for a vector $`w`. -/
 private theorem exists_coe_eq_ι_single_mul_ι (x : realCliffordSpinGroupZero 2) :
     ∃ w, (x : CliffordAlgebra (realCliffordForm 2 0)) =
       ι _ (Pi.single 0 1 : Fin (2 + 0) → ℝ) * ι _ w := by
@@ -215,8 +227,8 @@ private theorem spinTwoToCircle_injective : Function.Injective spinTwoToCircle :
   have hww' : w = w' := planeCoord.injective ((starRingEnd ℂ).injective h)
   exact Subtype.ext (hw.trans (hww' ▸ hw'.symm))
 
-/-- The Spin element `ι e₀ * ι w` attached to a point `z` of the circle, with `w` the vector of
-complex coordinate `conj z`. -/
+/-- The Spin element $`\iota(e_0) \cdot \iota(w)` attached to a point {lean}`z` of the circle, with
+$`w` the vector of complex coordinate $`\operatorname{conj}(z)`. -/
 private theorem ι_single_mul_ι_mem_realCliffordSpinGroupZero (z : Circle) :
     ι _ (Pi.single 0 1 : Fin (2 + 0) → ℝ) * ι _ (planeCoord.symm (conj (z : ℂ))) ∈
       realCliffordSpinGroupZero 2 :=
@@ -227,7 +239,7 @@ private theorem spinTwoToCircle_surjective : Function.Surjective spinTwoToCircle
   ⟨⟨_, ι_single_mul_ι_mem_realCliffordSpinGroupZero z⟩, Circle.ext (by
     rw [coe_spinTwoToCircle, planeValue_ι_single_mul_ι, LinearEquiv.apply_symm_apply, conj_conj])⟩
 
-/-- Rotation of the plane by a point `z` of the circle: multiplication by `z` in the complex
+/-- Rotation of the plane by a point $`z` of the circle: multiplication by $`z` in the complex
 coordinate. -/
 private def circleToSpecialOrthogonal :
     Circle →* QuadraticMap.specialOrthogonalGroup (realCliffordForm 2 0) where
@@ -290,9 +302,9 @@ private theorem continuous_circleToSpecialOrthogonal : Continuous circleToSpecia
   -- the one found for `h`.
   convert h
 
-/-- **The compact real Spin group in dimension two is the circle group.** A Spin element
-`x = u + v e₀e₁` of the positive-definite form `realCliffordForm 2 0` goes to `u - v i`; in
-particular `cos θ - sin θ e₀e₁` goes to `exp (i θ)`. -/
+/-- *The compact real Spin group in dimension two is the circle group.* A Spin element
+$`x = u + v e_0e_1` of the positive-definite form {lean}`realCliffordForm 2 0` goes to $`u - v i`;
+in particular $`\cos \theta - \sin \theta e_0e_1` goes to $`\exp(i(\theta))`. -/
 def realCliffordSpinTwoContinuousMulEquivCircle : realCliffordSpinGroupZero 2 ≃ₜ* Circle where
   toMulEquiv := MulEquiv.ofBijective spinTwoToCircle
     ⟨spinTwoToCircle_injective, spinTwoToCircle_surjective⟩
@@ -317,8 +329,8 @@ private def circleContinuousMulEquivSpecialOrthogonal :
 private theorem circleContinuousMulEquivSpecialOrthogonal_apply (z : Circle) :
     circleContinuousMulEquivSpecialOrthogonal z = circleToSpecialOrthogonal z := (rfl)
 
-/-- **The special orthogonal group of the Euclidean plane is the circle group**: a point `z` of
-the circle corresponds to multiplication by `z` in the complex coordinate `m ↦ m₀ + m₁ i`. -/
+/-- *The special orthogonal group of the Euclidean plane is the circle group*: a point $`z` of the
+circle corresponds to multiplication by $`z` in the complex coordinate $`m \mapsto m_0 + m_1 i`. -/
 def realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle :
     QuadraticMap.specialOrthogonalGroup (realCliffordForm 2 0) ≃ₜ* Circle :=
   circleContinuousMulEquivSpecialOrthogonal.symm
@@ -334,8 +346,8 @@ private theorem coe_realCliffordSpinTwoContinuousMulEquivCircle_apply_eq_planeVa
     (realCliffordSpinTwoContinuousMulEquivCircle x : ℂ) =
       planeValue (x : CliffordAlgebra (realCliffordForm 2 0)) := (rfl)
 
-/-- On a Spin element written as a product `ι a * ι b` of two vectors, the circle coordinate is
-`(a₀ + a₁ i) (b₀ - b₁ i)`. -/
+/-- On a Spin element written as a product $`\iota(a) \cdot \iota(b)` of two vectors, the circle
+coordinate is $`(a_0 + a_1 i) (b_0 - b_1 i)`. -/
 theorem coe_realCliffordSpinTwoContinuousMulEquivCircle_apply_of_coe_eq_ι_mul_ι
     (x : realCliffordSpinGroupZero 2) {a b : Fin (2 + 0) → ℝ}
     (h : (x : CliffordAlgebra (realCliffordForm 2 0)) = ι _ a * ι _ b) :
@@ -345,7 +357,8 @@ theorem coe_realCliffordSpinTwoContinuousMulEquivCircle_apply_of_coe_eq_ι_mul_�
     planeCoord_apply, planeCoord_apply]
   simp [sub_eq_add_neg]
 
-/-- The Spin element attached to a point `z` of the circle is `Re z - (Im z) e₀e₁`. -/
+/-- The Spin element attached to a point {lean}`z` of the circle is
+$`\operatorname{Re} z - (\operatorname{Im} z) e_0e_1`. -/
 @[simp]
 theorem coe_realCliffordSpinTwoContinuousMulEquivCircle_symm_apply (z : Circle) :
     ((realCliffordSpinTwoContinuousMulEquivCircle.symm z : realCliffordSpinGroupZero 2) :
@@ -371,8 +384,8 @@ theorem coe_realCliffordSpinTwoContinuousMulEquivCircle_symm_apply (z : Circle) 
   simp [hw, mul_sub, ι_sq_scalar, realCliffordForm_zero_single_one,
     Algebra.algebraMap_eq_smul_one]
 
-/-- The circle coordinate of a special orthogonal transformation `g` is the complex coordinate of
-`g e₀`. -/
+/-- The circle coordinate of a special orthogonal transformation {lean}`g` is the complex coordinate
+of $`g e_0`. -/
 @[simp]
 theorem coe_realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_apply
     (g : QuadraticMap.specialOrthogonalGroup (realCliffordForm 2 0)) :
@@ -392,8 +405,8 @@ private theorem planeCoord_realCliffordSpecialOrthogonalTwoContinuousMulEquivCir
   rw [realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_eq,
     planeCoord_circleToSpecialOrthogonal_apply]
 
-/-- The first coordinate of the rotation of `m` by a point `z` of the circle is
-`Re z * m₀ - Im z * m₁`. -/
+/-- The first coordinate of the rotation of {lean}`m` by a point {lean}`z` of the circle is
+$`\operatorname{Re} z \cdot m_0 - \operatorname{Im} z \cdot m_1`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply_zero (z : Circle)
     (m : Fin (2 + 0) → ℝ) :
@@ -403,8 +416,8 @@ theorem realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply_zero
   simpa [planeCoord_apply] using congrArg re
     (planeCoord_realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply z m)
 
-/-- The second coordinate of the rotation of `m` by a point `z` of the circle is
-`Im z * m₀ + Re z * m₁`. -/
+/-- The second coordinate of the rotation of {lean}`m` by a point {lean}`z` of the circle is
+$`\operatorname{Im} z \cdot m_0 + \operatorname{Re} z \cdot m_1`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply_one (z : Circle)
     (m : Fin (2 + 0) → ℝ) :
@@ -414,8 +427,8 @@ theorem realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply_one 
   simpa [planeCoord_apply, add_comm] using congrArg im
     (planeCoord_realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply z m)
 
-/-- The special orthogonal transformation attached to a point `z` of the circle is multiplication
-by `z` in the complex coordinate `m ↦ m₀ + m₁ i`. -/
+/-- The special orthogonal transformation attached to a point {lean}`z` of the circle is
+multiplication by {lean}`z` in the complex coordinate $`m \mapsto m_0 + m_1 i`. -/
 theorem realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply (z : Circle)
     (m : Fin (2 + 0) → ℝ) :
     ((realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle.symm z :
@@ -425,11 +438,12 @@ theorem realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_symm_apply (z :
       z * ((m 0 : ℂ) + m 1 * I) := by
   apply Complex.ext <;> simp [add_comm]
 
-/-- **The real Spin double cover in dimension two is the squaring map of the circle.** Under the
-identifications of `Spin(2)` and `SO(2)` with the circle group, the Spin projection is `z ↦ z²`:
-the Spin element `cos θ - sin θ e₀e₁` acts on the plane as the rotation by the angle `2θ`. The
-projection is stated as `spinToSpecialOrthogonal`, the simp normal form of the covering map
-`realCliffordSpinProjectionZero 2`. -/
+/-- *The real Spin double cover in dimension two is the squaring map of the circle.* Under the
+identifications of $`\operatorname{Spin}(2)` and $`\operatorname{SO}(2)` with the circle group, the
+Spin projection is $`z \mapsto z^2`: the Spin element $`\cos \theta - \sin \theta e_0e_1` acts on
+the plane as the rotation by the angle $`2\theta`. The projection is stated as
+{name}`spinToSpecialOrthogonal`, the simp normal form of the covering map
+$`\operatorname{realCliffordSpinProjectionZero}(2)`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalTwoContinuousMulEquivCircle_spinToSpecialOrthogonal
     (x : realCliffordSpinGroupZero 2) :

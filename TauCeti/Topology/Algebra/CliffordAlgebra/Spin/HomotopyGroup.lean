@@ -12,56 +12,66 @@ public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SimplyConnected
 public import TauCeti.Topology.Algebra.QuadraticForm.RealSpecialOrthogonal
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Covering
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Higher homotopy groups of `SO(n)` through the Spin double cover
+# Higher homotopy groups of $`\operatorname{SO}(n)` through the Spin double cover
 
-The projection `Spin(n) → SO(n)` from the compact real Spin group is a covering map
-(`CliffordAlgebra.isCoveringMap_realCliffordSpinProjectionZero`), so it identifies the homotopy
-groups of `Spin(n)` and `SO(n)` at the identity in every dimension at least two
-(`CliffordAlgebra.realCliffordSpinProjectionZeroHomotopyGroupMulEquiv`). In rank three, compact
-`Spin(3)` is the unit quaternion sphere `S³ ⊆ ℍ`
-(`TauCeti.realSpinThreeHomeomorphQuaternionSphere`), so `πₖ(SO(3), 1) ≅ πₖ(S³, 1)` for `k ≥ 2`
-(`CliffordAlgebra.realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere`). Since `S³` is
-`2`-connected, this gives the low-rank value
+The projection $`\operatorname{Spin}(n) \to \operatorname{SO}(n)` from the compact real Spin group
+is a covering map ({name}`CliffordAlgebra.isCoveringMap_realCliffordSpinProjectionZero`), so it
+identifies the homotopy groups of $`\operatorname{Spin}(n)` and $`\operatorname{SO}(n)` at the
+identity in every dimension at least two
+({forward}`CliffordAlgebra.realCliffordSpinProjectionZeroHomotopyGroupMulEquiv`). In rank three,
+compact $`\operatorname{Spin}(3)` is the unit quaternion sphere $`S^3 \subseteq \mathbb{H}`
+({name}`TauCeti.realSpinThreeHomeomorphQuaternionSphere`), so
+$`\pi_k(\operatorname{SO}(3), 1) \cong \pi_k(S^3, 1)` for $`k \ge 2`
+({forward}`CliffordAlgebra.realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere`). Since $`S^3` is
+$`2`-connected, this gives the low-rank value
 
-`π₂(SO(3)) = 0`
+$`\pi_2(\operatorname{SO}(3)) = 0`
 
-at every basepoint (`CliffordAlgebra.subsingleton_homotopyGroup_realSpecialOrthogonal_three`).
-This is the case `n = 3` of the torsion of `π_(n - 1)(SO(n))` for odd `n`, which enters the
-exact sequence `π_n(SO(n + 1)) → π_n(Sⁿ) → π_(n - 1)(SO(n))` of the fibration
-`SO(n) → SO(n + 1) → Sⁿ`. The same statements are transported to the matrix group
-`Matrix.specialOrthogonalGroup (Fin 3) ℝ`
-(`TauCeti.specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere`,
-`TauCeti.subsingleton_homotopyGroup_specialOrthogonalGroup_three`). In degree three the
-comparison with `S³` gives `π₃(SO(3)) ≅ ℤ` at every basepoint
-(`TauCeti.specialOrthogonalGroupThreeHomotopyGroupThreeMulEquivInt`), so `SO(3)` is not
-aspherical (`TauCeti.not_isAspherical_specialOrthogonalGroup_three`).
+at every basepoint
+({forward}`CliffordAlgebra.subsingleton_homotopyGroup_realSpecialOrthogonal_three`). This is the
+case $`n = 3` of the torsion of $`\pi_{n - 1}(\operatorname{SO}(n))` for odd $`n`, which enters the
+exact sequence
+$`\pi_n(\operatorname{SO}(n + 1)) \to \pi_n(S^n) \to \pi_{n - 1}(\operatorname{SO}(n))` of the
+fibration $`\operatorname{SO}(n) \to \operatorname{SO}(n + 1) \to S^n`. The same statements are
+transported to the matrix group {lean}`Matrix.specialOrthogonalGroup (Fin 3) ℝ`
+({forward}`TauCeti.specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere`,
+{forward}`TauCeti.subsingleton_homotopyGroup_specialOrthogonalGroup_three`). In degree three the
+comparison with $`S^3` gives $`\pi_3(\operatorname{SO}(3)) \cong \mathbb{Z}` at every basepoint
+({forward}`TauCeti.specialOrthogonalGroupThreeHomotopyGroupThreeMulEquivInt`), so
+$`\operatorname{SO}(3)` is not aspherical
+({forward}`TauCeti.not_isAspherical_specialOrthogonalGroup_three`).
 
 ## Main definitions
 
-* `CliffordAlgebra.realCliffordSpinProjectionZeroHomotopyGroupMulEquiv`:
-  `π_N(Spin(n), 1) ≃* π_N(SO(n), 1)` for `Nat.card N ≥ 2`, induced by the Spin projection.
-* `CliffordAlgebra.realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere`:
-  `π_N(SO(3), 1) ≃* π_N(S³, 1)` for `Nat.card N ≥ 2`.
-* `TauCeti.specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere`: the same isomorphism for the
-  matrix group `SO(3)`.
-* `TauCeti.specialOrthogonalGroupThreeHomotopyGroupThreeMulEquivInt`: `π₃(SO(3), S) ≃* ℤ` for
-  every `S`, for the matrix group.
+* {forward}`CliffordAlgebra.realCliffordSpinProjectionZeroHomotopyGroupMulEquiv`:
+  $`\pi_N(\operatorname{Spin}(n), 1) \simeq_{*} \pi_N(\operatorname{SO}(n), 1)` for
+  {forward_lean}`Nat.card N ≥ 2`, induced by the Spin projection.
+* {forward}`CliffordAlgebra.realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere`:
+  $`\pi_N(\operatorname{SO}(3), 1) \simeq_{*} \pi_N(S^3, 1)` for {forward_lean}`Nat.card N ≥ 2`.
+* {forward}`TauCeti.specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere`: the same isomorphism
+  for the matrix group $`\operatorname{SO}(3)`.
+* {forward}`TauCeti.specialOrthogonalGroupThreeHomotopyGroupThreeMulEquivInt`:
+  $`\pi_3(\operatorname{SO}(3), S) \simeq_{*} \mathbb{Z}` for every $`S`, for the matrix group.
 
 ## Main results
 
-* `CliffordAlgebra.subsingleton_homotopyGroup_realSpecialOrthogonal_three`: `π₂(SO(3), g)` is
-  trivial for every `g`.
-* `TauCeti.subsingleton_homotopyGroup_specialOrthogonalGroup_three`: the same for the matrix group.
-* `TauCeti.not_isAspherical_specialOrthogonalGroup_three`: the matrix group `SO(3)` is not
-  aspherical at any basepoint.
+* {forward}`CliffordAlgebra.subsingleton_homotopyGroup_realSpecialOrthogonal_three`:
+  $`\pi_2(\operatorname{SO}(3), g)` is trivial for every $`g`.
+* {forward}`TauCeti.subsingleton_homotopyGroup_specialOrthogonalGroup_three`: the same for the
+  matrix group.
+* {forward}`TauCeti.not_isAspherical_specialOrthogonalGroup_three`: the matrix group
+  $`\operatorname{SO}(3)` is not aspherical at any basepoint.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology* (2002), Proposition 4.1 and Section 4.2 (homotopy groups of
+* A. Hatcher, _Algebraic Topology_ (2002), Proposition 4.1 and Section 4.2 (homotopy groups of
   covering spaces and of Lie groups).
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section
@@ -77,9 +87,10 @@ open TauCeti
 
 variable {N : Type*} [DecidableEq N] [Nontrivial N]
 
-/-- **The Spin projection is an isomorphism on higher homotopy groups.** Since
-`Spin(n) → SO(n)` is a covering map, it induces `π_N(Spin(n), 1) ≃* π_N(SO(n), 1)` whenever
-`N` has at least two elements, that is, in every dimension at least two. -/
+/-- *The Spin projection is an isomorphism on higher homotopy groups.* Since
+$`\operatorname{Spin}(n) \to \operatorname{SO}(n)` is a covering map, it induces
+$`\pi_N(\operatorname{Spin}(n), 1) \simeq_{*} \pi_N(\operatorname{SO}(n), 1)` whenever {lean}`N` has
+at least two elements, that is, in every dimension at least two. -/
 def realCliffordSpinProjectionZeroHomotopyGroupMulEquiv (n : ℕ) [NeZero n] :
     HomotopyGroup N (realCliffordSpinGroupZero n) 1 ≃*
       HomotopyGroup N (QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)) 1 :=
@@ -97,9 +108,10 @@ theorem realCliffordSpinProjectionZeroHomotopyGroupMulEquiv_apply (n : ℕ) [NeZ
         (map_one (realCliffordSpinProjectionZero n)) a :=
   (rfl)
 
-/-- **`πₖ(SO(3)) ≅ πₖ(S³)` for `k ≥ 2`.** Compact `Spin(3)` is the unit quaternion sphere and
-double covers `SO(3)`, so the higher homotopy groups of `SO(3)` at the identity are those of the
-three-sphere `S³ ⊆ ℍ` at `1`. -/
+/-- *$`\pi_k(\operatorname{SO}(3)) \cong \pi_k(S^3)` for $`k \ge 2`.* Compact
+$`\operatorname{Spin}(3)` is the unit quaternion sphere and double covers $`\operatorname{SO}(3)`,
+so the higher homotopy groups of $`\operatorname{SO}(3)` at the identity are those of the
+three-sphere $`S^3 \subseteq \mathbb{H}` at $`1`. -/
 def realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere :
     HomotopyGroup N (QuadraticMap.specialOrthogonalGroup (realCliffordForm 3 0)) 1 ≃*
       HomotopyGroup N (sphere (0 : ℍ[ℝ]) 1) 1 :=
@@ -107,8 +119,8 @@ def realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere :
     (HomotopyGroup.homeomorphMulEquivOfEq realSpinThreeHomeomorphQuaternionSphere
       realSpinThreeHomeomorphQuaternionSphere_one)
 
-/-- The inverse of `realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere` is the map induced by
-the Spin projection after the quaternion model of compact `Spin(3)`. -/
+/-- The inverse of {name}`realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere` is the map induced
+by the Spin projection after the quaternion model of compact $`\operatorname{Spin}(3)`. -/
 theorem realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere_symm_apply
     (a : HomotopyGroup N (sphere (0 : ℍ[ℝ]) 1) 1) :
     realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere.symm a =
@@ -122,8 +134,9 @@ theorem realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere_symm_apply
     HomotopyGroup.homeomorphMulEquivOfEq_symm_apply]
   exact HomotopyGroup.map_comp_apply _ _ _ _ a
 
-/-- **`π₂(SO(3)) = 0`.** The second homotopy group of the compact rotation group `SO(3)` is
-trivial at every basepoint, since `SO(3)` is double covered by the three-sphere. -/
+/-- *$`\pi_2(\operatorname{SO}(3)) = 0`.* The second homotopy group of the compact rotation group
+$`\operatorname{SO}(3)` is trivial at every basepoint, since $`\operatorname{SO}(3)` is double
+covered by the three-sphere. -/
 theorem subsingleton_homotopyGroup_realSpecialOrthogonal_three {N : Type*} (hN : Nat.card N = 2)
     (g : QuadraticMap.specialOrthogonalGroup (realCliffordForm 3 0)) :
     Subsingleton
@@ -144,10 +157,10 @@ namespace TauCeti
 
 variable {N : Type*} [DecidableEq N] [Nontrivial N]
 
-/-- **`πₖ(SO(3)) ≅ πₖ(S³)` for `k ≥ 2`, for the matrix group.** The real special-orthogonal
-`3 × 3` matrices form a topological group isomorphic to the special orthogonal group of
-`realCliffordForm 3 0`, whose higher homotopy groups are computed by
-`CliffordAlgebra.realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere`. -/
+/-- *$`\pi_k(\operatorname{SO}(3)) \cong \pi_k(S^3)` for $`k \ge 2`, for the matrix group.* The real
+special-orthogonal $`3 \times 3` matrices form a topological group isomorphic to the special
+orthogonal group of {lean}`realCliffordForm 3 0`, whose higher homotopy groups are computed by
+{name}`CliffordAlgebra.realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere`. -/
 def specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere :
     HomotopyGroup N (Matrix.specialOrthogonalGroup (Fin 3) ℝ) 1 ≃*
       HomotopyGroup N (sphere (0 : ℍ[ℝ]) 1) 1 :=
@@ -157,7 +170,7 @@ def specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere :
     CliffordAlgebra.realSpecialOrthogonalThreeHomotopyGroupMulEquivSphere
 
 /-- The matrix-group isomorphism first passes to the special orthogonal group of
-`realCliffordForm 3 0` through the matrix comparison. -/
+{lean}`realCliffordForm 3 0` through the matrix comparison. -/
 theorem specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere_apply
     (a : HomotopyGroup N (Matrix.specialOrthogonalGroup (Fin 3) ℝ) 1) :
     specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere a =
@@ -168,8 +181,8 @@ theorem specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere_apply
           a) :=
   (rfl)
 
-/-- **`π₂(SO(3)) = 0` for the matrix group.** The second homotopy group of the group of real
-special-orthogonal `3 × 3` matrices is trivial at every basepoint. -/
+/-- *$`\pi_2(\operatorname{SO}(3)) = 0` for the matrix group.* The second homotopy group of the
+group of real special-orthogonal $`3 \times 3` matrices is trivial at every basepoint. -/
 theorem subsingleton_homotopyGroup_specialOrthogonalGroup_three {N : Type*} (hN : Nat.card N = 2)
     (g : Matrix.specialOrthogonalGroup (Fin 3) ℝ) :
     Subsingleton (HomotopyGroup N (Matrix.specialOrthogonalGroup (Fin 3) ℝ) g) :=
@@ -179,8 +192,9 @@ theorem subsingleton_homotopyGroup_specialOrthogonalGroup_three {N : Type*} (hN 
     (QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm 3).toHomeomorph
     rfl).subsingleton
 
-/-- **`π₃(SO(3)) ≅ ℤ` for the matrix group**, at every basepoint: `π₃(SO(3)) ≅ π₃(S³)` through
-the double cover of `SO(3)` by `Spin(3) ≅ S³`, and `π₃(S³) ≅ ℤ`. -/
+/-- *$`\pi_3(\operatorname{SO}(3)) \cong \mathbb{Z}` for the matrix group*, at every basepoint:
+$`\pi_3(\operatorname{SO}(3)) \cong \pi_3(S^3)` through the double cover of $`\operatorname{SO}(3)`
+by $`\operatorname{Spin}(3) \cong S^3`, and $`\pi_3(S^3) \cong \mathbb{Z}`. -/
 def specialOrthogonalGroupThreeHomotopyGroupThreeMulEquivInt
     (S : Matrix.specialOrthogonalGroup (Fin 3) ℝ) :
     HomotopyGroup (Fin 3) (Matrix.specialOrthogonalGroup (Fin 3) ℝ) S ≃* Multiplicative ℤ :=
@@ -189,9 +203,10 @@ def specialOrthogonalGroupThreeHomotopyGroupThreeMulEquivInt
     specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere.trans <|
       homotopyGroupSphereQuaternionMulEquiv 1
 
-/-- The isomorphism `π₃(SO(3)) ≅ ℤ` translates the basepoint to `1` by left multiplication, then
-applies `TauCeti.specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere` and
-`TauCeti.homotopyGroupSphereQuaternionMulEquiv`. -/
+/-- The isomorphism $`\pi_3(\operatorname{SO}(3)) \cong \mathbb{Z}` translates the basepoint to $`1`
+by left multiplication, then applies
+{name}`TauCeti.specialOrthogonalGroupThreeHomotopyGroupMulEquivSphere` and
+{name}`TauCeti.homotopyGroupSphereQuaternionMulEquiv`. -/
 theorem specialOrthogonalGroupThreeHomotopyGroupThreeMulEquivInt_apply
     (S : Matrix.specialOrthogonalGroup (Fin 3) ℝ)
     (a : HomotopyGroup (Fin 3) (Matrix.specialOrthogonalGroup (Fin 3) ℝ) S) :
@@ -201,7 +216,8 @@ theorem specialOrthogonalGroupThreeHomotopyGroupThreeMulEquivInt_apply
           ((HomotopyGroup.homeomorphMulEquivOfEq (Homeomorph.mulLeft S) (mul_one S)).symm a)) :=
   (rfl)
 
-/-- **`SO(3)` is not aspherical**, at any basepoint, since `π₃(SO(3)) ≅ ℤ` is nontrivial. -/
+/-- *$`\operatorname{SO}(3)` is not aspherical*, at any basepoint, since
+$`\pi_3(\operatorname{SO}(3)) \cong \mathbb{Z}` is nontrivial. -/
 theorem not_isAspherical_specialOrthogonalGroup_three
     (S : Matrix.specialOrthogonalGroup (Fin 3) ℝ) :
     ¬IsAspherical (Matrix.specialOrthogonalGroup (Fin 3) ℝ) S := fun hS ↦ by

@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.Topology.Algebra.Group.ZPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ZMod n`-scalars act continuously
+# {forward_lean}`ZMod n`-scalars act continuously
 
-The scalars of `ZMod n` act on a `ZMod n`-module through integer multiples, so they act
-continuously on a topological `ZMod n`-module whose addition is continuous. This is the `ZMod n`
-counterpart of Mathlib's `AddGroup.continuousConstSMul_int`.
+The scalars of {forward_lean}`ZMod n` act on a {forward_lean}`ZMod n`-module through integer
+multiples, so they act continuously on a topological {forward_lean}`ZMod n`-module whose addition is
+continuous. This is the {forward_lean}`ZMod n` counterpart of Mathlib's
+{name}`AddGroup.continuousConstSMul_int`.
 
 ## Main results
 
-* `TauCeti.ZMod.continuousConstSMul`: a topological additive group that is a `ZMod n`-module has
-  continuous `ZMod n`-scalars.
+* {forward}`TauCeti.ZMod.continuousConstSMul`: a topological additive group that is a
+  {forward_lean}`ZMod n`-module has continuous {forward_lean}`ZMod n`-scalars.
 -/
 
 public section
 
 namespace TauCeti.ZMod
 
-/-- The scalars of `ZMod n` act continuously on a topological `ZMod n`-module: they act through
-integer multiples. -/
+/-- The scalars of {lean}`ZMod n` act continuously on a topological {lean}`ZMod n`-module: they act
+through integer multiples. -/
 instance continuousConstSMul {n : ℕ} {M : Type*} [AddCommGroup M] [Module (ZMod n) M]
     [TopologicalSpace M] [IsTopologicalAddGroup M] : ContinuousConstSMul (ZMod n) M where
   continuous_const_smul c := (continuous_zsmul (c.cast : ℤ)).congr fun m ↦ by

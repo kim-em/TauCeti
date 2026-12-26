@@ -10,87 +10,93 @@ public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Pow
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Orientation
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.RelatorClass
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.BinomialSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The basis correction for the dyadic even-rank Demushkin relator in Labute's module
 
-Let `G` be a pro-`2` group, `χ : G →ₜ* ℤ_2ˣ` a continuous character, `X = ker χ`, and let
-`E = X^{ab} = X ⧸ (X, X)` be its topological abelianization, a compact module over the completed
-group algebra `Λ = ℤ_2[[G ⧸ X]]` through the conjugation action `[g] • [x] = [g x g⁻¹]`
-(`TauCeti.IsProP.completedGroupAlgebraModule`). For a tuple `x` with `χ (x_i) = 1` off the marked
-generators `x₂`, `x₄`, the class of the `q = 2`, `n` even normal-form relator
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` in `E` is
+Let $`G` be a pro-$`2` group, $`\chi` from $`G` to $`\mathbb{Z}_2^\times` a continuous character,
+$`X = \ker \chi`, and let $`E = X^{ab} = X / (X, X)` be its topological abelianization, a compact
+module over the completed group algebra $`\Lambda = \mathbb{Z}_2[[G / X]]` through the conjugation
+action $`[g] \cdot [x] = [g x g^{-1}]` ({name}`TauCeti.IsProP.completedGroupAlgebraModule`). For a
+tuple $`x` with $`\chi (x_i) = 1` off the marked generators $`x_2`, $`x_4`, the class of the
+$`q = 2`, $`n` even normal-form relator
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` in $`E` is
 
-```text
-(1 + a + [x₂]⁻¹) • [x₁] + (2^f - 1 + [x₄]⁻¹) • [x₃]
+$$`(1 + a + [x_2]^{-1}) \cdot [x_1] + (2^f - 1 + [x_4]^{-1}) \cdot [x_3]`
+
+({name}`TauCeti.IsProP.ofMul_mk_demushkinWordTwoEven_ker`). Labute's computation on p. 122 corrects
+the generators so that the relator class becomes a single multiple: when the marked values are the
+standard ones, $`\chi(x_2) (1 + a) = -1` and $`\chi(x_4) (1 - 2^f) = 1`, and $`\chi(x_4)` is a
+$`2`-adic power $`\chi(x_2)^l` of $`\chi(x_2)`, the second coefficient is a multiple of the first,
+
 ```
-
-(`TauCeti.IsProP.ofMul_mk_demushkinWordTwoEven_ker`). Labute's computation on p. 122 corrects the
-generators so that the relator class becomes a single multiple: when the marked values are the
-standard ones, `χ(x₂) (1 + a) = -1` and `χ(x₄) (1 - 2^f) = 1`, and `χ(x₄)` is a `2`-adic power
-`χ(x₂) ^ l` of `χ(x₂)`, the second coefficient is a multiple of the first,
-
-```text
 (1 + a + [x₂]⁻¹) ∣ (2^f - 1 + [x₄]⁻¹)   in Λ,
 ```
 
-and the relator class is `(1 + a + [x₂]⁻¹) • ([x₁] + φ • [x₃])` for the quotient `φ`
-(`TauCeti.IsProP.exists_ofMul_mk_demushkinWordTwoEven_ker_eq_smul`).
+and the relator class is $`(1 + a + [x_2]^{-1}) \cdot ([x_1] + \varphi \cdot [x_3])` for the
+quotient $`\varphi` ({forward}`TauCeti.IsProP.exists_ofMul_mk_demushkinWordTwoEven_ker_eq_smul`).
 
-The divisibility is the division criterion for power series over `ℤ_2`. Writing `γ = [x₂]⁻¹`, the
-relation `χ(x₄) = χ(x₂) ^ l` descends to `[x₄]⁻¹ = γ ^ l` in `G ⧸ X`
-(`TauCeti.IsProP.mk_eq_padicPow_mk_of_apply_eq_padicPow`), so the two coefficients are the values
-at `γ - 1` of the power series `X - c` and `(2^f - 1) + (1 + X) ^ l`, where `c = χ(x₂)⁻¹ - 1`
-satisfies `1 + c = -(1 + a)`. The second series vanishes at `c`, because `(1 + c) ^ l` is the
-`2`-adic power `χ(x₂)⁻ˡ = χ(x₄)⁻¹ = 1 - 2^f` (`TauCeti.IsProP.aeval_binomialSeries`), so `X - c`
-divides it (`PadicInt.X_sub_C_dvd_iff_aeval_eq_zero`), and evaluation at `γ - 1` carries the
-divisibility into `Λ`
-(`TauCeti.completedGroupAlgebra.of_sub_algebraMap_dvd_algebraMap_add_of_padicPow`).
+The divisibility is the division criterion for power series over $`\mathbb{Z}_2`. Writing
+$`\gamma = [x_2]^{-1}`, the relation $`\chi(x_4) = \chi(x_2)^l` descends to $`[x_4]^{-1} = \gamma^l`
+in $`G / X` ({name}`TauCeti.IsProP.mk_eq_padicPow_mk_of_apply_eq_padicPow`), so the two coefficients
+are the values at $`\gamma - 1` of the power series $`X - c` and $`(2^f - 1) + (1 + X)^l`, where
+$`c = \chi(x_2)^{-1} - 1` satisfies $`1 + c = -(1 + a)`. The second series vanishes at $`c`, because
+$`(1 + c)^l` is the $`2`-adic power $`\chi(x_2)^{-l} = \chi(x_4)^{-1} = 1 - 2^f`
+({name}`TauCeti.IsProP.aeval_binomialSeries`), so $`X - c` divides it
+({name}`PadicInt.X_sub_C_dvd_iff_aeval_eq_zero`), and evaluation at $`\gamma - 1` carries the
+divisibility into $`\Lambda`
+({name}`TauCeti.completedGroupAlgebra.of_sub_algebraMap_dvd_algebraMap_add_of_padicPow`).
 
-The power relation `χ(x₄) = χ(x₂) ^ l` is a hypothesis here; the tuple `x` need not generate `G`,
-and nothing is assumed about the image of `χ`. For the standard orientation
-`TauCeti.orientationTwoEven` of the normal form, which takes the value `1` off the marked
-generators and the marked values `χ(x₂) = v`, `v (1 + a) = -1`, and `χ(x₄) = u`, `u (1 - 2^f) = 1`,
-the relation holds in the branch `4 ∣ a`, `2^f ∤ a` of the classification, in which the closed
-subgroup generated by `v` and `u` is the procyclic subgroup `U^[g]` of `ℤ_2ˣ` generated by `v`
-alone (`TauCeti.exists_topologicalClosure_zpowers_sup_zpowers_eq_of_not_dvd`; Labute, Theorem 5):
-`u` lies in the closed subgroup generated by `v`
-(`TauCeti.mem_topologicalClosure_zpowers_of_not_dvd`), hence is a `2`-adic power of `v`
-(`TauCeti.exists_padicPow_eq_of_not_dvd`). Pulled back to the free pro-`2` group on `x₁, …, x_n`,
-the correction for this orientation therefore holds under the marked-value equations
-`v (1 + a) = -1`, `u (1 - 2^f) = 1`, the rank bound `3 < n` and the arithmetic hypotheses `4 ∣ a`,
-`2^f ∤ a`, with no power relation assumed
-(`TauCeti.exists_ofMul_mk_demushkinWordTwoEven_ker_orientationTwoEven_comp_mk_eq_smul`); there
-`X^{ab}` is Labute's module `E`. In the other even-rank branch, `2^f ∣ a` with `2 ≤ f`, the closed
-subgroup generated by `v` and `u` is `{±1} × U^(f)`
-(`TauCeti.topologicalClosure_zpowers_sup_zpowers_eq_unitsPlusMinus_of_dvd`), which is not
-procyclic (`TauCeti.not_exists_topologicalClosure_zpowers_eq_unitsPlusMinus`), so no such `l`
-exists there. The bound `2 ≤ f` matters: at `f = 1` the marked value is `u = -1`, and for `a = 0`
-it is the power `v ^ 1` of `v = -1`.
+The power relation $`\chi(x_4) = \chi(x_2)^l` is a hypothesis here; the tuple $`x` need not generate
+$`G`, and nothing is assumed about the image of $`\chi`. For the standard orientation
+{name}`TauCeti.orientationTwoEven` of the normal form, which takes the value $`1` off the marked
+generators and the marked values $`\chi(x_2) = v`, $`v(1 + a) = -1`, and $`\chi(x_4) = u`,
+$`u (1 - 2^f) = 1`, the relation holds in the branch $`4 \mid a`, $`2^f \nmid a` of the
+classification, in which the closed subgroup generated by $`v` and $`u` is the procyclic subgroup
+$`U^g` of $`\mathbb{Z}_2^x` generated by $`v` alone
+({name}`TauCeti.exists_topologicalClosure_zpowers_sup_zpowers_eq_of_not_dvd`; Labute, Theorem 5):
+$`u` lies in the closed subgroup generated by $`v`
+({name}`TauCeti.mem_topologicalClosure_zpowers_of_not_dvd`), hence is a $`2`-adic power of $`v`
+({name}`TauCeti.exists_padicPow_eq_of_not_dvd`). Pulled back to the free pro-$`2` group on
+$`x_1, \ldots, x_n`, the correction for this orientation therefore holds under the marked-value
+equations $`v(1 + a) = -1`, $`u (1 - 2^f) = 1`, the rank bound $`3 < n` and the arithmetic
+hypotheses $`4 \mid a`, $`2^f \nmid a`, with no power relation assumed
+({forward}`TauCeti.exists_ofMul_mk_demushkinWordTwoEven_ker_orientationTwoEven_comp_mk_eq_smul`);
+there $`X^{ab}` is Labute's module $`E`. In the other even-rank branch, $`2^f \mid a` with
+$`2 \le f`, the closed subgroup generated by $`v` and $`u` is $`\{\pm 1\} \times U^{(f)}`
+({name}`TauCeti.topologicalClosure_zpowers_sup_zpowers_eq_unitsPlusMinus_of_dvd`), which is not
+procyclic ({name}`TauCeti.not_exists_topologicalClosure_zpowers_eq_unitsPlusMinus`), so no such $`l`
+exists there. The bound $`2 \le f` matters: at $`f = 1` the marked value is $`u = -1`, and for
+$`a = 0` it is the power $`v^1` of $`v = -1`.
 
-**Conventions.** Labute lets `Γ = G ⧸ X` act by `[y] · [x] = [y⁻¹ x y]`, the inverse of the
-conjugation action used here (`TopologicalAbelianization.mk_inv_smul_mk`), so every group element
-in a coefficient below carries an inverse where Labute writes the element itself. In his letters the
-multiplier reads `1 + a + (1 + T)^a`, where the summand `a` is the exponent of the word and the
-exponent `a` of `1 + T` is his name for the image of `x₂` in `Γ`, written as a power of the
-topological generator `1 + T`.
+*Conventions.* Labute lets $`\Gamma = G / X` act by $`[y] \cdot [x] = [y^{-1} x y]`, the inverse of
+the conjugation action used here ({name}`TopologicalAbelianization.mk_inv_smul_mk`), so every group
+element in a coefficient below carries an inverse where Labute writes the element itself. In his
+letters the multiplier reads $`1 + a + (1 + T)^a`, where the summand $`a` is the exponent of the
+word and the exponent $`a` of $`1 + T` is his name for the image of $`x_2` in $`\Gamma`, written as
+a power of the topological generator $`1 + T`.
 
 ## Main results
 
-* `TauCeti.IsProP.one_add_add_of_inv_dvd_two_pow_sub_one_add_of_inv`: the coefficient
-  `1 + a + [x₂]⁻¹` divides `2^f - 1 + [x₄]⁻¹` in `ℤ_2[[G ⧸ ker χ]]` when `χ(x₂) (1 + a) = -1`,
-  `χ(x₄) (1 - 2^f) = 1` and `χ(x₄)` is a `2`-adic power of `χ(x₂)`.
-* `TauCeti.IsProP.exists_ofMul_mk_demushkinWordTwoEven_ker_eq_smul`: **the basis correction**,
-  the class of the `q = 2`, `n` even relator in `X^{ab}` is `(1 + a + [x₂]⁻¹) • ([x₁] + φ • [x₃])`
-  for some `φ ∈ ℤ_2[[G ⧸ X]]`, under the same hypotheses and `3 < n`.
-* `TauCeti.exists_ofMul_mk_demushkinWordTwoEven_ker_orientationTwoEven_comp_mk_eq_smul`: **the
-  basis correction in Labute's module**, for the standard orientation of the `q = 2`, `n` even
-  normal form on the free pro-`2` group, with marked values `v (1 + a) = -1`, `u (1 - 2^f) = 1`,
-  for `3 < n`, in the branch `4 ∣ a`, `2^f ∤ a`.
+* {forward}`TauCeti.IsProP.one_add_add_of_inv_dvd_two_pow_sub_one_add_of_inv`: the coefficient
+  $`1 + a + [x_2]^{-1}` divides $`2^f - 1 + [x_4]^{-1}` in $`\mathbb{Z}_2[[G / \ker \chi]]` when
+  $`\chi(x_2) (1 + a) = -1`, $`\chi(x_4) (1 - 2^f) = 1` and $`\chi(x_4)` is a $`2`-adic power of
+  $`\chi(x_2)`.
+* {forward}`TauCeti.IsProP.exists_ofMul_mk_demushkinWordTwoEven_ker_eq_smul`: *the basis
+  correction*, the class of the $`q = 2`, $`n` even relator in $`X^{ab}` is
+  $`(1 + a + [x_2]^{-1}) \cdot ([x_1] + \varphi \cdot [x_3])` for some
+  $`\varphi \in \mathbb{Z}_2[[G / X]]`, under the same hypotheses and $`3 < n`.
+* {forward}`TauCeti.exists_ofMul_mk_demushkinWordTwoEven_ker_orientationTwoEven_comp_mk_eq_smul`:
+  *the basis correction in Labute's module*, for the standard orientation of the $`q = 2`, $`n` even
+  normal form on the free pro-$`2` group, with marked values $`v(1 + a) = -1`, $`u (1 - 2^f) = 1`,
+  for $`3 < n`, in the branch $`4 \mid a`, $`2^f \nmid a`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), §4, p. 122, and
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), §4, p. 122, and
   Theorem 5.
 -/
 
@@ -104,12 +110,14 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Comp
   [TotallyDisconnectedSpace G] (hG : IsProP 2 G) (χ : G →ₜ* ℤ_[2]ˣ)
 include hG
 
-/-- **The second coefficient of the dyadic even-rank relator class is a multiple of the first.**
-For a continuous character `χ` of a pro-`2` group `G` into `ℤ_2ˣ` and elements `x`, `y` with
-`χ x (1 + a) = -1`, `χ y (1 - 2^f) = 1` and `χ y = (χ x) ^ l` for a `2`-adic exponent `l`, the
-element `1 + a + [x]⁻¹` of `ℤ_2[[G ⧸ ker χ]]` divides `2^f - 1 + [y]⁻¹`: in the power-series
-coordinate `T = [x]⁻¹ - 1` the two elements are `T - c` and `(2^f - 1) + (1 + T) ^ l` with
-`1 + c = -(1 + a)`, and the second vanishes at `c` because `(1 + c) ^ l = (χ x)⁻ˡ = (χ y)⁻¹`. -/
+/-- *The second coefficient of the dyadic even-rank relator class is a multiple of the first.* For a
+continuous character {lean}`χ` of a pro-$`2` group {lean}`G` into $`\mathbb{Z}_2^x` and elements
+{lean}`x`, {lean}`y` with $`\chi x (1 + a) = -1`, $`\chi y (1 - 2^f) = 1` and $`\chi y = (\chi x)^l`
+for a $`2`-adic exponent {lean}`l`, the element $`1 + a + [x]^{-1}` of
+$`\mathbb{Z}_2[[G / \ker \chi]]` divides $`2^f - 1 + [y]^{-1}`: in the power-series coordinate
+$`T = [x]^{-1} - 1` the two elements are $`T - c` and $`(2^f - 1) + (1 + T)^l` with
+$`1 + c = -(1 + a)`, and the second vanishes at $`c` because
+$`(1 + c)^l = (\chi x)^{-l} = (\chi y)^{-1}`. -/
 theorem one_add_add_of_inv_dvd_two_pow_sub_one_add_of_inv (a f : ℕ) {x y : G}
     (hx : (χ x : ℤ_[2]) * (1 + a) = -1) (hy : (χ y : ℤ_[2]) * (1 - 2 ^ f) = 1) (l : ℤ_[2])
     (hl : χ y = isProP_units_padicInt_two.padicPow (χ x) l) :
@@ -152,12 +160,14 @@ theorem one_add_add_of_inv_dvd_two_pow_sub_one_add_of_inv (a f : ℕ) {x y : G}
     ring
   · rw [map_sub, map_pow, map_ofNat, map_one]
 
-/-- **The basis correction for the dyadic even-rank Demushkin relator** (Labute, p. 122). For a
-continuous character `χ` of a pro-`2` group `G` into `ℤ_2ˣ` and a tuple `x` with `χ (x i) = 1` for
-`i ≠ 1`, `i ≠ 3`, `i < 2 * (n / 2)`, whose marked values satisfy `χ(x₂) (1 + a) = -1` and
-`χ(x₄) (1 - 2^f) = 1` with `χ(x₄)` a `2`-adic power `χ(x₂) ^ l` of `χ(x₂)`, the class of
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, for `3 < n`, in `X^{ab}`, `X = ker χ`, is
-the single multiple `(1 + a + [x₂]⁻¹) • ([x₁] + φ • [x₃])` over `ℤ_2[[G ⧸ X]]`, for some `φ`. -/
+/-- *The basis correction for the dyadic even-rank Demushkin relator* (Labute, p. 122). For a
+continuous character {lean}`χ` of a pro-$`2` group {lean}`G` into $`\mathbb{Z}_2^x` and a tuple
+{lean}`x` with $`\chi(x_i) = 1` for $`i \ne 1`, $`i \ne 3`, $`i < 2 \cdot (n / 2)`, whose marked
+values satisfy $`\chi(x_2) (1 + a) = -1` and $`\chi(x_4) (1 - 2^f) = 1` with $`\chi(x_4)` a
+$`2`-adic power $`\chi(x_2)^l` of $`\chi(x_2)`, the class of
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`, for $`3 < n`, in $`X^{ab}`,
+$`X = \ker \chi`, is the single multiple $`(1 + a + [x_2]^{-1}) \cdot ([x_1] + \varphi \cdot [x_3])`
+over $`\mathbb{Z}_2[[G / X]]`, for some $`\varphi`. -/
 theorem exists_ofMul_mk_demushkinWordTwoEven_ker_eq_smul (a f : ℕ) {n : ℕ} (hn : 3 < n)
     {x : ℕ → G} (hx : ∀ i, i ≠ 1 → i ≠ 3 → i < 2 * (n / 2) → χ (x i) = 1)
     (h₁ : (χ (x 1) : ℤ_[2]) * (1 + a) = -1) (h₃ : (χ (x 3) : ℤ_[2]) * (1 - 2 ^ f) = 1) (l : ℤ_[2])
@@ -189,14 +199,15 @@ theorem exists_ofMul_mk_demushkinWordTwoEven_ker_eq_smul (a f : ℕ) {n : ℕ} (
 
 end IsProP
 
-/-- **The basis correction in Labute's module** (Labute, p. 122, and Theorem 5). Let `χ` be the
-standard orientation `TauCeti.orientationTwoEven` of the `q = 2`, `n` even normal form, with
-marked values `χ(x₂) = v`, `v (1 + a) = -1`, and `χ(x₄) = u`, `u (1 - 2^f) = 1`, pulled back to
-the free pro-`2` group `F` on `x₁, …, x_n` along the quotient map, and let `E = X^{ab}`,
-`X = ker χ ≤ F`, be Labute's module over `ℤ_2[[F ⧸ X]]`. For `3 < n`, in the branch `4 ∣ a`,
-`2^f ∤ a`, where `v` and `u` generate a procyclic closed subgroup, the class of the relator
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` in `E` is the single multiple
-`(1 + a + [x₂]⁻¹) • ([x₁] + φ • [x₃])` for some `φ`. -/
+/-- *The basis correction in Labute's module* (Labute, p. 122, and Theorem 5). Let $`\chi` be the
+standard orientation {name}`TauCeti.orientationTwoEven` of the $`q = 2`, {lean}`n` even normal form,
+with marked values $`\chi(x_2) = v`, $`v(1 + a) = -1`, and $`\chi(x_4) = u`, $`u (1 - 2^f) = 1`,
+pulled back to the free pro-$`2` group $`F` on $`x_1, \ldots, x_n` along the quotient map, and let
+$`E = X^{ab}`, $`X = \ker \chi \le F`, be Labute's module over $`\mathbb{Z}_2[[F / X]]`. For
+$`3 < n`, in the branch $`4 \mid a`, $`2^f \nmid a`, where {lean}`v` and {lean}`u` generate a
+procyclic closed subgroup, the class of the relator
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` in $`E` is the single multiple
+$`(1 + a + [x_2]^{-1}) \cdot ([x_1] + \varphi \cdot [x_3])` for some $`\varphi`. -/
 theorem exists_ofMul_mk_demushkinWordTwoEven_ker_orientationTwoEven_comp_mk_eq_smul (a f : ℕ)
     {n : ℕ} (hn : 3 < n) (v u : ℤ_[2]ˣ) (hv : (v : ℤ_[2]) * (1 + (a : ℤ_[2])) = -1)
     (hu : (u : ℤ_[2]) * (1 - (2 : ℤ_[2]) ^ f) = 1) (ha₄ : 4 ∣ (a : ℤ_[2]))

@@ -11,21 +11,24 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Compactness.Compact
 public import TauCeti.GroupTheory.Coset.Conjugacy.Orbit
 public import TauCeti.GroupTheory.Subgroup.NormalizerOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy in topological groups
 
-For a compact Hausdorff topological group, conjugacy is a closed relation on the product.
-The binary form allows both elements to vary, as needed when imposing conjugacy conditions
-on a family of group elements. It makes the conjugation orbit space Hausdorff, which is the target
-of the continuous map from the normalizer orbits on a subgroup. For a subgroup `H` centralizing
-`γ`, the orbit map `H x ↦ x⁻¹ γ x` from right cosets into the group is continuous.
+For a compact Hausdorff topological group, conjugacy is a closed relation on the product. The binary
+form allows both elements to vary, as needed when imposing conjugacy conditions on a family of group
+elements. It makes the conjugation orbit space Hausdorff, which is the target of the continuous map
+from the normalizer orbits on a subgroup. For a subgroup $`H` centralizing $`\gamma`, the orbit map
+$`H x \mapsto x^{-1} \gamma x` from right cosets into the group is continuous.
 
-Conjugation by an element of the normalizer of a subgroup `H` is a continuous automorphism of `H`
-(`Subgroup.normalizerConj`), for any group whose multiplication is separately continuous.
-In such a group a conjugate `g H g⁻¹` of a closed, respectively preconnected, subgroup is again
-closed, respectively preconnected (`Subgroup.isClosed_map_conj`,
-`Subgroup.isPreconnected_map_conj`).
+Conjugation by an element of the normalizer of a subgroup $`H` is a continuous automorphism of $`H`
+({forward}`Subgroup.normalizerConj`), for any group whose multiplication is separately continuous.
+In such a group a conjugate $`g H g^{-1}` of a closed, respectively preconnected, subgroup is again
+closed, respectively preconnected ({forward}`Subgroup.isClosed_map_conj`,
+{forward}`Subgroup.isPreconnected_map_conj`).
 -/
 
 public section
@@ -51,8 +54,8 @@ instance : T2Space (MulAction.orbitRel.Quotient (ConjAct G) G) := by
 
 end TauCeti
 
-/-- The map from `N(H)`-orbits on `H` to conjugation orbits on `G` is continuous for the quotient
-topologies. -/
+/-- The map from $`N(H)`-orbits on {lean}`H` to conjugation orbits on {lean}`G` is continuous for
+the quotient topologies. -/
 theorem Subgroup.continuous_normalizerOrbitMap {G : Type*} [Group G] [TopologicalSpace G]
     (H : Subgroup G) : Continuous H.normalizerOrbitMap := by
   refine isQuotientMap_quotient_mk'.continuous_iff.mpr ?_
@@ -75,16 +78,16 @@ theorem continuous_conjugacyOrbitMap [ContinuousMul G] [ContinuousInv G]
 
 variable [SeparatelyContinuousMul G]
 
-/-- Conjugation by an element of the normalizer of `H` is continuous on `H`. -/
+/-- Conjugation by an element of the normalizer of {lean}`H` is continuous on {lean}`H`. -/
 theorem continuous_normalizerMonoidHom (H : Subgroup G) (g : normalizer (H : Set G)) :
     Continuous (H.normalizerMonoidHom g) := by
   refine continuous_induced_rng.2 ?_
   simpa only [Function.comp_def, normalizerMonoidHom_apply_apply_coe] using
     (IsTopologicalGroup.continuous_conj (g : G)).comp continuous_subtypeVal
 
-/-- Conjugation `h ↦ g * h * g⁻¹` by an element `g` of the normalizer of `H`, as a continuous
-automorphism of `H` with the subspace topology. Its underlying automorphism is
-`H.normalizerMonoidHom g` (`Subgroup.toMulEquiv_normalizerConj`). -/
+/-- Conjugation $`h \mapsto g \cdot h \cdot g^{-1}` by an element {lean}`g` of the normalizer of
+{lean}`H`, as a continuous automorphism of {lean}`H` with the subspace topology. Its underlying
+automorphism is {lean}`H.normalizerMonoidHom g` ({forward}`Subgroup.toMulEquiv_normalizerConj`). -/
 def normalizerConj (H : Subgroup G) (g : normalizer (H : Set G)) : H ≃ₜ* H where
   toMulEquiv := H.normalizerMonoidHom g
   continuous_toFun := H.continuous_normalizerMonoidHom g
@@ -110,19 +113,19 @@ theorem normalizerConj_one (H : Subgroup G) : H.normalizerConj 1 = ContinuousMul
   ContinuousMulEquiv.ext fun h ↦ by
     simp [normalizerConj, map_one H.normalizerMonoidHom]
 
-/-- Conjugation by `a * b` is conjugation by `b` followed by conjugation by `a`. -/
+/-- Conjugation by $`a \cdot b` is conjugation by {lean}`b` followed by conjugation by {lean}`a`. -/
 theorem normalizerConj_mul (H : Subgroup G) (a b : normalizer (H : Set G)) :
     H.normalizerConj (a * b) = (H.normalizerConj b).trans (H.normalizerConj a) :=
   ContinuousMulEquiv.ext fun h ↦ by
     simp [normalizerConj, map_mul H.normalizerMonoidHom]
 
-/-- A conjugate `g H g⁻¹` of a closed subgroup is closed. -/
+/-- A conjugate $`g H g^{-1}` of a closed subgroup is closed. -/
 theorem isClosed_map_conj {H : Subgroup G} (hH : IsClosed (H : Set G)) (g : G) :
     IsClosed (H.map (MulAut.conj g).toMonoidHom : Set G) := by
   rw [map_equiv_eq_comap_symm', coe_comap, ← MulAut.inv_def, ← map_inv]
   exact hH.preimage (IsTopologicalGroup.continuous_conj g⁻¹)
 
-/-- A conjugate `g H g⁻¹` of a preconnected subgroup is preconnected. -/
+/-- A conjugate $`g H g^{-1}` of a preconnected subgroup is preconnected. -/
 theorem isPreconnected_map_conj {H : Subgroup G} (hH : IsPreconnected (H : Set G)) (g : G) :
     IsPreconnected (H.map (MulAut.conj g).toMonoidHom : Set G) := by
   rw [coe_map]

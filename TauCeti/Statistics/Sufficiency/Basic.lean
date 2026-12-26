@@ -14,6 +14,9 @@ import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 import TauCeti.Probability.Kernel.Disintegration.CDFToKernel
 import TauCeti.Probability.Kernel.Disintegration.Map
 import TauCeti.Probability.Kernel.Disintegration.StandardBorel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sufficient and minimal sufficient statistics
@@ -21,49 +24,56 @@ import TauCeti.Probability.Kernel.Disintegration.StandardBorel
 This file defines sufficient and minimal sufficient statistics for parametric families of measures
 and develops the conditional-expectation characterization of sufficiency:
 
-* `TauCeti.IsSufficientStatistic P T`: `T : X → S` is measurable and there exists a single Markov
-  kernel `K : Kernel S X` disintegrating every joint law `(P θ).map (fun x ↦ (T x, x))` as
-  `(P θ).map T ⊗ₘ K`.
-* `TauCeti.isSufficientStatistic_of_forall_setLIntegral_eq`,
-  `TauCeti.isSufficientStatistic_iff_forall_setLIntegral_eq`: rectangle introduction and
+* {forward}`TauCeti.IsSufficientStatistic` $`P` $`T`: $`T : X \to S` is measurable and there exists
+  a single Markov kernel $`K : \operatorname{Kernel}(S, X)` disintegrating every joint law
+  $`(x \mapsto (T(x), x))_* (P \theta)` as $`T_* (P \theta) \otimes_m K`.
+* {forward}`TauCeti.isSufficientStatistic_of_forall_setLIntegral_eq`,
+  {forward}`TauCeti.isSufficientStatistic_iff_forall_setLIntegral_eq`: rectangle introduction and
   characterization lemmas for sufficiency of finite families.
-* `TauCeti.IsSufficientStatistic.sFinite`, `TauCeti.isSufficientStatistic_id_iff`: sufficiency
-  implies s-finiteness of every model law, characterizing identity sufficiency.
-* `TauCeti.IsSufficientStatistic.comp_of_ae_leftInverse`,
-  `TauCeti.isSufficientStatistic_comp_iff_of_ae_leftInverse`,
-  `TauCeti.IsMinimalSufficientStatistic.comp_of_ae_leftInverse`,
-  `TauCeti.isMinimalSufficientStatistic_comp_iff_of_ae_leftInverse`: transport of sufficiency
-  and minimal sufficiency under recodings that are invertible almost everywhere.
-* `TauCeti.IsSufficientStatistic.kernel_comp`,
-  `TauCeti.IsSufficientStatistic.sumElim_kernel_comp`: preservation of sufficiency under kernel
-  mixtures, retaining the same common Markov kernel.
-* `TauCeti.IsMinimalSufficientStatistic.{u, v, w, r} P T`: `T` is sufficient and factors
-  `P θ`-almost everywhere through every sufficient statistic `U : X → S'` whose codomain
-  `S' : Type r` lies in the explicit universe parameter `r`, via a measurable map `φ : S' → S`.
-* `TauCeti.IsMinimalSufficientStatistic.exists_ae_eq_comp_of_max_universe`: elimination of
-  minimal sufficiency at universe `max r r'` against sufficient statistics with codomain in
-  `Type r'`.
-* `TauCeti.isSufficientStatistic_iff_exists_condExp_ae_eq`: on a nonempty standard Borel space `X`,
-  a measurable statistic `T` is sufficient for a family of finite measures `P` if and only if
-  every bounded measurable `φ : X → ℝ` admits a single measurable `ψ : S → ℝ` with
-  `(P θ)[φ | comap T _] =ᵐ[P θ] ψ ∘ T` for all `θ`.
+* {forward}`TauCeti.IsSufficientStatistic.sFinite`, {forward}`TauCeti.isSufficientStatistic_id_iff`:
+  sufficiency implies s-finiteness of every model law, characterizing identity sufficiency.
+* {forward}`TauCeti.IsSufficientStatistic.comp_of_ae_leftInverse`,
+  {forward}`TauCeti.isSufficientStatistic_comp_iff_of_ae_leftInverse`,
+  {forward}`TauCeti.IsMinimalSufficientStatistic.comp_of_ae_leftInverse`,
+  {forward}`TauCeti.isMinimalSufficientStatistic_comp_iff_of_ae_leftInverse`: transport of
+  sufficiency and minimal sufficiency under recodings that are invertible almost everywhere.
+* {forward}`TauCeti.IsSufficientStatistic.kernel_comp`,
+  {forward}`TauCeti.IsSufficientStatistic.sumElim_kernel_comp`: preservation of sufficiency under
+  kernel mixtures, retaining the same common Markov kernel.
+* {forward}`TauCeti.IsMinimalSufficientStatistic` at universe parameters $`u, v, w, r` applied to
+  $`P` and $`T`: $`T` is sufficient and factors $`P \theta`-almost everywhere through every
+  sufficient statistic $`U : X \to S'` whose codomain {forward_lean}`(S' : Type r)` lies in the
+  explicit universe parameter $`r`, via a measurable map $`\varphi : S' \to S`.
+* {forward}`TauCeti.IsMinimalSufficientStatistic.exists_ae_eq_comp_of_max_universe`: elimination of
+  minimal sufficiency at universe $`\max(r, r')` against sufficient statistics with codomain in
+  {forward_lean}`Type r'`.
+* {forward}`TauCeti.isSufficientStatistic_iff_exists_condExp_ae_eq`: on a nonempty standard Borel
+  space $`X`, a measurable statistic $`T` is sufficient for a family of finite measures $`P` if and
+  only if every bounded measurable $`\varphi : X \to \mathbb{R}` admits a single measurable
+  $`\psi : S \to \mathbb{R}` with $`(P \theta)[\varphi \mid \operatorname{comap}(T)] = \psi \circ T`
+  holding $`P \theta`-almost everywhere for all $`\theta`.
 
 The generic disintegration infrastructure used here lives in
-`TauCeti.Probability.Kernel.Disintegration.Map`,
-`TauCeti.Probability.Kernel.Disintegration.CDFToKernel`, and
-`TauCeti.Probability.Kernel.Disintegration.StandardBorel`. The converse direction
-(`TauCeti.isSufficientStatistic_of_exists_condExp_ae_eq`) adapts Mathlib's `condKernelReal`
-construction (`stieltjesOfMeasurableRat`, `isRatCondKernelCDF_preCDF`,
-`isCondKernelCDF_stieltjesOfMeasurableRat`, `compProd_toKernel`, and `Kernel.borelMarkovFromReal`
-from `Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean`, `CDFToKernel.lean`,
-`MeasurableStieltjes.lean`, and `CondCDF.lean`), replacing `preCDF` with the parameter-free
+{module}`TauCeti.Probability.Kernel.Disintegration.Map`,
+{module}`TauCeti.Probability.Kernel.Disintegration.CDFToKernel`, and
+{module}`TauCeti.Probability.Kernel.Disintegration.StandardBorel`. The converse direction
+({forward}`TauCeti.isSufficientStatistic_of_exists_condExp_ae_eq`) adapts Mathlib's
+{name (full := ProbabilityTheory.Kernel.condKernelReal)}`condKernelReal` construction
+({name (full := ProbabilityTheory.stieltjesOfMeasurableRat)}`stieltjesOfMeasurableRat`,
+{name (full := ProbabilityTheory.isRatCondKernelCDF_preCDF)}`isRatCondKernelCDF_preCDF`,
+{name (full := ProbabilityTheory.isCondKernelCDF_stieltjesOfMeasurableRat)}`isCondKernelCDF_stieltjesOfMeasurableRat`,
+{name (full := ProbabilityTheory.compProd_toKernel)}`compProd_toKernel`, and
+{name (full := ProbabilityTheory.Kernel.borelMarkovFromReal)}`Kernel.borelMarkovFromReal` from
+{module}`Mathlib.Probability.Kernel.Disintegration.StandardBorel`, the Mathlib file
+CDFToKernel.lean, the Mathlib file MeasurableStieltjes.lean, and the Mathlib file CondCDF.lean),
+replacing {name (full := ProbabilityTheory.preCDF)}`preCDF` with the parameter-free
 conditional-expectation versions.
 
 ## References
 
-* J. Pfanzagl, *Parametric Statistical Theory*, de Gruyter (1994), Definitions 1.1.1 (p. 2) and
+* J. Pfanzagl, _Parametric Statistical Theory_, de Gruyter (1994), Definitions 1.1.1 (p. 2) and
   1.4.1 (p. 12), Corollary 1.3.11 (p. 10).
-* M. J. Schervish, *Theory of Statistics*, Springer (1995), Definitions 2.8 (p. 85) and 2.28
+* M. J. Schervish, _Theory of Statistics_, Springer (1995), Definitions 2.8 (p. 85) and 2.28
   (p. 92).
 -/
 
@@ -80,24 +90,25 @@ variable {Θ X S S' F : Type*} [MeasurableSpace X] [MeasurableSpace S] [Measurab
 
 /-! ### Sufficient statistics -/
 
-/-- A statistic `T : X → S` is sufficient for a family of measures `P : Θ → Measure X` if `T` is
-measurable and there exists a single Markov kernel `K : Kernel S X` disintegrating every joint
-law `(P θ).map (fun x ↦ (T x, x))` as `(P θ).map T ⊗ₘ K`. -/
+/-- A statistic $`T : X \to S` is sufficient for a family of measures {lean}`P : Θ → Measure X` if
+{lean}`T` is measurable and there exists a single Markov kernel $`K : \operatorname{Kernel}(S, X)`
+disintegrating every joint law $`(x \mapsto (T(x), x))_* (P \theta)` as
+$`T_* (P \theta) \otimes_m K`. -/
 def IsSufficientStatistic (P : Θ → Measure X) (T : X → S) : Prop :=
   Measurable T ∧ ∃ K : Kernel S X, IsMarkovKernel K ∧
     ∀ θ, (P θ).map (fun x ↦ (T x, x)) = (P θ).map T ⊗ₘ K
 
-/-- Unfolding lemma for `IsSufficientStatistic`. -/
+/-- Unfolding lemma for {name}`IsSufficientStatistic`. -/
 theorem isSufficientStatistic_def {P : Θ → Measure X} {T : X → S} :
     IsSufficientStatistic P T ↔
       Measurable T ∧ ∃ K : Kernel S X, IsMarkovKernel K ∧
         ∀ θ, (P θ).map (fun x ↦ (T x, x)) = (P θ).map T ⊗ₘ K :=
   (Iff.rfl)
 
-/-- For a family of finite measures, a measurable statistic `T` is sufficient if there is a Markov
-kernel `K` matching the joint rectangle masses
-`∫⁻ x in T ⁻¹' A, K (T x) B ∂(P θ) = P θ (T ⁻¹' A ∩ B)` for all measurable `A : Set S` and
-`B : Set X`. -/
+/-- For a family of finite measures, a measurable statistic {lean}`T` is sufficient if there is a
+Markov kernel {lean}`K` matching the joint rectangle masses
+{lean}`∀ θ (A : Set S) (B : Set X), ∫⁻ x in T ⁻¹' A, K (T x) B ∂(P θ) = P θ (T ⁻¹' A ∩ B)` for all
+measurable $`A` of type {lean}`Set S` and $`B` of type {lean}`Set X`. -/
 theorem isSufficientStatistic_of_forall_setLIntegral_eq {P : Θ → Measure X}
     [∀ θ, IsFiniteMeasure (P θ)] {T : X → S} (hT : Measurable T)
     (K : Kernel S X) [IsMarkovKernel K]
@@ -106,10 +117,11 @@ theorem isSufficientStatistic_of_forall_setLIntegral_eq {P : Θ → Measure X}
     IsSufficientStatistic P T :=
   ⟨hT, K, inferInstance, fun θ ↦ (map_prodMk_eq_compProd_iff hT).mpr (hrect θ)⟩
 
-/-- Rectangle characterization of sufficiency for a family of finite measures: `T` is sufficient if
-and only if `T` is measurable and there exists a single Markov kernel `K` matching the joint
-rectangle masses `∫⁻ x in T ⁻¹' A, K (T x) B ∂(P θ) = P θ (T ⁻¹' A ∩ B)` for every `θ` and all
-measurable `A : Set S` and `B : Set X`. -/
+/-- Rectangle characterization of sufficiency for a family of finite measures: {lean}`T` is
+sufficient if and only if {lean}`T` is measurable and there exists a single Markov kernel $`K`
+matching the joint rectangle masses
+$`\int_{T^{-1}(A)} K(T(x), B) \, \mathrm{d}(P \theta)(x) = P \theta (T^{-1}(A) \cap B)` for every
+$`\theta` and all measurable $`A` of type {lean}`Set S` and $`B` of type {lean}`Set X`. -/
 theorem isSufficientStatistic_iff_forall_setLIntegral_eq {P : Θ → Measure X}
     [∀ θ, IsFiniteMeasure (P θ)] {T : X → S} :
     IsSufficientStatistic P T ↔
@@ -127,7 +139,7 @@ theorem IsSufficientStatistic.measurable {P : Θ → Measure X} {T : X → S}
   h.1
 
 /-- A sufficient statistic admits a parameter-free Markov kernel disintegrating every joint law
-of `(T, id)`. -/
+of $`(T, \operatorname{id})`. -/
 theorem IsSufficientStatistic.exists_kernel {P : Θ → Measure X} {T : X → S}
     (h : IsSufficientStatistic P T) :
     ∃ K : Kernel S X, IsMarkovKernel K ∧
@@ -148,8 +160,8 @@ theorem isSufficientStatistic_id (P : Θ → Measure X) [∀ θ, SFinite (P θ)]
   rw [Measure.map_id, Measure.compProd_id, Function.diag_def]
   simp only [id_eq]
 
-/-- The identity statistic is sufficient for a family `P` if and only if every measure `P θ` is
-s-finite. -/
+/-- The identity statistic is sufficient for a family {lean}`P` if and only if every measure
+$`P \theta` is s-finite. -/
 @[simp]
 theorem isSufficientStatistic_id_iff (P : Θ → Measure X) :
     IsSufficientStatistic P id ↔ ∀ θ, SFinite (P θ) :=
@@ -180,8 +192,9 @@ theorem isSufficientStatistic_const [Nonempty Θ] {P : Θ → Measure X}
     IsSufficientStatistic P (fun _ ↦ s₀) :=
   (isSufficientStatistic_const_iff s₀).mpr hconst
 
-/-- Composing a sufficient statistic `T : X → S` with a measurable map `e : S → S'` that admits
-a measurable left inverse `d : S' → S` almost everywhere under every `P θ` preserves sufficiency. -/
+/-- Composing a sufficient statistic $`T : X \to S` with a measurable map $`e : S \to S'` that
+admits a measurable left inverse $`d : S' \to S` almost everywhere under every $`P \theta` preserves
+sufficiency. -/
 theorem IsSufficientStatistic.comp_of_ae_leftInverse {P : Θ → Measure X} {T : X → S}
     (h : IsSufficientStatistic P T) {e : S → S'} (he : Measurable e) {d : S' → S}
     (hd : Measurable d) (hae : ∀ θ, d ∘ e ∘ T =ᵐ[P θ] T) :
@@ -191,8 +204,9 @@ theorem IsSufficientStatistic.comp_of_ae_leftInverse {P : Θ → Measure X} {T :
   exact map_prodMk_eq_compProd_comap_of_ae_eq hT (he.comp hT) he hd Filter.EventuallyEq.rfl
     (hae θ) (hdis θ)
 
-/-- If `e : S → S'` and `d : S' → S` are measurable with `d ∘ e ∘ T =ᵐ[P θ] T` for every `θ`,
-then a measurable statistic `T` is sufficient if and only if `e ∘ T` is sufficient. -/
+/-- If $`e : S \to S'` and $`d : S' \to S` are measurable with $`d \circ e \circ T = T`
+$`P \theta`-almost everywhere for every $`\theta`, then a measurable statistic {lean}`T` is
+sufficient if and only if $`e \circ T` is sufficient. -/
 theorem isSufficientStatistic_comp_iff_of_ae_leftInverse {P : Θ → Measure X} {T : X → S}
     (hT : Measurable T) {e : S → S'} (he : Measurable e) {d : S' → S} (hd : Measurable d)
     (hae : ∀ θ, d ∘ e ∘ T =ᵐ[P θ] T) :
@@ -217,8 +231,8 @@ theorem isSufficientStatistic_comp_measurableEquiv_iff {P : Θ → Measure X}
   ⟨fun h ↦ by simpa [Function.comp_def] using h.comp_measurableEquiv e.symm,
     fun h ↦ h.comp_measurableEquiv e⟩
 
-/-- A measurable statistic agreeing almost everywhere under every `P θ` with a sufficient statistic
-is itself sufficient. -/
+/-- A measurable statistic agreeing almost everywhere under every $`P \theta` with a sufficient
+statistic is itself sufficient. -/
 theorem IsSufficientStatistic.of_ae_eq {P : Θ → Measure X} {T₁ T₂ : X → S}
     (h : IsSufficientStatistic P T₁) (hT₂ : Measurable T₂) (hae : ∀ θ, T₁ =ᵐ[P θ] T₂) :
     IsSufficientStatistic P T₂ := by
@@ -229,8 +243,8 @@ theorem IsSufficientStatistic.of_ae_eq {P : Θ → Measure X} {T₁ T₂ : X →
   rw [← Measure.map_congr hpair, ← Measure.map_congr (hae θ)]
   exact hdis θ
 
-/-- Mixing a sufficient kernel `P : Kernel Θ X` against a family of s-finite priors
-`Λ : Ι → Measure Θ` preserves sufficiency of `T`, with a single common Markov kernel. -/
+/-- Mixing a sufficient kernel {lean}`P : Kernel Θ X` against a family of s-finite priors
+{lean}`Λ : Ι → Measure Θ` preserves sufficiency of {lean}`T`, with a single common Markov kernel. -/
 theorem IsSufficientStatistic.kernel_comp [MeasurableSpace Θ] {P : Kernel Θ X} [IsSFiniteKernel P]
     {T : X → S} (h : IsSufficientStatistic P T) {Ι : Type*} (Λ : Ι → Measure Θ)
     [∀ ι, SFinite (Λ ι)] :
@@ -238,8 +252,8 @@ theorem IsSufficientStatistic.kernel_comp [MeasurableSpace Θ] {P : Kernel Θ X}
   obtain ⟨hT, K, hK, hdis⟩ := h
   exact ⟨hT, K, hK, fun ι ↦ map_prodMk_comp_eq_compProd hT (ae_of_all _ hdis)⟩
 
-/-- Adjoining kernel mixtures `P ∘ₘ Λ ι` to a sufficient kernel `P` preserves sufficiency with a
-single common Markov kernel shared by `P` and all mixtures. -/
+/-- Adjoining kernel mixtures $`P \circ_m \Lambda(\iota)` to a sufficient kernel {lean}`P` preserves
+sufficiency with a single common Markov kernel shared by {lean}`P` and all mixtures. -/
 theorem IsSufficientStatistic.sumElim_kernel_comp [MeasurableSpace Θ] {P : Kernel Θ X}
     [IsSFiniteKernel P] {T : X → S} (h : IsSufficientStatistic P T) {Ι : Type*}
     (Λ : Ι → Measure Θ) [∀ ι, SFinite (Λ ι)] :
@@ -252,17 +266,18 @@ theorem IsSufficientStatistic.sumElim_kernel_comp [MeasurableSpace Θ] {P : Kern
 
 /-! ### Minimal sufficient statistics -/
 
-/-- A statistic `T : X → S` is minimal sufficient for `P : Θ → Measure X` (with respect to the
-explicit universe parameter `r`) if it is sufficient and factors almost everywhere under every
-`P θ` through every sufficient statistic `U : X → S'` whose codomain `S' : Type r` lies in
-universe `r`, via a measurable map `φ : S' → S`. -/
+/-- A statistic $`T : X \to S` is minimal sufficient for {lean}`P : Θ → Measure X` (with respect to
+the explicit universe parameter $`r`) if it is sufficient and factors almost everywhere under every
+$`P \theta` through every sufficient statistic $`U : X \to S'` whose codomain
+{forward_lean}`(S' : Type r)` lies in universe $`r`, via a measurable map $`\varphi : S' \to S`. -/
 def IsMinimalSufficientStatistic.{u, v, w, r} {Θ : Type u} {X : Type v} {S : Type w}
     [MeasurableSpace X] [MeasurableSpace S] (P : Θ → Measure X) (T : X → S) : Prop :=
   IsSufficientStatistic P T ∧ ∀ (S' : Type r) [MeasurableSpace S'] (U : X → S'),
     IsSufficientStatistic P U → ∃ φ : S' → S, Measurable φ ∧ ∀ θ, T =ᵐ[P θ] φ ∘ U
 
-/-- Unfolding lemma for `IsMinimalSufficientStatistic.{u, v, w, r}`, making explicit the
-quantification over sufficient statistics with codomain `S' : Type r` in universe `r`. -/
+/-- Unfolding lemma for {name}`IsMinimalSufficientStatistic` at universe parameters $`u, v, w, r`,
+making explicit the quantification over sufficient statistics with codomain
+{forward_lean}`(S' : Type r)` in universe $`r`. -/
 theorem isMinimalSufficientStatistic_def.{u, v, w, r} {Θ : Type u} {X : Type v} {S : Type w}
     [MeasurableSpace X] [MeasurableSpace S] {P : Θ → Measure X} {T : X → S} :
     IsMinimalSufficientStatistic.{u, v, w, r} P T ↔
@@ -275,9 +290,10 @@ theorem IsMinimalSufficientStatistic.isSufficientStatistic {P : Θ → Measure X
     (h : IsMinimalSufficientStatistic P T) : IsSufficientStatistic P T :=
   h.1
 
-/-- A minimal sufficient statistic `IsMinimalSufficientStatistic.{u, v, w, r} P T` factors almost
-everywhere through any sufficient statistic `U : X → S'` whose codomain `S' : Type r` lies in
-universe `r`, via a measurable map `φ : S' → S`. -/
+/-- A minimal sufficient statistic {name}`IsMinimalSufficientStatistic` at universe parameters
+$`u, v, w, r` applied to {lean}`P` and {lean}`T` factors almost everywhere through any sufficient
+statistic $`U : X \to S'` whose codomain {forward_lean}`(S' : Type r)` lies in universe $`r`, via a
+measurable map $`\varphi : S' \to S`. -/
 theorem IsMinimalSufficientStatistic.exists_ae_eq_comp.{u, v, w, r} {Θ : Type u} {X : Type v}
     {S : Type w} [MeasurableSpace X] [MeasurableSpace S] {P : Θ → Measure X} {T : X → S}
     (h : IsMinimalSufficientStatistic.{u, v, w, r} P T) {S' : Type r} [MeasurableSpace S']
@@ -285,9 +301,10 @@ theorem IsMinimalSufficientStatistic.exists_ae_eq_comp.{u, v, w, r} {Θ : Type u
     ∃ φ : S' → S, Measurable φ ∧ ∀ θ, T =ᵐ[P θ] φ ∘ U :=
   h.2 S' U hU
 
-/-- A minimal sufficient statistic `IsMinimalSufficientStatistic.{u, v, w, max r r'} P T`
-factors almost everywhere through any sufficient statistic `U : X → S'` whose codomain
-`S' : Type r'` lies in the smaller universe `r'`, by lifting `S'` via `MeasurableEquiv.ulift`. -/
+/-- A minimal sufficient statistic {name}`IsMinimalSufficientStatistic` at universe parameters
+$`u, v, w, \max(r, r')` applied to {lean}`P` and {lean}`T` factors almost everywhere through any
+sufficient statistic $`U : X \to S'` whose codomain {lean}`S'` lies in the smaller universe
+$`r'`, by lifting {lean}`S'` via {name}`MeasurableEquiv.ulift`. -/
 theorem IsMinimalSufficientStatistic.exists_ae_eq_comp_of_max_universe.{u, v, w, r, r'}
     {Θ : Type u} {X : Type v} {S : Type w} [MeasurableSpace X] [MeasurableSpace S]
     {P : Θ → Measure X} {T : X → S} (h : IsMinimalSufficientStatistic.{u, v, w, max r r'} P T)
@@ -314,9 +331,9 @@ theorem isMinimalSufficientStatistic_const_iff [Nonempty Θ] {P : Θ → Measure
   ⟨fun h ↦ (isSufficientStatistic_const_iff s₀).mp h.isSufficientStatistic,
     fun hconst ↦ isMinimalSufficientStatistic_const hconst s₀⟩
 
-/-- Composing a minimal sufficient statistic `T : X → S` with a measurable map `e : S → S'`
-that admits a measurable left inverse `d : S' → S` almost everywhere under every `P θ` preserves
-minimal sufficiency. -/
+/-- Composing a minimal sufficient statistic $`T : X \to S` with a measurable map $`e : S \to S'`
+that admits a measurable left inverse $`d : S' \to S` almost everywhere under every $`P \theta`
+preserves minimal sufficiency. -/
 theorem IsMinimalSufficientStatistic.comp_of_ae_leftInverse.{u, v, w, w', r} {Θ : Type u}
     {X : Type v} {S : Type w} {S' : Type w'} [MeasurableSpace X] [MeasurableSpace S]
     [MeasurableSpace S'] {P : Θ → Measure X} {T : X → S}
@@ -327,9 +344,9 @@ theorem IsMinimalSufficientStatistic.comp_of_ae_leftInverse.{u, v, w, w', r} {Θ
   obtain ⟨φ, hφ, hfac⟩ := h.exists_ae_eq_comp hU
   exact ⟨e ∘ φ, he.comp hφ, fun θ ↦ (hfac θ).fun_comp e⟩
 
-/-- If `e : S → S'` and `d : S' → S` are measurable with `d ∘ e ∘ T =ᵐ[P θ] T` for every `θ`,
-then a measurable statistic `T` is minimal sufficient if and only if `e ∘ T` is minimal
-sufficient. -/
+/-- If $`e : S \to S'` and $`d : S' \to S` are measurable with $`d \circ e \circ T = T`
+$`P \theta`-almost everywhere for every $`\theta`, then a measurable statistic {lean}`T` is minimal
+sufficient if and only if $`e \circ T` is minimal sufficient. -/
 theorem isMinimalSufficientStatistic_comp_iff_of_ae_leftInverse.{u, v, w, w', r}
     {Θ : Type u} {X : Type v} {S : Type w} {S' : Type w'} [MeasurableSpace X]
     [MeasurableSpace S] [MeasurableSpace S'] {P : Θ → Measure X} {T : X → S}
@@ -363,8 +380,8 @@ theorem isMinimalSufficientStatistic_comp_measurableEquiv_iff.{u, v, w, w', r} {
   ⟨fun h ↦ by simpa [Function.comp_def] using h.comp_measurableEquiv e.symm,
     fun h ↦ h.comp_measurableEquiv e⟩
 
-/-- A measurable statistic agreeing almost everywhere under every `P θ` with a minimal sufficient
-statistic is itself minimal sufficient. -/
+/-- A measurable statistic agreeing almost everywhere under every $`P \theta` with a minimal
+sufficient statistic is itself minimal sufficient. -/
 theorem IsMinimalSufficientStatistic.of_ae_eq.{u, v, w, r} {Θ : Type u} {X : Type v} {S : Type w}
     [MeasurableSpace X] [MeasurableSpace S] {P : Θ → Measure X} {T₁ T₂ : X → S}
     (h : IsMinimalSufficientStatistic.{u, v, w, r} P T₁) (hT₂ : Measurable T₂)
@@ -376,9 +393,10 @@ theorem IsMinimalSufficientStatistic.of_ae_eq.{u, v, w, r} {Θ : Type u} {X : Ty
 
 /-! ### Conditional-expectation characterization of sufficiency -/
 
-/-- If `T` is sufficient for a family of finite measures `P`, then every strongly measurable
-function `φ : X → F` integrable under each `P θ` admits a single strongly measurable function
-`ψ : S → F` whose composition `ψ ∘ T` equals `(P θ)[φ | σ(T)]` almost everywhere for every `θ`. -/
+/-- If {lean}`T` is sufficient for a family of finite measures {lean}`P`, then every strongly
+measurable function $`\varphi : X \to F` integrable under each $`P \theta` admits a single strongly
+measurable function $`\psi : S \to F` whose composition $`\psi \circ T` equals
+$`(P \theta)[\varphi | \sigma(T)]` almost everywhere for every $`\theta`. -/
 theorem IsSufficientStatistic.exists_condExp_ae_eq [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] {P : Θ → Measure X} [∀ θ, IsFiniteMeasure (P θ)] {T : X → S}
     (h : IsSufficientStatistic P T) {φ : X → F} (hφ : StronglyMeasurable φ)
@@ -389,17 +407,19 @@ theorem IsSufficientStatistic.exists_condExp_ae_eq [NormedAddCommGroup F] [Norme
   exact ⟨fun s ↦ ∫ y, φ y ∂K s, hφ.integral_kernel, fun θ ↦
     condExp_ae_eq_integral_of_map_prodMk_eq_compProd hT (hdis θ) (hint θ)⟩
 
-/-- On a nonempty standard Borel space `X`, if every bounded measurable `φ : X → ℝ` has a
-parameter-free measurable version `ψ ∘ T` of the conditional expectation `(P θ)[φ | σ(T)]`,
-then `T` is sufficient for the family of finite measures `P`.
+/-- On a nonempty standard Borel space {lean}`X`, if every bounded measurable
+$`\varphi : X \to \mathbb{R}` has a parameter-free measurable version $`\psi \circ T` of the
+conditional expectation $`(P \theta)[\varphi | \sigma(T)]`, then {lean}`T` is sufficient for the
+family of finite measures {lean}`P`.
 
-Adapts Mathlib's `condKernelReal` construction (`stieltjesOfMeasurableRat`,
-`isRatCondKernelCDF_preCDF`, `isCondKernelCDF_stieltjesOfMeasurableRat`, `compProd_toKernel`,
-and `Kernel.borelMarkovFromReal`), via `ProbabilityTheory.kernelOfMeasurableRat`,
-`ProbabilityTheory.compProd_fst_kernelOfMeasurableRat_of_forall_setIntegral_eq`, and
-`MeasureTheory.Measure.compProd_fst_borelMarkovFromReal`, replacing `preCDF` with the
+Adapts Mathlib's {name (full := ProbabilityTheory.Kernel.condKernelReal)}`condKernelReal`
+construction ({name}`stieltjesOfMeasurableRat`, {name}`isRatCondKernelCDF_preCDF`,
+{name}`isCondKernelCDF_stieltjesOfMeasurableRat`, {name}`compProd_toKernel`, and
+{name}`Kernel.borelMarkovFromReal`), via {name}`ProbabilityTheory.kernelOfMeasurableRat`,
+{name}`ProbabilityTheory.compProd_fst_kernelOfMeasurableRat_of_forall_setIntegral_eq`, and
+{name}`MeasureTheory.Measure.compProd_fst_borelMarkovFromReal`, replacing {name}`preCDF` with the
 parameter-free conditional expectations of the rational half-line indicators
-`1_{embeddingReal X ≤ q}`. -/
+$`1_{\operatorname{embeddingReal}(X) \le q}`. -/
 theorem isSufficientStatistic_of_exists_condExp_ae_eq [StandardBorelSpace X] [Nonempty X]
     {P : Θ → Measure X} [∀ θ, IsFiniteMeasure (P θ)] {T : X → S} (hT : Measurable T)
     (hce : ∀ φ : X → ℝ, Measurable φ → (∃ C, ∀ x, |φ x| ≤ C) →
@@ -445,10 +465,12 @@ theorem isSufficientStatistic_of_exists_condExp_ae_eq [StandardBorelSpace X] [No
     Measure.compProd_fst_borelMarkovFromReal ρX η (by rw [hρXfst, ← hρfst, hreal, hρeq])
   rw [← hρXfst, hX]
 
-/-- **Conditional-expectation characterization of sufficiency** (Pfanzagl, Corollary 1.3.11):
-on a nonempty standard Borel space `X`, a measurable statistic `T` is sufficient for a family of
-finite measures `P` if and only if every bounded measurable function `φ : X → ℝ` admits a
-parameter-free measurable `ψ : S → ℝ` with `(P θ)[φ | σ(T)] =ᵐ[P θ] ψ ∘ T` for all `θ`. -/
+/-- *Conditional-expectation characterization of sufficiency* (Pfanzagl, Corollary 1.3.11): on a
+nonempty standard Borel space {lean}`X`, a measurable statistic {lean}`T` is sufficient for a family
+of finite measures {lean}`P` if and only if every bounded measurable function
+$`\varphi : X \to \mathbb{R}` admits a parameter-free measurable $`\psi : S \to \mathbb{R}` with
+$`(P \theta)[\varphi \mid \sigma(T)] = \psi \circ T` holding $`P \theta`-almost everywhere for all
+$`\theta`. -/
 theorem isSufficientStatistic_iff_exists_condExp_ae_eq [StandardBorelSpace X] [Nonempty X]
     {P : Θ → Measure X} [∀ θ, IsFiniteMeasure (P θ)] {T : X → S} (hT : Measurable T) :
     IsSufficientStatistic P T ↔

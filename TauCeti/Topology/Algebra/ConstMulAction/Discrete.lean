@@ -7,13 +7,15 @@ module
 
 public import Mathlib.Topology.Algebra.ConstMulAction
 
+set_option doc.verso true
+
 /-!
 # Scalar actions on discrete spaces
 
 Every map out of a discrete space is continuous, so every scalar action on a discrete space has
 continuous scalars. This is recorded as an instance, so that constructions asking for
-`ContinuousConstSMul R M`, such as the `R`-module structure on the explicit continuous cohomology
-groups, apply to discrete modules without further hypotheses.
+{name}`ContinuousConstSMul` of $`R` on $`M`, such as the $`R`-module structure on the explicit
+continuous cohomology groups, apply to discrete modules without further hypotheses.
 -/
 
 public section

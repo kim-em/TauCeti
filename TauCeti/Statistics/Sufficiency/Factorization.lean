@@ -12,6 +12,9 @@ public import TauCeti.Statistics.Sufficiency.Mixture
 import Mathlib.Probability.Kernel.CondDistrib
 import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
 import TauCeti.Probability.Kernel.Disintegration.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Neyman–Fisher factorization theorem and minimal sufficiency of the likelihood ratio
@@ -19,24 +22,26 @@ import TauCeti.Probability.Kernel.Disintegration.Map
 This file proves the Halmos–Savage / Neyman–Fisher factorization theorem for dominated parametric
 families and deduces the minimal sufficiency of the likelihood ratio for countable families,
 building on the generic two-measure disintegration/density lemmas in
-`TauCeti.Probability.Kernel.Disintegration.Map`:
+{module}`TauCeti.Probability.Kernel.Disintegration.Map`:
 
-* `TauCeti.IsSufficientStatistic.exists_factorization`: forward factorization (no standard Borel
-  assumption needed).
-* `TauCeti.isSufficientStatistic_of_exists_factorization`: converse factorization on a standard
-  Borel space for any s-finite reference measure `μ`, using `ProbabilityTheory.condDistrib` under
-  a Halmos–Savage dominating countable mixture.
-* `TauCeti.isSufficientStatistic_iff_exists_factorization`: the Neyman–Fisher factorization theorem.
-* `TauCeti.isMinimalSufficientStatistic_likelihoodRatio`: for a countable family of probability
-  laws with densities `f θ` with respect to an s-finite measure `μ` on a standard Borel space `X`,
-  if a reference density `f θ₀` is `μ`-almost everywhere positive, then the likelihood ratio
-  `x ↦ (θ ↦ f θ x / f θ₀ x)` is minimal sufficient.
+* {forward}`TauCeti.IsSufficientStatistic.exists_factorization`: forward factorization (no standard
+  Borel assumption needed).
+* {forward}`TauCeti.isSufficientStatistic_of_exists_factorization`: converse factorization on a
+  standard Borel space for any s-finite reference measure $`\mu`, using
+  {name}`ProbabilityTheory.condDistrib` under a Halmos–Savage dominating countable mixture.
+* {forward}`TauCeti.isSufficientStatistic_iff_exists_factorization`: the Neyman–Fisher factorization
+  theorem.
+* {forward}`TauCeti.isMinimalSufficientStatistic_likelihoodRatio`: for a countable family of
+  probability laws with densities $`f \theta` with respect to an s-finite measure $`\mu` on a
+  standard Borel space $`X`, if a reference density $`f \theta_0` is $`\mu`-almost everywhere
+  positive, then the likelihood ratio $`x \mapsto (\theta \mapsto f \theta x / f \theta_0 x)` is
+  minimal sufficient.
 
 ## References
 
-* J. Pfanzagl, *Parametric Statistical Theory*, de Gruyter (1994), Theorems 1.2.10 (p. 6) and
+* J. Pfanzagl, _Parametric Statistical Theory_, de Gruyter (1994), Theorems 1.2.10 (p. 6) and
   1.4.4 (p. 14), Corollary 1.3.11 (p. 10).
-* M. J. Schervish, *Theory of Statistics*, Springer (1995), Theorems 2.21 (p. 89) and 2.29 (p. 92).
+* M. J. Schervish, _Theory of Statistics_, Springer (1995), Theorems 2.21 (p. 89) and 2.29 (p. 92).
 -/
 
 public section
@@ -52,9 +57,10 @@ variable {Θ X S : Type*} [MeasurableSpace X] [MeasurableSpace S]
 
 /-! ### The Neyman–Fisher factorization theorem -/
 
-/-- Forward direction of the factorization theorem: if `T` is sufficient for a nonempty family of
-probability measures with real densities `f θ` with respect to an s-finite measure `μ`, then the
-densities factor as `f θ x = g θ (T x) * h x` `μ`-almost everywhere. -/
+/-- Forward direction of the factorization theorem: if {lean}`T` is sufficient for a nonempty family
+of probability measures with real densities $`f \theta` with respect to an s-finite measure
+{lean}`μ`, then the densities factor as $`f(\theta, x) = g(\theta, T(x)) \cdot h(x)`
+{lean}`μ`-almost everywhere. -/
 theorem IsSufficientStatistic.exists_factorization [Nonempty Θ] {P : Θ → Measure X}
     [∀ θ, IsProbabilityMeasure (P θ)] (μ : Measure X) [SFinite μ] (f : Θ → X → ℝ)
     (hf : ∀ θ, HasDensity (P θ) μ (f θ)) {T : X → S} (hs : IsSufficientStatistic P T) :
@@ -81,9 +87,9 @@ theorem IsSufficientStatistic.exists_factorization [Nonempty Θ] {P : Θ → Mea
       (ae_of_ae_map hT.aemeasurable (Measure.ofReal_toReal_rnDeriv ((P θ).map T) (L.map T)).symm)
   exact (hf θ).ae_eq_of_sigmaFinite (hPL_dens.trans hh_dens)
 
-/-- Converse direction of the factorization theorem: on a standard Borel space `X`, if the
-densities of a nonempty family of probability measures with respect to an s-finite measure `μ`
-factor through a measurable statistic `T`, then `T` is sufficient. -/
+/-- Converse direction of the factorization theorem: on a standard Borel space {lean}`X`, if the
+densities of a nonempty family of probability measures with respect to an s-finite measure {lean}`μ`
+factor through a measurable statistic {lean}`T`, then {lean}`T` is sufficient. -/
 theorem isSufficientStatistic_of_exists_factorization [StandardBorelSpace X]
     [Nonempty Θ] (P : Θ → Measure X) [∀ θ, IsProbabilityMeasure (P θ)] (μ : Measure X)
     [SFinite μ] (f : Θ → X → ℝ) (hf : ∀ θ, HasDensity (P θ) μ (f θ)) (T : X → S)
@@ -121,11 +127,12 @@ theorem isSufficientStatistic_of_exists_factorization [StandardBorelSpace X]
   rw [hP_eq]
   exact map_prodMk_withDensity_comp_eq_compProd hT hLdis ((hg θ).1.ennreal_ofReal.div hGm)
 
-/-- **The Neyman–Fisher factorization theorem** (Pfanzagl, Theorem 1.2.10 with Corollary 1.3.11;
-Schervish, Theorem 2.21): for a nonempty family of probability measures with real densities `f θ`
-with respect to an s-finite measure `μ` on a standard Borel space `X`, a measurable statistic `T` is
-sufficient if and only if the densities factor `μ`-almost everywhere as `f θ x = g θ (T x) * h x`
-with nonnegative measurable `g θ` and `h`. -/
+/-- *The Neyman–Fisher factorization theorem* (Pfanzagl, Theorem 1.2.10 with Corollary 1.3.11;
+Schervish, Theorem 2.21): for a nonempty family of probability measures with real densities
+$`f \theta` with respect to an s-finite measure {lean}`μ` on a standard Borel space {lean}`X`, a
+measurable statistic {lean}`T` is sufficient if and only if the densities factor {lean}`μ`-almost
+everywhere as $`f(\theta, x) = g(\theta, T(x)) \cdot h(x)` with nonnegative measurable $`g \theta`
+and $`h`. -/
 theorem isSufficientStatistic_iff_exists_factorization [StandardBorelSpace X]
     [Nonempty Θ] (P : Θ → Measure X) [∀ θ, IsProbabilityMeasure (P θ)] (μ : Measure X)
     [SFinite μ] (f : Θ → X → ℝ) (hf : ∀ θ, HasDensity (P θ) μ (f θ)) (T : X → S)
@@ -139,11 +146,11 @@ theorem isSufficientStatistic_iff_exists_factorization [StandardBorelSpace X]
 
 /-! ### Minimal sufficiency of the likelihood ratio -/
 
-/-- **Minimal sufficiency of the likelihood ratio** (Schervish, Theorem 2.29; Pfanzagl,
-Theorem 1.4.4): for a countable family of probability measures with real densities `f θ` with
-respect to an s-finite measure `μ` on a standard Borel space `X`, if a reference density `f θ₀` is
-`μ`-almost everywhere positive, then the likelihood-ratio statistic `x ↦ (θ ↦ f θ x / f θ₀ x)` is
-minimal sufficient. -/
+/-- *Minimal sufficiency of the likelihood ratio* (Schervish, Theorem 2.29; Pfanzagl, Theorem
+1.4.4): for a countable family of probability measures with real densities $`f \theta` with respect
+to an s-finite measure {lean}`μ` on a standard Borel space {lean}`X`, if a reference density
+{lean}`f θ₀` is {lean}`μ`-almost everywhere positive, then the likelihood-ratio statistic
+$`x \mapsto (\theta \mapsto f \theta x / f \theta_0 x)` is minimal sufficient. -/
 theorem isMinimalSufficientStatistic_likelihoodRatio [StandardBorelSpace X]
     [Countable Θ] (P : Θ → Measure X) [∀ θ, IsProbabilityMeasure (P θ)] (μ : Measure X)
     [SFinite μ] (f : Θ → X → ℝ) (hf : ∀ θ, HasDensity (P θ) μ (f θ))

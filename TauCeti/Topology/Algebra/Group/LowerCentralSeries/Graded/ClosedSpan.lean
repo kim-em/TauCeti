@@ -9,6 +9,8 @@ public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Continuou
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Closed
 import Mathlib.Topology.Algebra.ProperAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Generation of the graded pieces of the closed lower central series
 
@@ -26,8 +28,8 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- A closed additive subgroup of the next graded piece that contains the brackets of a
-topological generating set with the graded piece `n` contains all brackets of `G` with it. -/
+/-- A closed additive subgroup of the next graded piece that contains the brackets of a topological
+generating set with the graded piece {lean}`n` contains all brackets of {lean}`G` with it. -/
 theorem gradedBracket_gradedMkZero_mem_of_isClosed (n : ℕ) {S : Set G}
     (hS : (Subgroup.closure S).topologicalClosure = ⊤)
     {W : AddSubgroup (gradedPiece 0 G (0 + n + 1))}
@@ -57,9 +59,9 @@ theorem gradedBracket_gradedMkZero_mem_of_isClosed (n : ℕ) {S : Set G}
   have htop := Subgroup.topologicalClosure_minimal _ hSV hVclosed
   exact htop (hS.symm ▸ Subgroup.mem_top g)
 
-/-- A closed additive subgroup of the next graded piece that contains every bracket of `G` with
-the graded piece `n` is the whole piece. The closed commutator step of the closed lower central
-series is what makes the brackets span. -/
+/-- A closed additive subgroup of the next graded piece that contains every bracket of {lean}`G`
+with the graded piece {lean}`n` is the whole piece. The closed commutator step of the closed lower
+central series is what makes the brackets span. -/
 theorem eq_top_of_isClosed_of_gradedBracket_mem (n : ℕ)
     {W : AddSubgroup (gradedPiece 0 G (0 + n + 1))}
     (hWclosed : IsClosed (W : Set (gradedPiece 0 G (0 + n + 1))))

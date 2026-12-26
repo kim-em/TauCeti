@@ -12,47 +12,57 @@ public import Mathlib.Probability.Kernel.Composition.MeasureComp
 import TauCeti.InformationTheory.Hamming
 -- Proof-only: affine domination of measures extends from sets to `[0, 1]`-valued functions.
 import TauCeti.MeasureTheory.Integral.LayerCake
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential privacy: definitions, post-processing and group privacy
 
-A randomized algorithm on data sets of `n` records is a map `M : (Fin n → X) → Measure Y`. It is
-`(ε, δ)`-differentially private (`TauCeti.IsDifferentiallyPrivate M ε δ`) when, for any two data
-sets `D, D'` that differ in at most one record (`hammingDist D D' ≤ 1`) and every measurable event
-`A`, `(M D).real A ≤ e^ε (M D').real A + δ` (Dwork–Roth, *The algorithmic foundations of
-differential privacy*, 2014, Def 2.4, p. 17, with neighbours differing by substitution of a
-record). A release mechanism, a measure-valued map `Q : X → Measure Y`, is `ε`-locally private
-(`TauCeti.IsLocallyPrivate Q ε`) when `(Q x).real B ≤ e^ε (Q x').real B` for all inputs `x, x'`
-and measurable `B`; this is `ε`-differential privacy of `Q` on data sets of one record. Neither
-predicate requires the values to be probability measures; when they are, these are the familiar
-inequalities between the probabilities `P(M(D) ∈ A)`, respectively `Q(B | x)`.
+A randomized algorithm on data sets of $`n` records is a map
+$`M : (\operatorname{Fin}(n) \to X) \to \operatorname{Measure}(Y)`. It is
+$`(\varepsilon, \delta)`-differentially private ({name}`TauCeti.IsDifferentiallyPrivate`) when,
+for any two data sets $`D, D'` that differ in at most one record
+($`\operatorname{hammingDist}(D, D') \le 1`) and every measurable event $`A`,
+$`M(D)(A) \le e^{\varepsilon} M(D')(A) + \delta` (Dwork–Roth, *The algorithmic foundations of
+differential privacy*, 2014, Def 2.4, p. 17, with neighbours differing by substitution of a record).
+A release mechanism, a measure-valued map $`Q : X \to \operatorname{Measure}(Y)`, is
+$`\varepsilon`-locally private ({name}`TauCeti.IsLocallyPrivate`) when
+$`Q(x)(B) \le e^{\varepsilon} Q(x')(B)` for all inputs $`x, x'` and measurable $`B`; this is
+$`\varepsilon`-differential privacy of $`Q` on data sets of one record. Neither predicate requires
+the values to be probability measures; when they are, these are the familiar inequalities between
+the probabilities $`P(M(D) \in A)`, respectively $`Q(B \mid x)`.
 
-The privacy inequality is stated for the real values `Measure.real` of the measures; for finite
-measures and `δ ≥ 0` it is equivalent to the same inequality in `ℝ≥0∞`
-(`TauCeti.isDifferentiallyPrivate_iff_measure_le`), in which form it extends from events to
-functions with values in `[0, 1]` (`TauCeti.IsDifferentiallyPrivate.lintegral_le`).
+The privacy inequality is stated for the real values
+{name (full := MeasureTheory.Measure.real)}`Measure.real` of the measures; for finite measures and
+$`\delta \ge 0` it is equivalent to the same inequality in $`\mathbb{R}\ge0\infty`
+({forward}`TauCeti.isDifferentiallyPrivate_iff_measure_le`), in which form it extends from events to
+functions with values in $`[0, 1]` ({forward}`TauCeti.IsDifferentiallyPrivate.lintegral_le`).
 
 ## Main results
 
-* `TauCeti.IsDifferentiallyPrivate.lintegral_le`: the function form of the privacy inequality,
-  `∫⁻ f d(M D) ≤ e^ε ∫⁻ f d(M D') + δ` for `f ≤ 1`.
-* `TauCeti.IsDifferentiallyPrivate.postProcess`: for algorithms with finite measures as values,
-  post-processing by a Markov kernel preserves `(ε, δ)`-differential privacy (Dwork–Roth,
-  Prop 2.1, p. 19).
-* `TauCeti.IsDifferentiallyPrivate.measureReal_le_of_hammingDist_le`: group privacy, an
-  `ε`-differentially private algorithm compares data sets at Hamming distance at most `k` with the
-  factor `e^(kε)` (Dwork–Roth, Thm 2.2, p. 20).
-* `TauCeti.isDifferentiallyPrivate_postProcess`: the conjunction of post-processing, for
-  probability measures as values and Markov kernels, and group privacy for `δ = 0`.
-* `TauCeti.isLocallyPrivate_iff_isDifferentiallyPrivate`: local privacy is differential privacy
-  on data sets of one record; `TauCeti.IsLocallyPrivate.postProcess` is post-processing for it.
-* `TauCeti.IsLocallyPrivate.nonneg`: a locally private
-  release mechanism that gives some set nonzero probability has `ε ≥ 0`.
+* {forward}`TauCeti.IsDifferentiallyPrivate.lintegral_le`: the function form of the privacy
+  inequality, $`\int^{-} f \, d(M(D)) \le e^{\varepsilon} \int^{-} f \, d(M(D')) + \delta` for
+  $`f \le 1`.
+* {forward}`TauCeti.IsDifferentiallyPrivate.postProcess`: for algorithms with finite measures as
+  values, post-processing by a Markov kernel preserves $`(\varepsilon, \delta)`-differential privacy
+  (Dwork–Roth, Prop 2.1, p. 19).
+* {forward}`TauCeti.IsDifferentiallyPrivate.measureReal_le_of_hammingDist_le`: group privacy, an
+  $`\varepsilon`-differentially private algorithm compares data sets at Hamming distance at most
+  $`k` with the factor $`e^{k\varepsilon}` (Dwork–Roth, Thm 2.2, p. 20).
+* {forward}`TauCeti.isDifferentiallyPrivate_postProcess`: the conjunction of post-processing, for
+  probability measures as values and Markov kernels, and group privacy for $`\delta = 0`.
+* {forward}`TauCeti.isLocallyPrivate_iff_isDifferentiallyPrivate`: local privacy is differential
+  privacy on data sets of one record; {forward}`TauCeti.IsLocallyPrivate.postProcess` is
+  post-processing for it.
+* {forward}`TauCeti.IsLocallyPrivate.nonneg`: a locally private
+  release mechanism that gives some set nonzero probability has $`\varepsilon \ge 0`.
 
-The layer-cake proof of the function form follows the first stage of the proof of
-`CKSD.isDifferentiallyPrivate_compProd` in lean-CKSD (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Learning/Privacy/Basic.lean`, whose privacy predicate is stated for kernels and an
-arbitrary neighbour relation in `ℝ≥0∞`.
+The layer-cake proof of the function form follows the first stage of the proof of the privacy
+theorem for composition products in lean-CKSD ({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Learning/Privacy/Basic.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Learning/Privacy/Basic.lean),
+whose privacy predicate is stated for kernels and an arbitrary neighbour relation in
+$`\mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -68,9 +78,9 @@ variable {X Y Y' : Type*} [MeasurableSpace Y] [MeasurableSpace Y'] {n : ℕ}
 
 /-! ### Differential privacy -/
 
-/-- `(ε, δ)`-differential privacy of a randomized algorithm on data sets of `n` records: for data
-sets differing in at most one record and every measurable event,
-`(M D).real A ≤ e^ε (M D').real A + δ`. -/
+/-- $`(\varepsilon, \delta)`-differential privacy of a randomized algorithm on data sets of
+{lean}`n` records: for data sets differing in at most one record and every measurable event,
+$`M(D)(A) \le e^{\varepsilon} M(D')(A) + \delta`. -/
 def IsDifferentiallyPrivate [DecidableEq X] (M : (Fin n → X) → Measure Y) (ε δ : ℝ) : Prop :=
   ∀ D D' : Fin n → X, hammingDist D D' ≤ 1 → ∀ A : Set Y, MeasurableSet A →
     (M D).real A ≤ Real.exp ε * (M D').real A + δ
@@ -79,7 +89,7 @@ section DifferentiallyPrivate
 
 variable [DecidableEq X] {M : (Fin n → X) → Measure Y} {ε ε' δ δ' : ℝ}
 
-/-- The defining property of `(ε, δ)`-differential privacy. -/
+/-- The defining property of $`(\varepsilon, \delta)`-differential privacy. -/
 @[simp]
 theorem isDifferentiallyPrivate_iff :
     IsDifferentiallyPrivate M ε δ ↔ ∀ D D' : Fin n → X, hammingDist D D' ≤ 1 →
@@ -104,8 +114,8 @@ theorem IsDifferentiallyPrivate.mono (h : IsDifferentiallyPrivate M ε δ) (hε 
   have : Real.exp ε * (M D').real A ≤ Real.exp ε' * (M D').real A := by gcongr
   linarith
 
-/-- For finite measures and `δ ≥ 0`, differential privacy is the same inequality in `ℝ≥0∞`:
-`M D A ≤ e^ε M D' A + δ`. -/
+/-- For finite measures and $`\delta \ge 0`, differential privacy is the same inequality in
+$`\mathbb{R}\ge0\infty`: $`M D A \le e^{\varepsilon} M D' A + \delta`. -/
 theorem isDifferentiallyPrivate_iff_measure_le (hM : ∀ D, IsFiniteMeasure (M D)) (hδ : 0 ≤ δ) :
     IsDifferentiallyPrivate M ε δ ↔ ∀ D D' : Fin n → X, hammingDist D D' ≤ 1 →
       ∀ A : Set Y, MeasurableSet A →
@@ -115,9 +125,9 @@ theorem isDifferentiallyPrivate_iff_measure_le (hM : ∀ D, IsFiniteMeasure (M D
     ← ENNReal.ofReal_mul (Real.exp_pos ε).le, ← ENNReal.ofReal_add (by positivity) hδ,
     ENNReal.ofReal_le_ofReal_iff (by positivity)]
 
-/-- **Function form of differential privacy.** For finite measures, the privacy inequality
-extends from events to functions with values at most `1`:
-`∫⁻ f d(M D) ≤ e^ε ∫⁻ f d(M D') + δ`. -/
+/-- *Function form of differential privacy.* For finite measures, the privacy inequality
+extends from events to functions with values at most $`1`:
+$`\int^{-} f \, d(M(D)) \le e^{\varepsilon} \int^{-} f \, d(M(D')) + \delta`. -/
 theorem IsDifferentiallyPrivate.lintegral_le (h : IsDifferentiallyPrivate M ε δ)
     (hM : ∀ D, IsFiniteMeasure (M D)) {D D' : Fin n → X} (hD : hammingDist D D' ≤ 1)
     {f : Y → ℝ≥0∞} (hf : ∀ y, f y ≤ 1) :
@@ -125,9 +135,9 @@ theorem IsDifferentiallyPrivate.lintegral_le (h : IsDifferentiallyPrivate M ε �
   lintegral_le_mul_lintegral_add_of_forall_measure_le
     ((isDifferentiallyPrivate_iff_measure_le hM (h.delta_nonneg D)).1 h D D' hD) hf
 
-/-- **Post-processing** (Dwork–Roth, Prop 2.1). Applying a Markov kernel (or the zero kernel) to
-the output of an `(ε, δ)`-differentially private algorithm with finite measures as values gives
-an `(ε, δ)`-differentially private algorithm. -/
+/-- *Post-processing* (Dwork–Roth, Prop 2.1). Applying a Markov kernel (or the zero kernel) to the
+output of an $`(\varepsilon, \delta)`-differentially private algorithm with finite measures as
+values gives an $`(\varepsilon, \delta)`-differentially private algorithm. -/
 theorem IsDifferentiallyPrivate.postProcess (h : IsDifferentiallyPrivate M ε δ)
     (hM : ∀ D, IsFiniteMeasure (M D)) (K : Kernel Y Y') [IsZeroOrMarkovKernel K] :
     IsDifferentiallyPrivate (fun D ↦ K ∘ₘ M D) ε δ := by
@@ -138,8 +148,8 @@ theorem IsDifferentiallyPrivate.postProcess (h : IsDifferentiallyPrivate M ε δ
   simp only [Measure.bind_apply hA K.aemeasurable]
   exact h.lintegral_le hM hD fun _ ↦ prob_le_one
 
-/-- **Group privacy** (Dwork–Roth, Thm 2.2). An `ε`-differentially private algorithm compares
-data sets at Hamming distance at most `k` with the factor `e^(kε)`. -/
+/-- *Group privacy* (Dwork–Roth, Thm 2.2). An {lean}`ε`-differentially private algorithm compares
+data sets at Hamming distance at most {lean}`k` with the factor $`e^{k\varepsilon}`. -/
 theorem IsDifferentiallyPrivate.measureReal_le_of_hammingDist_le
     (h : IsDifferentiallyPrivate M ε 0) {k : ℕ} {D D' : Fin n → X} (hD : hammingDist D D' ≤ k)
     {A : Set Y} (hA : MeasurableSet A) :
@@ -158,10 +168,10 @@ theorem IsDifferentiallyPrivate.measureReal_le_of_hammingDist_le
         push_cast
         ring
 
-/-- **Post-processing and group privacy** (Dwork–Roth, Prop 2.1 and Thm 2.2): a Markov kernel
-applied to a private release with probability measures as values is private with the same
-parameters, and an `ε`-private algorithm compares data sets at Hamming distance at most `k` with
-the factor `e^(kε)`. -/
+/-- *Post-processing and group privacy* (Dwork–Roth, Prop 2.1 and Thm 2.2): a Markov kernel applied
+to a private release with probability measures as values is private with the same parameters, and an
+{lean}`ε`-private algorithm compares data sets at Hamming distance at most $`k` with the factor
+$`e^{k\varepsilon}`. -/
 theorem isDifferentiallyPrivate_postProcess (M : (Fin n → X) → Measure Y)
     (hM : ∀ D, IsProbabilityMeasure (M D)) (ε δ : ℝ) (hdp : IsDifferentiallyPrivate M ε δ) :
     (∀ K : Kernel Y Y', IsMarkovKernel K → IsDifferentiallyPrivate (fun D ↦ K ∘ₘ M D) ε δ) ∧
@@ -172,19 +182,19 @@ theorem isDifferentiallyPrivate_postProcess (M : (Fin n → X) → Measure Y)
   exact hdp.measureReal_le_of_hammingDist_le hD hA
 
 /-- An algorithm whose output law is the same on neighbouring data sets is
-`(0, 0)`-differentially private. -/
+$`(0, 0)`-differentially private. -/
 theorem isDifferentiallyPrivate_of_forall_eq
     (h : ∀ D D' : Fin n → X, hammingDist D D' ≤ 1 → M D = M D') :
     IsDifferentiallyPrivate M 0 0 := fun D D' hD A _ ↦ by
   simp [h D D' hD]
 
-/-- A constant algorithm is `(0, 0)`-differentially private. -/
+/-- A constant algorithm is $`(0, 0)`-differentially private. -/
 theorem _root_.MeasureTheory.Measure.isDifferentiallyPrivate_const (ν : Measure Y) :
     IsDifferentiallyPrivate (fun _ : Fin n → X ↦ ν) 0 0 :=
   isDifferentiallyPrivate_of_forall_eq fun _ _ _ ↦ rfl
 
 /-- Every algorithm with probability measures (or zero measures) as values is
-`(ε, δ)`-differentially private when `δ ≥ 1`. -/
+$`(\varepsilon, \delta)`-differentially private when $`\delta \ge 1`. -/
 theorem isDifferentiallyPrivate_of_one_le (hM : ∀ D, IsZeroOrProbabilityMeasure (M D))
     (hδ : 1 ≤ δ) : IsDifferentiallyPrivate M ε δ := fun D D' _ A _ ↦ by
   have : (M D).real A ≤ 1 := measureReal_le_one
@@ -195,8 +205,8 @@ end DifferentiallyPrivate
 
 /-! ### Local privacy -/
 
-/-- `ε`-local privacy of a release mechanism, a measure-valued map `Q : X → Measure Y`:
-`(Q x).real B ≤ e^ε (Q x').real B` for all inputs `x, x'` and measurable `B`. -/
+/-- {lean}`ε`-local privacy of a release mechanism, a measure-valued map {lean}`Q : X → Measure Y`:
+$`Q(x)(B) \le e^{\varepsilon} Q(x')(B)` for all inputs $`x, x'` and measurable $`B`. -/
 def IsLocallyPrivate (Q : X → Measure Y) (ε : ℝ) : Prop :=
   ∀ x x' : X, ∀ B : Set Y, MeasurableSet B → (Q x).real B ≤ Real.exp ε * (Q x').real B
 
@@ -204,7 +214,7 @@ section LocallyPrivate
 
 variable {Q : X → Measure Y} {ε ε' : ℝ}
 
-/-- The defining property of `ε`-local privacy. -/
+/-- The defining property of {lean}`ε`-local privacy. -/
 @[simp]
 theorem isLocallyPrivate_iff :
     IsLocallyPrivate Q ε ↔ ∀ x x' : X, ∀ B : Set Y, MeasurableSet B →
@@ -221,8 +231,8 @@ theorem IsLocallyPrivate.mono (h : IsLocallyPrivate Q ε) (hε : ε ≤ ε') :
     IsLocallyPrivate Q ε' := fun x x' B hB ↦
   (h.measureReal_le x x' hB).trans (by gcongr)
 
-/-- An `ε`-locally private release mechanism that gives some set nonzero probability has
-`ε ≥ 0`. The set need not be measurable: its measurable hull has the same measure. -/
+/-- An {lean}`ε`-locally private release mechanism that gives some set nonzero probability has
+$`\varepsilon \ge 0`. The set need not be measurable: its measurable hull has the same measure. -/
 theorem IsLocallyPrivate.nonneg (h : IsLocallyPrivate Q ε) {x : X}
     {B : Set Y} (hx : (Q x).real B ≠ 0) : 0 ≤ ε := by
   have h1 := h.measureReal_le x x (measurableSet_toMeasurable (Q x) B)
@@ -231,15 +241,15 @@ theorem IsLocallyPrivate.nonneg (h : IsLocallyPrivate Q ε) {x : X}
     exact measureReal_nonneg.lt_of_ne' hx
   exact Real.one_le_exp_iff.1 (le_of_mul_le_mul_right (by linarith) hpos)
 
-/-- Local privacy is differential privacy, with `δ = 0`, on data sets of one record. -/
+/-- Local privacy is differential privacy, with $`\delta = 0`, on data sets of one record. -/
 theorem isLocallyPrivate_iff_isDifferentiallyPrivate [DecidableEq X] :
     IsLocallyPrivate Q ε ↔ IsDifferentiallyPrivate (fun D : Fin 1 → X ↦ Q (D 0)) ε 0 := by
   refine ⟨fun h D D' _ A hA ↦ by simpa using h.measureReal_le (D 0) (D' 0) hA,
     fun h x x' B hB ↦ ?_⟩
   simpa using h.measureReal_le (hammingDist_le_one_of_subsingleton (fun _ ↦ x) fun _ ↦ x') hB
 
-/-- For finite measures, local privacy is the same inequality in `ℝ≥0∞`:
-`Q x B ≤ e^ε Q x' B`. -/
+/-- For finite measures, local privacy is the same inequality in $`\mathbb{R}\ge0\infty`:
+$`Q x B \le e^{\varepsilon} Q x' B`. -/
 theorem isLocallyPrivate_iff_measure_le (hQ : ∀ x, IsFiniteMeasure (Q x)) :
     IsLocallyPrivate Q ε ↔
       ∀ x x' : X, ∀ B : Set Y, MeasurableSet B → Q x B ≤ ENNReal.ofReal (Real.exp ε) * Q x' B := by
@@ -247,9 +257,9 @@ theorem isLocallyPrivate_iff_measure_le (hQ : ∀ x, IsFiniteMeasure (Q x)) :
   rw [← ofReal_measureReal, ← ofReal_measureReal (μ := Q x'),
     ← ENNReal.ofReal_mul (Real.exp_pos ε).le, ENNReal.ofReal_le_ofReal_iff (by positivity)]
 
-/-- **Post-processing** for local privacy: applying a Markov kernel (or the zero kernel) to the
-releases of an `ε`-locally private release mechanism with finite measures as values gives an
-`ε`-locally private release mechanism. -/
+/-- *Post-processing* for local privacy: applying a Markov kernel (or the zero kernel) to the
+releases of an {lean}`ε`-locally private release mechanism with finite measures as values gives an
+{lean}`ε`-locally private release mechanism. -/
 theorem IsLocallyPrivate.postProcess (h : IsLocallyPrivate Q ε) (hQ : ∀ x, IsFiniteMeasure (Q x))
     (K : Kernel Y Y') [IsZeroOrMarkovKernel K] : IsLocallyPrivate (fun x ↦ K ∘ₘ Q x) ε := by
   classical

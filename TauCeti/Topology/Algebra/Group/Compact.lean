@@ -7,32 +7,35 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact groups with continuous multiplication are topological groups
 
-In a compact `T₁` group whose multiplication is jointly continuous, inversion is continuous, so the
-group is a topological group. The graph of inversion is the preimage of `1` under multiplication,
-which is closed because points are closed, and Mathlib's closed graph criterion
-`continuous_of_isClosed_graph` turns a closed graph into a compact space into continuity.
+In a compact $`T_1` group whose multiplication is jointly continuous, inversion is continuous, so
+the group is a topological group. The graph of inversion is the preimage of $`1` under
+multiplication, which is closed because points are closed, and Mathlib's closed graph criterion
+{name}`continuous_of_isClosed_graph` turns a closed graph into a compact space into continuity.
 
 So a compact, totally disconnected group with continuous multiplication, such as the total group of
-a profinite extension, is a profinite group without asking separately that inversion be
-continuous: a totally disconnected space is `T₁` (`TotallyDisconnectedSpace.t1Space`).
+a profinite extension, is a profinite group without asking separately that inversion be continuous:
+a totally disconnected space is $`T_1` (the instance deriving $`T_1` from total disconnectedness).
 
 ## Main results
 
-* `IsTopologicalGroup.of_compactSpace` / `IsTopologicalAddGroup.of_compactSpace`: a compact `T₁`
-  group with continuous multiplication is a topological group.
+* {forward}`IsTopologicalGroup.of_compactSpace` / {forward}`IsTopologicalAddGroup.of_compactSpace`:
+  a compact $`T_1` group with continuous multiplication is a topological group.
 -/
 
 public section
 
-/-- **A compact `T₁` group with continuous multiplication is a topological group.** The graph of
-inversion is the preimage of the closed point `1` under multiplication, and a map into a compact
+/-- *A compact $`T_1` group with continuous multiplication is a topological group.* The graph of
+inversion is the preimage of the closed point $`1` under multiplication, and a map into a compact
 space with closed graph is continuous. -/
-@[to_additive /-- **A compact `T₁` additive group with continuous addition is a topological
-additive group.** The graph of negation is the preimage of the closed point `0` under addition, and
+@[to_additive /-- *A compact $`T_1` additive group with continuous addition is a topological
+additive group.* The graph of negation is the preimage of the closed point $`0` under addition, and
 a map into a compact space with closed graph is continuous. -/]
 theorem IsTopologicalGroup.of_compactSpace (G : Type*) [Group G] [TopologicalSpace G]
     [ContinuousMul G] [CompactSpace G] [T1Space G] : IsTopologicalGroup G where

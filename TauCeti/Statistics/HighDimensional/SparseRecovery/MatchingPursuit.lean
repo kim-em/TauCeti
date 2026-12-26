@@ -6,43 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Matrix.DesignCol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal matching pursuit
 
-Orthogonal matching pursuit (OMP) is a greedy method for recovering a sparse vector `x` from the
-measurements `y = A x`. It starts from the empty support `S⁰ = ∅` and from `x⁰ = 0`; step `k + 1`
-adds to the support an index `j` for which the column `a_j` of `A` is most correlated with the
-residual, `|⟪a_j, y - A xᵏ⟫|` maximal, and takes for `xᵏ⁺¹` a least-squares solution of
-`A z = y` among the vectors `z` supported on `Sᵏ⁺¹`.
+Orthogonal matching pursuit (OMP) is a greedy method for recovering a sparse vector $`x` from the
+measurements $`y = A x`. It starts from the empty support $`S^0 = \emptyset` and from $`x^0 = 0`;
+step $`k + 1` adds to the support an index $`j` for which the column $`a_j` of $`A` is most
+correlated with the residual, $`|\langle a_j, y - A x^k \rangle|` maximal, and takes for $`x^{k+1}`
+a least-squares solution of $`A z = y` among the vectors $`z` supported on $`S^{k+1}`.
 
-`Matrix.IsOMPRun A y n S x` records that the supports `S k` and iterates `x k` for `k ≤ n` are a
-run of `n` steps of this method, for every choice among maximizing indices and among least-squares
-solutions.
+{forward}`Matrix.IsOMPRun` applied to $`A`, $`y`, $`n`, $`S`, $`x` records that the supports $`S(k)`
+and iterates $`x(k)` for $`k \le n` are a run of $`n` steps of this method, for every choice among
+maximizing indices and among least-squares solutions.
 
-By the first-order condition of least squares, the residual `y - A xᵏ⁺¹` is orthogonal to the
-columns `a_j` with `j ∈ Sᵏ⁺¹`. Hence the next selected column is a new one unless the residual
-is orthogonal to every column (for `y = A x`, unless it vanishes). If `x` is supported on a set
-`S` such that `A` is injective on vectors supported on `S`
-and every nonzero vector `r` in the span of the columns of `S` is more correlated with some column
-of `S` than with each column outside `S`, then each step before recovery adds a new index of `S`,
-and the run from `y = A x` reaches `x` after at most `|S|` steps.
+By the first-order condition of least squares, the residual $`y - A x^{k+1}` is orthogonal to the
+columns $`a_j` with $`j \in S^{k+1}`. Hence the next selected column is a new one unless the
+residual is orthogonal to every column (for $`y = A x`, unless it vanishes). If $`x` is supported on
+a set $`S` such that $`A` is injective on vectors supported on $`S` and every nonzero vector $`r` in
+the span of the columns of $`S` is more correlated with some column of $`S` than with each column
+outside $`S`, then each step before recovery adds a new index of $`S`, and the run from $`y = A x`
+reaches $`x` after at most $`|S|` steps.
 
 ## Main definitions
 
-* `Matrix.IsOMPRun A y n S x`: `(S, x)` is a run of `n` steps of orthogonal matching pursuit for
-  the measurements `y`.
+* {forward}`Matrix.IsOMPRun` applied to $`A`, $`y`, $`n`, $`S`, $`x`: $`(S, x)` is a run of $`n`
+  steps of orthogonal matching pursuit for the measurements $`y`.
 
 ## Main results
 
-* `Matrix.IsOMPRun.inner_designCol_sub_eq_zero`: after each step, the residual is orthogonal to
-  the selected columns.
-* `Finset.exists_le_eq_of_isOMPRun`: under the injectivity and correlation conditions on a set
-  `S` supporting `x`, every run of `|S|` steps from `y = A x` passes through `x`.
+* {forward}`Matrix.IsOMPRun.inner_designCol_sub_eq_zero`: after each step, the residual is
+  orthogonal to the selected columns.
+* {forward}`Finset.exists_le_eq_of_isOMPRun`: under the injectivity and correlation conditions on a
+  set $`S` supporting $`x`, every run of $`|S|` steps from $`y = A x` passes through $`x`.
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Applied and
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Applied and
   Numerical Harmonic Analysis, Birkhäuser, 2013, (OMP₁) and (OMP₂), p. 65, Lemma 3.4 and
   Proposition 3.5, p. 67.
 -/
@@ -58,9 +61,10 @@ variable {m ι : Type*} [Fintype m] [Fintype ι] [DecidableEq ι]
 
 namespace Matrix
 
-/-- `(S, x)` is a run of `n` steps of orthogonal matching pursuit for the measurements `y`:
-`S 0 = ∅`, `x 0 = 0`, and step `k + 1` adds an index `j` maximizing `|⟪a_j, y - A x_k⟫|` (any
-maximizer) and takes for `x (k + 1)` any least-squares solution supported on `S (k + 1)`. -/
+/-- $`(S, x)` is a run of {lean}`n` steps of orthogonal matching pursuit for the measurements
+{lean}`y`: {lean}`S 0 = ∅`, {lean}`x 0 = 0`, and step $`k + 1` adds an index $`j` maximizing
+$`|\langle a_j, y - A x_k \rangle|` (any maximizer) and takes for $`x(k + 1)` any least-squares
+solution supported on $`S(k + 1)`. -/
 def IsOMPRun (A : Matrix m ι ℝ) (y : EuclideanSpace ℝ m) (n : ℕ) (S : ℕ → Finset ι)
     (x : ℕ → EuclideanSpace ℝ ι) : Prop :=
   S 0 = ∅ ∧ x 0 = 0 ∧ ∀ k < n, ∃ j,
@@ -125,9 +129,9 @@ theorem apply_eq_zero (hrun : IsOMPRun A y n S x) {k : ℕ} (hk : k ≤ n) {l : 
     obtain ⟨_, -, -, hsupp, -⟩ := hrun.exists_step hk
     exact hsupp l hl
 
-/-- **The residual is orthogonal to the selected columns** (Foucart–Rauhut, Lemma 3.4): after
-`k ≤ n` steps, `⟪a_j, y - A x_k⟫ = 0` for every `j ∈ S k`, by the first-order condition of the
-least-squares step. -/
+/-- *The residual is orthogonal to the selected columns* (Foucart–Rauhut, Lemma 3.4): after
+$`k \le n` steps, $`\langle a_j, y - A x_k \rangle = 0` for every {lean}`j ∈ S k`, by the
+first-order condition of the least-squares step. -/
 theorem inner_designCol_sub_eq_zero (hrun : IsOMPRun A y n S x) {k : ℕ} (hk : k ≤ n) {j : ι}
     (hj : j ∈ S k) : ⟪A.designCol j, y - toEuclideanLin A (x k)⟫ = 0 := by
   cases k with
@@ -158,8 +162,9 @@ open Matrix
 
 namespace Finset
 
-/-- The inductive step of `Finset.exists_le_eq_of_isOMPRun`: after `k ≤ |S|` steps, either the
-run has already passed through `x`, or its support is a `k`-element subset of `S`. -/
+/-- The inductive step of {forward}`Finset.exists_le_eq_of_isOMPRun`: after $`k \le |S|` steps,
+either the run has already passed through {lean}`x`, or its support is a {lean}`k`-element subset of
+{lean}`S`. -/
 private theorem exists_le_eq_or_of_isOMPRun {A : Matrix m ι ℝ} (S : Finset ι)
     (hinj : ∀ z : EuclideanSpace ℝ ι, (∀ l ∉ S, z l = 0) → toEuclideanLin A z = 0 → z = 0)
     (hsep : ∀ z : EuclideanSpace ℝ ι, (∀ l ∉ S, z l = 0) → toEuclideanLin A z ≠ 0 →
@@ -197,11 +202,12 @@ private theorem exists_le_eq_or_of_isOMPRun {A : Matrix m ι ℝ} (S : Finset ι
     refine .inr ⟨hTj ▸ insert_subset hjS hTS, ?_⟩
     rw [hTj, card_insert_of_notMem hjT, hTk]
 
-/-- **Recovery by orthogonal matching pursuit** (Foucart–Rauhut, Proposition 3.5, the
-sufficiency): if `A` is injective on the vectors supported on `S`, and every nonzero `r` in the
-span of the columns `a_j`, `j ∈ S`, satisfies `max_{j ∈ S} |⟪a_j, r⟫| > max_{l ∉ S} |⟪a_l, r⟫|`,
-then every run of `|S|` steps of orthogonal matching pursuit from `y = A x`, with `x` supported on
-`S`, passes through `x`. -/
+/-- *Recovery by orthogonal matching pursuit* (Foucart–Rauhut, Proposition 3.5, the sufficiency): if
+{lean}`A` is injective on the vectors supported on {lean}`S`, and every nonzero $`r` in the span of
+the columns $`a_j`, $`j \in S`, satisfies
+$`\max_{j \in S} |\langle a_j, r \rangle| > \max_{l \notin S} |\langle a_l, r \rangle|`, then every
+run of $`|S|` steps of orthogonal matching pursuit from $`y = A x`, with {lean}`x` supported on
+{lean}`S`, passes through {lean}`x`. -/
 theorem exists_le_eq_of_isOMPRun {A : Matrix m ι ℝ} (S : Finset ι)
     (hinj : ∀ z : EuclideanSpace ℝ ι, (∀ l ∉ S, z l = 0) → toEuclideanLin A z = 0 → z = 0)
     (hsep : ∀ z : EuclideanSpace ℝ ι, (∀ l ∉ S, z l = 0) → toEuclideanLin A z ≠ 0 →

@@ -18,22 +18,26 @@ set_option doc.verso true
 # Real densities of statistical models
 
 A statistical model is usually specified by real densities with respect to a fixed reference
-measure. `TauCeti.HasDensity P μ f` says that the real function $`f` is a density of $`P` with
-respect to $`\mu`: $`f` is measurable, $`\mu`-a.e. nonnegative, and
-`P = μ.withDensity (ofReal ∘ f)`. A density may be changed on a $`\mu`-null set, and when $`\mu` is
-σ-finite it is unique up to such a change. Measures with densities in $`\mathbb{R}\ge0\infty` are
-handled by Mathlib's `withDensity` and `rnDeriv` directly.
+measure. {forward}`TauCeti.HasDensity` $`P` $`\mu` $`f` says that the real function $`f` is a
+density of $`P` with respect to $`\mu`: $`f` is measurable, $`\mu`-a.e. nonnegative, and
+$`P = \operatorname{withDensity}(\mu, \operatorname{ofReal} \circ f)`. A density may be changed on a
+$`\mu`-null set, and when $`\mu` is σ-finite it is unique up to such a change. Measures with
+densities in $`\mathbb{R}\ge0\infty` are handled by Mathlib's
+{name (full := MeasureTheory.Measure.withDensity)}`withDensity` and
+{name (full := MeasureTheory.Measure.rnDeriv)}`rnDeriv` directly.
 
-The integral transfer `∫ g dP = ∫ f • g dμ` holds for every integrand $`g`, with no integrability
-hypothesis, since both sides take the junk value $`0` together; integrability transfers in the same
-way. A finite measure has an integrable density, and a probability measure a density of integral
-$`1`. A density that factors as $`k \circ \varphi` through a measurable map $`\varphi` pushes
-forward to the density $`k` of `P.map φ` with respect to `μ.map φ`. Densities of the factors of a
-finite product multiply to a density of the product measure.
+The integral transfer $`\int g \, dP = \int f \cdot g \, d\mu` holds for every integrand $`g`, with
+no integrability hypothesis, since both sides take the junk value $`0` together; integrability
+transfers in the same way. A finite measure has an integrable density, and a probability measure a
+density of integral $`1`. A density that factors as $`k \circ \varphi` through a measurable map
+$`\varphi` pushes forward to the density $`k` of $`\operatorname{map}(\varphi, P)` with respect to
+$`\operatorname{map}(\varphi, \mu)`. Densities of the factors of a finite product multiply to a
+density of the product measure.
 
 ## Main definitions
 
-* `TauCeti.HasDensity P μ f`: $`f` is a real density of $`P` with respect to $`\mu`.
+* {forward}`TauCeti.HasDensity` $`P` $`\mu` $`f`: $`f` is a real density of $`P` with respect to
+  $`\mu`.
 
 ## Main results
 
@@ -44,7 +48,7 @@ finite product multiply to a density of the product measure.
   {forward}`TauCeti.HasDensity.ae_eq_of_sigmaFinite`,
   {forward}`TauCeti.HasDensity.ae_eq_toReal_rnDeriv`: a density may be changed on a $`\mu`-null set,
   is unique up to a $`\mu`-null set for σ-finite $`\mu` or σ-finite $`P`, and agrees $`\mu`-a.e.
-  with `(P.rnDeriv μ ·).toReal`.
+  with $`\operatorname{toReal}(\operatorname{rnDeriv}(P, \mu)(\cdot))`.
 * {forward}`TauCeti.HasDensity.ae_pos`: a density is positive almost everywhere for the measure it
   defines.
 * {forward}`TauCeti.HasDensity.absolutelyContinuous'`: a positive density dominates the
@@ -58,7 +62,7 @@ finite product multiply to a density of the product measure.
   continuous measure.
 * {forward}`TauCeti.HasDensity.smul`: scaling a measure by a finite constant scales its density.
 * {forward}`TauCeti.HasDensity.measure_apply_eq_zero_iff`: a set is $`P`-null iff its intersection
-  with `{x | 0 < f x}` is $`\mu`-null.
+  with $`\{x \mid 0 < f(x)\}` is $`\mu`-null.
 * {forward}`TauCeti.HasDensity.measure_apply`, {forward}`TauCeti.HasDensity.measureReal_apply`,
   {forward}`TauCeti.HasDensity.restrict`: extended and real set masses as integrals of the density,
   and restriction of a density to a measurable set.
@@ -68,12 +72,14 @@ finite product multiply to a density of the product measure.
   $`\mu`-integrable.
 * {forward}`TauCeti.HasDensity.integrable`, {forward}`TauCeti.HasDensity.integral_eq_one`: the
   density of a finite measure is integrable, and that of a probability measure has integral $`1`.
-* {forward}`TauCeti.HasDensity.integral_map`: the integral transfer for the pushforward `P.map φ`.
+* {forward}`TauCeti.HasDensity.integral_map`: the integral transfer for the pushforward
+  $`\operatorname{map}(\varphi, P)`.
 * {forward}`TauCeti.HasDensity.map`: a density $`k \circ \varphi` of $`P` gives the density $`k` of
-  `P.map φ` with respect to `μ.map φ`.
+  $`\operatorname{map}(\varphi, P)` with respect to $`\operatorname{map}(\varphi, \mu)`.
 * {forward}`TauCeti.HasDensity.trans`: chaining real densities $`P \ll Q \ll \mu`.
-* {forward}`TauCeti.HasDensity.pi`: densities `f i` of `P i` give the product density
-  `∏ i, f i (x i)` of `Measure.pi P` with respect to `Measure.pi μ`.
+* {forward}`TauCeti.HasDensity.pi`: densities $`f(i)` of $`P(i)` give the product density
+  $`\prod_i f(i)(x(i))` of {name (full := MeasureTheory.Measure.pi)}`Measure.pi` $`P` with respect
+  to {name (full := MeasureTheory.Measure.pi)}`Measure.pi` $`μ`.
 
 ## References
 
@@ -110,8 +116,8 @@ theorem hasDensity_def :
   ⟨fun h ↦ ⟨h.measurable, h.ae_nonneg, h.eq_withDensity⟩, fun ⟨h1, h2, h3⟩ ↦ ⟨h1, h2, h3⟩⟩
 
 /-- A measurable, almost everywhere nonnegative function {lean}`f` whose set Lebesgue integrals
-`∫⁻ x in s, ENNReal.ofReal (f x) ∂μ` equal `P s` for all measurable sets $`s` is a density of
-{lean}`P` with respect to {lean}`μ`. -/
+$`\int_s \operatorname{ofReal}(f(x)) \, d\mu(x)` equal $`P(s)` for all measurable sets $`s` is a
+density of {lean}`P` with respect to {lean}`μ`. -/
 theorem hasDensity_of_measure_apply_eq_setLIntegral (hf : Measurable f) (hf₀ : 0 ≤ᵐ[μ] f)
     (happly : ∀ {s : Set X}, MeasurableSet s → P s = ∫⁻ x in s, ENNReal.ofReal (f x) ∂μ) :
     HasDensity P μ f := by
@@ -120,14 +126,15 @@ theorem hasDensity_of_measure_apply_eq_setLIntegral (hf : Measurable f) (hf₀ :
   rw [happly hs, withDensity_apply _ hs]
 
 /-- A measurable, almost everywhere nonnegative {lean}`f` is a density of
-`μ.withDensity (ofReal ∘ f)`. -/
+{lean}`μ.withDensity (ENNReal.ofReal ∘ f)`. -/
 theorem hasDensity_withDensity_ofReal (hf : Measurable f) (hf₀ : 0 ≤ᵐ[μ] f) :
     HasDensity (μ.withDensity fun x ↦ ENNReal.ofReal (f x)) μ f :=
   ⟨hf, hf₀, rfl⟩
 
-/-- The real-valued Radon–Nikodym derivative `(P.rnDeriv μ ·).toReal` is a real density of a
-σ-finite measure {lean}`P` with respect to {lean}`μ`, provided $`P \ll \mu` and {lean}`P` has a
-Lebesgue decomposition with respect to {lean}`μ`. -/
+/-- The real-valued Radon–Nikodym derivative
+$`\operatorname{toReal}(\operatorname{rnDeriv}(P, \mu)(\cdot))` is a real density of a σ-finite
+measure {lean}`P` with respect to {lean}`μ`, provided $`P \ll \mu` and {lean}`P` has a Lebesgue
+decomposition with respect to {lean}`μ`. -/
 theorem hasDensity_toReal_rnDeriv [SigmaFinite P] [P.HaveLebesgueDecomposition μ]
     (hPμ : P ≪ μ) :
     HasDensity P μ fun x ↦ (P.rnDeriv μ x).toReal := by
@@ -193,7 +200,8 @@ theorem ae_eq [SigmaFinite μ] (hf : HasDensity P μ f) {g : X → ℝ} (hg : Ha
   hf.ae_eq_of_sigmaFinite hg
 
 /-- Any real density of a σ-finite measure {lean}`P` with respect to {lean}`μ` agrees
-{lean}`μ`-almost everywhere with the real-valued Radon–Nikodym derivative `(P.rnDeriv μ ·).toReal`.
+{lean}`μ`-almost everywhere with the real-valued Radon–Nikodym derivative
+$`\operatorname{toReal}(\operatorname{rnDeriv}(P, \mu)(\cdot))`.
 -/
 theorem ae_eq_toReal_rnDeriv [SigmaFinite P] (hf : HasDensity P μ f) :
     f =ᵐ[μ] fun x ↦ (P.rnDeriv μ x).toReal :=
@@ -249,7 +257,8 @@ theorem integral_eq (h : HasDensity P μ f) (g : X → E) :
   rw [h.eq_withDensity]
   exact MeasureTheory.integral_withDensity_ofReal h.measurable.aemeasurable h.ae_nonneg g
 
-/-- Real-valued integral transfer with the integrand on the left: `∫ g dP = ∫ g * f dμ`. -/
+/-- Real-valued integral transfer with the integrand on the left:
+$`\int g \, dP = \int g \cdot f \, d\mu`. -/
 theorem integral_mul_eq (h : HasDensity P μ f) (g : X → ℝ) :
     ∫ x, g x ∂P = ∫ x, g x * f x ∂μ := by
   simpa only [smul_eq_mul, mul_comm] using h.integral_eq g
@@ -356,9 +365,9 @@ theorem trans {Q : Measure X} {g h : X → ℝ} (hPQ : HasDensity P Q g) (hQμ :
     ← withDensity_mul _ hQμ.measurable.ennreal_ofReal hPQ.measurable.ennreal_ofReal]
   exact withDensity_congr_ae (hae.mono fun _ h ↦ h.2)
 
-/-- *Densities of a finite product.* If `f i` is a density of `P i` with respect to the
-σ-finite measure $`\mu i` for each $`i` in a finite type, then `x ↦ ∏ i, f i (x i)` is a density of
-the product measure {lean}`Measure.pi P` with respect to {lean}`Measure.pi μ`. -/
+/-- *Densities of a finite product.* If $`f(i)` is a density of $`P(i)` with respect to the σ-finite
+measure $`\mu i` for each $`i` in a finite type, then $`x \mapsto \prod_i f(i)(x(i))` is a density
+of the product measure {lean}`Measure.pi P` with respect to {lean}`Measure.pi μ`. -/
 theorem pi {ι : Type*} [Fintype ι] {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
     {P μ : ∀ i, Measure (X i)} [∀ i, SigmaFinite (μ i)] {f : ∀ i, X i → ℝ}
     (h : ∀ i, HasDensity (P i) (μ i) (f i)) :

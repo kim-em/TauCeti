@@ -6,34 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Comparing the closed and lower `p`-series graded pieces
+# Comparing the closed and lower $`p`-series graded pieces
 
-The closed lower central series `γ_n(G)` is contained termwise in every lower `p`-series
-`λ_n(G)`. These inclusions descend to additive maps
+The closed lower central series $`\gamma_n(G)` is contained termwise in every lower $`p`-series
+$`\lambda_n(G)`. These inclusions descend to additive maps
 
-`γ_n(G) / γ_{n+1}(G) → λ_n(G) / λ_{n+1}(G)`.
+$`\gamma_n(G) / \gamma_{n+1}(G) \to \lambda_n(G) / \lambda_{n+1}(G)`.
 
-This file defines the comparison as `TauCeti.lcsToPLowerCentral`. It sends the class of an
-element of `γ_n(G)` to the class of the same element in `λ_n(G)`, is natural under continuous
-homomorphisms, and respects the graded brackets. Thus it is the degreewise comparison between
-the graded Lie rings of the two series.
+This file defines the comparison as {forward}`TauCeti.lcsToPLowerCentral`. It sends the class of an
+element of $`\gamma_n(G)` to the class of the same element in $`\lambda_n(G)`, is natural under
+continuous homomorphisms, and respects the graded brackets. Thus it is the degreewise comparison
+between the graded Lie rings of the two series.
 
 ## Main definitions
 
-* `TauCeti.lcsToPLowerCentral`: the additive comparison map in each degree.
+* {forward}`TauCeti.lcsToPLowerCentral`: the additive comparison map in each degree.
 
 ## Main results
 
-* `TauCeti.lcsToPLowerCentral_gradedMk`: the comparison on classes.
-* `TauCeti.lcsToPLowerCentral_zero`: comparison with the lower `0`-series is the identity.
-* `TauCeti.lcsToPLowerCentral_gradedMap`: naturality under continuous homomorphisms.
-* `TauCeti.lcsToPLowerCentral_lcsBracket`: compatibility with the graded brackets.
+* {forward}`TauCeti.lcsToPLowerCentral_gradedMk`: the comparison on classes.
+* {forward}`TauCeti.lcsToPLowerCentral_zero`: comparison with the lower $`0`-series is the identity.
+* {forward}`TauCeti.lcsToPLowerCentral_gradedMap`: naturality under continuous homomorphisms.
+* {forward}`TauCeti.lcsToPLowerCentral_lcsBracket`: compatibility with the graded brackets.
 
 ## References
 
-* M. Lazard, *Sur les groupes nilpotents et les anneaux de Lie*, Ann. Sci. École Norm. Sup. 71
+* M. Lazard, _Sur les groupes nilpotents et les anneaux de Lie_, Ann. Sci. École Norm. Sup. 71
   (1954).
 -/
 
@@ -45,9 +48,10 @@ universe u v
 
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The comparison from the `n`-th graded piece of the closed lower central series to the
-`n`-th graded piece of the lower `p`-series, induced by the termwise inclusions `γ_n(G) ≤ λ_n(G)`.
-Its value on classes is `TauCeti.lcsToPLowerCentral_gradedMk`. -/
+/-- The comparison from the {lean}`n`-th graded piece of the closed lower central series to the
+{lean}`n`-th graded piece of the lower {lean}`p`-series, induced by the termwise inclusions
+$`\gamma_n(G) \le \lambda_n(G)`. Its value on classes is
+{forward}`TauCeti.lcsToPLowerCentral_gradedMk`. -/
 def lcsToPLowerCentral (p : ℕ) (G : Type u) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] (n : ℕ) : lcsGradedPiece G n →+ gradedPiece p G n :=
   MonoidHom.toAdditive <|
@@ -59,8 +63,9 @@ def lcsToPLowerCentral (p : ℕ) (G : Type u) [Group G] [TopologicalSpace G]
         rw [← closedLowerCentralSeries_def]
         exact closedLowerCentralSeries_le_pLowerCentralSeries (G := G) p n)
 
-/-- The closed-to-lower-series comparison sends the class of an element of `γ_n(G)`, represented
-as an element of the lower `0`-series, to the class of the same element in `λ_n(G)`. -/
+/-- The closed-to-lower-series comparison sends the class of an element of $`\gamma_n(G)`,
+represented as an element of the lower $`0`-series, to the class of the same element in
+$`\lambda_n(G)`. -/
 @[simp]
 theorem lcsToPLowerCentral_gradedMk (p : ℕ) (n : ℕ) (x : pLowerCentralSeries 0 G n) :
     lcsToPLowerCentral p G n (gradedMk 0 G n x) =
@@ -71,7 +76,7 @@ theorem lcsToPLowerCentral_gradedMk (p : ℕ) (n : ℕ) (x : pLowerCentralSeries
     QuotientGroup.quotientMapSubgroupOfOfLe_mk, gradedMk_def]
   congr 1
 
-/-- Comparing the closed lower central series with the lower `0`-series does not change a graded
+/-- Comparing the closed lower central series with the lower $`0`-series does not change a graded
 class. -/
 @[simp]
 theorem lcsToPLowerCentral_zero (n : ℕ) :

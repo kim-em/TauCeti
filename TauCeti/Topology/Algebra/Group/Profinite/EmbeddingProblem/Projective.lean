@@ -13,50 +13,56 @@ import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
 
 public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity from finite embedding problems
 
-Closed subgroups of `A × G` that project onto `G` form lift relations. Compactness of
-their fibers preserves surjectivity along decreasing chains. For a surjection `α : A ↠ B` with
-pro-`p` kernel, finite `p`-kernel embedding problems refine a relation at any open-normal quotient
-of `A`: the elements of the relation over `1 : G` lie in the kernel of `α`, so their images in a
-finite quotient of `A` form a `p`-group.
+Closed subgroups of $`A \times G` that project onto $`G` form lift relations. Compactness of their
+fibers preserves surjectivity along decreasing chains. For a surjection
+$`\alpha : A \twoheadrightarrow B` with pro-$`p` kernel, finite $`p`-kernel embedding problems
+refine a relation at any open-normal quotient of $`A`: the elements of the relation over $`1 : G`
+lie in the kernel of $`\alpha`, so their images in a finite quotient of $`A` form a $`p`-group.
 
-A minimal relation (`Subgroup.exists_minimal_isClosed_le`) therefore supplies compatible
+A minimal relation ({name}`Subgroup.exists_minimal_isClosed_le`) therefore supplies compatible
 finite-level solutions, and the inverse-limit assembly lifts every continuous homomorphism
-`G → B` through `α` (`HasPGroupSolutions.exists_continuous_lift_of_isProP_ker`), without finite
-generation of `G`. Compactness is applied to fibers in `A`; the sets of level solutions need not be
-finite. Only the kernel of `α` is assumed pro-`p`, not `A` itself; when `A` is pro-`p` this is
-`isProjective_of_hasPGroupSolutions`.
+$`G \to B` through $`\alpha`
+({forward (full := TauCeti.HasPGroupSolutions.exists_continuous_lift_of_isProP_ker)}`HasPGroupSolutions.exists_continuous_lift_of_isProP_ker`),
+without finite generation of $`G`. Compactness is applied to fibers in $`A`; the sets of level
+solutions need not be finite. Only the kernel of $`\alpha` is assumed pro-$`p`, not $`A` itself;
+when $`A` is pro-$`p` this is
+{forward (full := TauCeti.isProjective_of_hasPGroupSolutions)}`isProjective_of_hasPGroupSolutions`.
 
-Conversely, a projective pro-`p` group solves every finite embedding problem with `p`-group kernel
-(`hasPGroupSolutions_of_isProjective`): its finite quotients are `p`-groups, so such a problem is a
-lifting problem against a surjection of finite `p`-groups. For a pro-`p` group the two conditions
-are therefore equivalent (`isProjective_iff_hasPGroupSolutions`), and projectivity does not depend
-on the universes of the groups it quantifies over.
+Conversely, a projective pro-$`p` group solves every finite embedding problem with $`p`-group kernel
+({forward (full := TauCeti.hasPGroupSolutions_of_isProjective)}`hasPGroupSolutions_of_isProjective`):
+its finite quotients are $`p`-groups, so such a problem is a lifting problem against a surjection of
+finite $`p`-groups. For a pro-$`p` group the two conditions are therefore equivalent
+({forward (full := TauCeti.isProjective_iff_hasPGroupSolutions)}`isProjective_iff_hasPGroupSolutions`),
+and projectivity does not depend on the universes of the groups it quantifies over.
 
 ## Main definitions
 
-* `TauCeti.IsProjective`: every continuous homomorphism into a quotient of a profinite pro-`p`
-  group lifts continuously.
+* {forward}`TauCeti.IsProjective`: every continuous homomorphism into a quotient of a profinite
+  pro-$`p` group lifts continuously.
 
 ## Main results
 
-* `TauCeti.HasPGroupSolutions.exists_continuous_lift_of_isProP_ker`: solving the finite
-  embedding problems with `p`-group kernel lifts continuous homomorphisms through every
-  continuous surjection of profinite groups with pro-`p` kernel.
-* `TauCeti.isProjective_of_hasPGroupSolutions`: solving the finite embedding problems with
-  `p`-group kernel gives projectivity.
-* `TauCeti.hasPGroupSolutions_of_isProjective`: a projective pro-`p` group solves the finite
-  embedding problems with `p`-group kernel.
-* `TauCeti.isProjective_iff_hasPGroupSolutions`: for a pro-`p` group, projectivity is equivalent
-  to solving the finite embedding problems with `p`-group kernel.
+* {forward}`TauCeti.HasPGroupSolutions.exists_continuous_lift_of_isProP_ker`: solving the finite
+  embedding problems with $`p`-group kernel lifts continuous homomorphisms through every
+  continuous surjection of profinite groups with pro-$`p` kernel.
+* {forward}`TauCeti.isProjective_of_hasPGroupSolutions`: solving the finite embedding problems with
+  $`p`-group kernel gives projectivity.
+* {forward}`TauCeti.hasPGroupSolutions_of_isProjective`: a projective pro-$`p` group solves the
+  finite embedding problems with $`p`-group kernel.
+* {forward}`TauCeti.isProjective_iff_hasPGroupSolutions`: for a pro-$`p` group, projectivity is
+  equivalent to solving the finite embedding problems with $`p`-group kernel.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §3.4 and §5.9.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 7.6.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §3.4 and §5.9.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 7.6.
 -/
 
 public section
@@ -65,7 +71,7 @@ namespace TauCeti
 
 universe u v w
 
-/-- Every continuous map to a quotient of a profinite pro-`p` group lifts continuously.
+/-- Every continuous map to a quotient of a profinite pro-{lean}`p` group lifts continuously.
 The source, the covering group and the quotient may lie in independent universes. -/
 def IsProjective (p : ℕ) (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
   ∀ (A : Type v) [Group A] [TopologicalSpace A] [IsTopologicalGroup A]
@@ -79,9 +85,10 @@ variable {A : Type v} [Group A] [TopologicalSpace A] [IsTopologicalGroup A]
   [CompactSpace A]
 
 omit [IsTopologicalGroup G] [IsTopologicalGroup A] in
-/-- **The projection of a closed surjective relation is a quotient map.** If `A` is compact, a
-closed subgroup `H` of `A × G` whose projection to `G` is surjective has a quotient-map projection
-`H → G`: it is the restriction to `H` of the closed map `A × G → G`. -/
+/-- *The projection of a closed surjective relation is a quotient map.* If {lean}`A` is compact, a
+closed subgroup {lean}`H` of $`A \times G` whose projection to {lean}`G` is surjective has a
+quotient-map projection $`H \to G`: it is the restriction to {lean}`H` of the closed map
+$`A \times G \to G`. -/
 private theorem isQuotientMap_snd_subtype (H : Subgroup (A × G))
     (hclosed : IsClosed (H : Set (A × G))) (hsurj : ∀ g : G, ∃ a : A, (a, g) ∈ H) :
     Topology.IsQuotientMap ((MonoidHom.snd A G).comp H.subtype) :=
@@ -91,9 +98,9 @@ private theorem isQuotientMap_snd_subtype (H : Subgroup (A × G))
       exact ⟨⟨(a, g), ha⟩, rfl⟩
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [IsTopologicalGroup A] [CompactSpace A] in
-/-- If the elements of a relation `H` over `1 : G` lie in a pro-`p` subgroup `N` of `A`, then the
-reductions modulo an open normal subgroup `U` of the first coordinates of these elements form a
-`p`-group, viewed inside the reduction of the whole relation. -/
+/-- If the elements of a relation {lean}`H` over $`1 : G` lie in a pro-{lean}`p` subgroup {lean}`N`
+of {lean}`A`, then the reductions modulo an open normal subgroup {lean}`U` of the first coordinates
+of these elements form a {lean}`p`-group, viewed inside the reduction of the whole relation. -/
 private theorem isPGroup_map_ker_snd {p : ℕ} {N : Subgroup A} (hN : IsProP p N)
     (H : Subgroup (A × G)) (hHN : ∀ a : A, (a, (1 : G)) ∈ H → a ∈ N) (U : OpenNormalSubgroup A) :
     IsPGroup p (((MonoidHom.snd A G).comp H.subtype).ker.map
@@ -107,7 +114,7 @@ private theorem isPGroup_map_ker_snd {p : ℕ} {N : Subgroup A} (hN : IsProP p N
   simpa using congrArg Subtype.val hk
 
 /-- A surjective closed relation admits a continuous selection in each finite quotient, provided
-its elements over `1 : G` lie in a pro-`p` subgroup of `A`. -/
+its elements over $`1 : G` lie in a pro-{lean}`p` subgroup of {lean}`A`. -/
 private theorem exists_quotient_map_in_relation {p : ℕ} (hG : HasPGroupSolutions p G)
     {N : Subgroup A} (hN : IsProP p N) (H : Subgroup (A × G))
     (hHN : ∀ a : A, (a, (1 : G)) ∈ H → a ∈ N) (hclosed : IsClosed (H : Set (A × G)))
@@ -176,8 +183,8 @@ private theorem exists_quotient_map_in_relation {p : ℕ} (hG : HasPGroupSolutio
 
 variable {B : Type w} [Group B] [TopologicalSpace B] [IsTopologicalGroup B] [T2Space B]
 
-/-- Finite `p`-kernel solvability supplies compatible level solutions for a surjection with pro-`p`
-kernel, without finite generation. -/
+/-- Finite {lean}`p`-kernel solvability supplies compatible level solutions for a surjection with
+pro-{lean}`p` kernel, without finite generation. -/
 theorem HasPGroupSolutions.exists_compatible_levelSolutions {p : ℕ}
     (hG : HasPGroupSolutions p G) (α : A →ₜ* B) (hα : Function.Surjective α)
     (hker : IsProP p α.toMonoidHom.ker) (f : G →ₜ* B) :
@@ -225,16 +232,16 @@ theorem HasPGroupSolutions.exists_compatible_levelSolutions {p : ℕ}
 variable [TotallyDisconnectedSpace A]
 
 omit [IsTopologicalGroup G] in
-/-- Apply projectivity to a continuous map and a surjection from a profinite pro-`p` group. -/
+/-- Apply projectivity to a continuous map and a surjection from a profinite pro-{lean}`p` group. -/
 theorem IsProjective.exists_continuous_lift {p : ℕ} (hG : IsProjective.{u, v, w} p G)
     (hA : IsProP p A) (α : A →ₜ* B) (hα : Function.Surjective α) (f : G →ₜ* B) :
     ∃ φ : G →ₜ* A, α.comp φ = f :=
   hG A B hA α hα f
 
-/-- **Lifting through a pro-`p` kernel.** If `G` solves every finite embedding problem with
-`p`-group kernel, then every continuous homomorphism `G → B` lifts continuously through a
-continuous surjection `A ↠ B` of profinite groups whose kernel is pro-`p`. Neither `A` nor `G`
-need be pro-`p` or finitely generated. -/
+/-- *Lifting through a pro-{lean}`p` kernel.* If {lean}`G` solves every finite embedding problem
+with {lean}`p`-group kernel, then every continuous homomorphism $`G \to B` lifts continuously
+through a continuous surjection $`A \twoheadrightarrow B` of profinite groups whose kernel is
+pro-{lean}`p`. Neither {lean}`A` nor {lean}`G` need be pro-{lean}`p` or finitely generated. -/
 theorem HasPGroupSolutions.exists_continuous_lift_of_isProP_ker {p : ℕ}
     (hG : HasPGroupSolutions p G) (α : A →ₜ* B) (hα : Function.Surjective α)
     (hker : IsProP p α.toMonoidHom.ker) (f : G →ₜ* B) : ∃ φ : G →ₜ* A, α.comp φ = f := by
@@ -242,7 +249,7 @@ theorem HasPGroupSolutions.exists_continuous_lift_of_isProP_ker {p : ℕ}
   obtain ⟨φ, hφ, _⟩ := exists_continuous_lift_of_compatible_levelSolutions α hα f β hβ
   exact ⟨φ, hφ⟩
 
-/-- Solving all finite embedding problems with `p`-group kernel implies projectivity,
+/-- Solving all finite embedding problems with {lean}`p`-group kernel implies projectivity,
 with no rank or finite-generation restriction on the source. -/
 theorem isProjective_of_hasPGroupSolutions {p : ℕ} (hG : HasPGroupSolutions p G) :
     IsProjective.{u, v, w} p G := by
@@ -260,15 +267,17 @@ theorem IsProjective.of_equiv {p : ℕ} (hG : IsProjective.{u, v, w} p G) {H : T
   refine ⟨φ.comp e.symm.toContinuousMonoidHom, ContinuousMonoidHom.ext fun h ↦ ?_⟩
   simpa using DFunLike.congr_fun hφ (e.symm h)
 
-/-! ### The converse for pro-`p` groups -/
+/-! ### The converse for pro-$`p` groups -/
 
-/-- **A projective pro-`p` group solves every finite embedding problem with `p`-group kernel.**
-The universes `v` and `w` in which `G` is assumed projective are arbitrary.
+/-- *A projective pro-{lean}`p` group solves every finite embedding problem with {lean}`p`-group
+kernel.* The universes $`v` and $`w` in which {lean}`G` is assumed projective are arbitrary.
 
-The pro-`p` hypothesis cannot be dropped. `G = PSL₂(𝔽₅)` is perfect, so every continuous
-homomorphism from it to a pro-`2` group is trivial and `G` is projective at `p = 2`; but the
-problem given by `SL₂(𝔽₅) ↠ G`, with kernel of order `2` and `π = id`, has no solution, since
-`-1` is the only involution of `SL₂(𝔽₅)` while `G` has involutions. -/
+The pro-{lean}`p` hypothesis cannot be dropped. $`G = \operatorname{PSL}_2(\mathbb{F}_5)` is
+perfect, so every continuous homomorphism from it to a pro-$`2` group is trivial and {lean}`G` is
+projective at $`p = 2`; but the problem given by
+$`\operatorname{SL}_2(\mathbb{F}_5) \twoheadrightarrow G`, with kernel of order $`2` and
+$`\pi = id`, has no solution, since $`-1` is the only involution of
+$`\operatorname{SL}_2(\mathbb{F}_5)` while {lean}`G` has involutions. -/
 theorem hasPGroupSolutions_of_isProjective {p : ℕ} (hGp : IsProP p G)
     (hG : IsProjective.{u, v, w} p G) : HasPGroupSolutions p G := by
   refine hasPGroupSolutions_iff.mpr fun P hP ↦ ?_
@@ -302,10 +311,10 @@ theorem hasPGroupSolutions_of_isProjective {p : ℕ} (hGp : IsProP p G)
       MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at h
     exact eQ.symm.injective h
 
-/-- **Projectivity of a pro-`p` group is solvability of its finite `p`-embedding problems.** A
-pro-`p` group is projective exactly when it solves every finite embedding problem with `p`-group
-kernel. Since the right-hand side does not mention the universes `v` and `w`, neither does
-projectivity of a pro-`p` group. -/
+/-- *Projectivity of a pro-{lean}`p` group is solvability of its finite {lean}`p`-embedding
+problems.* A pro-{lean}`p` group is projective exactly when it solves every finite embedding problem
+with {lean}`p`-group kernel. Since the right-hand side does not mention the universes $`v` and $`w`,
+neither does projectivity of a pro-{lean}`p` group. -/
 theorem isProjective_iff_hasPGroupSolutions {p : ℕ} (hGp : IsProP p G) :
     IsProjective.{u, v, w} p G ↔ HasPGroupSolutions p G :=
   ⟨hasPGroupSolutions_of_isProjective hGp, isProjective_of_hasPGroupSolutions⟩

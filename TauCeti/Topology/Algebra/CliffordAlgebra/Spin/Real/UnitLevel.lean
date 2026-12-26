@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Orbit
 public import TauCeti.Topology.Algebra.CliffordAlgebra.RealForm
 public import Mathlib.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact real Spin unit level as a Euclidean sphere
@@ -20,13 +23,13 @@ two.
 
 ## Main declarations
 
-* `CliffordAlgebra.realCliffordUnitLevelAntipode` is negation on the compact unit level and is
-  equivariant for the Spin action.
-* `CliffordAlgebra.realCliffordUnitLevelHomeomorphSubtype` identifies the action carrier with the
-  same unit level viewed as a raw quadratic-form subtype.
-* `CliffordAlgebra.realCliffordUnitLevelHomeomorphSphere` identifies the unit level with the
-  Euclidean unit sphere through `EuclideanSpace.equiv`.
-* `CliffordAlgebra.pathConnectedSpace_realCliffordUnitLevel_add_two` transfers the standard
+* {forward}`CliffordAlgebra.realCliffordUnitLevelAntipode` is negation on the compact unit level and
+  is equivariant for the Spin action.
+* {forward}`CliffordAlgebra.realCliffordUnitLevelHomeomorphSubtype` identifies the action carrier
+  with the same unit level viewed as a raw quadratic-form subtype.
+* {forward}`CliffordAlgebra.realCliffordUnitLevelHomeomorphSphere` identifies the unit level with
+  the Euclidean unit sphere through {name}`EuclideanSpace.equiv`.
+* {forward}`CliffordAlgebra.pathConnectedSpace_realCliffordUnitLevel_add_two` transfers the standard
   path-connectedness theorem for spheres to the unit level in dimensions at least two.
 
 -/
@@ -124,7 +127,7 @@ theorem coe_realCliffordUnitLevelHomeomorphSubtype_symm_apply (n : ℕ)
     rw [realCliffordUnitLevelHomeomorphSubtype]
     rfl
 
-/-- The forward map of `realCliffordUnitLevelHomeomorphSphere` is Euclidean coordinate
+/-- The forward map of {name}`realCliffordUnitLevelHomeomorphSphere` is Euclidean coordinate
 conversion. -/
 @[simp]
 theorem coe_realCliffordUnitLevelHomeomorphSphere_apply (n : ℕ)
@@ -133,7 +136,8 @@ theorem coe_realCliffordUnitLevelHomeomorphSphere_apply (n : ℕ)
       (EuclideanSpace.equiv (Fin n) ℝ).symm x.val :=
   (rfl)
 
-/-- The inverse map of `realCliffordUnitLevelHomeomorphSphere` returns function coordinates. -/
+/-- The inverse map of {name}`realCliffordUnitLevelHomeomorphSphere` returns function coordinates.
+-/
 @[simp]
 theorem coe_realCliffordUnitLevelHomeomorphSphere_symm_apply (n : ℕ)
     (u : sphere (0 : EuclideanSpace ℝ (Fin n)) 1) :

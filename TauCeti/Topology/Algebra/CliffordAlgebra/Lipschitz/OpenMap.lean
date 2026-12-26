@@ -12,34 +12,38 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.CliffordGroup
 public import Mathlib.Topology.Algebra.Group.OpenMapping
 import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Generators
 import Mathlib.Topology.Baire.LocallyCompactRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector representation of the Lipschitz group is open
 
-For a nondegenerate quadratic form on a finite-dimensional space over a Hausdorff topological
-field in which `2` is invertible, Mathlib's Lipschitz group is closed in the units of the Clifford
-algebra. When `V` is nontrivial it is the classical Clifford group of units whose twisted
-conjugation preserves the vectors, and each of these conditions is closed; when `V` is trivial it
-is the trivial subgroup (although then every unit preserves the zero vector space), which is
-closed as a point. Over a locally compact σ-compact field, such as
-`ℝ` or `ℚ_p`, the Lipschitz group is therefore σ-compact, while the orthogonal group is locally
-compact and Hausdorff. The open mapping theorem for topological groups then shows that the
-surjective continuous vector representation `lipschitzToOrthogonal` is an open map.
+For a nondegenerate quadratic form on a finite-dimensional space over a Hausdorff topological field
+in which $`2` is invertible, Mathlib's Lipschitz group is closed in the units of the Clifford
+algebra. When $`V` is nontrivial it is the classical Clifford group of units whose twisted
+conjugation preserves the vectors, and each of these conditions is closed; when $`V` is trivial it
+is the trivial subgroup (although then every unit preserves the zero vector space), which is closed
+as a point. Over a locally compact σ-compact field, such as $`\mathbb{R}` or $`\mathbb{Q}_p`, the
+Lipschitz group is therefore σ-compact, while the orthogonal group is locally compact and Hausdorff.
+The open mapping theorem for topological groups then shows that the surjective continuous vector
+representation {name}`CliffordAlgebra.lipschitzToOrthogonal` is an open map.
 
 Openness is what lets a property of Lipschitz elements that is open in the Clifford algebra
 descend to an open subset of the orthogonal group; the spinor kernel is the main example.
 
 ## Main results
 
-* `CliffordAlgebra.isClosed_lipschitzGroup`: the Lipschitz group is closed in the units of the
-  Clifford algebra.
-* `CliffordAlgebra.sigmaCompactSpace_lipschitzGroup`: over a σ-compact field it is σ-compact.
-* `CliffordAlgebra.isOpenMap_lipschitzToOrthogonal`: over a locally compact σ-compact field the
-  vector representation onto the orthogonal group is an open map.
+* {forward}`CliffordAlgebra.isClosed_lipschitzGroup`: the Lipschitz group is closed in the units of
+  the Clifford algebra.
+* {forward}`CliffordAlgebra.sigmaCompactSpace_lipschitzGroup`: over a σ-compact field it is
+  σ-compact.
+* {forward}`CliffordAlgebra.isOpenMap_lipschitzToOrthogonal`: over a locally compact σ-compact field
+  the vector representation onto the orthogonal group is an open map.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 -/
 
 public section
@@ -55,7 +59,7 @@ variable {K V : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K] [T2S
   (Q : QuadraticForm K V)
 
 /-- The Lipschitz group of a nondegenerate quadratic form on a finite-dimensional space over a
-Hausdorff topological field in which `2` is invertible is closed in the units of the Clifford
+Hausdorff topological field in which $`2` is invertible is closed in the units of the Clifford
 algebra with its module topology. -/
 theorem isClosed_lipschitzGroup (hQ : Q.Nondegenerate) :
     IsClosed (lipschitzGroup Q : Set (CliffordAlgebra Q)ˣ) := by
@@ -74,16 +78,16 @@ theorem isClosed_lipschitzGroup (hQ : Q.Nondegenerate) :
       ((((continuous_involute Q).comp Units.continuous_val).mul continuous_const).mul
         Units.continuous_coe_inv)
 
-/-- Over a Hausdorff σ-compact topological field in which `2` is invertible, the Lipschitz group
+/-- Over a Hausdorff σ-compact topological field in which $`2` is invertible, the Lipschitz group
 of a nondegenerate quadratic form on a finite-dimensional space is σ-compact, being closed in the
 units of the σ-compact Clifford algebra. -/
 theorem sigmaCompactSpace_lipschitzGroup [SigmaCompactSpace K] (hQ : Q.Nondegenerate) :
     SigmaCompactSpace (lipschitzGroup Q) :=
   (isClosed_lipschitzGroup Q hQ).sigmaCompactSpace
 
-/-- **The vector representation is open.** For a nondegenerate quadratic form on a
+/-- *The vector representation is open.* For a nondegenerate quadratic form on a
 finite-dimensional space over a Hausdorff, locally compact and σ-compact topological field in
-which `2` is invertible, the twisted-conjugation homomorphism from the Lipschitz group onto the
+which $`2` is invertible, the twisted-conjugation homomorphism from the Lipschitz group onto the
 orthogonal group is an open map for the canonical subgroup topologies. -/
 theorem isOpenMap_lipschitzToOrthogonal [LocallyCompactSpace K] [SigmaCompactSpace K]
     (hQ : Q.Nondegenerate) : IsOpenMap (lipschitzToOrthogonal Q) := by

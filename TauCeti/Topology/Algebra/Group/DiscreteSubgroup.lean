@@ -9,26 +9,30 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.LocallyFinite
 import Mathlib.Topology.Algebra.OpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete subgroups and their traces
 
-The trace `Γ ∩ N` of a discrete subgroup `Γ` on a subgroup `N`, presented as `Γ.subgroupOf N`, is
-discrete in `N` (`Subgroup.discreteTopology_subgroupOf`). This is registered as an instance, so that
-instance search finds discreteness of `Γ ∩ N` for statements about the action of `Γ ∩ N` on `N`.
-The points of a discrete subgroup of a topological group form a locally finite family
-(`Subgroup.locallyFinite_singleton`), so a compact set meets only finitely many of them.
-In a σ-compact `T₁` topological group, every discrete subgroup is countable
-(`Subgroup.countable_of_discreteTopology`).
+The trace $`\Gamma \cap N` of a discrete subgroup $`\Gamma` on a subgroup $`N`, presented as
+{lean}`fun {G : Type} [Group G] (Γ N : Subgroup G) => Γ.subgroupOf N`, is discrete in $`N`
+({forward}`Subgroup.discreteTopology_subgroupOf`). This is registered as an instance, so that
+instance search finds discreteness of $`\Gamma \cap N` for statements about the action of
+$`\Gamma \cap N` on $`N`. The points of a discrete subgroup of a topological group form a locally
+finite family ({forward}`Subgroup.locallyFinite_singleton`), so a compact set meets only finitely
+many of them. In a σ-compact $`T_1` topological group, every discrete subgroup is countable
+({forward}`Subgroup.countable_of_discreteTopology`).
 
-Conversely, discreteness of a subgroup `K` of a group with separately continuous multiplication
-(for instance a topological group) can be read on an open piece:
-if `f : G →* G'` is an open homomorphism, for instance the inclusion of an open subgroup, and the
-preimage of `K` under `f` is discrete, then `K` is discrete
-(`IsOpenMap.discreteTopology_of_subgroup_comap`). Only a neighbourhood of the identity matters,
-and `f` carries one onto a neighbourhood of the identity of `G'`. This passes discreteness of a
-subgroup of `PSL(2, ℝ)` to subgroups of `PGL(2, ℝ)` that meet the open image of `PSL(2, ℝ)` in its
-image.
+Conversely, discreteness of a subgroup $`K` of a group with separately continuous multiplication
+(for instance a topological group) can be read on an open piece: if $`f \colon G \to G'` is an open
+homomorphism, for instance the inclusion of an open subgroup, and the preimage of $`K` under $`f` is
+discrete, then $`K` is discrete ({forward}`IsOpenMap.discreteTopology_of_subgroup_comap`). Only a
+neighbourhood of the identity matters, and $`f` carries one onto a neighbourhood of the identity of
+$`G'`. This passes discreteness of a subgroup of $`\operatorname{PSL}(2, \mathbb{R})` to subgroups
+of $`\operatorname{PGL}(2, \mathbb{R})` that meet the open image of
+$`\operatorname{PSL}(2, \mathbb{R})` in its image.
 -/
 
 public section
@@ -41,7 +45,8 @@ section Trace
 
 variable {G : Type*} [Group G] [TopologicalSpace G] (Γ : Subgroup G) [DiscreteTopology Γ]
 
-/-- The trace `Γ ∩ N` of a discrete subgroup on a subgroup `N` is discrete in `N`. -/
+/-- The trace $`\Gamma \cap N` of a discrete subgroup on a subgroup {lean}`N` is discrete in
+{lean}`N`. -/
 instance discreteTopology_subgroupOf (N : Subgroup G) : DiscreteTopology (Γ.subgroupOf N) :=
   .preimage_of_continuous_injective (Γ : Set G) continuous_subtypeVal Subtype.val_injective
 
@@ -59,7 +64,7 @@ theorem locallyFinite_singleton [IsTopologicalGroup G] :
   exact inv_mul_eq_one.mp (hsep _ (Γ.mul_mem (Γ.inv_mem a.property) b.property)
     ⟨x⁻¹ * b, ⟨x⁻¹ * a, ha, by simp [mul_assoc]⟩, hb⟩)
 
-/-- A discrete subgroup of a σ-compact `T₁` topological group is countable. -/
+/-- A discrete subgroup of a σ-compact $`T_1` topological group is countable. -/
 theorem countable_of_discreteTopology [IsTopologicalGroup G] [SigmaCompactSpace G] [T1Space G] :
     Countable Γ :=
   have : SigmaCompactSpace Γ := Γ.isClosed_of_discreteTopology.sigmaCompactSpace
@@ -74,9 +79,9 @@ namespace IsOpenMap
 variable {G G' : Type*} [Group G] [TopologicalSpace G] [Group G'] [TopologicalSpace G']
   [SeparatelyContinuousMul G']
 
-/-- A subgroup `K` of a group with separately continuous multiplication is discrete as soon as its
-preimage under an open group homomorphism `f` is discrete: the image under `f` of a neighbourhood
-isolating the identity in the preimage isolates the identity in `K`. -/
+/-- A subgroup {lean}`K` of a group with separately continuous multiplication is discrete as soon as
+its preimage under an open group homomorphism {lean}`f` is discrete: the image under {lean}`f` of a
+neighbourhood isolating the identity in the preimage isolates the identity in {lean}`K`. -/
 theorem discreteTopology_of_subgroup_comap {f : G →* G'} (hf : IsOpenMap f) {K : Subgroup G'}
     [DiscreteTopology (K.comap f)] : DiscreteTopology K := by
   have : SeparatelyContinuousMul K := K.toSubmonoid.separatelyContinuousMul

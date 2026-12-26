@@ -7,38 +7,46 @@ module
 
 public import TauCeti.Statistics.MissingData.MissingAtRandom
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Augmented inverse probability weighting and double robustness
 
-For a regression function `m : X → ℝ` and a propensity `π : X → ℝ`, the augmented
-inverse-probability-weighted estimating function of the mean of a response that may be missing
-is `φ_{m,π}(r, x, y) = m(x) + r (y - m(x)) / π(x)`, evaluated on observed data, where a missing
-response is the placeholder `0`. Let the full-data law `Q` be missing at random with propensity
-`π₀`, and let `m₀(X)` be a version of `E[Y | X]`. The mixed-bias identity
-`E φ_{m,π} - E Y = E[(π₀ - π)(m₀ - m) / π]` holds for every `m` with `m(X)` integrable and every
-`π` bounded below by a positive constant, with no square integrability. Double robustness is
-read off it: the estimating function is unbiased when `π = π₀` or when `m = m₀`. By the
-Cauchy–Schwarz inequality the bias is at most `δ⁻¹ ‖π - π₀‖₂ ‖m - m₀‖₂` when `π ≥ δ`.
+For a regression function $`m : X \to \mathbb{R}` and a propensity $`\pi : X \to \mathbb{R}`, the
+augmented inverse-probability-weighted estimating function of the mean of a response that may be
+missing is $`\varphi_{m,\pi}(r, x, y) = m(x) + r (y - m(x)) / \pi(x)`, evaluated on observed data,
+where a missing response is the placeholder $`0`. Let the full-data law $`Q` be missing at random
+with propensity $`\pi_0`, and let $`m_0(X)` be a version of $`E[Y \mid X]`. The mixed-bias identity
+$`E \varphi_{m,\pi} - E Y = E[(\pi_0 - \pi)(m_0 - m) / \pi]` holds for every $`m` with $`m(X)`
+integrable and every $`\pi` bounded below by a positive constant, with no square integrability.
+Double robustness is read off it: the estimating function is unbiased when $`\pi = \pi_0` or when
+$`m = m_0`. By the Cauchy–Schwarz inequality the bias is at most
+$`\delta^{-1} \|\pi - \pi_0\|_2 \|m - m_0\|_2` when $`\pi \ge \delta`.
 
 ## Main definitions
 
-* `TauCeti.aipwScore m π`: the augmented inverse-probability-weighted estimating function.
+* {forward_lean}`TauCeti.aipwScore m π`: the augmented inverse-probability-weighted estimating
+  function.
 
 ## Main results
 
-* `TauCeti.integral_aipwScore_sub`: the mixed-bias identity.
-* `TauCeti.integral_aipwScore_eq`: double robustness.
-* `TauCeti.abs_integral_aipwScore_sub_le`: the product bound on the bias.
+* {forward}`TauCeti.integral_aipwScore_sub`: the mixed-bias identity.
+* {forward}`TauCeti.integral_aipwScore_eq`: double robustness.
+* {forward}`TauCeti.abs_integral_aipwScore_sub_le`: the product bound on the bias.
 
 ## References
 
-* R. J. A. Little and D. B. Rubin, *Statistical Analysis with Missing Data*, 3rd ed., Wiley, 2019.
+* R. J. A. Little and D. B. Rubin, _Statistical Analysis with Missing Data_, 3rd ed., Wiley, 2019.
 
-The proofs are adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>), file
-`CKSD/Asymptotics/CrossFitting/FoldBounds.lean` (`enorm_integral_missingMeanScore_sub_le` and its
-helpers `integral_mul_response_eq`, `enorm_integral_comp_mul_div_le` and
-`integrable_ite_observed_of_norm_le`).
+The proofs are adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`),
+file
+[CKSD/Asymptotics/CrossFitting/FoldBounds.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Asymptotics/CrossFitting/FoldBounds.lean)
+(the source's bound on the bias of the missing-mean score and its helpers the source's lemma on
+integrals of a function times the response, the source's norm bound on integrals of a composition
+times a quotient and the source's integrability lemma for observed-indicator functions with bounded
+norm).
 -/
 
 public section
@@ -53,28 +61,28 @@ namespace TauCeti
 variable {X : Type*}
 
 /-- The augmented inverse-probability-weighted estimating function
-`m(x) + r (y - m(x)) / π(x)`, evaluated on observed data. -/
+$`m(x) + r (y - m(x)) / \pi(x)`, evaluated on observed data. -/
 def aipwScore (m π : X → ℝ) (o : Bool × X × ℝ) : ℝ :=
   m o.2.1 + if o.1 then (o.2.2 - m o.2.1) / π o.2.1 else 0
 
-/-- The defining formula of `aipwScore`. -/
+/-- The defining formula of {name}`aipwScore`. -/
 theorem aipwScore_def (m π : X → ℝ) (o : Bool × X × ℝ) :
     aipwScore m π o = m o.2.1 + if o.1 then (o.2.2 - m o.2.1) / π o.2.1 else 0 := by
   rw [aipwScore]
 
-/-- At an observed response, the augmented estimating function is `m(x) + (y - m(x)) / π(x)`. -/
+/-- At an observed response, the augmented estimating function is $`m(x) + (y - m(x)) / \pi(x)`. -/
 @[simp]
 theorem aipwScore_true (m π : X → ℝ) (x : X) (y : ℝ) :
     aipwScore m π (true, x, y) = m x + (y - m x) / π x := by
   simp [aipwScore_def]
 
-/-- At a missing response, the augmented estimating function is `m(x)`. -/
+/-- At a missing response, the augmented estimating function is $`m(x)`. -/
 @[simp]
 theorem aipwScore_false (m π : X → ℝ) (x : X) (y : ℝ) : aipwScore m π (false, x, y) = m x := by
   simp [aipwScore_def]
 
 /-- At a full observation, the augmented estimating function of the observed part is
-`m(X) + 1{R = 1} (Y - m(X)) / π(X)`. -/
+$`m(X) + 1\{R = 1\} (Y - m(X)) / \pi(X)`. -/
 theorem aipwScore_observe (m π : X → ℝ) (w : Bool × X × ℝ) :
     aipwScore m π (observe w) =
       m w.2.1 + if w.1 then (w.2.2 - m w.2.1) / π w.2.1 else 0 := by
@@ -83,8 +91,8 @@ theorem aipwScore_observe (m π : X → ℝ) (w : Bool × X × ℝ) :
 
 variable [MeasurableSpace X]
 
-/-- The inverse-probability-weighted residual `1{R = 1} (Y - m(X)) / π(X)` is integrable when
-`Y` and `m(X)` are and `π ≥ δ > 0`. -/
+/-- The inverse-probability-weighted residual $`1\{R = 1\} (Y - m(X)) / \pi(X)` is integrable when
+$`Y` and $`m(X)` are and $`\pi \ge \delta > 0`. -/
 private theorem integrable_ite_div {Q : Measure (Bool × X × ℝ)} {m π : X → ℝ}
     (hY : Integrable (fun w : Bool × X × ℝ ↦ w.2.2) Q)
     (hm : Integrable (fun w : Bool × X × ℝ ↦ m w.2.1) Q) (hmm : Measurable m)
@@ -101,8 +109,8 @@ private theorem integrable_ite_div {Q : Measure (Bool × X × ℝ)} {m π : X �
   · exact hb
   · rw [norm_zero]; exact (norm_nonneg _).trans hb
 
-/-- Multiplying an integrable function by `π₀(X) / π(X)`, with `π₀ ∈ [0, 1]` a propensity and
-`π ≥ δ > 0`, keeps it integrable. -/
+/-- Multiplying an integrable function by $`\pi_0(X) / \pi(X)`, with $`\pi_0 \in [0, 1]` a
+propensity and $`\pi \ge \delta > 0`, keeps it integrable. -/
 private theorem integrable_div_mul {Q : Measure (Bool × X × ℝ)} {π₀ π : X → ℝ}
     (hmar : IsMissingAtRandom Q π₀) (hπm : Measurable π) {δ : ℝ} (hδ : 0 < δ)
     (hπ : ∀ x, δ ≤ π x) {f : Bool × X × ℝ → ℝ} (hf : Integrable f Q) :
@@ -116,10 +124,10 @@ private theorem integrable_div_mul {Q : Measure (Bool × X × ℝ)} {π₀ π : 
     _ = δ⁻¹ * δ := (inv_mul_cancel₀ hδ.ne').symm
     _ ≤ δ⁻¹ * π w.2.1 := by gcongr; exact hπ _
 
-/-- **The mixed-bias identity.** Let `Q` be missing at random with propensity `π₀`, let `Y` be
-integrable, and let `m₀(X)` be an integrable version of `E[Y | X]`. For every measurable `m`
-with `m(X)` integrable and every measurable `π ≥ δ > 0`,
-`E φ_{m,π} - E Y = E[(π₀ - π)(m₀ - m) / π]`. -/
+/-- *The mixed-bias identity.* Let {lean}`Q` be missing at random with propensity {lean}`π₀`, let
+$`Y` be integrable, and let $`m_0(X)` be an integrable version of {forward_lean}`E[Y | X]`. For
+every measurable {lean}`m` with $`m(X)` integrable and every measurable $`\pi \ge \delta > 0`,
+$`E \varphi_{m,\pi} - E Y = E[(\pi_0 - \pi)(m_0 - m) / \pi]`. -/
 theorem integral_aipwScore_sub (Q : Measure (Bool × X × ℝ)) [IsFiniteMeasure Q]
     (π₀ m₀ m π : X → ℝ) (hmar : IsMissingAtRandom Q π₀)
     (hY : Integrable (fun w : Bool × X × ℝ ↦ w.2.2) Q) (hm₀ : Measurable m₀)
@@ -165,12 +173,12 @@ theorem integral_aipwScore_sub (Q : Measure (Bool × X × ℝ)) [IsFiniteMeasure
   rw [integral_add hm hitei, h1, h2, hrhs, h3]
   ring
 
-/-- **Double robustness.** Let `Q` be missing at random with propensity `π₀`, let `Y` be
-integrable, and let `m₀(X)` be an integrable version of `E[Y | X]`. The augmented estimating
-function is unbiased for `E Y` when the propensity is correct and bounded below by a positive
-constant, for every measurable `m` with `m(X)` integrable, and when the regression is correct, for
-every measurable propensity bounded below by a positive constant; the second case needs no lower
-bound on `π₀`. -/
+/-- *Double robustness.* Let {lean}`Q` be missing at random with propensity {lean}`π₀`, let $`Y` be
+integrable, and let $`m_0(X)` be an integrable version of {forward_lean}`E[Y | X]`. The augmented
+estimating function is unbiased for $`E Y` when the propensity is correct and bounded below by a
+positive constant, for every measurable $`m` with $`m(X)` integrable, and when the regression is
+correct, for every measurable propensity bounded below by a positive constant; the second case needs
+no lower bound on {lean}`π₀`. -/
 theorem integral_aipwScore_eq (Q : Measure (Bool × X × ℝ)) [IsFiniteMeasure Q]
     (π₀ m₀ : X → ℝ) (hmar : IsMissingAtRandom Q π₀)
     (hY : Integrable (fun w : Bool × X × ℝ ↦ w.2.2) Q) (hm₀ : Measurable m₀)
@@ -189,9 +197,9 @@ theorem integral_aipwScore_eq (Q : Measure (Bool × X × ℝ)) [IsFiniteMeasure 
   · have := integral_aipwScore_sub Q π₀ m₀ m₀ π hmar hY hm₀ hreg hm₀i hm₀ hπm δ' hδ' hπ hm₀i
     simpa [sub_eq_zero] using this
 
-/-- **The product bound on the bias.** Under the hypotheses of the mixed-bias identity,
-`|E φ_{m,π} - E Y| ≤ δ⁻¹ ‖π - π₀‖₂ ‖m - m₀‖₂`, with the `L²(Q)` norms of `π(X) - π₀(X)` and
-`m(X) - m₀(X)` in `ℝ≥0∞`. -/
+/-- *The product bound on the bias.* Under the hypotheses of the mixed-bias identity,
+$`|E \varphi_{m,\pi} - E Y| \le \delta^{-1} \|\pi - \pi_0\|_2 \|m - m_0\|_2`, with the $`L^2(Q)`
+norms of $`\pi(X) - \pi_0(X)` and $`m(X) - m_0(X)` in $`\mathbb{R}\ge0\infty`. -/
 theorem abs_integral_aipwScore_sub_le (Q : Measure (Bool × X × ℝ)) [IsFiniteMeasure Q]
     (π₀ m₀ m π : X → ℝ) (hmar : IsMissingAtRandom Q π₀)
     (hY : Integrable (fun w : Bool × X × ℝ ↦ w.2.2) Q) (hm₀ : Measurable m₀)

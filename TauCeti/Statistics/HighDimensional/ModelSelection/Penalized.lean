@@ -16,56 +16,63 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import Mathlib.Algebra.Order.Group.CompleteLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Penalized model selection
 
-In the Gaussian regression model `Y = f + σ ξ` on `ℝⁿ`, with `ξ` standard Gaussian, let `(S m)`
-be a countable family of linear models, with least-squares fits `P_{S m} Y`, and let `π` be
-positive weights with `∑ π m ≤ 1`. A penalized selector minimizes the criterion
-`‖Y - P_{S m} Y‖² / n + pen m` over `m`. When the penalty dominates
-`κ σ² (dim S m + log (1 / π m)) / n`, a measurable minimizer exists for `σ ≠ 0`. For `κ ≥ 8`
-and any real `σ`, a measurable minimizing fit satisfies an oracle inequality: its risk is at most
-a constant times the best trade-off
-`inf_m (‖f - P_{S m} f‖² / n + pen m)` between approximation error and penalty, plus `σ² / n`.
+In the Gaussian regression model $`Y = f + \sigma \xi` on $`\mathbb{R}^n`, with $`\xi` standard
+Gaussian, let $`(S(m))` be a countable family of linear models, with least-squares fits
+$`P_{S m} Y`, and let $`\pi` be positive weights with $`\sum_m \pi(m) \le 1`. A penalized selector
+minimizes the criterion $`\|Y - P_{S(m)} Y\|^2 / n + \operatorname{pen}(m)` over $`m`. When the
+penalty dominates $`\kappa \sigma^2 (\dim S(m) + \log(1 / \pi(m))) / n`, a measurable minimizer
+exists for $`\sigma \ne 0`. For $`\kappa \ge 8` and any real $`\sigma`, a measurable minimizing fit
+satisfies an oracle inequality: its risk is at most a constant times the best trade-off
+$`\inf_m (\|f - P_{S(m)} f\|^2 / n + \operatorname{pen}(m))` between approximation error and
+penalty, plus $`\sigma^2 / n`.
 
-The proof compares the criterion at the selected model `m̂` and at a fixed model `m`. This gives
-a pointwise bound of the squared error by twice the trade-off at `m`, a centred Gaussian term,
-and the excess `4 σ² ‖P_{K m̂} ξ‖² - 2 n pen m̂`, where `K m'` is `S m'` with the direction
-`f - P_{S m'} f` adjoined, of dimension at most `dim S m' + 1`. The positive part of the excess
-of each model has expectation at most `16 √2 σ² π m'`, by the exponential moment
-`E exp (‖P_K ξ‖² / 4) = √2 ^ dim K` of a chi-squared variable, and the weights sum to at most
-`1`.
+The proof compares the criterion at the selected model $`\hat{m}` and at a fixed model $`m`. This
+gives a pointwise bound of the squared error by twice the trade-off at $`m`, a centred Gaussian
+term, and the excess $`4 \sigma^2 \|P_{K(\hat{m})} \xi\|^2 - 2 n \operatorname{pen}(\hat{m})`, where
+$`K(m')` is $`S(m')` with the direction $`f - P_{S m'} f` adjoined, of dimension at most
+$`\dim(S, m') + 1`. The positive part of the excess of each model has expectation at most
+$`16 \sqrt{2} \sigma^2 \pi m'`, by the exponential moment
+$`E \exp(\|P_K \xi\|^2 / 4) = \sqrt{2}^{\dim K}` of a chi-squared variable, and the weights sum to
+at most $`1`.
 
 ## Main definitions
 
-* `TauCeti.penalizedCriterion`: the criterion `‖Y - P_{S m} Y‖² / n + pen m`.
+* {forward}`TauCeti.penalizedCriterion`: the criterion
+  $`\|Y - P_{S(m)} Y\|^2 / n + \operatorname{pen}(m)`.
 
 ## Main results
 
-* `TauCeti.exists_measurable_penalizedSelector`: a measurable penalized selector exists.
-* `Submodule.lintegral_ofReal_norm_starProjection_sq_sub_le`: the expected positive part of
-  `4 σ² ‖P_K ξ‖² - c` is at most `16 √2 σ² q` when `c ≥ 16 σ² (D + log (1 / q))` and
-  `dim K ≤ D + 1`.
-* `TauCeti.norm_starProjection_add_sub_sq_le_of_penalizedCriterion_le`: the pointwise oracle
-  inequality.
-* `TauCeti.integrable_and_integral_norm_starProjection_sub_sq_le`,
-  `TauCeti.integral_norm_starProjection_sub_sq_div_le`: the oracle inequality for `κ ≥ 8`, with
-  the constant `23`.
-* `TauCeti.penalized_model_selection`: the oracle inequality with unspecified constants.
+* {forward}`TauCeti.exists_measurable_penalizedSelector`: a measurable penalized selector exists.
+* {forward}`Submodule.lintegral_ofReal_norm_starProjection_sq_sub_le`: the expected positive part of
+  $`4 \sigma^2 \|P_K \xi\|^2 - c` is at most $`16 \sqrt{2} \sigma^2 q` when
+  $`c \ge 16 \sigma^2 (D + \log (1 / q))` and $`\dim K \le D + 1`.
+* {forward}`TauCeti.norm_starProjection_add_sub_sq_le_of_penalizedCriterion_le`: the pointwise
+  oracle inequality.
+* {forward}`TauCeti.integrable_and_integral_norm_starProjection_sub_sq_le`,
+  {forward}`TauCeti.integral_norm_starProjection_sub_sq_div_le`: the oracle inequality for
+  $`\kappa \ge 8`, with the constant $`23`.
+* {forward}`TauCeti.penalized_model_selection`: the oracle inequality with unspecified constants.
 
 ## References
 
-* C. Giraud, *Introduction to High-Dimensional Statistics*, 2nd ed., Chapman and Hall/CRC, 2021,
+* C. Giraud, _Introduction to High-Dimensional Statistics_, 2nd ed., Chapman and Hall/CRC, 2021,
   Theorem 2.2, p. 37.
-* P. Massart, *Concentration Inequalities and Model Selection*, Lecture Notes in Mathematics
+* P. Massart, _Concentration Inequalities and Model Selection_, Lecture Notes in Mathematics
   1896, Springer, 2007, Theorem 4.2, p. 90.
 
-The pointwise oracle inequality and the bound of the expected excess are adapted from
-B. Braams, `lean-CKSD` (https://github.com/bjbraams/lean-CKSD),
-`CKSD/Nonparametric/ModelSelection.lean` and `CKSD/Nonparametric/GaussianProjection.lean`; the
-residual and risk expansions they use, in `TauCeti.Analysis.InnerProductSpace.Projection.Perturbed`,
-are credited there.
+The pointwise oracle inequality and the bound of the expected excess are adapted from B. Braams,
+[lean-CKSD](https://github.com/bjbraams/lean-CKSD),
+[CKSD/Nonparametric/ModelSelection.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Nonparametric/ModelSelection.lean) and
+[CKSD/Nonparametric/GaussianProjection.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Nonparametric/GaussianProjection.lean);
+the residual and risk expansions they use, in
+{module}`TauCeti.Analysis.InnerProductSpace.Projection.Perturbed`, are credited there.
 -/
 
 public section
@@ -75,8 +82,8 @@ open scoped ENNReal RealInnerProductSpace
 
 namespace TauCeti
 
-/-- The arithmetic of the excess bound: with `c ≥ 16 σ² (D + log (1 / q))` the factor
-`exp (-c / (16 σ²))` absorbs `√2 ^ (D + 1)` and leaves the weight `q`. -/
+/-- The arithmetic of the excess bound: with $`c \ge 16 \sigma^2 (D + \log (1 / q))` the factor
+$`\exp (-c / (16 \sigma^2))` absorbs $`\sqrt{2}^{D + 1}` and leaves the weight {lean}`q`. -/
 private theorem mul_exp_mul_sqrt_two_pow_le {σ c q : ℝ} {D k : ℕ} (hq0 : 0 < q)
     (hk : k ≤ D + 1) (hc : 16 * σ ^ 2 * (D + Real.log (1 / q)) ≤ c) :
     16 * σ ^ 2 * Real.exp (-c / (16 * σ ^ 2)) * √2 ^ k ≤ 16 * √2 * σ ^ 2 * q := by
@@ -105,8 +112,8 @@ private theorem mul_exp_mul_sqrt_two_pow_le {σ c q : ℝ} {D k : ℕ} (hq0 : 0 
     _ ≤ 16 * √2 * σ ^ 2 * q * 1 := by gcongr
     _ = 16 * √2 * σ ^ 2 * q := mul_one _
 
-/-- The chi-squared moment generating function with `k` degrees of freedom at `1 / 4`:
-`(1 - 2 / 4) ^ (-k / 2) = √2 ^ k`. -/
+/-- The chi-squared moment generating function with {lean}`k` degrees of freedom at $`1 / 4`:
+$`(1 - 2 / 4)^{-k / 2} = \sqrt{2}^k`. -/
 private theorem one_sub_two_mul_inv_four_rpow (k : ℕ) :
     (1 - 2 * 4⁻¹ : ℝ) ^ (-(k / 2 : ℝ)) = √2 ^ k := by
   have h : (1 - 2 * 4⁻¹ : ℝ) = 2⁻¹ := by norm_num
@@ -122,9 +129,9 @@ section Gaussian
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The expected positive part of `4 σ² ‖P_K ξ‖² - c`, for `ξ` standard Gaussian, a subspace `K`
-of dimension at most `D + 1` and `c ≥ 16 σ² (D + log (1 / q))` with `q > 0`, is at most
-`16 √2 σ² q`. -/
+/-- The expected positive part of $`4 \sigma^2 \|P_K \xi\|^2 - c`, for $`\xi` standard Gaussian, a
+subspace {lean}`K` of dimension at most $`D + 1` and $`c \ge 16 \sigma^2 (D + \log (1 / q))` with
+$`q > 0`, is at most $`16 \sqrt{2} \sigma^2 q`. -/
 theorem lintegral_ofReal_norm_starProjection_sq_sub_le (K : Submodule ℝ E) {σ c q : ℝ} {D : ℕ}
     (hq0 : 0 < q) (hK : Module.finrank ℝ K ≤ D + 1)
     (hc : 16 * σ ^ 2 * (D + Real.log (1 / q)) ≤ c) :
@@ -173,22 +180,22 @@ section ModelSelection
 
 variable {n : ℕ} {M : Type*}
 
-/-- The penalized criterion `‖Y - P_{S m} Y‖² / n + pen m` of the model `m` at the observation
-`Y`: the normalized residual sum of squares of the least-squares fit in `S m`, plus the
-penalty. -/
+/-- The penalized criterion $`\|Y - P_{S(m)} Y\|^2 / n + \operatorname{pen}(m)` of the model
+{lean}`m` at the observation {lean}`Y`: the normalized residual sum of squares of the least-squares
+fit in {lean}`S m`, plus the penalty. -/
 noncomputable def penalizedCriterion (S : M → Submodule ℝ (EuclideanSpace ℝ (Fin n)))
     (pen : M → ℝ) (Y : EuclideanSpace ℝ (Fin n)) (m : M) : ℝ :=
   ‖Y - (S m).starProjection Y‖ ^ 2 / n + pen m
 
-/-- Unfolding `penalizedCriterion`. -/
+/-- Unfolding {name}`penalizedCriterion`. -/
 theorem penalizedCriterion_def (S : M → Submodule ℝ (EuclideanSpace ℝ (Fin n)))
     (pen : M → ℝ) (Y : EuclideanSpace ℝ (Fin n)) (m : M) :
     penalizedCriterion S pen Y m = ‖Y - (S m).starProjection Y‖ ^ 2 / n + pen m := (rfl)
 
-/-- **Existence of a measurable penalized selector.** If the penalty dominates
-`κ σ² (dim S m + log (1 / π m)) / n` for positive summable weights `π`, `κ > 0` and `σ ≠ 0`,
-then the penalized criterion has a minimizer at every observation, and there is a measurable
-selector of one. -/
+/-- *Existence of a measurable penalized selector.* If the penalty dominates
+$`\kappa \sigma^2 (\dim S(m) + \log(1 / \pi(m))) / n` for positive summable weights {lean}`π`,
+$`\kappa > 0` and $`\sigma \ne 0`, then the penalized criterion has a minimizer at every
+observation, and there is a measurable selector of one. -/
 theorem exists_measurable_penalizedSelector (hn : 0 < n) [Countable M] [Nonempty M]
     [MeasurableSpace M] (S : M → Submodule ℝ (EuclideanSpace ℝ (Fin n)))
     (π pen : M → ℝ) {κ σ : ℝ} (hκ : 0 < κ) (hσ : σ ≠ 0) (hπ : ∀ m, 0 < π m) (hsum : Summable π)
@@ -228,10 +235,10 @@ theorem exists_measurable_penalizedSelector (hn : 0 < n) [Countable M] [Nonempty
   · exact hmin m' h
   · exact (hmin m₀ (le_refl L)).trans h
 
-/-- **The pointwise oracle inequality.** If the model `mh` has a criterion at `f + ε` no larger
-than that of `m`, then
-`‖P_{S mh} (f + ε) - f‖² ≤ 2 (‖f - P_{S m} f‖² + n pen m) + 4 ⟪f - P_{S m} f, ε⟫ +
-(4 ‖P_K ε‖² - 2 n pen mh)`, where `K` is `S mh` with the direction `f - P_{S mh} f` adjoined. -/
+/-- *The pointwise oracle inequality.* If the model {lean}`mh` has a criterion at $`f + \varepsilon`
+no larger than that of {lean}`m`, then
+$`\|P_{S(\mathit{mh})} (f + \varepsilon) - f\|^2 \le 2 (\|f - P_{S(m)} f\|^2 + n \operatorname{pen}(m)) + 4 \langle f - P_{S(m)} f, \varepsilon \rangle + (4 \|P_K \varepsilon\|^2 - 2 n \operatorname{pen}(\mathit{mh}))`,
+where $`K` is {lean}`S mh` with the direction $`f - P_{S mh} f` adjoined. -/
 theorem norm_starProjection_add_sub_sq_le_of_penalizedCriterion_le (hn : 0 < n)
     (S : M → Submodule ℝ (EuclideanSpace ℝ (Fin n))) (pen : M → ℝ) (mh m : M)
     (f ε : EuclideanSpace ℝ (Fin n))
@@ -255,7 +262,7 @@ theorem norm_starProjection_add_sub_sq_le_of_penalizedCriterion_le (hn : 0 < n)
   rw [Submodule.norm_starProjection_add_sub_sq, h3]
   linarith [sq_nonneg ‖(S m).starProjection ε‖, sq_nonneg ‖(S mh).starProjection ε‖]
 
-/-- Positive weights with `∑ π m ≤ 1` satisfy `log (1 / π m) ≥ 0`. -/
+/-- Positive weights with $`\sum_m \pi(m) \le 1` satisfy $`\log(1 / \pi(m)) \ge 0`. -/
 private theorem log_one_div_weight_nonneg {π : M → ℝ} (hπ : ∀ m, 0 < π m) (hsum : Summable π)
     (hsum1 : ∑' m, π m ≤ 1) (m : M) : 0 ≤ Real.log (1 / π m) :=
   Real.log_nonneg (one_le_one_div (hπ m) ((hsum.le_tsum m fun j _ ↦ (hπ j).le).trans hsum1))
@@ -263,7 +270,7 @@ private theorem log_one_div_weight_nonneg {π : M → ℝ} (hπ : ∀ m, 0 < π 
 variable [Countable M]
 
 /-- The expected sum over the models of the positive parts of the excesses
-`4 σ² ‖P_{K m} ξ‖² - 2 n pen m` is at most `16 √2 σ²`. -/
+$`4 \sigma^2 \|P_{K(m)} \xi\|^2 - 2 n \operatorname{pen}(m)` is at most $`16 \sqrt{2} \sigma^2`. -/
 private theorem lintegral_tsum_excess_le (hn : 0 < n)
     (K : M → Submodule ℝ (EuclideanSpace ℝ (Fin n))) (d : M → ℕ)
     (hK : ∀ m, Module.finrank ℝ (K m) ≤ d m + 1) (π pen : M → ℝ) {κ σ : ℝ} (hκ : 8 ≤ κ)
@@ -292,10 +299,12 @@ private theorem lintegral_tsum_excess_le (hn : 0 < n)
 
 variable [MeasurableSpace M] [MeasurableSingletonClass M]
 
-/-- **Oracle inequality against one model.** For a penalty dominating
-`κ σ² (dim S m + log (1 / π m)) / n` with `κ ≥ 8` and a measurable penalized selector `mh`, the
-squared error of the selected fit at `Y = f + σ ξ` is integrable, with expectation at most
-`2 (‖f - P_{S m} f‖² + n pen m) + 16 √2 σ²` for every model `m`. -/
+/-- *Oracle inequality against one model.* For a penalty dominating
+$`\kappa \sigma^2 (\dim S(m) + \log(1 / \pi(m))) / n` with $`\kappa \ge 8` and a measurable
+penalized selector {lean}`mh`, the squared error of the selected fit at $`Y = f + \sigma \xi` is
+integrable, with expectation at most
+$`2 (\|f - P_{S(m)} f\|^2 + n \operatorname{pen}(m)) + 16 \sqrt{2} \sigma^2` for every model
+{lean}`m`. -/
 theorem integrable_and_integral_norm_starProjection_sub_sq_le (hn : 0 < n)
     (S : M → Submodule ℝ (EuclideanSpace ℝ (Fin n))) (π pen : M → ℝ) {κ σ : ℝ}
     (f : EuclideanSpace ℝ (Fin n)) {mh : EuclideanSpace ℝ (Fin n) → M} (hκ : 8 ≤ κ)
@@ -358,10 +367,11 @@ theorem integrable_and_integral_norm_starProjection_sub_sq_le (hn : 0 < n)
     integral_const_mul, hX0]
   simpa using hT
 
-/-- **Oracle inequality with explicit constants.** For a penalty dominating
-`κ σ² (dim S m + log (1 / π m)) / n` with `κ ≥ 8` and a measurable penalized selector `mh`,
-`E ‖P_{S mh} Y - f‖² / n ≤ 23 (inf_m (‖f - P_{S m} f‖² / n + pen m) + σ² / n)` at
-`Y = f + σ ξ`. -/
+/-- *Oracle inequality with explicit constants.* For a penalty dominating
+$`\kappa \sigma^2 (\dim S(m) + \log(1 / \pi(m))) / n` with $`\kappa \ge 8` and a measurable
+penalized selector {lean}`mh`,
+$`E \|P_{S(\mathit{mh})} Y - f\|^2 / n \le 23 (\inf_m (\|f - P_{S(m)} f\|^2 / n + \operatorname{pen}(m)) + \sigma^2 / n)`
+at $`Y = f + \sigma \xi`. -/
 theorem integral_norm_starProjection_sub_sq_div_le (hn : 0 < n)
     (S : M → Submodule ℝ (EuclideanSpace ℝ (Fin n))) (π pen : M → ℝ) {κ σ : ℝ}
     (f : EuclideanSpace ℝ (Fin n)) {mh : EuclideanSpace ℝ (Fin n) → M} (hκ : 8 ≤ κ)
@@ -403,11 +413,11 @@ theorem integral_norm_starProjection_sub_sq_div_le (hn : 0 < n)
 
 end ModelSelection
 
-/-- **Oracle inequality for penalized model selection** (Giraud, Theorem 2.2): there is a
-universal `κ₀` such that for every `κ > κ₀` there is a constant `C` with
-`E ‖P_{S mh} Y - f‖² / n ≤ C (inf_m (‖f - P_{S m} f‖² / n + pen m) + σ² / n)` for every
-measurable penalized selector `mh` with a penalty dominating
-`κ σ² (dim S m + log (1 / π m)) / n`. Here `κ₀ = 8` and `C = 23`. -/
+/-- *Oracle inequality for penalized model selection* (Giraud, Theorem 2.2): there is a universal
+$`\kappa_0` such that for every $`\kappa > \kappa_0` there is a constant $`C` with
+$`E \|P_{S(\mathit{mh})} Y - f\|^2 / n \le C (\inf_m (\|f - P_{S(m)} f\|^2 / n + \operatorname{pen}(m)) + \sigma^2 / n)`
+for every measurable penalized selector $`\mathit{mh}` with a penalty dominating
+$`\kappa \sigma^2 (\dim S(m) + \log(1 / \pi(m))) / n`. Here $`\kappa_0 = 8` and $`C = 23`. -/
 theorem penalized_model_selection :
     ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ κ > κ₀, ∃ C : ℝ, 0 < C ∧
       ∀ (n : ℕ), 0 < n → ∀ {M : Type} [Countable M] [MeasurableSpace M]

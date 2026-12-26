@@ -16,6 +16,8 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Probability.Moments.MGFAnalytic
 import Mathlib.Probability.Moments.Variance
 
+set_option doc.verso true
+
 /-!
 # Derivatives of the log partition function
 
@@ -24,13 +26,13 @@ is the mean of the statistic and its Hessian is the covariance of its linear pro
 both taken under the tilted law. In a minimal family the Hessian is positive definite. The
 integral of an essentially bounded observable under the family, such as the power function of a
 test, is analytic in the natural parameter on the interior of the natural parameter space. For a
-real statistic, integrals of bounded weights against `e^{η T}` may be differentiated under the
+real statistic, integrals of bounded weights against $`e^{\eta T}` may be differentiated under the
 integral sign at interior parameters.
 
 ## References
 
-* L. D. Brown, *Fundamentals of Statistical Exponential Families* (1986), Theorems 2.2 and 2.7.
-* M. J. Schervish, *Theory of Statistics* (1995), Theorem 2.64.
+* L. D. Brown, _Fundamentals of Statistical Exponential Families_ (1986), Theorems 2.2 and 2.7.
+* M. J. Schervish, _Theory of Statistics_ (1995), Theorem 2.64.
 -/
 
 public section
@@ -129,9 +131,10 @@ theorem hasFDerivAt_logPartition
   rw [fderiv_logPartition_apply_eq_integral hη, innerSL_apply_apply, real_inner_comm v _]
   exact (innerSL ℝ v).integral_comp_comm hmean
 
-/-- **Differentiation under the integral sign in the natural parameter.** For a real statistic
-`T`, a weight `g` that is a.e.-strongly measurable and `ν`-a.e. bounded, and an interior point `η`
-of the natural parameter space, `η ↦ ∫ g e^{η T} dν` has derivative `∫ T g e^{η T} dν` at `η`. -/
+/-- *Differentiation under the integral sign in the natural parameter.* For a real statistic
+{lean}`T`, a weight {lean}`g` that is a.e.-strongly measurable and {lean}`ν`-a.e. bounded, and an
+interior point {lean}`η` of the natural parameter space, $`\eta \mapsto \int g e^{\eta T} \, d\nu`
+has derivative $`\int T g e^{\eta T} \, d\nu` at {lean}`η`. -/
 theorem hasDerivAt_integral_mul_exp_mul {T g : X → ℝ} {η C : ℝ}
     (hη : η ∈ interior (naturalParameterSpace ν T)) (hg : AEStronglyMeasurable g ν)
     (hgC : ∀ᵐ x ∂ν, |g x| ≤ C) :

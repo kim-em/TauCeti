@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Algebra.Group.Hom.Instances
 public import Mathlib.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of flipped bimultiplicative pairings
 
-Mathlib's `MonoidHom.flip` (additively, `AddMonoidHom.flip`) swaps the arguments of a
+Mathlib's {name}`MonoidHom.flip` (additively, {name}`AddMonoidHom.flip`) swaps the arguments of a
 bimultiplicative (biadditive) pairing. Joint continuity is preserved by composition with the
-continuous coordinate swap `continuous_swap`.
+continuous coordinate swap {name}`continuous_swap`.
 
 ## Main results
 
-* `MonoidHom.continuous_flip`: flipping a jointly continuous bimultiplicative pairing
+* {forward}`MonoidHom.continuous_flip`: flipping a jointly continuous bimultiplicative pairing
   preserves joint continuity.
-* `AddMonoidHom.continuous_flip`: the additive version, for biadditive pairings.
+* {forward}`AddMonoidHom.continuous_flip`: the additive version, for biadditive pairings.
 -/
 
 public section

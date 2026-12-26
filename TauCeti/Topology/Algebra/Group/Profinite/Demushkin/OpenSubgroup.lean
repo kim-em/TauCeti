@@ -11,60 +11,72 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Finite
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.CohomologicalDimension
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.EulerCharacteristic.ThreeTerm
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open subgroups of Demushkin groups
 
-An open subgroup `U` of an infinite Demushkin group `G` is again a Demushkin group, its rank is
-`n(U) = 2 + [G : U] (n(G) - 2)`, and its canonical character is the restriction of the canonical
-character of `G` (Serre's exposé, §9.2). The first two statements are read off Tate's perfect
-duality on the finite `𝔽_p[G]`-modules of `G`
-(`TauCeti/Topology/Algebra/Group/Profinite/Demushkin/Duality/Basic.lean`), applied to the
-permutation module `Coind_U^G 𝔽_p`, whose cohomology is that of `U` by Shapiro's lemma.
+An open subgroup $`U` of an infinite Demushkin group $`G` is again a Demushkin group, its rank is
+$`n(U) = 2 + [G : U] (n(G) - 2)`, and its canonical character is the restriction of the canonical
+character of $`G` (Serre's exposé, §9.2). The first two statements are read off Tate's perfect
+duality on the finite $`\mathbb{F}_p[G]`-modules of $`G`
+({module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Duality.Basic`), applied to the
+permutation module $`\operatorname{Coind}_U^G \mathbb{F}_p`, whose cohomology is that of $`U` by
+Shapiro's lemma.
 
-* `H²(U, 𝔽_p)` is one-dimensional: it is `H²(G, Coind_U^G 𝔽_p)`, which the duality map `α₂`
-  identifies with the dual of `H⁰(G, Hom(Coind_U^G 𝔽_p, 𝔽_p))`; the dual of the permutation module
-  is again the permutation module, so these invariants are `H⁰(U, 𝔽_p) = 𝔽_p`.
-* The cup product of `U` is nondegenerate: a nonzero class of `H¹(U, 𝔽_p)` is a nonzero class of
-  `H¹(G, Coind_U^G 𝔽_p)`, which the bijective duality map `α₁` pairs nontrivially with some class
-  of `H¹(G, Hom(Coind_U^G 𝔽_p, 𝔽_p))`, and that pairing is the corestriction of the cup product of
-  `U` (`TauCeti.ContCohomology.explicitDualityPairing11_explicitCoeff1_toInternalHom`).
+* $`H^2(U, \mathbb{F}_p)` is one-dimensional: it is
+  $`H^2(G, \operatorname{Coind}_U^G \mathbb{F}_p)`, which the duality map $`\alpha_2` identifies
+  with the dual of
+  $`H^0(G, \operatorname{Hom}(\operatorname{Coind}_U^G \mathbb{F}_p, \mathbb{F}_p))`; the dual of
+  the permutation module is again the permutation module, so these invariants are
+  $`H^0(U, \mathbb{F}_p) = \mathbb{F}_p`.
+* The cup product of $`U` is nondegenerate: a nonzero class of $`H^1(U, \mathbb{F}_p)` is a nonzero
+  class of $`H^1(G, \operatorname{Coind}_U^G \mathbb{F}_p)`, which the bijective duality map
+  $`\alpha_1` pairs nontrivially with some class of
+  $`H^1(G, \operatorname{Hom}(\operatorname{Coind}_U^G \mathbb{F}_p, \mathbb{F}_p))`, and that
+  pairing is the corestriction of the cup product of $`U`
+  ({name}`TauCeti.ContCohomology.explicitDualityPairing11_explicitCoeff1_toInternalHom`).
 * The rank formula is the three-term Euler formula
-  `1 - d(U) + dim H²(U, 𝔽_p) = [G : U] (1 - d(G) + dim H²(G, 𝔽_p))` of
-  `TauCeti/Topology/Algebra/Group/Profinite/ProP/EulerCharacteristic/ThreeTerm.lean`, which
-  applies because `cd_p G ≤ 2`, itself a consequence of the duality, with both `H²` terms equal
-  to `1`.
-* The canonical character of `U` is the restriction `χ|_U` of the canonical character `χ` of `G`,
-  because `χ|_U` has the prescription property on `U`. That property follows from the injectivity
-  of Tate's duality map `α₂` of `U` with values in `H²(U, I(χ|_U)/pⁱ⁺¹)` on the twists
-  `I(χ|_U)/pⁱ` (`TauCeti.hasPrescriptionProperty_of_forall_injective_dualityMap2`); and `α₂` of
-  `U` is injective because `α₂` of `G` is injective with values in `H²(G, I(χ)/pⁱ⁺¹)`, by Tate's
-  duality at level `pⁱ⁺¹`
-  (`TauCeti/Topology/Algebra/Group/Profinite/Demushkin/Duality/Twisted.lean`), and injectivity
-  descends from `G` to `U` through the coinduced module `Coind_U^G I(χ|_U)/pⁱ` by Shapiro's lemma
-  (`TauCeti.ContCohomology.dualityMap2_injective_of_injective_discreteCoind`).
+  $`1 - d(U) + \dim H^2(U, \mathbb{F}_p) = [G : U] (1 - d(G) + \dim H^2(G, \mathbb{F}_p))` of
+  {module}`TauCeti.Topology.Algebra.Group.Profinite.ProP.EulerCharacteristic.ThreeTerm`, which
+  applies because $`cd_p G \le 2`, itself a consequence of the duality, with both $`H^2` terms equal
+  to $`1`.
+* The canonical character of $`U` is the restriction $`\chi|_U` of the canonical character $`\chi`
+  of $`G`, because $`\chi|_U` has the prescription property on $`U`. That property follows from the
+  injectivity of Tate's duality map $`\alpha_2` of $`U` with values in $`H^2(U, I(\chi|_U)/p^{i+1})`
+  on the twists $`I(\chi|_U)/p^i`
+  ({name}`TauCeti.hasPrescriptionProperty_of_forall_injective_dualityMap2`); and $`\alpha_2` of $`U`
+  is injective because $`\alpha_2` of $`G` is injective with values in $`H^2(G, I(\chi)/p^{i+1})`,
+  by Tate's duality at level $`p^{i+1}`
+  ({module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Duality.Twisted`), and injectivity
+  descends from $`G` to $`U` through the coinduced module $`\operatorname{Coind}_U^G I(\chi|_U)/p^i`
+  by Shapiro's lemma
+  ({name}`TauCeti.ContCohomology.dualityMap2_injective_of_injective_discreteCoind`).
 
-The hypothesis that `G` is infinite is used: `ℤ/2` is a finite Demushkin group whose trivial
-subgroup is open and not Demushkin.
+The hypothesis that $`G` is infinite is used: $`\mathbb{Z}/2` is a finite Demushkin group whose
+trivial subgroup is open and not Demushkin.
 
 ## Main results
 
-* `TauCeti.IsDemushkin.finrank_cohomFp_two_openSubgroup`: `dim H²(U, 𝔽_p) = 1` for an open
-  subgroup `U` of an infinite Demushkin group.
-* `TauCeti.IsDemushkin.openSubgroup`: **an open subgroup of an infinite Demushkin group is
-  Demushkin.**
-* `TauCeti.IsDemushkin.demushkinRank_openSubgroup_sub_two`: `n(U) - 2 = [G : U] (n(G) - 2)` in
-  `ℤ`.
-* `TauCeti.IsDemushkin.demushkinRank_openSubgroup`: `n(U) = 2 + [G : U] (n(G) - 2)` in `ℕ`.
-* `TauCeti.IsDemushkin.demushkinCharacter_openSubgroup`: **the canonical character of an open
-  subgroup is the restriction of the canonical character**; its image is `χ(U)`
-  (`TauCeti.IsDemushkin.range_demushkinCharacter_openSubgroup`).
+* {forward}`TauCeti.IsDemushkin.finrank_cohomFp_two_openSubgroup`: $`\dim H^2(U, \mathbb{F}_p) = 1`
+  for an open subgroup $`U` of an infinite Demushkin group.
+* {forward}`TauCeti.IsDemushkin.openSubgroup`: *an open subgroup of an infinite Demushkin group is
+  Demushkin.*
+* {forward}`TauCeti.IsDemushkin.demushkinRank_openSubgroup_sub_two`:
+  $`n(U) - 2 = [G : U] (n(G) - 2)` in $`\mathbb{Z}`.
+* {forward}`TauCeti.IsDemushkin.demushkinRank_openSubgroup`: $`n(U) = 2 + [G : U] (n(G) - 2)` in
+  $`\mathbb{N}`.
+* {forward}`TauCeti.IsDemushkin.demushkinCharacter_openSubgroup`: *the canonical character of an
+  open subgroup is the restriction of the canonical character*; its image is $`\chi(U)`
+  ({forward}`TauCeti.IsDemushkin.range_demushkinCharacter_openSubgroup`).
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.2.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.9.15).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.9.15).
 -/
 
 public section
@@ -94,9 +106,11 @@ variable [DistribMulAction G (ZMod p)] [ContinuousSMul G (ZMod p)]
 
 include htriv
 
-/-- The explicit `H²(U, 𝔽_p)` of an open subgroup `U` of an infinite Demushkin group has `p`
-elements: it is `H²(G, Coind_U^G 𝔽_p)`, dual under `α₂` to the invariants of
-`Hom(Coind_U^G 𝔽_p, 𝔽_p) ≅ Coind_U^G 𝔽_p`, which are `H⁰(U, 𝔽_p) = 𝔽_p`. -/
+/-- The explicit $`H^2(U, \mathbb{F}_p)` of an open subgroup {lean}`U` of an infinite Demushkin
+group has {lean}`p` elements: it is $`H^2(G, \operatorname{Coind}_U^G \mathbb{F}_p)`, dual under
+$`\alpha_2` to the invariants of
+$`\operatorname{Hom}(\operatorname{Coind}_U^G \mathbb{F}_p, \mathbb{F}_p) \cong \operatorname{Coind}_U^G \mathbb{F}_p`,
+which are $`H^0(U, \mathbb{F}_p) = \mathbb{F}_p`. -/
 private theorem natCard_H2_openSubgroup : Nat.card (H2 U.toSubgroup (ZMod p)) = p := by
   have hUc : IsClosed (U.toSubgroup : Set G) := U.isClosed
   have : NeZero p := ⟨hp.out.ne_zero⟩
@@ -121,8 +135,8 @@ private theorem natCard_H2_openSubgroup : Nat.card (H2 U.toSubgroup (ZMod p)) = 
 
 end Explicit
 
-/-- **`H²(U, 𝔽_p)` of an open subgroup `U` of an infinite Demushkin group is one-dimensional**:
-its explicit model has `p` elements. -/
+/-- *$`H^2(U, \mathbb{F}_p)` of an open subgroup {lean}`U` of an infinite Demushkin group is
+one-dimensional*: its explicit model has {lean}`p` elements. -/
 theorem finrank_cohomFp_two_openSubgroup :
     Module.finrank (ZMod p) (cohomFp p U.toSubgroup 2) = 1 := by
   -- The explicit models need an action of `G` on `𝔽_p`; the trivial one is installed for the
@@ -137,12 +151,14 @@ theorem finrank_cohomFp_two_openSubgroup :
   rw [natCard_H2_eq_pow_finrank_cohomFp_two p U.toSubgroup fun u m ↦ htriv u m] at h
   exact Nat.pow_right_injective hp.out.two_le (h.trans (pow_one p).symm)
 
-/-- **An open subgroup of an infinite Demushkin group is Demushkin** (Serre's exposé, §9.2). The
-subgroup is pro-`p` and topologically finitely generated with `G`; its `H²(U, 𝔽_p)` is
-one-dimensional by `TauCeti.IsDemushkin.finrank_cohomFp_two_openSubgroup`; and its cup product is
-nondegenerate because a nonzero class of `H¹(U, 𝔽_p) ≅ H¹(G, Coind_U^G 𝔽_p)` is paired
-nontrivially by Tate's duality map `α₁` of `G`, a pairing which is the corestriction of a cup
-product of `U`. -/
+/-- *An open subgroup of an infinite Demushkin group is Demushkin* (Serre's exposé, §9.2). The
+subgroup is pro-{lean}`p` and topologically finitely generated with {lean}`G`; its
+$`H^2(U, \mathbb{F}_p)` is one-dimensional by
+{name}`TauCeti.IsDemushkin.finrank_cohomFp_two_openSubgroup`; and its cup product is nondegenerate
+because a nonzero class of
+$`H^1(U, \mathbb{F}_p) \cong H^1(G, \operatorname{Coind}_U^G \mathbb{F}_p)` is paired nontrivially
+by Tate's duality map $`\alpha_1` of {lean}`G`, a pairing which is the corestriction of a cup
+product of {lean}`U`. -/
 theorem openSubgroup : IsDemushkin p U.toSubgroup := by
   -- The explicit models need an action of `G` on `𝔽_p`; the trivial one is installed for the
   -- duration of the proof and does not appear in the statement.
@@ -193,10 +209,10 @@ theorem openSubgroup : IsDemushkin p U.toSubgroup := by
         obtain ⟨a, ha⟩ := hsep b hb
         exact ⟨a, fun h ↦ ha ((cupFp_eq_zero_comm p U.toSubgroup a b).1 h)⟩ }
 
-/-- **The rank formula for an open subgroup of an infinite Demushkin group**, in `ℤ`:
-`n(U) - 2 = [G : U] (n(G) - 2)`. This is the three-term Euler formula
-`1 - d(U) + dim H²(U, 𝔽_p) = [G : U] (1 - d(G) + dim H²(G, 𝔽_p))`, which applies because
-`cd_p G ≤ 2`, with both `H²` terms equal to `1`. -/
+/-- *The rank formula for an open subgroup of an infinite Demushkin group*, in $`\mathbb{Z}`:
+$`n(U) - 2 = [G : U] (n(G) - 2)`. This is the three-term Euler formula
+$`1 - d(U) + \dim H^2(U, \mathbb{F}_p) = [G : U] (1 - d(G) + \dim H^2(G, \mathbb{F}_p))`, which
+applies because $`cd_p G \le 2`, with both $`H^2` terms equal to $`1`. -/
 theorem demushkinRank_openSubgroup_sub_two :
     (demushkinRank (hG.openSubgroup U) : ℤ) - 2 =
       U.toSubgroup.index * ((demushkinRank hG : ℤ) - 2) := by
@@ -223,9 +239,9 @@ theorem demushkinRank_openSubgroup_sub_two :
   push_cast at hE ⊢
   linarith
 
-/-- **The rank formula for an open subgroup of an infinite Demushkin group**, in `ℕ`:
-`n(U) = 2 + [G : U] (n(G) - 2)`. The subtraction is not truncated, since an infinite Demushkin
-group has rank at least `2`. -/
+/-- *The rank formula for an open subgroup of an infinite Demushkin group*, in $`\mathbb{N}`:
+$`n(U) = 2 + [G : U] (n(G) - 2)`. The subtraction is not truncated, since an infinite Demushkin
+group has rank at least $`2`. -/
 theorem demushkinRank_openSubgroup :
     demushkinRank (hG.openSubgroup U) = 2 + U.toSubgroup.index * (demushkinRank hG - 2) := by
   have h2 := hG.two_le_demushkinRank_of_infinite
@@ -233,10 +249,11 @@ theorem demushkinRank_openSubgroup :
   zify [h2]
   linarith
 
-/-- **The canonical character of an open subgroup of an infinite Demushkin group is the restriction
-of the canonical character** (Serre's exposé, §9.2): the restriction `χ|_U` has the prescription
-property on `U`, since Tate's duality map `α₂` of `U` with values in `H²(U, I(χ|_U)/pⁱ⁺¹)` is
-injective on `I(χ|_U)/pⁱ`, as it is for `G` by Tate's duality at level `pⁱ⁺¹`. -/
+/-- *The canonical character of an open subgroup of an infinite Demushkin group is the restriction
+of the canonical character* (Serre's exposé, §9.2): the restriction $`\chi|_U` has the prescription
+property on {lean}`U`, since Tate's duality map $`\alpha_2` of {lean}`U` with values in
+$`H^2(U, I(\chi|_U)/p^{i+1})` is injective on $`I(\chi|_U)/p^i`, as it is for {lean}`G` by Tate's
+duality at level $`p^{i+1}`. -/
 theorem demushkinCharacter_openSubgroup :
     demushkinCharacter (hG.openSubgroup U) =
       (demushkinCharacter hG).comp (ContinuousMonoidHom.subgroupSubtype U.toSubgroup) := by
@@ -250,9 +267,9 @@ theorem demushkinCharacter_openSubgroup :
   exact (hG.dualityMap2_zModTwist_bijective (i + 1) _ (DiscreteCoind.nsmul_eq_zero fun a ↦ by
     rw [pow_succ, mul_nsmul, ZModTwist.pow_nsmul_eq_zero, nsmul_zero])).1
 
-/-- **The image of the canonical character of an open subgroup `U` is the image of `U` under the
-canonical character**: `Im(χ|_U) = χ(U)`. Together with the rank formula, this is the invariant
-form of the open-subgroup theorem that the classification reads. -/
+/-- *The image of the canonical character of an open subgroup {lean}`U` is the image of {lean}`U`
+under the canonical character*: $`\operatorname{Im}(\chi|_U) = \chi(U)`. Together with the rank
+formula, this is the invariant form of the open-subgroup theorem that the classification reads. -/
 theorem range_demushkinCharacter_openSubgroup :
     (demushkinCharacter (hG.openSubgroup U)).toMonoidHom.range =
       U.toSubgroup.map (demushkinCharacter hG).toMonoidHom := by

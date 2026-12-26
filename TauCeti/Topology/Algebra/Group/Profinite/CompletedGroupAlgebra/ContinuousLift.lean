@@ -6,48 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of the completed group algebra for continuous homomorphisms
 
-Let `R` be a compact commutative ring and `Γ` a compact group. Every continuous homomorphism
-`τ : Γ →* A` into the multiplicative monoid of a compact, totally disconnected topological
-`R`-algebra `A` extends uniquely to a continuous `R`-algebra homomorphism
+Let $`R` be a compact commutative ring and $`\Gamma` a compact group. Every continuous homomorphism
+$`\tau` from $`\Gamma` to $`A` into the multiplicative monoid of a compact, totally disconnected
+topological $`R`-algebra $`A` extends uniquely to a continuous $`R`-algebra homomorphism
 
-```text
+```
 continuousLift hA τ hτ : R[[Γ]] →ₐ[R] A,   of R Γ γ ↦ τ γ.
 ```
 
-This is the universal property of `R[[Γ]]` as the completion of the group algebra `R[Γ]`
-(Ribes–Zalesskii, Section 5.3). It applies to targets on which `τ` does not factor through any
-finite quotient of `Γ`, such as `R[[Γ]]` itself with `τ γ = κ γ • of R Γ γ` for a continuous
-character `κ : Γ → Rˣ`. The levelwise universal property `TauCeti.completedGroupAlgebra.lift`
-does not reach these, since `τ` does not induce maps on the levels `R[Γ ⧸ U]`.
+This is the universal property of $`R[[\Gamma]]` as the completion of the group algebra $`R[\Gamma]`
+(Ribes–Zalesskii, Section 5.3). It applies to targets on which $`\tau` does not factor through any
+finite quotient of $`\Gamma`, such as $`R[[\Gamma]]` itself with
+$`\tau \gamma = \kappa \gamma \cdot of R \Gamma \gamma` for a continuous character
+$`\kappa : \Gamma \to R^x`. The levelwise universal property
+{name}`TauCeti.completedGroupAlgebra.lift` does not reach these, since $`\tau` does not induce maps
+on the levels $`R[\Gamma / U]`.
 
-The construction lets `Γ` act on `A` by left multiplication through `τ`. This makes `A` a compact
-module with a continuous `R`-linear action of `Γ`, so the completed group algebra acts on it
-(`TauCeti.IsCompactModule.completedSMul`), and the lift sends `x` to `x • 1`. That the action of
-`x` on `a` is `x • 1` times `a` follows from continuity: both sides are continuous and `R`-linear
-in `x`, they agree on the group elements, and the group elements span a dense submodule of
-`R[[Γ]]` (`TauCeti.completedGroupAlgebra.dense_span_range_of`). The same density argument shows
-that continuous linear maps out of `R[[Γ]]` are determined by their values on the group elements
-(`TauCeti.completedGroupAlgebra.linearMap_ext_of_continuous`), which gives uniqueness.
+The construction lets $`\Gamma` act on $`A` by left multiplication through $`\tau`. This makes $`A`
+a compact module with a continuous $`R`-linear action of $`\Gamma`, so the completed group algebra
+acts on it ({name}`TauCeti.IsCompactModule.completedSMul`), and the lift sends $`x` to $`x \cdot 1`.
+That the action of $`x` on $`a` is $`x \cdot 1` times $`a` follows from continuity: both sides are
+continuous and $`R`-linear in $`x`, they agree on the group elements, and the group elements span a
+dense submodule of $`R[[\Gamma]]` ({name}`TauCeti.completedGroupAlgebra.dense_span_range_of`). The
+same density argument shows that continuous linear maps out of $`R[[\Gamma]]` are determined by
+their values on the group elements
+({name}`TauCeti.completedGroupAlgebra.linearMap_ext_of_continuous`), which gives uniqueness.
 
 ## Main definitions
 
-* `TauCeti.completedGroupAlgebra.continuousLift`: the continuous `R`-algebra homomorphism
-  `R[[Γ]] →ₐ[R] A` extending a continuous homomorphism `τ : Γ →* A`.
+* {forward}`TauCeti.completedGroupAlgebra.continuousLift`: the continuous $`R`-algebra homomorphism
+  from $`R[[\Gamma]]` to $`A` extending a continuous homomorphism $`\tau` from $`\Gamma` to $`A`.
 
 ## Main results
 
-* `TauCeti.completedGroupAlgebra.continuousLift_of`,
-  `TauCeti.completedGroupAlgebra.continuous_continuousLift`,
-  `TauCeti.completedGroupAlgebra.eq_continuousLift`: the lift extends `τ`, is continuous, and is
-  the only continuous `R`-algebra homomorphism extending `τ`.
+* {forward}`TauCeti.completedGroupAlgebra.continuousLift_of`,
+  {forward}`TauCeti.completedGroupAlgebra.continuous_continuousLift`,
+  {forward}`TauCeti.completedGroupAlgebra.eq_continuousLift`: the lift extends $`\tau`, is
+  continuous, and is the only continuous $`R`-algebra homomorphism extending $`\tau`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 5.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 5.3.
 -/
 
 public section
@@ -63,24 +69,26 @@ section LeftMulAction
 variable (R : Type u) [CommRing R] {Γ : Type v} [Group Γ] {A : Type w} [Ring A] [Algebra R A]
   (τ : Γ →* A)
 
-/-- The action of `Γ` on `A` by left multiplication through `τ`: `γ • a = τ γ * a`. -/
+/-- The action of {lean}`Γ` on {lean}`A` by left multiplication through {lean}`τ`:
+$`\gamma \cdot a = \tau(\gamma) \cdot a`. -/
 private abbrev leftMulAction : DistribMulAction Γ A :=
   DistribMulAction.compHom A τ
 
-/-- Under `leftMulAction τ`, the group element `γ` acts as left multiplication by `τ γ`. -/
+/-- Under {lean}`leftMulAction τ`, the group element {lean}`γ` acts as left multiplication by
+{lean}`τ γ`. -/
 private theorem leftMulAction_smul (γ : Γ) (a : A) :
     letI := leftMulAction τ
     γ • a = τ γ * a :=
   (rfl)
 
-/-- Left multiplication through `τ` commutes with the scalars of `R`. -/
+/-- Left multiplication through {lean}`τ` commutes with the scalars of {lean}`R`. -/
 private theorem smulCommClass_leftMulAction :
     letI := leftMulAction τ
     SMulCommClass Γ R A :=
   letI := leftMulAction τ
   ⟨fun γ r a ↦ mul_smul_comm r (τ γ) a⟩
 
-/-- Left multiplication through a continuous `τ` is a continuous action. -/
+/-- Left multiplication through a continuous {lean}`τ` is a continuous action. -/
 private theorem continuousSMul_leftMulAction [TopologicalSpace Γ] [TopologicalSpace A]
     [ContinuousMul A] (hτ : Continuous τ) :
     letI := leftMulAction τ
@@ -98,9 +106,9 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [CompactSpace R]
   (hA : IsCompactModule R A) (τ : Γ →* A) (hτ : Continuous τ)
 
 include hA hτ in
-/-- With `Γ` acting by left multiplication through `τ`, the action of `x : R[[Γ]]` on `a` is
-right multiplication of `x • 1` by `a`. Both sides are continuous and `R`-linear in `x`, and they
-agree on the group elements. -/
+/-- With {lean}`Γ` acting by left multiplication through {lean}`τ`, the action of $`x : R[[\Gamma]]`
+on {lean}`a` is right multiplication of $`x \cdot 1` by {lean}`a`. Both sides are continuous and
+{lean}`R`-linear in {lean}`x`, and they agree on the group elements. -/
 private theorem completedSMul_eq_mul (x : completedGroupAlgebra R Γ) (a : A) :
     letI := leftMulAction τ
     haveI := smulCommClass_leftMulAction R τ
@@ -126,11 +134,12 @@ private theorem completedSMul_eq_mul (x : completedGroupAlgebra R Γ) (a : A) :
         leftMulAction_smul, mul_one]
   exact LinearMap.congr_fun hfg x
 
-/-- **The continuous lift.** A continuous homomorphism `τ : Γ →* A` into the multiplicative
-monoid of a compact, totally disconnected topological `R`-algebra extends to an `R`-algebra
-homomorphism `R[[Γ]] →ₐ[R] A` sending each group element `of R Γ γ` to `τ γ`
-(`continuousLift_of`). It is continuous (`continuous_continuousLift`) and is the only continuous
-`R`-algebra homomorphism extending `τ` (`eq_continuousLift`). -/
+/-- *The continuous lift.* A continuous homomorphism {lean}`τ : Γ →* A` into the multiplicative
+monoid of a compact, totally disconnected topological {lean}`R`-algebra extends to an
+{lean}`R`-algebra homomorphism from $`R[[\Gamma]]` to $`A` sending each group element
+$`of R \Gamma \gamma` to $`\tau \gamma` ({forward}`continuousLift_of`). It is continuous
+({forward}`continuous_continuousLift`) and is the only continuous {lean}`R`-algebra homomorphism
+extending {lean}`τ` ({forward}`eq_continuousLift`). -/
 noncomputable def continuousLift : completedGroupAlgebra R Γ →ₐ[R] A :=
   letI := leftMulAction τ
   haveI := smulCommClass_leftMulAction R τ
@@ -144,7 +153,8 @@ noncomputable def continuousLift : completedGroupAlgebra R Γ →ₐ[R] A :=
     commutes' r := by
       rw [hA.completedSMul_algebraMap, Algebra.algebraMap_eq_smul_one] }
 
-/-- The continuous lift, unfolded: `x` acts on `1` through left multiplication by `τ`. -/
+/-- The continuous lift, unfolded: {lean}`x` acts on $`1` through left multiplication by {lean}`τ`.
+-/
 private theorem continuousLift_apply (x : completedGroupAlgebra R Γ) :
     letI := leftMulAction τ
     haveI := smulCommClass_leftMulAction R τ
@@ -152,7 +162,7 @@ private theorem continuousLift_apply (x : completedGroupAlgebra R Γ) :
     continuousLift hA τ hτ x = hA.completedSMul x 1 :=
   (rfl)
 
-/-- The continuous lift sends the group element `γ` to `τ γ`. -/
+/-- The continuous lift sends the group element {lean}`γ` to {lean}`τ γ`. -/
 @[simp]
 theorem continuousLift_of (γ : Γ) : continuousLift hA τ hτ (of R Γ γ) = τ γ := by
   let _ : DistribMulAction Γ A := leftMulAction τ
@@ -168,8 +178,9 @@ theorem continuous_continuousLift : Continuous (continuousLift hA τ hτ) := by
   rw [funext (continuousLift_apply hA τ hτ)]
   exact hA.continuous_completedSMul.comp (continuous_id.prodMk continuous_const)
 
-/-- **Uniqueness of the continuous lift.** A continuous `R`-algebra homomorphism `R[[Γ]] → A`
-sending every group element `of R Γ γ` to `τ γ` is the continuous lift of `τ`. -/
+/-- *Uniqueness of the continuous lift.* A continuous {lean}`R`-algebra homomorphism
+$`R[[\Gamma]] \to A` sending every group element $`of R \Gamma \gamma` to $`\tau \gamma` is the
+continuous lift of {lean}`τ`. -/
 theorem eq_continuousLift {φ : completedGroupAlgebra R Γ →ₐ[R] A} (hφ : Continuous φ)
     (h : ∀ γ : Γ, φ (of R Γ γ) = τ γ) : φ = continuousLift hA τ hτ :=
   have := hA.t2Space

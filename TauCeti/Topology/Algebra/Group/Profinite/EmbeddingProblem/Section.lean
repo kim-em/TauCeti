@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.CohomologicalDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sections through pro-`p` kernels
+# Sections through pro-$`p` kernels
 
-A continuous surjection `f : E ↠ G` of profinite groups whose kernel is pro-`p` has a continuous
-homomorphic section as soon as `cd_p G ≤ 1`. The bound solves every finite embedding problem for
-`G` with `p`-group kernel, and such solutions lift continuous homomorphisms through surjections with
-pro-`p` kernel (`TauCeti.HasPGroupSolutions.exists_continuous_lift_of_isProP_ker`); lifting the
-identity of `G` gives the section. Neither `E` nor `G` need be pro-`p` or finitely generated.
+A continuous surjection $`f : E \twoheadrightarrow G` of profinite groups whose kernel is pro-$`p`
+has a continuous homomorphic section as soon as $`cd_p G \le 1`. The bound solves every finite
+embedding problem for $`G` with $`p`-group kernel, and such solutions lift continuous homomorphisms
+through surjections with pro-$`p` kernel
+({name}`TauCeti.HasPGroupSolutions.exists_continuous_lift_of_isProP_ker`); lifting the identity of
+$`G` gives the section. Neither $`E` nor $`G` need be pro-$`p` or finitely generated.
 
-The relative form finds the section inside any closed subgroup `E'` of `E` with `f(E') = G`, needing
-only the part of the kernel inside `E'` to be pro-`p`.
+The relative form finds the section inside any closed subgroup $`E'` of $`E` with $`f(E') = G`,
+needing only the part of the kernel inside $`E'` to be pro-$`p`.
 
-The hypothesis on `G` cannot be dropped: `ℤ/p² ↠ ℤ/p` has kernel of order `p` and no section, and
-`cd_p (ℤ/p) = ∞`.
+The hypothesis on $`G` cannot be dropped: $`\mathbb{Z}/p^2 \twoheadrightarrow \mathbb{Z}/p` has
+kernel of order $`p` and no section, and $`cd_p (\mathbb{Z}/p) = \infty`.
 
 ## Main results
 
-* `TauCeti.exists_continuous_section_of_isProP_ker`: a continuous surjection of profinite groups
-  with pro-`p` kernel onto a group with `cd_p ≤ 1` has a continuous homomorphic section.
-* `TauCeti.exists_continuous_section_mem_of_isProP_ker`: the section can be chosen with values in
-  any closed subgroup that surjects onto the target and meets the kernel in a pro-`p` subgroup.
+* {forward}`TauCeti.exists_continuous_section_of_isProP_ker`: a continuous surjection of profinite
+  groups with pro-$`p` kernel onto a group with $`cd_p \le 1` has a continuous homomorphic section.
+* {forward}`TauCeti.exists_continuous_section_mem_of_isProP_ker`: the section can be chosen with
+  values in any closed subgroup that surjects onto the target and meets the kernel in a pro-$`p`
+  subgroup.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §3.4, Proposition 16.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §3.4, Proposition 16.
 * F.-V. Kuhlmann, M. Pank and P. Roquette, *Immediate and purely wild extensions of valued
   fields*, Manuscripta Math. 55 (1986), 39–67, p. 44.
 -/
@@ -47,8 +52,9 @@ variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGro
 variable {E : Type v} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
   [CompactSpace E] [TotallyDisconnectedSpace E]
 
-/-- **Sections through pro-`p` kernels.** A continuous surjection `f : E ↠ G` of profinite groups
-with pro-`p` kernel has a continuous homomorphic section when `cd_p G ≤ 1`. -/
+/-- *Sections through pro-{lean}`p` kernels.* A continuous surjection $`f : E \twoheadrightarrow G`
+of profinite groups with pro-{lean}`p` kernel has a continuous homomorphic section when
+$`cd_p G \le 1`. -/
 theorem exists_continuous_section_of_isProP_ker [Fact p.Prime]
     (hG : cohomologicalDimensionAt.{u} p G ≤ 1) (f : E →ₜ* G) (hf : Function.Surjective f)
     (hker : IsProP p f.toMonoidHom.ker) :
@@ -57,10 +63,10 @@ theorem exists_continuous_section_of_isProP_ker [Fact p.Prime]
   exact hG.hasElementaryAbelianSolutions.hasPGroupSolutions.exists_continuous_lift_of_isProP_ker
     f hf hker _
 
-/-- **Sections through pro-`p` kernels, relative form.** Let `f : E ↠ G` be a continuous
-homomorphism of profinite groups with `cd_p G ≤ 1`, and `E'` a closed subgroup of `E` with
-`f(E') = G` whose intersection with the kernel of `f` is pro-`p`. Then `f` has a continuous
-homomorphic section with values in `E'`. -/
+/-- *Sections through pro-{lean}`p` kernels, relative form.* Let $`f : E \twoheadrightarrow G` be a
+continuous homomorphism of profinite groups with $`cd_p G \le 1`, and {lean}`E'` a closed subgroup
+of {lean}`E` with $`f(E') = G` whose intersection with the kernel of {lean}`f` is pro-{lean}`p`.
+Then {lean}`f` has a continuous homomorphic section with values in {lean}`E'`. -/
 theorem exists_continuous_section_mem_of_isProP_ker [Fact p.Prime]
     (hG : cohomologicalDimensionAt.{u} p G ≤ 1) (f : E →ₜ* G) {E' : Subgroup E}
     (hE' : IsClosed (E' : Set E)) (hf : E'.map f.toMonoidHom = ⊤)

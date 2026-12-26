@@ -11,12 +11,14 @@ public import TauCeti.Topology.Algebra.Group.PeripheralSurjection.Basic
 public import TauCeti.Topology.LocallyConstant.Compact
 import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
 
+set_option doc.verso true
+
 /-!
 # Extending the action on continuous peripheral surjections
 
 Suppose a quotient map onto a normal subgroup sends the peripheral set to a set stable
 under conjugation by the overgroup. For a centre-free target, the kernel need only act
-trivially on the *continuous* surjections. The resulting overgroup action is unique even
+trivially on the _continuous_ surjections. The resulting overgroup action is unique even
 among abstract actions commuting with changes of marking and inducing the source action.
 
 For a compact normal subgroup and a discrete target the orbit maps are locally constant.
@@ -25,7 +27,7 @@ as the monodromy of a finite étale cover.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   Invent. Math. 221 (2020), §7.3, proof of Lemma 7.4.
 -/
 

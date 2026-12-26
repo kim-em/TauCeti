@@ -9,15 +9,17 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Orbit
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Basic
 import TauCeti.GroupTheory.GroupAction.Transitive
 
+set_option doc.verso true
+
 /-!
 # Continuous orbits of compact real Spin groups
 
-For `n ≥ 2` and a chosen point on the unit level, the compact real Spin action gives a continuous
+For $`n \ge 2` and a chosen point on the unit level, the compact real Spin action gives a continuous
 surjection onto that level. The map records the continuous action on the unit level set, and its
 surjectivity is the orbit form of the algebraic transitivity theorem.
 
-The construction follows Lawson--Michelsohn, *Spin Geometry*, Chapter I, Section 2; its algebraic
-prerequisites are supplied by `TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Orbit`.
+The construction follows Lawson--Michelsohn, _Spin Geometry_, Chapter I, Section 2; its algebraic
+prerequisites are supplied by {module}`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Orbit`.
 -/
 
 public section
@@ -40,7 +42,7 @@ noncomputable def realCliffordSpinOrbitMap (n : ℕ) (x : realCliffordUnitLevel 
     simpa only [SubMulAction.val_smul, spinGroup_smul_apply] using
       continuous_spinVectorAction_apply (realCliffordForm n 0) x
 
-/-- Evaluating the compact real Spin orbit map at `s` gives the action `s • x`. -/
+/-- Evaluating the compact real Spin orbit map at {lean}`s` gives the action $`s \cdot x`. -/
 @[simp]
 theorem realCliffordSpinOrbitMap_apply (n : ℕ) (x : realCliffordUnitLevel n)
     (s : realCliffordSpinGroupZero n) :

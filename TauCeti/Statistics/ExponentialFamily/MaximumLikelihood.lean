@@ -14,50 +14,58 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import TauCeti.Analysis.Convex.Separation
 import TauCeti.Analysis.Convex.Strong
 import TauCeti.MeasureTheory.Integral.Lebesgue.Semicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximum likelihood in natural exponential families
 
-Let `ν` be a measure on a finite-dimensional real inner product space `E` and consider the
-natural exponential family with base measure `ν` and statistic the identity. The log likelihood of
-an observation `t : E` is `η ↦ ⟪η, t⟫ - logPartition ν id η` on the natural parameter space `N`.
+Let $`\nu` be a measure on a finite-dimensional real inner product space $`E` and consider the
+natural exponential family with base measure $`\nu` and statistic the identity. The log likelihood
+of an observation $`t : E` is
+$`\eta \mapsto \langle \eta, t \rangle - \operatorname{logPartition}(\nu, \operatorname{id}, \eta)`
+on the natural parameter space $`N`.
 
-For a nonzero minimal family with nonempty `N`, the log likelihood attains its maximum on `N` if
-and only if `t` lies in the interior of the convex hull of the support of `ν`; openness of `N` is
-not needed. For the existence, the shifted partition function `η ↦ ∫⁻ exp ⟪η, x - t⟫ dν` is lower
-semicontinuous by Fatou's lemma, grows at least exponentially in `‖η‖` (finitely many points of
-the support surround `t`) and is finite exactly on `N`, so it attains its minimum. For the
-converse, a point `t` outside the interior is separated from the convex hull by a nonzero `u`
-with `⟪u, x - t⟫ ≤ 0` on the support; moving a maximizer `η` to `η + u` strictly increases the
-likelihood unless `ν` lives on the hyperplane `⟪u, x - t⟫ = 0`, which minimality excludes.
+For a nonzero minimal family with nonempty $`N`, the log likelihood attains its maximum on $`N` if
+and only if $`t` lies in the interior of the convex hull of the support of $`\nu`; openness of $`N`
+is not needed. For the existence, the shifted partition function
+$`\eta \mapsto \int^{-} \exp \langle \eta, x - t \rangle \, d\nu` is lower semicontinuous by Fatou's
+lemma, grows at least exponentially in $`\|\eta\|` (finitely many points of the support surround
+$`t`) and is finite exactly on $`N`, so it attains its minimum. For the converse, a point $`t`
+outside the interior is separated from the convex hull by a nonzero $`u` with
+$`\langle u, x - t \rangle \le 0` on the support; moving a maximizer $`\eta` to $`\eta + u` strictly
+increases the likelihood unless $`\nu` lives on the hyperplane $`\langle u, x - t \rangle = 0`,
+which minimality excludes.
 
-For an arbitrary statistic `T`, a maximizer in the interior of `N` solves the likelihood equation:
-the mean of `T` under the fitted law is `t`. Conversely, by the gradient inequality for the convex
-log partition function, an interior parameter whose mean is `t` maximizes the log likelihood of
-`t`. In a minimal family the maximizer is unique, by
+For an arbitrary statistic $`T`, a maximizer in the interior of $`N` solves the likelihood equation:
+the mean of $`T` under the fitted law is $`t`. Conversely, by the gradient inequality for the convex
+log partition function, an interior parameter whose mean is $`t` maximizes the log likelihood of
+$`t`. In a minimal family the maximizer is unique, by
 strict midpoint convexity of the log partition function.
 
 ## Main results
 
-* `TauCeti.exists_isMaxOn_logLikelihood_iff_mem_interior_convexHull_support`: the log likelihood
-  of `t` attains its maximum on `N` if and only if `t ∈ interior (convexHull ℝ ν.support)`.
-* `TauCeti.exists_isMaxOn_logLikelihood_of_mem_interior_convexHull_support` and
-  `TauCeti.mem_interior_convexHull_support_of_isMaxOn_logLikelihood`: the two directions.
-* `MeasureTheory.Measure.exists_mul_exp_mul_norm_le_lintegral_exp_inner_sub`: the coercivity
-  estimate for the shifted partition function.
-* `TauCeti.integral_exponentialFamilyMeasure_eq_of_isMaxOn`: the likelihood equation at an
+* {forward}`TauCeti.exists_isMaxOn_logLikelihood_iff_mem_interior_convexHull_support`: the log
+  likelihood of $`t` attains its maximum on $`N` if and only if
+  $`t \in \operatorname{interior}(\operatorname{convexHull}_{\mathbb{R}}(\operatorname{support}(\nu)))`.
+* {forward}`TauCeti.exists_isMaxOn_logLikelihood_of_mem_interior_convexHull_support` and
+  {forward}`TauCeti.mem_interior_convexHull_support_of_isMaxOn_logLikelihood`: the two directions.
+* {forward}`MeasureTheory.Measure.exists_mul_exp_mul_norm_le_lintegral_exp_inner_sub`: the
+  coercivity estimate for the shifted partition function.
+* {forward}`TauCeti.integral_exponentialFamilyMeasure_eq_of_isMaxOn`: the likelihood equation at an
   interior maximizer.
-* `TauCeti.isMaxOn_logLikelihood_iff_integral_exponentialFamilyMeasure_eq`: an interior parameter
-  maximizes the log likelihood of `t` if and only if its mean is `t`.
-* `TauCeti.IsMinimalExponentialFamily.eq_of_isMaxOn`: uniqueness of the maximizer.
+* {forward}`TauCeti.isMaxOn_logLikelihood_iff_integral_exponentialFamilyMeasure_eq`: an interior
+  parameter maximizes the log likelihood of $`t` if and only if its mean is $`t`.
+* {forward}`TauCeti.IsMinimalExponentialFamily.eq_of_isMaxOn`: uniqueness of the maximizer.
 
 ## References
 
-* L. D. Brown, *Fundamentals of Statistical Exponential Families* (1986), Theorems 3.6 and 5.5,
+* L. D. Brown, _Fundamentals of Statistical Exponential Families_ (1986), Theorems 3.6 and 5.5,
   and Theorem 1.13 for the strict convexity.
 
-The proofs are adapted from `CKSD/Inference/ExponentialFamilyMLE.lean` in the lean-CKSD project,
-https://github.com/bjbraams/lean-CKSD.
+The proofs are adapted from the file CKSD/Inference/ExponentialFamilyMLE.lean in the lean-CKSD
+project, https://github.com/bjbraams/lean-CKSD.
 -/
 
 public section
@@ -69,9 +77,10 @@ open scoped ENNReal RealInnerProductSpace Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Coercivity of the shifted partition function.** If `t` lies in the interior of the convex
-hull of the support of a measure `ν` on a finite-dimensional real inner product space, then
-`∫⁻ exp ⟪η, x - t⟫ dν` grows at least like `m * exp (ρ * ‖η‖)` for some `ρ > 0` and `m > 0`. -/
+/-- *Coercivity of the shifted partition function.* If {lean}`t` lies in the interior of the convex
+hull of the support of a measure {lean}`ν` on a finite-dimensional real inner product space, then
+$`\int^{-} \exp \langle \eta, x - t \rangle \, d\nu` grows at least like
+$`m \cdot \exp (\rho \cdot \|\eta\|)` for some $`\rho > 0` and $`m > 0`. -/
 theorem MeasureTheory.Measure.exists_mul_exp_mul_norm_le_lintegral_exp_inner_sub
     [FiniteDimensional ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E] (ν : Measure E) {t : E}
     (ht : t ∈ interior (convexHull ℝ ν.support)) :
@@ -105,8 +114,9 @@ theorem MeasureTheory.Measure.exists_mul_exp_mul_norm_le_lintegral_exp_inner_sub
 
 namespace TauCeti
 
-/-- On the natural parameter space, the shifted partition function `∫⁻ exp ⟪ζ, x - t⟫ dν` is the
-exponential of minus the log likelihood `⟪ζ, t⟫ - logPartition ν id ζ`. -/
+/-- On the natural parameter space, the shifted partition function
+$`\int^{-} \exp \langle \zeta, x - t \rangle \, d\nu` is the exponential of minus the log likelihood
+{lean}`⟪ζ, t⟫ - logPartition ν id ζ`. -/
 private theorem lintegral_exp_inner_sub_eq [MeasurableSpace E] {ν : Measure E} [NeZero ν]
     {t ζ : E}
     (hζ : ζ ∈ naturalParameterSpace ν id) :
@@ -124,8 +134,8 @@ section Identity
 
 variable [MeasurableSpace E] [OpensMeasurableSpace E] {ν : Measure E} {t : E}
 
-/-- A parameter at which the shifted partition function `∫⁻ exp ⟪ζ, x - t⟫ dν` is finite is a
-natural parameter. -/
+/-- A parameter at which the shifted partition function
+$`\int^{-} \exp \langle \zeta, x - t \rangle \, d\nu` is finite is a natural parameter. -/
 private theorem mem_naturalParameterSpace_of_lintegral_ne_top {ζ : E}
     (hζ : ∫⁻ x, ENNReal.ofReal (exp ⟪ζ, x - t⟫) ∂ν ≠ ⊤) : ζ ∈ naturalParameterSpace ν id := by
   have hi : Integrable (fun x ↦ exp ⟪ζ, x - t⟫) ν :=
@@ -137,9 +147,9 @@ private theorem mem_naturalParameterSpace_of_lintegral_ne_top {ζ : E}
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Existence of the maximum likelihood estimator.** If `t` lies in the interior of the convex
-hull of the support of `ν` and the natural parameter space `N` is nonempty, then the log
-likelihood `ζ ↦ ⟪ζ, t⟫ - logPartition ν id ζ` attains its maximum on `N`. -/
+/-- *Existence of the maximum likelihood estimator.* If {lean}`t` lies in the interior of the convex
+hull of the support of {lean}`ν` and the natural parameter space $`N` is nonempty, then the log
+likelihood {lean}`fun ζ ↦ ⟪ζ, t⟫ - logPartition ν id ζ` attains its maximum on $`N`. -/
 theorem exists_isMaxOn_logLikelihood_of_mem_interior_convexHull_support
     (hNne : (naturalParameterSpace ν id).Nonempty)
     (ht : t ∈ interior (convexHull ℝ ν.support)) :
@@ -184,9 +194,9 @@ theorem exists_isMaxOn_logLikelihood_of_mem_interior_convexHull_support
   rw [e1, e2, ENNReal.ofReal_le_ofReal_iff (exp_pos _).le, exp_le_exp] at hle
   exact neg_le_neg_iff.1 hle
 
-/-- **No maximum off the interior.** In a nonzero minimal family, if the log likelihood
-`ζ ↦ ⟪ζ, t⟫ - logPartition ν id ζ` attains its maximum on the natural parameter space `N`, then
-`t` lies in the interior of the convex hull of the support of `ν`. -/
+/-- *No maximum off the interior.* In a nonzero minimal family, if the log likelihood
+{lean}`fun ζ ↦ ⟪ζ, t⟫ - logPartition ν id ζ` attains its maximum on the natural parameter space
+$`N`, then {lean}`t` lies in the interior of the convex hull of the support of {lean}`ν`. -/
 theorem mem_interior_convexHull_support_of_isMaxOn_logLikelihood (hne : ν ≠ 0)
     (hminimal : IsMinimalExponentialFamily ν id) {η : E} (hη : η ∈ naturalParameterSpace ν id)
     (hmax : IsMaxOn (fun ζ ↦ ⟪ζ, t⟫ - logPartition ν id ζ) (naturalParameterSpace ν id) η) :
@@ -231,11 +241,13 @@ theorem mem_interior_convexHull_support_of_isMaxOn_logLikelihood (hne : ν ≠ 0
   rw [logPartition_def, logPartition_def, inner_add_left] at key
   linarith
 
-/-- **Existence of the maximum likelihood estimator in a natural exponential family.** For a
-nonzero minimal natural exponential family with base measure `ν` on a finite-dimensional real inner
-product space and statistic the identity, whose natural parameter space `N` is nonempty, the log
-likelihood `ζ ↦ ⟪ζ, t⟫ - logPartition ν id ζ` of an observation `t` attains its maximum on `N` if
-and only if `t` lies in the interior of the convex hull of the support of `ν`. -/
+/-- *Existence of the maximum likelihood estimator in a natural exponential family.* For a nonzero
+minimal natural exponential family with base measure {lean}`ν` on a finite-dimensional real inner
+product space and statistic the identity, whose natural parameter space $`N` is nonempty, the log
+likelihood {lean}`fun ζ ↦ ⟪ζ, t⟫ - logPartition ν id ζ` of an observation {lean}`t` attains its
+maximum on $`N` if and only if {lean}`t` lies in the interior of the convex hull of the support of
+{lean}`ν`.
+-/
 theorem exists_isMaxOn_logLikelihood_iff_mem_interior_convexHull_support (ν : Measure E)
     (hne : ν ≠ 0) (hminimal : IsMinimalExponentialFamily ν id)
     (hNne : (naturalParameterSpace ν id).Nonempty) (t : E) :
@@ -252,9 +264,10 @@ section Statistic
 
 variable {X : Type*} [MeasurableSpace X] {ν : Measure X} {T : X → E} {t η : E}
 
-/-- **The likelihood equation.** If the log likelihood `ζ ↦ ⟪ζ, t⟫ - logPartition ν T ζ` of an
-observation `t` attains its maximum on the natural parameter space at an interior point `η`, then
-the mean of the statistic `T` under the law with parameter `η` is `t`. -/
+/-- *The likelihood equation.* If the log likelihood {lean}`fun ζ ↦ ⟪ζ, t⟫ - logPartition ν T ζ` of
+an observation {lean}`t` attains its maximum on the natural parameter space at an interior point
+{lean}`η`, then the mean of the statistic {lean}`T` under the law with parameter {lean}`η` is
+{lean}`t`. -/
 theorem integral_exponentialFamilyMeasure_eq_of_isMaxOn [FiniteDimensional ℝ E]
     (hη : η ∈ interior (naturalParameterSpace ν T))
     (hmax : IsMaxOn (fun ζ ↦ ⟪ζ, t⟫ - logPartition ν T ζ) (naturalParameterSpace ν T) η) :
@@ -266,10 +279,10 @@ theorem integral_exponentialFamilyMeasure_eq_of_isMaxOn [FiniteDimensional ℝ E
   rw [sub_eq_zero] at h0
   exact ext_inner_right ℝ fun v ↦ by simpa using (congrArg (· v) h0).symm
 
-/-- **Maximum likelihood at an interior parameter.** An interior natural parameter `η` maximizes
-the log likelihood `ζ ↦ ⟪ζ, t⟫ - logPartition ν T ζ` of an observation `t` on the natural
-parameter space if and only if the mean of the statistic `T` under the law with parameter `η` is
-`t`. -/
+/-- *Maximum likelihood at an interior parameter.* An interior natural parameter {lean}`η` maximizes
+the log likelihood {lean}`fun ζ ↦ ⟪ζ, t⟫ - logPartition ν T ζ` of an observation {lean}`t` on the
+natural parameter space if and only if the mean of the statistic {lean}`T` under the law with
+parameter {lean}`η` is {lean}`t`. -/
 theorem isMaxOn_logLikelihood_iff_integral_exponentialFamilyMeasure_eq [FiniteDimensional ℝ E]
     (hη : η ∈ interior (naturalParameterSpace ν T)) :
     IsMaxOn (fun ζ ↦ ⟪ζ, t⟫ - logPartition ν T ζ) (naturalParameterSpace ν T) η ↔
@@ -284,9 +297,9 @@ theorem isMaxOn_logLikelihood_iff_integral_exponentialFamilyMeasure_eq [FiniteDi
   rw [real_inner_comm ζ, real_inner_comm η] at h
   linarith
 
-/-- **Uniqueness of the maximum likelihood estimator.** In a minimal natural exponential family,
-the log likelihood `ζ ↦ ⟪ζ, t⟫ - logPartition ν T ζ` of an observation `t` has at most one maximizer
-on the natural parameter space. -/
+/-- *Uniqueness of the maximum likelihood estimator.* In a minimal natural exponential family, the
+log likelihood {lean}`fun ζ ↦ ⟪ζ, t⟫ - logPartition ν T ζ` of an observation {lean}`t` has at most
+one maximizer on the natural parameter space. -/
 theorem IsMinimalExponentialFamily.eq_of_isMaxOn (hmin : IsMinimalExponentialFamily ν T) {ζ : E}
     (hζ : ζ ∈ naturalParameterSpace ν T) (hη : η ∈ naturalParameterSpace ν T)
     (hζmax : IsMaxOn (fun ζ ↦ ⟪ζ, t⟫ - logPartition ν T ζ) (naturalParameterSpace ν T) ζ)

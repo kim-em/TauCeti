@@ -10,13 +10,16 @@ public import TauCeti.Topology.Algebra.CliffordAlgebra.Basic
 public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous scalar extension for Clifford point groups
 
-For a continuous homomorphism of commutative rings carrying topologies `K → L`, with `2`
-invertible in `K`, the canonical map from a Clifford algebra over `K` to the Clifford algebra of
-the scalar-extended quadratic space over `L` is continuous in the module topologies. Its
+For a continuous homomorphism of commutative rings carrying topologies $`K \to L`, with $`2`
+invertible in $`K`, the canonical map from a Clifford algebra over $`K` to the Clifford algebra of
+the scalar-extended quadratic space over $`L` is continuous in the module topologies. Its
 restrictions to the Lipschitz and Spin groups are therefore continuous as well.
 
 This supplies the topological compatibility needed to compare Clifford point groups over a global
@@ -30,13 +33,15 @@ complex Spin group of its complexification as a closed subgroup with the subspac
 
 ## Main results
 
-* `CliffordAlgebra.continuous_ofBaseChangeAux`: the canonical Clifford-algebra map is continuous.
-* `CliffordAlgebra.continuous_lipschitzGroupBaseChange`: scalar extension on Lipschitz groups is
+* {forward}`CliffordAlgebra.continuous_ofBaseChangeAux`: the canonical Clifford-algebra map is
   continuous.
-* `CliffordAlgebra.continuous_spinGroupBaseChange`: scalar extension on Spin groups is continuous.
-* `CliffordAlgebra.isClosedEmbedding_ofBaseChangeAux`: over a complete field and a Hausdorff
-  extension field, the canonical Clifford-algebra map is a closed embedding.
-* `CliffordAlgebra.isClosedEmbedding_spinGroupBaseChange`: for a nondegenerate form, scalar
+* {forward}`CliffordAlgebra.continuous_lipschitzGroupBaseChange`: scalar extension on Lipschitz
+  groups is continuous.
+* {forward}`CliffordAlgebra.continuous_spinGroupBaseChange`: scalar extension on Spin groups is
+  continuous.
+* {forward}`CliffordAlgebra.isClosedEmbedding_ofBaseChangeAux`: over a complete field and a
+  Hausdorff extension field, the canonical Clifford-algebra map is a closed embedding.
+* {forward}`CliffordAlgebra.isClosedEmbedding_spinGroupBaseChange`: for a nondegenerate form, scalar
   extension on Spin groups is a closed embedding.
 -/
 

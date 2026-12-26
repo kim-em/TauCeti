@@ -8,62 +8,75 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.Sparsity
 import TauCeti.Analysis.InnerProductSpace.PenalizedLeastSquares
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lasso: existence and optimality
 
-For a design `X : Matrix (Fin n) ι ℝ`, observations `y : EuclideanSpace ℝ (Fin n)` and a
-penalty level `λ`, the lasso objective is
+For a design $`X \in \mathbb{R}^{n \times \iota}`, observations $`y \in \mathbb{R}^n` and a
+penalty level $`\lambda`, the lasso objective is
 
-`L(β) = ‖y - Xβ‖² / (2n) + λ ‖β‖₁`
+$`L(\beta) = \|y - X\beta\|^2 / (2n) + \lambda \|\beta\|_1`
 
-(Wainwright, (7.18), p. 206), and a lasso solution is any global minimizer of `L`. With no
-observations (`n = 0`) the squared-loss term is `0`, since division by `0` gives `0` in Lean, and
-only the penalty `λ ‖β‖₁` remains. No measurable selection of a solution is made: later results
-are stated for every solution.
+(Wainwright, (7.18), p. 206), and a lasso solution is any global minimizer of $`L`. With no
+observations ($`n = 0`) the squared-loss term is $`0`, since division by $`0` gives $`0` in Lean,
+and only the penalty $`\lambda \|\beta\|_1` remains. No measurable selection of a solution is made:
+later results are stated for every solution.
 
 ## Main definitions
 
-* `TauCeti.lassoObjective X y λ β`: the lasso objective `‖y - Xβ‖² / (2n) + λ ‖β‖₁`.
-* `TauCeti.IsLassoSolution X y λ β̂`: `β̂` minimizes the lasso objective.
+* {forward}`TauCeti.lassoObjective` (of $`X`, $`y`, $`\lambda`, at $`\beta`): the lasso objective
+  $`\|y - X\beta\|^2 / (2n) + \lambda \|\beta\|_1`.
+* {forward}`TauCeti.IsLassoSolution` (of $`X`, $`y`, $`\lambda`, at $`\hat{\beta}`): $`\hat{\beta}`
+  minimizes the lasso objective.
 
-The objective is continuous (`TauCeti.continuous_lassoObjective`) and equals `‖y‖² / (2n)` at
-`β = 0` (`TauCeti.lassoObjective_zero`).
+The objective is continuous ({forward}`TauCeti.continuous_lassoObjective`) and equals
+$`\|y\|^2 / (2n)` at $`\beta = 0` ({forward}`TauCeti.lassoObjective_zero`).
 
 ## Main results
 
-* `TauCeti.exists_isLassoSolution`: for `λ ≥ 0` a solution exists.
-* `TauCeti.isLassoSolution_iff_forall_inner_le`: for `λ ≥ 0`, `β̂` is a solution iff
-  `⟪y - Xβ̂, X(b - β̂)⟫ / n ≤ λ (‖b‖₁ - ‖β̂‖₁)` for every `b`, that is, iff `Xᵀ(y - Xβ̂)/n` is a
-  subgradient of `λ ‖·‖₁` at `β̂`. The converse direction,
-  `TauCeti.isLassoSolution_of_forall_inner_le`, holds for every `λ`.
-* `TauCeti.isLassoSolution_iff`: the optimality (Karush–Kuhn–Tucker) conditions, for `λ ≥ 0`:
-  `(Xᵀ(y - Xβ̂))ⱼ / n = λ sign β̂ⱼ` when `β̂ⱼ ≠ 0` and `|(Xᵀ(y - Xβ̂))ⱼ / n| ≤ λ` when `β̂ⱼ = 0`
-  (van de Geer, (2.4), p. 9). The `j`-th coordinate `(Xᵀr)ⱼ` is the inner product `⟪X_j, r⟫`
-  of the `j`-th column of `X` with `r`.
-* `TauCeti.isLassoSolution_zero_iff`: the zero vector is a solution iff
-  `|(Xᵀy)ⱼ| / n ≤ λ` for every `j`.
-* `TauCeti.IsLassoSolution.toEuclideanLin_eq`, `TauCeti.IsLassoSolution.fit_eq`: for `λ ≥ 0`
-  any two solutions have the same fit `Xβ̂`, and for `λ > 0` also the same `ℓ¹` norm.
-* `TauCeti.IsLassoSolution.variational`: the variational inequality
-  `‖X(β̂ - b)‖² / n ≤ ⟪y - Xb, X(β̂ - b)⟫ / n + λ (‖b‖₁ - ‖β̂‖₁)` for every `b` (van de Geer,
-  §2.4, p. 9), twice as sharp as the comparison of objective values.
+* {forward}`TauCeti.exists_isLassoSolution`: for $`\lambda \ge 0` a solution exists.
+* {forward}`TauCeti.isLassoSolution_iff_forall_inner_le`: for $`\lambda \ge 0`, $`\hat{\beta}` is a
+  solution iff
+  $`\langle y - X\hat{\beta}, X(b - \hat{\beta}) \rangle / n \le \lambda (\|b\|_1 - \|\hat{\beta}\|_1)`
+  for every $`b`, that is, iff $`X^T(y - X\hat{\beta})/n` is a subgradient of $`\lambda \|\cdot\|_1`
+  at $`\hat{\beta}`. The converse direction, {forward}`TauCeti.isLassoSolution_of_forall_inner_le`,
+  holds for every $`\lambda`.
+* {forward}`TauCeti.isLassoSolution_iff`: the optimality (Karush–Kuhn–Tucker) conditions, for
+  $`\lambda \ge 0`: $`(X^T(y - X\hat{\beta}))_j / n = \lambda \operatorname{sign}(\hat{\beta}_j)`
+  when $`\hat{\beta}_j \ne 0` and $`|(X^T(y - X\hat{\beta}))_j / n| \le \lambda` when
+  $`\hat{\beta}_j = 0` (van de Geer, (2.4), p. 9). The $`j`-th coordinate $`(X^Tr)_j` is the inner
+  product $`\langle X_j, r \rangle` of the $`j`-th column of $`X` with $`r`.
+* {forward}`TauCeti.isLassoSolution_zero_iff`: the zero vector is a solution iff
+  $`|(X^T y)_j| / n \le \lambda` for every $`j`.
+* {forward}`TauCeti.IsLassoSolution.toEuclideanLin_eq`, {forward}`TauCeti.IsLassoSolution.fit_eq`:
+  for $`\lambda \ge 0` any two solutions have the same fit $`X\hat{\beta}`, and for $`\lambda > 0`
+  also the same $`\mathcal{l}^1` norm.
+* {forward}`TauCeti.IsLassoSolution.variational`: the variational inequality
+  $`\|X(\hat{\beta} - b)\|^2 / n \le \langle y - Xb, X(\hat{\beta} - b) \rangle / n + \lambda (\|b\|_1 - \|\hat{\beta}\|_1)`
+  for every $`b` (van de Geer, §2.4, p. 9), twice as sharp as the comparison of objective values.
 
-The optimality results are the case `A = X`, `c = 1/n`, `h = λ ‖·‖₁` of the first-order
-conditions for penalized least squares in
-`TauCeti.Analysis.InnerProductSpace.PenalizedLeastSquares`, with the subdifferential of the
-`ℓ¹` norm computed coordinatewise by `EuclideanSpace.forall_sum_mul_sub_le_iff`.
+The optimality results are the case $`A = X`, $`c = 1/n`, $`h = \lambda \|\cdot\|_1` of the
+first-order conditions for penalized least squares in
+{module}`TauCeti.Analysis.InnerProductSpace.PenalizedLeastSquares`, with the subdifferential of the
+$`\mathcal{l}^1` norm computed coordinatewise by {name}`EuclideanSpace.forall_sum_mul_sub_le_iff`.
 
 ## References
 
-* M. J. Wainwright, *High-Dimensional Statistics: A Non-Asymptotic Viewpoint*, Cambridge
+* M. J. Wainwright, _High-Dimensional Statistics: A Non-Asymptotic Viewpoint_, Cambridge
   University Press, 2019, §7.3.
-* S. van de Geer, *Estimation and Testing Under Sparsity*, Lecture Notes in Mathematics 2159,
+* S. van de Geer, _Estimation and Testing Under Sparsity_, Lecture Notes in Mathematics 2159,
   Springer, 2016, §2.1–2.4.
 
-The definitions are adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Nonparametric/Models.lean` (`lassoObjective`, `IsLassoEstimator`); the results and
-their proofs are new.
+The definitions are adapted from the lean-CKSD project
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Nonparametric/Models.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Nonparametric/Models.lean)
+({forward (full := TauCeti.lassoObjective)}`lassoObjective`,
+[IsLassoEstimator][CKSD-129]); the results and their proofs are new.
+
+[CKSD-129]: https://github.com/bjbraams/lean-CKSD/blob/4034e126378848c007a8e5b13d6ddc269a1f0bae/CKSD/Nonparametric/Models.lean#L129
 -/
 
 public section
@@ -78,21 +91,22 @@ namespace TauCeti
 variable {n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]
   {X : Matrix (Fin n) ι ℝ} {y : EuclideanSpace ℝ (Fin n)} {lam : ℝ} {βh βh' : EuclideanSpace ℝ ι}
 
-/-- The lasso objective `L(β) = ‖y - Xβ‖² / (2n) + λ ‖β‖₁` for the design `X`, the observations
-`y` and the penalty level `λ`. For `n = 0` the squared-loss term is `0` (division by zero), so
-the objective is the penalty `λ ‖β‖₁` alone. -/
+/-- The lasso objective $`L(\beta) = \|y - X\beta\|^2 / (2n) + \lambda \|\beta\|_1` for the design
+{lean}`X`, the observations {lean}`y` and the penalty level $`\lambda`. For $`n = 0` the
+squared-loss term is $`0` (division by zero), so the objective is the penalty $`\lambda \|\beta\|_1`
+alone. -/
 def lassoObjective (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpace ℝ (Fin n)) (lam : ℝ)
     (β : EuclideanSpace ℝ ι) : ℝ :=
   ‖y - Matrix.toEuclideanLin X β‖ ^ 2 / (2 * n) + lam * β.restrictedL1Norm Finset.univ
 
-/-- The lasso objective is `‖y - Xβ‖² / (2n) + λ ‖β‖₁`. -/
+/-- The lasso objective is $`\|y - X\beta\|^2 / (2n) + \lambda \|\beta\|_1`. -/
 theorem lassoObjective_def (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpace ℝ (Fin n)) (lam : ℝ)
     (β : EuclideanSpace ℝ ι) :
     lassoObjective X y lam β =
       ‖y - Matrix.toEuclideanLin X β‖ ^ 2 / (2 * n) + lam * β.restrictedL1Norm Finset.univ :=
   (rfl)
 
-/-- At `β = 0` the lasso objective is `‖y‖² / (2n)`, for every penalty level. -/
+/-- At $`\beta = 0` the lasso objective is $`\|y\|^2 / (2n)`, for every penalty level. -/
 @[simp]
 theorem lassoObjective_zero (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpace ℝ (Fin n)) (lam : ℝ) :
     lassoObjective X y lam 0 = ‖y‖ ^ 2 / (2 * n) := by
@@ -107,7 +121,8 @@ theorem continuous_lassoObjective (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpac
   exact (((continuous_const.sub hX).norm.pow 2).div_const _).add
     (continuous_const.mul (EuclideanSpace.continuous_restrictedL1Norm _))
 
-/-- The lasso objective in the form `c ‖y - A β‖² / 2 + h β` of penalized least squares. -/
+/-- The lasso objective in the form $`c \|y - A \beta\|^2 / 2 + h(\beta)` of penalized least
+squares. -/
 private theorem lassoObjective_eq (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpace ℝ (Fin n))
     (lam : ℝ) :
     lassoObjective X y lam = fun β ↦ (n : ℝ)⁻¹ * ‖y - Matrix.toEuclideanLin X β‖ ^ 2 / 2 +
@@ -116,8 +131,8 @@ private theorem lassoObjective_eq (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpac
   rw [lassoObjective_def]
   ring
 
-/-- `β̂` is a lasso solution for the design `X`, the observations `y` and the penalty level `λ`
-when it minimizes the lasso objective. -/
+/-- $`\hat{\beta}` is a lasso solution for the design {lean}`X`, the observations {lean}`y` and the
+penalty level $`\lambda` when it minimizes the lasso objective. -/
 def IsLassoSolution (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpace ℝ (Fin n)) (lam : ℝ)
     (βh : EuclideanSpace ℝ ι) : Prop :=
   IsMinOn (lassoObjective X y lam) univ βh
@@ -127,17 +142,17 @@ theorem isLassoSolution_def :
     IsLassoSolution X y lam βh ↔ IsMinOn (lassoObjective X y lam) univ βh :=
   Iff.rfl
 
-/-- `β̂` is a lasso solution iff its objective value is at most that of every `β`. -/
+/-- $`\hat{\beta}` is a lasso solution iff its objective value is at most that of every $`\beta`. -/
 theorem isLassoSolution_iff_forall_le :
     IsLassoSolution X y lam βh ↔ ∀ β, lassoObjective X y lam βh ≤ lassoObjective X y lam β := by
   rw [isLassoSolution_def, isMinOn_univ_iff]
 
-/-- The objective value of a lasso solution is at most that of every `β`. -/
+/-- The objective value of a lasso solution is at most that of every {lean}`β`. -/
 theorem IsLassoSolution.le (h : IsLassoSolution X y lam βh) (β : EuclideanSpace ℝ ι) :
     lassoObjective X y lam βh ≤ lassoObjective X y lam β :=
   isLassoSolution_iff_forall_le.1 h β
 
-/-- For `λ ≥ 0` the lasso has a solution. -/
+/-- For $`\lambda \ge 0` the lasso has a solution. -/
 theorem exists_isLassoSolution (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpace ℝ (Fin n))
     (hlam : 0 ≤ lam) : ∃ βh, IsLassoSolution X y lam βh := by
   rcases hlam.eq_or_lt with rfl | hlam
@@ -168,21 +183,23 @@ theorem exists_isLassoSolution (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpace �
     exact ⟨βh, isLassoSolution_iff_forall_le.2 hβh⟩
 
 omit [DecidableEq ι] in
-/-- The penalty `λ ‖·‖₁` is convex for `λ ≥ 0`. -/
+/-- The penalty $`\lambda \|\cdot\|_1` is convex for $`\lambda \ge 0`. -/
 private theorem convexOn_penalty (hlam : 0 ≤ lam) :
     ConvexOn ℝ univ fun β : EuclideanSpace ℝ ι ↦ lam * β.restrictedL1Norm Finset.univ := by
   simpa only [smul_eq_mul] using (EuclideanSpace.convexOn_restrictedL1Norm _).smul hlam
 
-/-- The inner product `⟪r, X d⟫ / n` as the coordinate pairing of `Xᵀ r / n` with `d`, the form
-in which the subgradient inequality of `λ ‖·‖₁` is computed coordinatewise. -/
+/-- The inner product $`\langle r, X d \rangle / n` as the coordinate pairing of $`X^T r / n` with
+{lean}`d`, the form in which the subgradient inequality of $`\lambda \|\cdot\|_1` is computed
+coordinatewise. -/
 private theorem inner_toEuclideanLin_div_eq_sum (X : Matrix (Fin n) ι ℝ)
     (r : EuclideanSpace ℝ (Fin n)) (d : EuclideanSpace ℝ ι) :
     ⟪r, Matrix.toEuclideanLin X d⟫ / n = ∑ j, Matrix.toEuclideanLin Xᵀ r j / n * d j := by
   rw [Matrix.inner_toEuclideanLin_eq_sum, Finset.sum_div]
   simp only [div_mul_eq_mul_div]
 
-/-- If `⟪y - Xβ̂, X(b - β̂)⟫ / n ≤ λ (‖b‖₁ - ‖β̂‖₁)` for every `b`, then `β̂` is a lasso
-solution. -/
+/-- If
+$`\langle y - X\hat{\beta}, X(b - \hat{\beta}) \rangle / n \le \lambda (\|b\|_1 - \|\hat{\beta}\|_1)`
+for every $`b`, then $`\hat{\beta}` is a lasso solution. -/
 theorem isLassoSolution_of_forall_inner_le
     (H : ∀ b, ⟪y - Matrix.toEuclideanLin X βh, Matrix.toEuclideanLin X (b - βh)⟫ / n ≤
       lam * (b.restrictedL1Norm Finset.univ - βh.restrictedL1Norm Finset.univ)) :
@@ -192,8 +209,10 @@ theorem isLassoSolution_of_forall_inner_le
     rw [inv_mul_eq_div, ← mul_sub]
     exact H b
 
-/-- For `λ ≥ 0`, `β̂` is a lasso solution iff `⟪y - Xβ̂, X(b - β̂)⟫ / n ≤ λ (‖b‖₁ - ‖β̂‖₁)` for
-every `b`: the vector `Xᵀ(y - Xβ̂)/n` is a subgradient of `λ ‖·‖₁` at `β̂`. -/
+/-- For $`\lambda \ge 0`, $`\hat{\beta}` is a lasso solution iff
+$`\langle y - X\hat{\beta}, X(b - \hat{\beta}) \rangle / n \le \lambda (\|b\|_1 - \|\hat{\beta}\|_1)`
+for every $`b`: the vector $`X^T(y - X\hat{\beta})/n` is a subgradient of $`\lambda \|\cdot\|_1` at
+$`\hat{\beta}`. -/
 theorem isLassoSolution_iff_forall_inner_le (hlam : 0 ≤ lam) :
     IsLassoSolution X y lam βh ↔
       ∀ b, ⟪y - Matrix.toEuclideanLin X βh, Matrix.toEuclideanLin X (b - βh)⟫ / n ≤
@@ -203,9 +222,10 @@ theorem isLassoSolution_iff_forall_inner_le (hlam : 0 ≤ lam) :
   rw [← inv_mul_eq_div, mul_sub]
   exact h.mul_inner_le (convexOn_penalty hlam) b
 
-/-- The optimality conditions of the lasso: for `λ ≥ 0`, `β̂` is a lasso solution iff for every
-`j`, `(Xᵀ(y - Xβ̂))ⱼ / n = λ sign β̂ⱼ` when `β̂ⱼ ≠ 0` and `|(Xᵀ(y - Xβ̂))ⱼ / n| ≤ λ` when
-`β̂ⱼ = 0`. -/
+/-- The optimality conditions of the lasso: for $`\lambda \ge 0`, $`\hat{\beta}` is a lasso solution
+iff for every $`j`, $`(X^T(y - X\hat{\beta}))_j / n = \lambda \operatorname{sign}(\hat{\beta}_j)`
+when $`\hat{\beta}_j \ne 0` and $`|(X^T(y - X\hat{\beta}))_j / n| \le \lambda` when
+$`\hat{\beta}_j = 0`. -/
 theorem isLassoSolution_iff (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpace ℝ (Fin n))
     (hlam : 0 ≤ lam) (βh : EuclideanSpace ℝ ι) :
     IsLassoSolution X y lam βh ↔
@@ -216,7 +236,7 @@ theorem isLassoSolution_iff (X : Matrix (Fin n) ι ℝ) (y : EuclideanSpace ℝ 
     ← EuclideanSpace.forall_sum_mul_sub_le_iff βh _ hlam]
   simp only [inner_toEuclideanLin_div_eq_sum, PiLp.sub_apply]
 
-/-- The zero vector is a lasso solution iff `|(Xᵀy)ⱼ| / n ≤ λ` for every `j`. -/
+/-- The zero vector is a lasso solution iff $`|(X^T y)_j| / n \le \lambda` for every $`j`. -/
 @[simp]
 theorem isLassoSolution_zero_iff :
     IsLassoSolution X y lam 0 ↔ ∀ j, |Matrix.toEuclideanLin Xᵀ y j| / n ≤ lam := by
@@ -243,7 +263,7 @@ theorem isLassoSolution_zero_iff :
     simpa [inner_toEuclideanLin_div_eq_sum] using
       hsum.2 (fun j ↦ Real.forall_mul_le_mul_abs_iff.2 (hj j)) b
 
-/-- For `λ ≥ 0`, any two lasso solutions have the same fit `Xβ̂`. -/
+/-- For $`\lambda \ge 0`, any two lasso solutions have the same fit $`X\hat{\beta}`. -/
 theorem IsLassoSolution.toEuclideanLin_eq (hlam : 0 ≤ lam) (h : IsLassoSolution X y lam βh)
     (h' : IsLassoSolution X y lam βh') :
     Matrix.toEuclideanLin X βh = Matrix.toEuclideanLin X βh' := by
@@ -252,7 +272,9 @@ theorem IsLassoSolution.toEuclideanLin_eq (hlam : 0 ≤ lam) (h : IsLassoSolutio
   rw [isLassoSolution_def, lassoObjective_eq] at h h'
   exact h.map_eq_of_isMinOn (inv_pos.2 (Nat.cast_pos.2 hn)) (convexOn_penalty hlam) h'
 
-/-- For `λ > 0`, any two lasso solutions have the same fit `Xβ̂` and the same `ℓ¹` norm. -/
+/-- For $`\lambda > 0`, any two lasso solutions have the same fit $`X\hat{\beta}` and the same
+$`\mathcal{l}^1` norm.
+-/
 theorem IsLassoSolution.fit_eq (hlam : 0 < lam) (h : IsLassoSolution X y lam βh)
     (h' : IsLassoSolution X y lam βh') :
     Matrix.toEuclideanLin X βh = Matrix.toEuclideanLin X βh' ∧
@@ -261,8 +283,9 @@ theorem IsLassoSolution.fit_eq (hlam : 0 < lam) (h : IsLassoSolution X y lam βh
   rw [isLassoSolution_def, lassoObjective_eq] at h h'
   exact (h.apply_eq_of_isMinOn (inv_nonneg.2 n.cast_nonneg) (convexOn_penalty hlam.le) h' :)
 
-/-- The variational inequality of a lasso solution: for `λ ≥ 0` and every `b`,
-`‖X(β̂ - b)‖² / n ≤ ⟪y - Xb, X(β̂ - b)⟫ / n + λ (‖b‖₁ - ‖β̂‖₁)`. -/
+/-- The variational inequality of a lasso solution: for $`\lambda \ge 0` and every {lean}`b`,
+$`\|X(\hat{\beta} - b)\|^2 / n \le \langle y - Xb, X(\hat{\beta} - b) \rangle / n + \lambda (\|b\|_1 - \|\hat{\beta}\|_1)`.
+-/
 theorem IsLassoSolution.variational (hlam : 0 ≤ lam) (h : IsLassoSolution X y lam βh)
     (b : EuclideanSpace ℝ ι) :
     ‖Matrix.toEuclideanLin X (βh - b)‖ ^ 2 / n ≤

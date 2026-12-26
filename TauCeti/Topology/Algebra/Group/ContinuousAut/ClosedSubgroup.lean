@@ -8,54 +8,68 @@ module
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous outer automorphisms acting on closed subgroups up to conjugacy
 
-A continuous automorphism `φ` of a topological group `G` is a homeomorphism, so it carries a
-closed subgroup `H` to the closed subgroup `φ • H`, its image. This is an action of
-`ContinuousAut G` on Mathlib's `ClosedSubgroup G`. Through the inner automorphisms
-`ContinuousAut.conj`, the group `G` itself acts on its closed subgroups by conjugation; this is
-recorded as an action of Mathlib's `ConjAct G`, whose orbits are the conjugacy classes of closed
-subgroups, `ClosedSubgroupConjClasses G`.
+A continuous automorphism $`\varphi` of a topological group $`G` is a homeomorphism, so it carries a
+closed subgroup $`H` to the closed subgroup $`\varphi \cdot H`, its image. This is an action of
+{name (full := TauCeti.ContinuousAut)}`ContinuousAut` of $`G` on Mathlib's {name}`ClosedSubgroup` of
+$`G`. Through the inner automorphisms
+{name (full := TauCeti.ContinuousAut.conj)}`ContinuousAut.conj`, the group $`G` itself acts on its
+closed subgroups by conjugation; this is recorded as an action of Mathlib's
+{forward_lean}`ConjAct G`, whose orbits are the conjugacy classes of closed subgroups,
+{forward (full := TauCeti.ClosedSubgroupConjClasses)}`ClosedSubgroupConjClasses` of $`G`.
 
-A continuous automorphism carries conjugate closed subgroups to conjugate closed subgroups,
-because `φ * conj g = conj (φ g) * φ`, so the action descends to `ClosedSubgroupConjClasses G`.
-Inner automorphisms fix every class, so the action on classes factors through the continuous
-outer automorphism group `ContinuousOut G`. This is the action in which outer actions on
-profinite groups, such as an outer Galois action on a profinite fundamental group, are stated on
-closed subgroups (for instance decomposition and inertia groups), which are only defined up to
-conjugacy. The companion action on conjugacy classes of elements is in
-`TauCeti.Topology.Algebra.Group.ContinuousAut.ConjClasses`.
+A continuous automorphism carries conjugate closed subgroups to conjugate closed subgroups, because
+$`\varphi \cdot \operatorname{conj}(g) = \operatorname{conj}(\varphi(g)) \cdot \varphi`, so the
+action descends to {forward (full := TauCeti.ClosedSubgroupConjClasses)}`ClosedSubgroupConjClasses`
+of $`G`. Inner automorphisms fix every class, so the action on classes factors through the
+continuous outer automorphism group {name (full := TauCeti.ContinuousOut)}`ContinuousOut` of $`G`.
+This is the action in which outer actions on profinite groups, such as an outer Galois action on a
+profinite fundamental group, are stated on closed subgroups (for instance decomposition and inertia
+groups), which are only defined up to conjugacy. The companion action on conjugacy classes of
+elements is in {module -checked}`TauCeti.Topology.Algebra.Group.ContinuousAut.ConjClasses`.
 
-All actions here are algebraic: they need a topology on `G` to speak of continuous automorphisms
-and closed subgroups, but no topology on `ContinuousAut G`.
+All actions here are algebraic: they need a topology on $`G` to speak of continuous automorphisms
+and closed subgroups, but no topology on {name (full := TauCeti.ContinuousAut)}`ContinuousAut` of
+$`G`.
 
 ## Main definitions
 
-* The action of `ContinuousAut G` on `ClosedSubgroup G` by images, with
-  `ContinuousAut.smul_closedSubgroup_toSubgroup` computing the underlying subgroup.
-* The conjugation action of `ConjAct G` on `ClosedSubgroup G`, through `ContinuousAut.conj`
-  (`ConjAct.smul_closedSubgroup_eq_conj_smul`), compatible with Mathlib's pointwise conjugation
-  of subgroups (`ConjAct.smul_closedSubgroup_toSubgroup`).
-* `TauCeti.ClosedSubgroupConjClasses G`: closed subgroups of `G` up to conjugacy, the orbit
-  quotient of that action, with the class map `TauCeti.ClosedSubgroupConjClasses.mk`.
-* The actions of `ContinuousAut G` and of `ContinuousOut G` on `ClosedSubgroupConjClasses G`.
+* The action of {name (full := TauCeti.ContinuousAut)}`ContinuousAut` of $`G` on
+  {name}`ClosedSubgroup` of $`G` by images, with
+  {forward (full := TauCeti.ContinuousAut.smul_closedSubgroup_toSubgroup)}`ContinuousAut.smul_closedSubgroup_toSubgroup`
+  computing the underlying subgroup.
+* The conjugation action of {forward_lean}`ConjAct G` on {name}`ClosedSubgroup` of $`G`, through
+  {name (full := TauCeti.ContinuousAut.conj)}`ContinuousAut.conj`
+  ({forward}`ConjAct.smul_closedSubgroup_eq_conj_smul`), compatible with Mathlib's pointwise
+  conjugation of subgroups ({forward}`ConjAct.smul_closedSubgroup_toSubgroup`).
+* {forward}`TauCeti.ClosedSubgroupConjClasses` of $`G`: closed subgroups of $`G` up to conjugacy,
+  the orbit quotient of that action, with the class map
+  {forward}`TauCeti.ClosedSubgroupConjClasses.mk`.
+* The actions of {name (full := TauCeti.ContinuousAut)}`ContinuousAut` of $`G` and of
+  {name (full := TauCeti.ContinuousOut)}`ContinuousOut` of $`G` on
+  {forward (full := TauCeti.ClosedSubgroupConjClasses)}`ClosedSubgroupConjClasses` of $`G`.
 
 ## Main results
 
-* `TauCeti.ClosedSubgroupConjClasses.mk_eq_mk_iff`: two closed subgroups have the same class
-  exactly when one is a conjugate of the other.
-* `TauCeti.ContinuousAut.smul_closedSubgroupConjClass`: a continuous automorphism sends the
-  class of `H` to the class of `φ • H`.
-* `TauCeti.ContinuousAut.conj_smul_closedSubgroupConjClasses`: inner automorphisms fix every
-  class.
-* `TauCeti.ContinuousOut.mk_smul_closedSubgroupConjClass`: the class of `φ` in `ContinuousOut G`
-  sends the class of `H` to the class of `φ • H`.
+* {forward}`TauCeti.ClosedSubgroupConjClasses.mk_eq_mk_iff`: two closed subgroups have the same
+  class exactly when one is a conjugate of the other.
+* {forward}`TauCeti.ContinuousAut.smul_closedSubgroupConjClass`: a continuous automorphism sends the
+  class of $`H` to the class of $`\varphi \cdot H`.
+* {forward}`TauCeti.ContinuousAut.conj_smul_closedSubgroupConjClasses`: inner automorphisms fix
+  every class.
+* {forward}`TauCeti.ContinuousOut.mk_smul_closedSubgroupConjClass`: the class of $`\varphi` in
+  {name (full := TauCeti.ContinuousOut)}`ContinuousOut` of $`G` sends the class of $`H` to the class
+  of $`\varphi \cdot H`.
 
 ## References
 
-* L. Ribes, P. Zalesskii, *Profinite Groups*, 2nd ed., §4.4.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, 2nd ed., §4.4.
 -/
 
 public section
@@ -77,18 +91,19 @@ instance : MulAction (ContinuousAut G) (ClosedSubgroup G) where
     (ψ.mem_closedSubgroupOrderIso H).symm.trans (φ.mem_closedSubgroupOrderIso _).symm
 
 /-- The action of a continuous automorphism on closed subgroups is transport along it by
-`ContinuousMulEquiv.closedSubgroupOrderIso`, so that API applies to it. -/
+{name}`ContinuousMulEquiv.closedSubgroupOrderIso`, so that API applies to it. -/
 theorem smul_closedSubgroup_def (φ : ContinuousAut G) (H : ClosedSubgroup G) :
     φ • H = φ.closedSubgroupOrderIso H :=
   (rfl)
 
-/-- The underlying subgroup of `φ • H` is the image of `H` under `φ`. -/
+/-- The underlying subgroup of $`\varphi \cdot H` is the image of {lean}`H` under {lean}`φ`. -/
 @[simp]
 theorem smul_closedSubgroup_toSubgroup (φ : ContinuousAut G) (H : ClosedSubgroup G) :
     (φ • H).toSubgroup = H.toSubgroup.map φ.toMulEquiv.toMonoidHom :=
   φ.closedSubgroupOrderIso_apply_toSubgroup H
 
-/-- An element lies in `φ • H` exactly when its preimage under `φ` lies in `H`. -/
+/-- An element lies in $`\varphi \cdot H` exactly when its preimage under {lean}`φ` lies in
+{lean}`H`. -/
 @[simp]
 theorem mem_smul_closedSubgroup_iff {φ : ContinuousAut G} {H : ClosedSubgroup G} {x : G} :
     x ∈ φ • H ↔ φ.symm x ∈ H :=
@@ -101,14 +116,14 @@ section Conjugation
 variable [SeparatelyContinuousMul G]
 
 /-- The group acts on its closed subgroups by conjugation, through the continuous inner
-automorphisms `ContinuousAut.conj`. -/
+automorphisms {name}`ContinuousAut.conj`. -/
 instance instMulActionConjActClosedSubgroup : MulAction (ConjAct G) (ClosedSubgroup G) :=
   MulAction.compHom (ClosedSubgroup G)
     ((ContinuousAut.conj : G →* ContinuousAut G).comp ConjAct.ofConjAct.toMonoidHom)
 
-/-- Conjugating a closed subgroup by `g` is acting on it by the inner automorphism `conj g`. This
-is the normal form: `simp` reduces the conjugation action to the action of continuous
-automorphisms. -/
+/-- Conjugating a closed subgroup by {lean}`g` is acting on it by the inner automorphism
+$`\operatorname{conj}(g)`. This is the normal form: {tactic}`simp` reduces the conjugation action to
+the action of continuous automorphisms. -/
 @[simp]
 theorem _root_.ConjAct.smul_closedSubgroup_eq_conj_smul (g : ConjAct G) (H : ClosedSubgroup G) :
     g • H = ContinuousAut.conj (ConjAct.ofConjAct g) • H :=
@@ -124,8 +139,9 @@ theorem _root_.ConjAct.smul_closedSubgroup_toSubgroup (g : ConjAct G) (H : Close
   change x ∈ g • H ↔ _ ∈ H
   simp
 
-/-- Applying a continuous automorphism after conjugating by `g` is conjugating by `φ g` after
-applying the automorphism: `φ * conj g = conj (φ g) * φ`. -/
+/-- Applying a continuous automorphism after conjugating by {lean}`g` is conjugating by {lean}`φ g`
+after applying the automorphism:
+$`\varphi \cdot \operatorname{conj}(g) = \operatorname{conj}(\varphi(g)) \cdot \varphi`. -/
 theorem ContinuousAut.smul_conj_smul_closedSubgroup (φ : ContinuousAut G) (g : G)
     (H : ClosedSubgroup G) : φ • conj g • H = conj (φ g) • φ • H := by
   rw [smul_smul, smul_smul, ← mul_conj_mul_inv, inv_mul_cancel_right]
@@ -133,8 +149,8 @@ theorem ContinuousAut.smul_conj_smul_closedSubgroup (φ : ContinuousAut G) (g : 
 end Conjugation
 
 variable (G) in
-/-- The closed subgroups of `G` up to conjugacy: the orbits of the conjugation action of `G` on
-`ClosedSubgroup G`. -/
+/-- The closed subgroups of {lean}`G` up to conjugacy: the orbits of the conjugation action of
+{lean}`G` on {lean}`ClosedSubgroup G`. -/
 abbrev ClosedSubgroupConjClasses [SeparatelyContinuousMul G] : Type _ :=
   MulAction.orbitRel.Quotient (ConjAct G) (ClosedSubgroup G)
 
@@ -146,8 +162,8 @@ variable [SeparatelyContinuousMul G]
 def mk (H : ClosedSubgroup G) : ClosedSubgroupConjClasses G :=
   Quotient.mk _ H
 
-/-- The class map is the quotient map of the orbit relation; `simp` rewrites the latter to the
-former. -/
+/-- The class map is the quotient map of the orbit relation; {tactic}`simp` rewrites the latter to
+the former. -/
 @[simp]
 theorem quotient_mk_eq_mk (H : ClosedSubgroup G) :
     Quotient.mk (MulAction.orbitRel (ConjAct G) (ClosedSubgroup G)) H = mk H :=
@@ -183,7 +199,7 @@ instance : MulAction (ContinuousAut G) (ClosedSubgroupConjClasses G) where
   one_smul c := Quotient.inductionOn c fun H ↦ congrArg (Quotient.mk _) (one_smul _ H)
   mul_smul φ ψ c := Quotient.inductionOn c fun H ↦ congrArg (Quotient.mk _) (mul_smul φ ψ H)
 
-/-- A continuous automorphism sends the class of `H` to the class of `φ • H`. -/
+/-- A continuous automorphism sends the class of {lean}`H` to the class of $`\varphi \cdot H`. -/
 @[simp]
 theorem smul_closedSubgroupConjClass (φ : ContinuousAut G) (H : ClosedSubgroup G) :
     φ • ClosedSubgroupConjClasses.mk H = ClosedSubgroupConjClasses.mk (φ • H) :=
@@ -223,7 +239,8 @@ theorem mk_smul_closedSubgroupConjClasses (φ : ContinuousAut G)
   rw [MulAction.compHom_smul_def, QuotientGroup.lift_mk, Equiv.Perm.smul_def,
     MulAction.toPermHom_apply, MulAction.toPerm_apply]
 
-/-- The class of `φ` in `ContinuousOut G` sends the class of `H` to the class of `φ • H`. -/
+/-- The class of {lean}`φ` in {lean}`ContinuousOut G` sends the class of {lean}`H` to the class of
+$`\varphi \cdot H`. -/
 theorem mk_smul_closedSubgroupConjClass (φ : ContinuousAut G) (H : ClosedSubgroup G) :
     (φ : ContinuousOut G) • ClosedSubgroupConjClasses.mk H =
       ClosedSubgroupConjClasses.mk (φ • H) := by

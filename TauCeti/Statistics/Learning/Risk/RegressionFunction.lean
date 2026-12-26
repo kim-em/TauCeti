@@ -10,26 +10,30 @@ public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import TauCeti.Statistics.Learning.Risk.Basic
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression functions for binary classification
 
 For a finite joint measure of features and Boolean labels, a regression function gives the
-conditional probability of the label `true` as a function of the feature. Its integrals over feature
-sets recover the positive-label rectangle masses, and integrating its complement recovers the
-negative-label masses. `IsRegressionFunction.integrable_ite_one_sub` establishes integrability
-of conditional error on the feature marginal, and
-`IsRegressionFunction.classificationError_eq_integral` identifies its integral with
-`classificationError`.
+conditional probability of the label {name}`true` as a function of the feature. Its integrals over
+feature sets recover the positive-label rectangle masses, and integrating its complement recovers
+the negative-label masses.
+{forward (full := TauCeti.IsRegressionFunction.integrable_ite_one_sub)}`IsRegressionFunction.integrable_ite_one_sub`
+establishes integrability of conditional error on the feature marginal, and
+{forward (full := TauCeti.IsRegressionFunction.classificationError_eq_integral)}`IsRegressionFunction.classificationError_eq_integral`
+identifies its integral with {name (full := TauCeti.classificationError)}`classificationError`.
 
 A finite joint measure admits a regression function, unique almost everywhere for its feature
-marginal. For a finite feature measure and a Markov kernel, the kernel's mass at `true` is a
+marginal. For a finite feature measure and a Markov kernel, the kernel's mass at {name}`true` is a
 regression function for the resulting joint measure. Existence uses Mathlib's conditional kernel
-`MeasureTheory.Measure.condKernel`.
+{name}`MeasureTheory.Measure.condKernel`.
 
 ## References
 
-* L. Devroye, L. Györfi, G. Lugosi, *A Probabilistic Theory of Pattern Recognition* (1996), §2.1.
+* L. Devroye, L. Györfi, G. Lugosi, _A Probabilistic Theory of Pattern Recognition_ (1996), §2.1.
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- A version of the conditional probability of label `true` given the feature under a finite
-joint measure. It is measurable, takes values in `[0, 1]`, and integrates against the feature
-marginal over each measurable feature set to give the mass of that set with label `true`. -/
+/-- A version of the conditional probability of label {name}`true` given the feature under a finite
+joint measure. It is measurable, takes values in $`[0, 1]`, and integrates against the feature
+marginal over each measurable feature set to give the mass of that set with label {name}`true`. -/
 @[mk_iff]
 structure IsRegressionFunction (P : Measure (X × Bool)) [IsFiniteMeasure P] (η : X → ℝ) : Prop where
   /-- The regression function is measurable. -/
@@ -168,8 +172,8 @@ namespace MeasureTheory.Measure
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- For a finite feature measure, a Markov kernel's probability of `true` is a regression function
-of the resulting joint measure. -/
+/-- For a finite feature measure, a Markov kernel's probability of {name}`true` is a regression
+function of the resulting joint measure. -/
 theorem isRegressionFunction_compProd (μ : Measure X) [IsFiniteMeasure μ] (κ : Kernel X Bool)
     [IsMarkovKernel κ] : TauCeti.IsRegressionFunction (μ ⊗ₘ κ) (fun x ↦ (κ x).real {true}) := by
   have hm := κ.measurable_coe (measurableSet_singleton true)

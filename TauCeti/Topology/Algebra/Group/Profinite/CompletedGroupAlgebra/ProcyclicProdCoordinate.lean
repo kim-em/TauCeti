@@ -15,56 +15,79 @@ public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Pro
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Product
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.RingTheory.MvPowerSeries.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Two-variable coordinates for products of procyclic pro-`p` groups
+# Two-variable coordinates for products of procyclic pro-$`p` groups
 
-For a product of two infinite procyclic pro-`p` groups, `powerSeriesCoordinateProd`
-identifies the completed group algebra over `ℤ_[p]` with `ℤ_[p]⟦X₀,X₁⟧`, sending each
-variable to its factor generator minus one. This gives power-series coordinates for
+For a product of two infinite procyclic pro-$`p` groups,
+{forward (full := TauCeti.completedGroupAlgebra.powerSeriesCoordinateProd)}`powerSeriesCoordinateProd`
+identifies the completed group algebra over $`\mathbb{Z}_p` with $`\mathbb{Z}_p[[X_0, X_1]]`,
+sending each variable to its factor generator minus one. This gives power-series coordinates for
 calculations in the rank-two Iwasawa algebra. The uniqueness principle
-`completedGroupAlgebra.algHom_ext_of_continuous_prod` tests continuous maps on topological
-generating sets, here the two factor generators.
+{name (full := TauCeti.completedGroupAlgebra.algHom_ext_of_continuous_prod)}`completedGroupAlgebra.algHom_ext_of_continuous_prod`
+tests continuous maps on topological generating sets, here the two factor generators.
 
-The coordinate has a counterpart over any commutative `ℤ_p`-algebra `O` that is finite and free
-as a `ℤ_p`-module, such as the ring of integers of a finite extension of `ℚ_p`.
-`powerSeriesCoordinateProdBaseChange` identifies `O⟦X₀,X₁⟧` with `O[[G × H]]`: it is the
-coordinate over `ℤ_p` tensored with `O`, read through the identifications
-`O ⊗ ℤ_p⟦X₀,X₁⟧ ≅ O⟦X₀,X₁⟧` (`MvPowerSeries.baseChangeEquiv`) and `O ⊗ ℤ_p[[G × H]] ≅ O[[G × H]]`
-(`completedGroupAlgebra.baseChangeEquiv`), which hold because `O` is finite and free. Over
-`O = ℤ_p` it is `powerSeriesCoordinateProd` (`powerSeriesCoordinateProdBaseChange_self`).
+The coordinate has a counterpart over any commutative $`\mathbb{Z}_p`-algebra $`O` that is finite
+and free as a $`\mathbb{Z}_p`-module, such as the ring of integers of a finite extension of
+$`\mathbb{Q}_p`.
+{forward (full := TauCeti.completedGroupAlgebra.powerSeriesCoordinateProdBaseChange)}`powerSeriesCoordinateProdBaseChange`
+identifies $`O[[X_0, X_1]]` with $`O[[G \times H]]`: it is the coordinate over $`\mathbb{Z}_p`
+tensored with $`O`, read through the identifications
+$`O \otimes \mathbb{Z}_p[[X_0, X_1]] \cong O[[X_0, X_1]]` ({name}`MvPowerSeries.baseChangeEquiv`)
+and $`O \otimes \mathbb{Z}_p[[G \times H]] \cong O[[G \times H]]`
+({name (full := TauCeti.completedGroupAlgebra.baseChangeEquiv)}`completedGroupAlgebra.baseChangeEquiv`),
+which hold because $`O` is finite and free. Over $`O = \mathbb{Z}_p` it is
+{forward (full := TauCeti.completedGroupAlgebra.powerSeriesCoordinateProd)}`powerSeriesCoordinateProd`
+({forward (full := TauCeti.completedGroupAlgebra.powerSeriesCoordinateProdBaseChange_self)}`powerSeriesCoordinateProdBaseChange_self`).
 
-Adding a finite discrete factor `C` gives `prodPowerSeriesCoordinateProd`, which identifies
-`O[[C × (G × H)]]` with the two-variable power-series ring `O[C]⟦X₀,X₁⟧` over the group ring
-`O[C]`, sending each variable to its embedded factor generator minus one and each `c ∈ C` to
-`(c, 1)`. It is the composite of `O[C]⟦X₀,X₁⟧ ≅ O⟦X₀,X₁⟧[C]`
-(`MonoidAlgebra.mvPowerSeriesAlgEquiv`, `C` finite), the coordinate
-`powerSeriesCoordinateProdBaseChange` applied to the coefficients, and
-`O[[G × H]][C] ≅ O[[C × (G × H)]]` (`completedGroupAlgebra.monoidAlgebraProdEquiv`). A profinite
-abelian group with finite torsion subgroup `Δ` and a complement `Γ ≅ ℤ_p²`, such as the Galois
-group of the ray class field `K(p^∞𝔣)` of an imaginary quadratic field `K`, is topologically
-isomorphic to `Δ × (ℤ_p × ℤ_p)`; transported along such an isomorphism, the coordinate presents
-its Iwasawa algebra as `O[Δ]⟦S,T⟧`, a power-series ring in two variables over a finite group ring.
-For a domain `O`, that algebra is a domain exactly when `Δ` is trivial
-(`isDomain_prod_iff_subsingleton`).
+Adding a finite discrete factor $`C` gives
+{forward (full := TauCeti.completedGroupAlgebra.prodPowerSeriesCoordinateProd)}`prodPowerSeriesCoordinateProd`,
+which identifies $`O[[C \times (G \times H)]]` with the two-variable power-series ring
+$`O[C][[X_0, X_1]]` over the group ring $`O[C]`, sending each variable to its embedded factor
+generator minus one and each $`c \in C` to $`(c, 1)`. It is the composite of
+$`O[C][[X_0, X_1]] \cong O[[X_0, X_1]][C]` ({name}`MonoidAlgebra.mvPowerSeriesAlgEquiv`, $`C`
+finite), the coordinate
+{forward (full := TauCeti.completedGroupAlgebra.powerSeriesCoordinateProdBaseChange)}`powerSeriesCoordinateProdBaseChange`
+applied to the coefficients, and $`O[[G \times H]][C] \cong O[[C \times (G \times H)]]`
+({name (full := TauCeti.completedGroupAlgebra.monoidAlgebraProdEquiv)}`completedGroupAlgebra.monoidAlgebraProdEquiv`).
+A profinite abelian group with finite torsion subgroup $`\Delta` and a complement
+$`\Gamma \cong \mathbb{Z}_p^2`, such as the Galois group of the ray class field
+$`K(p^{\infty}\mathfrak{f})` of an imaginary quadratic field $`K`, is topologically isomorphic to
+$`\Delta \times (\mathbb{Z}_p \times \mathbb{Z}_p)`; transported along such an isomorphism, the
+coordinate presents its Iwasawa algebra as $`O[\Delta][[S, T]]`, a power-series ring in two
+variables over a finite group ring. For a domain $`O`, that algebra is a domain exactly when
+$`\Delta` is trivial
+({forward (full := TauCeti.completedGroupAlgebra.isDomain_prod_iff_subsingleton)}`isDomain_prod_iff_subsingleton`).
 
 ## Main definitions
 
-* `TauCeti.completedGroupAlgebra.powerSeriesCoordinateProd hG hH ha hb`: the isomorphism
-  `ℤ_p⟦X₀,X₁⟧ ≃ₐ[ℤ_p] ℤ_p[[G × H]]`.
-* `TauCeti.completedGroupAlgebra.powerSeriesCoordinateProdBaseChange O hG hH ha hb`: the
-  isomorphism `O⟦X₀,X₁⟧ ≃ₐ[O] O[[G × H]]` for `O` finite and free over `ℤ_p`, with
-  `powerSeriesCoordinateProdBaseChange_map` as its value on the series with coefficients in `ℤ_p`.
-* `TauCeti.completedGroupAlgebra.prodPowerSeriesCoordinateProd O C hG hH ha hb`: the isomorphism
-  `O[C]⟦X₀,X₁⟧ ≃ₐ[O] O[[C × (G × H)]]` for a finite discrete group `C`, with
-  `prodPowerSeriesCoordinateProd_X`, `prodPowerSeriesCoordinateProd_C_single` and
-  `prodPowerSeriesCoordinateProd_map_singleOneRingHom` as its values on the variables, on the
-  group ring and on the series with coefficients in `O`.
+* {forward}`TauCeti.completedGroupAlgebra.powerSeriesCoordinateProd` applied to $`hG`, $`hH`, $`ha`
+  and $`hb`: the isomorphism
+  $`\mathbb{Z}_p[[X_0, X_1]] \simeq_{\mathbb{Z}_p} \mathbb{Z}_p[[G \times H]]` of
+  $`\mathbb{Z}_p`-algebras.
+* {forward}`TauCeti.completedGroupAlgebra.powerSeriesCoordinateProdBaseChange` applied to $`O`,
+  $`hG`, $`hH`, $`ha` and $`hb`: the isomorphism
+  $`O[[X_0, X_1]] \simeq_{O} O[[G \times H]]` of $`O`-algebras for $`O` finite and
+  free over $`\mathbb{Z}_p`, with
+  {forward (full := TauCeti.completedGroupAlgebra.powerSeriesCoordinateProdBaseChange_map)}`powerSeriesCoordinateProdBaseChange_map`
+  as its value on the series with coefficients in $`\mathbb{Z}_p`.
+* {forward}`TauCeti.completedGroupAlgebra.prodPowerSeriesCoordinateProd` applied to $`O`, $`C`,
+  $`hG`, $`hH`, $`ha` and $`hb`: the isomorphism
+  $`O[C][[X_0, X_1]] \simeq_{O} O[[C \times (G \times H)]]` of $`O`-algebras for a
+  finite discrete group $`C`, with
+  {forward (full := TauCeti.completedGroupAlgebra.prodPowerSeriesCoordinateProd_X)}`prodPowerSeriesCoordinateProd_X`,
+  {forward (full := TauCeti.completedGroupAlgebra.prodPowerSeriesCoordinateProd_C_single)}`prodPowerSeriesCoordinateProd_C_single`
+  and
+  {forward (full := TauCeti.completedGroupAlgebra.prodPowerSeriesCoordinateProd_map_singleOneRingHom)}`prodPowerSeriesCoordinateProd_map_singleOneRingHom`
+  as its values on the variables, on the group ring and on the series with coefficients in $`O`.
 
 ## Main results
 
-* `TauCeti.completedGroupAlgebra.isDomain_prod_iff_subsingleton`: for a domain `O`,
-  `O[[C × (G × H)]]` is a domain exactly when the finite group `C` is trivial.
+* {forward}`TauCeti.completedGroupAlgebra.isDomain_prod_iff_subsingleton`: for a domain $`O`,
+  $`O[[C \times (G \times H)]]` is a domain exactly when the finite group $`C` is trivial.
 
 ## References
 
@@ -73,8 +96,9 @@ For a domain `O`, that algebra is a domain exactly when `Δ` is trivial
 * J. Johnson-Leung and G. Kings, *On the equivariant main conjecture for imaginary quadratic
   fields*, §4.1, p. 19; K. Kato, *P-adic Hodge theory and values of zeta functions of modular
   forms*, §15.1, p. 250.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Theorem 7.1, for the
-  one-variable coordinate `powerSeriesCoordinate`.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., Theorem 7.1, for the one-variable
+  coordinate
+  {name (full := TauCeti.completedGroupAlgebra.powerSeriesCoordinate)}`powerSeriesCoordinate`.
 -/
 
 public section
@@ -106,7 +130,7 @@ variable (hG : IsProP p G) (hH : IsProP p H) {a : G} {b : H}
   (ha : (Subgroup.closure {a}).topologicalClosure = ⊤)
   (hb : (Subgroup.closure {b}).topologicalClosure = ⊤)
 
-/-- The continuous map from a factor into the power series in variable `i`. -/
+/-- The continuous map from a factor into the power series in variable {lean}`i`. -/
 private noncomputable def factorSeriesMap (i : Fin 2) :
     {τ : G →* MvPowerSeries (Fin 2) ℤ_[p] // Continuous τ ∧ τ a = 1 + MvPowerSeries.X i} := by
   let e := powerSeriesCoordinate hG ha
@@ -169,7 +193,7 @@ private noncomputable def prodCoordinate :
       (Set.eqOn_singleton.mpr (by simpa only [prodGenerator_one] using he 1))
   exact ⟨AlgEquiv.ofAlgHom f g.val hright hleft, hf, g.property.1, hfX⟩
 
-/-- The power series coordinate on a product of two infinite procyclic pro-`p` groups. -/
+/-- The power series coordinate on a product of two infinite procyclic pro-{lean}`p` groups. -/
 noncomputable def powerSeriesCoordinateProd :
     MvPowerSeries (Fin 2) ℤ_[p] ≃ₐ[ℤ_[p]] completedGroupAlgebra ℤ_[p] (G × H) :=
   (prodCoordinate hG hH ha hb).val
@@ -231,21 +255,25 @@ variable {p : ℕ} [Fact p.Prime] (O : Type*) [CommRing O] [Algebra ℤ_[p] O]
   (ha : (Subgroup.closure {a}).topologicalClosure = ⊤)
   (hb : (Subgroup.closure {b}).topologicalClosure = ⊤)
 
-/-- **The two-variable coordinate over a finite free `ℤ_p`-algebra.** For a commutative
-`ℤ_p`-algebra `O` that is finite and free as a `ℤ_p`-module, such as the ring of integers of a
-finite extension of `ℚ_p`, the coordinate `powerSeriesCoordinateProd` extends to an isomorphism
-`O⟦X₀,X₁⟧ ≃ₐ[O] O[[G × H]]` sending each variable to its embedded generator minus one. It is the
-composite of `O⟦X₀,X₁⟧ ≅ O ⊗ ℤ_p⟦X₀,X₁⟧` (`MvPowerSeries.baseChangeEquiv`), the coordinate over
-`ℤ_p` on the second factor, and `O ⊗ ℤ_p[[G × H]] ≅ O[[G × H]]`
-(`completedGroupAlgebra.baseChangeEquiv`). -/
+/-- *The two-variable coordinate over a finite free $`\mathbb{Z}_p`-algebra.* For a commutative
+$`\mathbb{Z}_p`-algebra {lean}`O` that is finite and free as a $`\mathbb{Z}_p`-module, such as the
+ring of integers of a finite extension of $`\mathbb{Q}_p`, the coordinate
+{name}`powerSeriesCoordinateProd` extends to an isomorphism
+$`O[[X_0, X_1]] \simeq_{O} O[[G \times H]]` of $`O`-algebras sending each variable
+to its embedded generator minus one. It is the composite of
+$`O[[X_0, X_1]] \cong O \otimes \mathbb{Z}_p[[X_0, X_1]]` ({name}`MvPowerSeries.baseChangeEquiv`),
+the coordinate over $`\mathbb{Z}_p` on the second factor, and
+$`O \otimes \mathbb{Z}_p[[G \times H]] \cong O[[G \times H]]`
+({name}`completedGroupAlgebra.baseChangeEquiv`). -/
 noncomputable def powerSeriesCoordinateProdBaseChange :
     MvPowerSeries (Fin 2) O ≃ₐ[O] completedGroupAlgebra O (G × H) :=
   (MvPowerSeries.baseChangeEquiv (Fin 2) ℤ_[p] O).symm.trans
     ((Algebra.TensorProduct.congr AlgEquiv.refl (powerSeriesCoordinateProd hG hH ha hb)).trans
       (baseChangeEquiv ℤ_[p] O (G × H)))
 
-/-- The coordinate over `O` moves to `O ⊗ ℤ_p⟦X₀,X₁⟧`, applies the coordinate over `ℤ_p` to the
-second factor, and identifies `O ⊗ ℤ_p[[G × H]]` with `O[[G × H]]`. -/
+/-- The coordinate over {lean}`O` moves to $`O \otimes \mathbb{Z}_p[[X_0, X_1]]`, applies the
+coordinate over $`\mathbb{Z}_p` to the second factor, and identifies
+$`O \otimes \mathbb{Z}_p[[G \times H]]` with $`O[[G \times H]]`. -/
 theorem powerSeriesCoordinateProdBaseChange_def :
     powerSeriesCoordinateProdBaseChange O hG hH ha hb =
       (MvPowerSeries.baseChangeEquiv (Fin 2) ℤ_[p] O).symm.trans
@@ -253,16 +281,16 @@ theorem powerSeriesCoordinateProdBaseChange_def :
           (baseChangeEquiv ℤ_[p] O (G × H))) :=
   (rfl)
 
-/-- On series with coefficients from `ℤ_p`, the coordinate over `O` is the coordinate over `ℤ_p`
-followed by extension of the coefficients. Since these series span `O⟦X₀,X₁⟧` over `O`, this
-determines the `O`-algebra map. -/
+/-- On series with coefficients from $`\mathbb{Z}_p`, the coordinate over {lean}`O` is the
+coordinate over $`\mathbb{Z}_p` followed by extension of the coefficients. Since these series span
+$`O[[X_0, X_1]]` over {lean}`O`, this determines the {lean}`O`-algebra map. -/
 @[simp]
 theorem powerSeriesCoordinateProdBaseChange_map (φ : MvPowerSeries (Fin 2) ℤ_[p]) :
     powerSeriesCoordinateProdBaseChange O hG hH ha hb (MvPowerSeries.map (algebraMap ℤ_[p] O) φ) =
       mapRingHom (G × H) (algebraMap ℤ_[p] O) (powerSeriesCoordinateProd hG hH ha hb φ) := by
   simp [powerSeriesCoordinateProdBaseChange]
 
-/-- Over `O = ℤ_p` the coordinate is `powerSeriesCoordinateProd`. -/
+/-- Over $`O = \mathbb{Z}_p` the coordinate is {name}`powerSeriesCoordinateProd`. -/
 theorem powerSeriesCoordinateProdBaseChange_self :
     powerSeriesCoordinateProdBaseChange ℤ_[p] hG hH ha hb = powerSeriesCoordinateProd hG hH ha hb :=
   AlgEquiv.ext fun φ ↦ by
@@ -316,12 +344,14 @@ variable {p : ℕ} [Fact p.Prime] (O : Type*) [CommRing O] [Algebra ℤ_[p] O]
   (ha : (Subgroup.closure {a}).topologicalClosure = ⊤)
   (hb : (Subgroup.closure {b}).topologicalClosure = ⊤)
 
-/-- **The power-series coordinate of `O[[C × (G × H)]]`.** For a finite discrete group `C`,
-topological generators `a`, `b` of two infinite commutative pro-`p` groups `G`, `H` (so that
-`G × H ≅ ℤ_p²`), and a commutative `ℤ_p`-algebra `O` that is finite and free as a `ℤ_p`-module,
-the completed group algebra `O[[C × (G × H)]]` is the two-variable power-series ring over the
-group ring `O[C]`. The variable `X i` goes to the embedded generator `(1, prodGenerator a b i)`
-minus one, and the group element `c` goes to `(c, 1)`. The coordinate depends on `a` and `b`. -/
+/-- *The power-series coordinate of $`O[[C \times (G \times H)]]`.* For a finite discrete group
+{lean}`C`, topological generators {lean}`a`, {lean}`b` of two infinite commutative pro-{lean}`p`
+groups {lean}`G`, {lean}`H` (so that $`G \times H \cong \mathbb{Z}_p^2`), and a commutative
+$`\mathbb{Z}_p`-algebra {lean}`O` that is finite and free as a $`\mathbb{Z}_p`-module, the completed
+group algebra $`O[[C \times (G \times H)]]` is the two-variable power-series ring over the group
+ring $`O[C]`. The variable $`X_i` goes to the embedded generator
+$`(1, \operatorname{prodGenerator}(a, b, i))` minus one, and the group element $`c` goes to
+$`(c, 1)`. The coordinate depends on {lean}`a` and {lean}`b`. -/
 noncomputable def prodPowerSeriesCoordinateProd :
     MvPowerSeries (Fin 2) (MonoidAlgebra O C) ≃ₐ[O] completedGroupAlgebra O (C × (G × H)) :=
   (MonoidAlgebra.mvPowerSeriesAlgEquiv O O C (Fin 2)).symm.trans
@@ -337,8 +367,9 @@ theorem prodPowerSeriesCoordinateProd_def :
           (monoidAlgebraProdEquiv O C (G × H))) :=
   (rfl)
 
-/-- A series with coefficients in `O`, read in `O[C]⟦X₀,X₁⟧`, goes to the image of its
-two-variable coordinate along the inclusion `G × H → C × (G × H)` of the second factor. -/
+/-- A series with coefficients in {lean}`O`, read in $`O[C][[X_0, X_1]]`, goes to the image of its
+two-variable coordinate along the inclusion $`G \times H \to C \times (G \times H)` of the second
+factor. -/
 theorem prodPowerSeriesCoordinateProd_map_singleOneRingHom (φ : MvPowerSeries (Fin 2) O) :
     prodPowerSeriesCoordinateProd O C hG hH ha hb
         (MvPowerSeries.map (MonoidAlgebra.singleOneRingHom : O →+* MonoidAlgebra O C) φ) =
@@ -346,7 +377,7 @@ theorem prodPowerSeriesCoordinateProd_map_singleOneRingHom (φ : MvPowerSeries (
         (powerSeriesCoordinateProdBaseChange O hG hH ha hb φ) := by
   simp [prodPowerSeriesCoordinateProd_def]
 
-/-- A variable maps to its embedded generator `(1, prodGenerator a b i)` minus one. -/
+/-- A variable maps to its embedded generator {lean}`(1, prodGenerator a b i)` minus one. -/
 @[simp]
 theorem prodPowerSeriesCoordinateProd_X (i : Fin 2) :
     prodPowerSeriesCoordinateProd O C hG hH ha hb (MvPowerSeries.X i) =
@@ -362,8 +393,8 @@ theorem prodPowerSeriesCoordinateProd_one_add_X (i : Fin 2) :
       of O (C × (G × H)) (1, prodGenerator a b i) := by
   rw [map_add, map_one, prodPowerSeriesCoordinateProd_X, add_sub_cancel]
 
-/-- The coordinate sends the constant `a' · c` of the group ring to `a'` times the group element
-`(c, 1)`. -/
+/-- The coordinate sends the constant $`a' \cdot c` of the group ring to {lean}`a'` times the group
+element $`(c, 1)`. -/
 @[simp]
 theorem prodPowerSeriesCoordinateProd_C_single (c : C) (a' : O) :
     prodPowerSeriesCoordinateProd O C hG hH ha hb (MvPowerSeries.C (MonoidAlgebra.single c a')) =
@@ -371,13 +402,14 @@ theorem prodPowerSeriesCoordinateProd_C_single (c : C) (a' : O) :
   simp [prodPowerSeriesCoordinateProd_def, MvPowerSeries.c_eq_algebraMap,
     monoidAlgebraProdHom_single]
 
-/-- The coordinate sends the group element `c` of the group ring to the group element `(c, 1)`. -/
+/-- The coordinate sends the group element {lean}`c` of the group ring to the group element
+$`(c, 1)`. -/
 theorem prodPowerSeriesCoordinateProd_C_single_one (c : C) :
     prodPowerSeriesCoordinateProd O C hG hH ha hb (MvPowerSeries.C (MonoidAlgebra.single c 1)) =
       of O (C × (G × H)) (c, 1) := by
   rw [prodPowerSeriesCoordinateProd_C_single, map_one, one_mul]
 
-/-- The inverse coordinate sends the group element `(c, 1)` to the group element `c` of the
+/-- The inverse coordinate sends the group element $`(c, 1)` to the group element {lean}`c` of the
 group ring. -/
 @[simp]
 theorem prodPowerSeriesCoordinateProd_symm_of_inl (c : C) :
@@ -386,7 +418,7 @@ theorem prodPowerSeriesCoordinateProd_symm_of_inl (c : C) :
   (prodPowerSeriesCoordinateProd O C hG hH ha hb).symm_apply_eq.mpr
     (prodPowerSeriesCoordinateProd_C_single_one O C hG hH ha hb c).symm
 
-/-- The inverse coordinate sends the embedded generator `(1, prodGenerator a b i)` to one plus
+/-- The inverse coordinate sends the embedded generator {lean}`(1, prodGenerator a b i)` to one plus
 its variable. -/
 @[simp]
 theorem prodPowerSeriesCoordinateProd_symm_of_inr (i : Fin 2) :
@@ -396,8 +428,8 @@ theorem prodPowerSeriesCoordinateProd_symm_of_inr (i : Fin 2) :
   (prodPowerSeriesCoordinateProd O C hG hH ha hb).symm_apply_eq.mpr
     (prodPowerSeriesCoordinateProd_one_add_X O C hG hH ha hb i).symm
 
-/-- The inverse coordinate sends the generator `(1, (a, 1))` of the first `ℤ_p`-factor to one plus
-the first variable. -/
+/-- The inverse coordinate sends the generator $`(1, (a, 1))` of the first $`\mathbb{Z}_p`-factor to
+one plus the first variable. -/
 @[simp]
 theorem prodPowerSeriesCoordinateProd_symm_of_inr_left :
     (prodPowerSeriesCoordinateProd O C hG hH ha hb).symm (of O (C × (G × H)) (1, (a, 1))) =
@@ -405,8 +437,8 @@ theorem prodPowerSeriesCoordinateProd_symm_of_inr_left :
   simpa only [prodGenerator_zero] using
     prodPowerSeriesCoordinateProd_symm_of_inr O C hG hH ha hb 0
 
-/-- The inverse coordinate sends the generator `(1, (1, b))` of the second `ℤ_p`-factor to one
-plus the second variable. -/
+/-- The inverse coordinate sends the generator $`(1, (1, b))` of the second $`\mathbb{Z}_p`-factor
+to one plus the second variable. -/
 @[simp]
 theorem prodPowerSeriesCoordinateProd_symm_of_inr_right :
     (prodPowerSeriesCoordinateProd O C hG hH ha hb).symm (of O (C × (G × H)) (1, (1, b))) =
@@ -415,10 +447,10 @@ theorem prodPowerSeriesCoordinateProd_symm_of_inr_right :
     prodPowerSeriesCoordinateProd_symm_of_inr O C hG hH ha hb 1
 
 include hG hH ha hb in
-/-- **`O[[C × (G × H)]]` is a domain exactly when `C` is trivial**, for a domain `O` finite and
-free over `ℤ_p`. Through the coordinate it is `O[C]⟦X₀,X₁⟧`, which is a domain exactly when
-`O[C]` is; a nontrivial finite group `C` has an element `c ≠ 1` of finite order, and `c - 1` is a
-zero divisor of `O[C]`. -/
+/-- *$`O[[C \times (G \times H)]]` is a domain exactly when {lean}`C` is trivial*, for a domain
+{lean}`O` finite and free over $`\mathbb{Z}_p`. Through the coordinate it is $`O[C][[X_0, X_1]]`,
+which is a domain exactly when $`O[C]` is; a nontrivial finite group {lean}`C` has an element
+$`c \ne 1` of finite order, and $`c - 1` is a zero divisor of $`O[C]`. -/
 theorem isDomain_prod_iff_subsingleton [IsDomain O] :
     IsDomain (completedGroupAlgebra O (C × (G × H))) ↔ Subsingleton C := by
   let e := prodPowerSeriesCoordinateProd O C hG hH ha hb

@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Topology.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite changes of ordered sums
 
 For sequences in an additive commutative group agreeing outside a finite set at positive
-indices, `Finset.sum_Icc_sub_eq_sum` gives the exact difference of their ordered partial
-sums once the cutoff contains every changed index. The correction omits index `0`.
-`Finset.tendsto_sum_Icc_congr_finset_iff` transports convergence in both directions,
+indices, {forward}`Finset.sum_Icc_sub_eq_sum` gives the exact difference of their ordered partial
+sums once the cutoff contains every changed index. The correction omits index $`0`.
+{forward}`Finset.tendsto_sum_Icc_congr_finset_iff` transports convergence in both directions,
 assuming only separate continuity of addition.
 
 These are the finite-sum prerequisites for the finite coefficient corrections in
-`TauCeti.NumberTheory.LSeries.BoundaryConvergence.FiniteModification`.
+{module -checked}`TauCeti.NumberTheory.LSeries.BoundaryConvergence.FiniteModification`.
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace Finset
 variable {G : Type*} [AddCommGroup G] {a b : ℕ → G} {L : G}
 
 /-- Once the cutoff contains every positive changed index, the difference of the ordered
-partial sums is exactly the finite correction, omitting index `0`. -/
+partial sums is exactly the finite correction, omitting index $`0`. -/
 theorem sum_Icc_sub_eq_sum (S : Finset ℕ)
     (hab : ∀ n, n ≠ 0 → n ∉ S → a n = b n) {N : ℕ} (hN : S.sup id ≤ N) :
     (∑ n ∈ Icc 1 N, b n) - (∑ n ∈ Icc 1 N, a n) =
@@ -50,7 +53,7 @@ theorem sum_Icc_sub_eq_sum (S : Finset ℕ)
   simp [hab n hn0 this]
 
 /-- Finite changes preserve convergence of ordered partial sums, with the explicit finite
-correction to the limit. No agreement at index `0` is required. -/
+correction to the limit. No agreement at index $`0` is required. -/
 theorem tendsto_sum_Icc_congr_finset_iff [TopologicalSpace G]
     [SeparatelyContinuousAdd G] (S : Finset ℕ)
     (hab : ∀ n, n ≠ 0 → n ∉ S → a n = b n) :

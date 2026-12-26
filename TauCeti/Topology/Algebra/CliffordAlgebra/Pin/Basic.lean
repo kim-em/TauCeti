@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Basic
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Basic
 public import Mathlib.Topology.Algebra.Group.Units
 
+set_option doc.verso true
+
 /-!
 # Continuity of the Spin and Pin inclusions
 
@@ -21,7 +23,7 @@ The Spin inclusion into Pin is continuous for their Clifford-algebra subtype top
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section

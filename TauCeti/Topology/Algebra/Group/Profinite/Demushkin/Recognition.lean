@@ -12,76 +12,87 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.CohomologicalDimension
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.OpenSubgroup
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.EulerCharacteristic.ThreeTerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognising Demushkin groups by the cohomology of their open subgroups
 
-A Demushkin group is a pro-`p` group with finite-dimensional `H¹(G, 𝔽_p)`, one-dimensional
-`H²(G, 𝔽_p)` and a nondegenerate cup product `H¹ × H¹ → H²`. This file proves that the cup product
-condition can be replaced by conditions on the open normal subgroups of index `p`, for a group of
-`p`-cohomological dimension at most `2`, and assembles the resulting recognition criteria
-(NSW (3.9.15), due to Andozhskii and to Dummit–Labute): a topologically finitely generated
-one-relator pro-`p` group `G` with `d(G) > 1` is Demushkin if and only if `cd_p G = 2` and
-`dim H²(N, 𝔽_p) = 1` for every open normal subgroup `N`, if and only if `cd_p G = 2` and
-`d(N) - 2 = [G : N] (d(G) - 2)` for every open normal subgroup `N`; in both criteria `N` may
-range over the open normal subgroups of index `p` only.
+A Demushkin group is a pro-$`p` group with finite-dimensional $`H^1(G, \mathbb{F}_p)`,
+one-dimensional $`H^2(G, \mathbb{F}_p)` and a nondegenerate cup product $`H^1 \times H^1 \to H^2`.
+This file proves that the cup product condition can be replaced by conditions on the open normal
+subgroups of index $`p`, for a group of $`p`-cohomological dimension at most $`2`, and assembles the
+resulting recognition criteria (NSW (3.9.15), due to Andozhskii and to Dummit–Labute): a
+topologically finitely generated one-relator pro-$`p` group $`G` with $`d(G) > 1` is Demushkin if
+and only if $`cd_p G = 2` and $`\dim H^2(N, \mathbb{F}_p) = 1` for every open normal subgroup $`N`,
+if and only if $`cd_p G = 2` and $`d(N) - 2 = [G : N] (d(G) - 2)` for every open normal subgroup
+$`N`; in both criteria $`N` may range over the open normal subgroups of index $`p` only.
 
-The two implications towards `IsDemushkin`, in the namespace `TauCeti.CohomologicalDimensionLE`,
-are:
+The two implications towards {forward_lean (ns := TauCeti.CohomologicalDimensionLE)}`IsDemushkin`,
+in the namespace {name}`TauCeti.CohomologicalDimensionLE`, are:
 
-* if `dim H²(U, 𝔽_p) = 1` for every open normal subgroup `U` of index `p`, then `G` is Demushkin
-  (`isDemushkin_of_finrank_cohomFp_two_openSubgroup_index_eq`);
-* if `d(U) - 2 = [G : U] (d(G) - 2)` for every open normal subgroup `U` of index `p`, where `d` is
-  the topological generator rank, then `G` is Demushkin
-  (`isDemushkin_of_topologicalGeneratorRankNat_openSubgroup_index_eq`).
+* if $`\dim H^2(U, \mathbb{F}_p) = 1` for every open normal subgroup $`U` of index $`p`, then $`G`
+  is Demushkin
+  ({forward (full := TauCeti.CohomologicalDimensionLE.isDemushkin_of_finrank_cohomFp_two_openSubgroup_index_eq)}`isDemushkin_of_finrank_cohomFp_two_openSubgroup_index_eq`);
+* if $`d(U) - 2 = [G : U] (d(G) - 2)` for every open normal subgroup $`U` of index $`p`, where $`d`
+  is the topological generator rank, then $`G` is Demushkin
+  ({forward (full := TauCeti.CohomologicalDimensionLE.isDemushkin_of_topologicalGeneratorRankNat_openSubgroup_index_eq)}`isDemushkin_of_topologicalGeneratorRankNat_openSubgroup_index_eq`).
 
 The second statement reduces to the first through the three-term Euler formula
-`1 - d(U) + dim H²(U, 𝔽_p) = [G : U] (1 - d(G) + dim H²(G, 𝔽_p))`.
+$`1 - d(U) + \dim H^2(U, \mathbb{F}_p) = [G : U] (1 - d(G) + \dim H^2(G, \mathbb{F}_p))`.
 
 The first is a counting argument. Suppose that a nonzero, hence surjective, character
-`χ : G → 𝔽_p` cups trivially with every class of `H¹(G, 𝔽_p)`, and let `U = ker χ`. In the short
-exact sequence `0 → 𝔽_p → E(χ) → 𝔽_p → 0` of the extension module `E(χ)` attached to `χ`, the
-connecting map `H¹(G, 𝔽_p) → H²(G, 𝔽_p)` is the cup product with `χ`, hence zero, and
-`H³(G, 𝔽_p) = 0` because `cd_p G ≤ 2`. So `H²(G, E(χ))` is an extension of `H²(G, 𝔽_p)` by
-`H²(G, 𝔽_p)`, of order `|H²(G, 𝔽_p)|²`. On the other hand `E(χ)` is a quotient of the permutation
-module `Coind_U^G 𝔽_p`, by a kernel killed by `p`, so `H²(G, E(χ))` is a quotient of
-`H²(G, Coind_U^G 𝔽_p) ≅ H²(U, 𝔽_p)` (Shapiro). Hence `|H²(G, 𝔽_p)|² ≤ |H²(U, 𝔽_p)|`
-(`TauCeti.CohomologicalDimensionLE.natCard_H2_sq_le_natCard_H2_ker`), which is impossible when both
-groups have order `p`.
+$`\chi : G \to \mathbb{F}_p` cups trivially with every class of $`H^1(G, \mathbb{F}_p)`, and let
+$`U = \ker \chi`. In the short exact sequence
+$`0 \to \mathbb{F}_p \to E(\chi) \to \mathbb{F}_p \to 0` of the extension module $`E(\chi)` attached
+to $`\chi`, the connecting map $`H^1(G, \mathbb{F}_p) \to H^2(G, \mathbb{F}_p)` is the cup product
+with $`\chi`, hence zero, and $`H^3(G, \mathbb{F}_p) = 0` because $`cd_p G \le 2`. So
+$`H^2(G, E(\chi))` is an extension of $`H^2(G, \mathbb{F}_p)` by $`H^2(G, \mathbb{F}_p)`, of order
+$`|H^2(G, \mathbb{F}_p)|^2`. On the other hand $`E(\chi)` is a quotient of the permutation module
+$`\operatorname{Coind}_U^G \mathbb{F}_p`, by a kernel killed by $`p`, so $`H^2(G, E(\chi))` is a
+quotient of $`H^2(G, \operatorname{Coind}_U^G \mathbb{F}_p) \cong H^2(U, \mathbb{F}_p)` (Shapiro).
+Hence $`|H^2(G, \mathbb{F}_p)|^2 \le |H^2(U, \mathbb{F}_p)|`
+({forward}`TauCeti.CohomologicalDimensionLE.natCard_H2_sq_le_natCard_H2_ker`), which is impossible
+when both groups have order $`p`.
 
-The converse implications, that a Demushkin group satisfies both conditions, rest on Tate's
-theorem `cd_p G = 2` for an infinite Demushkin group and on the open-subgroup theorem of
-`TauCeti/Topology/Algebra/Group/Profinite/Demushkin/OpenSubgroup.lean`: an open subgroup `U` of an
-infinite Demushkin group is Demushkin, so `dim H²(U, 𝔽_p) = 1`, with rank
-`n(U) - 2 = [G : U] (n(G) - 2)`. The hypothesis `d(G) > 1` makes the Demushkin group infinite,
-which excludes `ℤ/2`, the finite Demushkin group, whose `cd_2` is infinite.
+The converse implications, that a Demushkin group satisfies both conditions, rest on Tate's theorem
+$`cd_p G = 2` for an infinite Demushkin group and on the open-subgroup theorem of
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.OpenSubgroup`: an open subgroup $`U` of
+an infinite Demushkin group is Demushkin, so $`\dim H^2(U, \mathbb{F}_p) = 1`, with rank
+$`n(U) - 2 = [G : U] (n(G) - 2)`. The hypothesis $`d(G) > 1` makes the Demushkin group infinite,
+which excludes $`\mathbb{Z}/2`, the finite Demushkin group, whose $`cd_2` is infinite.
 
 ## Main results
 
-* `TauCeti.CohomologicalDimensionLE.natCard_H2_sq_le_natCard_H2_ker`: a surjective character that
-  cups trivially with `H¹(G, 𝔽_p)` has `|H²(G, 𝔽_p)|² ≤ |H²(ker χ, 𝔽_p)|`, when `cd_p G ≤ 2`.
-* `exists_cupFp_ne_zero_of_finrank_cohomFp_two_openSubgroup_index_eq`, in the same namespace: under
-  `dim H²(G, 𝔽_p) = 1` and `dim H²(U, 𝔽_p) = 1` for the subgroups of index `p`, no nonzero class
-  of `H¹(G, 𝔽_p)` cups trivially with all of `H¹(G, 𝔽_p)`.
-* `TauCeti.CohomologicalDimensionLE.isDemushkin_of_finrank_cohomFp_two_openSubgroup_index_eq`:
-  the recognition criterion through `dim H²` of the open normal subgroups of index `p`.
-* `isDemushkin_of_topologicalGeneratorRankNat_openSubgroup_index_eq`, in the same namespace: the
-  recognition criterion through the ranks of the open normal subgroups of index `p`.
-* `TauCeti.isDemushkin_iff_finrank_cohomFp_two_openSubgroup` and
-  `TauCeti.isDemushkin_iff_finrank_cohomFp_two_openSubgroup_index_eq`: **the recognition
-  criterion through `dim H²`**, as an equivalence: `G` is Demushkin if and only if `cd_p G = 2`
-  and `dim H²(U, 𝔽_p) = 1` for every open normal `U`, respectively for every open normal `U` of
-  index `p`. The first does not assume `dim H²(G, 𝔽_p) = 1`, which is the case `U = ⊤`.
-* `TauCeti.isDemushkin_iff_topologicalGeneratorRankNat_openSubgroup` and
-  `TauCeti.isDemushkin_iff_topologicalGeneratorRankNat_openSubgroup_index_eq`: **the recognition
-  criterion through the ranks**, as an equivalence: `G` is Demushkin if and only if `cd_p G = 2`
-  and `d(U) - 2 = [G : U] (d(G) - 2)` for every open normal `U`, respectively for every open
-  normal `U` of index `p`.
+* {forward}`TauCeti.CohomologicalDimensionLE.natCard_H2_sq_le_natCard_H2_ker`: a surjective
+  character that cups trivially with $`H^1(G, \mathbb{F}_p)` has
+  $`|H^2(G, \mathbb{F}_p)|^2 \le |H^2(\ker \chi, \mathbb{F}_p)|`, when $`cd_p G \le 2`.
+* {forward (full := TauCeti.CohomologicalDimensionLE.exists_cupFp_ne_zero_of_finrank_cohomFp_two_openSubgroup_index_eq)}`exists_cupFp_ne_zero_of_finrank_cohomFp_two_openSubgroup_index_eq`,
+  in the same namespace: under $`\dim H^2(G, \mathbb{F}_p) = 1` and $`\dim H^2(U, \mathbb{F}_p) = 1`
+  for the subgroups of index $`p`, no nonzero class of $`H^1(G, \mathbb{F}_p)` cups trivially with
+  all of $`H^1(G, \mathbb{F}_p)`.
+* {forward}`TauCeti.CohomologicalDimensionLE.isDemushkin_of_finrank_cohomFp_two_openSubgroup_index_eq`:
+  the recognition criterion through $`\dim H^2` of the open normal subgroups of index $`p`.
+* {forward (full := TauCeti.CohomologicalDimensionLE.isDemushkin_of_topologicalGeneratorRankNat_openSubgroup_index_eq)}`isDemushkin_of_topologicalGeneratorRankNat_openSubgroup_index_eq`,
+  in the same namespace: the recognition criterion through the ranks of the open normal subgroups of
+  index $`p`.
+* {forward}`TauCeti.isDemushkin_iff_finrank_cohomFp_two_openSubgroup` and
+  {forward}`TauCeti.isDemushkin_iff_finrank_cohomFp_two_openSubgroup_index_eq`: *the recognition
+  criterion through $`\dim H^2`*, as an equivalence: $`G` is Demushkin if and only if $`cd_p G = 2`
+  and $`\dim H^2(U, \mathbb{F}_p) = 1` for every open normal $`U`, respectively for every open
+  normal $`U` of index $`p`. The first does not assume $`\dim H^2(G, \mathbb{F}_p) = 1`, which is
+  the case $`U = \top`.
+* {forward}`TauCeti.isDemushkin_iff_topologicalGeneratorRankNat_openSubgroup` and
+  {forward}`TauCeti.isDemushkin_iff_topologicalGeneratorRankNat_openSubgroup_index_eq`: *the
+  recognition criterion through the ranks*, as an equivalence: $`G` is Demushkin if and only if
+  $`cd_p G = 2` and $`d(U) - 2 = [G : U] (d(G) - 2)` for every open normal $`U`, respectively for
+  every open normal $`U` of index $`p`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.9.15).
-* D. S. Dummit, J. P. Labute, *On a new characterization of Demuškin groups*, Invent. Math. 73
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.9.15).
+* D. S. Dummit, J. P. Labute, _On a new characterization of Demuškin groups_, Invent. Math. 73
   (1983), 413–418.
 -/
 
@@ -108,10 +119,11 @@ variable [DistribMulAction G (ZMod p)] [ContinuousSMul G (ZMod p)]
   (htriv : ∀ (g : G) (x : ZMod p), g • x = x) (hcd : CohomologicalDimensionLE.{u} p G 2)
 include htriv hcd
 
-/-- **A character cupping trivially with `H¹` bounds `H²` of its kernel from below.** Let `G` be a
-profinite group with `cd_p G ≤ 2` and let `χ : G → 𝔽_p` be a surjective continuous character
-with `χ ⌣ y = 0` in `H²(G, 𝔽_p)` for every `y ∈ H¹(G, 𝔽_p)`. Then
-`|H²(G, 𝔽_p)|² ≤ |H²(ker χ, 𝔽_p)|`, when the right-hand side is finite. -/
+/-- *A character cupping trivially with $`H^1` bounds $`H^2` of its kernel from below.* Let
+{lean}`G` be a profinite group with $`cd_p G \le 2` and let $`\chi : G \to \mathbb{F}_p` be a
+surjective continuous character with $`\chi \smile y = 0` in $`H^2(G, \mathbb{F}_p)` for every
+$`y \in H^1(G, \mathbb{F}_p)`. Then $`|H^2(G, \mathbb{F}_p)|^2 \le |H^2(\ker \chi, \mathbb{F}_p)|`,
+when the right-hand side is finite. -/
 theorem natCard_H2_sq_le_natCard_H2_ker (χ : G →ₜ* Multiplicative (ZMod p))
     (hχ : Function.Surjective χ)
     (hcup : ∀ y : H1 G (ZMod p), explicitCup11 G (ZMod p) (ZMod p) (ZMod p) AddMonoidHom.mul
@@ -215,11 +227,13 @@ section Recognition
 variable (hcd : CohomologicalDimensionLE.{u} p G 2)
 include hcd
 
-/-- **`H²` of the subgroups of index `p` makes the cup product nondegenerate.** Let `G` be a
-profinite group with `cd_p G ≤ 2` and `dim H²(G, 𝔽_p) = 1` such that `dim H²(U, 𝔽_p) = 1` for every
-open normal subgroup `U` of index `p`. Then every nonzero `a ∈ H¹(G, 𝔽_p)` has `a ⌣ b ≠ 0` for some
-`b ∈ H¹(G, 𝔽_p)`. Otherwise the character `χ` of `a` would give
-`|H²(G, 𝔽_p)|² ≤ |H²(ker χ, 𝔽_p)|` (`natCard_H2_sq_le_natCard_H2_ker`), that is `p² ≤ p`. -/
+/-- *$`H^2` of the subgroups of index {lean}`p` makes the cup product nondegenerate.* Let {lean}`G`
+be a profinite group with $`cd_p G \le 2` and $`\dim H^2(G, \mathbb{F}_p) = 1` such that
+$`\dim H^2(U, \mathbb{F}_p) = 1` for every open normal subgroup $`U` of index {lean}`p`. Then every
+nonzero $`a \in H^1(G, \mathbb{F}_p)` has $`a \smile b \ne 0` for some
+$`b \in H^1(G, \mathbb{F}_p)`. Otherwise the character $`\chi` of {lean}`a` would give
+$`|H^2(G, \mathbb{F}_p)|^2 \le |H^2(\ker \chi, \mathbb{F}_p)|`
+({name}`natCard_H2_sq_le_natCard_H2_ker`), that is $`p^2 \le p`. -/
 theorem exists_cupFp_ne_zero_of_finrank_cohomFp_two_openSubgroup_index_eq
     (h2 : Module.finrank (ZMod p) (cohomFp p G 2) = 1)
     (hU : ∀ U : OpenSubgroup G, (U : Subgroup G).Normal → (U : Subgroup G).index = p →
@@ -273,11 +287,11 @@ theorem exists_cupFp_ne_zero_of_finrank_cohomFp_two_openSubgroup_index_eq
   have := hp.out.two_le
   nlinarith
 
-/-- **Recognition of Demushkin groups by `H²` of the subgroups of index `p`** (NSW (3.9.15), the
-implication from (ii) to (i), in the sharpened form over the subgroups of index `p`). Let `G` be a
-topologically finitely generated pro-`p` group with `cd_p G ≤ 2` and `dim H²(G, 𝔽_p) = 1`. If
-`dim H²(U, 𝔽_p) = 1` for every open normal subgroup `U` of index `p`, then `G` is a Demushkin
-group. -/
+/-- *Recognition of Demushkin groups by $`H^2` of the subgroups of index {lean}`p`* (NSW (3.9.15),
+the implication from (ii) to (i), in the sharpened form over the subgroups of index {lean}`p`). Let
+{lean}`G` be a topologically finitely generated pro-{lean}`p` group with $`cd_p G \le 2` and
+$`\dim H^2(G, \mathbb{F}_p) = 1`. If $`\dim H^2(U, \mathbb{F}_p) = 1` for every open normal subgroup
+$`U` of index {lean}`p`, then {lean}`G` is a Demushkin group. -/
 theorem isDemushkin_of_finrank_cohomFp_two_openSubgroup_index_eq (hG : IsProP p G)
     (hfg : IsTopologicallyFinitelyGenerated G) (h2 : Module.finrank (ZMod p) (cohomFp p G 2) = 1)
     (hU : ∀ U : OpenSubgroup G, (U : Subgroup G).Normal → (U : Subgroup G).index = p →
@@ -294,11 +308,12 @@ theorem isDemushkin_of_finrank_cohomFp_two_openSubgroup_index_eq (hG : IsProP p 
         obtain ⟨a, ha⟩ := hsep b hb
         exact ⟨a, fun h ↦ ha ((cupFp_eq_zero_comm p G a b).1 h)⟩ }
 
-/-- **Recognition of Demushkin groups by the ranks of the subgroups of index `p`** (NSW (3.9.15),
-the implication from (iii) to (i), in the sharpened form over the subgroups of index `p`). Let `G`
-be a topologically finitely generated pro-`p` group with `cd_p G ≤ 2` and `dim H²(G, 𝔽_p) = 1`. If
-`d(U) - 2 = [G : U] (d(G) - 2)` for every open normal subgroup `U` of index `p`, where `d` is the
-topological generator rank, then `G` is a Demushkin group. -/
+/-- *Recognition of Demushkin groups by the ranks of the subgroups of index {lean}`p`* (NSW
+(3.9.15), the implication from (iii) to (i), in the sharpened form over the subgroups of index
+{lean}`p`). Let {lean}`G` be a topologically finitely generated pro-{lean}`p` group with
+$`cd_p G \le 2` and $`\dim H^2(G, \mathbb{F}_p) = 1`. If $`d(U) - 2 = [G : U] (d(G) - 2)` for every
+open normal subgroup $`U` of index {lean}`p`, where $`d` is the topological generator rank, then
+{lean}`G` is a Demushkin group. -/
 theorem isDemushkin_of_topologicalGeneratorRankNat_openSubgroup_index_eq (hG : IsProP p G)
     (hfg : IsTopologicallyFinitelyGenerated G) (h2 : Module.finrank (ZMod p) (cohomFp p G 2) = 1)
     (hU : ∀ U : OpenSubgroup G, (U : Subgroup G).Normal → (U : Subgroup G).index = p →
@@ -337,11 +352,11 @@ variable (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
 include hG hfg hn
 
 omit h2 in
-/-- **Recognition of Demushkin groups by `H²` of the open normal subgroups, as an equivalence**
-(NSW (3.9.15), (i) ⇔ (ii)). A topologically finitely generated pro-`p` group `G` with `d(G) > 1`
-is a Demushkin group if and only if `cd_p G = 2` and `dim H²(U, 𝔽_p) = 1` for every open normal
-subgroup `U`. The one-relator hypothesis `dim H²(G, 𝔽_p) = 1` of NSW's statement is the case
-`U = ⊤` of the right-hand side, so it is not assumed here. -/
+/-- *Recognition of Demushkin groups by $`H^2` of the open normal subgroups, as an equivalence* (NSW
+(3.9.15), (i) ⇔ (ii)). A topologically finitely generated pro-{lean}`p` group {lean}`G` with
+$`d(G) > 1` is a Demushkin group if and only if $`cd_p G = 2` and $`\dim H^2(U, \mathbb{F}_p) = 1`
+for every open normal subgroup $`U`. The one-relator hypothesis $`\dim H^2(G, \mathbb{F}_p) = 1` of
+NSW's statement is the case $`U = \top` of the right-hand side, so it is not assumed here. -/
 theorem isDemushkin_iff_finrank_cohomFp_two_openSubgroup :
     IsDemushkin p G ↔ cohomologicalDimensionAt.{u} p G = 2 ∧
       ∀ U : OpenSubgroup G, (U : Subgroup G).Normal →
@@ -360,10 +375,11 @@ theorem isDemushkin_iff_finrank_cohomFp_two_openSubgroup :
 
 include h2
 
-/-- **Recognition of Demushkin groups by `H²` of the subgroups of index `p`, as an equivalence**
-(NSW (3.9.15), (i) ⇔ (ii), in the sharpened form over the subgroups of index `p`). A topologically
-finitely generated one-relator pro-`p` group `G` with `d(G) > 1` is a Demushkin group if and only
-if `cd_p G = 2` and `dim H²(U, 𝔽_p) = 1` for every open normal subgroup `U` of index `p`. -/
+/-- *Recognition of Demushkin groups by $`H^2` of the subgroups of index {lean}`p`, as an
+equivalence* (NSW (3.9.15), (i) ⇔ (ii), in the sharpened form over the subgroups of index
+{lean}`p`). A topologically finitely generated one-relator pro-{lean}`p` group {lean}`G` with
+$`d(G) > 1` is a Demushkin group if and only if $`cd_p G = 2` and $`\dim H^2(U, \mathbb{F}_p) = 1`
+for every open normal subgroup $`U` of index {lean}`p`. -/
 theorem isDemushkin_iff_finrank_cohomFp_two_openSubgroup_index_eq :
     IsDemushkin p G ↔ cohomologicalDimensionAt.{u} p G = 2 ∧
       ∀ U : OpenSubgroup G, (U : Subgroup G).Normal → (U : Subgroup G).index = p →
@@ -374,10 +390,10 @@ theorem isDemushkin_iff_finrank_cohomFp_two_openSubgroup_index_eq :
   obtain ⟨hcd, hU⟩ := (isDemushkin_iff_finrank_cohomFp_two_openSubgroup hG hfg hn).1 hD
   exact ⟨hcd, fun U hUn _ ↦ hU U hUn⟩
 
-/-- **Recognition of Demushkin groups by the ranks of the open normal subgroups, as an
-equivalence** (NSW (3.9.15), (i) ⇔ (iii)). A topologically finitely generated one-relator pro-`p`
-group `G` with `d(G) > 1` is a Demushkin group if and only if `cd_p G = 2` and
-`d(U) - 2 = [G : U] (d(G) - 2)` for every open normal subgroup `U`. -/
+/-- *Recognition of Demushkin groups by the ranks of the open normal subgroups, as an equivalence*
+(NSW (3.9.15), (i) ⇔ (iii)). A topologically finitely generated one-relator pro-{lean}`p` group
+{lean}`G` with $`d(G) > 1` is a Demushkin group if and only if $`cd_p G = 2` and
+$`d(U) - 2 = [G : U] (d(G) - 2)` for every open normal subgroup $`U`. -/
 theorem isDemushkin_iff_topologicalGeneratorRankNat_openSubgroup :
     IsDemushkin p G ↔ cohomologicalDimensionAt.{u} p G = 2 ∧
       ∀ U : OpenSubgroup G, (U : Subgroup G).Normal →
@@ -396,11 +412,11 @@ theorem isDemushkin_iff_topologicalGeneratorRankNat_openSubgroup :
   -- the two proofs of topological finite generation agree by proof irrelevance
   exact h
 
-/-- **Recognition of Demushkin groups by the ranks of the subgroups of index `p`, as an
-equivalence** (NSW (3.9.15), (i) ⇔ (iii), in the sharpened form over the subgroups of index `p`).
-A topologically finitely generated one-relator pro-`p` group `G` with `d(G) > 1` is a Demushkin
-group if and only if `cd_p G = 2` and `d(U) - 2 = p (d(G) - 2)` for every open normal subgroup
-`U` of index `p`. -/
+/-- *Recognition of Demushkin groups by the ranks of the subgroups of index {lean}`p`, as an
+equivalence* (NSW (3.9.15), (i) ⇔ (iii), in the sharpened form over the subgroups of index
+{lean}`p`). A topologically finitely generated one-relator pro-{lean}`p` group {lean}`G` with
+$`d(G) > 1` is a Demushkin group if and only if $`cd_p G = 2` and $`d(U) - 2 = p(d(G) - 2)` for
+every open normal subgroup $`U` of index {lean}`p`. -/
 theorem isDemushkin_iff_topologicalGeneratorRankNat_openSubgroup_index_eq :
     IsDemushkin p G ↔ cohomologicalDimensionAt.{u} p G = 2 ∧
       ∀ U : OpenSubgroup G, (U : Subgroup G).Normal → (U : Subgroup G).index = p →

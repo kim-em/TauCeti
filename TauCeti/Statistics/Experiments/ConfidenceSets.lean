@@ -26,8 +26,8 @@ $`\theta` on $`\{x \mid \theta \notin C(x)\}`.
 
 ## Main definitions
 
-* `TauCeti.HasConfidenceCoverage P C α`: $`C` has coverage $`1 - \alpha`. It is used through
-  {forward}`TauCeti.hasConfidenceCoverage_iff`, the constructor
+* {forward}`TauCeti.HasConfidenceCoverage` of $`P`, $`C` and $`\alpha`: $`C` has coverage
+  $`1 - \alpha`. It is used through {forward}`TauCeti.hasConfidenceCoverage_iff`, the constructor
   {forward}`TauCeti.HasConfidenceCoverage.mk` and the accessors
   {forward}`TauCeti.HasConfidenceCoverage.measurableSet` and
   {forward}`TauCeti.HasConfidenceCoverage.le_measureReal`.

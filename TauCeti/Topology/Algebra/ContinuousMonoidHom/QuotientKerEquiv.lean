@@ -10,14 +10,18 @@ public import Mathlib.Topology.Maps.Strict.Group
 
 import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological first isomorphism theorem
 
-A surjective strict homomorphism of topological groups `f : G →* H` induces an isomorphism of
-topological groups `G ⧸ f.ker ≃ₜ* H`: the kernel lift of a strict homomorphism is an embedding
-(Mathlib's `MonoidHom.isStrictMap_iff_isEmbedding_kerLift`), and a surjective embedding is a
-homeomorphism. This is Mathlib's `ContinuousMulEquiv.quotientKerEquivRange` with the range
+A surjective strict homomorphism of topological groups $`f`, a monoid homomorphism from $`G` to
+$`H`, induces an isomorphism of topological groups $`G / \ker(f) \simeq_{\mathrm{t}*} H`: the kernel
+lift of a strict homomorphism is an embedding (Mathlib's
+{name}`MonoidHom.isStrictMap_iff_isEmbedding_kerLift`), and a surjective embedding is a
+homeomorphism. This is Mathlib's {name}`ContinuousMulEquiv.quotientKerEquivRange` with the range
 replaced by the whole target.
 
 A continuous surjection from a compact group to a Hausdorff group is a closed map, hence strict,
@@ -28,26 +32,27 @@ target. So the quotient of its source by its kernel is compact when the target i
 
 ## Main definitions
 
-* `ContinuousMulEquiv.quotientKerEquivOfSurjective` and
-  `ContinuousAddEquiv.quotientKerEquivOfSurjective`: the isomorphism `G ⧸ f.ker ≃ₜ* H` induced by
-  a surjective strict homomorphism `f`, with the evaluation lemmas
-  `quotientKerEquivOfSurjective_apply_mk` and `quotientKerEquivOfSurjective_symm_apply`.
-* `ContinuousMonoidHom.quotientKerEquivOfSurjective`: the case of a continuous surjection from a
-  compact group to a Hausdorff group.
-* `MonoidHom.compactSpace_quotient_ker_of_isOpenMap` and
-  `AddMonoidHom.compactSpace_quotient_ker_of_isOpenMap`: the quotient by the kernel of a continuous
-  open homomorphism is compact when the target is.
+* {forward}`ContinuousMulEquiv.quotientKerEquivOfSurjective` and
+  {forward}`ContinuousAddEquiv.quotientKerEquivOfSurjective`: the isomorphism
+  $`G / \ker(f) \simeq_{\mathrm{t}*} H` induced by a surjective strict homomorphism $`f`, with the
+  evaluation lemmas {forward}`ContinuousMulEquiv.quotientKerEquivOfSurjective_apply_mk` and
+  {forward}`ContinuousMulEquiv.quotientKerEquivOfSurjective_symm_apply`.
+* {forward}`ContinuousMonoidHom.quotientKerEquivOfSurjective`: the case of a continuous surjection
+  from a compact group to a Hausdorff group.
+* {forward}`MonoidHom.compactSpace_quotient_ker_of_isOpenMap` and
+  {forward}`AddMonoidHom.compactSpace_quotient_ker_of_isOpenMap`: the quotient by the kernel of a
+  continuous open homomorphism is compact when the target is.
 
 ## Main statements
 
-* `TauCeti.QuotientGroup.continuous_rangeKerLift` and
-  `TauCeti.QuotientAddGroup.continuous_rangeKerLift`: the kernel lift `G ⧸ f.ker →* f.range` of a
-  continuous homomorphism is continuous, for the quotient topology on the source and the subspace
-  topology on the range.
+* {forward}`TauCeti.QuotientGroup.continuous_rangeKerLift` and
+  {forward}`TauCeti.QuotientAddGroup.continuous_rangeKerLift`: the kernel lift (a monoid
+  homomorphism from $`G / \ker(f)` to $`\operatorname{range}(f)`) of a continuous homomorphism is
+  continuous, for the quotient topology on the source and the subspace topology on the range.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapters 1–4, Springer (1989), Chapter III (Topological
+* N. Bourbaki, _General Topology_, Chapters 1–4, Springer (1989), Chapter III (Topological
   groups), § 2 (Subgroups, quotient groups, homomorphisms of topological groups).
 -/
 
@@ -61,18 +66,18 @@ variable {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpac
   (f : G →* H)
 
 variable {f} in
-/-- The topological first isomorphism to the range sends the class of `x` to `f x`. -/
+/-- The topological first isomorphism to the range sends the class of {lean}`x` to {lean}`f x`. -/
 @[to_additive (attr := simp) /-- The topological first isomorphism to the range sends the
-class of `x` to `f x`. -/]
+class of {lean}`x` to {lean}`f x`. -/]
 theorem quotientKerEquivRange_apply_mk (hf : IsStrictMap f) (x : G) :
     quotientKerEquivRange hf (x : G ⧸ f.ker) = ⟨f x, x, rfl⟩ := by
   -- The strictness proof supplies continuity; the underlying `toMulEquiv` is the algebraic one.
   exact TauCeti.QuotientGroup.quotientKerEquivRange_apply_mk f x
 
-/-- **The first isomorphism theorem for a surjective strict homomorphism** of topological groups:
-`G ⧸ f.ker ≃ₜ* H`. -/
-@[to_additive /-- **The first isomorphism theorem for a surjective strict homomorphism** of
-topological additive groups: `G ⧸ f.ker ≃ₜ+ H`. -/]
+/-- *The first isomorphism theorem for a surjective strict homomorphism* of topological groups:
+{lean}`G ⧸ f.ker ≃ₜ* H`. -/
+@[to_additive /-- *The first isomorphism theorem for a surjective strict homomorphism* of
+topological additive groups: {lean}`G ⧸ f.ker ≃ₜ+ H`. -/]
 noncomputable def quotientKerEquivOfSurjective (hf : IsStrictMap f) (hs : Function.Surjective f) :
     G ⧸ f.ker ≃ₜ* H :=
   -- The kernel lift of a strict homomorphism is an embedding, and it is surjective because `f` is.
@@ -84,18 +89,18 @@ noncomputable def quotientKerEquivOfSurjective (hf : IsStrictMap f) (hs : Functi
       simp only [h, Equiv.toFun_as_coe, Homeomorph.coe_toEquiv,
         IsEmbedding.toHomeomorphOfSurjective_apply, map_mul] }
 
-/-- The quotient isomorphism evaluates on the class of `x` as `f x`. -/
-@[to_additive (attr := simp) /-- The quotient isomorphism evaluates on the class of `x` as
-`f x`. -/]
+/-- The quotient isomorphism evaluates on the class of {lean}`x` as {lean}`f x`. -/
+@[to_additive (attr := simp) /-- The quotient isomorphism evaluates on the class of {lean}`x` as
+{lean}`f x`. -/]
 theorem quotientKerEquivOfSurjective_apply_mk (hf : IsStrictMap f) (hs : Function.Surjective f)
     (x : G) : quotientKerEquivOfSurjective f hf hs (x : G ⧸ f.ker) = f x := by
   rw [quotientKerEquivOfSurjective]
   simp only [coe_mk, MulEquiv.coe_mk, Homeomorph.coe_toEquiv,
     IsEmbedding.toHomeomorphOfSurjective_apply, QuotientGroup.kerLift_mk]
 
-/-- The inverse of the quotient isomorphism sends `f x` to the class of `x`. -/
-@[to_additive (attr := simp) /-- The inverse of the quotient isomorphism sends `f x` to the class
-of `x`. -/]
+/-- The inverse of the quotient isomorphism sends {lean}`f x` to the class of {lean}`x`. -/
+@[to_additive (attr := simp) /-- The inverse of the quotient isomorphism sends {lean}`f x` to the
+class of {lean}`x`. -/]
 theorem quotientKerEquivOfSurjective_symm_apply (hf : IsStrictMap f) (hs : Function.Surjective f)
     (x : G) : (quotientKerEquivOfSurjective f hf hs).symm (f x) = (x : G ⧸ f.ker) := by
   rw [← quotientKerEquivOfSurjective_apply_mk f hf hs x, symm_apply_apply]
@@ -115,14 +120,15 @@ noncomputable def quotientKerEquivOfSurjective : (G ⧸ (f : G →* H).ker) ≃�
   ContinuousMulEquiv.quotientKerEquivOfSurjective (f : G →* H)
     (f.continuous.isClosedMap.isStrictMap f.continuous) hf
 
-/-- The topological first isomorphism theorem sends the class of `x` to `f x`. -/
+/-- The topological first isomorphism theorem sends the class of {lean}`x` to {lean}`f x`. -/
 @[simp]
 theorem quotientKerEquivOfSurjective_apply_mk (x : G) :
     f.quotientKerEquivOfSurjective hf (QuotientGroup.mk x) = f x := by
   rw [quotientKerEquivOfSurjective, ContinuousMulEquiv.quotientKerEquivOfSurjective_apply_mk,
     MonoidHom.coe_ofClass]
 
-/-- The inverse of the topological first isomorphism theorem sends `f x` to the class of `x`. -/
+/-- The inverse of the topological first isomorphism theorem sends {lean}`f x` to the class of
+{lean}`x`. -/
 @[simp]
 theorem quotientKerEquivOfSurjective_symm_apply (x : G) :
     (f.quotientKerEquivOfSurjective hf).symm (f x) = QuotientGroup.mk x := by
@@ -155,8 +161,8 @@ namespace TauCeti.QuotientGroup
 
 variable {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace H]
 
-/-- The kernel lift `G ⧸ f.ker →* f.range` of a continuous homomorphism `f` is continuous, for the
-quotient topology on the source and the subspace topology on the range. -/
+/-- The kernel lift {lean}`G ⧸ f.ker →* f.range` of a continuous homomorphism {lean}`f` is
+continuous, for the quotient topology on the source and the subspace topology on the range. -/
 @[to_additive TauCeti.QuotientAddGroup.continuous_rangeKerLift
   /-- The kernel lift `G ⧸ f.ker →+ f.range` of a continuous additive homomorphism `f` is
   continuous, for the quotient topology on the source and the subspace topology on the range. -/]

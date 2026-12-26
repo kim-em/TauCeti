@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.Algebra.Group.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Real-indexed filtrations of topological groups
 
@@ -21,8 +23,8 @@ An index is a jump when at least one of these limits differs from the step at th
 
 ## References
 
-* S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local fields*,
-  J. London Math. Soc. (2) **112** (2025), e70402, §2.
+* S.-H. Hyeon, _The m-step solvable anabelian geometry of mixed-characteristic local fields_,
+  J. London Math. Soc. (2) *112* (2025), e70402, §2.
 -/
 
 public section
@@ -80,8 +82,8 @@ instance (F : GroupFiltration G) (u : ℝ) : (F u).Normal :=
 
 variable (F : GroupFiltration G)
 
-/-- The left limit of a filtration at `u` is the intersection of its steps at indices below
-`u`. -/
+/-- The left limit of a filtration at {lean}`u` is the intersection of its steps at indices below
+{lean}`u`. -/
 def lowerLimit (u : ℝ) : Subgroup G :=
   ⨅ v : Set.Iio u, F v
 
@@ -99,7 +101,7 @@ instance (u : ℝ) : (F.lowerLimit u).Normal := by
   rw [lowerLimit]
   exact Subgroup.normal_iInf_normal fun v ↦ inferInstance
 
-/-- The step at `u` is contained in its left limit. -/
+/-- The step at {lean}`u` is contained in its left limit. -/
 theorem le_lowerLimit (u : ℝ) : F u ≤ F.lowerLimit u :=
   fun _ hx ↦ (F.mem_lowerLimit).mpr fun _ hv ↦ F.antitone hv.le hx
 
@@ -107,8 +109,8 @@ section TopologicalGroup
 
 variable [IsTopologicalGroup G]
 
-/-- The right limit of a filtration at `u` is the closure of the union of its steps at indices
-above `u`. -/
+/-- The right limit of a filtration at {lean}`u` is the closure of the union of its steps at indices
+above {lean}`u`. -/
 def upperLimit (u : ℝ) : Subgroup G :=
   (⨆ v : Set.Ioi u, F v).topologicalClosure
 
@@ -129,11 +131,11 @@ theorem isClosed_upperLimit (u : ℝ) : IsClosed (F.upperLimit u : Set G) :=
 instance (u : ℝ) : (F.upperLimit u).Normal :=
   Subgroup.is_normal_topologicalClosure _
 
-/-- Every later step is contained in the right limit at `u`. -/
+/-- Every later step is contained in the right limit at {lean}`u`. -/
 theorem le_upperLimit {u v : ℝ} (h : u < v) : F v ≤ F.upperLimit u :=
   (le_iSup (fun w : Set.Ioi u ↦ F w) ⟨v, h⟩).trans (Subgroup.le_topologicalClosure _)
 
-/-- The right limit at `u` is contained in the step at `u`. -/
+/-- The right limit at {lean}`u` is contained in the step at {lean}`u`. -/
 theorem upperLimit_le (u : ℝ) : F.upperLimit u ≤ F u :=
   Subgroup.topologicalClosure_minimal _ (iSup_le fun v ↦ F.antitone v.property.le) (F.isClosed u)
 

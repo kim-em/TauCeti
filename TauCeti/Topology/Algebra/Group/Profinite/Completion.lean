@@ -9,52 +9,62 @@ public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Completion
 public import TauCeti.Algebra.Group.Subgroup.Ker
 public import TauCeti.Topology.Algebra.Group.Profinite.FiniteQuotients
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of profinite completion
 
 This file restates the categorical universal property of Mathlib's profinite completion for
-unbundled groups and continuous monoid homomorphisms. It also proves that the canonical map from
-a finite group to its profinite completion is bijective, so that the unit of Mathlib's completion
+unbundled groups and continuous monoid homomorphisms. It also proves that the canonical map from a
+finite group to its profinite completion is bijective, so that the unit of Mathlib's completion
 adjunction is an isomorphism at a finite group
-(`ProfiniteGrp.ProfiniteCompletion.isIso_adjunction_unit_app`), and exposes the projections of the
-profinite completion onto the finite quotients it is the limit of.
+({forward}`ProfiniteGrp.ProfiniteCompletion.isIso_adjunction_unit_app`), and exposes the projections
+of the profinite completion onto the finite quotients it is the limit of.
 
-The correspondence `continuousMonoidHomEquiv` allows the group and the profinite target to live
-in independent universes, unlike Mathlib's single-universe adjunction
-`ProfiniteGrp.ProfiniteCompletion.homEquiv`; this is what lets a fixed universe-polymorphic
-completion, such as the profinite integers, map to profinite groups in any universe.
+The correspondence
+{forward (full := TauCeti.ProfiniteCompletion.continuousMonoidHomEquiv)}`continuousMonoidHomEquiv`
+allows the group and the profinite target to live in independent universes, unlike Mathlib's
+single-universe adjunction {name}`ProfiniteGrp.ProfiniteCompletion.homEquiv`; this is what lets a
+fixed universe-polymorphic completion, such as the profinite integers, map to profinite groups in
+any universe.
 
 A continuous homomorphism out of the completion is surjective onto a Hausdorff target when it has
-dense range on `G` (`surjective_continuousMonoidHom_of_denseRange`), and injective when every
-finite-index normal subgroup of `G` contains the elements sent near `1`
-(`injective_continuousMonoidHom_of_forall_exists_nhds_one_comap_le`).
+dense range on $`G`
+({forward (full := TauCeti.ProfiniteCompletion.surjective_continuousMonoidHom_of_denseRange)}`surjective_continuousMonoidHom_of_denseRange`),
+and injective when every finite-index normal subgroup of $`G` contains the elements sent near $`1`
+({forward (full := TauCeti.ProfiniteCompletion.injective_continuousMonoidHom_of_forall_exists_nhds_one_comap_le)}`injective_continuousMonoidHom_of_forall_exists_nhds_one_comap_le`).
 
-The continuous finite quotients of the completion are exactly the finite quotients of `G`
-(`isFiniteContinuousQuotient_iff_exists_surjective`), and the completion of a finitely generated
-group is topologically finitely generated (`isTopologicallyFinitelyGenerated`). Through the
-finite-quotient determinacy of topologically finitely generated profinite groups this gives the
-theorem of Dixon, Formanek, Poland and Ribes: two finitely generated groups with the same finite
-quotients have topologically isomorphic profinite completions
-(`nonempty_continuousMulEquiv_of_forall_exists_surjective_iff`); in fact finite generation of one
-of the two groups suffices.
+The continuous finite quotients of the completion are exactly the finite quotients of $`G`
+({forward (full := TauCeti.ProfiniteCompletion.isFiniteContinuousQuotient_iff_exists_surjective)}`isFiniteContinuousQuotient_iff_exists_surjective`),
+and the completion of a finitely generated group is topologically finitely generated
+({forward (full := TauCeti.ProfiniteCompletion.isTopologicallyFinitelyGenerated)}`isTopologicallyFinitelyGenerated`).
+Through the finite-quotient determinacy of topologically finitely generated profinite groups this
+gives the theorem of Dixon, Formanek, Poland and Ribes: two finitely generated groups with the same
+finite quotients have topologically isomorphic profinite completions
+({forward (full := TauCeti.ProfiniteCompletion.nonempty_continuousMulEquiv_of_forall_exists_surjective_iff)}`nonempty_continuousMulEquiv_of_forall_exists_surjective_iff`);
+in fact finite generation of one of the two groups suffices.
 
-A family `𝒩` of finite-index normal subgroups of `G` defines a coarser completion
-`lim_{N ∈ 𝒩} G ⧸ N`, such as the congruence completion of an arithmetic group, and the profinite
-completion maps to it through its coordinates at the members of `𝒩`. The kernel of this
-comparison is `familyKernel G 𝒩`, a closed normal subgroup which is the intersection of the
-closures of the members of `𝒩` (`familyKernel_eq_iInf_topologicalClosure`). For a nonempty
-downward directed family it is trivial exactly when every finite-index subgroup of `G` contains a
-member of `𝒩` (`familyKernel_eq_bot_iff_forall_finiteIndex`).
+A family $`\mathcal{N}` of finite-index normal subgroups of $`G` defines a coarser completion
+$`\lim_{N \in \mathcal{N}} G / N`, such as the congruence completion of an arithmetic group, and the
+profinite completion maps to it through its coordinates at the members of $`\mathcal{N}`. The kernel
+of this comparison is {forward (full := TauCeti.ProfiniteCompletion.familyKernel)}`familyKernel` of
+$`G` and $`\mathcal{N}` (written familyKernel G 𝒩), a closed normal subgroup which is the
+intersection of the closures of the members of $`\mathcal{N}`
+({forward (full := TauCeti.ProfiniteCompletion.familyKernel_eq_iInf_topologicalClosure)}`familyKernel_eq_iInf_topologicalClosure`).
+For a nonempty downward directed family it is trivial exactly when every finite-index subgroup of
+$`G` contains a member of $`\mathcal{N}`
+({forward (full := TauCeti.ProfiniteCompletion.familyKernel_eq_bot_iff_forall_finiteIndex)}`familyKernel_eq_bot_iff_forall_finiteIndex`).
 
 ## References
 
 * J. D. Dixon, E. W. Formanek, J. C. Poland and L. Ribes, *Profinite completions and isomorphic
   finite quotients*, J. Pure Appl. Algebra 23 (1982), 227–231.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 3.2.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 3.2.
 * H. Bass, J. Milnor and J.-P. Serre, *Solution of the congruence subgroup problem for
-  `SLₙ (n ≥ 3)` and `Sp₂ₙ (n ≥ 2)`*, Publ. Math. IHÉS 33 (1967), §14, for the kernel of the
-  comparison with a coarser completion.
+  $`\operatorname{SL}_n (n \ge 3)` and $`\operatorname{Sp}_{2n} (n \ge 2)`*, Publ. Math. IHÉS 33
+  (1967), §14, for the kernel of the comparison with a coarser completion.
 -/
 
 public section
@@ -97,8 +107,8 @@ theorem etaFn_bijective_of_finite [Finite G] :
   rw [(Set.finite_range _).isClosed.closure_eq] at hx
   exact hx
 
-/-- The projection from the profinite completion of `G` onto its finite quotient indexed by the
-finite-index normal subgroup `H`. -/
+/-- The projection from the profinite completion of {lean}`G` onto its finite quotient indexed by
+the finite-index normal subgroup {lean}`H`. -/
 def coordinateHom (H : FiniteIndexNormalSubgroup G) :
     ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G) →* G ⧸ H.toSubgroup := by
   let f := ((ProfiniteGrp.limitCone
@@ -108,8 +118,8 @@ def coordinateHom (H : FiniteIndexNormalSubgroup G) :
   change ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G) →* G ⧸ H.toSubgroup at f
   exact f
 
-/-- The projection onto the finite quotient by `H` evaluates the underlying compatible family of
-cosets at `H`. -/
+/-- The projection onto the finite quotient by {lean}`H` evaluates the underlying compatible family
+of cosets at {lean}`H`. -/
 @[simp]
 theorem coordinateHom_apply (H : FiniteIndexNormalSubgroup G)
     (x : ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G)) :
@@ -118,7 +128,7 @@ theorem coordinateHom_apply (H : FiniteIndexNormalSubgroup G)
   -- this opaque theorem so that `coordinateHom` itself stays unexposed.
   (rfl)
 
-/-- The `H`-coordinate of the canonical image of `g` is its coset modulo `H`. -/
+/-- The {lean}`H`-coordinate of the canonical image of {lean}`g` is its coset modulo {lean}`H`. -/
 -- The priority keeps this specialization ahead of `coordinateHom_apply`, which would otherwise
 -- rewrite its left-hand side to the raw coordinate of the canonical image.
 @[simp high]
@@ -139,9 +149,10 @@ theorem continuous_coordinateHom (H : FiniteIndexNormalSubgroup G) :
     (ProfiniteGrp.ProfiniteCompletion.diagram (GrpCat.of G))).π.app H).hom.continuous_toFun
 
 variable {G P} in
-/-- The continuous homomorphism from the profinite completion of `G` to the limit of the finite
-quotients of `P` induced by `f : G →* P`: its coordinate at an open normal subgroup `U` is the
-coordinate of the completion at the preimage of `U`, pushed forward along `f`. -/
+/-- The continuous homomorphism from the profinite completion of {lean}`G` to the limit of the
+finite quotients of {lean}`P` induced by {lean}`f : G →* P`: its coordinate at an open normal
+subgroup $`U` is the coordinate of the completion at the preimage of $`U`, pushed forward along
+{lean}`f`. -/
 private def liftToLimit (f : G →* P) :
     ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G) →ₜ*
       ProfiniteGrp.limit (ProfiniteGrp.diagram (ProfiniteGrp.of P)) where
@@ -171,8 +182,8 @@ private def liftToLimit (f : G →* P) :
       (f := QuotientGroup.map H.toSubgroup U.toSubgroup f fun _ h ↦ h)).comp hc
 
 variable {G P} in
-/-- The continuous extension of `f : G →* P` to the profinite completion of `G`, read back into
-`P` through its presentation as the limit of its finite quotients. -/
+/-- The continuous extension of {lean}`f : G →* P` to the profinite completion of {lean}`G`, read
+back into {lean}`P` through its presentation as the limit of its finite quotients. -/
 private noncomputable def liftAux (f : G →* P) :
     ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G) →ₜ* P :=
   ContinuousMonoidHom.comp
@@ -181,7 +192,7 @@ private noncomputable def liftAux (f : G →* P) :
     (liftToLimit f)
 
 variable {G P} in
-/-- The continuous extension of `f` agrees with `f` on the original group. -/
+/-- The continuous extension of {lean}`f` agrees with {lean}`f` on the original group. -/
 private theorem liftAux_etaFn (f : G →* P) (g : G) :
     liftAux f (ProfiniteGrp.ProfiniteCompletion.etaFn (GrpCat.of G) g) = f g := by
   -- Unfold `liftAux` to the inverse of the limit presentation applied to `liftToLimit f`.
@@ -191,9 +202,9 @@ private theorem liftAux_etaFn (f : G →* P) (g : G) :
   -- Both sides are the family of cosets of `f g`.
   rfl
 
-/-- Continuous homomorphisms from the profinite completion of `G` to a profinite group `P`
-correspond to abstract homomorphisms from `G` to `P`, by restriction along the canonical map.
-The target `P` may live in a different universe from `G`. -/
+/-- Continuous homomorphisms from the profinite completion of {lean}`G` to a profinite group
+{lean}`P` correspond to abstract homomorphisms from {lean}`G` to {lean}`P`, by restriction along the
+canonical map. The target {lean}`P` may live in a different universe from {lean}`G`. -/
 -- Mathlib's adjunction `ProfiniteGrp.ProfiniteCompletion.homEquiv` is stated within one universe,
 -- so the inverse is built from the presentation of `P` as the limit of its finite quotients,
 -- Mathlib's `ProfiniteGrp.continuousMulEquivLimittoFiniteQuotientFunctor`.
@@ -221,9 +232,9 @@ theorem continuousMonoidHomEquiv_symm_apply_etaFn (f : G →* P) (g : G) :
       (ProfiniteGrp.ProfiniteCompletion.etaFn (GrpCat.of G) g) = f g :=
   liftAux_etaFn f g
 
-/-- A continuous homomorphism from the profinite completion of `G` to a Hausdorff topological
-monoid is surjective as soon as its restriction to the canonical image of `G` has dense range: its
-image is compact, hence closed. -/
+/-- A continuous homomorphism from the profinite completion of {lean}`G` to a Hausdorff topological
+monoid is surjective as soon as its restriction to the canonical image of {lean}`G` has dense range:
+its image is compact, hence closed. -/
 theorem surjective_continuousMonoidHom_of_denseRange
     {Q : Type v} [Monoid Q] [TopologicalSpace Q] [T2Space Q]
     (F : ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G) →ₜ* Q)
@@ -235,10 +246,10 @@ theorem surjective_continuousMonoidHom_of_denseRange
   rintro _ ⟨g, rfl⟩
   exact ⟨_, rfl⟩
 
-/-- **Injectivity criterion for maps out of a profinite completion.** A continuous homomorphism
-`F` from the profinite completion of `G` to a topological monoid is injective if every
-finite-index normal subgroup `H` of `G` contains every `g` that `F` maps into some fixed
-neighbourhood of `1`. -/
+/-- *Injectivity criterion for maps out of a profinite completion.* A continuous homomorphism
+{lean}`F` from the profinite completion of {lean}`G` to a topological monoid is injective if every
+finite-index normal subgroup $`H` of {lean}`G` contains every $`g` that {lean}`F` maps into some
+fixed neighbourhood of $`1`. -/
 theorem injective_continuousMonoidHom_of_forall_exists_nhds_one_comap_le
     {Q : Type v} [Monoid Q] [TopologicalSpace Q]
     (F : ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G) →ₜ* Q)
@@ -265,9 +276,9 @@ section FiniteQuotients
 
 variable {G}
 
-/-- **The continuous finite quotients of the profinite completion are the finite quotients of the
-group.** A finite group `Q` occurs as a continuous finite quotient of the profinite completion of
-`G` exactly when there is a surjective homomorphism `G →* Q`. -/
+/-- *The continuous finite quotients of the profinite completion are the finite quotients of the
+group.* A finite group {lean}`Q` occurs as a continuous finite quotient of the profinite completion
+of {lean}`G` exactly when there is a surjective homomorphism {lean}`G →* Q`. -/
 theorem isFiniteContinuousQuotient_iff_exists_surjective {Q : Type u} [Group Q] [Finite Q] :
     IsFiniteContinuousQuotient (ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G)) Q ↔
       ∃ f : G →* Q, Function.Surjective f := by
@@ -297,7 +308,7 @@ theorem isFiniteContinuousQuotient_iff_exists_surjective {Q : Type u} [Group Q] 
     exact ⟨_, continuousMonoidHomEquiv_symm_apply_etaFn G Q f g⟩
 
 /-- The profinite completion of a finitely generated group is topologically finitely generated:
-the canonical image of `G` is dense. -/
+the canonical image of {lean}`G` is dense. -/
 theorem isTopologicallyFinitelyGenerated [Group.FG G] :
     IsTopologicallyFinitelyGenerated
       (ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G)) := by
@@ -313,10 +324,11 @@ theorem isTopologicallyFinitelyGenerated [Group.FG G] :
   rw [hη]
   exact ProfiniteGrp.ProfiniteCompletion.denseRange _
 
-/-- **Finitely generated groups with the same finite quotients have isomorphic profinite
-completions** (Dixon, Formanek, Poland and Ribes). If `G` is finitely generated and every finite
-group is a quotient of `G` exactly when it is a quotient of `H`, then the profinite completions of
-`G` and `H` are topologically isomorphic. No finiteness hypothesis is placed on `H`. -/
+/-- *Finitely generated groups with the same finite quotients have isomorphic profinite completions*
+(Dixon, Formanek, Poland and Ribes). If {lean}`G` is finitely generated and every finite group is a
+quotient of {lean}`G` exactly when it is a quotient of {lean}`H`, then the profinite completions of
+{lean}`G` and {lean}`H` are topologically isomorphic. No finiteness hypothesis is placed on
+{lean}`H`. -/
 theorem nonempty_continuousMulEquiv_of_forall_exists_surjective_iff {H : Type u} [Group H]
     [Group.FG G]
     (h : ∀ (Q : Type u) [Group Q] [Finite Q],
@@ -336,13 +348,15 @@ section FamilyKernel
 
 /-! ### Completion relative to a family of finite-index normal subgroups
 
-A family `𝒩` of finite-index normal subgroups of `G` defines the coarser completion
-`lim_{N ∈ 𝒩} G ⧸ N`; the profinite completion maps onto it through its coordinates at the
-members of `𝒩`. The kernel of that comparison is `familyKernel G 𝒩`. -/
+A family $`\mathcal{N}` of finite-index normal subgroups of $`G` defines the coarser completion
+$`\lim_{N \in \mathcal{N}} G / N`; the profinite completion maps onto it through its coordinates at
+the members of $`\mathcal{N}`. The kernel of that comparison is
+{forward (full := TauCeti.ProfiniteCompletion.familyKernel)}`familyKernel` of $`G` and
+$`\mathcal{N}` (written familyKernel G 𝒩). -/
 
 variable {G} in
-/-- The coordinates of an element of the profinite completion are compatible: for `H ≤ K`, the
-`K`-coordinate is the image of the `H`-coordinate under `G ⧸ H → G ⧸ K`. -/
+/-- The coordinates of an element of the profinite completion are compatible: for $`H \le K`, the
+{lean}`K`-coordinate is the image of the {lean}`H`-coordinate under $`G / H \to G / K`. -/
 theorem coordinateHom_eq_map {H K : FiniteIndexNormalSubgroup G} (h : H ≤ K)
     (x : ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G)) :
     coordinateHom G K x = QuotientGroup.map _ _ (MonoidHom.id G) h (coordinateHom G H x) := by
@@ -367,13 +381,14 @@ theorem isClosed_ker_coordinateHom (H : FiniteIndexNormalSubgroup G) :
     IsClosed (SetLike.coe (coordinateHom G H).ker) :=
   Subgroup.isClosed_of_isOpen _ (isOpen_ker_coordinateHom G H)
 
-/-- The canonical image of `g` lies in the kernel of the `H`-coordinate exactly when `g ∈ H`. -/
+/-- The canonical image of {lean}`g` lies in the kernel of the {lean}`H`-coordinate exactly when
+$`g \in H`. -/
 theorem etaFn_mem_ker_coordinateHom_iff (H : FiniteIndexNormalSubgroup G) {g : G} :
     ProfiniteGrp.ProfiniteCompletion.etaFn (GrpCat.of G) g ∈ (coordinateHom G H).ker ↔ g ∈ H := by
   rw [MonoidHom.mem_ker, coordinateHom_etaFn, QuotientGroup.eq_one_iff,
     FiniteIndexNormalSubgroup.mem_toSubgroup_iff]
 
-/-- The kernel of the `H`-coordinate is the closure of the canonical image of `H`. -/
+/-- The kernel of the {lean}`H`-coordinate is the closure of the canonical image of {lean}`H`. -/
 theorem topologicalClosure_map_eta (H : FiniteIndexNormalSubgroup G) :
     (H.toSubgroup.map
       (ProfiniteGrp.ProfiniteCompletion.eta (GrpCat.of G)).hom).topologicalClosure =
@@ -390,10 +405,10 @@ theorem topologicalClosure_map_eta (H : FiniteIndexNormalSubgroup G) :
     rintro _ ⟨hgH, g, rfl⟩
     exact ⟨g, (etaFn_mem_ker_coordinateHom_iff G H).1 hgH, rfl⟩
 
-/-- The kernel of the comparison from the profinite completion of `G` to its completion
-`lim_{N ∈ 𝒩} G ⧸ N` relative to a family `𝒩` of finite-index normal subgroups: the elements
-whose coordinates at all members of `𝒩` are trivial. For the principal congruence subgroups of an
-arithmetic group this is the congruence kernel. -/
+/-- The kernel of the comparison from the profinite completion of {lean}`G` to its completion
+$`\lim_{N \in \mathcal{N}} G / N` relative to a family {lean}`𝒩` of finite-index normal subgroups:
+the elements whose coordinates at all members of {lean}`𝒩` are trivial. For the principal congruence
+subgroups of an arithmetic group this is the congruence kernel. -/
 def familyKernel (𝒩 : Set (FiniteIndexNormalSubgroup G)) :
     Subgroup (ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of G)) :=
   MonoidHom.kerOn (coordinateHom G) 𝒩
@@ -414,8 +429,8 @@ theorem isClosed_familyKernel (𝒩 : Set (FiniteIndexNormalSubgroup G)) :
   simp only [familyKernel, MonoidHom.kerOn_eq_iInf, Subgroup.coe_iInf]
   exact isClosed_iInter fun H ↦ isClosed_iInter fun _ ↦ isClosed_ker_coordinateHom G H
 
-/-- The canonical image of `g` lies in the family kernel exactly when `g` lies in every member of
-the family. -/
+/-- The canonical image of {lean}`g` lies in the family kernel exactly when {lean}`g` lies in every
+member of the family. -/
 @[simp]
 theorem etaFn_mem_familyKernel_iff {𝒩 : Set (FiniteIndexNormalSubgroup G)} {g : G} :
     ProfiniteGrp.ProfiniteCompletion.etaFn (GrpCat.of G) g ∈ familyKernel G 𝒩 ↔ ∀ H ∈ 𝒩, g ∈ H := by
@@ -430,9 +445,9 @@ theorem familyKernel_eq_iInf_topologicalClosure (𝒩 : Set (FiniteIndexNormalSu
   rw [familyKernel, MonoidHom.kerOn_eq_iInf]
   exact iInf_congr fun H ↦ iInf_congr fun _ ↦ (topologicalClosure_map_eta G H).symm
 
-/-- Passing to a cofinal family can only shrink the family kernel: if every member of `𝒩`
-contains a member of `𝒩'`, the kernel of `𝒩'` lies in that of `𝒩`. In particular mutually
-cofinal families have the same kernel. -/
+/-- Passing to a cofinal family can only shrink the family kernel: if every member of {lean}`𝒩`
+contains a member of {lean}`𝒩'`, the kernel of {lean}`𝒩'` lies in that of {lean}`𝒩`. In particular
+mutually cofinal families have the same kernel. -/
 theorem familyKernel_le_of_forall_exists_le {𝒩 𝒩' : Set (FiniteIndexNormalSubgroup G)}
     (h : ∀ H ∈ 𝒩, ∃ K ∈ 𝒩', K ≤ H) : familyKernel G 𝒩' ≤ familyKernel G 𝒩 := by
   intro x hx
@@ -441,10 +456,10 @@ theorem familyKernel_le_of_forall_exists_le {𝒩 𝒩' : Set (FiniteIndexNormal
   obtain ⟨K, hK, hKH⟩ := h H hH
   exact ker_coordinateHom_mono G hKH (hx K hK)
 
-/-- **The family kernel is trivial exactly when the family is cofinal.** For a nonempty
-downward directed family `𝒩` of finite-index normal subgroups, the comparison from the profinite
-completion to the completion relative to `𝒩` is injective exactly when every finite-index normal
-subgroup contains a member of `𝒩`. -/
+/-- *The family kernel is trivial exactly when the family is cofinal.* For a nonempty downward
+directed family {lean}`𝒩` of finite-index normal subgroups, the comparison from the profinite
+completion to the completion relative to {lean}`𝒩` is injective exactly when every finite-index
+normal subgroup contains a member of {lean}`𝒩`. -/
 theorem familyKernel_eq_bot_iff {𝒩 : Set (FiniteIndexNormalSubgroup G)} (hne : 𝒩.Nonempty)
     (hdir : DirectedOn (· ≥ ·) 𝒩) :
     familyKernel G 𝒩 = ⊥ ↔ ∀ M : FiniteIndexNormalSubgroup G, ∃ H ∈ 𝒩, H ≤ M := by
@@ -476,7 +491,7 @@ theorem familyKernel_eq_bot_iff {𝒩 : Set (FiniteIndexNormalSubgroup G)} (hne 
     exact ker_coordinateHom_mono G hHM (mem_familyKernel_iff.1 hx H hH)
 
 /-- The family kernel is trivial exactly when every finite-index subgroup, normal or not,
-contains a member of the nonempty downward directed family `𝒩`. -/
+contains a member of the nonempty downward directed family {lean}`𝒩`. -/
 theorem familyKernel_eq_bot_iff_forall_finiteIndex {𝒩 : Set (FiniteIndexNormalSubgroup G)}
     (hne : 𝒩.Nonempty) (hdir : DirectedOn (· ≥ ·) 𝒩) :
     familyKernel G 𝒩 = ⊥ ↔ ∀ H : Subgroup G, H.FiniteIndex → ∃ N ∈ 𝒩, N.toSubgroup ≤ H := by
@@ -497,8 +512,8 @@ open CategoryTheory
 
 universe u
 
-/-- The unit of the profinite completion adjunction at `X` is the canonical map `etaFn X` from
-`X` to its profinite completion. -/
+/-- The unit of the profinite completion adjunction at {lean}`X` is the canonical map
+{lean}`etaFn X` from {lean}`X` to its profinite completion. -/
 theorem adjunction_unit_app_apply (X : GrpCat.{u}) (x : X) :
     adjunction.unit.app X x = etaFn X x :=
   -- `adjunction.unit.app X` is `homEquiv X _ (𝟙 _)`, that is `eta X ≫ (forget₂ _ _).map (𝟙 _)`.

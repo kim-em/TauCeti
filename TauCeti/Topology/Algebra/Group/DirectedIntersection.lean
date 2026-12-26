@@ -9,6 +9,8 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.Topology.Compactness.Compact
 
+set_option doc.verso true
+
 /-!
 # Images of directed intersections of closed subgroups
 
@@ -43,7 +45,7 @@ end MonoidHom
 
 namespace TauCeti
 
-/-- Let `p i` be continuous surjective projections from a compact group, commuting with
+/-- Let {lean}`p i` be continuous surjective projections from a compact group, commuting with
 transition maps over a directed preorder. If the transitions map each prescribed subgroup onto
 the subgroup below it and the pullbacks are closed, then their intersection maps onto each
 prescribed subgroup. -/

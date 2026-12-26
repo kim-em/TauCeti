@@ -8,10 +8,12 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpecialOrthogonal
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Pin.Action
 
+set_option doc.verso true
+
 /-!
 # Continuity of the Spin projection
 
-For a finite-dimensional quadratic space over a topological field with `2` invertible, the
+For a finite-dimensional quadratic space over a topological field with $`2` invertible, the
 Spin projections to the orthogonal and special orthogonal groups are continuous. The groups
 inherit the canonical topologies from the Clifford algebra and the linear automorphism group,
 respectively. The latter topology records both the forward and inverse endomorphisms.
@@ -24,7 +26,7 @@ continuous Lipschitz representation.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section

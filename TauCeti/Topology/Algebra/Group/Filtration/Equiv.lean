@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
 public import TauCeti.Topology.Algebra.Group.Filtration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered isomorphisms of topological groups
@@ -17,14 +20,14 @@ set distinguishes preservation of inertia from preservation of the positive-inde
 
 The filtered isomorphisms are closed under composition and inversion. Inner automorphisms
 preserve every index because the steps are normal. The automorphisms preserving a filtration
-on the chosen indices form the subgroup `TauCeti.filteredAut`.
+on the chosen indices form the subgroup {forward}`TauCeti.filteredAut`.
 
 ## References
 
-* S. Mochizuki, *A version of the Grothendieck conjecture for p-adic local fields*,
-  Internat. J. Math. **8** (1997), 499–506, Definition 2.3.
-* S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local fields*,
-  J. London Math. Soc. (2) **112** (2025), e70402, §2.
+* S. Mochizuki, _A version of the Grothendieck conjecture for p-adic local fields_,
+  Internat. J. Math. *8* (1997), 499–506, Definition 2.3.
+* S.-H. Hyeon, _The m-step solvable anabelian geometry of mixed-characteristic local fields_,
+  J. London Math. Soc. (2) *112* (2025), e70402, §2.
 -/
 
 public section
@@ -36,7 +39,8 @@ variable {G H K L : Type*} [Group G] [TopologicalSpace G] [Group H] [Topological
   {F : GroupFiltration G} {F' : GroupFiltration H} {F'' : GroupFiltration K}
   {F₄ : GroupFiltration L} {S T : Set ℝ}
 
-/-- The isomorphism `e` carries the steps of `F` onto the steps of `F'` at every index in `S`. -/
+/-- The isomorphism {lean}`e` carries the steps of {lean}`F` onto the steps of {lean}`F'` at every
+index in {lean}`S`. -/
 def IsFiltered (F : GroupFiltration G) (F' : GroupFiltration H) (S : Set ℝ) (e : G ≃ₜ* H) :
     Prop :=
   ∀ u ∈ S, (F u).map e.toMulEquiv.toMonoidHom = F' u
@@ -99,12 +103,13 @@ theorem isFiltered_of_conj [SeparatelyContinuousMul G] (g : G) :
   exact Subgroup.Normal.map_conj_eq (F u) g
 
 open scoped Pointwise in
-/-- The subgroup of continuous automorphisms preserving the filtration at each index in `S`. -/
+/-- The subgroup of continuous automorphisms preserving the filtration at each index in {lean}`S`.
+-/
 def filteredAut (F : GroupFiltration G) (S : Set ℝ) : Subgroup (ContinuousAut G) :=
   ⨅ u : S, MulAction.stabilizer (ContinuousAut G) (F u)
 
 open scoped Pointwise in
-/-- Membership in `filteredAut F S` is the filteredness condition for an automorphism. -/
+/-- Membership in {lean}`filteredAut F S` is the filteredness condition for an automorphism. -/
 @[simp]
 theorem mem_filteredAut {e : ContinuousAut G} : e ∈ filteredAut F S ↔ IsFiltered F F S e := by
   have haction : MulDistribMulAction.toMonoidEnd (ContinuousAut G) G e =
@@ -143,8 +148,8 @@ def symm (e : FilteredEquiv F F' S) : FilteredEquiv F' F S :=
 theorem coe_symm (e : FilteredEquiv F F' S) : (e.symm : H ≃ₜ* G) = e.val.symm :=
   (rfl)
 
-/-- A composite of filtered isomorphisms carrying `N` onto `N'` and `N'` onto `N''` carries `N`
-onto `N''`. -/
+/-- A composite of filtered isomorphisms carrying {lean}`N` onto {lean}`N'` and {lean}`N'` onto
+{lean}`N''` carries {lean}`N` onto {lean}`N''`. -/
 theorem map_trans_eq {N : Subgroup G} {N' : Subgroup H} {N'' : Subgroup K}
     (e : FilteredEquiv F F' S) (f : FilteredEquiv F' F'' S)
     (h : N.map e.val.toMulEquiv.toMonoidHom = N') (h' : N'.map f.val.toMulEquiv.toMonoidHom = N'') :

@@ -9,59 +9,72 @@ public import Mathlib.Topology.Algebra.Group.Units
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.ContinuousLift
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting the completed group algebra by a continuous character, and its involution
 
-Let `R` be a compact, Hausdorff, totally disconnected commutative ring, such as `ℤ_p` or the ring
-of integers `O` of a finite extension of `ℚ_p`, and let `Γ` be a compact group. A continuous
-character `κ : Γ →ₜ* Rˣ` defines the **twist** `Tw_κ`, the unique continuous `R`-algebra
-automorphism of the completed group algebra `R[[Γ]]` with
+Let $`R` be a compact, Hausdorff, totally disconnected commutative ring, such as $`\mathbb{Z}_p` or
+the ring of integers $`O` of a finite extension of $`\mathbb{Q}_p`, and let $`\Gamma` be a compact
+group. A continuous character $`\kappa : \Gamma \to R^{\times}` defines the *twist*
+$`\operatorname{Tw}_{\kappa}`, the unique continuous $`R`-algebra automorphism of the completed
+group algebra $`R[[\Gamma]]` with
 
-```text
+```
 Tw_κ(γ) = κ(γ) γ.
 ```
 
-It is the continuous lift (`TauCeti.completedGroupAlgebra.continuousLift`) of the homomorphism
-`γ ↦ κ(γ) γ`; reading `R[[Γ]]` as the algebra of `R`-valued measures on `Γ`, it multiplies a
-measure by the function `κ`. The levelwise universal property
-`TauCeti.completedGroupAlgebra.lift` does not produce `Tw_κ` unless `κ` factors through a finite
-quotient of `Γ`, which fails for instance for the cyclotomic character. The twists compose like
-the characters, `Tw_κ ∘ Tw_κ' = Tw_{κκ'}` and `Tw_1 = id`, so the inverse of `Tw_κ` is
-`Tw_{κ⁻¹}`. The comparison `x ↦ x ⊗ t_κ` between the Iwasawa cohomology of `T` and of its twist
-`T(κ)` is `Tw_{κ⁻¹}`-semilinear, which is how Iwasawa modules of twisted Galois representations
-are compared.
+It is the continuous lift ({name}`TauCeti.completedGroupAlgebra.continuousLift`) of the homomorphism
+$`\gamma \mapsto \kappa(\gamma) \gamma`; reading $`R[[\Gamma]]` as the algebra of $`R`-valued
+measures on $`\Gamma`, it multiplies a measure by the function $`\kappa`. The levelwise universal
+property {name}`TauCeti.completedGroupAlgebra.lift` does not produce $`\operatorname{Tw}_{\kappa}`
+unless $`\kappa` factors through a finite quotient of $`\Gamma`, which fails for instance for the
+cyclotomic character. The twists compose like the characters,
+$`\operatorname{Tw}_{\kappa} \circ \operatorname{Tw}_{\kappa'} = \operatorname{Tw}_{\kappa\kappa'}`
+and $`\operatorname{Tw}_1 = \operatorname{id}`, so the inverse of $`\operatorname{Tw}_{\kappa}` is
+$`\operatorname{Tw}_{\kappa^{-1}}`. The comparison $`x \mapsto x \otimes t_{\kappa}` between the
+Iwasawa cohomology of $`T` and of its twist $`T(\kappa)` is
+$`\operatorname{Tw}_{\kappa^{-1}}`-semilinear, which is how Iwasawa modules of twisted Galois
+representations are compared.
 
-For commutative `Γ`, inversion `γ ↦ γ⁻¹` is a continuous automorphism and induces the
-**involution** `ι` of `R[[Γ]]`, with `ι(γ) = γ⁻¹` and `ι ∘ ι = id`; it is the `R`-algebra
-automorphism along which Iwasawa duality and the Pontryagin duals of Iwasawa modules are twisted.
-Conjugating a twist by the involution inverts the character: `ι ∘ Tw_κ ∘ ι = Tw_{κ⁻¹}`.
+For commutative $`\Gamma`, inversion $`\gamma \mapsto \gamma^{-1}` is a continuous automorphism and
+induces the *involution* $`\iota` of $`R[[\Gamma]]`, with $`\iota(\gamma) = \gamma^{-1}` and
+$`\iota \circ \iota = id`; it is the $`R`-algebra automorphism along which Iwasawa duality and the
+Pontryagin duals of Iwasawa modules are twisted. Conjugating a twist by the involution inverts the
+character: $`\iota \circ \operatorname{Tw}_{\kappa} \circ \iota = \operatorname{Tw}_{\kappa^{-1}}`.
 
 ## Main definitions
 
-* `TauCeti.completedGroupAlgebra.charTwist κ`: the twist `Tw_κ : R[[Γ]] ≃ₐ[R] R[[Γ]]` by a
-  continuous character `κ : Γ →ₜ* Rˣ`.
-* `TauCeti.completedGroupAlgebra.involution R`: the involution `ι : R[[Γ]] ≃ₐ[R] R[[Γ]]` of a
-  commutative `Γ`, induced by inversion.
+* {forward}`TauCeti.completedGroupAlgebra.charTwist` κ: the twist $`\operatorname{Tw}_{\kappa}`, an
+  $`R`-algebra automorphism of $`R[[\Gamma]]`, by a continuous character
+  $`\kappa : \Gamma \to R^{\times}`.
+* {forward}`TauCeti.completedGroupAlgebra.involution` R: the involution $`\iota` of $`R[[\Gamma]]`
+  for a commutative $`\Gamma`, an $`R`-algebra automorphism induced by inversion.
 
 ## Main results
 
-* `TauCeti.completedGroupAlgebra.charTwist_of`, `TauCeti.completedGroupAlgebra.continuous_charTwist`
-  and `TauCeti.completedGroupAlgebra.eq_charTwist`: `Tw_κ(γ) = κ(γ) γ`, `Tw_κ` is continuous, and
-  it is the only continuous `R`-algebra endomorphism with this property.
-* `TauCeti.completedGroupAlgebra.charTwist_charTwist`, `TauCeti.completedGroupAlgebra.charTwist_one`
-  and `TauCeti.completedGroupAlgebra.charTwist_symm`: the twists compose like the characters.
-* `TauCeti.completedGroupAlgebra.involution_of`,
-  `TauCeti.completedGroupAlgebra.involution_involution` and
-  `TauCeti.completedGroupAlgebra.continuous_involution`: `ι(γ) = γ⁻¹`, and `ι` is a continuous
-  involution.
-* `TauCeti.completedGroupAlgebra.involution_charTwist_involution`: `ι ∘ Tw_κ ∘ ι = Tw_{κ⁻¹}`.
+* {forward}`TauCeti.completedGroupAlgebra.charTwist_of`,
+  {forward}`TauCeti.completedGroupAlgebra.continuous_charTwist` and
+  {forward}`TauCeti.completedGroupAlgebra.eq_charTwist`:
+  $`\operatorname{Tw}_{\kappa}(\gamma) = \kappa(\gamma) \gamma`, $`\operatorname{Tw}_{\kappa}` is
+  continuous, and it is the only continuous $`R`-algebra endomorphism with this property.
+* {forward}`TauCeti.completedGroupAlgebra.charTwist_charTwist`,
+  {forward}`TauCeti.completedGroupAlgebra.charTwist_one` and
+  {forward}`TauCeti.completedGroupAlgebra.charTwist_symm`: the twists compose like the characters.
+* {forward}`TauCeti.completedGroupAlgebra.involution_of`,
+  {forward}`TauCeti.completedGroupAlgebra.involution_involution` and
+  {forward}`TauCeti.completedGroupAlgebra.continuous_involution`: $`\iota(\gamma) = \gamma^{-1}`,
+  and $`\iota` is a continuous involution.
+* {forward}`TauCeti.completedGroupAlgebra.involution_charTwist_involution`:
+  $`\iota \circ \operatorname{Tw}_{\kappa} \circ \iota = \operatorname{Tw}_{\kappa^{-1}}`.
 
 ## References
 
-* J. Nekovář, *Selmer complexes*, Astérisque 310 (2006), §§8.4.1–8.4.2, for the twists `Tw_κ` and
-  the involution `ι` of an Iwasawa algebra.
-* K. Kato, *p-adic Hodge theory and values of zeta functions of modular forms*, Astérisque 295
+* J. Nekovář, _Selmer complexes_, Astérisque 310 (2006), §§8.4.1–8.4.2, for the twists
+  $`\operatorname{Tw}_{\kappa}` and the involution $`\iota` of an Iwasawa algebra.
+* K. Kato, _p-adic Hodge theory and values of zeta functions of modular forms_, Astérisque 295
   (2004), §15, and J. Johnson-Leung, G. Kings, *On the equivariant and the non-equivariant main
   conjecture for imaginary quadratic fields*, J. reine angew. Math. 653 (2011), Lemma 4.7, for
   twisting Iwasawa cohomology by characters.
@@ -81,8 +94,8 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [C
   [T2Space R] [TotallyDisconnectedSpace R]
   {Γ : Type v} [Group Γ] [TopologicalSpace Γ] [SeparatelyContinuousMul Γ] [CompactSpace Γ]
 
-/-- The group elements scaled by a character, `γ ↦ κ(γ) γ`, as a homomorphism into the
-completed group algebra. -/
+/-- The group elements scaled by a character, $`\gamma \mapsto \kappa(\gamma) \gamma`, as a
+homomorphism into the completed group algebra. -/
 private noncomputable def twistedOf (κ : Γ →ₜ* Rˣ) : Γ →* completedGroupAlgebra R Γ where
   toFun γ := (κ γ : R) • of R Γ γ
   map_one' := by rw [map_one, map_one, Units.val_one, one_smul]
@@ -98,7 +111,8 @@ omit [CompactSpace R] [T2Space R] [TotallyDisconnectedSpace R] [CompactSpace Γ]
 private theorem continuous_twistedOf (κ : Γ →ₜ* Rˣ) : Continuous (twistedOf κ) :=
   (Units.continuous_val.comp κ.continuous).smul (continuous_of R Γ)
 
-/-- The twist by `κ` as an algebra endomorphism: the continuous lift of `γ ↦ κ(γ) γ`. -/
+/-- The twist by {lean}`κ` as an algebra endomorphism: the continuous lift of
+$`\gamma \mapsto \kappa(\gamma) \gamma`. -/
 private noncomputable def charTwistAlgHom (κ : Γ →ₜ* Rˣ) :
     completedGroupAlgebra R Γ →ₐ[R] completedGroupAlgebra R Γ :=
   continuousLift (isCompactModule R Γ) (twistedOf κ) (continuous_twistedOf κ)
@@ -110,8 +124,8 @@ private theorem charTwistAlgHom_of (κ : Γ →ₜ* Rˣ) (γ : Γ) :
 private theorem continuous_charTwistAlgHom (κ : Γ →ₜ* Rˣ) : Continuous (charTwistAlgHom κ) :=
   continuous_continuousLift _ _ _
 
-/-- Twisting by `κ'` and then by `κ` is twisting by `κ * κ'`: both are continuous and agree on
-the group elements. -/
+/-- Twisting by {lean}`κ'` and then by {lean}`κ` is twisting by $`\kappa \cdot \kappa'`: both are
+continuous and agree on the group elements. -/
 private theorem charTwistAlgHom_comp (κ κ' : Γ →ₜ* Rˣ) :
     (charTwistAlgHom κ).comp (charTwistAlgHom κ') = charTwistAlgHom (κ * κ') :=
   eq_continuousLift _ _ _ ((continuous_charTwistAlgHom κ).comp (continuous_charTwistAlgHom κ'))
@@ -122,18 +136,19 @@ private theorem charTwistAlgHom_one :
     charTwistAlgHom (1 : Γ →ₜ* Rˣ) = AlgHom.id R (completedGroupAlgebra R Γ) :=
   (eq_continuousLift _ _ _ continuous_id fun γ ↦ by simp [twistedOf_apply]).symm
 
-/-- **The twist by a continuous character.** For a continuous character `κ : Γ →ₜ* Rˣ`, the
-`R`-algebra automorphism `Tw_κ` of the completed group algebra sending each group element `γ` to
-`κ(γ) γ` (`charTwist_of`). It is continuous (`continuous_charTwist`), it is the only continuous
-`R`-algebra endomorphism with these values (`eq_charTwist`), and its inverse is the twist by
-`κ⁻¹` (`charTwist_symm`). -/
+/-- *The twist by a continuous character.* For a continuous character {lean}`κ : Γ →ₜ* Rˣ`, the
+{lean}`R`-algebra automorphism $`\operatorname{Tw}_{\kappa}` of the completed group algebra sending
+each group element $`\gamma` to $`\kappa(\gamma) \gamma` ({forward}`charTwist_of`). It is continuous
+({forward}`continuous_charTwist`), it is the only continuous {lean}`R`-algebra endomorphism with
+these values ({forward}`eq_charTwist`), and its inverse is the twist by $`\kappa^{-1}`
+({forward}`charTwist_symm`). -/
 noncomputable def charTwist (κ : Γ →ₜ* Rˣ) :
     completedGroupAlgebra R Γ ≃ₐ[R] completedGroupAlgebra R Γ :=
   AlgEquiv.ofAlgHom (charTwistAlgHom κ) (charTwistAlgHom κ⁻¹)
     (by rw [charTwistAlgHom_comp, mul_inv_cancel, charTwistAlgHom_one])
     (by rw [charTwistAlgHom_comp, inv_mul_cancel, charTwistAlgHom_one])
 
-/-- The twist by `κ` sends the group element `γ` to `κ(γ) γ`. -/
+/-- The twist by {lean}`κ` sends the group element {lean}`γ` to $`\kappa(\gamma) \gamma`. -/
 @[simp]
 theorem charTwist_of (κ : Γ →ₜ* Rˣ) (γ : Γ) :
     charTwist κ (of R Γ γ) = (κ γ : R) • of R Γ γ :=
@@ -143,15 +158,15 @@ theorem charTwist_of (κ : Γ →ₜ* Rˣ) (γ : Γ) :
 theorem continuous_charTwist (κ : Γ →ₜ* Rˣ) : Continuous (charTwist κ) :=
   continuous_charTwistAlgHom κ
 
-/-- **Uniqueness of the twist.** A continuous `R`-algebra endomorphism of `R[[Γ]]` sending every
-group element `γ` to `κ(γ) γ` is the twist by `κ`. -/
+/-- *Uniqueness of the twist.* A continuous {lean}`R`-algebra endomorphism of $`R[[\Gamma]]` sending
+every group element $`\gamma` to $`\kappa(\gamma) \gamma` is the twist by {lean}`κ`. -/
 theorem eq_charTwist (κ : Γ →ₜ* Rˣ)
     {φ : completedGroupAlgebra R Γ →ₐ[R] completedGroupAlgebra R Γ} (hφ : Continuous φ)
     (h : ∀ γ : Γ, φ (of R Γ γ) = (κ γ : R) • of R Γ γ) : φ = (charTwist κ : _ →ₐ[R] _) :=
   eq_continuousLift _ _ _ hφ h
 
-/-- Twists compose like the characters: twisting by `κ'` and then by `κ` is twisting by
-`κ * κ'`. -/
+/-- Twists compose like the characters: twisting by {lean}`κ'` and then by {lean}`κ` is twisting by
+$`\kappa \cdot \kappa'`. -/
 @[simp]
 theorem charTwist_charTwist (κ κ' : Γ →ₜ* Rˣ) (x : completedGroupAlgebra R Γ) :
     charTwist κ (charTwist κ' x) = charTwist (κ * κ') x :=
@@ -162,7 +177,7 @@ theorem charTwist_charTwist (κ κ' : Γ →ₜ* Rˣ) (x : completedGroupAlgebra
 theorem charTwist_one : charTwist (1 : Γ →ₜ* Rˣ) = AlgEquiv.refl :=
   AlgEquiv.ext fun x ↦ congr($(charTwistAlgHom_one (R := R) (Γ := Γ)) x)
 
-/-- The inverse of the twist by `κ` is the twist by `κ⁻¹`. -/
+/-- The inverse of the twist by {lean}`κ` is the twist by $`\kappa^{-1}`. -/
 @[simp]
 theorem charTwist_symm (κ : Γ →ₜ* Rˣ) : (charTwist κ).symm = charTwist κ⁻¹ :=
   AlgEquiv.ext fun x ↦ (charTwist κ).symm_apply_eq.2 (by simp)
@@ -174,14 +189,15 @@ section Involution
 variable (R : Type u) [CommRing R] {Γ : Type v} [CommGroup Γ] [TopologicalSpace Γ]
   [ContinuousInv Γ]
 
-/-- **The involution of the completed group algebra.** For a commutative group `Γ` with continuous
-inversion, the `R`-algebra automorphism `ι` of `R[[Γ]]` induced by inversion, sending each group
-element `γ` to `γ⁻¹` (`involution_of`). It is its own inverse (`involution_involution`). -/
+/-- *The involution of the completed group algebra.* For a commutative group {lean}`Γ` with
+continuous inversion, the {lean}`R`-algebra automorphism $`\iota` of $`R[[\Gamma]]` induced by
+inversion, sending each group element $`\gamma` to $`\gamma^{-1}` ({forward}`involution_of`). It is
+its own inverse ({forward}`involution_involution`). -/
 noncomputable def involution : completedGroupAlgebra R Γ ≃ₐ[R] completedGroupAlgebra R Γ :=
   domCongr R
     { MulEquiv.inv Γ with continuous_toFun := continuous_inv, continuous_invFun := continuous_inv }
 
-/-- The involution sends the group element `γ` to `γ⁻¹`. -/
+/-- The involution sends the group element {lean}`γ` to $`\gamma^{-1}`. -/
 @[simp]
 theorem involution_of (γ : Γ) : involution R (of R Γ γ) = of R Γ γ⁻¹ :=
   domCongr_of R _ γ
@@ -197,7 +213,7 @@ theorem involution_involution (x : completedGroupAlgebra R Γ) :
     involution R (involution R x) = x := by
   simpa only [involution_symm] using (involution R).symm_apply_apply x
 
-/-- The involution is continuous when the open normal quotients of `Γ` are finite. -/
+/-- The involution is continuous when the open normal quotients of {lean}`Γ` are finite. -/
 theorem continuous_involution [TopologicalSpace R] [ContinuousAdd R]
     [∀ U : OpenNormalSubgroup Γ, Finite (Γ ⧸ U.toSubgroup)] :
     Continuous (involution R (Γ := Γ)) := by
@@ -212,8 +228,9 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [C
   [T2Space R] [TotallyDisconnectedSpace R]
   {Γ : Type v} [CommGroup Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ]
 
-/-- **Conjugating a twist by the involution inverts the character:** `ι ∘ Tw_κ ∘ ι = Tw_{κ⁻¹}`.
-Both sides are continuous and send `γ` to `κ(γ)⁻¹ γ`. -/
+/-- *Conjugating a twist by the involution inverts the character:*
+$`\iota \circ \operatorname{Tw}_{\kappa} \circ \iota = \operatorname{Tw}_{\kappa^{-1}}`. Both sides
+are continuous and send $`\gamma` to $`\kappa(\gamma)^{-1} \gamma`. -/
 theorem involution_charTwist_involution (κ : Γ →ₜ* Rˣ) (x : completedGroupAlgebra R Γ) :
     involution R (charTwist κ (involution R x)) = charTwist κ⁻¹ x := by
   let φ : completedGroupAlgebra R Γ →ₐ[R] completedGroupAlgebra R Γ :=

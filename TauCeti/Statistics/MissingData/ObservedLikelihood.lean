@@ -8,53 +8,62 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Order.Filter.Extr
 public import TauCeti.Statistics.MissingData.MissingAtRandom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The observed-data likelihood and ignorability
 
-A full observation is a triple `(r, x, y) : Bool × X × ℝ`, of which only
-`observe (r, x, y) = (r, x, if r then y else 0)` is seen. When the covariate–response pair
-`(X, Y)` has density `f` with respect to `ν ⊗ ρ` and the response is missing at random with
-propensity `π`, the law of the observed data has a density with respect to the reference measure
+A full observation is a triple $`(r, x, y) \in \mathrm{Bool} \times X \times \mathbb{R}`, of which
+only {forward_lean (ns := TauCeti)}`observe (r, x, y) = (r, x, if r then y else 0)` is seen. When
+the covariate–response pair $`(X, Y)` has density $`f` with respect to $`\nu \otimes \rho` and the
+response is missing at random with propensity $`\pi`, the law of the observed data has a density
+with respect to the reference measure
 
-  `observedReference ν ρ = δ_true ⊗ (ν ⊗ ρ) + δ_false ⊗ (ν ⊗ δ₀)`,
+  $`\operatorname{observedReference}(\nu, \rho) = \delta_{\mathrm{true}} \otimes (\nu \otimes \rho) + \delta_{\mathrm{false}} \otimes (\nu \otimes \delta_0)`,
 
-namely `observedDensity ρ f π`: `π(x) f(x, y)` at an observed point `(true, x, y)` and
-`(1 - π(x)) ∫ f(x, y') dρ(y')` at a missing point `(false, x, 0)` (Little–Rubin, (6.46)–(6.47),
-pp. 132–133, with the factorization under (6.51), p. 134). The second summand of the reference
-measure carries the placeholder response `0` of a missing observation: with `ν ⊗ ρ` there as well
-and `ρ` Lebesgue measure, the observed law would charge the null set `{false} × X × {0}` and
-have no density.
+namely {forward_lean (ns := TauCeti)}`observedDensity ρ f π`: $`\pi(x) f(x, y)` at an observed point
+{forward_lean}`(true, x, y)` and $`(1 - \pi(x)) \int f(x, y') \, d\rho(y')` at a missing point
+{forward_lean}`(false, x, 0)` (Little–Rubin, (6.46)–(6.47), pp. 132–133, with the factorization
+under (6.51), p. 134). The second summand of the reference measure carries the placeholder response
+$`0` of a missing observation: with $`\nu \otimes \rho` there as well and $`\rho` Lebesgue measure,
+the observed law would charge the null set $`\{\mathrm{false}\} \times X \times \{0\}` and have no
+density.
 
-The observed density factors as a propensity factor, `π(x)` or `1 - π(x)`, times the
-`ignorableDensity ρ f`, which is `f(x, y)` at an observed point and the marginal density
-`∫ f(x, y') dρ(y')` of `X` at a missing one. Hence for a sample whose propensity factors are all
-positive, the observed-data likelihood of a parametric family `f θ` is a positive constant times
-the ignorable likelihood, and the two have the same maximizers in `θ`, whatever the propensity
-(Little–Rubin, Theorem 6.1A and Corollary 6.1A, p. 134, with the ignorable likelihood (6.48),
-p. 133). Positivity is needed: if a propensity factor vanishes, the observed likelihood is
-identically zero and every `θ` maximizes it.
+The observed density factors as a propensity factor, $`\pi(x)` or $`1 - \pi(x)`, times the
+{forward_lean (ns := TauCeti)}`ignorableDensity ρ f`, which is $`f(x, y)` at an observed point and
+the marginal density $`\int f(x, y') \, d\rho(y')` of $`X` at a missing one. Hence for a sample
+whose propensity factors are all positive, the observed-data likelihood of a parametric family
+$`f \theta` is a positive constant times the ignorable likelihood, and the two have the same
+maximizers in $`\theta`, whatever the propensity (Little–Rubin, Theorem 6.1A and Corollary 6.1A, p.
+134, with the ignorable likelihood (6.48), p. 133). Positivity is needed: if a propensity factor
+vanishes, the observed likelihood is identically zero and every $`\theta` maximizes it.
 
 ## Main definitions
 
-* `TauCeti.observedDensity ρ f π`: the density of one observation of the observed data.
-* `TauCeti.ignorableDensity ρ f`: its factor that does not involve the propensity.
-* `TauCeti.observedReference ν ρ`: the reference measure of the observed data.
+* {forward_lean}`TauCeti.observedDensity ρ f π`: the density of one observation of the observed
+  data.
+* {forward_lean}`TauCeti.ignorableDensity ρ f`: its factor that does not involve the propensity.
+* {forward}`TauCeti.observedReference` of $`\nu` and $`\rho`: the reference measure of the observed
+  data.
 
 ## Main results
 
-* `TauCeti.observedReference_apply`, `TauCeti.lintegral_observedReference`: measure and
-  integration against `observedReference ν ρ`, slice by slice.
-* `TauCeti.map_observe_apply`: the law of the observed data, slice by slice.
-* `TauCeti.map_observe_eq_withDensity`: the observed law of a full-data law that is missing at
-  random, with `(X, Y)`-density `f` with respect to `ν ⊗ ρ`, has density `observedDensity ρ f π`
-  with respect to `observedReference ν ρ`.
-* `TauCeti.observedDensity_eq_mul_ignorableDensity`: the factorization of the observed density.
-* `TauCeti.setOf_isMaxOn_observedLikelihood`: ignorability for likelihood inference.
+* {forward}`TauCeti.observedReference_apply`, {forward}`TauCeti.lintegral_observedReference`:
+  measure and integration against $`\operatorname{observedReference}(\nu, \rho)`, slice by slice.
+* {forward}`TauCeti.map_observe_apply`: the law of the observed data, slice by slice.
+* {forward}`TauCeti.map_observe_eq_withDensity`: the observed law of a full-data law that is missing
+  at random, with $`(X, Y)`-density $`f` with respect to $`\nu \otimes \rho`, has density
+  {forward_lean (ns := TauCeti)}`observedDensity ρ f π` with respect to
+  $`\operatorname{observedReference}(\nu, \rho)`.
+* {forward}`TauCeti.observedDensity_eq_mul_ignorableDensity`: the factorization of the observed
+  density.
+* {forward}`TauCeti.setOf_isMaxOn_observedLikelihood`: ignorability for likelihood inference.
 
 ## References
 
-* R. J. A. Little and D. B. Rubin, *Statistical Analysis with Missing Data*, 3rd ed., Wiley, 2019.
+* R. J. A. Little and D. B. Rubin, _Statistical Analysis with Missing Data_, 3rd ed., Wiley, 2019.
 -/
 
 public section
@@ -70,21 +79,22 @@ variable {X : Type*}
 
 section Density
 
-/-- The factor of the observed-data density that does not involve the propensity: `f(x, y)` at
-an observed point `(true, x, y)`, and the marginal density `∫ f(x, y') dρ(y')` of the covariate at
-a missing point `(false, x, y)`. -/
+/-- The factor of the observed-data density that does not involve the propensity: $`f(x, y)` at an
+observed point {forward_lean}`(true, x, y)`, and the marginal density $`\int f(x, y') \, d\rho(y')`
+of the covariate at a missing point {forward_lean}`(false, x, y)`. -/
 def ignorableDensity (ρ : Measure ℝ) (f : X → ℝ → ℝ) (o : Bool × X × ℝ) : ℝ :=
   if o.1 then f o.2.1 o.2.2 else ∫ y, f o.2.1 y ∂ρ
 
-/-- The density of one observation `o` of the observed data, for a full-data density `f` of
-`(X, Y)` with respect to `ν ⊗ ρ` and a propensity `π`: `π(x) f(x, y)` at an observed point
-`(true, x, y)`, and `(1 - π(x)) ∫ f(x, y') dρ(y')` at a missing point `(false, x, y)`. -/
+/-- The density of one observation {lean}`o` of the observed data, for a full-data density {lean}`f`
+of $`(X, Y)` with respect to $`\nu \otimes \rho` and a propensity {lean}`π`: $`\pi(x) f(x, y)` at an
+observed point {forward_lean}`(true, x, y)`, and $`(1 - \pi(x)) \int f(x, y') \, d\rho(y')` at a
+missing point {forward_lean}`(false, x, y)`. -/
 def observedDensity (ρ : Measure ℝ) (f : X → ℝ → ℝ) (π : X → ℝ) (o : Bool × X × ℝ) : ℝ :=
   if o.1 then π o.2.1 * f o.2.1 o.2.2 else (1 - π o.2.1) * ∫ y, f o.2.1 y ∂ρ
 
 variable (ρ : Measure ℝ) (f : X → ℝ → ℝ) (π : X → ℝ)
 
-/-- The defining formula of `ignorableDensity`. -/
+/-- The defining formula of {name}`ignorableDensity`. -/
 theorem ignorableDensity_def (o : Bool × X × ℝ) :
     ignorableDensity ρ f o = if o.1 then f o.2.1 o.2.2 else ∫ y, f o.2.1 y ∂ρ := by
   rw [ignorableDensity]
@@ -100,26 +110,26 @@ theorem ignorableDensity_false (x : X) (y : ℝ) :
     ignorableDensity ρ f (false, x, y) = ∫ y', f x y' ∂ρ := by
   simp [ignorableDensity_def]
 
-/-- The defining formula of `observedDensity`. -/
+/-- The defining formula of {name}`observedDensity`. -/
 theorem observedDensity_def (o : Bool × X × ℝ) :
     observedDensity ρ f π o =
       if o.1 then π o.2.1 * f o.2.1 o.2.2 else (1 - π o.2.1) * ∫ y, f o.2.1 y ∂ρ := by
   rw [observedDensity]
 
-/-- At an observed point the observed-data density is `π(x) f(x, y)`. -/
+/-- At an observed point the observed-data density is $`\pi(x) f(x, y)`. -/
 @[simp]
 theorem observedDensity_true (x : X) (y : ℝ) :
     observedDensity ρ f π (true, x, y) = π x * f x y := by
   simp [observedDensity_def]
 
-/-- At a missing point the observed-data density is `(1 - π(x)) ∫ f(x, y') dρ(y')`. -/
+/-- At a missing point the observed-data density is $`(1 - \pi(x)) \int f(x, y') \, d\rho(y')`. -/
 @[simp]
 theorem observedDensity_false (x : X) (y : ℝ) :
     observedDensity ρ f π (false, x, y) = (1 - π x) * ∫ y', f x y' ∂ρ := by
   simp [observedDensity_def]
 
-/-- The observed-data density is the propensity factor, `π(x)` at an observed point and
-`1 - π(x)` at a missing one, times the ignorable density. -/
+/-- The observed-data density is the propensity factor, $`\pi(x)` at an observed point and
+$`1 - \pi(x)` at a missing one, times the ignorable density. -/
 theorem observedDensity_eq_mul_ignorableDensity (o : Bool × X × ℝ) :
     observedDensity ρ f π o =
       (if o.1 then π o.2.1 else 1 - π o.2.1) * ignorableDensity ρ f o := by
@@ -127,14 +137,15 @@ theorem observedDensity_eq_mul_ignorableDensity (o : Bool × X × ℝ) :
 
 variable {ρ f π}
 
-/-- The ignorable density is nonnegative when `f` is. -/
+/-- The ignorable density is nonnegative when {lean}`f` is. -/
 theorem ignorableDensity_nonneg (hf : ∀ x y, 0 ≤ f x y) (o : Bool × X × ℝ) :
     0 ≤ ignorableDensity ρ f o := by
   rcases o with ⟨_ | _, x, y⟩
   · simpa using integral_nonneg (hf x)
   · simpa using hf x y
 
-/-- The observed-data density is nonnegative when `f` is and `π` takes values in `[0, 1]`. -/
+/-- The observed-data density is nonnegative when {lean}`f` is and {lean}`π` takes values in
+$`[0, 1]`. -/
 theorem observedDensity_nonneg (hf : ∀ x y, 0 ≤ f x y) (hπ : ∀ x, π x ∈ Icc 0 1)
     (o : Bool × X × ℝ) : 0 ≤ observedDensity ρ f π o := by
   rw [observedDensity_eq_mul_ignorableDensity]
@@ -144,7 +155,7 @@ theorem observedDensity_nonneg (hf : ∀ x y, 0 ≤ f x y) (hπ : ∀ x, π x �
 
 variable [MeasurableSpace X] [SFinite ρ]
 
-/-- The ignorable density is measurable when `f` is jointly measurable. -/
+/-- The ignorable density is measurable when {lean}`f` is jointly measurable. -/
 @[fun_prop]
 theorem measurable_ignorableDensity (hf : Measurable (Function.uncurry f)) :
     Measurable (ignorableDensity ρ f) := by
@@ -153,7 +164,7 @@ theorem measurable_ignorableDensity (hf : Measurable (Function.uncurry f)) :
   exact Measurable.ite (measurable_fst (measurableSet_singleton true)) (hf.comp measurable_snd)
     (hint.comp (measurable_fst.comp measurable_snd))
 
-/-- The observed-data density is measurable when `f` is jointly measurable and `π` is
+/-- The observed-data density is measurable when {lean}`f` is jointly measurable and {lean}`π` is
 measurable. -/
 @[fun_prop]
 theorem measurable_observedDensity (hf : Measurable (Function.uncurry f)) (hπ : Measurable π) :
@@ -170,31 +181,32 @@ section Reference
 
 variable [MeasurableSpace X]
 
-/-- The reference measure of the observed data: `ν ⊗ ρ` on observed points `(true, x, y)`, and
-`ν ⊗ δ₀` on missing points `(false, x, 0)`, which carry the placeholder response `0`. -/
+/-- The reference measure of the observed data: $`\nu \otimes \rho` on observed points
+{forward_lean}`(true, x, y)`, and $`\nu \otimes \delta_0` on missing points
+{forward_lean}`(false, x, 0)`, which carry the placeholder response $`0`. -/
 def observedReference (ν : Measure X) (ρ : Measure ℝ) : Measure (Bool × X × ℝ) :=
   (Measure.dirac true).prod (ν.prod ρ) + (Measure.dirac false).prod (ν.prod (Measure.dirac 0))
 
-/-- The defining formula of `observedReference`. -/
+/-- The defining formula of {name}`observedReference`. -/
 theorem observedReference_def (ν : Measure X) (ρ : Measure ℝ) :
     observedReference ν ρ =
       (Measure.dirac true).prod (ν.prod ρ) +
         (Measure.dirac false).prod (ν.prod (Measure.dirac 0)) := by
   rw [observedReference]
 
-/-- The reference measure of the observed data is s-finite when `ν` and `ρ` are. -/
+/-- The reference measure of the observed data is s-finite when {lean}`ν` and {lean}`ρ` are. -/
 instance {ν : Measure X} {ρ : Measure ℝ} [SFinite ν] [SFinite ρ] :
     SFinite (observedReference ν ρ) := by
   rw [observedReference_def]
   infer_instance
 
-/-- The reference measure of the observed data is σ-finite when `ν` and `ρ` are. -/
+/-- The reference measure of the observed data is σ-finite when {lean}`ν` and {lean}`ρ` are. -/
 instance {ν : Measure X} {ρ : Measure ℝ} [SigmaFinite ν] [SigmaFinite ρ] :
     SigmaFinite (observedReference ν ρ) := by
   rw [observedReference_def]
   infer_instance
 
-/-- The reference measure of the observed data is finite when `ν` and `ρ` are. -/
+/-- The reference measure of the observed data is finite when {lean}`ν` and {lean}`ρ` are. -/
 instance {ν : Measure X} {ρ : Measure ℝ} [IsFiniteMeasure ν] [IsFiniteMeasure ρ] :
     IsFiniteMeasure (observedReference ν ρ) := by
   rw [observedReference_def]
@@ -202,8 +214,8 @@ instance {ν : Measure X} {ρ : Measure ℝ} [IsFiniteMeasure ν] [IsFiniteMeasu
 
 variable (ν : Measure X) [SFinite ν] (ρ : Measure ℝ) [SFinite ρ]
 
-/-- The mass that `observedReference ν ρ` gives to a set of observed data: `ν ⊗ ρ` of its
-observed slice plus `ν` of its missing slice at the placeholder response `0`. -/
+/-- The mass that {lean}`observedReference ν ρ` gives to a set of observed data: $`\nu \otimes \rho`
+of its observed slice plus {lean}`ν` of its missing slice at the placeholder response $`0`. -/
 theorem observedReference_apply (S : Set (Bool × X × ℝ)) :
     observedReference ν ρ S =
       ν.prod ρ (Prod.mk true ⁻¹' S) + ν ((fun x ↦ (false, x, (0 : ℝ))) ⁻¹' S) := by
@@ -212,9 +224,9 @@ theorem observedReference_apply (S : Set (Bool × X × ℝ)) :
     (measurableEmbedding_prodMk_left _).map_apply,
     (measurableEmbedding_prod_mk_right _).map_apply, preimage_preimage]
 
-/-- Integration against the reference measure of the observed data: the integral of `g` over the
-observed points under `ν ⊗ ρ`, plus the integral over the missing points `(false, x, 0)`
-under `ν`. -/
+/-- Integration against the reference measure of the observed data: the integral of {lean}`g` over
+the observed points under $`\nu \otimes \rho`, plus the integral over the missing points
+{forward_lean}`(false, x, 0)` under {lean}`ν`. -/
 theorem lintegral_observedReference (g : Bool × X × ℝ → ℝ≥0∞) :
     ∫⁻ o, g o ∂observedReference ν ρ =
       ∫⁻ z, g (true, z) ∂ν.prod ρ + ∫⁻ x, g (false, x, 0) ∂ν := by
@@ -230,9 +242,10 @@ section Law
 variable [MeasurableSpace X] {ν : Measure X} [SFinite ν] {ρ : Measure ℝ} [SFinite ρ]
   {f : X → ℝ → ℝ} {Q : Measure (Bool × X × ℝ)} [IsFiniteMeasure Q] {π : X → ℝ}
 
-/-- The mass that the law of the observed data gives to a set `S`: the probability that the
-response is observed and `(X, Y)` lies in the observed slice of `S`, plus the probability that it
-is missing and `X` lies in the missing slice of `S` at the placeholder response `0`. -/
+/-- The mass that the law of the observed data gives to a set {lean}`S`: the probability that the
+response is observed and $`(X, Y)` lies in the observed slice of {lean}`S`, plus the probability
+that it is missing and {lean}`X` lies in the missing slice of {lean}`S` at the placeholder response
+$`0`. -/
 theorem map_observe_apply (Q : Measure (Bool × X × ℝ)) {S : Set (Bool × X × ℝ)}
     (hS : MeasurableSet S) :
     Q.map observe S =
@@ -252,8 +265,9 @@ theorem map_observe_apply (Q : Measure (Bool × X × ℝ)) {S : Set (Bool × X �
     simp_all
 
 omit [SFinite ν] in
-/-- The full-data law is finite, so the response density `f(x, ·)` has a finite integral for
-`ν`-almost every covariate, and the real integral `∫ f(x, y) dρ(y)` is then its lower integral. -/
+/-- The full-data law is finite, so the response density $`f(x, \cdot)` has a finite integral for
+{lean}`ν`-almost every covariate, and the real integral $`\int f(x, y) \, d\rho(y)` is then its
+lower integral. -/
 private theorem ae_ofReal_integral_eq_lintegral (hf : Measurable (Function.uncurry f))
     (hf0 : 0 ≤ᵐ[ν.prod ρ] Function.uncurry f)
     (hlaw : Q.map Prod.snd = (ν.prod ρ).withDensity fun z ↦ ENNReal.ofReal (f z.1 z.2)) :
@@ -268,10 +282,10 @@ private theorem ae_ofReal_integral_eq_lintegral (hf : Measurable (Function.uncur
   rw [integral_eq_lintegral_of_nonneg_ae (f := f x) hx0
     (hf.comp measurable_prodMk_left).aestronglyMeasurable, ENNReal.ofReal_toReal hx.ne]
 
-/-- **The observed-data density.** If the covariate–response pair `(X, Y)` of a finite full-data
-law `Q` has density `f` with respect to `ν ⊗ ρ`, and the response is missing at random with
-propensity `π`, then the law of the observed data `observe` has density `observedDensity ρ f π`
-with respect to `observedReference ν ρ`. -/
+/-- *The observed-data density.* If the covariate–response pair $`(X, Y)` of a finite full-data law
+{lean}`Q` has density {lean}`f` with respect to $`\nu \otimes \rho`, and the response is missing at
+random with propensity {lean}`π`, then the law of the observed data {name}`observe` has density
+{lean}`observedDensity ρ f π` with respect to {lean}`observedReference ν ρ`. -/
 theorem map_observe_eq_withDensity (hf : Measurable (Function.uncurry f))
     (hf0 : 0 ≤ᵐ[ν.prod ρ] Function.uncurry f) (hmar : IsMissingAtRandom Q π)
     (hlaw : Q.map Prod.snd = (ν.prod ρ).withDensity fun z ↦ ENNReal.ofReal (f z.1 z.2)) :
@@ -326,11 +340,14 @@ section Ignorability
 variable {Θ ι : Type*} [Fintype ι] (ρ : Measure ℝ) (f : Θ → X → ℝ → ℝ) (π : X → ℝ)
   (o : ι → Bool × X × ℝ)
 
-/-- **Ignorability for likelihood inference.** For a parametric family of full-data densities
-`f θ` and a sample `o` whose propensity factors, `π(xᵢ)` at an observed point and `1 - π(xᵢ)` at a
-missing one, are all positive, the maximizers over `s` of the observed-data likelihood
-`θ ↦ ∏ᵢ observedDensity ρ (f θ) π (oᵢ)` are those of the ignorable likelihood
-`θ ↦ ∏ᵢ ignorableDensity ρ (f θ) (oᵢ)`, which does not involve the propensity. -/
+/-- *Ignorability for likelihood inference.* For a parametric family of full-data densities
+$`f \theta` and a sample {lean}`o` whose propensity factors, $`\pi(x_i)` at an observed point and
+$`1 - \pi(x_i)` at a missing one, are all positive, the maximizers over {lean}`s` of the
+observed-data likelihood
+$`\theta \mapsto \prod_i \operatorname{observedDensity}(\rho, f(\theta), \pi, o_i)` are those of the
+ignorable likelihood
+$`\theta \mapsto \prod_i \operatorname{ignorableDensity}(\rho, f(\theta), o_i)`, which does not
+involve the propensity. -/
 theorem setOf_isMaxOn_observedLikelihood (s : Set Θ)
     (hpos : ∀ i, 0 < if (o i).1 then π (o i).2.1 else 1 - π (o i).2.1) :
     {θ | IsMaxOn (fun θ' ↦ ∏ i, observedDensity ρ (f θ') π (o i)) s θ} =

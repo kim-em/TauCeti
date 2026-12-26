@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Statistics.Experiments.Location
 public import TauCeti.Statistics.Semiparametric.ScoreSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The efficient score of the symmetric location model
 
-Consider the observations `X = θ + e` on the line, where the error `e` has an unknown density `η`
-that is symmetric about `0`. The score for the center of symmetry `θ` is the location score
-`-(η' / η) (x - θ)`, an odd function of `x - θ`, while the perturbations of `η` within the symmetric
-densities have scores that are even functions of `x - θ`. The reflection `x ↦ 2 θ - x` preserves
-the law of `X`, so even and odd functions are orthogonal in `L²`. The efficient score for `θ` is
-therefore the location score itself, and the efficient information is the Fisher information for
-location `∫ η'² / η`: not knowing the shape of the symmetric density costs no information.
+Consider the observations $`X = \theta + e` on the line, where the error $`e` has an unknown density
+$`\eta` that is symmetric about $`0`. The score for the center of symmetry $`\theta` is the location
+score $`-(\eta' / \eta) (x - \theta)`, an odd function of $`x - \theta`, while the perturbations of
+$`\eta` within the symmetric densities have scores that are even functions of $`x - \theta`. The
+reflection $`x \mapsto 2 \theta - x` preserves the law of $`X`, so even and odd functions are
+orthogonal in $`L^2`. The efficient score for $`\theta` is therefore the location score itself, and
+the efficient information is the Fisher information for location $`\int \eta'^2 / \eta`: not knowing
+the shape of the symmetric density costs no information.
 
-The proof applies `MeasureTheory.Measure.efficientScore_eq_self_of_measurePreserving` to this
+The proof applies {name}`MeasureTheory.Measure.efficientScore_eq_self_of_measurePreserving` to this
 reflection.
 
 ## Main results
 
-* `TauCeti.efficientScore_symmetricLocation`: in the symmetric location model the efficient score
-  is the location score, and the efficient information is the Fisher information for location.
+* {forward}`TauCeti.efficientScore_symmetricLocation`: in the symmetric location model the efficient
+  score is the location score, and the efficient information is the Fisher information for location.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Example 25.27,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Example 25.27,
   p. 370.
 
-The argument is adapted from B. Braams, `lean-CKSD` (<https://github.com/bjbraams/lean-CKSD>),
-`CKSD/Asymptotics/Semiparametric.lean` (`measurePreserving_reflect_locationLaw`,
-`efficientScore_locationScore_eq`).
+The argument is adapted from B. Braams, lean-CKSD ({url}`https://github.com/bjbraams/lean-CKSD`),
+the file CKSD/Asymptotics/Semiparametric.lean (the source's lemma that the reflection preserves the
+location law, the source's lemma that the efficient score of the location score is the location
+score).
 -/
 
 public section
@@ -44,14 +49,15 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- **Symmetric location** (van der Vaart, Example 25.27). Let `η` be an even probability density
-on `ℝ` with an odd derivative `η'`, and let `ℓ` be the `L²` class of the location score
-`x ↦ -(η' / η) (x - θ)` under the law with density `η (x - θ)`. For every set `N` of nuisance
-scores that are even functions of `x - θ`, the efficient score of `ℓ` is `ℓ`, and the efficient
-information is the Fisher information for location `∫ η'² / η`.
+/-- *Symmetric location* (van der Vaart, Example 25.27). Let {lean}`η` be an even probability
+density on $`\mathbb{R}` with an odd derivative {lean}`η'`, and let {lean}`ℓ` be the $`L^2` class of
+the location score $`x \mapsto -(\eta' / \eta) (x - \theta)` under the law with density
+$`\eta (x - \theta)`. For every set {lean}`N` of nuisance scores that are even functions of
+$`x - \theta`, the efficient score of {lean}`ℓ` is {lean}`ℓ`, and the efficient information is the
+Fisher information for location $`\int \eta'^2 / \eta`.
 
-Only the symmetries are used: the statement does not assume that `η` has integral `1`, nor that
-`η'` is its derivative. -/
+Only the symmetries are used: the statement does not assume that {lean}`η` has integral $`1`, nor
+that {lean}`η'` is its derivative. -/
 theorem efficientScore_symmetricLocation {η η' : ℝ → ℝ} (hm : AEMeasurable η volume)
     (hη : 0 ≤ᵐ[volume] η) (hsymm : ∀ᵐ x, η (-x) = η x) (hodd : ∀ᵐ x, η' (-x) = -η' x) {θ : ℝ}
     {ℓ : Lp ℝ 2 (locationLaw η θ)}

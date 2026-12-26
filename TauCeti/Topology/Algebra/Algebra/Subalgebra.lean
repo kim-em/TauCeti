@@ -6,17 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subalgebras of a topological ring
 
 A subalgebra of a topological ring, with the subspace topology, is a topological ring. Mathlib
-records this for subrings (`Subring.instIsTopologicalRing`) and records only the semiring version
-for subalgebras, so instance search does not find it for a subalgebra over a commutative ring.
+records this for subrings ({name}`Subring.instIsTopologicalRing`) and records only the semiring
+version for subalgebras, so instance search does not find it for a subalgebra over a commutative
+ring.
 
 ## Main declarations
 
-* `Subalgebra.instIsTopologicalRing`: a subalgebra of a topological ring is a topological ring.
+* {forward}`Subalgebra.instIsTopologicalRing`: a subalgebra of a topological ring is a topological
+  ring.
 -/
 
 public section

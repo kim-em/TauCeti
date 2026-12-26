@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.Action
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Basic
 public import TauCeti.Topology.Algebra.Module.GeneralLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the Lipschitz action
@@ -25,21 +28,22 @@ required on it.
 
 ## Main results
 
-* `CliffordAlgebra.continuous_lipschitzVectorAction`: the action is jointly continuous in the
-  Lipschitz element and the vector.
-* `CliffordAlgebra.instContinuousSMulLipschitzGroup`: the standard Lipschitz-group action is a
-  continuous scalar action.
-* `CliffordAlgebra.continuous_lipschitzVectorAction_apply`: the image of a fixed vector varies
-  continuously with the Lipschitz element.
-* `CliffordAlgebra.continuous_lipschitzVectorAction_toLinearMap`: the underlying endomorphism
-  varies continuously.
-* `CliffordAlgebra.continuous_lipschitzVectorAction_linearEquiv`: the automorphism-valued action
-  varies continuously.
-* `CliffordAlgebra.continuous_lipschitzToOrthogonal`: the vector representation is continuous.
+* {forward}`CliffordAlgebra.continuous_lipschitzVectorAction`: the action is jointly continuous in
+  the Lipschitz element and the vector.
+* {forward}`CliffordAlgebra.instContinuousSMulLipschitzGroup`: the standard Lipschitz-group action
+  is a continuous scalar action.
+* {forward}`CliffordAlgebra.continuous_lipschitzVectorAction_apply`: the image of a fixed vector
+  varies continuously with the Lipschitz element.
+* {forward}`CliffordAlgebra.continuous_lipschitzVectorAction_toLinearMap`: the underlying
+  endomorphism varies continuously.
+* {forward}`CliffordAlgebra.continuous_lipschitzVectorAction_linearEquiv`: the automorphism-valued
+  action varies continuously.
+* {forward}`CliffordAlgebra.continuous_lipschitzToOrthogonal`: the vector representation is
+  continuous.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 -/
 
 public section

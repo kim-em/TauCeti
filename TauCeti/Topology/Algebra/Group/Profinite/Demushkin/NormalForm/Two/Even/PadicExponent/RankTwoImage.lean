@@ -8,24 +8,27 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.PadicExponent.Character
 import TauCeti.Algebra.Group.Subgroup.ZPowers
 
+set_option doc.verso true
+
 /-!
 # Orientation images of rank-two dyadic presentations
 
-For the presentation `⟨x₁, x₂ ∣ x₁^{2+α}(x₁,x₂)⟩`, with `α ∈ 4ℤ₂`, a character with the
-prescription property has image generated topologically by its value `-(1+α)⁻¹` on `x₂`.
-This file identifies that image with the twisted subgroup `U^[g]` exactly when `α` has
-valuation `g ≥ 2`, and with `{±1}` exactly when `α = 0`. These characterizations recover
-the exact divisibility depth of the parameter of a marked rank-two presentation from its
-orientation image, with a separate zero endpoint.
+For the presentation $`\langle x_1, x_2 \mid x_1^{2+\alpha}(x_1,x_2)\rangle`, with
+$`\alpha \in 4\mathbb{Z}_2`, a character with the prescription property has image generated
+topologically by its value $`-(1+\alpha)^{-1}` on $`x_2`. This file identifies that image with the
+twisted subgroup $`U^g` exactly when $`\alpha` has valuation $`g \ge 2`, and with $`\{\pm 1\}`
+exactly when $`\alpha = 0`. These characterizations recover the exact divisibility depth of the
+parameter of a marked rank-two presentation from its orientation image, with a separate zero
+endpoint.
 
 The statements use the prescription property directly, so they also apply before choosing
 a proof that the presentation is Demushkin. The character exists by
-`TauCeti.existsUnique_hasPrescriptionProperty_presentedProP_demushkinWordTwoEvenPadic`.
-The unused third-generator exponent `q` is arbitrary at rank two.
+{name}`TauCeti.existsUnique_hasPrescriptionProperty_presentedProP_demushkinWordTwoEvenPadic`.
+The unused third-generator exponent $`q` is arbitrary at rank two.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967),
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967),
   Theorem 4 and its corollary.
 -/
 
@@ -39,8 +42,8 @@ variable {α : ℤ_[2]} {q : ℕ}
   {χ : presentedProP 2 (Fin 2)
     {demushkinWordTwoEvenPadic (isProP_freeProP 2 (Fin 2)) α q 2 (freeProPGen 2 2)} →ₜ* ℤ_[2]ˣ}
 
-/-- The orientation image of the rank-two dyadic presentation is `U^[g]` exactly when
-the `2`-adic exponent `α` has exact divisibility depth `g ≥ 2`. -/
+/-- The orientation image of the rank-two dyadic presentation is $`U^g` exactly when
+the $`2`-adic exponent {lean}`α` has exact divisibility depth $`g \ge 2`. -/
 theorem
     range_eq_topologicalClosure_zpowers_iff_dvd_and_not_dvd_demushkinWordTwoEvenPadic_two
     (hα : 4 ∣ α) {g : ℕ} (hg : 2 ≤ g) {w : ℤ_[2]ˣ}
@@ -70,8 +73,8 @@ theorem
   · rw [hr]
     exact topologicalClosure_zpowers_eq_of_val_mul_one_add_eq_neg_one hg hdiv hnot hv hw
 
-/-- The orientation image of the rank-two dyadic presentation is the endpoint `{±1}`
-exactly when its `2`-adic exponent `α` is zero. -/
+/-- The orientation image of the rank-two dyadic presentation is the endpoint $`\{\pm 1\}`
+exactly when its $`2`-adic exponent {lean}`α` is zero. -/
 theorem
     range_eq_zpowers_neg_one_iff_eq_zero_demushkinWordTwoEvenPadic_two
     (hα : 4 ∣ α) (hχ : HasPrescriptionProperty χ) :

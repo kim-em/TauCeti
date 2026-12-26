@@ -9,21 +9,23 @@ public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Closed
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.ClosedSpan
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.CompactModule
 
+set_option doc.verso true
+
 /-!
 # Finite generation of closed lower central series graded pieces
 
-Every graded piece of the closed lower central series of a topologically finitely generated
-pro-`p` group is a finitely generated `ℤ_p`-module. The degree-zero piece is an abelian pro-`p`
-quotient. In higher degrees, the finite bracket spanning theorem presents each piece as a
-quotient of a finite product of the preceding piece. This gives the finite generation needed
-to study the graded Lie algebra of a finitely generated pro-`p` group.
+Every graded piece of the closed lower central series of a topologically finitely generated pro-$`p`
+group is a finitely generated $`\mathbb{Z}_p`-module. The degree-zero piece is an abelian pro-$`p`
+quotient. In higher degrees, the finite bracket spanning theorem presents each piece as a quotient
+of a finite product of the preceding piece. This gives the finite generation needed to study the
+graded Lie algebra of a finitely generated pro-$`p` group.
 
 ## References
 
-* M. Lazard, *Sur les groupes nilpotents et les anneaux de Lie*, Ann. Sci. École Norm. Sup. 71
+* M. Lazard, _Sur les groupes nilpotents et les anneaux de Lie_, Ann. Sci. École Norm. Sup. 71
   (1954), for graded Lie rings of central series.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 4.3, for compact abelian pro-`p`
-  groups and their `ℤ_p`-module structures.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 4.3, for compact abelian pro-$`p`
+  groups and their $`\mathbb{Z}_p`-module structures.
 -/
 
 public section
@@ -34,7 +36,8 @@ variable {p : ℕ} [Fact p.Prime] {G : Type*} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
 
 /-- Every closed lower central series graded piece of a topologically finitely generated
-pro-`p` group is finitely generated over `ℤ_p`, with its canonical module structure. -/
+pro-{lean}`p` group is finitely generated over $`\mathbb{Z}_p`, with its canonical module structure.
+-/
 theorem IsProP.module_finite_lcsGradedPiece (hG : IsProP p G)
     (hfg : IsTopologicallyFinitelyGenerated G) (n : ℕ) :
     letI := hG.gradedPieceModule 0 n

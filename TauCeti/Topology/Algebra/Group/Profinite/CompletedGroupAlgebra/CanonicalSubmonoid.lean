@@ -15,65 +15,79 @@ import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Jacobson
 import TauCeti.Topology.Algebra.Module.Compact
 import TauCeti.Topology.Algebra.Ring.Compact
 import TauCeti.Topology.Algebra.Module.Nakayama
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical submonoid of a completed group algebra
 
-Let `φ : K →* Γ` be a continuous homomorphism of topological groups, typically the inclusion of a
-closed subgroup `H` of a profinite group `G`. Through the induced algebra homomorphism
-`completedGroupAlgebra.map R φ`, the completed group algebra `R[[Γ]]` is a left module over
-`R[[K]]`. The canonical submonoid `TauCeti.completedGroupAlgebra.canonicalSubmonoid R φ` consists of
-the `f ∈ R[[Γ]]` for which `R[[Γ]] ⧸ R[[Γ]] f` is finitely generated over `R[[K]]`.
+Let $`\varphi` from $`K` to $`\Gamma` be a continuous homomorphism of topological groups, typically
+the inclusion of a closed subgroup $`H` of a profinite group $`G`. Through the induced algebra
+homomorphism {name}`TauCeti.completedGroupAlgebra.map` along $`\varphi`, the completed group
+algebra $`R[[\Gamma]]` is a left module over $`R[[K]]`. The canonical submonoid
+{forward}`TauCeti.completedGroupAlgebra.canonicalSubmonoid` of $`\varphi` consists of the
+$`f \in R[[\Gamma]]` for which $`R[[\Gamma]] / R[[\Gamma]] f` is finitely generated over
+$`R[[K]]`.
 
-For a compact `p`-adic Lie group `G`, a closed normal subgroup `H` with `G ⧸ H ≅ ℤ_p` and
-`R = ℤ_p`, this is the canonical Ore set `S ⊆ Λ(G)` of Coates–Fukaya–Kato–Sujatha–Venjakob,
-relative to `Λ(H)`. Since `R[[K]]` is finite free over `R[[H']]` for an open subgroup `H'` of
-`K` (`TauCeti.completedGroupAlgebra.finite_of_isOpen`), the set `S` does not change when `H` is
-replaced by an open subgroup (`canonicalSubmonoid_comp_subtype_of_isOpen`): `S` may be computed
-relative to any open subgroup of finite index of `H`, for instance a pro-`p` one.
+For a compact $`p`-adic Lie group $`G`, a closed normal subgroup $`H` with
+$`G / H \cong \mathbb{Z}_p` and $`R = \mathbb{Z}_p`, this is the canonical Ore set
+$`S \subseteq \Lambda(G)` of Coates–Fukaya–Kato–Sujatha–Venjakob, relative to $`\Lambda(H)`. Since
+$`R[[K]]` is finite free over $`R[[H']]` for an open subgroup $`H'` of $`K`
+({name}`TauCeti.completedGroupAlgebra.finite_of_isOpen`), the set $`S` does not change when $`H` is
+replaced by an open subgroup
+({forward (full := TauCeti.completedGroupAlgebra.canonicalSubmonoid_comp_subtype_of_isOpen)}`canonicalSubmonoid_comp_subtype_of_isOpen`):
+$`S` may be computed relative to any open subgroup of finite index of $`H`, for instance a pro-$`p`
+one.
 
-Membership in `S` can be read off from a finite level. Let `J ≤ H` be a pro-`p` subgroup, open in
-`H` and normal in `G`, and let `ψ_J : R[[G]] → k[[G ⧸ J]]` pass to `G ⧸ J` and reduce the
-coefficients along a surjection `φ : R → k` onto a field of characteristic `p` with closed kernel
-in the Jacobson radical, such as `ℤ_p → 𝔽_p`; such a field is finite. Then `f ∈ S` exactly when
-`R[[G ⧸ J]] ⧸ R[[G ⧸ J]] φ_J(f)` is finitely generated over `R`, where `φ_J : R[[G]] → R[[G ⧸ J]]`
-(`mem_canonicalSubmonoid_iff_module_finite_quotient`), exactly when the cyclic module
-`k[[G ⧸ J]] ⧸ k[[G ⧸ J]] ψ_J(f)` is finite (`mem_canonicalSubmonoid_iff_finite_quotient`), and,
-when `G ⧸ H ≅ ℤ_p`, exactly when right multiplication by `ψ_J(f)` on `k[[G ⧸ J]]` is injective
-(`mem_canonicalSubmonoid_iff_isRightRegular`). These are the equivalences (i) ⇔ (ii) ⇔ (iii) ⇔
-(iv) of Lemma 2.1 of Coates–Fukaya–Kato–Sujatha–Venjakob. The finiteness criterion is proved
-relative to any compact pro-`p` group `K` mapping onto `J`. Its proof is the topological Nakayama
-lemma over `R[[K]]` (`Submodule.eq_top_of_dense_sup_smul_of_le_jacobson`): the radical of `R[[K]]`
-contains `a - 1` for `a ∈ K` and the kernel of `φ`, so the kernel of `ψ_J` lies in the closure of
-the radical times `R[[G]]`.
+Membership in $`S` can be read off from a finite level. Let $`J \le H` be a pro-$`p` subgroup, open
+in $`H` and normal in $`G`, and let $`\psi_J : R[[G]] \to k[[G / J]]` pass to $`G / J` and reduce
+the coefficients along a surjection $`\varphi : R \to k` onto a field of characteristic $`p` with
+closed kernel in the Jacobson radical, such as $`\mathbb{Z}_p \to \mathbb{F}_p`; such a field is
+finite. Then $`f \in S` exactly when $`R[[G / J]] / R[[G / J]] \varphi_J(f)` is finitely generated
+over $`R`, where $`\varphi_J : R[[G]] \to R[[G / J]]`
+({forward (full := TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_module_finite_quotient)}`mem_canonicalSubmonoid_iff_module_finite_quotient`),
+exactly when the cyclic module $`k[[G / J]] / k[[G / J]] \psi_J(f)` is finite
+({forward (full := TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_finite_quotient)}`mem_canonicalSubmonoid_iff_finite_quotient`),
+and, when $`G / H \cong \mathbb{Z}_p`, exactly when right multiplication by $`\psi_J(f)` on
+$`k[[G / J]]` is injective
+({forward (full := TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_isRightRegular)}`mem_canonicalSubmonoid_iff_isRightRegular`).
+These are the equivalences (i) ⇔ (ii) ⇔ (iii) ⇔ (iv) of Lemma 2.1 of
+Coates–Fukaya–Kato–Sujatha–Venjakob. The finiteness criterion is proved relative to any compact
+pro-$`p` group $`K` mapping onto $`J`. Its proof is the topological Nakayama lemma over $`R[[K]]`
+({name}`Submodule.eq_top_of_dense_sup_smul_of_le_jacobson`): the radical of $`R[[K]]` contains
+$`a - 1` for $`a \in K` and the kernel of $`\varphi`, so the kernel of $`\psi_J` lies in the closure
+of the radical times $`R[[G]]`.
 
 ## Main definitions
 
-* `TauCeti.completedGroupAlgebra.canonicalSubmonoid R φ hφ`: the canonical submonoid of `R[[Γ]]`
-  relative to `R[[K]]`.
+* {forward}`TauCeti.completedGroupAlgebra.canonicalSubmonoid`: the canonical submonoid of
+  $`R[[\Gamma]]` relative to $`R[[K]]`, for a continuous $`\varphi : K \to \Gamma`.
 
 ## Main results
 
-* `TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid`: the defining finiteness condition.
-* `TauCeti.completedGroupAlgebra.canonicalSubmonoid_comp_subtype_of_isOpen`: replacing `K` by an
-  open subgroup of finite index does not change the canonical submonoid.
-* `TauCeti.completedGroupAlgebra.canonicalSubmonoid_subtype_eq_top_of_isOpen`: relative to an open
-  subgroup of finite index of `Γ`, every element is canonical.
-* `TauCeti.completedGroupAlgebra.mapRingHom_mem_canonicalSubmonoid`: reducing the coefficients
-  along a surjection with closed kernel preserves elements with cyclic quotient finite over the
-  coefficients.
-* `TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_finite_quotient_of_isProP`: relative
-  to a compact pro-`p` group mapping onto `J`, `f` is canonical exactly when
-  `k[[G ⧸ J]] ⧸ k[[G ⧸ J]] ψ_J(f)` is finite.
-* `TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_module_finite_quotient`,
-  `TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_finite_quotient`,
-  `TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_isRightRegular`: the criteria of
-  CFKSV's Lemma 2.1 for membership in the canonical submonoid relative to `H`.
+* {forward}`TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid`: the defining finiteness
+  condition.
+* {forward}`TauCeti.completedGroupAlgebra.canonicalSubmonoid_comp_subtype_of_isOpen`: replacing $`K`
+  by an open subgroup of finite index does not change the canonical submonoid.
+* {forward}`TauCeti.completedGroupAlgebra.canonicalSubmonoid_subtype_eq_top_of_isOpen`: relative to
+  an open subgroup of finite index of $`\Gamma`, every element is canonical.
+* {forward}`TauCeti.completedGroupAlgebra.mapRingHom_mem_canonicalSubmonoid`: reducing the
+  coefficients along a surjection with closed kernel preserves elements with cyclic quotient finite
+  over the coefficients.
+* {forward}`TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_finite_quotient_of_isProP`:
+  relative to a compact pro-$`p` group mapping onto $`J`, $`f` is canonical exactly when
+  $`k[[G / J]] / k[[G / J]] \psi_J(f)` is finite.
+* {forward}`TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_module_finite_quotient`,
+  {forward}`TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_finite_quotient`,
+  {forward}`TauCeti.completedGroupAlgebra.mem_canonicalSubmonoid_iff_isRightRegular`: the criteria
+  of CFKSV's Lemma 2.1 for membership in the canonical submonoid relative to $`H`.
 
 ## References
 
-* J. Coates, T. Fukaya, K. Kato, R. Sujatha, O. Venjakob, *The `GL₂` main conjecture for elliptic
-  curves without complex multiplication*, Publ. Math. IHÉS 101 (2005), §2, Lemma 2.1.
+* J. Coates, T. Fukaya, K. Kato, R. Sujatha, O. Venjakob, *The $`\operatorname{GL}_2` main
+  conjecture for elliptic curves without complex multiplication*, Publ. Math. IHÉS 101 (2005), §2,
+  Lemma 2.1.
 -/
 
 public section
@@ -85,8 +99,8 @@ universe u v w
 variable (R : Type u) [CommRing R] {Γ : Type v} [Group Γ] [TopologicalSpace Γ]
   {K : Type w} [Group K] [TopologicalSpace K]
 
-/-- Left multiplication on `R[[Γ]]` is compatible with the action of `R[[K]]` through `map R φ`:
-`(c • x) * y = c • (x * y)`. -/
+/-- Left multiplication on $`R[[\Gamma]]` is compatible with the action of $`R[[K]]` through
+{lean}`map R φ`: $`(c \cdot x) \cdot y = c \cdot (x \cdot y)`. -/
 theorem isScalarTower_map (φ : K →* Γ) (hφ : Continuous φ) :
     letI := (map R φ hφ).toRingHom.toModule
     IsScalarTower (completedGroupAlgebra R K) (completedGroupAlgebra R Γ)
@@ -94,11 +108,11 @@ theorem isScalarTower_map (φ : K →* Γ) (hφ : Continuous φ) :
   letI := (map R φ hφ).toRingHom.toModule
   ⟨fun _ _ _ ↦ by simp only [RingHom.toModule_smul, smul_eq_mul, mul_assoc]⟩
 
-/-- The **canonical submonoid** of the completed group algebra `R[[Γ]]` relative to a continuous
-homomorphism `φ : K →* Γ`: the `f` such that `R[[Γ]] ⧸ R[[Γ]] f` is a finitely generated
-`R[[K]]`-module, `R[[K]]` acting through `map R φ`. For the inclusion of a closed normal subgroup
-`H` of a compact `p`-adic Lie group `G` with `G ⧸ H ≅ ℤ_p`, this is the canonical Ore set of
-`Λ(G)`. -/
+/-- The *canonical submonoid* of the completed group algebra $`R[[\Gamma]]` relative to a continuous
+homomorphism {lean}`φ : K →* Γ`: the $`f` such that $`R[[\Gamma]] / R[[\Gamma]] f` is a finitely
+generated $`R[[K]]`-module, $`R[[K]]` acting through {lean}`map R φ`. For the inclusion of a closed
+normal subgroup $`H` of a compact $`p`-adic Lie group $`G` with $`G / H \cong \mathbb{Z}_p`, this is
+the canonical Ore set of $`\Lambda(G)`. -/
 noncomputable def canonicalSubmonoid (φ : K →* Γ) (hφ : Continuous φ) :
     Submonoid (completedGroupAlgebra R Γ) :=
   letI := (map R φ hφ).toRingHom.toModule
@@ -107,8 +121,8 @@ noncomputable def canonicalSubmonoid (φ : K →* Γ) (hφ : Continuous φ) :
 
 variable {R}
 
-/-- An element `f` is canonical relative to `φ` exactly when `R[[Γ]] ⧸ R[[Γ]] f` is finite over
-`R[[K]]`, acting through `map R φ`. -/
+/-- An element {lean}`f` is canonical relative to {lean}`φ` exactly when
+$`R[[\Gamma]] / R[[\Gamma]] f` is finite over $`R[[K]]`, acting through {lean}`map R φ`. -/
 theorem mem_canonicalSubmonoid {φ : K →* Γ} {hφ : Continuous φ} {f : completedGroupAlgebra R Γ} :
     letI := (map R φ hφ).toRingHom.toModule
     haveI := isScalarTower_map R φ hφ
@@ -118,7 +132,7 @@ theorem mem_canonicalSubmonoid {φ : K →* Γ} {hφ : Continuous φ} {f : compl
   haveI := isScalarTower_map R φ hφ
   TauCeti.mem_canonicalSubmonoid
 
-/-- Units of `R[[Γ]]`, for instance group elements, are canonical. -/
+/-- Units of $`R[[\Gamma]]`, for instance group elements, are canonical. -/
 theorem mem_canonicalSubmonoid_of_isUnit {φ : K →* Γ} {hφ : Continuous φ}
     {u : completedGroupAlgebra R Γ} (hu : IsUnit u) : u ∈ canonicalSubmonoid R φ hφ :=
   letI := (map R φ hφ).toRingHom.toModule
@@ -127,9 +141,9 @@ theorem mem_canonicalSubmonoid_of_isUnit {φ : K →* Γ} {hφ : Continuous φ}
 
 variable (R)
 
-/-- **Passing to an open subgroup.** For an open subgroup `H` of finite index of `K`, an element
-of `R[[Γ]]` is canonical relative to `φ` exactly when it is canonical relative to the restriction
-of `φ` to `H`: `R[[K]]` is a finite `R[[H]]`-module. -/
+/-- *Passing to an open subgroup.* For an open subgroup {lean}`H` of finite index of {lean}`K`, an
+element of $`R[[\Gamma]]` is canonical relative to {lean}`φ` exactly when it is canonical relative
+to the restriction of {lean}`φ` to {lean}`H`: $`R[[K]]` is a finite $`R[[H]]`-module. -/
 theorem canonicalSubmonoid_comp_subtype_of_isOpen [SeparatelyContinuousMul K] (φ : K →* Γ)
     (hφ : Continuous φ) {H : Subgroup K} (hH : IsOpen (H : Set K)) [H.FiniteIndex] :
     canonicalSubmonoid R (φ.comp H.subtype) (hφ.comp continuous_subtypeVal) =
@@ -147,8 +161,8 @@ theorem canonicalSubmonoid_comp_subtype_of_isOpen [SeparatelyContinuousMul K] (�
   have := finite_of_isOpen R hH
   exact TauCeti.canonicalSubmonoid_eq_of_finite (completedGroupAlgebra R H)
 
-/-- Relative to an open subgroup `H` of finite index of `Γ`, every element of `R[[Γ]]` is
-canonical: `R[[Γ]]` itself is finite over `R[[H]]`. -/
+/-- Relative to an open subgroup {lean}`H` of finite index of {lean}`Γ`, every element of
+$`R[[\Gamma]]` is canonical: $`R[[\Gamma]]` itself is finite over $`R[[H]]`. -/
 theorem canonicalSubmonoid_subtype_eq_top_of_isOpen [SeparatelyContinuousMul Γ] {H : Subgroup Γ}
     (hH : IsOpen (H : Set Γ)) [H.FiniteIndex] :
     canonicalSubmonoid R H.subtype continuous_subtypeVal = ⊤ :=
@@ -160,20 +174,21 @@ section MembershipCriteria
 
 /-! ### The membership criteria
 
-Let `J` be a normal subgroup of `G` and `ψ : R[[G]] → k[[G ⧸ J]]` the map that passes to
-`G ⧸ J` and reduces the coefficients along `φ : R → k`. When a compact pro-`p` group `K` maps
-onto `J`, an element `f` of `R[[G]]` is canonical relative to `K` exactly when the cyclic module
-`k[[G ⧸ J]] ⧸ k[[G ⧸ J]] ψ(f)` is finite. One direction is a computation: `R[[K]]` acts on that
-module through the augmentation followed by `φ`. The other is the topological Nakayama lemma
-for the Jacobson radical of `R[[K]]`, which contains the augmentation ideal and the kernel of
-`φ`, together with the fact that these generate, up to closure, the kernel of `ψ`. -/
+Let $`J` be a normal subgroup of $`G` and $`\psi : R[[G]] \to k[[G / J]]` the map that passes to
+$`G / J` and reduces the coefficients along $`\varphi : R \to k`. When a compact pro-$`p` group $`K`
+maps onto $`J`, an element $`f` of $`R[[G]]` is canonical relative to $`K` exactly when the cyclic
+module $`k[[G / J]] / k[[G / J]] \psi(f)` is finite. One direction is a computation: $`R[[K]]` acts
+on that module through the augmentation followed by $`\varphi`. The other is the topological
+Nakayama lemma for the Jacobson radical of $`R[[K]]`, which contains the augmentation ideal and the
+kernel of $`\varphi`, together with the fact that these generate, up to closure, the kernel of
+$`\psi`. -/
 
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R] {k : Type*} [Field k] {φ : R →+* k}
 
-/-- **Reducing the coefficients preserves canonical elements.** Over a compact Hausdorff
-coefficient ring `R`, let `f : R →+* S` be surjective with closed kernel. If `R[[Γ]] ⧸ R[[Γ]] x`
-is finitely generated over `R`, then so is `S[[Γ]] ⧸ S[[Γ]] y` over `S`, where `y` is the
-reduction of `x`. -/
+/-- *Reducing the coefficients preserves canonical elements.* Over a compact Hausdorff coefficient
+ring {lean}`R`, let {lean}`f : R →+* S` be surjective with closed kernel. If
+$`R[[\Gamma]] / R[[\Gamma]] x` is finitely generated over {lean}`R`, then so is
+$`S[[\Gamma]] / S[[\Gamma]] y` over {lean}`S`, where $`y` is the reduction of {lean}`x`. -/
 theorem mapRingHom_mem_canonicalSubmonoid [TopologicalSpace R] [IsTopologicalAddGroup R]
     [CompactSpace R] [T2Space R] {Γ : Type*} [Group Γ] [TopologicalSpace Γ]
     [∀ U : OpenNormalSubgroup Γ, Finite (Γ ⧸ U.toSubgroup)] {S : Type*} [CommRing S]
@@ -188,9 +203,10 @@ variable [TopologicalSpace R] [CharP k p] {G : Type*} [Group G] [TopologicalSpac
   [IsTopologicalGroup G] {J : Subgroup G} [J.Normal] {K : Type*} [Group K] [TopologicalSpace K]
 
 omit [TopologicalSpace R] in
-/-- The level of `R[[G]]` below a level of `k[[G ⧸ J]]`: for an open normal subgroup `U` of `G`
-there is a level `W = U ⊔ J` above `U` such that the kernel of `G ⧸ U → G ⧸ W` is the image of `J`,
-and the projection to `R[G ⧸ U]` of an element killed by `ψ` is killed by `R[G ⧸ U] → k[G ⧸ W]`. -/
+/-- The level of $`R[[G]]` below a level of $`k[[G / J]]`: for an open normal subgroup {lean}`U` of
+{lean}`G` there is a level $`W = U \sqcup J` above {lean}`U` such that the kernel of
+$`G / U \to G / W` is the image of {lean}`J`, and the projection to $`R[G / U]` of an element killed
+by $`\psi` is killed by $`R[G / U] \to k[G / W]`. -/
 private theorem exists_le_ker_mapOfLE (U : OpenNormalSubgroup G) :
     ∃ (W : OpenNormalSubgroup G) (hUW : U ≤ W),
       (QuotientGroup.mapOfLE hUW).ker = J.map (QuotientGroup.mk' U.toSubgroup) ∧
@@ -220,9 +236,10 @@ private theorem exists_le_ker_mapOfLE (U : OpenNormalSubgroup G) :
   simpa [proj_mapRingHom, proj_map R (QuotientGroup.mk' J) QuotientGroup.continuous_mk V x,
     MonoidAlgebra.mapRingHom_mapDomain] using congrArg (proj k (G ⧸ J) V) hx
 
-/-- **The kernel of `ψ` lies in the closure of the radical of `R[[K]]` times `R[[G]]`.** Let a
-compact pro-`p` group `K` map onto the normal subgroup `J` of `G`. An element of `R[[G]]` killed by
-the reduction `R[[G]] → k[[G ⧸ J]]` lies in the closure of `rad(R[[K]]) • R[[G]]`. -/
+/-- *The kernel of $`\psi` lies in the closure of the radical of $`R[[K]]` times $`R[[G]]`.* Let a
+compact pro-{lean}`p` group {lean}`K` map onto the normal subgroup {lean}`J` of {lean}`G`. An
+element of $`R[[G]]` killed by the reduction $`R[[G]] \to k[[G / J]]` lies in the closure of
+$`\operatorname{rad}(R[[K]]) \cdot R[[G]]`. -/
 private theorem mem_closure_jacobson_smul_top [IsTopologicalGroup K] [CompactSpace K]
     (hφ : Function.Surjective φ)
     (hφJ : RingHom.ker φ ≤ Ring.jacobson R) (hK : IsProP p K) (ι : K →* G) (hι : Continuous ι)
@@ -272,10 +289,10 @@ private theorem mem_closure_jacobson_smul_top [IsTopologicalGroup K] [CompactSpa
 
 variable [IsTopologicalRing R] [CompactSpace R] [T2Space R] [CompactSpace G]
 
-/-- **Passing to `G ⧸ J` preserves canonical elements.** If a group `K` maps into the normal
-subgroup `J` of `G` and `R[[G]] ⧸ R[[G]] f` is finitely generated over `R[[K]]`, then
-`R[[G ⧸ J]] ⧸ R[[G ⧸ J]] φ_J(f)` is finitely generated over `R`: `R[[K]]` acts on it through the
-augmentation. -/
+/-- *Passing to $`G / J` preserves canonical elements.* If a group {lean}`K` maps into the normal
+subgroup {lean}`J` of {lean}`G` and $`R[[G]] / R[[G]] f` is finitely generated over $`R[[K]]`, then
+$`R[[G / J]] / R[[G / J]] \varphi_J(f)` is finitely generated over {lean}`R`: $`R[[K]]` acts on it
+through the augmentation. -/
 private theorem _root_.MonoidHom.map_mem_canonicalSubmonoid_of_mem (ι : K →* G)
     (hι : Continuous ι) (hιJ : ι.range ≤ J) {f : completedGroupAlgebra R G}
     (hf : f ∈ canonicalSubmonoid R ι hι) :
@@ -298,10 +315,10 @@ private theorem _root_.MonoidHom.map_mem_canonicalSubmonoid_of_mem (ι : K →* 
 
 variable [TotallyDisconnectedSpace R] [IsTopologicalGroup K] [CompactSpace K]
 
-/-- The substantial half of `mem_canonicalSubmonoid_iff_finite_quotient_of_isProP`: lifts of the
-elements of `k[[G ⧸ J]] ⧸ k[[G ⧸ J]] ψ(f)`, together with `R[[G]] f`, generate `R[[G]]` over
-`R[[K]]` up to the closure of `rad(R[[K]]) • R[[G]]`, which the topological Nakayama lemma
-removes. -/
+/-- The substantial half of {forward}`mem_canonicalSubmonoid_iff_finite_quotient_of_isProP`: lifts
+of the elements of $`k[[G / J]] / k[[G / J]] \psi(f)`, together with $`R[[G]] f`, generate $`R[[G]]`
+over $`R[[K]]` up to the closure of $`\operatorname{rad}(R[[K]]) \cdot R[[G]]`, which the
+topological Nakayama lemma removes. -/
 private theorem mem_canonicalSubmonoid_of_finite_quotient (hφ : Function.Surjective φ)
     (hφJ : RingHom.ker φ ≤ Ring.jacobson R) (hφc : IsClosed (RingHom.ker φ : Set R))
     (hK : IsProP p K) (ι : K →* G) (hι : Continuous ι) (hιJ : ι.range = J)
@@ -362,13 +379,14 @@ private theorem mem_canonicalSubmonoid_of_finite_quotient (hφ : Function.Surjec
   exact TauCeti.mem_canonicalSubmonoid_of_span_sup_eq_top (Set.finite_range lift)
     (Submodule.eq_top_of_dense_sup_smul_of_le_jacobson le_rfl hNc hNd)
 
-/-- **Membership in the canonical submonoid, relative to a pro-`p` group.** Let a compact pro-`p`
-group `K` map onto the normal subgroup `J` of the compact group `G`, and let `φ : R → k` be a
-surjection onto a field of characteristic `p` with closed kernel contained in the Jacobson radical
-of the compact coefficient ring `R`, such as the residue map `ℤ_p → 𝔽_p`. An element `f`
-of `R[[G]]` is canonical relative to `K`, that is, `R[[G]] ⧸ R[[G]] f` is finitely generated over
-`R[[K]]`, exactly when `k[[G ⧸ J]] ⧸ k[[G ⧸ J]] ψ(f)` is finite, where `ψ : R[[G]] → k[[G ⧸ J]]`
-passes to `G ⧸ J` and reduces the coefficients along `φ`. -/
+/-- *Membership in the canonical submonoid, relative to a pro-{lean}`p` group.* Let a compact
+pro-{lean}`p` group {lean}`K` map onto the normal subgroup {lean}`J` of the compact group {lean}`G`,
+and let $`\varphi : R \to k` be a surjection onto a field of characteristic {lean}`p` with closed
+kernel contained in the Jacobson radical of the compact coefficient ring {lean}`R`, such as the
+residue map $`\mathbb{Z}_p \to \mathbb{F}_p`. An element {lean}`f` of $`R[[G]]` is canonical
+relative to {lean}`K`, that is, $`R[[G]] / R[[G]] f` is finitely generated over $`R[[K]]`, exactly
+when $`k[[G / J]] / k[[G / J]] \psi(f)` is finite, where $`\psi : R[[G]] \to k[[G / J]]` passes to
+$`G / J` and reduces the coefficients along {lean}`φ`. -/
 theorem mem_canonicalSubmonoid_iff_finite_quotient_of_isProP (hφ : Function.Surjective φ)
     (hφJ : RingHom.ker φ ≤ Ring.jacobson R)
     (hφc : IsClosed (RingHom.ker φ : Set R)) (hK : IsProP p K) (ι : K →* G) (hι : Continuous ι)
@@ -386,8 +404,8 @@ theorem mem_canonicalSubmonoid_iff_finite_quotient_of_isProP (hφ : Function.Sur
 
 omit [TopologicalSpace R] [J.Normal] [IsTopologicalRing R] [CompactSpace R] [T2Space R]
   [TotallyDisconnectedSpace R] in
-/-- An open subgroup `J` of a closed subgroup `H` of `G` is compact and computes the canonical
-submonoid relative to `H`. -/
+/-- An open subgroup {lean}`J` of a closed subgroup {lean}`H` of {lean}`G` is compact and computes
+the canonical submonoid relative to {lean}`H`. -/
 private theorem canonicalSubmonoid_subgroupOf {H : Subgroup G} (hH : IsClosed (H : Set G))
     (hJH : J ≤ H) (hJ : IsOpen (J.subgroupOf H : Set H)) :
     CompactSpace (J.subgroupOf H) ∧ (H.subtype.comp (J.subgroupOf H).subtype).range = J ∧
@@ -404,13 +422,14 @@ private theorem canonicalSubmonoid_subgroupOf {H : Subgroup G} (hH : IsClosed (H
   exact ⟨fun ⟨a, ha⟩ ↦ ha ▸ Subgroup.mem_subgroupOf.1 a.property,
     fun hg ↦ ⟨⟨⟨g, hJH hg⟩, Subgroup.mem_subgroupOf.2 hg⟩, rfl⟩⟩
 
-/-- **Criteria for membership in the canonical submonoid**, (i) ⇔ (iii). Let `H` be a closed
-subgroup of the compact group `G` and `J ≤ H` a pro-`p` subgroup, open in `H` and normal in `G`.
-With `φ : R → k` as in `mem_canonicalSubmonoid_iff_finite_quotient_of_isProP`, an element `f` of
-`R[[G]]` is canonical relative to `H`, that is, `R[[G]] ⧸ R[[G]] f` is finitely generated over
-`R[[H]]`, exactly when `k[[G ⧸ J]] ⧸ k[[G ⧸ J]] ψ_J(f)` is finite, where
-`ψ_J : R[[G]] → k[[G ⧸ J]]`. For `R = ℤ_p` and `k = 𝔽_p` this is the equivalence (i) ⇔ (iii) of
-Coates–Fukaya–Kato–Sujatha–Venjakob's Lemma 2.1. -/
+/-- *Criteria for membership in the canonical submonoid*, (i) ⇔ (iii). Let {lean}`H` be a closed
+subgroup of the compact group {lean}`G` and $`J \le H` a pro-{lean}`p` subgroup, open in {lean}`H`
+and normal in {lean}`G`. With $`\varphi : R \to k` as in
+{name}`mem_canonicalSubmonoid_iff_finite_quotient_of_isProP`, an element {lean}`f` of $`R[[G]]` is
+canonical relative to {lean}`H`, that is, $`R[[G]] / R[[G]] f` is finitely generated over $`R[[H]]`,
+exactly when $`k[[G / J]] / k[[G / J]] \psi_J(f)` is finite, where
+$`\psi_J : R[[G]] \to k[[G / J]]`. For $`R = \mathbb{Z}_p` and $`k = \mathbb{F}_p` this is the
+equivalence (i) ⇔ (iii) of Coates–Fukaya–Kato–Sujatha–Venjakob's Lemma 2.1. -/
 theorem mem_canonicalSubmonoid_iff_finite_quotient (hφ : Function.Surjective φ)
     (hφJ : RingHom.ker φ ≤ Ring.jacobson R) (hφc : IsClosed (RingHom.ker φ : Set R))
     {H : Subgroup G} (hH : IsClosed (H : Set G)) (hJH : J ≤ H)
@@ -424,12 +443,12 @@ theorem mem_canonicalSubmonoid_iff_finite_quotient (hφ : Function.Surjective φ
     ((Subgroup.isProP_subgroupOf_iff hJH).2 hJp) _ _ hrange f
 
 variable (φ) in
-/-- **Criteria for membership in the canonical submonoid**, (i) ⇔ (ii). In the setting of
-`mem_canonicalSubmonoid_iff_finite_quotient`, an element `f` of `R[[G]]` is canonical relative to
-`H` exactly when `R[[G ⧸ J]] ⧸ R[[G ⧸ J]] φ_J(f)` is finitely generated over `R`, where
-`φ_J : R[[G]] → R[[G ⧸ J]]` is induced by `G → G ⧸ J`. The surjection `φ` onto a field is only
-used in the proof. For `R = ℤ_p` this is the equivalence (i) ⇔ (ii) of
-Coates–Fukaya–Kato–Sujatha–Venjakob's Lemma 2.1. -/
+/-- *Criteria for membership in the canonical submonoid*, (i) ⇔ (ii). In the setting of
+{name}`mem_canonicalSubmonoid_iff_finite_quotient`, an element {lean}`f` of $`R[[G]]` is canonical
+relative to {lean}`H` exactly when $`R[[G / J]] / R[[G / J]] \varphi_J(f)` is finitely generated
+over {lean}`R`, where $`\varphi_J : R[[G]] \to R[[G / J]]` is induced by $`G \to G / J`. The
+surjection {lean}`φ` onto a field is only used in the proof. For $`R = \mathbb{Z}_p` this is the
+equivalence (i) ⇔ (ii) of Coates–Fukaya–Kato–Sujatha–Venjakob's Lemma 2.1. -/
 theorem mem_canonicalSubmonoid_iff_module_finite_quotient (hφ : Function.Surjective φ)
     (hφJ : RingHom.ker φ ≤ Ring.jacobson R) (hφc : IsClosed (RingHom.ker φ : Set R))
     {H : Subgroup G} (hH : IsClosed (H : Set G)) (hJH : J ≤ H)
@@ -449,13 +468,13 @@ theorem mem_canonicalSubmonoid_iff_module_finite_quotient (hφ : Function.Surjec
     exact (mem_canonicalSubmonoid_iff_finite_quotient hφ hφJ hφc hH hJH hJ hJp f).2
       (Module.finite_of_finite k)
 
-/-- **Criteria for membership in the canonical submonoid**, (i) ⇔ (iv). Let `H` be a normal
-subgroup of the profinite group `G` with `G ⧸ H ≅ ℤ_p`, and `J ≤ H` a pro-`p` subgroup, open in
-`H` and normal in `G`. With `φ : R → k` as in
-`mem_canonicalSubmonoid_iff_finite_quotient_of_isProP`, an element `f` of `R[[G]]` is canonical
-relative to `H` exactly when right multiplication by `ψ_J(f)` on `k[[G ⧸ J]]` is injective. For
-`R = ℤ_p` and `k = 𝔽_p` this is the equivalence (i) ⇔ (iv) of Coates–Fukaya–Kato–Sujatha–
-Venjakob's Lemma 2.1. -/
+/-- *Criteria for membership in the canonical submonoid*, (i) ⇔ (iv). Let {lean}`H` be a normal
+subgroup of the profinite group {lean}`G` with $`G / H \cong \mathbb{Z}_p`, and $`J \le H` a
+pro-{lean}`p` subgroup, open in {lean}`H` and normal in {lean}`G`. With $`\varphi : R \to k` as in
+{name}`mem_canonicalSubmonoid_iff_finite_quotient_of_isProP`, an element {lean}`f` of $`R[[G]]` is
+canonical relative to {lean}`H` exactly when right multiplication by $`\psi_J(f)` on $`k[[G / J]]`
+is injective. For $`R = \mathbb{Z}_p` and $`k = \mathbb{F}_p` this is the equivalence (i) ⇔ (iv) of
+Coates–Fukaya–Kato–Sujatha– Venjakob's Lemma 2.1. -/
 theorem mem_canonicalSubmonoid_iff_isRightRegular [TotallyDisconnectedSpace G]
     (hφ : Function.Surjective φ) (hφJ : RingHom.ker φ ≤ Ring.jacobson R)
     (hφc : IsClosed (RingHom.ker φ : Set R)) {H : Subgroup G} [H.Normal]

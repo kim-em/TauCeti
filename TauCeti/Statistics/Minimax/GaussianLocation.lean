@@ -9,32 +9,35 @@ public import TauCeti.InformationTheory.KullbackLeibler.Gaussian
 public import TauCeti.Statistics.Minimax.Fano
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Statistics.Minimax.LeCam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimax lower bounds in Gaussian location models
 
-In the Gaussian location experiment `Y = f + σ ξ` on a Euclidean space, with `ξ` standard
-Gaussian and `σ ≠ 0`, the relative entropy between the laws at `a` and `b` is
-`‖a - b‖² / (2 σ²)`. With this value Fano's method and Le Cam's two-point method become lower
-bounds for the minimax risk, under the squared distance loss, of the experiment restricted to
-any set `{f | p f}` of means: the hypotheses are a separated finite family in the set, in a ball
-around a reference point, respectively two separated points of the set.
+In the Gaussian location experiment $`Y = f + \sigma \xi` on a Euclidean space, with $`\xi` standard
+Gaussian and $`\sigma \ne 0`, the relative entropy between the laws at $`a` and $`b` is
+$`\|a - b\|^2 / (2 \sigma^2)`. With this value Fano's method and Le Cam's two-point method become
+lower bounds for the minimax risk, under the squared distance loss, of the experiment restricted to
+any set $`\{f \mid p(f)\}` of means: the hypotheses are a separated finite family in the set, in a
+ball around a reference point, respectively two separated points of the set.
 
 ## Main results
 
-* `TauCeti.klDiv_gaussianLocationKernel`: the relative entropy `‖a - b‖² / (2 σ²)`.
-* `TauCeti.minimaxRisk_gaussianLocationKernel_ge_of_fano`: Fano's method. For a finite family
-  `C` of at least two means, `2 s`-separated, with `‖f - b‖² ≤ r` on `C`, the minimax risk is at
-  least `s² (1 - (r / (2 σ²) + log 2) / log |C|)`.
-* `TauCeti.minimaxRisk_gaussianLocationKernel_ge_of_klDiv`: Le Cam's two-point method. For two
-  means at distance at least `2 s` with `‖f₀ - f₁‖² / (2 σ²) ≤ α`, the minimax risk is at least
-  `s² max (exp (-α) / 4) ((1 - √(α / 2)) / 2)`.
+* {name}`TauCeti.klDiv_gaussianLocationKernel`: the relative entropy $`\|a - b\|^2 / (2 \sigma^2)`.
+* {forward}`TauCeti.minimaxRisk_gaussianLocationKernel_ge_of_fano`: Fano's method. For a finite
+  family $`C` of at least two means, $`2 s`-separated, with $`\|f - b\|^2 \le r` on $`C`, the
+  minimax risk is at least $`s^2 (1 - (r / (2 \sigma^2) + \log 2) / \log |C|)`.
+* {forward}`TauCeti.minimaxRisk_gaussianLocationKernel_ge_of_klDiv`: Le Cam's two-point method. For
+  two means at distance at least $`2 s` with $`\|f_0 - f_1\|^2 / (2 \sigma^2) \le \alpha`, the
+  minimax risk is at least $`s^2 \max (\exp (-\alpha) / 4) ((1 - \sqrt{\alpha / 2}) / 2)`.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, §2.2, §2.4 and
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, §2.2, §2.4 and
   §2.7.
-* C. Giraud, *Introduction to High-Dimensional Statistics*, 2nd ed., Chapman and Hall/CRC, 2021,
+* C. Giraud, _Introduction to High-Dimensional Statistics_, 2nd ed., Chapman and Hall/CRC, 2021,
   §3.4.
 -/
 
@@ -48,10 +51,11 @@ variable {ι : Type*} [Fintype ι] {σ : ℝ}
 
 variable {p : EuclideanSpace ℝ ι → Prop}
 
-/-- **Fano's method in a Gaussian location model.** Let `C` be a finite family of at least two
-means satisfying `p`, pairwise at distance at least `2 s`, with `‖f - b‖² ≤ r` on `C` for a
-reference point `b`. Then the minimax risk of the experiment `Y = f + σ ξ`, `p f`, under the
-squared distance loss is at least `s² (1 - (r / (2 σ²) + log 2) / log |C|)`. -/
+/-- *Fano's method in a Gaussian location model.* Let {lean}`C` be a finite family of at least two
+means satisfying {lean}`p`, pairwise at distance at least $`2 s`, with $`\|f - b\|^2 \le r` on
+{lean}`C` for a reference point {lean}`b`. Then the minimax risk of the experiment
+$`Y = f + \sigma \xi`, $`p(f)`, under the squared distance loss is at least
+$`s^2 (1 - (r / (2 \sigma^2) + \log 2) / \log |C|)`. -/
 theorem minimaxRisk_gaussianLocationKernel_ge_of_fano (hσ : σ ≠ 0)
     {C : Finset (EuclideanSpace ℝ ι)} (hC : ∀ f ∈ C, p f) (hcard : 2 ≤ C.card) {s r : ℝ}
     (hs0 : 0 ≤ s) (hsep : (C : Set (EuclideanSpace ℝ ι)).Pairwise fun f g ↦ 2 * s ≤ dist f g)
@@ -95,10 +99,11 @@ theorem minimaxRisk_gaussianLocationKernel_ge_of_fano (hσ : σ ≠ 0)
     (sub_le_sub_left (div_le_div_of_nonneg_right (add_le_add hsum le_rfl) hlog.le) _)
     (sq_nonneg s)
 
-/-- **Le Cam's two-point method in a Gaussian location model.** Let `f₀` and `f₁` be means
-satisfying `p`, at distance at least `2 s`, with `‖f₀ - f₁‖² / (2 σ²) ≤ α`. Then the minimax risk
-of the experiment `Y = f + σ ξ`, `p f`, under the squared distance loss is at least
-`s² max (exp (-α) / 4) ((1 - √(α / 2)) / 2)`. -/
+/-- *Le Cam's two-point method in a Gaussian location model.* Let {lean}`f₀` and {lean}`f₁` be means
+satisfying {lean}`p`, at distance at least $`2 s`, with
+$`\|f_0 - f_1\|^2 / (2 \sigma^2) \le \alpha`. Then the minimax risk of the experiment
+$`Y = f + \sigma \xi`, $`p(f)`, under the squared distance loss is at least
+$`s^2 \max (\exp (-\alpha) / 4) ((1 - \sqrt{\alpha / 2}) / 2)`. -/
 theorem minimaxRisk_gaussianLocationKernel_ge_of_klDiv (hσ : σ ≠ 0) {f₀ f₁ : EuclideanSpace ℝ ι}
     (h₀ : p f₀) (h₁ : p f₁) {s α : ℝ} (hs0 : 0 ≤ s) (hs : 2 * s ≤ dist f₀ f₁)
     (hα : ‖f₀ - f₁‖ ^ 2 / (2 * σ ^ 2) ≤ α) :

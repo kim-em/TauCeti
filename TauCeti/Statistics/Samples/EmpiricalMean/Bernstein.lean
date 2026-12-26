@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Probability.Moments.SubGamma
 public import TauCeti.Statistics.Samples.EmpiricalMean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernstein's inequality for empirical means
 
-For `n` independent draws `z` from a probability law `P`, given by the product measure
-`Measure.pi fun _ ↦ P`, the centred terms `± (g - ∫ g dP) / n` of the empirical mean of an
-a.e. strongly measurable `g` with values in `[0, b]` satisfy Bernstein's condition with second
-moment at most `b m / n²` for
-any `m ≥ ∫ g dP` (`MeasureTheory.Measure.hasSubgammaMGF_sub_integral` and
-`TauCeti.HasSubgammaMGF.const_mul`). Their sums over the draws are sub-gamma
-(`TauCeti.HasSubgammaMGF.sum_pi`). The quantile bound gives Bernstein's inequality for the
-empirical mean: it deviates from `∫ g dP` by more than
-`√(2 b m log(2/δ) / n) + b log(2/δ) / (3 n)` with probability at most `δ`.
+For $`n` independent draws $`z` from a probability law $`P`, given by the product measure
+{name}`MeasureTheory.Measure.pi` of $`n` copies of $`P`, the centred terms
+$`\pm (g - \int g \, dP) / n` of the empirical mean of an a.e. strongly measurable $`g` with
+values in $`[0, b]` satisfy Bernstein's condition with second moment at most $`b m / n^2` for
+any $`m \ge \int g \, dP` ({name}`MeasureTheory.Measure.hasSubgammaMGF_sub_integral` and
+{name}`TauCeti.HasSubgammaMGF.const_mul`). Their sums over the draws are sub-gamma
+({name}`TauCeti.HasSubgammaMGF.sum_pi`). The quantile bound gives Bernstein's inequality for the
+empirical mean: it deviates from $`\int g \, dP` by more than
+$`\sqrt{2 b m \log(2/\delta) / n} + b \log(2/\delta) / (3 n)` with probability at most $`\delta`.
 
 ## Main results
 
-* `MeasureTheory.Measure.measureReal_lt_abs_empiricalMean_sub_le`: Bernstein's inequality
-  for the empirical mean of an a.e. measurable function with values in `[0, b]`.
+* {forward}`MeasureTheory.Measure.measureReal_lt_abs_empiricalMean_sub_le`: Bernstein's inequality
+  for the empirical mean of an a.e. measurable function with values in $`[0, b]`.
 
 ## References
 
-* S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities*, Oxford University Press,
+* S. Boucheron, G. Lugosi and P. Massart, _Concentration Inequalities_, Oxford University Press,
   2013, §2.4 and §2.8.
 -/
 
@@ -41,11 +44,11 @@ namespace TauCeti
 
 variable {Z : Type*} [MeasurableSpace Z] (P : Measure Z) {g : Z → ℝ} {b : ℝ} {n : ℕ}
 
-/-- **Bernstein's inequality for an empirical mean of a bounded function.** If `g` is a.e. strongly
-measurable, `0 ≤ g ≤ b` a.e. and `∫ g dP ≤ m` for a probability law `P`, then for `n ≥ 1` draws
-independently sampled from `P`
-and every `δ > 0`, the empirical mean of `g` deviates from `∫ g dP` by more than
-`√(2 b m log(2/δ) / n) + b log(2/δ) / (3 n)` with probability at most `δ`. -/
+/-- *Bernstein's inequality for an empirical mean of a bounded function.* If {lean}`g` is a.e.
+strongly measurable, $`0 \le g \le b` a.e. and $`\int g \, dP \le m` for a probability law
+{lean}`P`, then for $`n \ge 1` draws independently sampled from {lean}`P` and every $`\delta > 0`,
+the empirical mean of {lean}`g` deviates from $`\int g \, dP` by more than
+$`\sqrt{2 b m \log(2/\delta) / n} + b \log(2/\delta) / (3 n)` with probability at most {lean}`δ`. -/
 theorem _root_.MeasureTheory.Measure.measureReal_lt_abs_empiricalMean_sub_le
     [IsProbabilityMeasure P] [NeZero n] (hgm : AEStronglyMeasurable g P)
     (hg : ∀ᵐ u ∂P, g u ∈ Icc 0 b) {m : ℝ} (hm : ∫ u, g u ∂P ≤ m) {δ : ℝ} (hδ : 0 < δ) :

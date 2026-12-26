@@ -7,26 +7,31 @@ module
 
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a commutative topological group along a continuous section
 
-Let `f : G →ₜ* H` be a continuous homomorphism from a commutative topological group, and let
-`s : H →ₜ* G` be a continuous homomorphic right inverse of `f`. Then `G` is isomorphic as a
-topological group to the product of the kernel of `f` with `H`: an element `x` corresponds to its
-kernel part `x · s(f x)⁻¹` and its image `f x`, with inverse `(k, t) ↦ k · s(t)`.
+Let $`f` from $`G` to $`H` be a continuous homomorphism from a commutative topological group, and
+let $`s` from $`H` to $`G` be a continuous homomorphic right inverse of $`f`. Then $`G` is
+isomorphic as a topological group to the product of the kernel of $`f` with $`H`: an element $`x`
+corresponds to its kernel part $`x \cdot s(f x)^{-1}` and its image $`f(x)`, with inverse
+$`(k, t) \mapsto k \cdot s(t)`.
 
-The kernel is given as any subgroup `N` with the same members as `f.ker`, so that a kernel with
-its own name can be used directly.
+The kernel is given as any subgroup $`N` with the same members as {name}`MonoidHom.ker` of $`f`, so
+that a kernel with its own name can be used directly.
 
 ## Main definitions
 
-* `ContinuousMulEquiv.kerProdOfRightInverse` and `ContinuousAddEquiv.kerProdOfRightInverse`: the
-  splitting `G ≃ₜ* N × H` determined by the section `s`.
+* {forward}`ContinuousMulEquiv.kerProdOfRightInverse` and
+  {forward}`ContinuousAddEquiv.kerProdOfRightInverse`: the splitting an isomorphism of topological
+  groups between $`G` and $`N \times H` determined by the section $`s`.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapters 1–4, Springer (1989), Chapter III (Topological
+* N. Bourbaki, _General Topology_, Chapters 1–4, Springer (1989), Chapter III (Topological
   groups), § 6 (Products and direct sums).
 -/
 
@@ -38,14 +43,14 @@ variable {G H : Type*} [CommGroup G] [Group H] [TopologicalSpace G] [Topological
   [IsTopologicalGroup G] (f : G →ₜ* H) (s : H →ₜ* G) (hs : Function.RightInverse s f)
   {N : Subgroup G} (hN : ∀ x, x ∈ N ↔ f x = 1)
 
-/-- **Splitting along a continuous section.** For a continuous homomorphism `f : G →ₜ* H` of a
-commutative topological group with a continuous homomorphic right inverse `s`, the map
-`x ↦ (x · s(f x)⁻¹, f x)` is an isomorphism of topological groups `G ≃ₜ* N × H`, where `N` is the
-kernel of `f`. -/
-@[to_additive kerProdOfRightInverse /-- **Splitting along a continuous section.** For a
-continuous homomorphism `f : G →ₜ+ H` of a commutative topological additive group with a
-continuous homomorphic right inverse `s`, the map `x ↦ (x - s(f x), f x)` is an isomorphism of
-topological additive groups `G ≃ₜ+ N × H`, where `N` is the kernel of `f`. -/]
+/-- *Splitting along a continuous section.* For a continuous homomorphism {lean}`f : G →ₜ* H` of a
+commutative topological group with a continuous homomorphic right inverse {lean}`s`, the map
+$`x \mapsto (x \cdot s(f x)^{-1}, f x)` is an isomorphism of topological groups {lean}`G ≃ₜ* N × H`,
+where {lean}`N` is the kernel of {lean}`f`. -/
+@[to_additive kerProdOfRightInverse /-- *Splitting along a continuous section.* For a continuous
+homomorphism {lean}`f : G →ₜ+ H` of a commutative topological additive group with a continuous
+homomorphic right inverse {lean}`s`, the map $`x \mapsto (x - s(f x), f x)` is an isomorphism of
+topological additive groups {lean}`G ≃ₜ+ N × H`, where {lean}`N` is the kernel of {lean}`f`. -/]
 def kerProdOfRightInverse : G ≃ₜ* N × H where
   -- Keep this membership proof a short term: a `simp`-generated proof term here makes the
   -- `simp` call in `map_mul'` below time out while comparing terms.
@@ -58,16 +63,16 @@ def kerProdOfRightInverse : G ≃ₜ* N × H where
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- The kernel component of the splitting is `x · s(f x)⁻¹`. -/
+/-- The kernel component of the splitting is $`x \cdot s(f x)^{-1}`. -/
 @[to_additive (attr := simp) coe_kerProdOfRightInverse_apply_fst /-- The kernel component of the
-splitting is `x - s(f x)`. -/]
+splitting is $`x - s(f(x))`. -/]
 theorem coe_kerProdOfRightInverse_apply_fst (x : G) :
     ((kerProdOfRightInverse f s hs hN x).1 : G) = x * (s (f x))⁻¹ :=
   (rfl)
 
-/-- The second component of the splitting is `f`. -/
+/-- The second component of the splitting is {lean}`f`. -/
 @[to_additive (attr := simp) kerProdOfRightInverse_apply_snd /-- The second component of the
-splitting is `f`. -/]
+splitting is {lean}`f`. -/]
 theorem kerProdOfRightInverse_apply_snd (x : G) : (kerProdOfRightInverse f s hs hN x).2 = f x :=
   (rfl)
 

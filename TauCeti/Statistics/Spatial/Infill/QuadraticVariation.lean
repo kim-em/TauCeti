@@ -15,40 +15,43 @@ import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Analysis.Calculus.Deriv.QuadraticRemainder
 import TauCeti.Probability.Distributions.Gaussian.IsGaussianProcess
 import TauCeti.Probability.Distributions.Gaussian.MixedMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quadratic variation of a stationary process on `[0, 1]`
+# The quadratic variation of a stationary process on $`[0, 1]`
 
-For a process `Z` indexed by `ℝ`, half its quadratic variation on the mesh `j / n` of `[0, 1]` is
-`U_n = ½ ∑_{j < n} (Z ((j + 1) / n) - Z (j / n))²` (`TauCeti.halfQuadraticVariation`). For a
-stationary process with covariance `K(t) = C - D |t| + o(|t|)`, `U_n` estimates the slope `D`
-of the covariance at the origin from one path observed on `[0, 1]`. This is the basic statistic
-that separates Gaussian laws with different slopes `D` under infill sampling, which is why such
-slopes are microergodic.
+For a process $`Z` indexed by $`\mathbb{R}`, half its quadratic variation on the mesh $`j / n` of
+$`[0, 1]` is $`U_n = \frac{1}{2} \sum_{j < n} (Z((j + 1) / n) - Z(j / n))^2`
+({forward}`TauCeti.halfQuadraticVariation`). For a stationary process with covariance
+$`K(t) = C - D |t| + o(|t|)`, $`U_n` estimates the slope $`D` of the covariance at the origin from
+one path observed on $`[0, 1]`. This is the basic statistic that separates Gaussian laws with
+different slopes $`D` under infill sampling, which is why such slopes are microergodic.
 
 ## Main results
 
-* `TauCeti.integrable_halfQuadraticVariation`, `TauCeti.memLp_two_halfQuadraticVariation`: `U_n`
-  is integrable for an intrinsically stationary process and square integrable for a Gaussian
-  process.
-* `TauCeti.integral_halfQuadraticVariation`: for a second-order stationary process over a finite
-  measure, `E U_n = n (K(0) - K(1 / n))`.
-* `TauCeti.variance_halfQuadraticVariation`: for a stationary Gaussian process,
-  `Var U_n = 2 n (K(0) - K(1/n))² + ∑_{j=1}^{n-1} (n - j) (2 K(j/n) - K((j+1)/n) - K((j-1)/n))²`.
-* `TauCeti.isBigO_integral_halfQuadraticVariation_sub`: if the stationary covariance satisfies
-  `K(t) = C - D |t| + o(|t|)` and has a bounded second derivative on `(0, 1]`, then
-  `E U_n = D + O(1 / n)`.
-* `TauCeti.halfQuadraticVariation_rates`: for a stationary Gaussian process under the same
-  hypotheses, `E U_n = D + O(1 / n)` and `Var U_n = 2 D² / n + O(1 / n²)`.
+* {forward}`TauCeti.integrable_halfQuadraticVariation`,
+  {forward}`TauCeti.memLp_two_halfQuadraticVariation`: $`U_n` is integrable for an intrinsically
+  stationary process and square integrable for a Gaussian process.
+* {forward}`TauCeti.integral_halfQuadraticVariation`: for a second-order stationary process over a
+  finite measure, $`E U_n = n (K(0) - K(1 / n))`.
+* {forward}`TauCeti.variance_halfQuadraticVariation`: for a stationary Gaussian process,
+  $`\operatorname{Var} U_n = 2 n (K(0) - K(1/n))^2 + \sum_{j=1}^{n-1} (n - j) (2 K(j/n) - K((j+1)/n) - K((j-1)/n))^2`.
+* {forward}`TauCeti.isBigO_integral_halfQuadraticVariation_sub`: if the stationary covariance
+  satisfies $`K(t) = C - D |t| + o(|t|)` and has a bounded second derivative on $`(0, 1]`, then
+  $`E U_n = D + O(1 / n)`.
+* {forward}`TauCeti.halfQuadraticVariation_rates`: for a stationary Gaussian process under the same
+  hypotheses, $`E U_n = D + O(1 / n)` and $`\operatorname{Var} U_n = 2 D^2 / n + O(1 / n^2)`.
 
-The rates rely on `TauCeti.exists_sq_bounds_of_isLittleO_of_contDiffOn` from
-`TauCeti.Analysis.Calculus.Deriv.QuadraticRemainder`: under these hypotheses `K 0 = C`,
-`K(t) = C - D t + O(t²)` on `[0, 1]`, and the second differences of `K` on `[0, 1]` with step `h`
-are `O(h²)`.
+The rates rely on {name}`TauCeti.exists_sq_bounds_of_isLittleO_of_contDiffOn` from
+{module}`TauCeti.Analysis.Calculus.Deriv.QuadraticRemainder`: under these hypotheses $`K(0) = C`,
+$`K(t) = C - D t + O(t^2)` on $`[0, 1]`, and the second differences of $`K` on $`[0, 1]` with step
+$`h` are $`O(h^2)`.
 
 ## References
 
-* M. L. Stein, *Interpolation of Spatial Data: Some Theory for Kriging*, Springer, 1999, §4.2,
+* M. L. Stein, _Interpolation of Spatial Data: Some Theory for Kriging_, Springer, 1999, §4.2,
   (4)–(5), p. 113, and Exercise 3, p. 126.
 -/
 
@@ -61,8 +64,8 @@ namespace TauCeti
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Z : ℝ → Ω → ℝ}
 
-/-- Half the **quadratic variation** of a process `Z` on the mesh `j / n` of `[0, 1]`:
-`U_n = ½ ∑_{j < n} (Z ((j + 1) / n) - Z (j / n))²`. -/
+/-- Half the *quadratic variation* of a process {lean}`Z` on the mesh $`j / n` of $`[0, 1]`:
+$`U_n = \frac{1}{2} \sum_{j < n} (Z((j + 1) / n) - Z(j / n))^2`. -/
 noncomputable def halfQuadraticVariation (Z : ℝ → Ω → ℝ) (n : ℕ) (ω : Ω) : ℝ :=
   (1 / 2) * ∑ j ∈ range n, (Z (((j : ℝ) + 1) / n) ω - Z ((j : ℝ) / n) ω) ^ 2
 
@@ -77,15 +80,15 @@ theorem halfQuadraticVariation_zero : halfQuadraticVariation Z 0 = 0 := by
   ext ω
   simp [halfQuadraticVariation_def]
 
-/-- `U_n` is integrable for an intrinsically stationary process (which includes second-order
+/-- $`U_n` is integrable for an intrinsically stationary process (which includes second-order
 stationary processes over a finite measure). -/
 theorem integrable_halfQuadraticVariation (hZ : IsIntrinsicallyStationary Z P) (n : ℕ) :
     Integrable (halfQuadraticVariation Z n) P := by
   exact ((integrable_finsetSum _ fun j _ ↦ (hZ.memLp_sub' _ _).integrable_sq).const_mul _).congr
     (ae_of_all _ fun ω ↦ (halfQuadraticVariation_def n ω).symm)
 
-/-- For a Gaussian process, `U_n` is square integrable, since the increments of `Z` have finite
-fourth moments. -/
+/-- For a Gaussian process, $`U_n` is square integrable, since the increments of {lean}`Z` have
+finite fourth moments. -/
 theorem memLp_two_halfQuadraticVariation (hG : IsGaussianProcess Z P) (n : ℕ) :
     MemLp (halfQuadraticVariation Z n) 2 P := by
   exact ((memLp_finsetSum (range n) fun (j : ℕ) _ ↦
@@ -93,8 +96,8 @@ theorem memLp_two_halfQuadraticVariation (hG : IsGaussianProcess Z P) (n : ℕ) 
       _).ae_eq
     (ae_of_all _ fun ω ↦ (halfQuadraticVariation_def n ω).symm)
 
-/-- **Mean of the quadratic variation**: for a second-order stationary process over a finite
-measure, `E U_n = n (K(0) - K(1 / n))`, where `K` is the stationary covariance. Stein, §4.2,
+/-- *Mean of the quadratic variation*: for a second-order stationary process over a finite
+measure, $`E U_n = n (K(0) - K(1 / n))`, where $`K` is the stationary covariance. Stein, §4.2,
 p. 113. -/
 theorem integral_halfQuadraticVariation [IsFiniteMeasure P] (hZ : IsSecondOrderStationary Z P)
     (n : ℕ) : P[halfQuadraticVariation Z n] =
@@ -106,9 +109,9 @@ theorem integral_halfQuadraticVariation [IsFiniteMeasure P] (hZ : IsSecondOrderS
   simp only [hI.integral_sq_sub, hlag, hγ, sum_const, card_range, nsmul_eq_mul]
   ring
 
-/-- **Variance of the quadratic variation** (Stein's (5)): for a second-order stationary
-Gaussian process with stationary covariance `K`,
-`Var U_n = 2 n (K(0) - K(1/n))² + ∑_{j=1}^{n-1} (n - j) (2 K(j/n) - K((j+1)/n) - K((j-1)/n))²`.
+/-- *Variance of the quadratic variation* (Stein's (5)): for a second-order stationary Gaussian
+process with stationary covariance $`K`,
+$`\operatorname{Var} U_n = 2 n (K(0) - K(1/n))^2 + \sum_{j=1}^{n-1} (n - j) (2 K(j/n) - K((j+1)/n) - K((j-1)/n))^2`.
 Stein, §4.2, (5), p. 113. -/
 theorem variance_halfQuadraticVariation (hG : IsGaussianProcess Z P)
     (hZ : IsSecondOrderStationary Z P) (n : ℕ) :
@@ -160,7 +163,7 @@ theorem variance_halfQuadraticVariation (hG : IsGaussianProcess Z P)
   rw [hc0]
   ring
 
-/-- If `|K(t) - (C - D t)| ≤ A t²` on `[0, 1]`, then `|K(1/n) - (C - D/n)| ≤ A / n²`. -/
+/-- If $`|K(t) - (C - D t)| \le A t^2` on $`[0, 1]`, then $`|K(1/n) - (C - D/n)| \le A / n^2`. -/
 private theorem abs_one_div_sub_le_div_sq {K : ℝ → ℝ} {C D A : ℝ}
     (h1 : ∀ t ∈ Icc (0 : ℝ) 1, |K t - (C - D * t)| ≤ A * t ^ 2) {n : ℕ} (hn : 1 ≤ n) :
     |K (1 / n) - (C - D * (1 / n))| ≤ A / n ^ 2 := by
@@ -168,9 +171,9 @@ private theorem abs_one_div_sub_le_div_sq {K : ℝ → ℝ} {C D A : ℝ}
   have h := h1 (1 / n) ⟨by positivity, by rw [div_le_one hn0]; exact_mod_cast hn⟩
   exact h.trans_eq (by ring)
 
-/-- **Rate of the mean of the quadratic variation**: for a second-order stationary process over a
-finite measure whose stationary covariance is `K(t) = C - D |t| + o(|t|)` with a bounded second
-derivative on `(0, 1]`, `E U_n = D + O(1 / n)`. Stein, p. 113. -/
+/-- *Rate of the mean of the quadratic variation*: for a second-order stationary process over a
+finite measure whose stationary covariance is $`K(t) = C - D |t| + o(|t|)` with a bounded second
+derivative on $`(0, 1]`, $`E U_n = D + O(1 / n)`. Stein, p. 113. -/
 theorem isBigO_integral_halfQuadraticVariation_sub [IsFiniteMeasure P]
     (hZ : IsSecondOrderStationary Z P) {C D : ℝ}
     (hK : (fun t ↦ stationaryCov Z P t - (C - D * |t|)) =o[𝓝 0] fun t ↦ t)
@@ -194,8 +197,8 @@ theorem isBigO_integral_halfQuadraticVariation_sub [IsFiniteMeasure P]
     _ = A * (n : ℝ)⁻¹ := by
       field_simp
 
-/-- If the second differences of `K` on `[0, 1]` with step `h` are at most `A h²`, the sum over
-lags `j ≥ 1` in the variance of the quadratic variation lies in `[0, A² / n²]`. -/
+/-- If the second differences of {lean}`K` on $`[0, 1]` with step $`h` are at most $`A h^2`, the sum
+over lags $`j \ge 1` in the variance of the quadratic variation lies in $`[0, A^2 / n^2]`. -/
 private theorem sum_Ico_mul_sq_le {K : ℝ → ℝ} {A : ℝ}
     (h2 : ∀ x h, 0 ≤ h → 0 ≤ x - h → x + h ≤ 1 → |K (x + h) - 2 * K x + K (x - h)| ≤ A * h ^ 2)
     {n : ℕ} (hn : 1 ≤ n) :
@@ -239,10 +242,10 @@ private theorem sum_Ico_mul_sq_le {K : ℝ → ℝ} {A : ℝ}
     _ = A ^ 2 / n ^ 2 := by
       field_simp
 
-/-- **Rates of the quadratic variation**: for a stationary Gaussian process whose stationary
-covariance is `K(t) = C - D |t| + o(|t|)` with a bounded second derivative on `(0, 1]`,
-`E U_n = D + O(1 / n)` and `Var U_n = 2 D² / n + O(1 / n²)`. Stein, §4.2, p. 113, and
-Exercise 3, p. 126. -/
+/-- *Rates of the quadratic variation*: for a stationary Gaussian process whose stationary
+covariance is $`K(t) = C - D |t| + o(|t|)` with a bounded second derivative on $`(0, 1]`,
+$`E U_n = D + O(1 / n)` and $`\operatorname{Var} U_n = 2 D^2 / n + O(1 / n^2)`. Stein, §4.2, p. 113,
+and Exercise 3, p. 126. -/
 theorem halfQuadraticVariation_rates (hG : IsGaussianProcess Z P)
     (hZ : IsSecondOrderStationary Z P) {C D : ℝ}
     (hK : (fun t ↦ stationaryCov Z P t - (C - D * |t|)) =o[𝓝 0] fun t ↦ t)

@@ -9,60 +9,70 @@ public import TauCeti.Analysis.InnerProductSpace.SpecialOrthogonal
 public import TauCeti.Analysis.Matrix.SpecialOrthogonal
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Covering.Basic
 public import TauCeti.Topology.Algebra.QuadraticForm.RealSpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real Spin projection onto the Euclidean special orthogonal operator group
 
-The orthonormal frame bundle of a Riemannian vector bundle of rank `n`, modelled on
-`EuclideanSpace ℝ (Fin n)`, has structure group `unitary (EuclideanSpace ℝ (Fin n) →L[ℝ] _)`, and
-its positively oriented frames have structure group
-`TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))` in the operator-norm topology. By
-contrast, the compact real Spin group `CliffordAlgebra.realCliffordSpinGroupZero n` is defined on
-the coordinate quadratic form `CliffordAlgebra.realCliffordForm n 0`, whose special orthogonal
-group consists of form-preserving linear equivalences of `Fin n → ℝ`.
+The orthonormal frame bundle of a Riemannian vector bundle of rank $`n`, modelled on
+{forward_lean}`EuclideanSpace ℝ (Fin n)`, has structure group
+{forward_lean}`unitary (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))`,
+and its positively oriented frames have structure group
+{forward_lean}`TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))` in the operator-norm
+topology. By contrast, the compact real Spin group
+{forward_lean}`CliffordAlgebra.realCliffordSpinGroupZero n` is defined on the coordinate quadratic
+form {forward_lean}`TauCeti.realCliffordForm n 0`, whose special orthogonal group consists of
+form-preserving linear equivalences of {forward_lean}`Fin n → ℝ`.
 
-This file bridges the two models of `SO(n)`. Composing
-`TauCeti.QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm` with
-`TauCeti.matrixSpecialOrthogonalContinuousMulEquivEuclidean` identifies the quadratic-form group
-`QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)` with the Euclidean special orthogonal
-operator group `TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))`, and composing with the
+This file bridges the two models of $`\operatorname{SO}(n)`. Composing
+{name}`TauCeti.QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm` with
+{name}`TauCeti.matrixSpecialOrthogonalContinuousMulEquivEuclidean` identifies the quadratic-form
+group
+{forward_lean (ns := TauCeti.CliffordAlgebra)}`QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)`
+with the Euclidean special orthogonal operator group
+{forward_lean}`TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))`, and composing with the
 Spin action produces the continuous surjective homomorphism
-`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal` from `Spin(n)` onto the
-Euclidean special orthogonal group.
+{forward}`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal` from
+$`\operatorname{Spin}(n)` onto the Euclidean special orthogonal group.
 
 In every dimension this homomorphism is a covering map, an open map, and a quotient map. In
-positive dimension its kernel is `{1, -1}` and it is a quotient covering map by that kernel.
+positive dimension its kernel is $`\{1, -1\}` and it is a quotient covering map by that kernel.
 
 ## Main definitions
 
-* `TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalContinuousMulEquivEuclidean`: topological
-  group isomorphism between `QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)` and
-  `TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))`.
-* `TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal`: the compact real Spin
-  projection onto `TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))`.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalContinuousMulEquivEuclidean`:
+  topological group isomorphism between
+  {forward_lean (ns := TauCeti.CliffordAlgebra)}`QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)`
+  and {forward_lean}`TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))`.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal`: the compact real
+  Spin projection onto {forward_lean}`TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))`.
 
 ## Main results
 
-* `TauCeti.CliffordAlgebra.norm_toLp_specialOrthogonalGroup_realCliffordForm_apply` and
-  `TauCeti.CliffordAlgebra.continuous_specialOrthogonalGroup_realCliffordForm_apply`: the
+* {forward}`TauCeti.CliffordAlgebra.norm_toLp_specialOrthogonalGroup_realCliffordForm_apply` and
+  {forward}`TauCeti.CliffordAlgebra.continuous_specialOrthogonalGroup_realCliffordForm_apply`: the
   quadratic-form group acts on coordinates by Euclidean isometries, continuously in the group
   element.
-* `TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal_apply_apply`: the Euclidean
-  Spin projection acts on coordinates by `CliffordAlgebra.spinVectorAction`.
-* `TauCeti.CliffordAlgebra.coe_symm_realCliffordSpinProjectionZero_apply`: column `j` of the
-  matrix of the compact Spin projection of `g` is the action of `g` on the basis vector `eⱼ`.
-* `TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal_surjective`: the Euclidean
-  Spin projection is surjective in every dimension.
-* `TauCeti.CliffordAlgebra.mem_ker_realCliffordSpinToEuclideanSpecialOrthogonal_iff` and
-  `TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal_eq_iff`: in positive
-  dimension, the kernel is `{1, -1}` and fibres are cosets of `{1, -1}`.
-* `TauCeti.CliffordAlgebra.isCoveringMap_realCliffordSpinToEuclideanSpecialOrthogonal` and
-  `TauCeti.CliffordAlgebra.isQuotientCoveringMap_realCliffordSpinToEuclideanSpecialOrthogonal`: the
-  Euclidean Spin projection is a covering map (and a quotient covering map in positive dimension).
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal_apply_apply`: the
+  Euclidean Spin projection acts on coordinates by {name}`CliffordAlgebra.spinVectorAction`.
+* {forward}`TauCeti.CliffordAlgebra.coe_symm_realCliffordSpinProjectionZero_apply`: column $`j` of
+  the matrix of the compact Spin projection of $`g` is the action of $`g` on the basis vector
+  $`e_j`.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal_surjective`: the
+  Euclidean Spin projection is surjective in every dimension.
+* {forward}`TauCeti.CliffordAlgebra.mem_ker_realCliffordSpinToEuclideanSpecialOrthogonal_iff` and
+  {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToEuclideanSpecialOrthogonal_eq_iff`: in
+  positive dimension, the kernel is $`\{1, -1\}` and fibres are cosets of $`\{1, -1\}`.
+* {forward}`TauCeti.CliffordAlgebra.isCoveringMap_realCliffordSpinToEuclideanSpecialOrthogonal` and
+  {forward}`TauCeti.CliffordAlgebra.isQuotientCoveringMap_realCliffordSpinToEuclideanSpecialOrthogonal`:
+  the Euclidean Spin projection is a covering map (and a quotient covering map in positive
+  dimension).
 
 ## References
 
-* H. B. Lawson, M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989, Chapter I, §2.
+* H. B. Lawson, M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter I, §2.
 -/
 
 public section
@@ -75,17 +85,17 @@ namespace CliffordAlgebra
 
 open _root_.CliffordAlgebra
 
-/-- The special orthogonal group of the positive-definite form `realCliffordForm n 0` on
-`Fin n → ℝ` is isomorphic as a topological group to the special orthogonal operator group of
-`EuclideanSpace ℝ (Fin n)`. -/
+/-- The special orthogonal group of the positive-definite form {lean}`realCliffordForm n 0` on
+{lean}`Fin n → ℝ` is isomorphic as a topological group to the special orthogonal operator group of
+{lean}`EuclideanSpace ℝ (Fin n)`. -/
 def realCliffordSpecialOrthogonalContinuousMulEquivEuclidean (n : ℕ) :
     QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0) ≃ₜ*
       specialOrthogonalGroup (EuclideanSpace ℝ (Fin n)) :=
   (QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm n).symm.trans
     (matrixSpecialOrthogonalContinuousMulEquivEuclidean (Fin n))
 
-/-- An element of `QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)` acts on
-`EuclideanSpace ℝ (Fin n)` by applying its underlying linear equivalence to coordinates. -/
+/-- An element of {lean}`QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)` acts on
+{lean}`EuclideanSpace ℝ (Fin n)` by applying its underlying linear equivalence to coordinates. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalContinuousMulEquivEuclidean_apply_apply (n : ℕ)
     (g : QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0))
@@ -97,7 +107,7 @@ theorem realCliffordSpecialOrthogonalContinuousMulEquivEuclidean_apply_apply (n 
       WithLp.toLp 2 ((g : (Fin n → ℝ) ≃ₗ[ℝ] (Fin n → ℝ)) v.ofLp) := by
   simp [realCliffordSpecialOrthogonalContinuousMulEquivEuclidean, Matrix.toLpLin_apply]
 
-/-- An element of `QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)` preserves the
+/-- An element of {lean}`QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)` preserves the
 Euclidean norm of coordinate vectors. -/
 theorem norm_toLp_specialOrthogonalGroup_realCliffordForm_apply (n : ℕ)
     (g : QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)) (v : Fin n → ℝ) :
@@ -107,7 +117,7 @@ theorem norm_toLp_specialOrthogonalGroup_realCliffordForm_apply (n : ℕ)
   rwa [realCliffordSpecialOrthogonalContinuousMulEquivEuclidean_apply_apply,
     WithLp.ofLp_toLp] at h
 
-/-- Applying an element of `QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)` to a
+/-- Applying an element of {lean}`QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)` to a
 fixed coordinate vector is continuous in the group element. -/
 @[fun_prop]
 theorem continuous_specialOrthogonalGroup_realCliffordForm_apply (n : ℕ) (v : Fin n → ℝ) :
@@ -124,7 +134,7 @@ theorem continuous_specialOrthogonalGroup_realCliffordForm_apply (n : ℕ) (v : 
   simpa using h
 
 /-- The compact real Spin projection onto the special orthogonal operator group of
-`EuclideanSpace ℝ (Fin n)`, bundled as a continuous group homomorphism. -/
+{lean}`EuclideanSpace ℝ (Fin n)`, bundled as a continuous group homomorphism. -/
 def realCliffordSpinToEuclideanSpecialOrthogonal (n : ℕ) :
     realCliffordSpinGroupZero n →ₜ* specialOrthogonalGroup (EuclideanSpace ℝ (Fin n)) where
   toMonoidHom :=
@@ -141,8 +151,9 @@ theorem realCliffordSpinToEuclideanSpecialOrthogonal_apply (n : ℕ)
         (spinToSpecialOrthogonal (realCliffordForm n 0) g) :=
   (rfl)
 
-/-- In positive dimension, the Euclidean Spin projection factors as `realCliffordSpinProjectionZero`
-followed by `realCliffordSpecialOrthogonalContinuousMulEquivEuclidean`. -/
+/-- In positive dimension, the Euclidean Spin projection factors as
+{name}`realCliffordSpinProjectionZero` followed by
+{name}`realCliffordSpecialOrthogonalContinuousMulEquivEuclidean`. -/
 theorem realCliffordSpinToEuclideanSpecialOrthogonal_eq_comp (n : ℕ) [NeZero n] :
     ⇑(realCliffordSpinToEuclideanSpecialOrthogonal n) =
       realCliffordSpecialOrthogonalContinuousMulEquivEuclidean n ∘
@@ -150,8 +161,9 @@ theorem realCliffordSpinToEuclideanSpecialOrthogonal_eq_comp (n : ℕ) [NeZero n
   funext g
   simp [realCliffordSpinToEuclideanSpecialOrthogonal_apply, realCliffordSpinProjectionZero_apply]
 
-/-- The entries of the special orthogonal matrix underlying the compact Spin projection of `g`:
-column `j` is the image of the standard basis vector `eⱼ` under the action of `g`. -/
+/-- The entries of the special orthogonal matrix underlying the compact Spin projection of
+{lean}`g`: column {lean}`j` is the image of the standard basis vector $`e_j` under the action of
+{lean}`g`. -/
 theorem coe_symm_realCliffordSpinProjectionZero_apply (n : ℕ) [NeZero n]
     (g : realCliffordSpinGroupZero n) (i j : Fin n) :
     ((QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm n).symm
@@ -161,8 +173,8 @@ theorem coe_symm_realCliffordSpinProjectionZero_apply (n : ℕ) [NeZero n]
     LinearMap.toMatrix'_apply, realCliffordSpinProjectionZero_apply,
     realCliffordSpinDoubleCoverZero_rightHom]
 
-/-- The Euclidean Spin projection acts on `EuclideanSpace ℝ (Fin n)` by
-`CliffordAlgebra.spinVectorAction` on coordinates. -/
+/-- The Euclidean Spin projection acts on {lean}`EuclideanSpace ℝ (Fin n)` by
+{name}`CliffordAlgebra.spinVectorAction` on coordinates. -/
 @[simp]
 theorem realCliffordSpinToEuclideanSpecialOrthogonal_apply_apply (n : ℕ)
     (g : realCliffordSpinGroupZero n) (v : EuclideanSpace ℝ (Fin n)) :
@@ -175,7 +187,8 @@ theorem realCliffordSpinToEuclideanSpecialOrthogonal_apply_apply (n : ℕ)
     realCliffordSpecialOrthogonalContinuousMulEquivEuclidean_apply_apply,
     coe_spinToSpecialOrthogonal_apply]
 
-/-- The kernel of the Euclidean Spin projection equals the kernel of `spinToSpecialOrthogonal`. -/
+/-- The kernel of the Euclidean Spin projection equals the kernel of
+{name}`spinToSpecialOrthogonal`. -/
 theorem ker_realCliffordSpinToEuclideanSpecialOrthogonal (n : ℕ) :
     MonoidHom.ker (realCliffordSpinToEuclideanSpecialOrthogonal n :
         realCliffordSpinGroupZero n →* specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))) =
@@ -222,7 +235,9 @@ section PositiveRank
 
 variable (n : ℕ) [NeZero n]
 
-/-- The central element `-1` of `Spin(n)` maps to `1` in the Euclidean special orthogonal group. -/
+/-- The central element $`-1` of $`\operatorname{Spin}(n)` maps to $`1` in the Euclidean special
+orthogonal group.
+-/
 @[simp]
 theorem realCliffordSpinToEuclideanSpecialOrthogonal_negOne :
     realCliffordSpinToEuclideanSpecialOrthogonal n
@@ -230,8 +245,8 @@ theorem realCliffordSpinToEuclideanSpecialOrthogonal_negOne :
       1 := by
   simp [realCliffordSpinToEuclideanSpecialOrthogonal_apply]
 
-/-- In positive dimension, an element of `Spin(n)` lies in the kernel of the Euclidean Spin
-projection if and only if it is `1` or `-1`. -/
+/-- In positive dimension, an element of $`\operatorname{Spin}(n)` lies in the kernel of the
+Euclidean Spin projection if and only if it is $`1` or $`-1`. -/
 theorem mem_ker_realCliffordSpinToEuclideanSpecialOrthogonal_iff
     {g : realCliffordSpinGroupZero n} :
     g ∈ MonoidHom.ker (realCliffordSpinToEuclideanSpecialOrthogonal n :
@@ -244,8 +259,8 @@ theorem mem_ker_realCliffordSpinToEuclideanSpecialOrthogonal_iff
     mem_ker_spinToSpecialOrthogonal_iff (realCliffordForm n 0)
       (nondegenerate_realCliffordForm n 0)]
 
-/-- An element of `Spin(n)` maps to `1` in the Euclidean special orthogonal group if and only if it
-is `1` or `-1`. -/
+/-- An element of $`\operatorname{Spin}(n)` maps to $`1` in the Euclidean special orthogonal group
+if and only if it is $`1` or $`-1`. -/
 theorem realCliffordSpinToEuclideanSpecialOrthogonal_eq_one_iff
     {g : realCliffordSpinGroupZero n} :
     realCliffordSpinToEuclideanSpecialOrthogonal n g = 1 ↔
@@ -254,8 +269,8 @@ theorem realCliffordSpinToEuclideanSpecialOrthogonal_eq_one_iff
           (nondegenerate_realCliffordForm n 0).ne_zero :=
   mem_ker_realCliffordSpinToEuclideanSpecialOrthogonal_iff n
 
-/-- Two elements of `Spin(n)` have the same image in the Euclidean special orthogonal group if and
-only if they are equal or differ by `-1`. -/
+/-- Two elements of $`\operatorname{Spin}(n)` have the same image in the Euclidean special
+orthogonal group if and only if they are equal or differ by $`-1`. -/
 theorem realCliffordSpinToEuclideanSpecialOrthogonal_eq_iff
     {g h : realCliffordSpinGroupZero n} :
     realCliffordSpinToEuclideanSpecialOrthogonal n g =

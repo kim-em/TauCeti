@@ -13,48 +13,55 @@ import TauCeti.MeasureTheory.Function.MeasurableSelection
 import TauCeti.Probability.Distributions.Gaussian.Density
 import TauCeti.Probability.Distributions.Gaussian.Projection
 import TauCeti.Statistics.LinearModel.ResidualVariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Akaike's and Schwarz's information criteria
 
-In the Gaussian regression model `Y = f + σ ξ` on `ℝⁿ`, with `ξ` standard Gaussian and `σ` known,
-the log-likelihood of the mean `g` is `ℓ(g; Y) = -(n / 2) log (2 π σ²) - ‖Y - g‖² / (2 σ²)`. Over a
-linear model, a subspace `S`, it is maximized by the least-squares fit `P_S Y`. The maximized
-log-likelihood is an optimistic estimate of the log-likelihood of the fit at an independent copy
-`Y'` of `Y`: its expected excess is the dimension of `S`, whether or not `f ∈ S`.
+In the Gaussian regression model $`Y = f + \sigma \xi` on $`\mathbb{R}^n`, with $`\xi` standard
+Gaussian and $`\sigma` known, the log-likelihood of the mean $`g` is
+$`\ell(g; Y) = -(n / 2) \log(2 \pi \sigma^2) - \|Y - g\|^2 / (2 \sigma^2)`. Over a linear model, a
+subspace $`S`, it is maximized by the least-squares fit $`P_S Y`. The maximized log-likelihood is an
+optimistic estimate of the log-likelihood of the fit at an independent copy $`Y'` of $`Y`: its
+expected excess is the dimension of $`S`, whether or not $`f \in S`.
 
-Akaike's criterion corrects for this optimism. For a finite ordered family of linear models `S j`
-it selects the smallest index minimizing `‖Y - P_{S j} Y‖² / σ² + 2 dim S j`, which is
-`-2 ℓ(P_{S j} Y; Y) + 2 dim S j` up to a constant. Schwarz's criterion has the factor `log n` in
-place of `2`.
+Akaike's criterion corrects for this optimism. For a finite ordered family of linear models $`S(j)`
+it selects the smallest index minimizing $`\|Y - P_{S(j)} Y\|^2 / \sigma^2 + 2 \dim S(j)`, which is
+$`-2 \ell(P_{S(j)} Y; Y) + 2 \dim S(j)` up to a constant. Schwarz's criterion has the factor
+$`\log n` in place of $`2`.
 
-At `σ = 0` the quotients by `σ²` are `0` by Lean's convention for division, and the logarithm is
-`log 0 = 0`; then `gaussLogLik` is `0` and the two selectors see only the penalties.
+At $`\sigma = 0` the quotients by $`\sigma^2` are $`0` by Lean's convention for division, and the
+logarithm is $`\log 0 = 0`; then {forward (full := TauCeti.gaussLogLik)}`gaussLogLik` is $`0` and
+the two selectors see only the penalties.
 
 ## Main definitions
 
-* `TauCeti.gaussLogLik σ g Y`: the Gaussian log-likelihood of the mean `g` at `Y`.
-* `TauCeti.aicSelector S σ Y`, `TauCeti.bicSelector S σ Y`: the model selected by Akaike's and by
-  Schwarz's criterion, with ties broken towards the smaller index.
+* {forward_lean}`TauCeti.gaussLogLik σ g Y`: the Gaussian log-likelihood of the mean $`g` at $`Y`.
+* {forward}`TauCeti.aicSelector`, {forward}`TauCeti.bicSelector`: applied to $`S`, $`\sigma` and
+  $`Y`, the model selected by Akaike's and by Schwarz's criterion, with ties broken towards the
+  smaller index.
 
 ## Main results
 
-* `TauCeti.map_add_smul_stdGaussian_eq_withDensity_gaussLogLik`: for `σ ≠ 0`, the law of
-  `g + σ ξ` has the density `exp (gaussLogLik σ g ·)`.
-* `Submodule.gaussLogLik_le_gaussLogLik_starProjection`: the least-squares fit maximizes the
-  log-likelihood over a linear model.
-* `Submodule.aic_optimism`: the expected optimism of the maximized log-likelihood is the dimension
-  of the model.
-* `TauCeti.aicSelector_eq_smallestArgmin_gaussLogLik`,
-  `TauCeti.bicSelector_eq_smallestArgmin_gaussLogLik`: the selectors minimize minus twice the
-  maximized log-likelihood plus the penalty.
-* `TauCeti.measurable_aicSelector`, `TauCeti.measurable_bicSelector`: the selectors are measurable.
+* {forward}`TauCeti.map_add_smul_stdGaussian_eq_withDensity_gaussLogLik`: for $`\sigma \ne 0`, the
+  law of $`g + \sigma \xi` has the density $`\exp(\operatorname{gaussLogLik}(\sigma, g) \cdot)`.
+* {forward}`Submodule.gaussLogLik_le_gaussLogLik_starProjection`: the least-squares fit maximizes
+  the log-likelihood over a linear model.
+* {forward}`Submodule.aic_optimism`: the expected optimism of the maximized log-likelihood is the
+  dimension of the model.
+* {forward}`TauCeti.aicSelector_eq_smallestArgmin_gaussLogLik`,
+  {forward}`TauCeti.bicSelector_eq_smallestArgmin_gaussLogLik`: the selectors minimize minus twice
+  the maximized log-likelihood plus the penalty.
+* {forward}`TauCeti.measurable_aicSelector`, {forward}`TauCeti.measurable_bicSelector`: the
+  selectors are measurable.
 
 ## References
 
-* H. Akaike, *Information theory and an extension of the maximum likelihood principle*, Second
+* H. Akaike, _Information theory and an extension of the maximum likelihood principle_, Second
   International Symposium on Information Theory, 1973, pp. 267–281.
-* G. Schwarz, *Estimating the dimension of a model*, Annals of Statistics 6 (1978), 461–464.
+* G. Schwarz, _Estimating the dimension of a model_, Annals of Statistics 6 (1978), 461–464.
 -/
 
 public section
@@ -67,12 +74,13 @@ variable {n : ℕ}
 
 /-! ### The Gaussian log-likelihood -/
 
-/-- The Gaussian log-likelihood `-(n / 2) log (2 π σ²) - ‖Y - g‖² / (2 σ²)` of the mean `g` at the
-observation `Y`, with known variance `σ²`. At `σ = 0` it is `0`. -/
+/-- The Gaussian log-likelihood $`-(n / 2) \log(2 \pi \sigma^2) - \|Y - g\|^2 / (2 \sigma^2)` of the
+mean {lean}`g` at the observation {lean}`Y`, with known variance $`\sigma^2`. At $`\sigma = 0` it is
+$`0`. -/
 noncomputable def gaussLogLik (σ : ℝ) (g Y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   -(n / 2 : ℝ) * log (2 * π * σ ^ 2) - ‖Y - g‖ ^ 2 / (2 * σ ^ 2)
 
-/-- Unfolding `gaussLogLik`. -/
+/-- Unfolding {name}`gaussLogLik`. -/
 theorem gaussLogLik_def (σ : ℝ) (g Y : EuclideanSpace ℝ (Fin n)) :
     gaussLogLik σ g Y = -(n / 2 : ℝ) * log (2 * π * σ ^ 2) - ‖Y - g‖ ^ 2 / (2 * σ ^ 2) := (rfl)
 
@@ -88,8 +96,8 @@ theorem gaussLogLik_le_gaussLogLik (σ : ℝ) {g g' Y : EuclideanSpace ℝ (Fin 
   simp only [gaussLogLik_def]
   gcongr
 
-/-- For `σ ≠ 0`, the law `N(g, σ² I)` of `g + σ ξ`, with `ξ` standard Gaussian, has the density
-`exp (gaussLogLik σ g Y)` at `Y`. -/
+/-- For $`\sigma \ne 0`, the law $`N(g, \sigma^2 I)` of $`g + \sigma \xi`, with $`\xi` standard
+Gaussian, has the density {forward_lean}`exp (gaussLogLik σ g Y)` at $`Y`. -/
 theorem map_add_smul_stdGaussian_eq_withDensity_gaussLogLik {σ : ℝ} (hσ : σ ≠ 0)
     (g : EuclideanSpace ℝ (Fin n)) :
     (stdGaussian (EuclideanSpace ℝ (Fin n))).map (fun ξ ↦ g + σ • ξ) =
@@ -115,7 +123,7 @@ open TauCeti
 
 variable {n : ℕ}
 
-/-- **The least-squares fit maximizes the Gaussian log-likelihood** over a linear model `S`. -/
+/-- *The least-squares fit maximizes the Gaussian log-likelihood* over a linear model {lean}`S`. -/
 theorem gaussLogLik_le_gaussLogLik_starProjection (S : Submodule ℝ (EuclideanSpace ℝ (Fin n)))
     (σ : ℝ) {g : EuclideanSpace ℝ (Fin n)} (hg : g ∈ S) (Y : EuclideanSpace ℝ (Fin n)) :
     gaussLogLik σ g Y ≤ gaussLogLik σ (S.starProjection Y) Y := by
@@ -123,10 +131,11 @@ theorem gaussLogLik_le_gaussLogLik_starProjection (S : Submodule ℝ (EuclideanS
   rw [S.starProjection_minimal]
   exact ciInf_le ⟨0, Set.forall_mem_range.2 fun _ ↦ norm_nonneg _⟩ (⟨g, hg⟩ : S)
 
-/-- **Akaike's optimism identity.** Let `Y = f + σ ξ` and `Y' = f + σ ξ'` with `ξ` and `ξ'`
-independent standard Gaussian vectors and `σ ≠ 0`. The log-likelihood of the least-squares fit
-`P_S Y` at the observation `Y` itself exceeds its log-likelihood at the independent copy `Y'` by
-the dimension of `S` in expectation. The mean `f` need not lie in `S`. -/
+/-- *Akaike's optimism identity.* Let $`Y = f + \sigma \xi` and $`Y' = f + \sigma \xi'` with $`\xi`
+and $`\xi'` independent standard Gaussian vectors and $`\sigma \ne 0`. The log-likelihood of the
+least-squares fit $`P_S Y` at the observation $`Y` itself exceeds its log-likelihood at the
+independent copy $`Y'` by the dimension of {lean}`S` in expectation. The mean {lean}`f` need not lie
+in {lean}`S`. -/
 theorem aic_optimism (S : Submodule ℝ (EuclideanSpace ℝ (Fin n))) (f : EuclideanSpace ℝ (Fin n))
     {σ : ℝ} (hσ : σ ≠ 0) :
     ∫ q, (gaussLogLik σ (S.starProjection (f + σ • q.1)) (f + σ • q.1) -
@@ -156,27 +165,28 @@ section Selectors
 
 variable {ι : Type*} [LinearOrder ι] [Fintype ι] [Nonempty ι]
 
-/-- **Akaike's selector**: the smallest index minimizing `‖Y - P_{S j} Y‖² / σ² + 2 dim S j` over
-a finite ordered family of linear models `S j`. -/
+/-- *Akaike's selector*: the smallest index minimizing
+$`\|Y - P_{S(j)} Y\|^2 / \sigma^2 + 2 \dim S(j)` over a finite ordered family of linear models
+$`S(j)`. -/
 noncomputable def aicSelector (S : ι → Submodule ℝ (EuclideanSpace ℝ (Fin n))) (σ : ℝ)
     (Y : EuclideanSpace ℝ (Fin n)) : ι :=
   smallestArgmin fun j ↦ ‖Y - (S j).starProjection Y‖ ^ 2 / σ ^ 2 + 2 * Module.finrank ℝ (S j)
 
-/-- **Schwarz's selector**: the smallest index minimizing
-`‖Y - P_{S j} Y‖² / σ² + (dim S j) log n` over a finite ordered family of linear models `S j` of
-`ℝⁿ`. -/
+/-- *Schwarz's selector*: the smallest index minimizing
+$`\|Y - P_{S(j)} Y\|^2 / \sigma^2 + (\dim S(j)) \log n` over a finite ordered family of linear
+models $`S(j)` of $`\mathbb{R}^n`. -/
 noncomputable def bicSelector (S : ι → Submodule ℝ (EuclideanSpace ℝ (Fin n))) (σ : ℝ)
     (Y : EuclideanSpace ℝ (Fin n)) : ι :=
   smallestArgmin fun j ↦
     ‖Y - (S j).starProjection Y‖ ^ 2 / σ ^ 2 + Module.finrank ℝ (S j) * log n
 
-/-- Unfolding `aicSelector`. -/
+/-- Unfolding {name}`aicSelector`. -/
 theorem aicSelector_def (S : ι → Submodule ℝ (EuclideanSpace ℝ (Fin n))) (σ : ℝ)
     (Y : EuclideanSpace ℝ (Fin n)) :
     aicSelector S σ Y = smallestArgmin fun j ↦
       ‖Y - (S j).starProjection Y‖ ^ 2 / σ ^ 2 + 2 * Module.finrank ℝ (S j) := (rfl)
 
-/-- Unfolding `bicSelector`. -/
+/-- Unfolding {name}`bicSelector`. -/
 theorem bicSelector_def (S : ι → Submodule ℝ (EuclideanSpace ℝ (Fin n))) (σ : ℝ)
     (Y : EuclideanSpace ℝ (Fin n)) :
     bicSelector S σ Y = smallestArgmin fun j ↦
@@ -204,7 +214,7 @@ theorem aicSelector_eq_smallestArgmin_gaussLogLik
   smallestArgmin_residual_add_eq S σ Y _
 
 /-- Schwarz's selector is the smallest index minimizing minus twice the maximized log-likelihood
-plus `log n` times the dimension of the model. -/
+plus {lean}`log n` times the dimension of the model. -/
 theorem bicSelector_eq_smallestArgmin_gaussLogLik
     (S : ι → Submodule ℝ (EuclideanSpace ℝ (Fin n))) (σ : ℝ) (Y : EuclideanSpace ℝ (Fin n)) :
     bicSelector S σ Y = smallestArgmin fun j ↦

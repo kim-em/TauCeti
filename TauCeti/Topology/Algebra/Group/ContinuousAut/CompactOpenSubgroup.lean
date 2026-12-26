@@ -10,41 +10,49 @@ public import Mathlib.Order.Filter.CountablyGenerated
 public import TauCeti.Topology.Algebra.Group.CompactOpenSubgroup
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous automorphisms acting on compact open subgroups
 
-A continuous automorphism `φ` of a topological group `G` carries a compact open subgroup `U` to
-the compact open subgroup `φ • U`, its image. This is an action of `ContinuousAut G` on the
-refinement index `TauCeti.CompactOpenSubgroup G` by order isomorphisms, and in particular `G`
-acts by conjugation, `U ↦ g U g⁻¹`, through `TauCeti.ContinuousAut.conj`. This is a reindexing of
-the levels, not an arrow of the index: conjugation by `diag(p, 1)` moves `GL₂(ℤ_p)` to a different
-compact open subgroup of `GL₂(ℚ_p)`. Transport by `g` followed by transport by `h` is transport by
-`h * g`.
+A continuous automorphism $`\varphi` of a topological group $`G` carries a compact open subgroup
+$`U` to the compact open subgroup $`\varphi \cdot U`, its image. This is an action of
+{name}`TauCeti.ContinuousAut` of $`G` on the refinement index
+{name}`TauCeti.CompactOpenSubgroup` of $`G` by order isomorphisms, and in particular $`G` acts
+by conjugation, $`U \mapsto g U g^{-1}`, through {name}`TauCeti.ContinuousAut.conj`. This is a
+reindexing of the levels, not an arrow of the index: conjugation by $`\operatorname{diag}(p, 1)`
+moves $`\operatorname{GL}_2(\mathbb{Z}_p)` to a different compact open subgroup of
+$`\operatorname{GL}_2(\mathbb{Q}_p)`. Transport by $`g` followed by transport by $`h` is transport
+by $`h \cdot g`.
 
-In a first countable nonarchimedean group, such as a `p`-adic Lie group, every compact open `K₀`
-contains a descending sequence of compact open subgroups, each normalized by `K₀`, that is a
-neighbourhood basis of the identity. Their quotients `K₀ ⧸ U r` are the finite deck groups of a
-tower over level `K₀`.
+In a first countable nonarchimedean group, such as a $`p`-adic Lie group, every compact open $`K_0`
+contains a descending sequence of compact open subgroups, each normalized by $`K_0`, that is a
+neighbourhood basis of the identity. Their quotients $`K_0 / U r` are the finite deck groups of a
+tower over level $`K_0`.
 
 ## Main definitions
 
-* The action of `TauCeti.ContinuousAut G` on `TauCeti.CompactOpenSubgroup G` by images, with
-  `TauCeti.ContinuousAut.smul_compactOpenSubgroup_toSubgroup` computing the underlying subgroup.
+* The action of {name}`TauCeti.ContinuousAut` of $`G` on {name}`TauCeti.CompactOpenSubgroup`
+  of $`G` by images, with
+  {forward}`TauCeti.ContinuousAut.smul_compactOpenSubgroup_toSubgroup`
+  computing the underlying subgroup.
 
 ## Main results
 
-* `TauCeti.ContinuousAut.conj_smul_compactOpenSubgroup_toSubgroup`: conjugating a compact open
-  subgroup is Mathlib's pointwise conjugation `ConjAct.toConjAct g • U` of the underlying subgroup.
-* `TauCeti.ContinuousAut.conj_smul_compactOpenSubgroup_eq_self_iff_mem_normalizer`: conjugation
-  by `g` fixes a compact open subgroup exactly when `g` normalizes it.
-* `TauCeti.CompactOpenSubgroup.conj_smul_mapOpenSubgroup_eq_self`: the image in `G` of an open
-  normal subgroup of a compact open `K₀` is normalized by `K₀`.
-* `TauCeti.CompactOpenSubgroup.exists_le_conj_smul_eq`: every open subgroup contains a compact
-  open subgroup of a given compact open `K₀` which is normalized by `K₀`.
-* `TauCeti.CompactOpenSubgroup.exists_hasAntitoneBasis_conj_smul_eq`: in a first countable
-  nonarchimedean group, every compact open `K₀` contains a descending sequence of compact open
-  subgroups normalized by `K₀` that is a neighbourhood basis of the identity.
+* {forward}`TauCeti.ContinuousAut.conj_smul_compactOpenSubgroup_toSubgroup`: conjugating a compact
+  open subgroup is Mathlib's pointwise conjugation action of {name}`ConjAct.toConjAct` $`g` on the
+  underlying subgroup $`U`.
+* {forward}`TauCeti.ContinuousAut.conj_smul_compactOpenSubgroup_eq_self_iff_mem_normalizer`:
+  conjugation by $`g` fixes a compact open subgroup exactly when $`g` normalizes it.
+* {forward}`TauCeti.CompactOpenSubgroup.conj_smul_mapOpenSubgroup_eq_self`: the image in $`G` of an
+  open normal subgroup of a compact open $`K_0` is normalized by $`K_0`.
+* {forward}`TauCeti.CompactOpenSubgroup.exists_le_conj_smul_eq`: every open subgroup contains a
+  compact open subgroup of a given compact open $`K_0` which is normalized by $`K_0`.
+* {forward}`TauCeti.CompactOpenSubgroup.exists_hasAntitoneBasis_conj_smul_eq`: in a first countable
+  nonarchimedean group, every compact open $`K_0` contains a descending sequence of compact open
+  subgroups normalized by $`K_0` that is a neighbourhood basis of the identity.
 
 ## References
 
@@ -80,24 +88,26 @@ instance : MulAction (ContinuousAut G) (CompactOpenSubgroup G) where
       mul_apply]
 
 /-- The action of a continuous automorphism on compact open subgroups is transport along it by
-`ContinuousMulEquiv.compactOpenSubgroupOrderIso`, so that order isomorphism API applies to it. -/
+{name}`ContinuousMulEquiv.compactOpenSubgroupOrderIso`, so that order isomorphism API applies to it.
+-/
 theorem smul_compactOpenSubgroup_def (φ : ContinuousAut G) (U : CompactOpenSubgroup G) :
     φ • U = φ.compactOpenSubgroupOrderIso U :=
   (rfl)
 
-/-- The underlying subgroup of `φ • U` is the image of `U` under `φ`. -/
+/-- The underlying subgroup of $`\varphi \cdot U` is the image of {lean}`U` under {lean}`φ`. -/
 @[simp]
 theorem smul_compactOpenSubgroup_toSubgroup (φ : ContinuousAut G) (U : CompactOpenSubgroup G) :
     (φ • U).toSubgroup = U.toSubgroup.map φ.toMulEquiv.toMonoidHom :=
   φ.compactOpenSubgroupOrderIso_apply_toSubgroup U
 
-/-- An element lies in `φ • U` exactly when its preimage under `φ` lies in `U`. -/
+/-- An element lies in $`\varphi \cdot U` exactly when its preimage under {lean}`φ` lies in
+{lean}`U`. -/
 @[simp]
 theorem mem_smul_compactOpenSubgroup_iff {φ : ContinuousAut G} {U : CompactOpenSubgroup G}
     {x : G} : x ∈ φ • U ↔ φ.symm x ∈ U :=
   φ.mem_compactOpenSubgroupOrderIso U
 
-/-- The underlying set of `φ • U` is the image of `U` under `φ`. -/
+/-- The underlying set of $`\varphi \cdot U` is the image of {lean}`U` under {lean}`φ`. -/
 @[simp, norm_cast]
 theorem coe_smul_compactOpenSubgroup (φ : ContinuousAut G) (U : CompactOpenSubgroup G) :
     ((φ • U : CompactOpenSubgroup G) : Set G) = φ '' U :=
@@ -118,22 +128,22 @@ section Conj
 
 variable [SeparatelyContinuousMul G]
 
-/-- An element lies in the conjugate `g U g⁻¹` exactly when its conjugate `g⁻¹ x g` lies
-in `U`. -/
+/-- An element lies in the conjugate $`g U g^{-1}` exactly when its conjugate $`g^{-1} x g` lies
+in {lean}`U`. -/
 theorem mem_conj_smul_compactOpenSubgroup_iff {g x : G} {U : CompactOpenSubgroup G} :
     x ∈ conj g • U ↔ g⁻¹ * x * g ∈ U := by
   rw [mem_smul_compactOpenSubgroup_iff, conj_symm_apply]
 
-/-- Conjugating a compact open subgroup by `g` is Mathlib's pointwise conjugation of the
-underlying subgroup by `ConjAct.toConjAct g`. -/
+/-- Conjugating a compact open subgroup by {lean}`g` is Mathlib's pointwise conjugation of the
+underlying subgroup by {lean}`ConjAct.toConjAct g`. -/
 theorem conj_smul_compactOpenSubgroup_toSubgroup (g : G) (U : CompactOpenSubgroup G) :
     (conj g • U).toSubgroup = ConjAct.toConjAct g • U.toSubgroup := by
   ext x
   rw [CompactOpenSubgroup.mem_toSubgroup, mem_conj_smul_compactOpenSubgroup_iff]
   simp [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ConjAct.smul_def]
 
-/-- Conjugation by `g` fixes a compact open subgroup exactly when `g` normalizes its underlying
-subgroup. -/
+/-- Conjugation by {lean}`g` fixes a compact open subgroup exactly when {lean}`g` normalizes its
+underlying subgroup. -/
 theorem conj_smul_compactOpenSubgroup_eq_self_iff_mem_normalizer {g : G}
     {U : CompactOpenSubgroup G} :
     conj g • U = U ↔ g ∈ Subgroup.normalizer (U.toSubgroup : Set G) := by
@@ -163,8 +173,9 @@ namespace CompactOpenSubgroup
 
 section NormalBasis
 
-/-- **Open normal subgroups of a level are normalized by it.** Conjugation by an element of a
-compact open subgroup `K₀` fixes the image in `G` of an open normal subgroup `W` of `K₀`. -/
+/-- *Open normal subgroups of a level are normalized by it.* Conjugation by an element of a compact
+open subgroup {lean}`K₀` fixes the image in {lean}`G` of an open normal subgroup {lean}`W` of
+{lean}`K₀`. -/
 theorem conj_smul_mapOpenSubgroup_eq_self [SeparatelyContinuousMul G] {K₀ : CompactOpenSubgroup G}
     (W : OpenNormalSubgroup K₀.toSubgroup) {k : G} (hk : k ∈ K₀) :
     ContinuousAut.conj k • K₀.mapOpenSubgroup W.toOpenSubgroup =
@@ -178,9 +189,9 @@ theorem conj_smul_mapOpenSubgroup_eq_self [SeparatelyContinuousMul G] {K₀ : Co
   rw [toSubgroup_mapOpenSubgroup]
   exact Subgroup.le_normalizer_of_normal_subgroupOf (Subgroup.map_subtype_le _) hk
 
-/-- **Normal cores below a level.** Every open subgroup `W` contains a compact open subgroup of a
-given compact open subgroup `K₀` which is normalized by `K₀`: the normal core in `K₀` of
-`W ∩ K₀`. -/
+/-- *Normal cores below a level.* Every open subgroup {lean}`W` contains a compact open subgroup of
+a given compact open subgroup {lean}`K₀` which is normalized by {lean}`K₀`: the normal core in
+{lean}`K₀` of $`W \cap K_0`. -/
 theorem exists_le_conj_smul_eq [SeparatelyContinuousMul G] (K₀ : CompactOpenSubgroup G)
     (W : OpenSubgroup G) :
     ∃ N : CompactOpenSubgroup G, N.toOpenSubgroup ≤ W ∧ N ≤ K₀ ∧
@@ -195,9 +206,9 @@ theorem exists_le_conj_smul_eq [SeparatelyContinuousMul G] (K₀ : CompactOpenSu
   exact Subgroup.map_le_iff_le_comap.2 <|
     hMW.trans (OpenSubgroup.toSubgroup_comap W _ _).le
 
-/-- **A descending normal basis below a level.** In a first countable nonarchimedean group, every
-compact open subgroup `K₀` contains a descending sequence of compact open subgroups, each
-normalized by `K₀`, which is a basis of neighbourhoods of the identity. -/
+/-- *A descending normal basis below a level.* In a first countable nonarchimedean group, every
+compact open subgroup {lean}`K₀` contains a descending sequence of compact open subgroups, each
+normalized by {lean}`K₀`, which is a basis of neighbourhoods of the identity. -/
 theorem exists_hasAntitoneBasis_conj_smul_eq [NonarchimedeanGroup G] [FirstCountableTopology G]
     (K₀ : CompactOpenSubgroup G) :
     ∃ U : ℕ → CompactOpenSubgroup G, (𝓝 (1 : G)).HasAntitoneBasis (fun r ↦ (U r : Set G)) ∧

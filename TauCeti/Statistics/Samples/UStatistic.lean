@@ -16,61 +16,72 @@ import TauCeti.Data.Fintype.Card.Embedding
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Function.Lp.SMulMeasure
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # U-statistics
 
-For a kernel `h : (Fin m → E) → ℝ` of `m` arguments and a sample `x : Fin n → E`, the
-U-statistic `uStatistic m n h x` is the average of `h (x ∘ f)` over the `n.descFactorial m`
-injections `f : Fin m → Fin n`, that is, over the ordered `m`-tuples of distinct sample indices;
-the observations at those indices may coincide. It does not depend on the order of the
-observations, and it is linear in the kernel. Under an i.i.d. sample of size `n ≥ m` from a law
-`P`, and for a kernel `h` integrable under `Pᵐ`, it is an unbiased estimator of `∫ h d(Pᵐ)`:
-the coordinates of `x` selected by an injection are again i.i.d. with law `P`, so each selected
-tuple `x ∘ f` has law `Pᵐ` and each summand `h (x ∘ f)` has mean `∫ h d(Pᵐ)`.
+For a kernel {forward_lean (ns := TauCeti)}`(h : (Fin m → E) → ℝ)` of $`m` arguments and a sample
+{forward_lean (ns := TauCeti)}`(x : Fin n → E)`, the U-statistic
+{forward_lean (ns := TauCeti)}`uStatistic m n h x` is the average of $`h (x \circ f)` over the
+{forward_lean (ns := TauCeti)}`Nat.descFactorial n m` injections
+{forward_lean (ns := TauCeti)}`(f : Fin m → Fin n)`, that is, over the ordered $`m`-tuples of
+distinct sample indices; the observations at those indices may coincide. It does not depend on the
+order of the observations, and it is linear in the kernel. Under an i.i.d. sample of size $`n \ge m`
+from a law $`P`, and for a kernel $`h` integrable under $`P^m`, it is an unbiased estimator of
+$`\int h \, d(P^m)`: the coordinates of $`x` selected by an injection are again i.i.d. with law
+$`P`, so each selected tuple $`x \circ f` has law $`P^m` and each summand $`h (x \circ f)` has mean
+$`\int h \, d(P^m)`.
 
-For `m = 1` the U-statistic is the sample mean of `h`. If `n < m` there are no injections and
-the U-statistic is `0`; for `m = 0` it is the constant value of `h` at the empty tuple.
+For $`m = 1` the U-statistic is the sample mean of $`h`. If $`n < m` there are no injections and
+the U-statistic is $`0`; for $`m = 0` it is the constant value of $`h` at the empty tuple.
 
 ## Main definitions
 
-* `TauCeti.uStatistic m n h x`: the U-statistic of order `m` with kernel `h`.
+* {forward_lean}`TauCeti.uStatistic m n h x`: the U-statistic of order $`m` with kernel $`h`.
 
 ## Main results
 
-* `TauCeti.uStatistic_eq_sum_embedding`: the U-statistic as an average over embeddings
-  `Fin m ↪ Fin n`.
-* `TauCeti.uStatistic_comp_perm`: the U-statistic is a symmetric function of the sample.
-* `TauCeti.uStatistic_eq_expect`: the same as a finite average `𝔼 f, h (x ∘ f)`.
-* `TauCeti.uStatistic_one`: for `m = 1` it is the average `𝔼 i, h (x i)`, the sample mean of `h`
-  for `0 < n` (and `0` for the empty sample).
-* `TauCeti.uStatistic_add`, `TauCeti.uStatistic_sub`, `TauCeti.uStatistic_neg`,
-  `TauCeti.uStatistic_smul`, `TauCeti.uStatistic_sum`, `TauCeti.uStatistic_zero_kernel`,
-  `TauCeti.uStatistic_const`: the U-statistic is linear in the kernel, and for `m ≤ n` a constant
-  kernel gives that constant.
-* `TauCeti.uStatistic_sum_apply_eq_mul_sum`: for `m ≤ n`, the kernel `z ↦ ∑ⱼ g(zⱼ)` has
-  U-statistic `(m/n) ∑ᵢ g(xᵢ)`.
-* `TauCeti.uStatistic_sub_sub_mul_sum_eq_uStatistic`: for `m ≤ n`, subtracting a constant `θ` and
-  `(m/n) ∑ᵢ g(xᵢ)` from the U-statistic of `h` gives the U-statistic of `h(z) - θ - ∑ⱼ g(zⱼ)`;
-  `TauCeti.memLp_uStatistic_sub_sub_mul_sum`: that difference is square integrable
-  for square-integrable `h` and `g`.
-* `TauCeti.memLp_uStatistic` preserves membership in `Lᵖ` under finite product laws.
-* `TauCeti.integrable_uStatistic`: under a finite law `P`, the U-statistic of a `Pᵐ`-integrable
-  kernel is `Pⁿ`-integrable.
-* `TauCeti.integral_uStatistic`: for a probability measure `P`, `m ≤ n` and `h` integrable under
-  `Pᵐ`, the mean of the U-statistic under `Pⁿ` is `∫ h d(Pᵐ)`.
-* `TauCeti.isUnbiasedEstimator_uStatistic`: the same statement for a parametric family, in terms
-  of `TauCeti.IsUnbiasedEstimator`.
+* {forward}`TauCeti.uStatistic_eq_sum_embedding`: the U-statistic as an average over embeddings
+  {forward_lean}`Fin m ↪ Fin n`.
+* {forward}`TauCeti.uStatistic_comp_perm`: the U-statistic is a symmetric function of the sample.
+* {forward}`TauCeti.uStatistic_eq_expect`: the same as a finite average
+  $`\mathbb{E} f, h (x \circ f)`.
+* {forward}`TauCeti.uStatistic_one`: for $`m = 1` it is the average $`\mathbb{E} i, h(x(i))`, the
+  sample mean of $`h` for $`0 < n` (and $`0` for the empty sample).
+* {forward}`TauCeti.uStatistic_add`, {forward}`TauCeti.uStatistic_sub`,
+  {forward}`TauCeti.uStatistic_neg`, {forward}`TauCeti.uStatistic_smul`,
+  {forward}`TauCeti.uStatistic_sum`, {forward}`TauCeti.uStatistic_zero_kernel`,
+  {forward}`TauCeti.uStatistic_const`: the U-statistic is linear in the kernel, and for $`m \le n` a
+  constant kernel gives that constant.
+* {forward}`TauCeti.uStatistic_sum_apply_eq_mul_sum`: for $`m \le n`, the kernel
+  $`z \mapsto \sum_j g(z_j)` has U-statistic $`(m/n) \sum_i g(x_i)`.
+* {forward}`TauCeti.uStatistic_sub_sub_mul_sum_eq_uStatistic`: for $`m \le n`, subtracting a
+  constant $`\theta` and $`(m/n) \sum_i g(x_i)` from the U-statistic of $`h` gives the U-statistic
+  of $`h(z) - \theta - \sum_j g(z_j)`; {forward}`TauCeti.memLp_uStatistic_sub_sub_mul_sum`: that
+  difference is square integrable for square-integrable $`h` and $`g`.
+* {forward}`TauCeti.memLp_uStatistic` preserves membership in $`L^p` under finite product laws.
+* {forward}`TauCeti.integrable_uStatistic`: under a finite law $`P`, the U-statistic of a
+  $`P^m`-integrable kernel is $`P^n`-integrable.
+* {forward}`TauCeti.integral_uStatistic`: for a probability measure $`P`, $`m \le n` and $`h`
+  integrable under $`P^m`, the mean of the U-statistic under $`P^n` is $`\int h \, d(P^m)`.
+* {forward}`TauCeti.isUnbiasedEstimator_uStatistic`: the same statement for a parametric family, in
+  terms of {name}`TauCeti.IsUnbiasedEstimator`.
 
-The definition is adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Asymptotics/Basic.lean`, and the measure-preservation argument for unbiasedness from
-`CKSD/Asymptotics/UStatistics/Projection.lean`, as is the U-statistic of `h(z) - θ - ∑ⱼ g(zⱼ)`.
+The definition is adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`),
+file
+[CKSD/Asymptotics/Basic.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Asymptotics/Basic.lean),
+and the measure-preservation argument for unbiasedness from
+[CKSD/Asymptotics/UStatistics/Projection.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Asymptotics/UStatistics/Projection.lean),
+as is the U-statistic of $`h(z) - \theta - \sum_j g(z_j)`.
 
 ## References
 
-* W. Hoeffding, *A class of statistics with asymptotically normal distribution*, Ann. Math.
+* W. Hoeffding, _A class of statistics with asymptotically normal distribution_, Ann. Math.
   Statist. 19 (1948), 293–325.
-* J. Pfanzagl, *Parametric Statistical Theory*, de Gruyter (1994), Section 3.2.
+* J. Pfanzagl, _Parametric Statistical Theory_, de Gruyter (1994), Section 3.2.
 -/
 
 public section
@@ -82,28 +93,30 @@ open scoped BigOperators
 
 namespace TauCeti
 
-/-- The U-statistic of order `m` with kernel `h`: the average of `h (x ∘ f)` over the
-injections `f : Fin m → Fin n`. It is `0` when `n < m`, since there are no injections. -/
+/-- The U-statistic of order {lean}`m` with kernel {lean}`h`: the average of $`h (x \circ f)` over
+the injections {forward_lean (ns := TauCeti)}`(f : Fin m → Fin n)`. It is $`0` when $`n < m`, since
+there are no injections. -/
 def uStatistic {E : Type*} (m n : ℕ) (h : (Fin m → E) → ℝ) (x : Fin n → E) : ℝ :=
   ((n.descFactorial m : ℕ) : ℝ)⁻¹ *
     ∑ f ∈ (Finset.univ : Finset (Fin m → Fin n)).filter Function.Injective, h (x ∘ f)
 
 variable {E : Type*} {m n : ℕ}
 
-/-- The defining formula of `uStatistic`. -/
+/-- The defining formula of {name}`uStatistic`. -/
 theorem uStatistic_def (m n : ℕ) (h : (Fin m → E) → ℝ) (x : Fin n → E) :
     uStatistic m n h x = ((n.descFactorial m : ℕ) : ℝ)⁻¹ *
       ∑ f ∈ (Finset.univ : Finset (Fin m → Fin n)).filter Function.Injective, h (x ∘ f) := by
   rw [uStatistic]
 
-/-- The U-statistic as the average of `h (x ∘ f)` over the embeddings `f : Fin m ↪ Fin n`. -/
+/-- The U-statistic as the average of $`h (x \circ f)` over the embeddings
+{forward_lean}`(f : Fin m ↪ Fin n)`. -/
 theorem uStatistic_eq_sum_embedding (m n : ℕ) (h : (Fin m → E) → ℝ) (x : Fin n → E) :
     uStatistic m n h x = ((n.descFactorial m : ℕ) : ℝ)⁻¹ * ∑ f : Fin m ↪ Fin n, h (x ∘ f) := by
   rw [uStatistic_def, Finset.sum_subtype (p := Function.Injective) _ (fun _ ↦ by simp)]
   exact congrArg _ (Fintype.sum_equiv (Equiv.subtypeInjectiveEquivEmbedding (Fin m) (Fin n)) _ _
     fun _ ↦ rfl)
 
-/-- The U-statistic of order two is the average over the `n (n - 1)` ordered pairs of
+/-- The U-statistic of order two is the average over the $`n(n - 1)` ordered pairs of
 distinct sample indices. -/
 theorem uStatistic_two_eq_sum_offDiag (h : E → E → ℝ) (x : Fin n → E) :
     uStatistic 2 n (fun w ↦ h (w 0) (w 1)) x = ((n * (n - 1) : ℕ) : ℝ)⁻¹ *
@@ -119,22 +132,22 @@ theorem uStatistic_two_eq_sum_offDiag (h : E → E → ℝ) (x : Fin n → E) :
   ext p
   simp
 
-/-- The U-statistic as the finite average `𝔼 f, h (x ∘ f)` over the embeddings
-`f : Fin m ↪ Fin n`; there are `n.descFactorial m` of them (`Fintype.card_embedding_eq`). For
-`n < m` there are none, and both sides are `0`. -/
+/-- The U-statistic as the finite average {lean}`𝔼 f, h (x ∘ f)` over the embeddings
+{forward_lean}`(f : Fin m ↪ Fin n)`; there are {lean}`n.descFactorial m` of them
+({name}`Fintype.card_embedding_eq`). For $`n < m` there are none, and both sides are $`0`. -/
 theorem uStatistic_eq_expect (m n : ℕ) (h : (Fin m → E) → ℝ) (x : Fin n → E) :
     uStatistic m n h x = 𝔼 f : Fin m ↪ Fin n, h (x ∘ f) := by
   rw [uStatistic_eq_sum_embedding, Fintype.expect_eq_sum_div_card, Fintype.card_embedding_eq,
     Fintype.card_fin, Fintype.card_fin, div_eq_inv_mul]
 
 /-- With fewer observations than arguments of the kernel there are no injections, and the
-U-statistic is `0`. -/
+U-statistic is $`0`. -/
 @[simp]
 theorem uStatistic_of_lt (h : (Fin m → E) → ℝ) (x : Fin n → E) (hnm : n < m) :
     uStatistic m n h x = 0 := by
   simp [uStatistic_def, Nat.descFactorial_eq_zero_iff_lt.2 hnm]
 
-/-- The U-statistic of order `0` is the value of `h` at the empty tuple. -/
+/-- The U-statistic of order $`0` is the value of {lean}`h` at the empty tuple. -/
 @[simp]
 theorem uStatistic_zero (n : ℕ) (h : (Fin 0 → E) → ℝ) (x : Fin n → E) :
     uStatistic 0 n h x = h Fin.elim0 := by
@@ -142,16 +155,16 @@ theorem uStatistic_zero (n : ℕ) (h : (Fin 0 → E) → ℝ) (x : Fin n → E) 
   rw [Fintype.sum_unique]
   exact congrArg h (Subsingleton.elim _ _)
 
-/-- **Symmetry.** The U-statistic does not depend on the order of the observations. -/
+/-- *Symmetry.* The U-statistic does not depend on the order of the observations. -/
 @[simp]
 theorem uStatistic_comp_perm (h : (Fin m → E) → ℝ) (x : Fin n → E) (σ : Equiv.Perm (Fin n)) :
     uStatistic m n h (x ∘ σ) = uStatistic m n h x := by
   rw [uStatistic_eq_expect, uStatistic_eq_expect]
   exact Fintype.expect_equiv ((Equiv.refl _).embeddingCongr σ) _ _ fun _ ↦ rfl
 
-/-- **The sample mean.** The U-statistic of order `1` is the finite average `𝔼 i, h (x i)` of
-`h` over the observations (with `h` read on one-element tuples). For `0 < n` this is the sample
-mean of `h`; for the empty sample, `n = 0`, both sides are `0`. -/
+/-- *The sample mean.* The U-statistic of order $`1` is the finite average $`\mathbb{E} i, h(x(i))`
+of {lean}`h` over the observations (with {lean}`h` read on one-element tuples). For $`0 < n` this is
+the sample mean of {lean}`h`; for the empty sample, $`n = 0`, both sides are $`0`. -/
 theorem uStatistic_one (h : (Fin 1 → E) → ℝ) (x : Fin n → E) :
     uStatistic 1 n h x = 𝔼 i, h (fun _ ↦ x i) := by
   rw [uStatistic_eq_expect]
@@ -176,7 +189,7 @@ theorem uStatistic_neg (h : (Fin m → E) → ℝ) (x : Fin n → E) :
     uStatistic m n (-h) x = -uStatistic m n h x := by
   simp only [uStatistic_eq_expect, Pi.neg_apply, Finset.expect_neg_distrib]
 
-/-- The U-statistic of the zero kernel is `0`, for every sample size. -/
+/-- The U-statistic of the zero kernel is $`0`, for every sample size. -/
 @[simp]
 theorem uStatistic_zero_kernel (x : Fin n → E) :
     uStatistic m n (0 : (Fin m → E) → ℝ) x = 0 := by
@@ -195,16 +208,17 @@ theorem uStatistic_smul (c : ℝ) (h : (Fin m → E) → ℝ) (x : Fin n → E) 
     uStatistic m n (c • h) x = c * uStatistic m n h x := by
   simp only [uStatistic_eq_expect, Pi.smul_apply, smul_eq_mul, Finset.mul_expect]
 
-/-- For `m ≤ n` the U-statistic of a constant kernel is that constant: it averages
-`n.descFactorial m` copies of it. -/
+/-- For $`m \le n` the U-statistic of a constant kernel is that constant: it averages
+{lean}`n.descFactorial m` copies of it. -/
 @[simp]
 theorem uStatistic_const (hmn : m ≤ n) (c : ℝ) (x : Fin n → E) :
     uStatistic m n (fun _ ↦ c) x = c := by
   have : Nonempty (Fin m ↪ Fin n) := Fin.nonempty_embedding_iff.2 hmn
   rw [uStatistic_eq_expect, Fintype.expect_const]
 
-/-- For `m ≤ n` the U-statistic of the kernel `z ↦ ∑ⱼ g(zⱼ)` is `(m/n) ∑ᵢ g(xᵢ)`: every
-observation is the `j`-th argument of the same number of embeddings. -/
+/-- For $`m \le n` the U-statistic of the kernel $`z \mapsto \sum_j g(z_j)` is
+$`(m/n) \sum_i g(x_i)`: every observation is the $`j`-th argument of the same number of embeddings.
+-/
 theorem uStatistic_sum_apply_eq_mul_sum (hmn : m ≤ n) (g : E → ℝ) (x : Fin n → E) :
     uStatistic m n (fun z ↦ ∑ j, g (z j)) x = (m / n : ℝ) * ∑ i, g (x i) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -220,8 +234,9 @@ theorem uStatistic_sum_apply_eq_mul_sum (hmn : m ≤ n) (g : E → ℝ) (x : Fin
   field_simp
   linear_combination hS
 
-/-- For every constant `θ` and function `g`, subtracting `θ` and `(m/n) ∑ᵢ g(xᵢ)` from the
-U-statistic of `h` gives the U-statistic of the kernel `h(z) - θ - ∑ⱼ g(zⱼ)`. -/
+/-- For every constant {lean}`θ` and function {lean}`g`, subtracting {lean}`θ` and
+$`(m/n) \sum_i g(x_i)` from the U-statistic of {lean}`h` gives the U-statistic of the kernel
+$`h(z) - \theta - \sum_j g(z_j)`. -/
 theorem uStatistic_sub_sub_mul_sum_eq_uStatistic (hmn : m ≤ n)
     (h : (Fin m → E) → ℝ) (θ : ℝ) (g : E → ℝ) (x : Fin n → E) :
     uStatistic m n h x - θ - (m / n : ℝ) * ∑ i, g (x i) =
@@ -241,7 +256,7 @@ theorem measurable_uStatistic {h : (Fin m → E) → ℝ} (hh : Measurable h) :
   exact measurable_const.mul
     (Finset.measurable_sum _ fun f _ ↦ hh.comp (by fun_prop))
 
-/-- For a finite measure `P`, a kernel in `Lᵖ(Pᵐ)` gives a U-statistic in `Lᵖ(Pⁿ)`. -/
+/-- For a finite measure {lean}`P`, a kernel in $`L^p(P^m)` gives a U-statistic in $`L^p(P^n)`. -/
 theorem memLp_uStatistic {P : Measure E} [IsFiniteMeasure P] {p : ENNReal}
     {h : (Fin m → E) → ℝ} (hh : MemLp h p (Measure.pi fun _ : Fin m ↦ P)) :
     MemLp (uStatistic m n h) p (Measure.pi fun _ : Fin n ↦ P) := by
@@ -271,15 +286,17 @@ theorem memLp_uStatistic {P : Measure E} [IsFiniteMeasure P] {p : ENNReal}
   exact (memLp_finsetSum _ fun f _ ↦ hh.comp_measurePreserving
     (measurePreserving_pi_comp_embedding (fun _ : Fin n ↦ Q) f)).const_mul _
 
-/-- For a finite measure `P` on `E`, if the kernel is integrable under `Pᵐ`, then the U-statistic
-is integrable under `Pⁿ`. -/
+/-- For a finite measure {lean}`P` on {lean}`E`, if the kernel is integrable under $`P^m`, then the
+U-statistic is integrable under $`P^n`. -/
 theorem integrable_uStatistic (P : Measure E) [IsFiniteMeasure P] {h : (Fin m → E) → ℝ}
     (hh : Integrable h (Measure.pi fun _ : Fin m ↦ P)) :
     Integrable (uStatistic m n h) (Measure.pi fun _ : Fin n ↦ P) := by
   exact memLp_one_iff_integrable.mp (memLp_uStatistic (memLp_one_iff_integrable.mpr hh))
 
-/-- For a square-integrable kernel `h` of order `m`, a square-integrable `g` and a constant `θ`,
-`Uₙ - θ - (m/n) ∑ᵢ g(xᵢ)` is square integrable for every sample size `n`. -/
+/-- For a square-integrable kernel {lean}`h` of order {lean}`m`, a square-integrable {lean}`g` and a
+constant {lean}`θ`, $`U_n - \theta - (m/n) \sum_i g(x_i)` is square integrable for every sample size
+{lean}`n`.
+-/
 theorem memLp_uStatistic_sub_sub_mul_sum {P : Measure E}
     [IsProbabilityMeasure P] {h : (Fin m → E) → ℝ}
     (h2 : MemLp h 2 (Measure.pi fun _ : Fin m ↦ P)) (θ : ℝ) {g : E → ℝ} (hg2 : MemLp g 2 P)
@@ -290,8 +307,8 @@ theorem memLp_uStatistic_sub_sub_mul_sum {P : Measure E}
     ((memLp_finsetSum _ fun i _ ↦
       hg2.comp_measurePreserving (measurePreserving_eval _ i)).const_mul _)
 
-/-- **Unbiasedness.** Under an i.i.d. sample of size `n ≥ m` from `P`, the U-statistic with a
-`Pᵐ`-integrable kernel `h` has mean `∫ h d(Pᵐ)`. -/
+/-- *Unbiasedness.* Under an i.i.d. sample of size $`n \ge m` from {lean}`P`, the U-statistic with a
+$`P^m`-integrable kernel {lean}`h` has mean $`\int h \, d(P^m)`. -/
 theorem integral_uStatistic (P : Measure E) [IsProbabilityMeasure P] (hmn : m ≤ n)
     {h : (Fin m → E) → ℝ} (hh : Integrable h (Measure.pi fun _ : Fin m ↦ P)) :
     ∫ x, uStatistic m n h x ∂(Measure.pi fun _ : Fin n ↦ P) =
@@ -309,9 +326,10 @@ theorem integral_uStatistic (P : Measure E) [IsProbabilityMeasure P] (hmn : m �
   have : Nonempty (Fin m ↪ Fin n) := Fin.nonempty_embedding_iff.2 hmn
   simp_rw [uStatistic_eq_expect, integral_expect fun f _ ↦ hint f, hmean, Fintype.expect_const]
 
-/-- **Unbiasedness in a parametric family.** For a family of laws `P θ` on `E` and a measurable
-kernel `h` that is integrable under every `(P θ)ᵐ`, the U-statistic with `n ≥ m` observations is
-an unbiased estimator of `θ ↦ ∫ h d((P θ)ᵐ)` in the `n`-sample model `θ ↦ (P θ)ⁿ`. -/
+/-- *Unbiasedness in a parametric family.* For a family of laws $`P \theta` on {lean}`E` and a
+measurable kernel {lean}`h` that is integrable under every $`(P \theta)^m`, the U-statistic with
+$`n \ge m` observations is an unbiased estimator of $`\theta \mapsto \int h \, d((P \theta)^m)` in
+the {lean}`n`-sample model $`\theta \mapsto (P \theta)^n`. -/
 theorem isUnbiasedEstimator_uStatistic {Θ : Type*} (P : Θ → Measure E)
     [∀ θ, IsProbabilityMeasure (P θ)] (hmn : m ≤ n) {h : (Fin m → E) → ℝ} (hh : Measurable h)
     (hint : ∀ θ, Integrable h (Measure.pi fun _ : Fin m ↦ P θ)) :

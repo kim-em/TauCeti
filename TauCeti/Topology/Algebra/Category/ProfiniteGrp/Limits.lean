@@ -9,26 +9,30 @@ public import Mathlib.CategoryTheory.Limits.Yoneda
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits
 public import TauCeti.Topology.Algebra.Category.ProfiniteGrp.CofilteredLimit
 public import TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms into a profinite group as a limit
 
-A profinite group `H` is the limit of its finite quotients `H ⧸ N` over the open normal subgroups
-`N` (`ProfiniteGrp.isLimitCone`). Its finite quotients are finite, and continuous homomorphisms
-from a profinite group `X` into `H` are the compatible families of continuous homomorphisms from
-`X` into the quotients `H ⧸ N`. Dually, by compactness, a continuous homomorphism from `H` to a
-finite group factors through one of these quotients.
+A profinite group $`H` is the limit of its finite quotients $`H / N` over the open normal subgroups
+$`N` ({name}`ProfiniteGrp.isLimitCone`). Its finite quotients are finite, and continuous
+homomorphisms from a profinite group $`X` into $`H` are the compatible families of continuous
+homomorphisms from $`X` into the quotients $`H / N`. Dually, by compactness, a continuous
+homomorphism from $`H` to a finite group factors through one of these quotients.
 
 ## Main definitions
 
-* `ProfiniteGrp.homLimitIso X H`: the bijection
-  `(X ⟶ H) ≅ lim_N (X ⟶ H ⧸ N)`.
+* {forward_lean}`ProfiniteGrp.homLimitIso X H`: the bijection
+  $`(X \longrightarrow H) \cong \lim_N (X \longrightarrow H / N)`.
 
 ## Main results
 
-* `ProfiniteGrp.exists_proj_comp_eq`: a continuous homomorphism to a finite group factors through
-  a finite quotient.
-* `ProfiniteGrp.hom_ext_proj`: morphisms into `H` agreeing on every finite quotient are equal.
+* {forward}`ProfiniteGrp.exists_proj_comp_eq`: a continuous homomorphism to a finite group factors
+  through a finite quotient.
+* {forward}`ProfiniteGrp.hom_ext_proj`: morphisms into $`H` agreeing on every finite quotient are
+  equal.
 -/
 
 public section
@@ -58,15 +62,16 @@ theorem hom_ext_proj {X H : ProfiniteGrp.{u}} {f g : X ⟶ H}
     (h : ∀ N : OpenNormalSubgroup H, f ≫ proj N = g ≫ proj N) : f = g :=
   H.isLimitCone.hom_ext h
 
-/-- Continuous homomorphisms from a profinite group `X` into a profinite group `H` are the
-compatible families of continuous homomorphisms from `X` into the finite quotients of `H`. -/
+/-- Continuous homomorphisms from a profinite group {lean}`X` into a profinite group {lean}`H` are
+the compatible families of continuous homomorphisms from {lean}`X` into the finite quotients of
+{lean}`H`. -/
 def homLimitIso (X H : ProfiniteGrp.{u}) :
     (X ⟶ H) ≅ Limits.limit (H.diagram ⋙ coyoneda.obj (op X)) :=
   (isLimitOfPreserves (coyoneda.obj (op X)) H.isLimitCone).conePointUniqueUpToIso
     (Limits.limit.isLimit _)
 
-/-- The coordinate of `homLimitIso X H` at an open normal subgroup `N` of `H` is composition with
-the projection `H → H ⧸ N`. -/
+/-- The coordinate of {lean}`homLimitIso X H` at an open normal subgroup {lean}`N` of {lean}`H` is
+composition with the projection $`H \to H / N`. -/
 @[reassoc]
 theorem homLimitIso_hom_π (X H : ProfiniteGrp.{u}) (N : OpenNormalSubgroup H) :
     (homLimitIso X H).hom ≫ Limits.limit.π _ N = (coyoneda.obj (op X)).map (proj N) :=

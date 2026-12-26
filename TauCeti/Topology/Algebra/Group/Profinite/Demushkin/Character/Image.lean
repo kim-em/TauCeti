@@ -9,73 +9,78 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Character.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Equiv
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.CharacterImage
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.QInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of the canonical character of a Demushkin group
 
-Let `G` be a Demushkin group with canonical character `χ : G → ℤ_pˣ`
-(`TauCeti.demushkinCharacter`) and `q`-invariant `q = q(G)` (`TauCeti.demushkinQ`), the order of the
-torsion subgroup of `G^{ab}`, or `0` when `G^{ab}` is torsion-free. The two invariants are tied
-together: `χ` is congruent to `1` modulo `q` and to nothing finer,
+Let $`G` be a Demushkin group with canonical character $`\chi : G \to \mathbb{Z}_p^x`
+({name}`TauCeti.demushkinCharacter`) and $`q`-invariant $`q = q(G)` ({name}`TauCeti.demushkinQ`),
+the order of the torsion subgroup of $`G^{ab}`, or $`0` when $`G^{ab}` is torsion-free. The two
+invariants are tied together: $`\chi` is congruent to $`1` modulo $`q` and to nothing finer,
 
-`χ(G) ≤ 1 + p^k ℤ_p  ↔  p^k ∣ q`   for every `k`
+$`\chi(G) \le 1 + p^k \mathbb{Z}_p \leftrightarrow p^k \mid q`   for every $`k`
 
-(`TauCeti.range_demushkinCharacter_le_unitsPrincipal_iff`). In particular `χ` is trivial exactly
-when `q = 0` (`TauCeti.range_demushkinCharacter_eq_bot_iff`), and when `q ≠ 2` the image of `χ` is
-the principal unit group `1 + qℤ_p` (`TauCeti.range_demushkinCharacter_eq_unitsPrincipal`), because
-every nontrivial closed subgroup of `1 + pℤ_p` for odd `p`, and of `1 + 4ℤ_2`, is a principal unit
-group. For
-`q = 2` the equivalence only says that `χ` is not congruent to `1` modulo `4`: the image is then a
-closed subgroup of `ℤ_2ˣ` not contained in `1 + 4ℤ_2`, and `q` does not determine which one.
-Conversely the image determines `q`, for every value of `q`, because the powers of `p` dividing `q`
-are read off the principal unit groups containing it
-(`TauCeti.demushkinQ_eq_of_range_demushkinCharacter_eq`); in particular `q ≠ 2` is the condition
-that, at `p = 2`, the image lies in `1 + 4ℤ_2`
-(`TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`).
+({forward}`TauCeti.range_demushkinCharacter_le_unitsPrincipal_iff`). In particular $`\chi` is
+trivial exactly when $`q = 0` ({forward}`TauCeti.range_demushkinCharacter_eq_bot_iff`), and when
+$`q \ne 2` the image of $`\chi` is the principal unit group $`1 + q\mathbb{Z}_p`
+({forward}`TauCeti.range_demushkinCharacter_eq_unitsPrincipal`), because every nontrivial closed
+subgroup of $`1 + p\mathbb{Z}_p` for odd $`p`, and of $`1 + 4\mathbb{Z}_2`, is a principal unit
+group. For $`q = 2` the equivalence only says that $`\chi` is not congruent to $`1` modulo $`4`: the
+image is then a closed subgroup of $`\mathbb{Z}_2^x` not contained in $`1 + 4\mathbb{Z}_2`, and $`q`
+does not determine which one. Conversely the image determines $`q`, for every value of $`q`, because
+the powers of $`p` dividing $`q` are read off the principal unit groups containing it
+({forward}`TauCeti.demushkinQ_eq_of_range_demushkinCharacter_eq`); in particular $`q \ne 2` is the
+condition that, at $`p = 2`, the image lies in $`1 + 4\mathbb{Z}_2`
+({forward}`TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`).
 
-The equivalence is a statement about any one-relator pro-`p` group `⟨X ∣ r⟩` with finite `X`
-and `r ∈ Φ(F)` whose
-relator has nondegenerate degree-one form, and it is proved there
-(`TauCeti.HasPrescriptionProperty.range_le_unitsPrincipal_iff_forall_pow_dvd_exponentSum`): the
-character with the prescription property is `≡ 1 mod p^k` on the generators exactly when every
-exponent sum of `r` is divisible by `p^k`. One direction compares, for each generator `x_j`, the
-exponent sum at `x_j`, a crossed homomorphism for the trivial character, with the crossed
-homomorphism for `χ` taking the same values on the generators; the latter vanishes at `r` by the
-prescription property, and the two are congruent modulo `p^k` when `χ ≡ 1 mod p^k`. For the other
-direction, the first-order expansion of a crossed homomorphism in its character
-(`TauCeti.IsCrossedHom.pow_succ_dvd_sub_sub_sum_degreeOneForm`) turns `χ ≡ 1 mod p^k` and
-`p^(k+1) ∣ exponent sums` into the vanishing modulo `p` of the degree-one form of `r` against the
-vector `(χ(x_i) - 1) / p^k`, so nondegeneracy raises the congruence to `p^(k+1)`. The exponent sums
-of `r` in turn compute `q`, through the abelianization `G^{ab} ≅ ℤ_p^{n-1} × ℤ_p ⧸ (q)`.
+The equivalence is a statement about any one-relator pro-$`p` group $`\langle X \mid r\rangle` with
+finite $`X` and $`r \in \Phi(F)` whose relator has nondegenerate degree-one form, and it is proved
+there
+({name}`TauCeti.HasPrescriptionProperty.range_le_unitsPrincipal_iff_forall_pow_dvd_exponentSum`):
+the character with the prescription property is $`\equiv 1 \bmod p^k` on the generators exactly when
+every exponent sum of $`r` is divisible by $`p^k`. One direction compares, for each generator
+$`x_j`, the exponent sum at $`x_j`, a crossed homomorphism for the trivial character, with the
+crossed homomorphism for $`\chi` taking the same values on the generators; the latter vanishes at
+$`r` by the prescription property, and the two are congruent modulo $`p^k` when
+$`\chi \equiv 1 \bmod p^k`. For the other direction, the first-order expansion of a crossed
+homomorphism in its character ({name}`TauCeti.IsCrossedHom.pow_succ_dvd_sub_sub_sum_degreeOneForm`)
+turns $`\chi \equiv 1 \bmod p^k` and $`p^{k+1} \mid` exponent sums into the vanishing modulo $`p` of
+the degree-one form of $`r` against the vector $`(\chi(x_i) - 1) / p^k`, so nondegeneracy raises the
+congruence to $`p^{k+1}`. The exponent sums of $`r` in turn compute $`q`, through the abelianization
+$`G^{ab} \cong \mathbb{Z}_p^{n-1} \times \mathbb{Z}_p / (q)`.
 
 ## Main results
 
-* `TauCeti.HasPrescriptionProperty.range_le_unitsPrincipal_iff_forall_pow_dvd_exponentSum`: for a
-  one-relator pro-`p` group on finitely many generators whose relator has nondegenerate degree-one
-  form, the character with the prescription property lands in `1 + p^kℤ_p` exactly when `p^k`
-  divides every exponent sum of the relator.
-* `TauCeti.range_demushkinCharacter_le_unitsPrincipal_iff`: **the canonical character of a
-  Demushkin group lands in `1 + p^kℤ_p` exactly when `p^k ∣ q(G)`.**
-* `TauCeti.range_demushkinCharacter_eq_bot_iff`: the canonical character is trivial exactly when
-  `q(G) = 0`.
-* `TauCeti.range_demushkinCharacter_eq_unitsPrincipal`: **for `q(G) = p^s ≠ 2` the image of the
-  canonical character is `1 + p^sℤ_p = 1 + q(G)ℤ_p`** (Labute, corollary to Theorem 4).
-* `TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`: `q(G) ≠ 2` exactly when, at
-  `p = 2`, the canonical character lands in `1 + 4ℤ_2`.
-* `TauCeti.demushkinQ_eq_of_range_demushkinCharacter_eq`: **the image of the canonical character
-  determines the `q`-invariant**, for every value of `q`.
-* `TauCeti.demushkinQ_eq_two_of_neg_one_mem_range_demushkinCharacter`: at `p = 2`, a canonical
-  character taking the value `-1` has `q(G) = 2`.
-* `TauCeti.IsDemushkin.range_demushkinCharacter_trichotomy_of_demushkinQ_eq_two`: **for `q(G) = 2`
-  the image of the canonical character is `{±1}`, or `{±1} × U^(f)`, or Labute's twisted subgroup
-  `U^[f]` generated by `-1 + 2^f`, for some finite `f ≥ 2`**: the closed subgroups of `ℤ_2ˣ` not
-  contained in `1 + 4ℤ_2`.
+* {name}`TauCeti.HasPrescriptionProperty.range_le_unitsPrincipal_iff_forall_pow_dvd_exponentSum`:
+  for a one-relator pro-$`p` group on finitely many generators whose relator has nondegenerate
+  degree-one form, the character with the prescription property lands in $`1 + p^k\mathbb{Z}_p`
+  exactly when $`p^k` divides every exponent sum of the relator.
+* {forward}`TauCeti.range_demushkinCharacter_le_unitsPrincipal_iff`: *the canonical character of a
+  Demushkin group lands in $`1 + p^k\mathbb{Z}_p` exactly when $`p^k \mid q(G)`.*
+* {forward}`TauCeti.range_demushkinCharacter_eq_bot_iff`: the canonical character is trivial exactly
+  when $`q(G) = 0`.
+* {forward}`TauCeti.range_demushkinCharacter_eq_unitsPrincipal`: *for $`q(G) = p^s \ne 2` the image
+  of the canonical character is $`1 + p^s\mathbb{Z}_p = 1 + q(G)\mathbb{Z}_p`* (Labute, corollary to
+  Theorem 4).
+* {forward}`TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`: $`q(G) \ne 2` exactly when,
+  at $`p = 2`, the canonical character lands in $`1 + 4\mathbb{Z}_2`.
+* {forward}`TauCeti.demushkinQ_eq_of_range_demushkinCharacter_eq`: *the image of the canonical
+  character determines the $`q`-invariant*, for every value of $`q`.
+* {forward}`TauCeti.demushkinQ_eq_two_of_neg_one_mem_range_demushkinCharacter`: at $`p = 2`, a
+  canonical character taking the value $`-1` has $`q(G) = 2`.
+* {forward}`TauCeti.IsDemushkin.range_demushkinCharacter_trichotomy_of_demushkinQ_eq_two`: *for
+  $`q(G) = 2` the image of the canonical character is $`\{\pm 1\}`, or $`\{\pm 1\} \times U^{(f)}`,
+  or Labute's twisted subgroup $`U^f` generated by $`-1 + 2^f`, for some finite $`f \ge 2`*: the
+  closed subgroups of $`\mathbb{Z}_2^x` not contained in $`1 + 4\mathbb{Z}_2`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2,
   Theorem 4 and its corollary.
-* J.-P. Serre, *Structure de certains pro-p-groupes*, Séminaire Bourbaki 252 (1962/63).
+* J.-P. Serre, _Structure de certains pro-p-groupes_, Séminaire Bourbaki 252 (1962/63).
 -/
 
 public section
@@ -99,9 +104,9 @@ variable {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Com
   [TotallyDisconnectedSpace G] (hG : IsDemushkin p G)
 include hG
 
-/-- **The canonical character of a Demushkin group is congruent to `1` modulo `q(G)`, and modulo no
-higher power of `p`**: it takes values in `1 + p^kℤ_p` exactly when `p^k` divides the `q`-invariant.
-For `q(G) = 0` this holds for every `k`. -/
+/-- *The canonical character of a Demushkin group is congruent to $`1` modulo $`q(G)`, and modulo no
+higher power of {lean}`p`*: it takes values in $`1 + p^k\mathbb{Z}_p` exactly when $`p^k` divides
+the $`q`-invariant. For $`q(G) = 0` this holds for every {lean}`k`. -/
 @[simp] theorem range_demushkinCharacter_le_unitsPrincipal_iff (k : ℕ) :
     (↑(demushkinCharacter hG) : G →* ℤ_[p]ˣ).range ≤ unitsPrincipal p k ↔
       p ^ k ∣ demushkinQ hG := by
@@ -135,8 +140,8 @@ For `q(G) = 0` this holds for every `k`. -/
       Nat.pow_dvd_pow_iff_le_right (Fact.out : p.Prime).one_lt, ← Ideal.mem_span_singleton,
       PadicInt.mem_span_pow_iff_le_valuation _ hq]
 
-/-- **The canonical character of a Demushkin group is trivial exactly when `q(G) = 0`**, that is
-when the abelianization of `G` is torsion-free. -/
+/-- *The canonical character of a Demushkin group is trivial exactly when $`q(G) = 0`*, that is
+when the abelianization of {lean}`G` is torsion-free. -/
 @[simp] theorem range_demushkinCharacter_eq_bot_iff :
     (↑(demushkinCharacter hG) : G →* ℤ_[p]ˣ).range = ⊥ ↔ demushkinQ hG = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ eq_bot_iff.2 ?_⟩
@@ -146,10 +151,10 @@ when the abelianization of `G` is torsion-free. -/
   · rw [← iInf_unitsPrincipal_eq_bot p]
     exact le_iInf fun k ↦ (range_demushkinCharacter_le_unitsPrincipal_iff hG k).2 (h ▸ dvd_zero _)
 
-/-- **The image of the canonical character is `1 + qℤ_p` when `q ≠ 2`** (Labute, corollary to
-Theorem 4). If the `q`-invariant of a Demushkin group is `q(G) = p^s ≠ 2`, then the canonical
-character maps `G` onto the principal unit group `1 + p^sℤ_p`. The case `q(G) = 0` is
-`TauCeti.range_demushkinCharacter_eq_bot_iff`. -/
+/-- *The image of the canonical character is $`1 + q\mathbb{Z}_p` when $`q \ne 2`* (Labute,
+corollary to Theorem 4). If the $`q`-invariant of a Demushkin group is $`q(G) = p^s \ne 2`, then the
+canonical character maps {lean}`G` onto the principal unit group $`1 + p^s\mathbb{Z}_p`. The case
+$`q(G) = 0` is {name}`TauCeti.range_demushkinCharacter_eq_bot_iff`. -/
 theorem range_demushkinCharacter_eq_unitsPrincipal {s : ℕ} (hs : demushkinQ hG = p ^ s)
     (h2 : demushkinQ hG ≠ 2) :
     (demushkinCharacter hG).toMonoidHom.range = unitsPrincipal p s := by
@@ -173,10 +178,10 @@ theorem range_demushkinCharacter_eq_unitsPrincipal {s : ℕ} (hs : demushkinQ hG
     rw [hs, Nat.pow_dvd_pow_iff_le_right hp.one_lt] at hle
     omega
 
-/-- **`q(G) ≠ 2` is read off the image of the canonical character**: it holds exactly when, at
-`p = 2`, the canonical character lands in `1 + 4ℤ_2`. At an odd prime `q(G)` is `0` or a power of
-`p`, never `2`; at `p = 2` it is `0` or a power of `2`, and it differs from `2` exactly when `4`
-divides it. -/
+/-- *$`q(G) \ne 2` is read off the image of the canonical character*: it holds exactly when, at
+$`p = 2`, the canonical character lands in $`1 + 4\mathbb{Z}_2`. At an odd prime $`q(G)` is $`0` or
+a power of {lean}`p`, never $`2`; at $`p = 2` it is $`0` or a power of $`2`, and it differs from
+$`2` exactly when $`4` divides it. -/
 theorem demushkinQ_ne_two_iff_range_demushkinCharacter_le :
     demushkinQ hG ≠ 2 ↔
       (p = 2 → (demushkinCharacter hG).toMonoidHom.range ≤ unitsPrincipal p 2) := by
@@ -201,11 +206,12 @@ theorem demushkinQ_ne_two_iff_range_demushkinCharacter_le :
     rw [hq, hp2] at h4
     exact absurd h4 (by decide)
 
-/-- **The image of the canonical character determines the `q`-invariant.** Two Demushkin groups
-whose canonical characters have the same image have the same `q`-invariant: the powers of `p`
-dividing `q(G)` are read off the principal unit groups `1 + p^kℤ_p` containing the image
-(`TauCeti.range_demushkinCharacter_le_unitsPrincipal_iff`), and `q(G)` is `0` or a power of `p`.
-This holds for every value of `q`, including `q = 2`, where the image is not determined by `q`. -/
+/-- *The image of the canonical character determines the $`q`-invariant.* Two Demushkin groups whose
+canonical characters have the same image have the same $`q`-invariant: the powers of {lean}`p`
+dividing $`q(G)` are read off the principal unit groups $`1 + p^k\mathbb{Z}_p` containing the image
+({name}`TauCeti.range_demushkinCharacter_le_unitsPrincipal_iff`), and $`q(G)` is $`0` or a power of
+{lean}`p`. This holds for every value of $`q`, including $`q = 2`, where the image is not determined
+by $`q`. -/
 theorem demushkinQ_eq_of_range_demushkinCharacter_eq {H : Type w} [Group H] [TopologicalSpace H]
     [IsTopologicalGroup H] [CompactSpace H] [TotallyDisconnectedSpace H] (hH : IsDemushkin p H)
     (h : (demushkinCharacter hG).toMonoidHom.range = (demushkinCharacter hH).toMonoidHom.range) :
@@ -228,9 +234,10 @@ theorem demushkinQ_eq_of_range_demushkinCharacter_eq {H : Type w} [Group H] [Top
 
 end Demushkin
 
-/-- **A canonical character taking the value `-1` forces `q(G) = 2`.** For a Demushkin group at
-`p = 2` whose canonical character has `-1` in its image, the image does not lie in `1 + 4ℤ_2`, so
-`q(G) = 2` by `TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`. -/
+/-- *A canonical character taking the value $`-1` forces $`q(G) = 2`.* For a Demushkin group at
+$`p = 2` whose canonical character has $`-1` in its image, the image does not lie in
+$`1 + 4\mathbb{Z}_2`, so $`q(G) = 2` by
+{name}`TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`. -/
 theorem demushkinQ_eq_two_of_neg_one_mem_range_demushkinCharacter {G : Type v} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
     (hG : IsDemushkin 2 G) (h : -1 ∈ (demushkinCharacter hG).toMonoidHom.range) :
@@ -239,13 +246,14 @@ theorem demushkinQ_eq_two_of_neg_one_mem_range_demushkinCharacter {G : Type v} [
   exact notMem_unitsPrincipal_two_of_neg_mem le_rfl (by rw [neg_neg]; exact one_mem _)
     ((demushkinQ_ne_two_iff_range_demushkinCharacter_le hG).1 hq rfl h)
 
-/-- **The image of the canonical character of a Demushkin group with `q(G) = 2`.** At `p = 2` with
-`q(G) = 2` the image is a closed subgroup of `ℤ_2ˣ` not contained in `1 + 4ℤ_2`
-(`TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`), so by the classification of the
-closed subgroups of `ℤ_2ˣ` it is `{±1}`, or `{±1} × U^(f)` for some finite `f ≥ 2`, or Labute's
-twisted subgroup `U^[f]`, the closed subgroup generated by `-1 + 2^f`, for some finite `f ≥ 2`.
-These three families, with the principal unit groups `1 + qℤ_p` of the groups with `q ≠ 2`
-(`TauCeti.range_demushkinCharacter_eq_unitsPrincipal`), are the orientation images of the
+/-- *The image of the canonical character of a Demushkin group with $`q(G) = 2`.* At $`p = 2` with
+$`q(G) = 2` the image is a closed subgroup of $`\mathbb{Z}_2^x` not contained in
+$`1 + 4\mathbb{Z}_2` ({name}`TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`), so by the
+classification of the closed subgroups of $`\mathbb{Z}_2^x` it is $`\{\pm 1\}`, or
+$`\{\pm 1\} \times U^{(f)}` for some finite $`f \ge 2`, or Labute's twisted subgroup $`U^f`, the
+closed subgroup generated by $`-1 + 2^f`, for some finite $`f \ge 2`. These three families, with the
+principal unit groups $`1 + q\mathbb{Z}_p` of the groups with $`q \ne 2`
+({name}`TauCeti.range_demushkinCharacter_eq_unitsPrincipal`), are the orientation images of the
 classification of Demushkin groups. -/
 theorem IsDemushkin.range_demushkinCharacter_trichotomy_of_demushkinQ_eq_two {G : Type v} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]

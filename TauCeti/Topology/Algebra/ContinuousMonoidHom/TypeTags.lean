@@ -11,29 +11,36 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Constructions
 public import TauCeti.Algebra.GroupAction.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of continuous homomorphisms and subgroups between additive and multiplicative type tags
 
-Mathlib's `AddMonoidHom.toMultiplicative` and `MonoidHom.toAdditive` identify homomorphisms
-between additive and multiplicative monoids with homomorphisms between their `Multiplicative` and
-`Additive` type tags. Since `Multiplicative` and `Additive` inherit the topology of the underlying
-type, continuity is preserved in both directions. This file packages the resulting equivalences
-for `ContinuousAddMonoidHom` and `ContinuousMonoidHom`, records their compatibility with identity,
-composition, surjectivity, and dense range, and upgrades Mathlib's subgroup correspondence
-`AddSubgroup.toSubgroup` to a topological isomorphism on the carrier subtypes carrying the subspace
-topology.
+Mathlib's {name}`AddMonoidHom.toMultiplicative` and {name}`MonoidHom.toAdditive` identify
+homomorphisms between additive and multiplicative monoids with homomorphisms between their
+{name}`Multiplicative` and {name}`Additive` type tags. Since {name}`Multiplicative` and
+{name}`Additive` inherit the topology of the underlying type, continuity is preserved in both
+directions. This file packages the resulting equivalences for {name}`ContinuousAddMonoidHom` and
+{name}`ContinuousMonoidHom`, records their compatibility with identity, composition, surjectivity,
+and dense range, and upgrades Mathlib's subgroup correspondence {name}`AddSubgroup.toSubgroup` to a
+topological isomorphism on the carrier subtypes carrying the subspace topology.
 
 ## Main definitions
 
-* `ContinuousAddMonoidHom.toMultiplicative`: the equivalence
-  `(M →ₜ+ N) ≃ (Multiplicative M →ₜ* Multiplicative N)` upgrading `AddMonoidHom.toMultiplicative`.
-* `ContinuousAddMonoidHom.toMultiplicativeAddEquiv`: the same equivalence as an additive
-  equivalence `(M →ₜ+ N) ≃+ Additive (Multiplicative M →ₜ* Multiplicative N)`.
-* `ContinuousMonoidHom.toAdditive`: the equivalence
-  `(M →ₜ* N) ≃ (Additive M →ₜ+ Additive N)` upgrading `MonoidHom.toAdditive`.
-* `AddSubgroup.toSubgroupContinuousMulEquiv`: the topological isomorphism
-  `Multiplicative H ≃ₜ* H.toSubgroup` for `H : AddSubgroup A`.
+* {forward}`ContinuousAddMonoidHom.toMultiplicative`: the equivalence
+  {lean}`fun (M N : Type) [AddMonoid M] [AddCommMonoid N] [TopologicalSpace M] [TopologicalSpace N] => (M →ₜ+ N) ≃ (Multiplicative M →ₜ* Multiplicative N)`
+  upgrading {name}`AddMonoidHom.toMultiplicative`.
+* {forward}`ContinuousAddMonoidHom.toMultiplicativeAddEquiv`: the same equivalence as an additive
+  equivalence
+  {lean}`fun (M N : Type) [AddMonoid M] [AddCommMonoid N] [TopologicalSpace M] [TopologicalSpace N] [ContinuousAdd N] => (M →ₜ+ N) ≃+ Additive (Multiplicative M →ₜ* Multiplicative N)`
+* {forward}`ContinuousMonoidHom.toAdditive`: the equivalence
+  {lean}`fun (M N : Type) [Monoid M] [CommMonoid N] [TopologicalSpace M] [TopologicalSpace N] => (M →ₜ* N) ≃ (Additive M →ₜ+ Additive N)`
+  upgrading {name}`MonoidHom.toAdditive`.
+* {forward}`AddSubgroup.toSubgroupContinuousMulEquiv`: the topological isomorphism
+  {lean}`fun {A : Type} [AddGroup A] [TopologicalSpace A] (H : AddSubgroup A) => Multiplicative H ≃ₜ* H.toSubgroup`
+  for {lean}`fun {A : Type} [AddGroup A] (H : AddSubgroup A) => H`.
 -/
 
 public section
@@ -46,9 +53,9 @@ namespace ContinuousAddMonoidHom
 variable {M N P : Type*} [AddMonoid M] [AddMonoid N] [AddMonoid P]
   [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace P]
 
-/-- Reinterpret continuous additive homomorphisms `M →ₜ+ N` as continuous multiplicative
-homomorphisms `Multiplicative M →ₜ* Multiplicative N`. This is `AddMonoidHom.toMultiplicative`
-upgraded to `ContinuousAddMonoidHom`. -/
+/-- Reinterpret continuous additive homomorphisms {lean}`M →ₜ+ N` as continuous multiplicative
+homomorphisms {lean}`Multiplicative M →ₜ* Multiplicative N`. This is
+{name}`AddMonoidHom.toMultiplicative` upgraded to {name}`ContinuousAddMonoidHom`. -/
 def toMultiplicative : (M →ₜ+ N) ≃ (Multiplicative M →ₜ* Multiplicative N) where
   toFun f :=
     { toMonoidHom := f.toAddMonoidHom.toMultiplicative
@@ -59,38 +66,40 @@ def toMultiplicative : (M →ₜ+ N) ≃ (Multiplicative M →ₜ* Multiplicativ
   left_inv _ := ext fun _ => rfl
   right_inv _ := ContinuousMonoidHom.ext fun _ => rfl
 
-/-- Evaluating `f.toMultiplicative` conjugates `f` by `toAdd` and `ofAdd`. -/
+/-- Evaluating {lean}`f.toMultiplicative` conjugates {lean}`f` by {name}`toAdd` and {name}`ofAdd`.
+-/
 @[simp]
 theorem toMultiplicative_apply_apply (f : M →ₜ+ N) (x : Multiplicative M) :
     f.toMultiplicative x = ofAdd (f x.toAdd) :=
   (rfl)
 
-/-- Evaluating `toMultiplicative.symm` conjugates by `ofAdd` and `toAdd`. -/
+/-- Evaluating {lean}`(toMultiplicative (M := M) (N := N)).symm` conjugates by {name}`ofAdd` and
+{name}`toAdd`. -/
 @[simp]
 theorem toMultiplicative_symm_apply_apply (f : Multiplicative M →ₜ* Multiplicative N) (x : M) :
     toMultiplicative.symm f x = (f (ofAdd x)).toAdd :=
   (rfl)
 
-/-- Forgetting continuity commutes with `toMultiplicative`. -/
+/-- Forgetting continuity commutes with {name}`toMultiplicative`. -/
 @[simp]
 theorem toMonoidHom_toMultiplicative (f : M →ₜ+ N) :
     (f.toMultiplicative : Multiplicative M →* Multiplicative N) =
       f.toAddMonoidHom.toMultiplicative :=
   (rfl)
 
-/-- `toMultiplicative` maps the identity continuous additive homomorphism to the identity. -/
+/-- {name}`toMultiplicative` maps the identity continuous additive homomorphism to the identity. -/
 @[simp]
 theorem toMultiplicative_id :
     (ContinuousAddMonoidHom.id M).toMultiplicative = ContinuousMonoidHom.id (Multiplicative M) :=
   (rfl)
 
-/-- `toMultiplicative` commutes with composition of continuous additive homomorphisms. -/
+/-- {name}`toMultiplicative` commutes with composition of continuous additive homomorphisms. -/
 @[simp]
 theorem toMultiplicative_comp (g : N →ₜ+ P) (f : M →ₜ+ N) :
     (g.comp f).toMultiplicative = g.toMultiplicative.comp f.toMultiplicative :=
   (rfl)
 
-/-- `f.toMultiplicative` is surjective if and only if `f` is surjective. -/
+/-- {lean}`f.toMultiplicative` is surjective if and only if {lean}`f` is surjective. -/
 @[simp]
 theorem surjective_toMultiplicative_iff (f : M →ₜ+ N) :
     Function.Surjective f.toMultiplicative ↔ Function.Surjective f := by
@@ -100,7 +109,7 @@ theorem surjective_toMultiplicative_iff (f : M →ₜ+ N) :
   · obtain ⟨x, rfl⟩ := h y.toAdd
     exact ⟨ofAdd x, rfl⟩
 
-/-- `f.toMultiplicative` has dense range if and only if `f` has dense range. -/
+/-- {lean}`f.toMultiplicative` has dense range if and only if {lean}`f` has dense range. -/
 @[simp]
 theorem denseRange_toMultiplicative_iff (f : M →ₜ+ N) :
     DenseRange f.toMultiplicative ↔ DenseRange f :=
@@ -111,9 +120,9 @@ theorem denseRange_toMultiplicative_iff (f : M →ₜ+ N) :
       (ofAdd.surjective.denseRange.comp
         (h.comp toAdd.surjective.denseRange f.continuous) continuous_ofAdd)⟩
 
-/-- A continuous additive homomorphism compatible with a map of acting monoids `ψ` stays
-compatible with `ψ` on the multiplicative type tags. This is
-`AddMonoidHom.toMultiplicative_map_smul` for `f.toMultiplicative`. -/
+/-- A continuous additive homomorphism compatible with a map of acting monoids {lean}`ψ` stays
+compatible with {lean}`ψ` on the multiplicative type tags. This is
+{name}`AddMonoidHom.toMultiplicative_map_smul` for {lean}`f.toMultiplicative`. -/
 theorem toMultiplicative_map_smul {G H : Type*} [Monoid G] [Monoid H] [DistribMulAction G M]
     [DistribMulAction H N] (f : M →ₜ+ N) (ψ : H → G) (h : ∀ (g : H) (m : M), f (ψ g • m) = g • f m)
     (g : H) (x : Multiplicative M) : f.toMultiplicative (ψ g • x) = g • f.toMultiplicative x :=
@@ -124,23 +133,23 @@ section AddEquiv
 variable {M N : Type*} [AddMonoid M] [AddCommMonoid N] [TopologicalSpace M] [TopologicalSpace N]
   [ContinuousAdd N]
 
-/-- `ContinuousAddMonoidHom.toMultiplicative` as an additive equivalence between the group of
-continuous additive homomorphisms `M →ₜ+ N` and the additive type tag of the group of continuous
-multiplicative homomorphisms `Multiplicative M →ₜ* Multiplicative N`. -/
+/-- {name}`ContinuousAddMonoidHom.toMultiplicative` as an additive equivalence between the group of
+continuous additive homomorphisms {lean}`M →ₜ+ N` and the additive type tag of the group of
+continuous multiplicative homomorphisms {lean}`Multiplicative M →ₜ* Multiplicative N`. -/
 def toMultiplicativeAddEquiv :
     (M →ₜ+ N) ≃+ Additive (Multiplicative M →ₜ* Multiplicative N) where
   toEquiv := toMultiplicative.trans Additive.ofMul
   map_add' _ _ := (rfl)
 
-/-- `ContinuousAddMonoidHom.toMultiplicativeAddEquiv` is `toMultiplicative` followed by
-`Additive.ofMul`. -/
+/-- {name}`ContinuousAddMonoidHom.toMultiplicativeAddEquiv` is {name}`toMultiplicative` followed by
+{name}`Additive.ofMul`. -/
 @[simp]
 theorem toMultiplicativeAddEquiv_apply (f : M →ₜ+ N) :
     toMultiplicativeAddEquiv f = Additive.ofMul f.toMultiplicative :=
   (rfl)
 
-/-- The inverse of `ContinuousAddMonoidHom.toMultiplicativeAddEquiv` is `Additive.toMul` followed
-by `toMultiplicative.symm`. -/
+/-- The inverse of {name}`ContinuousAddMonoidHom.toMultiplicativeAddEquiv` is {name}`Additive.toMul`
+followed by {lean}`(toMultiplicative (M := M) (N := N)).symm`. -/
 @[simp]
 theorem toMultiplicativeAddEquiv_symm_apply
     (f : Additive (Multiplicative M →ₜ* Multiplicative N)) :
@@ -156,9 +165,9 @@ namespace ContinuousMonoidHom
 variable {M N P : Type*} [Monoid M] [Monoid N] [Monoid P]
   [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace P]
 
-/-- Reinterpret continuous multiplicative homomorphisms `M →ₜ* N` as continuous additive
-homomorphisms `Additive M →ₜ+ Additive N`. This is `MonoidHom.toAdditive` upgraded to
-`ContinuousMonoidHom`. -/
+/-- Reinterpret continuous multiplicative homomorphisms {lean}`M →ₜ* N` as continuous additive
+homomorphisms {lean}`Additive M →ₜ+ Additive N`. This is {name}`MonoidHom.toAdditive` upgraded to
+{name}`ContinuousMonoidHom`. -/
 def toAdditive : (M →ₜ* N) ≃ (Additive M →ₜ+ Additive N) where
   toFun f :=
     { toAddMonoidHom := f.toMonoidHom.toAdditive
@@ -169,37 +178,38 @@ def toAdditive : (M →ₜ* N) ≃ (Additive M →ₜ+ Additive N) where
   left_inv _ := ext fun _ => rfl
   right_inv _ := ContinuousAddMonoidHom.ext fun _ => rfl
 
-/-- Evaluating `f.toAdditive` conjugates `f` by `toMul` and `ofMul`. -/
+/-- Evaluating {lean}`f.toAdditive` conjugates {lean}`f` by {name}`toMul` and {name}`ofMul`. -/
 @[simp]
 theorem toAdditive_apply_apply (f : M →ₜ* N) (x : Additive M) :
     f.toAdditive x = ofMul (f x.toMul) :=
   (rfl)
 
-/-- Evaluating `toAdditive.symm` conjugates by `ofMul` and `toMul`. -/
+/-- Evaluating {lean}`(toAdditive (M := M) (N := N)).symm` conjugates by {name}`ofMul` and
+{name}`toMul`. -/
 @[simp]
 theorem toAdditive_symm_apply_apply (f : Additive M →ₜ+ Additive N) (x : M) :
     toAdditive.symm f x = (f (ofMul x)).toMul :=
   (rfl)
 
-/-- Forgetting continuity commutes with `toAdditive`. -/
+/-- Forgetting continuity commutes with {name}`toAdditive`. -/
 @[simp]
 theorem toAddMonoidHom_toAdditive (f : M →ₜ* N) :
     (f.toAdditive : Additive M →+ Additive N) = f.toMonoidHom.toAdditive :=
   (rfl)
 
-/-- `toAdditive` maps the identity continuous multiplicative homomorphism to the identity. -/
+/-- {name}`toAdditive` maps the identity continuous multiplicative homomorphism to the identity. -/
 @[simp]
 theorem toAdditive_id :
     (ContinuousMonoidHom.id M).toAdditive = ContinuousAddMonoidHom.id (Additive M) :=
   ContinuousAddMonoidHom.ext fun x => by simp
 
-/-- `toAdditive` commutes with composition of continuous multiplicative homomorphisms. -/
+/-- {name}`toAdditive` commutes with composition of continuous multiplicative homomorphisms. -/
 @[simp]
 theorem toAdditive_comp (g : N →ₜ* P) (f : M →ₜ* N) :
     (g.comp f).toAdditive = g.toAdditive.comp f.toAdditive :=
   ContinuousAddMonoidHom.ext fun x => by simp
 
-/-- `f.toAdditive` is surjective if and only if `f` is surjective. -/
+/-- {lean}`f.toAdditive` is surjective if and only if {lean}`f` is surjective. -/
 @[simp]
 theorem surjective_toAdditive_iff (f : M →ₜ* N) :
     Function.Surjective f.toAdditive ↔ Function.Surjective f := by
@@ -209,7 +219,7 @@ theorem surjective_toAdditive_iff (f : M →ₜ* N) :
   · obtain ⟨x, rfl⟩ := h y.toMul
     exact ⟨ofMul x, rfl⟩
 
-/-- `f.toAdditive` has dense range if and only if `f` has dense range. -/
+/-- {lean}`f.toAdditive` has dense range if and only if {lean}`f` has dense range. -/
 @[simp]
 theorem denseRange_toAdditive_iff (f : M →ₜ* N) :
     DenseRange f.toAdditive ↔ DenseRange f :=
@@ -224,9 +234,9 @@ end ContinuousMonoidHom
 
 namespace AddSubgroup
 
-/-- The multiplicative type tag of an additive subgroup `H : AddSubgroup A`, carrying the subspace
-topology, is topologically isomorphic to the corresponding subgroup `H.toSubgroup` of
-`Multiplicative A`. -/
+/-- The multiplicative type tag of an additive subgroup {lean}`H : AddSubgroup A`, carrying the
+subspace topology, is topologically isomorphic to the corresponding subgroup {lean}`H.toSubgroup` of
+{lean}`Multiplicative A`. -/
 def toSubgroupContinuousMulEquiv {A : Type*} [AddGroup A] [TopologicalSpace A]
     (H : AddSubgroup A) : Multiplicative H ≃ₜ* H.toSubgroup where
   toFun x := ⟨ofAdd (x.toAdd : A), x.toAdd.property⟩
@@ -239,14 +249,14 @@ def toSubgroupContinuousMulEquiv {A : Type*} [AddGroup A] [TopologicalSpace A]
   continuous_invFun :=
     continuous_ofAdd.comp ((continuous_toAdd.comp continuous_subtypeVal).subtype_mk _)
 
-/-- Forward evaluation of `AddSubgroup.toSubgroupContinuousMulEquiv` in the ambient group. -/
+/-- Forward evaluation of {name}`AddSubgroup.toSubgroupContinuousMulEquiv` in the ambient group. -/
 @[simp]
 theorem coe_toSubgroupContinuousMulEquiv_apply {A : Type*} [AddGroup A] [TopologicalSpace A]
     (H : AddSubgroup A) (x : Multiplicative H) :
     (H.toSubgroupContinuousMulEquiv x : Multiplicative A) = ofAdd (x.toAdd : A) :=
   (rfl)
 
-/-- Inverse evaluation of `AddSubgroup.toSubgroupContinuousMulEquiv` in the ambient group. -/
+/-- Inverse evaluation of {name}`AddSubgroup.toSubgroupContinuousMulEquiv` in the ambient group. -/
 @[simp]
 theorem toAdd_toSubgroupContinuousMulEquiv_symm_apply {A : Type*} [AddGroup A]
     [TopologicalSpace A] (H : AddSubgroup A) (y : H.toSubgroup) :

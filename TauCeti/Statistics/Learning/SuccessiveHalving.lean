@@ -9,57 +9,66 @@ public import Mathlib.Data.Nat.Log
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import TauCeti.Data.Finset.Max
 import TauCeti.Probability.Bandit.HalvingSchedule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive halving on loss sequences
 
-An arm is a sequence of losses: `loss i t` is the loss of arm `i : Fin n` after `t` units of
-resource, and it approaches a limit `ν i`; smaller is better. Successive halving, the inner loop
-of Hyperband, runs `L = ⌈log₂ n⌉` rounds. Round `j` compares the losses of the remaining set
-`S j` of arms at `r_j = ⌊B / (|S j| L)⌋` and keeps `⌈|S j| / 2⌉` arms whose losses are at most
-those of every discarded arm, ties broken in any way. This file proves the deterministic
-guarantee of Li, Jamieson, DeSalvo, Rostamizadeh and Talwalkar: once the budget `B` is large
-enough in terms of how fast the losses approach their limits, every arm of the last set has a
-limit at most `ε / 2` above that of arm `0`.
+An arm is a sequence of losses: $`\operatorname{loss}(i, t)` is the loss of arm
+$`i : \operatorname{Fin}(n)` after $`t` units of resource, and it approaches a limit $`\nu i`;
+smaller is better. Successive halving, the inner loop of Hyperband, runs $`L = \lceil\log_2 n\rceil`
+rounds. Round $`j` compares the losses of the remaining set $`S(j)` of arms at
+$`r_j = \lfloor B / (|S j| L)\rfloor` and keeps $`\lceil|S j| / 2\rceil` arms whose losses are at
+most those of every discarded arm, ties broken in any way. This file proves the deterministic
+guarantee of Li, Jamieson, DeSalvo, Rostamizadeh and Talwalkar: once the budget $`B` is large enough
+in terms of how fast the losses approach their limits, every arm of the last set has a limit at most
+$`\varepsilon / 2` above that of arm $`0`.
 
-The rate of convergence is an antitone envelope `γ : ℕ → ℝ` tending to `0` with
-`|loss i t - ν i| ≤ γ t`. Its strict inverse `envelopeInv γ y` is the first index `t` with
-`γ t < y`. The threshold on the budget is
-`2 L · max_{1 ≤ i < n} (i + 1)(1 + envelopeInv γ (max (ε / 4) ((ν i - ν 0) / 2)))`;
-when the arms are listed in increasing order of limit, arm `0` is a best arm and `i + 1` is the
-rank of arm `i`, but no order of the arms is assumed.
+The rate of convergence is an antitone envelope $`\gamma : \mathbb{N} \to \mathbb{R}` tending to
+$`0` with $`|\operatorname{loss}(i, t) - \nu(i)| \le \gamma(t)`. Its strict inverse
+{forward_lean (ns := TauCeti.IsSuccessiveHalving)}`envelopeInv γ y` is the first index $`t` with
+$`\gamma t < y`. The threshold on the budget is
+$`2 L \cdot \max_{1 \le i < n} (i + 1)(1 + \operatorname{envelopeInv}(\gamma, \max(\varepsilon / 4, (\nu(i) - \nu(0)) / 2)))`;
+when the arms are listed in increasing order of limit, arm $`0` is a best arm and $`i + 1` is the
+rank of arm $`i`, but no order of the arms is assumed.
 
-The inverse is strict, and each round keeps `⌈m / 2⌉` of `m` arms. With the non-strict inverse
-`min {t | γ t ≤ y}` of the source, arm `0` may tie with a worse arm at the comparison and the
-guarantee fails for some tie-breaking; keeping `⌊m / 2⌋` arms for `⌈log₂ n⌉` rounds empties the
-set when `n` is not a power of `2`. With `⌈m / 2⌉`, exactly one arm is left
-(`IsSuccessiveHalving.card_eq_one`).
+The inverse is strict, and each round keeps $`\lceil m / 2\rceil` of $`m` arms. With the non-strict
+inverse $`\min \{t \mid \gamma(t) \le y\}` of the source, arm $`0` may tie with a worse arm at the
+comparison and the guarantee fails for some tie-breaking; keeping $`\lfloor m / 2\rfloor` arms for
+$`\lceil\log_2 n\rceil` rounds empties the set when $`n` is not a power of $`2`. With
+$`\lceil m / 2\rceil`, exactly one arm is left
+({forward (full := TauCeti.IsSuccessiveHalving.card_eq_one)}`IsSuccessiveHalving.card_eq_one`).
 
 ## Main definitions
 
-* `TauCeti.envelopeInv γ y`: the first index `t` with `γ t < y`, and `0` if there is none.
-* `TauCeti.IsSuccessiveHalving loss B S`: the sets `S j` are those of successive halving with
-  budget `B` on the loss sequences `loss`.
+* {forward_lean}`TauCeti.envelopeInv γ y`: the first index $`t` with $`\gamma t < y`, and $`0` if
+  there is none.
+* {forward}`TauCeti.IsSuccessiveHalving` applied to $`\operatorname{loss}`, $`B` and $`S`: the sets
+  $`S(j)` are those of successive halving with budget $`B` on the loss sequences
+  $`\operatorname{loss}`.
 
 ## Main results
 
-* `TauCeti.envelopeInv_spec`, `TauCeti.le_of_lt_envelopeInv`,
-  `TauCeti.envelopeInv_eq_zero_of_forall_le`: `envelopeInv γ y` is the first index `t` with
-  `γ t < y`, and `0` if there is none.
-* `TauCeti.envelopeInv_le_iff`: for an antitone `γ` that drops below `y`,
-  `envelopeInv γ y ≤ t ↔ γ t < y`.
-* `TauCeti.exists_isSuccessiveHalving`: for every budget, sets of successive halving exist.
-* `TauCeti.IsSuccessiveHalving.card_eq_one`: the last set has exactly one arm.
-* `TauCeti.limit_sub_le_of_isSuccessiveHalving`: if the budget exceeds the threshold, every arm
-  `i` of the last set has `ν i - ν 0 ≤ ε / 2`.
+* {forward}`TauCeti.envelopeInv_spec`, {forward}`TauCeti.le_of_lt_envelopeInv`,
+  {forward}`TauCeti.envelopeInv_eq_zero_of_forall_le`:
+  {forward_lean (ns := TauCeti.IsSuccessiveHalving)}`envelopeInv γ y` is the first index $`t` with
+  $`\gamma t < y`, and $`0` if there is none.
+* {forward}`TauCeti.envelopeInv_le_iff`: for an antitone $`\gamma` that drops below $`y`,
+  {forward_lean (ns := TauCeti.IsSuccessiveHalving)}`envelopeInv γ y ≤ t ↔ γ t < y`.
+* {forward}`TauCeti.exists_isSuccessiveHalving`: for every budget, sets of successive halving exist.
+* {forward}`TauCeti.IsSuccessiveHalving.card_eq_one`: the last set has exactly one arm.
+* {forward}`TauCeti.limit_sub_le_of_isSuccessiveHalving`: if the budget exceeds the threshold, every
+  arm $`i` of the last set has $`\nu i - \nu 0 \le \varepsilon / 2`.
 
 ## References
 
 * L. Li, K. Jamieson, G. DeSalvo, A. Rostamizadeh and A. Talwalkar, *Hyperband: a novel
-  bandit-based approach to hyperparameter optimization*, J. Mach. Learn. Res. **18** (2018),
+  bandit-based approach to hyperparameter optimization*, J. Mach. Learn. Res. *18* (2018),
   no. 185, Theorem 1 and Appendix B.1.
 * K. Jamieson and A. Talwalkar, *Non-stochastic best arm identification and hyperparameter
-  optimization*, Proc. AISTATS 2016, PMLR **51**, Theorem 1.
+  optimization*, Proc. AISTATS 2016, PMLR *51*, Theorem 1.
 -/
 
 public section
@@ -68,36 +77,37 @@ namespace TauCeti
 
 open Filter Finset Topology
 
-/-- The strict inverse of an envelope `γ : ℕ → ℝ` at `y`: the first index `t` with `γ t < y`,
-and `0` if there is none. -/
+/-- The strict inverse of an envelope $`\gamma : \mathbb{N} \to \mathbb{R}` at {lean}`y`: the first
+index $`t` with $`\gamma t < y`, and $`0` if there is none. -/
 noncomputable def envelopeInv (γ : ℕ → ℝ) (y : ℝ) : ℕ := sInf {t | γ t < y}
 
 theorem envelopeInv_le_of_lt {γ : ℕ → ℝ} {y : ℝ} {t : ℕ} (h : γ t < y) : envelopeInv γ y ≤ t :=
   Nat.sInf_le h
 
-/-- If the envelope drops below `y`, it is below `y` at `envelopeInv γ y`. -/
+/-- If the envelope drops below {lean}`y`, it is below {lean}`y` at {lean}`envelopeInv γ y`. -/
 theorem envelopeInv_spec {γ : ℕ → ℝ} {y : ℝ} (hy : ∃ s, γ s < y) : γ (envelopeInv γ y) < y :=
   Nat.sInf_mem (s := {t | γ t < y}) hy
 
-/-- Before `envelopeInv γ y`, the envelope is at least `y`. -/
+/-- Before {lean}`envelopeInv γ y`, the envelope is at least {lean}`y`. -/
 theorem le_of_lt_envelopeInv {γ : ℕ → ℝ} {y : ℝ} {t : ℕ} (h : t < envelopeInv γ y) : y ≤ γ t :=
   not_lt.1 (Nat.notMem_of_lt_sInf h)
 
-/-- If the envelope never drops below `y`, then `envelopeInv γ y = 0`. -/
+/-- If the envelope never drops below {lean}`y`, then {lean}`envelopeInv γ y = 0`. -/
 theorem envelopeInv_eq_zero_of_forall_le {γ : ℕ → ℝ} {y : ℝ} (h : ∀ t, y ≤ γ t) :
     envelopeInv γ y = 0 :=
   Nat.sInf_eq_zero.2 <| .inr <| Set.eq_empty_of_forall_notMem fun t ht ↦ (h t).not_gt ht
 
-/-- For an antitone envelope that drops below `y`, the indices from `envelopeInv γ y` on are
-exactly those at which it is below `y`. -/
+/-- For an antitone envelope that drops below {lean}`y`, the indices from {lean}`envelopeInv γ y` on
+are exactly those at which it is below {lean}`y`. -/
 theorem envelopeInv_le_iff {γ : ℕ → ℝ} (hγ : Antitone γ) {y : ℝ} (hy : ∃ s, γ s < y) {t : ℕ} :
     envelopeInv γ y ≤ t ↔ γ t < y :=
   ⟨fun h ↦ (hγ h).trans_lt (envelopeInv_spec hy), envelopeInv_le_of_lt⟩
 
-/-- Successive halving with budget `B` on `n` arms with loss sequences `loss i`: there are
-`L = ⌈log₂ n⌉` rounds; the sets start with all arms; round `j` compares the losses `loss i r` at
-`r = B / (|S j| L)` and keeps `⌈|S j| / 2⌉` arms whose losses are at most those of every
-discarded arm, ties broken in any way. -/
+/-- Successive halving with budget {lean}`B` on {lean}`n` arms with loss sequences
+$`\operatorname{loss}(i)`: there are $`L = \lceil\log_2 n\rceil` rounds; the sets start with all
+arms; round $`j` compares the losses $`\operatorname{loss}(i, r)` at $`r = B / (|S(j)| L)` and keeps
+$`\lceil|S j| / 2\rceil` arms whose losses are at most those of every discarded arm, ties broken in
+any way. -/
 structure IsSuccessiveHalving {n : ℕ} (loss : Fin n → ℕ → ℝ) (B : ℕ) (S : ℕ → Finset (Fin n)) :
     Prop where
   first_eq : S 0 = univ
@@ -107,7 +117,7 @@ structure IsSuccessiveHalving {n : ℕ} (loss : Fin n → ℕ → ℝ) (B : ℕ)
     loss a (B / (#(S j) * Nat.clog 2 n)) ≤ loss b (B / (#(S j) * Nat.clog 2 n))
 
 /-- For any loss sequences and any budget, the sets of successive halving exist: in each round,
-keep `⌈m / 2⌉` arms of smallest loss. -/
+keep $`\lceil m / 2\rceil` arms of smallest loss. -/
 theorem exists_isSuccessiveHalving {n : ℕ} (loss : Fin n → ℕ → ℝ) (B : ℕ) :
     ∃ S, IsSuccessiveHalving loss B S := by
   choose next hsub hcard hle using fun s : Finset (Fin n) ↦
@@ -141,9 +151,9 @@ theorem card_eq_one [NeZero n] (hS : IsSuccessiveHalving loss B S) :
 
 end IsSuccessiveHalving
 
-/-- If `γ` bounds the distance of each loss sequence to its limit and `t` is at least the inverse
-of `γ` at `y`, an arm whose limit exceeds that of arm `k` by at least `2 y` has a strictly larger
-loss than arm `k` at `t`. -/
+/-- If {lean}`γ` bounds the distance of each loss sequence to its limit and {lean}`t` is at least
+the inverse of {lean}`γ` at {lean}`y`, an arm whose limit exceeds that of arm {lean}`k` by at least
+{lean}`2 * y` has a strictly larger loss than arm {lean}`k` at {lean}`t`. -/
 private theorem loss_lt_loss_of_envelopeInv_le {ι : Type*} {loss : ι → ℕ → ℝ} {ν : ι → ℝ}
     {γ : ℕ → ℝ} (hγ : Antitone γ) (hdev : ∀ i t, |loss i t - ν i| ≤ γ t) {y : ℝ}
     (hy : ∃ s, γ s < y) {i k : ι} (hik : 2 * y ≤ ν i - ν k) {t : ℕ}
@@ -153,8 +163,9 @@ private theorem loss_lt_loss_of_envelopeInv_le {ι : Type*} {loss : ι → ℕ �
   have hk := le_abs_self (loss k t - ν k) |>.trans (hdev k t)
   linarith
 
-/-- In a round with `m` arms, the comparison index `B / (m L)` is at least `f i` for every arm
-`i ≠ 0` with `m ≤ 2 (i + 1)`, once the budget `B` exceeds `2 L · max_{i ≠ 0} (i + 1)(1 + f i)`. -/
+/-- In a round with {lean}`m` arms, the comparison index {lean}`B / (m * L)` is at least {lean}`f i`
+for every arm $`i \ne 0` with $`m \le 2 (i + 1)`, once the budget {lean}`B` exceeds
+$`2 L \cdot \max_{i \ne 0} (i + 1)(1 + f i)`. -/
 private theorem le_div_of_two_mul_sup_lt {n m L B : ℕ} {f : Fin n → ℕ} [NeZero n]
     (hB : 2 * L * (univ.erase 0).sup (fun i : Fin n ↦ ((i : ℕ) + 1) * (1 + f i)) < B)
     (hm : 0 < m) (hL : 0 < L) {i : Fin n} (hi : i ≠ 0) (hmi : m ≤ 2 * ((i : ℕ) + 1)) :
@@ -166,8 +177,9 @@ private theorem le_div_of_two_mul_sup_lt {n m L B : ℕ} {f : Fin n → ℕ} [Ne
     gcongr
   nlinarith [Nat.mul_le_mul_left (2 * L) h1]
 
-/-- One round of successive halving above the threshold: if arm `0` is discarded in round `j`,
-every arm kept in that round has a limit less than `ε / 2` above that of arm `0`. -/
+/-- One round of successive halving above the threshold: if arm $`0` is discarded in round
+{lean}`j`, every arm kept in that round has a limit less than $`\varepsilon / 2` above that of arm
+$`0`. -/
 private theorem limit_sub_lt_of_mem_succ {n : ℕ} {loss : Fin n → ℕ → ℝ} {ν : Fin n → ℝ}
     {γ : ℕ → ℝ} [NeZero n] (hγ : Antitone γ) (hγ0 : Tendsto γ atTop (𝓝 0))
     (hdev : ∀ i t, |loss i t - ν i| ≤ γ t) {ε : ℝ} (hε : 0 < ε) {B : ℕ}
@@ -221,11 +233,12 @@ private theorem limit_sub_lt_of_mem_succ {n : ℕ} {loss : Fin n → ℕ → ℝ
     rw [card_map, Nat.card_Ico, hS.card_succ j hj] at this
     omega
 
-/-- **The guarantee of successive halving** for loss sequences that converge to limits `ν` at
-the rate of an antitone envelope `γ` tending to `0`: if the budget `B` exceeds
-`2 L · max_{1 ≤ i < n} (i + 1)(1 + envelopeInv γ (max (ε / 4) ((ν i - ν 0) / 2)))`, where
-`L = ⌈log₂ n⌉`, then every arm of the last set has a limit at most `ε / 2` above that of arm `0`.
-No order of the arms is assumed; listed in increasing order of limit, arm `0` is a best arm. -/
+/-- *The guarantee of successive halving* for loss sequences that converge to limits {lean}`ν` at
+the rate of an antitone envelope {lean}`γ` tending to $`0`: if the budget {lean}`B` exceeds
+$`2 L \cdot \max_{1 \le i < n} (i + 1)(1 + \operatorname{envelopeInv}(\gamma, \max(\varepsilon / 4, (\nu(i) - \nu(0)) / 2)))`,
+where $`L = \lceil\log_2 n\rceil`, then every arm of the last set has a limit at most
+$`\varepsilon / 2` above that of arm $`0`. No order of the arms is assumed; listed in increasing
+order of limit, arm $`0` is a best arm. -/
 theorem limit_sub_le_of_isSuccessiveHalving {n : ℕ} [NeZero n] {loss : Fin n → ℕ → ℝ}
     {ν : Fin n → ℝ} {γ : ℕ → ℝ} (hγ : Antitone γ)
     (hγ0 : Tendsto γ atTop (𝓝 0)) (hdev : ∀ i t, |loss i t - ν i| ≤ γ t) {ε : ℝ} (hε : 0 < ε)

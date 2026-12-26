@@ -11,39 +11,44 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.Topology.LocallyConstant.CompactSupport
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant functions with compact support on a topological group
 
-On a topological group `G`, a locally constant function with compact support, an element of
-`C_c^∞(G, M) = LocallyConstant.compactlySupported R G M`, is uniformly locally constant: it is
-invariant under left and right translation by an open subgroup, which can be taken compact when `G`
-is weakly locally compact and nonarchimedean, in particular when `G` is locally profinite
-(`LocallyConstant.exists_isCompact_openSubgroup_forall_mul_eq`). For a compact open subgroup `U`,
-the test functions invariant under right translation by `U` are the finitely supported functions on
-`G ⧸ U` (`LocallyConstant.compactlySupportedRightInvariantEquiv`).
+On a topological group $`G`, a locally constant function with compact support, an element of
+$`C_c^{\infty}(G, M)` ({name}`LocallyConstant.compactlySupported` applied to $`R`, $`G` and $`M`),
+is uniformly locally constant: it is invariant under left and right translation by an open
+subgroup, which can be taken compact when $`G` is weakly locally compact and nonarchimedean, in
+particular when $`G` is locally profinite
+({forward}`LocallyConstant.exists_isCompact_openSubgroup_forall_mul_eq`). For a compact open
+subgroup $`U`, the test functions invariant under right translation by $`U` are the finitely
+supported functions on $`G / U` ({forward}`LocallyConstant.compactlySupportedRightInvariantEquiv`).
 
 ## Main definitions
 
-* `LocallyConstant.compactlySupportedRightInvariant R M U`: the right `U`-invariant elements of
-  `C_c^∞(G, M)`.
-* `LocallyConstant.compactlySupportedRightInvariantEquiv`: for `U` compact open, the
-  identification of the right `U`-invariant test functions with `G ⧸ U →₀ M`.
+* {forward}`LocallyConstant.compactlySupportedRightInvariant` applied to $`R`, $`M` and $`U`: the
+  right $`U`-invariant elements of $`C_c^{\infty}(G, M)`.
+* {forward}`LocallyConstant.compactlySupportedRightInvariantEquiv`: for $`U` compact open, the
+  identification of the right $`U`-invariant test functions with the finitely supported functions
+  from $`G / U` to $`M`.
 
 ## Main results
 
-* `LocallyConstant.exists_isCompact_openSubgroup_forall_mul_eq`: on a weakly locally compact
-  nonarchimedean group, every test function is left and right invariant under some compact open
-  subgroup.
-* `LocallyConstant.exists_openSubgroup_finset_forall_mul_fst_eq`: a test function on a product
-  `G × Y` of a topological group and a space is invariant under right translation of the first
-  variable by an open subgroup `U`, and is supported over finitely many cosets of `U`.
+* {forward}`LocallyConstant.exists_isCompact_openSubgroup_forall_mul_eq`: on a weakly locally
+  compact nonarchimedean group, every test function is left and right invariant under some compact
+  open subgroup.
+* {forward}`LocallyConstant.exists_openSubgroup_finset_forall_mul_fst_eq`: a test function on a
+  product $`G \times Y` of a topological group and a space is invariant under right translation of
+  the first variable by an open subgroup $`U`, and is supported over finitely many cosets of $`U`.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.1, Lemma 1, and §1.2, pp. 7–8.
-* C. J. Bushnell, G. Henniart, *The local Langlands conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell, G. Henniart, _The local Langlands conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §3.1, p. 25.
 -/
 
@@ -56,7 +61,7 @@ namespace LocallyConstant
 
 variable {R G M : Type*} [Group G] [TopologicalSpace G]
 
-/-- **Two-sided uniform local constancy.** A locally constant function with compact support on a
+/-- *Two-sided uniform local constancy.* A locally constant function with compact support on a
 weakly locally compact nonarchimedean group (in particular, on a locally profinite group) is
 invariant under left and right translation by some compact open subgroup. -/
 theorem exists_isCompact_openSubgroup_forall_mul_eq [NonarchimedeanGroup G]
@@ -74,10 +79,10 @@ theorem exists_isCompact_openSubgroup_forall_mul_eq [NonarchimedeanGroup G]
     TauCeti.mem_rightTranslationStabilizer.1 (Subgroup.mem_inf.1 (hUS hu)).2 x⟩⟩
   simpa using TauCeti.mem_rightTranslationStabilizer.1 (Subgroup.mem_inf.1 (hUS (inv_mem hu))).1 x⁻¹
 
-/-- **Uniform local constancy in the first factor.** A locally constant function with compact
-support on a product `G × Y` of a topological group and a topological space is invariant under
-right translation of the first variable by some open subgroup `U` of `G`, and the first coordinates
-of the points where it does not vanish lie in finitely many left cosets of `U`. -/
+/-- *Uniform local constancy in the first factor.* A locally constant function with compact support
+on a product $`G \times Y` of a topological group and a topological space is invariant under right
+translation of the first variable by some open subgroup $`U` of {lean}`G`, and the first coordinates
+of the points where it does not vanish lie in finitely many left cosets of $`U`. -/
 theorem exists_openSubgroup_finset_forall_mul_fst_eq [IsTopologicalGroup G] {Y : Type*}
     [TopologicalSpace Y] [Zero M] {f : LocallyConstant (G × Y) M} (hf : HasCompactSupport f) :
     ∃ (U : OpenSubgroup G) (T : Finset (G ⧸ U.toSubgroup)),
@@ -98,9 +103,9 @@ theorem exists_openSubgroup_finset_forall_mul_fst_eq [IsTopologicalGroup G] {Y :
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 variable (R M) in
-/-- The `R`-module `C_c^∞(G, M)^U` of locally constant functions with compact support that are
-invariant under right translation by a subgroup `U`, that is, constant on each left coset
-`g U`. -/
+/-- The {lean}`R`-module $`C_c^{\infty}(G, M)^U` of locally constant functions with compact support
+that are invariant under right translation by a subgroup {lean}`U`, that is, constant on each left
+coset $`gU`. -/
 def compactlySupportedRightInvariant (U : Subgroup G) : Submodule R (LocallyConstant G M) where
   carrier := {f | HasCompactSupport f ∧ ∀ u ∈ U, ∀ x, f (x * u) = f x}
   add_mem' hf hg := ⟨hf.1.add hg.1, fun u hu x => by simp [hf.2 u hu x, hg.2 u hu x]⟩
@@ -114,29 +119,30 @@ theorem mem_compactlySupportedRightInvariant {U : Subgroup G} {f : LocallyConsta
       HasCompactSupport f ∧ ∀ u ∈ U, ∀ x, f (x * u) = f x :=
   Iff.rfl
 
-/-- Right `U`-invariant test functions are test functions. -/
+/-- Right {lean}`U`-invariant test functions are test functions. -/
 theorem compactlySupportedRightInvariant_le_compactlySupported (U : Subgroup G) :
     compactlySupportedRightInvariant R M U ≤ compactlySupported R G M :=
   fun _ hf => mem_compactlySupported.2 hf.1
 
-/-- The function on `G ⧸ U` through which a right `U`-invariant test function factors. -/
+/-- The function on $`G / U` through which a right {lean}`U`-invariant test function factors. -/
 private def quotientLift {U : Subgroup G} (f : compactlySupportedRightInvariant R M U) :
     G ⧸ U → M :=
   Quotient.lift (f : G → M) fun x y hxy => by
     simpa using ((mem_compactlySupportedRightInvariant.1 f.property).2 _
       (QuotientGroup.leftRel_apply.1 hxy) x).symm
 
-/-- `quotientLift f` takes the value `f x` at the coset `x U`; this is how `Quotient.lift`
-computes on `Quotient.mk`. -/
+/-- {lean}`quotientLift f` takes the value {lean}`(f : LocallyConstant G M) x` at the coset $`xU`;
+this is how {name}`Quotient.lift` computes on {name}`Quotient.mk`. -/
 private theorem quotientLift_mk {U : Subgroup G} (f : compactlySupportedRightInvariant R M U)
     (x : G) : quotientLift f x = (f : LocallyConstant G M) x :=
   rfl
 
 variable [IsTopologicalGroup G]
 
-/-- **Right-invariant test functions are finitely supported functions on `G ⧸ U`.** For a compact
-open subgroup `U` of `G`, factoring through the quotient map identifies the right
-`U`-invariant elements of `C_c^∞(G, M)` with the finitely supported functions on `G ⧸ U`. -/
+/-- *Right-invariant test functions are finitely supported functions on $`G / U`.* For a compact
+open subgroup {lean}`U` of {lean}`G`, factoring through the quotient map identifies the right
+{lean}`U`-invariant elements of $`C_c^{\infty}(G, M)` with the finitely supported functions on
+$`G / U`. -/
 noncomputable def compactlySupportedRightInvariantEquiv (U : OpenSubgroup G)
     (hU : IsCompact (U : Set G)) :
     compactlySupportedRightInvariant R M (U : Subgroup G) ≃ₗ[R] G ⧸ (U : Subgroup G) →₀ M where
@@ -171,16 +177,16 @@ noncomputable def compactlySupportedRightInvariantEquiv (U : OpenSubgroup G)
     obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective q
     simp [Finsupp.ofSupportFinite_coe, quotientLift_mk]
 
-/-- The finitely supported function attached to a right `U`-invariant test function `f` takes the
-value `f x` at the coset `x U`. -/
+/-- The finitely supported function attached to a right {lean}`U`-invariant test function {lean}`f`
+takes the value {lean}`(f : LocallyConstant G M) x` at the coset $`xU`. -/
 @[simp]
 theorem compactlySupportedRightInvariantEquiv_apply_mk {U : OpenSubgroup G}
     (hU : IsCompact (U : Set G)) (f : compactlySupportedRightInvariant R M (U : Subgroup G))
     (x : G) : compactlySupportedRightInvariantEquiv U hU f x = (f : LocallyConstant G M) x := by
   simp [compactlySupportedRightInvariantEquiv, Finsupp.ofSupportFinite_coe, quotientLift_mk]
 
-/-- The test function attached to a finitely supported function `φ` on `G ⧸ U` takes the value
-`φ (x U)` at `x`. -/
+/-- The test function attached to a finitely supported function {lean}`φ` on $`G / U` takes the
+value $`\varphi(xU)` at {lean}`x`. -/
 @[simp]
 theorem compactlySupportedRightInvariantEquiv_symm_apply {U : OpenSubgroup G}
     (hU : IsCompact (U : Set G)) (φ : G ⧸ (U : Subgroup G) →₀ M) (x : G) :

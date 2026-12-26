@@ -7,55 +7,59 @@ module
 
 public import Mathlib.RepresentationTheory.Continuous.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous representations on compact modules over the completed group algebra
 
-Let `R` be a compact commutative ring, `Γ` a compact group, and `π` a continuous representation
-of `Γ` on a compact `R`-module `M` (`TauCeti.IsCompactModule R M`) whose action map
-`Γ × M → M` is jointly continuous. Then `M` is a topological module over the completed group
-algebra `R[[Γ]]`, in which `of R Γ γ` acts as `π γ`
-(`ContRepresentation.completedGroupAlgebraModule`). This is the construction
-`TauCeti.IsCompactModule.completedGroupAlgebraModule`, applied to the action of `Γ` through `π`
-rather than to an action given by a typeclass; it is the form in which Galois groups act on
-inverse limits of arithmetic modules, such as the norm-compatible families of principal units
-along a tower of local fields.
+Let $`R` be a compact commutative ring, $`\Gamma` a compact group, and $`\pi` a continuous
+representation of $`\Gamma` on a compact $`R`-module $`M` ({name}`TauCeti.IsCompactModule` of $`R`
+and $`M`) whose action map $`\Gamma \times M \to M` is jointly continuous. Then $`M` is a
+topological module over the completed group algebra $`R[[\Gamma]]`, in which $`of R \Gamma \gamma`
+acts as $`\pi \gamma` ({forward}`ContRepresentation.completedGroupAlgebraModule`). This is the
+construction {name}`TauCeti.IsCompactModule.completedGroupAlgebraModule`, applied to the action of
+$`\Gamma` through $`\pi` rather than to an action given by a typeclass; it is the form in which
+Galois groups act on inverse limits of arithmetic modules, such as the norm-compatible families of
+principal units along a tower of local fields.
 
-The action of `R[[Γ]]` is determined by continuity from that of the group elements, since these
-span a dense submodule (`TauCeti.completedGroupAlgebra.dense_span_range_of`). This gives three
-consequences, each proved by comparing two continuous `R`-linear functions of `x : R[[Γ]]`:
+The action of $`R[[\Gamma]]` is determined by continuity from that of the group elements, since
+these span a dense submodule ({name}`TauCeti.completedGroupAlgebra.dense_span_range_of`). This gives
+three consequences, each proved by comparing two continuous $`R`-linear functions of
+$`x : R[[\Gamma]]`:
 
-* if a continuous linear map `f : M → N` to a Hausdorff module intertwines `π` with a
-  representation `τ` of `Γ` that is trivial on an open normal subgroup `U`, then `f (x • m)` is
-  the action of the image of `x` in the group algebra `R[Γ ⧸ U]` on `f m`
-  (`ContRepresentation.map_smul_eq_lift_proj`): the finite-level projections of the completed
-  action are the finite group-ring actions;
-* a continuous intertwining map between two such compact modules is `R[[Γ]]`-linear
-  (`ContRepresentation.map_smul_completedGroupAlgebraModule`);
-* a closed `Γ`-stable submodule is stable under `R[[Γ]]`
-  (`ContRepresentation.smul_mem_completedGroupAlgebraModule`).
+* if a continuous linear map $`f : M \to N` to a Hausdorff module intertwines $`\pi` with a
+  representation $`\tau` of $`\Gamma` that is trivial on an open normal subgroup $`U`, then
+  $`f (x \cdot m)` is the action of the image of $`x` in the group algebra $`R[\Gamma / U]` on
+  $`f(m)` ({forward}`ContRepresentation.map_smul_eq_lift_proj`): the finite-level projections of the
+  completed action are the finite group-ring actions;
+* a continuous intertwining map between two such compact modules is $`R[[\Gamma]]`-linear
+  ({forward}`ContRepresentation.map_smul_completedGroupAlgebraModule`);
+* a closed $`\Gamma`-stable submodule is stable under $`R[[\Gamma]]`
+  ({forward}`ContRepresentation.smul_mem_completedGroupAlgebraModule`).
 
 ## Main definitions
 
-* `ContRepresentation.completedGroupAlgebraModule`: the `R[[Γ]]`-module structure on a compact
-  module with a jointly continuous representation of `Γ`.
+* {forward}`ContRepresentation.completedGroupAlgebraModule`: the $`R[[\Gamma]]`-module structure on
+  a compact module with a jointly continuous representation of $`\Gamma`.
 
 ## Main results
 
-* `ContRepresentation.completedGroupAlgebraModule_of_smul`,
-  `ContRepresentation.isScalarTower_completedGroupAlgebraModule`,
-  `ContRepresentation.continuousSMul_completedGroupAlgebraModule`: group elements act through `π`,
-  the structure extends the `R`-module structure, and it is topological.
-* `ContRepresentation.map_smul_eq_lift_proj`: the action read through an intertwining map to a
-  representation trivial on an open normal subgroup.
-* `ContRepresentation.map_smul_completedGroupAlgebraModule`: intertwining maps are
-  `R[[Γ]]`-linear.
-* `ContRepresentation.smul_mem_completedGroupAlgebraModule`: closed `Γ`-stable submodules are
-  `R[[Γ]]`-submodules.
+* {forward}`ContRepresentation.completedGroupAlgebraModule_of_smul`,
+  {forward}`ContRepresentation.isScalarTower_completedGroupAlgebraModule`,
+  {forward}`ContRepresentation.continuousSMul_completedGroupAlgebraModule`: group elements act
+  through $`\pi`, the structure extends the $`R`-module structure, and it is topological.
+* {forward}`ContRepresentation.map_smul_eq_lift_proj`: the action read through an intertwining map
+  to a representation trivial on an open normal subgroup.
+* {forward}`ContRepresentation.map_smul_completedGroupAlgebraModule`: intertwining maps are
+  $`R[[\Gamma]]`-linear.
+* {forward}`ContRepresentation.smul_mem_completedGroupAlgebraModule`: closed $`\Gamma`-stable
+  submodules are $`R[[\Gamma]]`-submodules.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 5.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 5.3.
 -/
 
 public section
@@ -68,17 +72,18 @@ variable {R : Type*} [CommRing R] {Γ : Type*} [Group Γ]
   {M : Type*} [AddCommGroup M] [Module R M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   (π : ContRepresentation R Γ M)
 
-/-- The action of `Γ` on `M` through `π`: `γ • m = π γ m`. -/
+/-- The action of {lean}`Γ` on {lean}`M` through {lean}`π`: $`\gamma \cdot m = \pi \gamma m`. -/
 private abbrev distribMulAction : DistribMulAction Γ M :=
   DistribMulAction.compHom M π.toRepresentation
 
-/-- Under `distribMulAction π`, the group element `γ` acts as `π γ`. -/
+/-- Under {lean}`distribMulAction π`, the group element {lean}`γ` acts as {lean}`π γ`. -/
 private theorem distribMulAction_smul (γ : Γ) (m : M) :
     letI := π.distribMulAction
     γ • m = π γ m :=
   (rfl)
 
-/-- The action through `π` commutes with the scalars of `R`, because each `π γ` is linear. -/
+/-- The action through {lean}`π` commutes with the scalars of {lean}`R`, because each $`\pi \gamma`
+is linear. -/
 private theorem smulCommClass_distribMulAction :
     letI := π.distribMulAction
     SMulCommClass Γ R M :=
@@ -87,7 +92,7 @@ private theorem smulCommClass_distribMulAction :
 
 variable [TopologicalSpace Γ]
 
-/-- The action through `π` is continuous when the action map of `π` is. -/
+/-- The action through {lean}`π` is continuous when the action map of {lean}`π` is. -/
 private theorem continuousSMul_distribMulAction (hπ : Continuous fun x : Γ × M ↦ π x.1 x.2) :
     letI := π.distribMulAction
     ContinuousSMul Γ M :=
@@ -97,13 +102,13 @@ private theorem continuousSMul_distribMulAction (hπ : Continuous fun x : Γ × 
 variable [TopologicalSpace R] [CompactSpace R] [CompactSpace Γ] [SeparatelyContinuousMul Γ]
   (hπ : Continuous fun x : Γ × M ↦ π x.1 x.2) (hM : IsCompactModule R M)
 
-/-- **A compact module with a jointly continuous representation of `Γ` is a module over the
-completed group algebra `R[[Γ]]`**, in which a group element acts through `π`
-(`ContRepresentation.completedGroupAlgebraModule_of_smul`). This is
-`TauCeti.IsCompactModule.completedGroupAlgebraModule` for the action of `Γ` through `π`. The
-compact-module hypothesis and the continuity of the action are arguments, so this is a definition
-rather than an instance; consumers introduce it with
-`letI := π.completedGroupAlgebraModule hπ hM`. -/
+/-- *A compact module with a jointly continuous representation of {lean}`Γ` is a module over the
+completed group algebra $`R[[\Gamma]]`*, in which a group element acts through {lean}`π`
+({forward}`ContRepresentation.completedGroupAlgebraModule_of_smul`). This is
+{name}`TauCeti.IsCompactModule.completedGroupAlgebraModule` for the action of {lean}`Γ` through
+{lean}`π`. The compact-module hypothesis and the continuity of the action are arguments, so this is
+a definition rather than an instance; consumers introduce it with
+{tactic}`letI := π.completedGroupAlgebraModule hπ hM`. -/
 @[instance_reducible]
 noncomputable def completedGroupAlgebraModule : Module (completedGroupAlgebra R Γ) M :=
   letI := π.distribMulAction
@@ -111,10 +116,10 @@ noncomputable def completedGroupAlgebraModule : Module (completedGroupAlgebra R 
   haveI := π.continuousSMul_distribMulAction hπ
   hM.completedGroupAlgebraModule Γ
 
-/-- **A group element acts through the representation**: `of R Γ γ • m = π γ m`. Not a simp
-lemma: `simp` rewrites the left side through
-`TauCeti.IsCompactModule.completedGroupAlgebraModule_smul` first, since the module structure is
-instance-reducible. -/
+/-- *A group element acts through the representation*: $`of R \Gamma \gamma \cdot m = \pi \gamma m`.
+Not a simp lemma: {tactic}`simp` rewrites the left side through
+{name}`TauCeti.IsCompactModule.completedGroupAlgebraModule_smul` first, since the module structure
+is instance-reducible. -/
 theorem completedGroupAlgebraModule_of_smul (γ : Γ) (m : M) :
     letI := π.completedGroupAlgebraModule hπ hM
     of R Γ γ • m = π γ m :=
@@ -123,7 +128,7 @@ theorem completedGroupAlgebraModule_of_smul (γ : Γ) (m : M) :
   haveI := π.continuousSMul_distribMulAction hπ
   (hM.completedGroupAlgebraModule_smul _ _).trans (hM.completedSMul_of γ m)
 
-/-- The `R[[Γ]]`-module structure extends the `R`-module structure of `M`. -/
+/-- The $`R[[\Gamma]]`-module structure extends the {lean}`R`-module structure of {lean}`M`. -/
 theorem isScalarTower_completedGroupAlgebraModule :
     letI := π.completedGroupAlgebraModule hπ hM
     IsScalarTower R (completedGroupAlgebra R Γ) M :=
@@ -132,7 +137,8 @@ theorem isScalarTower_completedGroupAlgebraModule :
   haveI := π.continuousSMul_distribMulAction hπ
   hM.isScalarTower_completedGroupAlgebraModule
 
-/-- The `R[[Γ]]`-module structure is topological: the action `R[[Γ]] × M → M` is continuous. -/
+/-- The $`R[[\Gamma]]`-module structure is topological: the action $`R[[\Gamma]] \times M \to M` is
+continuous. -/
 theorem continuousSMul_completedGroupAlgebraModule :
     letI := π.completedGroupAlgebraModule hπ hM
     ContinuousSMul (completedGroupAlgebra R Γ) M :=
@@ -146,10 +152,11 @@ section Level
 variable {N : Type*} [AddCommGroup N] [Module R N] [TopologicalSpace N] [T2Space N]
   [ContinuousAdd N] [ContinuousSMul R N]
 
-/-- **The completed action at a finite level.** Let `f : M → N` be a continuous linear map to a
-Hausdorff module that intertwines `π` with a representation `τ` of `Γ` trivial on an open normal
-subgroup `U`. Then `f (x • m)` is the action on `f m` of the image of `x` in the group algebra
-`R[Γ ⧸ U]`, through the representation of `Γ ⧸ U` induced by `τ`. -/
+/-- *The completed action at a finite level.* Let $`f : M \to N` be a continuous linear map to a
+Hausdorff module that intertwines {lean}`π` with a representation {lean}`τ` of {lean}`Γ` trivial on
+an open normal subgroup {lean}`U`. Then $`f (x \cdot m)` is the action on {lean}`f m` of the image
+of {lean}`x` in the group algebra $`R[\Gamma / U]`, through the representation of $`\Gamma / U`
+induced by {lean}`τ`. -/
 theorem map_smul_eq_lift_proj (f : M →L[R] N) (τ : Representation R Γ N)
     (hf : ∀ γ m, f (π γ m) = τ γ (f m)) (U : OpenNormalSubgroup Γ)
     (hU : U.toSubgroup ≤ τ.ker) (x : completedGroupAlgebra R Γ) (m : M) :
@@ -186,9 +193,9 @@ theorem map_smul_eq_lift_proj (f : M →L[R] N) (τ : Representation R Γ N)
 
 end Level
 
-/-- **Intertwining maps are `R[[Γ]]`-linear.** A continuous linear map between compact modules
-with jointly continuous representations of `Γ` that intertwines the representations commutes with
-the actions of the completed group algebra. -/
+/-- *Intertwining maps are $`R[[\Gamma]]`-linear.* A continuous linear map between compact modules
+with jointly continuous representations of {lean}`Γ` that intertwines the representations commutes
+with the actions of the completed group algebra. -/
 theorem map_smul_completedGroupAlgebraModule {N : Type*} [AddCommGroup N] [Module R N]
     [TopologicalSpace N] [IsTopologicalAddGroup N] (σ : ContRepresentation R Γ N)
     (hσ : Continuous fun x : Γ × N ↦ σ x.1 x.2) (hN : IsCompactModule R N) (f : π →ⁱL σ)
@@ -213,9 +220,9 @@ theorem map_smul_completedGroupAlgebraModule {N : Type*} [AddCommGroup N] [Modul
       exact congr($(f.isIntertwining' γ) m)
   exact LinearMap.congr_fun this x
 
-/-- **Closed `Γ`-stable submodules are `R[[Γ]]`-submodules.** If a closed `R`-submodule `S` of
-`M` is stable under every `π γ`, then it is stable under the action of every element of the
-completed group algebra. -/
+/-- *Closed {lean}`Γ`-stable submodules are $`R[[\Gamma]]`-submodules.* If a closed
+{lean}`R`-submodule {lean}`S` of {lean}`M` is stable under every $`\pi \gamma`, then it is stable
+under the action of every element of the completed group algebra. -/
 theorem smul_mem_completedGroupAlgebraModule {S : Submodule R M} (hS : IsClosed (S : Set M))
     (hSπ : ∀ γ, ∀ m ∈ S, π γ m ∈ S) (x : completedGroupAlgebra R Γ) {m : M} (hm : m ∈ S) :
     letI := π.completedGroupAlgebraModule hπ hM

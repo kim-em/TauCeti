@@ -9,44 +9,51 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.OneOne
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Basic
 import TauCeti.RingTheory.RootsOfUnity.Basic
 import TauCeti.Topology.Algebra.Order.Archimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The topology of `Spin(1, 1)`
+# The topology of $`\operatorname{Spin}(1, 1)`
 
-The real Spin group `Spin(1, 1)` of signature `(1, 1)` is algebraically
-`μ₂(ℝ) × ℝ`, its elements being `ζ (cosh t + sinh t z)` with `ζ = ±1`, `t : ℝ` and `z = e₁ e₂`
-(`CliffordAlgebra.realCliffordSpinOneOneEquiv`). This file shows that, for the subspace topology
-from the Clifford algebra, this is an isomorphism of topological groups. Consequently
-`Spin(1, 1)` has exactly two connected components: the identity component is the group of
-hyperbolic rotations `cosh t + sinh t z`, a copy of `(ℝ, +)`, and the other component is its
-negative. In particular `Spin(1, 1)` is not connected.
+The real Spin group $`\operatorname{Spin}(1, 1)` of signature $`(1, 1)` is algebraically
+$`\mu_2(\mathbb{R}) \times \mathbb{R}`, its elements being
+$`\zeta(\operatorname{cosh}(t) + \operatorname{sinh}(t, z))` with $`\zeta = \pm1`, $`t : \mathbb{R}`
+and $`z = e_1 e_2` ({name}`CliffordAlgebra.realCliffordSpinOneOneEquiv`). This file shows that, for
+the subspace topology from the Clifford algebra, this is an isomorphism of topological groups.
+Consequently $`\operatorname{Spin}(1, 1)` has exactly two connected components: the identity
+component is the group of hyperbolic rotations
+$`\operatorname{cosh}(t) + \operatorname{sinh}(t, z)`, a copy of $`(\mathbb{R}, +)`, and the other
+component is its negative. In particular $`\operatorname{Spin}(1, 1)` is not connected.
 
-The inverse map is explicit. In the matrix model `TauCeti.realCliffordOneOneEquivMatrix`, the
-element `ζ (cosh t + sinh t z)` is `!![ζ cosh t, ζ sinh t; ζ sinh t, ζ cosh t]`, so `ζ` is the sign
-of the top left entry and `t` is the inverse hyperbolic sine of `ζ` times the top right entry.
-Both entries are continuous, because every linear map out of the Clifford algebra is continuous
-for its module topology (`IsModuleTopology.continuous_of_linearMap`).
+The inverse map is explicit. In the matrix model {name}`TauCeti.realCliffordOneOneEquivMatrix`, the
+element $`\zeta(\operatorname{cosh}(t) + \operatorname{sinh}(t, z))` is
+$`\begin{pmatrix} \zeta \operatorname{cosh}(t) & \zeta \operatorname{sinh}(t) \\ \zeta \operatorname{sinh}(t) & \zeta \operatorname{cosh}(t) \end{pmatrix}`,
+so $`\zeta` is the sign of the top left entry and $`t` is the inverse hyperbolic sine of $`\zeta`
+times the top right entry. Both entries are continuous, because every linear map out of the Clifford
+algebra is continuous for its module topology ({name}`IsModuleTopology.continuous_of_linearMap`).
 
 ## Main definitions
 
-* `CliffordAlgebra.realCliffordSpinOneOneContinuousMulEquiv`: the isomorphism of topological
-  groups `μ₂(ℝ) × ℝ ≃ₜ* Spin(1, 1)`.
+* {forward}`CliffordAlgebra.realCliffordSpinOneOneContinuousMulEquiv`: the isomorphism of
+  topological groups
+  $`\mu_2(\mathbb{R}) \times \mathbb{R} \simeq_{\mathrm{t}*} \operatorname{Spin}(1, 1)`.
 
 ## Main results
 
-* `CliffordAlgebra.isEmbedding_realCliffordSpinOneOneHyperbolicRotation`: the hyperbolic rotations
-  embed `(ℝ, +)` into `Spin(1, 1)`.
-* `CliffordAlgebra.connectedComponent_one_realCliffordSpinGroup_one_one` and
-  `CliffordAlgebra.connectedComponentOfOne_realCliffordSpinGroup_one_one`: the identity component
-  of `Spin(1, 1)` is the group of hyperbolic rotations.
-* `CliffordAlgebra.index_connectedComponentOfOne_realCliffordSpinGroup_one_one`: the identity
-  component has index two, so `Spin(1, 1)` has two connected components.
-* `CliffordAlgebra.realCliffordSpinOneOneEquiv_symm_snd_eq_one_of_isCompact`: the elements of a
-  compact subgroup of `Spin(1, 1)` are `±1`, with rapidity `t = 0`.
+* {forward}`CliffordAlgebra.isEmbedding_realCliffordSpinOneOneHyperbolicRotation`: the hyperbolic
+  rotations embed $`(\mathbb{R}, +)` into $`\operatorname{Spin}(1, 1)`.
+* {forward}`CliffordAlgebra.connectedComponent_one_realCliffordSpinGroup_one_one` and
+  {forward}`CliffordAlgebra.connectedComponentOfOne_realCliffordSpinGroup_one_one`: the identity
+  component of $`\operatorname{Spin}(1, 1)` is the group of hyperbolic rotations.
+* {forward}`CliffordAlgebra.index_connectedComponentOfOne_realCliffordSpinGroup_one_one`: the
+  identity component has index two, so $`\operatorname{Spin}(1, 1)` has two connected components.
+* {forward}`CliffordAlgebra.realCliffordSpinOneOneEquiv_symm_snd_eq_one_of_isCompact`: the elements
+  of a compact subgroup of $`\operatorname{Spin}(1, 1)` are $`\pm1`, with rapidity $`t = 0`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -55,7 +62,8 @@ open TauCeti Real
 
 namespace CliffordAlgebra
 
-/-- The forward map `(ζ, t) ↦ ζ (cosh t + sinh t z)` is continuous. -/
+/-- The forward map $`(\zeta, t) \mapsto \zeta(\operatorname{cosh}(t) + \operatorname{sinh}(t)\, z)`
+is continuous. -/
 private theorem continuous_realCliffordSpinOneOneEquiv :
     Continuous realCliffordSpinOneOneEquiv := by
   rw [continuous_induced_rng]
@@ -67,11 +75,11 @@ private theorem continuous_realCliffordSpinOneOneEquiv :
   have := continuous_algebraMap ℝ (CliffordAlgebra (realCliffordForm 1 1))
   fun_prop
 
-/-- The top left entry of a Spin element in the matrix model: `ζ cosh t`. -/
+/-- The top left entry of a Spin element in the matrix model: $`\zeta \operatorname{cosh}(t)`. -/
 private noncomputable def coeffOne (x : realCliffordSpinGroup 1 1) : ℝ :=
   realCliffordOneOneEquivMatrix (x : CliffordAlgebra (realCliffordForm 1 1)) 0 0
 
-/-- The top right entry of a Spin element in the matrix model: `ζ sinh t`. -/
+/-- The top right entry of a Spin element in the matrix model: $`\zeta \operatorname{sinh}(t)`. -/
 private noncomputable def coeffVol (x : realCliffordSpinGroup 1 1) : ℝ :=
   realCliffordOneOneEquivMatrix (x : CliffordAlgebra (realCliffordForm 1 1)) 0 1
 
@@ -95,11 +103,11 @@ private theorem continuous_coeffVol : Continuous coeffVol :=
   ((IsModuleTopology.continuous_of_linearMap realCliffordOneOneEquivMatrix.toLinearMap).comp
     continuous_subtypeVal).matrix_elem 0 1
 
-/-- The sign `ζ`, read off from the sign of `ζ cosh t`. -/
+/-- The sign $`\zeta`, read off from the sign of $`\zeta \operatorname{cosh}(t)`. -/
 private noncomputable def spinSign (x : realCliffordSpinGroup 1 1) : rootsOfUnity 2 ℝ :=
   if 0 < coeffOne x then 1 else negOneRootsOfUnity
 
-/-- The explicit inverse of `realCliffordSpinOneOneEquiv`. -/
+/-- The explicit inverse of {name}`realCliffordSpinOneOneEquiv`. -/
 private noncomputable def spinInv (x : realCliffordSpinGroup 1 1) :
     rootsOfUnity 2 ℝ × Multiplicative ℝ :=
   (spinSign x, Multiplicative.ofAdd (arsinh (((spinSign x : ℝˣ) : ℝ) * coeffVol x)))
@@ -138,9 +146,10 @@ private theorem continuous_spinSign : Continuous spinSign := by
     · simp [spinSign, hx, hneg.symm, hx.le]
     · simp [spinSign, hx, lt_of_le_of_ne (not_lt.mp hx) (hne x)]
 
-/-- **`Spin(1, 1) ≅ μ₂(ℝ) × ℝ` as topological groups.** The isomorphism
-`(ζ, t) ↦ ζ (cosh t + sinh t z)` of `CliffordAlgebra.realCliffordSpinOneOneEquiv` is a
-homeomorphism for the subspace topology of `Spin(1, 1)` in `Cliff(1, 1)`. -/
+/-- *$`\operatorname{Spin}(1, 1) \cong \mu_2(\mathbb{R}) \times \mathbb{R}` as topological groups.*
+The isomorphism $`(\zeta, t) \mapsto \zeta(\operatorname{cosh}(t) + \operatorname{sinh}(t)\, z)` of
+{name}`CliffordAlgebra.realCliffordSpinOneOneEquiv` is a homeomorphism for the subspace topology of
+$`\operatorname{Spin}(1, 1)` in $`\operatorname{Cliff}(1, 1)`. -/
 noncomputable def realCliffordSpinOneOneContinuousMulEquiv :
     rootsOfUnity 2 ℝ × Multiplicative ℝ ≃ₜ* realCliffordSpinGroup 1 1 where
   toMulEquiv := realCliffordSpinOneOneEquiv
@@ -178,15 +187,16 @@ private theorem realCliffordSpinOneOneHyperbolicRotation_eq_comp :
       realCliffordSpinOneOneContinuousMulEquiv ∘ Prod.mk 1 :=
   funext fun t ↦ (realCliffordSpinOneOneEquiv_one_mk t).symm
 
-/-- The hyperbolic rotations embed `(ℝ, +)` into `Spin(1, 1)` as topological groups. -/
+/-- The hyperbolic rotations embed $`(\mathbb{R}, +)` into $`\operatorname{Spin}(1, 1)` as
+topological groups. -/
 theorem isEmbedding_realCliffordSpinOneOneHyperbolicRotation :
     Topology.IsEmbedding realCliffordSpinOneOneHyperbolicRotation := by
   rw [realCliffordSpinOneOneHyperbolicRotation_eq_comp]
   exact realCliffordSpinOneOneContinuousMulEquiv.toHomeomorph.isEmbedding.comp
     (isEmbedding_prodMkRight 1)
 
-/-- **The identity component of `Spin(1, 1)`** is the group of hyperbolic rotations
-`cosh t + sinh t z`. -/
+/-- *The identity component of $`\operatorname{Spin}(1, 1)`* is the group of hyperbolic rotations
+$`\operatorname{cosh}(t) + \operatorname{sinh}(t, z)`. -/
 theorem connectedComponent_one_realCliffordSpinGroup_one_one :
     connectedComponent (1 : realCliffordSpinGroup 1 1) =
       Set.range realCliffordSpinOneOneHyperbolicRotation := by
@@ -204,13 +214,15 @@ theorem connectedComponent_one_realCliffordSpinGroup_one_one :
       (isEmbedding_realCliffordSpinOneOneHyperbolicRotation.continuous.comp
         continuous_ofAdd)).subset_connectedComponent ⟨0, by simp⟩
 
-/-- The identity component of `Spin(1, 1)`, as a subgroup, is the group of hyperbolic rotations. -/
+/-- The identity component of $`\operatorname{Spin}(1, 1)`, as a subgroup, is the group of
+hyperbolic rotations. -/
 theorem connectedComponentOfOne_realCliffordSpinGroup_one_one :
     Subgroup.connectedComponentOfOne (realCliffordSpinGroup 1 1) =
       realCliffordSpinOneOneHyperbolicRotation.range :=
   SetLike.coe_injective connectedComponent_one_realCliffordSpinGroup_one_one
 
-/-- **`Spin(1, 1)` has two connected components**: its identity component has index two. -/
+/-- *$`\operatorname{Spin}(1, 1)` has two connected components*: its identity component has index
+two. -/
 theorem index_connectedComponentOfOne_realCliffordSpinGroup_one_one :
     (Subgroup.connectedComponentOfOne (realCliffordSpinGroup 1 1)).index = 2 := by
   rw [connectedComponentOfOne_realCliffordSpinGroup_one_one, ← ker_realCliffordSpinOneOneSign,
@@ -219,9 +231,11 @@ theorem index_connectedComponentOfOne_realCliffordSpinGroup_one_one :
   exact card_rootsOfUnity_two_eq_two_iff.2 two_ne_zero
 
 
-/-- **Compact subgroups of `Spin(1, 1)` have rapidity zero.** If `ζ (cosh t + sinh t z)` lies in a
-compact subgroup `C` of `Spin(1, 1)`, then `t = 0`: the rapidities of the elements of `C` form a
-compact additive subgroup of `ℝ`, which is trivial (`AddSubgroup.eq_bot_of_isCompact`). -/
+/-- *Compact subgroups of $`\operatorname{Spin}(1, 1)` have rapidity zero.* If
+$`\zeta(\operatorname{cosh}(t) + \operatorname{sinh}(t, z))` lies in a compact subgroup {lean}`C` of
+$`\operatorname{Spin}(1, 1)`, then $`t = 0`: the rapidities of the elements of {lean}`C` form a
+compact additive subgroup of $`\mathbb{R}`, which is trivial
+({name}`AddSubgroup.eq_bot_of_isCompact`). -/
 theorem realCliffordSpinOneOneEquiv_symm_snd_eq_one_of_isCompact
     {C : Subgroup (realCliffordSpinGroup 1 1)}
     (hC : IsCompact (C : Set (realCliffordSpinGroup 1 1)))

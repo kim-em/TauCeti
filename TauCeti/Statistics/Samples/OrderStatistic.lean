@@ -10,10 +10,12 @@ public import TauCeti.Probability.Distributions.OrderStatistic.Basic
 import TauCeti.Probability.Distributions.OrderStatistic.Joint
 import TauCeti.Probability.Distributions.Beta.Basic
 
+set_option doc.verso true
+
 /-!
 # Densities of order statistics
 
-The sorted vector has density `n!` times the product of the sampling densities on the
+The sorted vector has density $`n!` times the product of the sampling densities on the
 strictly increasing chamber. An individual order statistic of an atomless real law has an explicit
 density relative to the sampling law. The density is a polynomial in the sampling cdf, obtained
 by transporting the beta law along the quantile. Multiplying by the sampling density gives the
@@ -21,7 +23,7 @@ corresponding density relative to the original reference measure.
 
 ## References
 
-* G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., §5.4.
+* G. Casella and R. L. Berger, _Statistical Inference_, 2nd ed., §5.4.
 -/
 
 public section
@@ -33,8 +35,8 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- An atomless i.i.d. sample with real density `f` has sorted density
-`n! ∏ i, f (x i)` on the strictly increasing chamber, and zero elsewhere. -/
+/-- An atomless i.i.d. sample with real density {lean}`f` has sorted density
+$`n! \prod_i f(x_i)` on the strictly increasing chamber, and zero elsewhere. -/
 theorem hasDensity_map_orderStatistics_pi {α : Type*} [LinearOrder α] [TopologicalSpace α]
     [OrderClosedTopology α] [SecondCountableTopology α] [MeasurableSpace α] [BorelSpace α]
     {P ν : Measure α} {f : α → ℝ} [IsProbabilityMeasure P] [NullSingletonClass P]
@@ -63,9 +65,9 @@ private theorem orderStatistic_weight_nonneg (k : Fin n) {u : ℝ} (hu : u ∈ I
       u ^ (k : ℕ) * (1 - u) ^ (n - k - 1) :=
   mul_nonneg (mul_nonneg (by positivity) (pow_nonneg hu.1 _)) (pow_nonneg (sub_nonneg.2 hu.2) _)
 
-/-- For an atomless real sampling law, the `k`-th order statistic has density
-`n! / (k! (n-k-1)!) * F^k * (1-F)^(n-k-1)` relative to the sampling law with cdf `F`.
-Here `k` is zero based. -/
+/-- For an atomless real sampling law, the {lean}`k`-th order statistic has density
+$`\frac{n!}{k!\,(n-k-1)!} F^k (1-F)^{n-k-1}` relative to the sampling law with cdf $`F`.
+Here {lean}`k` is zero based. -/
 theorem hasDensity_map_orderStatistic_pi_self [IsProbabilityMeasure P] [NullSingletonClass P]
     (k : Fin n) :
     HasDensity ((Measure.pi fun _ : Fin n ↦ P).map (orderStatistic k)) P
@@ -100,8 +102,8 @@ theorem hasDensity_map_orderStatistic_pi_self [IsProbabilityMeasure P] [NullSing
         (hw.comp hF).ennreal_ofReal.aemeasurable
     _ = _ := congrArg (fun μ ↦ μ.withDensity (fun x ↦ ENNReal.ofReal (w (cdf P x)))) hU
 
-/-- The marginal density of the `k`-th order statistic from a law with density `f` is
-the beta weight in the sampling cdf times `f`, relative to the original reference measure. -/
+/-- The marginal density of the {lean}`k`-th order statistic from a law with density {lean}`f` is
+the beta weight in the sampling cdf times {lean}`f`, relative to the original reference measure. -/
 theorem hasDensity_map_orderStatistic_pi [IsProbabilityMeasure P] [NullSingletonClass P]
     (hf : HasDensity P ν f) (k : Fin n) :
     HasDensity ((Measure.pi fun _ : Fin n ↦ P).map (orderStatistic k)) ν

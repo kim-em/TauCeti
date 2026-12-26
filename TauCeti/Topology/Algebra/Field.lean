@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Algebra.Field
 public import Mathlib.Topology.Instances.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological division rings and fields
@@ -15,13 +18,14 @@ This file records basic facts about topological division rings and fields.
 
 ## Main results
 
-* `DivisionRing.indiscreteTopology_of_not_t1Space`: a non-`T₁` topology on a division ring with
-  continuous translations and left multiplications is indiscrete.
-* `DivisionRing.charZero_of_continuousSMul_rat`: a `T₁` topological division ring with
+* {forward}`DivisionRing.indiscreteTopology_of_not_t1Space`: a non-$`T_1` topology on a division
+  ring with continuous translations and left multiplications is indiscrete.
+* {forward}`DivisionRing.charZero_of_continuousSMul_rat`: a $`T_1` topological division ring with
   continuous rational scalar multiplication has characteristic zero.
-* `RingHom.ext_of_denseRange_div`: continuous ring homomorphisms out of a topological division
-  ring `L` into a Hausdorff space agree once they agree on the image of `φ : R →+* L`, provided
-  the quotients `φ a / φ b` are dense in `L`.
+* {forward}`RingHom.ext_of_denseRange_div`: continuous ring homomorphisms out of a topological
+  division ring $`L` into a Hausdorff space agree once they agree on the image of a ring
+  homomorphism $`\varphi` from $`R` to $`L`, provided the quotients $`\varphi a / \varphi b` are
+  dense in $`L`.
 -/
 
 public section
@@ -29,7 +33,7 @@ public section
 namespace DivisionRing
 
 /-- In a division ring with continuous translations and left multiplications, if the topology
-is not `T₁`, then it is indiscrete. -/
+is not $`T_1`, then it is indiscrete. -/
 theorem indiscreteTopology_of_not_t1Space {K : Type*} [DivisionRing K] [TopologicalSpace K]
     [ContinuousConstVAdd K K] [ContinuousConstSMul K K] (h : ¬ T1Space K) :
     IndiscreteTopology K := by
@@ -47,7 +51,7 @@ theorem indiscreteTopology_of_not_t1Space {K : Type*} [DivisionRing K] [Topologi
     simpa only [vadd_eq_add, add_zero, add_neg_cancel] using (h₁ (-x)).const_vadd x
   exact .of_forall_inseparable fun x y ↦ (hz x).symm.trans (hz y)
 
-/-- A `T₁` topological division ring with continuous rational scalar multiplication has
+/-- A $`T_1` topological division ring with continuous rational scalar multiplication has
 characteristic zero. -/
 theorem charZero_of_continuousSMul_rat {𝕜 : Type*} [DivisionRing 𝕜] [TopologicalSpace 𝕜]
     [T1Space 𝕜] [ContinuousSMul ℚ 𝕜] : CharZero 𝕜 :=
@@ -72,9 +76,9 @@ end DivisionRing
 
 namespace RingHom
 
-/-- Two continuous ring homomorphisms out of a topological division ring `L` into a Hausdorff
+/-- Two continuous ring homomorphisms out of a topological division ring {lean}`L` into a Hausdorff
 topological semiring agree as soon as they agree on the image of a ring homomorphism
-`φ : R →+* L` whose quotients `φ a / φ b` are dense in `L`. -/
+{lean}`φ : R →+* L` whose quotients $`\varphi a / \varphi b` are dense in {lean}`L`. -/
 theorem ext_of_denseRange_div {R L S : Type*} [Semiring R] [DivisionRing L] [TopologicalSpace L]
     [Semiring S] [TopologicalSpace S] [T2Space S] {φ : R →+* L}
     (hφ : DenseRange fun c : R × R ↦ φ c.1 / φ c.2) {f g : L →+* S} (hf : Continuous f)

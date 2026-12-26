@@ -11,48 +11,56 @@ import TauCeti.Analysis.Matrix.PosSemidef.EqualityConstrained
 import TauCeti.LinearAlgebra.Matrix.Determinant.OrthogonalComplement
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The restricted likelihood of a Gaussian linear model
 
-For Gaussian data `Y ∼ N(𝐗β, S)` with a design matrix `𝐗` of full column rank, a *matrix of
-contrasts* is a matrix `A` with `Aᵀ𝐗 = 0`. The law of `AᵀY` is `N(0, AᵀSA)`, whatever the trend
-parameter `β` (`TauCeti.Probability.map_affine_multivariateGaussian`). When `A` has as many
-independent columns as possible, its log-density is, up to a constant which does not depend on
-`S`, the *restricted log-likelihood*
+For Gaussian data $`Y \sim N(\mathbf{X}\beta, S)` with a design matrix $`\mathbf{X}` of full column
+rank, a *matrix of contrasts* is a matrix $`A` with $`A^T\mathbf{X} = 0`. The law of $`A^TY` is
+$`N(0, A^TSA)`, whatever the trend parameter $`\beta`
+({name (scope := "TauCeti.Probability.Distributions.Gaussian.Affine")}`TauCeti.Probability.map_affine_multivariateGaussian`).
+When $`A` has as many independent columns as possible, its log-density is, up to a constant which
+does not depend on $`S`, the _restricted log-likelihood_
 
-`-½ (log det S + log det (𝐗ᵀS⁻¹𝐗) + (y - 𝐗b)ᵀS⁻¹(y - 𝐗b))`,
+$`-\frac{1}{2}\left(\log\det S + \log\det(\mathbf{X}^TS^{-1}\mathbf{X}) + (y - \mathbf{X}b)^TS^{-1}(y - \mathbf{X}b)\right)`,
 
-where `b = glsMatrix S 𝐗 *ᵥ y` is the generalized least-squares estimate. So restricted maximum
-likelihood estimation (REML) of the parameters of `S` does not depend on the choice of contrasts.
+where $`b = \operatorname{glsMatrix}(S, \mathbf{X})\, y` is the generalized least-squares estimate.
+So restricted maximum likelihood estimation (REML) of the parameters of $`S` does not depend on the
+choice of contrasts.
 
 ## Main definitions
 
-* `TauCeti.remlLogLik S X y`: the restricted log-likelihood.
+* {forward}`TauCeti.remlLogLik` applied to $`S`, $`X` and $`y`: the restricted log-likelihood.
 
 ## Main results
 
-* `TauCeti.log_pdf_contrast_eq_remlLogLik`: the log-density of the contrasts, with the constant
-  `-((n - q)/2) log 2π - ½ log det (AᵀA) + ½ log det (𝐗ᵀ𝐗)`.
-* `TauCeti.exists_log_pdf_contrast_eq_add`: two matrices of contrasts give log-densities which
-  differ by a constant.
-* `TauCeti.remlLogLik_smul`, `TauCeti.remlLogLik_smul_lt`: the restricted log-likelihood of `s S`
-  as a function of the scale `s > 0`, and its unique maximizer: the quadratic form of the
-  residual divided by `n - q`.
-* `TauCeti.tendsto_remlLogLik_smul_mulVec`: for data `y = 𝐗β` without residual, the restricted
-  log-likelihood of `s S` tends to `+∞` as `s ↓ 0`.
-* `TauCeti.remlLogLik_iid_eq`, `TauCeti.remlLogLik_iid_lt`,
-  `TauCeti.tendsto_remlLogLik_iid_const`: the case of independent data with a common mean and
-  variance `s`; the maximizer is the sample variance
-  `(n - 1)⁻¹ ∑ (yᵢ - m)²`, with `m` the sample mean.
+* {forward}`TauCeti.log_pdf_contrast_eq_remlLogLik`: the log-density of the contrasts, with the
+  constant
+  $`-\frac{n - q}{2}\log 2\pi - \frac{1}{2}\log\det(A^TA) + \frac{1}{2}\log\det(\mathbf{X}^T\mathbf{X})`.
+* {forward}`TauCeti.exists_log_pdf_contrast_eq_add`: two matrices of contrasts give log-densities
+  which differ by a constant.
+* {forward}`TauCeti.remlLogLik_smul`, {forward}`TauCeti.remlLogLik_smul_lt`: the restricted
+  log-likelihood of $`s S` as a function of the scale $`s > 0`, and its unique maximizer: the
+  quadratic form of the residual divided by $`n - q`.
+* {forward}`TauCeti.tendsto_remlLogLik_smul_mulVec`: for data $`y = \mathbf{X}\beta` without
+  residual, the restricted log-likelihood of $`s S` tends to $`+\infty` as $`s \downarrow 0`.
+* {forward}`TauCeti.remlLogLik_iid_eq`, {forward}`TauCeti.remlLogLik_iid_lt`,
+  {forward}`TauCeti.tendsto_remlLogLik_iid_const`: the case of independent data with a common mean
+  and variance $`s`; the maximizer is the sample variance $`(n - 1)^{-1} \sum (y_i - m)^2`, with
+  $`m` the sample mean.
 
-The definition of `remlLogLik`, and the statements of the contrast theorem and of the independent
-case, are adapted from `MSSS/Geostatistics/Likelihood.lean` of B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), where the constant is existential.
+The definition of {forward (full := TauCeti.remlLogLik)}`remlLogLik`, and the statements of the
+contrast theorem and of the independent case, are adapted from
+[MSSS/Geostatistics/Likelihood.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/Geostatistics/Likelihood.lean)
+of B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`), where the constant is existential.
 
 ## References
 
-* P. J. Diggle, P. J. Ribeiro Jr., *Model-based Geostatistics*, Springer Series in Statistics,
+* P. J. Diggle, P. J. Ribeiro Jr., _Model-based Geostatistics_, Springer Series in Statistics,
   Springer, 2007, §5.4.5, pp. 116–117.
 -/
 
@@ -66,10 +74,11 @@ namespace TauCeti
 variable {ι κ μ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
   [Fintype μ] [DecidableEq μ]
 
-/-- The **restricted log-likelihood**
-`-½ (log det S + log det (𝐗ᵀS⁻¹𝐗) + (y - 𝐗b)ᵀS⁻¹(y - 𝐗b))` of the covariance matrix `S` for the
-design matrix `𝐗` and the data `y`, with `b = glsMatrix S 𝐗 *ᵥ y` the generalized least-squares
-estimate for `S`. -/
+/-- The *restricted log-likelihood*
+$`-\frac{1}{2}\left(\log\det S + \log\det(\mathbf{X}^TS^{-1}\mathbf{X}) + (y - \mathbf{X}b)^TS^{-1}(y - \mathbf{X}b)\right)`
+of the covariance matrix {lean}`S` for the design matrix $`\mathbf{X}` and the data {lean}`y`, with
+$`b = \operatorname{glsMatrix}(S, \mathbf{X})\, y` the generalized least-squares estimate for
+{lean}`S`. -/
 noncomputable def remlLogLik (S : Matrix ι ι ℝ) (X : Matrix ι κ ℝ) (y : ι → ℝ) : ℝ :=
   -(1 / 2) * (Real.log S.det + Real.log (Xᵀ * S⁻¹ * X).det +
     (y - X *ᵥ (glsMatrix S X *ᵥ y)) ⬝ᵥ (S⁻¹ *ᵥ (y - X *ᵥ (glsMatrix S X *ᵥ y))))
@@ -84,11 +93,12 @@ section Contrast
 
 variable {X : Matrix ι κ ℝ} {A : Matrix ι μ ℝ} {S : Matrix ι ι ℝ}
 
-/-- **The restricted likelihood is the likelihood of the contrasts**: for `𝐗` of full column rank
-`q` and `n - q` independent contrasts `A` (`Aᵀ𝐗 = 0`, `A` injective), the log-density of `Aᵀy`
-under `N(0, AᵀSA)` is `remlLogLik S 𝐗 y` plus the constant
-`-((n - q)/2) log 2π - ½ log det (AᵀA) + ½ log det (𝐗ᵀ𝐗)`, which does not depend on the positive
-definite covariance matrix `S`. -/
+/-- *The restricted likelihood is the likelihood of the contrasts*: for $`\mathbf{X}` of full column
+rank $`q` and $`n - q` independent contrasts {lean}`A` ($`A^T\mathbf{X} = 0`, {lean}`A` injective),
+the log-density of $`A^Ty` under $`N(0, A^TSA)` is $`\operatorname{remlLogLik}(S, \mathbf{X}, y)`
+plus the constant
+$`-\frac{n - q}{2}\log 2\pi - \frac{1}{2}\log\det(A^TA) + \frac{1}{2}\log\det(\mathbf{X}^T\mathbf{X})`,
+which does not depend on the positive definite covariance matrix {lean}`S`. -/
 theorem log_pdf_contrast_eq_remlLogLik (hX : Function.Injective X.mulVec) (hA : Aᵀ * X = 0)
     (hAr : Function.Injective A.mulVec) (hcard : Fintype.card μ + Fintype.card κ = Fintype.card ι)
     (hS : S.PosDef) (y : ι → ℝ) :
@@ -125,9 +135,9 @@ theorem log_pdf_contrast_eq_remlLogLik (hX : Function.Injective X.mulVec) (hA : 
   linear_combination (-(1 / 2) : ℝ) * hdet
 
 omit [DecidableEq ι] [DecidableEq κ] in
-/-- **The choice of contrasts does not matter**: for two matrices `A` and `B` of `n - q`
-independent contrasts, the log-densities of `Aᵀy` and of `Bᵀy` differ by a constant which depends
-neither on the covariance matrix `S` nor on the data `y`. -/
+/-- *The choice of contrasts does not matter*: for two matrices {lean}`A` and {lean}`B` of $`n - q`
+independent contrasts, the log-densities of $`A^Ty` and of $`B^Ty` differ by a constant which
+depends neither on the covariance matrix $`S` nor on the data $`y`. -/
 theorem exists_log_pdf_contrast_eq_add {ν : Type*} [Fintype ν] [DecidableEq ν]
     {B : Matrix ι ν ℝ} (hX : Function.Injective X.mulVec) (hA : Aᵀ * X = 0)
     (hAr : Function.Injective A.mulVec) (hcard : Fintype.card μ + Fintype.card κ = Fintype.card ι)
@@ -151,8 +161,8 @@ section Scale
 
 variable {X : Matrix ι κ ℝ} {S : Matrix ι ι ℝ} {s : ℝ}
 
-/-- The restricted log-likelihood of a multiple `s S` of a nonsingular matrix `S`, in terms of `s`
-and of the generalized least-squares residual for `S`. -/
+/-- The restricted log-likelihood of a multiple $`s S` of a nonsingular matrix {lean}`S`, in terms
+of {lean}`s` and of the generalized least-squares residual for {lean}`S`. -/
 theorem remlLogLik_smul (hs : s ≠ 0) (hS : S.det ≠ 0) (hX : (Xᵀ * S⁻¹ * X).det ≠ 0)
     (y : ι → ℝ) :
     remlLogLik (s • S) X y = -(1 / 2) *
@@ -165,10 +175,10 @@ theorem remlLogLik_smul (hs : s ≠ 0) (hS : S.det ≠ 0) (hX : (Xᵀ * S⁻¹ *
     smul_mulVec, dotProduct_smul, smul_eq_mul]
   ring
 
-/-- **The restricted maximum likelihood estimate of a scale.** Let `S` be positive definite and
-`𝐗` of full column rank `q`, and let the quadratic form `Q` of the generalized least-squares
-residual of `y` be positive (so that `q < n`). Then the restricted log-likelihood of `s S` has the
-unique maximizer `s = Q / (n - q)` on `s > 0`. -/
+/-- *The restricted maximum likelihood estimate of a scale.* Let {lean}`S` be positive definite and
+$`\mathbf{X}` of full column rank $`q`, and let the quadratic form {lean}`Q` of the generalized
+least-squares residual of {lean}`y` be positive (so that $`q < n`). Then the restricted
+log-likelihood of $`s S` has the unique maximizer $`s = Q / (n - q)` on $`s > 0`. -/
 theorem remlLogLik_smul_lt (hS : S.PosDef) (hX : Function.Injective X.mulVec)
     {y : ι → ℝ} {Q : ℝ}
     (hQ : (y - X *ᵥ (glsMatrix S X *ᵥ y)) ⬝ᵥ (S⁻¹ *ᵥ (y - X *ᵥ (glsMatrix S X *ᵥ y))) = Q)
@@ -199,9 +209,9 @@ theorem remlLogLik_smul_lt (hS : S.PosDef) (hX : Function.Injective X.mulVec)
   rw [h3]
   linarith
 
-/-- **Data without residual.** For `y = 𝐗β`, with `𝐗` of full column rank `q < n`, the restricted
-log-likelihood of `s S` tends to `+∞` as `s ↓ 0`: the restricted maximum likelihood estimate of
-the scale does not exist. -/
+/-- *Data without residual.* For $`y = \mathbf{X}\beta`, with $`\mathbf{X}` of full column rank
+$`q < n`, the restricted log-likelihood of $`s S` tends to $`+\infty` as $`s \downarrow 0`: the
+restricted maximum likelihood estimate of the scale does not exist. -/
 theorem tendsto_remlLogLik_smul_mulVec (hS : S.PosDef) (hX : Function.Injective X.mulVec)
     (hcard : Fintype.card κ < Fintype.card ι) (β : κ → ℝ) :
     Tendsto (fun s : ℝ ↦ remlLogLik (s • S) X (X *ᵥ β)) (𝓝[>] 0) atTop := by
@@ -232,9 +242,10 @@ private theorem residual_one_one_dotProduct (y : ι → ℝ) :
   rw [glsMatrix_one_one_mulVec, inv_one, one_mulVec]
   simp [X, dotProduct, mulVec, sq]
 
-/-- **The independent case.** For independent data with a common mean and variance `s ≠ 0`, the
-restricted log-likelihood is `-½ ((n - 1) log s + log n + (∑ (yᵢ - m)²) / s)`, with `m` the sample
-mean. -/
+/-- *The independent case.* For independent data with a common mean and variance $`s \ne 0`, the
+restricted log-likelihood is
+$`-\frac{1}{2}\left((n - 1)\log s + \log n + \left(\sum (y_i - m)^2\right) / s\right)`, with $`m`
+the sample mean. -/
 theorem remlLogLik_iid_eq [Nonempty ι] {s : ℝ} (hs : s ≠ 0) (y : ι → ℝ) :
     remlLogLik (s • (1 : Matrix ι ι ℝ)) (Matrix.of fun _ (_ : Fin 1) ↦ 1) y =
       -(1 / 2) * (((Fintype.card ι : ℝ) - 1) * Real.log s + Real.log (Fintype.card ι) +
@@ -245,9 +256,9 @@ theorem remlLogLik_iid_eq [Nonempty ι] {s : ℝ} (hs : s ≠ 0) (y : ι → ℝ
   rw [remlLogLik_smul hs (by simp) (by rw [hdet]; simp), residual_one_one_dotProduct, hdet]
   simp
 
-/-- **The independent case**: for independent data with a common mean, not all equal, the
-restricted log-likelihood has the unique maximizer `s = (n - 1)⁻¹ ∑ (yᵢ - m)²` on `s > 0`, the
-sample variance, with `m` the sample mean. -/
+/-- *The independent case*: for independent data with a common mean, not all equal, the restricted
+log-likelihood has the unique maximizer $`s = (n - 1)^{-1} \sum (y_i - m)^2` on $`s > 0`, the sample
+variance, with $`m` the sample mean. -/
 theorem remlLogLik_iid_lt (y : ι → ℝ) (hy : ∃ i j, y i ≠ y j) {s : ℝ} (hs : 0 < s)
     (hne : s ≠ (∑ i, (y i - (∑ j, y j) / Fintype.card ι) ^ 2) / (Fintype.card ι - 1)) :
     remlLogLik (s • (1 : Matrix ι ι ℝ)) (Matrix.of fun _ (_ : Fin 1) ↦ 1) y <
@@ -265,8 +276,8 @@ theorem remlLogLik_iid_lt (y : ι → ℝ) (hy : ∃ i j, y i ≠ y j) {s : ℝ}
       (residual_one_one_dotProduct y) hQ0 hs
       (by simpa only [Fintype.card_fin, Nat.cast_one] using hne)
 
-/-- **Constant data**: for constant data with at least two observations, the restricted
-log-likelihood of `s I` with a constant mean tends to `+∞` as `s ↓ 0`. -/
+/-- *Constant data*: for constant data with at least two observations, the restricted
+log-likelihood of $`s I` with a constant mean tends to $`+\infty` as $`s \downarrow 0`. -/
 theorem tendsto_remlLogLik_iid_const [Nontrivial ι] (a : ℝ) :
     Tendsto (fun s : ℝ ↦ remlLogLik (s • (1 : Matrix ι ι ℝ))
       (Matrix.of fun _ (_ : Fin 1) ↦ 1) (fun _ ↦ a)) (𝓝[>] 0) atTop := by

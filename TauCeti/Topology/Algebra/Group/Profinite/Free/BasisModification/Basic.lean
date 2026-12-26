@@ -11,104 +11,113 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Free.Abelianization
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.DegreeOneForm
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Graded
 import TauCeti.Topology.Algebra.Group.Profinite.Hopfian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Basis modifications of a free pro-`p` group and the maps `δ`
+# Basis modifications of a free pro-$`p` group and the maps $`\delta`
 
-Let `F = freeProP p X` be the free pro-`p` group on a finite linearly ordered type `X`, with
-canonical generators `x_i = freeProP.of i`, and let `λ_k = λ_k(F)` be its lower `p`-series. A
-family `w : X → λ_m(F)` defines the **basis modification** `θ_w : F → F`, `x_i ↦ x_i * w_i`
-(`TauCeti.freeProP.basisModification`). It is congruent to the identity modulo `λ_m`, so for a
-relator `r ∈ λ_1(F)` it moves `r` inside its coset by the element `r⁻¹ * θ_w r ∈ λ_{m+1}(F)`,
-whose class in `gr_{m+1}(F)` is the graded deviation `D_1 ρ` of `θ_w` (`TauCeti.gradedDeviation`)
-on the class `ρ ∈ gr_1(F)` of `r`.
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` be the free pro-$`p` group on a finite
+linearly ordered type $`X`, with canonical generators `x_i = freeProP.of i`, and let `λ_k = λ_k(F)`
+be its lower $`p`-series. A family `w : X → λ_m(F)` defines the *basis modification*
+$`\theta_w : F \to F`, $`x_i \mapsto x_i \cdot w_i` ({forward}`TauCeti.freeProP.basisModification`).
+It is congruent to the identity modulo `λ_m`, so for a relator `r ∈ λ_1(F)` it moves $`r` inside its
+coset by the element `r⁻¹ * θ_w r ∈ λ_{m+1}(F)`, whose class in $`gr_{m+1}(F)` is the graded
+deviation $`D_1 \rho` of $`\theta_w` ({name}`TauCeti.gradedDeviation`) on the class
+$`\rho \in gr_1(F)` of $`r`.
 
-For `m ≥ 1` that class is given by the **basis-modification map**
-`δ = TauCeti.freeProP.basisModificationDelta`: writing `ρ` in the standard basis
-`TauCeti.freeProP.degreeOneBasis` as `ρ = Σ_i c_i π ξ_i + Σ_{i<k} a_{ik} [ξ_i, ξ_k]`, where
-`ξ_i ∈ gr_0(F)` is the class of `x_i`, and writing `ω_i ∈ gr_m(F)` for the class of `w_i`, the
-class of `r⁻¹ * θ_w r` in `gr_{m+1}(F)` is
+For $`m \ge 1` that class is given by the *basis-modification map*
+{forward_lean}`δ = TauCeti.freeProP.basisModificationDelta`: writing $`\rho` in the standard basis
+{name}`TauCeti.freeProP.degreeOneBasis` as
+$`\rho = \Sigma_i c_i \pi \xi_i + \Sigma_{i<k} a_{ik} [\xi_i, \xi_k]`, where $`\xi_i \in gr_0(F)` is
+the class of $`x_i`, and writing $`\omega_i \in gr_m(F)` for the class of $`w_i`, the class of
+$`r^{-1} \cdot \theta_w(r)` in $`gr_{m+1}(F)` is
 
-  `δ(ω) = Σ_i c_i (π ω_i + (p choose 2) • [ω_i, ξ_i])
-          + Σ_{i<k} a_{ik} ([ω_i, ξ_k] - [ω_k, ξ_i])`,
+  `δ(ω) = Σ_i c_i (π ω_i + (p choose 2) • \[ω_i, ξ_i\]) + Σ_{i<k} a_{ik} (\[ω_i, ξ_k\] - \[ω_k, ξ_i\])`,
 
-an `𝔽_p`-linear function of the classes `ω_i` alone, and `𝔽_p`-linear in `ρ` as well. The bracket
-part is the derivative of the commutator part of `ρ` in the direction `ω`, and for odd `p` the
-`p`-power part contributes `Σ_i c_i π ω_i`. For `p = 2` the `p`-power part contributes in addition
-the brackets `Σ_i c_i [ω_i, ξ_i]`: the square of `x_i * w_i` is `x_i ^ 2 * w_i ^ 2 * ⁅w_i, x_i⁆`
-up to `λ_{m+2}(F)`, and the commutator `⁅w_i, x_i⁆` lies in `λ_{m+1}(F)` and may have a nonzero
-class in `gr_{m+1}(F)`. That term is the trace, in every degree, of the failure of additivity of
-`π` on `gr_0(F)` at `p = 2`.
+an $`\mathbb{F}_p`-linear function of the classes $`\omega_i` alone, and $`\mathbb{F}_p`-linear in
+$`\rho` as well. The bracket part is the derivative of the commutator part of $`\rho` in the
+direction $`\omega`, and for odd $`p` the $`p`-power part contributes $`\Sigma_i c_i \pi \omega_i`.
+For $`p = 2` the $`p`-power part contributes in addition the brackets
+$`\Sigma_i c_i [\omega_i, \xi_i]`: the square of $`x_i \cdot w_i` is
+`x_i ^ 2 * w_i ^ 2 * ⁅w_i, x_i⁆` up to `λ_{m+2}(F)`, and the commutator `⁅w_i, x_i⁆` lies in
+`λ_{m+1}(F)` and may have a nonzero class in $`gr_{m+1}(F)`. That term is the trace, in every
+degree, of the failure of additivity of $`\pi` on $`gr_0(F)` at $`p = 2`.
 
-At level `m = 0`, where `θ_w` is an arbitrary continuous endomorphism of `F`, the class of
-`r⁻¹ * θ_w r` in `gr_1(F)` is still a function of the classes `ω_i ∈ gr_0(F)` alone, but a
-quadratic one; that map and its polarization identity are in
-`TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.LevelZero`.
+At level $`m = 0`, where $`\theta_w` is an arbitrary continuous endomorphism of $`F`, the class of
+$`r^{-1} \cdot \theta_w(r)` in $`gr_1(F)` is still a function of the classes $`\omega_i \in gr_0(F)`
+alone, but a quadratic one; that map and its polarization identity are in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.LevelZero`.
 
-For `p = 2` the normal-form arguments compare `gr_j(F)` with the image of `δ` enlarged by the
-span in `gr_j(F)` of the iterated `p`-powers `π^j ξ_i` over a set `S` of generators
-(`TauCeti.freeProP.gradedPowIterSpan`). The **tail** `T_j(ρ)`
-(`TauCeti.freeProP.basisModificationTail`) is the instance at the generators whose coefficient
-`c_i` in `ρ` vanishes, which are the generators contributing no `π`-term to `δ`. For the dyadic
-relator `x₁² x₂^{2^f} ⁅x₂, x₃⁆ ⋯` with `f ≥ 2` these are `x₂, …, x_n`; for the even-rank relator
-`x₁^{2+α} ⁅x₁, x₂⁆ x₃^{2^f} ⋯` the right index set is instead the complement of `x₂`, which is not
-a tail.
+For $`p = 2` the normal-form arguments compare $`gr_j(F)` with the image of $`\delta` enlarged by
+the span in $`gr_j(F)` of the iterated $`p`-powers $`\pi^j \xi_i` over a set $`S` of generators
+({name}`TauCeti.freeProP.gradedPowIterSpan`). The *tail* $`T_j(\rho)`
+({forward}`TauCeti.freeProP.basisModificationTail`) is the instance at the generators whose
+coefficient $`c_i` in $`\rho` vanishes, which are the generators contributing no $`\pi`-term to
+$`\delta`. For the dyadic relator `x₁² x₂^{2^f} ⁅x₂, x₃⁆ ⋯` with $`f \ge 2` these are
+$`x_2, \ldots, x_n`; for the even-rank relator `x₁^{2+α} ⁅x₁, x₂⁆ x₃^{2^f} ⋯` the right index set is
+instead the complement of $`x_2`, which is not a tail.
 
-Collecting the brackets of `δ` by their degree-`m` entry gives the **partial derivatives**
-`∂_i ρ ∈ gr_0(F)` (`TauCeti.freeProP.degreeOneDeriv`), the `i`-th row of the matrix
-`(a_{ik})` completed skew-symmetrically with diagonal `(p choose 2) c_i`, and the formula
-`δ_ρ(ω) = π (Σ_i c_i ω_i) + Σ_i [ω_i, ∂_i ρ]`. The image of `δ_ρ` is then computed under the
-hypothesis that the derivatives `∂_i ρ` span `gr_0(F)`, which is the nondegeneracy of the form
-`(a_{ik})` completed with that diagonal, and holds for every Demushkin relator in normal form: the
-coordinates of `∂_i ρ` in the basis of generator classes form the `i`-th row of the matrix of the
+Collecting the brackets of $`\delta` by their degree-$`m` entry gives the *partial derivatives*
+`∂_i ρ ∈ gr_0(F)` ({forward}`TauCeti.freeProP.degreeOneDeriv`), the $`i`-th row of the matrix
+$`(a_{ik})` completed skew-symmetrically with diagonal `(p choose 2) c_i`, and the formula
+`δ_ρ(ω) = π (Σ_i c_i ω_i) + Σ_i [ω_i, ∂_i ρ]`. The image of $`\delta_{\rho}` is then computed under
+the hypothesis that the derivatives `∂_i ρ` span $`gr_0(F)`, which is the nondegeneracy of the form
+$`(a_{ik})` completed with that diagonal, and holds for every Demushkin relator in normal form: the
+coordinates of `∂_i ρ` in the basis of generator classes form the $`i`-th row of the matrix of the
 degree-one form `TauCeti.freeProP.degreeOneForm ρ` in the dual basis of the generators, so the
-derivatives span exactly when that form is nondegenerate.
-The resulting image and span theorems are in
-`TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.Range`.
+derivatives span exactly when that form is nondegenerate. The resulting image and span theorems are
+in {module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.Range`.
 
 ## Main definitions
 
-* `TauCeti.freeProP.basisModification`: the endomorphism `θ_w : F → F`, `x_i ↦ x_i * w_i`.
-* `TauCeti.freeProP.basisModificationEquiv`: for `m ≥ 1` and finite `X`, the same map as a
-  continuous automorphism of `F`.
-* `TauCeti.freeProP.basisModificationDelta`: for `m ≥ 1`, the `𝔽_p`-bilinear map
-  `δ : gr_1(F) → gr_m(F)^X → gr_{m+1}(F)`, `(ρ, ω) ↦ δ_ρ(ω)`.
-* `TauCeti.freeProP.basisModificationTail`: the tail `T_j(ρ) ≤ gr_j(F)`, the span
-  `TauCeti.freeProP.gradedPowIterSpan` of the `π^j ξ_i` with `c_i = 0`.
-* `TauCeti.freeProP.degreeOneDeriv`: the partial derivative `∂_i : gr_1(F) →ₗ[𝔽_p] gr_0(F)`.
+* {forward}`TauCeti.freeProP.basisModification`: the endomorphism $`\theta_w : F \to F`,
+  $`x_i \mapsto x_i \cdot w_i`.
+* {forward}`TauCeti.freeProP.basisModificationEquiv`: for $`m \ge 1` and finite $`X`, the same map
+  as a continuous automorphism of $`F`.
+* {forward}`TauCeti.freeProP.basisModificationDelta`: for $`m \ge 1`, the $`\mathbb{F}_p`-bilinear
+  map $`\delta : gr_1(F) \to gr_m(F)^X \to gr_{m+1}(F)`,
+  $`(\rho, \omega) \mapsto \delta_{\rho}(\omega)`.
+* {forward}`TauCeti.freeProP.basisModificationTail`: the tail $`T_j(\rho) \le gr_j(F)`, the span
+  {name}`TauCeti.freeProP.gradedPowIterSpan` of the $`\pi^j \xi_i` with $`c_i = 0`.
+* {forward}`TauCeti.freeProP.degreeOneDeriv`: the partial derivative
+  `∂_i : gr_1(F) →ₗ[𝔽_p] gr_0(F)`.
 
 ## Main results
 
-* `TauCeti.freeProP.inv_mul_basisModification_mem_pLowerCentralSeries`: `θ_w` is congruent to the
-  identity modulo `λ_m(F)`.
-* `TauCeti.freeProP.toAdd_exponentSum_basisModification`: the exponent vector of `θ_w g` is
-  `Σ_i (exponentSum g)_i • (e_i + exponentSum w_i)`.
-* `TauCeti.freeProP.exponentSum_basisModification`: `θ_w` preserves the exponent vector of `g`
-  when `w_i` lies in the closed commutator subgroup at every generator carrying a nonzero exponent
-  of `g`.
-* `TauCeti.freeProP.gradedDeviation_basisModification`,
-  `TauCeti.freeProP.gradedMk_inv_mul_basisModification`: the class of `r⁻¹ * θ_w r` in
-  `gr_{m+1}(F)` is `δ(ω)`; in particular it depends only on the classes `ω_i`.
-* `TauCeti.freeProP.finrank_basisModificationTail`: `dim T_j(ρ)` is the number of indices `i`
-  with `c_i = 0`.
-* `TauCeti.freeProP.basisModificationTail_succ`: `π` carries `T_j(ρ)` onto `T_{j+1}(ρ)` for
-  `j ≥ 1`.
-* `TauCeti.freeProP.basisModificationDelta_eq_gradedPow_add_sum`,
-  `TauCeti.freeProP.gradedPow_basisModificationDelta`:
-  `δ_ρ(ω) = π (Σ_i c_i ω_i) + Σ_i [ω_i, ∂_i ρ]`, and `π (δ_ρ(ω)) = δ_ρ(π ω)`.
-* `TauCeti.freeProP.exists_basisModificationDelta_smul_eq`,
-  `TauCeti.freeProP.basisModificationDelta_smul_eq_gradedBracket_of_eq_zero`: on a family `b • v`
-  proportional to one class, `δ_ρ(b • v) = c • π v + [v, y]` for `y` in the span of the
-  derivatives, and `δ_ρ(b • v) = [v, Σ_i b_i • ∂_i ρ]` when `b` vanishes at the only generator
-  carrying a `p`-power coefficient.
-* `TauCeti.freeProP.degreeZeroBasis_repr_degreeOneDeriv`,
-  `TauCeti.freeProP.span_range_degreeOneDeriv_eq_top_iff_nondegenerate_degreeOneForm`: the
-  coordinates of `∂_i ρ` are the `i`-th row of the matrix of the degree-one form of `ρ`, so the
-  derivatives span `gr_0(F)` exactly when that form is nondegenerate.
+* {forward}`TauCeti.freeProP.inv_mul_basisModification_mem_pLowerCentralSeries`: $`\theta_w` is
+  congruent to the identity modulo `λ_m(F)`.
+* {forward}`TauCeti.freeProP.toAdd_exponentSum_basisModification`: the exponent vector of
+  $`\theta_w g` is `Σ_i (exponentSum g)_i • (e_i + exponentSum w_i)`.
+* {forward}`TauCeti.freeProP.exponentSum_basisModification`: $`\theta_w` preserves the exponent
+  vector of $`g` when $`w_i` lies in the closed commutator subgroup at every generator carrying a
+  nonzero exponent of $`g`.
+* {forward}`TauCeti.freeProP.gradedDeviation_basisModification`,
+  {forward}`TauCeti.freeProP.gradedMk_inv_mul_basisModification`: the class of
+  $`r^{-1} \cdot \theta_w(r)` in $`gr_{m+1}(F)` is $`\delta(\omega)`; in particular it depends only
+  on the classes $`\omega_i`.
+* {forward}`TauCeti.freeProP.finrank_basisModificationTail`: $`\dim T_j(\rho)` is the number of
+  indices $`i` with $`c_i = 0`.
+* {forward}`TauCeti.freeProP.basisModificationTail_succ`: $`\pi` carries $`T_j(\rho)` onto
+  $`T_{j+1}(\rho)` for $`j \ge 1`.
+* {forward}`TauCeti.freeProP.basisModificationDelta_eq_gradedPow_add_sum`,
+  {forward}`TauCeti.freeProP.gradedPow_basisModificationDelta`:
+  `δ_ρ(ω) = π (Σ_i c_i ω_i) + Σ_i [ω_i, ∂_i ρ]`, and
+  $`\pi (\delta_{\rho}(\omega)) = \delta_{\rho}(\pi \omega)`.
+* {forward}`TauCeti.freeProP.exists_basisModificationDelta_smul_eq`,
+  {forward}`TauCeti.freeProP.basisModificationDelta_smul_eq_gradedBracket_of_eq_zero`: on a family
+  $`b \cdot v` proportional to one class, $`\delta_{\rho}(b \cdot v) = c \cdot \pi v + [v, y]` for
+  $`y` in the span of the derivatives, and `δ_ρ(b • v) = [v, Σ_i b_i • ∂_i ρ]` when $`b` vanishes at
+  the only generator carrying a $`p`-power coefficient.
+* {forward}`TauCeti.freeProP.degreeZeroBasis_repr_degreeOneDeriv`,
+  {forward}`TauCeti.freeProP.span_range_degreeOneDeriv_eq_top_iff_nondegenerate_degreeOneForm`: the
+  coordinates of `∂_i ρ` are the $`i`-th row of the matrix of the degree-one form of $`\rho`, so the
+  derivatives span $`gr_0(F)` exactly when that form is nondegenerate.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canadian J. Math. 19 (1967), §3,
+* J. Labute, _Classification of Demushkin groups_, Canadian J. Math. 19 (1967), §3,
   Proposition 5 and the proof of Theorem 3.
 -/
 
@@ -123,11 +132,12 @@ universe u
 
 variable {p : ℕ} {X : Type u} {m : ℕ}
 
-/-! ### The basis modification `x_i ↦ x_i * w_i` -/
+/-! ### The basis modification $`x_i \mapsto x_i \cdot w_i` -/
 
-/-- **The basis modification** `θ_w : F → F`, `x_i ↦ x_i * w_i`, of the free pro-`p` group
-`F = freeProP p X` by a family `w : X → λ_m(F)`. It is congruent to the identity modulo `λ_m(F)`
-(`TauCeti.freeProP.inv_mul_basisModification_mem_pLowerCentralSeries`). -/
+/-- *The basis modification* $`\theta_w : F \to F`, $`x_i \mapsto x_i \cdot w_i`, of the free
+pro-{lean}`p` group {forward_lean}`F = freeProP p X` by a family `w : X → λ_m(F)`. It is congruent
+to the identity modulo `λ_m(F)`
+({forward}`TauCeti.freeProP.inv_mul_basisModification_mem_pLowerCentralSeries`). -/
 noncomputable def basisModification (w : X → pLowerCentralSeries p (freeProP p X) m) :
     freeProP p X →ₜ* freeProP p X :=
   lift (isProP_freeProP p X) fun i ↦ of i * (w i : freeProP p X)
@@ -137,15 +147,15 @@ theorem basisModification_of (w : X → pLowerCentralSeries p (freeProP p X) m) 
     basisModification w (of i) = of i * (w i : freeProP p X) :=
   lift_of _ _ i
 
-/-- **Every continuous endomorphism of `F` is a basis modification** at level `0`, by the family
-`x_i⁻¹ * φ(x_i)`. -/
+/-- *Every continuous endomorphism of $`F` is a basis modification* at level $`0`, by the family
+$`x_i^{-1} \cdot \varphi(x_i)`. -/
 theorem eq_basisModification (φ : freeProP p X →ₜ* freeProP p X) :
     φ = basisModification fun i ↦
       (⟨(of i)⁻¹ * φ (of i), mem_pLowerCentralSeries_zero p _⟩ :
         pLowerCentralSeries p (freeProP p X) 0) :=
   hom_ext fun i ↦ by rw [basisModification_of, mul_inv_cancel_left]
 
-/-- **The basis modification is congruent to the identity modulo `λ_m(F)`.** -/
+/-- *The basis modification is congruent to the identity modulo `λ_m(F)`.* -/
 theorem inv_mul_basisModification_mem_pLowerCentralSeries
     (w : X → pLowerCentralSeries p (freeProP p X) m) (g : freeProP p X) :
     g⁻¹ * basisModification w g ∈ pLowerCentralSeries p (freeProP p X) m := by
@@ -168,11 +178,11 @@ section Equiv
 
 variable [Fact p.Prime] [Finite X]
 
-/-- **The basis modification `x_i ↦ x_i * w_i` by elements of `λ_m(F)`, `m ≥ 1`, as a continuous
-automorphism** of the free pro-`p` group of finite rank `F`: the endomorphism `θ_w` is congruent to
-the identity modulo `λ_1(F) = Φ(F)`, hence surjective by Burnside's criterion, hence bijective by
-the Hopf property. Its underlying map is `θ_w`
-(`TauCeti.freeProP.basisModificationEquiv_apply`). -/
+/-- *The basis modification $`x_i \mapsto x_i \cdot w_i` by elements of `λ_m(F)`, $`m \ge 1`, as a
+continuous automorphism* of the free pro-{lean}`p` group of finite rank $`F`: the endomorphism
+$`\theta_w` is congruent to the identity modulo `λ_1(F) = Φ(F)`, hence surjective by Burnside's
+criterion, hence bijective by the Hopf property. Its underlying map is $`\theta_w`
+({forward}`TauCeti.freeProP.basisModificationEquiv_apply`). -/
 noncomputable def basisModificationEquiv (hm : 1 ≤ m)
     (w : X → pLowerCentralSeries p (freeProP p X) m) : freeProP p X ≃ₜ* freeProP p X :=
   (isTopologicallyFinitelyGenerated_freeProP p X).continuousMulEquivOfSurjective
@@ -187,7 +197,7 @@ theorem basisModificationEquiv_apply (hm : 1 ≤ m)
     basisModificationEquiv hm w g = basisModification w g :=
   IsTopologicallyFinitelyGenerated.continuousMulEquivOfSurjective_apply _ _ _ g
 
-/-- The inverse of the basis modification preserves every term of the lower `p`-series. -/
+/-- The inverse of the basis modification preserves every term of the lower {lean}`p`-series. -/
 theorem basisModificationEquiv_symm_mem_pLowerCentralSeries (hm : 1 ≤ m)
     (w : X → pLowerCentralSeries p (freeProP p X) m) {k : ℕ} {g : freeProP p X}
     (hg : g ∈ pLowerCentralSeries p (freeProP p X) k) :
@@ -197,8 +207,8 @@ theorem basisModificationEquiv_symm_mem_pLowerCentralSeries (hm : 1 ≤ m)
     ((basisModificationEquiv hm w).symm).toContinuousMonoidHom.continuous k
     ⟨g, hg, rfl⟩
 
-/-- **The inverse of the basis modification does not move the class of a relator in `gr_1(F)`**:
-`θ_w⁻¹(r) ≡ r mod λ_2(F)` for `r ∈ λ_1(F)`, since `θ_w` is congruent to the identity modulo
+/-- *The inverse of the basis modification does not move the class of a relator in $`gr_1(F)`*:
+`θ_w⁻¹(r) ≡ r mod λ_2(F)` for `r ∈ λ_1(F)`, since $`\theta_w` is congruent to the identity modulo
 `λ_1(F)` and hence to the identity modulo `λ_2(F)` on `λ_1(F)`. -/
 theorem gradedMk_basisModificationEquiv_symm (hm : 1 ≤ m)
     (w : X → pLowerCentralSeries p (freeProP p X) m) (r : pLowerCentralSeries p (freeProP p X) 1) :
@@ -221,9 +231,9 @@ theorem gradedMk_basisModificationEquiv_symm (hm : 1 ≤ m)
 
 end Equiv
 
-/-- **The deviation of the basis modification on a generator class** is the class of the
-modification: `D_0 ξ_i = ω_i` in `gr_m(F)`, where `ξ_i` and `ω_i` are the classes of `x_i` and
-`w_i`. -/
+/-- *The deviation of the basis modification on a generator class* is the class of the modification:
+$`D_0 \xi_i = \omega_i` in $`gr_m(F)`, where $`\xi_i` and $`\omega_i` are the classes of $`x_i` and
+$`w_i`. -/
 theorem gradedDeviation_basisModification_gradedMkZero_of
     (w : X → pLowerCentralSeries p (freeProP p X) m) (i : X) :
     gradedDeviation (basisModification w).toMonoidHom (basisModification w).continuous
@@ -238,9 +248,10 @@ section ExponentSum
 
 variable [Fact p.Prime]
 
-/-- **The exponent vector of a basis modification.** For `u = exponentSum g`, the exponent vector
-of `θ_w g` is `Σ_i u_i • (e_i + exponentSum w_i)`: the generator `x_i` contributes `e_i` and its
-correction `w_i` contributes `exponentSum w_i`, each `u_i` times. -/
+/-- *The exponent vector of a basis modification.* For $`u = \operatorname{exponentSum}(g)`, the
+exponent vector of $`\theta_w g` is $`\Sigma_i(u_i) \cdot (e_i + \operatorname{exponentSum}(w_i))`:
+the generator $`x_i` contributes $`e_i` and its correction $`w_i` contributes
+$`\operatorname{exponentSum}(w_i)`, each $`u_i` times. -/
 @[simp]
 theorem toAdd_exponentSum_basisModification [Fintype X] [DecidableEq X]
     (w : X → pLowerCentralSeries p (freeProP p X) m) (g : freeProP p X) :
@@ -255,9 +266,10 @@ theorem toAdd_exponentSum_basisModification [Fintype X] [DecidableEq X]
     ← ofAdd_toAdd (exponentSum p X (w x)), ← ofAdd_add, IsProP.padicPow_ofAdd_pi, toAdd_ofAdd,
     toAdd_ofAdd]
 
-/-- **A basis modification lying in the closed commutator subgroup at every generator carrying
-a nonzero exponent preserves the exponent vector**: if `w_i ∈ closure [F, F]` for every `i` with
-`(exponentSum g)_i ≠ 0`, then `exponentSum (θ_w g) = exponentSum g`. -/
+/-- *A basis modification lying in the closed commutator subgroup at every generator carrying a
+nonzero exponent preserves the exponent vector*: if `w_i ∈ closure [F, F]` for every $`i` with
+`(exponentSum g)_i ≠ 0`, then
+$`\operatorname{exponentSum}(\theta_w(g)) = \operatorname{exponentSum}(g)`. -/
 @[simp]
 theorem exponentSum_basisModification [Finite X] (w : X → pLowerCentralSeries p (freeProP p X) m)
     {g : freeProP p X} (hw : ∀ i, (exponentSum p X g).toAdd i ≠ 0 →
@@ -276,9 +288,10 @@ theorem exponentSum_basisModification [Finite X] (w : X → pLowerCentralSeries 
   · rw [(exponentSum_eq_one_iff p X _).mpr (hw x hx), toAdd_one, add_zero, ← Pi.single_smul,
       smul_eq_mul, mul_one]
 
-/-- **A continuous endomorphism moving each generator carrying a nonzero exponent by an element of
-the closed commutator subgroup preserves the exponent vector**: if `x_i⁻¹ * φ(x_i) ∈ closure [F, F]`
-for every `i` with `(exponentSum g)_i ≠ 0`, then `exponentSum (φ g) = exponentSum g`. -/
+/-- *A continuous endomorphism moving each generator carrying a nonzero exponent by an element of
+the closed commutator subgroup preserves the exponent vector*: if `x_i⁻¹ * φ(x_i) ∈ closure [F, F]`
+for every $`i` with `(exponentSum g)_i ≠ 0`, then
+$`\operatorname{exponentSum}(\varphi(g)) = \operatorname{exponentSum}(g)`. -/
 theorem exponentSum_apply_eq_of_forall_inv_mul_apply_mem [Finite X]
     (φ : freeProP p X →ₜ* freeProP p X) {g : freeProP p X}
     (hφ : ∀ i, (exponentSum p X g).toAdd i ≠ 0 →
@@ -289,7 +302,7 @@ theorem exponentSum_apply_eq_of_forall_inv_mul_apply_mem [Finite X]
 
 end ExponentSum
 
-/-! ### The maps `δ` -/
+/-! ### The maps $`\delta` -/
 
 section Delta
 
@@ -300,21 +313,21 @@ section
 variable [Finite X]
 
 variable (p X) in
-/-- **The basis-modification map `δ`**, for `m ≥ 1`: the `𝔽_p`-bilinear map
-`gr_1(F) → gr_m(F)^X → gr_{m+1}(F)` sending a class `ρ ∈ gr_1(F)` and a family `v` to
+/-- *The basis-modification map $`\delta`*, for $`m \ge 1`: the $`\mathbb{F}_p`-bilinear map
+$`gr_1(F) \to gr_m(F)^X \to gr_{m+1}(F)` sending a class $`\rho \in gr_1(F)` and a family $`v` to
 
   `δ_ρ(v) = Σ_i c_i (π v_i + (p choose 2) • [v_i, ξ_i]) + Σ_{i<k} a_{ik} ([v_i, ξ_k] - [v_k, ξ_i])`
 
-where `c_i` and `a_{ik}` are the coordinates of `ρ` in the standard basis
-`TauCeti.freeProP.degreeOneBasis` of `gr_1(F)`, that is
-`ρ = Σ_i c_i π ξ_i + Σ_{i<k} a_{ik} [ξ_i, ξ_k]` with `ξ_i ∈ gr_0(F)` the class of `x_i`. It is
-defined by its values on that basis
-(`TauCeti.freeProP.basisModificationDelta_degreeOneBasis_inl`,
-`TauCeti.freeProP.basisModificationDelta_degreeOneBasis_inr`), and its value at a general `ρ` is
-`TauCeti.freeProP.basisModificationDelta_apply`. For a relator `r ∈ λ_1(F)` with class `ρ`, and
-`w : X → λ_m(F)` with classes `v_i = ω_i`, `δ_ρ(v)` is the class in `gr_{m+1}(F)` of
-`r⁻¹ * θ_w r`, the amount by which the basis modification `θ_w` moves `r`
-(`TauCeti.freeProP.gradedMk_inv_mul_basisModification`). -/
+where $`c_i` and $`a_{ik}` are the coordinates of $`\rho` in the standard basis
+{name}`TauCeti.freeProP.degreeOneBasis` of $`gr_1(F)`, that is
+$`\rho = \Sigma_i c_i \pi \xi_i + \Sigma_{i<k} a_{ik} [\xi_i, \xi_k]` with $`\xi_i \in gr_0(F)` the
+class of $`x_i`. It is defined by its values on that basis
+({forward}`TauCeti.freeProP.basisModificationDelta_degreeOneBasis_inl`,
+{forward}`TauCeti.freeProP.basisModificationDelta_degreeOneBasis_inr`), and its value at a general
+$`\rho` is {forward}`TauCeti.freeProP.basisModificationDelta_apply`. For a relator `r ∈ λ_1(F)` with
+class $`\rho`, and `w : X → λ_m(F)` with classes $`v_i = \omega_i`, $`\delta_{\rho}(v)` is the class
+in $`gr_{m+1}(F)` of $`r^{-1} \cdot \theta_w(r)`, the amount by which the basis modification
+$`\theta_w` moves $`r` ({forward}`TauCeti.freeProP.gradedMk_inv_mul_basisModification`). -/
 noncomputable def basisModificationDelta (hm : 1 ≤ m) :
     gradedPiece p (freeProP p X) 1 →ₗ[ZMod p]
       (X → gradedPiece p (freeProP p X) m) →ₗ[ZMod p] gradedPiece p (freeProP p X) (m + 1) :=
@@ -328,7 +341,7 @@ noncomputable def basisModificationDelta (hm : 1 ≤ m) :
       (gradedBracketLinear p (freeProP p X) m 0).flip
         (gradedMkZero p (freeProP p X) (of ij.val.1)) ∘ₗ LinearMap.proj ij.val.2
 
-/-- **The value of `δ` on a `p`-power basis vector**:
+/-- *The value of $`\delta` on a {lean}`p`-power basis vector*:
 `δ_{π ξ_i}(v) = π v_i + (p choose 2) • [v_i, ξ_i]`. -/
 theorem basisModificationDelta_degreeOneBasis_inl (hm : 1 ≤ m) (i : X)
     (v : X → gradedPiece p (freeProP p X) m) :
@@ -339,8 +352,8 @@ theorem basisModificationDelta_degreeOneBasis_inl (hm : 1 ≤ m) (i : X)
   rw [basisModificationDelta, Module.Basis.constr_basis]
   simp
 
-/-- **The value of `δ` on a bracket basis vector**:
-`δ_{[ξ_i, ξ_k]}(v) = [v_i, ξ_k] - [v_k, ξ_i]`. -/
+/-- *The value of $`\delta` on a bracket basis vector*:
+$`\delta_{[\xi_i, \xi_k]}(v) = [v_i, \xi_k] - [v_k, \xi_i]`. -/
 theorem basisModificationDelta_degreeOneBasis_inr (hm : 1 ≤ m)
     (ij : {ij : X × X // ij.1 < ij.2}) (v : X → gradedPiece p (freeProP p X) m) :
     basisModificationDelta p X hm (degreeOneBasis p X (Sum.inr ij)) v =
@@ -353,7 +366,8 @@ theorem basisModificationDelta_degreeOneBasis_inr (hm : 1 ≤ m)
 
 end
 
-/-- **The value of `δ`**: with `ρ = Σ_i c_i π ξ_i + Σ_{i<k} a_{ik} [ξ_i, ξ_k]`,
+/-- *The value of $`\delta`*: with
+$`\rho = \Sigma_i c_i \pi \xi_i + \Sigma_{i<k} a_{ik} [\xi_i, \xi_k]`,
 `δ_ρ(v) = Σ_i c_i (π v_i + (p choose 2) • [v_i, ξ_i]) + Σ_{i<k} a_{ik} ([v_i, ξ_k] - [v_k, ξ_i])`.
 -/
 theorem basisModificationDelta_apply [Fintype X] (hm : 1 ≤ m) (ρ : gradedPiece p (freeProP p X) 1)
@@ -374,9 +388,9 @@ theorem basisModificationDelta_apply [Fintype X] (hm : 1 ≤ m) (ρ : gradedPiec
     basisModificationDelta_degreeOneBasis_inr]
 
 variable [Finite X] in
-/-- **The class of the moved relator is `δ_ρ(ω)`.** For `m ≥ 1`, `w : X → λ_m(F)` and
-`ρ ∈ gr_1(F)`, the graded deviation of the basis modification `θ_w` on `ρ` is `δ_ρ(ω)`, where
-`ω_i ∈ gr_m(F)` is the class of `w_i`. -/
+/-- *The class of the moved relator is $`\delta_{\rho}(\omega)`.* For $`m \ge 1`, `w : X → λ_m(F)`
+and $`\rho \in gr_1(F)`, the graded deviation of the basis modification $`\theta_w` on {lean}`ρ` is
+$`\delta_{\rho}(\omega)`, where $`\omega_i \in gr_m(F)` is the class of $`w_i`. -/
 theorem gradedDeviation_basisModification (hm : 1 ≤ m)
     (w : X → pLowerCentralSeries p (freeProP p X) m) (ρ : gradedPiece p (freeProP p X) 1) :
     gradedDeviation (basisModification w).toMonoidHom (basisModification w).continuous
@@ -399,10 +413,11 @@ theorem gradedDeviation_basisModification (hm : 1 ≤ m)
   exact LinearMap.congr_fun key ρ
 
 variable [Finite X] in
-/-- **The basis modification `θ_w` moves a relator `r ∈ λ_1(F)` by `δ_ρ(ω)`**: the class in
-`gr_{m+1}(F)` of `r⁻¹ * θ_w r` is `δ_ρ(ω)`, for `m ≥ 1`, where `ρ ∈ gr_1(F)` is the class of `r`
-and `ω_i ∈ gr_m(F)` the class of `w_i`. In particular that class depends only on the classes
-`ω_i` of the modifications. -/
+/-- *The basis modification $`\theta_w` moves a relator `r ∈ λ_1(F)` by $`\delta_{\rho}(\omega)`*:
+the class in $`gr_{m+1}(F)` of $`r^{-1} \cdot \theta_w(r)` is $`\delta_{\rho}(\omega)`, for
+$`m \ge 1`, where $`\rho \in gr_1(F)` is the class of {lean}`r` and $`\omega_i \in gr_m(F)` the
+class of $`w_i`. In particular that class depends only on the classes $`\omega_i` of the
+modifications. -/
 @[simp]
 theorem gradedMk_inv_mul_basisModification (hm : 1 ≤ m)
     (w : X → pLowerCentralSeries p (freeProP p X) m)
@@ -429,15 +444,15 @@ section
 variable [Finite X]
 
 variable (p X) in
-/-- **The partial derivative `∂_i`** of a class in `gr_1(F)`: the `𝔽_p`-linear map
-`gr_1(F) → gr_0(F)` given on the standard basis `TauCeti.freeProP.degreeOneBasis` by
-`∂_i (π ξ_i) = (p choose 2) • ξ_i`, `∂_i (π ξ_j) = 0` for `j ≠ i`, `∂_i [ξ_i, ξ_k] = ξ_k`,
+/-- *The partial derivative `∂_i`* of a class in $`gr_1(F)`: the $`\mathbb{F}_p`-linear map
+$`gr_1(F) \to gr_0(F)` given on the standard basis {name}`TauCeti.freeProP.degreeOneBasis` by
+`∂_i (π ξ_i) = (p choose 2) • ξ_i`, `∂_i (π ξ_j) = 0` for $`j \ne i`, `∂_i [ξ_i, ξ_k] = ξ_k`,
 `∂_i [ξ_j, ξ_i] = -ξ_j` and `∂_i [ξ_j, ξ_k] = 0` when `i ∉ {j, k}`. For
-`ρ = Σ_i c_i π ξ_i + Σ_{j<k} a_{jk} [ξ_j, ξ_k]` this is
-`∂_i ρ = (p choose 2) c_i • ξ_i + Σ_{k>i} a_{ik} ξ_k - Σ_{j<i} a_{ji} ξ_j`, the `i`-th row of the
-matrix of the form `(a_{jk})` completed skew-symmetrically, with diagonal `(p choose 2) c_i`,
-read as a vector of `gr_0(F)`. The bracket terms of the basis-modification map are
-`Σ_i [v_i, ∂_i ρ]` (`TauCeti.freeProP.basisModificationDelta_eq_gradedPow_add_sum`). -/
+$`\rho = \Sigma_i c_i \pi \xi_i + \Sigma_{j<k} a_{jk} [\xi_j, \xi_k]` this is
+`∂_i ρ = (p choose 2) c_i • ξ_i + Σ_{k>i} a_{ik} ξ_k - Σ_{j<i} a_{ji} ξ_j`, the {lean}`i`-th row of
+the matrix of the form $`(a_{jk})` completed skew-symmetrically, with diagonal `(p choose 2) c_i`,
+read as a vector of $`gr_0(F)`. The bracket terms of the basis-modification map are
+`Σ_i [v_i, ∂_i ρ]` ({forward}`TauCeti.freeProP.basisModificationDelta_eq_gradedPow_add_sum`). -/
 noncomputable def degreeOneDeriv (i : X) :
     gradedPiece p (freeProP p X) 1 →ₗ[ZMod p] gradedPiece p (freeProP p X) 0 :=
   (degreeOneBasis p X).constr (ZMod p) <| Sum.elim
@@ -445,15 +460,15 @@ noncomputable def degreeOneDeriv (i : X) :
     fun jk ↦ (if jk.val.1 = i then gradedMkZero p (freeProP p X) (of jk.val.2) else 0) -
       if jk.val.2 = i then gradedMkZero p (freeProP p X) (of jk.val.1) else 0
 
-/-- `∂_i` on the `p`-power basis vectors: `∂_i (π ξ_i) = (p choose 2) • ξ_i` and `∂_i (π ξ_j) = 0`
-for `j ≠ i`. -/
+/-- `∂_i` on the {lean}`p`-power basis vectors: `∂_i (π ξ_i) = (p choose 2) • ξ_i` and
+`∂_i (π ξ_j) = 0` for $`j \ne i`. -/
 theorem degreeOneDeriv_degreeOneBasis_inl (i j : X) :
     degreeOneDeriv p X i (degreeOneBasis p X (Sum.inl j)) =
       if j = i then p.choose 2 • gradedMkZero p (freeProP p X) (of i) else 0 := by
   rw [degreeOneDeriv, Module.Basis.constr_basis, Sum.elim_inl]
 
-/-- `∂_i` on the bracket basis vectors: `∂_i [ξ_j, ξ_k] = ξ_k` if `j = i`, `-ξ_j` if `k = i`, and
-`0` otherwise, for `j < k`. -/
+/-- `∂_i` on the bracket basis vectors: `∂_i [ξ_j, ξ_k] = ξ_k` if $`j = i`, $`-\xi_j` if $`k = i`,
+and $`0` otherwise, for $`j < k`. -/
 theorem degreeOneDeriv_degreeOneBasis_inr (i : X) (jk : {ij : X × X // ij.1 < ij.2}) :
     degreeOneDeriv p X i (degreeOneBasis p X (Sum.inr jk)) =
       (if jk.val.1 = i then gradedMkZero p (freeProP p X) (of jk.val.2) else 0) -
@@ -467,7 +482,7 @@ theorem degreeOneDeriv_gradedPow_gradedMkZero_of_self (i : X) :
   have h := degreeOneDeriv_degreeOneBasis_inl (p := p) i i
   rwa [degreeOneBasis_apply, degreeOneFamily_inl, ite_eq_left rfl] at h
 
-/-- `∂_i (π ξ_j) = 0` for `j ≠ i`. -/
+/-- `∂_i (π ξ_j) = 0` for $`j \ne i`. -/
 theorem degreeOneDeriv_gradedPow_gradedMkZero_of_of_ne {i j : X} (hji : j ≠ i) :
     degreeOneDeriv p X i (gradedPow p (freeProP p X) 0 (gradedMkZero p (freeProP p X) (of j))) =
       0 := by
@@ -490,7 +505,7 @@ theorem degreeOneDeriv_gradedBracket_gradedMkZero (i j k : X) :
     rw [hs, map_neg, neg_eq_iff_eq_neg, neg_sub]
     simpa only [degreeOneBasis_apply, degreeOneFamily_inr] using h k j hkj
 
-/-- `∂_i [ξ_i, ξ_k] = ξ_k` for `i ≠ k`. -/
+/-- `∂_i [ξ_i, ξ_k] = ξ_k` for $`i \ne k`. -/
 theorem degreeOneDeriv_gradedBracket_gradedMkZero_of_left {i k : X} (hik : i ≠ k) :
     degreeOneDeriv p X i (gradedBracket p (freeProP p X) 0 0
         (gradedMkZero p (freeProP p X) (of i)) (gradedMkZero p (freeProP p X) (of k))) =
@@ -498,7 +513,7 @@ theorem degreeOneDeriv_gradedBracket_gradedMkZero_of_left {i k : X} (hik : i ≠
   rw [degreeOneDeriv_gradedBracket_gradedMkZero,
     ite_eq_left rfl, ite_eq_right hik.symm, sub_zero]
 
-/-- `∂_i [ξ_j, ξ_i] = -ξ_j` for `j ≠ i`. -/
+/-- `∂_i [ξ_j, ξ_i] = -ξ_j` for $`j \ne i`. -/
 theorem degreeOneDeriv_gradedBracket_gradedMkZero_of_right {i j : X} (hji : j ≠ i) :
     degreeOneDeriv p X i (gradedBracket p (freeProP p X) 0 0
         (gradedMkZero p (freeProP p X) (of j)) (gradedMkZero p (freeProP p X) (of i))) =
@@ -514,9 +529,10 @@ theorem degreeOneDeriv_gradedBracket_gradedMkZero_of_of_ne {i j k : X} (hj : j �
   rw [degreeOneDeriv_gradedBracket_gradedMkZero,
     ite_eq_right hj, ite_eq_right hk, sub_zero]
 
-/-- **A class with spanning derivatives, in rank two.** In `F = freeProP p (Fin 2)` the
-derivatives of the bracket class `[ξ_0, ξ_1]` are `∂_0 = ξ_1` and `∂_1 = -ξ_0`, which span
-`gr_0(F)`. This is the class of the surface relation `(x₁, x₂)` of `ℤ_p × ℤ_p`. -/
+/-- *A class with spanning derivatives, in rank two.* In {forward_lean}`F = freeProP p (Fin 2)` the
+derivatives of the bracket class $`[\xi_0, \xi_1]` are `∂_0 = ξ_1` and `∂_1 = -ξ_0`, which span
+$`gr_0(F)`. This is the class of the surface relation $`(x_1, x_2)` of
+$`\mathbb{Z}_p \times \mathbb{Z}_p`. -/
 theorem span_range_degreeOneDeriv_gradedBracket_gradedMkZero_fin_two :
     span (ZMod p) (Set.range fun i ↦ degreeOneDeriv p (Fin 2) i
       (gradedBracket p (freeProP p (Fin 2)) 0 0 (gradedMkZero p (freeProP p (Fin 2)) (of 0))
@@ -540,10 +556,10 @@ theorem span_range_degreeOneDeriv_gradedBracket_gradedMkZero_fin_two :
 
 end
 
-/-- **The basis-modification map through the partial derivatives**: for `m ≥ 1`,
-`δ_ρ(v) = π (Σ_i c_i • v_i) + Σ_i [v_i, ∂_i ρ]`, where `c_i` is the coefficient of `π ξ_i` in
-`ρ`. The `p`-power part of `ρ` contributes the single `p`-power `π (Σ_i c_i v_i)`, and all
-brackets are collected in the derivatives. -/
+/-- *The basis-modification map through the partial derivatives*: for $`m \ge 1`,
+`δ_ρ(v) = π (Σ_i c_i • v_i) + Σ_i [v_i, ∂_i ρ]`, where $`c_i` is the coefficient of $`\pi \xi_i` in
+{lean}`ρ`. The {lean}`p`-power part of {lean}`ρ` contributes the single {lean}`p`-power
+`π (Σ_i c_i v_i)`, and all brackets are collected in the derivatives. -/
 theorem basisModificationDelta_eq_gradedPow_add_sum [Fintype X] (hm : 1 ≤ m)
     (ρ : gradedPiece p (freeProP p X) 1) (v : X → gradedPiece p (freeProP p X) m) :
     basisModificationDelta p X hm ρ v =
@@ -587,8 +603,8 @@ theorem basisModificationDelta_eq_gradedPow_add_sum [Fintype X] (hm : 1 ≤ m)
     AddMonoidHom.coe_toZModLinearMap, gradedPowAddMonoidHom_apply, gradedBracketLinear_apply]
     using h
 
-/-- **`δ` on a family proportional to a single class**: for `b : X → 𝔽_p` and `v ∈ gr_m(F)`,
-`δ_ρ(b • v) = (Σ_i b_i c_i) • π v + [v, Σ_i b_i • ∂_i ρ]`. -/
+/-- *$`\delta` on a family proportional to a single class*: for $`b : X \to \mathbb{F}_p` and
+$`v \in gr_m(F)`, `δ_ρ(b • v) = (Σ_i b_i c_i) • π v + [v, Σ_i b_i • ∂_i ρ]`. -/
 theorem basisModificationDelta_smul [Fintype X] (hm : 1 ≤ m) (ρ : gradedPiece p (freeProP p X) 1)
     (b : X → ZMod p) (v : gradedPiece p (freeProP p X) m) :
     basisModificationDelta p X hm ρ (fun i ↦ b i • v) =
@@ -604,8 +620,9 @@ theorem basisModificationDelta_smul [Fintype X] (hm : 1 ≤ m) (ρ : gradedPiece
   · simp only [← gradedBracketLinear_apply, map_sum, map_smul, LinearMap.smul_apply]
 
 variable [Finite X] in
-/-- **`δ` on a family supported at one generator**: for `v ∈ gr_m(F)`,
-`δ_ρ(single i v) = c_i • π v + [v, ∂_i ρ]`, where `c_i` is the coefficient of `π ξ_i` in `ρ`. -/
+/-- *$`\delta` on a family supported at one generator*: for $`v \in gr_m(F)`,
+`δ_ρ(single i v) = c_i • π v + [v, ∂_i ρ]`, where $`c_i` is the coefficient of $`\pi \xi_i` in
+{lean}`ρ`. -/
 @[simp]
 theorem basisModificationDelta_single [DecidableEq X] (hm : 1 ≤ m)
     (ρ : gradedPiece p (freeProP p X) 1) (i : X) (v : gradedPiece p (freeProP p X) m) :
@@ -623,10 +640,11 @@ theorem basisModificationDelta_single [DecidableEq X] (hm : 1 ≤ m)
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 variable [Finite X] in
-/-- **`δ_ρ` realizes brackets with the span of the partial derivatives up to a multiple of `π v`.**
-For `v ∈ gr_m(F)` and `y` in the span of the `∂_i ρ` there are coefficients `b : X → 𝔽_p` and a
-scalar `c` with `δ_ρ(b • v) = c • π v + [v, y]`, namely `b` with `Σ_i b_i • ∂_i ρ = y` and
-`c = Σ_i b_i c_i`. -/
+/-- *$`\delta_{\rho}` realizes brackets with the span of the partial derivatives up to a multiple of
+$`\pi v`.* For $`v \in gr_m(F)` and {lean}`y` in the span of the `∂_i ρ` there are coefficients
+$`b : X \to \mathbb{F}_p` and a scalar $`c` with
+$`\delta_{\rho}(b \cdot v) = c \cdot \pi v + [v, y]`, namely $`b` with `Σ_i b_i • ∂_i ρ = y` and
+$`c = \Sigma_i b_i c_i`. -/
 theorem exists_basisModificationDelta_smul_eq (hm : 1 ≤ m) {ρ : gradedPiece p (freeProP p X) 1}
     (v : gradedPiece p (freeProP p X) m) {y : gradedPiece p (freeProP p X) 0}
     (hy : y ∈ span (ZMod p) (Set.range fun i ↦ degreeOneDeriv p X i ρ)) :
@@ -636,9 +654,10 @@ theorem exists_basisModificationDelta_smul_eq (hm : 1 ≤ m) {ρ : gradedPiece p
   obtain ⟨b, hb⟩ := (mem_span_range_iff_exists_fun (ZMod p)).mp hy
   exact ⟨b, _, by rw [basisModificationDelta_smul, hb]⟩
 
-/-- **`δ_ρ` on a family proportional to `v` and vanishing at the `p`-power generator**: if `x_{i₀}`
-is the only generator whose coefficient `c_i` of `π ξ_i` in `ρ` may be nonzero and `b i₀ = 0`, then
-`δ_ρ(b • v) = [v, Σ_i b_i • ∂_i ρ]` has no `p`-power term. -/
+/-- *$`\delta_{\rho}` on a family proportional to {lean}`v` and vanishing at the {lean}`p`-power
+generator*: if $`x_{i_0}` is the only generator whose coefficient $`c_i` of $`\pi \xi_i` in
+{lean}`ρ` may be nonzero and {lean}`b i₀ = 0`, then `δ_ρ(b • v) = [v, Σ_i b_i • ∂_i ρ]` has no
+{lean}`p`-power term. -/
 theorem basisModificationDelta_smul_eq_gradedBracket_of_eq_zero [Fintype X] (hm : 1 ≤ m)
     {ρ : gradedPiece p (freeProP p X) 1} {i₀ : X}
     (hc : ∀ i, i ≠ i₀ → (degreeOneBasis p X).repr ρ (Sum.inl i) = 0) {b : X → ZMod p}
@@ -652,8 +671,9 @@ theorem basisModificationDelta_smul_eq_gradedBracket_of_eq_zero [Fintype X] (hm 
   · rw [hc i hi, mul_zero]
 
 variable [Finite X] in
-/-- **Naturality of `δ` under `π`**: for `m ≥ 1`, `π (δ_ρ(v)) = δ_ρ(π v)`, where `δ_ρ` on the left
-is the map in degree `m` and on the right the map in degree `m + 1`. -/
+/-- *Naturality of $`\delta` under $`\pi`*: for $`m \ge 1`,
+$`\pi (\delta_{\rho}(v)) = \delta_{\rho}(\pi v)`, where $`\delta_{\rho}` on the left is the map in
+degree {lean}`m` and on the right the map in degree $`m + 1`. -/
 theorem gradedPow_basisModificationDelta (hm : 1 ≤ m)
     (ρ : gradedPiece p (freeProP p X) 1) (v : X → gradedPiece p (freeProP p X) m) :
     gradedPow p (freeProP p X) (m + 1) (basisModificationDelta p X hm ρ v) =
@@ -682,9 +702,10 @@ variable [Fact p.Prime] [Finite X] [LinearOrder X]
 -- dual is an additive group over the module structure of `ZMod p` on itself.
 attribute [local instance 2000] Ring.toAddCommGroup
 
-/-- **The coordinates of the partial derivatives are the matrix of the degree-one form**: the
-`k`-th coordinate of `∂_i ρ` in the basis of generator classes of `gr_0(F)` is `B_ρ(χ_i, χ_k)`, the
-`(i, k)` entry of the matrix of the degree-one form of `ρ` in the dual basis of the generators. -/
+/-- *The coordinates of the partial derivatives are the matrix of the degree-one form*: the
+{lean}`k`-th coordinate of `∂_i ρ` in the basis of generator classes of $`gr_0(F)` is
+$`B_{\rho}(\chi_i, \chi_k)`, the $`(i, k)` entry of the matrix of the degree-one form of {lean}`ρ`
+in the dual basis of the generators. -/
 @[simp]
 theorem degreeZeroBasis_repr_degreeOneDeriv (ρ : gradedPiece p (freeProP p X) 1) (i k : X) :
     (degreeZeroBasis p X).repr (degreeOneDeriv p X i ρ) k =
@@ -725,8 +746,8 @@ theorem degreeZeroBasis_repr_degreeOneDeriv (ρ : gradedPiece p (freeProP p X) 1
   have := LinearMap.congr_fun key ρ
   simpa only [LinearMap.comp_apply, LinearMap.flip_apply, Module.Basis.coord_apply] using this
 
-/-- **The partial derivatives span `gr_0(F)` exactly when the degree-one form is nondegenerate.**
-The coordinates of `∂_i ρ` form the `i`-th row of the matrix of `B_ρ` in the dual basis of the
+/-- *The partial derivatives span $`gr_0(F)` exactly when the degree-one form is nondegenerate.* The
+coordinates of `∂_i ρ` form the $`i`-th row of the matrix of $`B_{\rho}` in the dual basis of the
 generators, so the derivatives span exactly when that matrix is invertible. This is the spanning
 hypothesis of the span statements below, and it holds for every Demushkin relator. -/
 theorem span_range_degreeOneDeriv_eq_top_iff_nondegenerate_degreeOneForm
@@ -755,35 +776,36 @@ theorem span_range_degreeOneDeriv_eq_top_iff_nondegenerate_degreeOneForm
 
 end DerivForm
 
-/-! ### The tails `T_j` -/
+/-! ### The tails $`T_j` -/
 
 section Tail
 
 variable [Fact p.Prime] [Finite X] [LinearOrder X]
 
 variable (p X) in
-/-- **The tail `T_j(ρ)`** of a class `ρ ∈ gr_1(F)`: the span `TauCeti.freeProP.gradedPowIterSpan`
-in `gr_j(F)` of the iterated `p`-powers `π^j ξ_i` of the generator classes `ξ_i ∈ gr_0(F)`, over
-the indices `i` whose coefficient `c_i` of `π ξ_i` in `ρ`, in the standard basis
-`TauCeti.freeProP.degreeOneBasis`, vanishes. For the class `ρ` of a relator these are the
-generators contributing no `π`-term to the basis-modification map
-`TauCeti.freeProP.basisModificationDelta`. The vectors `π^j ξ_i` are linearly independent, so
-`T_j(ρ)` has dimension the number of such indices
-(`TauCeti.freeProP.finrank_basisModificationTail`), and above degree zero `π` carries `T_j(ρ)`
-onto `T_{j+1}(ρ)` (`TauCeti.freeProP.basisModificationTail_succ`). -/
+/-- *The tail $`T_j(\rho)`* of a class $`\rho \in gr_1(F)`: the span
+{name}`TauCeti.freeProP.gradedPowIterSpan` in $`gr_j(F)` of the iterated {lean}`p`-powers
+$`\pi^j \xi_i` of the generator classes $`\xi_i \in gr_0(F)`, over the indices $`i` whose
+coefficient $`c_i` of $`\pi \xi_i` in {lean}`ρ`, in the standard basis
+{name}`TauCeti.freeProP.degreeOneBasis`, vanishes. For the class {lean}`ρ` of a relator these are
+the generators contributing no $`\pi`-term to the basis-modification map
+{name}`TauCeti.freeProP.basisModificationDelta`. The vectors $`\pi^j \xi_i` are linearly
+independent, so $`T_j(\rho)` has dimension the number of such indices
+({forward}`TauCeti.freeProP.finrank_basisModificationTail`), and above degree zero $`\pi` carries
+$`T_j(\rho)` onto $`T_{j+1}(\rho)` ({forward}`TauCeti.freeProP.basisModificationTail_succ`). -/
 noncomputable def basisModificationTail (ρ : gradedPiece p (freeProP p X) 1) (j : ℕ) :
     Submodule (ZMod p) (gradedPiece p (freeProP p X) j) :=
   gradedPowIterSpan p X {i | (degreeOneBasis p X).repr ρ (Sum.inl i) = 0} j
 
-/-- The defining equation of `TauCeti.freeProP.basisModificationTail`: the tail is the span of the
-`p`-power classes over the indices whose coefficient in `ρ` vanishes. -/
+/-- The defining equation of {name}`TauCeti.freeProP.basisModificationTail`: the tail is the span of
+the {lean}`p`-power classes over the indices whose coefficient in {lean}`ρ` vanishes. -/
 theorem basisModificationTail_def (ρ : gradedPiece p (freeProP p X) 1) (j : ℕ) :
     basisModificationTail p X ρ j =
       gradedPowIterSpan p X {i | (degreeOneBasis p X).repr ρ (Sum.inl i) = 0} j :=
   (rfl)
 
-/-- An iterated power `π^j ξ_i` belongs to `T_j(ρ)` when its coefficient `c_i` in `ρ`
-vanishes. -/
+/-- An iterated power $`\pi^j \xi_i` belongs to $`T_j(\rho)` when its coefficient $`c_i` in
+{lean}`ρ` vanishes. -/
 theorem gradedPowIter_mem_basisModificationTail {ρ : gradedPiece p (freeProP p X) 1} {i : X}
     (hi : (degreeOneBasis p X).repr ρ (Sum.inl i) = 0) (j : ℕ) :
     gradedPowIter p (freeProP p X) j (gradedMkZero p (freeProP p X) (of i)) ∈
@@ -791,8 +813,8 @@ theorem gradedPowIter_mem_basisModificationTail {ρ : gradedPiece p (freeProP p 
   rw [basisModificationTail_def]
   exact gradedPowIter_mem_gradedPowIterSpan_iff.2 hi
 
-/-- A submodule contains `T_j(ρ)` if and only if it contains every generator `π^j ξ_i`
-whose coefficient `c_i` in `ρ` vanishes. -/
+/-- A submodule contains $`T_j(\rho)` if and only if it contains every generator $`\pi^j \xi_i`
+whose coefficient $`c_i` in {lean}`ρ` vanishes. -/
 @[simp]
 theorem basisModificationTail_le_iff {ρ : gradedPiece p (freeProP p X) 1} {j : ℕ}
     {W : Submodule (ZMod p) (gradedPiece p (freeProP p X) j)} :
@@ -804,9 +826,9 @@ section
 
 attribute [local instance] Fintype.ofFinite
 
-/-- **Membership in the tail**: the elements of `T_j(ρ)` are the linear combinations of the
-`π^j ξ_i` over the indices `i` with `c_i = 0`, the instance of
-`TauCeti.freeProP.mem_gradedPowIterSpan_iff` at the index set of the tail. -/
+/-- *Membership in the tail*: the elements of $`T_j(\rho)` are the linear combinations of the
+$`\pi^j \xi_i` over the indices $`i` with $`c_i = 0`, the instance of
+{name}`TauCeti.freeProP.mem_gradedPowIterSpan_iff` at the index set of the tail. -/
 theorem mem_basisModificationTail_iff {ρ : gradedPiece p (freeProP p X) 1} {j : ℕ}
     {v : gradedPiece p (freeProP p X) j} :
     v ∈ basisModificationTail p X ρ j ↔
@@ -818,8 +840,9 @@ theorem mem_basisModificationTail_iff {ρ : gradedPiece p (freeProP p X) 1} {j :
 
 end
 
-/-- **`π` carries the tail onto the next tail above degree zero**: for `j ≥ 1`,
-`T_{j+1}(ρ) = π(T_j(ρ))`, since `π` is additive on `gr_j(F)` and `π (π^j ξ_i) = π^{j+1} ξ_i`. -/
+/-- *$`\pi` carries the tail onto the next tail above degree zero*: for $`j \ge 1`,
+$`T_{j+1}(\rho) = \pi(T_j(\rho))`, since $`\pi` is additive on $`gr_j(F)` and
+`π (π^j ξ_i) = π^{j+1} ξ_i`. -/
 theorem basisModificationTail_succ (ρ : gradedPiece p (freeProP p X) 1) {j : ℕ} (hj : 1 ≤ j) :
     basisModificationTail p X ρ (j + 1) =
       (basisModificationTail p X ρ j).map
@@ -827,9 +850,9 @@ theorem basisModificationTail_succ (ρ : gradedPiece p (freeProP p X) 1) {j : �
   rw [basisModificationTail_def, basisModificationTail_def]
   exact gradedPowIterSpan_succ _ hj
 
-/-- **The dimension of the tail**: `dim T_j(ρ)` is the number of indices `i` whose coefficient
-`c_i` of `π ξ_i` in `ρ` vanishes, because the `π^j ξ_i` are linearly independent
-(`TauCeti.freeProP.linearIndependent_gradedPowIter_gradedMkZero_of`). -/
+/-- *The dimension of the tail*: $`\dim T_j(\rho)` is the number of indices $`i` whose coefficient
+$`c_i` of $`\pi \xi_i` in {lean}`ρ` vanishes, because the $`\pi^j \xi_i` are linearly independent
+({name}`TauCeti.freeProP.linearIndependent_gradedPowIter_gradedMkZero_of`). -/
 theorem finrank_basisModificationTail (ρ : gradedPiece p (freeProP p X) 1) (j : ℕ) :
     Module.finrank (ZMod p) (basisModificationTail p X ρ j) =
       Nat.card {i : X // (degreeOneBasis p X).repr ρ (Sum.inl i) = 0} := by

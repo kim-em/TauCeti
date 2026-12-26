@@ -12,66 +12,76 @@ public import TauCeti.Topology.LocallyConstant.Basic
 public import TauCeti.Topology.LocallyConstant.Compact
 import Mathlib.Topology.Separation.Connected
 import TauCeti.Topology.ContinuousMap.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant functions on topological groups
 
 The kernel of a homomorphism from a group with separately continuous multiplication is open exactly
-when the homomorphism is `1` near `1` (`MonoidHom.isOpen_ker_iff_eventually_eq_one`, with its
-additive form). Such a homomorphism whose kernel is open is locally constant, even when its codomain
-is only a `MulOneClass` (`MonoidHom.isLocallyConstant_of_isOpen_ker`, with its additive form). Open
-kernels are preserved by taking integer multiples of additive homomorphisms into an additive
-commutative group. On a compact group a homomorphism with open kernel has finite range
-(`MonoidHom.finite_range_of_isOpen_ker`), and when its codomain is a commutative monoid it has
-finite order (`MonoidHom.isOfFinOrder_of_isOpen_ker`). The image of a compact subgroup is finite
-when the kernel is open relative to it (`MonoidHom.finite_image_of_isOpen_preimage_ker`).
-Conversely, a continuous homomorphism to a `T₁` space with finite range has open kernel
-(`MonoidHom.isOpen_ker_of_finite_range`), so on a compact group the kernel is open exactly when the
-range is finite (`MonoidHom.isOpen_ker_iff_finite_range`). These criteria also have additive forms.
-The pointwise inverse of a locally constant homomorphism to a commutative group is locally constant
-(`IsLocallyConstant.monoidHom_inv`).
+when the homomorphism is $`1` near $`1` ({forward}`MonoidHom.isOpen_ker_iff_eventually_eq_one`, with
+its additive form). Such a homomorphism whose kernel is open is locally constant, even when its
+codomain is only a {name}`MulOneClass` ({forward}`MonoidHom.isLocallyConstant_of_isOpen_ker`, with
+its additive form). Open kernels are preserved by taking integer multiples of additive homomorphisms
+into an additive commutative group. On a compact group a homomorphism with open kernel has finite
+range ({forward}`MonoidHom.finite_range_of_isOpen_ker`), and when its codomain is a commutative
+monoid it has finite order ({forward}`MonoidHom.isOfFinOrder_of_isOpen_ker`). The image of a compact
+subgroup is finite when the kernel is open relative to it
+({forward}`MonoidHom.finite_image_of_isOpen_preimage_ker`). Conversely, a continuous homomorphism to
+a $`T_1` space with finite range has open kernel ({forward}`MonoidHom.isOpen_ker_of_finite_range`),
+so on a compact group the kernel is open exactly when the range is finite
+({forward}`MonoidHom.isOpen_ker_iff_finite_range`). These criteria also have additive forms. The
+pointwise inverse of a locally constant homomorphism to a commutative group is locally constant
+({forward}`IsLocallyConstant.monoidHom_inv`).
 
-A locally constant function `f : G → A` on a topological group is constant near each point, but
-the neighbourhood on which it is constant depends on the point. On a *compact* group the
-dependence disappears: there is a single open subgroup `V` with `f (x * v) = f x` for **every**
-`x : G` and every `v : V`. This file records that subgroup,
-`TauCeti.rightTranslationStabilizer f`, and its openness,
-`TauCeti.isOpen_rightTranslationStabilizer`. The same holds on any topological group for a
-locally constant function with compact support, which vanishes off a compact set
-(`TauCeti.isOpen_rightTranslationStabilizer_of_hasCompactSupport`). On an additive group the
-stabilizer is the subgroup of periods of `f`, `TauCeti.addRightTranslationStabilizer f`, so a
-locally constant compactly supported function is periodic under an open subgroup
-(`TauCeti.isOpen_addRightTranslationStabilizer_of_hasCompactSupport`). Both statements, and
+A locally constant function $`f : G \to A` on a topological group is constant near each point, but
+the neighbourhood on which it is constant depends on the point. On a _compact_ group the dependence
+disappears: there is a single open subgroup $`V` with $`f(x \cdot v) = f(x)` for *every* $`x : G`
+and every $`v : V`. This file records that subgroup, {forward}`TauCeti.rightTranslationStabilizer`
+of $`f`, and its openness, {forward}`TauCeti.isOpen_rightTranslationStabilizer`. The same holds on
+any topological group for a locally constant function with compact support, which vanishes off a
+compact set ({forward}`TauCeti.isOpen_rightTranslationStabilizer_of_hasCompactSupport`). On an
+additive group the stabilizer is the subgroup of periods of $`f`,
+{forward}`TauCeti.addRightTranslationStabilizer` of $`f`, so a locally constant compactly supported
+function is periodic under an open subgroup
+({forward}`TauCeti.isOpen_addRightTranslationStabilizer_of_hasCompactSupport`). Both statements, and
 invariance under small left translations
-(`TauCeti.eventually_forall_mul_left_eq_of_hasCompactSupport`), are cases of the invariance of a
-compactly supported locally constant function under any jointly continuous family of maps
-`act · g` with `act z 1 = z` and `act (act z g) g⁻¹ = z`, for `g` near `1`
-(`TauCeti.eventually_forall_apply_act_eq_of_hasCompactSupport`). Conversely, on any group with
-separately continuous multiplication, a function whose right-translation stabilizer is open is
-locally constant (`TauCeti.isLocallyConstant_of_isOpen_rightTranslationStabilizer`).
+({forward}`TauCeti.eventually_forall_mul_left_eq_of_hasCompactSupport`), are cases of the invariance
+of a compactly supported locally constant function under any jointly continuous family of maps
+$`\operatorname{act}(\cdot, g)` with $`\operatorname{act}(z, 1) = z` and
+$`\operatorname{act}(\operatorname{act}(z, g), g^{-1}) = z`, for $`g` near $`1`
+({forward}`TauCeti.eventually_forall_apply_act_eq_of_hasCompactSupport`). Conversely, on any group
+with separately continuous multiplication, a function whose right-translation stabilizer is open is
+locally constant ({forward}`TauCeti.isLocallyConstant_of_isOpen_rightTranslationStabilizer`).
 
 Uniform local constancy is what makes the coinduced module of locally constant equivariant maps a
-*discrete* `G`-module, its right-translation stabilizers being open. Since an open subgroup of a
+_discrete_ $`G`-module, its right-translation stabilizers being open. Since an open subgroup of a
 compact group contains an open normal subgroup, the locally constant functions on a compact group
-are exactly those factoring through a finite quotient `G ⧸ U`
-(`TauCeti.isLocallyConstant_iff_exists_comp_quotientMk_eq`), and on a profinite group such
+are exactly those factoring through a finite quotient $`G / U`
+({forward}`TauCeti.isLocallyConstant_iff_exists_comp_quotientMk_eq`), and on a profinite group such
 cylinder functions are dense among all continuous functions
-(`TauCeti.dense_setOf_comp_quotientMk`).
+({forward}`TauCeti.dense_setOf_comp_quotientMk`).
 
-The uniformity statement itself needs only a compact *set* `K ⊆ G` and continuous multiplication:
-`IsLocallyConstant.exists_isOpen_forall_mem_mul_right_eq` is that statement, uniform in the point
-`x ∈ K`, for the family `x ↦ f (x * σ p)`. The parameter map `σ` needs continuity only at the
-chosen point; no associativity, identity or inverse is needed.
+The uniformity statement itself needs only a compact _set_ $`K \subseteq G` and continuous
+multiplication: {forward}`IsLocallyConstant.exists_isOpen_forall_mem_mul_right_eq` is that
+statement, uniform in the point $`x \in K`, for the family $`x \mapsto f(x \cdot \sigma(p))`. The
+parameter map $`\sigma` needs continuity only at the chosen point; no associativity, identity or
+inverse is needed.
 
-`IsLocallyConstant.exists_isOpen_forall_mul_right_eq` specializes to a compact space.
+{forward}`IsLocallyConstant.exists_isOpen_forall_mul_right_eq` specializes to a compact space.
 
 ## Provenance
 
-`MonoidHom.isOfFinOrder_of_isOpen_ker` (and its additive form
-`AddMonoidHom.isOfFinAddOrder_of_isOpen_ker`) is adapted from
-`New.QZChar.isOfFinAddOrder_of_compactSpace` in `src/Lib/General/Groups/ProfiniteCharacters.lean`
-of grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
+{forward}`MonoidHom.isOfFinOrder_of_isOpen_ker` (and its additive form
+{forward}`AddMonoidHom.isOfFinAddOrder_of_isOpen_ker`) is adapted from
+the source's lemma that a character of a compact group has finite additive order in
+[src/Lib/General/Groups/ProfiniteCharacters.lean][ProfiniteCharacters] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
 Anthropic, PBC).
+
+[ProfiniteCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Groups/ProfiniteCharacters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -80,9 +90,9 @@ namespace MonoidHom
 
 variable {G A : Type*} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
 
-/-- The kernel of a homomorphism is open exactly when the homomorphism is `1` near `1`. -/
+/-- The kernel of a homomorphism is open exactly when the homomorphism is $`1` near $`1`. -/
 @[to_additive /-- The kernel of an additive homomorphism is open exactly when the homomorphism is
-`0` near `0`. -/]
+$`0` near $`0`. -/]
 theorem isOpen_ker_iff_eventually_eq_one [MulOneClass A] (χ : G →* A) :
     IsOpen (χ.ker : Set G) ↔ ∀ᶠ g in nhds (1 : G), χ g = 1 :=
   ⟨fun h ↦ h.mem_nhds χ.ker.one_mem, χ.ker.isOpen_of_mem_nhds⟩
@@ -105,11 +115,11 @@ theorem finite_range_of_isOpen_ker [CompactSpace G] [MulOneClass A] (χ : G →*
     (hχ : IsOpen (χ.ker : Set G)) : (Set.range χ).Finite :=
   (χ.isLocallyConstant_of_isOpen_ker hχ).range_finite
 
-/-- Let `I` be a compact subgroup of a group with separately continuous multiplication. If the
-kernel of a homomorphism is open relative to `I`, then the image of `I` is finite. -/
-@[to_additive /-- Let `I` be a compact additive subgroup of an additive group with separately
-continuous addition. If the kernel of an additive homomorphism is open relative to `I`, then the
-image of `I` is finite. -/]
+/-- Let {lean}`I` be a compact subgroup of a group with separately continuous multiplication. If the
+kernel of a homomorphism is open relative to {lean}`I`, then the image of {lean}`I` is finite. -/
+@[to_additive /-- Let {lean}`I` be a compact additive subgroup of an additive group with separately
+continuous addition. If the kernel of an additive homomorphism is open relative to {lean}`I`, then
+the image of {lean}`I` is finite. -/]
 theorem finite_image_of_isOpen_preimage_ker [MulOneClass A] (χ : G →* A)
     {I : Subgroup G} (hI : IsCompact (I : Set G))
     (hχ : IsOpen (((↑) : I → G) ⁻¹' (χ.ker : Set G))) : (χ '' (I : Set G)).Finite := by
@@ -134,20 +144,20 @@ theorem isOfFinOrder_of_isOpen_ker [CompactSpace G] [CommMonoid A] (χ : G →* 
   simpa [MonoidHom.mem_ker] using χ.ker.pow_index_mem g
 
 omit [SeparatelyContinuousMul G] in
-/-- A continuous homomorphism to a `T₁` space with finite range has open kernel. -/
-@[to_additive /-- A continuous additive homomorphism to a `T₁` space with finite range has open
+/-- A continuous homomorphism to a $`T_1` space with finite range has open kernel. -/
+@[to_additive /-- A continuous additive homomorphism to a $`T_1` space with finite range has open
 kernel. -/]
 theorem isOpen_ker_of_finite_range [MulOneClass A] [TopologicalSpace A] [T1Space A]
     (χ : G →* A) (hχ : Continuous χ) (hfin : (Set.range χ).Finite) :
     IsOpen (χ.ker : Set G) :=
   (IsLocallyConstant.of_continuous_of_finite_range hχ hfin).isOpen_fiber 1
 
-/-- A continuous homomorphism from a compact group to a `T₁` space has open kernel exactly when
-its range is finite. Compactness is needed for the forward direction: the identity of `ℤ` with
-the discrete topology has open kernel and infinite range. The `T₁` condition is needed for the
-converse: the identity of a two-element group with the indiscrete topology has finite range and a
-kernel that is not open. -/
-@[to_additive /-- A continuous additive homomorphism from a compact additive group to a `T₁` space
+/-- A continuous homomorphism from a compact group to a $`T_1` space has open kernel exactly when
+its range is finite. Compactness is needed for the forward direction: the identity of $`\mathbb{Z}`
+with the discrete topology has open kernel and infinite range. The $`T_1` condition is needed for
+the converse: the identity of a two-element group with the indiscrete topology has finite range and
+a kernel that is not open. -/
+@[to_additive /-- A continuous additive homomorphism from a compact additive group to a $`T_1` space
 has open kernel exactly when its range is finite. -/]
 theorem isOpen_ker_iff_finite_range [CompactSpace G] [MulOneClass A] [TopologicalSpace A]
     [T1Space A] (χ : G →* A) (hχ : Continuous χ) :
@@ -178,13 +188,15 @@ namespace IsLocallyConstant
 
 variable {G : Type*} [Mul G] [TopologicalSpace G] [ContinuousMul G] {A : Type*}
 
-/-- For a locally constant `f` on a space with continuous multiplication and a compact set `K`,
-a family of right translations `σ : P → G` continuous at `p₀` leaves `x ↦ f (x * σ p)` unchanged
-on a neighbourhood of `p₀`, uniformly in `x ∈ K`. Only `K` must be compact; no group structure
-or continuity of `σ` away from `p₀` is needed. -/
-@[to_additive /-- For a locally constant `f` on a space with continuous addition and a compact set
-`K`, a family of right translations `σ : P → G` continuous at `p₀` leaves `x ↦ f (x + σ p)`
-unchanged on a neighbourhood of `p₀`, uniformly in `x ∈ K`. -/]
+/-- For a locally constant {lean}`f` on a space with continuous multiplication and a compact set
+{lean}`K`, a family of right translations $`\sigma : P \to G` continuous at {lean}`p₀` leaves
+$`x \mapsto f(x \cdot \sigma(p))` unchanged on a neighbourhood of {lean}`p₀`, uniformly in
+$`x \in K`. Only {lean}`K` must be compact; no group structure or continuity of {lean}`σ` away from
+{lean}`p₀` is needed. -/
+@[to_additive /-- For a locally constant {lean}`f` on a space with continuous addition and a compact
+set {lean}`K`, a family of right translations $`\sigma : P \to G` continuous at {lean}`p₀` leaves
+$`x \mapsto f(x + \sigma(p))` unchanged on a neighbourhood of {lean}`p₀`, uniformly in $`x \in K`.
+-/]
 theorem exists_isOpen_forall_mem_mul_right_eq
     {f : G → A} (hf : IsLocallyConstant f) {K : Set G} (hK : IsCompact K) {P : Type*}
     [TopologicalSpace P] {σ : P → G} (p₀ : P) (hσ : ContinuousAt σ p₀) :
@@ -197,8 +209,9 @@ theorem exists_isOpen_forall_mem_mul_right_eq
     mem_nhds_iff.mp (hσ.preimage_mem_nhds (hVopen.mem_nhds hVσ))
   exact ⟨W, hWopen, hWp₀, fun p hp x hx ↦ hV (σ p) (hWV hp) x hx⟩
 
-/-- On a compact space with continuous multiplication, a family of right translations continuous
-at `p₀` leaves a locally constant `f` unchanged near `p₀`, uniformly in the translated point. -/
+/-- On a compact space with continuous multiplication, a family of right translations continuous at
+{lean}`p₀` leaves a locally constant {lean}`f` unchanged near {lean}`p₀`, uniformly in the
+translated point. -/
 theorem exists_isOpen_forall_mul_right_eq [CompactSpace G]
     {f : G → A} (hf : IsLocallyConstant f) {P : Type*} [TopologicalSpace P] {σ : P → G}
     (p₀ : P) (hσ : ContinuousAt σ p₀) :
@@ -211,13 +224,13 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] {A : Type*}
 
-/-- The **right-translation stabilizer** of `f : G → A`: the subgroup of those `g` with
-`f (x * g) = f x` for every `x : G`. For a locally constant `f` on a compact group it is open
-(`TauCeti.isOpen_rightTranslationStabilizer`), which is the sense in which `f` is *uniformly*
-locally constant. -/
-@[to_additive addRightTranslationStabilizer /-- The **additive right-translation stabilizer** of
-`f : G → A`: the additive subgroup of the periods `g` of `f`, those with `f (x + g) = f x` for every
-`x : G`. -/]
+/-- The *right-translation stabilizer* of $`f : G \to A`: the subgroup of those $`g` with
+$`f(x \cdot g) = f(x)` for every $`x : G`. For a locally constant {lean}`f` on a compact group it is
+open ({forward}`TauCeti.isOpen_rightTranslationStabilizer`), which is the sense in which {lean}`f`
+is _uniformly_ locally constant. -/
+@[to_additive addRightTranslationStabilizer /-- The *additive right-translation stabilizer* of
+$`f : G \to A`: the additive subgroup of the periods $`g` of {lean}`f`, those with
+$`f(x + g) = f(x)` for every $`x : G`. -/]
 def rightTranslationStabilizer (f : G → A) : Subgroup G where
   carrier := {g | ∀ x : G, f (x * g) = f x}
   one_mem' x := by rw [mul_one]
@@ -237,7 +250,7 @@ theorem rightTranslationStabilizer_le_comp {B : Type*} (f : G → A) (a : A → 
     simp only [Function.comp_apply, mem_rightTranslationStabilizer.1 hu g]
 
 /-- A function whose right-translation stabilizer is open is locally constant: it is constant on
-the open neighbourhood `x U` of each point `x`, where `U` is the stabilizer. -/
+the open neighbourhood $`xU` of each point $`x`, where $`U` is the stabilizer. -/
 theorem isLocallyConstant_of_isOpen_rightTranslationStabilizer [TopologicalSpace G]
     [SeparatelyContinuousMul G] {f : G → A} (hf : IsOpen (rightTranslationStabilizer f : Set G)) :
     IsLocallyConstant f := by
@@ -247,9 +260,9 @@ theorem isLocallyConstant_of_isOpen_rightTranslationStabilizer [TopologicalSpace
   filter_upwards [hU.mem_nhds (by simp [one_mem])] with y hy
   simpa using mem_rightTranslationStabilizer.1 hy x
 
-/-- A locally constant function on a compact topological group is *uniformly* locally constant:
-its right-translation stabilizer is an open subgroup, so a single open neighbourhood of `1` makes
-`f (x * g) = f x` hold for every `x` simultaneously. -/
+/-- A locally constant function on a compact topological group is _uniformly_ locally constant:
+its right-translation stabilizer is an open subgroup, so a single open neighbourhood of $`1` makes
+$`f(x \cdot g) = f(x)` hold for every $`x` simultaneously. -/
 theorem isOpen_rightTranslationStabilizer [TopologicalSpace G] [ContinuousMul G]
     [CompactSpace G] {f : G → A} (hf : IsLocallyConstant f) :
     IsOpen (rightTranslationStabilizer f : Set G) := by
@@ -260,15 +273,17 @@ theorem isOpen_rightTranslationStabilizer [TopologicalSpace G] [ContinuousMul G]
     fun g hg x => ?_)
   simpa using hV g hg x
 
-/-- **Uniform invariance of a test function under small translations.** Let `act : Z → G → Z` be
-jointly continuous with `act z 1 = z` and `act (act z g) g⁻¹ = z`, for instance a continuous right
-action. A locally constant function with compact support on `Z` is invariant under `act · g`,
-uniformly in the point, for all `g` near `1`. -/
-@[to_additive eventually_forall_apply_addAct_eq_of_hasCompactSupport /-- **Uniform invariance of a
-test function under small translations.** Let `act : Z → G → Z` be jointly continuous with
-`act z 0 = z` and `act (act z g) (-g) = z`, for instance a continuous additive right action. A
-locally constant function with compact support on `Z` is invariant under `act · g`, uniformly in the
-point, for all `g` near `0`. -/]
+/-- *Uniform invariance of a test function under small translations.* Let {lean}`act : Z → G → Z` be
+jointly continuous with $`\operatorname{act}(z, 1) = z` and
+$`\operatorname{act}(\operatorname{act}(z, g), g^{-1}) = z`, for instance a continuous right action.
+A locally constant function with compact support on {lean}`Z` is invariant under
+$`\operatorname{act}(\cdot, g)`, uniformly in the point, for all $`g` near $`1`. -/
+@[to_additive eventually_forall_apply_addAct_eq_of_hasCompactSupport /-- *Uniform invariance of a
+test function under small translations.* Let {lean}`act : Z → G → Z` be jointly continuous with
+$`\operatorname{act}(z, 0) = z` and $`\operatorname{act}(\operatorname{act}(z, g), -g) = z`, for
+instance a continuous additive right action. A locally constant function with compact support on
+{lean}`Z` is invariant under $`\operatorname{act}(\cdot, g)`, uniformly in the point, for all $`g`
+near $`0`. -/]
 theorem eventually_forall_apply_act_eq_of_hasCompactSupport [TopologicalSpace G] [ContinuousInv G]
     {Z : Type*} [TopologicalSpace Z] [Zero A] {f : Z → A} (hf : IsLocallyConstant f)
     (hfc : HasCompactSupport f) {act : Z → G → Z} (hact : Continuous (Function.uncurry act))
@@ -289,11 +304,11 @@ theorem eventually_forall_apply_act_eq_of_hasCompactSupport [TopologicalSpace G]
   · simpa [hone, hinv] using (hV g⁻¹ hg' _ hzg).symm
   rw [image_eq_zero_of_notMem_tsupport hz, image_eq_zero_of_notMem_tsupport hzg]
 
-/-- A locally constant function with compact support on a topological group is *uniformly*
+/-- A locally constant function with compact support on a topological group is _uniformly_
 locally constant: its right-translation stabilizer is an open subgroup. The group need not be
 compact, since the function vanishes off its compact support. -/
 @[to_additive isOpen_addRightTranslationStabilizer_of_hasCompactSupport /-- A locally constant
-function with compact support on a topological additive group is *uniformly* locally constant: its
+function with compact support on a topological additive group is _uniformly_ locally constant: its
 additive subgroup of periods is open. -/]
 theorem isOpen_rightTranslationStabilizer_of_hasCompactSupport [TopologicalSpace G]
     [IsTopologicalGroup G] [Zero A] {f : G → A} (hf : IsLocallyConstant f)
@@ -303,9 +318,9 @@ theorem isOpen_rightTranslationStabilizer_of_hasCompactSupport [TopologicalSpace
       mem_rightTranslationStabilizer.2 hg
 
 /-- A locally constant function with compact support on a topological group is invariant under left
-translation by every `g` near `1`, uniformly in the point. -/
+translation by every $`g` near $`1`, uniformly in the point. -/
 @[to_additive /-- A locally constant function with compact support on a topological additive group
-is invariant under left translation by every `g` near `0`, uniformly in the point. -/]
+is invariant under left translation by every $`g` near $`0`, uniformly in the point. -/]
 theorem eventually_forall_mul_left_eq_of_hasCompactSupport [TopologicalSpace G]
     [IsTopologicalGroup G] [Zero A] {f : G → A} (hf : IsLocallyConstant f)
     (hfc : HasCompactSupport f) : ∀ᶠ g in nhds (1 : G), ∀ x, f (g * x) = f x :=
@@ -349,10 +364,10 @@ theorem isLocallyConstant_iff_exists_comp_quotientMk_eq {A : Type*} {f : G → A
 
 variable [TotallyDisconnectedSpace G]
 
-/-- **Density of cylinder functions.** On a profinite group, the continuous functions that factor
-through the quotient by some open normal subgroup are dense in `C(G, R)` for every topological
-space `R`, with the compact-open topology. When `R` is a uniform space, this is the topology of
-uniform convergence. -/
+/-- *Density of cylinder functions.* On a profinite group, the continuous functions that factor
+through the quotient by some open normal subgroup are dense in $`C(G, R)` for every topological
+space {lean}`R`, with the compact-open topology. When {lean}`R` is a uniform space, this is the
+topology of uniform convergence. -/
 theorem dense_setOf_comp_quotientMk (R : Type*) [TopologicalSpace R] :
     Dense {F : C(G, R) |
       ∃ (U : OpenNormalSubgroup G) (g : G ⧸ U.toSubgroup → R), g ∘ (↑) = F} := by

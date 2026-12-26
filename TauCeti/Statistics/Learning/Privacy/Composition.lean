@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Statistics.Learning.Privacy.Basic
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential privacy: basic composition
 
-Two randomized algorithms on data sets of `n` records are run adaptively: the first releases
-`y ∼ M₁ D`, and the second, seeing `y`, releases `z ∼ M₂ D y`. The joint release is the
-composition-product `M₁ D ⊗ₘ M₂ D`, a measure on pairs `(y, z)`. If `M₁` is
-`(ε₁, δ₁)`-differentially private and, for every first release `y`, the second stage
-`D ↦ M₂ D y` is `(ε₂, δ₂)`-differentially private, then the joint release is
-`(ε₁ + ε₂, δ₁ + δ₂)`-differentially private (Dwork–Roth, *The algorithmic foundations of
-differential privacy*, 2014, Thm 3.16, p. 43, and its adaptive form Thm B.1, p. 267).
+Two randomized algorithms on data sets of $`n` records are run adaptively: the first releases
+$`y \sim M_1 D`, and the second, seeing $`y`, releases $`z \sim M_2 D y`. The joint release is the
+composition-product $`M_1(D) \otimes_m M_2(D)`, a measure on pairs $`(y, z)`. If $`M_1` is
+$`(\varepsilon_1, \delta_1)`-differentially private and, for every first release $`y`, the second
+stage $`D \mapsto M_2 D y` is $`(\varepsilon_2, \delta_2)`-differentially private, then the joint
+release is $`(\varepsilon_1 + \varepsilon_2, \delta_1 + \delta_2)`-differentially private
+(Dwork–Roth, *The algorithmic foundations of differential privacy*, 2014, Thm 3.16, p. 43, and its
+adaptive form Thm B.1, p. 267).
 
-For an event `A` of pairs with sections `A_y`, the second-stage probability `M₂ D y A_y` is at most
-`min(1, e^ε₂ M₂ D' y A_y) + δ₂`; the truncated function takes values in `[0, 1]`, so the function
-form of the privacy inequality (`TauCeti.IsDifferentiallyPrivate.lintegral_le`) for `M₁` compares
-its integrals against `M₁ D` and `M₁ D'`, paying `δ₁` once.
+For an event $`A` of pairs with sections $`A_y`, the second-stage probability $`M_2 D y A_y` is at
+most $`\min(1, e^{\varepsilon}_2 M_2 D' y A_y) + \delta_2`; the truncated function takes values in
+$`[0, 1]`, so the function form of the privacy inequality
+({name}`TauCeti.IsDifferentiallyPrivate.lintegral_le`) for $`M_1` compares its integrals against
+$`M_1 D` and $`M_1 D'`, paying $`\delta_1` once.
 
 ## Main results
 
-* `TauCeti.isDifferentiallyPrivate_compProd`: basic adaptive composition of two private
+* {forward}`TauCeti.isDifferentiallyPrivate_compProd`: basic adaptive composition of two private
   algorithms; the privacy parameters add.
 
-The proof is adapted from `CKSD.isDifferentiallyPrivate_compProd` in lean-CKSD
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Learning/Privacy/Basic.lean`, which is
+The proof is adapted from the CKSD composition theorem for the composition-product in lean-CKSD
+({url}`https://github.com/bjbraams/lean-CKSD`), file CKSD/Learning/Privacy/Basic.lean, which is
 stated for kernels and an arbitrary neighbour relation; its layer-cake stage is
-`TauCeti.IsDifferentiallyPrivate.lintegral_le`.
+{name}`TauCeti.IsDifferentiallyPrivate.lintegral_le`.
 -/
 
 public section
@@ -44,12 +49,12 @@ namespace TauCeti
 
 variable {X Y₁ Y₂ : Type*} [DecidableEq X] [MeasurableSpace Y₁] [MeasurableSpace Y₂] {n : ℕ}
 
-/-- **Basic composition** (Dwork–Roth, Thm 3.16 and Thm B.1). Let `M₁` be an
-`(ε₁, δ₁)`-differentially private algorithm with probability measures as values, and let `M₂`
-assign to each data set a Markov kernel (or the zero kernel) from first releases to second
-releases, such that `D ↦ M₂ D y` is `(ε₂, δ₂)`-differentially private for every first release `y`.
-Then the adaptive joint release `D ↦ M₁ D ⊗ₘ M₂ D` is `(ε₁ + ε₂, δ₁ + δ₂)`-differentially
-private. -/
+/-- *Basic composition* (Dwork–Roth, Thm 3.16 and Thm B.1). Let {lean}`M₁` be an
+$`(\varepsilon_1, \delta_1)`-differentially private algorithm with probability measures as values,
+and let {lean}`M₂` assign to each data set a Markov kernel (or the zero kernel) from first releases
+to second releases, such that $`D \mapsto M_2 D y` is $`(\varepsilon_2, \delta_2)`-differentially
+private for every first release $`y`. Then the adaptive joint release {lean}`fun D ↦ M₁ D ⊗ₘ M₂ D`
+is $`(\varepsilon_1 + \varepsilon_2, \delta_1 + \delta_2)`-differentially private. -/
 theorem isDifferentiallyPrivate_compProd (M₁ : (Fin n → X) → Measure Y₁)
     (hM₁ : ∀ D, IsProbabilityMeasure (M₁ D)) (M₂ : (Fin n → X) → Kernel Y₁ Y₂)
     (hM₂ : ∀ D, IsZeroOrMarkovKernel (M₂ D)) (ε₁ ε₂ δ₁ δ₂ : ℝ)

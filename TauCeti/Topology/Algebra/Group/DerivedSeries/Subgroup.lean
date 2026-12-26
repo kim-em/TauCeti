@@ -6,35 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.DerivedSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The closed derived series of a subgroup above `G^[m]`
+# The closed derived series of a subgroup above $`G^m`
 
-Let `H` be a subgroup of a topological group `G` containing the `m`-th closed derived subgroup
-`G^[m]`. Then the closed derived series of `G` lies, with a shift by `m`, in the closed derived
-series of `H` computed in `H`: `G^[m + n] ≤ H^[n]` for every `n`
-(`TauCeti.closedDerivedSeries_add_le`). The shift cannot be dropped: for `G = S₃` discrete and
-`H = A₃ = G^[1]`, one has `H^[1] = ⊥` while `G^[1] = A₃`.
+Let $`H` be a subgroup of a topological group $`G` containing the $`m`-th closed derived subgroup
+$`G^m`. Then the closed derived series of $`G` lies, with a shift by $`m`, in the closed derived
+series of $`H` computed in $`H`: $`G^{[m+n]} \le H^{[n]}` for every $`n`
+({forward}`TauCeti.closedDerivedSeries_add_le`). The shift cannot be dropped: for $`G = S_3`
+discrete and $`H = A_3 = G^{[1]}`, one has $`H^{[1]} = \bot` while {forward_lean}`G^[1] = A₃`.
 
-Consequently the `n`-step solvable quotient of `H` only depends on the image `H'` of `H` in the
-`(m + n)`-step solvable quotient `G^{m+n} = G ⧸ G^[m + n]`: for `H` compact (for instance `G`
-compact and `H` closed), the projection `H → H'` induces an isomorphism of topological groups
-`H^n ≃ₜ* H'^n` (`TauCeti.SolvableQuotient.subgroupMapEquiv`). For `G` an absolute Galois group
-`G_K` and `H` the absolute Galois group of a finite separable extension `L` of `K`, read as an open
-subgroup of `G_K` containing `G_K^[m]`, this identifies the `n`-step solvable quotient of `G_L` with
-the `n`-step solvable quotient of the image of `G_L` in `G_K^{m+n}`; this is how the `m`-step
-solvable anabelian theorems pass to finite extensions [Hyeon 2025, Lem. 2.3(2)].
+Consequently the $`n`-step solvable quotient of $`H` only depends on the image $`H'` of $`H` in the
+$`(m + n)`-step solvable quotient $`G^{m+n} = G / G^{[m+n]}`: for $`H` compact (for instance $`G`
+compact and $`H` closed), the projection $`H \to H'` induces an isomorphism of topological groups
+$`H^n \simeq_{\mathrm{t}*} H'^n` ({forward}`TauCeti.SolvableQuotient.subgroupMapEquiv`). For $`G` an
+absolute Galois group $`G_K` and $`H` the absolute Galois group of a finite separable extension $`L`
+of $`K`, read as an open subgroup of $`G_K` containing $`G_K^m`, this identifies the $`n`-step
+solvable quotient of $`G_L` with the $`n`-step solvable quotient of the image of $`G_L` in
+$`G_K^{m+n}`; this is how the $`m`-step solvable anabelian theorems pass to finite extensions
+\[Hyeon 2025, Lem. 2.3(2)\].
 
 ## Main results
 
-* `TauCeti.closedDerivedSeries_add_le`: `G^[m + n] ≤ H^[n]`, read in `G` through `H.subtype`.
-* `TauCeti.closedDerivedSeries_subgroupOf_le`: the same inclusion, read in `H`.
-* `TauCeti.SolvableQuotient.subgroupMapEquiv`: the isomorphism `H^n ≃ₜ* H'^n` for `H` compact.
+* {forward}`TauCeti.closedDerivedSeries_add_le`: $`G^{[m+n]} \le H^{[n]}`, read in $`G` through
+  {name}`Subgroup.subtype` of $`H`.
+* {forward}`TauCeti.closedDerivedSeries_subgroupOf_le`: the same inclusion, read in $`H`.
+* {forward}`TauCeti.SolvableQuotient.subgroupMapEquiv`: the isomorphism
+  $`H^n \simeq_{\mathrm{t}*} H'^n` for $`H` compact.
 
 ## References
 
-* S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local fields*,
-  J. London Math. Soc. (2) **112** (2025), e70402, Lem. 2.3.
+* S.-H. Hyeon, _The m-step solvable anabelian geometry of mixed-characteristic local fields_,
+  J. London Math. Soc. (2) *112* (2025), e70402, Lem. 2.3.
 -/
 
 public section
@@ -48,9 +54,9 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 include hm
 
-/-- **The closed derived series above a subgroup** [Hyeon 2025, Lem. 2.3(1)]. If a subgroup `H`
-contains `G^[m]`, then `G^[m + n]` lies in the `n`-th closed derived subgroup of `H`, computed in
-`H` and read in `G`. -/
+/-- *The closed derived series above a subgroup* \[Hyeon 2025, Lem. 2.3(1)\]. If a subgroup
+{lean}`H` contains $`G^m`, then {forward_lean}`G^[m + n]` lies in the {lean}`n`-th closed derived
+subgroup of {lean}`H`, computed in {lean}`H` and read in {lean}`G`. -/
 theorem closedDerivedSeries_add_le (n : ℕ) :
     closedDerivedSeries G (m + n) ≤ (closedDerivedSeries H n).map H.subtype := by
   induction n with
@@ -68,8 +74,8 @@ theorem closedDerivedSeries_add_le (n : ℕ) :
     rw [topologicalClosure_coe, closure_subtype]
     exact closure_mono hle hx
 
-/-- If a subgroup `H` contains `G^[m]`, then the elements of `H` lying in `G^[m + n]` lie in the
-`n`-th closed derived subgroup of `H`. -/
+/-- If a subgroup {lean}`H` contains $`G^m`, then the elements of {lean}`H` lying in
+{forward_lean}`G^[m + n]` lie in the {lean}`n`-th closed derived subgroup of {lean}`H`. -/
 theorem closedDerivedSeries_subgroupOf_le (n : ℕ) :
     (closedDerivedSeries G (m + n)).subgroupOf H ≤ closedDerivedSeries H n := by
   intro x hx
@@ -80,9 +86,9 @@ namespace SolvableQuotient
 
 variable [CompactSpace H]
 
-/-- For a compact subgroup `H` of `G` containing `G^[m]`, with image `H'` in the solvable quotient
-`G^{m+n}`, the projection `H → H'` induces an isomorphism of topological groups `H^n ≃ₜ* H'^n`
-[Hyeon 2025, Lem. 2.3(1)]. -/
+/-- For a compact subgroup {lean}`H` of {lean}`G` containing $`G^m`, with image $`H'` in the
+solvable quotient $`G^{m+n}`, the projection $`H \to H'` induces an isomorphism of topological
+groups $`H^n \simeq_{\mathrm{t}*} H'^n` \[Hyeon 2025, Lem. 2.3(1)\]. -/
 noncomputable def subgroupMapEquiv (n : ℕ) :
     SolvableQuotient H n ≃ₜ*
       SolvableQuotient (H.map (QuotientGroup.mk' (closedDerivedSeries G (m + n)))) n :=
@@ -95,7 +101,7 @@ noncomputable def subgroupMapEquiv (n : ℕ) :
       rw [ker_subgroupMap, QuotientGroup.ker_mk']
       exact closedDerivedSeries_subgroupOf_le hm n)
 
-/-- `subgroupMapEquiv hm n` sends the class of `x : H` to the class of its image in `H'`. -/
+/-- {lean}`subgroupMapEquiv hm n` sends the class of $`x : H` to the class of its image in $`H'`. -/
 @[simp]
 theorem subgroupMapEquiv_mk (n : ℕ) (x : H) :
     subgroupMapEquiv hm n (x : SolvableQuotient H n) =
@@ -103,8 +109,8 @@ theorem subgroupMapEquiv_mk (n : ℕ) (x : H) :
         SolvableQuotient (H.map (QuotientGroup.mk' (closedDerivedSeries G (m + n)))) n) :=
   mapEquivOfKerLE_mk _ _ _ x
 
-/-- The inverse of `subgroupMapEquiv hm n` sends the class of the image of `x : H` in `H'` to
-the class of `x`. -/
+/-- The inverse of {lean}`subgroupMapEquiv hm n` sends the class of the image of $`x : H` in $`H'`
+to the class of {lean}`x`. -/
 @[simp]
 theorem subgroupMapEquiv_symm_mk (n : ℕ) (x : H) :
     (subgroupMapEquiv hm n).symm

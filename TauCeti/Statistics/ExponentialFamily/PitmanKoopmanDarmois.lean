@@ -8,21 +8,22 @@ module
 public import TauCeti.Statistics.Experiments.Density
 import TauCeti.MeasureTheory.Function.Monovary
 
+set_option doc.verso true
+
 /-!
 # The Pitman–Koopman–Darmois theorem with monotone sufficient statistics
 
 Suppose a family of σ-finite measures is mutually absolutely continuous with a σ-finite reference
-measure. For infinitely many sample sizes, suppose there is a single real statistic, common to
-all parameters, through which each sample density factors monotonically. Then the
-one-observation densities have exponential form: they are `C * exp (a * T)` for one measurable
-statistic `T`, with parameter-dependent constants `C > 0` and `a`. When the model laws and the
-reference measure are probability measures, this says that the model is a one-parameter
-exponential family.
+measure. For infinitely many sample sizes, suppose there is a single real statistic, common to all
+parameters, through which each sample density factors monotonically. Then the one-observation
+densities have exponential form: they are $`C \cdot \exp (a \cdot T)` for one measurable statistic
+$`T`, with parameter-dependent constants $`C > 0` and $`a`. When the model laws and the reference
+measure are probability measures, this says that the model is a one-parameter exponential family.
 
 The common statistic at a given sample size must be independent of the parameter. It may change
 with the sample size, and no measurability assumption on the parameter space is needed. In fact,
 the sample statistics themselves need not be measurable: their compositions giving the densities
-are measurable by the density hypothesis. The set of sample sizes need not contain `1`.
+are measurable by the density hypothesis. The set of sample sizes need not contain $`1`.
 
 We take logarithms of the positive densities, turning product densities into sums. The sums of
 any two log densities vary together almost everywhere, since both densities are nondecreasing
@@ -33,7 +34,7 @@ suffices.
 
 ## References
 
-* J. Pfanzagl, *Parametric Statistical Theory*, de Gruyter (1994), Theorem 1.7.16,
+* J. Pfanzagl, _Parametric Statistical Theory_, de Gruyter (1994), Theorem 1.7.16,
   pp. 36–37 (after Borges and Pfanzagl).
 -/
 
@@ -45,8 +46,8 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- A positive density of `P` gives a positive density of the sample law, whose logarithm is the
-sum of the log densities of the observations. -/
+/-- A positive density of {lean}`P` gives a positive density of the sample law, whose logarithm is
+the sum of the log densities of the observations. -/
 private theorem HasDensity.ae_pos_and_sum_log_eq {μ P : Measure X} [SigmaFinite μ]
     {f : X → ℝ} (hf : HasDensity P μ f) (hfpos : ∀ᵐ x ∂μ, 0 < f x) {n : ℕ}
     {F : (Fin n → X) → ℝ}
@@ -60,8 +61,8 @@ private theorem HasDensity.ae_pos_and_sum_log_eq {μ P : Measure X} [SigmaFinite
   rw [← hx, ← Real.log_prod fun i _ ↦ (hxp i).ne']
   exact ⟨prod_pos fun i _ ↦ hxp i, rfl⟩
 
-/-- If two positive densities have sample densities that are nondecreasing functions of one
-common statistic `T` at sample size `n`, the sample sums of their logarithms vary together
+/-- If two positive densities have sample densities that are nondecreasing functions of one common
+statistic {lean}`T` at sample size {lean}`n`, the sample sums of their logarithms vary together
 almost everywhere. -/
 theorem HasDensity.ae_sub_mul_sub_sum_log_nonneg_of_monotone {μ P Q : Measure X}
     [SigmaFinite μ] {f g : X → ℝ}
@@ -88,11 +89,11 @@ theorem HasDensity.ae_sub_mul_sub_sum_log_nonneg_of_monotone {μ P Q : Measure X
   rw [hxf.2, hyf.2, hxg.2, hyg.2]
   exact (hlogF.monovaryOn hlogG).sub_mul_sub_nonneg ⟨hxf.1, hxg.1⟩ ⟨hyf.1, hyg.1⟩
 
-/-- **Pitman–Koopman–Darmois, monotone version.** If, for infinitely many sample sizes, all sample
+/-- *Pitman–Koopman–Darmois, monotone version.* If, for infinitely many sample sizes, all sample
 densities factor monotonically through one common statistic, every model law has a density of
-exponential form `C * exp (a * T)` in one measurable real statistic `T`. The densities are
-relative to a σ-finite reference measure mutually absolutely continuous with every model law; for
-probability measures this is a one-parameter exponential family. No sample size, including `1`,
+exponential form $`C \cdot \exp (a \cdot T)` in one measurable real statistic $`T`. The densities
+are relative to a σ-finite reference measure mutually absolutely continuous with every model law;
+for probability measures this is a one-parameter exponential family. No sample size, including $`1`,
 is required to belong to the infinite set. -/
 theorem exists_exponential_family_of_monotone_sufficient_statistics {Θ : Type*}
     (P : Θ → Measure X) [∀ θ, SigmaFinite (P θ)] (P₀ : Measure X)

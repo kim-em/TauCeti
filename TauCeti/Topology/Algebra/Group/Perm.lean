@@ -10,14 +10,16 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
 
+set_option doc.verso true
+
 /-!
 # Permutation groups of discrete spaces
 
 For every topological space, the permutation type carries the topology induced by
-`σ ↦ (σ, σ⁻¹)` in the product of two function spaces with their pointwise-convergence topologies.
-For a discrete carrier, this is a group topology and the embedding is closed. Consequently the
-permutation group of a countable discrete space is Polish; in particular this constructs the
-infinite symmetric group on `ℕ` as a Polish group.
+$`\sigma \mapsto (\sigma, \sigma^{-1})` in the product of two function spaces with their
+pointwise-convergence topologies. For a discrete carrier, this is a group topology and the embedding
+is closed. Consequently the permutation group of a countable discrete space is Polish; in particular
+this constructs the infinite symmetric group on $`\mathbb{N}` as a Polish group.
 
 For a discrete carrier, finite pointwise stabilizers form a neighbourhood basis at the identity.
 The inverse coordinate adds no open sets: continuity of a family of permutations is equivalent
@@ -26,7 +28,7 @@ action on structures. Stabilizers are closed whenever the carrier is T₁.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, §9 (the infinite symmetric group).
+* A. S. Kechris, _Classical Descriptive Set Theory_, §9 (the infinite symmetric group).
 -/
 
 public section

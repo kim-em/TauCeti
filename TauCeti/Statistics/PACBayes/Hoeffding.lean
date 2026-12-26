@@ -8,31 +8,33 @@ module
 public import Mathlib.Probability.Moments.SubGaussian
 public import TauCeti.Statistics.PACBayes.Risk
 
+set_option doc.verso true
+
 /-!
 # Hoeffding's exponential moment bound for the empirical risk
 
-For a loss with values in `[0, 1]` at a hypothesis `θ` and an i.i.d. sample of size `n ≥ 1`, the
-deviation of the empirical risk from the risk has a sub-Gaussian moment generating function with
-parameter `1 / (4n)`, so for every real `β`
-`E exp (β (risk − empirical risk)) ≤ exp (β² / (8n))`, and likewise with the two risks exchanged.
-These are the exponential moment bounds for a single hypothesis that, combined with the
-PAC-Bayesian change of measure inequality `TauCeti.measure_exists_integral_gt_klDiv_add_log_le`,
-give Catoni's bound at a fixed inverse temperature.
-By Fubini's theorem the first bound also holds for the average of the exponential moment over a
-probability measure on hypotheses fixed before the sample; this averaged bound feeds the oracle
-inequality in expectation for the Gibbs posterior,
-`TauCeti.PACBayes.integral_risk_gibbsPosterior_le`.
+For a loss with values in $`[0, 1]` at a hypothesis $`\theta` and an i.i.d. sample of size
+$`n \ge 1`, the deviation of the empirical risk from the risk has a sub-Gaussian moment generating
+function with parameter $`1 / (4n)`, so for every real $`\beta`
+$`\mathbb{E}\exp(\beta(\operatorname{risk} - \operatorname{empirical\ risk})) \le \exp(\beta^2 / (8n))`,
+and likewise with the two risks exchanged. These are the exponential moment bounds for a single
+hypothesis that, combined with the PAC-Bayesian change of measure inequality
+{name (scope := "TauCeti.Statistics.PACBayes.ChangeOfMeasure")}`TauCeti.measure_exists_integral_gt_klDiv_add_log_le`,
+give Catoni's bound at a fixed inverse temperature. By Fubini's theorem the first bound also holds
+for the average of the exponential moment over a probability measure on hypotheses fixed before the
+sample; this averaged bound feeds the oracle inequality in expectation for the Gibbs posterior,
+{name (scope := "TauCeti.Statistics.PACBayes.Gibbs")}`TauCeti.PACBayes.integral_risk_gibbsPosterior_le`.
 
-The proof combines Hoeffding's lemma `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc` for each
+The proof combines Hoeffding's lemma {name}`ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc` for each
 coordinate of the sample, the independence of the coordinates under the product law
-(`ProbabilityTheory.iIndepFun_pi`), and the additivity of sub-Gaussian parameters over
-independent sums (`ProbabilityTheory.HasSubgaussianMGF.sum_of_iIndepFun`).
+({name}`ProbabilityTheory.iIndepFun_pi`), and the additivity of sub-Gaussian parameters over
+independent sums ({name}`ProbabilityTheory.HasSubgaussianMGF.sum_of_iIndepFun`).
 
 ## References
 
-* W. Hoeffding, *Probability inequalities for sums of bounded random variables*, J. Amer.
+* W. Hoeffding, _Probability inequalities for sums of bounded random variables_, J. Amer.
   Statist. Assoc. 58 (1963).
-* P. Alquier, *User-friendly introduction to PAC-Bayes bounds*, Foundations and Trends in
+* P. Alquier, _User-friendly introduction to PAC-Bayes bounds_, Foundations and Trends in
   Machine Learning 17 (2024), arXiv:2110.11216, Lemma 1.1 and the proof of Theorem 2.1.
 -/
 
@@ -47,10 +49,10 @@ namespace TauCeti.PACBayes
 variable {Θ Z : Type*} [MeasurableSpace Z] {P : Measure Z} [IsProbabilityMeasure P]
   {ℓ : Θ → Z → ℝ} {θ : Θ} {n : ℕ}
 
-/-- **Hoeffding's inequality for the empirical risk**, in sub-Gaussian form. For a loss with
-values in `[0, 1]` at `θ` and a sample of size `n ≠ 0` drawn from the product of `P`, the
-deviation of the empirical risk from the risk at `θ` has a sub-Gaussian moment generating function
-with parameter `1 / (4n)`. -/
+/-- *Hoeffding's inequality for the empirical risk*, in sub-Gaussian form. For a loss with values in
+$`[0, 1]` at {lean}`θ` and a sample of size $`n \ne 0` drawn from the product of {lean}`P`, the
+deviation of the empirical risk from the risk at {lean}`θ` has a sub-Gaussian moment generating
+function with parameter $`1 / (4n)`. -/
 theorem hasSubgaussianMGF_empiricalRisk_sub_risk (hn : n ≠ 0) (hm : AEMeasurable (ℓ θ) P)
     (hb : ∀ᵐ z ∂P, ℓ θ z ∈ Icc 0 1) :
     HasSubgaussianMGF (fun S ↦ empiricalRisk ℓ S θ - risk P ℓ θ) (4 * n : ℝ≥0)⁻¹
@@ -83,7 +85,7 @@ theorem hasSubgaussianMGF_empiricalRisk_sub_risk (hn : n ≠ 0) (hm : AEMeasurab
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, sub_right_inj]
     exact mul_div_cancel₀ _ (Nat.cast_ne_zero.2 hn)
 
-/-- **Hoeffding's inequality for the empirical risk**, in sub-Gaussian form, for the deviation of
+/-- *Hoeffding's inequality for the empirical risk*, in sub-Gaussian form, for the deviation of
 the risk from the empirical risk. -/
 theorem hasSubgaussianMGF_risk_sub_empiricalRisk (hn : n ≠ 0) (hm : AEMeasurable (ℓ θ) P)
     (hb : ∀ᵐ z ∂P, ℓ θ z ∈ Icc 0 1) :
@@ -92,8 +94,8 @@ theorem hasSubgaussianMGF_risk_sub_empiricalRisk (hn : n ≠ 0) (hm : AEMeasurab
   (hasSubgaussianMGF_empiricalRisk_sub_risk hn hm hb).neg.congr
     (ae_of_all _ fun _ ↦ by simp)
 
-/-- A real random variable with a sub-Gaussian moment generating function of parameter `1 / (4n)`
-has exponential moments `E exp (β X) ≤ exp (β² / (8n))`. -/
+/-- A real random variable with a sub-Gaussian moment generating function of parameter $`1 / (4n)`
+has exponential moments $`E \exp(\beta X) \le \exp(\beta^2 / (8n))`. -/
 private lemma integral_exp_mul_le_of_hasSubgaussianMGF {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} {X : Ω → ℝ} (h : HasSubgaussianMGF X (4 * n : ℝ≥0)⁻¹ μ) (β : ℝ) :
     ∫ ω, exp (β * X ω) ∂μ ≤ exp (β ^ 2 / (8 * n)) :=
@@ -105,27 +107,28 @@ private lemma integral_exp_mul_le_of_hasSubgaussianMGF {Ω : Type*} [MeasurableS
       field_simp
       ring
 
-/-- **Hoeffding's exponential moment bound.** For a loss with values in `[0, 1]` at `θ`, a sample
-of size `n ≠ 0` drawn from the product of `P` and every real `β`,
-`E exp (β (risk − empirical risk)) ≤ exp (β² / (8n))`. -/
+/-- *Hoeffding's exponential moment bound.* For a loss with values in $`[0, 1]` at {lean}`θ`, a
+sample of size $`n \ne 0` drawn from the product of {lean}`P` and every real {lean}`β`,
+$`\mathbb{E}\exp(\beta(\operatorname{risk} - \operatorname{empirical\ risk})) \le \exp(\beta^2 / (8n))`.
+-/
 theorem integral_exp_mul_risk_sub_empiricalRisk_le (hn : n ≠ 0) (hm : AEMeasurable (ℓ θ) P)
     (hb : ∀ᵐ z ∂P, ℓ θ z ∈ Icc 0 1) (β : ℝ) :
     ∫ S, exp (β * (risk P ℓ θ - empiricalRisk ℓ S θ)) ∂(Measure.pi fun _ : Fin n ↦ P) ≤
       exp (β ^ 2 / (8 * n)) :=
   integral_exp_mul_le_of_hasSubgaussianMGF (hasSubgaussianMGF_risk_sub_empiricalRisk hn hm hb) β
 
-/-- **Hoeffding's exponential moment bound** with the two risks exchanged: for a loss with values
-in `[0, 1]` at `θ`, a sample of size `n ≠ 0` drawn from the product of `P` and every real `β`,
-`E exp (β (empirical risk − risk)) ≤ exp (β² / (8n))`. -/
+/-- *Hoeffding's exponential moment bound* with the two risks exchanged: for a loss with values in
+$`[0, 1]` at {lean}`θ`, a sample of size $`n \ne 0` drawn from the product of {lean}`P` and every
+real {lean}`β`, $`E \exp(\beta (\text{empirical risk} - \text{risk})) \le \exp(\beta^2 / (8n))`. -/
 theorem integral_exp_mul_empiricalRisk_sub_risk_le (hn : n ≠ 0) (hm : AEMeasurable (ℓ θ) P)
     (hb : ∀ᵐ z ∂P, ℓ θ z ∈ Icc 0 1) (β : ℝ) :
     ∫ S, exp (β * (empiricalRisk ℓ S θ - risk P ℓ θ)) ∂(Measure.pi fun _ : Fin n ↦ P) ≤
       exp (β ^ 2 / (8 * n)) :=
   integral_exp_mul_le_of_hasSubgaussianMGF (hasSubgaussianMGF_empiricalRisk_sub_risk hn hm hb) β
 
-/-- For a jointly measurable loss with values in `[0, 1]`, a finite measure `π` on hypotheses, every
-real `β` and every sample `S`, the weight `exp (β (risk − empirical risk on S))` is integrable
-against `π`. -/
+/-- For a jointly measurable loss with values in $`[0, 1]`, a finite measure {lean}`π` on
+hypotheses, every real {lean}`β` and every sample {lean}`S`, the weight
+$`\exp(\beta (\text{risk} - \text{empirical risk on } S))` is integrable against {lean}`π`. -/
 theorem integrable_exp_mul_risk_sub_empiricalRisk [MeasurableSpace Θ] {π : Measure Θ}
     [IsFiniteMeasure π] (hℓ : Measurable (Function.uncurry ℓ)) (hb : ∀ θ z, ℓ θ z ∈ Icc 0 1)
     (β : ℝ) (S : Fin n → Z) :
@@ -134,9 +137,10 @@ theorem integrable_exp_mul_risk_sub_empiricalRisk [MeasurableSpace Θ] {π : Mea
     ((measurable_empiricalRisk hℓ).comp measurable_prodMk_right)).aemeasurable
     (ae_of_all _ fun θ ↦ risk_sub_empiricalRisk_mem_Icc (hb θ) S)
 
-/-- For a jointly measurable loss with values in `[0, 1]`, a finite measure `π` on hypotheses and
-every real `β`, the weight `exp (β (risk − empirical risk))` is integrable jointly in the sample,
-drawn from the product of `P`, and the hypothesis, drawn from `π`. -/
+/-- For a jointly measurable loss with values in $`[0, 1]`, a finite measure {lean}`π` on hypotheses
+and every real {lean}`β`, the weight $`\exp(\beta (\text{risk} - \text{empirical risk}))` is
+integrable jointly in the sample, drawn from the product of {lean}`P`, and the hypothesis, drawn
+from {lean}`π`. -/
 theorem integrable_exp_mul_risk_sub_empiricalRisk_prod [MeasurableSpace Θ] {π : Measure Θ}
     [IsFiniteMeasure π] (hℓ : Measurable (Function.uncurry ℓ)) (hb : ∀ θ z, ℓ θ z ∈ Icc 0 1)
     (β : ℝ) :
@@ -146,10 +150,11 @@ theorem integrable_exp_mul_risk_sub_empiricalRisk_prod [MeasurableSpace Θ] {π 
     ((measurable_empiricalRisk hℓ).comp measurable_swap)).aemeasurable
     (ae_of_all _ fun p ↦ risk_sub_empiricalRisk_mem_Icc (hb p.2) p.1)
 
-/-- **Hoeffding's exponential moment bound, averaged over a prior.** For a jointly measurable loss
-with values in `[0, 1]`, a probability measure `π` on hypotheses, a sample of size `n ≠ 0` drawn
-from the product of `P` and every real `β`, the mean over samples of
-`∫ exp (β (risk − empirical risk)) dπ` is at most `exp (β² / (8n))`. -/
+/-- *Hoeffding's exponential moment bound, averaged over a prior.* For a jointly measurable loss
+with values in $`[0, 1]`, a probability measure {lean}`π` on hypotheses, a sample of size $`n \ne 0`
+drawn from the product of {lean}`P` and every real {lean}`β`, the mean over samples of
+$`\int \exp(\beta (\text{risk} - \text{empirical risk})) \, d\pi` is at most
+$`\exp (\beta^2 / (8n))`. -/
 theorem integral_integral_exp_mul_risk_sub_empiricalRisk_le [MeasurableSpace Θ] {π : Measure Θ}
     [IsProbabilityMeasure π] (hn : n ≠ 0) (hℓ : Measurable (Function.uncurry ℓ))
     (hb : ∀ θ z, ℓ θ z ∈ Icc 0 1) (β : ℝ) :

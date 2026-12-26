@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.ReflectionPair
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Basic
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.UnitLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths to normalized reflection-pair lifts
@@ -22,16 +25,17 @@ place reflection-pair lifts in the identity path component of the compact real S
 
 ## Main results
 
-* `CliffordAlgebra.continuous_spinReflectionPair` shows that continuously varying unit vectors
-  determine continuously varying reflection-pair lifts.
-* `CliffordAlgebra.joined_one_spinReflectionPair_of_joined` maps a path in a unit quadric to a
-  path from the identity to its reflection-pair lift.
-* `CliffordAlgebra.joined_one_spinReflectionPair_realCliffordForm_zero` joins every normalized
-  reflection-pair lift to the identity in the positive-definite real form of dimension at least two.
+* {forward}`CliffordAlgebra.continuous_spinReflectionPair` shows that continuously varying unit
+  vectors determine continuously varying reflection-pair lifts.
+* {forward}`CliffordAlgebra.joined_one_spinReflectionPair_of_joined` maps a path in a unit quadric
+  to a path from the identity to its reflection-pair lift.
+* {forward}`CliffordAlgebra.joined_one_spinReflectionPair_realCliffordForm_zero` joins every
+  normalized reflection-pair lift to the identity in the positive-definite real form of dimension at
+  least two.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section

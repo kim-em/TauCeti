@@ -7,42 +7,46 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.DegreeOneForm
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The span statement at the dyadic normal form of even rank
 
-Let `F = freeProP 2 (Fin n)` be the free pro-`2` group on an even number `n ≥ 2` of generators,
-and let `ρ ∈ gr_1(F)` be the class of Labute's normal-form word
-`x₁^{2+α} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` with `4 ∣ α` and `f ≥ 2`, which is
-`π ξ₁ + [ξ₁, ξ₂] + [ξ₃, ξ₄] + ⋯ + [ξ_{n-1}, ξ_n]`. For every `m ≥ 1` the image of the
-basis-modification map `δ_ρ : gr_m(F)^n → gr_{m+1}(F)` together with the span of the `2`-powers
-`π^{m+1} ξ_i` for `i ≠ 2` is all of `gr_{m+1}(F)`:
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP 2 (Fin n)` be the free pro-$`2` group on an
+even number $`n \ge 2` of generators, and let $`\rho \in gr_1(F)` be the class of Labute's
+normal-form word $`x_1^{2+\alpha} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` with
+$`4 \mid \alpha` and $`f \ge 2`, which is
+$`\pi \xi_1 + [\xi_1, \xi_2] + [\xi_3, \xi_4] + \cdots + [\xi_{n-1}, \xi_n]`. For every $`m \ge 1`
+the image of the basis-modification map $`\delta_{\rho} : gr_m(F)^n \to gr_{m+1}(F)` together with
+the span of the $`2`-powers $`\pi^{m+1} \xi_i` for $`i \ne 2` is all of $`gr_{m+1}(F)`:
 
-  `gr_{m+1}(F) = Im δ_ρ + ⟨π^{m+1} ξ_i : i ≠ 2⟩`.
+  $`gr_{m+1}(F) = \operatorname{Im} \delta_{\rho} + \langle\pi^{m+1} \xi_i : i \ne 2\rangle`.
 
 This is the dyadic span statement of Labute's successive-approximation argument for the relators
-with `q = 2` of even rank: the class in `gr_{m+1}(F)` of a discrepancy between two relators with
-class `ρ` is the class of a basis modification up to the classes of the powers `x_i^{2^{m+1}}`,
-`i ≠ 2`, which the argument carries along rather than absorbs; in Labute's proof they give rise to
-the exponents `2 + α` of `x₁` and `2^f` of `x₃` in the normal form. Unlike the odd-rank case, the
-squared generator `x₁` occurs in a bracket, and the spanning set is not indexed by the generators
-with vanishing `2`-power coefficient: it includes `π^{m+1} ξ₁` although `x₁` carries the `2`-power
-part of `ρ`, and excludes `π^{m+1} ξ₂`, the power of its bracket partner. The statement is the
-instance of
-`TauCeti.freeProP.range_basisModificationDelta_sup_gradedPowIterSpan_compl_eq_top_two` at `x₂`:
-the degree-one form of `ρ` is nondegenerate, and its column at the second coordinate character is
-the vector of `2`-power coefficients of `ρ`, since `x₁` is the only generator with a `2`-power
-coefficient and the second coordinate character pairs only with the first.
+with $`q = 2` of even rank: the class in $`gr_{m+1}(F)` of a discrepancy between two relators with
+class $`\rho` is the class of a basis modification up to the classes of the powers $`x_i^{2^{m+1}}`,
+$`i \ne 2`, which the argument carries along rather than absorbs; in Labute's proof they give rise
+to the exponents $`2 + \alpha` of $`x_1` and $`2^f` of $`x_3` in the normal form. Unlike the
+odd-rank case, the squared generator $`x_1` occurs in a bracket, and the spanning set is not indexed
+by the generators with vanishing $`2`-power coefficient: it includes $`\pi^{m+1} \xi_1` although
+$`x_1` carries the $`2`-power part of $`\rho`, and excludes $`\pi^{m+1} \xi_2`, the power of its
+bracket partner. The statement is the instance of
+{name}`TauCeti.freeProP.range_basisModificationDelta_sup_gradedPowIterSpan_compl_eq_top_two` at
+$`x_2`: the degree-one form of $`\rho` is nondegenerate, and its column at the second coordinate
+character is the vector of $`2`-power coefficients of $`\rho`, since $`x_1` is the only generator
+with a $`2`-power coefficient and the second coordinate character pairs only with the first.
 
 ## Main results
 
-* `freeProP.range_basisModificationDelta_sup_gradedPowIterSpan_eq_top_demushkinWordTwoEven`:
-  `gr_{m+1}(F) = Im δ_ρ + ⟨π^{m+1} ξ_i : i ≠ 2⟩` for the class `ρ` of
-  `x₁^{2+α} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`.
+* {forward (full := TauCeti.freeProP.range_basisModificationDelta_sup_gradedPowIterSpan_eq_top_demushkinWordTwoEven)}`freeProP.range_basisModificationDelta_sup_gradedPowIterSpan_eq_top_demushkinWordTwoEven`:
+  $`gr_{m+1}(F) = \operatorname{Im} \delta_{\rho} + \langle\pi^{m+1} \xi_i : i \ne 2\rangle` for the
+  class $`\rho` of $`x_1^{2+\alpha} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §3,
+* J. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §3,
   Proposition 5 and the proof of Theorem 3.
 -/
 
@@ -58,12 +62,13 @@ namespace freeProP
 
 variable {n : ℕ}
 
-/-- **The dyadic span statement at the normal form of even rank** (Labute, Proposition 5, the case
-`q = 2` with `n` even). Let `n ≥ 2` be even, `4 ∣ a`, `f ≥ 2`, and let `ρ ∈ gr_1(F)` be the class
-of `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` in the free pro-`2` group `F` on `n`
-generators. Then for every `m ≥ 1`
-  `gr_{m+1}(F) = Im δ_ρ + ⟨π^{m+1} ξ_i : i ≠ 2⟩`,
-the span being that of the `2`-powers `π^{m+1} ξ_i` of the generator classes other than `ξ₂`. -/
+/-- *The dyadic span statement at the normal form of even rank* (Labute, Proposition 5, the case
+$`q = 2` with {lean}`n` even). Let $`n \ge 2` be even, $`4 \mid a`, $`f \ge 2`, and let
+$`\rho \in gr_1(F)` be the class of
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` in the free pro-$`2` group $`F`
+on {lean}`n` generators. Then for every $`m \ge 1`
+$`gr_{m+1}(F) = \operatorname{Im} \delta_{\rho} + \langle\pi^{m+1} \xi_i : i \ne 2\rangle`, the span
+being that of the $`2`-powers $`\pi^{m+1} \xi_i` of the generator classes other than $`\xi_2`. -/
 theorem range_basisModificationDelta_sup_gradedPowIterSpan_eq_top_demushkinWordTwoEven
     (hn : Even n) (hn0 : 0 < n) {a f : ℕ} (ha : 4 ∣ a) (hf : 2 ≤ f) {m : ℕ} (hm : 1 ≤ m) :
     LinearMap.range (basisModificationDelta 2 (Fin n) hm

@@ -10,53 +10,63 @@ import Mathlib.Topology.Compactness.LocallyCompact
 import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of open subgroups and their coset spaces
 
-An open subgroup `U : OpenSubgroup G` carries a `Group` structure through `SubgroupClass` and the
-subspace topology through `SetLike.coe`, but instance search does not unfold `↥U` to
-`↥U.toSubgroup`. Consequently Mathlib's `Subgroup` instances for topological groups do not fire
-directly on `U : OpenSubgroup G`, nor does the open-subset theorem `IsOpen.locallyCompactSpace`.
+An open subgroup $`U` of type {forward_lean}`OpenSubgroup G` carries a {name}`Group` structure
+through {name}`SubgroupClass` and the subspace topology through {name}`SetLike.coe`, but instance
+search does not unfold $`\uparrow U` to the type of {name}`OpenSubgroup.toSubgroup` of $`U`.
+Consequently Mathlib's {name}`Subgroup` instances for topological groups do not fire directly on
+$`U` of type {forward_lean}`OpenSubgroup G`, nor does the open-subset theorem
+{name}`IsOpen.locallyCompactSpace`.
 
-This file registers those instances directly on `OpenSubgroup G` (and `OpenAddSubgroup G`):
-separate and joint continuity of multiplication, continuity of inversion, `IsTopologicalGroup`,
-`LocallyCompactSpace` (using openness alone), and `WeaklyLocallyCompactSpace` and `CompactSpace`
-(using that an open subgroup of a topological group with separately continuous multiplication is
-also closed).
+This file registers those instances directly on {forward_lean}`OpenSubgroup G` (and
+{forward_lean}`OpenAddSubgroup G`): separate and joint continuity of multiplication, continuity of
+inversion, {name}`IsTopologicalGroup`, {name}`LocallyCompactSpace` (using openness alone), and
+{name}`WeaklyLocallyCompactSpace` and {name}`CompactSpace` (using that an open subgroup of a
+topological group with separately continuous multiplication is also closed).
 
-The continuity criteria `OpenSubgroup.continuous_mk_inf_iff` and
-`OpenSubgroup.continuous_mk_comap_iff` describe maps into coset spaces of intersections and
+The continuity criteria {forward}`OpenSubgroup.continuous_mk_inf_iff` and
+{forward}`OpenSubgroup.continuous_mk_comap_iff` describe maps into coset spaces of intersections and
 preimages. These apply to arbitrary open subgroups, without normality. Separate continuity of
 multiplication makes the target coset spaces discrete; the preimage criterion only needs this
 on the target group of the homomorphism.
 
 A compact set meets only finitely many left cosets of an open subgroup
-(`IsCompact.finite_image_mk`), since the coset space is discrete.
+({forward}`IsCompact.finite_image_mk`), since the coset space is discrete.
 
 ## Main instances and results
 
-* `OpenSubgroup.instSeparatelyContinuousMul`, `OpenSubgroup.instContinuousMul`,
-  `OpenSubgroup.instContinuousInv`, `OpenSubgroup.instIsTopologicalGroup`: topological group
-  operations on an open subgroup, with additive versions on `OpenAddSubgroup`.
-* `OpenSubgroup.instLocallyCompactSpace`, `OpenSubgroup.instWeaklyLocallyCompactSpace`,
-  `OpenSubgroup.instCompactSpace`: local compactness and compactness inherited from the ambient
-  group, with additive versions on `OpenAddSubgroup`.
-* `OpenSubgroup.directedOn_ge_isCompact_and_le`, `OpenSubgroup.isCoinitial_isCompact_and_le`:
-  compact open subgroups below a given open subgroup `U₀` are downward-directed, and when `U₀` is
-  compact they form a coinitial family in `OpenSubgroup G`.
-* `MonoidHom.continuous_iff_continuous_domRestrict_of_isOpen`: continuity of a homomorphism
+* {forward}`OpenSubgroup.instSeparatelyContinuousMul`, {forward}`OpenSubgroup.instContinuousMul`,
+  {forward}`OpenSubgroup.instContinuousInv`, {forward}`OpenSubgroup.instIsTopologicalGroup`:
+  topological group operations on an open subgroup, with additive versions on
+  {name}`OpenAddSubgroup`.
+* {forward}`OpenSubgroup.instLocallyCompactSpace`,
+  {forward}`OpenSubgroup.instWeaklyLocallyCompactSpace`, {forward}`OpenSubgroup.instCompactSpace`:
+  local compactness and compactness inherited from the ambient group, with additive versions on
+  {name}`OpenAddSubgroup`.
+* {forward}`OpenSubgroup.directedOn_ge_isCompact_and_le`,
+  {forward}`OpenSubgroup.isCoinitial_isCompact_and_le`: compact open subgroups below a given open
+  subgroup $`U_0` are downward-directed, and when $`U_0` is compact they form a coinitial family in
+  {forward_lean}`OpenSubgroup G`.
+* {forward}`MonoidHom.continuous_iff_continuous_domRestrict_of_isOpen`: continuity of a homomorphism
   can be tested on any open subgroup.
-* `IsCompact.finite_image_mk`: a compact set meets only finitely many left cosets of an open
-  subgroup.
-* `QuotientGroup.countable_of_isOpen`, `QuotientAddGroup.countable_of_isOpen`: the discrete
-  quotient of a separable group by an open subgroup is countable, and
-  `QuotientGroup.countable_of_isOpen_of_lindelofSpace`,
-  `QuotientAddGroup.countable_of_isOpen_of_lindelofSpace` the same for a Lindelöf (for instance
-  σ-compact) group.
-* `Subgroup.isOpen_conjAct_smul_subgroupOf`: for `K` open, `H ∩ aKa⁻¹` is open in `H`.
-* `Subgroup.isClosed_of_isOpen_subgroupOf`, `AddSubgroup.isClosed_of_isOpen_addSubgroupOf`: a
-  subgroup open in a closed subgroup is closed.
+* {forward}`IsCompact.finite_image_mk`: a compact set meets only finitely many left cosets of an
+  open subgroup.
+* {forward}`QuotientGroup.countable_of_isOpen`, {forward}`QuotientAddGroup.countable_of_isOpen`: the
+  discrete quotient of a separable group by an open subgroup is countable, and
+  {forward}`QuotientGroup.countable_of_isOpen_of_lindelofSpace`,
+  {forward}`QuotientAddGroup.countable_of_isOpen_of_lindelofSpace` the same for a Lindelöf (for
+  instance σ-compact) group.
+* {forward}`Subgroup.isOpen_conjAct_smul_subgroupOf`: for $`K` open, $`H \cap aKa^{-1}` is open in
+  $`H`.
+* {forward}`Subgroup.isClosed_of_isOpen_subgroupOf`,
+  {forward}`AddSubgroup.isClosed_of_isOpen_addSubgroupOf`: a subgroup open in a closed subgroup is
+  closed.
 -/
 
 public section
@@ -114,22 +124,23 @@ instance instCompactSpace [SeparatelyContinuousMul G] [CompactSpace G] (U : Open
     CompactSpace U :=
   isCompact_iff_compactSpace.mp U.isClosed.isCompact
 
-/-- For any open subgroup `U₀`, the compact open subgroups contained in `U₀` are downward-directed
-(directed under `≥`). -/
-@[to_additive /-- For any open additive subgroup `U₀`, the compact open additive subgroups
-contained in `U₀` are downward-directed (directed under `≥`). -/]
+/-- For any open subgroup {lean}`U₀`, the compact open subgroups contained in {lean}`U₀` are
+downward-directed (directed under $`\ge`). -/
+@[to_additive /-- For any open additive subgroup {lean}`U₀`, the compact open additive subgroups
+contained in {lean}`U₀` are downward-directed (directed under $`\ge`). -/]
 theorem directedOn_ge_isCompact_and_le [SeparatelyContinuousMul G] (U₀ : OpenSubgroup G) :
     DirectedOn (· ≥ ·) {V : OpenSubgroup G | IsCompact (V : Set G) ∧ V ≤ U₀} :=
   directedOn_of_inf_mem fun V₁ V₂ h₁ _ ↦
     ⟨h₁.1.of_isClosed_subset (V₁ ⊓ V₂).isClosed inf_le_left, inf_le_of_left_le h₁.2⟩
 
-/-- **Cofinality under reverse inclusion.** The compact open subgroups contained in a given compact
-open subgroup `U₀` are coinitial in `OpenSubgroup G` (that is, cofinal in `(OpenSubgroup G)ᵒᵈ`
-under reverse inclusion `≥`): every open subgroup `W` contains `U₀ ⊓ W`. -/
-@[to_additive /-- **Cofinality under reverse inclusion.** The compact open additive subgroups
-contained in a given compact open additive subgroup `U₀` are coinitial in `OpenAddSubgroup G` (that
-is, cofinal in `(OpenAddSubgroup G)ᵒᵈ` under reverse inclusion `≥`): every open additive subgroup
-`W` contains `U₀ ⊓ W`. -/]
+/-- *Cofinality under reverse inclusion.* The compact open subgroups contained in a given compact
+open subgroup {lean}`U₀` are coinitial in {lean}`OpenSubgroup G` (that is, cofinal in
+{lean}`(OpenSubgroup G)ᵒᵈ` under reverse inclusion $`\ge`): every open subgroup $`W` contains
+$`U_0 \sqcap W`. -/
+@[to_additive /-- *Cofinality under reverse inclusion.* The compact open additive subgroups
+contained in a given compact open additive subgroup {lean}`U₀` are coinitial in
+{lean}`OpenAddSubgroup G` (that is, cofinal in {lean}`(OpenAddSubgroup G)ᵒᵈ` under reverse inclusion
+$`\ge`): every open additive subgroup $`W` contains $`U_0 \sqcap W`. -/]
 theorem isCoinitial_isCompact_and_le [SeparatelyContinuousMul G] {U₀ : OpenSubgroup G}
     (hU₀ : IsCompact (U₀ : Set G)) :
     IsCoinitial {V : OpenSubgroup G | IsCompact (V : Set G) ∧ V ≤ U₀} :=
@@ -220,10 +231,10 @@ theorem IsCompact.finite_image_mk {G : Type*} [Group G] [TopologicalSpace G]
   have := QuotientGroup.discreteTopology W.isOpen
   exact (hK.image continuous_quotient_mk').finite_of_discrete
 
-/-- The discrete quotient `G ⧸ J` of a separable group with separately continuous multiplication
-by an open subgroup `J` is countable. -/
-@[to_additive /-- The discrete quotient `G ⧸ J` of a separable additive group with separately
-continuous addition by an open additive subgroup `J` is countable. -/]
+/-- The discrete quotient $`G / J` of a separable group with separately continuous multiplication
+by an open subgroup {lean}`J` is countable. -/
+@[to_additive /-- The discrete quotient $`G / J` of a separable additive group with separately
+continuous addition by an open additive subgroup {lean}`J` is countable. -/]
 theorem QuotientGroup.countable_of_isOpen {G : Type*} [Group G] [TopologicalSpace G]
     [SeparatelyContinuousMul G] [TopologicalSpace.SeparableSpace G] {J : Subgroup G}
     (hJ : IsOpen (J : Set G)) : Countable (G ⧸ J) := by
@@ -232,11 +243,11 @@ theorem QuotientGroup.countable_of_isOpen {G : Type*} [Group G] [TopologicalSpac
     QuotientGroup.mk_surjective.denseRange.separableSpace QuotientGroup.continuous_mk
   exact TopologicalSpace.separableSpace_iff_countable.1 inferInstance
 
-/-- The discrete quotient `G ⧸ J` of a Lindelöf group with separately continuous multiplication
-by an open subgroup `J` is countable. This covers σ-compact groups, in particular the locally
+/-- The discrete quotient $`G / J` of a Lindelöf group with separately continuous multiplication
+by an open subgroup {lean}`J` is countable. This covers σ-compact groups, in particular the locally
 compact groups that are countable at infinity. -/
-@[to_additive /-- The discrete quotient `G ⧸ J` of a Lindelöf additive group with separately
-continuous addition by an open additive subgroup `J` is countable. -/]
+@[to_additive /-- The discrete quotient $`G / J` of a Lindelöf additive group with separately
+continuous addition by an open additive subgroup {lean}`J` is countable. -/]
 theorem QuotientGroup.countable_of_isOpen_of_lindelofSpace {G : Type*} [Group G]
     [TopologicalSpace G] [SeparatelyContinuousMul G] [LindelofSpace G] {J : Subgroup G}
     (hJ : IsOpen (J : Set G)) : Countable (G ⧸ J) := by
@@ -248,7 +259,7 @@ namespace Subgroup
 
 open scoped Pointwise
 
-/-- For `K` open, `H ∩ aKa⁻¹`, as a subgroup of `H`, is open in `H`. -/
+/-- For {lean}`K` open, $`H \cap aKa^{-1}`, as a subgroup of {lean}`H`, is open in {lean}`H`. -/
 theorem isOpen_conjAct_smul_subgroupOf {G : Type*} [Group G] [TopologicalSpace G]
     [SeparatelyContinuousMul G] (H : Subgroup G) {K : Subgroup G} (hK : IsOpen (K : Set G))
     (a : G) : IsOpen ((ConjAct.toConjAct a • K).subgroupOf H : Set H) :=

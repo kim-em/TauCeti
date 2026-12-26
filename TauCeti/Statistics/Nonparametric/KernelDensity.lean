@@ -12,67 +12,78 @@ import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.Haar.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel density estimator
 
-For a kernel `K : ℝ → ℝ`, a bandwidth `h` and a finite sample `x`, the kernel density estimator
-is `(n h)⁻¹ ∑ᵢ K((t - xᵢ) / h)` at `t`, where `n` is the size of the sample (Tsybakov, (1.2)).
-Its sequence form uses the first `n` observations of a sequence and a bandwidth `hₙ`.
+For a kernel $`K : \mathbb{R} \to \mathbb{R}`, a bandwidth $`h` and a finite sample $`x`, the kernel
+density estimator is $`(n h)^{-1} \sum_i K((t - x_i) / h)` at $`t`, where $`n` is the size of the
+sample (Tsybakov, (1.2)). Its sequence form uses the first $`n` observations of a sequence and a
+bandwidth $`h_n`.
 
-The estimator is the average over the sample of the rescaled translates `h⁻¹ K((t - xᵢ) / h)`.
-It vanishes for an empty sample and for `h = 0`. For `h ≥ 0` the estimator of a nonnegative kernel
-is nonnegative (almost everywhere for an almost everywhere nonnegative kernel), it is integrable
-for an integrable kernel, and for `h > 0` and a nonempty sample it integrates to `∫ K`. For a
-Lebesgue-almost everywhere nonnegative, almost everywhere measurable kernel and any bandwidth `h`,
-the convolution of the empirical measure of the sample with
-`volume.withDensity (ENNReal.ofReal ∘ K_h)`, where `K_h(t) = h⁻¹ K(t / h)`, is
-`volume.withDensity (ENNReal.ofReal ∘ fₙ)` for the estimator `fₙ`. For `h > 0` the almost
-everywhere nonnegativity of `K` makes both `K_h` and `fₙ` almost everywhere nonnegative, so the
-clipping by `ENNReal.ofReal` has no effect on the two measures and `fₙ` is a density of that
-convolution; if moreover `K` is a probability density and the sample is nonempty, both measures
-are probability laws (the empirical distribution of the sample convolved with the law of density
-`K_h`). For `h < 0` both clipped densities vanish almost everywhere.
+The estimator is the average over the sample of the rescaled translates $`h^{-1} K((t - x_i) / h)`.
+It vanishes for an empty sample and for $`h = 0`. For $`h \ge 0` the estimator of a nonnegative
+kernel is nonnegative (almost everywhere for an almost everywhere nonnegative kernel), it is
+integrable for an integrable kernel, and for $`h > 0` and a nonempty sample it integrates to
+$`\int K`. For a Lebesgue-almost everywhere nonnegative, almost everywhere measurable kernel and any
+bandwidth $`h`, the convolution of the empirical measure of the sample with the measure
+{name}`MeasureTheory.Measure.withDensity` of $`\operatorname{ofReal} \circ K_h` with respect to
+{name}`MeasureTheory.volume`, where $`K_h(t) = h^{-1} K(t / h)`, is the measure with density
+$`\operatorname{ofReal} \circ f_n` for the estimator $`f_n`. For $`h > 0` the almost
+everywhere nonnegativity of $`K` makes both $`K_h` and $`f_n` almost everywhere nonnegative, so the
+clipping by {name}`ENNReal.ofReal` has no effect on the two measures and $`f_n` is a density of that
+convolution; if moreover $`K` is a probability density and the sample is nonempty, both measures are
+probability laws (the empirical distribution of the sample convolved with the law of density
+$`K_h`). For $`h < 0` both clipped densities vanish almost everywhere.
 
 ## Main definitions
 
-* `TauCeti.finiteKernelDensityEstimator K h x t`: the estimator of a finite sample `x`.
-* `TauCeti.kernelDensityEstimator K h X n ω t`: the estimator of the first `n` observations of
-  the sequence `X`, with bandwidth `h n`.
+* {forward_lean}`TauCeti.finiteKernelDensityEstimator K h x t`: the estimator of a finite
+  sample $`x`.
+* {forward_lean}`TauCeti.kernelDensityEstimator K h X n ω t`: the estimator of the first $`n`
+  observations of the sequence $`X`, with bandwidth $`h(n)`.
 
 ## Main results
 
-* `TauCeti.finiteKernelDensityEstimator_eq_mul_sum`: the closed form `(n h)⁻¹ ∑ᵢ K((t - xᵢ) / h)`.
-* `TauCeti.finiteKernelDensityEstimator_comp_equiv`: the estimator does not depend on the
+* {forward}`TauCeti.finiteKernelDensityEstimator_eq_mul_sum`: the closed form
+  $`(n h)^{-1} \sum_i K((t - x_i) / h)`.
+* {forward}`TauCeti.finiteKernelDensityEstimator_comp_equiv`: the estimator does not depend on the
   labelling of the sample.
-* `TauCeti.finiteKernelDensityEstimator_nonneg`,
-  `TauCeti.ae_nonneg_finiteKernelDensityEstimator`: the estimator of a (Lebesgue-almost
-  everywhere) nonnegative kernel with bandwidth `h ≥ 0` is (almost everywhere) nonnegative.
-* `TauCeti.integrable_finiteKernelDensityEstimator`,
-  `TauCeti.integral_finiteKernelDensityEstimator`: for an integrable kernel the estimator is
-  integrable, and for `h > 0` and a nonempty sample it integrates to `∫ K`.
-* `TauCeti.measurable_finiteKernelDensityEstimator_comp`,
-  `TauCeti.measurable_kernelDensityEstimator_comp`: for a measurable kernel, the map
-  `ω ↦ fₙ(t ω)` is measurable on `Ω` when the sample (its first `n` terms in the sequence form),
-  the bandwidth (in the finite form) and the evaluation point `t ω` are measurable in `ω`. Joint
-  measurability on a product `Ω × ℝ` is the special case of the projections `ω ↦ ω.1` and
-  `t = Prod.snd`.
-* `TauCeti.aemeasurable_finiteKernelDensityEstimator`: for an almost everywhere measurable kernel
-  the estimator is almost everywhere measurable.
-* `TauCeti.conv_withDensity_eq_withDensity_finiteKernelDensityEstimator`: for an almost everywhere
-  nonnegative, almost everywhere measurable kernel, the empirical measure convolved with
-  `volume.withDensity (ENNReal.ofReal ∘ K_h)` is `volume.withDensity (ENNReal.ofReal ∘ fₙ)`; for
-  `h > 0` both densities are almost everywhere nonnegative, so the clipping has no effect and the
+* {forward}`TauCeti.finiteKernelDensityEstimator_nonneg`,
+  {forward}`TauCeti.ae_nonneg_finiteKernelDensityEstimator`: the estimator of a (Lebesgue-almost
+  everywhere) nonnegative kernel with bandwidth $`h \ge 0` is (almost everywhere) nonnegative.
+* {forward}`TauCeti.integrable_finiteKernelDensityEstimator`,
+  {forward}`TauCeti.integral_finiteKernelDensityEstimator`: for an integrable kernel the estimator
+  is integrable, and for $`h > 0` and a nonempty sample it integrates to $`\int K`.
+* {forward}`TauCeti.measurable_finiteKernelDensityEstimator_comp`,
+  {forward}`TauCeti.measurable_kernelDensityEstimator_comp`: for a measurable kernel, the map
+  $`\omega \mapsto f_n(t \omega)` is measurable on $`\Omega` when the sample (its first $`n` terms
+  in the sequence form), the bandwidth (in the finite form) and the evaluation point $`t \omega` are
+  measurable in $`\omega`. Joint measurability on a product $`\Omega \times \mathbb{R}` is the
+  special case of the projections {forward_lean}`fun (ω : Ω × ℝ) ↦ ω.1` and
+  {forward_lean}`t = Prod.snd`.
+* {forward}`TauCeti.aemeasurable_finiteKernelDensityEstimator`: for an almost everywhere measurable
+  kernel the estimator is almost everywhere measurable.
+* {forward}`TauCeti.conv_withDensity_eq_withDensity_finiteKernelDensityEstimator`: for an almost
+  everywhere nonnegative, almost everywhere measurable kernel, the empirical measure convolved with
+  the measure of density $`\operatorname{ofReal} \circ K_h` (with respect to Lebesgue measure) is
+  the measure of density $`\operatorname{ofReal} \circ f_n`; for
+  $`h > 0` both densities are almost everywhere nonnegative, so the clipping has no effect and the
   estimator is a density of that convolution. Its pointwise step is
-  `TauCeti.ofReal_finiteKernelDensityEstimator`: for a nonnegative kernel, the clipped estimator
-  is the empirical average of the clipped rescaled translates of the kernel.
+  {forward}`TauCeti.ofReal_finiteKernelDensityEstimator`: for a nonnegative kernel, the clipped
+  estimator is the empirical average of the clipped rescaled translates of the kernel.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, (1.2) (p. 3).
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, (1.2) (p. 3).
 
-The definitions are adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Nonparametric/Basic.lean`; the proofs are new.
+The definitions are adapted from the lean-CKSD project
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Nonparametric/Basic.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Nonparametric/Basic.lean);
+the proofs are new.
 -/
 
 public section
@@ -86,17 +97,18 @@ namespace TauCeti
 
 variable {κ : Type*} [Fintype κ]
 
-/-- The kernel density estimator `(n h)⁻¹ ∑ᵢ K((t - xᵢ) / h)` of a finite sample `x` of size
-`n`, with kernel `K` and bandwidth `h`: the average over the sample of `h⁻¹ K((t - xᵢ) / h)`. -/
+/-- The kernel density estimator $`(n h)^{-1} \sum_i K((t - x_i) / h)` of a finite sample {lean}`x`
+of size $`n`, with kernel {lean}`K` and bandwidth {lean}`h`: the average over the sample of
+$`h^{-1} K((t - x_i) / h)`. -/
 def finiteKernelDensityEstimator (K : ℝ → ℝ) (h : ℝ) (x : κ → ℝ) (t : ℝ) : ℝ :=
   univ.expect fun i ↦ h⁻¹ * K ((t - x i) / h)
 
-/-- The kernel density estimator is the average of `h⁻¹ K((t - xᵢ) / h)` over the sample. -/
+/-- The kernel density estimator is the average of $`h^{-1} K((t - x_i) / h)` over the sample. -/
 theorem finiteKernelDensityEstimator_def (K : ℝ → ℝ) (h : ℝ) (x : κ → ℝ) (t : ℝ) :
     finiteKernelDensityEstimator K h x t = univ.expect fun i ↦ h⁻¹ * K ((t - x i) / h) :=
   (rfl)
 
-/-- The kernel density estimator is `(n h)⁻¹ ∑ᵢ K((t - xᵢ) / h)`. -/
+/-- The kernel density estimator is $`(n h)^{-1} \sum_i K((t - x_i) / h)`. -/
 theorem finiteKernelDensityEstimator_eq_mul_sum (K : ℝ → ℝ) (h : ℝ) (x : κ → ℝ) (t : ℝ) :
     finiteKernelDensityEstimator K h x t = (Fintype.card κ * h)⁻¹ * ∑ i, K ((t - x i) / h) := by
   rw [finiteKernelDensityEstimator_def, Fintype.expect_eq_sum_div_card, ← mul_sum, mul_inv,
@@ -123,20 +135,22 @@ theorem finiteKernelDensityEstimator_comp_equiv {κ' : Type*} [Fintype κ'] (K :
   simp only [finiteKernelDensityEstimator_def, Function.comp_apply]
   exact Fintype.expect_equiv e _ _ fun _ ↦ rfl
 
-/-- The kernel density estimator of the first `n` observations `X 0 ω, …, X (n - 1) ω` of a
-sequence, with kernel `K` and bandwidth `h n`. -/
+/-- The kernel density estimator of the first {lean}`n` observations
+$`X 0 \omega, \ldots, X (n - 1) \omega` of a sequence, with kernel {lean}`K` and bandwidth
+{lean}`h n`. -/
 def kernelDensityEstimator {Ω : Type*} (K : ℝ → ℝ) (h : ℕ → ℝ) (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω)
     (t : ℝ) : ℝ :=
   finiteKernelDensityEstimator K (h n) (fun i : Fin n ↦ X i ω) t
 
-/-- The kernel density estimator of a sequence is the estimator of its first `n`
+/-- The kernel density estimator of a sequence is the estimator of its first {lean}`n`
 observations. -/
 theorem kernelDensityEstimator_def {Ω : Type*} (K : ℝ → ℝ) (h : ℕ → ℝ) (X : ℕ → Ω → ℝ) (n : ℕ)
     (ω : Ω) : kernelDensityEstimator K h X n ω =
       finiteKernelDensityEstimator K (h n) (fun i : Fin n ↦ X i ω) :=
   (rfl)
 
-/-- The kernel density estimator of a sequence is `(n hₙ)⁻¹ ∑_{i < n} K((t - Xᵢ) / hₙ)`. -/
+/-- The kernel density estimator of a sequence is $`(n h_n)^{-1} \sum_{i < n} K((t - X_i) / h_n)`.
+-/
 theorem kernelDensityEstimator_eq_mul_sum_range {Ω : Type*} (K : ℝ → ℝ) (h : ℕ → ℝ)
     (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) (t : ℝ) : kernelDensityEstimator K h X n ω t =
       (n * h n)⁻¹ * ∑ i ∈ range n, K ((t - X i ω) / h n) := by
@@ -149,15 +163,16 @@ theorem kernelDensityEstimator_zero {Ω : Type*} (K : ℝ → ℝ) (h : ℕ → 
     (t : ℝ) : kernelDensityEstimator K h X 0 ω t = 0 := by
   rw [kernelDensityEstimator_def, finiteKernelDensityEstimator_of_isEmpty]
 
-/-- The kernel density estimator of a sequence vanishes when the bandwidth `h n` is zero. -/
+/-- The kernel density estimator of a sequence vanishes when the bandwidth {lean}`h n` is zero. -/
 @[simp]
 theorem kernelDensityEstimator_of_bandwidth_eq_zero {Ω : Type*} (K : ℝ → ℝ) {h : ℕ → ℝ}
     (X : ℕ → Ω → ℝ) {n : ℕ} (hn : h n = 0) (ω : Ω) (t : ℝ) :
     kernelDensityEstimator K h X n ω t = 0 := by
   rw [kernelDensityEstimator_def, hn, finiteKernelDensityEstimator_zero_bandwidth]
 
-/-- For a measurable kernel, the kernel density estimator evaluated at `t ω` is measurable in `ω`
-when the sample `x ω`, the bandwidth `h ω` and the evaluation point `t ω` are. -/
+/-- For a measurable kernel, the kernel density estimator evaluated at $`t \omega` is measurable in
+$`\omega` when the sample $`x \omega`, the bandwidth $`h \omega` and the evaluation point
+$`t \omega` are. -/
 @[fun_prop]
 theorem measurable_finiteKernelDensityEstimator_comp {Ω : Type*} [MeasurableSpace Ω]
     {K : ℝ → ℝ} (hK : Measurable K) {h : Ω → ℝ} (hh : Measurable h) {x : Ω → κ → ℝ}
@@ -173,8 +188,9 @@ theorem measurable_finiteKernelDensityEstimator {K : ℝ → ℝ} (hK : Measurab
   measurable_finiteKernelDensityEstimator_comp (x := fun _ ↦ x) hK measurable_const
     (fun _ ↦ measurable_const) measurable_id
 
-/-- For a measurable kernel and measurable first `n` observations, the kernel density estimator
-of a sequence evaluated at `t ω` is measurable in `ω` when the evaluation point `t ω` is. -/
+/-- For a measurable kernel and measurable first {lean}`n` observations, the kernel density
+estimator of a sequence evaluated at $`t \omega` is measurable in $`\omega` when the evaluation
+point $`t \omega` is. -/
 @[fun_prop]
 theorem measurable_kernelDensityEstimator_comp {Ω : Type*} [MeasurableSpace Ω] {K : ℝ → ℝ}
     (hK : Measurable K) (h : ℕ → ℝ) {X : ℕ → Ω → ℝ} {n : ℕ} (hX : ∀ i < n, Measurable (X i))
@@ -184,7 +200,8 @@ theorem measurable_kernelDensityEstimator_comp {Ω : Type*} [MeasurableSpace Ω]
   exact measurable_finiteKernelDensityEstimator_comp (x := fun ω (i : Fin n) ↦ X i ω) hK
     measurable_const (fun i ↦ hX i i.isLt) ht
 
-/-- For a measurable kernel, the kernel density estimator of a sequence is measurable in `t`. -/
+/-- For a measurable kernel, the kernel density estimator of a sequence is measurable in {lean}`t`.
+-/
 @[fun_prop]
 theorem measurable_kernelDensityEstimator {Ω : Type*} {K : ℝ → ℝ} (hK : Measurable K)
     (h : ℕ → ℝ) (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
@@ -210,7 +227,7 @@ theorem aemeasurable_finiteKernelDensityEstimator {K : ℝ → ℝ} (hK : AEMeas
     finiteKernelDensityEstimator_congr_ae hK.ae_eq_mk h x⟩
 
 /-- For an almost everywhere measurable kernel, the kernel density estimator of a sequence is
-almost everywhere measurable in `t`. -/
+almost everywhere measurable in $`t`. -/
 theorem aemeasurable_kernelDensityEstimator {Ω : Type*} {K : ℝ → ℝ} (hK : AEMeasurable K volume)
     (h : ℕ → ℝ) (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
     AEMeasurable (kernelDensityEstimator K h X n ω) volume := by
@@ -224,7 +241,7 @@ theorem finiteKernelDensityEstimator_nonneg {K : ℝ → ℝ} (hK : ∀ u, 0 ≤
   expect_nonneg fun _ _ ↦ mul_nonneg (inv_nonneg.2 hh) (hK _)
 
 /-- The kernel density estimator of a sequence, for a nonnegative kernel and a nonnegative
-bandwidth `h n`, is nonnegative. -/
+bandwidth {lean}`h n`, is nonnegative. -/
 theorem kernelDensityEstimator_nonneg {Ω : Type*} {K : ℝ → ℝ} (hK : ∀ u, 0 ≤ K u) {h : ℕ → ℝ}
     (X : ℕ → Ω → ℝ) {n : ℕ} (hh : 0 ≤ h n) (ω : Ω) (t : ℝ) :
     0 ≤ kernelDensityEstimator K h X n ω t := by
@@ -240,7 +257,7 @@ theorem ae_nonneg_finiteKernelDensityEstimator {K : ℝ → ℝ} (hK : ∀ᵐ u 
   exact ht ▸ finiteKernelDensityEstimator_nonneg (fun _ ↦ le_max_right _ _) hh x t
 
 /-- The kernel density estimator of a sequence, for a Lebesgue-almost everywhere nonnegative
-kernel and a nonnegative bandwidth `h n`, is almost everywhere nonnegative in `t`. -/
+kernel and a nonnegative bandwidth {lean}`h n`, is almost everywhere nonnegative in $`t`. -/
 theorem ae_nonneg_kernelDensityEstimator {Ω : Type*} {K : ℝ → ℝ} (hK : ∀ᵐ u ∂volume, 0 ≤ K u)
     {h : ℕ → ℝ} (X : ℕ → Ω → ℝ) {n : ℕ} (hh : 0 ≤ h n) (ω : Ω) :
     ∀ᵐ t ∂volume, 0 ≤ kernelDensityEstimator K h X n ω t := by
@@ -265,7 +282,7 @@ theorem integrable_kernelDensityEstimator {Ω : Type*} {K : ℝ → ℝ} (hK : I
   exact integrable_finiteKernelDensityEstimator hK (h n) _
 
 /-- The kernel density estimator of a nonempty sample with an integrable kernel and a positive
-bandwidth integrates to `∫ K`. -/
+bandwidth integrates to $`\int K`. -/
 theorem integral_finiteKernelDensityEstimator [Nonempty κ] {K : ℝ → ℝ} (hK : Integrable K)
     {h : ℝ} (hh : 0 < h) (x : κ → ℝ) :
     ∫ t, finiteKernelDensityEstimator K h x t = ∫ u, K u := by
@@ -280,8 +297,8 @@ theorem integral_finiteKernelDensityEstimator [Nonempty κ] {K : ℝ → ℝ} (h
   have hn : (Fintype.card κ : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
   field_simp
 
-/-- The kernel density estimator of `n ≥ 1` observations of a sequence, with an integrable kernel
-and a positive bandwidth `h n`, integrates to `∫ K`. -/
+/-- The kernel density estimator of $`n \ge 1` observations of a sequence, with an integrable kernel
+and a positive bandwidth {lean}`h n`, integrates to $`\int K`. -/
 theorem integral_kernelDensityEstimator {Ω : Type*} {K : ℝ → ℝ} (hK : Integrable K) {h : ℕ → ℝ}
     (X : ℕ → Ω → ℝ) {n : ℕ} (hn : n ≠ 0) (hh : 0 < h n) (ω : Ω) :
     ∫ t, kernelDensityEstimator K h X n ω t = ∫ u, K u := by
@@ -289,9 +306,10 @@ theorem integral_kernelDensityEstimator {Ω : Type*} {K : ℝ → ℝ} (hK : Int
   rw [kernelDensityEstimator_def]
   exact integral_finiteKernelDensityEstimator hK hh _
 
-/-- For a nonnegative kernel and any bandwidth `h`, the kernel density estimator, as an extended
-nonnegative real, is the empirical average `(card κ)⁻¹ ∑ᵢ ofReal (h⁻¹ K((t - xᵢ) / h))` of the
-clipped rescaled translates of the kernel. For `h < 0` both sides are `0`. -/
+/-- For a nonnegative kernel and any bandwidth {lean}`h`, the kernel density estimator, as an
+extended nonnegative real, is the empirical average
+$`(\operatorname{card} \kappa)^{-1} \sum_i \operatorname{ofReal}(h^{-1} K((t - x_i) / h))` of the
+clipped rescaled translates of the kernel. For $`h < 0` both sides are $`0`. -/
 theorem ofReal_finiteKernelDensityEstimator {K : ℝ → ℝ} (hK : ∀ u, 0 ≤ K u) (h : ℝ)
     (x : κ → ℝ) (t : ℝ) :
     ENNReal.ofReal (finiteKernelDensityEstimator K h x t) =
@@ -318,14 +336,16 @@ theorem ofReal_finiteKernelDensityEstimator {K : ℝ → ℝ} (hK : ∀ u, 0 ≤
   rw [hsum, ENNReal.ofReal_mul (inv_nonneg.2 hn.le),
     ENNReal.ofReal_sum_of_nonneg fun i _ ↦ hterm i, hcoef, mul_sum]
 
-/-- For a Lebesgue-almost everywhere nonnegative, almost everywhere measurable kernel `K` and any
-bandwidth `h`, the convolution of the empirical measure of `x` with
-`volume.withDensity (ENNReal.ofReal ∘ K_h)`, `K_h(t) = h⁻¹ K(t / h)`, is `volume.withDensity` of
-`ENNReal.ofReal` of the kernel density estimator of `x`. For `h > 0`, the almost everywhere
-nonnegativity of `K` makes both `K_h` and the estimator almost everywhere nonnegative
-(`ae_nonneg_finiteKernelDensityEstimator`), so the clipping by `ENNReal.ofReal` has no effect on
-the two measures and the estimator is a density of the convolution; for `h < 0` both clipped
-densities are almost everywhere zero, and for an empty sample both measures are zero. -/
+/-- For a Lebesgue-almost everywhere nonnegative, almost everywhere measurable kernel {lean}`K` and
+any bandwidth {lean}`h`, the convolution of the empirical measure of {lean}`x` with
+the measure of density $`\operatorname{ofReal} \circ K_h`, $`K_h(t) = h^{-1} K(t / h)`, is
+{name}`MeasureTheory.Measure.withDensity` with respect to {name}`MeasureTheory.volume` of
+{name}`ENNReal.ofReal` of the kernel density estimator of {lean}`x`. For $`h > 0`, the almost
+everywhere nonnegativity of {lean}`K` makes both $`K_h` and the estimator almost everywhere
+nonnegative ({name}`ae_nonneg_finiteKernelDensityEstimator`), so the clipping by
+{name}`ENNReal.ofReal` has no effect on the two measures and the estimator is a density of the
+convolution; for $`h < 0` both clipped densities are almost everywhere zero, and for an empty sample
+both measures are zero. -/
 theorem conv_withDensity_eq_withDensity_finiteKernelDensityEstimator {K : ℝ → ℝ}
     (hK : ∀ᵐ u ∂volume, 0 ≤ K u) (hKm : AEMeasurable K volume) (h : ℝ) (x : κ → ℝ) :
     (Probability.empiricalFiniteMeasure x : Measure ℝ) ∗

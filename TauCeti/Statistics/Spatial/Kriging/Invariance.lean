@@ -6,40 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Statistics.Spatial.Kriging.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariances of kriging and exact interpolation
 
-This file shows that the best linear unbiased predictors of universal kriging do not change
-when the residual field is scaled or when all sites are translated, and that kriging
-interpolates the data exactly. Write `𝐊 = obsCov P ε x`, `𝐤 = crossCov P ε x x₀` and
-`𝐅 = designMatrix f x`, and write `eᵢ = Pi.single i 1` for the `i`-th unit vector.
+This file shows that the best linear unbiased predictors of universal kriging do not change when the
+residual field is scaled or when all sites are translated, and that kriging interpolates the data
+exactly. Write $`\mathbf{K} = \operatorname{obsCov}(P, \varepsilon, x)`,
+$`\mathbf{k} = \operatorname{crossCov}(P, \varepsilon, x, x_0)` and
+$`\mathbf{F} = \operatorname{designMatrix}(f, x)`, and write $`e_i`, that is {name}`Pi.single`
+applied to $`i` and $`1`, for the $`i`-th unit vector.
 
 ## Main statements
 
-* `TauCeti.isBLUP_const_mul_iff`: the field `cε` with `c ≠ 0` has the same best linear unbiased
-  predictors as `ε`, and for weights with `𝐅ᵀw = f(x₀)` the mean squared error is multiplied by
-  `c²` (`TauCeti.ukMSE_const_mul`). No integrability and no centring of `ε` is needed: the error for
-  `cε` at the trend parameter `cβ` is `c` times the error for `ε` at `β`
-  (`TauCeti.ukMSE_const_mul_smul`, `TauCeti.isUnbiasedPredictor_const_mul_iff`).
-* `TauCeti.isBLUP_add_iff`: for a centred second-order residual field `ε` whose covariance is
-  invariant under the translation by `h`, if `f(t + h) = M f(t)` with `M` invertible, the
-  translation of all sites by `h` changes neither the best linear unbiased predictors nor their
-  mean squared errors.
-* `TauCeti.isBestAffinePredictor_single`: at a data site `x₀ = xᵢ` the observation `Z(xᵢ)` is
-  a best affine predictor with mean squared error `0`, and for nonsingular `𝐊` it is the only
-  one (`TauCeti.isBestAffinePredictor_single_one`, `TauCeti.affineMSE_single_one_eq_zero`,
-  `TauCeti.isBestAffinePredictor_single_iff`).
-* `TauCeti.isBLUP_single`: at a data site the weights `eᵢ` give a best linear unbiased
-  predictor with mean squared error `0`, and for nonsingular `𝐊` they are the only ones
-  (`TauCeti.isBLUP_single_one`, `TauCeti.ukMSE_single_one_eq_zero`,
-  `TauCeti.isBLUP_single_iff`).
+* {forward}`TauCeti.isBLUP_const_mul_iff`: the field $`c\varepsilon` with $`c \ne 0` has the same
+  best linear unbiased predictors as $`\varepsilon`, and for weights with $`\mathbf{F}^Tw = f(x_0)`
+  the mean squared error is multiplied by $`c^2` ({forward}`TauCeti.ukMSE_const_mul`). No
+  integrability and no centring of $`\varepsilon` is needed: the error for $`c\varepsilon` at the
+  trend parameter $`c\beta` is $`c` times the error for $`\varepsilon` at $`\beta`
+  ({forward}`TauCeti.ukMSE_const_mul_smul`, {forward}`TauCeti.isUnbiasedPredictor_const_mul_iff`).
+* {forward}`TauCeti.isBLUP_add_iff`: for a centred second-order residual field $`\varepsilon` whose
+  covariance is invariant under the translation by $`h`, if $`f(t + h) = M f(t)` with $`M`
+  invertible, the translation of all sites by $`h` changes neither the best linear unbiased
+  predictors nor their mean squared errors.
+* {forward}`TauCeti.isBestAffinePredictor_single`: at a data site $`x_0 = x_i` the observation
+  $`Z(x_i)` is a best affine predictor with mean squared error $`0`, and for nonsingular
+  $`\mathbf{K}` it is the only one ({forward}`TauCeti.isBestAffinePredictor_single_one`,
+  {forward}`TauCeti.affineMSE_single_one_eq_zero`,
+  {forward}`TauCeti.isBestAffinePredictor_single_iff`).
+* {forward}`TauCeti.isBLUP_single`: at a data site the weights $`e_i` give a best linear unbiased
+  predictor with mean squared error $`0`, and for nonsingular $`\mathbf{K}` they are the only ones
+  ({forward}`TauCeti.isBLUP_single_one`, {forward}`TauCeti.ukMSE_single_one_eq_zero`,
+  {forward}`TauCeti.isBLUP_single_iff`).
 
 ## References
 
-* J.-P. Chilès and P. Delfiner, *Geostatistics: Modeling Spatial Uncertainty*, 2nd ed., Wiley
+* J.-P. Chilès and P. Delfiner, _Geostatistics: Modeling Spatial Uncertainty_, 2nd ed., Wiley
   Series in Probability and Statistics, Wiley, 2012, p. 153.
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer Series in Statistics,
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer Series in Statistics,
   Springer, 2010, p. 45.
 -/
 
@@ -55,21 +62,21 @@ variable [Fintype ι] {P : Measure Ω}
 
 /-! ### Exact interpolation -/
 
-/-- The weights `eᵢ` predict the observation `Yᵢ` itself with mean squared error `0`. -/
+/-- The weights $`e_i` predict the observation $`Y_i` itself with mean squared error $`0`. -/
 @[simp]
 theorem affineMSE_single_one_eq_zero [DecidableEq ι] (P : Measure Ω) (Y : ι → Ω → ℝ) (i : ι) :
     affineMSE P Y (Y i) 0 (Pi.single i 1) = 0 := by
   simp [affineMSE_def, Pi.single_apply]
 
-/-- The observation `Yᵢ` is a best affine predictor of itself. -/
+/-- The observation $`Y_i` is a best affine predictor of itself. -/
 theorem isBestAffinePredictor_single_one [DecidableEq ι] (P : Measure Ω) (Y : ι → Ω → ℝ)
     (i : ι) : IsBestAffinePredictor P Y (Y i) 0 (Pi.single i 1) :=
   isBestAffinePredictor_iff_forall_le.2 fun _ _ ↦ by
   rw [affineMSE_single_one_eq_zero, affineMSE_def]
   exact integral_nonneg fun _ ↦ sq_nonneg _
 
-/-- For a nonsingular `𝐊`, the observation `Z(xᵢ)` is the only best affine predictor of
-`Z(xᵢ)`: `c + wᵀ𝐙` is best if and only if `c = 0` and `w = eᵢ`. -/
+/-- For a nonsingular $`\mathbf{K}`, the observation $`Z(x_i)` is the only best affine predictor of
+$`Z(x_i)`: $`c + w^T\mathbf{Z}` is best if and only if $`c = 0` and $`w = e_i`. -/
 theorem isBestAffinePredictor_single_iff [DecidableEq ι] [IsProbabilityMeasure P]
     {Z : T → Ω → ℝ} (y : ι → T) (hZ : IsSecondOrderField Z P) (i : ι)
     (hK : IsUnit (obsCov P Z y).det) (c : ℝ) (w : ι → ℝ) :
@@ -86,8 +93,8 @@ theorem isBestAffinePredictor_single_iff [DecidableEq ι] [IsProbabilityMeasure 
   · rintro ⟨rfl, rfl⟩
     exact ⟨hcol, by simp⟩
 
-/-- **Exact interpolation, simple kriging**: at a data site the observation itself is a best
-affine predictor, with mean squared error `0`; for nonsingular `𝐊` it is the only one. -/
+/-- *Exact interpolation, simple kriging*: at a data site the observation itself is a best
+affine predictor, with mean squared error $`0`; for nonsingular $`\mathbf{K}` it is the only one. -/
 theorem isBestAffinePredictor_single [DecidableEq ι] [IsProbabilityMeasure P] {Z : T → Ω → ℝ}
     (y : ι → T) (hZ : IsSecondOrderField Z P) (i : ι) :
     IsBestAffinePredictor P (fun j ↦ Z (y j)) (Z (y i)) 0 (Pi.single i 1) ∧
@@ -98,7 +105,8 @@ theorem isBestAffinePredictor_single [DecidableEq ι] [IsProbabilityMeasure P] {
   ⟨isBestAffinePredictor_single_one P _ i, affineMSE_single_one_eq_zero P _ i,
     isBestAffinePredictor_single_iff y hZ i⟩
 
-/-- At a data site `x₀ = xᵢ` the weights `eᵢ` have mean squared error `0` at every `β`. -/
+/-- At a data site $`x_0 = x_i` the weights $`e_i` have mean squared error $`0` at every {lean}`β`.
+-/
 @[simp]
 theorem ukMSE_single_one_eq_zero [DecidableEq ι] (P : Measure Ω) (ε : T → Ω → ℝ)
     (f : T → Fin p → ℝ) (y : ι → T) (i : ι) (β : Fin p → ℝ) :
@@ -106,7 +114,7 @@ theorem ukMSE_single_one_eq_zero [DecidableEq ι] (P : Measure Ω) (ε : T → �
   rw [ukMSE_eq_affineMSE]
   exact affineMSE_single_one_eq_zero P (fun j ω ↦ f (y j) ⬝ᵥ β + ε (y j) ω) i
 
-/-- At a data site `x₀ = xᵢ` the weights `eᵢ` give a best linear unbiased predictor. -/
+/-- At a data site $`x_0 = x_i` the weights $`e_i` give a best linear unbiased predictor. -/
 theorem isBLUP_single_one [DecidableEq ι] (P : Measure Ω) (ε : T → Ω → ℝ) (f : T → Fin p → ℝ)
     (y : ι → T) (i : ι) : IsBLUP P ε f y (y i) (Pi.single i 1) := by
   refine isBLUP_iff_isUnbiasedPredictor_and_forall_le.2
@@ -115,8 +123,8 @@ theorem isBLUP_single_one [DecidableEq ι] (P : Measure Ω) (ε : T → Ω → �
   · rw [ukMSE_single_one_eq_zero, ukMSE_def]
     exact integral_nonneg fun _ ↦ sq_nonneg _
 
-/-- For a second-order residual field with nonsingular `𝐊`, at a data site `x₀ = xᵢ` the
-weights `eᵢ` are the only weights of a best linear unbiased predictor. -/
+/-- For a second-order residual field with nonsingular $`\mathbf{K}`, at a data site $`x_0 = x_i`
+the weights $`e_i` are the only weights of a best linear unbiased predictor. -/
 theorem isBLUP_single_iff [DecidableEq ι] [IsFiniteMeasure P] {ε : T → Ω → ℝ}
     {f : T → Fin p → ℝ} (y : ι → T) (hε : IsSecondOrderField ε P) (i : ι)
     (hK : IsUnit (obsCov P ε y).det) (w : ι → ℝ) :
@@ -139,9 +147,9 @@ theorem isBLUP_single_iff [DecidableEq ι] [IsFiniteMeasure P] {ε : T → Ω �
   exact ((posDef_obsCov_of_isUnit_det hε y hK).dotProduct_mulVec_pos
     (sub_ne_zero.2 hne)).ne' hq
 
-/-- **Exact interpolation, universal kriging**: at a data site the observation itself is a
-best linear unbiased predictor, with mean squared error `0`; for nonsingular `𝐊` it is the only
-one. -/
+/-- *Exact interpolation, universal kriging*: at a data site the observation itself is a best linear
+unbiased predictor, with mean squared error $`0`; for nonsingular $`\mathbf{K}` it is the only one.
+-/
 theorem isBLUP_single [DecidableEq ι] [IsFiniteMeasure P] {ε : T → Ω → ℝ}
     {f : T → Fin p → ℝ} (y : ι → T) (hε : IsSecondOrderField ε P) (i : ι) :
     IsBLUP P ε f y (y i) (Pi.single i 1) ∧
@@ -161,8 +169,9 @@ example {P : Measure Ω} [IsFiniteMeasure P] {ε : ℝ → Ω → ℝ} (hε : Is
 /-! ### Scaling -/
 
 omit [MeasurableSpace Ω] in
-/-- The error of `c'' + ∑ wⱼ Z_β(xⱼ)` for the residual field `cε`, at the trend parameter `cβ`
-and the intercept `cc'`, is `c` times the error for `ε` at `β` and `c'`. -/
+/-- The error of $`c'' + \sum_j w_j Z_\beta(x_j)` for the residual field $`c\varepsilon`, at the
+trend parameter $`c\beta` and the intercept $`cc'`, is {lean}`c` times the error for {lean}`ε` at
+{lean}`β` and {lean}`c'`. -/
 private theorem ukError_const_mul (ε : T → Ω → ℝ) (f : T → Fin p → ℝ) (y : ι → T)
     (y₀ : T) (c : ℝ) (β : Fin p → ℝ) (c' : ℝ) (w : ι → ℝ) (ω : Ω) :
     f y₀ ⬝ᵥ (c • β) + c * ε y₀ ω - c * c' - ∑ j, w j * (f (y j) ⬝ᵥ (c • β) + c * ε (y j) ω) =
@@ -176,8 +185,8 @@ private theorem ukError_const_mul (ε : T → Ω → ℝ) (f : T → Fin p → �
   rw [hs, dotProduct_smul, smul_eq_mul]
   ring
 
-/-- The residual field `cε` at the trend parameter `cβ` and the intercept `cc'` has `c²` times
-the mean squared error of `ε` at `β` and `c'`. -/
+/-- The residual field $`c\varepsilon` at the trend parameter $`c\beta` and the intercept $`cc'` has
+$`c^2` times the mean squared error of {lean}`ε` at {lean}`β` and {lean}`c'`. -/
 theorem ukMSE_const_mul_smul (P : Measure Ω) (ε : T → Ω → ℝ) (f : T → Fin p → ℝ) (y : ι → T)
     (y₀ : T) (c : ℝ) (β : Fin p → ℝ) (c' : ℝ) (w : ι → ℝ) :
     ukMSE P (fun t ω ↦ c * ε t ω) f y y₀ (c • β) (c * c') w =
@@ -188,8 +197,8 @@ theorem ukMSE_const_mul_smul (P : Measure Ω) (ε : T → Ω → ℝ) (f : T →
   rw [ukError_const_mul]
   ring
 
-/-- For weights with `𝐅ᵀw = f(x₀)`, the field `cε` multiplies the mean squared error by
-`c²`. -/
+/-- For weights with $`\mathbf{F}^Tw = f(x_0)`, the field $`c\varepsilon` multiplies the mean
+squared error by $`c^2`. -/
 theorem ukMSE_const_mul (ε : T → Ω → ℝ) {f : T → Fin p → ℝ} {y : ι → T} {y₀ : T} (c : ℝ)
     {w : ι → ℝ} (hw : (designMatrix f y)ᵀ *ᵥ w = f y₀) (β : Fin p → ℝ) :
     ukMSE P (fun t ω ↦ c * ε t ω) f y y₀ β 0 w = c ^ 2 * ukMSE P ε f y y₀ β 0 w := by
@@ -199,8 +208,8 @@ theorem ukMSE_const_mul (ε : T → Ω → ℝ) {f : T → Fin p → ℝ} {y : �
   rw [smul_zero, mul_zero] at h
   rw [h1 β, h2 β, ← h1 0, ← h2 0, h]
 
-/-- For `c ≠ 0`, `cc' + ∑ wⱼ Z_β(xⱼ)` is an unbiased predictor for the residual field `cε` if
-and only if `c' + ∑ wⱼ Z_β(xⱼ)` is one for `ε`. -/
+/-- For $`c \ne 0`, $`cc' + \sum_j w_j Z_\beta(x_j)` is an unbiased predictor for the residual field
+$`c\varepsilon` if and only if $`c' + \sum_j w_j Z_\beta(x_j)` is one for {lean}`ε`. -/
 theorem isUnbiasedPredictor_const_mul_iff {ε : T → Ω → ℝ} {f : T → Fin p → ℝ} {y : ι → T}
     {y₀ : T} {c : ℝ} (hc0 : c ≠ 0) (c' : ℝ) (w : ι → ℝ) :
     IsUnbiasedPredictor P (fun t ω ↦ c * ε t ω) f y y₀ (c * c') w ↔
@@ -215,9 +224,9 @@ theorem isUnbiasedPredictor_const_mul_iff {ε : T → Ω → ℝ} {f : T → Fin
       ⟨c⁻¹ • β, by rw [smul_smul, mul_inv_cancel₀ hc0, one_smul]⟩
     simp only [ukError_const_mul, integral_const_mul, h γ, mul_zero]
 
-/-- **Scaling**: multiplying the residual field by `c ≠ 0` (the covariance by `c² > 0`)
+/-- *Scaling*: multiplying the residual field by $`c \ne 0` (the covariance by $`c^2 > 0`)
 leaves the best linear unbiased predictors unchanged and multiplies the mean squared error of
-the weights with `𝐅ᵀw = f(x₀)` by `c²`. -/
+the weights with $`\mathbf{F}^Tw = f(x_0)` by $`c^2`. -/
 theorem isBLUP_const_mul_iff {ε : T → Ω → ℝ} {f : T → Fin p → ℝ} (y : ι → T) (y₀ : T) {c : ℝ}
     (hc0 : c ≠ 0) (w : ι → ℝ) :
     (IsBLUP P (fun t ω ↦ c * ε t ω) f y y₀ w ↔ IsBLUP P ε f y y₀ w) ∧
@@ -244,10 +253,10 @@ theorem isBLUP_const_mul_iff {ε : T → Ω → ℝ} {f : T → Fin p → ℝ} (
 
 /-! ### Translation -/
 
-/-- **Translation invariance**: for a centred second-order residual field whose covariance is
-invariant under the translation by `h`, if the span of the regressors is invariant too
-(`f(t + h) = M f(t)` with `M` invertible), translating all sites by `h` leaves the best linear
-unbiased predictors and their mean squared errors unchanged. -/
+/-- *Translation invariance*: for a centred second-order residual field whose covariance is
+invariant under the translation by {lean}`h`, if the span of the regressors is invariant too
+($`f(t + h) = M f(t)` with {lean}`M` invertible), translating all sites by {lean}`h` leaves the best
+linear unbiased predictors and their mean squared errors unchanged. -/
 theorem isBLUP_add_iff {G : Type*} [Add G] [IsFiniteMeasure P] (x : ι → G) (x₀ : G)
     {ε : G → Ω → ℝ} {f : G → Fin p → ℝ} (hε : IsSecondOrderField ε P)
     (hc : ∀ t, P[ε t] = 0) (h : G) (hcov : ∀ s t, cov[ε (s + h), ε (t + h); P] = cov[ε s, ε t; P])

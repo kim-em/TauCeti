@@ -8,36 +8,45 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Location
 public import TauCeti.Statistics.HighDimensional.Toolkit.SparseVectors
 public import TauCeti.Statistics.Nonparametric.GaussianSequence.SoftThreshold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The risk of vector soft thresholding
 
-In the Gaussian location experiment `Y ~ N(θ, σ² I)` on `EuclideanSpace ℝ ι`, coordinatewise soft
-thresholding at level `σ λ`, for `σ ≥ 0`, has risk `E ‖η_{σλ}(Y) - θ‖² = σ² ∑ⱼ r(λ, θⱼ / σ)`, where
-`r = TauCeti.softThresholdRisk` is the one-coordinate risk. For `λ ≥ 0`, the one-coordinate bounds
-`r(λ, 0) ≤ e^{-λ²/2}` and `r(λ, μ) ≤ r(λ, 0) + min (μ², 1 + λ²)` then bound the risk over the
-vectors `Θ_s` with at most `s` nonzero coordinates (Johnstone, *Gaussian Estimation: Sequence and
-Wavelet Models*, §8.2–8.5). Here `p = Fintype.card ι` is the dimension.
+In the Gaussian location experiment $`Y \sim N(\theta, \sigma^2 I)` on
+{forward_lean}`EuclideanSpace ℝ ι`, coordinatewise soft thresholding at level $`\sigma \lambda`, for
+$`\sigma \ge 0`, has risk
+$`E \|\eta_{\sigma\lambda}(Y) - \theta\|^2 = \sigma^2 \sum_j r(\lambda, \theta_j / \sigma)`, where
+{forward_lean}`r = TauCeti.softThresholdRisk` is the one-coordinate risk. For $`\lambda \ge 0`, the
+one-coordinate bounds $`r(\lambda, 0) \le e^{-\lambda^2/2}` and
+$`r(\lambda, \mu) \le r(\lambda, 0) + \min(\mu^2, 1 + \lambda^2)` then bound the risk over the
+vectors $`\Theta_s` with at most $`s` nonzero coordinates (Johnstone, *Gaussian Estimation: Sequence
+and Wavelet Models*, §8.2–8.5). Here $`p` = {name}`Fintype.card` of $`\iota` is the dimension.
 
-The experiment `TauCeti.gaussianLocationKernel` is imported from
-`TauCeti.Probability.Distributions.Gaussian.Location`; the parameter sets `TauCeti.sparseVectors`
-are imported from `TauCeti.Statistics.HighDimensional.Toolkit.SparseVectors`.
+The experiment {name}`TauCeti.gaussianLocationKernel` is imported from
+{module}`TauCeti.Probability.Distributions.Gaussian.Location`; the parameter sets
+{name}`TauCeti.sparseVectors` are imported from
+{module}`TauCeti.Statistics.HighDimensional.Toolkit.SparseVectors`.
 
 ## Main definitions
 
-* `TauCeti.softThresholdVec l y`: coordinatewise soft thresholding of a Euclidean vector.
+* {forward_lean}`TauCeti.softThresholdVec l y`: coordinatewise soft thresholding of a Euclidean
+  vector.
 
 ## Main results
 
-* `TauCeti.integral_norm_softThresholdVec_sub_sq`: the coordinatewise risk identity.
-* `TauCeti.softThreshold_vec_risk_le`: the identity together with the bound
-  `σ² ∑ⱼ (e^{-λ²/2} + min (1 + λ², θⱼ² / σ²))`.
-* `TauCeti.softThreshold_sparse_risk_le`: for `1 ≤ s`, `2 s ≤ p` and `θ ∈ Θ_s`, the threshold
-  `σ √(2 log (p / s))` has risk at most `2 σ² s (1 + log (p / s))` and at most
-  `(2 + 2 / log 2) σ² s log (p / s)` (Johnstone, (8.44)); the first bound needs only `s ≤ p`
-  (`TauCeti.softThreshold_sparse_risk_le_mul_one_add_log`).
-* `TauCeti.softThreshold_universal_risk_le`: for `θ ∈ Θ_s`, the universal threshold
-  `σ √(2 log p)` has risk at most `σ² (1 + s (1 + 2 log p))`.
+* {forward}`TauCeti.integral_norm_softThresholdVec_sub_sq`: the coordinatewise risk identity.
+* {forward}`TauCeti.softThreshold_vec_risk_le`: the identity together with the bound
+  $`\sigma^2 \sum_j (e^{-\lambda^2/2} + \min(1 + \lambda^2, \theta_j^2 / \sigma^2))`.
+* {forward}`TauCeti.softThreshold_sparse_risk_le`: for $`1 \le s`, $`2 s \le p` and
+  $`\theta \in \Theta_s`, the threshold $`\sigma \sqrt{2 \log (p / s)}` has risk at most
+  $`2 \sigma^2 s (1 + \log (p / s))` and at most $`(2 + 2 / \log 2) \sigma^2 s \log (p / s)`
+  (Johnstone, (8.44)); the first bound needs only $`s \le p`
+  ({forward}`TauCeti.softThreshold_sparse_risk_le_mul_one_add_log`).
+* {forward}`TauCeti.softThreshold_universal_risk_le`: for $`\theta \in \Theta_s`, the universal
+  threshold $`\sigma \sqrt{2 \log p}` has risk at most $`\sigma^2(1 + s(1 + 2 \log p))`.
 -/
 
 public section
@@ -50,7 +59,7 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- **Vector soft thresholding**: soft thresholding of each coordinate at level `l`. -/
+/-- *Vector soft thresholding*: soft thresholding of each coordinate at level {lean}`l`. -/
 def softThresholdVec (l : ℝ) (y : EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι :=
   WithLp.toLp 2 (fun j ↦ softThreshold l (y j))
 
@@ -75,8 +84,9 @@ theorem continuous_softThresholdVec {l : ℝ} (hl : 0 ≤ l) :
 
 variable [Fintype ι]
 
-/-- **The risk of vector soft thresholding**: for `σ ≥ 0`, thresholding `Y ~ N(θ, σ² I)` at level
-`σ l` has mean squared error `σ² ∑ⱼ r(l, θⱼ / σ)`, by the scaling of the one-coordinate risk. -/
+/-- *The risk of vector soft thresholding*: for $`\sigma \ge 0`, thresholding
+$`Y \sim N(\theta, \sigma^2 I)` at level $`\sigma l` has mean squared error
+$`\sigma^2 \sum_j r(l, \theta_j / \sigma)`, by the scaling of the one-coordinate risk. -/
 theorem integral_norm_softThresholdVec_sub_sq {σ : ℝ} (hσ : 0 ≤ σ) (l : ℝ)
     (θ : EuclideanSpace ℝ ι) :
     ∫ y, ‖softThresholdVec (σ * l) y - θ‖ ^ 2
@@ -103,9 +113,10 @@ theorem integral_norm_softThresholdVec_sub_sq {σ : ℝ} (hσ : 0 ≤ σ) (l : �
   rw [← integral_softThreshold_sub_sq_gaussianReal hσ, ← hcoord j,
     integral_map (by fun_prop) (by fun_prop)]
 
-/-- **The risk of vector soft thresholding, scaled vector form**: for `σ ≥ 0` and `l ≥ 0`, the
-risk identity of `integral_norm_softThresholdVec_sub_sq` and the bound
-`σ² ∑ⱼ (e^{-l²/2} + min (1 + l², θⱼ² / σ²))` from the one-coordinate risk bounds. -/
+/-- *The risk of vector soft thresholding, scaled vector form*: for $`\sigma \ge 0` and $`l \ge 0`,
+the risk identity of {name}`integral_norm_softThresholdVec_sub_sq` and the bound
+$`\sigma^2 \sum_j (e^{-l^2/2} + \min(1 + l^2, \theta_j^2 / \sigma^2))` from the one-coordinate risk
+bounds. -/
 theorem softThreshold_vec_risk_le {σ l : ℝ} (hσ : 0 ≤ σ) (hl : 0 ≤ l)
     (θ : EuclideanSpace ℝ ι) :
     ∫ y, ‖softThresholdVec (σ * l) y - θ‖ ^ 2
@@ -119,8 +130,8 @@ theorem softThreshold_vec_risk_le {σ l : ℝ} (hσ : 0 ≤ σ) (hl : 0 ≤ l)
   rw [min_comm, div_pow] at h
   linarith [softThresholdRisk_zero_le hl]
 
-/-- Over the `s`-sparse vectors, the terms `min a (θⱼ² / σ²)` with `a ≥ 0` sum to at most
-`s a`: at most `s` of them are nonzero. -/
+/-- Over the {lean}`s`-sparse vectors, the terms $`\min a (\theta_j^2 / \sigma^2)` with $`a \ge 0`
+sum to at most {lean}`(s * a : ℝ)`: at most {lean}`s` of them are nonzero. -/
 private theorem sum_min_le_of_mem_sparseVectors {s : ℕ} {θ : EuclideanSpace ℝ ι}
     (hθ : θ ∈ sparseVectors ι s) {a : ℝ} (ha : 0 ≤ a) (σ : ℝ) :
     ∑ j, min a (θ j ^ 2 / σ ^ 2) ≤ s * a := by
@@ -138,8 +149,9 @@ private theorem sum_min_le_of_mem_sparseVectors {s : ℕ} {θ : EuclideanSpace �
         gcongr
         exact_mod_cast (mem_sparseVectors.mp hθ)
 
-/-- The risk of soft thresholding at level `σ l` over the `s`-sparse vectors in dimension
-`p = Fintype.card ι` is at most `σ² (p e^{-l²/2} + s (1 + l²))`. -/
+/-- The risk of soft thresholding at level $`\sigma l` over the {lean}`s`-sparse vectors in
+dimension $`p` = {name}`Fintype.card` of $`\iota` is at most
+$`\sigma^2 (p e^{-l^2/2} + s (1 + l^2))`. -/
 theorem integral_norm_softThresholdVec_sub_sq_le_of_mem_sparseVectors {σ l : ℝ} (hσ : 0 ≤ σ)
     (hl : 0 ≤ l) {s : ℕ} {θ : EuclideanSpace ℝ ι} (hθ : θ ∈ sparseVectors ι s) :
     ∫ y, ‖softThresholdVec (σ * l) y - θ‖ ^ 2
@@ -152,9 +164,10 @@ theorem integral_norm_softThresholdVec_sub_sq_le_of_mem_sparseVectors {σ l : �
   gcongr
   exact sum_min_le_of_mem_sparseVectors hθ (by positivity) σ
 
-/-- **Soft thresholding with known sparsity**: for `1 ≤ s ≤ p`, `σ ≥ 0` and `θ ∈ Θ_s`, the
-threshold `σ √(2 log (p / s))` has risk at most `2 σ² s (1 + log (p / s))`, where
-`p = Fintype.card ι` is the dimension. -/
+/-- *Soft thresholding with known sparsity*: for $`1 \le s \le p`, $`\sigma \ge 0` and
+$`\theta \in \Theta_s`, the threshold $`\sigma \sqrt{2 \log (p / s)}` has risk at most
+$`2 \sigma^2 s (1 + \log (p / s))`, where $`p` = {name}`Fintype.card` of $`\iota` is the dimension.
+-/
 theorem softThreshold_sparse_risk_le_mul_one_add_log {s : ℕ} (hs : 1 ≤ s)
     (hsp : s ≤ Fintype.card ι) {σ : ℝ} (hσ : 0 ≤ σ) {θ : EuclideanSpace ℝ ι}
     (hθ : θ ∈ sparseVectors ι s) :
@@ -174,10 +187,11 @@ theorem softThreshold_sparse_risk_le_mul_one_add_log {s : ℕ} (hs : 1 ≤ s)
   field_simp
   ring
 
-/-- **Soft thresholding with known sparsity** (Johnstone, (8.44)): for `1 ≤ s`, `2 s ≤ p`,
-`σ ≥ 0` and `θ ∈ Θ_s`, the threshold `σ √(2 log (p / s))` has risk at most
-`2 σ² s (1 + log (p / s))`, hence at most `(2 + 2 / log 2) σ² s log (p / s)`, where
-`p = Fintype.card ι` is the dimension. -/
+/-- *Soft thresholding with known sparsity* (Johnstone, (8.44)): for $`1 \le s`, $`2 s \le p`,
+$`\sigma \ge 0` and $`\theta \in \Theta_s`, the threshold $`\sigma \sqrt{2 \log (p / s)}` has risk
+at most $`2 \sigma^2 s (1 + \log (p / s))`, hence at most
+$`(2 + 2 / \log 2) \sigma^2 s \log (p / s)`, where $`p` = {name}`Fintype.card` of $`\iota` is the
+dimension. -/
 theorem softThreshold_sparse_risk_le {s : ℕ} (hs : 1 ≤ s) (hsp : 2 * s ≤ Fintype.card ι)
     {σ : ℝ} (hσ : 0 ≤ σ) {θ : EuclideanSpace ℝ ι} (hθ : θ ∈ sparseVectors ι s) :
     ∫ y, ‖softThresholdVec (σ * √(2 * Real.log (Fintype.card ι / s))) y - θ‖ ^ 2
@@ -197,8 +211,9 @@ theorem softThreshold_sparse_risk_le {s : ℕ} (hs : 1 ≤ s) (hsp : 2 * s ≤ F
   rw [show (2 + 2 / Real.log 2) * σ ^ 2 * s * L = 2 * σ ^ 2 * s * (L + L / Real.log 2) by ring]
   exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
-/-- **Soft thresholding at the universal threshold**: for `σ ≥ 0` and `θ ∈ Θ_s` in dimension
-`p = Fintype.card ι`, the threshold `σ √(2 log p)` has risk at most `σ² (1 + s (1 + 2 log p))`. -/
+/-- *Soft thresholding at the universal threshold*: for $`\sigma \ge 0` and $`\theta \in \Theta_s`
+in dimension $`p` = {name}`Fintype.card` of $`\iota`, the threshold $`\sigma \sqrt{2 \log p}` has
+risk at most $`\sigma^2(1 + s(1 + 2 \log p))`. -/
 theorem softThreshold_universal_risk_le {σ : ℝ} (hσ : 0 ≤ σ) {s : ℕ}
     {θ : EuclideanSpace ℝ ι} (hθ : θ ∈ sparseVectors ι s) :
     ∫ y, ‖softThresholdVec (σ * √(2 * Real.log (Fintype.card ι))) y - θ‖ ^ 2

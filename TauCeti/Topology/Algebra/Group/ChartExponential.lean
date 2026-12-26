@@ -12,51 +12,69 @@ public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import Mathlib.Topology.Compactness.Compact
 public import TauCeti.Topology.Algebra.Group.Separation
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential of a compact commutative group with one chart
 
-Let `G` be a compact commutative topological group and `V` a real normed space, with maps
-`φ : G → V` and `ψ : V → G` such that `φ 0 = 0`, `ψ ∘ φ` is the identity near `0`, `φ` is
-continuous near `0`, `ψ` is continuous at `0`, and addition read in the chart,
-`m (p, q) = φ (ψ p + ψ q)`, satisfies `‖m (p, q) - p - q‖ ≤ C ‖p‖ ‖q‖` near `0`. Then the
-exponential `e = chartExp ψ : V →+ G` is a continuous additive homomorphism with
-`ψ (φ (e v)) = e v` near `0` and `φ (e v) = v + O(‖v‖²)`, and `φ ∘ e` has strict derivative the
-identity at `0`.
+Let $`G` be a compact commutative topological group and $`V` a real normed space, with maps
+$`\varphi : G \to V` and $`\psi : V \to G` such that $`\varphi 0 = 0`, $`\psi \circ \varphi` is the
+identity near $`0`, $`\varphi` is continuous near $`0`, $`\psi` is continuous at $`0`, and addition
+read in the chart, $`m(p, q) = \varphi(\psi(p) + \psi(q))`, satisfies
+$`\|m (p, q) - p - q\| \le C \|p\| \|q\|` near $`0`. Then the exponential
+$`e = \operatorname{chartExp}(\psi)`, from $`V` to $`G`, is a continuous additive homomorphism with
+$`\psi(\varphi(e(v))) = e(v)` near $`0` and $`\varphi(e(v)) = v + O(\|v\|^2)`, and
+$`\varphi \circ e` has strict derivative the identity at $`0`.
 
-No Lie group structure on `G` is used. The value `e v` is a limit, along the ultrafilter
-`Filter.hyperfilter ℕ`, of the `n`-fold sums `n • ψ (v / n)`; it exists because `G` is compact. The
-bound on `m` shows, by induction on `k`, that `φ (k • ψ a) = k a + O(k² ‖a‖²)` while `k ‖a‖` is
-small, which makes `n • ψ ((v + w) / n) - n • ψ (v / n) - n • ψ (w / n)` tend to `0`. Hence `e` is
-additive. `G` is Hausdorff because `φ` separates the points of a neighbourhood of `0`
-(`IsTopologicalAddGroup.t2Space_of_continuousAt_of_eventually_ne`).
+No Lie group structure on $`G` is used. The value $`e(v)` is a limit, along the ultrafilter
+{lean}`Filter.hyperfilter ℕ`, of the $`n`-fold sums $`n \cdot \psi (v / n)`; it exists because $`G`
+is compact. The bound on $`m` shows, by induction on $`k`, that
+$`\varphi(k \cdot \psi(a)) = k a + O(k^2 \|a\|^2)` while $`k \|a\|` is small, which makes
+$`n \cdot \psi ((v + w) / n) - n \cdot \psi (v / n) - n \cdot \psi (w / n)` tend to $`0`. Hence $`e`
+is additive. $`G` is Hausdorff because $`\varphi` separates the points of a neighbourhood of $`0`
+({name}`IsTopologicalAddGroup.t2Space_of_continuousAt_of_eventually_ne`).
 
 ## Main results
 
-* `chartExp ψ`: the exponential, an additive homomorphism `V →+ G`.
-* `tendsto_nsmul_chartExp`: `chartExp ψ v` is the limit of `n • ψ (v / n)` along
-  `Filter.hyperfilter ℕ`; `tendsto_nsmul_chartExp_of_tendsto`: also of `n • ψ (u n)` when
-  `n • u n → v`; `chartExp_eq_of_tendsto`: an additive homomorphism to which `n • ψ (v / n)`
-  tends is `chartExp ψ`; `chartExp_congr`: `chartExp ψ` depends only on the germ of `ψ` at `0`.
-* `ChartExponential.eventually_φ_ψ`: `φ ∘ ψ` is the identity near `0`, from `ψ 0 = 0` and the
-  bound on addition in the chart.
-* `continuous_chartExp`, `eventually_ψ_φ_chartExp`, `isBigO_φ_chartExp_sub`,
-  `hasStrictFDerivAt_φ_chartExp`: `chartExp ψ` is continuous, `ψ (φ (e v)) = e v` near `0`,
-  `φ (e v) - v = O(‖v‖²)`, and `φ ∘ e` has strict derivative the identity at `0`
-  (`hasFDerivAt_φ_chartExp` is the derivative).
-* `hasFDerivAt_φ_chartExp_of_hasFDerivAt`: for every `u`, if the translation by `e u` read in the
-  chart, `q ↦ φ (e u + ψ q)`, has derivative `g'` at `0`, over any normed field over which `V` is
-  a normed space, then `φ ∘ e` has derivative `g'` at `u`.
+* $`\operatorname{chartExp}(\psi)`: the exponential, an additive homomorphism from $`V` to $`G`.
+* {forward (full := TauCeti.tendsto_nsmul_chartExp)}`tendsto_nsmul_chartExp`:
+  $`\operatorname{chartExp}(\psi, v)` is the limit of $`n \cdot \psi (v / n)` along
+  {lean}`Filter.hyperfilter ℕ`;
+  {forward (full := TauCeti.tendsto_nsmul_chartExp_of_tendsto)}`tendsto_nsmul_chartExp_of_tendsto`:
+  also of $`n \cdot \psi(u(n))` when $`n \cdot u n \to v`;
+  {forward (full := TauCeti.chartExp_eq_of_tendsto)}`chartExp_eq_of_tendsto`: an additive
+  homomorphism to which $`n \cdot \psi (v / n)` tends is $`\operatorname{chartExp}(\psi)`;
+  {forward (full := TauCeti.chartExp_congr)}`chartExp_congr`: $`\operatorname{chartExp}(\psi)`
+  depends only on the germ of $`\psi` at $`0`.
+* {forward (full := TauCeti.ChartExponential.eventually_φ_ψ)}`ChartExponential.eventually_φ_ψ`:
+  $`\varphi \circ \psi` is the identity near $`0`, from $`\psi 0 = 0` and the bound on addition in
+  the chart.
+* {forward (full := TauCeti.continuous_chartExp)}`continuous_chartExp`,
+  {forward (full := TauCeti.eventually_ψ_φ_chartExp)}`eventually_ψ_φ_chartExp`,
+  {forward (full := TauCeti.isBigO_φ_chartExp_sub)}`isBigO_φ_chartExp_sub`,
+  {forward (full := TauCeti.hasStrictFDerivAt_φ_chartExp)}`hasStrictFDerivAt_φ_chartExp`:
+  $`\operatorname{chartExp}(\psi)` is continuous, $`\psi(\varphi(e(v))) = e(v)` near $`0`,
+  $`\varphi(e(v)) - v = O(\|v\|^2)`, and $`\varphi \circ e` has strict derivative the identity at
+  $`0` ({forward (full := TauCeti.hasFDerivAt_φ_chartExp)}`hasFDerivAt_φ_chartExp` is the
+  derivative).
+* {forward (full := TauCeti.hasFDerivAt_φ_chartExp_of_hasFDerivAt)}`hasFDerivAt_φ_chartExp_of_hasFDerivAt`:
+  for every $`u`, if the translation by $`e(u)` read in the chart,
+  $`q \mapsto \varphi(e(u) + \psi(q))`, has derivative $`g'` at $`0`, over any normed field over
+  which $`V` is a normed space, then $`\varphi \circ e` has derivative $`g'` at $`u`.
 
 ## References
 
-* The construction of `e` as a limit, along an ultrafilter on `ℕ`, of `n • ψ (v / n)` is the
-  method recorded for `New.exists_lie_exponential` in the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207. The
-  statement here assumes the bound on `φ (ψ p + ψ q) - p - q` in place of analyticity of addition
-  in the chart and gives only the first conclusions of that result.
-* `TauCeti.lieExpAddMonoidHom` is the exponential of a commutative Lie group, built from
-  one-parameter subgroups; it needs a Lie group structure on `G`, which one chart does not give.
+* The construction of $`e` as a limit, along an ultrafilter on $`\mathbb{N}`, of
+  $`n \cdot \psi (v / n)` is the method recorded for the source's theorem on the existence of a Lie
+  exponential in the folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207. The statement here assumes the bound on
+  $`\varphi(\psi(p) + \psi(q)) - p - q` in place of analyticity of addition in the chart and gives
+  only the first conclusions of that result.
+* {name (scope := "TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Basic")}`TauCeti.lieExpAddMonoidHom`
+  is the exponential of a commutative Lie group, built from one-parameter subgroups; it needs a Lie
+  group structure on $`G`, which one chart does not give.
 -/
 
 public section
@@ -70,10 +88,11 @@ namespace TauCeti
 
 namespace ChartExponential
 
-/-- Radii `r ≤ R`, a constant `C` and a closed set `S` on which the chart `(φ, ψ)` behaves as the
-construction needs: on the `R`-ball the bound on addition in the chart holds and `φ ∘ ψ = id`; on
-the `r`-ball sums and differences of values of `ψ` stay where `ψ ∘ φ = id`, and `ψ` maps into
-`S`, where `ψ ∘ φ = id` and `φ` is continuous. -/
+/-- Radii $`r \le R`, a constant {lean}`C` and a closed set {lean}`S` on which the chart
+$`(\varphi, \psi)` behaves as the construction needs: on the {lean}`R`-ball the bound on addition in
+the chart holds and $`\varphi \circ \psi = id`; on the {lean}`r`-ball sums and differences of values
+of {lean}`ψ` stay where $`\psi \circ \varphi = id`, and {lean}`ψ` maps into {lean}`S`, where
+$`\psi \circ \varphi = id` and {lean}`φ` is continuous. -/
 private structure Good (φ : G → V) (ψ : V → G) (R r C : ℝ) (S : Set G) : Prop where
   r_pos : 0 < r
   r_le : r ≤ R
@@ -90,15 +109,18 @@ private structure Good (φ : G → V) (ψ : V → G) (R r C : ℝ) (S : Set G) :
   ψ_mem : ∀ p : V, ‖p‖ < r → ψ p ∈ S
   mem : ∀ x ∈ S, ψ (φ x) = x ∧ ContinuousAt φ x
 
-/-- The `n`-fold sum of `ψ (v / n)`; for a chart satisfying the hypotheses of
-`tendsto_nsmul_chartExp`, its limit along `Filter.hyperfilter ℕ` is `chartExp ψ v`. -/
+/-- The {lean}`n`-fold sum of $`\psi (v / n)`; for a chart satisfying the hypotheses of
+{forward}`tendsto_nsmul_chartExp`, its limit along {lean}`Filter.hyperfilter ℕ` is
+$`\operatorname{chartExp}(\psi, v)`.
+-/
 private noncomputable def approxSum (ψ : V → G) (n : ℕ) (v : V) : G :=
   n • ψ ((n : ℝ)⁻¹ • v)
 
 variable {φ : G → V} {ψ : V → G} {R r C : ℝ} {S : Set G}
 
 omit [NormedSpace ℝ V] in
-/-- Differences: `ψ a - ψ b = ψ c` with `‖c‖ ≤ 2 ‖a - b‖`, for `a`, `b` in the `r`-ball. -/
+/-- Differences: $`\psi a - \psi b = \psi c` with $`\|c\| \le 2 \|a - b\|`, for {lean}`a`, {lean}`b`
+in the {lean}`r`-ball. -/
 private theorem Good.sub (h : Good φ ψ R r C S) {a b : V} (ha : ‖a‖ < r) (hb : ‖b‖ < r) :
     ψ (φ (ψ a - ψ b)) = ψ a - ψ b ∧ ‖φ (ψ a - ψ b)‖ ≤ 2 * ‖a - b‖ := by
   have hc := h.ψ_φ_sub a b ha hb
@@ -114,8 +136,9 @@ private theorem Good.sub (h : Good φ ψ R r C S) {a b : V} (ha : ‖a‖ < r) (
   rw [sub_sub_cancel] at this
   linarith
 
-/-- Iteration: while `4 n ‖a‖ < r`, the multiples `k • ψ a` with `k ≤ n` stay in the chart, with
-`φ (k • ψ a) = k a + O(C k² ‖a‖²)` and `‖φ (k • ψ a)‖ ≤ 2 k ‖a‖`. -/
+/-- Iteration: while $`4 n \|a\| < r`, the multiples {lean}`k • ψ a` with $`k \le n` stay in the
+chart, with $`\varphi(k \cdot \psi(a)) = k a + O(C k^2 \|a\|^2)` and
+$`\|\varphi (k \cdot \psi a)\| \le 2 k \|a\|`. -/
 private theorem Good.nsmul (h : Good φ ψ R r C S) {a : V} {n : ℕ} (hn : 4 * (n * ‖a‖) < r) :
     ∀ k ≤ n, ψ (φ (k • ψ a)) = k • ψ a ∧ ‖φ (k • ψ a) - (k : ℝ) • a‖ ≤ C * (k * ‖a‖) ^ 2 ∧
       ‖φ (k • ψ a)‖ ≤ 2 * (k * ‖a‖) := by
@@ -156,8 +179,8 @@ private theorem Good.nsmul (h : Good φ ψ R r C S) {a : V} {n : ℕ} (hn : 4 * 
     rw [norm_smul, Real.norm_natCast] at this
     linarith
 
-/-- For `4 ‖v‖ < r` and `n ≥ 1`, the sum `approxSum ψ n v` lies in `S` and
-`‖φ (approxSum ψ n v) - v‖ ≤ C ‖v‖²`. -/
+/-- For $`4 \|v\| < r` and $`n \ge 1`, the sum {lean}`approxSum ψ n v` lies in {lean}`S` and
+$`\|\varphi(\operatorname{approxSum}(\psi, n, v)) - v\| \le C \|v\|^2`. -/
 private theorem Good.approxSum_mem (h : Good φ ψ R r C S) {v : V} (hv : 4 * ‖v‖ < r) {n : ℕ}
     (hn : 1 ≤ n) :
     approxSum ψ n v ∈ S ∧ ‖φ (approxSum ψ n v) - v‖ ≤ C * ‖v‖ ^ 2 := by
@@ -171,9 +194,9 @@ private theorem Good.approxSum_mem (h : Good φ ψ R r C S) {v : V} (hv : 4 * �
   rw [approxSum, ← h1]
   exact h.ψ_mem _ (by linarith [norm_nonneg v])
 
-/-- Near-additivity for one `n`: once `n` is large compared with `v` and `w`, the defect
-`approxSum ψ n v + approxSum ψ n w - approxSum ψ n (v + w)` is `ψ z` with
-`‖z‖ ≤ 4 C ‖v‖ ‖w‖ / n`. -/
+/-- Near-additivity for one {lean}`n`: once {lean}`n` is large compared with {lean}`v` and
+{lean}`w`, the defect {lean}`approxSum ψ n v + approxSum ψ n w - approxSum ψ n (v + w)` is $`\psi z`
+with $`\|z\| \le 4 C \|v\| \|w\| / n`. -/
 private theorem Good.exists_approxSum_add (h : Good φ ψ R r C S) {v w : V} {n : ℕ}
     (hn : 1 ≤ n) (h₁ : (‖v‖ + ‖w‖) / n < r / 2) (h₂ : 8 * (C * ‖v‖ * ‖w‖ / n) < r) :
     ∃ z, approxSum ψ n v + approxSum ψ n w - approxSum ψ n (v + w) = ψ z ∧
@@ -209,7 +232,8 @@ private theorem Good.exists_approxSum_add (h : Good φ ψ R r C S) {v w : V} {n 
   rw [h1, hc, approxSum, approxSum, approxSum, smul_add, ← nsmul_add,
     ← h.ψ_φ_add p q hp' hq', nsmul_sub]
 
-/-- The defect of additivity of `approxSum ψ n` tends to `0` as `n → ∞`. -/
+/-- The defect of additivity of $`\operatorname{approxSum}(\psi, n)` tends to $`0` as
+$`n \to \infty`. -/
 private theorem Good.tendsto_approxSum_add (h : Good φ ψ R r C S) (hψ : ContinuousAt ψ 0)
     (v w : V) :
     Tendsto (fun n ↦ approxSum ψ n v + approxSum ψ n w - approxSum ψ n (v + w)) atTop (𝓝 0) := by
@@ -236,7 +260,8 @@ private theorem Good.tendsto_approxSum_add (h : Good φ ψ R r C S) (hψ : Conti
     rwa [h.ψ_zero] at this
   exact hψz.congr' (hev.mono fun n hn ↦ ((hz n hn).1).symm)
 
-/-- Varying inputs: if `n • u n → v`, then `n • ψ (u n) - approxSum ψ n v → 0` as `n → ∞`. -/
+/-- Varying inputs: if $`n \cdot u n \to v`, then
+$`n \cdot \psi(u(n)) - \operatorname{approxSum}(\psi, n, v) \to 0` as $`n \to \infty`. -/
 private theorem Good.tendsto_nsmul_sub_approxSum (h : Good φ ψ R r C S) (hψ : ContinuousAt ψ 0)
     {u : ℕ → V} {v : V} (hu : Tendsto (fun n : ℕ ↦ (n : ℝ) • u n) atTop (𝓝 v)) :
     Tendsto (fun n ↦ n • ψ (u n) - approxSum ψ n v) atTop (𝓝 0) := by
@@ -277,8 +302,8 @@ private theorem Good.tendsto_nsmul_sub_approxSum (h : Good φ ψ R r C S) (hψ :
   exact hψz.congr' (key.mono fun n hn ↦ hn.1.symm)
 
 omit [TopologicalSpace G] [NormedSpace ℝ V] in
-/-- If `ψ 0 = 0` and `‖φ (ψ p + ψ q) - p - q‖ ≤ C ‖p‖ ‖q‖` for `(p, q)` near `0`, then
-`φ (ψ p) = p` for `p` near `0`. -/
+/-- If {lean}`ψ 0 = 0` and $`\|\varphi (\psi p + \psi q) - p - q\| \le C \|p\| \|q\|` for $`(p, q)`
+near $`0`, then $`\varphi(\psi(p)) = p` for $`p` near $`0`. -/
 theorem eventually_φ_ψ (hψ0 : ψ 0 = 0)
     (hm : ∃ C : ℝ, ∀ᶠ x : V × V in 𝓝 0, ‖φ (ψ x.1 + ψ x.2) - x.1 - x.2‖ ≤ C * ‖x.1‖ * ‖x.2‖) :
     ∀ᶠ p in 𝓝 (0 : V), φ (ψ p) = p := by
@@ -290,8 +315,8 @@ theorem eventually_φ_ψ (hψ0 : ψ 0 = 0)
 variable [IsTopologicalAddGroup G]
 
 omit [NormedSpace ℝ V] in
-/-- Radii, a constant and a closed set as in `Good` exist for a chart satisfying the hypotheses of
-`tendsto_nsmul_chartExp` (compactness is not needed here). -/
+/-- Radii, a constant and a closed set as in {name}`Good` exist for a chart satisfying the
+hypotheses of {forward}`tendsto_nsmul_chartExp` (compactness is not needed here). -/
 private theorem exists_good (hφ0 : φ 0 = 0) (hψφ : ∀ᶠ x in 𝓝 (0 : G), ψ (φ x) = x)
     (hφ : ∀ᶠ x in 𝓝 (0 : G), ContinuousAt φ x) (hψ : ContinuousAt ψ 0) {C₀ : ℝ}
     (hm : ∀ᶠ x : V × V in 𝓝 0, ‖φ (ψ x.1 + ψ x.2) - x.1 - x.2‖ ≤ C₀ * ‖x.1‖ * ‖x.2‖) :
@@ -345,9 +370,10 @@ private theorem exists_good (hφ0 : φ 0 = 0) (hψφ : ∀ᶠ x in 𝓝 (0 : G),
       ψ_mem := fun p hp ↦ (hball p (hr p hp)).2
       mem := hSW }
 
-/-- The point that `Ultrafilter.lim` selects for the image of `Filter.hyperfilter ℕ` under
-`n ↦ approxSum ψ n v`: a limit of `approxSum ψ n v` along `Filter.hyperfilter ℕ` when one exists
-(always, for compact `G`), and an arbitrary point of `G` otherwise. -/
+/-- The point that {name}`Ultrafilter.lim` selects for the image of {lean}`Filter.hyperfilter ℕ`
+under {lean}`fun n => approxSum ψ n v`: a limit of $`\operatorname{approxSum}(\psi, n, v)` along
+{lean}`Filter.hyperfilter ℕ` when one exists (always, for compact {lean}`G`), and an arbitrary point
+of {lean}`G` otherwise. -/
 private noncomputable def limApprox (ψ : V → G) (v : V) : G :=
   ((hyperfilter ℕ : Ultrafilter ℕ).map (approxSum ψ · v)).lim
 
@@ -356,23 +382,26 @@ end ChartExponential
 open ChartExponential
 
 open Classical in
-/-- **The exponential of a commutative topological group with one chart.** For each `v`, take the
-point that `Ultrafilter.lim` selects for `n • ψ (v / n)` along the ultrafilter
-`Filter.hyperfilter ℕ`; it is a limit when the sequence converges along it, and arbitrary
-otherwise. If these selected points are additive in `v`, `chartExp ψ` is the map `v ↦` (selected
-point); otherwise `chartExp ψ` is `0`. Actual convergence is the content of
-`tendsto_nsmul_chartExp` and `chartExp_eq_of_tendsto`. For a chart `(φ, ψ)` of a compact group as
-in `tendsto_nsmul_chartExp`, `chartExp ψ v` is the limit of `n • ψ (v / n)` and of
-`n • ψ (u n)` whenever `n • u n → v` (`tendsto_nsmul_chartExp_of_tendsto`), `chartExp ψ` is
-continuous (`continuous_chartExp`), `ψ (φ (chartExp ψ v)) = chartExp ψ v` near `0`
-(`eventually_ψ_φ_chartExp`), `φ (chartExp ψ v) - v = O(‖v‖²)` (`isBigO_φ_chartExp_sub`), and
-`φ ∘ chartExp ψ` has derivative the identity at `0` (`hasFDerivAt_φ_chartExp`). -/
+/-- *The exponential of a commutative topological group with one chart.* For each $`v`, take the
+point that {name}`Ultrafilter.lim` selects for $`n \cdot \psi (v / n)` along the ultrafilter
+{lean}`Filter.hyperfilter ℕ`; it is a limit when the sequence converges along it, and arbitrary
+otherwise. If these selected points are additive in $`v`, {lean}`chartExp ψ` is the map $`v \mapsto`
+(selected point); otherwise {lean}`chartExp ψ` is $`0`. Actual convergence is the content of
+{forward}`tendsto_nsmul_chartExp` and {forward}`chartExp_eq_of_tendsto`. For a chart
+$`(\varphi, \psi)` of a compact group as in {forward}`tendsto_nsmul_chartExp`,
+$`\operatorname{chartExp}(\psi, v)` is the limit of $`n \cdot \psi (v / n)` and of
+$`n \cdot \psi(u(n))` whenever $`n \cdot u n \to v` ({forward}`tendsto_nsmul_chartExp_of_tendsto`),
+{lean}`chartExp ψ` is continuous ({forward}`continuous_chartExp`),
+$`\psi(\varphi(\operatorname{chartExp}(\psi, v))) = \operatorname{chartExp}(\psi, v)` near $`0`
+({forward}`eventually_ψ_φ_chartExp`), $`\varphi(\operatorname{chartExp}(\psi, v)) - v = O(\|v\|^2)`
+({forward}`isBigO_φ_chartExp_sub`), and $`\varphi \circ \operatorname{chartExp}(\psi)` has
+derivative the identity at $`0` ({forward}`hasFDerivAt_φ_chartExp`). -/
 noncomputable def chartExp (ψ : V → G) : V →+ G :=
   if h : ∀ v w, limApprox ψ (v + w) = limApprox ψ v + limApprox ψ w then
     AddMonoidHom.mk' (limApprox ψ) h else 0
 
-/-- If, for every `v`, `n • ψ (v / n)` tends along `Filter.hyperfilter ℕ` to `e v` for an additive
-homomorphism `e` into a Hausdorff group, then `chartExp ψ = e`. -/
+/-- If, for every $`v`, $`n \cdot \psi (v / n)` tends along {lean}`Filter.hyperfilter ℕ` to $`e(v)`
+for an additive homomorphism {lean}`e` into a Hausdorff group, then {lean}`chartExp ψ = e`. -/
 theorem chartExp_eq_of_tendsto [T2Space G] {ψ : V → G} {e : V →+ G}
     (h : ∀ v, Tendsto (fun n : ℕ ↦ n • ψ ((n : ℝ)⁻¹ • v)) (hyperfilter ℕ) (𝓝 (e v))) :
     chartExp ψ = e := by
@@ -381,7 +410,7 @@ theorem chartExp_eq_of_tendsto [T2Space G] {ψ : V → G} {e : V →+ G}
   ext v
   simp [chartExp, hl]
 
-/-- `chartExp ψ` depends only on the germ of `ψ` at `0`. -/
+/-- $`\operatorname{chartExp}(\psi)` depends only on the germ of $`\psi` at $`0`. -/
 theorem chartExp_congr {ψ₁ ψ₂ : V → G} (h : ψ₁ =ᶠ[𝓝 (0 : V)] ψ₂) :
     chartExp ψ₁ = chartExp ψ₂ := by
   have hl : limApprox ψ₁ = limApprox ψ₂ := by
@@ -398,10 +427,11 @@ theorem chartExp_congr {ψ₁ ψ₂ : V → G} (h : ψ₁ =ᶠ[𝓝 (0 : V)] ψ�
     simp only [limApprox, hU]
   rw [chartExp, chartExp, hl]
 
-/-- Suppose that on the `δ`-ball `ψ ∘ φ` fixes the values of `e = chartExp ψ`,
-`‖φ (e u) - u‖ ≤ C ‖u‖²`, and addition in the chart satisfies its bound with the constant `C`.
-Then for `w` and `u` of norm less than `δ / 2` with `C ‖w‖ ≤ 1` and `C ‖u‖ ≤ 1`,
-`‖φ (e (w + u)) - φ (e w) - u‖ ≤ 4 C ‖w‖ ‖u‖ + C ‖u‖²`. -/
+/-- Suppose that on the {lean}`δ`-ball $`\psi \circ \varphi` fixes the values of
+$`e = \operatorname{chartExp}(\psi)`, $`\|\varphi(e(u)) - u\| \le C \|u\|^2`, and addition in the
+chart satisfies its bound with the constant {lean}`C`. Then for {lean}`w` and {lean}`u` of norm less
+than $`\delta / 2` with $`C \|w\| \le 1` and $`C \|u\| \le 1`,
+$`\|\varphi(e(w + u)) - \varphi(e(w)) - u\| \le 4 C \|w\| \|u\| + C \|u\|^2`. -/
 private theorem norm_φ_chartExp_add_sub_sub_le {φ : G → V} {ψ : V → G} {δ C : ℝ} (hC : 0 ≤ C)
     (hb : ∀ u : V, ‖u‖ < δ →
       ψ (φ (chartExp ψ u)) = chartExp ψ u ∧ ‖φ (chartExp ψ u) - u‖ ≤ C * ‖u‖ ^ 2)
@@ -445,9 +475,10 @@ variable [IsTopologicalAddGroup G] [CompactSpace G] {φ : G → V} {ψ : V → G
   (hm : ∃ C : ℝ, ∀ᶠ x : V × V in 𝓝 0, ‖φ (ψ x.1 + ψ x.2) - x.1 - x.2‖ ≤ C * ‖x.1‖ * ‖x.2‖)
 include hφ0 hψφ hφ hψ hm
 
-/-- For a chart as in this section, `chartExp ψ v` is the limit of `approxSum ψ n v`, and near
-`0` it lies in a set where `ψ ∘ φ = id` and `φ` is continuous, with
-`‖φ (chartExp ψ v) - v‖ ≤ C ‖v‖²`. -/
+/-- For a chart as in this section, $`\operatorname{chartExp}(\psi, v)` is the limit of
+$`\operatorname{approxSum}(\psi, n, v)`, and near $`0` it lies in a set where
+$`\psi \circ \varphi = id` and {lean}`φ` is continuous, with
+$`\|\varphi(\operatorname{chartExp}(\psi, v)) - v\| \le C \|v\|^2`. -/
 private theorem exists_chartExp : ∃ (C : ℝ) (S : Set G),
     (∀ v, Tendsto (approxSum ψ · v) (hyperfilter ℕ) (𝓝 (chartExp ψ v))) ∧
     (∀ x ∈ S, ψ (φ x) = x ∧ ContinuousAt φ x) ∧
@@ -474,19 +505,21 @@ private theorem exists_chartExp : ∃ (C : ℝ) (S : Set G),
   exact ⟨hmem, le_of_tendsto (((h.mem _ hmem).2.tendsto.comp (hf v)).sub_const v).norm
     (hev.mono fun _ h ↦ h.2)⟩
 
-/-- For a chart `(φ, ψ)` of a compact commutative group `G` (`φ 0 = 0`, `ψ ∘ φ = id` near `0`,
-`φ` continuous near `0`, `ψ` continuous at `0`, and `‖φ (ψ p + ψ q) - p - q‖ ≤ C ‖p‖ ‖q‖` near
-`0`), `chartExp ψ v` is the limit of `n • ψ (v / n)` along `Filter.hyperfilter ℕ`. The bound on
-addition in the chart holds when the map `(p, q) ↦ φ (ψ p + ψ q)` is `C²` (for instance analytic)
-on a neighbourhood of `(0, 0)` and equals `p` on the axis `q = 0` and `q` on the axis `p = 0`;
-smoothness of `φ` and `ψ` alone does not give it. -/
+/-- For a chart $`(\varphi, \psi)` of a compact commutative group {lean}`G` ({lean}`φ 0 = 0`,
+$`\psi \circ \varphi = id` near $`0`, {lean}`φ` continuous near $`0`, {lean}`ψ` continuous at $`0`,
+and $`\|\varphi (\psi p + \psi q) - p - q\| \le C \|p\| \|q\|` near $`0`), {lean}`chartExp ψ v` is
+the limit of $`n \cdot \psi (v / n)` along {lean}`Filter.hyperfilter ℕ`. The bound on addition in
+the chart holds when the map {lean}`fun (p, q) => φ (ψ p + ψ q)` is $`C^2` (for instance analytic)
+on a neighbourhood of $`(0, 0)` and equals $`p` on the axis $`q = 0` and $`q` on the axis $`p = 0`;
+smoothness of {lean}`φ` and {lean}`ψ` alone does not give it. -/
 theorem tendsto_nsmul_chartExp (v : V) :
     Tendsto (fun n : ℕ ↦ n • ψ ((n : ℝ)⁻¹ • v)) (hyperfilter ℕ) (𝓝 (chartExp ψ v)) := by
   obtain ⟨-, -, h, -⟩ := exists_chartExp hφ0 hψφ hφ hψ hm
   exact h v
 
-/-- For a chart as in `tendsto_nsmul_chartExp`, if `(n : ℝ) • u n → v` as `n → ∞`, then
-`n • ψ (u n)` tends to `chartExp ψ v` along `Filter.hyperfilter ℕ`. -/
+/-- For a chart as in {name}`tendsto_nsmul_chartExp`, if $`(n : \mathbb{R}) \cdot u n \to v` as
+$`n \to \infty`, then $`n \cdot \psi(u(n))` tends to {lean}`chartExp ψ v` along
+{lean}`Filter.hyperfilter ℕ`. -/
 theorem tendsto_nsmul_chartExp_of_tendsto {u : ℕ → V} {v : V}
     (hu : Tendsto (fun n : ℕ ↦ (n : ℝ) • u n) atTop (𝓝 v)) :
     Tendsto (fun n : ℕ ↦ n • ψ (u n)) (hyperfilter ℕ) (𝓝 (chartExp ψ v)) := by
@@ -496,19 +529,22 @@ theorem tendsto_nsmul_chartExp_of_tendsto {u : ℕ → V} {v : V}
   simpa [approxSum] using
     hv.add ((h.tendsto_nsmul_sub_approxSum hψ hu).mono_left Nat.hyperfilter_le_atTop)
 
-/-- For a chart as in `tendsto_nsmul_chartExp`, `ψ ∘ φ` fixes `chartExp ψ v` for `v` near `0`. -/
+/-- For a chart as in {name}`tendsto_nsmul_chartExp`, $`\psi \circ \varphi` fixes
+$`\operatorname{chartExp}(\psi, v)` for $`v` near $`0`. -/
 theorem eventually_ψ_φ_chartExp : ∀ᶠ v in 𝓝 (0 : V), ψ (φ (chartExp ψ v)) = chartExp ψ v := by
   obtain ⟨_, S, -, hS, h⟩ := exists_chartExp hφ0 hψφ hφ hψ hm
   exact h.mono fun v hv ↦ (hS _ hv.1).1
 
-/-- For a chart as in `tendsto_nsmul_chartExp`, `φ (chartExp ψ v) = v + O(‖v‖²)` at `0`. -/
+/-- For a chart as in {name}`tendsto_nsmul_chartExp`,
+$`\varphi(\operatorname{chartExp}(\psi, v)) = v + O(\|v\|^2)` at $`0`. -/
 theorem isBigO_φ_chartExp_sub : (fun v ↦ φ (chartExp ψ v) - v) =O[𝓝 0] fun v ↦ ‖v‖ ^ 2 := by
   obtain ⟨C, S, -, -, h⟩ := exists_chartExp hφ0 hψφ hφ hψ hm
   exact IsBigO.of_bound C (h.mono fun v hv ↦ by rw [norm_pow, norm_norm]; exact hv.2)
 
-/-- For a chart as in `tendsto_nsmul_chartExp`, there are a radius `δ` and a constant `C` such
-that on the `δ`-ball `ψ ∘ φ` fixes the values of `e = chartExp ψ`, `‖φ (e u) - u‖ ≤ C ‖u‖²`, and
-addition in the chart satisfies `‖φ (ψ p + ψ q) - p - q‖ ≤ C ‖p‖ ‖q‖`. -/
+/-- For a chart as in {name}`tendsto_nsmul_chartExp`, there are a radius $`\delta` and a constant
+$`C` such that on the $`\delta`-ball $`\psi \circ \varphi` fixes the values of
+$`e = \operatorname{chartExp}(\psi)`, $`\|\varphi(e(u)) - u\| \le C \|u\|^2`, and addition in the
+chart satisfies $`\|\varphi (\psi p + \psi q) - p - q\| \le C \|p\| \|q\|`. -/
 private theorem exists_chartExp_bounds : ∃ δ > 0, ∃ C ≥ 0,
     (∀ u : V, ‖u‖ < δ →
       ψ (φ (chartExp ψ u)) = chartExp ψ u ∧ ‖φ (chartExp ψ u) - u‖ ≤ C * ‖u‖ ^ 2) ∧
@@ -527,8 +563,8 @@ private theorem exists_chartExp_bounds : ∃ δ > 0, ∃ C ≥ 0,
   · exact (hg.bound p q (hp.trans_le (min_le_right _ _)) (hq.trans_le (min_le_right _ _))).trans
       (by gcongr; exact le_max_right _ _)
 
-/-- For a chart as in `tendsto_nsmul_chartExp`, `φ ∘ chartExp ψ` has strict derivative the
-identity at `0`. -/
+/-- For a chart as in {name}`tendsto_nsmul_chartExp`, {lean}`φ ∘ chartExp ψ` has strict derivative
+the identity at $`0`. -/
 theorem hasStrictFDerivAt_φ_chartExp :
     HasStrictFDerivAt (fun v ↦ φ (chartExp ψ v)) (ContinuousLinearMap.id ℝ V) 0 := by
   obtain ⟨δ, hδ, C, hC, hb, hadd⟩ := exists_chartExp_bounds hφ0 hψφ hφ hψ hm
@@ -557,17 +593,18 @@ theorem hasStrictFDerivAt_φ_chartExp :
       linarith [mul_nonneg (mul_nonneg hC hu) hu]
     _ ≤ c * ‖p.1 - p.2‖ := by gcongr
 
-/-- For a chart as in `tendsto_nsmul_chartExp`, `φ ∘ chartExp ψ` has derivative the identity at
-`0`. -/
+/-- For a chart as in {name}`tendsto_nsmul_chartExp`, {lean}`φ ∘ chartExp ψ` has derivative the
+identity at $`0`. -/
 theorem hasFDerivAt_φ_chartExp :
     HasFDerivAt (fun v ↦ φ (chartExp ψ v)) (ContinuousLinearMap.id ℝ V) 0 :=
   (hasStrictFDerivAt_φ_chartExp hφ0 hψφ hφ hψ hm).hasFDerivAt
 
-/-- **The derivative of the exponential of a compact commutative group with one chart, read in
-the chart.** For a chart as in `tendsto_nsmul_chartExp` and any `u : V`, if the translation by
-`chartExp ψ u` read in the chart, `q ↦ φ (chartExp ψ u + ψ q)`, has derivative `g'` at `0` over a
-normed field `𝕜` over which `V` is a normed space, then `φ ∘ chartExp ψ` has derivative `g'` at
-`u`. No compatibility between the `𝕜`-structure of `V` and its real structure is assumed. -/
+/-- *The derivative of the exponential of a compact commutative group with one chart, read in the
+chart.* For a chart as in {name}`tendsto_nsmul_chartExp` and any $`u : V`, if the translation by
+{lean}`chartExp ψ u` read in the chart, {lean}`fun q => φ (chartExp ψ u + ψ q)`, has derivative
+{lean}`g'` at $`0` over a normed field {lean}`𝕜` over which {lean}`V` is a normed space, then
+{lean}`φ ∘ chartExp ψ` has derivative {lean}`g'` at {lean}`u`. No compatibility between the
+{lean}`𝕜`-structure of {lean}`V` and its real structure is assumed. -/
 theorem hasFDerivAt_φ_chartExp_of_hasFDerivAt {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 V] {u : V} {g' : V →L[𝕜] V}
     (hg : HasFDerivAt (fun q ↦ φ (chartExp ψ u + ψ q)) g' 0) :
@@ -586,7 +623,7 @@ theorem hasFDerivAt_φ_chartExp_of_hasFDerivAt {𝕜 : Type*} [NontriviallyNorme
     rwa [map_zero, hφ0]
   simpa using (hasFDerivAt_comp_add_left u).1 ((hg'.comp 0 h₀).congr_of_eventuallyEq heq)
 
-/-- For a chart as in `tendsto_nsmul_chartExp`, `chartExp ψ` is continuous. -/
+/-- For a chart as in {name}`tendsto_nsmul_chartExp`, {lean}`chartExp ψ` is continuous. -/
 theorem continuous_chartExp : Continuous (chartExp ψ) :=
   continuous_of_continuousAt_zero _ <|
     (hψ.comp_of_eq (hasFDerivAt_φ_chartExp hφ0 hψφ hφ hψ hm).continuousAt (by simp [hφ0])).congr

@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Statistics.Samples.EmpiricalCdf
 
+set_option doc.verso true
+
 /-!
 # Nelson–Aalen and Kaplan–Meier estimators
 
-For a finite sample with failure times `T` and right censoring times `C`, a failure is
-observed if `T i ≤ C i`. Subjects censored at a failure time still belong to its risk set.
+For a finite sample with failure times $`T` and right censoring times $`C`, a failure is
+observed if $`T i \le C i`. Subjects censored at a failure time still belong to its risk set.
 Each distinct observed failure time contributes one hazard increment, even when several
 subjects fail together. The cumulative hazard estimate sums these increments and the
 survival estimate multiplies their complements.
@@ -22,7 +24,7 @@ negative Nelson–Aalen estimate.
 
 ## References
 
-* O. O. Aalen, Ø. Borgan and H. K. Gjessing, *Survival and Event History Analysis* (2008),
+* O. O. Aalen, Ø. Borgan and H. K. Gjessing, _Survival and Event History Analysis_ (2008),
   equations (3.13) and (3.32), pp. 84 and 94, and the uncensored case on p. 91.
 -/
 
@@ -36,19 +38,19 @@ namespace TauCeti
 
 variable {ι α : Type*} [Fintype ι] [LinearOrder α] (T C : ι → α)
 
-/-- Number of subjects still at risk just before time `s`. -/
+/-- Number of subjects still at risk just before time {lean}`s`. -/
 def atRiskCount (s : α) : ℕ := #{i | s ≤ min (T i) (C i)}
 
 theorem atRiskCount_def (s : α) :
     atRiskCount T C s = #{i | s ≤ min (T i) (C i)} := (rfl)
 
-/-- Number of observed failures at exactly `s`. -/
+/-- Number of observed failures at exactly {lean}`s`. -/
 def failureCount (s : α) : ℕ := #{i | T i ≤ C i ∧ T i = s}
 
 theorem failureCount_def (s : α) :
     failureCount T C s = #{i | T i ≤ C i ∧ T i = s} := (rfl)
 
-/-- Distinct observed failure times up to and including `t`. -/
+/-- Distinct observed failure times up to and including {lean}`t`. -/
 def failureTimes (t : α) : Finset α :=
   (univ.filter fun i ↦ T i ≤ C i ∧ T i ≤ t).image T
 
@@ -84,7 +86,7 @@ theorem atRiskCount_pos_of_mem_failureTimes {s t : α} (hs : s ∈ failureTimes 
     0 < atRiskCount T C s :=
   atRiskCount_pos_of_failure T C ((mem_failureTimes T C).1 hs).2
 
-/-- The empirical hazard increment at `s`. It vanishes when nobody is at risk. -/
+/-- The empirical hazard increment at {lean}`s`. It vanishes when nobody is at risk. -/
 def hazardIncrement (s : α) : ℝ := (failureCount T C s : ℝ) / atRiskCount T C s
 
 theorem hazardIncrement_def (s : α) :
@@ -105,13 +107,13 @@ theorem one_sub_hazardIncrement_nonneg (s : α) : 0 ≤ 1 - hazardIncrement T C 
 theorem one_sub_hazardIncrement_le_one (s : α) : 1 - hazardIncrement T C s ≤ 1 :=
   sub_le_self _ (hazardIncrement_nonneg T C s)
 
-/-- The Nelson–Aalen estimate of cumulative hazard through time `t`. -/
+/-- The Nelson–Aalen estimate of cumulative hazard through time {lean}`t`. -/
 def nelsonAalen (t : α) : ℝ := ∑ s ∈ failureTimes T C t, hazardIncrement T C s
 
 theorem nelsonAalen_def (t : α) :
     nelsonAalen T C t = ∑ s ∈ failureTimes T C t, hazardIncrement T C s := (rfl)
 
-/-- The Kaplan–Meier estimate of the probability of surviving beyond time `t`. -/
+/-- The Kaplan–Meier estimate of the probability of surviving beyond time {lean}`t`. -/
 def kaplanMeier (t : α) : ℝ := ∏ s ∈ failureTimes T C t, (1 - hazardIncrement T C s)
 
 theorem kaplanMeier_def (t : α) :
@@ -148,7 +150,7 @@ section Distinct
 
 variable {T C} {t : α}
 
-/-- In the absence of ties through `t`, each observed failure through `t` contributes
+/-- In the absence of ties through {lean}`t`, each observed failure through {lean}`t` contributes
 one reciprocal risk count. -/
 theorem hazardIncrement_eq_one_div_of_injOn
     (h : Set.InjOn T {i | T i ≤ C i ∧ T i ≤ t}) {i : ι} (hi : T i ≤ C i ∧ T i ≤ t) :
@@ -183,7 +185,7 @@ section Uncensored
 
 variable {T C}
 
-/-- Without censoring, the risk set at `s` splits into those who fail at `s` and
+/-- Without censoring, the risk set at {lean}`s` splits into those who fail at {lean}`s` and
 those who survive beyond it. -/
 theorem atRiskCount_eq_failureCount_add_card_filter (h : ∀ i, T i ≤ C i) (s : α) :
     atRiskCount T C s = failureCount T C s + #{i | s < T i} := by
@@ -226,7 +228,7 @@ private theorem prod_survival_mul_card (h : ∀ i, T i ≤ C i) (A : Finset α)
     ring
 
 /-- Without censoring, the survival estimate times the sample size counts the subjects
-whose failure time is strictly later than `t`, even when failure times coincide. -/
+whose failure time is strictly later than {lean}`t`, even when failure times coincide. -/
 theorem kaplanMeier_mul_card_eq_card_lt (h : ∀ i, T i ≤ C i) (t : α) :
     kaplanMeier T C t * Fintype.card ι = (#{i | t < T i} : ℝ) := by
   have hmem : ∀ i, T i ∈ failureTimes T C t ↔ T i ≤ t := fun i ↦ by

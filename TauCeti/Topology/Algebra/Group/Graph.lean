@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Graph
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso true
+
 /-!
 # Graphs of continuous monoid homomorphisms
 

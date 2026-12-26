@@ -9,6 +9,8 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Algebra.Ring.IsFormallyReal
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Compactness of nonzero idempotents
 
@@ -67,7 +69,7 @@ theorem isCompact_setOf_isIdempotentElem_and_ne_zero_of_mul_self_eq_zero_imp_eq_
     · simpa only [RCLike.ofReal_real_eq_id, id_eq] using norm_smul_inv_norm (𝕜 := ℝ) hp₀
     · simp [smul_mul_smul_comm, hp, norm_smul, smul_smul, hp₀]
 
-/-- The nonzero idempotents of a finite-dimensional formally real algebra over `ℝ`
+/-- The nonzero idempotents of a finite-dimensional formally real algebra over $`\mathbb{R}`
 form a compact set in any vector space topology. -/
 theorem isCompact_setOf_isIdempotentElem_and_ne_zero [IsFormallyReal A]
     [t : TopologicalSpace A] [ha : ContinuousAdd A] [hs : ContinuousSMul ℝ A] :

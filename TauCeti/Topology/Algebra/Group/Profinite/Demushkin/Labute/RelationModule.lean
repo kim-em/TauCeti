@@ -9,26 +9,29 @@ public import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Map
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Relation.Module
 
+set_option doc.verso true
+
 /-!
 # Labute's abelianized character kernel
 
-For a character `χ : F → ℤ_pˣ` on the free group of a pro-`p` presentation, Labute's module is
-the topological abelianization `E` of `ker χ`. It is not the abelianization of the relation
-subgroup. The relation subgroup maps to `E`, and a relator has a distinguished class there.
-The quotient `F ⧸ ker χ` acts on `E` by conjugation. We use Labute's convention in which the
-class of `y` acts on the class of `x` by the class of `y⁻¹xy`.
+For a character $`\chi : F \to \mathbb{Z}_p^x` on the free group of a pro-$`p` presentation,
+Labute's module is the topological abelianization $`E` of $`\ker \chi`. It is not the abelianization
+of the relation subgroup. The relation subgroup maps to $`E`, and a relator has a distinguished
+class there. The quotient $`F / \ker \chi` acts on $`E` by conjugation. We use Labute's convention
+in which the class of $`y` acts on the class of $`x` by the class of $`y^{-1}xy`.
 
 The generic conjugation action and the induced map on topological abelianizations are supplied
-by `TauCeti.Topology.Algebra.Group.TopologicalAbelianization`. The resulting objects are the
-ones used in Labute's computation of Demushkin relators (Labute, §4, p. 121).
+by {module}`TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Basic`.
+The resulting objects are the ones used in Labute's computation of Demushkin relators
+(Labute, §4, p. 121).
 
-The `ℤ_p[[Γ]]`-action is obtained from the existing completed conjugation module by the
-continuous algebra automorphism induced by inversion on the commutative group `Γ`. This keeps
-Labute's inverse-conjugation convention without changing the underlying abelian group of `E`.
+The $`\mathbb{Z}_p[[\Gamma]]`-action is obtained from the existing completed conjugation module by
+the continuous algebra automorphism induced by inversion on the commutative group $`\Gamma`. This
+keeps Labute's inverse-conjugation convention without changing the underlying abelian group of $`E`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), §4.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), §4.
 -/
 
 public section
@@ -38,21 +41,21 @@ namespace TauCeti
 variable {p : ℕ} [Fact p.Prime] {F : Type*} [Group F] [TopologicalSpace F]
   [IsTopologicalGroup F]
 
-/-- Labute's `E = X/(X,X)` for `X = ker χ`, written additively. -/
+/-- Labute's $`E = X/(X,X)` for $`X = \ker \chi`, written additively. -/
 abbrev labuteE (χ : F →ₜ* ℤ_[p]ˣ) : Type _ :=
   Additive (TopologicalAbelianization (χ : F →* ℤ_[p]ˣ).ker)
 
-/-- The acting group `Γ = F / ker χ`, canonically isomorphic to the image of `χ`. -/
+/-- The acting group $`\Gamma = F / \ker \chi`, canonically isomorphic to the image of {lean}`χ`. -/
 abbrev orientationQuotient (χ : F →ₜ* ℤ_[p]ˣ) : Type _ :=
   F ⧸ (χ : F →* ℤ_[p]ˣ).ker
 
-/-- The action of `Γ` on `E` with Labute's inverse-conjugation convention. -/
+/-- The action of $`\Gamma` on $`E` with Labute's inverse-conjugation convention. -/
 noncomputable def labuteAction (χ : F →ₜ* ℤ_[p]ˣ) (γ : orientationQuotient χ)
     (x : labuteE χ) : labuteE χ :=
   Additive.ofMul (γ⁻¹ • Additive.toMul x)
 
 omit [IsTopologicalGroup F] in
-/-- The character quotient is commutative because it embeds into `ℤ_pˣ`. -/
+/-- The character quotient is commutative because it embeds into $`\mathbb{Z}_p^x`. -/
 theorem orientationQuotient_isMulCommutative (χ : F →ₜ* ℤ_[p]ˣ) :
     IsMulCommutative (orientationQuotient χ) :=
   Subgroup.Normal.quotient_commutative_iff_commutator_le.mpr
@@ -98,7 +101,8 @@ theorem labuteAction_zero (χ : F →ₜ* ℤ_[p]ˣ) (γ : orientationQuotient �
     labuteAction χ γ 0 = 0 := by
   simp [labuteAction]
 
-/-- Labute's formula: the class of `y` sends the class of `x` to the class of `y⁻¹xy`. -/
+/-- Labute's formula: the class of {lean}`y` sends the class of {lean}`x` to the class of
+$`y^{-1}xy`. -/
 @[simp]
 theorem labuteAction_mk (χ : F →ₜ* ℤ_[p]ˣ) (y : F)
     (x : (χ : F →* ℤ_[p]ˣ).ker) :
@@ -144,14 +148,14 @@ theorem labuteAction_relatorClass (χ : F →ₜ* ℤ_[p]ˣ) (y r : F)
         ((inferInstance : (χ : F →* ℤ_[p]ˣ).ker.Normal).conj_mem' r hr y) :=
   labuteAction_mk χ y ⟨r, hr⟩
 
-/-- Inclusion of the relation subgroup in the character kernel induces `R^{ab} → E`. -/
+/-- Inclusion of the relation subgroup in the character kernel induces $`R^{ab} \to E`. -/
 noncomputable def relationModuleToLabuteE (χ : F →ₜ* ℤ_[p]ˣ) (R : Subgroup F)
     (hR : R ≤ (χ : F →* ℤ_[p]ˣ).ker) :
     Additive (TopologicalAbelianization R) →+ labuteE χ :=
   (TopologicalAbelianization.map (Subgroup.inclusion hR)
     (Subgroup.continuous_inclusion hR)).toAdditive
 
-/-- The map from the relation module takes a relator to its class in `E`. -/
+/-- The map from the relation module takes a relator to its class in $`E`. -/
 @[simp]
 theorem relationModuleToLabuteE_mk (χ : F →ₜ* ℤ_[p]ˣ) (R : Subgroup F)
     (hR : R ≤ (χ : F →* ℤ_[p]ˣ).ker) (r : R) :
@@ -183,8 +187,8 @@ variable [CompactSpace F] [TotallyDisconnectedSpace F]
 
 open scoped IsMulCommutative
 
-/-- The `ℤ_p[[Γ]]`-action on Labute's `E`, obtained by applying inversion to the group algebra
-and then using the completed conjugation action. -/
+/-- The $`\mathbb{Z}_p[[\Gamma]]`-action on Labute's $`E`, obtained by applying inversion to the
+group algebra and then using the completed conjugation action. -/
 noncomputable def labuteSMul (hF : IsProP p F) (χ : F →ₜ* ℤ_[p]ˣ)
     (a : completedGroupAlgebra ℤ_[p] (orientationQuotient χ)) (ξ : labuteE χ) :
     labuteE χ := by
@@ -200,7 +204,7 @@ noncomputable def labuteSMul (hF : IsProP p F) (χ : F →ₜ* ℤ_[p]ˣ)
     (orientationQuotient χ)
   exact completedGroupAlgebra.map ℤ_[p] invMonoidHom h_inv a • ξ
 
-/-- Labute's completed action as a module over `ℤ_p[[Γ]]`. -/
+/-- Labute's completed action as a module over $`\mathbb{Z}_p[[\Gamma]]`. -/
 @[instance_reducible]
 noncomputable def labuteModule (hF : IsProP p F) (χ : F →ₜ* ℤ_[p]ˣ) :
     Module (completedGroupAlgebra ℤ_[p] (orientationQuotient χ)) (labuteE χ) := by
@@ -217,7 +221,7 @@ noncomputable def labuteModule (hF : IsProP p F) (χ : F →ₜ* ℤ_[p]ˣ) :
   exact Module.compHom (labuteE χ)
     (completedGroupAlgebra.map ℤ_[p] invMonoidHom h_inv).toRingHom
 
-/-- The scalar multiplication in `labuteModule` is Labute's twisted action. -/
+/-- The scalar multiplication in {name}`labuteModule` is Labute's twisted action. -/
 @[simp]
 theorem labuteModule_smul (hF : IsProP p F) (χ : F →ₜ* ℤ_[p]ˣ)
     (a : completedGroupAlgebra ℤ_[p] (orientationQuotient χ)) (ξ : labuteE χ) :

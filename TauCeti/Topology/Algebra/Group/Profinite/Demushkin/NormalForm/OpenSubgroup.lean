@@ -7,43 +7,46 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Uniqueness
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.OpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open subgroups of Demushkin groups, up to isomorphism
 
-An open subgroup `U` of an infinite Demushkin group `G` is again a Demushkin group, of rank
-`n(U) = 2 + [G : U] (n(G) - 2)` and with canonical character the restriction `χ|_U` of the
-canonical character `χ` of `G`, so that `Im(χ|_U) = χ(U)`
-(`TauCeti/Topology/Algebra/Group/Profinite/Demushkin/OpenSubgroup.lean`). Since a Demushkin group
+An open subgroup $`U` of an infinite Demushkin group $`G` is again a Demushkin group, of rank
+$`n(U) = 2 + [G : U] (n(G) - 2)` and with canonical character the restriction $`\chi|_U` of the
+canonical character $`\chi` of $`G`, so that $`\operatorname{Im}(\chi|_U) = \chi(U)`
+({module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.OpenSubgroup`). Since a Demushkin group
 is determined up to topological isomorphism by its rank and the image of its canonical character
-(`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_iff`), these two invariants identify `U` up to
-isomorphism: the isomorphism type of `U` depends only on `n(G)`, the index `[G : U]` and the
-subgroup `χ(U)` of `ℤ_pˣ`. This is the classification content of Serre's open-subgroup theorem
-(Serre's exposé, §9.2), read through Labute's classification.
+({name}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_iff`), these two invariants identify $`U` up
+to isomorphism: the isomorphism type of $`U` depends only on $`n(G)`, the index $`[G : U]` and the
+subgroup $`\chi(U)` of $`\mathbb{Z}_p^x`. This is the classification content of Serre's
+open-subgroup theorem (Serre's exposé, §9.2), read through Labute's classification.
 
-In rank two the rank formula gives `n(U) = 2` for every `U`, so an open subgroup is isomorphic to
-`G` exactly when `χ(U) = χ(G)`; this happens for proper subgroups, for instance every open subgroup
-of `ℤ_p × ℤ_p`, where `χ` is trivial, is isomorphic to `ℤ_p × ℤ_p`. In rank at least three, the rank
-strictly grows on passing to a proper open subgroup, so `G` is isomorphic to none of its proper open
-subgroups.
+In rank two the rank formula gives $`n(U) = 2` for every $`U`, so an open subgroup is isomorphic to
+$`G` exactly when $`\chi(U) = \chi(G)`; this happens for proper subgroups, for instance every open
+subgroup of $`\mathbb{Z}_p \times \mathbb{Z}_p`, where $`\chi` is trivial, is isomorphic to
+$`\mathbb{Z}_p \times \mathbb{Z}_p`. In rank at least three, the rank strictly grows on passing to a
+proper open subgroup, so $`G` is isomorphic to none of its proper open subgroups.
 
 ## Main results
 
-* `TauCeti.IsDemushkin.nonempty_continuousMulEquiv_openSubgroup_iff`: an open subgroup `U` of an
-  infinite Demushkin group `G` is topologically isomorphic to a Demushkin group `H` if and only if
-  `n(H) = 2 + [G : U] (n(G) - 2)` and `Im χ_H = χ_G(U)`.
-* `TauCeti.IsDemushkin.nonempty_continuousMulEquiv_openSubgroup_openSubgroup_iff`: open subgroups
-  `U ≤ G` and `V ≤ H` of infinite Demushkin groups are topologically isomorphic if and only if
-  `[G : U] (n(G) - 2) = [H : V] (n(H) - 2)` and `χ_G(U) = χ_H(V)`.
-* `TauCeti.IsDemushkin.nonempty_continuousMulEquiv_openSubgroup_self_iff`: an open subgroup `U` of
-  an infinite Demushkin group `G` is topologically isomorphic to `G` if and only if `U = G`, or
-  `n(G) = 2` and `χ(U) = χ(G)`.
+* {forward}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_openSubgroup_iff`: an open subgroup $`U`
+  of an infinite Demushkin group $`G` is topologically isomorphic to a Demushkin group $`H` if and
+  only if $`n(H) = 2 + [G : U] (n(G) - 2)` and $`\operatorname{Im} \chi_H = \chi_G(U)`.
+* {forward}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_openSubgroup_openSubgroup_iff`: open
+  subgroups $`U \le G` and $`V \le H` of infinite Demushkin groups are topologically isomorphic if
+  and only if $`[G : U] (n(G) - 2) = [H : V] (n(H) - 2)` and $`\chi_G(U) = \chi_H(V)`.
+* {forward}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_openSubgroup_self_iff`: an open subgroup
+  $`U` of an infinite Demushkin group $`G` is topologically isomorphic to $`G` if and only if
+  $`U = G`, or $`n(G) = 2` and $`\chi(U) = \chi(G)`.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.2.
-* J. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132.
+* J. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132.
 -/
 
 public section
@@ -62,10 +65,10 @@ variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G]
 
 include hG
 
-/-- **The isomorphism type of an open subgroup of a Demushkin group**: an open subgroup `U` of an
-infinite Demushkin group `G` is topologically isomorphic to a Demushkin group `H` if and only if
-`H` has rank `2 + [G : U] (n(G) - 2)` and the canonical character of `H` has image `χ(U)`, where
-`χ` is the canonical character of `G`. -/
+/-- *The isomorphism type of an open subgroup of a Demushkin group*: an open subgroup {lean}`U` of
+an infinite Demushkin group {lean}`G` is topologically isomorphic to a Demushkin group {lean}`H` if
+and only if {lean}`H` has rank $`2 + [G : U] (n(G) - 2)` and the canonical character of {lean}`H`
+has image $`\chi(U)`, where $`\chi` is the canonical character of {lean}`G`. -/
 theorem nonempty_continuousMulEquiv_openSubgroup_iff (hH : IsDemushkin p H) :
     Nonempty (U.toSubgroup ≃ₜ* H) ↔
       demushkinRank hH = 2 + U.toSubgroup.index * (demushkinRank hG - 2) ∧
@@ -75,12 +78,12 @@ theorem nonempty_continuousMulEquiv_openSubgroup_iff (hH : IsDemushkin p H) :
     hG.range_demushkinCharacter_openSubgroup U]
   exact and_congr eq_comm eq_comm
 
-/-- **Open subgroups of Demushkin groups up to isomorphism**: open subgroups `U ≤ G` and `V ≤ H`
+/-- *Open subgroups of Demushkin groups up to isomorphism*: open subgroups $`U \le G` and $`V \le H`
 of infinite Demushkin groups are topologically isomorphic if and only if
-`[G : U] (n(G) - 2) = [H : V] (n(H) - 2)` and `χ_G(U) = χ_H(V)`, where `χ_G` and `χ_H` are the
-canonical characters. In particular two open subgroups of `G` of the same index with the same
-image under `χ_G` are isomorphic. The subtractions are not truncated, since an infinite Demushkin
-group has rank at least `2`. -/
+$`[G : U] (n(G) - 2) = [H : V] (n(H) - 2)` and $`\chi_G(U) = \chi_H(V)`, where $`\chi_G` and
+$`\chi_H` are the canonical characters. In particular two open subgroups of {lean}`G` of the same
+index with the same image under $`\chi_G` are isomorphic. The subtractions are not truncated, since
+an infinite Demushkin group has rank at least $`2`. -/
 theorem nonempty_continuousMulEquiv_openSubgroup_openSubgroup_iff [Infinite H]
     (hH : IsDemushkin p H) (V : OpenSubgroup H) :
     Nonempty (U.toSubgroup ≃ₜ* V.toSubgroup) ↔
@@ -92,11 +95,11 @@ theorem nonempty_continuousMulEquiv_openSubgroup_openSubgroup_iff [Infinite H]
     Nat.add_left_cancel_iff]
   exact and_congr eq_comm eq_comm
 
-/-- **When an open subgroup of a Demushkin group is isomorphic to the group**: an open subgroup
-`U` of an infinite Demushkin group `G` is topologically isomorphic to `G` if and only if `U = G`,
-or `G` has rank `2` and `χ(U) = χ(G)` for the canonical character `χ` of `G`. In particular an
-infinite Demushkin group of rank at least `3` is isomorphic to none of its proper open
-subgroups. -/
+/-- *When an open subgroup of a Demushkin group is isomorphic to the group*: an open subgroup
+{lean}`U` of an infinite Demushkin group {lean}`G` is topologically isomorphic to {lean}`G` if and
+only if $`U = G`, or {lean}`G` has rank $`2` and $`\chi(U) = \chi(G)` for the canonical character
+$`\chi` of {lean}`G`. In particular an infinite Demushkin group of rank at least $`3` is isomorphic
+to none of its proper open subgroups. -/
 theorem nonempty_continuousMulEquiv_openSubgroup_self_iff :
     Nonempty (U.toSubgroup ≃ₜ* G) ↔
       U = ⊤ ∨ demushkinRank hG = 2 ∧

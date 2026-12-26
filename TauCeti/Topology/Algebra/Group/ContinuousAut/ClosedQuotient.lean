@@ -8,49 +8,58 @@ module
 public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Congruence
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.ConjClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous automorphisms of characteristic quotients
 
-A continuous automorphism `φ` of a topological group `G` that maps a normal subgroup `N` onto
-itself induces a continuous automorphism `x N ↦ φ x N` of the quotient topological group `G ⧸ N`.
-For a topologically characteristic `N` this is a homomorphism
-`ContinuousAut.mapClosedQuotient : ContinuousAut G →* ContinuousAut (G ⧸ N)`. It carries the inner
-automorphism of `g` to the inner automorphism of `g N`, so it descends to the continuous outer
-automorphism groups, `ContinuousOut.mapClosedQuotient : ContinuousOut G →* ContinuousOut (G ⧸ N)`.
-Both maps are compatible with the actions on conjugacy classes, and both are continuous for the
-congruence topologies: the preimage in `G` of a topologically characteristic open normal subgroup
-of `G ⧸ N` is a topologically characteristic open normal subgroup of `G`.
+A continuous automorphism $`\varphi` of a topological group $`G` that maps a normal subgroup $`N`
+onto itself induces a continuous automorphism $`x N \mapsto \varphi x N` of the quotient topological
+group $`G / N`. For a topologically characteristic $`N` this is a homomorphism
+{forward}`TauCeti.ContinuousAut.mapClosedQuotient` from the group {name}`TauCeti.ContinuousAut` of
+$`G` to that of $`G / N`. It carries the inner
+automorphism of $`g` to the inner automorphism of $`g N`, so it descends to the continuous outer
+automorphism groups, {forward}`TauCeti.ContinuousOut.mapClosedQuotient`, a homomorphism from the
+group ContinuousOut of $`G` to that of $`G / N`. Both maps are compatible with the actions on
+conjugacy classes, and both are continuous for the congruence topologies: the preimage in $`G` of a
+topologically characteristic open normal subgroup of $`G / N` is a topologically characteristic open
+normal subgroup of $`G`.
 
-The case of interest is a closed `N`, where the quotient `G ⧸ N` is again Hausdorff, and profinite
-when `G` is; this is what the name records. The construction itself does not use closedness, so
-no closedness hypothesis is imposed. The abstract automorphism underlying
-`ContinuousAut.mapClosedQuotient hN φ` is the congruence coordinate `ContinuousAut.mapQuotient hN φ`
-(`ContinuousAut.toMulAut_mapClosedQuotient`).
+The case of interest is a closed $`N`, where the quotient $`G / N` is again Hausdorff, and profinite
+when $`G` is; this is what the name records. The construction itself does not use closedness, so no
+closedness hypothesis is imposed. The abstract automorphism underlying the image of $`\varphi`
+under {forward}`TauCeti.ContinuousAut.mapClosedQuotient` is its congruence coordinate
+{name}`TauCeti.ContinuousAut.mapQuotient` at $`N`
+({forward (full := TauCeti.ContinuousAut.toMulAut_mapClosedQuotient)}`ContinuousAut.toMulAut_mapClosedQuotient`).
 
 ## Main definitions
 
-* `TauCeti.ContinuousAut.mapClosedQuotient`: the continuous automorphism of `G ⧸ N` induced by a
-  continuous automorphism of `G`, for a topologically characteristic normal subgroup `N`.
-* `TauCeti.ContinuousOut.mapClosedQuotient`: the induced map on continuous outer automorphism
-  groups.
+* {forward}`TauCeti.ContinuousAut.mapClosedQuotient`: the continuous automorphism of $`G / N`
+  induced by a continuous automorphism of $`G`, for a topologically characteristic normal subgroup
+  $`N`.
+* {forward}`TauCeti.ContinuousOut.mapClosedQuotient`: the induced map on continuous outer
+  automorphism groups.
 
 ## Main results
 
-* `TauCeti.ContinuousAut.mapClosedQuotient_mk`, `TauCeti.ContinuousOut.mapClosedQuotient_mk`: the
-  maps are computed on classes.
-* `TauCeti.ContinuousAut.mapClosedQuotient_conj`: inner automorphisms go to inner automorphisms.
-* `TauCeti.IsTopCharacteristic.comap_mk`: the preimage of a topologically characteristic subgroup
-  of `G ⧸ N` is topologically characteristic in `G`.
-* `TauCeti.ContinuousAut.continuous_mapClosedQuotient`,
-  `TauCeti.ContinuousOut.continuous_mapClosedQuotient`: continuity for the congruence topologies.
-* `TauCeti.ContinuousAut.mapClosedQuotient_smul_conjClasses_map`,
-  `TauCeti.ContinuousOut.mapClosedQuotient_smul_conjClasses_map`: compatibility with the actions
-  on conjugacy classes.
+* {forward}`TauCeti.ContinuousAut.mapClosedQuotient_mk`,
+  {forward}`TauCeti.ContinuousOut.mapClosedQuotient_mk`: the maps are computed on classes.
+* {forward}`TauCeti.ContinuousAut.mapClosedQuotient_conj`: inner automorphisms go to inner
+  automorphisms.
+* {forward}`TauCeti.IsTopCharacteristic.comap_mk`: the preimage of a topologically characteristic
+  subgroup of $`G / N` is topologically characteristic in $`G`.
+* {forward}`TauCeti.ContinuousAut.continuous_mapClosedQuotient`,
+  {forward}`TauCeti.ContinuousOut.continuous_mapClosedQuotient`: continuity for the congruence
+  topologies.
+* {forward}`TauCeti.ContinuousAut.mapClosedQuotient_smul_conjClasses_map`,
+  {forward}`TauCeti.ContinuousOut.mapClosedQuotient_smul_conjClasses_map`: compatibility with the
+  actions on conjugacy classes.
 
 ## References
 
-* L. Ribes, P. Zalesskii, *Profinite Groups*, 2nd ed., §4.4.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, 2nd ed., §4.4.
 -/
 
 public section
@@ -65,8 +74,9 @@ section Basic
 
 variable (hN : IsTopCharacteristic G N) [N.Normal]
 
-/-- The continuous automorphism `x N ↦ φ x N` of the quotient `G ⧸ N` induced by a continuous
-automorphism `φ` of `G`, for a topologically characteristic normal subgroup `N`. -/
+/-- The continuous automorphism $`x N \mapsto \varphi x N` of the quotient $`G / N` induced by a
+continuous automorphism $`\varphi` of {lean}`G`, for a topologically characteristic normal subgroup
+{lean}`N`. -/
 def mapClosedQuotient : ContinuousAut G →* ContinuousAut (G ⧸ N) where
   toFun φ := φ.quotientCongr N N (isTopCharacteristic_iff_map_eq.mp hN φ)
   map_one' := ContinuousMulEquiv.ext fun q ↦ by
@@ -76,14 +86,15 @@ def mapClosedQuotient : ContinuousAut G →* ContinuousAut (G ⧸ N) where
     induction q using QuotientGroup.induction_on with
     | H x => simp only [ContinuousMulEquiv.quotientCongr_mk, mul_apply]
 
-/-- The induced automorphism of `G ⧸ N` sends the class of `x` to the class of `φ x`. -/
+/-- The induced automorphism of $`G / N` sends the class of {lean}`x` to the class of {lean}`φ x`.
+-/
 @[simp]
 theorem mapClosedQuotient_mk (φ : ContinuousAut G) (x : G) :
     mapClosedQuotient hN φ (x : G ⧸ N) = (φ x : G ⧸ N) :=
   ContinuousMulEquiv.quotientCongr_mk φ N N (isTopCharacteristic_iff_map_eq.mp hN φ) x
 
-/-- The abstract automorphism underlying `mapClosedQuotient hN φ` is the congruence coordinate
-`mapQuotient hN φ`. -/
+/-- The abstract automorphism underlying {lean}`mapClosedQuotient hN φ` is the congruence coordinate
+{lean}`mapQuotient hN φ`. -/
 @[simp]
 theorem toMulAut_mapClosedQuotient (φ : ContinuousAut G) :
     toMulAut (mapClosedQuotient hN φ) = mapQuotient hN φ :=
@@ -93,8 +104,8 @@ theorem toMulAut_mapClosedQuotient (φ : ContinuousAut G) :
 
 end Basic
 
-/-- The induced automorphism of the quotient carries the inner automorphism of `g` to the inner
-automorphism of the class of `g`. -/
+/-- The induced automorphism of the quotient carries the inner automorphism of {lean}`g` to the
+inner automorphism of the class of {lean}`g`. -/
 @[simp]
 theorem mapClosedQuotient_conj [IsTopologicalGroup G] (hN : IsTopCharacteristic G N) [N.Normal]
     (g : G) : mapClosedQuotient hN (conj g) = conj (g : G ⧸ N) :=
@@ -103,7 +114,7 @@ theorem mapClosedQuotient_conj [IsTopologicalGroup G] (hN : IsTopCharacteristic 
     | H x => simp
 
 /-- The induced automorphism of the quotient is compatible with the actions on conjugacy classes:
-it sends the image of a class `c` of `G` to the image of `φ • c`. -/
+it sends the image of a class {lean}`c` of {lean}`G` to the image of $`\varphi \cdot c`. -/
 theorem mapClosedQuotient_smul_conjClasses_map (hN : IsTopCharacteristic G N) [N.Normal]
     (φ : ContinuousAut G) (c : ConjClasses G) :
     mapClosedQuotient hN φ • ConjClasses.map (QuotientGroup.mk' N) c =
@@ -113,8 +124,8 @@ theorem mapClosedQuotient_smul_conjClasses_map (hN : IsTopCharacteristic G N) [N
 
 end ContinuousAut
 
-/-- The preimage in `G` of a topologically characteristic subgroup of a characteristic quotient
-`G ⧸ N` is topologically characteristic. -/
+/-- The preimage in {lean}`G` of a topologically characteristic subgroup of a characteristic
+quotient $`G / N` is topologically characteristic. -/
 theorem IsTopCharacteristic.comap_mk (hN : IsTopCharacteristic G N) [N.Normal]
     {M : Subgroup (G ⧸ N)} (hM : IsTopCharacteristic (G ⧸ N) M) :
     IsTopCharacteristic G (M.comap (QuotientGroup.mk' N)) := by
@@ -126,8 +137,8 @@ namespace ContinuousAut
 
 variable (hN : IsTopCharacteristic G N) [N.Normal]
 
-/-- The induced map `ContinuousAut G →* ContinuousAut (G ⧸ N)` is continuous for the congruence
-topologies: each coordinate of the target factors through a coordinate of the source. -/
+/-- The induced map {lean}`ContinuousAut G →* ContinuousAut (G ⧸ N)` is continuous for the
+congruence topologies: each coordinate of the target factors through a coordinate of the source. -/
 theorem continuous_mapClosedQuotient : Continuous (mapClosedQuotient hN) := by
   refine continuous_iff_forall_continuous_mapQuotient.mpr fun ⟨M, hM⟩ ↦ ?_
   let _ : TopologicalSpace (MulAut ((G ⧸ N) ⧸ (M : Subgroup (G ⧸ N)))) := ⊥
@@ -161,8 +172,9 @@ namespace ContinuousOut
 
 variable [IsTopologicalGroup G] (hN : IsTopCharacteristic G N) [N.Normal]
 
-/-- The map `ContinuousOut G →* ContinuousOut (G ⧸ N)` induced by
-`ContinuousAut.mapClosedQuotient`, which carries inner automorphisms to inner automorphisms. -/
+/-- The map {lean}`ContinuousOut G →* ContinuousOut (G ⧸ N)` induced by
+{name}`ContinuousAut.mapClosedQuotient`, which carries inner automorphisms to inner automorphisms.
+-/
 def mapClosedQuotient : ContinuousOut G →* ContinuousOut (G ⧸ N) :=
   QuotientGroup.map _ _ (ContinuousAut.mapClosedQuotient hN) <| by
     rintro _ ⟨g, rfl⟩
@@ -183,7 +195,7 @@ theorem continuous_mapClosedQuotient : Continuous (mapClosedQuotient hN) :=
       fun φ ↦ (mapClosedQuotient_mk hN φ).symm
 
 /-- The induced map on outer automorphism groups is compatible with the actions on conjugacy
-classes: it sends the image of a class `c` of `G` to the image of `φ • c`. -/
+classes: it sends the image of a class {lean}`c` of {lean}`G` to the image of $`\varphi \cdot c`. -/
 theorem mapClosedQuotient_smul_conjClasses_map (φ : ContinuousOut G) (c : ConjClasses G) :
     mapClosedQuotient hN φ • ConjClasses.map (QuotientGroup.mk' N) c =
       ConjClasses.map (QuotientGroup.mk' N) (φ • c) := by

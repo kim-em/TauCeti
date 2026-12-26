@@ -8,39 +8,45 @@ module
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Algebra.Group.Defs
 import TauCeti.Topology.Algebra.Group.Compact.Recurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic continuity of homomorphisms from a topological module to a compact group
 
-Let `G` be a compact topological additive group, and `φ : G → X` a map to a topological space
-with a left inverse `ψ` near `0` that is continuous at `φ 0`; for instance a chart of `G` at `0`.
-Let `W` be a module over a division ring `𝕜` of characteristic zero, with a topology for which
-each scalar multiplication `w ↦ c • w` is continuous; for instance a topological vector space
-over `ℝ`, `ℂ` or `ℚ_[p]`. Then an additive homomorphism `γ : W →+ G` is continuous at `0` as soon
-as `φ ∘ γ` is.
+Let $`G` be a compact topological additive group, and $`\varphi : G \to X` a map to a topological
+space with a left inverse $`\psi` near $`0` that is continuous at $`\varphi 0`; for instance a chart
+of $`G` at $`0`. Let $`W` be a module over a division ring $`\mathbb{k}` of characteristic zero,
+with a topology for which each scalar multiplication $`w \mapsto c \cdot w` is continuous; for
+instance a topological vector space over $`\mathbb{R}`, $`\mathbb{C}` or $`\mathbb{Q}_p`. Then an
+additive homomorphism $`\gamma` from $`W` to $`G` is continuous at $`0` as soon as
+$`\varphi \circ \gamma` is.
 
-The proof uses the uniform recurrence of multiples in `G`
-(`TauCeti.exists_forall_exists_nsmul_mem_of_mem_nhds_zero`). Let `N` be a bound such that every
-element of `G` has a multiple `j • g`, `1 ≤ j ≤ N`, in the neighbourhood of `0` on which `ψ ∘ φ`
-is the identity. For every `w`, some multiple `j • γ (w / N!) = γ (j • w / N!)` with `1 ≤ j ≤ N`
-lies in that neighbourhood, so it is `ψ (φ (γ (j • w / N!)))`, which is close to `0` when `w` is,
-as there are finitely many maps `w ↦ j • w / N!`; and `γ w` is the `N! / j`-fold multiple of it,
-one of finitely many multiples.
+The proof uses the uniform recurrence of multiples in $`G`
+({name}`TauCeti.exists_forall_exists_nsmul_mem_of_mem_nhds_zero`). Let $`N` be a bound such that
+every element of $`G` has a multiple $`j \cdot g`, $`1 \le j \le N`, in the neighbourhood of $`0` on
+which $`\psi \circ \varphi` is the identity. For every $`w`, some multiple
+$`j \cdot \gamma (w / N!) = \gamma (j \cdot w / N!)` with $`1 \le j \le N` lies in that
+neighbourhood, so it is $`\psi (\varphi (\gamma (j \cdot w / N!)))`, which is close to $`0` when
+$`w` is, as there are finitely many maps $`w \mapsto j \cdot w / N!`; and $`\gamma w` is the
+$`N! / j`-fold multiple of it, one of finitely many multiples.
 
 ## Main results
 
-* `AddMonoidHom.continuousAt_zero_of_continuousAt_comp`: the continuity criterion.
+* {forward}`AddMonoidHom.continuousAt_zero_of_continuousAt_comp`: the continuity criterion.
 -/
 
 public section
 
 open Filter Topology
 
-/-- **Automatic continuity of homomorphisms from a topological module to a compact group.** Let
-`G` be a compact topological additive group and `φ : G → X` a map to a topological space with a
-left inverse `ψ` near `0` that is continuous at `φ 0`. Let `W` be a module over a division ring
-`𝕜` of characteristic zero, with a topology for which each map `w ↦ c • w` is continuous. Then an
-additive homomorphism `γ : W →+ G` such that `φ ∘ γ` is continuous at `0` is continuous at `0`. -/
+/-- *Automatic continuity of homomorphisms from a topological module to a compact group.* Let
+{lean}`G` be a compact topological additive group and $`\varphi : G \to X` a map to a topological
+space with a left inverse {lean}`ψ` near $`0` that is continuous at {lean}`φ 0`. Let {lean}`W` be a
+module over a division ring {lean}`𝕜` of characteristic zero, with a topology for which each map
+$`w \mapsto c \cdot w` is continuous. Then an additive homomorphism {lean}`γ : W →+ G` such that
+$`\varphi \circ \gamma` is continuous at $`0` is continuous at $`0`. -/
 theorem AddMonoidHom.continuousAt_zero_of_continuousAt_comp (𝕜 : Type*) {G W X : Type*}
     [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [CompactSpace G]
     [DivisionRing 𝕜] [CharZero 𝕜] [AddCommGroup W] [Module 𝕜 W] [TopologicalSpace W]

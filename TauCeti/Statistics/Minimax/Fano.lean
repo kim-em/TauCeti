@@ -15,78 +15,88 @@ import TauCeti.InformationTheory.KullbackLeibler.Basic
 import TauCeti.InformationTheory.KullbackLeibler.Bernoulli
 import TauCeti.InformationTheory.KullbackLeibler.ChangeOfReference
 import TauCeti.Statistics.Minimax.ReductionToTesting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fano's method
 
-For `M` laws `P : Fin M → Measure X`, the uniform mixture is `Pbar = M⁻¹ ∑ j, P j`
-(`TauCeti.uniformMixture`), and `TauCeti.mutualInfoUniform P` is the average divergence
-`M⁻¹ ∑ j, klDiv (P j) Pbar`. When `M > 0` and every `P j` is a probability measure, this is the
-mutual information between an index `J` uniform on `Fin M` and an observation with conditional
-law `P J` given `J`; for other finite measures it is only an average divergence, and for the
-empty family (`M = 0`) it is `0`. Since `P j ≤ M • Pbar`, each divergence is finite for finite
-measures and at most `log M` for probability measures.
+For $`M` laws $`P : \operatorname{Fin}(M) \to \operatorname{Measure}(X)`, the uniform mixture is
+$`\bar{P} = M^{-1} \sum_j P(j)` ({forward}`TauCeti.uniformMixture`), and
+{forward}`TauCeti.mutualInfoUniform` $`P` is the average divergence
+$`M^{-1} \sum_j \operatorname{klDiv}(P(j), \bar{P})`. When $`M > 0` and every $`P(j)` is a
+probability measure, this is the mutual information between an index $`J` uniform on
+{forward_lean}`Fin M` and an observation with conditional law $`P(J)` given $`J`; for other finite
+measures it is only an average divergence, and for the empty family ($`M = 0`) it is $`0`. Since
+$`P(j) \le M \cdot \bar{P}`, each divergence is finite for finite measures and at most $`\log M` for
+probability measures.
 
-**Fano's inequality** bounds below the error of every test, randomized or not: for `M ≥ 2` and
-every Markov kernel `ψ : Kernel X (Fin M)`, the average error `M⁻¹ ∑ j, (ψ ∘ₘ P j).real {j}ᶜ` is
-at least `1 - (I + log 2) / log M`, where `I` is the mutual information. More generally the
-mutual information may be replaced by the average divergence from any reference probability
-measure `Q` from which every divergence is finite. The proof: with `a j` the probability of
-`{j}` under `ψ ∘ₘ P j` and `b j` that under `ψ ∘ₘ Q`, data processing gives
-`klBin (a j) (b j) ≤ klDiv (P j) Q`; joint convexity of the binary divergence `klBin` and
-`∑ j, b j = 1` give `klBin abar (1 / M) ≤ M⁻¹ ∑ j, klDiv (P j) Q` for the mean `abar` of the
-`a j`; and `klBin abar (1 / M) ≥ abar log M - log 2`. Absolute continuity of `P j` with respect
-to `Q` rules out the junk values of `klBin` at reference mass `0` or `1`.
+*Fano's inequality* bounds below the error of every test, randomized or not: for $`M \ge 2` and
+every Markov kernel $`\psi : \operatorname{Kernel}(X, \operatorname{Fin}(M))`, the average error
+$`M^{-1} \sum_j (\psi \circ_m P(j))(\{j\}^c)` is at least $`1 - (I + \log 2) / \log M`, where $`I`
+is the mutual information. More generally the mutual information may be replaced by the average
+divergence from any reference probability measure $`Q` from which every divergence is finite. The
+proof: with $`a(j)` the probability of $`\{j\}` under $`\psi \circ_m P(j)` and $`b(j)` that under
+$`\psi \circ_m Q`, data processing gives
+$`\operatorname{klBin}(a(j), b(j)) \le \operatorname{klDiv}(P(j), Q)`; joint convexity of the binary
+divergence {forward_lean (ns := TauCeti)}`klBin` and $`\sum_j b(j) = 1` give
+$`\operatorname{klBin}(\bar{a}, 1/M) \le M^{-1} \sum_j \operatorname{klDiv}(P(j), Q)` for the mean
+$`\bar{a}` of the $`a(j)`; and $`\operatorname{klBin}(\bar{a}, 1/M) \ge \bar{a} \log M - \log 2`.
+Absolute continuity of $`P(j)` with respect to $`Q` rules out the junk values of
+{forward_lean (ns := TauCeti)}`klBin` at reference mass $`0` or $`1`.
 
-The **compensation identity** `M⁻¹ ∑ j, klDiv (P j) Q = I + klDiv Pbar Q`, valid in `ℝ≥0∞` for
-a nonempty family (`M ≥ 1`) of probability measures `P j` and every probability measure `Q`,
-shows that the uniform mixture is the reference law that
-minimizes the average divergence.
+The *compensation identity*
+$`M^{-1} \sum_j \operatorname{klDiv}(P(j), Q) = I + \operatorname{klDiv}(\bar{P}, Q)`, valid in
+$`\mathbb{R}\ge0\infty` for a nonempty family ($`M \ge 1`) of probability measures $`P(j)` and every
+probability measure $`Q`, shows that the uniform mixture is the reference law that minimizes the
+average divergence.
 
-With the reduction of estimation to testing (`TauCeti.Statistics.Minimax.ReductionToTesting`)
-these bounds become lower bounds for the probability that an estimator misses `2 s`-separated
-parameters by at least `s`.
+With the reduction of estimation to testing
+({module}`TauCeti.Statistics.Minimax.ReductionToTesting`) these bounds become lower bounds for the
+probability that an estimator misses $`2s`-separated parameters by at least $`s`.
 
 ## Main definitions
 
-* `TauCeti.uniformMixture`: the uniform mixture of finitely many measures.
-* `TauCeti.mutualInfoUniform`: the average divergence from the uniform mixture, which for
-  `M > 0` probability laws is the mutual information between a uniform index and the
+* {forward}`TauCeti.uniformMixture`: the uniform mixture of finitely many measures.
+* {forward}`TauCeti.mutualInfoUniform`: the average divergence from the uniform mixture, which for
+  $`M > 0` probability laws is the mutual information between a uniform index and the
   observation.
 
 ## Main results
 
-* `TauCeti.integrable_uniformMixture_iff`, `TauCeti.integral_uniformMixture`: integration against
-  a uniform mixture.
-* `TauCeti.klDiv_uniformMixture_ne_top`, `TauCeti.mutualInfoUniform_ne_top`: for finite
-  measures each divergence from the mixture, and hence their average, is finite.
-* `TauCeti.klDiv_uniformMixture_le_ofReal_log`, `TauCeti.mutualInfoUniform_le_ofReal_log`: each
-  divergence from the mixture, and hence the mutual information, is at most `log M`.
-* `TauCeti.inv_mul_sum_klDiv_eq`: the compensation identity, for a nonempty family.
-* `TauCeti.mutualInfoUniform_le`: the mutual information is at most the average divergence from
-  any probability measure.
-* `TauCeti.fano_average_of_klDiv_ne_top`: Fano's inequality for the average error, with a
+* {forward}`TauCeti.integrable_uniformMixture_iff`, {forward}`TauCeti.integral_uniformMixture`:
+  integration against a uniform mixture.
+* {forward}`TauCeti.klDiv_uniformMixture_ne_top`, {forward}`TauCeti.mutualInfoUniform_ne_top`: for
+  finite measures each divergence from the mixture, and hence their average, is finite.
+* {forward}`TauCeti.klDiv_uniformMixture_le_ofReal_log`,
+  {forward}`TauCeti.mutualInfoUniform_le_ofReal_log`: each divergence from the mixture, and hence
+  the mutual information, is at most $`\log M`.
+* {forward}`TauCeti.inv_mul_sum_klDiv_eq`: the compensation identity, for a nonempty family.
+* {forward}`TauCeti.mutualInfoUniform_le`: the mutual information is at most the average divergence
+  from any probability measure.
+* {forward}`TauCeti.fano_average_of_klDiv_ne_top`: Fano's inequality for the average error, with a
   reference law.
-* `TauCeti.fano_average`, `TauCeti.fano`: Fano's inequality for the average and for the maximal
-  error.
-* `TauCeti.max_measure_ge_of_fano`: Fano's method for estimators.
-* `TauCeti.max_measure_ge_of_packing`: the packing form of Fano's method, with the first law as
-  reference.
-* `TauCeti.minimaxRisk_ge_of_fano`: Fano's method for Mathlib's minimax risk under the squared
-  distance loss.
+* {forward}`TauCeti.fano_average`, {forward}`TauCeti.fano`: Fano's inequality for the average and
+  for the maximal error.
+* {forward}`TauCeti.max_measure_ge_of_fano`: Fano's method for estimators.
+* {forward}`TauCeti.max_measure_ge_of_packing`: the packing form of Fano's method, with the first
+  law as reference.
+* {forward}`TauCeti.minimaxRisk_ge_of_fano`: Fano's method for Mathlib's minimax risk under the
+  squared distance loss.
 
 ## References
 
-* M. J. Wainwright, *High-Dimensional Statistics*, Cambridge University Press (2019), (15.30)
+* M. J. Wainwright, _High-Dimensional Statistics_, Cambridge University Press (2019), (15.30)
   and (15.31), p. 501.
-* R. J. Samworth and R. D. Shah, *Modern Statistical Methods and Theory*, Cambridge University
+* R. J. Samworth and R. D. Shah, _Modern Statistical Methods and Theory_, Cambridge University
   Press (2026), Theorem 8.11, p. 234, and Corollary 8.12, p. 236.
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer (2009), (2.69),
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer (2009), (2.69),
   Theorem 2.5, p. 99, and Corollary 2.6, p. 114.
 
 A related statement for deterministic estimators, Fano's method with a reference law, is
-`CKSD.one_sub_div_log_le_sSup_measureReal` in lean-CKSD,
-`CKSD/Nonparametric/LowerBounds/Testing.lean`.
+a corresponding theorem in lean-CKSD,
+its file on testing lower bounds for nonparametric problems.
 -/
 
 public section
@@ -99,15 +109,16 @@ namespace TauCeti
 variable {X Y : Type*} [MeasurableSpace X] [PseudoMetricSpace Y] [MeasurableSpace Y]
   [OpensMeasurableSpace Y]
 
-/-- The uniform mixture `M⁻¹ ∑ j, P j` of finitely many measures. For `M = 0` it is the zero
-measure. -/
+/-- The uniform mixture {lean}`(M : ℝ≥0∞)⁻¹ • ∑ j, P j` of finitely many measures. For $`M = 0` it
+is the zero measure. -/
 noncomputable def uniformMixture {M : ℕ} (P : Fin M → Measure X) : Measure X :=
   (M : ℝ≥0∞)⁻¹ • ∑ j, P j
 
-/-- The average divergence `M⁻¹ ∑ j, klDiv (P j) Pbar` of the measures `P j` from their uniform
-mixture `Pbar`. When `M > 0` and every `P j` is a probability measure, it is the mutual
-information between an index `J` uniform on `Fin M` and an observation with conditional law `P J`
-given `J`. Outside that case it is only an average divergence; for `M = 0` it is `0`. -/
+/-- The average divergence $`M^{-1} \sum_j \operatorname{klDiv}(P(j), \bar{P})` of the measures
+$`P(j)` from their uniform mixture $`\bar{P}`. When $`M > 0` and every $`P(j)` is a probability
+measure, it is the mutual information between an index $`J` uniform on {lean}`Fin M` and an
+observation with conditional law $`P(J)` given $`J`. Outside that case it is only an average
+divergence; for $`M = 0` it is $`0`. -/
 noncomputable def mutualInfoUniform {M : ℕ} (P : Fin M → Measure X) : ℝ≥0∞ :=
   (M : ℝ≥0∞)⁻¹ * ∑ j, klDiv (P j) (uniformMixture P)
 
@@ -145,7 +156,8 @@ instance [NeZero M] [∀ j, IsProbabilityMeasure (P j)] :
     IsProbabilityMeasure (uniformMixture P) :=
   ⟨by simp [uniformMixture_apply, ENNReal.inv_mul_cancel (NeZero.ne _)]⟩
 
-/-- Each component of a uniform mixture of `M` measures is at most `M` times the mixture. -/
+/-- Each component of a uniform mixture of {lean}`M` measures is at most {lean}`M` times the
+mixture. -/
 theorem le_smul_uniformMixture (j : Fin M) : P j ≤ (M : ℝ≥0) • uniformMixture P := by
   intro s
   have hM : (M : ℝ≥0∞) ≠ 0 := by simpa using (Fin.pos j).ne'
@@ -210,14 +222,14 @@ theorem toReal_mutualInfoUniform [∀ j, IsFiniteMeasure (P j)] :
 
 variable [∀ j, IsProbabilityMeasure (P j)]
 
-/-- Each component of a uniform mixture of `M` probability measures has divergence at most
-`log M` from the mixture. -/
+/-- Each component of a uniform mixture of {lean}`M` probability measures has divergence at most
+{lean}`log M` from the mixture. -/
 theorem klDiv_uniformMixture_le_ofReal_log (j : Fin M) :
     klDiv (P j) (uniformMixture P) ≤ ENNReal.ofReal (log M) := by
   have : NeZero M := ⟨(Fin.pos j).ne'⟩
   simpa using klDiv_le_ofReal_log_of_le_smul (le_smul_uniformMixture P j)
 
-/-- The mutual information of `M` laws is at most `log M`. -/
+/-- The mutual information of {lean}`M` laws is at most {lean}`log M`. -/
 theorem mutualInfoUniform_le_ofReal_log : mutualInfoUniform P ≤ ENNReal.ofReal (log M) := by
   rcases Nat.eq_zero_or_pos M with rfl | hM
   · simp [mutualInfoUniform_def]
@@ -237,10 +249,10 @@ theorem mutualInfoUniform_const (μ : Measure X) [SigmaFinite μ] :
   have : NeZero M := ⟨hM.ne'⟩
   simp [mutualInfoUniform_def]
 
-/-- **Compensation identity.** For a nonempty family (`1 ≤ M`) of probability measures `P j` and
-every probability measure `Q`, the average divergence of the laws from `Q` is the mutual
-information plus the divergence of the uniform mixture from `Q`. Both sides may be infinite. The
-family must be nonempty: for `M = 0` the left side is `0` but the right side is not. -/
+/-- *Compensation identity.* For a nonempty family ($`1 \le M`) of probability measures $`P(j)` and
+every probability measure {lean}`Q`, the average divergence of the laws from {lean}`Q` is the mutual
+information plus the divergence of the uniform mixture from {lean}`Q`. Both sides may be infinite.
+The family must be nonempty: for $`M = 0` the left side is $`0` but the right side is not. -/
 theorem inv_mul_sum_klDiv_eq (hM : 1 ≤ M) (Q : Measure X) [IsProbabilityMeasure Q] :
     (M : ℝ≥0∞)⁻¹ * ∑ j, klDiv (P j) Q = mutualInfoUniform P + klDiv (uniformMixture P) Q := by
   have : NeZero M := ⟨by omega⟩
@@ -300,10 +312,10 @@ theorem mutualInfoUniform_le (Q : Measure X) [IsProbabilityMeasure Q] :
 
 end mutualInfoUniform
 
-/-- **Fano's inequality with a reference law.** For `M ≥ 2` probability measures `P j` and a
-probability measure `Q` from which each has finite divergence, every Markov kernel
-`ψ : Kernel X (Fin M)`, read as a randomized test of the index, has average error at least
-`1 - (M⁻¹ ∑ j, klDiv (P j) Q + log 2) / log M`. -/
+/-- *Fano's inequality with a reference law.* For $`M \ge 2` probability measures $`P(j)` and a
+probability measure {lean}`Q` from which each has finite divergence, every Markov kernel
+{lean}`ψ : Kernel X (Fin M)`, read as a randomized test of the index, has average error at least
+$`1 - (M^{-1} \sum_j \operatorname{klDiv}(P(j), Q) + \log 2) / \log M`. -/
 theorem fano_average_of_klDiv_ne_top {M : ℕ} (hM : 2 ≤ M) (P : Fin M → Measure X)
     [∀ j, IsProbabilityMeasure (P j)] (Q : Measure X) [IsProbabilityMeasure Q]
     (hQ : ∀ j, klDiv (P j) Q ≠ ∞) (ψ : Kernel X (Fin M)) [IsMarkovKernel ψ] :
@@ -349,8 +361,8 @@ theorem fano_average_of_klDiv_ne_top {M : ℕ} (hM : 2 ≤ M) (P : Fin M → Mea
   rw [herr, sub_le_sub_iff_left, le_div_iff₀ hlogM]
   linarith
 
-/-- **Fano's inequality** for the average error over a uniform index. The mutual information is
-at most `log M`, so its `toReal` is not a junk value. -/
+/-- *Fano's inequality* for the average error over a uniform index. The mutual information is
+at most {lean}`log M`, so its {name (full := Real.Angle.toReal)}`toReal` is not a junk value. -/
 theorem fano_average {M : ℕ} (hM : 2 ≤ M) (P : Fin M → Measure X)
     [∀ j, IsProbabilityMeasure (P j)] (ψ : Kernel X (Fin M)) [IsMarkovKernel ψ] :
     1 - ((mutualInfoUniform P).toReal + Real.log 2) / Real.log M ≤
@@ -359,7 +371,7 @@ theorem fano_average {M : ℕ} (hM : 2 ≤ M) (P : Fin M → Measure X)
   rw [toReal_mutualInfoUniform]
   exact fano_average_of_klDiv_ne_top hM P _ (klDiv_uniformMixture_ne_top P) ψ
 
-/-- **Fano's inequality** for the maximal error, a consequence of `fano_average`. -/
+/-- *Fano's inequality* for the maximal error, a consequence of {name}`fano_average`. -/
 theorem fano {M : ℕ} (hM : 2 ≤ M) (P : Fin M → Measure X) [∀ j, IsProbabilityMeasure (P j)]
     (ψ : Kernel X (Fin M)) [IsMarkovKernel ψ] :
     1 - ((mutualInfoUniform P).toReal + Real.log 2) / Real.log M ≤
@@ -369,10 +381,11 @@ theorem fano {M : ℕ} (hM : 2 ≤ M) (P : Fin M → Measure X) [∀ j, IsProbab
   simpa only [Fintype.expect_eq_sum_div_card, div_eq_inv_mul, Fintype.card_fin] using
     Fintype.expect_le_ciSup fun j ↦ (ψ ∘ₘ P j).real {j}ᶜ
 
-/-- **Fano's method for estimation.** For `2 s`-separated parameters and a reference law `Q`
-with finite divergences, every estimator `κ` misses some parameter by at least `s` with
-probability at least `1 - (M⁻¹ ∑ j, klDiv (P j) Q + log 2) / log M`. Without the finiteness
-hypothesis the `toReal` of an infinite divergence would be the junk value `0`. -/
+/-- *Fano's method for estimation.* For $`2s`-separated parameters and a reference law {lean}`Q`
+with finite divergences, every estimator {lean}`κ` misses some parameter by at least {lean}`s` with
+probability at least $`1 - (M^{-1} \sum_j \operatorname{klDiv}(P(j), Q) + \log 2) / \log M`. Without
+the finiteness hypothesis the {name (full := Real.Angle.toReal)}`toReal` of an infinite divergence
+would be the junk value $`0`. -/
 theorem max_measure_ge_of_fano {M : ℕ} (hM : 2 ≤ M) (P : Fin M → Measure X)
     [∀ j, IsProbabilityMeasure (P j)] (θ : Fin M → Y) {s : ℝ}
     (hs : ∀ i j, i ≠ j → 2 * s ≤ dist (θ i) (θ j)) (Q : Measure X) [IsProbabilityMeasure Q]
@@ -387,9 +400,10 @@ theorem max_measure_ge_of_fano {M : ℕ} (hM : 2 ≤ M) (P : Fin M → Measure X
   gcongr with j
   exact ENNReal.toReal_mono (measure_ne_top _ _) (hle j)
 
-/-- **The packing form of Fano's method.** For `M ≥ 1` and `M + 1` laws with `2 s`-separated
-parameters whose average divergence from `P 0` is at most `α log M`, every estimator misses some
-parameter by at least `s` with probability at least `1 - α - log 2 / log (M + 1)`. -/
+/-- *The packing form of Fano's method.* For $`M \ge 1` and $`M + 1` laws with $`2s`-separated
+parameters whose average divergence from {lean}`P 0` is at most $`\alpha \log M`, every estimator
+misses some parameter by at least {lean}`s` with probability at least
+{lean}`1 - α - log 2 / log (M + 1)`. -/
 theorem max_measure_ge_of_packing {M : ℕ} (hM : 1 ≤ M) (P : Fin (M + 1) → Measure X)
     [∀ j, IsProbabilityMeasure (P j)] (θ : Fin (M + 1) → Y) {s : ℝ}
     (hs : ∀ i j, i ≠ j → 2 * s ≤ dist (θ i) (θ j)) {α : ℝ} (hα0 : 0 ≤ α)
@@ -417,10 +431,12 @@ theorem max_measure_ge_of_packing {M : ℕ} (hM : 1 ≤ M) (P : Fin (M + 1) → 
   rw [div_le_iff₀ hlog]
   nlinarith
 
-/-- **Fano's method for the minimax risk.** For a data generating kernel `P : Kernel Θ X`, a map
-`g : Θ → Y`, `M ≥ 2` parameters `θ j` with `2 s`-separated images `g (θ j)`, `0 ≤ s`, and a
-reference law `Q` with finite divergences, Mathlib's minimax risk under the squared distance loss
-is at least `s² (1 - (M⁻¹ ∑ j, klDiv (P (θ j)) Q + log 2) / log M)`. -/
+/-- *Fano's method for the minimax risk.* For a data generating kernel {lean}`P : Kernel Θ X`, a map
+$`g : \Theta \to Y`, $`M \ge 2` parameters $`\theta j` with $`2s`-separated images $`g(\theta(j))`,
+$`0 \le s`, and a reference law {lean}`Q` with finite divergences, Mathlib's minimax risk under the
+squared distance loss is at least
+$`s^2 \left(1 - \left(M^{-1} \sum_j \operatorname{klDiv}(P(\theta(j)), Q) + \log 2\right) / \log M\right)`.
+-/
 theorem minimaxRisk_ge_of_fano {Θ : Type*} [MeasurableSpace Θ] (P : Kernel Θ X)
     [IsMarkovKernel P] (g : Θ → Y) {M : ℕ} (hM : 2 ≤ M) (θ : Fin M → Θ) {s : ℝ} (hs0 : 0 ≤ s)
     (hs : ∀ i j, i ≠ j → 2 * s ≤ dist (g (θ i)) (g (θ j))) (Q : Measure X)

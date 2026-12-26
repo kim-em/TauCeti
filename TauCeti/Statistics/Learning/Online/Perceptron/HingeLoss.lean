@@ -7,23 +7,29 @@ module
 
 public import TauCeti.Statistics.Learning.Online.Perceptron.Basic
 public import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The perceptron hinge-loss bound
 
-The perceptron can be compared with any vector `u`, even when the examples are not separable.
-Let `M` count its updates and let `L` sum the hinge losses `max 0 (1 - y t * ⟪u, x t⟫)` on those
-update rounds. If the labels have absolute value at most one and the instances have norm at
-most `R`, then `M ≤ L + R * ‖u‖ * √L + R ^ 2 * ‖u‖ ^ 2`.
+The perceptron can be compared with any vector $`u`, even when the examples are not separable. Let
+$`M` count its updates and let $`L` sum the hinge losses
+$`\max(0, 1 - y(t) \cdot \langle u, x(t) \rangle)` on those update rounds. If the labels have
+absolute value at most one and the instances have norm at most $`R`, then
+$`M \le L + R \cdot \|u\| \cdot \sqrt{L} + R^2 \cdot \|u\|^2`.
 
-`card_perceptronUpdates_le_hinge_of_forall_mem` needs only a bound on the norms of the update
-vectors `y t • x t`, and only at update rounds. `card_perceptronUpdates_le_hinge` gives the
-usual version with bounds on labels and instances in every round. Neither result assumes
-`R ≥ 0`: if there are no update rounds, the bound holds for every real `R`.
+{forward (full := TauCeti.card_perceptronUpdates_le_hinge_of_forall_mem)}`card_perceptronUpdates_le_hinge_of_forall_mem`
+needs only a bound on the norms of the update vectors $`y t \cdot x t`, and only at update rounds.
+{forward (full := TauCeti.card_perceptronUpdates_le_hinge)}`card_perceptronUpdates_le_hinge` gives
+the usual version with bounds on labels and instances in every round. Neither result assumes
+$`R \ge 0`: if there are no update rounds, the bound holds for every real $`R`.
 
-The progress estimate `card_perceptronUpdates_sub_hinge_le_inner` compares the number of
-updates minus their hinge losses with the inner product of `u` and the final weight.
-Together with the norm estimate for the perceptron weights, it yields the loss bound without
+The progress estimate
+{forward (full := TauCeti.card_perceptronUpdates_sub_hinge_le_inner)}`card_perceptronUpdates_sub_hinge_le_inner`
+compares the number of updates minus their hinge losses with the inner product of $`u` and the final
+weight. Together with the norm estimate for the perceptron weights, it yields the loss bound without
 any dimension or completeness assumption on the real inner product space.
 
 ## References
@@ -42,7 +48,7 @@ namespace TauCeti
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {x : ℕ → E} {y : ℕ → ℝ}
 
-/-- The number of perceptron updates minus the hinge losses of `u` on those rounds is at most
+/-- The number of perceptron updates minus the hinge losses of {lean}`u` on those rounds is at most
 its inner product with the final weight. This holds for arbitrary real labels. -/
 theorem card_perceptronUpdates_sub_hinge_le_inner (u : E) (T : ℕ) :
     (#(perceptronUpdates x y T) : ℝ) -
@@ -56,9 +62,9 @@ theorem card_perceptronUpdates_sub_hinge_le_inner (u : E) (T : ℕ) :
       linarith [le_max_right 0 (1 - y t * ⟪u, x t⟫)]
   simpa only [sum_sub_distrib, sum_const, nsmul_eq_mul, mul_one] using hsum
 
-/-- The perceptron hinge-loss bound, with hypotheses only on the update vectors at update
-rounds. Here `L` is the sum of the hinge losses of `u` on those rounds; labels may be arbitrary
-reals, provided the update vectors have norm at most `R`. -/
+/-- The perceptron hinge-loss bound, with hypotheses only on the update vectors at update rounds.
+Here $`L` is the sum of the hinge losses of {lean}`u` on those rounds; labels may be arbitrary
+reals, provided the update vectors have norm at most {lean}`R`. -/
 theorem card_perceptronUpdates_le_hinge_of_forall_mem {T : ℕ} {R : ℝ} (u : E)
     (hR : ∀ t ∈ perceptronUpdates x y T, ‖y t • x t‖ ≤ R) :
     let L := ∑ t ∈ perceptronUpdates x y T, max 0 (1 - y t * ⟪u, x t⟫)
@@ -96,10 +102,10 @@ theorem card_perceptronUpdates_le_hinge_of_forall_mem {T : ℕ} {R : ℝ} (u : E
     _ ≤ L + b * (b + Real.sqrt L) := by gcongr
     _ = L + R * ‖u‖ * Real.sqrt L + R ^ 2 * ‖u‖ ^ 2 := by dsimp [b]; ring
 
-/-- **The perceptron hinge-loss bound.** If labels have absolute value at most one (in
-particular, if they are `±1`) and instances have norm at most `R`, the number of updates is at
-most `L + R * ‖u‖ * √L + R ^ 2 * ‖u‖ ^ 2` for any comparison vector `u`, where `L` sums its
-hinge losses on the update rounds. No separability assumption is needed. -/
+/-- *The perceptron hinge-loss bound.* If labels have absolute value at most one (in particular, if
+they are $`\pm1`) and instances have norm at most {lean}`R`, the number of updates is at most
+$`L + R \cdot \|u\| \cdot \sqrt{L} + R^2 \cdot \|u\|^2` for any comparison vector {lean}`u`, where
+$`L` sums its hinge losses on the update rounds. No separability assumption is needed. -/
 theorem card_perceptronUpdates_le_hinge {T : ℕ} {R : ℝ} (u : E)
     (hy : ∀ t < T, |y t| ≤ 1) (hR : ∀ t < T, ‖x t‖ ≤ R) :
     let L := ∑ t ∈ perceptronUpdates x y T, max 0 (1 - y t * ⟪u, x t⟫)

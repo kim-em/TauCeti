@@ -12,36 +12,45 @@ import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Probability.Moments.Basic
 import TauCeti.MeasureTheory.Integral.Bind
 import TauCeti.Probability.Moments.Mixture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rubin's combining rules for a vector estimand
 
-`TauCeti.integral_rubinTotalVariance` proves the exact form of Rubin's combining rules for a
-real estimand. The directional and bilinear rules here hold in any complete, second-countable
-real inner product space: squares become outer products and variances become covariance forms
-(`ProbabilityTheory.covarianceBilin`). The matrix form is stated for `EuclideanSpace ℝ ι`.
+{name}`TauCeti.integral_rubinTotalVariance` proves the exact form of Rubin's combining rules for a
+real estimand. The directional and bilinear rules here hold in any complete, second-countable real
+inner product space: squares become outer products and variances become covariance forms
+({name}`ProbabilityTheory.covarianceBilin`). The matrix form is stated for
+{forward_lean}`EuclideanSpace ℝ ι`.
 
-The lift goes through directions. Along a direction `w`, the scalar estimand `⟪w, θ⟫` has
-posterior kernel `κ.map ⟪w, ·⟫`, whose posterior means and variances are almost surely
-`⟪w, ∫ x ∂κ z⟫` and `covarianceBilin (κ z) w w`. So the scalar theorem gives the directional rules,
-and polarization gives the full covariance forms.
+The lift goes through directions. Along a direction $`w`, the scalar estimand
+$`\langle w, \theta \rangle` has posterior kernel $`\kappa` mapped along
+$`\langle w, \cdot \rangle`, whose posterior means and variances are almost surely
+$`\langle w, \int x \, \partial\kappa(z) \rangle` and
+$`\operatorname{covarianceBilin}(\kappa(z), w, w)`. So the scalar theorem gives the directional
+rules, and polarization gives the full covariance forms.
 
 ## Main results
 
-* `TauCeti.integral_rubinTotalVariance_inner`: the combining rules along one direction.
-* `TauCeti.integral_rubinTotalVariance_bilin`: the combining rules for the covariance forms.
-* `TauCeti.integral_rubinTotalVariance_vector`: the combining rules for an estimand in
-  `EuclideanSpace ℝ ι`, entrywise in the covariance matrices: the multiple-imputation estimate is
-  unbiased for the posterior mean, and both Rubin's total covariance matrix and the matrix
-  `(θ - θ_MI)(θ - θ_MI)ᵀ` have mean `Cov(θ | Y_obs) + D⁻¹ B_∞`.
+* {forward}`TauCeti.integral_rubinTotalVariance_inner`: the combining rules along one direction.
+* {forward}`TauCeti.integral_rubinTotalVariance_bilin`: the combining rules for the covariance
+  forms.
+* {forward}`TauCeti.integral_rubinTotalVariance_vector`: the combining rules for an estimand in
+  {forward_lean}`EuclideanSpace ℝ ι`, entrywise in the covariance matrices: the multiple-imputation
+  estimate is unbiased for the posterior mean, and both Rubin's total covariance matrix and the
+  matrix $`(\theta - \theta_{MI})(\theta - \theta_{MI})^\top` have mean
+  $`\operatorname{Cov}(\theta \mid Y_{obs}) + D^{-1} B_{\infty}`.
 
-The mixture step is `ProbabilityTheory.Kernel.variance_comp` applied to `⟪w, θ⟫`.
+The mixture step is {name}`ProbabilityTheory.Kernel.variance_comp` applied to
+$`\langle w, \theta \rangle`.
 
 ## References
 
-* R. J. A. Little and D. B. Rubin, *Statistical Analysis with Missing Data*, 3rd ed., Wiley
+* R. J. A. Little and D. B. Rubin, _Statistical Analysis with Missing Data_, 3rd ed., Wiley
   (2019), Section 10.2, pp. 233–234.
-* D. B. Rubin, *Multiple Imputation for Nonresponse in Surveys*, Wiley (1987).
+* D. B. Rubin, _Multiple Imputation for Nonresponse in Surveys_, Wiley (1987).
 -/
 
 public section
@@ -65,9 +74,10 @@ variable (ν : Measure M) [IsProbabilityMeasure ν] (κ : Kernel M E) [IsMarkovK
 variable [SecondCountableTopology E]
 
 omit [IsProbabilityMeasure ν] [IsMarkovKernel κ] in
-/-- The scalar kernel `κ.map ⟪w, ·⟫` inherits the square-integrability of `κ ∘ₘ ν`, and its
-mixture variance and the variance of its posterior means are the covariance forms along `w`.
-The mixture of the mapped kernel is the image of the original mixture. -/
+/-- The scalar kernel $`\kappa` mapped along $`\langle w, \cdot \rangle` inherits the
+square-integrability of {lean}`κ ∘ₘ ν`, and its mixture variance and the variance of its posterior
+means are the covariance forms along {lean}`w`. The mixture of the mapped kernel is the image of the
+original mixture. -/
 private lemma integrable_sq_and_variance_comp_map_inner [IsFiniteMeasure ν] [IsFiniteKernel κ]
     (hX : MemLp id 2 (κ ∘ₘ ν)) (w : E) :
     Integrable (fun x : ℝ ↦ x ^ 2) (κ.map (fun x ↦ ⟪w, x⟫) ∘ₘ ν) ∧
@@ -93,11 +103,13 @@ private lemma integrable_sq_and_variance_comp_map_inner [IsFiniteMeasure ν] [Is
         simp only [Kernel.map_apply κ hf]
         exact (innerSL ℝ w).integral_id_map (hz.integrable one_le_two))
 
-/-- **Rubin's combining rules along a direction.** Let the `D ≥ 2` imputations be drawn
-independently from `ν`, and let `θ` be drawn from `κ ∘ₘ ν`, with `‖θ‖²` integrable, independently
-of them. For every direction `w`, the total variance of the scalar estimand `⟪w, θ⟫` and the
-mean-square error `⟪w, θ - θ_MI⟫²` have mean `covarianceBilin (κ ∘ₘ ν) w w + D⁻¹ B_∞(w, w)`, where
-`B_∞` is the covariance of the law of the completed-data posterior means. -/
+/-- *Rubin's combining rules along a direction.* Let the $`D \ge 2` imputations be drawn
+independently from {lean}`ν`, and let $`\theta` be drawn from {lean}`κ ∘ₘ ν`, with $`\|\theta\|^2`
+integrable, independently of them. For every direction {lean}`w`, the total variance of the scalar
+estimand $`\langle w, \theta \rangle` and the mean-square error
+$`\langle w, \theta - \theta_{MI} \rangle^2` have mean
+$`\operatorname{covarianceBilin}(\kappa \circ_m \nu, w, w) + D^{-1} B_{\infty}(w, w)`, where
+$`B_{\infty}` is the covariance of the law of the completed-data posterior means. -/
 theorem integral_rubinTotalVariance_inner (h2 : Integrable (fun x ↦ ‖x‖ ^ 2) (κ ∘ₘ ν)) {D : ℕ}
     (hD : 2 ≤ D) (w : E) :
     ∫ z, ((D : ℝ)⁻¹ * ∑ d, covarianceBilin (κ (z d)) w w + (1 + (D : ℝ)⁻¹) *
@@ -150,7 +162,7 @@ theorem integral_rubinTotalVariance_inner (h2 : Integrable (fun x ↦ ‖x‖ ^ 
     simp only [Prod.map_fst, Prod.map_snd, id, hbar q.2 hq, f, inner_sub_right]
 
 omit [IsProbabilityMeasure ν] [IsMarkovKernel κ] in
-/-- The integrands of `TauCeti.integral_rubinTotalVariance_inner` are integrable. -/
+/-- The integrands of {name}`TauCeti.integral_rubinTotalVariance_inner` are integrable. -/
 theorem integrable_rubinTotalVariance_inner [IsFiniteMeasure ν] [IsFiniteKernel κ]
     (h2 : Integrable (fun x ↦ ‖x‖ ^ 2) (κ ∘ₘ ν)) {D : ℕ}
     (w : E) :
@@ -185,10 +197,11 @@ theorem integrable_rubinTotalVariance_inner [IsFiniteMeasure ν] [IsFiniteKernel
     exact ((innerSL ℝ w).comp_memLp' ((hmd d).sub hbar)).integrable_sq
   · exact ((innerSL ℝ w).comp_memLp' ((hX.comp_fst P).sub (hbar.comp_snd _))).integrable_sq
 
-/-- **Rubin's combining rules for the covariance form.** Under the hypotheses of
-`TauCeti.integral_rubinTotalVariance_inner`, for all directions `u` and `v` the bilinear forms of
-Rubin's total covariance and of `(θ - θ_MI)(θ - θ_MI)ᵀ` have mean
-`covarianceBilin (κ ∘ₘ ν) u v + D⁻¹ B_∞(u, v)`. -/
+/-- *Rubin's combining rules for the covariance form.* Under the hypotheses of
+{name}`TauCeti.integral_rubinTotalVariance_inner`, for all directions {lean}`u` and {lean}`v` the
+bilinear forms of Rubin's total covariance and of
+$`(\theta - \theta_{MI})(\theta - \theta_{MI})^\top` have mean
+$`\operatorname{covarianceBilin}(\kappa \circ_m \nu, u, v) + D^{-1} B_{\infty}(u, v)`. -/
 theorem integral_rubinTotalVariance_bilin (h2 : Integrable (fun x ↦ ‖x‖ ^ 2) (κ ∘ₘ ν)) {D : ℕ}
     (hD : 2 ≤ D) (u v : E) :
     ∫ z, ((D : ℝ)⁻¹ * ∑ d, covarianceBilin (κ (z d)) u v + (1 + (D : ℝ)⁻¹) *
@@ -237,14 +250,16 @@ section Vector
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Rubin's combining rules for a vector estimand, exact form.** Given the observed data, let
-the `D ≥ 2` imputations be drawn independently from the posterior predictive law `ν`, and let `θ`
-be drawn from the observed-data posterior `κ ∘ₘ ν` of a Markov kernel `κ`, with `‖θ‖²`
-integrable, independently of them. Then the multiple-imputation estimate `θ_MI` has mean
-`E(θ | Y_obs)`, and both Rubin's total covariance matrix
-`T = D⁻¹ ∑_d Cov(κ z_d) + (1 + D⁻¹) (D - 1)⁻¹ ∑_d (m_d - θ_MI)(m_d - θ_MI)ᵀ` and the matrix
-`(θ - θ_MI)(θ - θ_MI)ᵀ` have mean `Cov(θ | Y_obs) + D⁻¹ B_∞`, where `m_d` is the mean of `κ z_d` and
-`B_∞` is the covariance matrix of the law of the completed-data posterior means. -/
+/-- *Rubin's combining rules for a vector estimand, exact form.* Given the observed data, let the
+$`D \ge 2` imputations be drawn independently from the posterior predictive law {lean}`ν`, and let
+$`\theta` be drawn from the observed-data posterior {lean}`κ ∘ₘ ν` of a Markov kernel {lean}`κ`,
+with $`\|\theta\|^2` integrable, independently of them. Then the multiple-imputation estimate
+$`\theta_{MI}` has mean $`E(\theta \mid Y_{obs})`, and both Rubin's total covariance matrix
+$`T = D^{-1} \sum_d \operatorname{Cov}(\kappa(z_d)) + (1 + D^{-1}) (D - 1)^{-1} \sum_d (m_d - \theta_{MI})(m_d - \theta_{MI})^\top`
+and the matrix $`(\theta - \theta_{MI})(\theta - \theta_{MI})^\top` have mean
+$`\operatorname{Cov}(\theta \mid Y_{obs}) + D^{-1} B_{\infty}`, where $`m_d` is the mean of
+$`\kappa z_d` and $`B_{\infty}` is the covariance matrix of the law of the completed-data posterior
+means. -/
 theorem integral_rubinTotalVariance_vector (ν : Measure M) [IsProbabilityMeasure ν]
     (κ : Kernel M (EuclideanSpace ℝ ι)) [IsMarkovKernel κ]
     (h2 : Integrable (fun x ↦ ‖x‖ ^ 2) (κ ∘ₘ ν)) {D : ℕ} (hD : 2 ≤ D) :

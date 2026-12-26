@@ -9,25 +9,30 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.CircleLift
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Rotation
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SpinC.Basic
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of the `Spinᶜ` lift of the rotations of a plane
+# Continuity of the $`\operatorname{Spin}^c` lift of the rotations of a plane
 
-For orthogonal vectors `u, w` with `Q u * Q w = 1`, the `Spinᶜ` lift
-`CliffordAlgebra.spinCCircle : U(1) → Spinᶜ(Q)` of the rotations of the plane of `u` and `w` is
-continuous for the quotient topology of `Spinᶜ(Q)` (`CliffordAlgebra.continuous_spinCCircle`). It
-is defined by descending `y ↦ [Re y + Im y ι u ι w, y]` along the squaring map `y ↦ y²` of the
-circle, and that map is a quotient map: a continuous surjection from the compact circle onto the
-Hausdorff circle. So its continuity follows from that of the circle subgroup
-`CliffordAlgebra.spinCircle` of `Spin(Q)` (`CliffordAlgebra.continuous_spinCircle`) and of the
-quotient map `Spin(Q) × U(1) → Spinᶜ(Q)`. Continuity is what lets the lift change the structure
-group of a principal circle bundle, such as the bundle of frames adapted to an oriented plane
-field.
+For orthogonal vectors $`u, w` with $`Q(u) \cdot Q(w) = 1`, the $`\operatorname{Spin}^c` lift
+$`\operatorname{spinCCircle} : U(1) \to \operatorname{Spin}^c(Q)` of the rotations of the plane of
+$`u` and $`w` is continuous for the quotient topology of $`\operatorname{Spin}^c(Q)`
+({forward}`CliffordAlgebra.continuous_spinCCircle`). It is defined by descending
+$`y \mapsto [\operatorname{Re} y + \operatorname{Im} y \iota u \iota w, y]` along the squaring map
+$`y \mapsto y^2` of the circle, and that map is a quotient map: a continuous surjection from the
+compact circle onto the Hausdorff circle. So its continuity follows from that of the circle subgroup
+{name}`CliffordAlgebra.spinCircle` of $`\operatorname{Spin}(Q)`
+({name}`CliffordAlgebra.continuous_spinCircle`) and of the quotient map
+$`\operatorname{Spin}(Q) \times U(1) \to \operatorname{Spin}^c(Q)`. Continuity is what lets the lift
+change the structure group of a principal circle bundle, such as the bundle of frames adapted to an
+oriented plane field.
 
 ## Main results
 
-* `CliffordAlgebra.continuous_spinCCircle`: the `Spinᶜ` lift of the rotations of a plane is
-  continuous.
+* {forward}`CliffordAlgebra.continuous_spinCCircle`: the $`\operatorname{Spin}^c` lift of the
+  rotations of a plane is continuous.
 -/
 
 public section
@@ -41,7 +46,7 @@ open TauCeti
 variable {M : Type*} [AddCommGroup M] [Module ℝ M] {Q : QuadraticForm ℝ M} (hQ : Q ≠ 0)
   {u w : M} (huw : Q.IsOrtho u w) (h : Q u * Q w = 1)
 
-/-- **The `Spinᶜ` lift of the rotations of a plane is continuous.** -/
+/-- *The $`\operatorname{Spin}^c` lift of the rotations of a plane is continuous.* -/
 @[fun_prop]
 theorem continuous_spinCCircle : Continuous (spinCCircle Q hQ u w huw h) := by
   have hsq : Topology.IsQuotientMap fun y : Circle ↦ y ^ 2 :=

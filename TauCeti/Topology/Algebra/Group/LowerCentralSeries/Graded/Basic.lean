@@ -9,75 +9,84 @@ public import Mathlib.Algebra.Module.ZMod
 public import TauCeti.GroupTheory.QuotientGroup.Basic
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries
 public import TauCeti.Topology.Separation.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The graded pieces of the lower `p`-series
+# The graded pieces of the lower $`p`-series
 
-For a topological group `G` and `p : ℕ`, the lower `p`-series
-`λ_k = TauCeti.pLowerCentralSeries p G k` is a descending chain of closed normal subgroups with
-`λ_kᵖ ≤ λ_{k+1}` and `⁅λ_j, λ_k⁆ ≤ λ_{j+k+1}`. This file studies its successive quotients
+For a topological group $`G` and $`p : \mathbb{N}`, the lower $`p`-series
+$`\lambda_k = \operatorname{pLowerCentralSeries}(p, G, k)` ({name}`TauCeti.pLowerCentralSeries`) is
+a descending chain of closed normal subgroups with $`\lambda_k^p \le \lambda_{k+1}` and
+$`[\lambda_j, \lambda_k] \le \lambda_{j+k+1}`. This file studies its successive quotients
 
-  `gr_k(G) = λ_k ⧸ λ_{k+1}`,
+  $`gr_k(G) = \lambda_k / \lambda_{k+1}`,
 
-written additively as `TauCeti.gradedPiece p G k`. Each `gr_k(G)` is an abelian group killed by
-`p`, hence a `ZMod p`-module. The group commutator induces a biadditive bracket
-`[·, ·] : gr_j(G) × gr_k(G) → gr_{j+k+1}(G)`, alternating and satisfying the Jacobi identity; the
-degree shifts by one because the series is `0`-based. The `p`-th power induces the operator
-`π : gr_k(G) → gr_{k+1}(G)`. Away from degree zero the operator `π` is additive and commutes with
-the bracket, because the correction terms of the Hall–Petrescu formula land in higher degree; in
-degree zero its defect of additivity is `(p choose 2) • [y, x]`, which vanishes for odd `p` and is
-the bracket `[x, y]` for `p = 2`. A continuous homomorphism induces maps on the graded pieces that
-are compatible with the bracket and with `π`.
+written additively as {forward}`TauCeti.gradedPiece` $`p` $`G` $`k`. Each $`gr_k(G)` is an abelian
+group killed by $`p`, hence a {forward_lean}`ZMod p`-module. The group commutator induces a
+biadditive bracket $`[\cdot, \cdot] : gr_j(G) \times gr_k(G) \to gr_{j+k+1}(G)`, alternating and
+satisfying the Jacobi identity; the degree shifts by one because the series is $`0`-based. The
+$`p`-th power induces the operator $`\pi : gr_k(G) \to gr_{k+1}(G)`. Away from degree zero the
+operator $`\pi` is additive and commutes with the bracket, because the correction terms of the
+Hall–Petrescu formula land in higher degree; in degree zero its defect of additivity is
+$`\binom{p}{2} \cdot [y, x]`, which vanishes for odd $`p` and is the bracket $`[x, y]` for $`p = 2`.
+A continuous homomorphism induces maps on the graded pieces that are compatible with the bracket and
+with $`\pi`.
 
-For a prime `p`, the graded pieces of a topologically finitely generated profinite group are
-finite; this is proved in `TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries`.
+For a prime $`p`, the graded pieces of a topologically finitely generated profinite group are
+finite; this is proved in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries`.
 
 ## Main definitions
 
-* `TauCeti.gradedPiece`: the graded piece `gr_k(G) = λ_k ⧸ λ_{k+1}`, written additively, with its
-  `ZMod p`-module structure.
-* `TauCeti.gradedMk`: the class in `gr_k(G)` of an element of `λ_k`.
-* `TauCeti.gradedPieceInclusion`: the injection of `gr_k(G)` into `G ⧸ λ_{k+1}`, an isomorphism in
-  degree zero (`TauCeti.gradedPieceZeroEquiv`).
-* `TauCeti.gradedBracket`: the bracket `gr_j(G) →+ gr_k(G) →+ gr_{j+k+1}(G)`, and its
-  `ZMod p`-bilinear form `TauCeti.gradedBracketLinear`.
-* `TauCeti.gradedPow`: the `p`-power operator `π : gr_k(G) → gr_{k+1}(G)`, and its iterate
-  `TauCeti.gradedPowIter` `π^j : gr_0(G) → gr_j(G)` on degree-zero classes.
-* `TauCeti.gradedPowIterBracket`: the iterated `p`-power `π^m [ξ_g, ξ_h] ∈ gr_{m+1}(G)` of the
-  bracket of two degree-zero classes, the class of `⁅g, h⁆ ^ (p ^ m)`.
-* `TauCeti.gradedMap`: the map on graded pieces induced by a continuous homomorphism.
+* {forward}`TauCeti.gradedPiece`: the graded piece $`gr_k(G) = \lambda_k / \lambda_{k+1}`, written
+  additively, with its {forward_lean}`ZMod p`-module structure.
+* {forward}`TauCeti.gradedMk`: the class in $`gr_k(G)` of an element of $`\lambda_k`.
+* {forward}`TauCeti.gradedPieceInclusion`: the injection of $`gr_k(G)` into $`G / \lambda_{k+1}`, an
+  isomorphism in degree zero ({forward}`TauCeti.gradedPieceZeroEquiv`).
+* {forward}`TauCeti.gradedBracket`: the bracket an additive map from $`gr_j(G)` to the additive maps
+  from $`gr_k(G)` to $`gr_{j+k+1}(G)`, and its {forward_lean}`ZMod p`-bilinear form
+  {forward}`TauCeti.gradedBracketLinear`.
+* {forward}`TauCeti.gradedPow`: the $`p`-power operator $`\pi : gr_k(G) \to gr_{k+1}(G)`, and its
+  iterate {forward}`TauCeti.gradedPowIter` $`\pi^j : gr_0(G) \to gr_j(G)` on degree-zero classes.
+* {forward}`TauCeti.gradedPowIterBracket`: the iterated $`p`-power
+  $`\pi^m [\xi_g, \xi_h] \in gr_{m+1}(G)` of the bracket of two degree-zero classes, the class of
+  $`[g, h]^{p^m}`.
+* {forward}`TauCeti.gradedMap`: the map on graded pieces induced by a continuous homomorphism.
 
 ## Main results
 
-* `TauCeti.quotientPLowerCentralSeriesSuccMulEquiv`: `λ_k ⧸ λ_{k+1}` is the quotient
-  `λ_k ⧸ λ_kᵖ[λ_k, G]` of `λ_k` by one step of the lower `p`-series, through which `gr_k(G)`
-  inherits its commutativity and its exponent.
-* `TauCeti.natCard_quotient_pLowerCentralStep_eq_natCard_gradedPiece`: for a subgroup
-  `R = λ_k`, the quotient `R ⧸ Rᵖ[R, G]` has as many elements as `gr_k(G)`.
-* `TauCeti.natCard_gradedPiece`: `gr_k(G)` has `[λ_k : λ_{k+1}]` elements.
-* `TauCeti.gradedBracket_self`, `TauCeti.gradedBracket_jacobi`: the bracket is alternating and
-  satisfies the Jacobi identity.
-* `TauCeti.gradedPow_add_of_one_le`: `π` is additive in every degree `k ≥ 1`.
-* `TauCeti.gradedPow_add_zero`, `TauCeti.gradedPow_add_zero_of_odd`,
-  `TauCeti.gradedPow_add_zero_of_two`: in degree zero
-  `π (x + y) = π x + π y + (p choose 2) • [y, x]`, so `π` is additive for odd `p`, and
-  `π (x + y) = π x + π y + [x, y]` for `p = 2`.
-* `TauCeti.gradedPow_gradedBracket_left`, `TauCeti.gradedPow_gradedBracket_right`:
-  `π [x, y] = [π x, y] = [x, π y]` away from degree zero.
-* `TauCeti.gradedMap_gradedBracket`, `TauCeti.gradedMap_gradedPow`: naturality of the bracket and
-  of `π`.
-* `TauCeti.gradedMap_symm_gradedMap`, `TauCeti.gradedMap_gradedMap_symm`,
-  `TauCeti.gradedMap_injective`: the graded maps of a topological isomorphism and of its inverse
-  are mutually inverse, so the graded map of a topological isomorphism is injective in every
+* {forward}`TauCeti.quotientPLowerCentralSeriesSuccMulEquiv`: $`\lambda_k / \lambda_{k+1}` is the
+  quotient $`\lambda_k / \lambda_k^p[\lambda_k, G]` of $`\lambda_k` by one step of the lower
+  $`p`-series, through which $`gr_k(G)` inherits its commutativity and its exponent.
+* {forward}`TauCeti.natCard_quotient_pLowerCentralStep_eq_natCard_gradedPiece`: for a subgroup
+  $`R = \lambda_k`, the quotient $`R / R^p[R, G]` has as many elements as $`gr_k(G)`.
+* {forward}`TauCeti.natCard_gradedPiece`: $`gr_k(G)` has $`[\lambda_k : \lambda_{k+1}]` elements.
+* {forward}`TauCeti.gradedBracket_self`, {forward}`TauCeti.gradedBracket_jacobi`: the bracket is
+  alternating and satisfies the Jacobi identity.
+* {forward}`TauCeti.gradedPow_add_of_one_le`: $`\pi` is additive in every degree $`k \ge 1`.
+* {forward}`TauCeti.gradedPow_add_zero`, {forward}`TauCeti.gradedPow_add_zero_of_odd`,
+  {forward}`TauCeti.gradedPow_add_zero_of_two`: in degree zero
+  $`\pi (x + y) = \pi x + \pi y + \binom{p}{2} \cdot [y, x]`, so $`\pi` is additive for odd $`p`,
+  and $`\pi (x + y) = \pi x + \pi y + [x, y]` for $`p = 2`.
+* {forward}`TauCeti.gradedPow_gradedBracket_left`, {forward}`TauCeti.gradedPow_gradedBracket_right`:
+  $`\pi [x, y] = [\pi x, y] = [x, \pi y]` away from degree zero.
+* {forward}`TauCeti.gradedMap_gradedBracket`, {forward}`TauCeti.gradedMap_gradedPow`: naturality of
+  the bracket and of $`\pi`.
+* {forward}`TauCeti.gradedMap_symm_gradedMap`, {forward}`TauCeti.gradedMap_gradedMap_symm`,
+  {forward}`TauCeti.gradedMap_injective`: the graded maps of a topological isomorphism and of its
+  inverse are mutually inverse, so the graded map of a topological isomorphism is injective in every
   degree.
-* `MulEquiv.gradedPowIter_gradedMkZero_ne_zero_multiplicative_zmod_pow`: in a discrete group
-  isomorphic to `ℤ/pⁿ⁺¹` with `1 < p`, `π^n` of the class of the generator is nonzero.
+* {forward}`MulEquiv.gradedPowIter_gradedMkZero_ne_zero_multiplicative_zmod_pow`: in a discrete
+  group isomorphic to $`\mathbb{Z}/p^{n+1}` with $`1 < p`, $`\pi^n` of the class of the generator is
+  nonzero.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canadian J. Math. 19 (1967), §1,
+* J. Labute, _Classification of Demushkin groups_, Canadian J. Math. 19 (1967), §1,
   Propositions 1 and 2.
-* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, *Analytic pro-`p` groups*, Section 1.2.
+* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, _Analytic pro-$`p` groups_, Section 1.2.
 -/
 
 public section
@@ -93,43 +102,47 @@ variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGro
 
 /-! ### Congruences modulo the next term
 
-The image of `λ_k` in `G ⧸ λ_{k+1}` is central, so conjugation acts trivially on it and the
-commutator is bimultiplicative modulo `λ_{j+k+2}`. Computations combining congruences of different
-degrees need these statements modulo an arbitrary coarser term `λ_{n'}`, `n' ≤ n`, as well. -/
+The image of $`\lambda_k` in $`G / \lambda_{k+1}` is central, so conjugation acts trivially on it
+and the commutator is bimultiplicative modulo $`\lambda_{j+k+2}`. Computations combining congruences
+of different degrees need these statements modulo an arbitrary coarser term $`\lambda_{n'}`,
+$`n' \le n`, as well. -/
 
-/-- A congruence `mk a = mk b * mk c` modulo `λ_n` holds modulo every `λ_{n'}` with `n' ≤ n`. -/
+/-- A congruence $`\operatorname{mk}(a) = \operatorname{mk}(b) \cdot \operatorname{mk}(c)` modulo
+$`\lambda_n` holds modulo every $`\lambda_{n'}` with $`n' \le n`. -/
 theorem mk_eq_mk_mul_mk_of_pLowerCentralSeries_of_le {a b c : G} {n : ℕ} (n' : ℕ) (h : n' ≤ n)
     (habc : ((a : G) : G ⧸ pLowerCentralSeries p G n) = (b : G ⧸ _) * (c : G ⧸ _)) :
     ((a : G) : G ⧸ pLowerCentralSeries p G n') = (b : G ⧸ _) * (c : G ⧸ _) := by
   rw [← QuotientGroup.mk_mul] at habc ⊢
   exact QuotientGroup.eq.mpr (pLowerCentralSeries_antitone h (QuotientGroup.eq.mp habc))
 
-/-- The class in `G ⧸ λ_{n'}` of an element of `λ_n` is trivial as soon as `n' ≤ n`. -/
+/-- The class in $`G / \lambda_{n'}` of an element of $`\lambda_n` is trivial as soon as
+$`n' \le n`. -/
 theorem mk_eq_one_of_mem_pLowerCentralSeries_of_le {n : ℕ} (n' : ℕ) {c : G}
     (hc : c ∈ pLowerCentralSeries p G n) (h : n' ≤ n) :
     ((c : G) : G ⧸ pLowerCentralSeries p G n') = 1 :=
   (QuotientGroup.eq_one_iff c).mpr (pLowerCentralSeries_antitone h hc)
 
-/-- The class of an element of `λ_n` in `G ⧸ λ_{n'}` is central as soon as `n' ≤ n + 1`. -/
+/-- The class of an element of $`\lambda_n` in $`G / \lambda_{n'}` is central as soon as
+$`n' \le n + 1`. -/
 theorem commute_mk_of_mem_pLowerCentralSeries_of_le {n : ℕ} (n' : ℕ) {c : G}
     (hc : c ∈ pLowerCentralSeries p G n) (h : n' ≤ n + 1) (g : G) :
     Commute (g : G ⧸ pLowerCentralSeries p G n') (c : G ⧸ _) :=
   QuotientGroup.commute_mk_iff.mpr <| commutatorElement_inv c g ▸
     inv_mem (pLowerCentralSeries_antitone h (commutator_mem_pLowerCentralSeries_succ hc g))
 
-/-- The class of an element of `λ_k` in `G ⧸ λ_{k+1}` commutes with every class. -/
+/-- The class of an element of $`\lambda_k` in $`G / \lambda_{k+1}` commutes with every class. -/
 theorem commute_mk_of_mem_pLowerCentralSeries {k : ℕ} {c : G} (hc : c ∈ pLowerCentralSeries p G k)
     (g : G) : Commute (g : G ⧸ pLowerCentralSeries p G (k + 1)) (c : G ⧸ _) :=
   commute_mk_of_mem_pLowerCentralSeries_of_le _ hc le_rfl g
 
-/-- Conjugation acts trivially on the image of `λ_k` in `G ⧸ λ_{k+1}`. -/
+/-- Conjugation acts trivially on the image of $`\lambda_k` in $`G / \lambda_{k+1}`. -/
 theorem mk_conj_of_mem_pLowerCentralSeries {k : ℕ} {c : G} (hc : c ∈ pLowerCentralSeries p G k)
     (g : G) : ((g * c * g⁻¹ : G) : G ⧸ pLowerCentralSeries p G (k + 1)) = (c : G ⧸ _) := by
   rw [QuotientGroup.mk_mul, QuotientGroup.mk_mul, QuotientGroup.mk_inv,
     (commute_mk_of_mem_pLowerCentralSeries hc g).eq, mul_inv_cancel_right]
 
-/-- Modulo `λ_{j+k+2}`, the commutator `⁅x, ·⁆` of an element `x ∈ λ_j` is multiplicative on
-`λ_k`. Only the second factor has to lie in `λ_k`. -/
+/-- Modulo $`\lambda_{j+k+2}`, the commutator $`[x, \cdot]` of an element $`x \in \lambda_j` is
+multiplicative on $`\lambda_k`. Only the second factor has to lie in $`\lambda_k`. -/
 theorem mk_commutatorElement_mul_right {j k : ℕ} {x y' : G} (hx : x ∈ pLowerCentralSeries p G j)
     (hy' : y' ∈ pLowerCentralSeries p G k) (y : G) :
     ((⁅x, y * y'⁆ : G) : G ⧸ pLowerCentralSeries p G (j + k + 1 + 1)) =
@@ -139,8 +152,8 @@ theorem mk_commutatorElement_mul_right {j k : ℕ} {x y' : G} (hx : x ∈ pLower
   rw [h, QuotientGroup.mk_mul,
     mk_conj_of_mem_pLowerCentralSeries (commutator_mem_pLowerCentralSeries hx hy') y]
 
-/-- Modulo `λ_{j+k+2}`, the commutator `⁅·, y⁆` of an element `y ∈ λ_k` is multiplicative on
-`λ_j`. Only the second factor has to lie in `λ_j`. -/
+/-- Modulo $`\lambda_{j+k+2}`, the commutator $`[\cdot, y]` of an element $`y \in \lambda_k` is
+multiplicative on $`\lambda_j`. Only the second factor has to lie in $`\lambda_j`. -/
 theorem mk_commutatorElement_mul_left {j k : ℕ} {x' y : G} (hx' : x' ∈ pLowerCentralSeries p G j)
     (hy : y ∈ pLowerCentralSeries p G k) (x : G) :
     ((⁅x * x', y⁆ : G) : G ⧸ pLowerCentralSeries p G (j + k + 1 + 1)) =
@@ -151,9 +164,10 @@ theorem mk_commutatorElement_mul_left {j k : ℕ} {x' y : G} (hx' : x' ∈ pLowe
     mk_conj_of_mem_pLowerCentralSeries (commutator_mem_pLowerCentralSeries hx' hy) x,
     (commute_mk_of_mem_pLowerCentralSeries (commutator_mem_pLowerCentralSeries hx' hy) _).eq]
 
-/-- The **Jacobi identity modulo `λ_{i+j+k+3}`**: for `a ∈ λ_i`, `b ∈ λ_j` and `c ∈ λ_k`, the
-product of the three cyclic iterated commutators lies in `λ_{i+j+k+3}`. It is the Hall–Witt
-identity, read modulo `λ_{i+j+k+3}`, where the conjugations it carries act trivially. -/
+/-- The *Jacobi identity modulo $`\lambda_{i+j+k+3}`*: for $`a \in \lambda_i`, $`b \in \lambda_j`
+and $`c \in \lambda_k`, the product of the three cyclic iterated commutators lies in
+$`\lambda_{i+j+k+3}`. It is the Hall–Witt identity, read modulo $`\lambda_{i+j+k+3}`, where the
+conjugations it carries act trivially. -/
 theorem commutatorElement_jacobi_mem_pLowerCentralSeries {i j k : ℕ} {a b c : G}
     (ha : a ∈ pLowerCentralSeries p G i) (hb : b ∈ pLowerCentralSeries p G j)
     (hc : c ∈ pLowerCentralSeries p G k) :
@@ -179,23 +193,24 @@ theorem commutatorElement_jacobi_mem_pLowerCentralSeries {i j k : ℕ} {a b c : 
 /-! ### The graded pieces -/
 
 variable (p G) in
-/-- **The graded piece** `gr_k(G) = λ_k ⧸ λ_{k+1}` of the lower `p`-series, written additively.
-It is an abelian group killed by `p`, hence a `ZMod p`-module; for a prime `p` it is finite when
-`G` is a topologically finitely generated profinite group, and not in general. Since every `λ_k` is
-closed, `gr_k(G)` is Hausdorff, compact when `G` is, and a profinite abelian group when `G` is
-profinite; instance search finds these properties. -/
+/-- *The graded piece* $`gr_k(G) = \lambda_k / \lambda_{k+1}` of the lower {lean}`p`-series, written
+additively. It is an abelian group killed by {lean}`p`, hence a {lean}`ZMod p`-module; for a prime
+{lean}`p` it is finite when {lean}`G` is a topologically finitely generated profinite group, and not
+in general. Since every $`\lambda_k` is closed, $`gr_k(G)` is Hausdorff, compact when {lean}`G` is,
+and a profinite abelian group when {lean}`G` is profinite; instance search finds these properties.
+-/
 abbrev gradedPiece (k : ℕ) : Type u :=
   Additive (pLowerCentralSeries p G k ⧸
     (pLowerCentralSeries p G (k + 1)).subgroupOf (pLowerCentralSeries p G k))
 
 variable (p G) in
-/-- The class in `gr_k(G)` of an element of `λ_k`. -/
+/-- The class in $`gr_k(G)` of an element of $`\lambda_k`. -/
 def gradedMk (k : ℕ) (x : pLowerCentralSeries p G k) : gradedPiece p G k :=
   Additive.ofMul (QuotientGroup.mk x)
 
-/-- The class of `x ∈ λ_k` in `gr_k(G)` is its class in the quotient `λ_k ⧸ λ_{k+1}`, read
-additively: the unfolding equation of `TauCeti.gradedMk`, whose definition is sealed outside this
-module. -/
+/-- The class of $`x \in \lambda_k` in $`gr_k(G)` is its class in the quotient
+$`\lambda_k / \lambda_{k+1}`, read additively: the unfolding equation of {name}`TauCeti.gradedMk`,
+whose definition is sealed outside this module. -/
 theorem gradedMk_def (k : ℕ) (x : pLowerCentralSeries p G k) :
     gradedMk p G k x = Additive.ofMul (QuotientGroup.mk x) :=
   (rfl)
@@ -204,15 +219,15 @@ theorem gradedMk_surjective (k : ℕ) : Function.Surjective (gradedMk p G k) := 
   obtain ⟨y, hy⟩ := QuotientGroup.mk_surjective x.toMul
   exact ⟨y, (congrArg Additive.ofMul hy).trans (ofMul_toMul x)⟩
 
-/-- Two elements of `λ_k` have the same class in `gr_k(G)` if and only if they have the same class
-in `G ⧸ λ_{k+1}`. -/
+/-- Two elements of $`\lambda_k` have the same class in $`gr_k(G)` if and only if they have the same
+class in $`G / \lambda_{k+1}`. -/
 theorem gradedMk_eq_gradedMk_iff {k : ℕ} {x y : pLowerCentralSeries p G k} :
     gradedMk p G k x = gradedMk p G k y ↔
       ((x : G) : G ⧸ pLowerCentralSeries p G (k + 1)) = ((y : G) : G ⧸ _) := by
   rw [gradedMk, gradedMk, Additive.ofMul.apply_eq_iff_eq, QuotientGroup.eq_subgroupOf]
 
-/-- The class of an element of `λ_k` in `gr_k(G)` vanishes if and only if the element lies in
-`λ_{k+1}`. -/
+/-- The class of an element of $`\lambda_k` in $`gr_k(G)` vanishes if and only if the element lies
+in $`\lambda_{k+1}`. -/
 @[simp]
 theorem gradedMk_eq_zero_iff {k : ℕ} {x : pLowerCentralSeries p G k} :
     gradedMk p G k x = 0 ↔ (x : G) ∈ pLowerCentralSeries p G (k + 1) := by
@@ -242,7 +257,7 @@ theorem gradedMk_zpow {k : ℕ} (x : pLowerCentralSeries p G k) (n : ℤ) :
     gradedMk p G k (x ^ n) = n • gradedMk p G k x := by
   rw [gradedMk, gradedMk, QuotientGroup.mk_zpow, ofMul_zpow]
 
-/-- The class of a product of elements of `λ_k` is the sum of their classes. -/
+/-- The class of a product of elements of $`\lambda_k` is the sum of their classes. -/
 @[simp]
 theorem gradedMk_list_prod {k : ℕ} (l : List (pLowerCentralSeries p G k)) :
     gradedMk p G k l.prod = (l.map (gradedMk p G k)).sum := by
@@ -251,11 +266,12 @@ theorem gradedMk_list_prod {k : ℕ} (l : List (pLowerCentralSeries p G k)) :
   | cons a l ih => rw [List.prod_cons, List.map_cons, List.sum_cons, gradedMk_mul, ih]
 
 variable (p G) in
-/-- The quotient `λ_k ⧸ λ_{k+1}` is the quotient `λ_k ⧸ λ_kᵖ[λ_k, G]` of `λ_k` by one step of
-the lower `p`-series, since `λ_{k+1} = λ_kᵖ[λ_k, G]`: the identity of `λ_k` descends to a group
-isomorphism. Through it `gr_k(G)` inherits the commutativity and the exponent of `N ⧸ Nᵖ[N, G]`
-(`TauCeti.instIsMulCommutativeQuotientPLowerCentralStep`,
-`TauCeti.exponent_quotient_pLowerCentralStep_subgroupOf_dvd`). -/
+/-- The quotient $`\lambda_k / \lambda_{k+1}` is the quotient
+$`\lambda_k / \lambda_k^p[\lambda_k, G]` of $`\lambda_k` by one step of the lower {lean}`p`-series,
+since $`\lambda_{k+1} = \lambda_k^p[\lambda_k, G]`: the identity of $`\lambda_k` descends to a group
+isomorphism. Through it $`gr_k(G)` inherits the commutativity and the exponent of $`N / N^p[N, G]`
+({name}`TauCeti.instIsMulCommutativeQuotientPLowerCentralStep`,
+{name}`TauCeti.exponent_quotient_pLowerCentralStep_subgroupOf_dvd`). -/
 def quotientPLowerCentralSeriesSuccMulEquiv (k : ℕ) :
     (pLowerCentralSeries p G k ⧸
         (pLowerCentralSeries p G (k + 1)).subgroupOf (pLowerCentralSeries p G k)) ≃*
@@ -270,8 +286,8 @@ theorem quotientPLowerCentralSeriesSuccMulEquiv_mk (k : ℕ) (x : pLowerCentralS
   (rfl)
 
 open scoped IsMulCommutative in
-/-- The quotient `λ_k ⧸ λ_{k+1}` is an abelian group, with its existing quotient operations: it is
-the commutative quotient `λ_k ⧸ λ_kᵖ[λ_k, G]`. -/
+/-- The quotient $`\lambda_k / \lambda_{k+1}` is an abelian group, with its existing quotient
+operations: it is the commutative quotient $`\lambda_k / \lambda_k^p[\lambda_k, G]`. -/
 instance instCommGroupQuotientPLowerCentralSeries (k : ℕ) :
     CommGroup (pLowerCentralSeries p G k ⧸
       (pLowerCentralSeries p G (k + 1)).subgroupOf (pLowerCentralSeries p G k)) where
@@ -280,7 +296,8 @@ instance instCommGroupQuotientPLowerCentralSeries (k : ℕ) :
       rw [map_mul, map_mul]
       exact mul_comm _ _
 
-/-- **The graded pieces are killed by `p`**: the exponent of `λ_k ⧸ λ_kᵖ[λ_k, G]` divides `p`. -/
+/-- *The graded pieces are killed by {lean}`p`*: the exponent of
+$`\lambda_k / \lambda_k^p[\lambda_k, G]` divides {lean}`p`. -/
 @[simp]
 theorem nsmul_gradedPiece_eq_zero {k : ℕ} (x : gradedPiece p G k) : p • x = 0 := by
   rw [← ofMul_toMul x, ← ofMul_pow, ofMul_eq_zero]
@@ -288,22 +305,22 @@ theorem nsmul_gradedPiece_eq_zero {k : ℕ} (x : gradedPiece p G k) : p • x = 
     ((Monoid.exponent_eq_of_mulEquiv (quotientPLowerCentralSeriesSuccMulEquiv p G k)).dvd.trans
       (exponent_quotient_pLowerCentralStep_subgroupOf_dvd _)) _
 
-/-- For odd `p`, the graded pieces are killed by `p choose 2 = p * ((p - 1) / 2)`. -/
+/-- For odd {lean}`p`, the graded pieces are killed by $`\binom{p}{2} = p \cdot ((p - 1) / 2)`. -/
 theorem choose_two_nsmul_gradedPiece_eq_zero_of_odd (hp : Odd p) {k : ℕ}
     (x : gradedPiece p G k) : p.choose 2 • x = 0 := by
   rw [Nat.choose_two_right, Nat.mul_div_assoc _ (Nat.Odd.sub_odd hp odd_one).two_dvd, mul_nsmul,
     nsmul_gradedPiece_eq_zero, nsmul_zero]
 
-/-- The graded pieces are `ZMod p`-modules, with the canonical action on an abelian group killed
-by `p`. -/
+/-- The graded pieces are {lean}`ZMod p`-modules, with the canonical action on an abelian group
+killed by {lean}`p`. -/
 instance instModuleZModGradedPiece (k : ℕ) : Module (ZMod p) (gradedPiece p G k) :=
   AddCommGroup.zmodModule fun x => nsmul_gradedPiece_eq_zero x
 
-/-- For a subgroup `R` equal to the term `λ_k` of the lower `p`-series, the quotient
-`R ⧸ Rᵖ[R, G]` is the graded piece `gr_k(G) = λ_k ⧸ λ_{k+1}`, up to the additive notation; in
-particular they have the same cardinality. The equation `R = λ_k` is a hypothesis rather than a
-substitution, so that the statement applies to the relation subgroup of a presentation, whose
-quotient type depends on it. -/
+/-- For a subgroup {lean}`R` equal to the term $`\lambda_k` of the lower {lean}`p`-series, the
+quotient $`R / R^p[R, G]` is the graded piece $`gr_k(G) = \lambda_k / \lambda_{k+1}`, up to the
+additive notation; in particular they have the same cardinality. The equation $`R = \lambda_k` is a
+hypothesis rather than a substitution, so that the statement applies to the relation subgroup of a
+presentation, whose quotient type depends on it. -/
 theorem natCard_quotient_pLowerCentralStep_eq_natCard_gradedPiece {R : Subgroup G}
     {k : ℕ} (hR : R = pLowerCentralSeries p G k) :
     Nat.card (R ⧸ (pLowerCentralStep p R).subgroupOf R) = Nat.card (gradedPiece p G k) := by
@@ -311,16 +328,17 @@ theorem natCard_quotient_pLowerCentralStep_eq_natCard_gradedPiece {R : Subgroup 
   exact Nat.card_congr
     ((quotientPLowerCentralSeriesSuccMulEquiv p G k).symm.toEquiv.trans Additive.ofMul)
 
-/-- The graded piece `gr_k(G) = λ_k ⧸ λ_{k+1}` has `[λ_k : λ_{k+1}]` elements. -/
+/-- The graded piece $`gr_k(G) = \lambda_k / \lambda_{k+1}` has $`[\lambda_k : \lambda_{k+1}]`
+elements. -/
 theorem natCard_gradedPiece (k : ℕ) :
     Nat.card (gradedPiece p G k) =
       (pLowerCentralSeries p G (k + 1)).relIndex (pLowerCentralSeries p G k) := by
   rw [Subgroup.relIndex, Subgroup.index, Nat.card_congr Additive.toMul]
 
-/-! ### The inclusion into `G ⧸ λ_{k+1}` -/
+/-! ### The inclusion into $`G / \lambda_{k+1}` -/
 
 variable (p G) in
-/-- The injection of `gr_k(G) = λ_k ⧸ λ_{k+1}` into `G ⧸ λ_{k+1}`. -/
+/-- The injection of $`gr_k(G) = \lambda_k / \lambda_{k+1}` into $`G / \lambda_{k+1}`. -/
 def gradedPieceInclusion (k : ℕ) :
     gradedPiece p G k →+ Additive (G ⧸ pLowerCentralSeries p G (k + 1)) :=
   MonoidHom.toAdditive (QuotientGroup.map _ _ (pLowerCentralSeries p G k).subtype
@@ -347,8 +365,8 @@ theorem gradedPieceInclusion_zero_surjective :
   rw [gradedPieceInclusion_gradedMk, coe_mk, hg, ofMul_toMul]
 
 variable (p G) in
-/-- **The degree-zero piece is `G ⧸ λ_1`.** For a profinite group and a prime `p`, `λ_1` is the
-pro-`p` Frattini subgroup, so `gr_0(G)` is the Frattini quotient. -/
+/-- *The degree-zero piece is $`G / \lambda_1`.* For a profinite group and a prime {lean}`p`,
+$`\lambda_1` is the pro-{lean}`p` Frattini subgroup, so $`gr_0(G)` is the Frattini quotient. -/
 noncomputable def gradedPieceZeroEquiv :
     gradedPiece p G 0 ≃+ Additive (G ⧸ pLowerCentralSeries p G 1) :=
   AddEquiv.ofBijective (gradedPieceInclusion p G 0)
@@ -361,20 +379,22 @@ theorem gradedPieceZeroEquiv_gradedMk (x : pLowerCentralSeries p G 0) :
       Additive.ofMul ((x : G) : G ⧸ pLowerCentralSeries p G 1) :=
   gradedPieceInclusion_gradedMk x
 
-/-! ### The class of an element of `G` in degree zero -/
+/-! ### The class of an element of $`G` in degree zero -/
 
 variable (p G) in
-/-- **The class in degree zero** of an element of `G`: every element lies in `λ_0 = G`, and
-`gradedMkZero p G g` is its class in `gr_0(G) = G ⧸ λ_1`. -/
+/-- *The class in degree zero* of an element of {lean}`G`: every element lies in $`\lambda_0 = G`,
+and {lean}`gradedMkZero p G g` is its class in $`gr_0(G) = G / \lambda_1`. -/
 def gradedMkZero (g : G) : gradedPiece p G 0 :=
   gradedMk p G 0 ⟨g, mem_pLowerCentralSeries_zero p g⟩
 
-/-- The class map from a topological group to degree zero of its lower `p`-series is continuous. -/
+/-- The class map from a topological group to degree zero of its lower {lean}`p`-series is
+continuous. -/
 theorem continuous_gradedMkZero : Continuous (gradedMkZero p G) := by
   unfold gradedMkZero gradedMk
   exact continuous_quotient_mk'.comp (continuous_id.subtype_mk _)
 
-/-- The class in degree zero of an element of `λ_0` is the class of the underlying element. -/
+/-- The class in degree zero of an element of $`\lambda_0` is the class of the underlying element.
+-/
 @[simp]
 theorem gradedMk_zero (x : pLowerCentralSeries p G 0) :
     gradedMk p G 0 x = gradedMkZero p G x := by
@@ -384,14 +404,15 @@ theorem gradedMkZero_surjective : Function.Surjective (gradedMkZero p G) := fun 
   obtain ⟨y, rfl⟩ := gradedMk_surjective 0 x
   exact ⟨y, (gradedMk_zero y).symm⟩
 
-/-- Two elements of `G` have the same class in `gr_0(G)` if and only if they have the same class
-in `G ⧸ λ_1`. -/
+/-- Two elements of {lean}`G` have the same class in $`gr_0(G)` if and only if they have the same
+class in $`G / \lambda_1`. -/
 theorem gradedMkZero_eq_gradedMkZero_iff {g h : G} :
     gradedMkZero p G g = gradedMkZero p G h ↔
       (g : G ⧸ pLowerCentralSeries p G 1) = (h : G ⧸ pLowerCentralSeries p G 1) := by
   rw [gradedMkZero, gradedMkZero, gradedMk_eq_gradedMk_iff]
 
-/-- The class of an element in `gr_0(G)` vanishes if and only if the element lies in `λ_1`. -/
+/-- The class of an element in $`gr_0(G)` vanishes if and only if the element lies in $`\lambda_1`.
+-/
 @[simp]
 theorem gradedMkZero_eq_zero_iff {g : G} :
     gradedMkZero p G g = 0 ↔ g ∈ pLowerCentralSeries p G 1 := by
@@ -419,7 +440,7 @@ theorem gradedMkZero_pow (g : G) (n : ℕ) : gradedMkZero p G (g ^ n) = n • gr
   rw [← gradedMk_zero ⟨g, mem_pLowerCentralSeries_zero p g⟩, ← gradedMk_pow]
   exact gradedMk_zero _
 
-/-- The degree-zero class of a product of elements of `G` is the sum of their classes. -/
+/-- The degree-zero class of a product of elements of {lean}`G` is the sum of their classes. -/
 @[simp]
 theorem gradedMkZero_list_prod (l : List G) :
     gradedMkZero p G l.prod = (l.map (gradedMkZero p G)).sum := by
@@ -428,7 +449,7 @@ theorem gradedMkZero_list_prod (l : List G) :
   | cons a l ih => rw [List.prod_cons, List.map_cons, List.sum_cons, gradedMkZero_mul, ih]
 
 -- Not `@[simp]`: `gradedMkZero_mul` and `gradedMkZero_inv` already rewrite the left-hand side.
-/-- The degree-zero class is invariant under conjugation, since `gr_0(G)` is abelian. -/
+/-- The degree-zero class is invariant under conjugation, since $`gr_0(G)` is abelian. -/
 theorem gradedMkZero_conj (c g : G) : gradedMkZero p G (c⁻¹ * g * c) = gradedMkZero p G g := by
   simp only [gradedMkZero_mul, gradedMkZero_inv, neg_add_cancel_comm]
 
@@ -441,10 +462,10 @@ theorem gradedPieceZeroEquiv_gradedMkZero (g : G) :
 /-! ### Transport along an equality of degrees -/
 
 variable (p G) in
-/-- Transport along an equality of degrees, as an additive isomorphism of graded pieces
-(Mathlib's `AddEquiv.cast`). The bracket and the `p`-power operator compose into different but
-equal degree expressions, so the Jacobi identity and the identities relating `π` to the bracket are
-stated through this map. -/
+/-- Transport along an equality of degrees, as an additive isomorphism of graded pieces (Mathlib's
+{name}`AddEquiv.cast`). The bracket and the {lean}`p`-power operator compose into different but
+equal degree expressions, so the Jacobi identity and the identities relating $`\pi` to the bracket
+are stated through this map. -/
 def gradedCast {j k : ℕ} (h : j = k) : gradedPiece p G j ≃+ gradedPiece p G k :=
   AddEquiv.cast (M := gradedPiece p G) h
 
@@ -470,7 +491,8 @@ section Bracket
 
 variable (p G)
 
-/-- The bracket with a fixed element of `λ_j`, on `λ_k`, before passing to the quotient. -/
+/-- The bracket with a fixed element of $`\lambda_j`, on $`\lambda_k`, before passing to the
+quotient. -/
 private def bracketAux (j k : ℕ) (x : pLowerCentralSeries p G j) :
     pLowerCentralSeries p G k →*
       (pLowerCentralSeries p G (j + k + 1) ⧸
@@ -502,7 +524,8 @@ private theorem subgroupOf_le_ker_bracketAux (j k : ℕ) (x : pLowerCentralSerie
   rw [MonoidHom.mem_ker, bracketAux_apply, QuotientGroup.eq_one_iff, mem_subgroupOf, coe_mk]
   exact commutator_mem_pLowerCentralSeries (j := j) (k := k + 1) x.property (mem_subgroupOf.mp hy)
 
-/-- The bracket with a fixed element of `λ_j`, as an additive map `gr_k(G) →+ gr_{j+k+1}(G)`. -/
+/-- The bracket with a fixed element of $`\lambda_j`, as an additive map from $`gr_k(G)` to
+$`gr_{j+k+1}(G)`. -/
 private def bracketRight (j k : ℕ) (x : pLowerCentralSeries p G j) :
     gradedPiece p G k →+ gradedPiece p G (j + k + 1) :=
   MonoidHom.toAdditive
@@ -516,7 +539,7 @@ private theorem bracketRight_gradedMk (j k : ℕ) (x : pLowerCentralSeries p G j
   rw [bracketRight, gradedMk, MonoidHom.toAdditive_apply_apply, toMul_ofMul,
     QuotientGroup.lift_mk, bracketAux_apply, gradedMk]
 
-/-- The bracket as a homomorphism from `λ_j`, before passing to the quotient. -/
+/-- The bracket as a homomorphism from $`\lambda_j`, before passing to the quotient. -/
 private def bracketLeftAux (j k : ℕ) :
     pLowerCentralSeries p G j →*
       Multiplicative (gradedPiece p G k →+ gradedPiece p G (j + k + 1)) where
@@ -554,9 +577,10 @@ private theorem subgroupOf_le_ker_bracketLeftAux (j k : ℕ) :
   exact pLowerCentralSeries_antitone (by omega)
     (commutator_mem_pLowerCentralSeries (mem_subgroupOf.mp hx) y.property)
 
-/-- **The bracket** `[·, ·] : gr_j(G) →+ gr_k(G) →+ gr_{j+k+1}(G)`, induced by the group
-commutator `⁅x, y⁆ = x * y * x⁻¹ * y⁻¹`. The degree shifts by one because the series is
-`0`-based. Its defining equation is `TauCeti.gradedBracket_gradedMk`. -/
+/-- *The bracket* $`[\cdot, \cdot]`, an additive map from $`gr_j(G)` to the additive maps from
+$`gr_k(G)` to $`gr_{j+k+1}(G)`, induced by the group commutator
+$`[x, y] = x \cdot y \cdot x^{-1} \cdot y^{-1}`. The degree shifts by one because the series is
+$`0`-based. Its defining equation is {forward}`TauCeti.gradedBracket_gradedMk`. -/
 def gradedBracket (j k : ℕ) :
     gradedPiece p G j →+ gradedPiece p G k →+ gradedPiece p G (j + k + 1) :=
   MonoidHom.toAdditiveLeft
@@ -564,7 +588,7 @@ def gradedBracket (j k : ℕ) :
 
 variable {p G}
 
-/-- **The bracket on classes**: the defining equation of `TauCeti.gradedBracket`. -/
+/-- *The bracket on classes*: the defining equation of {name}`TauCeti.gradedBracket`. -/
 @[simp]
 theorem gradedBracket_gradedMk {j k : ℕ} (x : pLowerCentralSeries p G j)
     (y : pLowerCentralSeries p G k) :
@@ -575,7 +599,7 @@ theorem gradedBracket_gradedMk {j k : ℕ} (x : pLowerCentralSeries p G j)
     QuotientGroup.lift_mk]
   exact bracketRight_gradedMk p G j k x y
 
-/-- **The bracket of two degree-zero classes**, as the class of the commutator in `gr_1(G)`. -/
+/-- *The bracket of two degree-zero classes*, as the class of the commutator in $`gr_1(G)`. -/
 @[simp]
 theorem gradedBracket_gradedMkZero (g h : G) :
     gradedBracket p G 0 0 (gradedMkZero p G g) (gradedMkZero p G h) =
@@ -583,8 +607,8 @@ theorem gradedBracket_gradedMkZero (g h : G) :
         (mem_pLowerCentralSeries_zero p h)⟩ := by
   rw [gradedMkZero, gradedMkZero, gradedBracket_gradedMk]
 
-/-- **The bracket of a degree-zero class with a class in degree `k`**, as the class of the
-commutator in `gr_{k+1}(G)`. -/
+/-- *The bracket of a degree-zero class with a class in degree {lean}`k`*, as the class of the
+commutator in $`gr_{k+1}(G)`. -/
 @[simp]
 theorem gradedBracket_gradedMkZero_gradedMk (g : G) {k : ℕ} (y : pLowerCentralSeries p G k) :
     gradedBracket p G 0 k (gradedMkZero p G g) (gradedMk p G k y) =
@@ -593,8 +617,8 @@ theorem gradedBracket_gradedMkZero_gradedMk (g : G) {k : ℕ} (y : pLowerCentral
           commutator_mem_pLowerCentralSeries (mem_pLowerCentralSeries_zero p g) y.property⟩ := by
   rw [gradedMkZero, gradedBracket_gradedMk]
 
-/-- **The bracket of a class in degree `j` with a degree-zero class**, as the class of the
-commutator in `gr_{j+1}(G)`. -/
+/-- *The bracket of a class in degree {lean}`j` with a degree-zero class*, as the class of the
+commutator in $`gr_{j+1}(G)`. -/
 @[simp]
 theorem gradedBracket_gradedMk_gradedMkZero {j : ℕ} (x : pLowerCentralSeries p G j) (h : G) :
     gradedBracket p G j 0 (gradedMk p G j x) (gradedMkZero p G h) =
@@ -604,9 +628,9 @@ theorem gradedBracket_gradedMk_gradedMkZero {j : ℕ} (x : pLowerCentralSeries p
   rw [gradedMkZero, gradedBracket_gradedMk]
 
 variable (p G) in
-/-- **The bracket as a `ZMod p`-bilinear map**
-`gr_j(G) →ₗ[ZMod p] gr_k(G) →ₗ[ZMod p] gr_{j+k+1}(G)`: the biadditive bracket
-`TauCeti.gradedBracket` is automatically `ZMod p`-bilinear. -/
+/-- *The bracket as a {lean}`ZMod p`-bilinear map*
+$`gr_j(G) \to_{\mathbb{Z}/p} gr_k(G) \to_{\mathbb{Z}/p} gr_{j+k+1}(G)`: the biadditive bracket
+{name}`TauCeti.gradedBracket` is automatically {lean}`ZMod p`-bilinear. -/
 def gradedBracketLinear (j k : ℕ) :
     gradedPiece p G j →ₗ[ZMod p] gradedPiece p G k →ₗ[ZMod p] gradedPiece p G (j + k + 1) :=
   LinearMap.mk₂ (ZMod p) (fun x y => gradedBracket p G j k x y)
@@ -620,14 +644,14 @@ theorem gradedBracketLinear_apply {j k : ℕ} (x : gradedPiece p G j) (y : grade
     gradedBracketLinear p G j k x y = gradedBracket p G j k x y :=
   (rfl)
 
-/-- **The bracket is alternating**: `[x, x] = 0` in every degree. -/
+/-- *The bracket is alternating*: $`[x, x] = 0` in every degree. -/
 @[simp]
 theorem gradedBracket_self {k : ℕ} (x : gradedPiece p G k) : gradedBracket p G k k x x = 0 := by
   obtain ⟨x, rfl⟩ := gradedMk_surjective k x
   rw [gradedBracket_gradedMk, gradedMk_eq_zero_iff, coe_mk, commutatorElement_self]
   exact one_mem _
 
-/-- **The bracket of a commutative group vanishes** in every degree, since it is the class of a
+/-- *The bracket of a commutative group vanishes* in every degree, since it is the class of a
 commutator. -/
 @[simp]
 theorem gradedBracket_eq_zero_of_isMulCommutative [IsMulCommutative G] {j k : ℕ}
@@ -638,7 +662,7 @@ theorem gradedBracket_eq_zero_of_isMulCommutative [IsMulCommutative G] {j k : �
     commutatorElement_eq_one_iff_mul_comm.mpr (IsMulCommutative.is_comm.comm _ _)]
   exact one_mem _
 
-/-- **Skew-symmetry**: `[y, x] = -[x, y]`, transported to a common degree. -/
+/-- *Skew-symmetry*: $`[y, x] = -[x, y]`, transported to a common degree. -/
 theorem gradedCast_gradedBracket_swap {j k : ℕ} (x : gradedPiece p G j) (y : gradedPiece p G k) :
     gradedCast p G (by omega) (gradedBracket p G k j y x) = -gradedBracket p G j k x y := by
   obtain ⟨x, rfl⟩ := gradedMk_surjective j x
@@ -646,7 +670,7 @@ theorem gradedCast_gradedBracket_swap {j k : ℕ} (x : gradedPiece p G j) (y : g
   rw [gradedBracket_gradedMk, gradedBracket_gradedMk, gradedCast_gradedMk, ← gradedMk_inv,
     gradedMk_eq_gradedMk_iff, coe_mk, coe_inv, coe_mk, commutatorElement_inv]
 
-/-- **The Jacobi identity**, with the three terms transported to the degree `i + j + k + 2`. -/
+/-- *The Jacobi identity*, with the three terms transported to the degree $`i + j + k + 2`. -/
 theorem gradedBracket_jacobi {i j k : ℕ} (x : gradedPiece p G i) (y : gradedPiece p G j)
     (z : gradedPiece p G k) :
     gradedCast p G (by omega)
@@ -665,17 +689,18 @@ theorem gradedBracket_jacobi {i j k : ℕ} (x : gradedPiece p G i) (y : gradedPi
 
 end Bracket
 
-/-! ### The `p`-power operator -/
+/-! ### The $`p`-power operator -/
 
 section Pow
 
 variable (p G)
 
-/-- **The `p`-power operator** `π : gr_k(G) → gr_{k+1}(G)`, induced by `x ↦ x ^ p`. It is
-additive in every degree `k ≥ 1` (`TauCeti.gradedPow_add_of_one_le`); in degree zero its defect of
-additivity is `(p choose 2) • [y, x]` (`TauCeti.gradedPow_add_zero`), which vanishes for odd `p`
-(`TauCeti.gradedPow_add_zero_of_odd`) and is the bracket `[x, y]` for `p = 2`
-(`TauCeti.gradedPow_add_zero_of_two`). Its defining equation is `TauCeti.gradedPow_gradedMk`. -/
+/-- *The {lean}`p`-power operator* $`\pi : gr_k(G) \to gr_{k+1}(G)`, induced by $`x \mapsto x^p`. It
+is additive in every degree $`k \ge 1` ({forward}`TauCeti.gradedPow_add_of_one_le`); in degree zero
+its defect of additivity is $`\binom{p}{2} \cdot [y, x]` ({forward}`TauCeti.gradedPow_add_zero`),
+which vanishes for odd {lean}`p` ({forward}`TauCeti.gradedPow_add_zero_of_odd`) and is the bracket
+$`[x, y]` for $`p = 2` ({forward}`TauCeti.gradedPow_add_zero_of_two`). Its defining equation is
+{forward}`TauCeti.gradedPow_gradedMk`. -/
 def gradedPow (k : ℕ) : gradedPiece p G k → gradedPiece p G (k + 1) := fun x =>
   Additive.ofMul (Quotient.map'
     (fun y : pLowerCentralSeries p G k =>
@@ -693,7 +718,8 @@ def gradedPow (k : ℕ) : gradedPiece p G k → gradedPiece p G (k + 1) := fun x
 
 variable {p G}
 
-/-- **The `p`-power operator on classes**: the defining equation of `TauCeti.gradedPow`. -/
+/-- *The {lean}`p`-power operator on classes*: the defining equation of {name}`TauCeti.gradedPow`.
+-/
 @[simp]
 theorem gradedPow_gradedMk {k : ℕ} (x : pLowerCentralSeries p G k) :
     gradedPow p G k (gradedMk p G k x) =
@@ -707,16 +733,16 @@ theorem gradedPow_zero (k : ℕ) : gradedPow p G k 0 = 0 := by
     one_pow]
   exact one_mem _
 
-/-- **The `p`-power operator on a degree-zero class**, as the class of the `p`-th power in
-`gr_1(G)`. -/
+/-- *The {lean}`p`-power operator on a degree-zero class*, as the class of the {lean}`p`-th power in
+$`gr_1(G)`. -/
 @[simp]
 theorem gradedPow_gradedMkZero (g : G) :
     gradedPow p G 0 (gradedMkZero p G g) =
       gradedMk p G 1 ⟨g ^ p, pow_mem_pLowerCentralSeries (mem_pLowerCentralSeries_zero p g)⟩ := by
   rw [gradedMkZero, gradedPow_gradedMk]
 
-/-- **`π` commutes with integer multiples**, in every degree and for every `p`: on classes it is
-`(x ^ n) ^ p = (x ^ p) ^ n`. -/
+/-- *$`\pi` commutes with integer multiples*, in every degree and for every {lean}`p`: on classes it
+is $`(x^n)^p = (x^p)^n`. -/
 @[simp]
 theorem gradedPow_zsmul {k : ℕ} (n : ℤ) (x : gradedPiece p G k) :
     gradedPow p G k (n • x) = n • gradedPow p G k x := by
@@ -725,26 +751,26 @@ theorem gradedPow_zsmul {k : ℕ} (n : ℤ) (x : gradedPiece p G k) :
   congr 1
   exact Subtype.ext (by simp only [SubgroupClass.coe_zpow, ← zpow_natCast, ← zpow_mul, mul_comm])
 
-/-- **`π` commutes with natural multiples**, in every degree and for every `p`. -/
+/-- *$`\pi` commutes with natural multiples*, in every degree and for every {lean}`p`. -/
 @[simp]
 theorem gradedPow_nsmul {k : ℕ} (n : ℕ) (x : gradedPiece p G k) :
     gradedPow p G k (n • x) = n • gradedPow p G k x := by
   rw [← natCast_zsmul, gradedPow_zsmul, natCast_zsmul]
 
-/-- **`π` commutes with negation**, in every degree and for every `p`. -/
+/-- *$`\pi` commutes with negation*, in every degree and for every {lean}`p`. -/
 @[simp]
 theorem gradedPow_neg {k : ℕ} (x : gradedPiece p G k) :
     gradedPow p G k (-x) = -gradedPow p G k x := by
   rw [← neg_one_zsmul x, gradedPow_zsmul, neg_one_zsmul]
 
-/-- **`π` commutes with scalars**, in every degree and for every `p`. -/
+/-- *$`\pi` commutes with scalars*, in every degree and for every {lean}`p`. -/
 @[simp]
 theorem gradedPow_smul {k : ℕ} (c : ZMod p) (x : gradedPiece p G k) :
     gradedPow p G k (c • x) = c • gradedPow p G k x := by
   rw [← ZMod.intCast_zmod_cast c, Int.cast_smul_eq_zsmul, Int.cast_smul_eq_zsmul, gradedPow_zsmul]
 
-/-- **The class of a `p`-power in `gr_1(G)`**: the class of `g ^ (p * c)` is `c` times the
-`p`-power class `π ⟦g⟧`. -/
+/-- *The class of a {lean}`p`-power in $`gr_1(G)`*: the class of $`g^{p \cdot c}` is {lean}`c` times
+the {lean}`p`-power class $`\pi [\![ g ]\!]`. -/
 theorem gradedMk_pow_mul (g : G) (c : ℕ) (h : g ^ (p * c) ∈ pLowerCentralSeries p G 1) :
     gradedMk p G 1 ⟨g ^ (p * c), h⟩ = c • gradedPow p G 0 (gradedMkZero p G g) := by
   have : (⟨g ^ (p * c), h⟩ : pLowerCentralSeries p G 1) =
@@ -752,8 +778,9 @@ theorem gradedMk_pow_mul (g : G) (c : ℕ) (h : g ^ (p * c) ∈ pLowerCentralSer
     Subtype.ext (by simp [pow_mul])
   rw [this, gradedMk_pow, gradedPow_gradedMkZero]
 
-/-- **`π` is additive above degree zero**, for every `p`: for `k ≥ 1` the image of `λ_k` in
-`G ⧸ λ_{k+2}` is abelian, because `⁅λ_k, λ_k⁆ ≤ λ_{2k+1} ≤ λ_{k+2}`. -/
+/-- *$`\pi` is additive above degree zero*, for every {lean}`p`: for $`k \ge 1` the image of
+$`\lambda_k` in $`G / \lambda_{k+2}` is abelian, because
+$`[\lambda_k, \lambda_k] \le \lambda_{2k+1} \le \lambda_{k+2}`. -/
 @[simp]
 theorem gradedPow_add_of_one_le {k : ℕ} (hk : 1 ≤ k) (x y : gradedPiece p G k) :
     gradedPow p G k (x + y) = gradedPow p G k x + gradedPow p G k y := by
@@ -766,8 +793,9 @@ theorem gradedPow_add_of_one_le {k : ℕ} (hk : 1 ≤ k) (x y : gradedPiece p G 
     (commutator_mem_pLowerCentralSeries x.property y.property))).mul_pow p
 
 variable (p G) in
-/-- **The `p`-power operator above degree zero, as an additive map** `gr_k(G) →+ gr_{k+1}(G)`, for
-`k ≥ 1`, where `π` is additive (`TauCeti.gradedPow_add_of_one_le`). -/
+/-- *The {lean}`p`-power operator above degree zero, as an additive map* from $`gr_k(G)` to
+$`gr_{k+1}(G)`, for $`k \ge 1`, where $`\pi` is additive ({name}`TauCeti.gradedPow_add_of_one_le`).
+-/
 def gradedPowAddMonoidHom {k : ℕ} (hk : 1 ≤ k) : gradedPiece p G k →+ gradedPiece p G (k + 1) :=
   AddMonoidHom.mk' (gradedPow p G k) (gradedPow_add_of_one_le hk)
 
@@ -776,9 +804,10 @@ theorem gradedPowAddMonoidHom_apply {k : ℕ} (hk : 1 ≤ k) (x : gradedPiece p 
     gradedPowAddMonoidHom p G hk x = gradedPow p G k x :=
   (rfl)
 
-/-- **The defect of additivity in degree zero**: `π (x + y) = π x + π y + (p choose 2) • [y, x]`
-in `gr_1(G)`. This is the binomial formula `(x * y) ^ p = x ^ p * y ^ p * ⁅y, x⁆ ^ (p choose 2)` of
-nilpotency class two, read in `G ⧸ λ_2`, where the image of `λ_1` is central. -/
+/-- *The defect of additivity in degree zero*:
+$`\pi (x + y) = \pi x + \pi y + \binom{p}{2} \cdot [y, x]` in $`gr_1(G)`. This is the binomial
+formula $`(x \cdot y)^p = x^p \cdot y^p \cdot [y, x]^{\binom{p}{2}}` of nilpotency class two, read
+in $`G / \lambda_2`, where the image of $`\lambda_1` is central. -/
 theorem gradedPow_add_zero (x y : gradedPiece p G 0) :
     gradedPow p G 0 (x + y) =
       gradedPow p G 0 x + gradedPow p G 0 y + p.choose 2 • gradedBracket p G 0 0 y x := by
@@ -793,18 +822,19 @@ theorem gradedPow_add_zero (x y : gradedPiece p G 0) :
     (commute_mk_of_mem_pLowerCentralSeries (commutator_mem_pLowerCentralSeries_succ y.property x) y)
         p
 
-/-- **`π` is additive in degree zero for odd `p`**: the defect `(p choose 2) • [y, x]` is a
-multiple of `p • [y, x] = 0`. -/
+/-- *$`\pi` is additive in degree zero for odd {lean}`p`*: the defect $`\binom{p}{2} \cdot [y, x]`
+is a multiple of $`p \cdot [y, x] = 0`. -/
 @[simp]
 theorem gradedPow_add_zero_of_odd (hp : Odd p) (x y : gradedPiece p G 0) :
     gradedPow p G 0 (x + y) = gradedPow p G 0 x + gradedPow p G 0 y := by
   rw [gradedPow_add_zero, choose_two_nsmul_gradedPiece_eq_zero_of_odd hp, add_zero]
 
-/-- **The dyadic defect of additivity in degree zero.** For `p = 2`,
-`π (x + y) = π x + π y + [x, y]` in `gr_1(G)`: the defect is the `binom(2, 2)` term of the
-Hall–Petrescu formula itself. Whenever some bracket `[x, y]` in degree zero is nonzero, `π` is
-therefore not additive on `gr_0(G)`, so `gr(G)` carries no `𝔽₂[π]`-module structure in which `π`
-acts by `TauCeti.gradedPow`. -/
+/-- *The dyadic defect of additivity in degree zero.* For $`p = 2`,
+$`\pi (x + y) = \pi x + \pi y + [x, y]` in $`gr_1(G)`: the defect is the
+$`\operatorname{binom}(2, 2)` term of the Hall–Petrescu formula itself. Whenever some bracket
+$`[x, y]` in degree zero is nonzero, $`\pi` is therefore not additive on $`gr_0(G)`, so
+$`\operatorname{gr}(G)` carries no $`\mathbb{F}_2[\pi]`-module structure in which $`\pi` acts by
+{name}`TauCeti.gradedPow`. -/
 @[simp]
 theorem gradedPow_add_zero_of_two (hp : p = 2) (x y : gradedPiece p G 0) :
     gradedPow p G 0 (x + y) =
@@ -817,9 +847,9 @@ theorem gradedPow_add_zero_of_two (hp : p = 2) (x y : gradedPiece p G 0) :
   rw [gradedCast_rfl] at h
   rw [h, ZModModule.neg_eq_self]
 
-/-- **`π` against the bracket on the left**, away from degree zero: `π [x, y] = [π x, y]` for
-`x ∈ gr_j(G)` with `j ≥ 1`. The correction term `⁅x, ⁅x, y⁆⁆` has degree `2j + k + 2`, which is
-above `j + k + 2` exactly when `j ≥ 1`. -/
+/-- *$`\pi` against the bracket on the left*, away from degree zero: $`\pi [x, y] = [\pi x, y]` for
+$`x \in gr_j(G)` with $`j \ge 1`. The correction term $`[x, [x, y]]` has degree $`2j + k + 2`, which
+is above $`j + k + 2` exactly when $`j \ge 1`. -/
 theorem gradedPow_gradedBracket_left {j k : ℕ} (hj : 1 ≤ j) (x : gradedPiece p G j)
     (y : gradedPiece p G k) :
     gradedPow p G (j + k + 1) (gradedBracket p G j k x y) =
@@ -833,8 +863,8 @@ theorem gradedPow_gradedBracket_left {j k : ℕ} (hj : 1 ≤ j) (x : gradedPiece
     (commutator_mem_pLowerCentralSeries x.property
       (commutator_mem_pLowerCentralSeries x.property y.property)))).commutatorElement_pow_left p
 
-/-- **`π` against the bracket on the right**, away from degree zero: `π [x, y] = [x, π y]` for
-`y ∈ gr_k(G)` with `k ≥ 1`. -/
+/-- *$`\pi` against the bracket on the right*, away from degree zero: $`\pi [x, y] = [x, \pi y]` for
+$`y \in gr_k(G)` with $`k \ge 1`. -/
 theorem gradedPow_gradedBracket_right {j k : ℕ} (hk : 1 ≤ k) (x : gradedPiece p G j)
     (y : gradedPiece p G k) :
     gradedPow p G (j + k + 1) (gradedBracket p G j k x y) =
@@ -848,8 +878,8 @@ theorem gradedPow_gradedBracket_right {j k : ℕ} (hk : 1 ≤ k) (x : gradedPiec
     (commutator_mem_pLowerCentralSeries y.property
       (commutator_mem_pLowerCentralSeries x.property y.property)))).commutatorElement_pow_right p
 
-/-- **A class brackets trivially with its own `p`-power**: `[π x, x] = 0` in every degree, since
-`x ^ p` commutes with `x`. -/
+/-- *A class brackets trivially with its own {lean}`p`-power*: $`[\pi x, x] = 0` in every degree,
+since $`x^p` commutes with {lean}`x`. -/
 @[simp]
 theorem gradedBracket_gradedPow_self {k : ℕ} (x : gradedPiece p G k) :
     gradedBracket p G (k + 1) k (gradedPow p G k x) x = 0 := by
@@ -858,8 +888,8 @@ theorem gradedBracket_gradedPow_self {k : ℕ} (x : gradedPiece p G k) :
     commutatorElement_eq_one_iff_commute.mpr (Commute.pow_self (x : G) p)]
   exact one_mem _
 
-/-- **A class brackets trivially with its own `p`-power**: `[x, π x] = 0` in every degree, since
-`x` commutes with `x ^ p`. -/
+/-- *A class brackets trivially with its own {lean}`p`-power*: $`[x, \pi x] = 0` in every degree,
+since {lean}`x` commutes with $`x^p`. -/
 @[simp]
 theorem gradedBracket_self_gradedPow {k : ℕ} (x : gradedPiece p G k) :
     gradedBracket p G k (k + 1) x (gradedPow p G k x) = 0 := by
@@ -878,8 +908,9 @@ variable {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 variable {K : Type w} [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
 
 variable (p) in
-/-- **The graded map of a continuous homomorphism**: `f` carries `λ_k(G)` into `λ_k(H)`, so it
-induces `gr_k(G) →+ gr_k(H)`. Its defining equation is `TauCeti.gradedMap_gradedMk`. -/
+/-- *The graded map of a continuous homomorphism*: {lean}`f` carries $`\lambda_k(G)` into
+$`\lambda_k(H)`, so it induces an additive map from $`gr_k(G)` to $`gr_k(H)`. Its defining equation
+is {forward}`TauCeti.gradedMap_gradedMk`. -/
 def gradedMap (f : G →* H) (hf : Continuous f) (k : ℕ) : gradedPiece p G k →+ gradedPiece p H k :=
   MonoidHom.toAdditive (QuotientGroup.map _ _
     ((f.comp (pLowerCentralSeries p G k).subtype).codRestrict (pLowerCentralSeries p H k)
@@ -887,7 +918,7 @@ def gradedMap (f : G →* H) (hf : Continuous f) (k : ℕ) : gradedPiece p G k �
     fun x hx => mem_comap.mpr (mem_subgroupOf.mpr
       (f.map_pLowerCentralSeries_le hf (k + 1) ⟨x, mem_subgroupOf.mp hx, rfl⟩)))
 
-/-- **The graded map on classes**: the defining equation of `TauCeti.gradedMap`. -/
+/-- *The graded map on classes*: the defining equation of {name}`TauCeti.gradedMap`. -/
 @[simp]
 theorem gradedMap_gradedMk (f : G →* H) (hf : Continuous f) {k : ℕ}
     (x : pLowerCentralSeries p G k) :
@@ -897,13 +928,13 @@ theorem gradedMap_gradedMk (f : G →* H) (hf : Continuous f) {k : ℕ}
     QuotientGroup.map_mk, gradedMk]
   rfl
 
-/-- **The graded map in degree zero**: the class of `g` goes to the class of `f g`. -/
+/-- *The graded map in degree zero*: the class of {lean}`g` goes to the class of {lean}`f g`. -/
 @[simp]
 theorem gradedMap_gradedMkZero (f : G →* H) (hf : Continuous f) (g : G) :
     gradedMap p f hf 0 (gradedMkZero p G g) = gradedMkZero p H (f g) := by
   rw [gradedMkZero, gradedMap_gradedMk, gradedMk_zero]
 
-/-- The identity of `G` induces the identity on every graded piece. -/
+/-- The identity of {lean}`G` induces the identity on every graded piece. -/
 @[simp]
 theorem gradedMap_id (k : ℕ) :
     gradedMap p (MonoidHom.id G) continuous_id k = AddMonoidHom.id (gradedPiece p G k) := by
@@ -912,7 +943,7 @@ theorem gradedMap_id (k : ℕ) :
   rw [gradedMap_gradedMk, AddMonoidHom.id_apply]
   rfl
 
-/-- The graded map induced by a composite is the composite of the graded maps: `gr_k` is a
+/-- The graded map induced by a composite is the composite of the graded maps: $`gr_k` is a
 functor. -/
 -- Not `@[simp]`: on the left-hand side `hg` and `hf` occur only inside the proof `hg.comp hf`,
 -- so `simp` cannot instantiate them.
@@ -948,7 +979,7 @@ theorem gradedMap_injective (e : G ≃ₜ* H) (k : ℕ) :
   Function.LeftInverse.injective (gradedMap_symm_gradedMap (p := p) e k)
 
 /-- A continuous closed surjection (for instance a continuous surjection from a compact group onto
-a Hausdorff group, by `Continuous.isClosedMap`) induces a surjection in every degree. -/
+a Hausdorff group, by {name}`Continuous.isClosedMap`) induces a surjection in every degree. -/
 theorem gradedMap_surjective (f : G →* H) (hf : Continuous f) (hfc : IsClosedMap f)
     (hsurj : Function.Surjective f) (k : ℕ) : Function.Surjective (gradedMap p f hf k) := by
   intro y
@@ -961,7 +992,7 @@ theorem gradedMap_surjective (f : G →* H) (hf : Continuous f) (hfc : IsClosedM
   congr 1
   exact Subtype.ext hxy
 
-/-- **Naturality of the bracket.** -/
+/-- *Naturality of the bracket.* -/
 @[simp]
 theorem gradedMap_gradedBracket (f : G →* H) (hf : Continuous f) {j k : ℕ} (x : gradedPiece p G j)
     (y : gradedPiece p G k) :
@@ -974,8 +1005,8 @@ theorem gradedMap_gradedBracket (f : G →* H) (hf : Continuous f) {j k : ℕ} (
   congr 1
   exact Subtype.ext (map_commutatorElement f _ _)
 
-/-- **Naturality of the bracket of two degree-zero classes**, with its degree written `1`: the
-degree `0 + 0 + 1` of `TauCeti.gradedMap_gradedBracket` does not match a numeral. -/
+/-- *Naturality of the bracket of two degree-zero classes*, with its degree written $`1`: the
+degree $`0 + 0 + 1` of {name}`TauCeti.gradedMap_gradedBracket` does not match a numeral. -/
 @[simp]
 theorem gradedMap_gradedBracket_zero_zero (f : G →* H) (hf : Continuous f)
     (x y : gradedPiece p G 0) :
@@ -983,7 +1014,7 @@ theorem gradedMap_gradedBracket_zero_zero (f : G →* H) (hf : Continuous f)
       gradedBracket p H 0 0 (gradedMap p f hf 0 x) (gradedMap p f hf 0 y) :=
   gradedMap_gradedBracket f hf x y
 
-/-- **Naturality of the `p`-power operator.** -/
+/-- *Naturality of the {lean}`p`-power operator.* -/
 @[simp]
 theorem gradedMap_gradedPow (f : G →* H) (hf : Continuous f) {k : ℕ} (x : gradedPiece p G k) :
     gradedMap p f hf (k + 1) (gradedPow p G k x) = gradedPow p H k (gradedMap p f hf k x) := by
@@ -994,17 +1025,20 @@ theorem gradedMap_gradedPow (f : G →* H) (hf : Continuous f) {k : ℕ} (x : gr
 
 end Functoriality
 
-/-! ### Iterated `p`-powers of degree-zero classes -/
+/-! ### Iterated $`p`-powers of degree-zero classes -/
 
 section PowIter
 
 variable (p G) in
-/-- **The iterated `p`-power operator** `π^j : gr_0(G) → gr_j(G)`, the `j`-fold composite
-`π ∘ ⋯ ∘ π` of `TauCeti.gradedPow` starting in degree zero. On classes it is induced by
-`g ↦ g ^ (p ^ j)` (`TauCeti.gradedPowIter_gradedMkZero`). It commutes with scalars
-(`TauCeti.gradedPowIter_smul`), but for `p = 2` it need not be additive: already `π^1 = π` has
-the defect `[x, y]` in degree zero (`TauCeti.gradedPow_add_zero_of_two`), which is nonzero for the
-free pro-`2` group of rank two (`TauCeti.gradedPow_freeProP_two_not_additive`). -/
+/-- *The iterated {lean}`p`-power operator* $`\pi^j : gr_0(G) \to gr_j(G)`, the {lean}`j`-fold
+composite $`\pi \circ \cdots \circ \pi` of {name}`TauCeti.gradedPow` starting in degree zero. On
+classes it is induced by $`g \mapsto g^{p^j}` ({forward}`TauCeti.gradedPowIter_gradedMkZero`). It
+commutes with scalars ({forward}`TauCeti.gradedPowIter_smul`), but for $`p = 2` it need not be
+additive: already $`\pi^1 = \pi` has the defect $`[x, y]` in degree zero
+({name}`TauCeti.gradedPow_add_zero_of_two`), which is nonzero for the free pro-$`2` group of rank
+two
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.Graded")}`TauCeti.gradedPow_freeProP_two_not_additive`).
+-/
 def gradedPowIter : (j : ℕ) → gradedPiece p G 0 → gradedPiece p G j
   | 0 => id
   | j + 1 => gradedPow p G j ∘ gradedPowIter j
@@ -1018,8 +1052,8 @@ theorem gradedPowIter_succ (j : ℕ) (x : gradedPiece p G 0) :
     gradedPowIter p G (j + 1) x = gradedPow p G j (gradedPowIter p G j x) :=
   (rfl)
 
-/-- **The iterated `p`-power operator on classes**: `π^j` sends the class of `g` to the class of
-`g ^ (p ^ j)` in `gr_j(G)`. -/
+/-- *The iterated {lean}`p`-power operator on classes*: $`\pi^j` sends the class of {lean}`g` to the
+class of $`g^{p^j}` in $`gr_j(G)`. -/
 @[simp]
 theorem gradedPowIter_gradedMkZero (j : ℕ) (g : G) :
     gradedPowIter p G j (gradedMkZero p G g) =
@@ -1040,7 +1074,8 @@ theorem gradedPowIter_zero_right (j : ℕ) : gradedPowIter p G j 0 = 0 := by
   rw [← gradedMkZero_one, gradedPowIter_gradedMkZero, gradedMk_eq_zero_iff, coe_mk, one_pow]
   exact one_mem _
 
-/-- **The iterated `p`-power operator commutes with scalars**, since `π` does in every degree. -/
+/-- *The iterated {lean}`p`-power operator commutes with scalars*, since $`\pi` does in every
+degree. -/
 @[simp]
 theorem gradedPowIter_smul (j : ℕ) (c : ZMod p) (x : gradedPiece p G 0) :
     gradedPowIter p G j (c • x) = c • gradedPowIter p G j x := by
@@ -1048,7 +1083,7 @@ theorem gradedPowIter_smul (j : ℕ) (c : ZMod p) (x : gradedPiece p G 0) :
   | zero => rw [gradedPowIter_zero, gradedPowIter_zero]
   | succ j ih => rw [gradedPowIter_succ, gradedPowIter_succ, ih, gradedPow_smul]
 
-/-- **Naturality of the iterated `p`-power operator.** -/
+/-- *Naturality of the iterated {lean}`p`-power operator.* -/
 @[simp]
 theorem gradedMap_gradedPowIter {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (f : G →* H) (hf : Continuous f) (j : ℕ) (x : gradedPiece p G 0) :
@@ -1057,9 +1092,9 @@ theorem gradedMap_gradedPowIter {H : Type v} [Group H] [TopologicalSpace H] [IsT
   | zero => rw [gradedPowIter_zero, gradedPowIter_zero]
   | succ j ih => rw [gradedPowIter_succ, gradedPowIter_succ, gradedMap_gradedPow, ih]
 
-/-- **`π` carries the span of iterated `p`-powers to the next degree**: above degree zero, `π`
-maps the span of the classes `π^j x_a` of a family `x : ι → gr_0(G)` into the span of the classes
-`π^{j+1} x_a`. -/
+/-- *$`\pi` carries the span of iterated {lean}`p`-powers to the next degree*: above degree zero,
+$`\pi` maps the span of the classes $`\pi^j x_a` of a family $`x : \iota \to gr_0(G)` into the span
+of the classes $`\pi^{j+1} x_a`. -/
 theorem gradedPow_mem_span_range_gradedPowIter_succ {ι : Type*} (x : ι → gradedPiece p G 0)
     {j : ℕ} (hj : 1 ≤ j) {t : gradedPiece p G j}
     (ht : t ∈ Submodule.span (ZMod p) (Set.range fun a ↦ gradedPowIter p G j (x a))) :
@@ -1071,8 +1106,8 @@ theorem gradedPow_mem_span_range_gradedPowIter_succ {ι : Type*} (x : ι → gra
     gradedPowIter_succ] using h
 
 variable {H : Type u} [Group H] [TopologicalSpace H] [DiscreteTopology H] in
-/-- In a discrete group isomorphic to `ℤ/pⁿ⁺¹` with `1 < p`, the iterated `p`-power class `π^n`
-of the generator is nonzero in `gr_n`. -/
+/-- In a discrete group isomorphic to $`\mathbb{Z}/p^{n+1}` with $`1 < p`, the iterated
+{lean}`p`-power class $`\pi^n` of the generator is nonzero in $`gr_n`. -/
 theorem _root_.MulEquiv.gradedPowIter_gradedMkZero_ne_zero_multiplicative_zmod_pow {n : ℕ}
     (e : H ≃* Multiplicative (ZMod (p ^ (n + 1)))) (hp : 1 < p) :
     gradedPowIter p H n (gradedMkZero p H (e.symm (Multiplicative.ofAdd 1))) ≠ 0 := by
@@ -1085,12 +1120,12 @@ theorem _root_.MulEquiv.gradedPowIter_gradedMkZero_ne_zero_multiplicative_zmod_p
 
 end PowIter
 
-/-! ### Iterated `p`-powers of a bracket of degree-zero classes -/
+/-! ### Iterated $`p`-powers of a bracket of degree-zero classes -/
 
 section PowIterBracket
 
 variable (p) in
-/-- The `p ^ m`-th power of the commutator of two elements lies in `λ_{m+1}(G)`. -/
+/-- The $`p^m`-th power of the commutator of two elements lies in $`\lambda_{m+1}(G)`. -/
 theorem commutatorElement_pow_pow_mem_pLowerCentralSeries (g h : G) (m : ℕ) :
     ⁅g, h⁆ ^ p ^ m ∈ pLowerCentralSeries p G (m + 1) := by
   rw [add_comm]
@@ -1098,12 +1133,15 @@ theorem commutatorElement_pow_pow_mem_pLowerCentralSeries (g h : G) (m : ℕ) :
     (mem_pLowerCentralSeries_zero p g) (mem_pLowerCentralSeries_zero p h)) m
 
 variable (p G) in
-/-- **The iterated `p`-power of the bracket of two degree-zero classes**: `π^m [ξ_g, ξ_h]`, the
-class in `gr_{m+1}(G)` of `⁅g, h⁆ ^ (p ^ m)`. For `m = 0` it is the bracket of the classes of `g`
-and `h` (`TauCeti.gradedPowIterBracket_zero`), and `π` raises `m` by one
-(`TauCeti.gradedPow_gradedPowIterBracket`). At `p = 2`, `π [ξ_g, ξ_h]` differs from
-`[π ξ_g, ξ_h]` by the correction `[[ξ_g, ξ_h], ξ_g]`, the bracket in `gr_2(G)` of the degree-one
-class `[ξ_g, ξ_h]` with `ξ_g` (`TauCeti.gradedPow_gradedBracket_zero_zero`). -/
+/-- *The iterated {lean}`p`-power of the bracket of two degree-zero classes*:
+$`\pi^m [\xi_g, \xi_h]`, the class in $`gr_{m+1}(G)` of {lean}`⁅g, h⁆ ^ (p ^ m)`. For $`m = 0` it is
+the bracket of the classes of {lean}`g` and {lean}`h`
+({forward}`TauCeti.gradedPowIterBracket_zero`), and $`\pi` raises {lean}`m` by one
+({forward}`TauCeti.gradedPow_gradedPowIterBracket`). At $`p = 2`, $`\pi [\xi_g, \xi_h]` differs from
+$`[\pi \xi_g, \xi_h]` by the correction $`[[\xi_g, \xi_h], \xi_g]`, the bracket in $`gr_2(G)` of the
+degree-one class $`[\xi_g, \xi_h]` with $`\xi_g`
+({name (scope := "TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Pow")}`TauCeti.gradedPow_gradedBracket_zero_zero`).
+-/
 def gradedPowIterBracket (m : ℕ) (g h : G) : gradedPiece p G (m + 1) :=
   gradedMk p G (m + 1) ⟨⁅g, h⁆ ^ p ^ m, commutatorElement_pow_pow_mem_pLowerCentralSeries p g h m⟩
 
@@ -1113,8 +1151,8 @@ theorem gradedPowIterBracket_def (m : ℕ) (g h : G) :
         ⟨⁅g, h⁆ ^ p ^ m, commutatorElement_pow_pow_mem_pLowerCentralSeries p g h m⟩ :=
   (rfl)
 
-/-- For `m = 0`, that is without any `p`-power, `π^0 [ξ_g, ξ_h] ∈ gr_1(G)` is the bracket of the
-classes of `g` and `h`. -/
+/-- For $`m = 0`, that is without any {lean}`p`-power, $`\pi^0 [\xi_g, \xi_h] \in gr_1(G)` is the
+bracket of the classes of {lean}`g` and {lean}`h`. -/
 @[simp]
 theorem gradedPowIterBracket_zero (g h : G) :
     gradedPowIterBracket p G 0 g h =
@@ -1123,8 +1161,8 @@ theorem gradedPowIterBracket_zero (g h : G) :
   congr 1
   exact Subtype.ext (by simp)
 
-/-- **`π` raises the iterated `p`-power of a bracket by one**:
-`π (π^m [ξ_g, ξ_h]) = π^{m+1} [ξ_g, ξ_h]`. -/
+/-- *$`\pi` raises the iterated {lean}`p`-power of a bracket by one*:
+$`\pi (\pi^m [\xi_g, \xi_h]) = \pi^{m+1} [\xi_g, \xi_h]`. -/
 @[simp]
 theorem gradedPow_gradedPowIterBracket (m : ℕ) (g h : G) :
     gradedPow p G (m + 1) (gradedPowIterBracket p G m g h) =
@@ -1133,15 +1171,15 @@ theorem gradedPow_gradedPowIterBracket (m : ℕ) (g h : G) :
   congr 1
   exact Subtype.ext (by simp [pow_succ, pow_mul])
 
-/-- The iterated `p`-powers of the bracket of a class with itself vanish. -/
+/-- The iterated {lean}`p`-powers of the bracket of a class with itself vanish. -/
 @[simp]
 theorem gradedPowIterBracket_self (m : ℕ) (g : G) : gradedPowIterBracket p G m g g = 0 := by
   rw [gradedPowIterBracket_def, gradedMk_eq_zero_iff, Subgroup.coe_mk, commutatorElement_self,
     one_pow]
   exact one_mem _
 
-/-- **Skew-symmetry of the iterated `p`-powers of brackets**:
-`π^m [ξ_h, ξ_g] = -π^m [ξ_g, ξ_h]`. -/
+/-- *Skew-symmetry of the iterated {lean}`p`-powers of brackets*:
+$`\pi^m [\xi_h, \xi_g] = -\pi^m [\xi_g, \xi_h]`. -/
 theorem gradedPowIterBracket_swap (m : ℕ) (g h : G) :
     gradedPowIterBracket p G m h g = -gradedPowIterBracket p G m g h := by
   rw [gradedPowIterBracket_def, gradedPowIterBracket_def, ← gradedMk_inv]

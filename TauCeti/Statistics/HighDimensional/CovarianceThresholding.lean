@@ -8,19 +8,21 @@ module
 public import TauCeti.Probability.RandomMatrix.SampleCovariance.EntrywiseConcentration
 public import TauCeti.Analysis.Matrix.HardThreshold
 
+set_option doc.verso true
+
 /-!
 # Hard-thresholded covariance estimation
 
-If every entry of a sample covariance is within `λ` of the corresponding population entry,
-thresholding at `λ` removes every entry outside the population support and incurs an error
-of at most `2 * λ` at each remaining entry. Entrywise domination and the Schur test convert
+If every entry of a sample covariance is within $`\lambda` of the corresponding population entry,
+thresholding at $`\lambda` removes every entry outside the population support and incurs an error
+of at most $`2 \lambda` at each remaining entry. Entrywise domination and the Schur test convert
 this into an operator norm bound. Entrywise concentration supplies a choice of threshold
 for independent observations with sub-Gaussian coordinates.
 
 ## References
 
-* M. J. Wainwright, *High-Dimensional Statistics* (2019), Theorem 6.23 and Corollary 6.24.
-* P. J. Bickel and E. Levina, *Covariance regularization by thresholding* (2008), Theorem 1.
+* M. J. Wainwright, _High-Dimensional Statistics_ (2019), Theorem 6.23 and Corollary 6.24.
+* P. J. Bickel and E. Levina, _Covariance regularization by thresholding_ (2008), Theorem 1.
 -/
 
 public section
@@ -71,9 +73,9 @@ theorem measureReal_hardThreshold_sampleSecondMoment_sub_le
   exact hentry.trans (mul_le_mul_of_nonneg_left (hcovHermitian.l2_opNorm_supportPattern_le hs)
     (mul_nonneg (by norm_num) hthreshold))
 
-/-- With threshold `13121 * c * √(log p / n)` the hard-thresholded sample covariance of
-independent sub-Gaussian observations has operator norm error at most the threshold times
-twice the row sparsity, with failure probability at most `2 * p ^ (-1 / 6560)`. -/
+/-- With threshold $`13121 \cdot c \cdot \sqrt{\log p / n}` the hard-thresholded sample covariance
+of independent sub-Gaussian observations has operator norm error at most the threshold times twice
+the row sparsity, with failure probability at most $`2 \cdot p^{-1 / 6560}`. -/
 theorem hardThreshold_covariance_prob
     (hindep : iIndepFun x μ) (hsub : ∀ a i, HasSubgaussianMGF (fun ω ↦ x a ω i) c μ)
     (hcov : ∀ a i j, ∫ ω, x a ω i * x a ω j ∂μ = cov i j)

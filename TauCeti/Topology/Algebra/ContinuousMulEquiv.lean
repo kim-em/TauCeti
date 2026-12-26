@@ -10,71 +10,96 @@ public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Algebra.Group.Equiv.TypeTags
 public import Mathlib.Algebra.Group.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological isomorphisms between type tags
 
-The multiplicative type tag of a product of additive topological groups is topologically
-isomorphic to the product of the multiplicative type tags, both for binary products and for
-dependent products, and when `T` has a unique element, `Multiplicative (M × T)` is topologically
-isomorphic to `Multiplicative M`. These are `MulEquiv.prodMultiplicative`,
-`MulEquiv.piMultiplicative` and `Equiv.prodUnique` between the multiplicative type tags,
-upgraded to `ContinuousMulEquiv`s: the first two transport properties of topological groups, such
-as being pro-`p` or amenable, between the two shapes of a product, and the last collapses a
+The multiplicative type tag of a product of additive topological groups is topologically isomorphic
+to the product of the multiplicative type tags, both for binary products and for dependent products,
+and when $`T` has a unique element, {forward_lean}`Multiplicative (M × T)` is topologically
+isomorphic to {forward_lean}`Multiplicative M`. These are {name}`MulEquiv.prodMultiplicative`,
+{name}`MulEquiv.piMultiplicative` and {name}`Equiv.prodUnique` between the multiplicative type tags,
+upgraded to {name}`ContinuousMulEquiv`s: the first two transport properties of topological groups,
+such as being pro-$`p` or amenable, between the two shapes of a product, and the last collapses a
 product decomposition of a topological group whose second factor turns out to be trivial. The
-product of two topological isomorphisms is `MulEquiv.prodCongr` upgraded to a `ContinuousMulEquiv`,
-which needs only `Mul` on the factors. The product `M × N` with a one-point topological magma `M`
-is topologically isomorphic to `N` through the second projection, which is `Homeomorph.uniqueProd`
-upgraded to a `ContinuousMulEquiv`; it applies, for instance, when the first factor is the vector
-group of a zero real vector space.
+product of two topological isomorphisms is {name}`MulEquiv.prodCongr` upgraded to a
+{name}`ContinuousMulEquiv`, which needs only {name}`Mul` on the factors. The product $`M \times N`
+with a one-point topological magma $`M` is topologically isomorphic to $`N` through the second
+projection, which is {name}`Homeomorph.uniqueProd` upgraded to a {name}`ContinuousMulEquiv`; it
+applies, for instance, when the first factor is the vector group of a zero real vector space.
 Likewise,
-`ContinuousMulEquiv.multiplicativeAdditive` upgrades the round-trip equivalence
-`MulEquiv.multiplicativeAdditive` (`Multiplicative (Additive M) ≃ₜ* M`), and the universe lift
-`ULift M` of a topological monoid is topologically isomorphic to `M`, which is `MulEquiv.ulift`
-upgraded to a `ContinuousMulEquiv`; it lets a universal property whose target must live in a fixed
-universe be applied to a group in a smaller one.
-Postcomposition with a topological isomorphism `N ≃ₜ* N'` identifies the continuous homomorphisms
-into `N` with those into `N'`, as `MulEquiv.monoidHomCongrRightEquiv` does without topologies.
-A continuous bijective homomorphism from a compact space to a Hausdorff space is a topological
-isomorphism, since its inverse is automatically continuous.
-As monoid homomorphisms, the identity topological isomorphism is the identity and a topological
-isomorphism composed with its inverse is the identity, as `MulEquiv.toMonoidHom_refl` and
-`MulEquiv.toMonoidHom_comp_toMonoidHom_symm` say without topologies.
+{forward (full := TauCeti.ContinuousMulEquiv.multiplicativeAdditive)}`ContinuousMulEquiv.multiplicativeAdditive`
+upgrades the round-trip equivalence {name}`MulEquiv.multiplicativeAdditive`
+($`\operatorname{Multiplicative}(\operatorname{Additive}(M)) \simeq_{t*} M`), and the universe lift
+{forward_lean}`ULift M` of a topological monoid is topologically isomorphic to $`M`, which is
+{name}`MulEquiv.ulift` upgraded to a {name}`ContinuousMulEquiv`; it lets a universal property whose
+target must live in a fixed universe be applied to a group in a smaller one. Postcomposition with a
+topological isomorphism $`N \simeq_{t*} N'` identifies the continuous homomorphisms into $`N` with
+those into $`N'`, as {name}`MulEquiv.monoidHomCongrRightEquiv` does without topologies. A continuous
+bijective homomorphism from a compact space to a Hausdorff space is a topological isomorphism, since
+its inverse is automatically continuous. As monoid homomorphisms, the identity topological
+isomorphism is the identity and a topological isomorphism composed with its inverse is the identity,
+as {name}`MulEquiv.toMonoidHom_refl` and {name}`MulEquiv.toMonoidHom_comp_toMonoidHom_symm` say
+without topologies.
 
 ## Main definitions
 
-* `TauCeti.ContinuousMulEquiv.prodMultiplicative`: the topological isomorphism
-  `Multiplicative (M × N) ≃ₜ* Multiplicative M × Multiplicative N`, with its evaluation lemmas
-  `prodMultiplicative_apply` and `prodMultiplicative_symm_apply`.
-* `TauCeti.ContinuousMulEquiv.piMultiplicative`: the topological isomorphism
-  `Multiplicative (∀ i, K i) ≃ₜ* ∀ i, Multiplicative (K i)`, with its evaluation lemmas
-  `piMultiplicative_apply` and `piMultiplicative_symm_apply`.
-* `TauCeti.ContinuousMulEquiv.multiplicativeProdUnique`: the topological isomorphism
-  `Multiplicative (M × T) ≃ₜ* Multiplicative M` for `[Unique T]`, with its evaluation lemmas
-  `multiplicativeProdUnique_apply` and `multiplicativeProdUnique_symm_apply`.
-* `ContinuousMulEquiv.prodCongr`: the product `M × N ≃ₜ* M' × N'` of topological isomorphisms
-  `M ≃ₜ* M'` and `N ≃ₜ* N'` (with additive version `ContinuousAddEquiv.prodCongr`), with its
-  evaluation lemmas `prodCongr_apply` and `prodCongr_symm`.
-* `ContinuousMulEquiv.uniqueProd`: the second projection `M × N ≃ₜ* N` for a one-point `M` (with
-  additive version `ContinuousAddEquiv.uniqueProd`), with its evaluation lemmas `coe_uniqueProd`
-  and `uniqueProd_symm_apply`.
-* `ContinuousAddEquiv.toMultiplicative`: a topological isomorphism `M ≃ₜ+ N` of additive groups
-  as a topological isomorphism `Multiplicative M ≃ₜ* Multiplicative N`, with its evaluation
-  lemmas `toMultiplicative_apply` and `toMultiplicative_symm_apply`.
-* `ContinuousMulEquiv.toAdditive`: a topological multiplicative isomorphism as a topological
-  additive isomorphism between the additive type tags.
-* `TauCeti.ContinuousMulEquiv.multiplicativeAdditive`: the round-trip topological isomorphism
-  `Multiplicative (Additive M) ≃ₜ* M`, with its evaluation lemmas `multiplicativeAdditive_apply`
-  and `multiplicativeAdditive_symm_apply`.
-* `TauCeti.ContinuousMulEquiv.ulift`: the topological isomorphism `ULift M ≃ₜ* M`, with its
-  evaluation lemmas `ulift_apply` and `ulift_symm_apply`.
-* `ContinuousMulEquiv.continuousMonoidHomCongrRightEquiv`: the equivalence
-  `(M →ₜ* N) ≃ (M →ₜ* N')` given by postcomposition with `N ≃ₜ* N'` (with additive version
-  `ContinuousAddEquiv.continuousAddMonoidHomCongrRightEquiv`), with its evaluation lemma
-  `continuousMonoidHomCongrRightEquiv_apply_apply`.
-* `ContinuousMulEquiv.ofBijectiveOfCompact`: a continuous bijective homomorphism from a compact
-  space to a Hausdorff space, as a topological isomorphism (with additive version
-  `ContinuousAddEquiv.ofBijectiveOfCompact`), with its coercion lemma `coe_ofBijectiveOfCompact`.
+* {forward}`TauCeti.ContinuousMulEquiv.prodMultiplicative`: the topological isomorphism
+  $`\operatorname{Multiplicative}(M \times N) \simeq_{t*} \operatorname{Multiplicative}(M) \times \operatorname{Multiplicative}(N)`,
+  with its evaluation lemmas
+  {forward (full := TauCeti.ContinuousMulEquiv.prodMultiplicative_apply)}`prodMultiplicative_apply`
+  and
+  {forward (full := TauCeti.ContinuousMulEquiv.prodMultiplicative_symm_apply)}`prodMultiplicative_symm_apply`.
+* {forward}`TauCeti.ContinuousMulEquiv.piMultiplicative`: the topological isomorphism
+  $`\operatorname{Multiplicative}(\prod_i K(i)) \simeq_{t*} \prod_i \operatorname{Multiplicative}(K(i))`,
+  with its evaluation lemmas
+  {forward (full := TauCeti.ContinuousMulEquiv.piMultiplicative_apply)}`piMultiplicative_apply` and
+  {forward (full := TauCeti.ContinuousMulEquiv.piMultiplicative_symm_apply)}`piMultiplicative_symm_apply`.
+* {forward}`TauCeti.ContinuousMulEquiv.multiplicativeProdUnique`: the topological isomorphism
+  $`\operatorname{Multiplicative}(M \times T) \simeq_{t*} \operatorname{Multiplicative}(M)` for
+  {forward_lean}`[Unique T]`, with its evaluation lemmas
+  {forward (full := TauCeti.ContinuousMulEquiv.multiplicativeProdUnique_apply)}`multiplicativeProdUnique_apply`
+  and
+  {forward (full := TauCeti.ContinuousMulEquiv.multiplicativeProdUnique_symm_apply)}`multiplicativeProdUnique_symm_apply`.
+* {forward}`ContinuousMulEquiv.prodCongr`: the product $`M \times N \simeq_{t*} M' \times N'` of
+  topological isomorphisms $`M \simeq_{t*} M'` and $`N \simeq_{t*} N'` (with additive version
+  {forward}`ContinuousAddEquiv.prodCongr`), with its evaluation lemmas
+  {forward (full := ContinuousMulEquiv.prodCongr_apply)}`prodCongr_apply` and
+  {forward (full := ContinuousMulEquiv.prodCongr_symm)}`prodCongr_symm`.
+* {forward}`ContinuousMulEquiv.uniqueProd`: the second projection $`M \times N \simeq_{t*} N` for a
+  one-point $`M` (with additive version {forward}`ContinuousAddEquiv.uniqueProd`), with its
+  evaluation lemmas {forward (full := ContinuousMulEquiv.coe_uniqueProd)}`coe_uniqueProd` and
+  {forward (full := ContinuousMulEquiv.uniqueProd_symm_apply)}`uniqueProd_symm_apply`.
+* {forward}`ContinuousAddEquiv.toMultiplicative`: a topological isomorphism $`M \simeq_{t+} N` of
+  additive groups as a topological isomorphism
+  $`\operatorname{Multiplicative}(M) \simeq_{t*} \operatorname{Multiplicative}(N)`, with its
+  evaluation lemmas
+  {forward (full := ContinuousAddEquiv.toMultiplicative_apply)}`toMultiplicative_apply` and
+  {forward (full := ContinuousAddEquiv.toMultiplicative_symm_apply)}`toMultiplicative_symm_apply`.
+* {forward}`ContinuousMulEquiv.toAdditive`: a topological multiplicative isomorphism as a
+  topological additive isomorphism between the additive type tags.
+* {forward}`TauCeti.ContinuousMulEquiv.multiplicativeAdditive`: the round-trip topological
+  isomorphism $`\operatorname{Multiplicative}(\operatorname{Additive}(M)) \simeq_{t*} M`, with its
+  evaluation lemmas
+  {forward (full := TauCeti.ContinuousMulEquiv.multiplicativeAdditive_apply)}`multiplicativeAdditive_apply`
+  and
+  {forward (full := TauCeti.ContinuousMulEquiv.multiplicativeAdditive_symm_apply)}`multiplicativeAdditive_symm_apply`.
+* {forward}`TauCeti.ContinuousMulEquiv.ulift`: the topological isomorphism
+  $`\operatorname{ULift}(M) \simeq_{t*} M`, with its evaluation lemmas
+  {forward (full := TauCeti.ContinuousMulEquiv.ulift_apply)}`ulift_apply` and
+  {forward (full := TauCeti.ContinuousMulEquiv.ulift_symm_apply)}`ulift_symm_apply`.
+* {forward}`ContinuousMulEquiv.continuousMonoidHomCongrRightEquiv`: the equivalence between
+  continuous monoid homomorphisms from $`M` to $`N` and those from $`M` to $`N'` given by
+  postcomposition with $`N \simeq_{t*} N'` (with additive version
+  {forward}`ContinuousAddEquiv.continuousAddMonoidHomCongrRightEquiv`), with its evaluation lemma
+  {forward (full := ContinuousMulEquiv.continuousMonoidHomCongrRightEquiv_apply_apply)}`continuousMonoidHomCongrRightEquiv_apply_apply`.
+* {forward}`ContinuousMulEquiv.ofBijectiveOfCompact`: a continuous bijective homomorphism from a
+  compact space to a Hausdorff space, as a topological isomorphism (with additive version
+  {forward}`ContinuousAddEquiv.ofBijectiveOfCompact`), with its coercion lemma
+  {forward (full := ContinuousMulEquiv.coe_ofBijectiveOfCompact)}`coe_ofBijectiveOfCompact`.
 -/
 
 public section
@@ -88,7 +113,8 @@ section Prod
 variable (M N : Type*) [Add M] [Add N] [TopologicalSpace M] [TopologicalSpace N]
 
 /-- The multiplicative type tag of a product is the product of the multiplicative type tags, as a
-topological isomorphism. This is `MulEquiv.prodMultiplicative` as a `ContinuousMulEquiv`. -/
+topological isomorphism. This is {name}`MulEquiv.prodMultiplicative` as a
+{name}`ContinuousMulEquiv`. -/
 def ContinuousMulEquiv.prodMultiplicative :
     Multiplicative (M × N) ≃ₜ* Multiplicative M × Multiplicative N where
   toMulEquiv := MulEquiv.prodMultiplicative M N
@@ -116,8 +142,8 @@ section Pi
 variable {ι : Type*} (K : ι → Type*) [∀ i, Add (K i)] [∀ i, TopologicalSpace (K i)]
 
 /-- The multiplicative type tag of a dependent product is the product of the multiplicative type
-tags, as a topological isomorphism. This is `MulEquiv.piMultiplicative` as a
-`ContinuousMulEquiv`. -/
+tags, as a topological isomorphism. This is {name}`MulEquiv.piMultiplicative` as a
+{name}`ContinuousMulEquiv`. -/
 def ContinuousMulEquiv.piMultiplicative :
     Multiplicative (∀ i, K i) ≃ₜ* ∀ i, Multiplicative (K i) where
   toMulEquiv := MulEquiv.piMultiplicative K
@@ -142,10 +168,10 @@ section Unique
 
 variable (M T : Type*) [Add M] [Add T] [TopologicalSpace M] [TopologicalSpace T] [Unique T]
 
-/-- Dropping a trivial factor: when `T` has a unique element, `Multiplicative (M × T)` is
-topologically isomorphic to `Multiplicative M`. This is `Equiv.prodUnique` between the
-multiplicative type tags, as a `ContinuousMulEquiv`; unlike `AddEquiv.prodUnique` it needs no
-zero on `M` or `T`. -/
+/-- Dropping a trivial factor: when {lean}`T` has a unique element, {lean}`Multiplicative (M × T)`
+is topologically isomorphic to {lean}`Multiplicative M`. This is {name}`Equiv.prodUnique` between
+the multiplicative type tags, as a {name}`ContinuousMulEquiv`; unlike {name}`AddEquiv.prodUnique` it
+needs no zero on {lean}`M` or {lean}`T`. -/
 def ContinuousMulEquiv.multiplicativeProdUnique : Multiplicative (M × T) ≃ₜ* Multiplicative M where
   toEquiv := toAdd.trans ((Equiv.prodUnique M T).trans ofAdd)
   map_mul' _ _ := rfl
@@ -171,11 +197,12 @@ section ProdCongr
 variable {M M' N N' : Type*} [Mul M] [Mul M'] [Mul N] [Mul N'] [TopologicalSpace M]
   [TopologicalSpace M'] [TopologicalSpace N] [TopologicalSpace N']
 
-/-- The product of two topological isomorphisms, as a topological isomorphism of the products.
-This is `MulEquiv.prodCongr` as a `ContinuousMulEquiv`, needing only `Mul` on the factors. -/
+/-- The product of two topological isomorphisms, as a topological isomorphism of the products. This
+is {name}`MulEquiv.prodCongr` as a {name}`ContinuousMulEquiv`, needing only {name}`Mul` on the
+factors. -/
 @[to_additive /-- The product of two topological isomorphisms of additive structures, as a
-topological isomorphism of the products. This is `AddEquiv.prodCongr` as a `ContinuousAddEquiv`,
-needing only `Add` on the factors. -/]
+topological isomorphism of the products. This is {name}`AddEquiv.prodCongr` as a
+{name}`ContinuousAddEquiv`, needing only {name}`Add` on the factors. -/]
 def _root_.ContinuousMulEquiv.prodCongr (e : M ≃ₜ* M') (e' : N ≃ₜ* N') : M × N ≃ₜ* M' × N' where
   toEquiv := e.toEquiv.prodCongr e'.toEquiv
   map_mul' _ _ := Prod.ext (map_mul e _ _) (map_mul e' _ _)
@@ -198,10 +225,10 @@ section UniqueProd
 
 variable (M N : Type*) [Mul M] [Mul N] [TopologicalSpace M] [TopologicalSpace N] [Unique M]
 
-/-- The second projection `M × N ≃ₜ* N` from the product with a one-point topological magma `M`.
-This is `Homeomorph.uniqueProd` as a continuous multiplicative isomorphism. -/
-@[to_additive /-- The second projection `M × N ≃ₜ+ N` from the product with a one-point
-topological additive magma `M`. This is `Homeomorph.uniqueProd` as a continuous additive
+/-- The second projection {lean}`M × N ≃ₜ* N` from the product with a one-point topological magma
+{lean}`M`. This is {name}`Homeomorph.uniqueProd` as a continuous multiplicative isomorphism. -/
+@[to_additive /-- The second projection {lean}`M × N ≃ₜ+ N` from the product with a one-point
+topological additive magma {lean}`M`. This is {name}`Homeomorph.uniqueProd` as a continuous additive
 isomorphism. -/]
 def _root_.ContinuousMulEquiv.uniqueProd : M × N ≃ₜ* N :=
   ContinuousMulEquiv.mk' (Homeomorph.uniqueProd M N) fun _ _ ↦ rfl
@@ -222,9 +249,9 @@ section ToMultiplicative
 
 variable {M N : Type*} [Add M] [Add N] [TopologicalSpace M] [TopologicalSpace N]
 
-/-- A topological isomorphism `M ≃ₜ+ N` of additive topological groups, as a topological
-isomorphism `Multiplicative M ≃ₜ* Multiplicative N` of the multiplicative type tags. This is
-`AddEquiv.toMultiplicative` as a `ContinuousMulEquiv`. -/
+/-- A topological isomorphism {lean}`M ≃ₜ+ N` of additive topological groups, as a topological
+isomorphism {lean}`Multiplicative M ≃ₜ* Multiplicative N` of the multiplicative type tags. This is
+{name}`AddEquiv.toMultiplicative` as a {name}`ContinuousMulEquiv`. -/
 def _root_.ContinuousAddEquiv.toMultiplicative (e : M ≃ₜ+ N) :
     Multiplicative M ≃ₜ* Multiplicative N where
   toMulEquiv := AddEquiv.toMultiplicative e.toAddEquiv
@@ -271,22 +298,22 @@ end ToAdditive
 
 section RoundTrip
 
-/-- `Multiplicative (Additive M)` is topologically isomorphic to `M`. This is
-`MulEquiv.multiplicativeAdditive` as a `ContinuousMulEquiv`. -/
+/-- {lean}`Multiplicative (Additive M)` is topologically isomorphic to {lean}`M`. This is
+{name}`MulEquiv.multiplicativeAdditive` as a {name}`ContinuousMulEquiv`. -/
 def ContinuousMulEquiv.multiplicativeAdditive (M : Type*) [Mul M] [TopologicalSpace M] :
     Multiplicative (Additive M) ≃ₜ* M where
   toMulEquiv := MulEquiv.multiplicativeAdditive M
   continuous_toFun := continuous_toMul.comp continuous_toAdd
   continuous_invFun := continuous_ofAdd.comp continuous_ofMul
 
-/-- Forward evaluation of `ContinuousMulEquiv.multiplicativeAdditive`. -/
+/-- Forward evaluation of {name}`ContinuousMulEquiv.multiplicativeAdditive`. -/
 @[simp]
 theorem ContinuousMulEquiv.multiplicativeAdditive_apply {M : Type*} [Mul M] [TopologicalSpace M]
     (x : Multiplicative (Additive M)) :
     ContinuousMulEquiv.multiplicativeAdditive M x = x.toAdd.toMul :=
   (rfl)
 
-/-- Inverse evaluation of `ContinuousMulEquiv.multiplicativeAdditive`. -/
+/-- Inverse evaluation of {name}`ContinuousMulEquiv.multiplicativeAdditive`. -/
 @[simp]
 theorem ContinuousMulEquiv.multiplicativeAdditive_symm_apply {M : Type*} [Mul M]
     [TopologicalSpace M] (x : M) :
@@ -302,7 +329,7 @@ universe u v
 variable {M : Type u} [Mul M] [TopologicalSpace M]
 
 /-- The universe lift of a topological monoid is topologically isomorphic to it. This is
-`MulEquiv.ulift` as a `ContinuousMulEquiv`. -/
+{name}`MulEquiv.ulift` as a {name}`ContinuousMulEquiv`. -/
 def ContinuousMulEquiv.ulift : ULift.{v} M ≃ₜ* M where
   toMulEquiv := MulEquiv.ulift
   continuous_toFun := continuous_uliftDown
@@ -324,12 +351,12 @@ section HomCongr
 variable {M N N' : Type*} [Monoid M] [Monoid N] [Monoid N'] [TopologicalSpace M]
   [TopologicalSpace N] [TopologicalSpace N']
 
-/-- The equivalence `(M →ₜ* N) ≃ (M →ₜ* N')` given by postcomposition with a topological
-isomorphism `e : N ≃ₜ* N'`. This is `MulEquiv.monoidHomCongrRightEquiv` for continuous
+/-- The equivalence {lean}`(M →ₜ* N) ≃ (M →ₜ* N')` given by postcomposition with a topological
+isomorphism {lean}`e : N ≃ₜ* N'`. This is {name}`MulEquiv.monoidHomCongrRightEquiv` for continuous
 homomorphisms. -/
-@[to_additive /-- The equivalence `(M →ₜ+ N) ≃ (M →ₜ+ N')` given by postcomposition with a
-topological isomorphism `e : N ≃ₜ+ N'`. This is `AddEquiv.addMonoidHomCongrRightEquiv` for
-continuous homomorphisms. -/]
+@[to_additive /-- The equivalence {lean}`(M →ₜ+ N) ≃ (M →ₜ+ N')` given by postcomposition with a
+topological isomorphism {lean}`e : N ≃ₜ+ N'`. This is {name}`AddEquiv.addMonoidHomCongrRightEquiv`
+for continuous homomorphisms. -/]
 def _root_.ContinuousMulEquiv.continuousMonoidHomCongrRightEquiv (e : N ≃ₜ* N') :
     (M →ₜ* N) ≃ (M →ₜ* N') where
   toFun φ := e.toContinuousMonoidHom.comp φ
@@ -355,19 +382,19 @@ section ToMonoidHom
 variable {M N : Type*} [MulOneClass M] [MulOneClass N] [TopologicalSpace M] [TopologicalSpace N]
 
 /-- The identity topological isomorphism, as a monoid homomorphism, is the identity. This is
-`MulEquiv.toMonoidHom_refl` for `ContinuousMulEquiv`. -/
+{name}`MulEquiv.toMonoidHom_refl` for {name}`ContinuousMulEquiv`. -/
 @[to_additive (attr := simp) /-- The identity topological isomorphism, as an additive monoid
-homomorphism, is the identity. This is `AddEquiv.toAddMonoidHom_refl` for
-`ContinuousAddEquiv`. -/]
+homomorphism, is the identity. This is {name}`AddEquiv.toAddMonoidHom_refl` for
+{name}`ContinuousAddEquiv`. -/]
 theorem _root_.ContinuousMulEquiv.toMonoidHom_refl :
     ((ContinuousMulEquiv.refl M : M ≃ₜ* M) : M →* M) = MonoidHom.id M := by
   ext; simp
 
-/-- A topological isomorphism composed with its inverse, as monoid homomorphisms, is the
-identity. This is `MulEquiv.toMonoidHom_comp_toMonoidHom_symm` for `ContinuousMulEquiv`. -/
+/-- A topological isomorphism composed with its inverse, as monoid homomorphisms, is the identity.
+This is {name}`MulEquiv.toMonoidHom_comp_toMonoidHom_symm` for {name}`ContinuousMulEquiv`. -/
 @[to_additive (attr := simp) /-- A topological isomorphism composed with its inverse, as additive
-monoid homomorphisms, is the identity. This is `AddEquiv.toAddMonoidHom_comp_toAddMonoidHom_symm`
-for `ContinuousAddEquiv`. -/]
+monoid homomorphisms, is the identity. This is
+{name}`AddEquiv.toAddMonoidHom_comp_toAddMonoidHom_symm` for {name}`ContinuousAddEquiv`. -/]
 theorem _root_.ContinuousMulEquiv.toMonoidHom_comp_toMonoidHom_symm (e : M ≃ₜ* N) :
     (e : M →* N).comp (e.symm : N →* M) = MonoidHom.id N := by
   ext; simp
@@ -380,11 +407,12 @@ variable {G H F : Type*} [Mul G] [Mul H] [TopologicalSpace G] [TopologicalSpace 
   [T2Space H] [FunLike F G H] [MulHomClass F G H]
 
 /-- A continuous bijective homomorphism from a compact space to a Hausdorff space is a topological
-isomorphism. This is `MulEquiv.ofBijective` as a `ContinuousMulEquiv`: its inverse is continuous
-by `Continuous.continuous_symm_of_equiv_compact_to_t2`. -/
+isomorphism. This is {name}`MulEquiv.ofBijective` as a {name}`ContinuousMulEquiv`: its inverse is
+continuous by {name}`Continuous.continuous_symm_of_equiv_compact_to_t2`. -/
 @[to_additive /-- A continuous bijective additive homomorphism from a compact space to a Hausdorff
-space is a topological isomorphism. This is `AddEquiv.ofBijective` as a `ContinuousAddEquiv`: its
-inverse is continuous by `Continuous.continuous_symm_of_equiv_compact_to_t2`. -/]
+space is a topological isomorphism. This is {name}`AddEquiv.ofBijective` as a
+{name}`ContinuousAddEquiv`: its inverse is continuous by
+{name}`Continuous.continuous_symm_of_equiv_compact_to_t2`. -/]
 noncomputable def _root_.ContinuousMulEquiv.ofBijectiveOfCompact (f : F) (hf : Continuous f)
     (hb : Function.Bijective f) : G ≃ₜ* H where
   toMulEquiv := MulEquiv.ofBijective f hb

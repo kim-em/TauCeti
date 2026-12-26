@@ -9,46 +9,51 @@ public import TauCeti.Statistics.PACBayes.BernoulliMoment
 public import TauCeti.Statistics.PACBayes.ChangeOfMeasure
 public import TauCeti.Statistics.PACBayes.Hoeffding
 import Mathlib.Analysis.Convex.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Catoni's PAC-Bayesian bounds at a fixed inverse temperature
 
-For a loss with values in `[0, 1]`, a prior `π` on the hypotheses, an i.i.d. sample of size
-`n ≥ 1`, an inverse temperature `β > 0` and `δ > 0`, with probability at least `1 − δ` every
-posterior `ρ` of finite relative entropy to `π` satisfies
-`R(ρ) ≤ r(ρ) + β / (8n) + (KL(ρ‖π) + log (1 / δ)) / β`,
-where `R(ρ)` and `r(ρ)` are the risk and the empirical risk averaged over `ρ`. The same bound holds
-with the two risks exchanged.
+For a loss with values in $`[0, 1]`, a prior $`\pi` on the hypotheses, an i.i.d. sample of size
+$`n \ge 1`, an inverse temperature $`\beta > 0` and $`\delta > 0`, with probability at least
+$`1 - \delta` every posterior $`\rho` of finite relative entropy to $`\pi` satisfies
+$`R(\rho) \le r(\rho) + \beta / (8n) + (\operatorname{KL}(\rho \| \pi) + \log (1 / \delta)) / \beta`,
+where $`R(\rho)` and $`r(\rho)` are the risk and the empirical risk averaged over $`\rho`. The same
+bound holds with the two risks exchanged.
 
-Both follow from the PAC-Bayesian bound for families of real random variables `X θ` whose moment
-generating functions are sub-Gaussian with a common parameter `σ`
-(`TauCeti.measure_exists_integral_gt_klDiv_add_log_le_of_hasSubgaussianMGF`): with probability
-at least `1 − δ`, every posterior of finite relative entropy has
-`∫ X θ dρ(θ) ≤ σ β / 2 + (KL(ρ‖π) + log (1 / δ)) / β`. Catoni's bound takes for `X θ` the
-deviation of the empirical risk from the risk, which is sub-Gaussian with parameter `1 / (4n)` by
-Hoeffding's lemma (`TauCeti.PACBayes.hasSubgaussianMGF_risk_sub_empiricalRisk`).
+Both follow from the PAC-Bayesian bound for families of real random variables $`X \theta` whose
+moment generating functions are sub-Gaussian with a common parameter $`\sigma`
+({name}`TauCeti.measure_exists_integral_gt_klDiv_add_log_le_of_hasSubgaussianMGF`): with probability
+at least $`1 - \delta`, every posterior of finite relative entropy has
+$`\int X \theta \, d\rho(\theta) \le \sigma \beta / 2 + (\operatorname{KL}(\rho \| \pi) + \log (1 / \delta)) / \beta`.
+Catoni's bound takes for $`X \theta` the deviation of the empirical risk from the risk, which is
+sub-Gaussian with parameter $`1 / (4n)` by Hoeffding's lemma
+({name}`TauCeti.PACBayes.hasSubgaussianMGF_risk_sub_empiricalRisk`).
 
 Catoni's sharper bound compares the loss with a Bernoulli variable instead of using Hoeffding's
-lemma. With `a = β / n` and Catoni's function `Φₐ(p) = −log (1 − p (1 − exp (−a))) / a`
-(`TauCeti.PACBayes.catoniPhi`), with probability at least `1 − δ` every posterior of finite
-relative entropy satisfies
-`R(ρ) ≤ (1 − exp (−a r(ρ) − (KL(ρ‖π) + log (1 / δ)) / n)) / (1 − exp (−a))`.
-It follows from the change of measure inequality applied to `β (Φₐ(risk) − empirical risk)`, whose
-exponential moment is at most `1`
-(`TauCeti.PACBayes.integral_exp_mul_catoniPhi_risk_sub_empiricalRisk_le`), from Jensen's inequality
-for the convex function `Φₐ`, and from the inverse of `Φₐ`. For losses with values in `{0, 1}` that
-exponential moment is exactly `1`.
+lemma. With $`a = \beta / n` and Catoni's function $`\Phi_a(p) = -\log (1 - p (1 - \exp (-a))) / a`
+({name}`TauCeti.PACBayes.catoniPhi`), with probability at least $`1 - \delta` every posterior of
+finite relative entropy satisfies
+$`R(\rho) \le (1 - \exp (-a \, r(\rho) - (\operatorname{KL}(\rho \| \pi) + \log (1 / \delta)) / n)) / (1 - \exp (-a))`.
+It follows from the change of measure inequality applied to
+$`\beta (\Phi_a(\text{risk}) - \text{empirical risk})`, whose exponential moment is at most $`1`
+({name}`TauCeti.PACBayes.integral_exp_mul_catoniPhi_risk_sub_empiricalRisk_le`), from Jensen's
+inequality for the convex function $`\Phi_a`, and from the inverse of $`\Phi_a`. For losses with
+values in $`\{0, 1\}` that exponential moment is exactly $`1`.
 
 ## Main results
 
-* `TauCeti.PACBayes.catoni_bound`: Catoni's bound on the risk of every posterior.
-* `TauCeti.PACBayes.catoni_bound_empiricalRisk`: Catoni's bound on the empirical risk of every
-  posterior.
-* `TauCeti.PACBayes.catoni_bernoulli_bound`: Catoni's bound for Bernoulli exponential moments.
+* {forward}`TauCeti.PACBayes.catoni_bound`: Catoni's bound on the risk of every posterior.
+* {forward}`TauCeti.PACBayes.catoni_bound_empiricalRisk`: Catoni's bound on the empirical risk of
+  every posterior.
+* {forward}`TauCeti.PACBayes.catoni_bernoulli_bound`: Catoni's bound for Bernoulli exponential
+  moments.
 
 ## References
 
-* P. Alquier, *User-friendly introduction to PAC-Bayes bounds*, Foundations and Trends in
+* P. Alquier, _User-friendly introduction to PAC-Bayes bounds_, Foundations and Trends in
   Machine Learning 17 (2024), arXiv:2110.11216, Theorem 2.1, (4.2) with its proof, and
   Theorem 3.2.
 * O. Catoni, *PAC-Bayesian supervised classification: the thermodynamics of statistical
@@ -67,18 +72,20 @@ namespace TauCeti.PACBayes
 variable {Θ Z : Type*} [MeasurableSpace Θ] [MeasurableSpace Z] (P : Measure Z)
   [IsProbabilityMeasure P] (π : Measure Θ) [IsProbabilityMeasure π] {ℓ : Θ → Z → ℝ} {n : ℕ}
 
-/-- The sub-Gaussian parameter `1 / (4n)` of Hoeffding's lemma at inverse temperature `β` gives the
-slack `β / (8n)` of Catoni's bound. -/
+/-- The sub-Gaussian parameter $`1 / (4n)` of Hoeffding's lemma at inverse temperature {lean}`β`
+gives the slack $`\beta / (8n)` of Catoni's bound. -/
 private lemma inv_four_mul_mul_div_two (β : ℝ) :
     ((4 * n : ℝ≥0)⁻¹ : ℝ≥0) * β / 2 = β / (8 * n) := by
   push_cast
   ring
 
-/-- **Catoni's bound.** For a jointly measurable loss with values in `[0, 1]`, a prior `π`, a
-sample of size `n ≠ 0` drawn from the product of `P`, an inverse temperature `β > 0` and `δ > 0`,
-the samples on which some posterior `ρ` of finite relative entropy to `π` has
-`r(ρ) + β / (8n) + (KL(ρ‖π) + log (1 / δ)) / β < R(ρ)` have outer probability at most `δ`, where
-`R(ρ)` and `r(ρ)` are the risk and the empirical risk averaged over `ρ`. -/
+/-- *Catoni's bound.* For a jointly measurable loss with values in $`[0, 1]`, a prior {lean}`π`, a
+sample of size $`n \ne 0` drawn from the product of {lean}`P`, an inverse temperature $`\beta > 0`
+and $`\delta > 0`, the samples on which some posterior $`\rho` of finite relative entropy to
+{lean}`π` has
+$`r(\rho) + \beta / (8n) + (\operatorname{KL}(\rho \| \pi) + \log (1 / \delta)) / \beta < R(\rho)`
+have outer probability at most {lean}`δ`, where $`R(\rho)` and $`r(\rho)` are the risk and the
+empirical risk averaged over $`\rho`. -/
 theorem catoni_bound (hn : n ≠ 0) (hℓ : Measurable (uncurry ℓ)) (hb : ∀ θ z, ℓ θ z ∈ Icc 0 1)
     {β : ℝ} (hβ : 0 < β) {δ : ℝ} (hδ : 0 < δ) :
     Measure.pi (fun _ : Fin n ↦ P) {S | ∃ ρ : Measure Θ, IsProbabilityMeasure ρ ∧
@@ -96,11 +103,13 @@ theorem catoni_bound (hn : n ≠ 0) (hℓ : Measurable (uncurry ℓ)) (hb : ∀ 
     inv_four_mul_mul_div_two]
   linarith
 
-/-- **Catoni's bound for the empirical risk.** For a jointly measurable loss with values in
-`[0, 1]`, a prior `π`, a sample of size `n ≠ 0` drawn from the product of `P`, an inverse
-temperature `β > 0` and `δ > 0`, the samples on which some posterior `ρ` of finite relative entropy
-to `π` has `R(ρ) + β / (8n) + (KL(ρ‖π) + log (1 / δ)) / β < r(ρ)` have outer probability at most
-`δ`, where `R(ρ)` and `r(ρ)` are the risk and the empirical risk averaged over `ρ`. -/
+/-- *Catoni's bound for the empirical risk.* For a jointly measurable loss with values in $`[0, 1]`,
+a prior {lean}`π`, a sample of size $`n \ne 0` drawn from the product of {lean}`P`, an inverse
+temperature $`\beta > 0` and $`\delta > 0`, the samples on which some posterior $`\rho` of finite
+relative entropy to {lean}`π` has
+$`R(\rho) + \beta / (8n) + (\operatorname{KL}(\rho \| \pi) + \log (1 / \delta)) / \beta < r(\rho)`
+have outer probability at most {lean}`δ`, where $`R(\rho)` and $`r(\rho)` are the risk and the
+empirical risk averaged over $`\rho`. -/
 theorem catoni_bound_empiricalRisk (hn : n ≠ 0) (hℓ : Measurable (uncurry ℓ))
     (hb : ∀ θ z, ℓ θ z ∈ Icc 0 1) {β : ℝ} (hβ : 0 < β) {δ : ℝ} (hδ : 0 < δ) :
     Measure.pi (fun _ : Fin n ↦ P) {S | ∃ ρ : Measure Θ, IsProbabilityMeasure ρ ∧
@@ -120,7 +129,7 @@ theorem catoni_bound_empiricalRisk (hn : n ≠ 0) (hℓ : Measurable (uncurry �
     inv_four_mul_mul_div_two]
   linarith
 
-/-- Catoni's exponential moment bound for a loss with values in `[0, 1]`, as a lower integral,
+/-- Catoni's exponential moment bound for a loss with values in $`[0, 1]`, as a lower integral,
 the form the change of measure inequality takes. -/
 private lemma lintegral_exp_mul_catoniPhi_risk_sub_empiricalRisk_le (hℓ : Measurable (uncurry ℓ))
     (hb : ∀ θ z, ℓ θ z ∈ Icc 0 1) (θ : Θ) (β : ℝ) :
@@ -137,13 +146,13 @@ private lemma lintegral_exp_mul_catoniPhi_risk_sub_empiricalRisk_le (hℓ : Meas
     · linarith [empiricalRisk_le_one (fun z ↦ (hb θ z).2) S]
     · linarith [empiricalRisk_nonneg (fun z ↦ (hb θ z).1) S]
 
-/-- **Catoni's bound for Bernoulli exponential moments.** For a jointly measurable loss with
-values in `[0, 1]`, a prior `π`, a sample of size `n ≠ 0` drawn from the product of `P`, an inverse
-temperature `β > 0` and `δ > 0`, the samples on which some posterior `ρ` of finite relative entropy
-to `π` has
-`(1 − exp (−(β / n) r(ρ) − (KL(ρ‖π) + log (1 / δ)) / n)) / (1 − exp (−β / n)) < R(ρ)` have outer
-probability at most `δ`, where `R(ρ)` and `r(ρ)` are the risk and the empirical risk averaged over
-`ρ`. -/
+/-- *Catoni's bound for Bernoulli exponential moments.* For a jointly measurable loss with values in
+$`[0, 1]`, a prior {lean}`π`, a sample of size $`n \ne 0` drawn from the product of {lean}`P`, an
+inverse temperature $`\beta > 0` and $`\delta > 0`, the samples on which some posterior $`\rho` of
+finite relative entropy to {lean}`π` has
+$`(1 - \exp (-(\beta / n) r(\rho) - (\operatorname{KL}(\rho \| \pi) + \log (1 / \delta)) / n)) / (1 - \exp (-\beta / n)) < R(\rho)`
+have outer probability at most {lean}`δ`, where $`R(\rho)` and $`r(\rho)` are the risk and the
+empirical risk averaged over $`\rho`. -/
 theorem catoni_bernoulli_bound (hn : n ≠ 0) (hℓ : Measurable (uncurry ℓ))
     (hb : ∀ θ z, ℓ θ z ∈ Icc 0 1) {β : ℝ} (hβ : 0 < β) {δ : ℝ} (hδ : 0 < δ) :
     Measure.pi (fun _ : Fin n ↦ P) {S | ∃ ρ : Measure Θ, IsProbabilityMeasure ρ ∧

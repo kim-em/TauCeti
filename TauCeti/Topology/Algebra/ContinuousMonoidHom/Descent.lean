@@ -7,22 +7,25 @@ module
 
 public import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of continuous group homomorphisms
 
 A continuous group homomorphism descends through a quotient map precisely when its kernel contains
 the kernel of the quotient homomorphism. The construction uses
-`ContinuousMonoidHom.quotientLift` on the kernel quotient and Mathlib's
-`QuotientGroup.quotientKerEquivOfSurjective` to identify that quotient with the target. The
+{name}`ContinuousMonoidHom.quotientLift` on the kernel quotient and Mathlib's
+{name}`QuotientGroup.quotientKerEquivOfSurjective` to identify that quotient with the target. The
 quotient-map hypothesis ensures that the descended homomorphism is continuous.
 
 ## Main results
 
-* `ContinuousMonoidHom.liftOfIsQuotientMap` descends a continuous homomorphism through a quotient
-  homomorphism.
-* `ContinuousMonoidHom.homEquivOfIsQuotientMap` identifies continuous homomorphisms out of the
-  quotient with continuous homomorphisms upstairs that kill the quotient kernel.
+* {forward}`ContinuousMonoidHom.liftOfIsQuotientMap` descends a continuous homomorphism through a
+  quotient homomorphism.
+* {forward}`ContinuousMonoidHom.homEquivOfIsQuotientMap` identifies continuous homomorphisms out of
+  the quotient with continuous homomorphisms upstairs that kill the quotient kernel.
 -/
 
 public section

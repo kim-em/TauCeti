@@ -11,50 +11,54 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.Topology.Algebra.Group.Generation.Basic
 import TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open subgroups of a topologically finitely generated compact group
 
-A topologically finitely generated compact group has, for each `n`, only finitely many open
-subgroups of index `n`. The reason is the permutation representation: an open subgroup `U` of
-index `n` makes `G` act on the `n`-element coset space `G ⧸ U`, and `U` is recovered from that
-action as the stabilizer of the trivial coset. Transporting the coset space to `Fin n` turns the
-action into a homomorphism `G →* Equiv.Perm (Fin n)` whose kernel, the normal core of `U`, is open;
-and a topologically finitely generated group admits only finitely many homomorphisms with open
-kernel into a fixed finite group
-(`TauCeti.IsTopologicallyFinitelyGenerated.finite_monoidHom_isOpen_ker`).
+A topologically finitely generated compact group has, for each $`n`, only finitely many open
+subgroups of index $`n`. The reason is the permutation representation: an open subgroup $`U` of
+index $`n` makes $`G` act on the $`n`-element coset space $`G / U`, and $`U` is recovered from that
+action as the stabilizer of the trivial coset. Transporting the coset space to {forward_lean}`Fin n`
+turns the action into a homomorphism from $`G` to {forward_lean}`Equiv.Perm (Fin n)` whose
+kernel, the normal core of $`U`, is open; and a topologically finitely generated group admits
+only finitely many homomorphisms with open kernel into a fixed finite group
+({name}`TauCeti.IsTopologicallyFinitelyGenerated.finite_monoidHom_isOpen_ker`).
 
 Counting over all indices, the open subgroups then form a countable family, as do the open normal
 subgroups, and the latter can be arranged in a single descending sequence cofinal among them. That
-sequence is what lets an inverse-limit argument over the finite quotients be run along `ℕ`, using
-Mathlib's `IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed` in place of the
-directed form.
+sequence is what lets an inverse-limit argument over the finite quotients be run along
+$`\mathbb{N}`, using Mathlib's
+{name}`IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed` in place of the directed
+form.
 
-The same count has a rigidity consequence. A continuous surjective endomorphism `f` of `G` pulls
+The same count has a rigidity consequence. A continuous surjective endomorphism $`f` of $`G` pulls
 open subgroups back to open subgroups of the same index, injectively; on each of the finite fibers
-of the index an injective self-map is a bijection, so *every* open subgroup of `G` is a preimage
-`f ⁻¹' V`. This is the combinatorial half of the Hopf property of a topologically finitely
-generated profinite group.
+of the index an injective self-map is a bijection, so _every_ open subgroup of $`G` is a preimage
+{forward_lean}`f ⁻¹' V`. This is the combinatorial half of the Hopf property of a topologically
+finitely generated profinite group.
 
-Only compactness of `G` is used, never total disconnectedness: for a connected compact group the
-statements below are trivial, since `⊤` is then the one open subgroup. The intended case is of
+Only compactness of $`G` is used, never total disconnectedness: for a connected compact group the
+statements below are trivial, since $`\top` is then the one open subgroup. The intended case is of
 course a profinite group, where the open subgroups carry all the information.
 
 ## Main results
 
-* `TauCeti.IsTopologicallyFinitelyGenerated.finite_openSubgroup_index_eq`: finitely many open
-  subgroups of each index.
-* `TauCeti.IsTopologicallyFinitelyGenerated.openSubgroup_comap_surjective`: every open subgroup
-  is the preimage of an open subgroup along a continuous surjective endomorphism.
-* `TauCeti.IsTopologicallyFinitelyGenerated.countable_openSubgroup`,
-  `TauCeti.IsTopologicallyFinitelyGenerated.countable_openNormalSubgroup`: countably many open
-  subgroups, and countably many open normal subgroups.
-* `TauCeti.IsTopologicallyFinitelyGenerated.exists_antitone_openNormalSubgroup_cofinal`: a
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.finite_openSubgroup_index_eq`: finitely many
+  open subgroups of each index.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.openSubgroup_comap_surjective`: every open
+  subgroup is the preimage of an open subgroup along a continuous surjective endomorphism.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.countable_openSubgroup`,
+  {forward}`TauCeti.IsTopologicallyFinitelyGenerated.countable_openNormalSubgroup`: countably many
+  open subgroups, and countably many open normal subgroups.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.exists_antitone_openNormalSubgroup_cofinal`: a
   descending sequence of open normal subgroups cofinal among them.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.5.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.5.
 -/
 
 public section
@@ -65,10 +69,10 @@ namespace IsTopologicallyFinitelyGenerated
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- **A topologically finitely generated group has finitely many open subgroups of each nonzero
-index.** An open subgroup of index `n` is the stabilizer of the trivial coset for the action of
-`G` on its `n` cosets, so it is determined by that action together with the trivial coset; both
-range over finite sets once the coset space is transported to `Fin n`. -/
+/-- *A topologically finitely generated group has finitely many open subgroups of each nonzero
+index.* An open subgroup of index {lean}`n` is the stabilizer of the trivial coset for the action of
+{lean}`G` on its {lean}`n` cosets, so it is determined by that action together with the trivial
+coset; both range over finite sets once the coset space is transported to {lean}`Fin n`. -/
 theorem finite_openSubgroup_index_eq_of_ne_zero (hG : IsTopologicallyFinitelyGenerated G)
     (n : ℕ) (hn : n ≠ 0) :
     Finite {U : OpenSubgroup G // (U : Subgroup G).index = n} := by
@@ -108,8 +112,8 @@ theorem finite_openSubgroup_index_eq_of_ne_zero (hG : IsTopologicallyFinitelyGen
 
 variable [CompactSpace G]
 
-/-- **A topologically finitely generated compact group has finitely many open subgroups of each
-index.** This includes index zero, whose fiber is empty because open subgroups of a compact group
+/-- *A topologically finitely generated compact group has finitely many open subgroups of each
+index.* This includes index zero, whose fiber is empty because open subgroups of a compact group
 have finite index. -/
 theorem finite_openSubgroup_index_eq (hG : IsTopologicallyFinitelyGenerated G) (n : ℕ) :
     Finite {U : OpenSubgroup G // (U : Subgroup G).index = n} := by
@@ -119,9 +123,10 @@ theorem finite_openSubgroup_index_eq (hG : IsTopologicallyFinitelyGenerated G) (
     infer_instance
   · exact hG.finite_openSubgroup_index_eq_of_ne_zero n hn
 
-/-- **Pulling back open subgroups along a continuous surjective endomorphism is surjective.** If
-`f : G →* G` is continuous and surjective, every open subgroup of a topologically finitely
-generated compact group `G` is of the form `f ⁻¹' V` for an open subgroup `V`. -/
+/-- *Pulling back open subgroups along a continuous surjective endomorphism is surjective.* If
+{lean}`f : G →* G` is continuous and surjective, every open subgroup of a topologically finitely
+generated compact group {lean}`G` is of the form {forward_lean}`f ⁻¹' V` for an open subgroup $`V`.
+-/
 theorem openSubgroup_comap_surjective (hG : IsTopologicallyFinitelyGenerated G) {f : G →* G}
     (hf : Continuous f) (hsurj : Function.Surjective f) :
     Function.Surjective fun V : OpenSubgroup G ↦ V.comap f hf := by
@@ -159,7 +164,7 @@ theorem countable_openNormalSubgroup (hG : IsTopologicallyFinitelyGenerated G) :
   exact Function.Injective.countable (f := fun N : OpenNormalSubgroup G ↦ N.toOpenSubgroup)
     fun N M h ↦ OpenNormalSubgroup.toSubgroup_injective (congrArg OpenSubgroup.toSubgroup h)
 
-/-- **A cofinal descending sequence of open normal subgroups.** In a topologically finitely
+/-- *A cofinal descending sequence of open normal subgroups.* In a topologically finitely
 generated compact group the open normal subgroups, being countable and closed under binary
 infima, are refined by a single antitone sequence. This is what turns an inverse-limit argument
 over the finite quotients into a statement about a sequence. -/

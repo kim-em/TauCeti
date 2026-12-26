@@ -13,15 +13,17 @@ import TauCeti.Analysis.Real.Sqrt
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.Statistics.HighDimensional.Lasso.NoiseEvent
 
+set_option doc.verso true
+
 /-!
 # The on-support radius for lasso support recovery
 
-Take `X` to be the design restricted to the true support, of size `s`, and `G = XᵀX/n`.
-The coordinatewise error radius in the primal–dual witness argument has two terms:
-the absolute value of the noise `G⁻¹Xᵀε/n` and the penalty level times the absolute row sum
-of `G⁻¹`. A lower eigenvalue bound `c` controls both. Applying the lasso noise inequality
-`TauCeti.measure_lassoNoiseEvent_ge_of_isSubgaussianVector` to the dual design `X G⁻¹`
-uses the inverse diagonal bound `1/c` rather than the square of a row-sum bound.
+Take $`X` to be the design restricted to the true support, of size $`s`, and $`G = X^TX/n`. The
+coordinatewise error radius in the primal–dual witness argument has two terms: the absolute value of
+the noise $`G^{-1}X^T\varepsilon/n` and the penalty level times the absolute row sum of $`G^{-1}`. A
+lower eigenvalue bound $`c` controls both. Applying the lasso noise inequality
+{name}`TauCeti.measure_lassoNoiseEvent_ge_of_isSubgaussianVector` to the dual design $`X G^{-1}`
+uses the inverse diagonal bound $`1/c` rather than the square of a row-sum bound.
 
 This is the on-support estimate of M. J. Wainwright, *High-Dimensional Statistics: A
 Non-Asymptotic Viewpoint* (2019), Theorem 7.21 and Corollary 7.22, pp. 220–221. It does not
@@ -46,10 +48,11 @@ private lemma dualDesign_threshold_le {n : ℕ} {c δ : ℝ} (hc : 0 ≤ c) (hδ
   gcongr
   exact (Real.sqrt_add_le_add_sqrt _ _).trans_eq (congrArg (_ + ·) (Real.sqrt_sq hδ))
 
-/-- With probability at least `1 - 2 exp(-nδ²/2)`, all on-support radii are bounded by
-`σ / √c * (√(2 log s / n) + δ) + λ √s / c`, simultaneously for every nonnegative penalty
-level `λ`. Taking `λ = 0` bounds the noise term alone. Here `X` has just the `s` active
-columns, and the lower eigenvalue bound is stated as a quadratic form inequality. -/
+/-- With probability at least $`1 - 2 \exp(-n\delta^2/2)`, all on-support radii are bounded by
+$`\sigma / \sqrt{c} \cdot (\sqrt{2 \log s / n} + \delta) + \lambda \sqrt{s} / c`, simultaneously for
+every nonnegative penalty level $`\lambda`. Taking $`\lambda = 0` bounds the noise term alone. Here
+{lean}`X` has just the $`s` active columns, and the lower eigenvalue bound is stated as a quadratic
+form inequality. -/
 theorem measure_abs_inv_mulVec_add_mul_sum_abs_inv_le_ge {n : ℕ} {ι Ω : Type*}
     [Fintype ι] [DecidableEq ι]
     [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Matrix (Fin n) ι ℝ}

@@ -9,27 +9,30 @@ public import TauCeti.NumberTheory.Padics.TwistedUnits
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.CharacterDivision
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.RelatorClass
 
+set_option doc.verso true
+
 /-!
 # Factoring a dyadic normal-form relator by a prescribed orientation generator
 
-Let `χ : G → ℤ₂ˣ` be a continuous character of a pro-`2` group and `E = (ker χ)^{ab}`,
-with the completed conjugation action of `Λ = ℤ₂[[G / ker χ]]`. For a dyadic even-rank
-normal-form word, its class in `E` is a sum of two terms with coefficients
-`1 + a + [x₂]⁻¹` and `2^g - 1 + [x₄]⁻¹`. When the marked character values satisfy
-`χ(x₂)(1 + a) = -1` and `χ(x₄)(1 - 2^g) = 1`, both coefficients vanish along the character.
+Let $`\chi : G \to \mathbb{Z}_2^x` be a continuous character of a pro-$`2` group and
+$`E = (\ker \chi)^{ab}`, with the completed conjugation action of
+$`\Lambda = \mathbb{Z}_2[[G / \ker \chi]]`. For a dyadic even-rank normal-form word, its class in
+$`E` is a sum of two terms with coefficients $`1 + a + [x_2]^{-1}` and $`2^g - 1 + [x_4]^{-1}`. When
+the marked character values satisfy $`\chi(x_2)(1 + a) = -1` and $`\chi(x_4)(1 - 2^g) = 1`, both
+coefficients vanish along the character.
 
-If `χ(y)` generates the image of `χ` topologically and has value `-b`, both coefficients
-are divisible by `b + [y]`. Consequently the relator class is `(b + [y]) • z` for some
-`z ∈ E`. Taking `b = 1 + 2^f` gives the multiplier in Labute's Theorem 5 for the branch
-with procyclic orientation image. The tuple need not generate `G`, and the argument needs
+If $`\chi(y)` generates the image of $`\chi` topologically and has value $`-b`, both coefficients
+are divisible by $`b + [y]`. Consequently the relator class is $`(b + [y]) \cdot z` for some
+$`z \in E`. Taking $`b = 1 + 2^f` gives the multiplier in Labute's Theorem 5 for the branch
+with procyclic orientation image. The tuple need not generate $`G`, and the argument needs
 neither freeness nor a Demushkin hypothesis.
 
-We use the conjugation convention `[y] • [x] = [y x y⁻¹]`. Labute uses inverse conjugation;
+We use the conjugation convention $`[y] \cdot [x] = [y x y^{-1}]`. Labute uses inverse conjugation;
 his generator in the power-series coordinate is therefore the inverse of the one used here.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), §4.1,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), §4.1,
   pp. 122–123, Theorem 5.
 -/
 
@@ -43,7 +46,7 @@ include hG
 
 /-- The class of the dyadic even-rank normal-form word is divisible, in the abelianized
 character kernel, by the coefficient attached to any topological generator of the character
-image. For `b = 1 + 2^f` this is the normal-form factorization in Labute's Theorem 5. -/
+image. For $`b = 1 + 2^f` this is the normal-form factorization in Labute's Theorem 5. -/
 theorem exists_ofMul_mk_demushkinWordTwoEven_ker_eq_smul_of_range (a g : ℕ) {n : ℕ}
     (hn : 3 < n) {x : ℕ → G}
     (hx : ∀ i, i ≠ 1 → i ≠ 3 → i < 2 * (n / 2) → χ (x i) = 1)
@@ -90,9 +93,9 @@ theorem exists_ofMul_mk_demushkinWordTwoEven_ker_eq_smul_of_range (a g : ℕ) {n
     ← hc₁, ← hc₃]
   simp only [map_add, map_sub, map_pow, map_natCast, map_ofNat, map_one]
 
-/-- The normal-form case of Labute's Theorem 5, with the prescribed multiplier
-`(1 + 2^f) + [y]` and the orientation image `U^[f]`. The image equation guarantees that every
-`y` with character value `-(1 + 2^f)` is a topological generator modulo the character kernel. -/
+/-- The normal-form case of Labute's Theorem 5, with the prescribed multiplier $`(1 + 2^f) + [y]`
+and the orientation image $`U^f`. The image equation guarantees that every {lean}`y` with character
+value $`-(1 + 2^f)` is a topological generator modulo the character kernel. -/
 theorem exists_ofMul_mk_demushkinWordTwoEven_ker_eq_smul_of_range_eq_procyclicClosure
     (a g : ℕ) {n : ℕ} (hn : 3 < n) {x : ℕ → G}
     (hx : ∀ i, i ≠ 1 → i ≠ 3 → i < 2 * (n / 2) → χ (x i) = 1)

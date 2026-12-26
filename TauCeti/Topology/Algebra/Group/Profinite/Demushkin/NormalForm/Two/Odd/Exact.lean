@@ -9,55 +9,64 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.CupSquare
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.NeTwo
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Odd.Approximation
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labute's normal form for the dyadic Demushkin groups of odd rank
 
-Let `F = freeProP 2 (Fin n)` be the free pro-`2` group on an odd number `n` of generators and let
-`r ∈ Φ(F)` be a relator presenting a Demushkin group `G = ⟨x₁, …, x_n ∣ r⟩`. Since `n` is odd, the
-cup form of `G` is not alternating and `q(G) = 2`. Labute's Theorem 3 says that a continuous
-automorphism of `F` carries `r` to one of the words
+Let {forward_lean (ns := TauCeti.IsDemushkin)}`F = freeProP 2 (Fin n)` be the free pro-$`2` group on
+an odd number $`n` of generators and let $`r \in \Phi(F)` be a relator presenting a Demushkin group
+$`G = \langle x_1, \ldots, x_n \mid r\rangle`. Since $`n` is odd, the cup form of $`G` is not
+alternating and $`q(G) = 2`. Labute's Theorem 3 says that a continuous automorphism of $`F` carries
+$`r` to one of the words
 
-  `x₁² x₂^{2^f} (x₂, x₃)(x₄, x₅) ⋯ (x_{n-1}, x_n)`, `2 ≤ f < ∞`, or
-  `x₁² (x₂, x₃)(x₄, x₅) ⋯ (x_{n-1}, x_n)`, the value `f = ∞`,
+  $`x_1^2 x_2^{2^f} (x_2, x_3)(x_4, x_5) \cdots (x_{n-1}, x_n)`, $`2 \le f < \infty`, or
+  $`x_1^2 (x_2, x_3)(x_4, x_5) \cdots (x_{n-1}, x_n)`, the value $`f = \infty`,
 
-so that `G` is presented by that word. This file proves it, by Labute's route (pp. 118–119). The
-normal form modulo `λ_2(F)` carries the class of `r` to that of the level-`∞` word
-(`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop`), the
-successive approximation with tails carries `r` itself to the intermediate form
-`x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n) t₂ ⋯ t_n`, with `t_i = x_i^{a_i}` a `2`-adic power of `x_i` whose
-exponent `a_i ∈ ℤ_2` is divisible by `4`
-(`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordTwoOddTop_mul_padicPow`). At
-rank `n = 1` there is no tail: the intermediate form is already `x₁²`, the level-`∞` word, and the
-theorem is proved. For `n > 1`, the tail relator `r' = (x₂, x₃) ⋯ (x_{n-1}, x_n) t₂ ⋯ t_n` is a
-word in `x₂, …, x_n` alone. Read in the free pro-`2` group on those `n - 1 ≥ 2` generators, `r'`
-has the class of `(x₂, x₃) ⋯ (x_{n-1}, x_n)` in `gr_1`, so it presents a Demushkin group whose
-`q`-invariant is not `2`, and the normal-form theorem for `q ≠ 2`
-(`freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne`) carries `r'`
-to `x₂^{q'} (x₂, x₃) ⋯ (x_{n-1}, x_n)` with `q' = 0` or `q' = 2^f`, `f ≥ 2`. Extending that
-automorphism to `F` by fixing `x₁` (`TauCeti.freeProP.finSuccExtend`) gives the theorem.
+so that $`G` is presented by that word. This file proves it, by Labute's route (pp. 118–119). The
+normal form modulo $`\lambda_2(F)` carries the class of $`r` to that of the level-$`\infty` word
+({name}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop`),
+the successive approximation with tails carries $`r` itself to the intermediate form
+$`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n) t_2 \cdots t_n`, with $`t_i = x_i^{a_i}` a $`2`-adic power
+of $`x_i` whose exponent $`a_i \in \mathbb{Z}_2` is divisible by $`4`
+({name}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordTwoOddTop_mul_padicPow`).
+At rank $`n = 1` there is no tail: the intermediate form is already $`x_1^2`, the level-$`\infty`
+word, and the theorem is proved. For $`n > 1`, the tail relator
+$`r' = (x_2, x_3) \cdots (x_{n-1}, x_n) t_2 \cdots t_n` is a word in $`x_2, \ldots, x_n` alone. Read
+in the free pro-$`2` group on those $`n - 1 \ge 2` generators, $`r'` has the class of
+$`(x_2, x_3) \cdots (x_{n-1}, x_n)` in $`gr_1`, so it presents a Demushkin group whose
+$`q`-invariant is not $`2`, and the normal-form theorem for $`q \ne 2`
+({name (full := TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne)}`freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne`)
+carries $`r'` to $`x_2^{q'} (x_2, x_3) \cdots (x_{n-1}, x_n)` with $`q' = 0` or $`q' = 2^f`,
+$`f \ge 2`. Extending that automorphism to $`F` by fixing $`x_1`
+({name}`TauCeti.freeProP.finSuccExtend`) gives the theorem.
 
-The level `f` is an invariant of `G`, the level of the image `{±1} × U^(f)` of its canonical
-character; this file proves only the existence of the normal form, and does not identify `f`.
+The level $`f` is an invariant of $`G`, the level of the image $`\{\pm 1\} \times U^{(f)}` of its
+canonical character; this file proves only the existence of the normal form, and does not identify
+$`f`.
 
 ## Main results
 
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordTwoOdd_of_odd`: **Labute's
-  Theorem 3 for `q = 2` and odd rank**: a relator in `Φ(F)` presenting a Demushkin group on an odd
-  number of generators is carried by a continuous automorphism of `F` to
-  `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` or to `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)` for some `f ≥ 2`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_presentedProP_demushkinWordTwoOdd_of_odd` and its
-  intrinsic form
-  `IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordTwoOdd_of_odd_demushkinRank`:
-  a Demushkin group at `p = 2` of odd rank `n` is topologically isomorphic to
-  `⟨x₁, …, x_n ∣ x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)⟩` or to
-  `⟨x₁, …, x_n ∣ x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)⟩` for some `f ≥ 2`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordTwoOdd_of_odd`:
+  *Labute's Theorem 3 for $`q = 2` and odd rank*: a relator in $`\Phi(F)` presenting a Demushkin
+  group on an odd number of generators is carried by a continuous automorphism of $`F` to
+  $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` or to
+  $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)` for some $`f \ge 2`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_presentedProP_demushkinWordTwoOdd_of_odd` and
+  its intrinsic form
+  {forward (full := TauCeti.IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordTwoOdd_of_odd_demushkinRank)}`IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordTwoOdd_of_odd_demushkinRank`:
+  a Demushkin group at $`p = 2` of odd rank $`n` is topologically isomorphic to
+  $`\langle x_1, \ldots, x_n \mid x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)\rangle` or to
+  $`\langle x_1, \ldots, x_n \mid x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)\rangle` for some
+  $`f \ge 2`.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §3,
+* J. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §3,
   Theorem 3, case (2).
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §4.5.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §4.5.
 -/
 
 public section
@@ -70,12 +79,13 @@ namespace freeProP
 
 variable {m : ℕ}
 
-/-- **The intermediate form is `x₁²` times the tail relator read on `x₂, …, x_n`.** For a family
-`t_i` in the closed subgroups generated by the generators `x_i` of the free pro-`2` group on
-`2m + 1` generators, the intermediate form `x₁² (x₂, x₃) ⋯ (x_{2m}, x_{2m+1}) t₂ ⋯ t_{2m+1}` is
-`x₁²` times the image under `freeProP.map Fin.succ` of the tail relator
-`(x₁, x₂) ⋯ (x_{2m-1}, x_{2m}) t'₁ ⋯ t'_{2m}` of the free pro-`2` group on `2m` generators, where
-`t'_j` is the retraction of `t_{j+1}`. -/
+/-- *The intermediate form is $`x_1^2` times the tail relator read on $`x_2, \ldots, x_n`.* For a
+family $`t_i` in the closed subgroups generated by the generators $`x_i` of the free pro-$`2` group
+on $`2m + 1` generators, the intermediate form
+$`x_1^2 (x_2, x_3) \cdots (x_{2m}, x_{2m+1}) t_2 \cdots t_{2m+1}` is $`x_1^2` times the image under
+{lean}`freeProP.map Fin.succ` of the tail relator
+$`(x_1, x_2) \cdots (x_{2m-1}, x_{2m}) t'_1 \cdots t'_{2m}` of the free pro-$`2` group on $`2m`
+generators, where $`t'_j` is the retraction of $`t_{j+1}`. -/
 private theorem demushkinWordTwoOddTop_mul_prod_tail_eq
     (t : Fin (2 * m + 1) → freeProP 2 (Fin (2 * m + 1)))
     (ht : ∀ i, t i ∈ (Subgroup.closure {of i}).topologicalClosure) :
@@ -96,10 +106,11 @@ private theorem demushkinWordTwoOddTop_mul_prod_tail_eq
   · simp only [List.finRange_succ, List.tail_cons, List.map_map, map_list_prod, Function.comp_def,
       h]
 
-/-- **The intermediate form of the relator.** For a relator `r ∈ Φ(F)` of the free pro-`2` group on
-an odd number `n` of generators presenting a Demushkin group, a continuous automorphism of `F`
-carries `r` to `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n) t₂ ⋯ t_n`, where each tail `t_i` is a `2`-adic power
-of `x_i` lying in the closed subgroup generated by `x_i` and in `λ_2(F)`. -/
+/-- *The intermediate form of the relator.* For a relator $`r \in \Phi(F)` of the free pro-$`2`
+group on an odd number {lean}`n` of generators presenting a Demushkin group, a continuous
+automorphism of $`F` carries {lean}`r` to $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n) t_2 \cdots t_n`,
+where each tail $`t_i` is a $`2`-adic power of $`x_i` lying in the closed subgroup generated by
+$`x_i` and in $`\lambda_2(F)`. -/
 private theorem exists_continuousMulEquiv_apply_eq_demushkinWordTwoOddTop_mul_tail {n : ℕ}
     (hn : Odd n) {r : freeProP 2 (Fin n)} (hr : r ∈ proPFrattini 2 (freeProP 2 (Fin n)))
     (hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r})) :
@@ -134,11 +145,12 @@ private theorem exists_continuousMulEquiv_apply_eq_demushkinWordTwoOddTop_mul_ta
     (padicPow_mem_pLowerCentralSeries_iff i (a i) 2).2 (h4 ▸ ha i)
   exact ⟨e₀.trans e₁, t, ht, ht2, he₁⟩
 
-/-- **Labute's normal form for `q = 2` and odd rank** (Labute, Theorem 3, case (2)). Let
-`r ∈ Φ(F)` be a relator of the free pro-`2` group on an odd number `n` of generators presenting a
-Demushkin group `G = ⟨x₁, …, x_n ∣ r⟩`. Then a continuous automorphism of `F` carries `r` either to
-`x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)`, Labute's level `f = ∞`, or to
-`x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)` for some `f ≥ 2`. -/
+/-- *Labute's normal form for $`q = 2` and odd rank* (Labute, Theorem 3, case (2)). Let
+$`r \in \Phi(F)` be a relator of the free pro-$`2` group on an odd number {lean}`n` of generators
+presenting a Demushkin group $`G = \langle x_1, \ldots, x_n \mid r\rangle`. Then a continuous
+automorphism of $`F` carries {lean}`r` either to $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)`, Labute's
+level $`f = \infty`, or to $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)` for some $`f \ge 2`.
+-/
 theorem exists_continuousMulEquiv_apply_eq_demushkinWordTwoOdd_of_odd {n : ℕ} (hn : Odd n)
     {r : freeProP 2 (Fin n)} (hr : r ∈ proPFrattini 2 (freeProP 2 (Fin n)))
     (hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r})) :
@@ -175,11 +187,12 @@ theorem exists_continuousMulEquiv_apply_eq_demushkinWordTwoOdd_of_odd {n : ℕ} 
   · exact Or.inl (demushkinWordTwoOddTop_eq_sq_mul_demushkinWordNeTwo m _).symm
   · exact Or.inr ⟨k, hk, (demushkinWordTwoOdd_eq_sq_mul_demushkinWordNeTwo k m _).symm⟩
 
-/-- **Labute's normal form for a one-relator Demushkin group of odd rank.** Let `r ∈ Φ(F)` be a
-relator of the free pro-`2` group on an odd number `n` of generators presenting a Demushkin group.
-Then `⟨x₁, …, x_n ∣ r⟩` is topologically isomorphic to
-`⟨x₁, …, x_n ∣ x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)⟩` or to
-`⟨x₁, …, x_n ∣ x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)⟩` for some `f ≥ 2`. -/
+/-- *Labute's normal form for a one-relator Demushkin group of odd rank.* Let $`r \in \Phi(F)` be a
+relator of the free pro-$`2` group on an odd number {lean}`n` of generators presenting a Demushkin
+group. Then $`\langle x_1, \ldots, x_n \mid r\rangle` is topologically isomorphic to
+$`\langle x_1, \ldots, x_n \mid x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)\rangle` or to
+$`\langle x_1, \ldots, x_n \mid x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)\rangle` for some
+$`f \ge 2`. -/
 theorem exists_continuousMulEquiv_presentedProP_demushkinWordTwoOdd_of_odd {n : ℕ} (hn : Odd n)
     {r : freeProP 2 (Fin n)} (hr : r ∈ proPFrattini 2 (freeProP 2 (Fin n)))
     (hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r})) :
@@ -194,10 +207,12 @@ theorem exists_continuousMulEquiv_presentedProP_demushkinWordTwoOdd_of_odd {n : 
 
 end freeProP
 
-/-- **Labute's normal form for a Demushkin group of odd rank, intrinsic form** (Labute,
-Theorem 3, case (2)). A Demushkin group `G` at `p = 2` of odd rank `n = demushkinRank hG` is
-topologically isomorphic to `⟨x₁, …, x_n ∣ x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)⟩` or to
-`⟨x₁, …, x_n ∣ x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)⟩` for some `f ≥ 2`. -/
+/-- *Labute's normal form for a Demushkin group of odd rank, intrinsic form* (Labute, Theorem 3,
+case (2)). A Demushkin group {lean}`G` at $`p = 2` of odd rank $`n =` {lean}`demushkinRank hG` is
+topologically isomorphic to
+$`\langle x_1, \ldots, x_n \mid x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)\rangle` or to
+$`\langle x_1, \ldots, x_n \mid x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)\rangle` for some
+$`f \ge 2`. -/
 theorem IsDemushkin.exists_continuousMulEquiv_presentedProP_demushkinWordTwoOdd_of_odd_demushkinRank
     {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     [TotallyDisconnectedSpace G] (hG : IsDemushkin 2 G) (hn : Odd (demushkinRank hG)) :

@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.LabuteModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labute's module at the finite dyadic endpoint
 
-Let `F` be the free pro-`2` group on `x₁, …, x_n`, and read on `F` the standard orientation of
-the endpoint relator `x₁² (x₁, x₂) (x₃, x₄) ⋯ (x_{n-1}, x_n)`. The Demushkin (even-rank) case is
-that of even `n`, but the results here hold for every `1 < n`, so no parity hypothesis is imposed.
-The orientation is the `q = 2` instance of `TauCeti.orientationNeTwo`: it takes `x₂` to `-1`
-and kills every other generator, so its image is the finite group `{±1}`. Unlike the
-infinite-image normal forms, its kernel `X` is not an exponent sum kernel.
+Let $`F` be the free pro-$`2` group on $`x_1, \ldots, x_n`, and read on $`F` the standard
+orientation of the endpoint relator $`x_1^2 (x_1, x_2) (x_3, x_4) \cdots (x_{n-1}, x_n)`. The
+Demushkin (even-rank) case is that of even $`n`, but the results here hold for every $`1 < n`, so no
+parity hypothesis is imposed. The orientation is the $`q = 2` instance of
+{name}`TauCeti.orientationNeTwo`: it takes $`x_2` to $`-1` and kills every other generator, so its
+image is the finite group $`\{\pm 1\}`. Unlike the infinite-image normal forms, its kernel $`X` is
+not an exponent sum kernel.
 
-This file identifies `X` as the closed normal closure of `x₂²` and the generators other than
-`x₂` (`TauCeti.ker_orientationNeTwo_two_comp_mk`). Consequently Labute's module
-`E = X ⧸ (X, X)` is spanned over `Λ = ℤ_2[[F ⧸ X]]` by the classes of those elements
-(`TauCeti.span_topologicalAbelianization_ker_orientationNeTwo_two_comp_mk_eq_top`). This supplies
-the finite-image endpoint analogue of the kernel and spanning results in
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.LabuteModule.Basic` and is the
-relation-module input for the `f = ∞` endpoint of Labute's even-rank classification.
+This file identifies $`X` as the closed normal closure of $`x_2^2` and the generators other than
+$`x_2` ({forward}`TauCeti.ker_orientationNeTwo_two_comp_mk`). Consequently Labute's module
+$`E = X / (X, X)` is spanned over $`\Lambda = \mathbb{Z}_2[[F / X]]` by the classes of those
+elements
+({forward}`TauCeti.span_topologicalAbelianization_ker_orientationNeTwo_two_comp_mk_eq_top`). This
+supplies the finite-image endpoint analogue of the kernel and spanning results in
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.LabuteModule.Basic` and is
+the relation-module input for the $`f = \infty` endpoint of Labute's even-rank classification.
 
 ## Main results
 
-* `TauCeti.ker_orientationNeTwo_two_comp_mk`: the kernel of the endpoint orientation on `F` is
-  normally generated, topologically, by `x₂²` and the generators other than `x₂`.
-* `TauCeti.span_topologicalAbelianization_ker_orientationNeTwo_two_comp_mk_eq_top`: their classes
-  span Labute's module `E` over the completed group algebra.
+* {forward}`TauCeti.ker_orientationNeTwo_two_comp_mk`: the kernel of the endpoint orientation on
+  $`F` is normally generated, topologically, by $`x_2^2` and the generators other than $`x_2`.
+* {forward}`TauCeti.span_topologicalAbelianization_ker_orientationNeTwo_two_comp_mk_eq_top`: their
+  classes span Labute's module $`E` over the completed group algebra.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), §4,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), §4,
   pp. 121–122, and Theorem 6.
 -/
 
@@ -44,11 +49,11 @@ namespace TauCeti
 
 variable (n : ℕ)
 
-/-- **The kernel of the orientation at the finite dyadic endpoint.** For `1 < n`, the
-kernel on `F = freeProP 2 (Fin n)` of the character with `χ(x₂) = -1` and `χ(x_i) = 1` for
-`i ≠ 2` is the closed normal closure of `x₂²` and the other generators. The statement needs no
-parity condition on `n`; for even `n` it is Labute's `X = ker χ` for the even-rank endpoint
-`Im χ = {±1}`. -/
+/-- *The kernel of the orientation at the finite dyadic endpoint.* For $`1 < n`, the kernel on
+{forward_lean}`F = freeProP 2 (Fin n)` of the character with $`\chi(x_2) = -1` and $`\chi(x_i) = 1`
+for $`i \ne 2` is the closed normal closure of $`x_2^2` and the other generators. The statement
+needs no parity condition on {lean}`n`; for even {lean}`n` it is Labute's $`X = \ker \chi` for the
+even-rank endpoint $`\operatorname{Im} \chi = \{\pm 1\}`. -/
 theorem ker_orientationNeTwo_two_comp_mk (hn : 1 < n) :
     ((orientationNeTwo 2 n (-1) (by simp)).comp (presentedProP.mk 2 _)).toMonoidHom.ker =
       (Subgroup.normalClosure (insert (freeProPGen 2 n 1 ^ 2)
@@ -58,12 +63,12 @@ theorem ker_orientationNeTwo_two_comp_mk (hn : 1 < n) :
     (fun i hi ↦ orientationNeTwo_comp_mk_freeProPGen_of_ne 2 n (-1) _ hi) two_pos ?_
   simp [orientationNeTwo_presentedProPGen_one 2 n (-1) _ hn, ← orderOf_units]
 
-/-- **Labute's module at the finite dyadic endpoint is generated by the classes of `x₂²` and
-the generators other than `x₂`.** For `1 < n`, let `X` be the kernel on `F = freeProP 2 (Fin n)`
-of the character with `χ(x₂) = -1` and `χ(x_i) = 1` for `i ≠ 2`. Then `E = X^{ab}` is spanned
-over `Λ = ℤ_2[[F ⧸ X]]`, through conjugation, by the classes of `x₂²` and the `x_i`, `i ≠ 2`
-(Labute, §4, p. 121). No parity condition on `n` is needed; the even-rank endpoint is the case of
-even `n`. -/
+/-- *Labute's module at the finite dyadic endpoint is generated by the classes of $`x_2^2` and the
+generators other than $`x_2`.* For $`1 < n`, let $`X` be the kernel on
+{forward_lean}`F = freeProP 2 (Fin n)` of the character with $`\chi(x_2) = -1` and $`\chi(x_i) = 1`
+for $`i \ne 2`. Then $`E = X^{ab}` is spanned over $`\Lambda = \mathbb{Z}_2[[F / X]]`, through
+conjugation, by the classes of $`x_2^2` and the $`x_i`, $`i \ne 2` (Labute, §4, p. 121). No parity
+condition on {lean}`n` is needed; the even-rank endpoint is the case of even {lean}`n`. -/
 theorem span_topologicalAbelianization_ker_orientationNeTwo_two_comp_mk_eq_top (hn : 1 < n) :
     haveI := ((orientationNeTwo 2 n (-1) (by simp)).comp (presentedProP.mk 2 _)).isClosed_ker
     letI := ((isProP_freeProP 2 (Fin n)).topologicalAbelianization

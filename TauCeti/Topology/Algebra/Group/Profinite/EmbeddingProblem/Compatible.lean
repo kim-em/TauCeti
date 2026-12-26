@@ -10,13 +10,15 @@ import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import Mathlib.Order.DirectedInverseSystem
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Level
 
+set_option doc.verso true
+
 /-!
 # Transition maps between finite solutions
 
 Solutions at a finer quotient restrict to solutions at a coarser quotient.
-If `G` solves finite embedding problems with `p`-group kernel, every coarse
+If $`G` solves finite embedding problems with $`p`-group kernel, every coarse
 solution has a fine lift. This statement does not require finite generation
-of `G`; finiteness of the solution sets is a separate hypothesis for a
+of $`G`; finiteness of the solution sets is a separate hypothesis for a
 subsequent compactness argument.
 -/
 
@@ -30,14 +32,14 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
 variable {A : Type v} [Group A] [TopologicalSpace A] [IsTopologicalGroup A] [CompactSpace A]
 variable {B : Type w} [Group B] [TopologicalSpace B] [IsTopologicalGroup B] [T2Space B]
 
-/-- The image of an open normal subgroup under `α` is monotone in the subgroup. -/
+/-- The image of an open normal subgroup under {lean}`α` is monotone in the subgroup. -/
 theorem levelImage_mono (α : A →ₜ* B) (hα : Function.Surjective α) :
     Monotone (levelImage α hα) := by
   intro V U h
   rw [← OpenNormalSubgroup.toSubgroup_le, levelImage_toSubgroup, levelImage_toSubgroup]
   exact Subgroup.map_mono h
 
-/-- Restrict a solution at `V` to the coarser quotient at `U`. -/
+/-- Restrict a solution at {lean}`V` to the coarser quotient at {lean}`U`. -/
 def levelSolutionMap (α : A →ₜ* B) (hα : Function.Surjective α) (f : G →ₜ* B)
     {V U : OpenNormalSubgroup A} (hVU : V ≤ U) (β : LevelSolution α hα f V) :
     LevelSolution α hα f U := by

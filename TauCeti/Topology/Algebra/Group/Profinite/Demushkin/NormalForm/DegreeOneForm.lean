@@ -11,89 +11,102 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Free.DegreeOneForm
 import Mathlib.Algebra.CharP.Reduced
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Labute's normal forms modulo `λ_2`
+# Labute's normal forms modulo $`\lambda_2`
 
-Let `F = freeProP p (Fin n)` be the free pro-`p` group on `n` generators `x₁, …, x_n`, let
-`gr_1(F) = λ_1(F) ⧸ λ_2(F)` be the degree-one piece of its lower `p`-series, and let `ρ ∈ gr_1(F)`
-be a class whose degree-one form `TauCeti.freeProP.degreeOneForm ρ` — the bilinear form on the
-continuous `𝔽_p`-dual of `F` whose matrix carries the commutator coordinates of `ρ` off the
-diagonal and `(p choose 2)` times its `p`-power coordinates on it — is nondegenerate. For the
-class of a relator `r` this is the form Labute reads off `r` to describe the cup product on
-`H¹(F ⧸ ⟪r⟫, 𝔽_p)` (Labute, Proposition 3); that identification is not made here. This file proves
-Labute's normal forms for such a class modulo `λ_2`: a continuous automorphism of `F` carries `ρ`
-to the class of one of the normal-form relator words,
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p (Fin n)` be the free pro-$`p` group on
+$`n` generators $`x_1, \ldots, x_n`, let $`gr_1(F) = \lambda_1(F) / \lambda_2(F)` be the degree-one
+piece of its lower $`p`-series, and let $`\rho \in gr_1(F)` be a class whose degree-one form
+{name}`TauCeti.freeProP.degreeOneForm` of $`\rho` — the bilinear form on the continuous
+$`\mathbb{F}_p`-dual of $`F` whose matrix carries the commutator coordinates of $`\rho` off the
+diagonal and $`\binom{p}{2}` times its $`p`-power coordinates on it — is nondegenerate. For the
+class of a relator $`r` this is the form Labute reads off $`r` to describe the cup product on
+$`H^1(F / \langle\langle r \rangle\rangle, \mathbb{F}_p)` (Labute, Proposition 3); that
+identification is not made here. This file proves Labute's normal forms for such a class modulo
+$`\lambda_2`: a continuous automorphism of $`F` carries $`\rho` to the class of one of the
+normal-form relator words,
 
-* `(x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` or `x₁^p (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`, and then `n`
-  is even, when the form is alternating, which is automatic for odd `p`
-  (`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo`); at
-  `p = 2` only the first word occurs
-  (`exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo_zero_of_two`);
-* `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)`, which is `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` modulo `λ_2`,
-  when `p = 2`, the form is not alternating and `n` is odd
-  (`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOdd`, and
-  `TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop` for
-  the word at `f = ∞` itself);
-* `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, which is
-  `x₁² (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` modulo `λ_2`, when `p = 2`, the form is not alternating
-  and `n` is even
-  (`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoEven`).
+* $`(x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` or
+  $`x_1^p (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`, and then $`n` is even, when the form is
+  alternating, which is automatic for odd $`p`
+  ({forward}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo`);
+  at $`p = 2` only the first word occurs
+  ({forward (full := TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo_zero_of_two)}`exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo_zero_of_two`);
+* $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)`, which is
+  $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` modulo $`\lambda_2`, when $`p = 2`, the form is not
+  alternating and $`n` is odd
+  ({forward}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOdd`,
+  and
+  {forward}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop`
+  for the word at $`f = \infty` itself);
+* $`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`, which is
+  $`x_1^2 (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` modulo $`\lambda_2`, when $`p = 2`, the form
+  is not alternating and $`n` is even
+  ({forward}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoEven`).
 
 The route follows Labute. Every basis of the continuous dual is realized by a continuous
-automorphism of `F` (`TauCeti.freeProP.exists_continuousMulEquiv_continuousZModDualMap_eq`), so
-the normal forms of bilinear forms apply. In the alternating case a symplectic basis, interleaved
-so that the hyperbolic pairs become the pairs `(x_{2a+1}, x_{2a+2})`, brings the commutator
-coordinates into the shape `(x₁, x₂)(x₃, x₄) ⋯`. The `p`-power coordinates are invisible to the
-form for odd `p`; they define a functional `ℓ` on the dual, and if `ℓ ≠ 0` the symplectic basis is
-chosen through a hyperbolic pair `(θ, e₀)` with `θ` representing `ℓ`, so that `ℓ` vanishes on every
-basis vector but `e₀`, and the `p`-power part becomes exactly `π ξ₁`. When the `p`-power part is
-concentrated on the first generator `x₁`, the same choice with `θ` representing evaluation at `x₁`
-makes `e₀` take the value `1` at `x₁` while every other basis vector vanishes at `x₁`, and the
-automorphism can then be taken to fix `x₁`; for a relator with exponent vector `q e₁` this keeps the
-exponent vector, which is what the successive approximation of the relators with `q ≠ p` needs. In
-the nonalternating case, which occurs only at `p = 2`, the form is symmetric and any two
-nondegenerate symmetric nonalternating forms of the same dimension are equivalent, while at `p = 2`
-the form determines the class; it therefore suffices to check that the forms of the two dyadic
-normal-form words are nondegenerate and not alternating, which is a direct computation.
+automorphism of $`F` ({name}`TauCeti.freeProP.exists_continuousMulEquiv_continuousZModDualMap_eq`),
+so the normal forms of bilinear forms apply. In the alternating case a symplectic basis, interleaved
+so that the hyperbolic pairs become the pairs $`(x_{2a+1}, x_{2a+2})`, brings the commutator
+coordinates into the shape $`(x_1, x_2)(x_3, x_4) \cdots`. The $`p`-power coordinates are invisible
+to the form for odd $`p`; they define a functional $`\mathcal{l}` on the dual, and if
+$`\mathcal{l} \ne 0` the symplectic basis is chosen through a hyperbolic pair $`(\theta, e_0)` with
+$`\theta` representing $`\mathcal{l}`, so that $`\mathcal{l}` vanishes on every basis vector but
+$`e_0`, and the $`p`-power part becomes exactly $`\pi \xi_1`. When the $`p`-power part is
+concentrated on the first generator $`x_1`, the same choice with $`\theta` representing evaluation
+at $`x_1` makes $`e_0` take the value $`1` at $`x_1` while every other basis vector vanishes at
+$`x_1`, and the automorphism can then be taken to fix $`x_1`; for a relator with exponent vector
+$`q e_1` this keeps the exponent vector, which is what the successive approximation of the relators
+with $`q \ne p` needs. In the nonalternating case, which occurs only at $`p = 2`, the form is
+symmetric and any two nondegenerate symmetric nonalternating forms of the same dimension are
+equivalent, while at $`p = 2` the form determines the class; it therefore suffices to check that the
+forms of the two dyadic normal-form words are nondegenerate and not alternating, which is a direct
+computation.
 
 ## Main results
 
-* `TauCeti.freeProP.degreeOneBasis_repr_gradedMk_demushkinWordNeTwo_inl`: the `p`-power
-  coordinates of the class of `x₁^q (x₁, x₂) ⋯` are `q / p` at `x₁` and `0` elsewhere.
-* `TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo`: the
-  alternating case, for every `p`.
-* `TauCeti.freeProP.nondegenerate_degreeOneForm_demushkinWordNeTwo`: the degree-one form of the
-  normal-form word `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` is nondegenerate for `n` even and every `q`
-  divisible by `p` (at `p = 2` this includes `q ≡ 2 mod 4`, where the form is not alternating).
-* `TauCeti.freeProP.nondegenerate_degreeOneForm_demushkinWordTwoOdd`,
-  `TauCeti.freeProP.nondegenerate_degreeOneForm_demushkinWordTwoEven`: the degree-one forms of
-  the two dyadic normal-form words are nondegenerate, for `n` odd, resp. even, for every `f ≥ 1`
-  and every even `a`; under the normal-form bounds `f ≥ 2` and `4 ∣ a` they are moreover not
-  alternating (`TauCeti.freeProP.not_isAlt_degreeOneForm_demushkinWordTwoOdd`,
-  `TauCeti.freeProP.not_isAlt_degreeOneForm_demushkinWordTwoEven`);
-  `TauCeti.freeProP.nondegenerate_degreeOneForm_demushkinWordTwoOddTop` and
-  `TauCeti.freeProP.not_isAlt_degreeOneForm_demushkinWordTwoOddTop`: the same for the odd word at
-  `f = ∞`, which has the class of the odd word at `f = 2`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_of_not_isAlt`: at `p = 2`, two
+* {forward}`TauCeti.freeProP.degreeOneBasis_repr_gradedMk_demushkinWordNeTwo_inl`: the $`p`-power
+  coordinates of the class of $`x_1^q (x_1, x_2) \cdots` are $`q / p` at $`x_1` and $`0` elsewhere.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo`:
+  the alternating case, for every $`p`.
+* {forward}`TauCeti.freeProP.nondegenerate_degreeOneForm_demushkinWordNeTwo`: the degree-one form of
+  the normal-form word $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` is nondegenerate for $`n` even and
+  every $`q` divisible by $`p` (at $`p = 2` this includes $`q \equiv 2 \bmod 4`, where the form is
+  not alternating).
+* {forward}`TauCeti.freeProP.nondegenerate_degreeOneForm_demushkinWordTwoOdd`,
+  {forward}`TauCeti.freeProP.nondegenerate_degreeOneForm_demushkinWordTwoEven`: the degree-one forms
+  of the two dyadic normal-form words are nondegenerate, for $`n` odd, resp. even, for every
+  $`f \ge 1` and every even $`a`; under the normal-form bounds $`f \ge 2` and $`4 \mid a` they are
+  moreover not alternating ({forward}`TauCeti.freeProP.not_isAlt_degreeOneForm_demushkinWordTwoOdd`,
+  {forward}`TauCeti.freeProP.not_isAlt_degreeOneForm_demushkinWordTwoEven`);
+  {forward}`TauCeti.freeProP.nondegenerate_degreeOneForm_demushkinWordTwoOddTop` and
+  {forward}`TauCeti.freeProP.not_isAlt_degreeOneForm_demushkinWordTwoOddTop`: the same for the odd
+  word at $`f = \infty`, which has the class of the odd word at $`f = 2`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_of_not_isAlt`: at $`p = 2`, two
   classes with nondegenerate nonalternating degree-one forms are carried to one another by a
   continuous automorphism.
-* `TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo_zero_of_two`:
-  the alternating case at `p = 2`, where the `p`-power part vanishes.
-* `exists_continuousMulEquiv_freeProPGen_zero_eq_gradedMap_eq_gradedMk_demushkinWordNeTwo` and
-  `exists_continuousMulEquiv_freeProPGen_zero_eq_inv_mul_demushkinWordNeTwo_mem` (in
-  `TauCeti.freeProP`): the alternating case with the `p`-power part concentrated on `x₁`, by an
-  automorphism fixing `x₁`; for a class, and for a relator with exponent vector `q e₁`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOdd`,
-  `TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop`,
-  `TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoEven`: the
-  nonalternating case at `p = 2`, of odd and of even rank.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo_zero_of_two`:
+  the alternating case at $`p = 2`, where the $`p`-power part vanishes.
+* {forward (full := TauCeti.freeProP.exists_continuousMulEquiv_freeProPGen_zero_eq_gradedMap_eq_gradedMk_demushkinWordNeTwo)}`exists_continuousMulEquiv_freeProPGen_zero_eq_gradedMap_eq_gradedMk_demushkinWordNeTwo`
+  and
+  {forward (full := TauCeti.freeProP.exists_continuousMulEquiv_freeProPGen_zero_eq_inv_mul_demushkinWordNeTwo_mem)}`exists_continuousMulEquiv_freeProPGen_zero_eq_inv_mul_demushkinWordNeTwo_mem`
+  (in {name}`TauCeti.freeProP`): the alternating case with the $`p`-power part concentrated on
+  $`x_1`, by an automorphism fixing $`x_1`; for a class, and for a relator with exponent vector
+  $`q e_1`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOdd`,
+  {forward}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop`,
+  {forward}`TauCeti.freeProP.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoEven`:
+  the nonalternating case at $`p = 2`, of odd and of even rank.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §3,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §3,
   Propositions 3 and 4.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Theorem 3.9.19.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Theorem 3.9.19.
 -/
 
 public section
@@ -113,8 +126,9 @@ namespace freeProP
 
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
 
-/-- The `p`-power part of a class `ρ ∈ gr_1(F)`, as a functional on the continuous dual:
-`χ ↦ Σ_i c_i χ(x_i)`, where `c_i` are the `p`-power coordinates of `ρ`. -/
+/-- The {lean}`p`-power part of a class $`\rho \in gr_1(F)`, as a functional on the continuous dual:
+$`\chi \mapsto \Sigma_i c_i \chi(x_i)`, where $`c_i` are the {lean}`p`-power coordinates of
+{lean}`ρ`. -/
 private noncomputable def powerPartFunctional (ρ : gradedPiece p (freeProP p (Fin n)) 1) :
     continuousZModDual p (freeProP p (Fin n)) →ₗ[ZMod p] ZMod p :=
   ∑ i, (degreeOneBasis p (Fin n)).repr ρ (Sum.inl i) • (dualBasis p (Fin n)).coord i
@@ -126,7 +140,8 @@ private theorem powerPartFunctional_apply (ρ : gradedPiece p (freeProP p (Fin n
   simp only [powerPartFunctional, LinearMap.sum_apply, LinearMap.smul_apply,
     Module.Basis.coord_apply, dualBasis_repr, smul_eq_mul]
 
-/-- The target class of the alternating case: `c • π ξ₁ + [ξ₁, ξ₂] + ⋯ + [ξ_{n-1}, ξ_n]`. -/
+/-- The target class of the alternating case:
+$`c \cdot \pi \xi_1 + [\xi_1, \xi_2] + \cdots + [\xi_{n-1}, \xi_n]`. -/
 private noncomputable def altClass (p n : ℕ) [Fact p.Prime] (c : ZMod p) :
     gradedPiece p (freeProP p (Fin n)) 1 :=
   c • gradedPow p _ 0 (gradedMkZero p _ (freeProPGen p n 0)) +
@@ -186,9 +201,10 @@ private theorem altClass_repr_inr (c : ZMod p) {i j : Fin n} (hij : i < j) :
 
 /-! ### Interleaving a symplectic basis -/
 
-/-- The interleaving `Fin n → Fin m ⊕ Fin m` for `n = 2m`: an even index `2a` goes to `inr a` and
-an odd index `2a + 1` to `inl a`, so that the pair `(2a, 2a + 1)` is a hyperbolic pair of the
-standard symplectic matrix with `B (b (2a)) (b (2a + 1)) = 1`. -/
+/-- The interleaving {lean}`Fin n → Fin m ⊕ Fin m` for $`n = 2m`: an even index $`2a` goes to
+{name}`Sum.inr` $`a` and an odd index $`2a + 1` to {name}`Sum.inl` $`a`, so that the pair
+$`(2a, 2a + 1)` is a hyperbolic pair of the standard symplectic matrix with
+$`B(b(2a), b(2a + 1)) = 1`. -/
 private def interleave {m : ℕ} (hn : n = 2 * m) (k : Fin n) : Fin m ⊕ Fin m :=
   if (k : ℕ) % 2 = 0 then Sum.inr ⟨k / 2, by omega⟩ else Sum.inl ⟨k / 2, by omega⟩
 
@@ -215,17 +231,19 @@ private theorem interleave_eq_inr_zero_iff {m : ℕ} (hn : n = 2 * (m + 1)) (k :
   · simp only [false_iff]
     omega
 
-/-- The column of `Matrix.J` at `inl 0`: the only nonzero entry is `1` in the row `inr 0`. -/
+/-- The column of {name}`Matrix.J` at {lean}`(Sum.inl 0 : Fin (m + 1) ⊕ Fin (m + 1))`: the only
+nonzero entry is $`1` in the row {lean}`(Sum.inr 0 : Fin (m + 1) ⊕ Fin (m + 1))`. -/
 private theorem J_apply_inl_zero {m : ℕ} (x : Fin (m + 1) ⊕ Fin (m + 1)) :
     Matrix.J (Fin (m + 1)) (ZMod p) x (Sum.inl 0) = if x = Sum.inr 0 then 1 else 0 := by
   rcases x with x | x <;> simp [Matrix.J, Matrix.fromBlocks, Matrix.one_apply]
 
-/-- **The class after an automorphism realizing an interleaved symplectic basis.** Let
-`ρ ∈ gr_1(F)` have a symplectic basis `b : Fin m ⊕ Fin m` for its degree-one form, with `n = 2m`,
-and suppose the `p`-power part of `ρ` takes the value `c₀` on the vector of `b` at the interleaved
-position `0` and vanishes on the others. Then a continuous automorphism `e` of `F` whose transpose
-sends the dual basis of the generators to `b`, interleaved, carries `ρ` to
-`c₀ • π ξ₁ + [ξ₁, ξ₂] + ⋯ + [ξ_{n-1}, ξ_n]`. -/
+/-- *The class after an automorphism realizing an interleaved symplectic basis.* Let
+$`\rho \in gr_1(F)` have a symplectic basis {lean}`b : Fin m ⊕ Fin m` for its degree-one form, with
+$`n = 2m`, and suppose the {lean}`p`-power part of {lean}`ρ` takes the value {lean}`c₀` on the
+vector of {lean}`b` at the interleaved position $`0` and vanishes on the others. Then a continuous
+automorphism {lean}`e` of $`F` whose transpose sends the dual basis of the generators to {lean}`b`,
+interleaved, carries {lean}`ρ` to
+$`c_0 \cdot \pi \xi_1 + [\xi_1, \xi_2] + \cdots + [\xi_{n-1}, \xi_n]`. -/
 private theorem gradedMap_eq_altClass_of_basis (ρ : gradedPiece p (freeProP p (Fin n)) 1)
     {m : ℕ} (hn : n = 2 * m)
     (b : Module.Basis (Fin m ⊕ Fin m) (ZMod p) (continuousZModDual p (freeProP p (Fin n))))
@@ -245,7 +263,7 @@ private theorem gradedMap_eq_altClass_of_basis (ρ : gradedPiece p (freeProP p (
       LinearMap.compl₁₂_apply, hed, hed, hb, J_interleave hn hij]
 
 /-- The linear automorphism of the dual sending the dual basis of the generators to the
-interleaving of a basis `b : Fin m ⊕ Fin m`. -/
+interleaving of a basis {lean}`b : Fin m ⊕ Fin m`. -/
 private noncomputable def interleaveEquiv {m : ℕ} (hn : n = 2 * m)
     (b : Module.Basis (Fin m ⊕ Fin m) (ZMod p) (continuousZModDual p (freeProP p (Fin n)))) :
     continuousZModDual p (freeProP p (Fin n)) ≃ₗ[ZMod p]
@@ -260,9 +278,9 @@ private theorem interleaveEquiv_dualBasis {m : ℕ} (hn : n = 2 * m)
     Equiv.symm_symm]
   rfl
 
-/-- **Realizing an interleaved symplectic basis by an automorphism.** Under the hypotheses of
-`gradedMap_eq_altClass_of_basis`, some continuous automorphism of `F` carries `ρ` to
-`c₀ • π ξ₁ + [ξ₁, ξ₂] + ⋯ + [ξ_{n-1}, ξ_n]`. -/
+/-- *Realizing an interleaved symplectic basis by an automorphism.* Under the hypotheses of
+{name}`gradedMap_eq_altClass_of_basis`, some continuous automorphism of $`F` carries {lean}`ρ` to
+$`c_0 \cdot \pi \xi_1 + [\xi_1, \xi_2] + \cdots + [\xi_{n-1}, \xi_n]`. -/
 private theorem exists_gradedMap_eq_altClass_of_basis (ρ : gradedPiece p (freeProP p (Fin n)) 1)
     {m : ℕ} (hn : n = 2 * m)
     (b : Module.Basis (Fin m ⊕ Fin m) (ZMod p) (continuousZModDual p (freeProP p (Fin n))))
@@ -276,9 +294,10 @@ private theorem exists_gradedMap_eq_altClass_of_basis (ρ : gradedPiece p (freeP
   exact ⟨e, gradedMap_eq_altClass_of_basis ρ hn b hb c₀ hℓ e fun k ↦ by
     rw [he, interleaveEquiv_dualBasis]⟩
 
-/-- **Realizing an interleaved symplectic basis by an automorphism fixing the first generator.**
-Under the hypotheses of `gradedMap_eq_altClass_of_basis`, if moreover the vectors of `b` take the
-value `δ_{x, inr 0}` at the first generator `x₁`, the automorphism can be chosen to fix `x₁`. -/
+/-- *Realizing an interleaved symplectic basis by an automorphism fixing the first generator.* Under
+the hypotheses of {name}`gradedMap_eq_altClass_of_basis`, if moreover the vectors of {lean}`b` take
+the value $`\delta_{x, \operatorname{inr}(0)}` at the first generator $`x_1`, the automorphism can
+be chosen to fix $`x_1`. -/
 private theorem exists_apply_eq_gradedMap_eq_altClass_of_basis
     (ρ : gradedPiece p (freeProP p (Fin n)) 1) {m : ℕ} (hn : n = 2 * (m + 1))
     (b : Module.Basis (Fin (m + 1) ⊕ Fin (m + 1)) (ZMod p)
@@ -316,8 +335,8 @@ private theorem exists_apply_eq_gradedMap_eq_altClass_of_basis
 
 /-! ### The two alternating normal forms -/
 
-/-- The class of `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)`, for `p ∣ q`, is the target class with
-`c₀ = q / p`. -/
+/-- The class of $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)`, for $`p \mid q`, is the target class
+with $`c_0 = q / p`. -/
 private theorem gradedMk_demushkinWordNeTwo_eq_altClass {q : ℕ} (hq : p ∣ q) :
     gradedMk p (freeProP p (Fin n)) 1 ⟨demushkinWordNeTwo q n (freeProPGen p n),
       demushkinWordNeTwo_mem_pLowerCentralSeries_one hq n _⟩ =
@@ -335,9 +354,9 @@ private theorem gradedMk_demushkinWordNeTwo_self_eq_altClass :
   rw [gradedMk_demushkinWordNeTwo_eq_altClass dvd_rfl, Nat.div_self (Fact.out : p.Prime).pos,
     Nat.cast_one]
 
-/-- **The `p`-power coordinates of the class of the `q ≠ 2` normal-form word**
-`x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)`, for `p ∣ q`: the coefficient of `π ξ₁` is `q / p`, and the other
-`p`-power coordinates vanish. -/
+/-- *The {lean}`p`-power coordinates of the class of the $`q \ne 2` normal-form word*
+$`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)`, for $`p \mid q`: the coefficient of $`\pi \xi_1` is
+$`q / p`, and the other {lean}`p`-power coordinates vanish. -/
 @[simp]
 theorem degreeOneBasis_repr_gradedMk_demushkinWordNeTwo_inl {q : ℕ} (hq : p ∣ q) (k : Fin n) :
     (degreeOneBasis p (Fin n)).repr (gradedMk p (freeProP p (Fin n)) 1
@@ -370,7 +389,7 @@ private theorem even_of_basis {m : ℕ}
   simp only [Fintype.card_fin, Fintype.card_sum] at this
   omega
 
-/-- The case of a vanishing `p`-power part: any symplectic basis will do. -/
+/-- The case of a vanishing {lean}`p`-power part: any symplectic basis will do. -/
 private theorem exists_gradedMap_eq_altClass_zero (ρ : gradedPiece p (freeProP p (Fin n)) 1)
     (hnd : (degreeOneForm ρ).Nondegenerate) (halt : (degreeOneForm ρ).IsAlt)
     (hℓ : powerPartFunctional ρ = 0) :
@@ -383,9 +402,9 @@ private theorem exists_gradedMap_eq_altClass_zero (ρ : gradedPiece p (freeProP 
     (fun x y ↦ by rw [← hb, LinearMap.BilinForm.toMatrix_apply]) 0 fun k ↦ ?_⟩
   rw [hℓ, LinearMap.zero_apply, ite_self]
 
-/-- The case of a nonvanishing `p`-power part `ℓ`: represent `ℓ` by a vector `θ` through the
-form and take a symplectic basis headed by `θ`; then `ℓ` vanishes on every basis vector except the
-partner of `θ`, where it is `1`. -/
+/-- The case of a nonvanishing {lean}`p`-power part $`\mathcal{l}`: represent $`\mathcal{l}` by a
+vector $`\theta` through the form and take a symplectic basis headed by $`\theta`; then
+$`\mathcal{l}` vanishes on every basis vector except the partner of $`\theta`, where it is $`1`. -/
 private theorem exists_gradedMap_eq_altClass_one (ρ : gradedPiece p (freeProP p (Fin n)) 1)
     (hnd : (degreeOneForm ρ).Nondegenerate) (halt : (degreeOneForm ρ).IsAlt)
     (hℓ : powerPartFunctional ρ ≠ 0) :
@@ -405,13 +424,14 @@ private theorem exists_gradedMap_eq_altClass_one (ρ : gradedPiece p (freeProP p
   rw [← hθ, ← hb0, hb, J_apply_inl_zero]
   simp only [interleave_eq_inr_zero_iff]
 
-/-- **Labute's normal form modulo `λ_2`, the alternating case.** Let `F` be the free pro-`p`
-group on `n` generators and let `ρ ∈ gr_1(F)` have nondegenerate alternating degree-one form,
-which for odd `p` is every nondegenerate form. Then `n` is even, and a continuous automorphism of
-`F` carries `ρ` to the class of `(x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` or to the class of
-`x₁^p (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`. For a relator `r` with class `ρ`, this is
-`r ≡ x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n) mod λ_2(F)` after a change of basis, with `q = 0` or `q = p`;
-every `q` with `p² ∣ q` gives the same class as `q = 0`. -/
+/-- *Labute's normal form modulo $`\lambda_2`, the alternating case.* Let $`F` be the free
+pro-{lean}`p` group on {lean}`n` generators and let $`\rho \in gr_1(F)` have nondegenerate
+alternating degree-one form, which for odd {lean}`p` is every nondegenerate form. Then {lean}`n` is
+even, and a continuous automorphism of $`F` carries {lean}`ρ` to the class of
+$`(x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` or to the class of
+$`x_1^p (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`. For a relator $`r` with class {lean}`ρ`, this
+is $`r \equiv x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n) \bmod \lambda_2(F)` after a change of basis,
+with $`q = 0` or $`q = p`; every $`q` with $`p^2 \mid q` gives the same class as $`q = 0`. -/
 theorem exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo
     (ρ : gradedPiece p (freeProP p (Fin n)) 1) (hnd : (degreeOneForm ρ).Nondegenerate)
     (halt : (degreeOneForm ρ).IsAlt) :
@@ -430,10 +450,10 @@ theorem exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo
   · obtain ⟨hn, e, he⟩ := exists_gradedMap_eq_altClass_one ρ hnd halt hℓ
     exact ⟨hn, e, Or.inr (he.trans gradedMk_demushkinWordNeTwo_self_eq_altClass.symm)⟩
 
-/-- **Labute's normal form modulo `λ_2`, the alternating case at `p = 2`.** At `p = 2` the
-diagonal of the degree-one form consists of the `2`-power coordinates, so an alternating form has
-no `2`-power part and only the first alternative occurs: a continuous automorphism carries `ρ` to
-the class of `(x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form modulo $`\lambda_2`, the alternating case at $`p = 2`.* At $`p = 2` the
+diagonal of the degree-one form consists of the $`2`-power coordinates, so an alternating form has
+no $`2`-power part and only the first alternative occurs: a continuous automorphism carries
+{lean}`ρ` to the class of $`(x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`. -/
 theorem exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo_zero_of_two
     (hp : p = 2) (ρ : gradedPiece p (freeProP p (Fin n)) 1)
     (hnd : (degreeOneForm ρ).Nondegenerate) (halt : (degreeOneForm ρ).IsAlt) :
@@ -453,9 +473,9 @@ theorem exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo_zero_
   obtain ⟨hn, e, he⟩ := exists_gradedMap_eq_altClass_zero ρ hnd halt hℓ
   exact ⟨hn, e, he.trans gradedMk_demushkinWordNeTwo_zero_eq_altClass.symm⟩
 
-/-- The alternating case with `p`-power part `c₀ • π ξ₁` concentrated on the first generator: `n`
-is even, and a continuous automorphism of `F` fixing `x₁` carries `ρ` to
-`c₀ • π ξ₁ + [ξ₁, ξ₂] + ⋯ + [ξ_{n-1}, ξ_n]`. -/
+/-- The alternating case with {lean}`p`-power part $`c_0 \cdot \pi \xi_1` concentrated on the first
+generator: {lean}`n` is even, and a continuous automorphism of $`F` fixing $`x_1` carries {lean}`ρ`
+to $`c_0 \cdot \pi \xi_1 + [\xi_1, \xi_2] + \cdots + [\xi_{n-1}, \xi_n]`. -/
 private theorem exists_freeProPGen_zero_eq_gradedMap_eq_altClass
     (ρ : gradedPiece p (freeProP p (Fin n)) 1) (hnd : (degreeOneForm ρ).Nondegenerate)
     (halt : (degreeOneForm ρ).IsAlt) (c₀ : ZMod p)
@@ -500,11 +520,11 @@ private theorem exists_freeProPGen_zero_eq_gradedMap_eq_altClass
   obtain ⟨e, he0, he⟩ := exists_apply_eq_gradedMap_eq_altClass_of_basis ρ hn b hb _ hℓ hbx
   exact ⟨⟨m + 1, by omega⟩, e, he0, he⟩
 
-/-- **Labute's normal form modulo `λ_2`, the alternating case, fixing the first generator.** Let
-`ρ ∈ gr_1(F)` have nondegenerate alternating degree-one form and `p`-power part `(q / p) • π ξ₁`
-concentrated on the first generator, for some `q` divisible by `p`. Then `n` is even, and a
-continuous automorphism of `F` **fixing `x₁`** carries `ρ` to the class of
-`x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form modulo $`\lambda_2`, the alternating case, fixing the first generator.*
+Let $`\rho \in gr_1(F)` have nondegenerate alternating degree-one form and {lean}`p`-power part
+$`(q / p) \cdot \pi \xi_1` concentrated on the first generator, for some {lean}`q` divisible by
+{lean}`p`. Then {lean}`n` is even, and a continuous automorphism of $`F` *fixing $`x_1`* carries
+{lean}`ρ` to the class of $`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`. -/
 theorem exists_continuousMulEquiv_freeProPGen_zero_eq_gradedMap_eq_gradedMk_demushkinWordNeTwo
     (ρ : gradedPiece p (freeProP p (Fin n)) 1) (hnd : (degreeOneForm ρ).Nondegenerate)
     (halt : (degreeOneForm ρ).IsAlt) {q : ℕ} (hq : p ∣ q)
@@ -519,13 +539,13 @@ theorem exists_continuousMulEquiv_freeProPGen_zero_eq_gradedMap_eq_gradedMk_demu
   rw [gradedMk_demushkinWordNeTwo_eq_altClass hq]
   exact exists_freeProPGen_zero_eq_gradedMap_eq_altClass ρ hnd halt _ hc
 
-/-- **Labute's normal form modulo `λ_2` for a relator with exponent vector `q e₁`, fixing the first
-generator.** Let `r ∈ λ_1(F)` have nondegenerate alternating degree-one form and exponent sums `q`
-at `x₁` and `0` at the other generators, for some `q` divisible by `p`. Then `n` is even, and a
-continuous automorphism of `F` fixing `x₁` carries `r` to `x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`
-modulo `λ_2(F)`. The image of `r` has the same exponent sums as `r`, so this is the first step of
-the successive approximation of a relator with `q ≠ p`, whose later steps must keep the exponent
-sums fixed. -/
+/-- *Labute's normal form modulo $`\lambda_2` for a relator with exponent vector $`q e_1`, fixing
+the first generator.* Let $`r \in \lambda_1(F)` have nondegenerate alternating degree-one form and
+exponent sums {lean}`q` at $`x_1` and $`0` at the other generators, for some {lean}`q` divisible by
+{lean}`p`. Then {lean}`n` is even, and a continuous automorphism of $`F` fixing $`x_1` carries
+{lean}`r` to $`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` modulo $`\lambda_2(F)`. The image
+of {lean}`r` has the same exponent sums as {lean}`r`, so this is the first step of the successive
+approximation of a relator with $`q \ne p`, whose later steps must keep the exponent sums fixed. -/
 theorem exists_continuousMulEquiv_freeProPGen_zero_eq_inv_mul_demushkinWordNeTwo_mem
     (r : pLowerCentralSeries p (freeProP p (Fin n)) 1)
     (hnd : (degreeOneForm (gradedMk p (freeProP p (Fin n)) 1 r)).Nondegenerate)
@@ -562,11 +582,11 @@ theorem exists_continuousMulEquiv_freeProPGen_zero_eq_inv_mul_demushkinWordNeTwo
   exact h
 
 
-/-! ### The normal form `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` is nondegenerate -/
+/-! ### The normal form $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` is nondegenerate -/
 
-/-- A reflexive bilinear form on the continuous dual of a free pro-`p` group on `n` generators is
-nondegenerate as soon as every character pairing to zero with all the coordinate characters takes
-the value `0` on every generator. -/
+/-- A reflexive bilinear form on the continuous dual of a free pro-{lean}`p` group on {lean}`n`
+generators is nondegenerate as soon as every character pairing to zero with all the coordinate
+characters takes the value $`0` on every generator. -/
 private theorem nondegenerate_of_toAdd_freeProPGen_eq_zero
     {B : LinearMap.BilinForm (ZMod p) (continuousZModDual p (freeProP p (Fin n)))}
     (hB : B.IsRefl)
@@ -580,8 +600,8 @@ private theorem nondegenerate_of_toAdd_freeProPGen_eq_zero
   rw [map_zero, zero_apply, dualBasis_repr, ← freeProPGen_val]
   exact h χ (fun j hj ↦ hχ _) i i.isLt
 
-/-- The value of the degree-one form of the class of `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` on a
-character and the `j`-th coordinate character. -/
+/-- The value of the degree-one form of the class of $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` on a
+character and the {lean}`j`-th coordinate character. -/
 private theorem degreeOneForm_demushkinWordNeTwo_dualBasis {q : ℕ} (hq : p ∣ q)
     (χ : continuousZModDual p (freeProP p (Fin n))) (j : Fin n) :
     degreeOneForm (gradedMk p (freeProP p (Fin n)) 1 ⟨demushkinWordNeTwo q n (freeProPGen p n),
@@ -596,11 +616,11 @@ private theorem degreeOneForm_demushkinWordNeTwo_dualBasis {q : ℕ} (hq : p ∣
     degreeOneForm_gradedBracket_gradedMkZero, toMul_dualBasis_freeProPGen, mul_ite, mul_one,
     mul_zero]
 
-/-- **The degree-one form of `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` is nondegenerate for `n` even** and
-`p ∣ q`: pairing with the `j`-th coordinate character reads off the value of a character at the
-partner `x_{j±1}` of `x_j` in the commutator pairs, up to the `p`-power term, which involves only
-the value at `x₁` and is read off first. This covers `q = 0`, and at `p = 2` also `q ≡ 2 mod 4`,
-where the form is not alternating. -/
+/-- *The degree-one form of $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` is nondegenerate for {lean}`n`
+even* and $`p \mid q`: pairing with the $`j`-th coordinate character reads off the value of a
+character at the partner $`x_{j\pm1}` of $`x_j` in the commutator pairs, up to the {lean}`p`-power
+term, which involves only the value at $`x_1` and is read off first. This covers $`q = 0`, and at
+$`p = 2` also $`q \equiv 2 \bmod 4`, where the form is not alternating. -/
 theorem nondegenerate_degreeOneForm_demushkinWordNeTwo (hn : Even n) {q : ℕ} (hq : p ∣ q) :
     (degreeOneForm (gradedMk p (freeProP p (Fin n)) 1
       ⟨demushkinWordNeTwo q n (freeProPGen p n),
@@ -640,10 +660,10 @@ section Two
 
 variable (ρ : gradedPiece 2 (freeProP 2 (Fin n)) 1)
 
-/-- **At `p = 2` the classes with nondegenerate nonalternating degree-one form form a single
-orbit**: two such classes are carried to one another by a continuous automorphism of `F`. Such
+/-- *At $`p = 2` the classes with nondegenerate nonalternating degree-one form form a single
+orbit*: two such classes are carried to one another by a continuous automorphism of $`F`. Such
 forms are symmetric, any two of them on spaces of the same dimension are equivalent, and at
-`p = 2` the form determines the class. -/
+$`p = 2` the form determines the class. -/
 theorem exists_continuousMulEquiv_gradedMap_eq_of_not_isAlt
     (T : gradedPiece 2 (freeProP 2 (Fin n)) 1)
     (hnd : (degreeOneForm ρ).Nondegenerate) (hnalt : ¬ (degreeOneForm ρ).IsAlt)
@@ -673,8 +693,9 @@ private theorem pos_of_not_isAlt (hnalt : ¬ (degreeOneForm ρ).IsAlt) : 0 < n :
     exact absurd i.isLt (by omega)
   simp [this]
 
-/-- The value of the degree-one form of the class of `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)` on a
-character and the `j`-th coordinate character. -/
+/-- The value of the degree-one form of the class of
+$`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)` on a character and the {lean}`j`-th coordinate
+character. -/
 private theorem degreeOneForm_demushkinWordTwoOdd_dualBasis {f : ℕ} (hf : 0 < f)
     (χ : continuousZModDual 2 (freeProP 2 (Fin n))) (j : Fin n) :
     degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1 ⟨demushkinWordTwoOdd f n (freeProPGen 2 n),
@@ -691,9 +712,9 @@ private theorem degreeOneForm_demushkinWordTwoOdd_dualBasis {f : ℕ} (hf : 0 < 
     degreeOneForm_gradedBracket_gradedMkZero, toMul_dualBasis_freeProPGen, Nat.choose_self,
     one_smul, mul_ite, mul_one, mul_zero]
 
-/-- **The `2`-power coordinates of the class of the `q = 2`, `n` odd normal-form word**
-`x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)`, for `f ≥ 1`: the coefficient of `π ξ₁` is `1`, that of
-`π ξ₂` is `2^{f-1}`, and the other `2`-power coordinates vanish. -/
+/-- *The $`2`-power coordinates of the class of the $`q = 2`, {lean}`n` odd normal-form word*
+$`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)`, for $`f \ge 1`: the coefficient of $`\pi \xi_1`
+is $`1`, that of $`\pi \xi_2` is $`2^{f-1}`, and the other $`2`-power coordinates vanish. -/
 @[simp]
 theorem degreeOneBasis_repr_gradedMk_demushkinWordTwoOdd_inl {f : ℕ} (hf : 0 < f) (k : Fin n) :
     (degreeOneBasis 2 (Fin n)).repr
@@ -706,8 +727,8 @@ theorem degreeOneBasis_repr_gradedMk_demushkinWordTwoOdd_inl {f : ℕ} (hf : 0 <
     smul_apply, degreeOneBasis_repr_gradedBracket_inl, Finset.sum_const_zero, add_zero,
     degreeOneBasis_repr_gradedPow_gradedMkZero_inl, toMul_dualBasis_freeProPGen]
 
-/-- **The vanishing `2`-power coordinates of the odd dyadic normal-form word**, for `f ≥ 2`:
-all coordinates except that of `x₁` vanish. -/
+/-- *The vanishing $`2`-power coordinates of the odd dyadic normal-form word*, for $`f \ge 2`:
+all coordinates except that of $`x_1` vanish. -/
 theorem degreeOneBasis_repr_gradedMk_demushkinWordTwoOdd_inl_eq_zero_iff {f : ℕ}
     (hf : 2 ≤ f) (k : Fin n) :
     (degreeOneBasis 2 (Fin n)).repr
@@ -719,8 +740,8 @@ theorem degreeOneBasis_repr_gradedMk_demushkinWordTwoOdd_inl_eq_zero_iff {f : �
     pow_succ, mul_nsmul, two_nsmul, CharTwo.add_self_eq_zero, add_zero]
   simp
 
-/-- **The degree-one form of `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)` is not alternating**, for
-`n ≥ 1` and `f ≥ 1`: its value on the first coordinate character twice is `1`. -/
+/-- *The degree-one form of $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)` is not alternating*,
+for $`n \ge 1` and $`f \ge 1`: its value on the first coordinate character twice is $`1`. -/
 theorem not_isAlt_degreeOneForm_demushkinWordTwoOdd (hn : 0 < n) {f : ℕ} (hf : 0 < f) :
     ¬ (degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1 ⟨demushkinWordTwoOdd f n (freeProPGen 2 n),
         demushkinWordTwoOdd_mem_pLowerCentralSeries_one hf n _⟩)).IsAlt := by
@@ -729,10 +750,11 @@ theorem not_isAlt_degreeOneForm_demushkinWordTwoOdd (hn : 0 < n) {f : ℕ} (hf :
   rw [degreeOneForm_dualBasis_self, degreeOneBasis_repr_gradedMk_demushkinWordTwoOdd_inl hf] at this
   simp at this
 
-/-- **The first coordinate character splits off the degree-one form of
-`x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)`**, for `n ≥ 1` and `f ≥ 1`: pairing any character `χ` with
-the first coordinate character reads off `χ(x₁)`, because `x₁` occurs in no commutator of the
-word. In particular the first coordinate character is orthogonal to all the others. -/
+/-- *The first coordinate character splits off the degree-one form of
+$`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)`*, for $`n \ge 1` and $`f \ge 1`: pairing any
+character {lean}`χ` with the first coordinate character reads off $`\chi(x_1)`, because $`x_1`
+occurs in no commutator of the word. In particular the first coordinate character is orthogonal to
+all the others. -/
 theorem degreeOneForm_gradedMk_demushkinWordTwoOdd_dualBasis_zero (hn : 0 < n) {f : ℕ}
     (hf : 0 < f) (χ : continuousZModDual 2 (freeProP 2 (Fin n))) :
     degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1 ⟨demushkinWordTwoOdd f n (freeProPGen 2 n),
@@ -741,11 +763,11 @@ theorem degreeOneForm_gradedMk_demushkinWordTwoOdd_dualBasis_zero (hn : 0 < n) {
   rw [degreeOneForm_demushkinWordTwoOdd_dualBasis hf]
   simp
 
-/-- **The degree-one form of `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)` is nondegenerate for `n`
-odd and `f ≥ 1`**: pairing with the `j`-th coordinate character reads off the value of a character
-at `x₁` for `j = 1`, and at the partner `x_{j±1}` of `x_j` in the commutator pairs otherwise (for
-`j = 2` up to the diagonal term `2^{f-1} • χ(x₂)`, which vanishes once the value at `x₂` is read
-off from `j = 3`). -/
+/-- *The degree-one form of $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)` is nondegenerate for
+{lean}`n` odd and $`f \ge 1`*: pairing with the $`j`-th coordinate character reads off the value of
+a character at $`x_1` for $`j = 1`, and at the partner $`x_{j\pm1}` of $`x_j` in the commutator
+pairs otherwise (for $`j = 2` up to the diagonal term $`2^{f-1} \cdot \chi(x_2)`, which vanishes
+once the value at $`x_2` is read off from $`j = 3`). -/
 theorem nondegenerate_degreeOneForm_demushkinWordTwoOdd (hn : Odd n) {f : ℕ} (hf : 0 < f) :
     (degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1
       ⟨demushkinWordTwoOdd f n (freeProPGen 2 n),
@@ -788,8 +810,8 @@ theorem nondegenerate_degreeOneForm_demushkinWordTwoOdd (hn : Odd n) {f : ℕ} (
   · simpa using keyEven (i + 1) (by omega) (by omega) (by omega)
 
 /-- The value of the degree-one form of the class of
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` on a character and the `j`-th coordinate
-character. -/
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` on a character and the
+{lean}`j`-th coordinate character. -/
 private theorem degreeOneForm_demushkinWordTwoEven_dualBasis {a f : ℕ} (ha : 2 ∣ a) (hf : 0 < f)
     (χ : continuousZModDual 2 (freeProP 2 (Fin n))) (j : Fin n) :
     degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1 ⟨demushkinWordTwoEven a f n (freeProPGen 2 n),
@@ -807,10 +829,10 @@ private theorem degreeOneForm_demushkinWordTwoEven_dualBasis {a f : ℕ} (ha : 2
     degreeOneForm_gradedBracket_gradedMkZero, toMul_dualBasis_freeProPGen, Nat.choose_self,
     one_smul, mul_ite, mul_one, mul_zero]
 
-/-- **The `2`-power coordinates of the class of the `q = 2`, `n` even normal-form word**
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, for `a` even and `f ≥ 1`: the coefficient
-of `π ξ₁` is `1 + a/2`, that of `π ξ₃` is `2^{f-1}`, and the other `2`-power coordinates
-vanish. -/
+/-- *The $`2`-power coordinates of the class of the $`q = 2`, {lean}`n` even normal-form word*
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`, for {lean}`a` even and
+$`f \ge 1`: the coefficient of $`\pi \xi_1` is $`1 + a/2`, that of $`\pi \xi_3` is $`2^{f-1}`, and
+the other $`2`-power coordinates vanish. -/
 @[simp]
 theorem degreeOneBasis_repr_gradedMk_demushkinWordTwoEven_inl {a f : ℕ} (ha : 2 ∣ a) (hf : 0 < f)
     (k : Fin n) :
@@ -824,9 +846,9 @@ theorem degreeOneBasis_repr_gradedMk_demushkinWordTwoEven_inl {a f : ℕ} (ha : 
     smul_apply, degreeOneBasis_repr_gradedBracket_inl, Finset.sum_const_zero, add_zero,
     degreeOneBasis_repr_gradedPow_gradedMkZero_inl, toMul_dualBasis_freeProPGen]
 
-/-- **The degree-one form of `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` is not
-alternating**, for `n ≥ 1`, `4 ∣ a` and `f ≥ 2`: its value on the first coordinate character twice
-is `1`. (For `a ≡ 2 mod 4` and `f ≥ 2` the form is alternating.) -/
+/-- *The degree-one form of $`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` is
+not alternating*, for $`n \ge 1`, $`4 \mid a` and $`f \ge 2`: its value on the first coordinate
+character twice is $`1`. (For $`a \equiv 2 \bmod 4` and $`f \ge 2` the form is alternating.) -/
 theorem not_isAlt_degreeOneForm_demushkinWordTwoEven (hn : 0 < n) {a f : ℕ} (ha : 4 ∣ a)
     (hf : 2 ≤ f) :
     ¬ (degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1
@@ -841,9 +863,10 @@ theorem not_isAlt_degreeOneForm_demushkinWordTwoEven (hn : 0 < n) {a f : ℕ} (h
   have hb : 4 * b / 2 = 2 * b := by omega
   simp [hb, nsmul_eq_mul, CharTwo.two_eq_zero] at this
 
-/-- **The degree-one form of `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` is not alternating** at `p = 2`,
-for `n ≥ 1` and `q ≡ 2 mod 4`: its value on the first coordinate character twice is `q / 2 ≡ 1`.
-This covers the relators `x₁^{2 + 2^f} (x₁, x₂) ⋯` with `f ≥ 2` and `x₁² (x₁, x₂) ⋯`. -/
+/-- *The degree-one form of $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` is not alternating* at
+$`p = 2`, for $`n \ge 1` and $`q \equiv 2 \bmod 4`: its value on the first coordinate character
+twice is $`q / 2 \equiv 1`. This covers the relators $`x_1^{2 + 2^f} (x_1, x_2) \cdots` with
+$`f \ge 2` and $`x_1^2 (x_1, x_2) \cdots`. -/
 theorem not_isAlt_degreeOneForm_demushkinWordNeTwo (hn : 0 < n) {q : ℕ} (hq : q % 4 = 2) :
     ¬ (degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1
       ⟨demushkinWordNeTwo q n (freeProPGen 2 n),
@@ -856,11 +879,11 @@ theorem not_isAlt_degreeOneForm_demushkinWordNeTwo (hn : 0 < n) {q : ℕ} (hq : 
   have h2 : q / 2 = 2 * (q / 4) + 1 := by omega
   simp [h2, CharTwo.two_eq_zero] at this
 
-/-- **The second coordinate character pairs only with the first under the degree-one form of
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`**, for `n ≥ 2`, `a` even and `f ≥ 1`:
-pairing any character `χ` with the second coordinate character reads off `χ(x₁)`, because `x₂`
-occurs only in the commutator `(x₁, x₂)`. In particular the second coordinate character is
-orthogonal to every coordinate character other than the first. -/
+/-- *The second coordinate character pairs only with the first under the degree-one form of
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`*, for $`n \ge 2`, {lean}`a` even
+and $`f \ge 1`: pairing any character {lean}`χ` with the second coordinate character reads off
+$`\chi(x_1)`, because $`x_2` occurs only in the commutator $`(x_1, x_2)`. In particular the second
+coordinate character is orthogonal to every coordinate character other than the first. -/
 theorem degreeOneForm_gradedMk_demushkinWordTwoEven_dualBasis_one (hn : 1 < n) {a f : ℕ}
     (ha : 2 ∣ a) (hf : 0 < f) (χ : continuousZModDual 2 (freeProP 2 (Fin n))) :
     degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1 ⟨demushkinWordTwoEven a f n (freeProPGen 2 n),
@@ -872,12 +895,12 @@ theorem degreeOneForm_gradedMk_demushkinWordTwoEven_dualBasis_one (hn : 1 < n) {
   rw [sum_range_ite_pair_of_lt (fun k ↦ (χ.toMul (freeProPGen 2 n k)).toAdd)
     (s := 2) (m := n / 2 - 1) (j := 1) (by omega), add_zero]
 
-/-- **The degree-one form of `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` is nondegenerate
-for `n` even, `a` even and `f ≥ 1`**: pairing with the second coordinate character reads off the
-value of a character at `x₁`, pairing with the first one then reads off its value at `x₂`, and the
-remaining coordinate characters read off the values at the partners in the commutator pairs (for
-`j = 3` up to the diagonal term `2^{f-1} • χ(x₃)`, which vanishes once the value at `x₃` is read
-off from `j = 4`). -/
+/-- *The degree-one form of $`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` is
+nondegenerate for {lean}`n` even, {lean}`a` even and $`f \ge 1`*: pairing with the second coordinate
+character reads off the value of a character at $`x_1`, pairing with the first one then reads off
+its value at $`x_2`, and the remaining coordinate characters read off the values at the partners in
+the commutator pairs (for $`j = 3` up to the diagonal term $`2^{f-1} \cdot \chi(x_3)`, which
+vanishes once the value at $`x_3` is read off from $`j = 4`). -/
 theorem nondegenerate_degreeOneForm_demushkinWordTwoEven (hn : Even n) {a f : ℕ} (ha : 2 ∣ a)
     (hf : 0 < f) :
     (degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1
@@ -931,11 +954,12 @@ theorem nondegenerate_degreeOneForm_demushkinWordTwoEven (hn : Even n) {a f : �
   · simpa using keyOdd (i + 1) (by omega) (by omega) (by omega)
   · simpa [show i - 1 + 1 = i by omega] using keyEven (i - 1) (by omega) (by omega) (by omega)
 
-/-- **Labute's normal form modulo `λ_2`, the nonalternating case of odd rank.** Let `F` be the
-free pro-`2` group on `n` generators, `n` odd, and let `ρ ∈ gr_1(F)` have nondegenerate
-degree-one form (which is then automatically not alternating). Then for every `f ≥ 2` a continuous
-automorphism of `F` carries `ρ` to the class of `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)`, which is
-the class of `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form modulo $`\lambda_2`, the nonalternating case of odd rank.* Let $`F` be the
+free pro-$`2` group on {lean}`n` generators, {lean}`n` odd, and let $`\rho \in gr_1(F)` have
+nondegenerate degree-one form (which is then automatically not alternating). Then for every
+$`f \ge 2` a continuous automorphism of $`F` carries {lean}`ρ` to the class of
+$`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)`, which is the class of
+$`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)`. -/
 theorem exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOdd
     (hnd : (degreeOneForm ρ).Nondegenerate) (hn : Odd n) {f : ℕ} (hf : 2 ≤ f) :
     ∃ e : freeProP 2 (Fin n) ≃ₜ* freeProP 2 (Fin n),
@@ -948,16 +972,16 @@ theorem exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOdd
     (nondegenerate_degreeOneForm_demushkinWordTwoOdd hn (zero_lt_two.trans_le hf))
     (not_isAlt_degreeOneForm_demushkinWordTwoOdd hn.pos (zero_lt_two.trans_le hf))
 
-/-- **The degree-one form of `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` is not alternating**, for `n ≥ 1`:
-the word has the class of `x₁² x₂⁴ (x₂, x₃) ⋯ (x_{n-1}, x_n)`. -/
+/-- *The degree-one form of $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` is not alternating*, for
+$`n \ge 1`: the word has the class of $`x_1^2 x_2^4 (x_2, x_3) \cdots (x_{n-1}, x_n)`. -/
 theorem not_isAlt_degreeOneForm_demushkinWordTwoOddTop (hn : 0 < n) :
     ¬ (degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1 ⟨demushkinWordTwoOddTop n (freeProPGen 2 n),
         demushkinWordTwoOddTop_mem_pLowerCentralSeries_one n _⟩)).IsAlt := by
   rw [← gradedMk_demushkinWordTwoOdd_eq_gradedMk_demushkinWordTwoOddTop (f := 2) le_rfl]
   exact not_isAlt_degreeOneForm_demushkinWordTwoOdd hn two_pos
 
-/-- **The degree-one form of `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` is nondegenerate for `n` odd**: the
-word has the class of `x₁² x₂⁴ (x₂, x₃) ⋯ (x_{n-1}, x_n)`. -/
+/-- *The degree-one form of $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` is nondegenerate for {lean}`n`
+odd*: the word has the class of $`x_1^2 x_2^4 (x_2, x_3) \cdots (x_{n-1}, x_n)`. -/
 theorem nondegenerate_degreeOneForm_demushkinWordTwoOddTop (hn : Odd n) :
     (degreeOneForm (gradedMk 2 (freeProP 2 (Fin n)) 1
       ⟨demushkinWordTwoOddTop n (freeProPGen 2 n),
@@ -965,10 +989,11 @@ theorem nondegenerate_degreeOneForm_demushkinWordTwoOddTop (hn : Odd n) :
   rw [← gradedMk_demushkinWordTwoOdd_eq_gradedMk_demushkinWordTwoOddTop (f := 2) le_rfl]
   exact nondegenerate_degreeOneForm_demushkinWordTwoOdd hn two_pos
 
-/-- **Labute's normal form modulo `λ_2`, the nonalternating case of odd rank, at level
-`f = ∞`.** Let `F` be the free pro-`2` group on `n` generators, `n` odd, and let `ρ ∈ gr_1(F)`
-have nondegenerate degree-one form (which is then automatically not alternating). Then a
-continuous automorphism of `F` carries `ρ` to the class of `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form modulo $`\lambda_2`, the nonalternating case of odd rank, at level
+$`f = \infty`.* Let $`F` be the free pro-$`2` group on {lean}`n` generators, {lean}`n` odd, and let
+$`\rho \in gr_1(F)` have nondegenerate degree-one form (which is then automatically not
+alternating). Then a continuous automorphism of $`F` carries {lean}`ρ` to the class of
+$`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)`. -/
 theorem exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop
     (hnd : (degreeOneForm ρ).Nondegenerate) (hn : Odd n) :
     ∃ e : freeProP 2 (Fin n) ≃ₜ* freeProP 2 (Fin n),
@@ -981,12 +1006,12 @@ theorem exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop
     (nondegenerate_degreeOneForm_demushkinWordTwoOddTop hn)
     (not_isAlt_degreeOneForm_demushkinWordTwoOddTop hn.pos)
 
-/-- **Labute's normal form modulo `λ_2`, the nonalternating case of even rank.** Let `F` be the
-free pro-`2` group on `n` generators, `n` even, and let `ρ ∈ gr_1(F)` have nondegenerate degree-one
-form that is not alternating. Then for every `a` divisible by `4` and every `f ≥ 2` a continuous
-automorphism of `F` carries `ρ` to the class of
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, which is the class of
-`x₁² (x₁, x₂) (x₃, x₄) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form modulo $`\lambda_2`, the nonalternating case of even rank.* Let $`F` be
+the free pro-$`2` group on {lean}`n` generators, {lean}`n` even, and let $`\rho \in gr_1(F)` have
+nondegenerate degree-one form that is not alternating. Then for every {lean}`a` divisible by $`4`
+and every $`f \ge 2` a continuous automorphism of $`F` carries {lean}`ρ` to the class of
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`, which is the class of
+$`x_1^2 (x_1, x_2) (x_3, x_4) \cdots (x_{n-1}, x_n)`. -/
 theorem exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoEven
     (hnd : (degreeOneForm ρ).Nondegenerate) (hnalt : ¬ (degreeOneForm ρ).IsAlt) (hn : Even n)
     {a f : ℕ} (ha : 4 ∣ a) (hf : 2 ≤ f) :

@@ -9,14 +9,18 @@ import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Compatible
 public import TauCeti.Topology.Algebra.Group.Profinite.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous lifts from compatible finite-level solutions
 
-A compatible family of `LevelSolution`s determines a continuous lift into the profinite
-group `A`, with precisely the supplied quotient maps. This assembly requires no finite
-generation or finite embedding-problem solvability assumption; `HasPGroupSolutions` supplies
-such a family in `TauCeti.HasPGroupSolutions.exists_compatible_levelSolutions`.
+A compatible family of {name}`TauCeti.LevelSolution`s determines a continuous lift into the
+profinite group $`A`, with precisely the supplied quotient maps. This assembly requires no finite
+generation or finite embedding-problem solvability assumption;
+{forward_lean (ns := TauCeti)}`HasPGroupSolutions` supplies such a family in
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Projective")}`TauCeti.HasPGroupSolutions.exists_compatible_levelSolutions`.
 -/
 
 public section

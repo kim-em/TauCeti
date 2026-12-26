@@ -11,71 +11,77 @@ import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 import Mathlib.Topology.Separation.Connected
 import TauCeti.Algebra.Group.Subgroup.ModularLaw
 import TauCeti.Topology.Algebra.Group.Generation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frattini subgroup of a profinite group
 
-The **Frattini subgroup** `profiniteFrattini G` of a topological group `G` is the intersection of
-its maximal open subgroups, written `Φ(G)`. For a profinite group this is the Frattini subgroup of
-Ribes–Zalesskii. It is closed and normal, it is preserved by every continuous automorphism, and a
-continuous surjection carries it into the Frattini subgroup of the target. With the discrete
-topology every subgroup is open, and `profiniteFrattini G` is Mathlib's abstract `frattini G`.
+The *Frattini subgroup* {forward}`TauCeti.profiniteFrattini` of a topological group $`G` is the
+intersection of its maximal open subgroups, written $`\Phi(G)`. For a profinite group this is the
+Frattini subgroup of Ribes–Zalesskii. It is closed and normal, it is preserved by every continuous
+automorphism, and a continuous surjection carries it into the Frattini subgroup of the target. With
+the discrete topology every subgroup is open, and {forward}`TauCeti.profiniteFrattini` of $`G` is
+Mathlib's abstract $`\operatorname{frattini}(G)`.
 
 The abstract Frattini subgroup is the wrong object for an infinite profinite group: a maximal
-subgroup need not be open, and topological generation, not abstract generation, is what the
-theory of profinite groups measures. The topological version consists of **non-generators**
-in the topological sense: a closed subgroup `H` with `H ⊔ Φ(G) = G` is all of `G`. The input is
-that in a compact group a proper open subgroup lies in a maximal subgroup, which is again open;
-this is the finite statement for the finite quotient by an open normal subgroup inside it. A
-proper closed subgroup `H` of a profinite group lies in a proper open subgroup `H ⊔ U`, for an open
-normal subgroup `U`, hence in a maximal open subgroup, which also contains `Φ(G)`.
+subgroup need not be open, and topological generation, not abstract generation, is what the theory
+of profinite groups measures. The topological version consists of *non-generators* in the
+topological sense: a closed subgroup $`H` with $`H \sqcup \Phi(G) = G` is all of $`G`. The input is
+that in a compact group a proper open subgroup lies in a maximal subgroup, which is again open; this
+is the finite statement for the finite quotient by an open normal subgroup inside it. A proper
+closed subgroup $`H` of a profinite group lies in a proper open subgroup $`H \sqcup U`, for an open
+normal subgroup $`U`, hence in a maximal open subgroup, which also contains $`\Phi(G)`.
 
-The consequence is the **lifting of generators along Frattini covers**. Let `f : G → K` be a
-continuous surjection of a profinite group onto a Hausdorff group whose kernel lies in `Φ(G)`. A
-set topologically generates `G` exactly when its image topologically generates `K`; in particular
-every lift of a topologically generating family of `K` topologically generates `G`. Unlike
-Gaschütz's lifting lemma (`TauCeti.exists_comp_eq_and_topologicalClosure_closure_range_eq_top`),
+The consequence is the *lifting of generators along Frattini covers*. Let $`f : G \to K` be a
+continuous surjection of a profinite group onto a Hausdorff group whose kernel lies in $`\Phi(G)`. A
+set topologically generates $`G` exactly when its image topologically generates $`K`; in particular
+every lift of a topologically generating family of $`K` topologically generates $`G`. Unlike
+Gaschütz's lifting lemma
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Gaschutz")}`TauCeti.exists_comp_eq_and_topologicalClosure_closure_range_eq_top`),
 this needs no finiteness of the family, and the lift is arbitrary.
 
 ## Main definitions
 
-* `TauCeti.profiniteFrattini`: the intersection of the maximal open subgroups.
+* {forward}`TauCeti.profiniteFrattini`: the intersection of the maximal open subgroups.
 
 ## Main results
 
-* `TauCeti.isTopCharacteristic_profiniteFrattini`: the Frattini subgroup is preserved by every
-  continuous automorphism, and so it is normal (`TauCeti.profiniteFrattini_normal`).
-* `MonoidHom.map_profiniteFrattini_le`: a continuous surjection carries the Frattini subgroup into
-  the Frattini subgroup of the target.
-* `Subgroup.map_subtype_profiniteFrattini_le`: the Frattini subgroup of a compact normal
+* {forward}`TauCeti.isTopCharacteristic_profiniteFrattini`: the Frattini subgroup is preserved by
+  every continuous automorphism, and so it is normal ({forward}`TauCeti.profiniteFrattini_normal`).
+* {forward}`MonoidHom.map_profiniteFrattini_le`: a continuous surjection carries the Frattini
+  subgroup into the Frattini subgroup of the target.
+* {forward}`Subgroup.map_subtype_profiniteFrattini_le`: the Frattini subgroup of a compact normal
   subgroup lies in that of the ambient group.
-* `TauCeti.profiniteFrattini_eq_frattini`: for a discrete group, the Frattini subgroup is Mathlib's
-  `frattini`.
-* `Subgroup.isOpen_profiniteFrattini_of_isOpen`: openness transfers from a compact open
+* {forward}`TauCeti.profiniteFrattini_eq_frattini`: for a discrete group, the Frattini subgroup is
+  Mathlib's {name}`frattini`.
+* {forward}`Subgroup.isOpen_profiniteFrattini_of_isOpen`: openness transfers from a compact open
   normal subgroup to the ambient group.
-* `TauCeti.eq_top_of_isOpen_of_sup_profiniteFrattini_eq_top` and
-  `TauCeti.eq_top_of_sup_profiniteFrattini_eq_top`: the Frattini subgroup consists of
+* {forward}`TauCeti.eq_top_of_isOpen_of_sup_profiniteFrattini_eq_top` and
+  {forward}`TauCeti.eq_top_of_sup_profiniteFrattini_eq_top`: the Frattini subgroup consists of
   non-generators for open finite-index subgroups and for closed subgroups of profinite groups.
-* `TauCeti.topologicalClosure_closure_eq_top_iff_of_ker_le_profiniteFrattini`: along a continuous
-  surjection with kernel in the Frattini subgroup, a set topologically generates the source exactly
-  when its image topologically generates the target.
-* `TauCeti.topologicalClosure_closure_range_eq_top_of_ker_le_profiniteFrattini`: every lift of a
-  topologically generating family along a continuous homomorphism to a Hausdorff group with kernel
-  in the Frattini subgroup is topologically generating; surjectivity is automatic.
-* `TauCeti.topologicalClosure_closure_eq_top_iff_quotient_profiniteFrattini`: a set topologically
-  generates a profinite group exactly when its image topologically generates the quotient by the
-  Frattini subgroup.
+* {forward}`TauCeti.topologicalClosure_closure_eq_top_iff_of_ker_le_profiniteFrattini`: along a
+  continuous surjection with kernel in the Frattini subgroup, a set topologically generates the
+  source exactly when its image topologically generates the target.
+* {forward}`TauCeti.topologicalClosure_closure_range_eq_top_of_ker_le_profiniteFrattini`: every lift
+  of a topologically generating family along a continuous homomorphism to a Hausdorff group with
+  kernel in the Frattini subgroup is topologically generating; surjectivity is automatic.
+* {forward}`TauCeti.topologicalClosure_closure_eq_top_iff_quotient_profiniteFrattini`: a set
+  topologically generates a profinite group exactly when its image topologically generates the
+  quotient by the Frattini subgroup.
 
 The non-generator argument generalizes the formal proofs
-`TauCeti.IsProP.eq_top_of_forall_not_le_openNormalSubgroup_index_eq` and
-`TauCeti.IsProP.eq_top_of_sup_proPFrattini_eq_top` in
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside`, replacing open normal subgroups of
-index `p` by maximal open subgroups.
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside")}`TauCeti.IsProP.eq_top_of_forall_not_le_openNormalSubgroup_index_eq`
+and
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside")}`TauCeti.IsProP.eq_top_of_sup_proPFrattini_eq_top`
+in {module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside`, replacing open normal
+subgroups of index $`p` by maximal open subgroups.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.8.
-* D. Masser and U. Zannier, *Abelian varieties isogenous to no Jacobian*, Lemma 5.1.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.8.
+* D. Masser and U. Zannier, _Abelian varieties isogenous to no Jacobian_, Lemma 5.1.
 -/
 
 public section
@@ -88,9 +94,9 @@ section Defs
 
 variable (G : Type u) [Group G] [TopologicalSpace G]
 
-/-- The **Frattini subgroup** `Φ(G)` of a topological group: the intersection of its maximal open
-subgroups. For a profinite group this is the Frattini subgroup of Ribes–Zalesskii; with the
-discrete topology it is Mathlib's `frattini` (`TauCeti.profiniteFrattini_eq_frattini`). -/
+/-- The *Frattini subgroup* $`\Phi(G)` of a topological group: the intersection of its maximal open
+subgroups. For a profinite group this is the Frattini subgroup of Ribes–Zalesskii; with the discrete
+topology it is Mathlib's {name}`frattini` ({forward}`TauCeti.profiniteFrattini_eq_frattini`). -/
 def profiniteFrattini : Subgroup G :=
   ⨅ (M : Subgroup G) (_ : IsOpen (M : Set G)) (_ : IsCoatom M), M
 
@@ -99,7 +105,7 @@ end Defs
 variable {G : Type u} [Group G] [TopologicalSpace G]
 variable {H : Type v} [Group H] [TopologicalSpace H]
 
-/-- The defining equation of the Frattini subgroup: the body of `TauCeti.profiniteFrattini` is
+/-- The defining equation of the Frattini subgroup: the body of {name}`TauCeti.profiniteFrattini` is
 not exposed, so unfolding it goes through this lemma. -/
 theorem profiniteFrattini_def :
     profiniteFrattini G = ⨅ (M : Subgroup G) (_ : IsOpen (M : Set G)) (_ : IsCoatom M), M := by
@@ -159,7 +165,7 @@ theorem isTopCharacteristic_profiniteFrattini : IsTopCharacteristic G (profinite
 instance profiniteFrattini_normal [SeparatelyContinuousMul G] : (profiniteFrattini G).Normal :=
   isTopCharacteristic_profiniteFrattini.normal
 
-/-- **The Frattini subgroup of a discrete group is its abstract Frattini subgroup.** With the
+/-- *The Frattini subgroup of a discrete group is its abstract Frattini subgroup.* With the
 discrete topology every subgroup is open, so the maximal open subgroups are all the maximal
 subgroups. -/
 theorem profiniteFrattini_eq_frattini [DiscreteTopology G] : profiniteFrattini G = frattini G := by
@@ -175,8 +181,8 @@ theorem eq_top_of_isOpen_of_sup_profiniteFrattini_eq_top [SeparatelyContinuousMu
   obtain ⟨M, hMo, hM, hHM⟩ := Subgroup.exists_isOpen_isCoatom_le_of_isOpen hH hproper
   exact hM.1 (top_unique (hsup ▸ sup_le hHM (profiniteFrattini_le hMo hM)))
 
-/-- The Frattini subgroup of a compact normal subgroup `N` is contained in the Frattini subgroup
-of the ambient group. See Masser–Zannier (2020), proof of Lemma 5.1. -/
+/-- The Frattini subgroup of a compact normal subgroup {lean}`N` is contained in the Frattini
+subgroup of the ambient group. See Masser–Zannier (2020), proof of Lemma 5.1. -/
 theorem _root_.Subgroup.map_subtype_profiniteFrattini_le [SeparatelyContinuousMul G]
     (N : Subgroup G) [N.Normal] [CompactSpace N] :
     (profiniteFrattini N).map N.subtype ≤ profiniteFrattini G := by
@@ -202,7 +208,7 @@ theorem _root_.Subgroup.map_subtype_profiniteFrattini_le [SeparatelyContinuousMu
   exact hxM (Subgroup.subgroupOf_eq_top.mp
     (eq_top_of_isOpen_of_sup_profiniteFrattini_eq_top (N.subgroupOf_isOpen M hMo) hlocal) (hKN hx))
 
-/-- If a compact open normal subgroup `N` has open Frattini subgroup, the ambient group's
+/-- If a compact open normal subgroup {lean}`N` has open Frattini subgroup, the ambient group's
 Frattini subgroup is open as well. See Masser–Zannier (2020), proof of Lemma 5.1. -/
 theorem _root_.Subgroup.isOpen_profiniteFrattini_of_isOpen [SeparatelyContinuousMul G]
     (N : Subgroup G) [N.Normal] [CompactSpace N] (hN : IsOpen (N : Set G))
@@ -215,8 +221,8 @@ theorem _root_.Subgroup.isOpen_profiniteFrattini_of_isOpen [SeparatelyContinuous
 
 variable [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **The Frattini subgroup of a profinite group consists of non-generators.** A closed subgroup
-`H` with `H ⊔ Φ(G) = G` is all of `G`. -/
+/-- *The Frattini subgroup of a profinite group consists of non-generators.* A closed subgroup
+{lean}`H` with $`H \sqcup \Phi(G) = G` is all of {lean}`G`. -/
 theorem eq_top_of_sup_profiniteFrattini_eq_top {H : Subgroup G} (hH : IsClosed (H : Set G))
     (hsup : H ⊔ profiniteFrattini G = ⊤) : H = ⊤ := by
   rw [H.eq_iInf_sup_openNormalSubgroup hH]
@@ -227,7 +233,7 @@ theorem eq_top_of_sup_profiniteFrattini_eq_top {H : Subgroup G} (hH : IsClosed (
   have hSup : (H ⊔ U.toSubgroup) ⊔ profiniteFrattini G = ⊤ :=
     top_unique (hsup ▸ sup_le_sup_right le_sup_left _)
   exact (eq_top_of_isOpen_of_sup_profiniteFrattini_eq_top hOpen hSup).ge
-/-- **The Frattini subgroup of a nontrivial profinite group is proper.** Otherwise the trivial
+/-- *The Frattini subgroup of a nontrivial profinite group is proper.* Otherwise the trivial
 subgroup would generate together with it. -/
 theorem profiniteFrattini_ne_top [Nontrivial G] : profiniteFrattini G ≠ ⊤ := fun h ↦
   (bot_ne_top : (⊥ : Subgroup G) ≠ ⊤) (eq_top_of_sup_profiniteFrattini_eq_top
@@ -237,9 +243,9 @@ theorem profiniteFrattini_ne_top [Nontrivial G] : profiniteFrattini G ≠ ⊤ :=
 
 variable {K : Type v} [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K]
 
-/-- **Generators lift along Frattini covers.** Let `f : G →* K` be a continuous surjection from a
-profinite group onto a Hausdorff group with kernel in the Frattini subgroup of `G`. A set
-topologically generates `G` if and only if its image topologically generates `K`. -/
+/-- *Generators lift along Frattini covers.* Let {lean}`f : G →* K` be a continuous surjection from
+a profinite group onto a Hausdorff group with kernel in the Frattini subgroup of {lean}`G`. A set
+topologically generates {lean}`G` if and only if its image topologically generates {lean}`K`. -/
 theorem topologicalClosure_closure_eq_top_iff_of_ker_le_profiniteFrattini {f : G →* K}
     (hf : Continuous f) (hsurj : Function.Surjective f) (hker : f.ker ≤ profiniteFrattini G)
     (s : Set G) :
@@ -254,11 +260,12 @@ theorem topologicalClosure_closure_eq_top_iff_of_ker_le_profiniteFrattini {f : G
   have hLker : L ⊔ f.ker = ⊤ := by rw [← Subgroup.comap_map_eq, hLK, Subgroup.comap_top]
   exact eq_top_of_sup_profiniteFrattini_eq_top hLc (top_unique (hLker ▸ sup_le_sup_left hker _))
 
-/-- **Every lift of a generating family along a Frattini cover generates.** Let `f : G →* K` be a
-continuous homomorphism from a profinite group to a Hausdorff group with kernel in the Frattini
-subgroup of `G`. A family `g` of elements of `G` whose image under `f` topologically generates `K`
-topologically generates `G`. No finiteness of the index type is needed, and `f` is automatically
-surjective: its range is compact, hence closed in `K`, and contains the generating family. -/
+/-- *Every lift of a generating family along a Frattini cover generates.* Let {lean}`f : G →* K` be
+a continuous homomorphism from a profinite group to a Hausdorff group with kernel in the Frattini
+subgroup of {lean}`G`. A family {lean}`g` of elements of {lean}`G` whose image under {lean}`f`
+topologically generates {lean}`K` topologically generates {lean}`G`. No finiteness of the index type
+is needed, and {lean}`f` is automatically surjective: its range is compact, hence closed in
+{lean}`K`, and contains the generating family. -/
 theorem topologicalClosure_closure_range_eq_top_of_ker_le_profiniteFrattini {f : G →* K}
     (hf : Continuous f) (hker : f.ker ≤ profiniteFrattini G)
     {ι : Type*} {g : ι → G} (hg : (Subgroup.closure (Set.range (f ∘ g))).topologicalClosure = ⊤) :
@@ -272,7 +279,7 @@ theorem topologicalClosure_closure_range_eq_top_of_ker_le_profiniteFrattini {f :
     (MonoidHom.range_eq_top.mp hrange) hker, ← Set.range_comp]
   exact hg
 
-/-- **Generation modulo the Frattini subgroup.** A set topologically generates a profinite
+/-- *Generation modulo the Frattini subgroup.* A set topologically generates a profinite
 group if and only if its image topologically generates the quotient by the Frattini subgroup. -/
 theorem topologicalClosure_closure_eq_top_iff_quotient_profiniteFrattini (s : Set G) :
     (Subgroup.closure s).topologicalClosure = ⊤ ↔

@@ -12,65 +12,71 @@ import Mathlib.Algebra.Order.Group.CompleteLattice
 import Mathlib.Analysis.Normed.Order.Lattice
 import Mathlib.Topology.UnitInterval
 import TauCeti.Order.ConditionallyCompleteLattice.Indexed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotonic least squares
 
-For responses `y : ι → ℝ` and weights `w : ι → ℝ` on a finite linear order `ι` (for instance
-`Fin n`), the isotonic least-squares fit is the monotone `θ` minimizing `∑ i, w i * (y i - θ i)²`.
-It is defined here by the max–min formula of weighted block averages,
+For responses $`y : \iota \to \mathbb{R}` and weights $`w : \iota \to \mathbb{R}` on a finite linear
+order $`\iota` (for instance {forward_lean}`Fin n`), the isotonic least-squares fit is the monotone
+$`\theta` minimizing $`\sum_i w(i) (y(i) - \theta(i))^2`. It is defined here by the max–min formula
+of weighted block averages,
 
-  `isotonicRegression w y i = max_{a ≤ i} min_{b ≥ i} (∑_{j=a}^b w j y j) / (∑_{j=a}^b w j)`.
+  $`\operatorname{isotonicRegression}(w, y, i) = \max_{a \le i} \min_{b \ge i} \frac{\sum_{j=a}^{b} w(j) y(j)}{\sum_{j=a}^{b} w(j)}`.
 
 ## Main definitions
 
-* `TauCeti.isotonicRegression w y`: the max–min formula.
+* {forward}`TauCeti.isotonicRegression` of $`w` and $`y`: the max–min formula.
 
 ## Main results
 
 On a finite linear order:
 
-* `TauCeti.monotone_isotonicRegression`: the fit is monotone, for all weights.
-* `TauCeti.sum_mul_sub_isotonicRegression_mul_sub_nonpos`: for nonnegative weights, the
-  variational inequality `∑ i, w i (y i - θ̂ i) (φ i - θ̂ i) ≤ 0` for every monotone `φ`.
-* `TauCeti.isotonicRegression_eq_of_monotone_of_forall_nonpos`: for nonnegative weights, a
+* {forward}`TauCeti.monotone_isotonicRegression`: the fit is monotone, for all weights.
+* {forward}`TauCeti.sum_mul_sub_isotonicRegression_mul_sub_nonpos`: for nonnegative weights, the
+  variational inequality $`\sum_i w(i) (y(i) - \hat\theta(i)) (\varphi(i) - \hat\theta(i)) \le 0`
+  for every monotone $`\varphi`.
+* {forward}`TauCeti.isotonicRegression_eq_of_monotone_of_forall_nonpos`: for nonnegative weights, a
   monotone vector satisfying the variational inequality agrees with the fit at every index of
   positive weight.
-* `TauCeti.sum_mul_sub_isotonicRegression_sq_lt`: for positive weights, every other monotone
-  vector has a strictly larger weighted sum of squares.
-* `TauCeti.isotonicRegression_eq_iInf_iSup`: for nonnegative weights, the fit is also given by
-  the min–max formula at every index of positive weight.
-* `TauCeti.isMinOn_isotonicRegression`: monotonicity of the fit, uniqueness as a least-squares
-  minimizer, and equality with the min–max formula, for positive weights.
-* `TauCeti.sum_mul_isotonicRegression`: `∑ i, w i θ̂ i = ∑ i, w i y i`, for nonnegative weights.
-* `TauCeti.isotonicRegression_mono`: the fit is monotone in `y`, for nonnegative weights.
-* `TauCeti.isotonicRegression_add_const`: the fit commutes with adding a constant, for positive
-  weights.
-* `TauCeti.isotonicRegression_properties`: the last three and the scaling law together, for
+* {forward}`TauCeti.sum_mul_sub_isotonicRegression_sq_lt`: for positive weights, every other
+  monotone vector has a strictly larger weighted sum of squares.
+* {forward}`TauCeti.isotonicRegression_eq_iInf_iSup`: for nonnegative weights, the fit is also given
+  by the min–max formula at every index of positive weight.
+* {forward}`TauCeti.isMinOn_isotonicRegression`: monotonicity of the fit, uniqueness as a
+  least-squares minimizer, and equality with the min–max formula, for positive weights.
+* {forward}`TauCeti.sum_mul_isotonicRegression`: $`\sum_i w(i) \hat\theta(i) = \sum_i w(i) y(i)`,
+  for nonnegative weights.
+* {forward}`TauCeti.isotonicRegression_mono`: the fit is monotone in $`y`, for nonnegative weights.
+* {forward}`TauCeti.isotonicRegression_add_const`: the fit commutes with adding a constant, for
+  positive weights.
+* {forward}`TauCeti.isotonicRegression_properties`: the last three and the scaling law together, for
   positive weights.
 
-Without finiteness: `TauCeti.isotonicRegression_smul`, the fit commutes with scaling by `c ≥ 0`,
-for all weights, and `TauCeti.isotonicRegression_of_monotone`, a monotone `y` is its own fit,
-for positive weights.
+Without finiteness: {forward}`TauCeti.isotonicRegression_smul`, the fit commutes with scaling by
+$`c \ge 0`, for all weights, and {forward}`TauCeti.isotonicRegression_of_monotone`, a monotone $`y`
+is its own fit, for positive weights.
 
 ## Implementation notes
 
-A minimizer exists by compactness: clamping a monotone vector to a box containing `y` does not
+A minimizer exists by compactness: clamping a monotone vector to a box containing $`y` does not
 increase the loss. Its variational inequality, tested on indicator perturbations, gives a saddle
 point of the block averages at each index, which identifies the minimizer with both the max–min
 and the min–max formula.
 
 ## Attribution
 
-The variational inequality and the identification with the max–min formula are adapted from
-B. Braams, `lean-CKSD` (https://github.com/bjbraams/lean-CKSD),
-`CKSD/Nonparametric/IsotonicRegression.lean` (`IsIsotonicRegressionEstimator.sum_mul_sub_nonpos`,
-`isIsotonicRegressionEstimator_isotonicLeastSquares`), where the weights are `1` and the index
-type is `Fin n`.
+The variational inequality and the identification with the max–min formula are adapted from B.
+Braams, [lean-CKSD](https://github.com/bjbraams/lean-CKSD), the file IsotonicRegression.lean in its
+Nonparametric directory (the source's variational-inequality lemma for isotonic regression
+estimators, the source's lemma identifying the isotonic least-squares estimator), where the weights
+are $`1` and the index type is {forward_lean}`Fin n`.
 
 ## References
 
-* T. Robertson, F. T. Wright, R. L. Dykstra, *Order Restricted Statistical Inference*, Wiley,
+* T. Robertson, F. T. Wright, R. L. Dykstra, _Order Restricted Statistical Inference_, Wiley,
   1988, Theorem 1.4.4 and (1.4.3), pp. 23–24.
 -/
 
@@ -84,11 +90,11 @@ section Definition
 
 variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] {w : ι → ℝ}
 
-/-- The isotonic least-squares fit of `y` with weights `w`, by the max–min formula
-`max_{a ≤ i} min_{b ≥ i} (∑_{j=a}^b w j y j) / (∑_{j=a}^b w j)`. For positive weights on a finite
-linear order it is the monotone vector closest to `y` in the weighted Euclidean norm
-(`isMinOn_isotonicRegression`). A block average with vanishing total weight is `0`, and the
-supremum or infimum of an unbounded family is `0`. -/
+/-- The isotonic least-squares fit of {lean}`y` with weights {lean}`w`, by the max–min formula
+$`\max_{a \le i} \min_{b \ge i} (\sum_{j=a}^b w j y j) / (\sum_{j=a}^b w j)`. For positive weights
+on a finite linear order it is the monotone vector closest to {lean}`y` in the weighted Euclidean
+norm ({forward}`isMinOn_isotonicRegression`). A block average with vanishing total weight is $`0`,
+and the supremum or infimum of an unbounded family is $`0`. -/
 noncomputable def isotonicRegression (w y : ι → ℝ) (i : ι) : ℝ :=
   ⨆ a : {a : ι // a ≤ i}, ⨅ b : {b : ι // i ≤ b},
     (∑ j ∈ Icc a.val b.val, w j * y j) / ∑ j ∈ Icc a.val b.val, w j
@@ -99,8 +105,8 @@ theorem isotonicRegression_def (w y : ι → ℝ) (i : ι) :
       (∑ j ∈ Icc a.val b.val, w j * y j) / ∑ j ∈ Icc a.val b.val, w j :=
   (rfl)
 
-/-- **The isotonic fit commutes with nonnegative scaling**: `θ̂(c y) = c θ̂(y)` for `0 ≤ c`,
-for all weights. -/
+/-- *The isotonic fit commutes with nonnegative scaling*: $`\hat{\theta}(c y) = c \hat{\theta}(y)`
+for $`0 \le c`, for all weights. -/
 theorem isotonicRegression_smul (w y : ι → ℝ) {c : ℝ} (hc : 0 ≤ c) :
     isotonicRegression w (c • y) = c • isotonicRegression w y := by
   funext i
@@ -111,7 +117,7 @@ section Finite
 
 variable [Finite ι]
 
-/-- **The isotonic fit is monotone in the data**, for nonnegative weights on a finite linear
+/-- *The isotonic fit is monotone in the data*, for nonnegative weights on a finite linear
 order. -/
 theorem isotonicRegression_mono (hw : ∀ i, 0 ≤ w i) {y y' : ι → ℝ} (h : y ≤ y') :
     isotonicRegression w y ≤ isotonicRegression w y' := by
@@ -123,7 +129,7 @@ theorem isotonicRegression_mono (hw : ∀ i, 0 ≤ w i) {y y' : ι → ℝ} (h :
       div_le_div_of_nonneg_right
         (sum_le_sum fun j _ ↦ mul_le_mul_of_nonneg_left (h j) (hw j)) (sum_nonneg fun j _ ↦ hw j)
 
-/-- **The isotonic fit commutes with adding a constant**, for positive weights on a finite
+/-- *The isotonic fit commutes with adding a constant*, for positive weights on a finite
 linear order. -/
 theorem isotonicRegression_add_const (hw : ∀ i, 0 < w i) (y : ι → ℝ) (d : ℝ) :
     isotonicRegression w (fun i ↦ y i + d) = fun i ↦ isotonicRegression w y i + d := by
@@ -172,8 +178,9 @@ private theorem exists_monotone_forall_sum_le (hw : ∀ i, 0 ≤ w i) (y : ι �
   have h := Set.abs_projIcc_sub_projIcc hR (c := y i) (d := φ i)
   rwa [Set.projIcc_of_mem hR (hy i)] at h
 
-/-- The variational inequality of a least-squares monotone fit `θ`: the weighted residual has
-nonpositive inner product with `φ - θ` for every monotone `φ`. The weights are arbitrary. -/
+/-- The variational inequality of a least-squares monotone fit {lean}`θ`: the weighted residual has
+nonpositive inner product with $`\varphi - \theta` for every monotone {lean}`φ`. The weights are
+arbitrary. -/
 private theorem sum_mul_sub_mul_sub_nonpos_of_forall_sum_le (hθ : Monotone θ)
     (hmin : ∀ φ : ι → ℝ, Monotone φ →
       ∑ i, w i * (y i - θ i) ^ 2 ≤ ∑ i, w i * (y i - φ i) ^ 2)
@@ -206,10 +213,10 @@ private theorem sum_mul_sub_mul_sub_nonpos_of_forall_sum_le (hθ : Monotone θ)
 
 /-! ### Consequences of the variational inequality
 
-In the rest of this section `θ` is a vector satisfying the variational inequality `hvar`. -/
+In the rest of this section $`\theta` is a vector satisfying the variational inequality hvar. -/
 
 /-- The weighted residual of a vector satisfying the variational inequality has nonpositive
-inner product with every monotone `ψ`. -/
+inner product with every monotone {lean}`ψ`. -/
 private theorem sum_mul_sub_mul_nonpos_of_forall_nonpos
     (hvar : ∀ φ : ι → ℝ, Monotone φ → ∑ i, w i * (y i - θ i) * (φ i - θ i) ≤ 0)
     {ψ : ι → ℝ} (hψ : Monotone ψ) : ∑ i, w i * (y i - θ i) * ψ i ≤ 0 := by
@@ -254,8 +261,8 @@ private theorem sum_ite_mul_sub_nonpos_of_upper
   refine (sum_congr rfl fun i _ ↦ ?_).trans_le (sum_mul_sub_mul_nonpos_of_forall_nonpos hvar hmono)
   split_ifs <;> ring
 
-/-- The weighted residual of the fit has nonpositive sum over every set of indices that `θ`
-separates strictly from its complement, such as a strict or weak sublevel set of `θ`. -/
+/-- The weighted residual of the fit has nonpositive sum over every set of indices that {lean}`θ`
+separates strictly from its complement, such as a strict or weak sublevel set of {lean}`θ`. -/
 private theorem sum_ite_mul_sub_nonpos_of_lt (hθ : Monotone θ)
     (hvar : ∀ φ : ι → ℝ, Monotone φ → ∑ i, w i * (y i - θ i) * (φ i - θ i) ≤ 0)
     (p : ι → Prop) [DecidablePred p] (hp : ∀ i j, p i → ¬ p j → θ i < θ j) :
@@ -294,8 +301,9 @@ section Saddle
 
 variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] [Fintype ι] {w y θ : ι → ℝ}
 
-/-- At each index `i` there is a block start `a₀ ≤ i` such that the fit at `i` is at most the
-weighted average of `y` over `[a₀, b]`, for every `b ≥ i`; stated without division. -/
+/-- At each index {lean}`i` there is a block start $`a_0 \le i` such that the fit at {lean}`i` is at
+most the weighted average of {lean}`y` over $`[a_0, b]`, for every $`b \ge i`; stated without
+division. -/
 private theorem exists_le_forall_mul_sum_le (hw : ∀ i, 0 ≤ w i) (hθ : Monotone θ)
     (hvar : ∀ φ : ι → ℝ, Monotone φ → ∑ i, w i * (y i - θ i) * (φ i - θ i) ≤ 0) (i : ι) :
     ∃ a₀ ≤ i, ∀ b, i ≤ b → θ i * ∑ j ∈ Icc a₀ b, w j ≤ ∑ j ∈ Icc a₀ b, w j * y j := by
@@ -333,8 +341,9 @@ private theorem exists_le_forall_mul_sum_le (hw : ∀ i, 0 ≤ w i) (hθ : Monot
     exact sum_congr rfl fun j _ ↦ by ring
   linarith
 
-/-- At each index `i` there is a block end `b₀ ≥ i` such that the fit at `i` is at least the
-weighted average of `y` over `[a, b₀]`, for every `a ≤ i`; stated without division. -/
+/-- At each index {lean}`i` there is a block end $`b_0 \ge i` such that the fit at {lean}`i` is at
+least the weighted average of {lean}`y` over $`[a, b_0]`, for every $`a \le i`; stated without
+division. -/
 private theorem exists_ge_forall_sum_le_mul (hw : ∀ i, 0 ≤ w i) (hθ : Monotone θ)
     (hvar : ∀ φ : ι → ℝ, Monotone φ → ∑ i, w i * (y i - θ i) * (φ i - θ i) ≤ 0) (i : ι) :
     ∃ b₀, i ≤ b₀ ∧ ∀ a ≤ i, ∑ j ∈ Icc a b₀, w j * y j ≤ θ i * ∑ j ∈ Icc a b₀, w j := by
@@ -383,7 +392,7 @@ section Characterization
 
 variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] {w y : ι → ℝ}
 
-/-- **The isotonic fit is monotone**, for all weights on a finite linear order. -/
+/-- *The isotonic fit is monotone*, for all weights on a finite linear order. -/
 theorem monotone_isotonicRegression [Finite ι] (w y : ι → ℝ) :
     Monotone (isotonicRegression w y) := by
   intro i i' hii'
@@ -410,9 +419,9 @@ private theorem exists_monotone_forall_nonpos_and_eq [Fintype ι] (hw : ∀ i, 0
     sum_mul_sub_mul_sub_nonpos_of_forall_sum_le hθ hmin hφ
   exact ⟨θ, hθ, hvar, fun i hi ↦ isotonicRegression_eq_of_forall_nonpos hw hθ hvar hi⟩
 
-/-- **The variational inequality of the isotonic fit** `θ̂`, for nonnegative weights: the
-weighted residual `w (y - θ̂)` has nonpositive inner product with `φ - θ̂` for every monotone
-`φ`. -/
+/-- *The variational inequality of the isotonic fit* $`\hat{\theta}`, for nonnegative weights: the
+weighted residual $`w (y - \hat{\theta})` has nonpositive inner product with
+$`\varphi - \hat{\theta}` for every monotone {lean}`φ`. -/
 theorem sum_mul_sub_isotonicRegression_mul_sub_nonpos [Fintype ι] (hw : ∀ i, 0 ≤ w i)
     (y : ι → ℝ) {φ : ι → ℝ} (hφ : Monotone φ) :
     ∑ i, w i * (y i - isotonicRegression w y i) * (φ i - isotonicRegression w y i) ≤ 0 := by
@@ -431,7 +440,7 @@ theorem isotonicRegression_eq_of_monotone_of_forall_nonpos [Fintype ι] (hw : �
     {i : ι} (hi : 0 < w i) : isotonicRegression w y i = θ i :=
   (isotonicRegression_eq_of_forall_nonpos hw hθ hvar hi).1
 
-/-- **The max–min and min–max formulas of the isotonic fit agree** at every index of positive
+/-- *The max–min and min–max formulas of the isotonic fit agree* at every index of positive
 weight, for nonnegative weights. -/
 theorem isotonicRegression_eq_iInf_iSup [Finite ι] (hw : ∀ i, 0 ≤ w i) (y : ι → ℝ) {i : ι}
     (hi : 0 < w i) :
@@ -441,8 +450,8 @@ theorem isotonicRegression_eq_iInf_iSup [Finite ι] (hw : ∀ i, 0 ≤ w i) (y :
   obtain ⟨θ, -, -, h⟩ := exists_monotone_forall_nonpos_and_eq hw y
   exact (h i hi).1.trans (h i hi).2.symm
 
-/-- **The isotonic fit is the unique weighted least-squares monotone fit**: for positive
-weights, every monotone `θ` other than the fit has a strictly larger weighted sum of squares. -/
+/-- *The isotonic fit is the unique weighted least-squares monotone fit*: for positive weights,
+every monotone {lean}`θ` other than the fit has a strictly larger weighted sum of squares. -/
 theorem sum_mul_sub_isotonicRegression_sq_lt [Fintype ι] (hw : ∀ i, 0 < w i) (y : ι → ℝ) {θ : ι → ℝ}
     (hθ : Monotone θ) (hne : θ ≠ isotonicRegression w y) :
     ∑ i, w i * (y i - isotonicRegression w y i) ^ 2 < ∑ i, w i * (y i - θ i) ^ 2 := by
@@ -459,10 +468,10 @@ theorem sum_mul_sub_isotonicRegression_sq_lt [Fintype ι] (hw : ∀ i, 0 < w i) 
     exact sum_congr rfl fun i _ ↦ by ring
   linarith
 
-/-- **Characterization of the isotonic fit** (Robertson–Wright–Dykstra, Theorem 1.4.4 and
-(1.4.3)): for positive weights on a finite linear order, the max–min formula
-`isotonicRegression w y` is monotone, it is the unique minimizer of `θ ↦ ∑ i, w i (y i - θ i)²`
-over the monotone `θ`, and it equals the min–max formula of the same weighted block averages. -/
+/-- *Characterization of the isotonic fit* (Robertson–Wright–Dykstra, Theorem 1.4.4 and (1.4.3)):
+for positive weights on a finite linear order, the max–min formula {lean}`isotonicRegression w y` is
+monotone, it is the unique minimizer of $`\theta \mapsto \sum_i w(i) (y(i) - \theta(i))^2` over the
+monotone $`\theta`, and it equals the min–max formula of the same weighted block averages. -/
 theorem isMinOn_isotonicRegression [Fintype ι] (w y : ι → ℝ) (hw : ∀ i, 0 < w i) :
     Monotone (isotonicRegression w y) ∧
       (∀ θ : ι → ℝ, Monotone θ → θ ≠ isotonicRegression w y →
@@ -476,8 +485,8 @@ theorem isMinOn_isotonicRegression [Fintype ι] (w y : ι → ℝ) (hw : ∀ i, 
 
 /-! ### Properties -/
 
-/-- **The isotonic fit preserves the weighted sum**: `∑ i, w i θ̂ i = ∑ i, w i y i`, for
-nonnegative weights. -/
+/-- *The isotonic fit preserves the weighted sum*: $`\sum_i w(i) \hat\theta(i) = \sum_i w(i) y(i)`,
+for nonnegative weights. -/
 theorem sum_mul_isotonicRegression [Fintype ι] (hw : ∀ i, 0 ≤ w i) (y : ι → ℝ) :
     ∑ i, w i * isotonicRegression w y i = ∑ i, w i * y i := by
   have h := sum_mul_sub_eq_zero_of_forall_nonpos
@@ -485,7 +494,7 @@ theorem sum_mul_isotonicRegression [Fintype ι] (hw : ∀ i, 0 ≤ w i) (y : ι 
   simp only [mul_sub, sum_sub_distrib] at h
   linarith
 
-/-- **A monotone vector is its own isotonic fit**, for positive weights. -/
+/-- *A monotone vector is its own isotonic fit*, for positive weights. -/
 @[simp] theorem isotonicRegression_of_monotone (hw : ∀ i, 0 < w i) (hy : Monotone y) :
     isotonicRegression w y = y := by
   funext i
@@ -505,7 +514,7 @@ theorem sum_mul_isotonicRegression [Fintype ι] (hw : ∀ i, 0 ≤ w i) (y : ι 
     (fun a ↦ ⟨y a.val, Set.forall_mem_range.2 fun b ↦ hlo _ _ (a.property.trans b.property)⟩)
     (fun a ↦ hhi _ _ a.property) (fun b ↦ hlo _ _ b.property)
 
-/-- **Properties of the isotonic fit**: for positive weights on a finite linear order, the fit
+/-- *Properties of the isotonic fit*: for positive weights on a finite linear order, the fit
 preserves the weighted sum, is monotone in the data, and commutes with adding constants and with
 positive scaling. -/
 theorem isotonicRegression_properties [Fintype ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) :

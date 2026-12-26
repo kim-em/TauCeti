@@ -15,6 +15,8 @@ import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Topology.ContinuousMap.LocallyConstant
 import TauCeti.GroupTheory.FiniteAbelian.CharacterOrthogonality
 
+set_option doc.verso true
+
 /-!
 # Finite-order characters of compact abelian groups
 
@@ -22,7 +24,7 @@ Over a T₁ field of characteristic zero containing all roots of unity, finite-o
 characters of a compact abelian group span exactly the locally constant functions.
 On a profinite abelian group these characters determine continuous linear maps from the
 continuous functions into any Hausdorff topological vector space.
-The finite Fourier inversion formula used here is `CommGroup.sum_inv_smul_sum_smul`.
+The finite Fourier inversion formula used here is {name}`CommGroup.sum_inv_smul_sum_smul`.
 -/
 
 public section

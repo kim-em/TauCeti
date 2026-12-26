@@ -58,7 +58,10 @@ $`u \mapsto z - u\cdot1`, as the integral of the likelihood-weighted loss on eac
 The joint measurability is adapted from the lean-CKSD project
 ({url}`https://github.com/bjbraams/lean-CKSD`), file
 [CKSD/Inference/Families.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Inference/Families.lean)
-(`measurable_prod_sub`, for samples indexed by {forward_lean}`Fin n`); the other proofs are new.
+([measurable\_prod\_sub][Families-466], for samples indexed by {forward_lean}`Fin n`); the other
+proofs are new.
+
+[Families-466]: https://github.com/bjbraams/lean-CKSD/blob/4034e126378848c007a8e5b13d6ddc269a1f0bae/CKSD/Inference/Families.lean#L466
 -/
 
 public section

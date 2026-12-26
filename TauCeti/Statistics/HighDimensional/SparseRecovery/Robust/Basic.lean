@@ -10,65 +10,75 @@ public import TauCeti.Analysis.Matrix.RestrictedIsometry
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.LpSparsity
 import TauCeti.Analysis.InnerProductSpace.Euclidean.DecreasingBlocks
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The robust nullspace property and stable sparse recovery
 
-A matrix `A` has the `ℓ²`-robust nullspace property of order `s` with constants `ρ` and `τ` when
-`‖v_S‖ ≤ ρ ‖v_{Sᶜ}‖₁ / √s + τ ‖A v‖` for every vector `v` and every set `S` of at most `s`
-coordinates (Foucart–Rauhut, Def 4.21). Under this property of order `s > 0` with `0 ≤ ρ < 1` and
-`τ ≥ 0`, every feasible `ℓ¹` minimizer `β♯` on the set `{b | ‖A b - y‖ ≤ η}` recovers every `β` with
-`‖A β - y‖ ≤ η` up to `‖β♯ - β‖₁ ≤ C σₛ(β)₁ + D √s η` and `‖β♯ - β‖ ≤ C σₛ(β)₁ / √s + D η`,
-with `C = 2 (1 + ρ)² / (1 - ρ)` and `D = 2 (3 + ρ) τ / (1 - ρ)` (Foucart–Rauhut, Thm 4.22 with
-the constants of Thm 4.25). More generally the error is controlled in every `ℓᵖ` norm with
-`1 ≤ p ≤ 2`, by `C s^{1/p - 1} σₛ(β)₁ + D s^{1/p - 1/2} η`: for a vector `v` and a set `S` of `s`
-largest coordinates of `|v|`, Stechkin's bound gives `‖v_{Sᶜ}‖_p ≤ s^{1/p - 1} ‖v‖₁`, the power
-mean inequality gives `‖v_S‖_p ≤ s^{1/p - 1/2} ‖v_S‖₂`, and the robust nullspace property bounds
-`‖v_S‖₂`. The `ℓ²` bounds are the case `p = 2`.
+A matrix $`A` has the $`\mathcal{l}^2`-robust nullspace property of order $`s` with constants
+$`\rho` and $`\tau` when $`\|v_S\| \le \rho \|v_{S^c}\|_1 / \sqrt{s} + \tau \|A v\|` for every
+vector $`v` and every set $`S` of at most $`s` coordinates (Foucart–Rauhut, Def 4.21). Under this
+property of order $`s > 0` with $`0 \le \rho < 1` and $`\tau \ge 0`, every feasible $`\mathcal{l}^1`
+minimizer $`\beta^\sharp` on the set $`\{b \mid \|A b - y\| \le \eta\}` recovers every $`\beta` with
+$`\|A \beta - y\| \le \eta` up to
+$`\|\beta^\sharp - \beta\|_1 \le C \sigma_s(\beta)_1 + D \sqrt{s} \eta` and
+$`\|\beta^\sharp - \beta\| \le C \sigma_s(\beta)_1 / \sqrt{s} + D \eta`, with
+$`C = 2 (1 + \rho)^2 / (1 - \rho)` and $`D = 2 (3 + \rho) \tau / (1 - \rho)` (Foucart–Rauhut, Thm
+4.22 with the constants of Thm 4.25). More generally the error is controlled in every
+$`\mathcal{l}^p` norm with $`1 \le p \le 2`, by
+$`C s^{1/p - 1} \sigma_s(\beta)_1 + D s^{1/p - 1/2} \eta`: for a vector $`v` and a set $`S` of $`s`
+largest coordinates of $`|v|`, Stechkin's bound gives $`\|v_{S^c}\|_p \le s^{1/p - 1} \|v\|_1`, the
+power mean inequality gives $`\|v_S\|_p \le s^{1/p - 1/2} \|v_S\|_2`, and the robust nullspace
+property bounds $`\|v_S\|_2`. The $`\mathcal{l}^2` bounds are the case $`p = 2`.
 
-The restricted isometry property of order `2s` with constant `δ < 4/√41` gives the robust
-nullspace property (Foucart–Rauhut, Thm 6.13). The proof refines the block argument of
-`Matrix.HasRIP.hasRestrictedNullspace`: the coordinates of `v` are sorted by decreasing absolute
-value and cut into blocks `B₀, B₁, …` of `s` coordinates;
-`EuclideanSpace.sum_norm_toLp_indicator_succ_le_add` bounds `∑ₖ ‖v_{Bₖ₊₁}‖` by
-`‖v_{B₀ᶜ}‖₁ / √s + ‖v_{B₀}‖ / 4`, and `Matrix.HasRIP.mul_norm_le_of_sum_norm_le` turns this into a
-bound on `‖v_{B₀}‖`.
+The restricted isometry property of order $`2s` with constant $`\delta < 4/\sqrt{41}` gives the
+robust nullspace property (Foucart–Rauhut, Thm 6.13). The proof refines the block argument of
+{name (scope := "TauCeti.Statistics.HighDimensional.SparseRecovery.RestrictedIsometry")}`Matrix.HasRIP.hasRestrictedNullspace`:
+the coordinates of $`v` are sorted by decreasing absolute value and cut into blocks
+$`B_0, B_1, \ldots` of $`s` coordinates; {name}`EuclideanSpace.sum_norm_toLp_indicator_succ_le_add`
+bounds $`\sum_k \|v_{B_{k+1}}\|` by $`\|v_{B_0^c}\|_1 / \sqrt{s} + \|v_{B_0}\| / 4`, and
+{name}`Matrix.HasRIP.mul_norm_le_of_sum_norm_le` turns this into a bound on $`\|v_{B_0}\|`.
 
 ## Main definitions
 
-* `Matrix.HasRobustNullspace A s ρ τ`: the `ℓ²`-robust nullspace property.
+* {forward}`Matrix.HasRobustNullspace` A s ρ τ: the $`\mathcal{l}^2`-robust nullspace property.
 
 ## Main results
 
-* `Matrix.HasRIP.hasRobustNullspace`: restricted isometry of order `2s` with constant `δ` and
-  `δ < 4 √(1 - δ²)` gives the robust nullspace property with
-  `ρ = 4δ / (4 √(1 - δ²) - δ)` and `τ = 4 √(1 + δ) / (4 √(1 - δ²) - δ)`.
-* `Matrix.hasRobustNullspace_of_rip`: for `δ < 4/√41` the constants can be chosen with
-  `0 < ρ < 1` and `τ > 0`, depending only on `δ`.
-* `Matrix.HasRobustNullspace.restrictedL1Norm_sub_le`: the `ℓ¹` error bound implied by the robust
-  nullspace property.
-* `Matrix.HasRobustNullspace.lpNorm_le`: for `1 ≤ p ≤ 2`,
-  `‖v‖_p ≤ (1 + ρ) s^{1/p - 1} ‖v‖₁ + τ s^{1/p - 1/2} ‖A v‖`; its case `p = 2` is
-  `Matrix.HasRobustNullspace.norm_le`.
-* `Matrix.lpNorm_sub_le_of_hasRobustNullspace`: the `ℓᵖ` comparison inequality, `1 ≤ p ≤ 2`.
-* `Matrix.lpNorm_sub_le_of_isMinOn`: robustness of quadratically constrained basis pursuit in
-  `ℓᵖ`, `1 ≤ p ≤ 2`, interpolating between the `ℓ¹` and `ℓ²` bounds.
-* `Matrix.stable_recovery`: stable recovery under the robust nullspace property; its `ℓ²` bound is
-  the case `p = 2` of `Matrix.lpNorm_sub_le_of_isMinOn`.
-* `Matrix.stable_recovery_of_rip`: stable recovery under restricted isometry of order `2s` with
-  constant `δ < 4/√41`.
+* {forward}`Matrix.HasRIP.hasRobustNullspace`: restricted isometry of order $`2s` with constant
+  $`\delta` and $`\delta < 4 \sqrt{1 - \delta^2}` gives the robust nullspace property with
+  $`\rho = 4\delta / (4 \sqrt{1 - \delta^2} - \delta)` and
+  $`\tau = 4 \sqrt{1 + \delta} / (4 \sqrt{1 - \delta^2} - \delta)`.
+* {forward}`Matrix.hasRobustNullspace_of_rip`: for $`\delta < 4/\sqrt{41}` the constants can be
+  chosen with $`0 < \rho < 1` and $`\tau > 0`, depending only on $`\delta`.
+* {forward}`Matrix.HasRobustNullspace.restrictedL1Norm_sub_le`: the $`\mathcal{l}^1` error bound
+  implied by the robust nullspace property.
+* {forward}`Matrix.HasRobustNullspace.lpNorm_le`: for $`1 \le p \le 2`,
+  $`\|v\|_p \le (1 + \rho) s^{1/p - 1} \|v\|_1 + \tau s^{1/p - 1/2} \|A v\|`; its case $`p = 2` is
+  {forward}`Matrix.HasRobustNullspace.norm_le`.
+* {forward}`Matrix.lpNorm_sub_le_of_hasRobustNullspace`: the $`\mathcal{l}^p` comparison inequality,
+  $`1 \le p \le 2`.
+* {forward}`Matrix.lpNorm_sub_le_of_isMinOn`: robustness of quadratically constrained basis pursuit
+  in $`\mathcal{l}^p`, $`1 \le p \le 2`, interpolating between the $`\mathcal{l}^1` and
+  $`\mathcal{l}^2` bounds.
+* {forward}`Matrix.stable_recovery`: stable recovery under the robust nullspace property; its
+  $`\mathcal{l}^2` bound is the case $`p = 2` of {forward}`Matrix.lpNorm_sub_le_of_isMinOn`.
+* {forward}`Matrix.stable_recovery_of_rip`: stable recovery under restricted isometry of order $`2s`
+  with constant $`\delta < 4/\sqrt{41}`.
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Birkhäuser,
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Birkhäuser,
   2013, Def 4.21, Thm 4.22 and Thm 4.25 (pp. 87–89), Thm 6.12 and Thm 6.13 (p. 144).
 
-The proofs are adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Nonparametric/SparseRecovery/Robust.lean` (`HasRobustNullspaceProperty`,
-`hasRobustNullspaceProperty_of_hasRestrictedIsometry`,
-`restrictedL1Norm_sub_le_of_hasRobustNullspaceProperty`, `norm_le_of_hasRobustNullspaceProperty`
-and `exists_basisPursuit_error_bound`), restated for matrices on arbitrary finite index types,
-with explicit constants and the constants `C` and `D` of Foucart–Rauhut, Thm 4.25.
+The proofs are adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`),
+file CKSD/Nonparametric/SparseRecovery/Robust.lean (its definition of the robust nullspace property,
+its derivation of the robust nullspace property from restricted isometry, its ℓ¹ error bound under
+the robust nullspace property, its norm bound under the robust nullspace property and its basis
+pursuit error bound), restated for matrices on arbitrary finite index types, with explicit constants
+and the constants $`C` and $`D` of Foucart–Rauhut, Thm 4.25.
 -/
 
 public section
@@ -84,15 +94,16 @@ variable {m ι : Type*} [Fintype m] [Fintype ι] [DecidableEq ι]
 
 /-! ### The robust nullspace property -/
 
-/-- The `ℓ²`-robust nullspace property of order `s` with constants `ρ` and `τ`
-(Foucart–Rauhut, Def 4.21): `‖v_S‖ ≤ ρ ‖v_{Sᶜ}‖₁ / √s + τ ‖A v‖` for every `v` and every set
-`S` of at most `s` coordinates. It is used for `s ≥ 1`; at `s = 0` the term `/ √0` is the junk
-value `0`. -/
+/-- The $`\mathcal{l}^2`-robust nullspace property of order {lean}`s` with constants {lean}`ρ` and
+{lean}`τ` (Foucart–Rauhut, Def 4.21): $`\|v_S\| \le \rho \|v_{S^c}\|_1 / \sqrt{s} + \tau \|A v\|`
+for every $`v` and every set $`S` of at most {lean}`s` coordinates. It is used for $`s \ge 1`; at
+$`s = 0` the term $`/ \sqrt{0}` is the junk value $`0`. -/
 def HasRobustNullspace (A : Matrix m ι ℝ) (s : ℕ) (ρ τ : ℝ) : Prop :=
   ∀ (v : EuclideanSpace ℝ ι) (S : Finset ι), #S ≤ s →
     √(∑ j ∈ S, v j ^ 2) ≤ ρ * v.restrictedL1Norm Sᶜ / √(s : ℝ) + τ * ‖toEuclideanLin A v‖
 
-/-- The robust nullspace property bounds `‖v_S‖` for every `v` and every `S` with `|S| ≤ s`. -/
+/-- The robust nullspace property bounds $`\|v_S\|` for every $`v` and every $`S` with $`|S| \le s`.
+-/
 theorem hasRobustNullspace_def (A : Matrix m ι ℝ) (s : ℕ) (ρ τ : ℝ) :
     A.HasRobustNullspace s ρ τ ↔ ∀ (v : EuclideanSpace ℝ ι) (S : Finset ι), #S ≤ s →
       √(∑ j ∈ S, v j ^ 2) ≤ ρ * v.restrictedL1Norm Sᶜ / √(s : ℝ) + τ * ‖toEuclideanLin A v‖ :=
@@ -111,8 +122,8 @@ theorem mono (hA : A.HasRobustNullspace s ρ τ) {ρ' τ' : ℝ} (hρ : ρ ≤ �
     exact v.restrictedL1Norm_nonneg _
   · gcongr
 
-/-- The `ℓ¹` form of the robust nullspace property: for `s > 0` and `|S| ≤ s`,
-`‖v_S‖₁ ≤ ρ ‖v_{Sᶜ}‖₁ + τ √s ‖A v‖`. -/
+/-- The $`\mathcal{l}^1` form of the robust nullspace property: for $`s > 0` and $`|S| \le s`,
+$`\|v_S\|_1 \le \rho \|v_{S^c}\|_1 + \tau \sqrt{s} \|A v\|`. -/
 theorem hasRobustNullspaceAt (hA : A.HasRobustNullspace s ρ τ) (hs : 0 < s)
     {S : Finset ι} (hS : #S ≤ s) : A.HasRobustNullspaceAt S ρ (τ * √(s : ℝ)) := by
   refine (hasRobustNullspaceAt_def A S ρ _).2 fun v ↦ ?_
@@ -132,10 +143,12 @@ namespace HasRIP
 
 variable {A : Matrix m ι ℝ} {s : ℕ} {δ : ℝ}
 
-/-- **Restricted isometry gives the robust nullspace property** (Foucart–Rauhut, Thm 6.13). If
-`A` has the restricted isometry property of order `2s` with constant `δ` and
-`δ < 4 √(1 - δ²)` (for `δ ≥ 0`, that is, `δ < 4/√17`), then `A` has the `ℓ²`-robust nullspace
-property of order `s` with `ρ = 4δ / (4 √(1 - δ²) - δ)` and `τ = 4 √(1 + δ) / (4 √(1 - δ²) - δ)`. -/
+/-- *Restricted isometry gives the robust nullspace property* (Foucart–Rauhut, Thm 6.13). If
+{lean}`A` has the restricted isometry property of order $`2s` with constant {lean}`δ` and
+$`\delta < 4 \sqrt{1 - \delta^2}` (for $`\delta \ge 0`, that is, $`\delta < 4/\sqrt{17}`), then
+{lean}`A` has the $`\mathcal{l}^2`-robust nullspace property of order {lean}`s` with
+$`\rho = 4\delta / (4 \sqrt{1 - \delta^2} - \delta)` and
+$`\tau = 4 \sqrt{1 + \delta} / (4 \sqrt{1 - \delta^2} - \delta)`. -/
 theorem hasRobustNullspace (hA : A.HasRIP (2 * s) δ) (hδ : δ < 4 * √(1 - δ ^ 2)) :
     A.HasRobustNullspace s (4 * δ / (4 * √(1 - δ ^ 2) - δ))
       (4 * √(1 + δ) / (4 * √(1 - δ ^ 2) - δ)) := by
@@ -184,10 +197,10 @@ theorem hasRobustNullspace (hA : A.HasRIP (2 * s) δ) (hδ : δ < 4 * √(1 - δ
 
 end HasRIP
 
-/-- **Foucart–Rauhut, Thm 6.13.** For `δ < 4/√41` there are constants `0 < ρ < 1` and `τ > 0`,
-depending only on `δ`, such that every matrix with the restricted isometry property of order
-`2s` and constant `δ` has the `ℓ²`-robust nullspace property of order `s` with
-constants `ρ` and `τ`. -/
+/-- *Foucart–Rauhut, Thm 6.13.* For $`\delta < 4/\sqrt{41}` there are constants $`0 < \rho < 1` and
+$`\tau > 0`, depending only on {lean}`δ`, such that every matrix with the restricted isometry
+property of order $`2s` and constant {lean}`δ` has the $`\mathcal{l}^2`-robust nullspace property of
+order $`s` with constants $`\rho` and $`\tau`. -/
 theorem hasRobustNullspace_of_rip {δ : ℝ} (hδ : δ < 4 / √41) :
     ∃ ρ τ : ℝ, 0 < ρ ∧ ρ < 1 ∧ 0 < τ ∧
       ∀ (n p s : ℕ) (A : Matrix (Fin n) (Fin p) ℝ), HasRIP A (2 * s) δ →
@@ -216,9 +229,11 @@ namespace HasRobustNullspace
 
 variable {A : Matrix m ι ℝ} {s : ℕ} {ρ τ : ℝ}
 
-/-- **The `ℓ¹` error bound** (Foucart–Rauhut, proof of Thm 4.25). Under the
-`ℓ²`-robust nullspace property of order `s > 0` with `-1 ≤ ρ < 1`, every `b` with
-`‖b‖₁ ≤ ‖β‖₁` satisfies `‖b - β‖₁ ≤ 2 (1 + ρ) / (1 - ρ) σₛ(β)₁ + 2 τ / (1 - ρ) √s ‖A (b - β)‖`. -/
+/-- *The $`\mathcal{l}^1` error bound* (Foucart–Rauhut, proof of Thm 4.25). Under the
+$`\mathcal{l}^2`-robust nullspace property of order $`s > 0` with $`-1 \le \rho < 1`, every
+{lean}`b` with $`\|b\|_1 \le \|\beta\|_1` satisfies
+$`\|b - \beta\|_1 \le 2 (1 + \rho) / (1 - \rho) \sigma_s(\beta)_1 + 2 \tau / (1 - \rho) \sqrt{s} \|A (b - \beta)\|`.
+-/
 theorem restrictedL1Norm_sub_le (hA : A.HasRobustNullspace s ρ τ) (hs : 0 < s) (hρ1 : -1 ≤ ρ)
     (hρ : ρ < 1) {β b : EuclideanSpace ℝ ι}
     (hb : b.restrictedL1Norm univ ≤ β.restrictedL1Norm univ) :
@@ -234,10 +249,11 @@ theorem restrictedL1Norm_sub_le (hA : A.HasRobustNullspace s ρ τ) (hs : 0 < s)
       add_le_add (mul_le_mul_of_nonneg_left (by linarith) hcoef) le_rfl
     _ = _ := by rw [hσ]; ring
 
-/-- **The `ℓᵖ` bound** (Foucart–Rauhut, proof of Theorem 4.25). Under the `ℓ²`-robust null space
-property of order `s > 0` with `ρ ≥ 0`, for `1 ≤ p ≤ 2` every `v` satisfies
-`‖v‖_p ≤ (1 + ρ) s^{1/p - 1} ‖v‖₁ + τ s^{1/p - 1/2} ‖A v‖`. At `p = 2` this is
-`Matrix.HasRobustNullspace.norm_le`. -/
+/-- *The $`\mathcal{l}^p` bound* (Foucart–Rauhut, proof of Theorem 4.25). Under the
+$`\mathcal{l}^2`-robust null space property of order $`s > 0` with $`\rho \ge 0`, for
+$`1 \le p \le 2` every {lean}`v` satisfies
+$`\|v\|_p \le (1 + \rho) s^{1/p - 1} \|v\|_1 + \tau s^{1/p - 1/2} \|A v\|`. At $`p = 2` this is
+{forward}`Matrix.HasRobustNullspace.norm_le`. -/
 theorem lpNorm_le (hA : A.HasRobustNullspace s ρ τ) (hs : 0 < s) (hρ : 0 ≤ ρ) {p : ℝ}
     (hp1 : 1 ≤ p) (hp2 : p ≤ 2) (v : EuclideanSpace ℝ ι) :
     v.lpNorm p ≤ (1 + ρ) * (s : ℝ) ^ (p⁻¹ - 1) * v.restrictedL1Norm univ +
@@ -289,9 +305,10 @@ theorem lpNorm_le (hA : A.HasRobustNullspace s ρ τ) (hs : 0 < s) (hρ : 0 ≤ 
   rw [one_div, ← hrs]
   ring
 
-/-- **The `ℓ²` error bound** (Foucart–Rauhut, proof of Thm 4.22). Under the `ℓ²`-robust nullspace
-property of order `s > 0` with `ρ ≥ 0`, `‖v‖ ≤ (1 + ρ) / √s ‖v‖₁ + τ ‖A v‖` for every `v`: the case
-`p = 2` of `Matrix.HasRobustNullspace.lpNorm_le`. -/
+/-- *The $`\mathcal{l}^2` error bound* (Foucart–Rauhut, proof of Thm 4.22). Under the
+$`\mathcal{l}^2`-robust nullspace property of order $`s > 0` with $`\rho \ge 0`,
+$`\|v\| \le (1 + \rho) / \sqrt{s} \|v\|_1 + \tau \|A v\|` for every {lean}`v`: the case $`p = 2` of
+{name}`Matrix.HasRobustNullspace.lpNorm_le`. -/
 theorem norm_le (hA : A.HasRobustNullspace s ρ τ) (hs : 0 < s) (hρ : 0 ≤ ρ)
     (v : EuclideanSpace ℝ ι) :
     ‖v‖ ≤ (1 + ρ) / √(s : ℝ) * v.restrictedL1Norm univ + τ * ‖toEuclideanLin A v‖ := by
@@ -304,10 +321,11 @@ theorem norm_le (hA : A.HasRobustNullspace s ρ τ) (hs : 0 < s) (hρ : 0 ≤ ρ
 
 end HasRobustNullspace
 
-/-- **The `ℓᵖ` comparison inequality** (Foucart–Rauhut, Theorem 4.25 with `q = 2`). Under the
-`ℓ²`-robust null space property of order `s ≥ 1` with `0 ≤ ρ < 1`, for `1 ≤ p ≤ 2` and all `x`,
-`z`, `‖z - x‖_p ≤ C s^{1/p - 1} (‖z‖₁ - ‖x‖₁ + 2 σₛ(x)₁) + D s^{1/p - 1/2} ‖A (z - x)‖` with
-`C = (1 + ρ)² / (1 - ρ)` and `D = (3 + ρ) τ / (1 - ρ)`. -/
+/-- *The $`\mathcal{l}^p` comparison inequality* (Foucart–Rauhut, Theorem 4.25 with $`q = 2`). Under
+the $`\mathcal{l}^2`-robust null space property of order $`s \ge 1` with $`0 \le \rho < 1`, for
+$`1 \le p \le 2` and all {lean}`x`, {lean}`z`,
+$`\|z - x\|_p \le C s^{1/p - 1} (\|z\|_1 - \|x\|_1 + 2 \sigma_s(x)_1) + D s^{1/p - 1/2} \|A (z - x)\|`
+with $`C = (1 + \rho)^2 / (1 - \rho)` and $`D = (3 + \rho) \tau / (1 - \rho)`. -/
 theorem lpNorm_sub_le_of_hasRobustNullspace {A : Matrix m ι ℝ} {s : ℕ} {ρ τ p : ℝ}
     (hs : 1 ≤ s) (hρ0 : 0 ≤ ρ) (hρ : ρ < 1) (hp1 : 1 ≤ p) (hp2 : p ≤ 2)
     (hA : A.HasRobustNullspace s ρ τ) (x z : EuclideanSpace ℝ ι) :
@@ -335,12 +353,12 @@ theorem lpNorm_sub_le_of_hasRobustNullspace {A : Matrix m ι ℝ} {s : ℕ} {ρ 
   field_simp
   ring
 
-/-- **Robustness in `ℓᵖ`** (Foucart–Rauhut, Theorem 4.22 with the constants of Theorem 4.25).
-Under the `ℓ²`-robust null space property of order `s ≥ 1` with `0 ≤ ρ < 1`, let
-`‖A x - y‖ ≤ η`, and let `x♯` be feasible, `‖A x♯ - y‖ ≤ η`, and minimize the `ℓ¹` norm on the
-feasible set. Then for `1 ≤ p ≤ 2`,
-`‖x - x♯‖_p ≤ 2 C s^{1/p - 1} σₛ(x)₁ + 2 D s^{1/p - 1/2} η` with `C = (1 + ρ)² / (1 - ρ)` and
-`D = (3 + ρ) τ / (1 - ρ)`, `τ ≥ 0`. -/
+/-- *Robustness in $`\mathcal{l}^p`* (Foucart–Rauhut, Theorem 4.22 with the constants of Theorem
+4.25). Under the $`\mathcal{l}^2`-robust null space property of order $`s \ge 1` with
+$`0 \le \rho < 1`, let $`\|A x - y\| \le \eta`, and let $`x^\sharp` be feasible,
+$`\|A x^\sharp - y\| \le \eta`, and minimize the $`\mathcal{l}^1` norm on the feasible set. Then for
+$`1 \le p \le 2`, $`\|x - x^\sharp\|_p \le 2 C s^{1/p - 1} \sigma_s(x)_1 + 2 D s^{1/p - 1/2} \eta`
+with $`C = (1 + \rho)^2 / (1 - \rho)` and $`D = (3 + \rho) \tau / (1 - \rho)`, $`\tau \ge 0`. -/
 theorem lpNorm_sub_le_of_isMinOn {A : Matrix m ι ℝ} {s : ℕ} {ρ τ p : ℝ}
     (hs : 1 ≤ s) (hρ0 : 0 ≤ ρ) (hρ : ρ < 1) (hτ : 0 ≤ τ) (hp1 : 1 ≤ p) (hp2 : p ≤ 2)
     (hA : A.HasRobustNullspace s ρ τ)
@@ -367,11 +385,13 @@ theorem lpNorm_sub_le_of_isMinOn {A : Matrix m ι ℝ} {s : ℕ} {ρ τ p : ℝ}
         linarith
     _ = _ := by ring
 
-/-- **Stable recovery** (Foucart–Rauhut, Thm 4.22 with the constants of Thm 4.25). Under the
-`ℓ²`-robust nullspace property of order `s > 0` with `0 ≤ ρ < 1` and `τ ≥ 0`, let
-`‖A β - y‖ ≤ η`, and let `β♯` be feasible, `‖A β♯ - y‖ ≤ η`, and minimize the `ℓ¹` norm on the
-feasible set. Then `‖β♯ - β‖₁ ≤ C σₛ(β)₁ + D √s η` and `‖β♯ - β‖ ≤ C σₛ(β)₁ / √s + D η`, with
-`C = 2 (1 + ρ)² / (1 - ρ)` and `D = 2 (3 + ρ) τ / (1 - ρ)`. -/
+/-- *Stable recovery* (Foucart–Rauhut, Thm 4.22 with the constants of Thm 4.25). Under the
+$`\mathcal{l}^2`-robust nullspace property of order $`s > 0` with $`0 \le \rho < 1` and
+$`\tau \ge 0`, let $`\|A \beta - y\| \le \eta`, and let $`\beta^\sharp` be feasible,
+$`\|A \beta^\sharp - y\| \le \eta`, and minimize the $`\mathcal{l}^1` norm on the feasible set. Then
+$`\|\beta^\sharp - \beta\|_1 \le C \sigma_s(\beta)_1 + D \sqrt{s} \eta` and
+$`\|\beta^\sharp - \beta\| \le C \sigma_s(\beta)_1 / \sqrt{s} + D \eta`, with
+$`C = 2 (1 + \rho)^2 / (1 - \rho)` and $`D = 2 (3 + \rho) \tau / (1 - \rho)`. -/
 theorem stable_recovery {s : ℕ} (hs : 0 < s) {A : Matrix m ι ℝ} {ρ τ : ℝ} (hρ0 : 0 ≤ ρ)
     (hρ : ρ < 1) (hτ : 0 ≤ τ) (hA : A.HasRobustNullspace s ρ τ) (β : EuclideanSpace ℝ ι)
     (y : EuclideanSpace ℝ m) {η : ℝ} (hβ : ‖toEuclideanLin A β - y‖ ≤ η)
@@ -413,9 +433,10 @@ theorem stable_recovery {s : ℕ} (hs : 0 < s) {A : Matrix m ι ℝ} {ρ τ : �
     rwa [lpNorm_two, norm_sub_rev, hsq, show (2 : ℝ)⁻¹ - 1 / 2 = 0 by norm_num, Real.rpow_zero,
       mul_one, div_mul_eq_mul_div] at h
 
-/-- **Foucart–Rauhut, Thm 6.12.** For `δ < 4/√41` there are constants `C, D > 0`, depending only
-on `δ`, such that for every matrix with the restricted isometry property of order `2s` and
-constant `δ`, `s > 0`, the two bounds of `Matrix.stable_recovery` hold. -/
+/-- *Foucart–Rauhut, Thm 6.12.* For $`\delta < 4/\sqrt{41}` there are constants $`C, D > 0`,
+depending only on {lean}`δ`, such that for every matrix with the restricted isometry property of
+order $`2s` and constant {lean}`δ`, $`s > 0`, the two bounds of {name}`Matrix.stable_recovery` hold.
+-/
 theorem stable_recovery_of_rip {δ : ℝ} (hδ : δ < 4 / √41) :
     ∃ C D : ℝ, 0 < C ∧ 0 < D ∧
       ∀ (n p s : ℕ) (A : Matrix (Fin n) (Fin p) ℝ), 0 < s → HasRIP A (2 * s) δ →

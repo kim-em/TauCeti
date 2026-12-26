@@ -8,64 +8,69 @@ module
 public import Mathlib.LinearAlgebra.Span.Basic
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spanning the degree-one graded piece of the lower `p`-series
+# Spanning the degree-one graded piece of the lower $`p`-series
 
-Unless stated otherwise, let `G` be a topological group whose second lower `p`-series term `λ_2`
-is open, and let `s` be a subset that topologically generates `G`. For `p ≠ 0`, the degree-zero
-classes of the elements of `s` span `gr_0(G) = G ⧸ λ_1` over `ZMod p`, and the degree-one piece
-`gr_1(G) = λ_1 ⧸ λ_2` is spanned by the `p`-power classes `π g'` and the brackets `[g', h']` for
-`g, h ∈ s`. The generating set `s` is arbitrary: it need not be finite, and only the closure of the
-subgroup it generates matters. The degree-zero statement holds for every `p` and needs only that
-`λ_1` is open. Both statements bound `gr_0(G)` and `gr_1(G)` in terms of the generators, which is
-the first step in computing the graded pieces of a group given by generators.
+Unless stated otherwise, let $`G` be a topological group whose second lower $`p`-series term
+$`\lambda_2` is open, and let $`s` be a subset that topologically generates $`G`. For $`p \ne 0`,
+the degree-zero classes of the elements of $`s` span $`gr_0(G) = G / \lambda_1` over
+{forward_lean}`ZMod p`, and the degree-one piece $`gr_1(G) = \lambda_1 / \lambda_2` is spanned by
+the $`p`-power classes $`\pi g'` and the brackets $`[g', h']` for $`g, h \in s`. The generating set
+$`s` is arbitrary: it need not be finite, and only the closure of the subgroup it generates matters.
+The degree-zero statement holds for every $`p` and needs only that $`\lambda_1` is open. Both
+statements bound $`gr_0(G)` and $`gr_1(G)` in terms of the generators, which is the first step in
+computing the graded pieces of a group given by generators.
 
-Without openness of `λ_2`, `ZMod p`-linear maps out of `gr_1(G)` into a Hausdorff group that are
-continuous after composition with `gradedMk` are still determined by their values on the `p`-power
-classes and brackets of all elements of `G`
-(`TauCeti.linearMap_ext_gradedPiece_one_of_continuous`); this applies to free pro-`p` groups of
-infinite rank.
+Without openness of $`\lambda_2`, {forward_lean}`ZMod p`-linear maps out of $`gr_1(G)` into a
+Hausdorff group that are continuous after composition with {forward_lean (ns := TauCeti)}`gradedMk`
+are still determined by their values on the $`p`-power classes and brackets of all elements of $`G`
+({forward}`TauCeti.linearMap_ext_gradedPiece_one_of_continuous`); this applies to free pro-$`p`
+groups of infinite rank.
 
-In every degree, when `λ_{k+2}` is open, `gr_{k+1}(G) = λ_{k+1} ⧸ λ_{k+2}` is spanned by the
-`p`-powers `π x` of the classes `x ∈ gr_k(G)` and the brackets `[x, y]` of such a class with a
-degree-zero class `y ∈ gr_0(G)`: this is the graded form of `λ_{k+1} = closure (λ_kᵖ ⬝ [λ_k, G])`,
-and it is the induction step for computing the graded pieces degree by degree.
+In every degree, when $`\lambda_{k+2}` is open, $`gr_{k+1}(G) = \lambda_{k+1} / \lambda_{k+2}` is
+spanned by the $`p`-powers $`\pi x` of the classes $`x \in gr_k(G)` and the brackets $`[x, y]` of
+such a class with a degree-zero class $`y \in gr_0(G)`: this is the graded form of
+$`\lambda_{k+1} = \operatorname{closure}(\lambda_k^p \cdot [\lambda_k, G])`, and it is the induction
+step for computing the graded pieces degree by degree.
 
-For a linearly ordered index type the generators are packaged as `TauCeti.degreeOneFamily`: the
-`p`-power classes `π y'_i` together with the brackets `[y'_i, y'_j]` for `i < j`. For a free pro-`p`
-group on a finite linearly ordered set this family is a basis, which is proved in
-`TauCeti.Topology.Algebra.Group.Profinite.Free.Graded`.
+For a linearly ordered index type the generators are packaged as {forward}`TauCeti.degreeOneFamily`:
+the $`p`-power classes $`\pi y'_i` together with the brackets $`[y'_i, y'_j]` for $`i < j`. For a
+free pro-$`p` group on a finite linearly ordered set this family is a basis, which is proved in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Free.Graded`.
 
 The openness hypothesis holds in a topologically finitely generated profinite group
-(`TauCeti.IsTopologicallyFinitelyGenerated.isOpen_pLowerCentralSeries`).
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries")}`TauCeti.IsTopologicallyFinitelyGenerated.isOpen_pLowerCentralSeries`).
 
 ## Main definitions
 
-* `TauCeti.degreeOneFamily`: the degree-one family of a family `y : ι → G`, indexed by
-  `ι ⊕ {ij : ι × ι // ij.1 < ij.2}`.
+* {forward}`TauCeti.degreeOneFamily`: the degree-one family of a family $`y : \iota \to G`, indexed
+  by $`\iota \oplus \{(i, j) : \iota \times \iota \mid i < j\}`.
 
 ## Main results
 
-* `TauCeti.span_gradedMkZero_image_eq_top`: the degree-zero classes of a topological generating
-  set span `gr_0(G)`, when `λ_1` is open.
-* `TauCeti.span_gradedPow_gradedMkZero_union_gradedBracket_eq_top`: the `p`-power classes and
-  brackets of a topological generating set span `gr_1(G)`, when `λ_2` is open.
-* `TauCeti.linearMap_ext_gradedPiece_one`: linear maps out of `gr_1(G)` are determined by their
-  values on those `p`-power classes and brackets.
-* `TauCeti.linearMap_ext_gradedPiece_one_of_continuous`: without openness of `λ_2`, two
-  `ZMod p`-linear maps out of `gr_1(G)` into a Hausdorff group that are continuous on `λ_1`
-  through `gradedMk` and agree on the `p`-power classes and brackets of all elements of `G` are
-  equal.
-* `TauCeti.span_range_degreeOneFamily_eq_top`: the ordered form of the previous statement.
-* `TauCeti.span_range_gradedPow_union_range_gradedBracket_eq_top`,
-  `TauCeti.eq_top_of_forall_gradedPow_mem_of_forall_gradedBracket_mem`: in every degree, the
-  `p`-powers `π x` of `x ∈ gr_k(G)` and the brackets `[x, y]` with `y ∈ gr_0(G)` span `gr_{k+1}(G)`,
-  when `λ_{k+2}` is open.
+* {forward}`TauCeti.span_gradedMkZero_image_eq_top`: the degree-zero classes of a topological
+  generating set span $`gr_0(G)`, when $`\lambda_1` is open.
+* {forward}`TauCeti.span_gradedPow_gradedMkZero_union_gradedBracket_eq_top`: the $`p`-power classes
+  and brackets of a topological generating set span $`gr_1(G)`, when $`\lambda_2` is open.
+* {forward}`TauCeti.linearMap_ext_gradedPiece_one`: linear maps out of $`gr_1(G)` are determined by
+  their values on those $`p`-power classes and brackets.
+* {forward}`TauCeti.linearMap_ext_gradedPiece_one_of_continuous`: without openness of $`\lambda_2`,
+  two {forward_lean}`ZMod p`-linear maps out of $`gr_1(G)` into a Hausdorff group that are
+  continuous on $`\lambda_1` through {forward_lean (ns := TauCeti)}`gradedMk` and agree on the
+  $`p`-power classes and brackets of all elements of $`G` are equal.
+* {forward}`TauCeti.span_range_degreeOneFamily_eq_top`: the ordered form of the previous statement.
+* {forward}`TauCeti.span_range_gradedPow_union_range_gradedBracket_eq_top`,
+  {forward}`TauCeti.eq_top_of_forall_gradedPow_mem_of_forall_gradedBracket_mem`: in every degree,
+  the $`p`-powers $`\pi x` of $`x \in gr_k(G)` and the brackets $`[x, y]` with $`y \in gr_0(G)` span
+  $`gr_{k+1}(G)`, when $`\lambda_{k+2}` is open.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canadian J. Math. 19 (1967), §1.
+* J. Labute, _Classification of Demushkin groups_, Canadian J. Math. 19 (1967), §1.
 -/
 
 public section
@@ -81,8 +86,8 @@ variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGro
 
 /-! ### Degree zero -/
 
-/-- **The degree-zero classes of a topological generating set span `gr_0(G)`**, when `λ_1` is
-open: the image of a dense subgroup in the discrete quotient `G ⧸ λ_1` is everything. -/
+/-- *The degree-zero classes of a topological generating set span $`gr_0(G)`*, when $`\lambda_1` is
+open: the image of a dense subgroup in the discrete quotient $`G / \lambda_1` is everything. -/
 theorem span_gradedMkZero_image_eq_top (h₁ : IsOpen (pLowerCentralSeries p G 1 : Set G))
     {s : Set G} (hs : (Subgroup.closure s).topologicalClosure = ⊤) :
     span (ZMod p) (gradedMkZero p G '' s) = ⊤ := by
@@ -121,8 +126,8 @@ theorem span_gradedMkZero_image_eq_top (h₁ : IsOpen (pLowerCentralSeries p G 1
 
 /-! ### Degree one -/
 
-/-- **The bracket of two elements of a span** lies in any submodule containing the brackets of the
-generators: the bracket is `ZMod p`-bilinear. -/
+/-- *The bracket of two elements of a span* lies in any submodule containing the brackets of the
+generators: the bracket is {lean}`ZMod p`-bilinear. -/
 theorem gradedBracket_mem_of_mem_span (W : Submodule (ZMod p) (gradedPiece p G 1))
     {S : Set (gradedPiece p G 0)} (hS : ∀ x ∈ S, ∀ y ∈ S, gradedBracket p G 0 0 x y ∈ W)
     {x y : gradedPiece p G 0} (hx : x ∈ span (ZMod p) S) (hy : y ∈ span (ZMod p) S) :
@@ -138,8 +143,9 @@ theorem gradedBracket_mem_of_mem_span (W : Submodule (ZMod p) (gradedPiece p G 1
     exact W.smul_mem r hxy
   | smul_right r x y _ _ hxy => rw [ZMod.map_smul]; exact W.smul_mem r hxy
 
-/-- **The `p`-power of an element of a span** lies in any submodule containing the `p`-powers and
-the brackets of the generators: the degree-zero defect of additivity of `π` is a bracket. -/
+/-- *The {lean}`p`-power of an element of a span* lies in any submodule containing the
+{lean}`p`-powers and the brackets of the generators: the degree-zero defect of additivity of $`\pi`
+is a bracket. -/
 theorem gradedPow_mem_of_mem_span (W : Submodule (ZMod p) (gradedPiece p G 1))
     {S : Set (gradedPiece p G 0)} (hpow : ∀ x ∈ S, gradedPow p G 0 x ∈ W)
     (hS : ∀ x ∈ S, ∀ y ∈ S, gradedBracket p G 0 0 x y ∈ W)
@@ -152,8 +158,8 @@ theorem gradedPow_mem_of_mem_span (W : Submodule (ZMod p) (gradedPiece p G 1))
     exact add_mem (add_mem ihx ihy) (nsmul_mem (gradedBracket_mem_of_mem_span W hS hy hx) _)
   | smul r x _ ih => rw [gradedPow_smul]; exact W.smul_mem r ih
 
-/-- **The `p`-power classes and the brackets of a topological generating set span `gr_1(G)`**,
-when `λ_2` is open. -/
+/-- *The {lean}`p`-power classes and the brackets of a topological generating set span $`gr_1(G)`*,
+when $`\lambda_2` is open. -/
 theorem span_gradedPow_gradedMkZero_union_gradedBracket_eq_top
     (h₂ : IsOpen (pLowerCentralSeries p G 2 : Set G)) {s : Set G}
     (hs : (Subgroup.closure s).topologicalClosure = ⊤) :
@@ -205,9 +211,10 @@ theorem span_gradedPow_gradedMkZero_union_gradedBracket_eq_top
   rw [← gradedPieceInclusion_gradedMk] at hwy
   exact gradedPieceInclusion_injective 1 hwy ▸ hw
 
-/-- **Linear maps out of `gr_1(G)` are determined on a topological generating set**, when `λ_2`
-is open: two `ZMod p`-linear maps agreeing on the `p`-power classes `π ⟦x⟧` and the brackets
-`[⟦x⟧, ⟦y⟧]` of the elements `x, y` of a topological generating set are equal. -/
+/-- *Linear maps out of $`gr_1(G)` are determined on a topological generating set*, when
+$`\lambda_2` is open: two {lean}`ZMod p`-linear maps agreeing on the {lean}`p`-power classes
+$`\pi [\![x]\!]` and the brackets $`[[\![x]\!], [\![y]\!]]` of the elements $`x, y` of a topological
+generating set are equal. -/
 theorem linearMap_ext_gradedPiece_one {M : Type*} [AddCommMonoid M]
     [Module (ZMod p) M] (h₂ : IsOpen (pLowerCentralSeries p G 2 : Set G)) {s : Set G}
     (hs : (Subgroup.closure s).topologicalClosure = ⊤) {f g : gradedPiece p G 1 →ₗ[ZMod p] M}
@@ -220,10 +227,11 @@ theorem linearMap_ext_gradedPiece_one {M : Type*} [AddCommMonoid M]
   · exact hpow x hx
   · exact hbr x hx y hy
 
-/-- **Continuous linear maps out of `gr_1(G)` are determined by their values on `p`-powers and
-brackets**, with no openness assumption on `λ_2`: two `ZMod p`-linear maps `f₁ f₂` into a Hausdorff
-group, both continuous on `λ_1` through `gradedMk`, are equal as soon as they agree on the
-`p`-power classes `π ⟦x⟧` and the brackets `[⟦x⟧, ⟦y⟧]` for all `x, y : G`. -/
+/-- *Continuous linear maps out of $`gr_1(G)` are determined by their values on {lean}`p`-powers and
+brackets*, with no openness assumption on $`\lambda_2`: two {lean}`ZMod p`-linear maps $`f_1 f_2`
+into a Hausdorff group, both continuous on $`\lambda_1` through {name}`gradedMk`, are equal as soon
+as they agree on the {lean}`p`-power classes $`\pi [\![x]\!]` and the brackets
+$`[[\![x]\!], [\![y]\!]]` for all $`x, y : G`. -/
 theorem linearMap_ext_gradedPiece_one_of_continuous {M : Type*} [AddCommGroup M]
     [Module (ZMod p) M] [TopologicalSpace M] [T2Space M] {f₁ f₂ : gradedPiece p G 1 →ₗ[ZMod p] M}
     (h₁ : Continuous fun y : pLowerCentralSeries p G 1 ↦ f₁ (gradedMk p G 1 y))
@@ -258,10 +266,10 @@ theorem linearMap_ext_gradedPiece_one_of_continuous {M : Type*} [AddCommGroup M]
 
 /-! ### Higher degrees -/
 
-/-- **The `p`-powers and the brackets with degree-zero classes span the next graded piece**: when
-`λ_{k+2}` is open, `gr_{k+1}(G)` is spanned over `ZMod p` by the classes `π x` for `x ∈ gr_k(G)`
-and the brackets `[x, y]` for `x ∈ gr_k(G)` and `y ∈ gr_0(G)`. This is the graded form of
-`λ_{k+1} = closure (λ_kᵖ ⬝ [λ_k, G])`. -/
+/-- *The {lean}`p`-powers and the brackets with degree-zero classes span the next graded piece*:
+when $`\lambda_{k+2}` is open, $`gr_{k+1}(G)` is spanned over {lean}`ZMod p` by the classes $`\pi x`
+for $`x \in gr_k(G)` and the brackets $`[x, y]` for $`x \in gr_k(G)` and $`y \in gr_0(G)`. This is
+the graded form of $`\lambda_{k+1} = \operatorname{closure}(\lambda_k^p \cdot [\lambda_k, G])`. -/
 theorem span_range_gradedPow_union_range_gradedBracket_eq_top {k : ℕ}
     (h : IsOpen (pLowerCentralSeries p G (k + 1 + 1) : Set G)) :
     span (ZMod p) (Set.range (gradedPow p G k) ∪
@@ -300,8 +308,8 @@ theorem span_range_gradedPow_union_range_gradedBracket_eq_top {k : ℕ}
   rw [← gradedPieceInclusion_gradedMk] at hwy
   exact gradedPieceInclusion_injective (k + 1) hwy ▸ hw
 
-/-- **A submodule of `gr_{k+1}(G)` containing all `p`-powers `π x` and all brackets `[x, y]` with
-`y` of degree zero is everything**, when `λ_{k+2}` is open. -/
+/-- *A submodule of $`gr_{k+1}(G)` containing all {lean}`p`-powers $`\pi x` and all brackets
+$`[x, y]` with $`y` of degree zero is everything*, when $`\lambda_{k+2}` is open. -/
 theorem eq_top_of_forall_gradedPow_mem_of_forall_gradedBracket_mem {k : ℕ}
     {W : Submodule (ZMod p) (gradedPiece p G (k + 1))}
     (h : IsOpen (pLowerCentralSeries p G (k + 1 + 1) : Set G))
@@ -313,9 +321,9 @@ theorem eq_top_of_forall_gradedPow_mem_of_forall_gradedBracket_mem {k : ℕ}
   · exact hpow x
   · exact hbracket x y
 
-/-- **It suffices to check `π` on a spanning set above degree zero**: if `S` spans `gr_k(G)`
-and the `p`-power of every element of `S` belongs to `W`, then the `p`-power of every element of
-`gr_k(G)` belongs to `W`. -/
+/-- *It suffices to check $`\pi` on a spanning set above degree zero*: if {lean}`S` spans $`gr_k(G)`
+and the {lean}`p`-power of every element of {lean}`S` belongs to {lean}`W`, then the {lean}`p`-power
+of every element of $`gr_k(G)` belongs to {lean}`W`. -/
 theorem forall_gradedPow_mem_of_span_eq_top {k : ℕ} (hk : 1 ≤ k)
     {S : Set (gradedPiece p G k)} (hS : span (ZMod p) S = ⊤)
     {W : Submodule (ZMod p) (gradedPiece p G (k + 1))}
@@ -334,11 +342,11 @@ theorem forall_gradedPow_mem_of_span_eq_top {k : ℕ} (hk : 1 ≤ k)
 /-! ### The degree-one family of an ordered family -/
 
 variable (p) in
-/-- **The degree-one family** of a family `y : ι → G` indexed by a linearly ordered type: the
-`p`-power classes `π y'_i` and the brackets `[y'_i, y'_j]` for `i < j`, in `gr_1(G)`. When `y`
-topologically generates `G` and `λ_2` is open it spans `gr_1(G)`
-(`TauCeti.span_range_degreeOneFamily_eq_top`); for the canonical generators of a free pro-`p`
-group on a finite linearly ordered type it is a basis. -/
+/-- *The degree-one family* of a family $`y : \iota \to G` indexed by a linearly ordered type: the
+{lean}`p`-power classes $`\pi y'_i` and the brackets $`[y'_i, y'_j]` for $`i < j`, in $`gr_1(G)`.
+When {lean}`y` topologically generates {lean}`G` and $`\lambda_2` is open it spans $`gr_1(G)`
+({forward}`TauCeti.span_range_degreeOneFamily_eq_top`); for the canonical generators of a free
+pro-{lean}`p` group on a finite linearly ordered type it is a basis. -/
 def degreeOneFamily {ι : Type*} [LT ι] (y : ι → G) :
     ι ⊕ {ij : ι × ι // ij.1 < ij.2} → gradedPiece p G 1 :=
   Sum.elim (fun i ↦ gradedPow p G 0 (gradedMkZero p G (y i)))
@@ -361,8 +369,8 @@ theorem degreeOneFamily_inr (ij : {ij : ι × ι // ij.1 < ij.2}) :
 
 variable {H : Type u} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- **Naturality of the degree-one family**: a continuous homomorphism carries the degree-one
-family of `y` to the degree-one family of `f ∘ y`. -/
+/-- *Naturality of the degree-one family*: a continuous homomorphism carries the degree-one
+family of {lean}`y` to the degree-one family of $`f \circ y`. -/
 @[simp]
 theorem gradedMap_degreeOneFamily (f : G →* H) (hf : Continuous f)
     (k : ι ⊕ {ij : ι × ι // ij.1 < ij.2}) :
@@ -376,8 +384,8 @@ theorem gradedMap_degreeOneFamily (f : G →* H) (hf : Continuous f)
 
 end DegreeOneFamily
 
-/-- **The degree-one family of a topological generating family spans `gr_1(G)`**, when `λ_2` is
-open: the ordered form of `TauCeti.span_gradedPow_gradedMkZero_union_gradedBracket_eq_top`,
+/-- *The degree-one family of a topological generating family spans $`gr_1(G)`*, when $`\lambda_2`
+is open: the ordered form of {name}`TauCeti.span_gradedPow_gradedMkZero_union_gradedBracket_eq_top`,
 using that the bracket is alternating and skew-symmetric. -/
 theorem span_range_degreeOneFamily_eq_top {ι : Type*} [LinearOrder ι] {y : ι → G}
     (h₂ : IsOpen (pLowerCentralSeries p G 2 : Set G))

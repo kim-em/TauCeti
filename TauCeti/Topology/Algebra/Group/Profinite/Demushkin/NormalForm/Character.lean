@@ -8,66 +8,71 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Character.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Existence
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.QInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical character of a Demushkin group in normal form
 
-Let `G` be a Demushkin group and let `e : G ≃ₜ* ⟨x₁, …, xₙ ∣ r⟩` be a topological isomorphism onto
-the pro-`p` group presented by one of Labute's normal-form words `r`. The canonical character
-`TauCeti.demushkinCharacter` of `G`, pulled back along `e⁻¹`, is a continuous character of the
-presented group with the prescription property, so it is the character with the tabulated values
-of `TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Prescription`, and its image is
-the closed subgroup of `ℤ_pˣ` computed in
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Existence`. This file reads both
-tables on the canonical character of `G` through `e`: the *marking* of the generators, in the form
-the marked classification of Demushkin groups states it, and the image invariant.
+Let $`G` be a Demushkin group and let
+$`e \colon G \simeq_{t*} \langle x_1, \ldots, x_n \mid r\rangle` be a topological isomorphism onto
+the pro-$`p` group presented by one of Labute's normal-form words $`r`. The canonical character
+{name}`TauCeti.demushkinCharacter` of $`G`, pulled back along $`e^{-1}`, is a continuous character
+of the presented group with the prescription property, so it is the character with the tabulated
+values of {module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Prescription`, and
+its image is the closed subgroup of $`\mathbb{Z}_p^x` computed in
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Existence`. This file reads
+both tables on the canonical character of $`G` through $`e`: the _marking_ of the generators, in the
+form the marked classification of Demushkin groups states it, and the image invariant.
 
-The values are tabulated as equations in `ℤ_p`, `χ(x₂)(1 - q) = 1` rather than `χ(x₂) = (1 - q)⁻¹`,
-on the generators `TauCeti.presentedProPGen`, which are `1` out of range. Because of that
-convention a marking clause on a generator beyond the rank is not vacuous but false:
-`TauCeti.not_marked_of_demushkinRank_le` records that no isomorphism onto any presented group
-satisfies a clause `χ(x_i)(1 - 2^f) = 1` at an index `i` at or beyond the rank. In particular the
-fourth-generator clause of the even dyadic family fails at rank `2`, and the third-generator clause
-of the odd family fails at rank `1`, so any marked form of those families must assume rank at
-least `4`, respectively `3`.
+The values are tabulated as equations in $`\mathbb{Z}_p`, $`\chi(x_2)(1 - q) = 1` rather than
+$`\chi(x_2) = (1 - q)^{-1}`, on the generators {name}`TauCeti.presentedProPGen`, which are $`1` out
+of range. Because of that convention a marking clause on a generator beyond the rank is not vacuous
+but false: {forward}`TauCeti.not_marked_of_demushkinRank_le` records that no isomorphism onto any
+presented group satisfies a clause $`\chi(x_i)(1 - 2^f) = 1` at an index $`i` at or beyond the rank.
+In particular the fourth-generator clause of the even dyadic family fails at rank $`2`, and the
+third-generator clause of the odd family fails at rank $`1`, so any marked form of those families
+must assume rank at least $`4`, respectively $`3`.
 
-Finally, the images separate Demushkin groups that the pair `(n, q)` does not: at `q = 2` and any
-rank `n ≥ 3` there are two Demushkin groups of rank `n` with `q = 2` that are not topologically
-isomorphic, because their canonical characters have the images `{±1} × U^(2)` and `{±1}`
-(`TauCeti.exists_isDemushkin_demushkinQ_eq_two_isEmpty_continuousMulEquiv`). For `q ≠ 2` the pair
-`(n, q)` is a complete invariant; that is the classification theorem and is not proved here.
+Finally, the images separate Demushkin groups that the pair $`(n, q)` does not: at $`q = 2` and any
+rank $`n \ge 3` there are two Demushkin groups of rank $`n` with $`q = 2` that are not topologically
+isomorphic, because their canonical characters have the images $`\{\pm 1\} \times U^{(2)}` and
+$`\{\pm 1\}` ({forward}`TauCeti.exists_isDemushkin_demushkinQ_eq_two_isEmpty_continuousMulEquiv`).
+For $`q \ne 2` the pair $`(n, q)` is a complete invariant; that is the classification theorem and is
+not proved here.
 
 ## Main results
 
-* `TauCeti.demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordNeTwo`,
-  `TauCeti.demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoOdd`,
-  `TauCeti.demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoOddTop`,
-  `TauCeti.demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoEven`,
-  `TauCeti.demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoRankTwo`: **the character
-  table on the canonical character**: along an isomorphism onto a normal form, the canonical
-  character takes the tabulated values on the marked generators.
-* `TauCeti.range_demushkinCharacter_eq_unitsPrincipal_of_equiv_demushkinWordNeTwo`,
-  `TauCeti.range_demushkinCharacter_eq_bot_of_equiv_demushkinWordNeTwo`,
-  `TauCeti.range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordNeTwo`,
-  `TauCeti.range_demushkinCharacter_eq_unitsPlusMinus_of_equiv_demushkinWordTwoOdd`,
-  `TauCeti.range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordTwoOdd_one`,
-  `TauCeti.range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordTwoOddTop`,
-  `TauCeti.range_demushkinCharacter_eq_unitsPlusMinus_of_equiv_demushkinWordTwoEven`,
-  `TauCeti.range_demushkinCharacter_eq_of_equiv_demushkinWordTwoEven_of_not_dvd`,
-  `TauCeti.range_demushkinCharacter_eq_of_equiv_demushkinWordTwoRankTwo_of_not_dvd`: **the image
-  table on the canonical character**: a Demushkin group isomorphic to a normal form has the
-  tabulated closed subgroup of `ℤ_pˣ` as the image of its canonical character.
-* `TauCeti.not_marked_of_demushkinRank_le`: a marking clause on a generator at or beyond the rank
-  is unsatisfiable.
-* `TauCeti.exists_isDemushkin_demushkinQ_eq_two_isEmpty_continuousMulEquiv`: **`(n, q)` is not a
-  complete invariant at `q = 2`**.
+* {forward}`TauCeti.demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordNeTwo`,
+  {forward}`TauCeti.demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoOdd`,
+  {forward}`TauCeti.demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoOddTop`,
+  {forward}`TauCeti.demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoEven`,
+  {forward}`TauCeti.demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoRankTwo`: *the
+  character table on the canonical character*: along an isomorphism onto a normal form, the
+  canonical character takes the tabulated values on the marked generators.
+* {forward}`TauCeti.range_demushkinCharacter_eq_unitsPrincipal_of_equiv_demushkinWordNeTwo`,
+  {forward}`TauCeti.range_demushkinCharacter_eq_bot_of_equiv_demushkinWordNeTwo`,
+  {forward}`TauCeti.range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordNeTwo`,
+  {forward}`TauCeti.range_demushkinCharacter_eq_unitsPlusMinus_of_equiv_demushkinWordTwoOdd`,
+  {forward}`TauCeti.range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordTwoOdd_one`,
+  {forward}`TauCeti.range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordTwoOddTop`,
+  {forward}`TauCeti.range_demushkinCharacter_eq_unitsPlusMinus_of_equiv_demushkinWordTwoEven`,
+  {forward}`TauCeti.range_demushkinCharacter_eq_of_equiv_demushkinWordTwoEven_of_not_dvd`,
+  {forward}`TauCeti.range_demushkinCharacter_eq_of_equiv_demushkinWordTwoRankTwo_of_not_dvd`: *the
+  image table on the canonical character*: a Demushkin group isomorphic to a normal form has the
+  tabulated closed subgroup of $`\mathbb{Z}_p^x` as the image of its canonical character.
+* {forward}`TauCeti.not_marked_of_demushkinRank_le`: a marking clause on a generator at or beyond
+  the rank is unsatisfiable.
+* {forward}`TauCeti.exists_isDemushkin_demushkinQ_eq_two_isEmpty_continuousMulEquiv`: *$`(n, q)` is
+  not a complete invariant at $`q = 2`*.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §3,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §3,
   Theorem 4 and its corollary, and Remark 2.
-* J.-P. Serre, *Structure de certains pro-p-groupes*, Séminaire Bourbaki 252 (1962/63).
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter III, §9.
+* J.-P. Serre, _Structure de certains pro-p-groupes_, Séminaire Bourbaki 252 (1962/63).
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter III, §9.
 -/
 
 public section
@@ -81,17 +86,18 @@ universe u
 variable {n : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-! ### The `q ≠ 2` normal form `x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` -/
+/-! ### The $`q \ne 2` normal form $`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` -/
 
 section NeTwo
 
 variable {p : ℕ} [Fact p.Prime] {q : ℕ} (hG : IsDemushkin p G)
 include hG
 
-/-- **The character table on the canonical character, `q ≠ 2`.** Along an isomorphism
-`e : G ≃ₜ* ⟨x₁, …, xₙ ∣ x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)⟩`, for `p ∣ q` and `n ≥ 2` even, the
-canonical character of `G` satisfies `χ(x₂)(1 - q) = 1` and `χ(x_i) = 1` for every `i ≠ 2`, the
-generators being read back in `G` through `e⁻¹`. -/
+/-- *The character table on the canonical character, $`q \ne 2`.* Along an isomorphism
+$`e \colon G \simeq_{t*} \langle x_1, \ldots, x_n \mid x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)\rangle`,
+for $`p \mid q` and $`n \ge 2` even, the canonical character of {lean}`G` satisfies
+$`\chi(x_2)(1 - q) = 1` and $`\chi(x_i) = 1` for every $`i \ne 2`, the generators being read back in
+{lean}`G` through $`e^{-1}`. -/
 theorem demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordNeTwo (hq : p ∣ q) (hn : Even n)
     (hn₁ : 1 < n) (e : G ≃ₜ* presentedProP p (Fin n) {demushkinWordNeTwo q n (freeProPGen p n)}) :
     (demushkinCharacter hG (e.symm (presentedProPGen p n _ 1)) : ℤ_[p]) * (1 - q) = 1 ∧
@@ -99,8 +105,9 @@ theorem demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordNeTwo (hq : p 
   (hasPrescriptionProperty_presentedProP_demushkinWordNeTwo_iff q n _ hq hn hn₁).1
     (hasPrescriptionProperty_demushkinCharacter hG).comp_equiv
 
-/-- **A Demushkin group isomorphic to the `q ≠ 2` normal form with `q = p^f` has orientation image
-`U^(f) = 1 + p^f ℤ_p`**, for `f ≥ 1`, and `f ≥ 2` when `p = 2`, and `n ≥ 2` even. -/
+/-- *A Demushkin group isomorphic to the $`q \ne 2` normal form with $`q = p^f` has orientation
+image $`U^f = 1 + p^f \mathbb{Z}_p`*, for $`f \ge 1`, and $`f \ge 2` when $`p = 2`, and $`n \ge 2`
+even. -/
 theorem range_demushkinCharacter_eq_unitsPrincipal_of_equiv_demushkinWordNeTwo (hn : Even n)
     (hn₁ : 1 < n) {f : ℕ} (hq : q = p ^ f) (hf : 0 < f) (hf₂ : p = 2 → 2 ≤ f)
     (e : G ≃ₜ* presentedProP p (Fin n) {demushkinWordNeTwo q n (freeProPGen p n)}) :
@@ -108,8 +115,8 @@ theorem range_demushkinCharacter_eq_unitsPrincipal_of_equiv_demushkinWordNeTwo (
   range_demushkinCharacter_eq_of_equiv hG e fun _ ↦
     range_eq_unitsPrincipal_of_hasPrescriptionProperty_demushkinWordNeTwo hn hn₁ hq hf hf₂
 
-/-- **A Demushkin group isomorphic to the `q = 0` normal form has trivial orientation image**, for
-`n` even. -/
+/-- *A Demushkin group isomorphic to the $`q = 0` normal form has trivial orientation image*, for
+{lean}`n` even. -/
 theorem range_demushkinCharacter_eq_bot_of_equiv_demushkinWordNeTwo (hn : Even n) (hq : q = 0)
     (e : G ≃ₜ* presentedProP p (Fin n) {demushkinWordNeTwo q n (freeProPGen p n)}) :
     (demushkinCharacter hG).toMonoidHom.range = ⊥ :=
@@ -123,9 +130,9 @@ section Dyadic
 variable (hG : IsDemushkin 2 G)
 include hG
 
-/-- **A Demushkin group isomorphic to the even-rank form `x₁² (x₁, x₂)(x₃, x₄) ⋯` has orientation
-image `{±1}`**, for `n ≥ 2` even: this is the `q ≠ 2` word at `q = 2`, the even dyadic form with
-`α = 0` at level `f = ∞`. -/
+/-- *A Demushkin group isomorphic to the even-rank form $`x_1^2 (x_1, x_2)(x_3, x_4) \cdots` has
+orientation image $`\{\pm 1\}`*, for $`n \ge 2` even: this is the $`q \ne 2` word at $`q = 2`, the
+even dyadic form with $`\alpha = 0` at level $`f = \infty`. -/
 theorem range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordNeTwo (hn : Even n)
     (hn₁ : 1 < n)
     (e : G ≃ₜ* presentedProP 2 (Fin n) {demushkinWordNeTwo 2 n (freeProPGen 2 n)}) :
@@ -133,16 +140,17 @@ theorem range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordNeTwo 
   range_demushkinCharacter_eq_of_equiv hG e fun _ ↦
     range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordNeTwo hn hn₁
 
-/-! ### The `q = 2`, `n` odd normal form `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)` -/
+/-! ### The $`q = 2`, $`n` odd normal form $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)` -/
 
 section TwoOdd
 
 variable {f : ℕ}
 
-/-- **The character table on the canonical character, `q = 2` and `n` odd.** Along an isomorphism
-`e : G ≃ₜ* ⟨x₁, …, xₙ ∣ x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)⟩`, for `f ≥ 1` and `n ≥ 3` odd, the
-canonical character of `G` satisfies `χ(x₁) = -1`, `χ(x₃)(1 - 2^f) = 1` and `χ(x_i) = 1`
-otherwise. -/
+/-- *The character table on the canonical character, $`q = 2` and {lean}`n` odd.* Along an
+isomorphism
+$`e \colon G \simeq_{t*} \langle x_1, \ldots, x_n \mid x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)\rangle`,
+for $`f \ge 1` and $`n \ge 3` odd, the canonical character of {lean}`G` satisfies $`\chi(x_1) = -1`,
+$`\chi(x_3)(1 - 2^f) = 1` and $`\chi(x_i) = 1` otherwise. -/
 theorem demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoOdd (hf : 0 < f) (hn : Odd n)
     (hn₂ : 2 < n)
     (e : G ≃ₜ* presentedProP 2 (Fin n) {demushkinWordTwoOdd f n (freeProPGen 2 n)}) :
@@ -152,8 +160,8 @@ theorem demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoOdd (hf : 0
   (hasPrescriptionProperty_presentedProP_demushkinWordTwoOdd_iff f n _ hf hn hn₂).1
     (hasPrescriptionProperty_demushkinCharacter hG).comp_equiv
 
-/-- **A Demushkin group isomorphic to the odd-rank dyadic normal form at level `f` has orientation
-image `{±1} × U^(f)`**, for `f ≥ 2` and `n ≥ 3` odd. -/
+/-- *A Demushkin group isomorphic to the odd-rank dyadic normal form at level {lean}`f` has
+orientation image $`\{\pm 1\} \times U^{(f)}`*, for $`f \ge 2` and $`n \ge 3` odd. -/
 theorem range_demushkinCharacter_eq_unitsPlusMinus_of_equiv_demushkinWordTwoOdd (hf : 2 ≤ f)
     (hn : Odd n) (hn₂ : 2 < n)
     (e : G ≃ₜ* presentedProP 2 (Fin n) {demushkinWordTwoOdd f n (freeProPGen 2 n)}) :
@@ -161,8 +169,8 @@ theorem range_demushkinCharacter_eq_unitsPlusMinus_of_equiv_demushkinWordTwoOdd 
   range_demushkinCharacter_eq_of_equiv hG e fun _ ↦
     range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoOdd hf hn hn₂
 
-/-- **A Demushkin group isomorphic to `ℤ/2 = ⟨x₁ ∣ x₁²⟩` has orientation image `{±1}`**: the odd
-word at rank one reads `x₁²` for every level `f`. -/
+/-- *A Demushkin group isomorphic to $`\mathbb{Z}/2 = \langle x_1 \mid x_1^2\rangle` has orientation
+image $`\{\pm 1\}`*: the odd word at rank one reads $`x_1^2` for every level {lean}`f`. -/
 theorem range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordTwoOdd_one
     (e : G ≃ₜ* presentedProP 2 (Fin 1) {demushkinWordTwoOdd f 1 (freeProPGen 2 1)}) :
     (demushkinCharacter hG).toMonoidHom.range = zpowers (-1 : ℤ_[2]ˣ) :=
@@ -171,13 +179,16 @@ theorem range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordTwoOdd
 
 end TwoOdd
 
-/-! ### The `q = 2`, `n` odd normal form at level `f = ∞`, `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` -/
+/-! ### The $`q = 2`, $`n` odd normal form at level $`f = \infty`,
+$`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` -/
 
 section TwoOddTop
 
-/-- **The character table on the canonical character, `q = 2`, `n` odd, level `f = ∞`.** Along an
-isomorphism `e : G ≃ₜ* ⟨x₁, …, xₙ ∣ x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)⟩`, for `n` odd, the canonical
-character of `G` satisfies `χ(x₁) = -1` and `χ(x_i) = 1` for every `i ≠ 1`. -/
+/-- *The character table on the canonical character, $`q = 2`, {lean}`n` odd, level $`f = \infty`.*
+Along an isomorphism
+$`e \colon G \simeq_{t*} \langle x_1, \ldots, x_n \mid x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)\rangle`,
+for {lean}`n` odd, the canonical character of {lean}`G` satisfies $`\chi(x_1) = -1` and
+$`\chi(x_i) = 1` for every $`i \ne 1`. -/
 theorem demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoOddTop (hn : Odd n)
     (e : G ≃ₜ* presentedProP 2 (Fin n) {demushkinWordTwoOddTop n (freeProPGen 2 n)}) :
     demushkinCharacter hG (e.symm (presentedProPGen 2 n _ 0)) = -1 ∧
@@ -185,8 +196,8 @@ theorem demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoOddTop (hn 
   (hasPrescriptionProperty_presentedProP_demushkinWordTwoOddTop_iff n _ hn).1
     (hasPrescriptionProperty_demushkinCharacter hG).comp_equiv
 
-/-- **A Demushkin group isomorphic to the odd-rank dyadic normal form at level `f = ∞` has
-orientation image `{±1}`**, for `n` odd. -/
+/-- *A Demushkin group isomorphic to the odd-rank dyadic normal form at level $`f = \infty` has
+orientation image $`\{\pm 1\}`*, for {lean}`n` odd. -/
 theorem range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordTwoOddTop (hn : Odd n)
     (e : G ≃ₜ* presentedProP 2 (Fin n) {demushkinWordTwoOddTop n (freeProPGen 2 n)}) :
     (demushkinCharacter hG).toMonoidHom.range = zpowers (-1 : ℤ_[2]ˣ) :=
@@ -195,16 +206,18 @@ theorem range_demushkinCharacter_eq_zpowers_neg_one_of_equiv_demushkinWordTwoOdd
 
 end TwoOddTop
 
-/-! ### The `q = 2`, `n` even normal form `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` -/
+/-! ### The $`q = 2`, $`n` even normal form
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` -/
 
 section TwoEven
 
 variable {a f : ℕ}
 
-/-- **The character table on the canonical character, `q = 2` and `n` even.** Along an isomorphism
-`e : G ≃ₜ* ⟨x₁, …, xₙ ∣ x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)⟩`, for `a` even,
-`f ≥ 1` and `n ≥ 4` even, the canonical character of `G` satisfies `χ(x₂)(1 + a) = -1`,
-`χ(x₄)(1 - 2^f) = 1` and `χ(x_i) = 1` otherwise. -/
+/-- *The character table on the canonical character, $`q = 2` and {lean}`n` even.* Along an
+isomorphism
+$`e \colon G \simeq_{t*} \langle x_1, \ldots, x_n \mid x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)\rangle`,
+for {lean}`a` even, $`f \ge 1` and $`n \ge 4` even, the canonical character of {lean}`G` satisfies
+$`\chi(x_2)(1 + a) = -1`, $`\chi(x_4)(1 - 2^f) = 1` and $`\chi(x_i) = 1` otherwise. -/
 theorem demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoEven (ha : 2 ∣ a) (hf : 0 < f)
     (hn : Even n) (hn₃ : 3 < n)
     (e : G ≃ₜ* presentedProP 2 (Fin n) {demushkinWordTwoEven a f n (freeProPGen 2 n)}) :
@@ -214,8 +227,10 @@ theorem demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoEven (ha : 
   (hasPrescriptionProperty_presentedProP_demushkinWordTwoEven_iff a f n _ ha hf hn hn₃).1
     (hasPrescriptionProperty_demushkinCharacter hG).comp_equiv
 
-/-- **A Demushkin group isomorphic to the even-rank dyadic normal form with `2^f ∣ α` has
-orientation image `{±1} × U^(f)`**, for `f ≥ 2` and `n ≥ 4` even. This includes `α = 0`. -/
+/-- *A Demushkin group isomorphic to the even-rank dyadic normal form with $`2^f \mid \alpha` has
+orientation image $`\{\pm 1\} \times U^{(f)}`*, for $`f \ge 2` and $`n \ge 4` even. This includes
+$`\alpha = 0`.
+-/
 theorem range_demushkinCharacter_eq_unitsPlusMinus_of_equiv_demushkinWordTwoEven (hf : 2 ≤ f)
     (hn : Even n) (hn₃ : 3 < n) (ha' : (2 : ℤ_[2]) ^ f ∣ (a : ℤ_[2]))
     (e : G ≃ₜ* presentedProP 2 (Fin n) {demushkinWordTwoEven a f n (freeProPGen 2 n)}) :
@@ -223,9 +238,9 @@ theorem range_demushkinCharacter_eq_unitsPlusMinus_of_equiv_demushkinWordTwoEven
   range_demushkinCharacter_eq_of_equiv hG e fun _ ↦
     range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoEven hf hn hn₃ ha'
 
-/-- **A Demushkin group isomorphic to the even-rank dyadic normal form whose exponent `α` has
-exact divisibility depth `g` below the level `f` has orientation image `U^[g]`**, the closed
-subgroup generated by `-1 + 2^g`, for `g ≥ 2` and `n ≥ 4` even. -/
+/-- *A Demushkin group isomorphic to the even-rank dyadic normal form whose exponent $`\alpha` has
+exact divisibility depth {lean}`g` below the level {lean}`f` has orientation image $`U^g`*, the
+closed subgroup generated by $`-1 + 2^g`, for $`g \ge 2` and $`n \ge 4` even. -/
 theorem range_demushkinCharacter_eq_of_equiv_demushkinWordTwoEven_of_not_dvd {g : ℕ} (hg : 2 ≤ g)
     (hag : (2 : ℤ_[2]) ^ g ∣ (a : ℤ_[2])) (hag' : ¬ (2 : ℤ_[2]) ^ (g + 1) ∣ (a : ℤ_[2]))
     (hgf : g < f) (hn : Even n) (hn₃ : 3 < n) {w : ℤ_[2]ˣ}
@@ -237,15 +252,15 @@ theorem range_demushkinCharacter_eq_of_equiv_demushkinWordTwoEven_of_not_dvd {g 
 
 end TwoEven
 
-/-! ### The `q = 2`, `n = 2` normal form `x₁^{2+a} (x₁, x₂)` -/
+/-! ### The $`q = 2`, $`n = 2` normal form $`x_1^{2+a} (x_1, x_2)` -/
 
 section TwoRankTwo
 
 variable {a : ℕ}
 
-/-- **The character table on the canonical character, `q = 2` and `n = 2`.** Along an isomorphism
-`e : G ≃ₜ* ⟨x₁, x₂ ∣ x₁^{2+a} (x₁, x₂)⟩`, for `a` even, the canonical character of `G` satisfies
-`χ(x₁) = 1` and `χ(x₂)(1 + a) = -1`. -/
+/-- *The character table on the canonical character, $`q = 2` and $`n = 2`.* Along an isomorphism
+$`e \colon G \simeq_{t*} \langle x_1, x_2 \mid x_1^{2+a} (x_1, x_2)\rangle`, for {lean}`a` even, the
+canonical character of {lean}`G` satisfies $`\chi(x_1) = 1` and $`\chi(x_2)(1 + a) = -1`. -/
 theorem demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoRankTwo (ha : 2 ∣ a)
     (e : G ≃ₜ* presentedProP 2 (Fin 2) {demushkinWordTwoRankTwo a (freeProPGen 2 2)}) :
     demushkinCharacter hG (e.symm (presentedProPGen 2 2 _ 0)) = 1 ∧
@@ -253,9 +268,9 @@ theorem demushkinCharacter_apply_equiv_symm_of_equiv_demushkinWordTwoRankTwo (ha
   (hasPrescriptionProperty_presentedProP_demushkinWordTwoRankTwo_iff a _ ha).1
     (hasPrescriptionProperty_demushkinCharacter hG).comp_equiv
 
-/-- **A Demushkin group isomorphic to the rank-two dyadic normal form whose exponent `α` has exact
-divisibility depth `g` has orientation image `U^[g]`**, the closed subgroup generated by
-`-1 + 2^g`, for `g ≥ 2`. -/
+/-- *A Demushkin group isomorphic to the rank-two dyadic normal form whose exponent $`\alpha` has
+exact divisibility depth {lean}`g` has orientation image $`U^g`*, the closed subgroup generated by
+$`-1 + 2^g`, for $`g \ge 2`. -/
 theorem range_demushkinCharacter_eq_of_equiv_demushkinWordTwoRankTwo_of_not_dvd {g : ℕ}
     (hg : 2 ≤ g) (hag : (2 : ℤ_[2]) ^ g ∣ (a : ℤ_[2]))
     (hag' : ¬ (2 : ℤ_[2]) ^ (g + 1) ∣ (a : ℤ_[2])) {w : ℤ_[2]ˣ}
@@ -269,15 +284,16 @@ end TwoRankTwo
 
 /-! ### Marking clauses beyond the rank -/
 
-/-- **A marking clause `χ(x_i)(1 - 2^f) = 1` on a generator beyond the rank is unsatisfiable.**
-For `i ≥ demushkinRank hG` the generator `presentedProPGen 2 _ _ i` of any presented group on
-`Fin (demushkinRank hG)` is `1`, and every isomorphism and every character sends `1` to `1`, so
-the clause reads `1 - 2^f = 1`, which is false in `ℤ₂`, for every `f`, every relator set and every
-isomorphism `e`. At rank `2` and `i = 3` this is the fourth-generator clause `χ(x₄)(1 - 2^f) = 1`
-of the even-rank dyadic family, whose other hypotheses are met at rank two by
-`⟨x₁, x₂ ∣ x₁⁶ (x₁, x₂)⟩` with `α = 4`, `f = 3` and image `U^[2]`; at rank `1` and `i = 2` it is
-the third-generator clause of the odd-rank family. This is why any marked statement of those
-families must assume rank at least `4`, respectively `3`. -/
+/-- *A marking clause $`\chi(x_i)(1 - 2^f) = 1` on a generator beyond the rank is unsatisfiable.*
+For {lean}`i ≥ demushkinRank hG` the generator {lean}`presentedProPGen 2 _ _ i` of any presented
+group on {lean}`Fin (demushkinRank hG)` is $`1`, and every isomorphism and every character sends
+$`1` to $`1`, so the clause reads $`1 - 2^f = 1`, which is false in $`\mathbb{Z}_2`, for every
+{lean}`f`, every relator set and every isomorphism {lean}`e`. At rank $`2` and $`i = 3` this is the
+fourth-generator clause $`\chi(x_4)(1 - 2^f) = 1` of the even-rank dyadic family, whose other
+hypotheses are met at rank two by $`\langle x_1, x_2 \mid x_1^6 (x_1, x_2)\rangle` with
+$`\alpha = 4`, $`f = 3` and image {forward_lean}`U^[2]`; at rank $`1` and $`i = 2` it is the
+third-generator clause of the odd-rank family. This is why any marked statement of those families
+must assume rank at least $`4`, respectively $`3`. -/
 theorem not_marked_of_demushkinRank_le {i : ℕ} (hi : demushkinRank hG ≤ i) (f : ℕ)
     (rels : Set (freeProP 2 (Fin (demushkinRank hG))))
     (e : G ≃ₜ* presentedProP 2 (Fin (demushkinRank hG)) rels) :
@@ -289,16 +305,18 @@ theorem not_marked_of_demushkinRank_le {i : ℕ} (hi : demushkinRank hG ≤ i) (
 
 end Dyadic
 
-/-! ### `(n, q)` is not a complete invariant at `q = 2` -/
+/-! ### $`(n, q)` is not a complete invariant at $`q = 2` -/
 
-/-- **At `q = 2` the pair `(n, q)` is not a complete invariant of Demushkin groups.** For every
-`n ≥ 3` there are two Demushkin groups of rank `n` with `q = 2`, each presented on `n` generators
-by one relator, which are not topologically isomorphic: the images of their canonical characters
-are `{±1} × U^(2)` and `{±1}`. For `n` odd they are `⟨x₁, …, xₙ ∣ x₁² x₂⁴ (x₂, x₃) ⋯⟩` and
-`⟨x₁, …, xₙ ∣ x₁² (x₂, x₃) ⋯⟩`; for `n` even they are
-`⟨x₁, …, xₙ ∣ x₁² (x₁, x₂) x₃⁴ (x₃, x₄) ⋯⟩` and `⟨x₁, …, xₙ ∣ x₁² (x₁, x₂)(x₃, x₄) ⋯⟩`. At `n = 2`
-every Demushkin group with `q = 2` has image
-`U^[v₂(α)]` or `{±1}`, and at `n = 1` the only Demushkin group is `ℤ/2`. -/
+/-- *At $`q = 2` the pair $`(n, q)` is not a complete invariant of Demushkin groups.* For every
+$`n \ge 3` there are two Demushkin groups of rank {lean}`n` with $`q = 2`, each presented on
+{lean}`n` generators by one relator, which are not topologically isomorphic: the images of their
+canonical characters are $`\{\pm 1\} \times U^{(2)}` and $`\{\pm 1\}`. For {lean}`n` odd they are
+$`\langle x_1, \ldots, x_n \mid x_1^2 x_2^4 (x_2, x_3) \cdots\rangle` and
+$`\langle x_1, \ldots, x_n \mid x_1^2 (x_2, x_3) \cdots\rangle`; for {lean}`n` even they are
+$`\langle x_1, \ldots, x_n \mid x_1^2 (x_1, x_2) x_3^4 (x_3, x_4) \cdots\rangle` and
+$`\langle x_1, \ldots, x_n \mid x_1^2 (x_1, x_2)(x_3, x_4) \cdots\rangle`. At $`n = 2` every
+Demushkin group with $`q = 2` has image $`U^{[v_2(\alpha)]}` or $`\{\pm 1\}`, and at $`n = 1` the
+only Demushkin group is $`\mathbb{Z}/2`. -/
 theorem exists_isDemushkin_demushkinQ_eq_two_isEmpty_continuousMulEquiv (hn : 3 ≤ n) :
     ∃ r₁ r₂ : freeProP 2 (Fin n), ∃ h₁ : IsDemushkin 2 (presentedProP 2 (Fin n) {r₁}),
       ∃ h₂ : IsDemushkin 2 (presentedProP 2 (Fin n) {r₂}),

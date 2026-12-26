@@ -17,6 +17,8 @@ import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Sparse Varshamov–Gilbert packing
 
@@ -25,7 +27,7 @@ pairwise Hamming distances strictly greater than the common weight. Such a famil
 provides separated parameters for minimax lower bounds. On the real binary cube,
 squared Euclidean distance is Hamming distance.
 
-The packing follows Giraud, *Introduction to High-Dimensional Statistics*, 2nd ed.,
+The packing follows Giraud, _Introduction to High-Dimensional Statistics_, 2nd ed.,
 Lemma 3.7, with a ball bound obtained by counting extensions of subsets shared with
 the centre.
 -/
@@ -93,8 +95,8 @@ theorem exists_sparse_packing {D : ℕ} (hD : D ≤ Fintype.card ι) :
       Real.mul_log_natCast_div_le_log_of_pow_le_mul_pow (by positivity) hm' hpow
 
 open Function in
-/-- For `1 ≤ D ≤ card ι` and every real `t` there are two vectors with exactly `D` nonzero
-coordinates that differ by `t` in one coordinate. -/
+/-- For $`1 \le D \le \operatorname{card} \iota` and every real {lean}`t` there are two vectors with
+exactly {lean}`D` nonzero coordinates that differ by {lean}`t` in one coordinate. -/
 theorem exists_hammingNorm_eq_sub_eq_single {ι : Type*} [Fintype ι] [DecidableEq ι]
     {D : ℕ} (hD1 : 1 ≤ D) (hD : D ≤ Fintype.card ι) (t : ℝ) :
     ∃ (β₀ β₁ : EuclideanSpace ℝ ι) (j : ι), hammingNorm (WithLp.ofLp β₀) = D ∧

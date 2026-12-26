@@ -10,56 +10,59 @@ public import TauCeti.Analysis.Convex.StdSimplex.Dense
 public import TauCeti.LinearAlgebra.BilinearForm.Perm
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čencov's theorem for invariant bilinear forms on the probability simplices
 
-Let `h m p` be a bilinear form on `Fin m → ℝ` for every `m` and every `p`, continuous in `p` on
-the open simplex `S_m`, and invariant under congruent embeddings:
-`h n (e p) (e u) (e v) = h m p u v` for every congruent embedding `e` of `S_m` into `S_n`, every
-`p` in `S_m` and all tangent vectors `u`, `v`. **Čencov's theorem** says that there is one
-constant `c` with `h m p u v = c * fisherRao p u v` for every `m`, every `p` in `S_m` and all
-tangent `u`, `v` (for `m ≤ 1` there are no nonzero tangent vectors). No symmetry of the forms is
-assumed. If the forms are positive definite on the tangent spaces, then `c > 0`: up to a factor,
-the Fisher–Rao metric is the only Riemannian metric on the simplices that is invariant under
-congruent embeddings.
+Let $`h(m, p)` be a bilinear form on {forward_lean}`Fin m → ℝ` for every $`m` and every $`p`,
+continuous in $`p` on the open simplex $`S_m`, and invariant under congruent embeddings:
+$`h(n, e(p), e(u), e(v)) = h(m, p, u, v)` for every congruent embedding $`e` of $`S_m` into $`S_n`,
+every $`p` in $`S_m` and all tangent vectors $`u`, $`v`. *Čencov's theorem* says that there is one
+constant $`c` with $`h(m, p, u, v) = c \cdot \operatorname{fisherRao}(p, u, v)` for every $`m`,
+every $`p` in $`S_m` and all tangent $`u`, $`v` (for $`m \le 1` there are no nonzero tangent
+vectors). No symmetry of the forms is assumed. If the forms are positive definite on the tangent
+spaces, then $`c > 0`: up to a factor, the Fisher–Rao metric is the only Riemannian metric on the
+simplices that is invariant under congruent embeddings.
 
 Continuity in the base point cannot be dropped from the first statement: for an additive function
-`D : ℝ → ℝ` the forms `∑ D (pᵢ) uᵢ vᵢ / pᵢ²` are invariant under congruent embeddings, because
-`D` is additive over the parts of a block, and they are multiples of the Fisher–Rao forms only
-if `D` is linear.
+$`D : \mathbb{R} \to \mathbb{R}` the forms $`\sum_i D(p_i) u_i v_i / p_i^2` are invariant under
+congruent embeddings, because $`D` is additive over the parts of a block, and they are multiples of
+the Fisher–Rao forms only if $`D` is linear.
 
 The proof follows Chentsov.
 
-* At the centre `(1 / n, …, 1 / n)` of `S_n` the form is invariant under the permutations of the
-  coordinates. A bilinear form on the vectors of coordinate sum `0` that is invariant under
-  all permutations is a multiple of `∑ uᵢ vᵢ`
-  (`LinearMap.BilinForm.exists_eq_mul_sum_mul_of_forall_comp_perm`): its matrix in the projected
-  coordinate vectors `eᵢ - (1 / n, …, 1 / n)` has one value on the diagonal and one off it. So the
-  form at the centre of `S_n` is `a n` times the Fisher–Rao form.
-* For positive integers `k₁, …, k_m` with sum `N`, the congruent embedding
-  `TauCeti.CongruentEmbedding.split` that splits block `i` into `kᵢ` equal parts maps the point
-  `(k₁ / N, …, k_m / N)` of `S_m` to the centre of `S_N`
-  (`TauCeti.CongruentEmbedding.toLinearMap_split_div_sum`). By invariance of both forms, the form
-  at this point is `a N` times the Fisher–Rao form. Equal parts `kᵢ = m'` give `a (m * m') = a m`
-  for `m ≥ 2`, so all the constants `a n`, `n ≥ 2`, agree.
-* The points `(k₁ / N, …, k_m / N)` lie in `S_m`
-  (`TauCeti.natCast_div_sum_mem_openStdSimplex`) and are dense in it
-  (`TauCeti.openStdSimplex_subset_closure_natCast_div_sum`), and both sides are continuous in the
-  base point.
+* At the centre $`(1 / n, \ldots, 1 / n)` of $`S_n` the form is invariant under the permutations of
+  the coordinates. A bilinear form on the vectors of coordinate sum $`0` that is invariant under all
+  permutations is a multiple of $`\sum_i u_i v_i`
+  ({name}`LinearMap.BilinForm.exists_eq_mul_sum_mul_of_forall_comp_perm`): its matrix in the
+  projected coordinate vectors $`e_i - (1 / n, \ldots, 1 / n)` has one value on the diagonal and one
+  off it. So the form at the centre of $`S_n` is $`a(n)` times the Fisher–Rao form.
+* For positive integers $`k_1, \ldots, k_m` with sum $`N`, the congruent embedding
+  {name}`TauCeti.CongruentEmbedding.split` that splits block $`i` into $`k_i` equal parts maps the
+  point $`(k_1 / N, \ldots, k_m / N)` of $`S_m` to the centre of $`S_N`
+  ({name}`TauCeti.CongruentEmbedding.toLinearMap_split_div_sum`). By invariance of both forms, the
+  form at this point is $`a(N)` times the Fisher–Rao form. Equal parts $`k_i = m'` give
+  $`a(m \cdot m') = a(m)` for $`m \ge 2`, so all the constants $`a(n)`, $`n \ge 2`, agree.
+* The points $`(k_1 / N, \ldots, k_m / N)` lie in $`S_m`
+  ({name}`TauCeti.natCast_div_sum_mem_openStdSimplex`) and are dense in it
+  ({name}`TauCeti.openStdSimplex_subset_closure_natCast_div_sum`), and both sides are continuous in
+  the base point.
 
 ## Main results
 
-* `TauCeti.exists_eq_smul_fisherRao_of_invariant`: Čencov's theorem for bilinear forms.
-* `TauCeti.exists_pos_eq_smul_fisherRao_of_invariant_metric`: the constant is positive for forms
-  that are positive definite on the tangent spaces.
+* {forward}`TauCeti.exists_eq_smul_fisherRao_of_invariant`: Čencov's theorem for bilinear forms.
+* {forward}`TauCeti.exists_pos_eq_smul_fisherRao_of_invariant_metric`: the constant is positive for
+  forms that are positive definite on the tangent spaces.
 
 ## References
 
-* N. N. Čencov (Chentsov), *Statistical Decision Rules and Optimal Inference*, Translations of
+* N. N. Čencov (Chentsov), _Statistical Decision Rules and Optimal Inference_, Translations of
   Mathematical Monographs 53, American Mathematical Society, 1982, Theorem 11.1, p. 159, with
   Lemma 11.1, p. 157, and Lemma 11.2, p. 158.
-* S. Amari and H. Nagaoka, *Methods of Information Geometry*, Translations of Mathematical
+* S. Amari and H. Nagaoka, _Methods of Information Geometry_, Translations of Mathematical
   Monographs 191, American Mathematical Society, 2000, Theorem 2.6, p. 38.
 -/
 
@@ -78,7 +81,7 @@ section Chentsov
 
 variable (h : (m : ℕ) → (Fin m → ℝ) → LinearMap.BilinForm ℝ (Fin m → ℝ))
 
-/-- At the centre of `S_n` an invariant family of bilinear forms is a multiple of the Fisher–Rao
+/-- At the centre of $`S_n` an invariant family of bilinear forms is a multiple of the Fisher–Rao
 form on tangent vectors: the form at the centre is invariant under the permutations. -/
 private theorem exists_eq_mul_fisherRao_const
     (hinv : ∀ m n (e : CongruentEmbedding m n), ∀ p ∈ openStdSimplex ℝ (Fin m),
@@ -103,9 +106,9 @@ private theorem exists_eq_mul_fisherRao_const
   simp only [div_inv_eq_mul, ← sum_mul]
   field_simp
 
-/-- If an invariant family of bilinear forms is `a` times the Fisher–Rao form at the centre of
-`S_N`, `N = ∑ j, k j`, then it is `a` times the Fisher–Rao form at the point `(k i / N)ᵢ` of
-`S_m`: the splitting embedding maps this point to the centre. -/
+/-- If an invariant family of bilinear forms is {lean}`a` times the Fisher–Rao form at the centre of
+$`S_N`, $`N = \sum_j k(j)`, then it is {lean}`a` times the Fisher–Rao form at the point
+$`(k i / N)_i` of $`S_m`: the splitting embedding maps this point to the centre. -/
 private theorem eq_mul_fisherRao_natCast_div_sum
     (hinv : ∀ m n (e : CongruentEmbedding m n), ∀ p ∈ openStdSimplex ℝ (Fin m),
       ∀ u ∈ singleParityCheckCode ℝ (Fin m), ∀ v ∈ singleParityCheckCode ℝ (Fin m),
@@ -130,9 +133,9 @@ private theorem eq_mul_fisherRao_natCast_div_sum
       (CongruentEmbedding.toLinearMap_mem_singleParityCheckCode _ hv),
     ← CongruentEmbedding.toLinearMap_split_div_sum k hk, fisherRao_congruentEmbedding]
 
-/-- The constants of an invariant family of bilinear forms at the centres of `S_m` and of
-`S_{m m'}` agree, for `m ≥ 2`: splitting every block into `m'` equal parts maps the one centre
-to the other. -/
+/-- The constants of an invariant family of bilinear forms at the centres of $`S_m` and of
+$`S_{m m'}` agree, for $`m \ge 2`: splitting every block into {lean}`m'` equal parts maps the one
+centre to the other. -/
 private theorem eq_of_eq_mul_fisherRao_const
     (hinv : ∀ m n (e : CongruentEmbedding m n), ∀ p ∈ openStdSimplex ℝ (Fin m),
       ∀ u ∈ singleParityCheckCode ℝ (Fin m), ∀ v ∈ singleParityCheckCode ℝ (Fin m),
@@ -159,11 +162,11 @@ private theorem eq_of_eq_mul_fisherRao_const
   exact (mul_right_cancel₀ (fisherRao_self_pos (fun _ ↦ inv_pos.2 (by positivity)) hu0).ne'
     h1).symm
 
-/-- **Čencov's theorem for bilinear forms.** A family `h m p` of bilinear forms on the spaces
-`Fin m → ℝ`, continuous in the base point `p` on the open simplices and invariant under all
-congruent embeddings on tangent vectors, is a constant multiple of the Fisher–Rao metric on the
-tangent vectors at the points of the open simplices, with one constant for all `m`. (For
-`m ≤ 1` there are no nonzero tangent vectors.) No symmetry of the forms is assumed. -/
+/-- *Čencov's theorem for bilinear forms.* A family $`h(m, p)` of bilinear forms on the spaces
+{forward_lean}`Fin m → ℝ`, continuous in the base point $`p` on the open simplices and invariant
+under all congruent embeddings on tangent vectors, is a constant multiple of the Fisher–Rao metric
+on the tangent vectors at the points of the open simplices, with one constant for all $`m`. (For
+$`m \le 1` there are no nonzero tangent vectors.) No symmetry of the forms is assumed. -/
 theorem exists_eq_smul_fisherRao_of_invariant
     (hcont : ∀ m, ∀ u ∈ singleParityCheckCode ℝ (Fin m), ∀ v ∈ singleParityCheckCode ℝ (Fin m),
       ContinuousOn (fun p ↦ h m p u v) (openStdSimplex ℝ (Fin m)))
@@ -199,7 +202,7 @@ theorem exists_eq_smul_fisherRao_of_invariant
   · rintro _ ⟨k, hk, rfl⟩
     exact natCast_div_sum_mem_openStdSimplex hk
 
-/-- **Čencov's theorem for metrics.** If moreover each form `h m p` is positive definite on the
+/-- *Čencov's theorem for metrics.* If moreover each form $`h(m, p)` is positive definite on the
 tangent space at the points of the open simplices, then the constant is positive: the invariant
 continuous Riemannian metrics on the simplices are the positive multiples of the Fisher–Rao
 metric. -/

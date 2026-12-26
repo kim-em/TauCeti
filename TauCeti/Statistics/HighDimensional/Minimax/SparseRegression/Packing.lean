@@ -8,6 +8,8 @@ module
 public import TauCeti.Statistics.HighDimensional.Toolkit.SparsePacking
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Sparse regression packings
 
@@ -15,7 +17,7 @@ Two-sided norm bounds on a linear design over sparse vectors transfer a sparse p
 to its image. The resulting family has controlled squared norms and a uniform squared
 separation, as needed to apply Fano's method in a Gaussian location experiment.
 
-This is the packing step in Giraud, *Introduction to High-Dimensional Statistics*,
+This is the packing step in Giraud, _Introduction to High-Dimensional Statistics_,
 2nd ed., §3.4.1, using the sparse hypercube packing of Lemma 3.7.
 -/
 

@@ -8,54 +8,65 @@ module
 public import Mathlib.Probability.Independence.Basic
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation
 public import TauCeti.Probability.Independence.Conditional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Missingness at random
 
-One full observation of a missing-data problem is a triple `w = (r, x, y) : Bool × X × ℝ`: a
-covariate `x`, a real response `y`, and an indicator `r`, equal to `true` when the response is
-observed. The observed part of `w` is `observe w = (r, x, if r then y else 0)`; the indicator is
-kept, so the placeholder `0` of a missing response is never confused with an observed `0`.
+One full observation of a missing-data problem is a triple
+$`w = (r, x, y) : \mathrm{Bool} \times X \times \mathbb{R}`: a covariate $`x`, a real response $`y`,
+and an indicator $`r`, equal to {name}`true` when the response is observed. The observed part of
+$`w` is {forward_lean (ns := TauCeti.IsMissingAtRandom)}`observe w = (r, x, if r then y else 0)`;
+the indicator is kept, so the placeholder $`0` of a missing response is never confused with an
+observed $`0`.
 
-A law `Q` of full observations is missing at random with propensity `π : X → ℝ` when `π` is
-measurable with values in `[0, 1]` and `Q(R = 1, (X, Y) ∈ A) = ∫_{(X, Y) ∈ A} π(X) dQ` for every
-measurable set `A` of covariate–response pairs (Little–Rubin, (6.51), p. 134, in set-function
-form): the probability of observing the response depends on the covariate only.
+A law $`Q` of full observations is missing at random with propensity $`\pi : X \to \mathbb{R}` when
+$`\pi` is measurable with values in $`[0, 1]` and
+$`Q(R = 1, (X, Y) \in A) = \int_{(X, Y) \in A} \pi(X) \, dQ` for every measurable set $`A` of
+covariate–response pairs (Little–Rubin, (6.51), p. 134, in set-function form): the probability of
+observing the response depends on the covariate only.
 
 ## Main definitions
 
-* `TauCeti.observe`: the observed part `(R, X, R Y)` of a full observation.
-* `TauCeti.IsMissingAtRandom Q π`: `Q` is missing at random with propensity `π`.
+* {forward}`TauCeti.observe`: the observed part $`(R, X, R\,Y)` of a full observation.
+* {forward}`TauCeti.IsMissingAtRandom` applied to $`Q` and $`\pi`: $`Q` is missing at random
+  with propensity $`\pi`.
 
 ## Main results
 
-* `TauCeti.measurable_observe`: `observe` is measurable.
-* `TauCeti.isMissingAtRandom_iff`: the defining conditions of missingness at random.
-* `TauCeti.IsMissingAtRandom.integral_ite_eq`: under missingness at random,
-  `E[1{R = 1} g(X, Y)] = E[π(X) g(X, Y)]`.
-* `TauCeti.IsMissingAtRandom.measure_true_eq_setLIntegral`,
-  `TauCeti.IsMissingAtRandom.measure_false_eq_setLIntegral`: under missingness at random,
-  `Q(R = 1, (X, Y) ∈ A)` and `Q(R = 0, (X, Y) ∈ A)` are the integrals of `π(x)` and of `1 - π(x)`
-  over `A` under the law of `(X, Y)`.
-* `TauCeti.isMissingAtRandom_iff_condExp`: for a measurable propensity with values in `[0, 1]`,
-  missingness at random is `P(R = 1 | X, Y) = π(X)` almost surely.
-* `TauCeti.IsMissingAtRandom.condExp_comap_fst_snd_ae_eq`: under missingness at random, `π(X)` is
-  also a version of `P(R = 1 | X)`.
-* `TauCeti.IsMissingAtRandom.condIndepFun`: under missingness at random, `R` and `Y` are
-  conditionally independent given `X`; `TauCeti.IsMissingAtRandom.condExp_and_condIndepFun`
-  combines the last two.
-* `TauCeti.isMissingAtRandom_of_indepFun`: data missing completely at random, with `R`
-  independent of `(X, Y)`, are missing at random with the constant propensity `P(R = 1)`.
+* {forward}`TauCeti.measurable_observe`: {forward (full := TauCeti.observe)}`observe` is measurable.
+* {forward}`TauCeti.isMissingAtRandom_iff`: the defining conditions of missingness at random.
+* {forward}`TauCeti.IsMissingAtRandom.integral_ite_eq`: under missingness at random,
+  $`E[1\{R = 1\} g(X, Y)] = E[\pi(X) g(X, Y)]`.
+* {forward}`TauCeti.IsMissingAtRandom.measure_true_eq_setLIntegral`,
+  {forward}`TauCeti.IsMissingAtRandom.measure_false_eq_setLIntegral`: under missingness at random,
+  $`Q(R = 1, (X, Y) \in A)` and $`Q(R = 0, (X, Y) \in A)` are the integrals of $`\pi(x)` and of
+  $`1 - \pi(x)` over $`A` under the law of $`(X, Y)`.
+* {forward}`TauCeti.isMissingAtRandom_iff_condExp`: for a measurable propensity with values in
+  $`[0, 1]`, missingness at random is $`P(R = 1 | X, Y) = \pi(X)` almost surely.
+* {forward}`TauCeti.IsMissingAtRandom.condExp_comap_fst_snd_ae_eq`: under missingness at random,
+  $`\pi(X)` is also a version of $`P(R = 1 \mid X)`.
+* {forward}`TauCeti.IsMissingAtRandom.condIndepFun`: under missingness at random, $`R` and $`Y` are
+  conditionally independent given $`X`;
+  {forward}`TauCeti.IsMissingAtRandom.condExp_and_condIndepFun` combines the last two.
+* {forward}`TauCeti.isMissingAtRandom_of_indepFun`: data missing completely at random, with $`R`
+  independent of $`(X, Y)`, are missing at random with the constant propensity $`P(R = 1)`.
 
 ## References
 
-* R. J. A. Little and D. B. Rubin, *Statistical Analysis with Missing Data*, 3rd ed., Wiley, 2019.
+* R. J. A. Little and D. B. Rubin, _Statistical Analysis with Missing Data_, 3rd ed., Wiley, 2019.
 
-The transfer lemma `IsMissingAtRandom.integral_ite_eq` is adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Asymptotics/CrossFitting/FoldBounds.lean`
-(`integral_ite_observed_eq`, there stated on rectangles). The reduction of the indicator of an
-event of `R` to an affine function of `1{R = 1}` follows `CKSD.condIndepFun_propensityScore` in
-`CKSD/LinearModels/Causal/Efficiency.lean` of the same project.
+The transfer lemma
+{forward (full := TauCeti.IsMissingAtRandom.integral_ite_eq)}`IsMissingAtRandom.integral_ite_eq` is
+adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Asymptotics/CrossFitting/FoldBounds.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Asymptotics/CrossFitting/FoldBounds.lean)
+(the source's lemma on integrals over the observed event, there stated on rectangles). The reduction
+of the indicator of an event of $`R` to an affine function of $`1\{R = 1\}` follows the source's
+conditional-independence lemma for the propensity score in
+[CKSD/LinearModels/Causal/Efficiency.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/LinearModels/Causal/Efficiency.lean)
+of the same project.
 -/
 
 public section
@@ -68,12 +79,12 @@ namespace TauCeti
 
 variable {X : Type*}
 
-/-- The observed part `(R, X, R Y)` of a full observation `(R, X, Y)`: the response is replaced
-by the placeholder `0` when it is missing. -/
+/-- The observed part $`(R, X, R\,Y)` of a full observation $`(R, X, Y)`: the response is replaced
+by the placeholder $`0` when it is missing. -/
 def observe (w : Bool × X × ℝ) : Bool × X × ℝ :=
   (w.1, w.2.1, if w.1 then w.2.2 else 0)
 
-/-- The defining formula of `observe`. -/
+/-- The defining formula of {name}`observe`. -/
 theorem observe_def (w : Bool × X × ℝ) : observe w = (w.1, w.2.1, if w.1 then w.2.2 else 0) := by
   rw [observe]
 
@@ -82,7 +93,7 @@ theorem observe_def (w : Bool × X × ℝ) : observe w = (w.1, w.2.1, if w.1 the
 theorem observe_true (x : X) (y : ℝ) : observe (true, x, y) = (true, x, y) := by
   simp [observe_def]
 
-/-- A missing response is replaced by the placeholder `0`. -/
+/-- A missing response is replaced by the placeholder $`0`. -/
 @[simp]
 theorem observe_false (x : X) (y : ℝ) : observe (false, x, y) = (false, x, 0) := by
   simp [observe_def]
@@ -97,41 +108,41 @@ theorem measurable_observe : Measurable (observe : Bool × X × ℝ → Bool × 
   exact measurable_fst.prodMk ((measurable_fst.comp measurable_snd).prodMk
     (Measurable.ite hS (measurable_snd.comp measurable_snd) measurable_const))
 
-/-- Missingness at random with propensity `π`, in set-function form: `π` is measurable with
-values in `[0, 1]`, and for every measurable set `A` of covariate–response pairs,
-`Q(R = 1, (X, Y) ∈ A) = ∫_{(X, Y) ∈ A} π(X) dQ`. -/
+/-- Missingness at random with propensity {lean}`π`, in set-function form: {lean}`π` is measurable
+with values in $`[0, 1]`, and for every measurable set $`A` of covariate–response pairs,
+$`Q(R = 1, (X, Y) \in A) = \int_{(X, Y) \in A} \pi(X) \, dQ`. -/
 def IsMissingAtRandom (Q : Measure (Bool × X × ℝ)) (π : X → ℝ) : Prop :=
   Measurable π ∧ (∀ x, π x ∈ Icc 0 1) ∧ ∀ A : Set (X × ℝ), MeasurableSet A →
     Q.real {w | w.1 = true ∧ w.2 ∈ A} = ∫ w in {w | w.2 ∈ A}, π w.2.1 ∂Q
 
-/-- The defining conditions of missingness at random with propensity `π`. -/
+/-- The defining conditions of missingness at random with propensity {lean}`π`. -/
 theorem isMissingAtRandom_iff {Q : Measure (Bool × X × ℝ)} {π : X → ℝ} :
     IsMissingAtRandom Q π ↔ Measurable π ∧ (∀ x, π x ∈ Icc 0 1) ∧
       ∀ A : Set (X × ℝ), MeasurableSet A →
         Q.real {w | w.1 = true ∧ w.2 ∈ A} = ∫ w in {w | w.2 ∈ A}, π w.2.1 ∂Q :=
   Iff.rfl
 
-/-- A measurable propensity with values in `[0, 1]`, read on the covariate, is integrable. -/
+/-- A measurable propensity with values in $`[0, 1]`, read on the covariate, is integrable. -/
 private theorem integrable_propensity (Q : Measure (Bool × X × ℝ)) [IsFiniteMeasure Q]
     {π : X → ℝ} (hπ : Measurable π) (hπ01 : ∀ x, π x ∈ Icc 0 1) :
     Integrable (fun w : Bool × X × ℝ ↦ π w.2.1) Q :=
   .of_mem_Icc 0 1 (hπ.comp (by fun_prop)).aemeasurable (ae_of_all _ fun w ↦ hπ01 w.2.1)
 
-/-- The observation indicator `1{R = 1}` is integrable. -/
+/-- The observation indicator $`1\{R = 1\}` is integrable. -/
 private theorem integrable_ite_one (Q : Measure (Bool × X × ℝ)) [IsFiniteMeasure Q] :
     Integrable (fun w : Bool × X × ℝ ↦ if w.1 then (1 : ℝ) else 0) Q :=
   .of_mem_Icc 0 1 (measurable_const.ite (measurable_fst (measurableSet_singleton true))
     measurable_const).aemeasurable (ae_of_all _ fun w ↦ by split_ifs <;> simp)
 
 omit [MeasurableSpace X] in
-/-- The preimage of `A` under `w ↦ w.2` is the event `{(X, Y) ∈ A}`, by the definition of
-`Set.preimage`. -/
+/-- The preimage of {lean}`A` under {lean}`fun w : Bool × X × ℝ ↦ w.2` is the event
+$`\{(X, Y) \in A\}`, by the definition of {name}`Set.preimage`. -/
 private theorem preimage_snd_eq_setOf (A : Set (X × ℝ)) :
     (fun w : Bool × X × ℝ ↦ w.2) ⁻¹' A = {w | w.2 ∈ A} :=
   rfl
 
-/-- The integral of the observation indicator over the event `{(X, Y) ∈ A}` is
-`Q(R = 1, (X, Y) ∈ A)`. -/
+/-- The integral of the observation indicator over the event $`\{(X, Y) \in A\}` is
+$`Q(R = 1, (X, Y) \in A)`. -/
 private theorem setIntegral_indicator_fst_eq (Q : Measure (Bool × X × ℝ)) (A : Set (X × ℝ)) :
     ∫ w in {w : Bool × X × ℝ | w.2 ∈ A}, {w : Bool × X × ℝ | w.1 = true}.indicator
       (fun _ ↦ (1 : ℝ)) w ∂Q = Q.real {w | w.1 = true ∧ w.2 ∈ A} := by
@@ -142,13 +153,13 @@ private theorem setIntegral_indicator_fst_eq (Q : Measure (Bool × X × ℝ)) (A
   ext w
   simp [and_comm]
 
-/-- The σ-algebra of `(X, Y)` is a sub-σ-algebra of the σ-algebra of full observations. -/
+/-- The σ-algebra of $`(X, Y)` is a sub-σ-algebra of the σ-algebra of full observations. -/
 private theorem comap_snd_le :
     MeasurableSpace.comap (fun w : Bool × X × ℝ ↦ w.2) inferInstance ≤
       (inferInstance : MeasurableSpace (Bool × X × ℝ)) :=
   (measurable_snd : Measurable fun w : Bool × X × ℝ ↦ w.2).comap_le
 
-/-- The σ-algebra of `X` is a sub-σ-algebra of the σ-algebra of `(X, Y)`. -/
+/-- The σ-algebra of {lean}`X` is a sub-σ-algebra of the σ-algebra of $`(X, Y)`. -/
 private theorem comap_fst_snd_le_comap_snd :
     MeasurableSpace.comap (fun w : Bool × X × ℝ ↦ w.2.1) inferInstance ≤
       MeasurableSpace.comap (fun w : Bool × X × ℝ ↦ w.2) inferInstance :=
@@ -171,18 +182,18 @@ theorem measurable (h : IsMissingAtRandom Q π) : Measurable π := h.1
 /-- The propensity of missingness at random is nonnegative. -/
 theorem nonneg (h : IsMissingAtRandom Q π) (x : X) : 0 ≤ π x := (h.2.1 x).1
 
-/-- The propensity of missingness at random is at most `1`. -/
+/-- The propensity of missingness at random is at most $`1`. -/
 theorem le_one (h : IsMissingAtRandom Q π) (x : X) : π x ≤ 1 := (h.2.1 x).2
 
 /-- The defining identity of missingness at random:
-`Q(R = 1, (X, Y) ∈ A) = ∫_{(X, Y) ∈ A} π(X) dQ` for every measurable `A`. -/
+$`Q(R = 1, (X, Y) \in A) = \int_{(X, Y) \in A} \pi(X) \, dQ` for every measurable {lean}`A`. -/
 theorem measureReal_eq (h : IsMissingAtRandom Q π) {A : Set (X × ℝ)} (hA : MeasurableSet A) :
     Q.real {w | w.1 = true ∧ w.2 ∈ A} = ∫ w in {w | w.2 ∈ A}, π w.2.1 ∂Q :=
   h.2.2 A hA
 
-/-- **Transfer from the observed event to the propensity.** Under missingness at random,
-`E[1{R = 1} g(X, Y)] = E[π(X) g(X, Y)]` for every measurable `g` for which the left side is
-integrable. -/
+/-- *Transfer from the observed event to the propensity.* Under missingness at random,
+$`E[1\{R = 1\} g(X, Y)] = E[\pi(X) g(X, Y)]` for every measurable {lean}`g` for which the left side
+is integrable. -/
 theorem integral_ite_eq [IsFiniteMeasure Q] (h : IsMissingAtRandom Q π) {g : X × ℝ → ℝ}
     (hg : Measurable g) (hgi : Integrable (fun w ↦ if w.1 then g w.2 else 0) Q) :
     ∫ w, (if w.1 then g w.2 else 0) ∂Q = ∫ w, π w.2.1 * g w.2 ∂Q := by
@@ -206,9 +217,9 @@ theorem integral_ite_eq [IsFiniteMeasure Q] (h : IsMissingAtRandom Q π) {g : X 
 
 end IsMissingAtRandom
 
-/-- **Missingness at random as a conditional expectation.** For a measurable propensity `π` with
-values in `[0, 1]`, `Q` is missing at random with propensity `π` iff `π(X)` is a version of the
-conditional probability `P(R = 1 | X, Y)`. -/
+/-- *Missingness at random as a conditional expectation.* For a measurable propensity {lean}`π` with
+values in $`[0, 1]`, {lean}`Q` is missing at random with propensity {lean}`π` iff $`\pi(X)` is a
+version of the conditional probability $`P(R = 1 \mid X, Y)`. -/
 theorem isMissingAtRandom_iff_condExp (Q : Measure (Bool × X × ℝ)) [IsFiniteMeasure Q]
     (π : X → ℝ) (hπ : Measurable π) (hπ01 : ∀ x, π x ∈ Icc 0 1) :
     IsMissingAtRandom Q π ↔
@@ -244,13 +255,13 @@ namespace IsMissingAtRandom
 
 variable {Q : Measure (Bool × X × ℝ)} [IsFiniteMeasure Q] {π : X → ℝ}
 
-/-- Under missingness at random, `π(X)` is a version of `P(R = 1 | X, Y)`. -/
+/-- Under missingness at random, $`\pi(X)` is a version of $`P(R = 1 \mid X, Y)`. -/
 theorem condExp_comap_snd_ae_eq (h : IsMissingAtRandom Q π) :
     Q[(fun w ↦ if w.1 then (1 : ℝ) else 0) | MeasurableSpace.comap (fun w ↦ w.2) inferInstance]
       =ᵐ[Q] fun w ↦ π w.2.1 :=
   (isMissingAtRandom_iff_condExp Q π h.measurable fun x ↦ ⟨h.nonneg x, h.le_one x⟩).1 h
 
-/-- Under missingness at random, `π(X)` is a version of `P(R = 1 | X)`. -/
+/-- Under missingness at random, $`\pi(X)` is a version of $`P(R = 1 \mid X)`. -/
 theorem condExp_comap_fst_snd_ae_eq (h : IsMissingAtRandom Q π) :
     Q[(fun w ↦ if w.1 then (1 : ℝ) else 0) | MeasurableSpace.comap (fun w ↦ w.2.1) inferInstance]
       =ᵐ[Q] fun w ↦ π w.2.1 :=
@@ -258,9 +269,9 @@ theorem condExp_comap_fst_snd_ae_eq (h : IsMissingAtRandom Q π) :
   MeasureTheory.condExp_ae_eq_of_le_of_condExp_ae_eq comap_fst_snd_le_comap_snd comap_snd_le
     (h.measurable.comp (comap_measurable _)).stronglyMeasurable h.condExp_comap_snd_ae_eq
 
-/-- Under missingness at random, for every set `s` of indicator values,
-`P(R ∈ s | X, Y) = c₀ + (c₁ - c₀) π(X)` almost surely, where `c₀ = 1{false ∈ s}` and
-`c₁ = 1{true ∈ s}`. -/
+/-- Under missingness at random, for every set {lean}`s` of indicator values,
+$`P(R \in s | X, Y) = c_0 + (c_1 - c_0) \pi(X)` almost surely, where
+$`c_0 = 1\{\mathrm{false} \in s\}` and $`c_1 = 1\{\mathrm{true} \in s\}`. -/
 private theorem condExp_indicator_preimage_fst_ae_eq (h : IsMissingAtRandom Q π) (s : Set Bool) :
     Q[((fun w : Bool × X × ℝ ↦ w.1) ⁻¹' s).indicator (fun _ ↦ (1 : ℝ)) |
       MeasurableSpace.comap (fun w : Bool × X × ℝ ↦ w.2) inferInstance] =ᵐ[Q]
@@ -283,8 +294,8 @@ private theorem condExp_indicator_preimage_fst_ae_eq (h : IsMissingAtRandom Q π
   rw [h1, Pi.add_apply, h2, condExp_const measurable_snd.comap_le, Pi.smul_apply, h3,
     smul_eq_mul]
 
-/-- Under missingness at random, the indicator `R` and the response `Y` are conditionally
-independent given the covariate `X`. -/
+/-- Under missingness at random, the indicator $`R` and the response $`Y` are conditionally
+independent given the covariate {lean}`X`. -/
 theorem condIndepFun [StandardBorelSpace X] (h : IsMissingAtRandom Q π) :
     CondIndepFun (MeasurableSpace.comap (fun w : Bool × X × ℝ ↦ w.2.1) inferInstance)
       (measurable_fst.comp measurable_snd).comap_le (fun w ↦ w.1) (fun w ↦ w.2.2) Q := by
@@ -310,8 +321,8 @@ theorem condIndepFun [StandardBorelSpace X] (h : IsMissingAtRandom Q π) :
     comap_snd_le (measurable_const.add (measurable_const.mul
       (h.measurable.comp (comap_measurable _)))).stronglyMeasurable hU).symm
 
-/-- **Consequences of missingness at random.** `π(X)` is a version of `P(R = 1 | X)`, and `R` and
-`Y` are conditionally independent given `X`. -/
+/-- *Consequences of missingness at random.* $`\pi(X)` is a version of $`P(R = 1 \mid X)`, and $`R`
+and $`Y` are conditionally independent given {lean}`X`. -/
 theorem condExp_and_condIndepFun [StandardBorelSpace X] (h : IsMissingAtRandom Q π) :
     Q[(fun w ↦ if w.1 then (1 : ℝ) else 0) | MeasurableSpace.comap (fun w ↦ w.2.1) inferInstance]
         =ᵐ[Q] (fun w ↦ π w.2.1) ∧
@@ -320,7 +331,7 @@ theorem condExp_and_condIndepFun [StandardBorelSpace X] (h : IsMissingAtRandom Q
   ⟨h.condExp_comap_fst_snd_ae_eq, h.condIndepFun⟩
 
 /-- Under missingness at random, the probability that the response is observed and
-`(X, Y) ∈ A` is the integral of `π(x)` over `A` under the law of `(X, Y)`. -/
+$`(X, Y) \in A` is the integral of $`\pi(x)` over {lean}`A` under the law of $`(X, Y)`. -/
 theorem measure_true_eq_setLIntegral (h : IsMissingAtRandom Q π) {A : Set (X × ℝ)}
     (hA : MeasurableSet A) :
     Q {w | w.1 = true ∧ w.2 ∈ A} = ∫⁻ z in A, ENNReal.ofReal (π z.1) ∂Q.map Prod.snd := by
@@ -332,7 +343,7 @@ theorem measure_true_eq_setLIntegral (h : IsMissingAtRandom Q π) {A : Set (X ×
   rw [← preimage_snd_eq_setOf]
 
 /-- Under missingness at random, the probability that the response is missing and
-`(X, Y) ∈ A` is the integral of `1 - π(x)` over `A` under the law of `(X, Y)`. -/
+$`(X, Y) \in A` is the integral of $`1 - \pi(x)` over {lean}`A` under the law of $`(X, Y)`. -/
 theorem measure_false_eq_setLIntegral (h : IsMissingAtRandom Q π) {A : Set (X × ℝ)}
     (hA : MeasurableSet A) :
     Q {w | w.1 = false ∧ w.2 ∈ A} = ∫⁻ z in A, ENNReal.ofReal (1 - π z.1) ∂Q.map Prod.snd := by
@@ -357,8 +368,8 @@ theorem measure_false_eq_setLIntegral (h : IsMissingAtRandom Q π) {A : Set (X �
 
 end IsMissingAtRandom
 
-/-- **Missing completely at random.** If the indicator `R` is independent of `(X, Y)`, the data are
-missing at random with the constant propensity `P(R = 1)`. -/
+/-- *Missing completely at random.* If the indicator $`R` is independent of $`(X, Y)`, the data are
+missing at random with the constant propensity $`P(R = 1)`. -/
 theorem isMissingAtRandom_of_indepFun (Q : Measure (Bool × X × ℝ)) [IsProbabilityMeasure Q]
     (h : IndepFun (fun w : Bool × X × ℝ ↦ w.1) (fun w ↦ w.2) Q) :
     IsMissingAtRandom Q (fun _ ↦ Q.real {w | w.1 = true}) := by

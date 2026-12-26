@@ -9,62 +9,80 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.DiagonalLift.Basic
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Stabilization.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Covering.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology and uniqueness of the compact real diagonal Spin lift
 
 This module develops the topological properties of the compact real diagonal Spin lift
-`TauCeti.realCliffordSpinDiagonalLift k : SO(k) →* Spin(k + k)`:
+{name}`TauCeti.realCliffordSpinDiagonalLift` $`k`, a monoid homomorphism from
+$`\operatorname{SO}(k)` to $`\operatorname{Spin}(k + k)`:
 
-* **Continuity and closed embedding**: `realCliffordSpinDiagonalLift k` is continuous and a closed
-  topological embedding `SO(k) → Spin(k + k)`, and is bundled as the continuous homomorphism
-  `TauCeti.realCliffordSpinDiagonalLiftContinuousMonoidHom k : SO(k) →ₜ* Spin(k + k)`. Composing
-  this bundled lift with continuous `SO(k)`-valued transition functions lifts doubled transition
-  functions continuously to `Spin(k + k)`.
-* **Carrier and matrix models**: transporting across the closed unit-group carrier equivalences of
-  `TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Projection` gives the continuous carrier lift
-  `TauCeti.realCliffordSpecialOrthogonalRangeDiagonalLift k` out of the closed image of `SO(k)` in
-  `GL(k, ℝ)`, and precomposing with
-  `TauCeti.QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm k` gives the
-  matrix-group lift
-  `TauCeti.matrixSpecialOrthogonalSpinDiagonalLift k : SO(Fin k, ℝ) →ₜ* Spin(k + k)`.
-* **Uniqueness of continuous lifts**: any continuous map `SO(k) → Spin(k + k)` lifting
-  `g ↦ diag(g, g)` and sending `1` to `1` (in particular, any continuous homomorphism lifting
-  `g ↦ diag(g, g)`) equals `realCliffordSpinDiagonalLift k`. In positive rank, any continuous lift
-  without basepoint normalization equals either `realCliffordSpinDiagonalLift k` or its left
-  translate by `-1`; in rank zero, `Spin(0)` is trivial and the continuous lift is unique.
+* *Continuity and closed embedding*: {forward_lean (ns := TauCeti)}`realCliffordSpinDiagonalLift k`
+  is continuous and a closed topological embedding
+  $`\operatorname{SO}(k) \to \operatorname{Spin}(k + k)`, and is bundled as the continuous
+  monoid homomorphism
+  {forward}`TauCeti.realCliffordSpinDiagonalLiftContinuousMonoidHom` $`k` from
+  $`\operatorname{SO}(k)` to $`\operatorname{Spin}(k + k)`.
+  Composing this bundled lift with continuous $`\operatorname{SO}(k)`-valued transition functions
+  lifts doubled transition functions continuously to $`\operatorname{Spin}(k + k)`.
+* *Carrier and matrix models*: transporting across the closed unit-group carrier equivalences of
+  {module}`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Projection` gives the continuous
+  carrier lift {forward_lean}`TauCeti.realCliffordSpecialOrthogonalRangeDiagonalLift k` out of the
+  closed image of $`\operatorname{SO}(k)` in $`\operatorname{GL}(k, \mathbb{R})`, and precomposing
+  with
+  {forward_lean}`TauCeti.QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm k`
+  gives the matrix-group lift
+  {forward}`TauCeti.matrixSpecialOrthogonalSpinDiagonalLift` $`k`, a continuous monoid
+  homomorphism from $`\operatorname{SO}(\operatorname{Fin} k, \mathbb{R})` to
+  $`\operatorname{Spin}(k + k)`.
+* *Uniqueness of continuous lifts*: any continuous map
+  $`\operatorname{SO}(k) \to \operatorname{Spin}(k + k)` lifting
+  $`g \mapsto \operatorname{diag}(g, g)` and sending $`1` to $`1` (in particular, any continuous
+  homomorphism lifting $`g \mapsto \operatorname{diag}(g, g)`) equals
+  {forward_lean (ns := TauCeti)}`realCliffordSpinDiagonalLift k`. In positive rank, any continuous
+  lift without basepoint normalization equals either
+  {forward_lean (ns := TauCeti)}`realCliffordSpinDiagonalLift k` or its left translate by $`-1`; in
+  rank zero, $`\operatorname{Spin}(0)` is trivial and the continuous lift is unique.
 
-For the closed full-turn coordinate-plane rotation loop under `realCliffordSpinDiagonalLift`, see
-`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.DiagonalLift.Rotation`.
+For the closed full-turn coordinate-plane rotation loop under
+{forward_lean (ns := TauCeti)}`realCliffordSpinDiagonalLift`, see
+{module -checked}`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.DiagonalLift.Rotation`.
 
 ## Main definitions
 
-* `TauCeti.realCliffordSpinDiagonalLiftContinuousMonoidHom`: the bundled continuous homomorphism
-  `SO(k) →ₜ* Spin(k + k)`.
-* `TauCeti.realCliffordSpecialOrthogonalRangeDiagonalLift`: the continuous diagonal lift from the
-  closed image of `SO(k)` in `GL(k, ℝ)` to the closed Clifford-unit range carrier of
-  `Spin(k + k)`.
-* `TauCeti.matrixSpecialOrthogonalSpinDiagonalLift`: the continuous diagonal lift from the matrix
-  group `Matrix.specialOrthogonalGroup (Fin k) ℝ` to `Spin(k + k)`.
+* {forward}`TauCeti.realCliffordSpinDiagonalLiftContinuousMonoidHom`: the bundled continuous
+  homomorphism from $`\operatorname{SO}(k)` to $`\operatorname{Spin}(k + k)`.
+* {forward}`TauCeti.realCliffordSpecialOrthogonalRangeDiagonalLift`: the continuous diagonal lift
+  from the closed image of $`\operatorname{SO}(k)` in $`\operatorname{GL}(k, \mathbb{R})` to the
+  closed Clifford-unit range carrier of $`\operatorname{Spin}(k + k)`.
+* {forward}`TauCeti.matrixSpecialOrthogonalSpinDiagonalLift`: the continuous diagonal lift from the
+  matrix group {forward_lean}`Matrix.specialOrthogonalGroup (Fin k) ℝ` to
+  $`\operatorname{Spin}(k + k)`.
 
 ## Main results
 
-* `TauCeti.continuous_realCliffordSpinDiagonalLift`,
-  `TauCeti.isClosedEmbedding_realCliffordSpinDiagonalLift`, and
-  `TauCeti.isEmbedding_realCliffordSpinDiagonalLift`: continuity and closed-embedding properties.
-* `TauCeti.realCliffordSpinToSpecialOrthogonalRange_comp_diagonalLift`: compatibility of the
-  closed unit-range diagonal lift with `realCliffordSpinToSpecialOrthogonalRange`.
-* `TauCeti.coe_symm_spinToSpecialOrthogonal_matrixSpecialOrthogonalSpinDiagonalLift`:
-  matrix-coordinate projection formula for `matrixSpecialOrthogonalSpinDiagonalLift`.
-* `TauCeti.eq_realCliffordSpinDiagonalLift_of_continuous_lift`,
-  `TauCeti.eq_or_eq_negOne_mul_realCliffordSpinDiagonalLift_of_continuous_lift`, and
-  `TauCeti.eq_realCliffordSpinDiagonalLift_of_continuous_monoidHom_lift`: uniqueness of continuous
-  and homomorphic diagonal lifts.
+* {forward}`TauCeti.continuous_realCliffordSpinDiagonalLift`,
+  {forward}`TauCeti.isClosedEmbedding_realCliffordSpinDiagonalLift`, and
+  {forward}`TauCeti.isEmbedding_realCliffordSpinDiagonalLift`: continuity and closed-embedding
+  properties.
+* {forward}`TauCeti.realCliffordSpinToSpecialOrthogonalRange_comp_diagonalLift`: compatibility of
+  the closed unit-range diagonal lift with
+  {name (full := TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange)}`realCliffordSpinToSpecialOrthogonalRange`.
+* {forward}`TauCeti.coe_symm_spinToSpecialOrthogonal_matrixSpecialOrthogonalSpinDiagonalLift`:
+  matrix-coordinate projection formula for
+  {forward (full := TauCeti.matrixSpecialOrthogonalSpinDiagonalLift)}`matrixSpecialOrthogonalSpinDiagonalLift`.
+* {forward}`TauCeti.eq_realCliffordSpinDiagonalLift_of_continuous_lift`,
+  {forward}`TauCeti.eq_or_eq_negOne_mul_realCliffordSpinDiagonalLift_of_continuous_lift`, and
+  {forward}`TauCeti.eq_realCliffordSpinDiagonalLift_of_continuous_monoidHom_lift`: uniqueness of
+  continuous and homomorphic diagonal lifts.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §§2 and 6.
-* A. Hatcher, *Algebraic Topology* (2002), Proposition 1.34 (uniqueness of lifts).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §§2 and 6.
+* A. Hatcher, _Algebraic Topology_ (2002), Proposition 1.34 (uniqueness of lifts).
 -/
 
 public section
@@ -77,7 +95,8 @@ noncomputable section
 
 /-! ### Continuity and closed embedding -/
 
-/-- **The compact real diagonal Spin lift `SO(k) → Spin(k + k)` is continuous.** -/
+/-- *The compact real diagonal Spin lift $`\operatorname{SO}(k) \to \operatorname{Spin}(k + k)` is
+continuous.* -/
 @[fun_prop]
 theorem continuous_realCliffordSpinDiagonalLift (k : ℕ) :
     Continuous (realCliffordSpinDiagonalLift k) := by
@@ -91,24 +110,27 @@ theorem continuous_realCliffordSpinDiagonalLift (k : ℕ) :
     (continuous_realCliffordSpinBlockSum k k).comp (continuous_id.prodMk continuous_id)
   exact hdiag.congr fun x ↦ (realCliffordSpinDiagonalLift_spinToSpecialOrthogonal k x).symm
 
-/-- **The compact real diagonal Spin lift `SO(k) → Spin(k + k)` is a closed embedding.** -/
+/-- *The compact real diagonal Spin lift $`\operatorname{SO}(k) \to \operatorname{Spin}(k + k)` is a
+closed embedding.* -/
 theorem isClosedEmbedding_realCliffordSpinDiagonalLift (k : ℕ) :
     Topology.IsClosedEmbedding (realCliffordSpinDiagonalLift k) :=
   (continuous_realCliffordSpinDiagonalLift k).isClosedEmbedding
     (realCliffordSpinDiagonalLift_injective k)
 
-/-- **The compact real diagonal Spin lift `SO(k) → Spin(k + k)` is a topological embedding.** -/
+/-- *The compact real diagonal Spin lift $`\operatorname{SO}(k) \to \operatorname{Spin}(k + k)` is a
+topological embedding.* -/
 theorem isEmbedding_realCliffordSpinDiagonalLift (k : ℕ) :
     Topology.IsEmbedding (realCliffordSpinDiagonalLift k) :=
   (isClosedEmbedding_realCliffordSpinDiagonalLift k).isEmbedding
 
-/-- **The compact real diagonal Spin lift, bundled as a continuous homomorphism.** -/
+/-- *The compact real diagonal Spin lift, bundled as a continuous homomorphism.* -/
 def realCliffordSpinDiagonalLiftContinuousMonoidHom (k : ℕ) :
     QuadraticMap.specialOrthogonalGroup (realCliffordForm k 0) →ₜ*
       realCliffordSpinGroupZero (k + k) :=
   ⟨realCliffordSpinDiagonalLift k, continuous_realCliffordSpinDiagonalLift k⟩
 
-/-- The underlying monoid homomorphism of `realCliffordSpinDiagonalLiftContinuousMonoidHom`. -/
+/-- The underlying monoid homomorphism of {name}`realCliffordSpinDiagonalLiftContinuousMonoidHom`.
+-/
 @[simp]
 theorem coeMonoidHom_realCliffordSpinDiagonalLiftContinuousMonoidHom (k : ℕ) :
     (realCliffordSpinDiagonalLiftContinuousMonoidHom k :
@@ -117,18 +139,20 @@ theorem coeMonoidHom_realCliffordSpinDiagonalLiftContinuousMonoidHom (k : ℕ) :
       realCliffordSpinDiagonalLift k :=
   (rfl)
 
-/-- Evaluating `realCliffordSpinDiagonalLiftContinuousMonoidHom` applies
-`realCliffordSpinDiagonalLift`. -/
+/-- Evaluating {name}`realCliffordSpinDiagonalLiftContinuousMonoidHom` applies
+{name}`realCliffordSpinDiagonalLift`. -/
 @[simp]
 theorem realCliffordSpinDiagonalLiftContinuousMonoidHom_apply (k : ℕ)
     (g : QuadraticMap.specialOrthogonalGroup (realCliffordForm k 0)) :
     realCliffordSpinDiagonalLiftContinuousMonoidHom k g = realCliffordSpinDiagonalLift k g :=
   (rfl)
 
-/-! ### Compatibility with closed unit-range carriers and matrix `SO(Fin k, ℝ)` -/
+/-! ### Compatibility with closed unit-range carriers and matrix
+$`\operatorname{SO}(\operatorname{Fin}(k), \mathbb{R})` -/
 
-/-- **The compact diagonal Spin lift on the closed unit-range carriers**, mapping the closed image
-of `SO(k)` in `GL(k, ℝ)` into the closed `Spin(k + k)` carrier in Clifford units. -/
+/-- *The compact diagonal Spin lift on the closed unit-range carriers*, mapping the closed image of
+$`\operatorname{SO}(k)` in $`\operatorname{GL}(k, \mathbb{R})` into the closed
+$`\operatorname{Spin}(k + k)` carrier in Clifford units. -/
 def realCliffordSpecialOrthogonalRangeDiagonalLift (k : ℕ) :
     -- `realCliffordForm k 0` lives on `Fin (k + 0) → ℝ`, which is `Fin k → ℝ` by definition;
     -- stating the carrier over `Fin k → ℝ` matches `realCliffordSpinToSpecialOrthogonalRange`.
@@ -139,8 +163,8 @@ def realCliffordSpecialOrthogonalRangeDiagonalLift (k : ℕ) :
     ((realCliffordSpinDiagonalLiftContinuousMonoidHom k).comp
       (realCliffordSpecialOrthogonalContinuousMulEquivRange k).symm.toContinuousMonoidHom)
 
-/-- Evaluating `realCliffordSpecialOrthogonalRangeDiagonalLift` transports
-`realCliffordSpinDiagonalLift` across the closed range equivalences. -/
+/-- Evaluating {name}`realCliffordSpecialOrthogonalRangeDiagonalLift` transports
+{name}`realCliffordSpinDiagonalLift` across the closed range equivalences. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalRangeDiagonalLift_apply (k : ℕ)
     (u : MonoidHom.range (QuadraticMap.specialOrthogonalToGeneralLinear
@@ -151,8 +175,8 @@ theorem realCliffordSpecialOrthogonalRangeDiagonalLift_apply (k : ℕ)
           ((realCliffordSpecialOrthogonalContinuousMulEquivRange k).symm u)) :=
   (rfl)
 
-/-- **The closed unit-range diagonal lift commutes with
-`realCliffordSpinToSpecialOrthogonalRange`.** -/
+/-- *The closed unit-range diagonal lift commutes with
+{name}`realCliffordSpinToSpecialOrthogonalRange`.* -/
 @[simp]
 theorem realCliffordSpinToSpecialOrthogonalRange_comp_diagonalLift (k : ℕ) :
     (realCliffordSpinToSpecialOrthogonalRange (k + k)).comp
@@ -161,14 +185,16 @@ theorem realCliffordSpinToSpecialOrthogonalRange_comp_diagonalLift (k : ℕ) :
         ((ContinuousMonoidHom.id _).prod (ContinuousMonoidHom.id _)) :=
   ContinuousMonoidHom.ext fun _ ↦ by simp
 
-/-- **The compact diagonal Spin lift on the matrix group `SO(Fin k, ℝ) →ₜ* Spin(k + k)`.** -/
+/-- *The compact diagonal Spin lift on the matrix group
+$`\operatorname{SO}(\operatorname{Fin}(k), \mathbb{R})`, as a continuous monoid homomorphism to
+$`\operatorname{Spin}(k + k)`.* -/
 def matrixSpecialOrthogonalSpinDiagonalLift (k : ℕ) :
     _root_.Matrix.specialOrthogonalGroup (Fin k) ℝ →ₜ* realCliffordSpinGroupZero (k + k) :=
   (realCliffordSpinDiagonalLiftContinuousMonoidHom k).comp
     (matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm k).toContinuousMonoidHom
 
-/-- Evaluating `matrixSpecialOrthogonalSpinDiagonalLift` converts the matrix to an isometry of
-`realCliffordForm k 0` and applies `realCliffordSpinDiagonalLift`. -/
+/-- Evaluating {name}`matrixSpecialOrthogonalSpinDiagonalLift` converts the matrix to an isometry of
+{lean}`realCliffordForm k 0` and applies {name}`realCliffordSpinDiagonalLift`. -/
 @[simp]
 theorem matrixSpecialOrthogonalSpinDiagonalLift_apply (k : ℕ)
     (A : _root_.Matrix.specialOrthogonalGroup (Fin k) ℝ) :
@@ -177,7 +203,9 @@ theorem matrixSpecialOrthogonalSpinDiagonalLift_apply (k : ℕ)
         (matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm k A) :=
   (rfl)
 
-/-- **The matrix-group diagonal Spin lift `SO(Fin k, ℝ) → Spin(k + k)` is a closed embedding.** -/
+/-- *The matrix-group diagonal Spin lift
+$`\operatorname{SO}(\operatorname{Fin}(k), \mathbb{R}) \to \operatorname{Spin}(k + k)` is a closed
+embedding.* -/
 theorem isClosedEmbedding_matrixSpecialOrthogonalSpinDiagonalLift (k : ℕ) :
     Topology.IsClosedEmbedding (matrixSpecialOrthogonalSpinDiagonalLift k) :=
   (isClosedEmbedding_realCliffordSpinDiagonalLift k).comp
@@ -185,8 +213,8 @@ theorem isClosedEmbedding_matrixSpecialOrthogonalSpinDiagonalLift (k : ℕ) :
       k).toHomeomorph.isClosedEmbedding
 
 -- Not `@[simp]`: `matrixSpecialOrthogonalSpinDiagonalLift_apply` simplifies the inner argument.
-/-- **`matrixSpecialOrthogonalSpinDiagonalLift` acts diagonally by matrix-vector multiplication on
-`Fin.append u v`.** -/
+/-- *{name}`matrixSpecialOrthogonalSpinDiagonalLift` acts diagonally by matrix-vector multiplication
+on {lean}`Fin.append u v`.* -/
 theorem spinVectorAction_matrixSpecialOrthogonalSpinDiagonalLift_append (k : ℕ)
     (A : _root_.Matrix.specialOrthogonalGroup (Fin k) ℝ) (u v : Fin k → ℝ) :
     spinVectorAction (realCliffordForm (k + k) 0) (matrixSpecialOrthogonalSpinDiagonalLift k A)
@@ -201,9 +229,10 @@ theorem spinVectorAction_matrixSpecialOrthogonalSpinDiagonalLift_append (k : ℕ
 -- Not `@[simp]`: `matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm_symm_coe`,
 -- `matrixSpecialOrthogonalSpinDiagonalLift_apply`, and
 -- `spinToSpecialOrthogonal_realCliffordSpinDiagonalLift` simplify the LHS.
-/-- Projecting `matrixSpecialOrthogonalSpinDiagonalLift k A` to `SO(k + k)` and transporting back
-to the matrix group `SO(Fin (k + k), ℝ)` gives `Matrix.fromBlocks A 0 0 A` reindexed along
-`finSumFinEquiv`. -/
+/-- Projecting {lean}`matrixSpecialOrthogonalSpinDiagonalLift k A` to $`\operatorname{SO}(k + k)`
+and transporting back to the matrix group
+$`\operatorname{SO}(\operatorname{Fin}(k + k), \mathbb{R})` gives
+$`\begin{pmatrix} A & 0 \\ 0 & A \end{pmatrix}` reindexed along {name}`finSumFinEquiv`. -/
 theorem coe_symm_spinToSpecialOrthogonal_matrixSpecialOrthogonalSpinDiagonalLift
     (k : ℕ) (A : _root_.Matrix.specialOrthogonalGroup (Fin k) ℝ) :
     (((matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm (k + k)).symm
@@ -227,9 +256,10 @@ theorem coe_symm_spinToSpecialOrthogonal_matrixSpecialOrthogonalSpinDiagonalLift
 
 /-! ### Uniqueness of continuous lifts -/
 
-/-- **Uniqueness of continuous normalized diagonal lifts**: any continuous map
-`SO(k) → Spin(k + k)` lifting `g ↦ diag(g, g)` and sending `1` to `1` equals
-`realCliffordSpinDiagonalLift k`. -/
+/-- *Uniqueness of continuous normalized diagonal lifts*: any continuous map
+$`\operatorname{SO}(k) \to \operatorname{Spin}(k + k)` lifting
+$`g \mapsto \operatorname{diag}(g, g)` and sending $`1` to $`1` equals
+{lean}`realCliffordSpinDiagonalLift k`. -/
 theorem eq_realCliffordSpinDiagonalLift_of_continuous_lift (k : ℕ)
     {f : QuadraticMap.specialOrthogonalGroup (realCliffordForm k 0) →
       realCliffordSpinGroupZero (k + k)}
@@ -243,9 +273,10 @@ theorem eq_realCliffordSpinDiagonalLift_of_continuous_lift (k : ℕ)
   funext g
   exact (hlift g).trans (spinToSpecialOrthogonal_realCliffordSpinDiagonalLift k g).symm
 
-/-- **Classification of all continuous diagonal lifts in positive rank**: any continuous map
-`SO(k) → Spin(k + k)` lifting `g ↦ diag(g, g)` equals either `realCliffordSpinDiagonalLift k` or
-its translate by the central element `-1`. -/
+/-- *Classification of all continuous diagonal lifts in positive rank*: any continuous map
+$`\operatorname{SO}(k) \to \operatorname{Spin}(k + k)` lifting
+$`g \mapsto \operatorname{diag}(g, g)` equals either {lean}`realCliffordSpinDiagonalLift k` or its
+translate by the central element $`-1`. -/
 theorem eq_or_eq_negOne_mul_realCliffordSpinDiagonalLift_of_continuous_lift (k : ℕ) [NeZero k]
     {f : QuadraticMap.specialOrthogonalGroup (realCliffordForm k 0) →
       realCliffordSpinGroupZero (k + k)}
@@ -280,8 +311,9 @@ theorem eq_or_eq_negOne_mul_realCliffordSpinDiagonalLift_of_continuous_lift (k :
       _ = z * (z * f g) := mul_assoc z z (f g)
       _ = z * realCliffordSpinDiagonalLift k g := by rw [hg]
 
-/-- **Uniqueness of continuous homomorphic diagonal lifts**: `realCliffordSpinDiagonalLift` is the
-unique continuous group homomorphism `SO(k) →ₜ* Spin(k + k)` lifting `g ↦ diag(g, g)`. -/
+/-- *Uniqueness of continuous homomorphic diagonal lifts*: {name}`realCliffordSpinDiagonalLift` is
+the unique continuous group homomorphism from $`\operatorname{SO}(k)` to
+$`\operatorname{Spin}(k + k)` lifting $`g \mapsto \operatorname{diag}(g, g)`. -/
 theorem eq_realCliffordSpinDiagonalLift_of_continuous_monoidHom_lift (k : ℕ)
     (f : QuadraticMap.specialOrthogonalGroup (realCliffordForm k 0) →ₜ*
       realCliffordSpinGroupZero (k + k))

@@ -8,34 +8,38 @@ module
 public import Mathlib.InformationTheory.Hamming
 public import TauCeti.Analysis.Matrix.Coherence
 public import TauCeti.Statistics.HighDimensional.SparseRecovery.MatchingPursuit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal matching pursuit under the coherence condition
 
-Let `μ₁` be the `ℓ¹`-coherence function and `μ` the coherence of a real matrix `A` with columns
-`a_j`. If the columns are unit vectors and `μ₁(s) + μ₁(s - 1) < 1`, then every run of `s` steps of
-orthogonal matching pursuit from the measurements `y = A x` of an `s`-sparse vector `x` passes
-through `x`, for every choice among maximally correlated columns. Since `μ₁(s) ≤ s μ`, the
-condition `(2s - 1) μ < 1` suffices.
+Let $`\mu_1` be the $`\mathcal{l}^1`-coherence function and $`\mu` the coherence of a real matrix
+$`A` with columns $`a_j`. If the columns are unit vectors and $`\mu_1(s) + \mu_1(s - 1) < 1`, then
+every run of $`s` steps of orthogonal matching pursuit from the measurements $`y = A x` of an
+$`s`-sparse vector $`x` passes through $`x`, for every choice among maximally correlated columns.
+Since $`\mu_1(s) \le s \mu`, the condition $`(2s - 1) \mu < 1` suffices.
 
-The proof compares correlations at one index. For `z ≠ 0` supported on a set `S` of at most `s`
-indices, let `j ∈ S` be an index of an entry of `z` of largest absolute value. Then `|⟪a_j, A z⟫|`
-is at least `(‖a_j‖² - μ₁(s - 1)) |z_j|`, while `|⟪a_l, A z⟫| ≤ μ₁(s) |z_j|` for `l ∉ S`. This gives
-both hypotheses of the recovery theorem `Finset.exists_le_eq_of_isOMPRun`: `A` is injective on the
-vectors supported on `S`, and a column of `S` is more correlated with `A z` than every column
-outside `S`.
+The proof compares correlations at one index. For $`z \ne 0` supported on a set $`S` of at most $`s`
+indices, let $`j \in S` be an index of an entry of $`z` of largest absolute value. Then
+$`|\langle a_j, A z \rangle|` is at least $`(\|a_j\|^2 - \mu_1(s - 1)) |z_j|`, while
+$`|\langle a_l, A z \rangle| \le \mu_1(s) |z_j|` for $`l \notin S`. This gives both hypotheses of
+the recovery theorem {name}`Finset.exists_le_eq_of_isOMPRun`: $`A` is injective on the vectors
+supported on $`S`, and a column of $`S` is more correlated with $`A z` than every column outside
+$`S`.
 
 ## Main results
 
-* `Matrix.exists_abs_inner_designCol_lt_of_coherenceFunction`: the comparison of correlations, for
-  columns of arbitrary norms.
-* `Matrix.exists_le_eq_of_isOMPRun_of_coherenceFunction`: recovery of `s`-sparse vectors in at
-  most `s` steps when `μ₁(s) + μ₁(s - 1) < 1`.
-* `Matrix.exists_le_eq_of_isOMPRun_of_coherence`: the same when `(2s - 1) μ < 1`.
+* {forward}`Matrix.exists_abs_inner_designCol_lt_of_coherenceFunction`: the comparison of
+  correlations, for columns of arbitrary norms.
+* {forward}`Matrix.exists_le_eq_of_isOMPRun_of_coherenceFunction`: recovery of $`s`-sparse vectors
+  in at most $`s` steps when $`\mu_1(s) + \mu_1(s - 1) < 1`.
+* {forward}`Matrix.exists_le_eq_of_isOMPRun_of_coherence`: the same when $`(2s - 1) \mu < 1`.
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Applied and
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Applied and
   Numerical Harmonic Analysis, Birkhäuser, 2013, Theorem 5.14, p. 123.
 -/
 
@@ -50,10 +54,11 @@ namespace Matrix
 
 variable {m ι : Type*} [Fintype m] [Fintype ι] [DecidableEq ι]
 
-/-- **The correlation condition from the coherence condition**: let `S` have at most `s` elements
-and let `μ₁(s) + μ₁(s - 1) < ‖a_j‖²` for every `j ∈ S`. Then for every `z ≠ 0` supported on `S` some
-column of `S` has a nonzero correlation with `A z`, larger in absolute value than that of every
-column outside `S`. The columns are not required to be normalized. -/
+/-- *The correlation condition from the coherence condition*: let {lean}`S` have at most {lean}`s`
+elements and let $`\mu_1(s) + \mu_1(s - 1) < \|a_j\|^2` for every $`j \in S`. Then for every
+$`z \ne 0` supported on {lean}`S` some column of {lean}`S` has a nonzero correlation with $`A z`,
+larger in absolute value than that of every column outside {lean}`S`. The columns are not required
+to be normalized. -/
 theorem exists_abs_inner_designCol_lt_of_coherenceFunction {A : Matrix m ι ℝ} {s : ℕ}
     {S : Finset ι} (hS : S.card ≤ s)
     (h : ∀ j ∈ S, A.coherenceFunction s + A.coherenceFunction (s - 1) < ‖A.designCol j‖ ^ 2)
@@ -100,10 +105,10 @@ theorem exists_abs_inner_designCol_lt_of_coherenceFunction {A : Matrix m ι ℝ}
   · exact mul_nonneg (A.coherenceFunction_nonneg s) hzj.le
   · exact hsum l ▸ hbound Subset.rfl hl hS
 
-/-- **Orthogonal matching pursuit under the coherence condition** (Foucart–Rauhut, Theorem 5.14):
-if the columns of `A` are unit vectors and `μ₁(s) + μ₁(s - 1) < 1`, then every run of `s` steps of
-orthogonal matching pursuit from the measurements `A x` of an `s`-sparse vector `x` passes
-through `x`. -/
+/-- *Orthogonal matching pursuit under the coherence condition* (Foucart–Rauhut, Theorem 5.14): if
+the columns of {lean}`A` are unit vectors and $`\mu_1(s) + \mu_1(s - 1) < 1`, then every run of
+{lean}`s` steps of orthogonal matching pursuit from the measurements $`A x` of an {lean}`s`-sparse
+vector {lean}`x` passes through {lean}`x`. -/
 theorem exists_le_eq_of_isOMPRun_of_coherenceFunction {A : Matrix m ι ℝ} {s : ℕ}
     (hcol : ∀ j, ‖A.designCol j‖ = 1)
     (hμ : A.coherenceFunction s + A.coherenceFunction (s - 1) < 1)
@@ -127,9 +132,10 @@ theorem exists_le_eq_of_isOMPRun_of_coherenceFunction {A : Matrix m ι ℝ} {s :
     x (fun l hl ↦ by simpa [S] using hl) (hrun.mono hS)
   exact ⟨k, hk.trans hS, hkx⟩
 
-/-- Orthogonal matching pursuit under a bound on the coherence `μ`: if the columns of `A` are unit
-vectors and `(2s - 1) μ < 1`, then every run of `s` steps of orthogonal matching pursuit from the
-measurements `A x` of an `s`-sparse vector `x` passes through `x`. -/
+/-- Orthogonal matching pursuit under a bound on the coherence $`\mu`: if the columns of {lean}`A`
+are unit vectors and $`(2s - 1) \mu < 1`, then every run of {lean}`s` steps of orthogonal matching
+pursuit from the measurements $`A x` of an {lean}`s`-sparse vector {lean}`x` passes through
+{lean}`x`. -/
 theorem exists_le_eq_of_isOMPRun_of_coherence {A : Matrix m ι ℝ} {s : ℕ}
     (hcol : ∀ j, ‖A.designCol j‖ = 1) (hμ : (2 * s - 1) * A.coherence < 1)
     (x : EuclideanSpace ℝ ι) (hx : hammingNorm (WithLp.ofLp x) ≤ s)

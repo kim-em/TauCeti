@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
 
+set_option doc.verso true
+
 /-!
 # Contraction groups of continuous automorphisms
 
-The contraction group of `D` consists of the elements whose forward
+The contraction group of $`D` consists of the elements whose forward
 orbits converge to the identity. The automorphism preserves this subgroup.
-For conjugation by `s`, the element `s` therefore normalizes the contraction group.
+For conjugation by $`s`, the element $`s` therefore normalizes the contraction group.
 
 ## References
 

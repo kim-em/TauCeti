@@ -6,43 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Group.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closures, closed images, and pointwise quotients
 
-Mathlib relates `closure` to a pointwise product when one factor is *open* — `IsOpen.mul_closure`
-and its neighbours in `Mathlib/Topology/Algebra/Group/Pointwise.lean` — and to a pointwise scalar
-product when the action is jointly continuous, in `smul_set_closure_subset`. The containment for
-division, which needs neither openness nor a group structure, is not there.
+Mathlib relates {name}`closure` to a pointwise product when one factor is _open_ —
+{name}`IsOpen.mul_closure` and its neighbours in {module}`Mathlib.Topology.Algebra.Group.Pointwise`
+— and to a pointwise scalar product when the action is jointly continuous, in
+{name}`smul_set_closure_subset`. The containment for division, which needs neither openness nor a
+group structure, is not there.
 
-It is what a Baire argument needs. Such an argument produces a set whose *closure* has interior,
-and the step from there to a neighbourhood of the identity runs through `D / D` for that closure
-`D`; without this containment there is no way back from `closure s / closure t` to a closure.
+It is what a Baire argument needs. Such an argument produces a set whose _closure_ has interior, and
+the step from there to a neighbourhood of the identity runs through $`D / D` for that closure $`D`;
+without this containment there is no way back from
+$`\operatorname{closure}(s) / \operatorname{closure}(t)` to a closure.
 
 Multiplication and addition carry a closed relation to a closed set if its second coordinate
 lies in a compact set. This applies to bounded displacements in proper normed spaces, even when
 the first coordinate ranges over a noncompact set.
 
 In a weakly locally compact topological group, intersecting a compact identity neighbourhood with
-Mathlib's `exists_closed_nhds_one_inv_eq_mul_subset` yields a closed, compact, symmetric identity
-neighbourhood inside any given identity neighbourhood.
+Mathlib's {name}`exists_closed_nhds_one_inv_eq_mul_subset` yields a closed, compact, symmetric
+identity neighbourhood inside any given identity neighbourhood.
 
 ## Main results
 
-* `TauCeti.closure_div_closure_subset`, with its additive form
-  `TauCeti.closure_sub_closure_subset`.
-* `TauCeti.exists_open_nhds_one_inv_eq_mul_subset`, with its additive form
-  `TauCeti.exists_open_nhds_zero_neg_eq_add_subset`: open symmetric identity-neighbourhood
-  splitting `V * V ⊆ U`, parallel to `exists_closed_nhds_one_inv_eq_mul_subset`.
-* `TauCeti.exists_mem_nhds_one_isClosed_isCompact_inv_eq_subset`, with its additive form
-  `TauCeti.exists_mem_nhds_zero_isClosed_isCompact_neg_eq_subset`.
-* `IsClosed.image_mul_of_snd_subset`, with its additive form
-  `IsClosed.image_add_of_snd_subset`.
-* `IsCompact.exists_isOpen_superset_mul_subset`, with its additive form
-  `IsCompact.exists_isOpen_superset_add_subset`: an open set containing `A * K` with `K` compact
-  contains `V * K` for an open superset `V` of `A`. Outer regularity arguments use it to thicken
-  an arbitrary set to an open one.
-* `IsClosed.div_right_of_isCompact`, with its additive form `IsClosed.sub_right_of_isCompact`.
+* {forward}`TauCeti.closure_div_closure_subset`, with its additive form
+  {forward}`TauCeti.closure_sub_closure_subset`.
+* {forward}`TauCeti.exists_open_nhds_one_inv_eq_mul_subset`, with its additive form
+  {forward}`TauCeti.exists_open_nhds_zero_neg_eq_add_subset`: open symmetric identity-neighbourhood
+  splitting $`V \cdot V \subseteq U`, parallel to {name}`exists_closed_nhds_one_inv_eq_mul_subset`.
+* {forward}`TauCeti.exists_mem_nhds_one_isClosed_isCompact_inv_eq_subset`, with its additive form
+  {forward}`TauCeti.exists_mem_nhds_zero_isClosed_isCompact_neg_eq_subset`.
+* {forward}`IsClosed.image_mul_of_snd_subset`, with its additive form
+  {forward}`IsClosed.image_add_of_snd_subset`.
+* {forward}`IsCompact.exists_isOpen_superset_mul_subset`, with its additive form
+  {forward}`IsCompact.exists_isOpen_superset_add_subset`: an open set containing $`A \cdot K` with
+  $`K` compact contains $`V \cdot K` for an open superset $`V` of $`A`. Outer regularity arguments
+  use it to thicken an arbitrary set to an open one.
+* {forward}`IsClosed.div_right_of_isCompact`, with its additive form
+  {forward}`IsClosed.sub_right_of_isCompact`.
 -/
 
 public section
@@ -56,11 +62,11 @@ section Div
 
 variable {G : Type*} [TopologicalSpace G] [Div G] [ContinuousDiv G]
 
-/-- **Division carries closures into the closure of the quotient.** Neither set need be open,
-unlike in the `IsOpen.mul_closure` family, and `G` need only carry a continuous division — no
+/-- *Division carries closures into the closure of the quotient.* Neither set need be open, unlike
+in the {name}`IsOpen.mul_closure` family, and {lean}`G` need only carry a continuous division — no
 group structure, and in particular no inverse. -/
-@[to_additive /-- **Subtraction carries closures into the closure of the difference.** Neither set
-need be open, and `G` need only carry a continuous subtraction — no group structure, and in
+@[to_additive /-- *Subtraction carries closures into the closure of the difference.* Neither set
+need be open, and {lean}`G` need only carry a continuous subtraction — no group structure, and in
 particular no negation. -/]
 theorem closure_div_closure_subset (s t : Set G) : closure s / closure t ⊆ closure (s / t) :=
   image2_subset_iff.2 fun _ ha _ hb ↦
@@ -69,9 +75,9 @@ theorem closure_div_closure_subset (s t : Set G) : closure s / closure t ⊆ clo
 end Div
 
 /-- Every identity neighbourhood in a topological group contains an open, symmetric identity
-neighbourhood `V` with `V * V ⊆ U`. -/
+neighbourhood $`V` with $`V \cdot V \subseteq U`. -/
 @[to_additive /-- Every neighbourhood of zero in a topological additive group contains an open,
-symmetric neighbourhood `V` of zero with `V + V ⊆ U`. -/]
+symmetric neighbourhood $`V` of zero with $`V + V \subseteq U`. -/]
 theorem exists_open_nhds_one_inv_eq_mul_subset {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
     ∃ V : Set G, IsOpen V ∧ (1 : G) ∈ V ∧ V⁻¹ = V ∧ V * V ⊆ U := by
@@ -117,12 +123,12 @@ theorem IsClosed.image_mul_of_snd_subset {G : Type*} [TopologicalSpace G]
   · rintro ⟨p, hp, rfl⟩
     exact ⟨(p.1 / p.2, p.2), hp, by simp⟩
 
-/-- If `A * K` lies in an open set `U` and `K` is compact, then so does `V * K` for an open
-superset `V` of `A`, namely the complement of the closed set `Uᶜ * K⁻¹`. The set `A` is
-arbitrary. -/
-@[to_additive /-- If `A + K` lies in an open set `U` and `K` is compact, then so does `V + K` for
-an open superset `V` of `A`, namely the complement of the closed set `Uᶜ + -K`. The set `A` is
-arbitrary. -/]
+/-- If $`A \cdot K` lies in an open set {lean}`U` and {lean}`K` is compact, then so does
+$`V \cdot K` for an open superset $`V` of {lean}`A`, namely the complement of the closed set
+$`U^c \cdot K^{-1}`. The set {lean}`A` is arbitrary. -/
+@[to_additive /-- If $`A + K` lies in an open set {lean}`U` and {lean}`K` is compact, then so does
+$`V + K` for an open superset $`V` of {lean}`A`, namely the complement of the closed set
+$`U^c + -K`. The set {lean}`A` is arbitrary. -/]
 theorem IsCompact.exists_isOpen_superset_mul_subset {G : Type*} [TopologicalSpace G] [Group G]
     [IsTopologicalGroup G] {A K U : Set G} (hK : IsCompact K) (hU : IsOpen U) (h : A * K ⊆ U) :
     ∃ V, IsOpen V ∧ A ⊆ V ∧ V * K ⊆ U := by
@@ -135,8 +141,9 @@ theorem IsCompact.exists_isOpen_superset_mul_subset {G : Type*} [TopologicalSpac
     by_contra hvk
     exact hv ⟨v * k, hvk, k⁻¹, inv_mem_inv.2 hk, mul_inv_cancel_right v k⟩
 
-/-- The quotient `t / s` of a closed set `t` by a compact set `s` is closed. -/
-@[to_additive /-- The difference `t - s` of a closed set `t` and a compact set `s` is closed. -/]
+/-- The quotient $`t / s` of a closed set {lean}`t` by a compact set {lean}`s` is closed. -/
+@[to_additive /-- The difference $`t - s` of a closed set {lean}`t` and a compact set {lean}`s` is
+closed. -/]
 theorem IsClosed.div_right_of_isCompact {G : Type*} [TopologicalSpace G] [Group G]
     [IsTopologicalGroup G] {s t : Set G} (ht : IsClosed t) (hs : IsCompact s) :
     IsClosed (t / s) := by

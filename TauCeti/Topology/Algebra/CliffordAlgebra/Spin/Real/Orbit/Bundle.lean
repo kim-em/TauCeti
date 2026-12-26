@@ -8,30 +8,33 @@ module
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SphereSection
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Orbit.Homeomorph
 public import TauCeti.Topology.Algebra.Group.Quotient.LocalSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact Spin sphere bundle
 
 The orbit of the last coordinate unit vector packages the classical locally trivial bundle
 
-`Spin(n) → Spin(n + 1) → Sⁿ`.
+$`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1) \to S^n`.
 
 Near the last unit vector, the explicit reflection-pair section gives a quotient chart. The
-stabilizer of that vector is topologically isomorphic to `Spin(n)`, so the chart has the expected
-fiber. Transitivity moves this chart over every point of the unit level.
+stabilizer of that vector is topologically isomorphic to $`\operatorname{Spin}(n)`, so the chart has
+the expected fiber. Transitivity moves this chart over every point of the unit level.
 
 ## Main declarations
 
-* `CliffordAlgebra.realCliffordSpinLastUnit` is the last coordinate unit vector in the compact
-  unit level.
-* `CliffordAlgebra.exists_realCliffordSpinOrbitTrivialization` gives a chart whose base is the
-  complement of the antipode of a prescribed unit vector.
-* `CliffordAlgebra.isFiberBundle_realCliffordSpinOrbitMap` gives a local trivialization of the
-  compact Spin orbit map around every base point.
+* {forward}`CliffordAlgebra.realCliffordSpinLastUnit` is the last coordinate unit vector in the
+  compact unit level.
+* {forward}`CliffordAlgebra.exists_realCliffordSpinOrbitTrivialization` gives a chart whose base is
+  the complement of the antipode of a prescribed unit vector.
+* {forward}`CliffordAlgebra.isFiberBundle_realCliffordSpinOrbitMap` gives a local trivialization of
+  the compact Spin orbit map around every base point.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Sections 2 and 6.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Sections 2 and 6.
 -/
 
 open Set Topology
@@ -137,8 +140,9 @@ private noncomputable def realCliffordSpinBaseTrivializationData (n : ℕ) [NeZe
     coe_realCliffordUnitLevelHomeomorphSubtype_apply,
     coe_realCliffordUnitLevelAntipode, coe_realCliffordSpinLastUnit, Subtype.ext_iff]
 
-/-- A compact Spin orbit chart centred at `y`, with base exactly the unit level minus the antipode
-of `y`. Its source is therefore the preimage of this punctured unit level under the orbit map. -/
+/-- A compact Spin orbit chart centred at {lean}`y`, with base exactly the unit level minus the
+antipode of {lean}`y`. Its source is therefore the preimage of this punctured unit level under the
+orbit map. -/
 theorem exists_realCliffordSpinOrbitTrivialization (n : ℕ) [NeZero n]
     (y : realCliffordUnitLevel (n + 1)) :
     ∃ e : Bundle.Trivialization (realCliffordSpinGroupZero n)
@@ -185,9 +189,9 @@ theorem exists_realCliffordSpinOrbitTrivialization (n : ℕ) [NeZero n]
     simpa only [Homeomorph.smul_apply, smul_smul, inv_mul_cancel, one_smul,
       smul_realCliffordUnitLevelAntipode] using h
 
-/-- For positive `n`, the orbit map `Spin(n + 1) → Sⁿ` through the last coordinate unit vector is
-locally trivial with fiber `Spin(n)`. Here the sphere is represented by the unit level of the
-positive-definite real Clifford form. -/
+/-- For positive {lean}`n`, the orbit map $`\operatorname{Spin}(n + 1) \to S^n` through the last
+coordinate unit vector is locally trivial with fiber $`\operatorname{Spin}(n)`. Here the sphere is
+represented by the unit level of the positive-definite real Clifford form. -/
 theorem isFiberBundle_realCliffordSpinOrbitMap (n : ℕ) [NeZero n] :
     ∀ y : realCliffordUnitLevel (n + 1),
       ∃ e : Bundle.Trivialization (realCliffordSpinGroupZero n)

@@ -7,48 +7,58 @@ module
 
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Congruence
 public import TauCeti.Topology.Algebra.Group.Profinite.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Profiniteness of the continuous automorphism group
 
-For a topologically finitely generated profinite group `G`, the congruence topology makes the
-group `ContinuousAut G` of continuous automorphisms a profinite group, and the group
-`ContinuousOut G` of continuous outer automorphisms is profinite for the quotient topology.
+For a topologically finitely generated profinite group $`G`, the congruence topology makes the group
+$`\operatorname{ContinuousAut}(G)` of continuous automorphisms a profinite group, and the group
+$`\operatorname{ContinuousOut}(G)` of continuous outer automorphisms is profinite for the quotient
+topology.
 
-The characteristic quotient coordinates `ContinuousAut.mapQuotient` embed `ContinuousAut G` into
-the product of the finite discrete groups `MulAut (G ⧸ N)`, `N` ranging over the topologically
-characteristic open normal subgroups of `G` (`ContinuousAut.isEmbedding_pi_mapQuotient`). This
-file identifies the range of that embedding: it consists exactly of the families of automorphisms
-compatible with the quotient maps `G ⧸ N → G ⧸ M` for `N ≤ M`
-(`ContinuousAut.range_pi_mapQuotient`). A compatible family is induced by a continuous
-automorphism because `G` is the inverse limit of its characteristic open quotients, which are
-cofinal among all open quotients; the limit description for homomorphisms along a cofinal family
-(`TauCeti.existsUnique_monoidHom_mk'_comp_eq_of_forall_exists_le`) produces the endomorphism of
-`G` and its inverse, and its uniqueness clause shows that the two are inverse to each other. The
-compatibility conditions are closed in the product, so the range is closed and `ContinuousAut G`
-is compact (`ContinuousAut.compactSpace`). The inner automorphisms then form a closed subgroup,
-the image of the compact group `G`, and the outer automorphism group is a quotient of a profinite
-group by a closed normal subgroup.
+The characteristic quotient coordinates
+{name (full := TauCeti.ContinuousAut.mapQuotient)}`ContinuousAut.mapQuotient` embed
+{name (full := TauCeti.ContinuousAut)}`ContinuousAut` of $`G` into the product of the finite
+discrete groups $`\operatorname{MulAut}(G / N)`, $`N` ranging over the topologically characteristic
+open normal subgroups of $`G`
+({name (full := TauCeti.ContinuousAut.isEmbedding_pi_mapQuotient)}`ContinuousAut.isEmbedding_pi_mapQuotient`).
+This file identifies the range of that embedding: it consists exactly of the families of
+automorphisms compatible with the quotient maps $`G / N \to G / M` for $`N \le M`
+({forward (full := TauCeti.ContinuousAut.range_pi_mapQuotient)}`ContinuousAut.range_pi_mapQuotient`).
+A compatible family is induced by a continuous automorphism because $`G` is the inverse limit of its
+characteristic open quotients, which are cofinal among all open quotients; the limit description for
+homomorphisms along a cofinal family
+({name}`TauCeti.existsUnique_monoidHom_mk'_comp_eq_of_forall_exists_le`) produces the endomorphism
+of $`G` and its inverse, and its uniqueness clause shows that the two are inverse to each other. The
+compatibility conditions are closed in the product, so the range is closed and
+{name (full := TauCeti.ContinuousAut)}`ContinuousAut` of $`G` is compact
+({forward (full := TauCeti.ContinuousAut.compactSpace)}`ContinuousAut.compactSpace`). The inner
+automorphisms then form a closed subgroup, the image of the compact group $`G`, and the outer
+automorphism group is a quotient of a profinite group by a closed normal subgroup.
 
 ## Main results
 
-* `TauCeti.ContinuousAut.exists_mapQuotient_eq`: every compatible family of automorphisms of the
-  characteristic open quotients is induced by a continuous automorphism.
-* `TauCeti.ContinuousAut.exists_mapQuotient_eq_of_forall_exists_le`: the same along any cofinal
-  family of characteristic open normal subgroups.
-* `TauCeti.ContinuousAut.range_pi_mapQuotient`,
-  `TauCeti.ContinuousAut.isClosedEmbedding_pi_mapQuotient`: the characteristic quotient
+* {forward}`TauCeti.ContinuousAut.exists_mapQuotient_eq`: every compatible family of automorphisms
+  of the characteristic open quotients is induced by a continuous automorphism.
+* {forward}`TauCeti.ContinuousAut.exists_mapQuotient_eq_of_forall_exists_le`: the same along any
+  cofinal family of characteristic open normal subgroups.
+* {forward}`TauCeti.ContinuousAut.range_pi_mapQuotient`,
+  {forward}`TauCeti.ContinuousAut.isClosedEmbedding_pi_mapQuotient`: the characteristic quotient
   coordinates are a closed embedding onto the compatible families.
-* `TauCeti.ContinuousAut.compactSpace`: the congruence topology on the continuous automorphisms of
-  a topologically finitely generated profinite group is compact.
-* `TauCeti.ContinuousAut.isClosed_range_conj`: the inner automorphisms form a closed subgroup.
-* `TauCeti.ContinuousOut.compactSpace`, `TauCeti.ContinuousOut.t2Space`,
-  `TauCeti.ContinuousOut.totallyDisconnectedSpace`: the continuous outer automorphism group is
-  profinite.
+* {forward}`TauCeti.ContinuousAut.compactSpace`: the congruence topology on the continuous
+  automorphisms of a topologically finitely generated profinite group is compact.
+* {forward}`TauCeti.ContinuousAut.isClosed_range_conj`: the inner automorphisms form a closed
+  subgroup.
+* {forward}`TauCeti.ContinuousOut.compactSpace`, {forward}`TauCeti.ContinuousOut.t2Space`,
+  {forward}`TauCeti.ContinuousOut.totallyDisconnectedSpace`: the continuous outer automorphism group
+  is profinite.
 
 ## References
 
-* L. Ribes, P. Zalesskii, *Profinite Groups*, 2nd ed., §4.4.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, 2nd ed., §4.4.
 -/
 
 public section
@@ -64,7 +74,8 @@ namespace ContinuousAut
 
 /-- A family of automorphisms of the quotients by a cofinal family of characteristic open normal
 subgroups, compatible with the quotient maps and composed with the quotient maps, is a compatible
-family of homomorphisms `G →* G ⧸ N i`, so it is induced by a unique endomorphism of `G`. -/
+family {lean}`∀ i, G →* G ⧸ (N i : Subgroup G)` of homomorphisms, so it is induced by a unique
+endomorphism of {lean}`G`. -/
 private theorem existsUnique_monoidHom_mk'_comp_eq_toMonoidHom_comp_mk' {ι : Type*}
     {N : ι → OpenNormalSubgroup G} (hcof : ∀ U : OpenNormalSubgroup G, ∃ i, N i ≤ U)
     (τ : ∀ i, MulAut (G ⧸ (N i : Subgroup G)))
@@ -75,7 +86,7 @@ private theorem existsUnique_monoidHom_mk'_comp_eq_toMonoidHom_comp_mk' {ι : Ty
   existsUnique_monoidHom_mk'_comp_eq_of_forall_exists_le hcof _
     fun i j hle ↦ MonoidHom.ext fun g ↦ by simp [hτ hle]
 
-/-- An endomorphism of `G` whose composite with the quotient map by each member of a cofinal
+/-- An endomorphism of {lean}`G` whose composite with the quotient map by each member of a cofinal
 family of open normal subgroups factors through that quotient map is continuous, because the
 open quotients are discrete. -/
 private theorem continuous_of_forall_mk'_comp_eq {ι : Type*} {N : ι → OpenNormalSubgroup G}
@@ -94,10 +105,10 @@ private theorem continuous_of_forall_mk'_comp_eq {ι : Type*} {N : ι → OpenNo
   rw [this]
   exact continuous_of_discreteTopology.comp QuotientGroup.continuous_mk
 
-/-- Let `N i` be a family of topologically characteristic open normal subgroups of a profinite
-group `G`, cofinal among the open normal subgroups. A family of automorphisms of the quotients
-`G ⧸ N i` that is compatible with the quotient maps `G ⧸ N i → G ⧸ N j` for `N i ≤ N j` is induced
-by a continuous automorphism of `G`. -/
+/-- Let $`N i` be a family of topologically characteristic open normal subgroups of a profinite
+group {lean}`G`, cofinal among the open normal subgroups. A family of automorphisms of the quotients
+$`G / N i` that is compatible with the quotient maps $`G / N i \to G / N j` for $`N i \le N j` is
+induced by a continuous automorphism of {lean}`G`. -/
 theorem exists_mapQuotient_eq_of_forall_exists_le {ι : Type*} {N : ι → OpenNormalSubgroup G}
     (hN : ∀ i, IsTopCharacteristic G (N i)) (hcof : ∀ U : OpenNormalSubgroup G, ∃ i, N i ≤ U)
     (σ : ∀ i, MulAut (G ⧸ (N i : Subgroup G)))
@@ -144,9 +155,9 @@ theorem exists_mapQuotient_eq_of_forall_exists_le {ι : Type*} {N : ι → OpenN
   induction q using QuotientGroup.induction_on with
   | H a => exact (mapQuotient_mk (hN i) φ a).trans (DFunLike.congr_fun (hf i) a)
 
-/-- For a topologically finitely generated profinite group `G`, a family of automorphisms of the
-characteristic open quotients `G ⧸ N` that is compatible with the quotient maps `G ⧸ N → G ⧸ M`
-for `N ≤ M` is induced by a continuous automorphism of `G`. -/
+/-- For a topologically finitely generated profinite group {lean}`G`, a family of automorphisms of
+the characteristic open quotients $`G / N` that is compatible with the quotient maps
+$`G / N \to G / M` for $`N \le M` is induced by a continuous automorphism of {lean}`G`. -/
 theorem exists_mapQuotient_eq (hG : IsTopologicallyFinitelyGenerated G)
     (σ : ∀ N : {N : OpenNormalSubgroup G // IsTopCharacteristic G N},
       MulAut (G ⧸ (N.val : Subgroup G)))
@@ -162,7 +173,7 @@ theorem exists_mapQuotient_eq (hG : IsTopologicallyFinitelyGenerated G)
 
 /-- For a topologically finitely generated profinite group, the range of the joint characteristic
 quotient coordinate map consists exactly of the families of automorphisms compatible with the
-quotient maps between characteristic quotients: the continuous automorphisms of `G` are the
+quotient maps between characteristic quotients: the continuous automorphisms of {lean}`G` are the
 compatible families of automorphisms of its characteristic open quotients. -/
 theorem range_pi_mapQuotient (hG : IsTopologicallyFinitelyGenerated G) :
     Set.range (fun (φ : ContinuousAut G)
@@ -204,7 +215,7 @@ theorem isClosed_range_pi_mapQuotient (hG : IsTopologicallyFinitelyGenerated G) 
       (continuous_apply M)
 
 /-- For a topologically finitely generated profinite group, the joint characteristic quotient
-coordinate map is a closed embedding of `ContinuousAut G` into the product of the discrete
+coordinate map is a closed embedding of {lean}`ContinuousAut G` into the product of the discrete
 automorphism groups of the characteristic open quotients. -/
 theorem isClosedEmbedding_pi_mapQuotient (hG : IsTopologicallyFinitelyGenerated G) :
     letI : ∀ N : {N : OpenNormalSubgroup G // IsTopCharacteristic G N},
@@ -216,8 +227,8 @@ theorem isClosedEmbedding_pi_mapQuotient (hG : IsTopologicallyFinitelyGenerated 
   exact ⟨isEmbedding_pi_mapQuotient hG, isClosed_range_pi_mapQuotient hG⟩
 
 /-- For a topologically finitely generated profinite group, the congruence topology on the
-continuous automorphisms is compact: `ContinuousAut G` is a closed subspace of the product of the
-finite automorphism groups of the characteristic open quotients. -/
+continuous automorphisms is compact: {lean}`ContinuousAut G` is a closed subspace of the product of
+the finite automorphism groups of the characteristic open quotients. -/
 theorem compactSpace (hG : IsTopologicallyFinitelyGenerated G) :
     CompactSpace (ContinuousAut G) := by
   let _ : ∀ N : {N : OpenNormalSubgroup G // IsTopCharacteristic G N},
@@ -225,7 +236,8 @@ theorem compactSpace (hG : IsTopologicallyFinitelyGenerated G) :
   exact (isClosedEmbedding_pi_mapQuotient hG).compactSpace
 
 /-- For a topologically finitely generated profinite group, the inner automorphisms form a closed
-subgroup of `ContinuousAut G`: the image of the compact group `G` in a Hausdorff group. -/
+subgroup of {lean}`ContinuousAut G`: the image of the compact group {lean}`G` in a Hausdorff group.
+-/
 theorem isClosed_range_conj (hG : IsTopologicallyFinitelyGenerated G) :
     IsClosed ((conj : G →* ContinuousAut G).range : Set (ContinuousAut G)) := by
   have := t2Space hG
@@ -249,8 +261,8 @@ theorem t2Space (hG : IsTopologicallyFinitelyGenerated G) : T2Space (ContinuousO
   inferInstance
 
 /-- For a topologically finitely generated profinite group, the continuous outer automorphism
-group is totally disconnected for the quotient topology; with `ContinuousOut.compactSpace` and
-`ContinuousOut.t2Space`, it is a profinite group. -/
+group is totally disconnected for the quotient topology; with {name}`ContinuousOut.compactSpace` and
+{name}`ContinuousOut.t2Space`, it is a profinite group. -/
 theorem totallyDisconnectedSpace (hG : IsTopologicallyFinitelyGenerated G) :
     TotallyDisconnectedSpace (ContinuousOut G) :=
   have := ContinuousAut.compactSpace hG

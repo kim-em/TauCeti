@@ -9,38 +9,42 @@ public import Mathlib.LinearAlgebra.Matrix.Action
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.Topology.Algebra.Ring.Subring.ResidueClass
 public import TauCeti.Topology.LocallyConstant.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant locally constant extensions
 
-Let `E` be a topological additive group in which every neighbourhood of `0` contains a compact open
-subgroup stable under a group `H` acting additively on `E`; for instance `E = Aⁿ` for a commutative
-topological ring `A` with a compact open subring `O` and a topologically nilpotent unit, with `H` a
-group of matrices with entries in `O`. Let `C, Q ⊆ E` with `C` compact, and let `φ` be a function
-on `E` that vanishes off `C ∩ Q`, is locally constant along `Q` at the points of `C` (for `e ∈ C`,
-`φ x = φ e` for all `x ∈ Q` near `e`), and satisfies `φ (k • x) = φ x` for `k ∈ H` wherever
-`φ x ≠ 0`. Then `φ` agrees on `Q` with a compactly supported function `Φ` that is invariant under
-translation by all `v` near `0` and under `H`: a Schwartz–Bruhat function on `E` invariant under
-`H`.
+Let $`E` be a topological additive group in which every neighbourhood of $`0` contains a compact
+open subgroup stable under a group $`H` acting additively on $`E`; for instance $`E = A^n` for a
+commutative topological ring $`A` with a compact open subring $`O` and a topologically nilpotent
+unit, with $`H` a group of matrices with entries in $`O`. Let $`C, Q \subseteq E` with $`C` compact,
+and let $`\varphi` be a function on $`E` that vanishes off $`C \cap Q`, is locally constant along
+$`Q` at the points of $`C` (for $`e \in C`, $`\varphi x = \varphi e` for all $`x \in Q` near $`e`),
+and satisfies $`\varphi (k \cdot x) = \varphi x` for $`k \in H` wherever $`\varphi x \ne 0`. Then
+$`\varphi` agrees on $`Q` with a compactly supported function $`\Phi` that is invariant under
+translation by all $`v` near $`0` and under $`H`: a Schwartz–Bruhat function on $`E` invariant under
+$`H`.
 
-The proof makes the local constancy uniform on the compact set `C`
-(`IsCompact.eventually_forall_add_eq`), takes a compact open `H`-stable subgroup `U` small enough
-that `φ` is constant on the intersection of `Q` with each coset of `U`, and lets `Φ` take on each
-coset of `U` the value of `φ` on its points in `Q`.
+The proof makes the local constancy uniform on the compact set $`C`
+({forward}`IsCompact.eventually_forall_add_eq`), takes a compact open $`H`-stable subgroup $`U`
+small enough that $`\varphi` is constant on the intersection of $`Q` with each coset of $`U`, and
+lets $`\Phi` take on each coset of $`U` the value of $`\varphi` on its points in $`Q`.
 
 ## Main results
 
-* `IsCompact.eventually_forall_add_eq`: a function that is locally constant along `Q` at the
-  points of a compact set `C` is uniformly so: `φ (x + v) = φ x` for all `v` near `0` and all
-  `x ∈ C ∩ Q` with `x + v ∈ Q`.
-* `TauCeti.exists_hasCompactSupport_smul_eq_eqOn`: the invariant extension, on a topological
-  additive group with small compact open `H`-stable subgroups.
-* `TauCeti.exists_hasCompactSupport_mulVec_eq_eqOn`: the invariant extension on `Aⁿ`, for a group
-  `H` of invertible matrices with entries in a compact open subring `O` of `A`.
+* {forward}`IsCompact.eventually_forall_add_eq`: a function that is locally constant along $`Q` at
+  the points of a compact set $`C` is uniformly so: $`\varphi (x + v) = \varphi x` for all $`v` near
+  $`0` and all $`x \in C \cap Q` with $`x + v \in Q`.
+* {forward}`TauCeti.exists_hasCompactSupport_smul_eq_eqOn`: the invariant extension, on a
+  topological additive group with small compact open $`H`-stable subgroups.
+* {forward}`TauCeti.exists_hasCompactSupport_mulVec_eq_eqOn`: the invariant extension on $`A^n`, for
+  a group $`H` of invertible matrices with entries in a compact open subring $`O` of $`A`.
 
 ## References
 
-* The statement is that of `New.Floors.exists_step_function_extension` in the folder `grh` of
+* The statement is that of the source's step-function extension lemma in the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
@@ -49,9 +53,10 @@ public section
 open Filter Function Set
 open scoped Topology Pointwise
 
-/-- **Uniform local constancy along a set on a compact set.** If `φ` is locally constant along `Q`
-at each point `e` of a compact set `C` (`φ x = φ e` for all `x ∈ Q` near `e`), then for all `v`
-near `0`, `φ (x + v) = φ x` whenever `x ∈ C ∩ Q` and `x + v ∈ Q`. -/
+/-- *Uniform local constancy along a set on a compact set.* If {lean}`φ` is locally constant along
+{lean}`Q` at each point $`e` of a compact set {lean}`C` ($`\varphi x = \varphi e` for all $`x \in Q`
+near $`e`), then for all $`v` near $`0`, $`\varphi (x + v) = \varphi x` whenever $`x \in C \cap Q`
+and $`x + v \in Q`. -/
 theorem IsCompact.eventually_forall_add_eq {E M : Type*} [AddZeroClass E] [TopologicalSpace E]
     [ContinuousAdd E] {C Q : Set E} {φ : E → M} (hC : IsCompact C)
     (hφ : ∀ e ∈ C, ∀ᶠ x in 𝓝 e, x ∈ Q → φ x = φ e) :
@@ -71,10 +76,11 @@ section Group
 
 variable {E H M : Type*} [AddGroup E] [Group H] [DistribMulAction H E] [Zero M]
 
-/-- The extension on the cosets of a subgroup `U`: if `φ` vanishes off `C ∩ Q`, is constant on the
-intersection of `Q` with each coset of an `H`-stable subgroup `U`, and is `H`-invariant where it
-does not vanish, then `φ` agrees on `Q` with a function that is invariant under translation by `U`
-and under `H`, and is supported in `C + U`. -/
+/-- The extension on the cosets of a subgroup {lean}`U`: if {lean}`φ` vanishes off $`C \cap Q`, is
+constant on the intersection of {lean}`Q` with each coset of an {lean}`H`-stable subgroup {lean}`U`,
+and is {lean}`H`-invariant where it does not vanish, then {lean}`φ` agrees on {lean}`Q` with a
+function that is invariant under translation by {lean}`U` and under {lean}`H`, and is supported in
+$`C + U`. -/
 private theorem exists_eq_add_smul_eq_eqOn (U : AddSubgroup E)
     (hUH : ∀ (k : H), ∀ u ∈ U, k • u ∈ U) {C Q : Set E} {φ : E → M} (hφ : support φ ⊆ C ∩ Q)
     (hU : ∀ x y, x ∈ Q → y ∈ Q → -x + y ∈ U → φ y = φ x)
@@ -115,12 +121,14 @@ private theorem exists_eq_add_smul_eq_eqOn (U : AddSubgroup E)
 
 variable [TopologicalSpace E] [ContinuousAdd E]
 
-/-- **Invariant locally constant extension.** Let `E` be a topological additive group in which
-every neighbourhood of `0` contains a compact open subgroup stable under the group `H`. Let
-`C, Q ⊆ E` with `C` compact, and let `φ` vanish off `C ∩ Q`, be locally constant along `Q` at the
-points of `C` (for `e ∈ C`, `φ x = φ e` for all `x ∈ Q` near `e`), and satisfy `φ (k • x) = φ x`
-for `k ∈ H` wherever `φ x ≠ 0`. Then `φ` agrees on `Q` with a compactly supported function `Φ`
-such that `Φ (x + v) = Φ x` for all `x` and all `v` near `0`, and `Φ (k • x) = Φ x` for `k ∈ H`. -/
+/-- *Invariant locally constant extension.* Let {lean}`E` be a topological additive group in which
+every neighbourhood of $`0` contains a compact open subgroup stable under the group {lean}`H`. Let
+$`C, Q \subseteq E` with {lean}`C` compact, and let {lean}`φ` vanish off $`C \cap Q`, be locally
+constant along {lean}`Q` at the points of {lean}`C` (for $`e \in C`, $`\varphi x = \varphi e` for
+all $`x \in Q` near $`e`), and satisfy $`\varphi (k \cdot x) = \varphi x` for $`k \in H` wherever
+$`\varphi x \ne 0`. Then {lean}`φ` agrees on {lean}`Q` with a compactly supported function $`\Phi`
+such that $`\Phi (x + v) = \Phi x` for all $`x` and all $`v` near $`0`, and
+$`\Phi (k \cdot x) = \Phi x` for $`k \in H`. -/
 theorem exists_hasCompactSupport_smul_eq_eqOn
     (hE : ∀ W ∈ 𝓝 (0 : E), ∃ U : AddSubgroup E, IsOpen (U : Set E) ∧ IsCompact (U : Set E) ∧
       (∀ (k : H), ∀ u ∈ U, k • u ∈ U) ∧ (U : Set E) ⊆ W)
@@ -151,13 +159,15 @@ theorem exists_hasCompactSupport_smul_eq_eqOn
 end Group
 
 open Matrix in
-/-- **Invariant locally constant extension on `Aⁿ`.** Let `A` be a commutative topological ring
-with a compact open subring `O` and a topologically nilpotent unit `ϖ`, and let `H` be a group of
-invertible matrices with entries in `O`. Let `C, Q ⊆ Aⁿ` with `C` compact, and let `φ` vanish off
-`C ∩ Q`, be locally constant along `Q` at the points of `C` (for `e ∈ C`, `φ x = φ e` for all
-`x ∈ Q` near `e`), and satisfy `φ (k x) = φ x` for `k ∈ H` wherever `φ x ≠ 0`. Then `φ` agrees on
-`Q` with a compactly supported function `Φ` such that `Φ (x + v) = Φ x` for all `x` and all `v`
-near `0`, and `Φ (k x) = Φ x` for `k ∈ H`. -/
+/-- *Invariant locally constant extension on $`A^n`.* Let {lean}`A` be a commutative topological
+ring with a compact open subring {lean}`O` and a topologically nilpotent unit {lean}`ϖ`, and let
+{lean}`H` be a group of invertible matrices with entries in {lean}`O`. Let $`C, Q \subseteq A^n`
+with {lean}`C` compact, and let {lean}`φ` vanish off $`C \cap Q`, be locally constant along
+{lean}`Q` at the points of {lean}`C` (for $`e \in C`, $`\varphi x = \varphi e` for all $`x \in Q`
+near $`e`), and satisfy $`\varphi(k x) = \varphi(x)` for $`k \in H` wherever $`\varphi x \ne 0`.
+Then {lean}`φ` agrees on {lean}`Q` with a compactly supported function $`\Phi` such that
+$`\Phi (x + v) = \Phi x` for all $`x` and all $`v` near $`0`, and $`\Phi(k x) = \Phi(x)` for
+$`k \in H`. -/
 theorem exists_hasCompactSupport_mulVec_eq_eqOn {A ι M : Type*} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [Fintype ι] [DecidableEq ι] [Zero M] {O : Subring A}
     (hOo : IsOpen (O : Set A))

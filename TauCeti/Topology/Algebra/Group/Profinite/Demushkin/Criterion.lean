@@ -7,47 +7,55 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelatorFunctional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Labute's criterion: the one-relator pro-`p` groups that are Demushkin
+# Labute's criterion: the one-relator pro-$`p` groups that are Demushkin
 
-Let `F = freeProP p X` be the free pro-`p` group on a finite type `X`, let `r ∈ Φ(F)` be a relator
-in its pro-`p` Frattini subgroup, and let `G ≅ ⟨X ∣ r⟩ = F ⧸ ⟪r⟫` be the one-relator pro-`p` group
-it presents, a minimal presentation. The relator functional `TauCeti.freeProP.relatorFunctional`
-of `r` is injective on `H²(G, 𝔽_p)` and sends the cup product `a ⌣ b` of two classes of
-`H¹(G, 𝔽_p)` to minus the degree-one form `TauCeti.freeProP.degreeOneForm` of the class
-`⟦r⟧ ∈ gr_1(F)`, evaluated at the characters of `F` attached to `a` and `b`. Since every
-`𝔽_p`-character of `F` kills `Φ(F) ⊇ ⟪r⟫`, the characters of `G` are exactly the characters of `F`,
-and the cup form of `G` on `H¹(G, 𝔽_p)` is, up to sign, the degree-one form of `⟦r⟧` on the
-continuous dual of `F`: the cup product `a ⌣ b` vanishes exactly when `B_{⟦r⟧}(χ_a, χ_b)` does
-(`TauCeti.freeProP.cupFp_eq_zero_iff_degreeOneForm_eq_zero`).
+Let {forward_lean (ns := TauCeti.IsDemushkin)}`F = freeProP p X` be the free pro-$`p` group on a
+finite type $`X`, let $`r \in \Phi(F)` be a relator in its pro-$`p` Frattini subgroup, and let
+$`G \cong \langle X \mid r\rangle = F / \langle\langle r\rangle\rangle` be the one-relator pro-$`p`
+group it presents, a minimal presentation. The relator functional
+{name}`TauCeti.freeProP.relatorFunctional` of $`r` is injective on $`H^2(G, \mathbb{F}_p)` and sends
+the cup product $`a \smile b` of two classes of $`H^1(G, \mathbb{F}_p)` to minus the degree-one form
+{name}`TauCeti.freeProP.degreeOneForm` of the class $`[r] \in gr_1(F)`, evaluated at the characters
+of $`F` attached to $`a` and $`b`. Since every $`\mathbb{F}_p`-character of $`F` kills
+$`\Phi(F) \supseteq \langle\langle r\rangle\rangle`, the characters of $`G` are exactly the
+characters of $`F`, and the cup form of $`G` on $`H^1(G, \mathbb{F}_p)` is, up to sign, the
+degree-one form of {forward_lean}`⟦r⟧` on the continuous dual of $`F`: the cup product $`a \smile b`
+vanishes exactly when $`B_{[r]}(\chi_a, \chi_b)` does
+({forward}`TauCeti.freeProP.cupFp_eq_zero_iff_degreeOneForm_eq_zero`).
 
-**Labute's criterion** follows: `G` is a Demushkin group exactly when `X` is nonempty and the
-degree-one form of `⟦r⟧` is nondegenerate (`TauCeti.isDemushkin_iff_nondegenerate_degreeOneForm`),
-and the cup form is alternating exactly when the degree-one form is
-(`TauCeti.freeProP.isAlt_degreeOneForm_iff_forall_cupFp_self_eq_zero`). The consequences for the
-relator of a Demushkin group, Labute's normal forms modulo `λ_2(F)`, are drawn in
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Criterion`.
+*Labute's criterion* follows: $`G` is a Demushkin group exactly when $`X` is nonempty and the
+degree-one form of {forward_lean}`⟦r⟧` is nondegenerate
+({forward}`TauCeti.isDemushkin_iff_nondegenerate_degreeOneForm`), and the cup form is alternating
+exactly when the degree-one form is
+({forward}`TauCeti.freeProP.isAlt_degreeOneForm_iff_forall_cupFp_self_eq_zero`). The consequences
+for the relator of a Demushkin group, Labute's normal forms modulo $`\lambda_2(F)`, are drawn in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Criterion`.
 
 ## Main results
 
-* `TauCeti.freeProP.cupFp_eq_zero_iff_degreeOneForm_eq_zero`: the cup product of two classes of
-  `H¹(G, 𝔽_p)` vanishes exactly when the degree-one form of the relator class vanishes at the
-  attached characters of `F`.
-* `TauCeti.freeProP.isAlt_degreeOneForm_iff_forall_cupFp_self_eq_zero`: the degree-one form of the
-  relator class is alternating exactly when every cup square `a ⌣ a` on `H¹(G, 𝔽_p)` vanishes.
-* `TauCeti.IsDemushkin.nondegenerate_degreeOneForm`,
-  `TauCeti.isDemushkin_of_nondegenerate_degreeOneForm`,
-  `TauCeti.isDemushkin_iff_nondegenerate_degreeOneForm`: **Labute's criterion**, a one-relator
-  pro-`p` group `⟨X ∣ r⟩` with `r ∈ Φ(F)` is Demushkin exactly when `X` is nonempty and the
-  degree-one form of `⟦r⟧` is nondegenerate.
+* {forward}`TauCeti.freeProP.cupFp_eq_zero_iff_degreeOneForm_eq_zero`: the cup product of two
+  classes of $`H^1(G, \mathbb{F}_p)` vanishes exactly when the degree-one form of the relator class
+  vanishes at the attached characters of $`F`.
+* {forward}`TauCeti.freeProP.isAlt_degreeOneForm_iff_forall_cupFp_self_eq_zero`: the degree-one form
+  of the relator class is alternating exactly when every cup square $`a \smile a` on
+  $`H^1(G, \mathbb{F}_p)` vanishes.
+* {forward}`TauCeti.IsDemushkin.nondegenerate_degreeOneForm`,
+  {forward}`TauCeti.isDemushkin_of_nondegenerate_degreeOneForm`,
+  {forward}`TauCeti.isDemushkin_iff_nondegenerate_degreeOneForm`: *Labute's criterion*, a
+  one-relator pro-$`p` group $`\langle X \mid r\rangle` with $`r \in \Phi(F)` is Demushkin exactly
+  when $`X` is nonempty and the degree-one form of {forward_lean}`⟦r⟧` is nondegenerate.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §3,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §3,
   Proposition 3.
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §4.5.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter III, §9.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §4.5.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter III, §9.
 -/
 
 public section
@@ -76,8 +84,9 @@ private theorem topologicalClosure_normalClosure_singleton_le_proPFrattini :
 
 omit [Finite X] [IsTopologicalGroup G] in
 include hr in
-/-- Precomposition with `F → ⟨X ∣ r⟩ ≃ G` is a bijection from the continuous `𝔽_p`-dual of `G` onto
-that of `F`, because `⟪r⟫ ≤ Φ(F)`. -/
+/-- Precomposition with $`F \to \langle X \mid r\rangle \simeq G` is a bijection from the continuous
+$`\mathbb{F}_p`-dual of {lean}`G` onto that of $`F`, because
+$`\langle\langle r\rangle\rangle \le \Phi(F)`. -/
 private theorem dualMap_bijective :
     Function.Bijective ((e.toContinuousMonoidHom.comp
       (Subgroup.quotientMkContinuousMonoidHom
@@ -91,11 +100,12 @@ include hr e
 
 namespace freeProP
 
-/-- **The cup form of a one-relator pro-`p` group is the degree-one form of its relator.** Let `F`
-be the free pro-`p` group on a finite type `X`, let `r ∈ Φ(F)`, and let `G ≅ ⟨X ∣ r⟩`. The cup
-product `a ⌣ b` of two classes of `H¹(G, 𝔽_p)` vanishes exactly when the degree-one form of the
-class of `r` in `gr_1(F)` vanishes at the characters of `F` obtained from `a` and `b` by composing
-with `F → G`. -/
+/-- *The cup form of a one-relator pro-{lean}`p` group is the degree-one form of its relator.* Let
+$`F` be the free pro-{lean}`p` group on a finite type {lean}`X`, let $`r \in \Phi(F)`, and let
+$`G \cong \langle X \mid r\rangle`. The cup product $`a \smile b` of two classes of
+$`H^1(G, \mathbb{F}_p)` vanishes exactly when the degree-one form of the class of {lean}`r` in
+$`gr_1(F)` vanishes at the characters of $`F` obtained from {lean}`a` and {lean}`b` by composing
+with $`F \to G`. -/
 theorem cupFp_eq_zero_iff_degreeOneForm_eq_zero (a b : cohomFp p G 1) :
     cupFp p G a b = 0 ↔
       degreeOneForm (gradedMk p (freeProP p X) 1
@@ -112,9 +122,10 @@ theorem cupFp_eq_zero_iff_degreeOneForm_eq_zero (a b : cohomFp p G 1) :
     ⟨r, le_topologicalClosure _ (subset_normalClosure (Set.mem_singleton r))⟩ rfl),
     relatorFunctional_cupFp, neg_eq_zero]
 
-/-- **The cup form is alternating exactly when the degree-one form of the relator is.** For
-`G ≅ ⟨X ∣ r⟩` with `r ∈ Φ(F)`, the degree-one form of the class of `r` in `gr_1(F)` is alternating
-exactly when every cup square `a ⌣ a` on `H¹(G, 𝔽_p)` vanishes. -/
+/-- *The cup form is alternating exactly when the degree-one form of the relator is.* For
+$`G \cong \langle X \mid r\rangle` with $`r \in \Phi(F)`, the degree-one form of the class of
+{lean}`r` in $`gr_1(F)` is alternating exactly when every cup square $`a \smile a` on
+$`H^1(G, \mathbb{F}_p)` vanishes. -/
 theorem isAlt_degreeOneForm_iff_forall_cupFp_self_eq_zero :
     (degreeOneForm (gradedMk p (freeProP p X) 1
         ⟨r, (pLowerCentralSeries_one_eq_proPFrattini Fact.out).symm.le hr⟩)).IsAlt ↔
@@ -129,10 +140,10 @@ end freeProP
 
 open freeProP
 
-/-- **The relator of a Demushkin group has nondegenerate degree-one form** (Labute,
-Proposition 3). Let `G ≅ ⟨X ∣ r⟩` with `r ∈ Φ(F)` be a Demushkin group. Then the degree-one form
-of the class of `r` in `gr_1(F)` is nondegenerate: it is the cup form of `G` up to sign, and the
-cup form of a Demushkin group is nondegenerate. -/
+/-- *The relator of a Demushkin group has nondegenerate degree-one form* (Labute, Proposition 3).
+Let $`G \cong \langle X \mid r\rangle` with $`r \in \Phi(F)` be a Demushkin group. Then the
+degree-one form of the class of {lean}`r` in $`gr_1(F)` is nondegenerate: it is the cup form of
+{lean}`G` up to sign, and the cup form of a Demushkin group is nondegenerate. -/
 theorem IsDemushkin.nondegenerate_degreeOneForm (hG : IsDemushkin p G) :
     (degreeOneForm (gradedMk p (freeProP p X) 1
       ⟨r, (pLowerCentralSeries_one_eq_proPFrattini Fact.out).symm.le hr⟩)).Nondegenerate := by
@@ -146,11 +157,12 @@ theorem IsDemushkin.nondegenerate_degreeOneForm (hG : IsDemushkin p G) :
   obtain ⟨b, hb⟩ := hG.cup_separatingLeft a ha
   exact hb ((cupFp_eq_zero_iff_degreeOneForm_eq_zero hr e a b).2 (hχ _))
 
-/-- **Labute's criterion, sufficiency.** Let `F` be the free pro-`p` group on a nonempty finite type
-`X`, let `r ∈ Φ(F)`, and suppose the degree-one form of the class of `r` in `gr_1(F)` is
-nondegenerate. Then `G ≅ ⟨X ∣ r⟩` is a Demushkin group: it is pro-`p` and topologically finitely
-generated, the relator functional of `r` is an isomorphism `H²(G, 𝔽_p) ≅ 𝔽_p`, and the cup form of
-`G` is the degree-one form of `⟦r⟧` up to sign, hence nondegenerate. -/
+/-- *Labute's criterion, sufficiency.* Let $`F` be the free pro-{lean}`p` group on a nonempty finite
+type {lean}`X`, let $`r \in \Phi(F)`, and suppose the degree-one form of the class of {lean}`r` in
+$`gr_1(F)` is nondegenerate. Then $`G \cong \langle X \mid r\rangle` is a Demushkin group: it is
+pro-{lean}`p` and topologically finitely generated, the relator functional of {lean}`r` is an
+isomorphism $`H^2(G, \mathbb{F}_p) \cong \mathbb{F}_p`, and the cup form of {lean}`G` is the
+degree-one form of {lean}`⟦r⟧` up to sign, hence nondegenerate. -/
 theorem isDemushkin_of_nondegenerate_degreeOneForm [Nonempty X]
     (hnd : (degreeOneForm (gradedMk p (freeProP p X) 1
       ⟨r, (pLowerCentralSeries_one_eq_proPFrattini Fact.out).symm.le hr⟩)).Nondegenerate) :
@@ -207,9 +219,10 @@ theorem isDemushkin_of_nondegenerate_degreeOneForm [Nonempty X]
     obtain ⟨a, rfl⟩ := hdual a'
     exact (hcup a b).1 (hall a)
 
-/-- **Labute's criterion.** Let `F` be the free pro-`p` group on a finite type `X`, let `r ∈ Φ(F)`,
-and let `G ≅ ⟨X ∣ r⟩`. Then `G` is a Demushkin group exactly when `X` is nonempty and the degree-one
-form of the class of `r` in `gr_1(F)` is nondegenerate. -/
+/-- *Labute's criterion.* Let $`F` be the free pro-{lean}`p` group on a finite type {lean}`X`, let
+$`r \in \Phi(F)`, and let $`G \cong \langle X \mid r\rangle`. Then {lean}`G` is a Demushkin group
+exactly when {lean}`X` is nonempty and the degree-one form of the class of {lean}`r` in $`gr_1(F)`
+is nondegenerate. -/
 theorem isDemushkin_iff_nondegenerate_degreeOneForm :
     IsDemushkin p G ↔ Nonempty X ∧ (degreeOneForm (gradedMk p (freeProP p X) 1
       ⟨r, (pLowerCentralSeries_one_eq_proPFrattini Fact.out).symm.le hr⟩)).Nondegenerate := by

@@ -7,54 +7,59 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.GradedFunctional
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.SuccessiveApproximation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive approximation inside the kernel of the orientation
 
-Let `F = freeProP p (Fin n)` with `n` even, let `w = x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` be
-the normal-form word `TauCeti.demushkinWordNeTwo q n` with `p ∣ q`, and let `χ : F → ℤ_pˣ` be a
-continuous character with the values of the orientation of this normal form, `χ(x₂) (1 - q) = 1`
-and `χ(x_i) = 1` for `i ≠ 2`. Let `X` be the kernel of the exponent sum at `x₂`, so that
-`X ≤ ker χ`, and `X = ker χ` when `χ(x₂)` has infinite order
-(`ContinuousMonoidHom.exponentSumKer_eq_ker`, in
-`TauCeti.Topology.Algebra.Group.Profinite.Free.ExponentSumKernel`).
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p (Fin n)` with $`n` even, let
+$`w = x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` be the normal-form word
+{name}`TauCeti.demushkinWordNeTwo` applied to $`q` and $`n` with $`p \mid q`, and let
+$`\chi : F \to \mathbb{Z}_p^x` be a continuous character with the values of the orientation of this
+normal form, $`\chi(x_2) (1 - q) = 1` and $`\chi(x_i) = 1` for $`i \ne 2`. Let $`X` be the kernel of
+the exponent sum at $`x_2`, so that $`X \le \ker \chi`, and $`X = \ker \chi` when $`\chi(x_2)` has
+infinite order ({name}`ContinuousMonoidHom.exponentSumKer_eq_ker`, in
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Free.ExponentSumKernel`).
 
-Labute's proof of his Theorem 5 approximates a relator `r ≡ w mod λ_2(F)` by `w` through basis
-modifications `x_i ↦ x_i w_i` with `w_i ∈ X`, which do not change the values of `χ` on the
-generators. The deviation `(φ w)⁻¹ * r` after any such modification `φ` lies in `X` and is killed
-by the Kronecker crossed homomorphisms `D_i : F → ℤ_p` for `χ`, `D_i(x_j) = δ_{ij}`, at `i ≠ 2`,
-provided `r` is: `D_i (φ w) = 0` because the word is killed at the tabulated character values
-(`TauCeti.IsCrossedHom.map_apply_demushkinWordNeTwo_eq_zero`). Labute's Lemma 4
-(`TauCeti.freeProP.mem_map_basisModificationDelta_iff_forall_gradedFunctional_crossedHom_eq_zero`)
-then writes the class of such a deviation in `gr_{m+1}(X)` as `δ_ρ(ω)` with `ω ∈ gr_m(X)^n`, so
-the constrained successive-approximation theorem
-`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq` applies with `Z` the set of elements of
-`X` killed by the Kronecker crossed homomorphisms and `C i = X`: an automorphism of `F` moving
-each generator inside `X` carries `w` to `r`, which is
-`freeProP.exists_continuousMulEquiv_apply_demushkinWordNeTwo_eq_of_crossedHom_single_eq_zero`.
+Labute's proof of his Theorem 5 approximates a relator $`r \equiv w \bmod \lambda_2(F)` by $`w`
+through basis modifications $`x_i \mapsto x_i w_i` with $`w_i \in X`, which do not change the values
+of $`\chi` on the generators. The deviation $`\varphi(w)^{-1} r` after any such modification
+$`\varphi` lies in $`X` and is killed by the Kronecker crossed homomorphisms
+$`D_i : F \to \mathbb{Z}_p` for $`\chi`, $`D_i(x_j) = \delta_{ij}`, at $`i \ne 2`, provided $`r` is:
+$`D_i(\varphi(w)) = 0` because the word is killed at the tabulated character values
+({name}`TauCeti.IsCrossedHom.map_apply_demushkinWordNeTwo_eq_zero`). Labute's Lemma 4
+({name}`TauCeti.freeProP.mem_map_basisModificationDelta_iff_forall_gradedFunctional_crossedHom_eq_zero`)
+then writes the class of such a deviation in $`gr_{m+1}(X)` as $`\delta_{\rho}(\omega)` with
+$`\omega \in gr_m(X)^n`, so the constrained successive-approximation theorem
+{name}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq` applies with $`Z` the set of elements of
+$`X` killed by the Kronecker crossed homomorphisms and $`C(i) = X`: an automorphism of $`F` moving
+each generator inside $`X` carries $`w` to $`r`, which is
+{forward (full := TauCeti.freeProP.exists_continuousMulEquiv_apply_demushkinWordNeTwo_eq_of_crossedHom_single_eq_zero)}`freeProP.exists_continuousMulEquiv_apply_demushkinWordNeTwo_eq_of_crossedHom_single_eq_zero`.
 
-The second half of the file reads the character values modulo `p²` off the relator. If the
-Kronecker crossed homomorphisms `D_k`, `k ≠ 1`, for a character `χ` kill a relator
-`r ≡ w mod λ_2(F)`, then `χ(x_i) ≡ 1 mod p²` for every `i ≠ 2`
-(`TauCeti.freeProP.apply_mem_unitsPrincipal_two_of_crossedHom_single_eq_zero`): `D_k` takes on
-`r` the value `D_k(w) mod p²`, and on the commutator factor `(x_k, x_{k'})` of `w` containing `x_k`
-it reads off `χ(x_{k'}) - 1`. This is what pins the values of the canonical character of a
-Demushkin group to the coset of the normal form, before the exact values are arranged by a basis
-modification.
+The second half of the file reads the character values modulo $`p^2` off the relator. If the
+Kronecker crossed homomorphisms $`D_k`, $`k \ne 1`, for a character $`\chi` kill a relator
+$`r \equiv w \bmod \lambda_2(F)`, then $`\chi(x_i) \equiv 1 \bmod p^2` for every $`i \ne 2`
+({forward}`TauCeti.freeProP.apply_mem_unitsPrincipal_two_of_crossedHom_single_eq_zero`): $`D_k`
+takes on $`r` the value $`D_k(w) \bmod p^2`, and on the commutator factor $`(x_k, x_{k'})` of $`w`
+containing $`x_k` it reads off $`\chi(x_{k'}) - 1`. This is what pins the values of the canonical
+character of a Demushkin group to the coset of the normal form, before the exact values are arranged
+by a basis modification.
 
 ## Main results
 
-* `TauCeti.freeProP.apply_mem_unitsPrincipal_two_of_crossedHom_single_eq_zero`: a
-  character whose Kronecker crossed homomorphisms `D_k`, `k ≠ 1`, kill a relator in the class of
-  the normal form takes the generators `x_i`, `i ≠ 2`, into `1 + p²ℤ_p`.
-* `freeProP.exists_continuousMulEquiv_apply_demushkinWordNeTwo_eq_of_crossedHom_single_eq_zero`:
-  **the successive approximation inside `X`**: a relator `r ∈ X` in the class of the normal form,
-  killed by the Kronecker crossed homomorphisms `D_i`, `i ≠ 2`, for `χ`, is the image of the
-  normal-form word under a continuous automorphism of `F` moving each generator inside `X`.
+* {forward}`TauCeti.freeProP.apply_mem_unitsPrincipal_two_of_crossedHom_single_eq_zero`: a
+  character whose Kronecker crossed homomorphisms $`D_k`, $`k \ne 1`, kill a relator in the class of
+  the normal form takes the generators $`x_i`, $`i \ne 2`, into $`1 + p^2\mathbb{Z}_p`.
+* {forward (full := TauCeti.freeProP.exists_continuousMulEquiv_apply_demushkinWordNeTwo_eq_of_crossedHom_single_eq_zero)}`freeProP.exists_continuousMulEquiv_apply_demushkinWordNeTwo_eq_of_crossedHom_single_eq_zero`:
+  *the successive approximation inside $`X`*: a relator $`r \in X` in the class of the normal form,
+  killed by the Kronecker crossed homomorphisms $`D_i`, $`i \ne 2`, for $`\chi`, is the image of the
+  normal-form word under a continuous automorphism of $`F` moving each generator inside $`X`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §4,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §4,
   proof of Theorem 5.
 -/
 
@@ -68,12 +73,12 @@ namespace freeProP
 
 variable {p : ℕ} [Fact p.Prime] {n q : ℕ} {χ : freeProP p (Fin n) →ₜ* ℤ_[p]ˣ}
 
-/-! ### The character values modulo `p²` -/
+/-! ### The character values modulo $`p^2` -/
 
-/-- For a relator `r ≡ w mod λ_2(F)` killed by the Kronecker crossed homomorphism `D_k` with
-`k ≠ 1`, `p²` divides the sum of the values of `D_k` on the commutator factors of `w`: `D_k` is
-divisible by `p²` on `λ_2(F)`, so `p² ∣ D_k(w)`, and the power factor `x₁^q` contributes
-nothing since `D_k(x₁) = 0`. -/
+/-- For a relator $`r \equiv w \bmod \lambda_2(F)` killed by the Kronecker crossed homomorphism
+$`D_k` with $`k \ne 1`, $`p^2` divides the sum of the values of $`D_k` on the commutator factors of
+$`w`: $`D_k` is divisible by $`p^2` on $`\lambda_2(F)`, so $`p^2 \mid D_k(w)`, and the power factor
+$`x_1^q` contributes nothing since $`D_k(x_1) = 0`. -/
 private theorem pow_two_dvd_sum_crossedHom_labuteComm (hq : p ∣ q)
     (r : pLowerCentralSeries p (freeProP p (Fin n)) 1)
     (hr : gradedMk p (freeProP p (Fin n)) 1 r = gradedMk p (freeProP p (Fin n)) 1
@@ -107,10 +112,10 @@ private theorem pow_two_dvd_sum_crossedHom_labuteComm (hq : p ∣ q)
     mul_zero, add_zero, ← Units.val_pow_eq_pow_val, Units.dvd_mul_left] at hDw
   exact hDw
 
-/-- For the commutator factor `(x_{2a}, x_{2a+1})` of `w` and the Kronecker crossed homomorphism
-`D_k` at one of its two generators `x_k`, if `p²` divides `D_k (x_{2a}, x_{2a+1})` then
-`χ(x_{k'}) ∈ 1 + p²ℤ_p` at the other generator `x_{k'}`:
-`χ(x_{2a}) χ(x_{2a+1}) D_k (x_{2a}, x_{2a+1}) = ±(χ(x_{k'}) - 1)`. -/
+/-- For the commutator factor $`(x_{2a}, x_{2a+1})` of $`w` and the Kronecker crossed homomorphism
+$`D_k` at one of its two generators $`x_k`, if $`p^2` divides $`D_k (x_{2a}, x_{2a+1})` then
+$`\chi(x_{k'}) \in 1 + p^2\mathbb{Z}_p` at the other generator $`x_{k'}`:
+$`\chi(x_{2a}) \chi(x_{2a+1}) D_k (x_{2a}, x_{2a+1}) = \pm(\chi(x_{k'}) - 1)`. -/
 private theorem apply_freeProPGen_mem_unitsPrincipal_two_of_pow_two_dvd_crossedHom_labuteComm
     {a : ℕ} {k : Fin n} {k' : ℕ}
     (hk : (k : ℕ) = 2 * a ∧ k' = 2 * a + 1 ∨ (k : ℕ) = 2 * a + 1 ∧ k' = 2 * a)
@@ -141,13 +146,14 @@ private theorem apply_freeProPGen_mem_unitsPrincipal_two_of_pow_two_dvd_crossedH
     rw [hsub]
     exact h.mul_left _
 
-/-- **The character values forced by the relator, modulo `p²`** (Labute, proof of Theorem 5).
-Let `n` be even, `p ∣ q`, and let `r ∈ λ_1(F)` be a relator in the class of
-`w = x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` modulo `λ_2(F)`. If the Kronecker crossed homomorphisms
-`D_k : F → ℤ_p`, `D_k(x_i) = δ_{ki}`, for a continuous character `χ` kill `r` for every `k ≠ 1`,
-then `χ(x_j) ∈ 1 + p²ℤ_p` for every `j ≠ 2`: the Kronecker crossed homomorphism `D_k` at the
-partner `x_k` of `x_j` in the commutator factor `(x_j, x_k)` or `(x_k, x_j)` of `w` takes on `r`
-the value `D_k(w) ≡ ±(χ(x_j) - 1)` modulo `p²`. -/
+/-- *The character values forced by the relator, modulo $`p^2`* (Labute, proof of Theorem 5). Let
+{lean}`n` be even, $`p \mid q`, and let $`r \in \lambda_1(F)` be a relator in the class of
+$`w = x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` modulo $`\lambda_2(F)`. If the Kronecker crossed
+homomorphisms $`D_k : F \to \mathbb{Z}_p`, $`D_k(x_i) = \delta_{ki}`, for a continuous character
+{lean}`χ` kill {lean}`r` for every $`k \ne 1`, then $`\chi(x_j) \in 1 + p^2\mathbb{Z}_p` for every
+$`j \ne 2`: the Kronecker crossed homomorphism $`D_k` at the partner $`x_k` of $`x_j` in the
+commutator factor $`(x_j, x_k)` or $`(x_k, x_j)` of $`w` takes on {lean}`r` the value
+$`D_k(w) \equiv \pm(\chi(x_j) - 1)` modulo $`p^2`. -/
 theorem apply_mem_unitsPrincipal_two_of_crossedHom_single_eq_zero (hn : Even n)
     (hn1 : 1 < n) (hq : p ∣ q) (r : pLowerCentralSeries p (freeProP p (Fin n)) 1)
     (hr : gradedMk p (freeProP p (Fin n)) 1 r = gradedMk p (freeProP p (Fin n)) 1
@@ -189,20 +195,21 @@ theorem apply_mem_unitsPrincipal_two_of_crossedHom_single_eq_zero (hn : Even n)
     exact apply_freeProPGen_mem_unitsPrincipal_two_of_pow_two_dvd_crossedHom_labuteComm
       (Or.inl ⟨rfl, rfl⟩) (key ⟨2 * a, by omega⟩ a (by simpa using ha0) hlt (Or.inl rfl))
 
-/-! ### The successive approximation inside `X` -/
+/-! ### The successive approximation inside $`X` -/
 
-/-- **The successive approximation inside the kernel of the orientation** (Labute, proof of
-Theorem 5). Let `n` be even, `p ∣ q`, `w = x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`, and let
-`χ : F → ℤ_pˣ` be a continuous character with `χ(x₂) (1 - q) = 1` and `χ(x_i) = 1` for `i ≠ 2`.
-Let `r ∈ λ_1(F)` be a relator in the class of `w` modulo `λ_2(F)`, lying in the kernel `X` of
-the exponent sum at `x₂`, and killed by the Kronecker crossed homomorphisms `D_i : F → ℤ_p`,
-`D_i(x_j) = δ_{ij}`, for `χ` at every `i ≠ 2`. Then a continuous automorphism of `F` moving every
-generator inside `X` carries `w` to `r`.
+/-- *The successive approximation inside the kernel of the orientation* (Labute, proof of Theorem
+5). Let {lean}`n` be even, $`p \mid q`, $`w = x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`, and
+let $`\chi : F \to \mathbb{Z}_p^x` be a continuous character with $`\chi(x_2) (1 - q) = 1` and
+$`\chi(x_i) = 1` for $`i \ne 2`. Let $`r \in \lambda_1(F)` be a relator in the class of $`w` modulo
+$`\lambda_2(F)`, lying in the kernel $`X` of the exponent sum at $`x_2`, and killed by the Kronecker
+crossed homomorphisms $`D_i : F \to \mathbb{Z}_p`, $`D_i(x_j) = \delta_{ij}`, for {lean}`χ` at every
+$`i \ne 2`. Then a continuous automorphism of $`F` moving every generator inside $`X` carries $`w`
+to {lean}`r`.
 
-The deviations `(φ w)⁻¹ * r` of the approximations lie in `X` and are killed by the Kronecker
-crossed homomorphisms `D_i`, `i ≠ 2`, and Labute's Lemma 4 writes their classes as `δ_ρ(ω)` with
-`ω ∈ gr_m(X)^n`, which is the constrained span statement of
-`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq`. -/
+The deviations $`\varphi(w)^{-1} r` of the approximations lie in $`X` and are killed by the
+Kronecker crossed homomorphisms $`D_i`, $`i \ne 2`, and Labute's Lemma 4 writes their classes as
+$`\delta_{\rho}(\omega)` with $`\omega \in gr_m(X)^n`, which is the constrained span statement of
+{name}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq`. -/
 theorem exists_continuousMulEquiv_apply_demushkinWordNeTwo_eq_of_crossedHom_single_eq_zero
     (hn : Even n) (hn1 : 1 < n) (hq : p ∣ q)
     (h₁ : (χ (of ⟨1, hn1⟩) : ℤ_[p]) * (1 - q) = 1) (h : ∀ j, j ≠ ⟨1, hn1⟩ → χ (of j) = 1)

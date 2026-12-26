@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Topology.Algebra.UniformConvergence
 public import Mathlib.Topology.UniformSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equicontinuous families and the algebraic operations
 
-This file records consequences of equicontinuity at `0` for families of maps that send `0` to
-`0`, such as linear maps between topological modules or additive group homomorphisms.
+This file records consequences of equicontinuity at $`0` for families of maps that send $`0` to
+$`0`, such as linear maps between topological modules or additive group homomorphisms.
 
 It also shows that uniform equicontinuity on a set is preserved by the pointwise operations of a
-uniform group: pointwise products (`UniformEquicontinuousOn.mul`) and finite products
-(`TauCeti.uniformEquicontinuousOn_finsetProd`), their additive versions, and multiplication by a
-constant scalar (`UniformEquicontinuousOn.const_smul`). A family is uniformly equicontinuous on `S`
-exactly when the map `S → (ι →ᵤ G)` it defines is uniformly continuous
-(`uniformEquicontinuousOn_iff_uniformContinuousOn`), and the operations of the uniform group
-`ι →ᵤ G` are uniformly continuous.
+uniform group: pointwise products ({forward}`UniformEquicontinuousOn.mul`) and finite products
+({forward}`TauCeti.uniformEquicontinuousOn_finsetProd`), their additive versions, and multiplication
+by a constant scalar ({forward}`UniformEquicontinuousOn.const_smul`). A family is uniformly
+equicontinuous on $`S` exactly when the map $`S \to (\iota \to G)`, with the uniformity of uniform
+convergence on the codomain, it defines is uniformly continuous
+({name}`uniformEquicontinuousOn_iff_uniformContinuousOn`), and the operations of the uniform group
+$`\iota \to G` with the uniformity of uniform convergence are uniformly continuous.
 -/
 
 public section
@@ -30,7 +34,7 @@ open Function Topology
 variable {ι F M N : Type*} [TopologicalSpace M] [Zero M] [UniformSpace N] [Zero N]
   [FunLike F M N] [ZeroHomClass F M N]
 
-/-- A family of zero-preserving maps that is equicontinuous at `0` sends some common
+/-- A family of zero-preserving maps that is equicontinuous at $`0` sends some common
 neighbourhood of zero into any given neighbourhood of zero. -/
 theorem EquicontinuousAt.eventually_forall_apply_mem {φ : ι → F}
     (hφ : EquicontinuousAt (fun i ↦ ⇑(φ i)) 0) {W : Set N} (hW : W ∈ 𝓝 0) :

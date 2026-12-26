@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.Topology.Algebra.Group.Preconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering homomorphisms of topological groups
@@ -15,30 +18,34 @@ A surjective homomorphism that is a local homeomorphism is a covering map.
 These criteria turn local information about a group homomorphism into a global covering.
 
 The kernel of a homomorphism that is a local homeomorphism is discrete, hence central when the
-source is preconnected. Together with `MonoidHom.compactSpace_quotient_ker_of_isOpenMap`, a
-homomorphism `f` from a preconnected group to a compact group which is a local homeomorphism,
-such as the projection of the universal covering group of a connected compact group, exhibits
-its source as a central extension of the compact group `G ⧸ f.ker` by a discrete group.
+source is preconnected. Together with
+{name (scope := "TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv")}`MonoidHom.compactSpace_quotient_ker_of_isOpenMap`,
+a homomorphism $`f` from a preconnected group to a compact group which is a local homeomorphism,
+such as the projection of the universal covering group of a connected compact group, exhibits its
+source as a central extension of the compact group $`G / \ker f` by a discrete group.
 
 ## Main results
 
-* `MonoidHom.isDiscrete_ker_of_isLocalHomeomorph`: the kernel of a local homeomorphism is discrete.
-* `MonoidHom.discreteTopology_ker_of_isLocalHomeomorph`: the same, as a `DiscreteTopology`
-  instance on the kernel.
-* `MonoidHom.ker_le_center_of_isLocalHomeomorph`: it is central when the source is preconnected.
-* `MonoidHom.isCoveringMap_of_isLocalHomeomorph_of_surjective`: a surjective homomorphism
+* {forward}`MonoidHom.isDiscrete_ker_of_isLocalHomeomorph`: the kernel of a local homeomorphism is
+  discrete.
+* {forward}`MonoidHom.discreteTopology_ker_of_isLocalHomeomorph`: the same, as a
+  {name}`DiscreteTopology` instance on the kernel.
+* {forward}`MonoidHom.ker_le_center_of_isLocalHomeomorph`: it is central when the source is
+  preconnected.
+* {forward}`MonoidHom.isCoveringMap_of_isLocalHomeomorph_of_surjective`: a surjective homomorphism
   which is a local homeomorphism is a covering map, with its additive counterpart
-  `AddMonoidHom.isCoveringMap_of_isLocalHomeomorph_of_surjective`.
-* `IsLocalHomeomorph.continuous_inv_of_monoidHom`: a group with continuous multiplication that
-  maps by a homomorphism and local homeomorphism to a group with continuous inversion has
+  {forward}`AddMonoidHom.isCoveringMap_of_isLocalHomeomorph_of_surjective`.
+* {forward}`IsLocalHomeomorph.continuous_inv_of_monoidHom`: a group with continuous multiplication
+  that maps by a homomorphism and local homeomorphism to a group with continuous inversion has
   continuous inversion, with its additive counterpart
-  `IsLocalHomeomorph.continuous_neg_of_addMonoidHom`.
+  {forward}`IsLocalHomeomorph.continuous_neg_of_addMonoidHom`.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Exercise 2.3, for the covering-map assertion for Lie groups.
-* Mathlib's `IsQuotientMap.isQuotientCoveringMap_of_isDiscrete_ker_monoidHom`.
+* Mathlib's
+  {name (full := Topology.IsQuotientMap.isQuotientCoveringMap_of_isDiscrete_ker_monoidHom)}`IsQuotientMap.isQuotientCoveringMap_of_isDiscrete_ker_monoidHom`.
 -/
 
 public section

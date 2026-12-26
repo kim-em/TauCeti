@@ -7,52 +7,55 @@ module
 
 public import TauCeti.Statistics.Learning.Online.LittlestoneDim
 public import TauCeti.Statistics.Learning.Online.MistakeBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard optimal learner and Littlestone's theorem
 
-Littlestone's theorem says that the Littlestone dimension of a class `H : Set (X → Bool)` is the
-least mistake bound of a deterministic online learner on `H`. It holds for every class, finite or
-not, and for the empty class, where both sides are `0`.
+Littlestone's theorem says that the Littlestone dimension of a class
+$`H \subseteq (X \to \mathrm{Bool})` is the least mistake bound of a deterministic online learner on
+$`H`. It holds for every class, finite or not, and for the empty class, where both sides are $`0`.
 
 The lower bound is an adversary walking down a shattered tree. Given a learner and a tree of
-depth `d` shattered by `H`, present the instance at the current node, label it with the opposite
-of the prediction, and move to the child given by that label. After `d` rounds the learner has
-erred `d` times, on a sequence that the member of `H` following this path labels correctly.
+depth $`d` shattered by $`H`, present the instance at the current node, label it with the opposite
+of the prediction, and move to the child given by that label. After $`d` rounds the learner has
+erred $`d` times, on a sequence that the member of $`H` following this path labels correctly.
 
-The upper bound is attained by the standard optimal learner. At the instance `x`, with `V` the
-version space of `H` after the examples seen so far, it compares the members of `V` that are
-`false` at `x` with those that are `true` at `x` by the depths of the trees they shatter, and
-predicts the label of the part that shatters the deeper trees, ties going to `true`. An empty
-part shatters no tree at all, not even one of depth `0`, so it ranks below a part with one
-member, although both have Littlestone dimension `0`. Ranking the parts by `Set.littlestoneDim`
-would fail already for the one-member class `{fun _ ↦ false}` on one point: the tie would send
-every prediction to `true`, and the learner would err in every round of the realizable sequence
-that repeats the instance with the label `false`. By the split characterization of the
-Littlestone dimension, at each mistake of the standard optimal learner the Littlestone dimension
-of the new version space, plus one, is at most that of the old one, while on a realizable
-sequence the version space stays nonempty.
+The upper bound is attained by the standard optimal learner. At the instance $`x`, with $`V` the
+version space of $`H` after the examples seen so far, it compares the members of $`V` that are
+{name}`false` at $`x` with those that are {name}`true` at $`x` by the depths of the trees they
+shatter, and predicts the label of the part that shatters the deeper trees, ties going to
+{name}`true`. An empty part shatters no tree at all, not even one of depth $`0`, so it ranks below a
+part with one member, although both have Littlestone dimension $`0`. Ranking the parts by
+{name}`Set.littlestoneDim` would fail already for the one-member class
+$`\{x \mapsto \mathrm{false}\}` on one point: the tie would send every prediction to {name}`true`,
+and the learner would err in every round of the realizable sequence that repeats the instance with
+the label {name}`false`. By the split characterization of the Littlestone dimension, at each mistake
+of the standard optimal learner the Littlestone dimension of the new version space, plus one, is at
+most that of the old one, while on a realizable sequence the version space stays nonempty.
 
 ## Main definitions
 
-* `Set.standardOptimalLearner H`: the learner that predicts the label whose part of the version
-  space shatters the deeper trees, with ties to `true`.
+* {forward_lean}`Set.standardOptimalLearner H`: the learner that predicts the label whose part of
+  the version space shatters the deeper trees, with ties to {name}`true`.
 
 ## Main results
 
-* `Set.IsShatteredTree.exists_isRealizable_mistakes_eq`: if `H` shatters a tree of depth `d`,
-  every learner makes exactly `d` mistakes on some sequence realizable by `H`.
-* `Set.littlestoneDim_le_mistakeBound`: every learner has mistake bound at least the Littlestone
-  dimension.
-* `Set.mistakes_standardOptimalLearner_add_littlestoneDim_versionSpace_le`: on a realizable
+* {forward}`Set.IsShatteredTree.exists_isRealizable_mistakes_eq`: if $`H` shatters a tree of depth
+  $`d`, every learner makes exactly $`d` mistakes on some sequence realizable by $`H`.
+* {forward}`Set.littlestoneDim_le_mistakeBound`: every learner has mistake bound at least the
+  Littlestone dimension.
+* {forward}`Set.mistakes_standardOptimalLearner_add_littlestoneDim_versionSpace_le`: on a realizable
   sequence, the mistakes of the standard optimal learner plus the Littlestone dimension of the
-  version space are at most the Littlestone dimension of `H`.
-* `Set.mistakeBound_standardOptimalLearner`: the standard optimal learner has mistake bound equal
-  to the Littlestone dimension.
-* `Set.isLeast_mistakeBound`: **Littlestone's theorem**, the Littlestone dimension is the least
-  mistake bound of a learner.
-* `Set.exists_mistakeBound_lt_top_iff`: some learner has a finite mistake bound exactly when the
-  Littlestone dimension is finite.
+  version space are at most the Littlestone dimension of $`H`.
+* {forward}`Set.mistakeBound_standardOptimalLearner`: the standard optimal learner has mistake bound
+  equal to the Littlestone dimension.
+* {forward}`Set.isLeast_mistakeBound`: *Littlestone's theorem*, the Littlestone dimension is the
+  least mistake bound of a learner.
+* {forward}`Set.exists_mistakeBound_lt_top_iff`: some learner has a finite mistake bound exactly
+  when the Littlestone dimension is finite.
 
 ## References
 
@@ -71,9 +74,9 @@ open TauCeti
 
 variable {X : Type*} {H : Set (X → Bool)}
 
-/-- The adversary of a shattered tree, continuing a history: if the version space of `H` after
-`s₀` shatters `t` at depth `d`, then some continuation `s` of `s₀` is realizable by `H` and costs
-the learner `d` more mistakes. -/
+/-- The adversary of a shattered tree, continuing a history: if the version space of {lean}`H` after
+{lean}`s₀` shatters {lean}`t` at depth {lean}`d`, then some continuation $`s` of {lean}`s₀` is
+realizable by {lean}`H` and costs the learner {lean}`d` more mistakes. -/
 private theorem exists_isRealizable_append_mistakes_eq (A : Learner X) (H : Set (X → Bool)) :
     ∀ (d : ℕ) (s₀ : List (X × Bool)) (t : List Bool → X),
       (versionSpace H s₀).IsShatteredTree d t →
@@ -91,8 +94,8 @@ private theorem exists_isRealizable_append_mistakes_eq (A : Learner X) (H : Set 
     simp only [Bool.eq_not_self, ↓reduceIte]
     omega
 
-/-- If `H` shatters a tree of depth `d`, then every learner makes exactly `d` mistakes on some
-sequence realizable by `H`. -/
+/-- If {lean}`H` shatters a tree of depth {lean}`d`, then every learner makes exactly {lean}`d`
+mistakes on some sequence realizable by {lean}`H`. -/
 theorem IsShatteredTree.exists_isRealizable_mistakes_eq {d : ℕ} {t : List Bool → X}
     (ht : H.IsShatteredTree d t) (A : Learner X) :
     ∃ s, H.IsRealizable s ∧ mistakes A s = d := by
@@ -106,18 +109,18 @@ theorem littlestoneDim_le_mistakeBound (H : Set (X → Bool)) (A : Learner X) :
     hm ▸ mistakes_le_mistakeBound A hs
 
 open Classical in
-/-- The standard optimal learner of the class `H`. At the instance `x`, with `V` the version
-space of `H` after the history, it predicts `true` exactly when the members of `V` that are `true`
-at `x` shatter a tree of every depth at which the members of `V` that are `false` at `x` shatter
-one. So it predicts the label whose part of `V` shatters the deeper trees, with ties to `true`; an
-empty part shatters no tree, not even one of depth `0`. -/
+/-- The standard optimal learner of the class {lean}`H`. At the instance $`x`, with $`V` the version
+space of {lean}`H` after the history, it predicts {name}`true` exactly when the members of $`V` that
+are {name}`true` at $`x` shatter a tree of every depth at which the members of $`V` that are
+{name}`false` at $`x` shatter one. So it predicts the label whose part of $`V` shatters the deeper
+trees, with ties to {name}`true`; an empty part shatters no tree, not even one of depth $`0`. -/
 noncomputable def standardOptimalLearner (H : Set (X → Bool)) : Learner X := fun s x ↦
   decide (∀ d, (∃ t, {h ∈ versionSpace H s | h x = false}.IsShatteredTree d t) →
     ∃ t, {h ∈ versionSpace H s | h x = true}.IsShatteredTree d t)
 
-/-- The standard optimal learner predicts `true` at `x` exactly when the members of the version
-space that are `true` at `x` shatter a tree of every depth at which those that are `false` at `x`
-shatter one. -/
+/-- The standard optimal learner predicts {name}`true` at {lean}`x` exactly when the members of the
+version space that are {name}`true` at {lean}`x` shatter a tree of every depth at which those that
+are {name}`false` at {lean}`x` shatter one. -/
 @[simp]
 theorem standardOptimalLearner_eq_true_iff {s : List (X × Bool)} {x : X} :
     standardOptimalLearner H s x = true ↔
@@ -125,8 +128,9 @@ theorem standardOptimalLearner_eq_true_iff {s : List (X × Bool)} {x : X} :
         ∃ t, {h ∈ versionSpace H s | h x = true}.IsShatteredTree d t := by
   simp [standardOptimalLearner]
 
-/-- On a sequence realizable by `H`, the number of mistakes of the standard optimal learner plus
-the Littlestone dimension of the version space is at most the Littlestone dimension of `H`. -/
+/-- On a sequence realizable by {lean}`H`, the number of mistakes of the standard optimal learner
+plus the Littlestone dimension of the version space is at most the Littlestone dimension of
+{lean}`H`. -/
 theorem mistakes_standardOptimalLearner_add_littlestoneDim_versionSpace_le
     {s : List (X × Bool)} (hs : H.IsRealizable s) :
     (mistakes (standardOptimalLearner H) s : ℕ∞) + (versionSpace H s).littlestoneDim ≤
@@ -174,7 +178,7 @@ theorem mistakeBound_standardOptimalLearner (H : Set (X → Bool)) :
       le_self_add.trans (mistakes_standardOptimalLearner_add_littlestoneDim_versionSpace_le hs))
     (H.littlestoneDim_le_mistakeBound _)
 
-/-- **Littlestone's theorem.** The Littlestone dimension of a class is the least mistake bound of
+/-- *Littlestone's theorem.* The Littlestone dimension of a class is the least mistake bound of
 a deterministic online learner on it: every learner has mistake bound at least the dimension, and
 the standard optimal learner attains it. -/
 theorem isLeast_mistakeBound (H : Set (X → Bool)) :

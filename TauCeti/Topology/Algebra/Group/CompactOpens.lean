@@ -13,39 +13,44 @@ public import Mathlib.Topology.Sets.Compacts
 public import TauCeti.Topology.Sets.CompactOpens
 import TauCeti.GroupTheory.Coset.Card
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translates of compact open sets and compact open subgroups
 
-For a group `G` acting on a topological space `α` by homeomorphisms (`ContinuousConstSMul G α`),
-the translate `g • K` of a compact open set `K` is again compact open. This file records the
-resulting pointwise action of `G` on `TopologicalSpace.CompactOpens α`, scoped to `Pointwise` like
-Mathlib's pointwise actions on sets and subgroups, and the compact open set underlying a compact
-open subgroup. Together they describe the left cosets `g • U` of a compact open subgroup `U` as
-compact open sets, which is how finitely additive invariant volumes on the compact open subsets of a
-locally profinite group are computed.
+For a group $`G` acting on a topological space $`\alpha` by homeomorphisms
+({name}`ContinuousConstSMul` for $`G` and $`\alpha`), the translate $`g \cdot K` of a compact open
+set $`K` is again compact open. This file records the resulting pointwise action of $`G` on
+{name}`TopologicalSpace.CompactOpens` of $`\alpha`, scoped to Pointwise like Mathlib's pointwise
+actions on sets and subgroups, and the compact open set underlying a compact open subgroup.
+Together they describe the left cosets $`g \cdot U` of a compact open subgroup $`U` as compact open
+sets, which is how finitely additive invariant volumes on the compact open subsets of a locally
+profinite group are computed.
 
 ## Main definitions
 
-* `TopologicalSpace.CompactOpens.pointwiseMulAction`: the action `g • K` of `G` on compact open
-  sets, an instance in the `Pointwise` scope.
-* `OpenSubgroup.toCompactOpens`: a compact open subgroup as a compact open set.
+* {forward}`TopologicalSpace.CompactOpens.pointwiseMulAction`: the action $`g \cdot K` of $`G` on
+  compact open sets, an instance in the Pointwise scope.
+* {forward}`OpenSubgroup.toCompactOpens`: a compact open subgroup as a compact open set.
 
 ## Main results
 
-* `TopologicalSpace.CompactOpens.smulCommClass`: commuting actions on `α` commute on its compact
-  open sets.
-* `TopologicalSpace.CompactOpens.swap_smul`: exchanging the factors of a translate `x • K` of a
-  compact open set in a product group, `(x • K).swap = x.swap • K.swap`.
-* `TopologicalSpace.CompactOpens.exists_openSubgroup_le_forall_mul_mem`: a compact open set is a
-  union of left cosets of an open subgroup contained in a given open subgroup.
-* `OpenSubgroup.forall_mul_mem_toCompactOpens`: a compact open subgroup `U` is a union of left
-  cosets of each open subgroup `W ≤ U`.
-* `OpenSubgroup.mem_out_smul_toCompactOpens_iff`,
-  `OpenSubgroup.pairwiseDisjoint_out_smul_toCompactOpens`: the translates of `U` by coset
+* {forward}`TopologicalSpace.CompactOpens.smulCommClass`: commuting actions on $`\alpha` commute on
+  its compact open sets.
+* {forward}`TopologicalSpace.CompactOpens.swap_smul`: exchanging the factors of a translate
+  $`x \cdot K` of a compact open set in a product group,
+  $`\operatorname{swap}(x \cdot K) = \operatorname{swap}(x) \cdot \operatorname{swap}(K)`.
+* {forward}`TopologicalSpace.CompactOpens.exists_openSubgroup_le_forall_mul_mem`: a compact open set
+  is a union of left cosets of an open subgroup contained in a given open subgroup.
+* {forward}`OpenSubgroup.forall_mul_mem_toCompactOpens`: a compact open subgroup $`U` is a union of
+  left cosets of each open subgroup $`W \le U`.
+* {forward}`OpenSubgroup.mem_out_smul_toCompactOpens_iff`,
+  {forward}`OpenSubgroup.pairwiseDisjoint_out_smul_toCompactOpens`: the translates of $`U` by coset
   representatives are the cosets, pairwise disjoint.
-* `OpenSubgroup.ncard_image_mk_toCompactOpens`: a compact open subgroup `U` meets `[U : W]` left
-  cosets of an open subgroup `W ≤ U`.
+* {forward}`OpenSubgroup.ncard_image_mk_toCompactOpens`: a compact open subgroup $`U` meets
+  $`[U : W]` left cosets of an open subgroup $`W \le U`.
 -/
 
 public section
@@ -58,7 +63,7 @@ namespace TopologicalSpace.CompactOpens
 variable {G α : Type*} [Group G] [MulAction G α] [TopologicalSpace α] [ContinuousConstSMul G α]
 
 /-- The pointwise action of a group on the compact open subsets of a space on which it acts by
-homeomorphisms: `g • K` is the translate of `K` by `g`. This is available in the `Pointwise`
+homeomorphisms: $`g \cdot K` is the translate of $`K` by $`g`. This is available in the Pointwise
 scope. -/
 @[instance_reducible, expose]
 protected def pointwiseMulAction : MulAction G (CompactOpens α) where
@@ -91,7 +96,7 @@ instance smulCommClass {H : Type*} [Group H] [MulAction H α] [ContinuousConstSM
   smul_comm g h K := CompactOpens.ext (smul_comm g h (K : Set α))
 
 /-- Exchanging the factors of a translate of a compact open set in a product of groups:
-`(x • K).swap = x.swap • K.swap`. -/
+{lean}`(x • K).swap = x.swap • K.swap`. -/
 @[simp]
 theorem swap_smul {G H : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] [Group H]
     [TopologicalSpace H] [ContinuousMul H] (x : G × H) (K : CompactOpens (G × H)) :
@@ -100,9 +105,9 @@ theorem swap_smul {G H : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G]
     simp only [coe_swap, coe_smul, Set.mem_preimage, Set.mem_smul_set_iff_inv_smul_mem,
       smul_eq_mul, Prod.swap_mul, Prod.swap_inv, Prod.swap_swap])
 
-/-- In a topological group, every compact open set `K` is a union of left cosets of some open
-subgroup contained in a given open subgroup `U₀`, namely of the intersection of `U₀` with the right
-translation stabilizer of `K`. -/
+/-- In a topological group, every compact open set {lean}`K` is a union of left cosets of some open
+subgroup contained in a given open subgroup {lean}`U₀`, namely of the intersection of {lean}`U₀`
+with the right translation stabilizer of {lean}`K`. -/
 theorem exists_openSubgroup_le_forall_mul_mem {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] (K : CompactOpens G) (U₀ : OpenSubgroup G) :
     ∃ W : OpenSubgroup G, W ≤ U₀ ∧ ∀ k ∈ K, ∀ w ∈ W, k * w ∈ K := by
@@ -137,20 +142,21 @@ theorem mem_toCompactOpens {U : OpenSubgroup G} {hU : IsCompact (U : Set G)} {g 
     g ∈ U.toCompactOpens hU ↔ g ∈ U :=
   Iff.rfl
 
-/-- A compact open subgroup `U` is a union of left cosets of each open subgroup `W ≤ U`. -/
+/-- A compact open subgroup {lean}`U` is a union of left cosets of each open subgroup $`W \le U`. -/
 theorem forall_mul_mem_toCompactOpens {U W : OpenSubgroup G} (hU : IsCompact (U : Set G))
     (h : W ≤ U) : ∀ k ∈ U.toCompactOpens hU, ∀ w ∈ W, k * w ∈ U.toCompactOpens hU :=
   fun _ hk _ hw ↦ mem_toCompactOpens.2 (U.mul_mem (mem_toCompactOpens.1 hk) (h hw))
 
-/-- A compact open subgroup `U` meets exactly `[U : W]` left cosets of an open subgroup `W ≤ U`. -/
+/-- A compact open subgroup {lean}`U` meets exactly $`[U : W]` left cosets of an open subgroup
+$`W \le U`. -/
 theorem ncard_image_mk_toCompactOpens {U W : OpenSubgroup G} (hU : IsCompact (U : Set G))
     (h : W ≤ U) :
     (((↑) : G → G ⧸ (W : Subgroup G)) '' (U.toCompactOpens hU)).ncard =
       (W : Subgroup G).relIndex U :=
   Subgroup.ncard_image_mk_eq_relIndex (U := (U : Subgroup G)) h
 
-/-- A point lies in the translate `q.out • U` of a compact open subgroup `U` exactly when it lies in
-the left coset `q`. -/
+/-- A point lies in the translate {lean}`q.out • (U : Set G)` of a compact open subgroup {lean}`U`
+exactly when it lies in the left coset {lean}`q`. -/
 theorem mem_out_smul_toCompactOpens_iff [ContinuousConstSMul G G] (U : OpenSubgroup G)
     (hU : IsCompact (U : Set G)) (q : G ⧸ (U : Subgroup G)) (x : G) :
     x ∈ q.out • U.toCompactOpens hU ↔ (x : G ⧸ (U : Subgroup G)) = q :=
@@ -160,8 +166,8 @@ theorem mem_out_smul_toCompactOpens_iff [ContinuousConstSMul G G] (U : OpenSubgr
     _ ↔ (q.out : G ⧸ (U : Subgroup G)) = x := QuotientGroup.eq.symm
     _ ↔ (x : G ⧸ (U : Subgroup G)) = q := by rw [QuotientGroup.out_eq', eq_comm]
 
-/-- The translates `q.out • U` of a compact open subgroup `U` by representatives of distinct left
-cosets are pairwise disjoint. -/
+/-- The translates $`\operatorname{out}(q) \cdot U` of a compact open subgroup {lean}`U` by
+representatives of distinct left cosets are pairwise disjoint. -/
 theorem pairwiseDisjoint_out_smul_toCompactOpens [ContinuousConstSMul G G] (U : OpenSubgroup G)
     (hU : IsCompact (U : Set G)) (s : Set (G ⧸ (U : Subgroup G))) :
     s.PairwiseDisjoint fun q ↦

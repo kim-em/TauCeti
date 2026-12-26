@@ -9,10 +9,12 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Action
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Pin.Basic
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Lipschitz.Action
 
+set_option doc.verso true
+
 /-!
 # Continuity of the Pin representation
 
-For a finite-dimensional quadratic space over a topological field with `2` invertible, the
+For a finite-dimensional quadratic space over a topological field with $`2` invertible, the
 Pin representation into the orthogonal group is continuous. The domain has the subtype topology
 from the Clifford algebra, and the codomain has the subgroup topology from the linear
 automorphism group. The result restricts the continuous Lipschitz representation along the
@@ -20,7 +22,7 @@ continuous Pin inclusion and enables the later restriction to Spin.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section

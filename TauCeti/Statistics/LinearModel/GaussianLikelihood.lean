@@ -10,44 +10,49 @@ public import TauCeti.Analysis.Matrix.Scatter
 
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.Matrix.LogDet.TraceInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian likelihood of a finite sample
 
-For a finite sample `x : ι → EuclideanSpace ℝ d` this file studies the *Gaussian negative
-log-likelihood*
-`L(m, C) = (n / 2) log det C + (1 / 2) ∑ᵢ (xᵢ - m)ᵀ C⁻¹ (xᵢ - m)`
-of a mean `m` and a covariance matrix `C`, where `n` is the sample size and the additive constant
-`(n d / 2) log (2 π)` is dropped. With the sample mean `a` and the scatter matrix
-`A = ∑ᵢ (xᵢ - a) (xᵢ - a)ᵀ`, centering gives
-`L(m, C) = (n / 2) log det C + (1 / 2) tr (A * C⁻¹) + (n / 2) (a - m)ᵀ C⁻¹ (a - m)`,
-and the inequality `log det S + d ≤ log det C + tr (S * C⁻¹)` then shows that, when the scatter
-matrix is positive definite, `L` has the unique minimizer `(a, A / n)` over all means and all
-positive definite covariance matrices: the maximum likelihood estimator of a Gaussian sample.
+For a finite sample $`x : \iota \to \operatorname{EuclideanSpace}(\mathbb{R}, d)` this file studies
+the *Gaussian negative log-likelihood*
+$`L(m, C) = \frac{n}{2} \log \det C + \frac{1}{2} \sum_i (x_i - m)^T C^{-1} (x_i - m)` of a mean
+$`m` and a covariance matrix $`C`, where $`n` is the sample size and the additive constant
+$`(n d / 2) \log (2 \pi)` is dropped. With the sample mean $`a` and the scatter matrix
+$`A = \sum_i (x_i - a) (x_i - a)^T`, centering gives
+$`L(m, C) = \frac{n}{2} \log \det C + \frac{1}{2} \operatorname{tr}(A C^{-1}) + \frac{n}{2} (a - m)^T C^{-1} (a - m)`,
+and the inequality $`\log \det S + d \le \log \det C + tr (S \cdot C^{-1})` then shows that, when
+the scatter matrix is positive definite, $`L` has the unique minimizer $`(a, A / n)` over all means
+and all positive definite covariance matrices: the maximum likelihood estimator of a Gaussian
+sample.
 
-The quadratic form `Matrix.euclideanQuadForm` is in
-`TauCeti/Analysis/Matrix/EuclideanLin/QuadraticForm.lean`, and the scatter matrix
-`TauCeti.scatterMatrix` with the centering identity `TauCeti.sum_euclideanQuadForm_sub` is in
-`TauCeti/Analysis/Matrix/Scatter.lean`.
+The quadratic form {name}`Matrix.euclideanQuadForm` is in
+{module}`TauCeti.Analysis.Matrix.EuclideanLin.QuadraticForm`, and the scatter matrix
+{name}`TauCeti.scatterMatrix` with the centering identity {name}`TauCeti.sum_euclideanQuadForm_sub`
+is in {module}`TauCeti.Analysis.Matrix.Scatter`.
 
 ## Main definitions
 
-* `TauCeti.gaussianNegLogLikelihood x m C`: the Gaussian negative log-likelihood, without its
-  constant term.
+* {forward}`TauCeti.gaussianNegLogLikelihood` applied to $`x`, $`m` and $`C`: the Gaussian negative
+  log-likelihood, without its constant term.
 
 ## Main results
 
-* `TauCeti.gaussianNegLogLikelihood_eq`: the negative log-likelihood centered at the sample mean.
-* `TauCeti.gaussianNegLogLikelihood_finiteMean_le`: the Gaussian negative log-likelihood is
+* {forward}`TauCeti.gaussianNegLogLikelihood_eq`: the negative log-likelihood centered at the sample
+  mean.
+* {forward}`TauCeti.gaussianNegLogLikelihood_finiteMean_le`: the Gaussian negative log-likelihood is
   minimal at the sample mean and the scatter matrix divided by the sample size.
-* `TauCeti.gaussianNegLogLikelihood_finiteMean_eq_iff`: the minimizer is unique.
+* {forward}`TauCeti.gaussianNegLogLikelihood_finiteMean_eq_iff`: the minimizer is unique.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley, 2003,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley, 2003,
   Lemma 3.2.1, Lemma 3.2.2 and Theorem 3.2.1, pp. 68-70.
 
-Adapted from B. Braams, `lean-CKSD` (https://github.com/bjbraams/lean-CKSD).
+Adapted from B. Braams, [lean-CKSD](https://github.com/bjbraams/lean-CKSD).
 -/
 
 public section
@@ -61,9 +66,10 @@ variable {ι d : Type*} [Fintype ι] [Fintype d] [DecidableEq d]
 
 /-! ### The Gaussian negative log-likelihood -/
 
-/-- The negative log-likelihood `(n / 2) log det C + (1 / 2) ∑ᵢ (xᵢ - m)ᵀ C⁻¹ (xᵢ - m)` of a
-finite sample `x` of size `n` under the Gaussian law with mean `m` and covariance matrix `C`,
-without the additive constant `(n d / 2) log (2 π)`. -/
+/-- The negative log-likelihood
+$`\frac{n}{2} \log \det C + \frac{1}{2} \sum_i (x_i - m)^T C^{-1} (x_i - m)` of a finite sample
+{lean}`x` of size $`n` under the Gaussian law with mean {lean}`m` and covariance matrix {lean}`C`,
+without the additive constant $`(n d / 2) \log (2 \pi)`. -/
 noncomputable def gaussianNegLogLikelihood (x : ι → EuclideanSpace ℝ d) (m : EuclideanSpace ℝ d)
     (C : Matrix d d ℝ) : ℝ :=
   Fintype.card ι / 2 * Real.log C.det + (∑ i, euclideanQuadForm C⁻¹ (x i - m)) / 2
@@ -85,9 +91,9 @@ theorem gaussianNegLogLikelihood_eq (x : ι → EuclideanSpace ℝ d) (m : Eucli
   ring
 
 /-- The comparison behind the Gaussian maximum likelihood estimator: for a sample with
-positive definite scatter matrix `A`, sample mean `a`, maximum likelihood covariance estimate
-`S = A / n` and a positive definite `C`, the centered form of the negative log-likelihood at
-`(m, C)` dominates the one at `(a, S)`, with equality only there. -/
+positive definite scatter matrix $`A`, sample mean $`a`, maximum likelihood covariance estimate
+$`S = A / n` and a positive definite {lean}`C`, the centered form of the negative log-likelihood at
+$`(m, C)` dominates the one at $`(a, S)`, with equality only there. -/
 private theorem gaussianNegLogLikelihood_aux (x : ι → EuclideanSpace ℝ d)
     (hS : (scatterMatrix x).PosDef) (m : EuclideanSpace ℝ d) {C : Matrix d d ℝ}
     (hC : C.PosDef) :
@@ -130,10 +136,10 @@ private theorem gaussianNegLogLikelihood_aux (x : ι → EuclideanSpace ℝ d)
   · rintro ⟨h1, h2⟩
     linarith
 
-/-- **The Gaussian maximum likelihood estimator.** For a finite sample whose scatter matrix `A`
-is positive definite, the Gaussian negative log-likelihood is minimized, over all means `m` and
-all positive definite covariance matrices `C`, at the sample mean and the maximum likelihood
-covariance estimate `A / n`. -/
+/-- *The Gaussian maximum likelihood estimator.* For a finite sample whose scatter matrix $`A` is
+positive definite, the Gaussian negative log-likelihood is minimized, over all means {lean}`m` and
+all positive definite covariance matrices {lean}`C`, at the sample mean and the maximum likelihood
+covariance estimate $`A / n`. -/
 theorem gaussianNegLogLikelihood_finiteMean_le (x : ι → EuclideanSpace ℝ d)
     (hS : (scatterMatrix x).PosDef) (m : EuclideanSpace ℝ d) {C : Matrix d d ℝ}
     (hC : C.PosDef) :
@@ -141,10 +147,10 @@ theorem gaussianNegLogLikelihood_finiteMean_le (x : ι → EuclideanSpace ℝ d)
       gaussianNegLogLikelihood x m C :=
   (gaussianNegLogLikelihood_aux x hS m hC).1
 
-/-- **Uniqueness of the Gaussian maximum likelihood estimator.** For a finite sample
-whose scatter matrix `A` is positive definite, the Gaussian negative log-likelihood at a mean `m`
-and a positive definite covariance matrix `C` equals its minimum only if `m` is the sample mean
-and `C` is the maximum likelihood covariance estimate `A / n`. -/
+/-- *Uniqueness of the Gaussian maximum likelihood estimator.* For a finite sample whose scatter
+matrix $`A` is positive definite, the Gaussian negative log-likelihood at a mean {lean}`m` and a
+positive definite covariance matrix {lean}`C` equals its minimum only if {lean}`m` is the sample
+mean and {lean}`C` is the maximum likelihood covariance estimate $`A / n`. -/
 theorem gaussianNegLogLikelihood_finiteMean_eq_iff (x : ι → EuclideanSpace ℝ d)
     (hS : (scatterMatrix x).PosDef) (m : EuclideanSpace ℝ d) {C : Matrix d d ℝ}
     (hC : C.PosDef) :

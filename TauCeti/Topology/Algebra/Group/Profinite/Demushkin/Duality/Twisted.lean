@@ -7,61 +7,72 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Duality.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.TwistedCoefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's duality maps of a Demushkin group with twisted coefficients
 
-Let `G` be an infinite Demushkin group with canonical character `χ = demushkinCharacter hG`, and let
-`I(χ)/pⁱ = TauCeti.ZModTwist χ i` be the twisted coefficients `ℤ/pⁱ` on which `G` acts through `χ`,
-so that `H²(G, I(χ)/pⁱ)` is cyclic of order `pⁱ`
-(`TauCeti.IsDemushkin.isAddCyclic_H2_zModTwist_demushkinCharacter`). For a finite discrete
-`G`-module `M`, Tate's duality maps with these coefficients are
+Let $`G` be an infinite Demushkin group with canonical character $`\chi`, given by
+{name}`TauCeti.demushkinCharacter` applied to $`hG`, and let $`I(\chi)/p^i`, that is
+{name}`TauCeti.ZModTwist` of $`\chi` and $`i` be the twisted coefficients $`\mathbb{Z}/p^i` on which
+$`G` acts through $`\chi`, so that $`H^2(G, I(\chi)/p^i)` is cyclic of order $`p^i`
+({name}`TauCeti.IsDemushkin.isAddCyclic_H2_zModTwist_demushkinCharacter`). For a finite discrete
+$`G`-module $`M`, Tate's duality maps with these coefficients are
 
-`αⱼ : Hʲ(G, M) → Hom(H²⁻ʲ(G, Hom(M, I(χ)/pⁱ)), H²(G, I(χ)/pⁱ))`, `j = 0, 1, 2`,
+$`\alpha_j : H^j(G, M) \to \operatorname{Hom}(H^{2-j}(G, \operatorname{Hom}(M, I(\chi)/p^i)), H^2(G, I(\chi)/p^i))`,
+$`j = 0, 1, 2`,
 
-the cup products with the evaluation pairing (`TauCeti.ContCohomology.dualityMap0`, `dualityMap1`,
-`dualityMap2`). This file proves **Tate's duality at level `pⁱ`**: the three maps are bijective on
-every finite discrete `G`-module `M` killed by `pⁱ`, so that the pairings
+the cup products with the evaluation pairing ({name}`TauCeti.ContCohomology.dualityMap0`,
+{name (full := TauCeti.ContCohomology.dualityMap1)}`dualityMap1`,
+{name (full := TauCeti.ContCohomology.dualityMap2)}`dualityMap2`). This file proves *Tate's duality
+at level $`p^i`*: the three maps are bijective on every finite discrete $`G`-module $`M` killed by
+$`p^i`, so that the pairings
 
-`Hʲ(G, M) × H²⁻ʲ(G, Hom(M, I(χ)/pⁱ)) → H²(G, I(χ)/pⁱ) ≅ ℤ/pⁱ`
+$`H^j(G, M) \times H^{2-j}(G, \operatorname{Hom}(M, I(\chi)/p^i)) \to H^2(G, I(\chi)/p^i) \cong \mathbb{Z}/p^i`
 
 are perfect pairings of finite abelian groups. The argument has three steps.
 
-* **Modules killed by `p`.** Multiplication by `pⁱ⁻¹` is an injective `G`-map
-  `I(χ)/p →+[G] I(χ)/pⁱ` whose range is the `p`-torsion of `I(χ)/pⁱ`, and the induced map
-  `H²(G, I(χ)/p) → H²(G, I(χ)/pⁱ)` is injective, by the prescription property of `χ`, with range
-  the `p`-torsion of the cyclic group `H²(G, I(χ)/pⁱ)`, by counting
-  (`TauCeti.IsDemushkin.exists_explicitCoeff2_mulPow_eq_of_nsmul_eq_zero`). On a module `M`
-  killed by `p`, the internal homs `Hom(M, I(χ)/p)` and `Hom(M, I(χ)/pⁱ)` are therefore
-  identified, and every homomorphism from the `p`-torsion group `H²⁻ʲ(G, Hom(M, I(χ)/p))` to
-  `H²(G, I(χ)/pⁱ)` factors through `H²(G, I(χ)/p)`; so each `αⱼ` at level `pⁱ` is the one at level
-  `p` read through these identifications
-  (`TauCeti.ContCohomology.dualityMap0_bijective_of_injective_of_forall_nsmul_eq_zero` and its
-  companions), and `I(χ)/p` is `𝔽_p` with trivial action, where the duality is
-  `TauCeti.IsDemushkin.dualityMap0_bijective`, `dualityMap1_bijective`, `dualityMap2_bijective`.
-* **Dévissage.** Tate's dévissage over the order of `M` for an infinite pro-`p` group
-  (`TauCeti.IsProP.dualityMap0_bijective_dualityMap1_bijective_dualityMap2_injective`), whose base
-  case is the first step on the trivial modules of order `p`, applies because both `I(χ)/pⁱ` and
-  `H²(G, I(χ)/pⁱ) ≅ ℤ/pⁱ` satisfy Baer's criterion over `ℤ/pⁱ`. It gives `α₀` and `α₁` bijective
-  and `α₂` injective.
-* **Counting.** `α₂` is then bijective by the general count
-  `TauCeti.ContCohomology.dualityMap2_bijective_of_injective_of_addEquiv_zmod`, as both `I(χ)/pⁱ`
-  and `H²(G, I(χ)/pⁱ)` are `ℤ/pⁱ`: `|H²(G, M)| = |H⁰(G, Hom(M, I(χ)/pⁱ))|`, since `α₀` is bijective
-  on the dual module and `M` is its own double dual with values in `I(χ)/pⁱ`.
+* *Modules killed by $`p`.* Multiplication by $`p^{i-1}` is an injective $`G`-map from $`I(\chi)/p`
+  to $`I(\chi)/p^i` whose range is the $`p`-torsion of $`I(\chi)/p^i`, and the induced map
+  $`H^2(G, I(\chi)/p) \to H^2(G, I(\chi)/p^i)` is injective, by the prescription property of
+  $`\chi`, with range the $`p`-torsion of the cyclic group $`H^2(G, I(\chi)/p^i)`, by counting
+  ({name}`TauCeti.IsDemushkin.exists_explicitCoeff2_mulPow_eq_of_nsmul_eq_zero`). On a module $`M`
+  killed by $`p`, the internal homs $`\operatorname{Hom}(M, I(\chi)/p)` and
+  $`\operatorname{Hom}(M, I(\chi)/p^i)` are therefore identified, and every homomorphism from the
+  $`p`-torsion group $`H^{2-j}(G, \operatorname{Hom}(M, I(\chi)/p))` to $`H^2(G, I(\chi)/p^i)`
+  factors through $`H^2(G, I(\chi)/p)`; so each $`\alpha_j` at level $`p^i` is the one at level $`p`
+  read through these identifications
+  ({name}`TauCeti.ContCohomology.dualityMap0_bijective_of_injective_of_forall_nsmul_eq_zero` and its
+  companions), and $`I(\chi)/p` is $`\mathbb{F}_p` with trivial action, where the duality is
+  {name}`TauCeti.IsDemushkin.dualityMap0_bijective`,
+  {name (full := TauCeti.IsDemushkin.dualityMap1_bijective)}`dualityMap1_bijective`,
+  {name (full := TauCeti.IsDemushkin.dualityMap2_bijective)}`dualityMap2_bijective`.
+* *Dévissage.* Tate's dévissage over the order of $`M` for an infinite pro-$`p` group
+  ({name}`TauCeti.IsProP.dualityMap0_bijective_dualityMap1_bijective_dualityMap2_injective`), whose
+  base case is the first step on the trivial modules of order $`p`, applies because both
+  $`I(\chi)/p^i` and $`H^2(G, I(\chi)/p^i) \cong \mathbb{Z}/p^i` satisfy Baer's criterion over
+  $`\mathbb{Z}/p^i`. It gives $`\alpha_0` and $`\alpha_1` bijective and $`\alpha_2` injective.
+* *Counting.* $`\alpha_2` is then bijective by the general count
+  {name}`TauCeti.ContCohomology.dualityMap2_bijective_of_injective_of_addEquiv_zmod`, as both
+  $`I(\chi)/p^i` and $`H^2(G, I(\chi)/p^i)` are $`\mathbb{Z}/p^i`:
+  $`|H^2(G, M)| = |H^0(G, \operatorname{Hom}(M, I(\chi)/p^i))|`, since $`\alpha_0` is bijective on
+  the dual module and $`M` is its own double dual with values in $`I(\chi)/p^i`.
 
 ## Main results
 
-* `TauCeti.IsDemushkin.dualityMap0_zModTwist_bijective`,
-  `TauCeti.IsDemushkin.dualityMap1_zModTwist_bijective`,
-  `TauCeti.IsDemushkin.dualityMap2_zModTwist_bijective`: **Tate's duality at level `pⁱ`**: for an
-  infinite Demushkin group and a finite discrete `G`-module `M` killed by `pⁱ`, Tate's duality maps
-  with coefficients `I(χ)/pⁱ` are bijective.
+* {forward}`TauCeti.IsDemushkin.dualityMap0_zModTwist_bijective`,
+  {forward}`TauCeti.IsDemushkin.dualityMap1_zModTwist_bijective`,
+  {forward}`TauCeti.IsDemushkin.dualityMap2_zModTwist_bijective`: *Tate's duality at level $`p^i`*:
+  for an infinite Demushkin group and a finite discrete $`G`-module $`M` killed by $`p^i`, Tate's
+  duality maps with coefficients $`I(\chi)/p^i` are bijective.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2.
 -/
 
 public section
@@ -83,22 +94,24 @@ namespace IsDemushkin
 
 include hG
 
-/-! ### Modules killed by `p`: reduction to the duality at `𝔽_p` -/
+/-! ### Modules killed by $`p`: reduction to the duality at $`\mathbb{F}_p` -/
 
 section KilledByP
 
 variable {i : ℕ} (hi : 0 < i)
 include hi in
 omit [Infinite G] in
-/-- The `p`-torsion of `I(χ)/pⁱ` is the image of `I(χ)/p` under multiplication by `pⁱ⁻¹`, in the
-form the transport along `mulPow` consumes. -/
+/-- The {lean}`p`-torsion of $`I(\chi)/p^i` is the image of $`I(\chi)/p` under multiplication by
+$`p^{i-1}`, in the form the transport along {name (full := TauCeti.ZModTwist.mulPow)}`mulPow`
+consumes. -/
 private theorem exists_mulPow_eq (y : ZModTwist (demushkinCharacter hG) i) (hy : p • y = 0) :
     ∃ x, ZModTwist.mulPow (demushkinCharacter hG) (Nat.add_sub_cancel' hi) x = y :=
   ZModTwist.exists_mulPow_eq_of_nsmul_eq_zero _ _ (by rwa [pow_one])
 
 include hi in
-/-- The `p`-torsion of `H²(G, I(χ)/pⁱ)` is the image of `H²(G, I(χ)/p)` under multiplication by
-`pⁱ⁻¹`, in the form the transport along `mulPow` consumes. -/
+/-- The {lean}`p`-torsion of $`H^2(G, I(\chi)/p^i)` is the image of $`H^2(G, I(\chi)/p)` under
+multiplication by $`p^{i-1}`, in the form the transport along
+{name (full := TauCeti.ZModTwist.mulPow)}`mulPow` consumes. -/
 private theorem exists_explicitCoeff2_mulPow_eq (y : H2 G (ZModTwist (demushkinCharacter hG) i))
     (hy : p • y = 0) :
     ∃ x, explicitCoeff2 G (ZModTwist (demushkinCharacter hG) 1)
@@ -111,7 +124,8 @@ variable (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
 
 include hM
 
-/-- The three duality maps at the bottom level `I(χ)/p`, which is `𝔽_p` with trivial action. -/
+/-- The three duality maps at the bottom level $`I(\chi)/p`, which is $`\mathbb{F}_p` with trivial
+action. -/
 private theorem dualityMap_zModTwist_one_bijective :
     Function.Bijective (dualityMap0 G M (ZModTwist (demushkinCharacter hG) 1)) ∧
       Function.Bijective (dualityMap1 G M (ZModTwist (demushkinCharacter hG) 1)) ∧
@@ -137,10 +151,11 @@ private theorem dualityMap_zModTwist_one_bijective :
 
 include hi
 
-/-- **Tate's duality maps with coefficients `I(χ)/pⁱ` on a module killed by `p`**, `i ≥ 1`: the
-three maps are bijective, since they are the duality maps at level `p` read through the
-identification of `Hom(M, I(χ)/p)` with `Hom(M, I(χ)/pⁱ)` and of `H²(G, I(χ)/p)` with the
-`p`-torsion of `H²(G, I(χ)/pⁱ)`. This is the base case of the dévissage over the order of `M`. -/
+/-- *Tate's duality maps with coefficients $`I(\chi)/p^i` on a module killed by {lean}`p`*,
+$`i \ge 1`: the three maps are bijective, since they are the duality maps at level {lean}`p` read
+through the identification of $`\operatorname{Hom}(M, I(\chi)/p)` with
+$`\operatorname{Hom}(M, I(\chi)/p^i)` and of $`H^2(G, I(\chi)/p)` with the {lean}`p`-torsion of
+$`H^2(G, I(\chi)/p^i)`. This is the base case of the dévissage over the order of {lean}`M`. -/
 private theorem dualityMap_zModTwist_bijective_of_nsmul_eq_zero :
     Function.Bijective (dualityMap0 G M (ZModTwist (demushkinCharacter hG) i)) ∧
       Function.Bijective (dualityMap1 G M (ZModTwist (demushkinCharacter hG) i)) ∧
@@ -160,14 +175,15 @@ private theorem dualityMap_zModTwist_bijective_of_nsmul_eq_zero :
 
 end KilledByP
 
-/-! ### Dévissage over the order of `M` and the duality at level `pⁱ` -/
+/-! ### Dévissage over the order of $`M` and the duality at level $`p^i` -/
 
 section Devissage
 
 variable (i : ℕ)
 
-/-- On a module of order `p` killed by `pⁱ`, the three duality maps with coefficients `I(χ)/pⁱ` are
-bijective, in the weaker form the dévissage consumes. For `i = 0` no such module exists. -/
+/-- On a module of order {lean}`p` killed by $`p^i`, the three duality maps with coefficients
+$`I(\chi)/p^i` are bijective, in the weaker form the dévissage consumes. For $`i = 0` no such module
+exists. -/
 private theorem dualityMap_zModTwist_of_natCard_eq (A : Type u) [AddCommGroup A]
     [TopologicalSpace A] [DiscreteTopology A] [DistribMulAction G A] [ContinuousSMul G A]
     [Finite A] (hA : Nat.card A = p) (hAi : ∀ a : A, p ^ i • a = 0) :
@@ -188,11 +204,12 @@ variable (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
 
 include hM
 
-/-- **The dévissage of Tate's duality maps at level `pⁱ`.** On every finite discrete `G`-module `M`
-killed by `pⁱ`, `α₀` and `α₁` are bijective and `α₂` is injective: the dévissage
-`TauCeti.IsProP.dualityMap0_bijective_dualityMap1_bijective_dualityMap2_injective` of an infinite
-pro-`p` group, with `n = pⁱ` and `N = I(χ)/pⁱ`, whose Baer hypotheses hold because `I(χ)/pⁱ` and
-`H²(G, I(χ)/pⁱ)` are both `ℤ/pⁱ`. -/
+/-- *The dévissage of Tate's duality maps at level $`p^i`.* On every finite discrete
+{lean}`G`-module {lean}`M` killed by $`p^i`, $`\alpha_0` and $`\alpha_1` are bijective and
+$`\alpha_2` is injective: the dévissage
+{name}`TauCeti.IsProP.dualityMap0_bijective_dualityMap1_bijective_dualityMap2_injective` of an
+infinite pro-{lean}`p` group, with $`n = p^i` and $`N = I(\chi)/p^i`, whose Baer hypotheses hold
+because $`I(\chi)/p^i` and $`H^2(G, I(\chi)/p^i)` are both $`\mathbb{Z}/p^i`. -/
 private theorem dualityMap_zModTwist_devissage :
     Function.Bijective (dualityMap0 G M (ZModTwist (demushkinCharacter hG) i)) ∧
       Function.Bijective (dualityMap1 G M (ZModTwist (demushkinCharacter hG) i)) ∧
@@ -202,27 +219,30 @@ private theorem dualityMap_zModTwist_devissage :
     (fun A _ _ _ _ _ _ hA _ hAi ↦ hG.dualityMap_zModTwist_of_natCard_eq i A hA hAi) M
     (fun m ↦ ⟨i, hM m⟩) hM
 
-/-- **Tate's duality map `α₀` of an infinite Demushkin group with coefficients `I(χ)/pⁱ` is
-bijective** on every finite discrete `G`-module `M` killed by `pⁱ`:
-`H⁰(G, M) × H²(G, Hom(M, I(χ)/pⁱ)) → H²(G, I(χ)/pⁱ)` is a perfect pairing. Injectivity is the
-general `TauCeti.IsProP.dualityMap0_injective`, from the co-effaceability of `H⁰`. -/
+/-- *Tate's duality map $`\alpha_0` of an infinite Demushkin group with coefficients $`I(\chi)/p^i`
+is bijective* on every finite discrete {lean}`G`-module {lean}`M` killed by $`p^i`:
+$`H^0(G, M) \times H^2(G, \operatorname{Hom}(M, I(\chi)/p^i)) \to H^2(G, I(\chi)/p^i)` is a perfect
+pairing. Injectivity is the general {name}`TauCeti.IsProP.dualityMap0_injective`, from the
+co-effaceability of $`H^0`. -/
 theorem dualityMap0_zModTwist_bijective :
     Function.Bijective (dualityMap0 G M (ZModTwist (demushkinCharacter hG) i)) :=
   (hG.dualityMap_zModTwist_devissage i M hM).1
 
-/-- **Tate's duality map `α₁` of an infinite Demushkin group with coefficients `I(χ)/pⁱ` is
-bijective** on every finite discrete `G`-module `M` killed by `pⁱ`:
-`H¹(G, M) × H¹(G, Hom(M, I(χ)/pⁱ)) → H²(G, I(χ)/pⁱ)` is a perfect pairing. -/
+/-- *Tate's duality map $`\alpha_1` of an infinite Demushkin group with coefficients $`I(\chi)/p^i`
+is bijective* on every finite discrete {lean}`G`-module {lean}`M` killed by $`p^i`:
+$`H^1(G, M) \times H^1(G, \operatorname{Hom}(M, I(\chi)/p^i)) \to H^2(G, I(\chi)/p^i)` is a perfect
+pairing. -/
 theorem dualityMap1_zModTwist_bijective :
     Function.Bijective (dualityMap1 G M (ZModTwist (demushkinCharacter hG) i)) :=
   (hG.dualityMap_zModTwist_devissage i M hM).2.1
 
-/-- **Tate's duality map `α₂` of an infinite Demushkin group with coefficients `I(χ)/pⁱ` is
-bijective** on every finite discrete `G`-module `M` killed by `pⁱ`:
-`H²(G, M) × H⁰(G, Hom(M, I(χ)/pⁱ)) → H²(G, I(χ)/pⁱ)` is a perfect pairing. It is injective by the
-dévissage and bijective by counting
-(`TauCeti.ContCohomology.dualityMap2_bijective_of_injective_of_addEquiv_zmod`), since `α₀` is
-bijective on `Hom(M, I(χ)/pⁱ)` and both `I(χ)/pⁱ` and `H²(G, I(χ)/pⁱ)` are `ℤ/pⁱ`. -/
+/-- *Tate's duality map $`\alpha_2` of an infinite Demushkin group with coefficients $`I(\chi)/p^i`
+is bijective* on every finite discrete {lean}`G`-module {lean}`M` killed by $`p^i`:
+$`H^2(G, M) \times H^0(G, \operatorname{Hom}(M, I(\chi)/p^i)) \to H^2(G, I(\chi)/p^i)` is a perfect
+pairing. It is injective by the dévissage and bijective by counting
+({name}`TauCeti.ContCohomology.dualityMap2_bijective_of_injective_of_addEquiv_zmod`), since
+$`\alpha_0` is bijective on $`\operatorname{Hom}(M, I(\chi)/p^i)` and both $`I(\chi)/p^i` and
+$`H^2(G, I(\chi)/p^i)` are $`\mathbb{Z}/p^i`. -/
 theorem dualityMap2_zModTwist_bijective :
     Function.Bijective (dualityMap2 G M (ZModTwist (demushkinCharacter hG) i)) := by
   have : NeZero (p ^ i) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩

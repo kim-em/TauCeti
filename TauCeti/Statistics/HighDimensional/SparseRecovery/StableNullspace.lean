@@ -6,47 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Statistics.HighDimensional.SparseRecovery.Nullspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null space properties and stable recovery by basis pursuit
 
-For a design `X : Matrix m ι ℝ` acting on `EuclideanSpace ℝ ι`, this file develops the null space
-properties of compressive sensing beyond exact recovery.
+For a design {forward_lean}`(X : Matrix m ι ℝ)` acting on {forward_lean}`EuclideanSpace ℝ ι`, this
+file develops the null space properties of compressive sensing beyond exact recovery.
 
-* If `X` has the restricted nullspace property for every set of at most `s` coordinates and
-  `2s ≤ |ι|`, then `X` has at least `2s` rows: every `2s`-sparse kernel vector vanishes, so any
-  `2s` columns are linearly independent.
-* The *stable* null space property with constant `ρ` asks `‖v_S‖₁ ≤ ρ ‖v_{Sᶜ}‖₁` for every
-  kernel vector `v`. For `-1 ≤ ρ < 1` it is equivalent to the comparison inequality
-  `‖z - x‖₁ ≤ (1 + ρ)/(1 - ρ) (‖z‖₁ - ‖x‖₁ + 2 ‖x_{Sᶜ}‖₁)` for all `x`, `z` with the same
-  measurements, and it makes basis pursuit stable: a basis pursuit solution `x♯` for `y = X x`
-  satisfies `‖x - x♯‖₁ ≤ 2 (1 + ρ)/(1 - ρ) σ_s(x)₁`.
-* The restricted nullspace property for `S` gives the stable property for `S` with some
-  `0 ≤ ρ < 1`, by compactness of the Euclidean unit sphere of the kernel; conversely the stable
-  property with `ρ < 1` gives the restricted nullspace property.
+* If $`X` has the restricted nullspace property for every set of at most $`s` coordinates and
+  $`2s \le |\iota|`, then $`X` has at least $`2s` rows: every $`2s`-sparse kernel vector vanishes,
+  so any $`2s` columns are linearly independent.
+* The _stable_ null space property with constant $`\rho` asks $`\|v_S\|_1 \le \rho \|v_{S^c}\|_1`
+  for every kernel vector $`v`. For $`-1 \le \rho < 1` it is equivalent to the comparison inequality
+  $`\|z - x\|_1 \le \frac{1 + \rho}{1 - \rho} (\|z\|_1 - \|x\|_1 + 2 \|x_{S^c}\|_1)` for all $`x`,
+  $`z` with the same measurements, and it makes basis pursuit stable: a basis pursuit solution
+  $`x^\sharp` for $`y = X x` satisfies
+  $`\|x - x^\sharp\|_1 \le 2 \frac{1 + \rho}{1 - \rho} \sigma_s(x)_1`.
+* The restricted nullspace property for $`S` gives the stable property for $`S` with some
+  $`0 \le \rho < 1`, by compactness of the Euclidean unit sphere of the kernel; conversely the
+  stable property with $`\rho < 1` gives the restricted nullspace property.
 
 ## Main definitions
 
-* `Matrix.HasStableNullspace X S ρ`: `‖v_S‖₁ ≤ ρ ‖v_{Sᶜ}‖₁` for every `v` with `X v = 0`.
+* {forward}`Matrix.HasStableNullspace` for $`X`, $`S` and $`\rho`:
+  $`\|v_S\|_1 \le \rho \|v_{S^c}\|_1` for every $`v` with $`X v = 0`.
 
 ## Main results
 
-* `Matrix.eq_zero_of_hasRestrictedNullspace`: under the restricted nullspace property for all
-  sets of at most `s` coordinates, a kernel vector supported on at most `2s` coordinates is `0`.
-* `Matrix.two_mul_le_of_hasRestrictedNullspace`: then `2s ≤ |m|` when `2s ≤ |ι|`.
-* `Matrix.hasStableNullspace_iff`: the comparison inequality.
-* `Matrix.restrictedL1Norm_sub_le_of_hasStableNullspace`: stability of basis pursuit.
-* `Matrix.exists_hasStableNullspace`: the restricted nullspace property gives the stable one.
-* `Matrix.HasStableNullspace.hasRestrictedNullspace`: and conversely for `ρ < 1`.
+* {forward}`Matrix.eq_zero_of_hasRestrictedNullspace`: under the restricted nullspace property for
+  all sets of at most $`s` coordinates, a kernel vector supported on at most $`2s` coordinates is
+  $`0`.
+* {forward}`Matrix.two_mul_le_of_hasRestrictedNullspace`: then $`2s \le |m|` when $`2s \le |\iota|`.
+* {forward}`Matrix.hasStableNullspace_iff`: the comparison inequality.
+* {forward}`Matrix.restrictedL1Norm_sub_le_of_hasStableNullspace`: stability of basis pursuit.
+* {forward}`Matrix.exists_hasStableNullspace`: the restricted nullspace property gives the stable
+  one.
+* {forward}`Matrix.HasStableNullspace.hasRestrictedNullspace`: and conversely for $`\rho < 1`.
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Birkhäuser,
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Birkhäuser,
   2013, Theorem 2.13 and the remark after it (p. 49), Definition 4.11, Theorems 4.12 and 4.14,
   Lemma 4.15 and Remark 4.16 (pp. 83–85).
-* The comparison inequality uses `EuclideanSpace.restrictedL1Norm_compl_sub_le`, adapted from
-  `restrictedL1_compl_sub_le` in `NASC/SparseRecovery/NullSpaceProperty.lean` of
-  https://github.com/bjbraams/lean-NASC.
+* The comparison inequality uses {name}`EuclideanSpace.restrictedL1Norm_compl_sub_le`, adapted from
+  the source's lemma bounding the restricted $`\ell^1` norm on the complement of a difference in the
+  file NASC/SparseRecovery/NullSpaceProperty.lean of https://github.com/bjbraams/lean-NASC.
 -/
 
 public section
@@ -61,8 +68,8 @@ variable {m ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### The minimal number of measurements -/
 
-/-- Under the restricted nullspace property for every set of at most `s` coordinates, a kernel
-vector of `X` that vanishes outside a set of at most `2s` coordinates is `0`. -/
+/-- Under the restricted nullspace property for every set of at most {lean}`s` coordinates, a kernel
+vector of {lean}`X` that vanishes outside a set of at most $`2s` coordinates is $`0`. -/
 theorem eq_zero_of_hasRestrictedNullspace {X : Matrix m ι ℝ} {s : ℕ}
     (hX : ∀ S : Finset ι, #S ≤ s → X.HasRestrictedNullspace S) {v : EuclideanSpace ℝ ι}
     (hXv : toEuclideanLin X v = 0) {T : Finset ι} (hT : #T ≤ 2 * s) (hvT : ∀ j ∉ T, v j = 0) :
@@ -80,8 +87,8 @@ theorem eq_zero_of_hasRestrictedNullspace {X : Matrix m ι ℝ} {s : ℕ}
   · exact (hasRestrictedNullspace_def X S₁).1 (hX S₁ hS₁s) v hXv (h₁ ▸ h)
   · exact (hasRestrictedNullspace_def X (T \ S₁)).1 (hX (T \ S₁) hS₂s) v hXv (h₂ ▸ h)
 
-/-- **At least `2s` measurements.** If `X` has the restricted nullspace property for every set
-of at most `s` coordinates and `2s ≤ |ι|`, then `X` has at least `2s` rows. -/
+/-- *At least $`2s` measurements.* If {lean}`X` has the restricted nullspace property for every set
+of at most {lean}`s` coordinates and $`2s \le |\iota|`, then {lean}`X` has at least $`2s` rows. -/
 theorem two_mul_le_of_hasRestrictedNullspace [Fintype m] {X : Matrix m ι ℝ} {s : ℕ}
     (hsN : 2 * s ≤ Fintype.card ι)
     (hX : ∀ S : Finset ι, #S ≤ s → X.HasRestrictedNullspace S) : 2 * s ≤ Fintype.card m := by
@@ -108,13 +115,14 @@ theorem two_mul_le_of_hasRestrictedNullspace [Fintype m] {X : Matrix m ι ℝ} {
 
 /-! ### The stable null space property -/
 
-/-- The **stable null space property** of `X` with respect to `S` with constant `ρ`:
-`‖v_S‖₁ ≤ ρ ‖v_{Sᶜ}‖₁` for every `v` with `X v = 0`. -/
+/-- The *stable null space property* of {lean}`X` with respect to {lean}`S` with constant {lean}`ρ`:
+$`\|v_S\|_1 \le \rho \|v_{S^c}\|_1` for every $`v` with $`X v = 0`. -/
 def HasStableNullspace (X : Matrix m ι ℝ) (S : Finset ι) (ρ : ℝ) : Prop :=
   ∀ v : EuclideanSpace ℝ ι, toEuclideanLin X v = 0 →
     v.restrictedL1Norm S ≤ ρ * v.restrictedL1Norm Sᶜ
 
-/-- The stable null space property says `‖v_S‖₁ ≤ ρ ‖v_{Sᶜ}‖₁` for every kernel vector. -/
+/-- The stable null space property says $`\|v_S\|_1 \le \rho \|v_{S^c}\|_1` for every kernel vector.
+-/
 theorem hasStableNullspace_def (X : Matrix m ι ℝ) (S : Finset ι) (ρ : ℝ) :
     X.HasStableNullspace S ρ ↔ ∀ v : EuclideanSpace ℝ ι, toEuclideanLin X v = 0 →
       v.restrictedL1Norm S ≤ ρ * v.restrictedL1Norm Sᶜ :=
@@ -125,7 +133,7 @@ theorem HasStableNullspace.mono {X : Matrix m ι ℝ} {S : Finset ι} {ρ ρ' : 
     (h : X.HasStableNullspace S ρ) (hρ : ρ ≤ ρ') : X.HasStableNullspace S ρ' :=
   fun v hv ↦ (h v hv).trans (mul_le_mul_of_nonneg_right hρ (v.restrictedL1Norm_nonneg _))
 
-/-- The stable null space property with a constant `ρ < 1` gives the restricted nullspace
+/-- The stable null space property with a constant $`\rho < 1` gives the restricted nullspace
 property. -/
 theorem HasStableNullspace.hasRestrictedNullspace {X : Matrix m ι ℝ} {S : Finset ι} {ρ : ℝ}
     (h : X.HasStableNullspace S ρ) (hρ : ρ < 1) : X.HasRestrictedNullspace S := by
@@ -140,9 +148,10 @@ theorem HasStableNullspace.hasRestrictedNullspace {X : Matrix m ι ℝ} {S : Fin
   ext j
   exact hu j (mem_univ j)
 
-/-- **The comparison inequality.** For `-1 ≤ ρ < 1`, the stable null space property for `S`
-with constant `ρ` holds iff `‖z - x‖₁ ≤ (1 + ρ)/(1 - ρ) (‖z‖₁ - ‖x‖₁ + 2 ‖x_{Sᶜ}‖₁)` for all `x`,
-`z` with `X z = X x`. -/
+/-- *The comparison inequality.* For $`-1 \le \rho < 1`, the stable null space property for
+{lean}`S` with constant {lean}`ρ` holds iff
+$`\|z - x\|_1 \le \frac{1 + \rho}{1 - \rho} (\|z\|_1 - \|x\|_1 + 2 \|x_{S^c}\|_1)` for all $`x`,
+$`z` with $`X z = X x`. -/
 theorem hasStableNullspace_iff {X : Matrix m ι ℝ} {S : Finset ι} {ρ : ℝ} (hρ1 : -1 ≤ ρ)
     (hρ : ρ < 1) :
     X.HasStableNullspace S ρ ↔
@@ -166,9 +175,10 @@ theorem hasStableNullspace_iff {X : Matrix m ι ℝ} {S : Finset ι} {ρ : ℝ} 
     rw [← v.restrictedL1Norm_add_restrictedL1Norm_compl S] at hcmp
     linarith
 
-/-- **Stability of basis pursuit.** If `X` has the stable null space property with constant
-`-1 ≤ ρ < 1` for every set of at most `s` coordinates, then every basis pursuit solution `x♯` for
-the measurements `X x` satisfies `‖x - x♯‖₁ ≤ 2 (1 + ρ)/(1 - ρ) σ_s(x)₁`. -/
+/-- *Stability of basis pursuit.* If {lean}`X` has the stable null space property with constant
+$`-1 \le \rho < 1` for every set of at most {lean}`s` coordinates, then every basis pursuit solution
+$`x^\sharp` for the measurements $`X x` satisfies
+$`\|x - x^\sharp\|_1 \le 2 \frac{1 + \rho}{1 - \rho} \sigma_s(x)_1`. -/
 theorem restrictedL1Norm_sub_le_of_hasStableNullspace {X : Matrix m ι ℝ} {s : ℕ} {ρ : ℝ}
     (hρ1 : -1 ≤ ρ) (hρ : ρ < 1) (hX : ∀ S : Finset ι, #S ≤ s → X.HasStableNullspace S ρ)
     (x xs : EuclideanSpace ℝ ι) (hxs : X.IsBasisPursuitSolution (toEuclideanLin X x) xs) :
@@ -183,8 +193,8 @@ theorem restrictedL1Norm_sub_le_of_hasStableNullspace {X : Matrix m ι ℝ} {s :
     (b := xs.restrictedL1Norm univ - x.restrictedL1Norm univ + 2 * x.restrictedL1Norm Tᶜ)
     (c := 2 * x.restrictedL1Norm Tᶜ) (by linarith) hcoef) (by ring))
 
-/-- **From exact to stable recovery.** The restricted nullspace property for `S` gives the
-stable null space property for `S` with some constant `0 ≤ ρ < 1`. -/
+/-- *From exact to stable recovery.* The restricted nullspace property for {lean}`S` gives the
+stable null space property for {lean}`S` with some constant $`0 \le \rho < 1`. -/
 theorem exists_hasStableNullspace {X : Matrix m ι ℝ} {S : Finset ι}
     (hX : X.HasRestrictedNullspace S) : ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ X.HasStableNullspace S ρ := by
   -- the ratio `‖v_S‖₁ / ‖v_{Sᶜ}‖₁` on the Euclidean unit sphere of the kernel

@@ -7,30 +7,34 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean coordinates for positive-definite real Clifford forms
 
 The positive-definite real Clifford form is the squared Euclidean norm after passing between
 function and Euclidean-space coordinates. Consequently, its unit quadric is identified with the
-Euclidean unit sphere, and its isometries are linear isometries of `EuclideanSpace ℝ (Fin n)`
-with the same determinant.
+Euclidean unit sphere, and its isometries are linear isometries of
+{forward_lean}`EuclideanSpace ℝ (Fin n)` with the same determinant.
 
 ## Main definitions
 
-* `TauCeti.realCliffordIsometryEquivEuclidean`: an isometry of `realCliffordForm n 0` as a linear
-  isometry of `EuclideanSpace ℝ (Fin n)`.
+* {forward}`TauCeti.realCliffordIsometryEquivEuclidean`: an isometry of
+  {forward_lean (ns := TauCeti)}`realCliffordForm n 0` as a linear isometry of
+  {forward_lean}`EuclideanSpace ℝ (Fin n)`.
 
 ## Main results
 
-* `TauCeti.realCliffordForm_zero_euclideanSpaceEquiv_eq_norm_sq` identifies the positive-definite
-  real Clifford form with the squared Euclidean norm in Euclidean coordinates.
-* `TauCeti.norm_euclideanSpaceEquiv_symm_eq_one_of_realCliffordForm_zero_eq_one` sends
+* {forward}`TauCeti.realCliffordForm_zero_euclideanSpaceEquiv_eq_norm_sq` identifies the
+  positive-definite real Clifford form with the squared Euclidean norm in Euclidean coordinates.
+* {forward}`TauCeti.norm_euclideanSpaceEquiv_symm_eq_one_of_realCliffordForm_zero_eq_one` sends
   unit-quadric vectors to Euclidean unit vectors.
-* `TauCeti.realCliffordForm_zero_euclideanSpaceEquiv_eq_one` sends Euclidean unit vectors to the
-  unit quadric.
-* `TauCeti.det_realCliffordIsometryEquivEuclidean`: the determinant of an isometry is the same
-  in both coordinate systems.
+* {forward}`TauCeti.realCliffordForm_zero_euclideanSpaceEquiv_eq_one` sends Euclidean unit vectors
+  to the unit quadric.
+* {forward}`TauCeti.det_realCliffordIsometryEquivEuclidean`: the determinant of an isometry is the
+  same in both coordinate systems.
 -/
 
 public section
@@ -70,8 +74,9 @@ theorem realCliffordForm_zero_euclideanSpaceEquiv_eq_one {n : ℕ}
     simpa only [mem_sphere, dist_zero_right] using u.property
   rw [hu, one_pow]
 
-/-- An isometry `f` of the positive-definite form `realCliffordForm n 0` on `Fin n → ℝ`, read as
-a linear isometry of `EuclideanSpace ℝ (Fin n)`: it applies `f` to coordinates. -/
+/-- An isometry {lean}`f` of the positive-definite form {lean}`realCliffordForm n 0` on
+{lean}`Fin n → ℝ`, read as a linear isometry of {lean}`EuclideanSpace ℝ (Fin n)`: it applies
+{lean}`f` to coordinates. -/
 noncomputable def realCliffordIsometryEquivEuclidean {n : ℕ}
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0)) :
     EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n) where
@@ -90,8 +95,8 @@ theorem realCliffordIsometryEquivEuclidean_apply {n : ℕ}
     realCliffordIsometryEquivEuclidean f (WithLp.toLp 2 v) = WithLp.toLp 2 (f v) :=
   (rfl)
 
-/-- The determinant of an isometry read on `EuclideanSpace ℝ (Fin n)` is its determinant on
-`Fin n → ℝ`. -/
+/-- The determinant of an isometry read on {lean}`EuclideanSpace ℝ (Fin n)` is its determinant on
+{lean}`Fin n → ℝ`. -/
 @[simp]
 theorem det_realCliffordIsometryEquivEuclidean {n : ℕ}
     (f : (realCliffordForm n 0).IsometryEquiv (realCliffordForm n 0)) :

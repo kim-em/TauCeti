@@ -6,21 +6,28 @@ Authors: Codex
 module
 
 public import TauCeti.Statistics.Learning.Risk.RegressionFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bayes classifier risk
 
-The plug-in rule `bayesClassifier` thresholds a real-valued score at one half, and
-`bayesClassifier_preimage_true` identifies its positive prediction set.
-For an `IsRegressionFunction`, `classificationError_bayesClassifier` computes the
-risk of this rule via the conditional error integral. The excess-risk identity
-`classificationError_sub_bayesClassifier` weights disagreement with the rule by the
-conditional label margin, giving the comparison `classificationError_bayesClassifier_le` and the
-absolute score error bound `classificationError_bayesClassifier_sub_bayesClassifier_le`.
+The plug-in rule {forward_lean (ns := TauCeti)}`bayesClassifier` thresholds a real-valued score at
+one half, and
+{forward (full := TauCeti.bayesClassifier_preimage_true)}`bayesClassifier_preimage_true` identifies
+its positive prediction set. For an {name}`TauCeti.IsRegressionFunction`,
+{forward (full := TauCeti.classificationError_bayesClassifier)}`classificationError_bayesClassifier`
+computes the risk of this rule via the conditional error integral. The excess-risk identity
+{forward (full := TauCeti.classificationError_sub_bayesClassifier)}`classificationError_sub_bayesClassifier`
+weights disagreement with the rule by the conditional label margin, giving the comparison
+{forward (full := TauCeti.classificationError_bayesClassifier_le)}`classificationError_bayesClassifier_le`
+and the absolute score error bound
+{forward (full := TauCeti.classificationError_bayesClassifier_sub_bayesClassifier_le)}`classificationError_bayesClassifier_sub_bayesClassifier_le`.
 
 ## References
 
-* L. Devroye, L. Györfi, G. Lugosi, *A Probabilistic Theory of Pattern Recognition*
+* L. Devroye, L. Györfi, G. Lugosi, _A Probabilistic Theory of Pattern Recognition_
   (1996), Theorems 2.1 and 2.2.
 -/
 
@@ -33,24 +40,24 @@ namespace TauCeti
 variable {X : Type*}
 
 open Classical in
-/-- Predict `true` when the score is at least one half, including at ties. -/
+/-- Predict {name}`true` when the score is at least one half, including at ties. -/
 noncomputable def bayesClassifier (η : X → ℝ) (x : X) : Bool :=
   decide (1 / 2 ≤ η x)
 
 open Classical in
-/-- The Boolean value of `bayesClassifier` decides the half-threshold comparison.
-Intentionally not a simp lemma: the threshold iff lemmas are the `@[simp]` normal form. -/
+/-- The Boolean value of {name}`bayesClassifier` decides the half-threshold comparison.
+Intentionally not a simp lemma: the threshold iff lemmas are the {attr}`@[simp]` normal form. -/
 theorem bayesClassifier_apply (η : X → ℝ) (x : X) :
     bayesClassifier η x = decide (1 / 2 ≤ η x) := by rw [bayesClassifier]
 
 variable {η : X → ℝ} {x : X}
 
-/-- The Bayes classifier predicts `true` exactly at or above the half threshold. -/
+/-- The Bayes classifier predicts {name}`true` exactly at or above the half threshold. -/
 @[simp]
 theorem bayesClassifier_eq_true_iff : bayesClassifier η x = true ↔ 1 / 2 ≤ η x := by
   rw [bayesClassifier_apply, decide_eq_true_iff]
 
-/-- The Bayes classifier predicts `false` exactly below the half threshold. -/
+/-- The Bayes classifier predicts {name}`false` exactly below the half threshold. -/
 @[simp]
 theorem bayesClassifier_eq_false_iff : bayesClassifier η x = false ↔ η x < 1 / 2 := by
   rw [← Bool.eq_false_eq_not_eq_true, bayesClassifier_eq_true_iff, not_le]
@@ -151,10 +158,10 @@ theorem classificationError_bayesClassifier_le (hη : IsRegressionFunction P η)
     _ = classificationError P g := by
       simp only [classificationError_def, measureReal_def, measure_toMeasurable, E]
 
-/-- The excess `classificationError` of the plug-in rule `bayesClassifier ηhat` is at most twice
-its integrated absolute score error. Only the half-threshold set of `ηhat` needs to be measurable,
-and its absolute error relative to the regression function `η` must be integrable under the feature
-marginal (Devroye–Györfi–Lugosi, Theorem 2.2). -/
+/-- The excess {name}`classificationError` of the plug-in rule {lean}`bayesClassifier ηhat` is at
+most twice its integrated absolute score error. Only the half-threshold set of {lean}`ηhat` needs to
+be measurable, and its absolute error relative to the regression function {lean}`η` must be
+integrable under the feature marginal (Devroye–Györfi–Lugosi, Theorem 2.2). -/
 theorem classificationError_bayesClassifier_sub_bayesClassifier_le
     (hη : IsRegressionFunction P η) {ηhat : X → ℝ}
     (hthreshold : MeasurableSet {x | 1 / 2 ≤ ηhat x})

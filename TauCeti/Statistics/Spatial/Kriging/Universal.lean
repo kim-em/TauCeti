@@ -8,71 +8,89 @@ module
 public import TauCeti.Statistics.Spatial.Kriging.Simple
 import TauCeti.Analysis.Matrix.PosSemidef.EqualityConstrained
 import TauCeti.MeasureTheory.Function.AEEqOfLIntegral.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal kriging: best linear unbiased prediction
 
 This file treats the prediction of a random field with an unknown linear trend. The field is
-`Z_β(t) = f(t) ⬝ β + ε(t)`, with known regressors `f : T → Fin p → ℝ`, an unknown parameter
-`β : Fin p → ℝ` and a centred second-order residual field `ε`. From the observations `Z_β(xᵢ)`
-at the sites `x : ι → T` one predicts `Z_β(x₀)` by an affine combination `c + ∑ wᵢ Z_β(xᵢ)`.
-Write `𝐅 = designMatrix f x` for the matrix with rows `f(xᵢ)`, `𝐊 = obsCov P ε x` for the
-covariance matrix of the residuals at the sites, and `𝐤 = crossCov P ε x x₀` for their
-covariances with `ε(x₀)`.
+$`Z_{\beta}(t) = f(t) \cdot \beta + \varepsilon(t)`, with known regressors
+$`f : T \to \operatorname{Fin}(p) \to \mathbb{R}`, an unknown parameter
+$`\beta : \operatorname{Fin}(p) \to \mathbb{R}` and a centred second-order residual field
+$`\varepsilon`. From the observations $`Z_{\beta}(x_i)` at the sites $`x : \iota \to T` one predicts
+$`Z_{\beta}(x_0)` by an affine combination $`c + \sum_i w_i Z_{\beta}(x_i)`. Write
+$`\mathbf{F} = \operatorname{designMatrix}(f, x)` for the matrix with rows $`f(x_i)`,
+$`\mathbf{K} = \operatorname{obsCov}(P, \varepsilon, x)` for the covariance matrix of the residuals
+at the sites, and $`\mathbf{k} = \operatorname{crossCov}(P, \varepsilon, x, x_0)` for their
+covariances with $`\varepsilon(x_0)`.
 
 ## Main definitions
 
-* `TauCeti.designMatrix f x`: the design matrix `𝐅`.
-* `TauCeti.ukMSE P ε f x x₀ β c w`: the mean squared error at the parameter `β` of the
-  predictor `c + ∑ wᵢ Z_β(xᵢ)`.
-* `TauCeti.IsUnbiasedPredictor P ε f x x₀ c w`: the error of `c + ∑ wᵢ Z_β(xᵢ)` has mean zero
-  for every `β`.
-* `TauCeti.IsBLUP P ε f x x₀ w`: `∑ wᵢ Z_β(xᵢ)` is unbiased and has, for every `β`, least mean
-  squared error among the unbiased affine predictors.
-* `TauCeti.blupWeights P ε f x x₀`: a chosen best linear unbiased predictor.
+* {forward_lean}`TauCeti.designMatrix f x`: the design matrix $`\mathbf{F}`.
+* {forward}`TauCeti.ukMSE` applied to P ε f x x₀ β c w: the mean squared error at the parameter
+  $`\beta` of the predictor $`c + \sum_i w_i Z_{\beta}(x_i)`.
+* {forward}`TauCeti.IsUnbiasedPredictor` applied to P ε f x x₀ c w: the error of
+  $`c + \sum_i w_i Z_{\beta}(x_i)` has mean zero for every $`\beta`.
+* {forward}`TauCeti.IsBLUP` applied to P ε f x x₀ w: $`\sum_i w_i Z_{\beta}(x_i)` is unbiased and
+  has, for every $`\beta`, least mean squared error among the unbiased affine predictors.
+* {forward}`TauCeti.blupWeights` applied to P ε f x x₀: a chosen best linear unbiased predictor.
 
 ## Main results
 
-* `TauCeti.isUnbiasedPredictor_iff`: `c + wᵀ𝐙` is unbiased if and only if `c = 0` and
-  `𝐅ᵀw = f(x₀)`; `TauCeti.isUnbiasedPredictor_iff_of_integrable` is the same statement for an
-  integrable centred residual field, and `TauCeti.exists_isUnbiasedPredictor_iff` says that an
-  unbiased predictor exists if and only if `f(x₀)` lies in the column space of `𝐅ᵀ`.
-* `TauCeti.transpose_designMatrix_mulVec`: `𝐅ᵀw = ∑ wᵢ f(xᵢ)`.
-* `TauCeti.ukMSE_eq_affineMSE_of_transpose_designMatrix_mulVec_eq`: for weights with
-  `𝐅ᵀw = f(x₀)` the mean squared error does not depend on `β`.
-* `TauCeti.isBLUP_iff`: `w` gives a best linear unbiased predictor if and only if the bordered
-  kriging system `𝐊w + 𝐅μ = 𝐤`, `𝐅ᵀw = f(x₀)` has a solution `μ`;
-  `TauCeti.isBLUP_iff_isMinOn` is the variational form.
-* `TauCeti.exists_krigingSystem`: the kriging system is solvable whenever `f(x₀)` lies in the
-  column space of `𝐅ᵀ`, whatever the ranks of `𝐊` and `𝐅`.
-* `TauCeti.isBLUP_of_krigingSystem`: every solution of the kriging system gives a best linear
-  unbiased predictor, also under the zero measure; `TauCeti.ukMSE_eq_of_krigingSystem`: its mean
-  squared error is `k₀ − wᵀ𝐤 − μᵀf(x₀)`.
-* `TauCeti.isBLUP_blupWeights`: the chosen weights are best whenever `f(x₀)` lies in the column
-  space of `𝐅ᵀ`.
-* `TauCeti.IsBLUP.ae_eq`: any two best linear unbiased predictors agree almost surely, for
-  every `β`.
+* {forward}`TauCeti.isUnbiasedPredictor_iff`: $`c + w^T\mathbf{Z}` is unbiased if and only if
+  $`c = 0` and $`\mathbf{F}^Tw = f(x_0)`; {forward}`TauCeti.isUnbiasedPredictor_iff_of_integrable`
+  is the same statement for an integrable centred residual field, and
+  {forward}`TauCeti.exists_isUnbiasedPredictor_iff` says that an unbiased predictor exists if and
+  only if $`f(x_0)` lies in the column space of $`\mathbf{F}^T`.
+* {forward}`TauCeti.transpose_designMatrix_mulVec`: $`\mathbf{F}^Tw = \sum_i w_i f(x_i)`.
+* {forward}`TauCeti.ukMSE_eq_affineMSE_of_transpose_designMatrix_mulVec_eq`: for weights with
+  $`\mathbf{F}^Tw = f(x_0)` the mean squared error does not depend on $`\beta`.
+* {forward}`TauCeti.isBLUP_iff`: $`w` gives a best linear unbiased predictor if and only if the
+  bordered kriging system $`\mathbf{K}w + \mathbf{F}\mu = \mathbf{k}`, $`\mathbf{F}^Tw = f(x_0)` has
+  a solution $`\mu`; {forward}`TauCeti.isBLUP_iff_isMinOn` is the variational form.
+* {forward}`TauCeti.exists_krigingSystem`: the kriging system is solvable whenever $`f(x_0)` lies in
+  the column space of $`\mathbf{F}^T`, whatever the ranks of $`\mathbf{K}` and $`\mathbf{F}`.
+* {forward}`TauCeti.isBLUP_of_krigingSystem`: every solution of the kriging system gives a best
+  linear unbiased predictor, also under the zero measure;
+  {forward}`TauCeti.ukMSE_eq_of_krigingSystem`: its mean squared error is
+  $`k_0 - w^T\mathbf{k} - \mu^Tf(x_0)`.
+* {forward}`TauCeti.isBLUP_blupWeights`: the chosen weights are best whenever $`f(x_0)` lies in the
+  column space of $`\mathbf{F}^T`.
+* {forward}`TauCeti.IsBLUP.ae_eq`: any two best linear unbiased predictors agree almost surely, for
+  every $`\beta`.
 
-The unbiasedness criteria assume a finite nonzero measure and an integrable residual field.
-The kriging-system and optimality theorems assume a finite measure and a second-order residual
-field, and require a nonzero measure where stated. The algebraic identities for `ukMSE` impose
-no measure or integrability assumptions. A probability measure is the case of interest; for a
-non-integrable square the Bochner integral is the junk value `0`.
+The unbiasedness criteria assume a finite nonzero measure and an integrable residual field. The
+kriging-system and optimality theorems assume a finite measure and a second-order residual field,
+and require a nonzero measure where stated. The algebraic identities for
+{forward (full := TauCeti.ukMSE)}`ukMSE` impose no measure or integrability assumptions. A
+probability measure is the case of interest; for a non-integrable square the Bochner integral is the
+junk value $`0`.
 
-The definitions and the statements follow `MSSS/Geostatistics/Kriging.lean` of B. Braams,
-`lean-MSSS` (<https://github.com/bjbraams/lean-MSSS>): `designMatrix`, `ukMSE`,
-`IsUnbiasedPredictor`, `IsBLUP`, `blupWeights`, `isUnbiasedPredictor_iff`,
-`exists_isUnbiasedPredictor_iff`, `isBLUP_iff`, `exists_krigingSystem`, `IsBLUP.ae_eq` and
-`ukMSE_eq_of_krigingSystem` (the same name there, with the opposite multiplier sign). The
-proofs of the unbiasedness criterion and of the kriging system are adapted from there.
+The definitions and the statements follow
+[MSSS/Geostatistics/Kriging.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/Geostatistics/Kriging.lean)
+of B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`):
+{forward (full := TauCeti.designMatrix)}`designMatrix`, {forward (full := TauCeti.ukMSE)}`ukMSE`,
+{forward (full := TauCeti.IsUnbiasedPredictor)}`IsUnbiasedPredictor`,
+{forward (full := TauCeti.IsBLUP)}`IsBLUP`, {forward (full := TauCeti.blupWeights)}`blupWeights`,
+{forward (full := TauCeti.isUnbiasedPredictor_iff)}`isUnbiasedPredictor_iff`,
+{forward (full := TauCeti.exists_isUnbiasedPredictor_iff)}`exists_isUnbiasedPredictor_iff`,
+{forward (full := TauCeti.isBLUP_iff)}`isBLUP_iff`,
+{forward (full := TauCeti.exists_krigingSystem)}`exists_krigingSystem`,
+{forward (full := TauCeti.IsBLUP.ae_eq)}`IsBLUP.ae_eq` and
+{forward (full := TauCeti.ukMSE_eq_of_krigingSystem)}`ukMSE_eq_of_krigingSystem` (the same name
+there, with the opposite multiplier sign). The proofs of the unbiasedness criterion and of the
+kriging system are adapted from there.
 
 ## References
 
-* M. L. Stein, *Interpolation of Spatial Data: Some Theory for Kriging*, Springer Series in
+* M. L. Stein, _Interpolation of Spatial Data: Some Theory for Kriging_, Springer Series in
   Statistics, Springer, 1999, §1.5, (8), p. 7, and (9), p. 8.
-* C. Gaetan, X. Guyon, *Spatial Statistics and Modeling*, Springer Series in Statistics,
+* C. Gaetan, X. Guyon, _Spatial Statistics and Modeling_, Springer Series in Statistics,
   Springer, 2010, Proposition 1.10, p. 44.
-* J.-P. Chilès, P. Delfiner, *Geostatistics: Modeling Spatial Uncertainty*, 2nd ed., Wiley,
+* J.-P. Chilès, P. Delfiner, _Geostatistics: Modeling Spatial Uncertainty_, 2nd ed., Wiley,
   2012, (3.17), p. 164.
 -/
 
@@ -86,8 +104,8 @@ variable {Ω T ι : Type*} [MeasurableSpace Ω] {p : ℕ}
 
 section Design
 
-/-- The **design matrix** `𝐅` of the regressors `f` at the sites `x`: its rows are the vectors
-`f(xᵢ)`. -/
+/-- The *design matrix* $`\mathbf{F}` of the regressors {lean}`f` at the sites {lean}`x`: its rows
+are the vectors $`f(x_i)`. -/
 def designMatrix (f : T → Fin p → ℝ) (x : ι → T) : Matrix ι (Fin p) ℝ :=
   Matrix.of fun i j ↦ f (x i) j
 
@@ -96,7 +114,7 @@ theorem designMatrix_apply (f : T → Fin p → ℝ) (x : ι → T) (i : ι) (j 
     designMatrix f x i j = f (x i) j :=
   (rfl)
 
-/-- If `f(t + h) = M f(t)`, the design matrix at the sites `xᵢ + h` is `𝐅Mᵀ`. -/
+/-- If $`f(t + h) = M f(t)`, the design matrix at the sites $`x_i + h` is $`\mathbf{F}M^T`. -/
 theorem designMatrix_add_const {G : Type*} [Add G] {f : G → Fin p → ℝ} {h : G}
     {M : Matrix (Fin p) (Fin p) ℝ} (hf : ∀ t, f (t + h) = M *ᵥ f t) (x : ι → G) :
     designMatrix f (fun i ↦ x i + h) = designMatrix f x * Mᵀ := by
@@ -104,22 +122,23 @@ theorem designMatrix_add_const {G : Type*} [Add G] {f : G → Fin p → ℝ} {h 
   simp only [designMatrix_apply, hf, Matrix.mul_apply, transpose_apply, mulVec, dotProduct]
   exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
 
-/-- The design matrix sends a trend parameter `β` to the trend values `f(xᵢ) ⬝ β` at the
-sites. -/
+/-- The design matrix sends a trend parameter {lean}`β` to the trend values $`f(x_i) \cdot \beta` at
+the sites. -/
 @[simp]
 theorem designMatrix_mulVec (f : T → Fin p → ℝ) (x : ι → T) (β : Fin p → ℝ) :
     designMatrix f x *ᵥ β = fun i ↦ f (x i) ⬝ᵥ β := by
   ext i
   simp only [mulVec, dotProduct, designMatrix_apply]
 
-/-- `(𝐅ᵀw) ⬝ β = ∑ wᵢ (f(xᵢ) ⬝ β)`: the trend of the linear predictor with weights `w`. -/
+/-- $`(\mathbf{F}^Tw) \cdot \beta = \sum_i w_i (f(x_i) \cdot \beta)`: the trend of the linear
+predictor with weights {lean}`w`. -/
 theorem transpose_designMatrix_mulVec_dotProduct [Fintype ι] (f : T → Fin p → ℝ) (x : ι → T)
     (w : ι → ℝ) (β : Fin p → ℝ) :
     ((designMatrix f x)ᵀ *ᵥ w) ⬝ᵥ β = ∑ i, w i * (f (x i) ⬝ᵥ β) := by
   rw [dotProduct_comm, dotProduct_transpose_mulVec, designMatrix_mulVec, dotProduct]
 
-/-- `𝐅ᵀw = ∑ wᵢ f(xᵢ)`: the transposed design matrix sends weights to the weighted sum of the
-regressor values at the sites. -/
+/-- $`\mathbf{F}^Tw = \sum_i w_i f(x_i)`: the transposed design matrix sends weights to the weighted
+sum of the regressor values at the sites. -/
 theorem transpose_designMatrix_mulVec [Fintype ι] (f : T → Fin p → ℝ) (x : ι → T) (w : ι → ℝ) :
     (designMatrix f x)ᵀ *ᵥ w = ∑ i, w i • f (x i) := by
   rw [mulVec_transpose]
@@ -130,8 +149,10 @@ end Design
 
 variable [Fintype ι]
 
-/-- The **mean squared error**, at the trend parameter `β`, of the affine predictor
-`c + ∑ wᵢ Z_β(xᵢ)` of `Z_β(x₀)`, where `Z_β(t) = f(t) ⬝ β + ε(t)`. -/
+/-- The *mean squared error*, at the trend parameter {lean}`β`, of the affine predictor
+$`c + \sum_i w_i Z_{\beta}(x_i)` of $`Z_{\beta}(x_0)`, where
+$`Z_{\beta}(t) = f(t) \cdot \beta + \varepsilon(t)`.
+-/
 noncomputable def ukMSE (P : Measure Ω) (ε : T → Ω → ℝ) (f : T → Fin p → ℝ) (x : ι → T) (x₀ : T)
     (β : Fin p → ℝ) (c : ℝ) (w : ι → ℝ) : ℝ :=
   ∫ ω, (f x₀ ⬝ᵥ β + ε x₀ ω - c - ∑ i, w i * (f (x i) ⬝ᵥ β + ε (x i) ω)) ^ 2 ∂P
@@ -142,16 +163,17 @@ theorem ukMSE_def (P : Measure Ω) (ε : T → Ω → ℝ) (f : T → Fin p → 
       ∫ ω, (f x₀ ⬝ᵥ β + ε x₀ ω - c - ∑ i, w i * (f (x i) ⬝ᵥ β + ε (x i) ω)) ^ 2 ∂P :=
   (rfl)
 
-/-- `ukMSE` is the mean squared error `affineMSE` of an affine predictor of `Z_β(x₀)` from the
-observations `Z_β(xᵢ)`, where `Z_β(t) = f(t) ⬝ β + ε(t)`. -/
+/-- {name}`ukMSE` is the mean squared error {name}`affineMSE` of an affine predictor of
+$`Z_{\beta}(x_0)` from the observations $`Z_{\beta}(x_i)`, where
+$`Z_{\beta}(t) = f(t) \cdot \beta + \varepsilon(t)`. -/
 theorem ukMSE_eq_affineMSE (P : Measure Ω) (ε : T → Ω → ℝ) (f : T → Fin p → ℝ) (x : ι → T)
     (x₀ : T) (β : Fin p → ℝ) (c : ℝ) (w : ι → ℝ) :
     ukMSE P ε f x x₀ β c w =
       affineMSE P (fun i ω ↦ f (x i) ⬝ᵥ β + ε (x i) ω) (fun ω ↦ f x₀ ⬝ᵥ β + ε x₀ ω) c w := by
   rw [ukMSE_def, affineMSE_def]
 
-/-- The affine predictor `c + ∑ wᵢ Z_β(xᵢ)` of `Z_β(x₀)` is **unbiased**: its error has mean
-zero for every trend parameter `β`. -/
+/-- The affine predictor $`c + \sum_i w_i Z_{\beta}(x_i)` of $`Z_{\beta}(x_0)` is *unbiased*: its
+error has mean zero for every trend parameter $`\beta`. -/
 def IsUnbiasedPredictor (P : Measure Ω) (ε : T → Ω → ℝ) (f : T → Fin p → ℝ) (x : ι → T)
     (x₀ : T) (c : ℝ) (w : ι → ℝ) : Prop :=
   ∀ β : Fin p → ℝ,
@@ -163,8 +185,9 @@ theorem isUnbiasedPredictor_iff_forall_integral_eq_zero {P : Measure Ω} {ε : T
       ∫ ω, (f x₀ ⬝ᵥ β + ε x₀ ω - c - ∑ i, w i * (f (x i) ⬝ᵥ β + ε (x i) ω)) ∂P = 0 :=
   Iff.rfl
 
-/-- `∑ wᵢ Z_β(xᵢ)` is a **best linear unbiased predictor** of `Z_β(x₀)`: it is unbiased and, for
-every `β`, its mean squared error is least among the unbiased affine predictors. -/
+/-- $`\sum_i w_i Z_{\beta}(x_i)` is a *best linear unbiased predictor* of $`Z_{\beta}(x_0)`: it is
+unbiased and, for every $`\beta`, its mean squared error is least among the unbiased affine
+predictors. -/
 def IsBLUP (P : Measure Ω) (ε : T → Ω → ℝ) (f : T → Fin p → ℝ) (x : ι → T) (x₀ : T)
     (w : ι → ℝ) : Prop :=
   IsUnbiasedPredictor P ε f x x₀ 0 w ∧ ∀ c' w', IsUnbiasedPredictor P ε f x x₀ c' w' →
@@ -183,7 +206,7 @@ theorem IsBLUP.isUnbiasedPredictor {P : Measure Ω} {ε : T → Ω → ℝ} {f :
     IsUnbiasedPredictor P ε f x x₀ 0 w :=
   h.1
 
-/-- A best linear unbiased predictor has, at every `β`, mean squared error at most that of any
+/-- A best linear unbiased predictor has, at every {lean}`β`, mean squared error at most that of any
 unbiased affine predictor. -/
 theorem IsBLUP.ukMSE_le {P : Measure Ω} {ε : T → Ω → ℝ} {f : T → Fin p → ℝ} {x : ι → T}
     {x₀ : T} {w : ι → ℝ} (h : IsBLUP P ε f x x₀ w) {c' : ℝ} {w' : ι → ℝ}
@@ -191,9 +214,10 @@ theorem IsBLUP.ukMSE_le {P : Measure Ω} {ε : T → Ω → ℝ} {f : T → Fin 
     ukMSE P ε f x x₀ β 0 w ≤ ukMSE P ε f x x₀ β c' w' :=
   h.2 c' w' h' β
 
-/-- A chosen best linear unbiased predictor of `Z_β(x₀)` (its weights). By `isBLUP_blupWeights`,
-it is one for a centred second-order residual field under a finite measure whenever `f(x₀)`
-lies in the column space of `𝐅ᵀ`; otherwise it is an arbitrary vector. -/
+/-- A chosen best linear unbiased predictor of $`Z_{\beta}(x_0)` (its weights). By
+{forward}`isBLUP_blupWeights`, it is one for a centred second-order residual field under a finite
+measure whenever $`f(x_0)` lies in the column space of $`\mathbf{F}^T`; otherwise it is an arbitrary
+vector. -/
 noncomputable def blupWeights (P : Measure Ω) (ε : T → Ω → ℝ) (f : T → Fin p → ℝ) (x : ι → T)
     (x₀ : T) : ι → ℝ :=
   Classical.epsilon fun w ↦ IsBLUP P ε f x x₀ w
@@ -207,8 +231,9 @@ variable {P : Measure Ω} {ε : T → Ω → ℝ} {f : T → Fin p → ℝ} (x :
 /-! ### The prediction error -/
 
 omit [MeasurableSpace Ω] in
-/-- The error of the affine predictor `c + ∑ wᵢ Z_β(xᵢ)` is the constant
-`(f(x₀) − 𝐅ᵀw) ⬝ β − c` plus the error `ε(x₀) − ∑ wᵢ ε(xᵢ)` of the residual field. -/
+/-- The error of the affine predictor $`c + \sum_i w_i Z_{\beta}(x_i)` is the constant
+$`(f(x_0) - \mathbf{F}^Tw) \cdot \beta - c` plus the error
+$`\varepsilon(x_0) - \sum_i w_i \varepsilon(x_i)` of the residual field. -/
 private theorem ukError_eq (β : Fin p → ℝ) (c : ℝ) (w : ι → ℝ) (ω : Ω) :
     f x₀ ⬝ᵥ β + ε x₀ ω - c - ∑ i, w i * (f (x i) ⬝ᵥ β + ε (x i) ω) =
       ((f x₀ - (designMatrix f x)ᵀ *ᵥ w) ⬝ᵥ β - c) + (ε x₀ ω - ∑ i, w i * ε (x i) ω) := by
@@ -225,7 +250,7 @@ private theorem memLp_ukError [IsFiniteMeasure P] (hε : IsSecondOrderField ε P
     (memLp_finsetSum _ fun i _ ↦ ((memLp_const _).add (hε.memLp (x i))).const_mul (w i))
 
 /-- The mean of the error of an affine predictor, for an integrable centred residual field:
-`P(Ω) ((f(x₀) − 𝐅ᵀw) ⬝ β − c)`. -/
+$`P(\Omega) ((f(x_0) - \mathbf{F}^Tw) \cdot \beta - c)`. -/
 private theorem integral_ukError [IsFiniteMeasure P] (hε : ∀ t, Integrable (ε t) P)
     (hc : ∀ t, P[ε t] = 0) (β : Fin p → ℝ) (c : ℝ) (w : ι → ℝ) :
     ∫ ω, (f x₀ ⬝ᵥ β + ε x₀ ω - c - ∑ i, w i * (f (x i) ⬝ᵥ β + ε (x i) ω)) ∂P =
@@ -240,8 +265,8 @@ private theorem integral_ukError [IsFiniteMeasure P] (hε : ∀ t, Integrable (�
 
 /-! ### Unbiasedness -/
 
-/-- **Unbiasedness** for an integrable centred residual field: `c + ∑ wᵢ Z_β(xᵢ)` is an
-unbiased predictor of `Z_β(x₀)` if and only if `c = 0` and `𝐅ᵀw = f(x₀)`. -/
+/-- *Unbiasedness* for an integrable centred residual field: $`c + \sum_i w_i Z_{\beta}(x_i)` is an
+unbiased predictor of $`Z_{\beta}(x_0)` if and only if $`c = 0` and $`\mathbf{F}^Tw = f(x_0)`. -/
 theorem isUnbiasedPredictor_iff_of_integrable [IsFiniteMeasure P] [NeZero P]
     (hε : ∀ t, Integrable (ε t) P) (hc : ∀ t, P[ε t] = 0) (c : ℝ) (w : ι → ℝ) :
     IsUnbiasedPredictor P ε f x x₀ c w ↔ c = 0 ∧ (designMatrix f x)ᵀ *ᵥ w = f x₀ := by
@@ -257,15 +282,15 @@ theorem isUnbiasedPredictor_iff_of_integrable [IsFiniteMeasure P] [NeZero P]
   · rintro ⟨rfl, hw⟩ β
     rw [hw, sub_self, zero_dotProduct, sub_zero]
 
-/-- **Unbiasedness**: for a centred second-order residual field, `c + ∑ wᵢ Z_β(xᵢ)` is an
-unbiased predictor of `Z_β(x₀)` if and only if `c = 0` and `𝐅ᵀw = f(x₀)`. -/
+/-- *Unbiasedness*: for a centred second-order residual field, $`c + \sum_i w_i Z_{\beta}(x_i)` is
+an unbiased predictor of $`Z_{\beta}(x_0)` if and only if $`c = 0` and $`\mathbf{F}^Tw = f(x_0)`. -/
 theorem isUnbiasedPredictor_iff [IsFiniteMeasure P] [NeZero P] (hε : IsSecondOrderField ε P)
     (hc : ∀ t, P[ε t] = 0) (c : ℝ) (w : ι → ℝ) :
     IsUnbiasedPredictor P ε f x x₀ c w ↔ c = 0 ∧ (designMatrix f x)ᵀ *ᵥ w = f x₀ :=
   isUnbiasedPredictor_iff_of_integrable x x₀ (fun t ↦ (hε.memLp t).integrable one_le_two) hc c w
 
-/-- An unbiased affine predictor exists if and only if `f(x₀)` lies in the column space of
-`𝐅ᵀ`. -/
+/-- An unbiased affine predictor exists if and only if $`f(x_0)` lies in the column space of
+$`\mathbf{F}^T`. -/
 theorem exists_isUnbiasedPredictor_iff [IsFiniteMeasure P] [NeZero P]
     (hε : ∀ t, Integrable (ε t) P) (hc : ∀ t, P[ε t] = 0) :
     (∃ c w, IsUnbiasedPredictor P ε f x x₀ c w) ↔ ∃ w, (designMatrix f x)ᵀ *ᵥ w = f x₀ := by
@@ -275,8 +300,9 @@ theorem exists_isUnbiasedPredictor_iff [IsFiniteMeasure P] [NeZero P]
 /-! ### The mean squared error of unbiased weights -/
 
 variable {x x₀} in
-/-- For weights with `𝐅ᵀw = f(x₀)` the mean squared error of `∑ wᵢ Z_β(xᵢ)` does not depend on
-`β`: it is the mean squared error of `∑ wᵢ ε(xᵢ)` as a predictor of `ε(x₀)`. -/
+/-- For weights with $`\mathbf{F}^Tw = f(x_0)` the mean squared error of
+$`\sum_i w_i Z_{\beta}(x_i)` does not depend on {lean}`β`: it is the mean squared error of
+$`\sum_i w_i \varepsilon(x_i)` as a predictor of $`\varepsilon(x_0)`. -/
 theorem ukMSE_eq_affineMSE_of_transpose_designMatrix_mulVec_eq (P : Measure Ω) (ε : T → Ω → ℝ)
     {w : ι → ℝ} (hw : (designMatrix f x)ᵀ *ᵥ w = f x₀) (β : Fin p → ℝ) :
     ukMSE P ε f x x₀ β 0 w = affineMSE P (fun i ↦ ε (x i)) (ε x₀) 0 w := by
@@ -286,8 +312,9 @@ theorem ukMSE_eq_affineMSE_of_transpose_designMatrix_mulVec_eq (P : Measure Ω) 
 
 /-! ### The kriging system -/
 
-/-- For a centred second-order residual field, `w` gives a best linear unbiased predictor if and
-only if `𝐅ᵀw = f(x₀)` and `w` minimizes `v ↦ vᵀ𝐊v − 2vᵀ𝐤` on the affine set `𝐅ᵀv = f(x₀)`. -/
+/-- For a centred second-order residual field, {lean}`w` gives a best linear unbiased predictor if
+and only if $`\mathbf{F}^Tw = f(x_0)` and {lean}`w` minimizes
+$`v \mapsto v^T\mathbf{K}v - 2v^T\mathbf{k}` on the affine set $`\mathbf{F}^Tv = f(x_0)`. -/
 theorem isBLUP_iff_isMinOn [IsFiniteMeasure P] [NeZero P] (hε : IsSecondOrderField ε P)
     (hc : ∀ t, P[ε t] = 0) (w : ι → ℝ) :
     IsBLUP P ε f x x₀ w ↔ (designMatrix f x)ᵀ *ᵥ w = f x₀ ∧
@@ -313,9 +340,10 @@ theorem isBLUP_iff_isMinOn [IsFiniteMeasure P] [NeZero P] (hε : IsSecondOrderFi
     rw [hR w hw, hR w' hw']
     exact add_le_add_right (hmin w' hw') _
 
-/-- **The kriging system**: for a centred second-order residual field, `w` gives a best linear
-unbiased predictor if and only if the bordered system `𝐊w + 𝐅μ = 𝐤`, `𝐅ᵀw = f(x₀)` has a
-solution `μ`. No assumption is made on the ranks of `𝐊` and `𝐅`. -/
+/-- *The kriging system*: for a centred second-order residual field, {lean}`w` gives a best linear
+unbiased predictor if and only if the bordered system $`\mathbf{K}w + \mathbf{F}\mu = \mathbf{k}`,
+$`\mathbf{F}^Tw = f(x_0)` has a solution $`\mu`. No assumption is made on the ranks of $`\mathbf{K}`
+and $`\mathbf{F}`. -/
 theorem isBLUP_iff [IsFiniteMeasure P] [NeZero P] (hε : IsSecondOrderField ε P)
     (hc : ∀ t, P[ε t] = 0) (w : ι → ℝ) :
     IsBLUP P ε f x x₀ w ↔ ∃ μ : Fin p → ℝ,
@@ -331,9 +359,10 @@ theorem isBLUP_iff [IsFiniteMeasure P] [NeZero P] (hε : IsSecondOrderField ε P
     exact ⟨hw, ((posSemidef_obsCov hε x).isMinOn_dotProduct_mulVec_sub_iff
       (designMatrix f x) (crossCov P ε x x₀) hw).2 ⟨μ, hμ⟩⟩
 
-/-- **Solvability of the kriging system**: for a second-order residual field the bordered
-system `𝐊w + 𝐅μ = 𝐤`, `𝐅ᵀw = f(x₀)` has a solution whenever `f(x₀)` lies in the column space of
-`𝐅ᵀ`, whatever the ranks of `𝐊` and `𝐅`. -/
+/-- *Solvability of the kriging system*: for a second-order residual field the bordered system
+$`\mathbf{K}w + \mathbf{F}\mu = \mathbf{k}`, $`\mathbf{F}^Tw = f(x_0)` has a solution whenever
+$`f(x_0)` lies in the column space of $`\mathbf{F}^T`, whatever the ranks of $`\mathbf{K}` and
+$`\mathbf{F}`. -/
 theorem exists_krigingSystem [IsFiniteMeasure P] (hε : IsSecondOrderField ε P)
     (hex : ∃ w, (designMatrix f x)ᵀ *ᵥ w = f x₀) :
     ∃ (w : ι → ℝ) (μ : Fin p → ℝ),
@@ -342,10 +371,10 @@ theorem exists_krigingSystem [IsFiniteMeasure P] (hε : IsSecondOrderField ε P)
   (posSemidef_obsCov hε x).exists_mulVec_add_mulVec_eq_and_transpose_mulVec_eq
     (designMatrix f x) (exists_obsCov_mulVec_eq_crossCov x x₀ hε) hex
 
-/-- **Solutions of the kriging system are best**: for a centred second-order residual field
-under a finite measure, if `𝐊w + 𝐅μ = 𝐤` and `𝐅ᵀw = f(x₀)` then `w` gives a best linear unbiased
-predictor. Unlike `isBLUP_iff`, this allows the zero measure, under which every weight vector is
-best. -/
+/-- *Solutions of the kriging system are best*: for a centred second-order residual field under a
+finite measure, if $`\mathbf{K}w + \mathbf{F}\mu = \mathbf{k}` and $`\mathbf{F}^Tw = f(x_0)` then
+{lean}`w` gives a best linear unbiased predictor. Unlike {name}`isBLUP_iff`, this allows the zero
+measure, under which every weight vector is best. -/
 theorem isBLUP_of_krigingSystem [IsFiniteMeasure P] (hε : IsSecondOrderField ε P)
     (hc : ∀ t, P[ε t] = 0) {w : ι → ℝ} {μ : Fin p → ℝ}
     (hKw : obsCov P ε x *ᵥ w + designMatrix f x *ᵥ μ = crossCov P ε x x₀)
@@ -356,9 +385,10 @@ theorem isBLUP_of_krigingSystem [IsFiniteMeasure P] (hε : IsSecondOrderField ε
       rw [ukMSE_def, ukMSE_def, integral_zero_measure, integral_zero_measure]⟩
   · exact (isBLUP_iff x x₀ hε hc w).2 ⟨μ, hKw, hw⟩
 
-/-- **The mean squared error at a solution of the kriging system**: for a centred second-order
-residual field under a finite measure, if `𝐊w + 𝐅μ = 𝐤` and `𝐅ᵀw = f(x₀)` then the mean squared
-error of `∑ wᵢ Z_β(xᵢ)` is `k₀ − wᵀ𝐤 − μᵀf(x₀)` at every `β`. -/
+/-- *The mean squared error at a solution of the kriging system*: for a centred second-order
+residual field under a finite measure, if $`\mathbf{K}w + \mathbf{F}\mu = \mathbf{k}` and
+$`\mathbf{F}^Tw = f(x_0)` then the mean squared error of $`\sum_i w_i Z_{\beta}(x_i)` is
+$`k_0 - w^T\mathbf{k} - \mu^Tf(x_0)` at every {lean}`β`. -/
 theorem ukMSE_eq_of_krigingSystem [IsFiniteMeasure P] (hε : IsSecondOrderField ε P)
     (hc : ∀ t, P[ε t] = 0) {w : ι → ℝ} {μ : Fin p → ℝ}
     (hKw : obsCov P ε x *ᵥ w + designMatrix f x *ᵥ μ = crossCov P ε x x₀)
@@ -369,9 +399,9 @@ theorem ukMSE_eq_of_krigingSystem [IsFiniteMeasure P] (hε : IsSecondOrderField 
     ← dotProduct_transpose_mulVec, hw, dotProduct_comm μ]
   ring
 
-/-- **The chosen weights are best**: for a centred second-order residual field, whenever
-`f(x₀)` lies in the column space of `𝐅ᵀ` (that is, an unbiased predictor exists), `blupWeights`
-gives a best linear unbiased predictor. -/
+/-- *The chosen weights are best*: for a centred second-order residual field, whenever $`f(x_0)`
+lies in the column space of $`\mathbf{F}^T` (that is, an unbiased predictor exists),
+{name}`blupWeights` gives a best linear unbiased predictor. -/
 theorem isBLUP_blupWeights [IsFiniteMeasure P] (hε : IsSecondOrderField ε P)
     (hc : ∀ t, P[ε t] = 0) (hex : ∃ w, (designMatrix f x)ᵀ *ᵥ w = f x₀) :
     IsBLUP P ε f x x₀ (blupWeights P ε f x x₀) := by
@@ -393,8 +423,8 @@ private theorem ukError_midpoint (β : Fin p → ℝ) (w w' : ι → ℝ) (ω : 
     Finset.sum_add_distrib]
   ring
 
-/-- **Uniqueness of the best linear unbiased predictor**: for a second-order residual field,
-any two best linear unbiased predictors agree almost surely, for every `β`, although their
+/-- *Uniqueness of the best linear unbiased predictor*: for a second-order residual field,
+any two best linear unbiased predictors agree almost surely, for every {lean}`β`, although their
 weights need not agree. -/
 theorem IsBLUP.ae_eq [IsFiniteMeasure P] (hε : IsSecondOrderField ε P) {w w' : ι → ℝ}
     (h : IsBLUP P ε f x x₀ w) (h' : IsBLUP P ε f x x₀ w') (β : Fin p → ℝ) :

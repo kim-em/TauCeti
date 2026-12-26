@@ -8,46 +8,51 @@ module
 public import TauCeti.Statistics.Semiparametric.InfluenceFunction
 import TauCeti.Analysis.InnerProductSpace.Gram.ChangeOfFamily
 import TauCeti.Analysis.InnerProductSpace.Gram.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The efficient influence function of a semiparametric model
 
-In a semiparametric model the laws are indexed by a finite-dimensional parameter of interest `θ`
-and a nuisance parameter. Let `ℓ j` be the ordinary scores for the coordinates of `θ`, and let `N`
-be a set of nuisance scores. A path that moves `θ` with velocity `a` has a score of the form
-`∑ j, a j • ℓ j + g` with `g` in the nuisance tangent space. Write `J` for the efficient
-information matrix `MeasureTheory.Measure.efficientInformationMatrix P N ℓ` and `s j` for the
-efficient score `MeasureTheory.Measure.efficientScore P N (ℓ j)`.
+In a semiparametric model the laws are indexed by a finite-dimensional parameter of interest
+$`\theta` and a nuisance parameter. Let $`\mathcal{l} j` be the ordinary scores for the coordinates
+of $`\theta`, and let $`N` be a set of nuisance scores. A path that moves $`\theta` with velocity
+$`a` has a score of the form $`\sum_j a(j) \, \ell(j) + g` with $`g` in the nuisance tangent space.
+Write $`J` for the efficient information matrix
+$`\operatorname{efficientInformationMatrix}(P, N, \ell)` and $`s(j)` for the efficient score
+{name}`MeasureTheory.Measure.efficientScore` applied to $`P`, $`N` and ℓ j.
 
-If `J` is positive definite, then the functions `∑ l, J⁻¹ j l • s l` recover the velocity `a` from
-the score: they are orthogonal to the nuisance tangent space and biorthogonal to the family `ℓ`.
-So they form an influence function for `θ`. If moreover the efficient scores lie in the tangent
-space of the paths, they form the efficient influence function, whose covariance matrix is `J⁻¹`.
-That last condition holds when the tangent space contains the scores `ℓ j` and the set `N`.
+If $`J` is positive definite, then the functions $`\sum_l (J^{-1})_{j l} \, s(l)` recover the
+velocity $`a` from the score: they are orthogonal to the nuisance tangent space and biorthogonal to
+the family $`\mathcal{l}`. So they form an influence function for $`\theta`. If moreover the
+efficient scores lie in the tangent space of the paths, they form the efficient influence function,
+whose covariance matrix is $`J^{-1}`. That last condition holds when the tangent space contains the
+scores $`\mathcal{l} j` and the set $`N`.
 
 The results do not require the index set of the parameter to be nonempty, nor the paths to exhaust
-the directions `a`. The parameter enters only through its values along the paths, of which only the
+the directions $`a`. The parameter enters only through its values along the paths, of which only the
 right derivative at zero is used.
 
 ## Main results
 
-* `MeasureTheory.Measure.inner_sum_inv_smul_efficientScore`: the inner product of
-  `∑ l, J⁻¹ j l • s l` and `∑ l, a l • ℓ l + g` is `a j`.
-* `TauCeti.HasPathwiseDerivative.isInfluenceFunction_sum_inv_smul_efficientScore`:
-  `J⁻¹ s` is an influence function for every pathwise derivative of the parameter.
-* `TauCeti.HasPathwiseDerivative.efficientInfluence_eq_sum_inv_smul_efficientScore` and
-  `TauCeti.HasPathwiseDerivative.efficientCovariance_eq_inv_efficientInformationMatrix`:
-  the efficient influence function is `J⁻¹ s`, and the efficient covariance matrix is `J⁻¹`.
-* `TauCeti.exists_hasPathwiseDerivative_semiparametric`: the parameter is pathwise differentiable,
-  with an explicit derivative.
-* `TauCeti.efficientInfluence_semiparametric`: the last statements combined, when the tangent space
-  of the paths contains the scores `ℓ j` and the nuisance scores.
-* `TauCeti.HasPathwiseDerivative.efficientInfluence_parametric`: with no nuisance scores, the
-  efficient influence function is the parametric `I⁻¹ ℓ`.
+* {forward}`MeasureTheory.Measure.inner_sum_inv_smul_efficientScore`: the inner product of
+  $`\sum_l (J^{-1})_{j l} \, s(l)` and $`\sum_l a(l) \, \ell(l) + g` is $`a(j)`.
+* {forward}`TauCeti.HasPathwiseDerivative.isInfluenceFunction_sum_inv_smul_efficientScore`:
+  $`J^{-1} s` is an influence function for every pathwise derivative of the parameter.
+* {forward}`TauCeti.HasPathwiseDerivative.efficientInfluence_eq_sum_inv_smul_efficientScore` and
+  {forward}`TauCeti.HasPathwiseDerivative.efficientCovariance_eq_inv_efficientInformationMatrix`:
+  the efficient influence function is $`J^{-1} s`, and the efficient covariance matrix is $`J^{-1}`.
+* {forward}`TauCeti.exists_hasPathwiseDerivative_semiparametric`: the parameter is pathwise
+  differentiable, with an explicit derivative.
+* {forward}`TauCeti.efficientInfluence_semiparametric`: the last statements combined, when the
+  tangent space of the paths contains the scores $`\mathcal{l} j` and the nuisance scores.
+* {forward}`TauCeti.HasPathwiseDerivative.efficientInfluence_parametric`: with no nuisance scores,
+  the efficient influence function is the parametric $`I^{-1} \mathcal{l}`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §25.4,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §25.4,
   Lemma 25.25, p. 369.
 -/
 
@@ -63,9 +68,10 @@ namespace MeasureTheory.Measure
 variable {X κ : Type*} [MeasurableSpace X] {P : Measure X} [Fintype κ] [DecidableEq κ]
   {N : Set (Lp ℝ 2 P)} {ℓ : κ → Lp ℝ 2 P}
 
-/-- If the efficient information matrix `J` is positive definite, then the inner product of
-`∑ l, J⁻¹ j l • s l`, where `s l` is the efficient score of `ℓ l`, with a score
-`∑ l, a l • ℓ l + g` is the coefficient `a j`, for every `g` in the nuisance tangent space. -/
+/-- If the efficient information matrix $`J` is positive definite, then the inner product of
+$`\sum_l (J^{-1})_{j l} \, s(l)`, where $`s(l)` is the efficient score of $`\mathcal{l} l`, with a
+score {lean}`∑ l, a l • ℓ l + g` is the coefficient {lean}`a j`, for every {lean}`g` in the nuisance
+tangent space. -/
 theorem inner_sum_inv_smul_efficientScore (hI : (efficientInformationMatrix P N ℓ).PosDef)
     (a : κ → ℝ) {g : Lp ℝ 2 P} (hg : g ∈ tangentSpace P N) (j : κ) :
     ⟪∑ l, (efficientInformationMatrix P N ℓ)⁻¹ j l • efficientScore P N (ℓ l),
@@ -99,10 +105,10 @@ variable {X ι κ : Type*} [MeasurableSpace X] {𝓜 : Set (Measure X)} {P ν : 
   {value : ι → ℝ → EuclideanSpace ℝ κ} {ψ' : Lp ℝ 2 P →L[ℝ] EuclideanSpace ℝ κ}
   {ℓ : κ → Lp ℝ 2 P} {N : Set (Lp ℝ 2 P)} {dir : ι → EuclideanSpace ℝ κ} {nuis : ι → Lp ℝ 2 P}
 
-/-- Suppose that each path `i` has score `∑ j, dir i j • ℓ j + nuis i`, with `nuis i` in the
-nuisance tangent space, and moves the parameter with velocity `dir i` at zero. If the efficient
-information matrix `J` is positive definite, then `J⁻¹ s`, with `s` the family of efficient
-scores, is an influence function of the parameter. -/
+/-- Suppose that each path {lean}`i` has score {lean}`∑ j, dir i j • ℓ j + nuis i`, with
+{lean}`nuis i` in the nuisance tangent space, and moves the parameter with velocity {lean}`dir i` at
+zero. If the efficient information matrix $`J` is positive definite, then $`J^{-1} s`, with $`s` the
+family of efficient scores, is an influence function of the parameter. -/
 theorem HasPathwiseDerivative.isInfluenceFunction_sum_inv_smul_efficientScore
     (h : HasPathwiseDerivative F value ψ')
     (hvalue : ∀ i, HasDerivWithinAt (value i) (dir i) (Ici 0) 0)
@@ -115,11 +121,11 @@ theorem HasPathwiseDerivative.isInfluenceFunction_sum_inv_smul_efficientScore
   rw [(uniqueDiffWithinAt_Ici 0).eq_deriv _ (h.hasDerivWithinAt i) (hvalue i), hscore i,
     inner_sum_inv_smul_efficientScore hI _ (hnuis i)]
 
-/-- **Efficient influence function of a semiparametric model.** Suppose that each path `i` has
-score `∑ j, dir i j • ℓ j + nuis i`, with `nuis i` in the nuisance tangent space, and moves the
-parameter with velocity `dir i` at zero. If the efficient information matrix `J` is positive
-definite and the efficient scores `s l` lie in the tangent space of the paths, then the efficient
-influence function of the parameter is `J⁻¹ s`. -/
+/-- *Efficient influence function of a semiparametric model.* Suppose that each path $`i` has score
+{lean}`fun i => ∑ j, dir i j • ℓ j + nuis i`, with $`\operatorname{nuis}(i)` in the nuisance tangent
+space, and moves the parameter with velocity $`\operatorname{dir}(i)` at zero. If the efficient
+information matrix $`J` is positive definite and the efficient scores $`s(l)` lie in the tangent
+space of the paths, then the efficient influence function of the parameter is $`J^{-1} s`. -/
 theorem HasPathwiseDerivative.efficientInfluence_eq_sum_inv_smul_efficientScore
     (h : HasPathwiseDerivative F value ψ')
     (hvalue : ∀ i, HasDerivWithinAt (value i) (dir i) (Ici 0) 0)
@@ -134,8 +140,8 @@ theorem HasPathwiseDerivative.efficientInfluence_eq_sum_inv_smul_efficientScore
       F.tangentSpace.toSubmodule.smul_mem _ (hmem l)).symm
 
 /-- Under the hypotheses of
-`TauCeti.HasPathwiseDerivative.efficientInfluence_eq_sum_inv_smul_efficientScore`, the efficient
-covariance matrix of the parameter is the inverse of the efficient information matrix. -/
+{name}`TauCeti.HasPathwiseDerivative.efficientInfluence_eq_sum_inv_smul_efficientScore`, the
+efficient covariance matrix of the parameter is the inverse of the efficient information matrix. -/
 theorem HasPathwiseDerivative.efficientCovariance_eq_inv_efficientInformationMatrix
     (h : HasPathwiseDerivative F value ψ')
     (hvalue : ∀ i, HasDerivWithinAt (value i) (dir i) (Ici 0) 0)
@@ -152,10 +158,12 @@ theorem HasPathwiseDerivative.efficientCovariance_eq_inv_efficientInformationMat
   rw [hI.isHermitian.inv.isSymm.eq, hmap,
     Matrix.nonsing_inv_mul _ ((Matrix.isUnit_iff_isUnit_det _).mp hI.isUnit), one_mul]
 
-/-- Suppose that each path `i` has score `∑ j, dir i j • ℓ j + nuis i`, with `nuis i` in the
-nuisance tangent space, and moves the parameter with velocity `dir i` at zero. If the efficient
-information matrix `J` is positive definite, then the parameter is pathwise differentiable, with the
-derivative sending `h` to `J⁻¹ (⟪s l, h⟫)_l`, where `s l` is the efficient score of `ℓ l`. -/
+/-- Suppose that each path $`i` has score {lean}`fun i => ∑ j, dir i j • ℓ j + nuis i`, with
+$`\operatorname{nuis}(i)` in the nuisance tangent space, and moves the parameter with velocity
+$`\operatorname{dir}(i)` at zero. If the efficient information matrix $`J` is positive definite,
+then the parameter is pathwise differentiable, with the derivative sending $`h` to
+$`J^{-1} \left(\langle s(l), h \rangle\right)_l`, where $`s(l)` is the efficient score of
+$`\mathcal{l} l`. -/
 theorem exists_hasPathwiseDerivative_semiparametric
     (hvalue : ∀ i, HasDerivWithinAt (value i) (dir i) (Ici 0) 0)
     (hnuis : ∀ i, nuis i ∈ P.tangentSpace N)
@@ -177,12 +185,13 @@ theorem exists_hasPathwiseDerivative_semiparametric
     simp [hφ]
   · simp [φ]
 
-/-- **Efficient influence function of a semiparametric model** (van der Vaart, Lemma 25.25).
-Suppose that each path `i` has score `∑ j, dir i j • ℓ j + nuis i`, with `nuis i` in the nuisance
-tangent space, and moves the parameter with velocity `dir i` at zero. Suppose also that the tangent
-space of the paths contains the scores `ℓ j` and the nuisance scores `N`, and that the efficient
-information matrix `J` is positive definite. Then the parameter is pathwise differentiable, with
-efficient influence function `J⁻¹ s`, where `s` is the family of efficient scores. -/
+/-- *Efficient influence function of a semiparametric model* (van der Vaart, Lemma 25.25). Suppose
+that each path $`i` has score {lean}`fun i => ∑ j, dir i j • ℓ j + nuis i`, with
+$`\operatorname{nuis}(i)` in the nuisance tangent space, and moves the parameter with velocity
+$`\operatorname{dir}(i)` at zero. Suppose also that the tangent space of the paths contains the
+scores $`\mathcal{l} j` and the nuisance scores {lean}`N`, and that the efficient information matrix
+$`J` is positive definite. Then the parameter is pathwise differentiable, with efficient influence
+function $`J^{-1} s`, where $`s` is the family of efficient scores. -/
 theorem efficientInfluence_semiparametric (F : PathFamily 𝓜 P ν ι)
     (hvalue : ∀ i, HasDerivWithinAt (value i) (dir i) (Ici 0) 0)
     (hnuis : ∀ i, nuis i ∈ P.tangentSpace N)
@@ -197,10 +206,11 @@ theorem efficientInfluence_semiparametric (F : PathFamily 𝓜 P ν ι)
   exact ⟨ψ', h, congr_fun (h.efficientInfluence_eq_sum_inv_smul_efficientScore hvalue hnuis hscore
     hI fun l ↦ efficientScore_mem hN (hℓ (mem_range_self l)))⟩
 
-/-- **Parametric efficient influence function.** With no nuisance scores, suppose that each path `i`
-has score `∑ j, dir i j • ℓ j` and moves the parameter with velocity `dir i` at zero. If the
-tangent space of the paths contains the scores `ℓ j` and the information matrix `I` is positive
-definite, then the efficient influence function of every pathwise derivative is `I⁻¹ ℓ`. -/
+/-- *Parametric efficient influence function.* With no nuisance scores, suppose that each path $`i`
+has score {lean}`fun i => ∑ j, dir i j • ℓ j` and moves the parameter with velocity
+$`\operatorname{dir}(i)` at zero. If the tangent space of the paths contains the scores
+$`\mathcal{l} j` and the information matrix $`I` is positive definite, then the efficient influence
+function of every pathwise derivative is $`I^{-1} \mathcal{l}`. -/
 theorem HasPathwiseDerivative.efficientInfluence_parametric (h : HasPathwiseDerivative F value ψ')
     (hvalue : ∀ i, HasDerivWithinAt (value i) (dir i) (Ici 0) 0)
     (hscore : ∀ i, F.score i = ∑ j, dir i j • ℓ j) (hmem : ∀ l, ℓ l ∈ F.tangentSpace)

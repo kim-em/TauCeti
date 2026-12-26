@@ -8,38 +8,46 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import TauCeti.Statistics.Testing.NeymanPearson
 import TauCeti.Statistics.Testing.Threshold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone likelihood ratio: the Karlin–Rubin theorem
 
-A family of laws `P θ`, indexed by a linearly ordered type `Θ`, with densities `f θ` with
-respect to `μ` has a **monotone likelihood ratio** in a statistic `T` when every ratio `f b / f
-a` with `a < b` is a nondecreasing function of `T`. For such a family with positive densities,
-the threshold tests in `T` are the optimal tests of one-sided hypotheses (Schervish, *Theory of
-Statistics*, Def. 4.51, p. 239, Thm. 4.56, pp. 240–241, and Thm. 4.68, p. 244; Casella–Berger,
-*Statistical Inference*, Thm. 8.3.17, p. 317).
+A family of laws $`P \theta`, indexed by a linearly ordered type $`\Theta`, with densities
+$`f \theta` with respect to $`\mu` has a *monotone likelihood ratio* in a statistic $`T` when every
+ratio $`f(b) / f(a)` with $`a < b` is a nondecreasing function of $`T`. For such a family with
+positive densities, the threshold tests in $`T` are the optimal tests of one-sided hypotheses
+(Schervish, *Theory of Statistics*, Def. 4.51, p. 239, Thm. 4.56, pp. 240–241, and Thm. 4.68, p.
+244; Casella–Berger, _Statistical Inference_, Thm. 8.3.17, p. 317).
 
 ## Main results
 
-* `TauCeti.integral_sub_mul_integral_le_of_monotone_likelihood_ratio`: the Neyman–Pearson
-  inequality `∫ ψ dPb - k ∫ ψ dPa ≤ ∫ φ dPb - k ∫ φ dPa` of a threshold function `φ` in `T`.
-* `TauCeti.integral_le_integral_thresholdTest_of_monotone_likelihood_ratio` and
-  `TauCeti.integral_thresholdTest_le_of_monotone_likelihood_ratio`: the two Neyman–Pearson
-  comparisons of a threshold function in `T`, with any boundary weight `γ`, with an arbitrary
+* {forward}`TauCeti.integral_sub_mul_integral_le_of_monotone_likelihood_ratio`: the Neyman–Pearson
+  inequality
+  $`\int \psi \, dP_b - k \int \psi \, dP_a \le \int \varphi \, dP_b - k \int \varphi \, dP_a` of a
+  threshold function $`\varphi` in $`T`.
+* {forward}`TauCeti.integral_le_integral_thresholdTest_of_monotone_likelihood_ratio` and
+  {forward}`TauCeti.integral_thresholdTest_le_of_monotone_likelihood_ratio`: the two Neyman–Pearson
+  comparisons of a threshold function in $`T`, with any boundary weight $`\gamma`, with an arbitrary
   statistical test.
-* `TauCeti.isUniformlyMostPowerfulTest_of_monotone_likelihood_ratio`: the **Karlin–Rubin
-  theorem**: the threshold test of size `α` at `θ₀` is uniformly most powerful of level `α` for
-  `θ ≤ θ₀` against `θ > θ₀`, and its power function is nondecreasing.
-* `TauCeti.exists_thresholdTest_testPower_comparison`: in a family of finite laws, every test is
-  matched by a threshold test in `T`, with a threshold in `EReal`, of no larger power below
-  `θ₀`, the same power at `θ₀` and no smaller power above `θ₀`.
-* `TauCeti.exists_one_sided_test_risk_le`: **essential completeness** of the one-sided tests for
-  a loss of rejecting minus accepting that is positive below `θ₀` and negative above.
+* {forward}`TauCeti.isUniformlyMostPowerfulTest_of_monotone_likelihood_ratio`: the *Karlin–Rubin
+  theorem*: the threshold test of size $`\alpha` at $`\theta_0` is uniformly most powerful of level
+  $`\alpha` for $`\theta \le \theta_0` against $`\theta > \theta_0`, and its power function is
+  nondecreasing.
+* {forward}`TauCeti.exists_thresholdTest_testPower_comparison`: in a family of finite laws, every
+  test is matched by a threshold test in $`T`, with a threshold in {name}`EReal`, of no larger power
+  below $`\theta_0`, the same power at $`\theta_0` and no smaller power above $`\theta_0`.
+* {forward}`TauCeti.exists_one_sided_test_risk_le`: *essential completeness* of the one-sided tests
+  for a loss of rejecting minus accepting that is positive below $`\theta_0` and negative above.
 
-The densities and likelihood ratios are only required almost everywhere with respect to `μ`.
+The densities and likelihood ratios are only required almost everywhere with respect to $`\mu`.
 
-The proofs are adapted from lean-CKSD (<https://github.com/bjbraams/lean-CKSD>),
-`CKSD/Inference/NeymanPearson.lean` and `CKSD/Inference/Testing.lean`.
+The proofs are adapted from lean-CKSD ({url}`https://github.com/bjbraams/lean-CKSD`),
+[CKSD/Inference/NeymanPearson.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Inference/NeymanPearson.lean)
+and
+[CKSD/Inference/Testing.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Inference/Testing.lean).
 -/
 
 public section
@@ -56,11 +64,13 @@ variable {X S : Type*} [MeasurableSpace X]
 
 variable [LinearOrder S]
 
-/-- **The Neyman–Pearson inequality of a threshold function.** Let `Pa`, `Pb` be finite measures
-with densities `fa`, `fb` with respect to `μ`, with `fa` positive and `fb / fa = r ∘ T` for a
-nondecreasing `r`, `μ`-almost everywhere, and let `k = max (r c) 0`. For every boundary weight
-`γ` for which the threshold function `φ = thresholdTest T c γ` is almost everywhere strongly
-measurable and every test `ψ`, `∫ ψ dPb - k ∫ ψ dPa ≤ ∫ φ dPb - k ∫ φ dPa`. -/
+/-- *The Neyman–Pearson inequality of a threshold function.* Let {lean}`Pa`, {lean}`Pb` be finite
+measures with densities {lean}`fa`, {lean}`fb` with respect to {lean}`μ`, with {lean}`fa` positive
+and $`fb / fa = r \circ T` for a nondecreasing {lean}`r`, {lean}`μ`-almost everywhere, and let
+$`k = \max(r(c), 0)`. For every boundary weight {lean}`γ` for which the threshold function
+$`\varphi = \operatorname{thresholdTest}(T, c, \gamma)` is almost everywhere strongly measurable and
+every test {lean}`ψ`,
+$`\int \psi \, dP_b - k \int \psi \, dP_a \le \int \varphi \, dP_b - k \int \varphi \, dP_a`. -/
 theorem integral_sub_mul_integral_le_of_monotone_likelihood_ratio
     {μ Pa Pb : Measure X} [IsFiniteMeasure Pa] [IsFiniteMeasure Pb] {fa fb : X → ℝ}
     (ha : HasDensity Pa μ fa) (hb : HasDensity Pb μ fb) (hpos : ∀ᵐ x ∂μ, 0 < fa x)
@@ -96,11 +106,11 @@ theorem integral_sub_mul_integral_le_of_monotone_likelihood_ratio
     have h₀ : 0 ≤ r (T x) := hrx ▸ div_nonneg hbx hx.le
     exact thresholdTest_of_gt (hr.reflect_lt ((lt_max_iff.mp h₁).resolve_right (not_lt_of_ge h₀))) γ
 
-/-- A threshold function that is not almost everywhere strongly measurable with respect to `μ`
-is nonnegative `Pb`-almost everywhere when `Pb` has density `fb` with respect to `μ`, `fa` is
-positive `μ`-almost everywhere with `fb / fa = r ∘ T` for a nondecreasing `r`, `μ`-almost
-everywhere, and the threshold function is almost everywhere strongly measurable with respect to
-`Pb`. -/
+/-- A threshold function that is not almost everywhere strongly measurable with respect to {lean}`μ`
+is nonnegative {lean}`Pb`-almost everywhere when {lean}`Pb` has density {lean}`fb` with respect to
+{lean}`μ`, {lean}`fa` is positive {lean}`μ`-almost everywhere with $`fb / fa = r \circ T` for a
+nondecreasing {lean}`r`, {lean}`μ`-almost everywhere, and the threshold function is almost
+everywhere strongly measurable with respect to {lean}`Pb`. -/
 private theorem ae_nonneg_thresholdTest_of_not_aestronglyMeasurable {μ Pb : Measure X}
     {fa fb : X → ℝ} (hb : HasDensity Pb μ fb) (hpos : ∀ᵐ x ∂μ, 0 < fa x) {T : X → S}
     {r : S → ℝ} (hr : Monotone r) (hratio : ∀ᵐ x ∂μ, fb x / fa x = r (T x)) {c : S} {γ : ℝ}
@@ -128,11 +138,11 @@ private theorem ae_nonneg_thresholdTest_of_not_aestronglyMeasurable {μ Pb : Mea
     · rw [← hbx, zero_div] at hrx
       simp [← hbx, thresholdTest_of_gt (hr.reflect_lt (hrx ▸ hrc)) γ]
 
-/-- **The Neyman–Pearson step of the Karlin–Rubin theorem.** Let `Pa`, `Pb` be finite measures
-with densities `fa`, `fb` with respect to `μ`, with `fa` positive and `fb / fa = r ∘ T` for a
-nondecreasing `r`, `μ`-almost everywhere. Then the threshold function `thresholdTest T c γ`, for
-any `γ`, is at least as powerful under `Pb` as every test whose integral under `Pa` does not
-exceed its own. -/
+/-- *The Neyman–Pearson step of the Karlin–Rubin theorem.* Let {lean}`Pa`, {lean}`Pb` be finite
+measures with densities {lean}`fa`, {lean}`fb` with respect to {lean}`μ`, with {lean}`fa` positive
+and $`fb / fa = r \circ T` for a nondecreasing {lean}`r`, {lean}`μ`-almost everywhere. Then the
+threshold function {lean}`thresholdTest T c γ`, for any {lean}`γ`, is at least as powerful under
+{lean}`Pb` as every test whose integral under {lean}`Pa` does not exceed its own. -/
 theorem integral_le_integral_thresholdTest_of_monotone_likelihood_ratio
     {μ Pa Pb : Measure X} [IsFiniteMeasure Pa] [IsFiniteMeasure Pb] {fa fb : X → ℝ}
     (ha : HasDensity Pa μ fa) (hb : HasDensity Pb μ fb) (hpos : ∀ᵐ x ∂μ, 0 < fa x)
@@ -154,11 +164,11 @@ theorem integral_le_integral_thresholdTest_of_monotone_likelihood_ratio
         (ae_nonneg_thresholdTest_of_not_aestronglyMeasurable hb hpos hr hratio hφ hφb)
     · rw [integral_non_aestronglyMeasurable hφb]
 
-/-- **The reversed Neyman–Pearson step of the Karlin–Rubin theorem.** Let `Pa`, `Pb` be finite
-measures with densities `fa`, `fb` with respect to `μ`, both positive, with `fb / fa = r ∘ T` for
-a nondecreasing `r`, `μ`-almost everywhere. A threshold function `thresholdTest T c γ`, for any
-`γ`, whose integral under `Pb` is at most that of a test `ψ` also has integral at most that of
-`ψ` under `Pa`. -/
+/-- *The reversed Neyman–Pearson step of the Karlin–Rubin theorem.* Let {lean}`Pa`, {lean}`Pb` be
+finite measures with densities {lean}`fa`, {lean}`fb` with respect to {lean}`μ`, both positive, with
+$`fb / fa = r \circ T` for a nondecreasing {lean}`r`, {lean}`μ`-almost everywhere. A threshold
+function {lean}`thresholdTest T c γ`, for any {lean}`γ`, whose integral under {lean}`Pb` is at most
+that of a test {lean}`ψ` also has integral at most that of {lean}`ψ` under {lean}`Pa`. -/
 theorem integral_thresholdTest_le_of_monotone_likelihood_ratio
     {μ Pa Pb : Measure X} [IsFiniteMeasure Pa] [IsFiniteMeasure Pb] {fa fb : X → ℝ}
     (ha : HasDensity Pa μ fa) (hb : HasDensity Pb μ fb) (hposa : ∀ᵐ x ∂μ, 0 < fa x)
@@ -196,11 +206,12 @@ theorem integral_thresholdTest_le_of_monotone_likelihood_ratio
 
 variable {Θ : Type*} [LinearOrder Θ]
 
-/-- **The Karlin–Rubin theorem.** In a family of probability laws `P θ` with densities `f θ` with
-respect to `μ`, positive `μ`-almost everywhere, and with a monotone likelihood ratio in a
-measurable statistic `T` (for `a < b`, `f b / f a = r ∘ T` almost everywhere for a nondecreasing
-`r`), the threshold test `thresholdTest T c γ` of size `α` at `θ₀` is uniformly most powerful of
-level `α` for `θ ≤ θ₀` against `θ > θ₀`, and its power function is nondecreasing. -/
+/-- *The Karlin–Rubin theorem.* In a family of probability laws $`P \theta` with densities
+$`f \theta` with respect to {lean}`μ`, positive {lean}`μ`-almost everywhere, and with a monotone
+likelihood ratio in a measurable statistic {lean}`T` (for $`a < b`, $`f b / f a = r \circ T` almost
+everywhere for a nondecreasing $`r`), the threshold test {lean}`thresholdTest T c γ` of size
+{lean}`α` at {lean}`θ₀` is uniformly most powerful of level {lean}`α` for $`\theta \le \theta_0`
+against $`\theta > \theta_0`, and its power function is nondecreasing. -/
 theorem isUniformlyMostPowerfulTest_of_monotone_likelihood_ratio [TopologicalSpace S]
     [OrderClosedTopology S] [MeasurableSpace S] [OpensMeasurableSpace S] (P : Θ → Measure X)
     (μ : Measure X) [∀ θ, IsProbabilityMeasure (P θ)] (f : Θ → X → ℝ)
@@ -229,7 +240,7 @@ theorem isUniformlyMostPowerfulTest_of_monotone_likelihood_ratio [TopologicalSpa
   refine ⟨.mk (.mk hφ fun θ hθ ↦ hθ₀ ▸ hmono hθ) fun ψ hψ θ hθ ↦ ?_, hmono⟩
   exact step θ₀ θ hθ ψ hψ.isStatisticalTest ((hψ.testPower_le (mem_Iic.2 le_rfl)).trans hθ₀.ge)
 
-/-- The case of probability laws of `TauCeti.exists_thresholdTest_testPower_comparison`. -/
+/-- The case of probability laws of {forward}`TauCeti.exists_thresholdTest_testPower_comparison`. -/
 private theorem exists_thresholdTest_testPower_comparison_of_isProbabilityMeasure
     (P : Θ → Measure X) (μ : Measure X)
     [∀ θ, IsProbabilityMeasure (P θ)] (f : Θ → X → ℝ) (hf : ∀ θ, HasDensity (P θ) μ (f θ))
@@ -275,11 +286,11 @@ private theorem exists_thresholdTest_testPower_comparison_of_isProbabilityMeasur
     rw [h0, (hf θ₀).integral_eq_zero_of_integral_eq_zero (hpos θ₀) (hf θ).absolutelyContinuous
       (ae_of_all _ hψ.nonneg) (hψ.integrable _) hb₀.symm]
 
-/-- **One-sided threshold tests match every test.** In a family of finite laws with densities
-positive almost everywhere and a monotone likelihood ratio in a measurable real statistic `T`,
-every test `ψ` is matched by a threshold test in `T`, with a threshold `c` in `EReal` and
-`γ ∈ [0, 1]`, of no larger power below `θ₀`, the same power at `θ₀` and no smaller power above
-`θ₀`. -/
+/-- *One-sided threshold tests match every test.* In a family of finite laws with densities positive
+almost everywhere and a monotone likelihood ratio in a measurable real statistic {lean}`T`, every
+test {lean}`ψ` is matched by a threshold test in {lean}`T`, with a threshold $`c` in {name}`EReal`
+and $`\gamma \in [0, 1]`, of no larger power below {lean}`θ₀`, the same power at {lean}`θ₀` and no
+smaller power above {lean}`θ₀`. -/
 theorem exists_thresholdTest_testPower_comparison (P : Θ → Measure X) (μ : Measure X)
     [∀ θ, IsFiniteMeasure (P θ)] (f : Θ → X → ℝ) (hf : ∀ θ, HasDensity (P θ) μ (f θ))
     (hpos : ∀ θ, ∀ᵐ x ∂μ, 0 < f θ x) (T : X → ℝ) (hT : Measurable T)
@@ -320,12 +331,13 @@ theorem exists_thresholdTest_testPower_comparison (P : Θ → Measure X) (μ : M
   · exact mul_le_mul_of_nonneg_left (hlo θ hθ) measureReal_nonneg
   · exact mul_le_mul_of_nonneg_left (hhi θ hθ) measureReal_nonneg
 
-/-- **Essential completeness of the one-sided tests.** In a family of finite laws with densities
-positive almost everywhere and a monotone likelihood ratio in a measurable real statistic `T`,
-consider a loss `L θ` of rejecting minus accepting that is positive below `θ₀` and
-negative above `θ₀`. For every test `ψ`, there is a single threshold test in `T`, with a
-threshold `c` in `EReal` and `γ ∈ [0, 1]`, such that for every `θ`,
-`L θ · power(threshold test) ≤ L θ · power(ψ)`. -/
+/-- *Essential completeness of the one-sided tests.* In a family of finite laws with densities
+positive almost everywhere and a monotone likelihood ratio in a measurable real statistic {lean}`T`,
+consider a loss $`L \theta` of rejecting minus accepting that is positive below {lean}`θ₀` and
+negative above {lean}`θ₀`. For every test {lean}`ψ`, there is a single threshold test in {lean}`T`,
+with a threshold $`c` in {name}`EReal` and $`\gamma \in [0, 1]`, such that for every $`\theta`,
+$`L(\theta) \cdot \operatorname{power}(\text{threshold test}) \le L(\theta) \cdot \operatorname{power}(\psi)`.
+-/
 theorem exists_one_sided_test_risk_le (P : Θ → Measure X) (μ : Measure X)
     [∀ θ, IsFiniteMeasure (P θ)] (f : Θ → X → ℝ) (hf : ∀ θ, HasDensity (P θ) μ (f θ))
     (hpos : ∀ θ, ∀ᵐ x ∂μ, 0 < f θ x) (T : X → ℝ) (hT : Measurable T)

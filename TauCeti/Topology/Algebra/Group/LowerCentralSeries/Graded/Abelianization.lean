@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Basic
 public import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
 
+set_option doc.verso true
+
 /-!
 # The degree-zero graded piece and topological abelianization
 
@@ -24,7 +26,7 @@ namespace TauCeti
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- The zero-th graded piece of the closed lower central series, with its quotient topology,
-is the topological abelianization of `G` in additive notation. -/
+is the topological abelianization of {lean}`G` in additive notation. -/
 noncomputable def lcsGradedPieceZeroEquiv :
     gradedPiece 0 G 0 ≃ₜ+ Additive (TopologicalAbelianization G) := by
   let e : gradedPiece 0 G 0 ≃+ Additive (TopologicalAbelianization G) :=
@@ -57,8 +59,8 @@ noncomputable def lcsGradedPieceZeroEquiv :
     rw [e.apply_symm_apply, heval]
   exact ⟨e, he, heinv⟩
 
-/-- The degree-zero equivalence sends the class of `g` to the class of `g` in the topological
-abelianization. -/
+/-- The degree-zero equivalence sends the class of {lean}`g` to the class of {lean}`g` in the
+topological abelianization. -/
 @[simp]
 theorem lcsGradedPieceZeroEquiv_mk (g : G) :
     lcsGradedPieceZeroEquiv (G := G) (gradedMkZero 0 G g) =

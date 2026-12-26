@@ -9,39 +9,45 @@ public import TauCeti.Statistics.ExponentialFamily.MaximumLikelihood
 public import TauCeti.Statistics.ExponentialFamily.Mean.Basic
 
 import TauCeti.Analysis.Analytic.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean parametrization of a natural exponential family
 
-Let `ν` be a nonzero measure on a finite-dimensional real inner product space `E`, and consider
-the natural exponential family with base measure `ν` and statistic the identity, with natural
-parameter space `N`. Its mean map `η ↦ ∫ x, x ∂exponentialFamilyMeasure ν id η` sends every
-interior natural parameter of a minimal family into the interior of the convex hull of the support
-of `ν`: the parameter `η` maximizes the log likelihood of its own mean, and the log likelihood of
-an observation outside that interior has no maximizer.
+Let $`\nu` be a nonzero measure on a finite-dimensional real inner product space $`E`, and consider
+the natural exponential family with base measure $`\nu` and statistic the identity, with natural
+parameter space $`N`. Its mean map
+$`\eta \mapsto \int x \, d\operatorname{exponentialFamilyMeasure}(\nu, \operatorname{id}, \eta)(x)`
+sends every interior natural parameter of a minimal family into the interior of the convex hull of
+the support of $`\nu`: the parameter $`\eta` maximizes the log likelihood of its own mean, and the
+log likelihood of an observation outside that interior has no maximizer.
 
-When `N` is open and nonempty, every point `t` of the interior of the convex hull is a mean,
-namely the mean at a maximizer of the log likelihood of `t`. In a minimal family the mean map is
-therefore a bijection of `N` onto `interior (convexHull ℝ ν.support)`. Its inverse is analytic,
-by the analytic inverse function theorem: the derivative of the mean map is the covariance of the
-family, which minimality makes invertible. This is the mean-value parametrization of a regular
-minimal family.
+When $`N` is open and nonempty, every point $`t` of the interior of the convex hull is a mean,
+namely the mean at a maximizer of the log likelihood of $`t`. In a minimal family the mean map is
+therefore a bijection of $`N` onto
+$`\operatorname{interior}(\operatorname{convexHull}_{\mathbb{R}}(\operatorname{support}(\nu)))`. Its
+inverse is analytic, by the analytic inverse function theorem: the derivative of the mean map is the
+covariance of the family, which minimality makes invertible. This is the mean-value parametrization
+of a regular minimal family.
 
 ## Main results
 
-* `TauCeti.integral_exponentialFamilyMeasure_mem_interior_convexHull_support`: the mean at an
-  interior natural parameter lies in the interior of the convex hull of the support.
-* `TauCeti.exists_integral_exponentialFamilyMeasure_eq`: for an open nonempty `N`, every point of
-  that interior is a mean.
-* `TauCeti.bijOn_integral_exponentialFamilyMeasure`: the mean map is a bijection of `N` onto the
-  interior of the convex hull of the support.
-* `TauCeti.analyticOnNhd_invFunOn_integral_exponentialFamilyMeasure`: its inverse is analytic.
-* `TauCeti.exists_analytic_inverse_exponential_family_mean`: the mean parametrization, with
+* {forward}`TauCeti.integral_exponentialFamilyMeasure_mem_interior_convexHull_support`: the mean at
+  an interior natural parameter lies in the interior of the convex hull of the support.
+* {forward}`TauCeti.exists_integral_exponentialFamilyMeasure_eq`: for an open nonempty $`N`, every
+  point of that interior is a mean.
+* {forward}`TauCeti.bijOn_integral_exponentialFamilyMeasure`: the mean map is a bijection of $`N`
+  onto the interior of the convex hull of the support.
+* {forward}`TauCeti.analyticOnNhd_invFunOn_integral_exponentialFamilyMeasure`: its inverse is
+  analytic.
+* {forward}`TauCeti.exists_analytic_inverse_exponential_family_mean`: the mean parametrization, with
   analytic mean map and analytic inverse.
 
 ## References
 
-* L. D. Brown, *Fundamentals of Statistical Exponential Families* (1986), Theorem 3.6, and
+* L. D. Brown, _Fundamentals of Statistical Exponential Families_ (1986), Theorem 3.6, and
   Corollary 2.5 for the injectivity.
 -/
 
@@ -57,7 +63,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [OpensMeasurableSpace E] {ν : Measure E}
 
-/-- **The mean lies in the interior of the convex hull of the support.** In a nonzero minimal
+/-- *The mean lies in the interior of the convex hull of the support.* In a nonzero minimal
 natural exponential family with statistic the identity, the mean at an interior natural parameter
 lies in the interior of the convex hull of the support of the base measure. -/
 theorem integral_exponentialFamilyMeasure_mem_interior_convexHull_support (hne : ν ≠ 0)
@@ -67,8 +73,8 @@ theorem integral_exponentialFamilyMeasure_mem_interior_convexHull_support (hne :
   mem_interior_convexHull_support_of_isMaxOn_logLikelihood hne hmin (interior_subset hη)
     ((isMaxOn_logLikelihood_iff_integral_exponentialFamilyMeasure_eq hη).2 rfl)
 
-/-- **Every interior point of the convex hull of the support is a mean.** If the natural parameter
-space `N` of a natural exponential family with statistic the identity is open and nonempty, then
+/-- *Every interior point of the convex hull of the support is a mean.* If the natural parameter
+space $`N` of a natural exponential family with statistic the identity is open and nonempty, then
 every point of the interior of the convex hull of the support of the base measure is the mean at
 some natural parameter. -/
 theorem exists_integral_exponentialFamilyMeasure_eq
@@ -78,9 +84,9 @@ theorem exists_integral_exponentialFamilyMeasure_eq
   obtain ⟨η, hη, hmax⟩ := exists_isMaxOn_logLikelihood_of_mem_interior_convexHull_support hNne ht
   exact ⟨η, hη, integral_exponentialFamilyMeasure_eq_of_isMaxOn (hN.interior_eq.symm ▸ hη) hmax⟩
 
-/-- **The mean map is a bijection.** For a nonzero minimal natural exponential family with
-statistic the identity whose natural parameter space `N` is open and nonempty, the mean map is a
-bijection of `N` onto the interior of the convex hull of the support of the base measure. -/
+/-- *The mean map is a bijection.* For a nonzero minimal natural exponential family with
+statistic the identity whose natural parameter space $`N` is open and nonempty, the mean map is a
+bijection of $`N` onto the interior of the convex hull of the support of the base measure. -/
 theorem bijOn_integral_exponentialFamilyMeasure (hne : ν ≠ 0)
     (hmin : IsMinimalExponentialFamily ν id) (hN : IsOpen (naturalParameterSpace ν id))
     (hNne : (naturalParameterSpace ν id).Nonempty) :
@@ -92,9 +98,9 @@ theorem bijOn_integral_exponentialFamilyMeasure (hne : ν ≠ 0)
       (hint.symm ▸ hη)
   · simpa only [hint, id_eq] using hmin.injOn_integral
 
-/-- **The inverse of the mean map is analytic.** For a nonzero minimal natural exponential family
-with statistic the identity whose natural parameter space `N` is open and nonempty, the inverse of
-the mean map on `N` is analytic on the interior of the convex hull of the support of the base
+/-- *The inverse of the mean map is analytic.* For a nonzero minimal natural exponential family
+with statistic the identity whose natural parameter space $`N` is open and nonempty, the inverse of
+the mean map on $`N` is analytic on the interior of the convex hull of the support of the base
 measure. -/
 theorem analyticOnNhd_invFunOn_integral_exponentialFamilyMeasure (hne : ν ≠ 0)
     (hmin : IsMinimalExponentialFamily ν id) (hN : IsOpen (naturalParameterSpace ν id))
@@ -116,11 +122,12 @@ theorem analyticOnNhd_invFunOn_integral_exponentialFamilyMeasure (hne : ν ≠ 0
   exact (hD.analyticAt_localInverse (analyticOnNhd_integral_exponentialFamilyMeasure η hηi)).congr
     (EventuallyEq.symm (hD.localInverse_unique hleft))
 
-/-- **The mean parametrization of a regular minimal exponential family.** For a nonzero minimal
-natural exponential family with statistic the identity whose natural parameter space `N` is open
-and nonempty, the mean map is analytic on `N`, and it has an inverse that is analytic on the
-interior of the convex hull of the support of the base measure: the mean map sends `N` into that
-interior, and the inverse sends the interior back into `N`, inverting the mean map on both sides. -/
+/-- *The mean parametrization of a regular minimal exponential family.* For a nonzero minimal
+natural exponential family with statistic the identity whose natural parameter space $`N` is open
+and nonempty, the mean map is analytic on $`N`, and it has an inverse that is analytic on the
+interior of the convex hull of the support of the base measure: the mean map sends $`N` into that
+interior, and the inverse sends the interior back into $`N`, inverting the mean map on both sides.
+-/
 theorem exists_analytic_inverse_exponential_family_mean (hne : ν ≠ 0)
     (hmin : IsMinimalExponentialFamily ν id) (hN : IsOpen (naturalParameterSpace ν id))
     (hNne : (naturalParameterSpace ν id).Nonempty) :

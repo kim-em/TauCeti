@@ -6,55 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.ENat.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Online learners and mistake bounds
 
-In online classification a learner sees labelled examples one at a time. In each round it
-predicts the label of the next instance from the examples it has already seen, and then it sees
-the true label. A class `H : Set (X → Bool)` of classifiers realizes a sequence of examples when
-one of its members gives every example its label. The version space of `H` after a sequence is
-the set of the members of `H` that give every example of the sequence its label. The mistake
-bound of a learner on `H` is the supremum in `ℕ∞` of its numbers of mistakes on the sequences
-that `H` realizes. It is `⊤` when these numbers are unbounded, and `0` when `H` realizes no
-sequence, that is, when `H` is empty.
+In online classification a learner sees labelled examples one at a time. In each round it predicts
+the label of the next instance from the examples it has already seen, and then it sees the true
+label. A class $`H : \operatorname{Set}(X \to \operatorname{Bool})` of classifiers realizes a
+sequence of examples when one of its members gives every example its label. The version space of
+$`H` after a sequence is the set of the members of $`H` that give every example of the sequence its
+label. The mistake bound of a learner on $`H` is the supremum in {lean}`ℕ∞` of its numbers of
+mistakes on the sequences that $`H` realizes. It is {lean}`(⊤ : ℕ∞)` when these numbers are
+unbounded, and $`0` when $`H` realizes no sequence, that is, when $`H` is empty.
 
 The learner is deterministic, so an adversary that adapts to its predictions produces nothing
 that a fixed sequence does not; the mistake bound is a supremum over fixed finite sequences.
 
 ## Main definitions
 
-* `TauCeti.Learner X`: a deterministic online learner, a function from the history of labelled
-  examples and the next instance to a predicted label.
-* `TauCeti.mistakes A s`: the number of rounds `i` of `s` at which the prediction of `A` from the
-  first `i` examples differs from the label of example `i`.
-* `Set.IsRealizable H s`: some member of `H` gives every example of `s` its label.
-* `Set.versionSpace H s`: the members of `H` consistent with every example of `s`.
-* `TauCeti.mistakeBound A H`: the supremum in `ℕ∞` of `mistakes A s` over the sequences `s`
-  that `H` realizes.
+* {forward_lean}`TauCeti.Learner X`: a deterministic online learner, a function from the history of
+  labelled examples and the next instance to a predicted label.
+* {forward_lean}`TauCeti.mistakes A s`: the number of rounds $`i` of $`s` at which the prediction of
+  $`A` from the first $`i` examples differs from the label of example $`i`.
+* {forward_lean}`Set.IsRealizable H s`: some member of $`H` gives every example of $`s` its label.
+* {forward_lean}`Set.versionSpace H s`: the members of $`H` consistent with every example of $`s`.
+* {forward_lean}`TauCeti.mistakeBound A H`: the supremum in {lean}`ℕ∞` of
+  {forward_lean (ns := TauCeti)}`mistakes A s` over the sequences $`s` that $`H` realizes.
 
 ## Main results
 
-* `TauCeti.mistakes_append_singleton`: one more round adds one mistake exactly when the
+* {forward}`TauCeti.mistakes_append_singleton`: one more round adds one mistake exactly when the
   prediction from the earlier examples is wrong.
-* `TauCeti.mistakes_le_length`: a learner makes at most one mistake in each round.
-* `TauCeti.exists_length_eq_and_mistakes_eq`, `TauCeti.iSup_mistakes_eq_top`: on a nonempty
-  instance type every learner errs in every round of some sequence of each length, so over all
-  sequences, realizable or not, its numbers of mistakes are unbounded.
-* `Set.versionSpace_append`: the version space after `s ++ t` is the intersection of the version
-  spaces after `s` and after `t`.
-* `Set.isRealizable_append_iff`: `s ++ t` is realizable by `H` exactly when `t` is realizable by
-  the version space of `H` after `s`.
-* `TauCeti.mistakeBound_le_iff`: a bound on `mistakeBound A H` is a bound on the number of
-  mistakes on each realizable sequence.
-* `TauCeti.mistakeBound_empty`: on the empty class no sequence is realizable, and every learner
-  has mistake bound `0`.
+* {forward}`TauCeti.mistakes_le_length`: a learner makes at most one mistake in each round.
+* {forward}`TauCeti.exists_length_eq_and_mistakes_eq`, {forward}`TauCeti.iSup_mistakes_eq_top`: on a
+  nonempty instance type every learner errs in every round of some sequence of each length, so over
+  all sequences, realizable or not, its numbers of mistakes are unbounded.
+* {forward}`Set.versionSpace_append`: the version space after $`s ++ t` is the intersection of the
+  version spaces after $`s` and after $`t`.
+* {forward}`Set.isRealizable_append_iff`: $`s ++ t` is realizable by $`H` exactly when $`t` is
+  realizable by the version space of $`H` after $`s`.
+* {forward}`TauCeti.mistakeBound_le_iff`: a bound on
+  {forward_lean (ns := TauCeti)}`mistakeBound A H` is a bound on the number of mistakes on each
+  realizable sequence.
+* {forward}`TauCeti.mistakeBound_empty`: on the empty class no sequence is realizable, and every
+  learner has mistake bound $`0`.
 
 ## References
 
 * S. Shalev-Shwartz and S. Ben-David, *Understanding Machine Learning: From Theory to
   Algorithms*, Cambridge University Press (2014), Definition 21.1.
-* M. Mohri, A. Rostamizadeh and A. Talwalkar, *Foundations of Machine Learning*, 2nd ed.,
+* M. Mohri, A. Rostamizadeh and A. Talwalkar, _Foundations of Machine Learning_, 2nd ed.,
   MIT Press (2018), equations (8.2) and (8.3).
 -/
 
@@ -64,13 +68,14 @@ namespace TauCeti
 
 variable {X : Type*}
 
-/-- A deterministic online learner on the instance type `X`: from the history of labelled
-examples and the next instance, a predicted label. In round `i` of a sequence `s` it predicts
-`A (s.take i) s[i].1`. -/
+/-- A deterministic online learner on the instance type {lean}`X`: from the history of labelled
+examples and the next instance, a predicted label. In round $`i` of a sequence $`s` it predicts
+{lean}`fun (A : List (X × Bool) → X → Bool) (s : List (X × Bool)) (i : Fin s.length) => A (s.take i) s[i].1`.
+-/
 abbrev Learner (X : Type*) := List (X × Bool) → X → Bool
 
-/-- The number of mistakes of the learner `A` on the sequence `s`: the number of rounds `i` at
-which the prediction from the first `i` examples differs from the label of example `i`. -/
+/-- The number of mistakes of the learner {lean}`A` on the sequence {lean}`s`: the number of rounds
+$`i` at which the prediction from the first $`i` examples differs from the label of example $`i`. -/
 def mistakes (A : Learner X) (s : List (X × Bool)) : ℕ :=
   (List.finRange s.length).countP fun i : Fin s.length ↦ decide (A (s.take i) s[i].1 ≠ s[i].2)
 
@@ -120,7 +125,7 @@ theorem exists_length_eq_and_mistakes_eq [Nonempty X] (A : Learner X) (n : ℕ) 
 
 /-- On a nonempty instance type, the numbers of mistakes of a learner over all finite sequences,
 realizable or not, are unbounded. So a mistake bound is only informative as a supremum over the
-sequences realizable by a class, as in `TauCeti.mistakeBound`. -/
+sequences realizable by a class, as in {forward}`TauCeti.mistakeBound`. -/
 theorem iSup_mistakes_eq_top [Nonempty X] (A : Learner X) :
     ⨆ s : List (X × Bool), (mistakes A s : ℕ∞) = ⊤ :=
   ENat.eq_top_iff_forall_ge.2 fun n ↦
@@ -133,12 +138,12 @@ namespace Set
 
 variable {X : Type*}
 
-/-- A sequence of labelled examples is realizable by the class `H` when one member of `H` gives
-every example its label. -/
+/-- A sequence of labelled examples is realizable by the class {lean}`H` when one member of
+{lean}`H` gives every example its label. -/
 def IsRealizable (H : Set (X → Bool)) (s : List (X × Bool)) : Prop :=
   ∃ h ∈ H, ∀ p ∈ s, h p.1 = p.2
 
-/-- The defining property of `IsRealizable`. -/
+/-- The defining property of {name}`IsRealizable`. -/
 @[simp]
 theorem isRealizable_iff {H : Set (X → Bool)} {s : List (X × Bool)} :
     IsRealizable H s ↔ ∃ h ∈ H, ∀ p ∈ s, h p.1 = p.2 :=
@@ -154,12 +159,12 @@ theorem IsRealizable.mono {H H' : Set (X → Bool)} (hH : H ⊆ H') {s : List (X
 theorem not_isRealizable_empty (s : List (X × Bool)) : ¬IsRealizable ∅ s := by
   simp [isRealizable_iff]
 
-/-- The version space of the class `H` after the sequence `s`: the members of `H` that give
-every example of `s` its label. -/
+/-- The version space of the class {lean}`H` after the sequence {lean}`s`: the members of {lean}`H`
+that give every example of {lean}`s` its label. -/
 def versionSpace (H : Set (X → Bool)) (s : List (X × Bool)) : Set (X → Bool) :=
   {h ∈ H | ∀ p ∈ s, h p.1 = p.2}
 
-/-- The defining property of `versionSpace`. -/
+/-- The defining property of {name}`versionSpace`. -/
 @[simp]
 theorem mem_versionSpace {H : Set (X → Bool)} {s : List (X × Bool)} {h : X → Bool} :
     h ∈ versionSpace H s ↔ h ∈ H ∧ ∀ p ∈ s, h p.1 = p.2 :=
@@ -176,8 +181,8 @@ theorem versionSpace_nil (H : Set (X → Bool)) : versionSpace H [] = H := by
   ext h
   simp [mem_versionSpace]
 
-/-- The version space after `s ++ t` is the intersection of the version spaces after `s` and
-after `t`. -/
+/-- The version space after $`s ++ t` is the intersection of the version spaces after {lean}`s` and
+after {lean}`t`. -/
 theorem versionSpace_append (H : Set (X → Bool)) (s t : List (X × Bool)) :
     versionSpace H (s ++ t) = versionSpace H s ∩ versionSpace H t := by
   ext h
@@ -190,7 +195,8 @@ theorem versionSpace_append_subset (H : Set (X → Bool)) (s t : List (X × Bool
   rw [versionSpace_append]
   exact Set.inter_subset_left
 
-/-- One more example `(x, y)` keeps the members of the version space that are `y` at `x`. -/
+/-- One more example $`(x, y)` keeps the members of the version space that are {lean}`y` at
+{lean}`x`. -/
 @[simp]
 theorem versionSpace_append_singleton (H : Set (X → Bool)) (s : List (X × Bool)) (x : X)
     (y : Bool) : versionSpace H (s ++ [(x, y)]) = {h ∈ versionSpace H s | h x = y} := by
@@ -199,13 +205,13 @@ theorem versionSpace_append_singleton (H : Set (X → Bool)) (s : List (X × Boo
     List.forall_mem_singleton]
   exact and_congr_right fun hs ↦ and_iff_right hs.1
 
-/-- A sequence is realizable by `H` exactly when its version space is nonempty. -/
+/-- A sequence is realizable by {lean}`H` exactly when its version space is nonempty. -/
 theorem isRealizable_iff_versionSpace_nonempty {H : Set (X → Bool)} {s : List (X × Bool)} :
     IsRealizable H s ↔ (versionSpace H s).Nonempty := by
   simp [isRealizable_iff, Set.Nonempty]
 
-/-- The sequence `s ++ t` is realizable by `H` exactly when `t` is realizable by the version
-space of `H` after `s`. -/
+/-- The sequence $`s ++ t` is realizable by {lean}`H` exactly when {lean}`t` is realizable by the
+version space of {lean}`H` after {lean}`s`. -/
 theorem isRealizable_append_iff {H : Set (X → Bool)} {s t : List (X × Bool)} :
     IsRealizable H (s ++ t) ↔ (versionSpace H s).IsRealizable t := by
   simp only [isRealizable_iff, mem_versionSpace, List.forall_mem_append, and_assoc]
@@ -216,8 +222,8 @@ namespace TauCeti
 
 variable {X : Type*}
 
-/-- The mistake bound of the learner `A` on the class `H`: the supremum in `ℕ∞` of its numbers
-of mistakes over all finite sequences realizable by `H`. -/
+/-- The mistake bound of the learner {lean}`A` on the class {lean}`H`: the supremum in {lean}`ℕ∞` of
+its numbers of mistakes over all finite sequences realizable by {lean}`H`. -/
 noncomputable def mistakeBound (A : Learner X) (H : Set (X → Bool)) : ℕ∞ :=
   ⨆ (s : List (X × Bool)) (_ : H.IsRealizable s), (mistakes A s : ℕ∞)
 
@@ -227,8 +233,8 @@ theorem mistakes_le_mistakeBound (A : Learner X) {H : Set (X → Bool)} {s : Lis
   simpa only [mistakeBound] using
     le_iSup₂ (f := fun s (_ : H.IsRealizable s) ↦ (mistakes A s : ℕ∞)) s hs
 
-/-- A bound on `mistakeBound A H` is a bound on the number of mistakes of `A` on each sequence
-realizable by `H`. -/
+/-- A bound on {lean}`mistakeBound A H` is a bound on the number of mistakes of {lean}`A` on each
+sequence realizable by {lean}`H`. -/
 theorem mistakeBound_le_iff {A : Learner X} {H : Set (X → Bool)} {n : ℕ∞} :
     mistakeBound A H ≤ n ↔ ∀ s, H.IsRealizable s → (mistakes A s : ℕ∞) ≤ n := by
   simpa only [mistakeBound] using
@@ -239,7 +245,7 @@ theorem mistakeBound_mono (A : Learner X) {H H' : Set (X → Bool)} (hH : H ⊆ 
     mistakeBound A H ≤ mistakeBound A H' :=
   mistakeBound_le_iff.2 fun _ hs ↦ mistakes_le_mistakeBound A (hs.mono hH)
 
-/-- On the empty class every learner has mistake bound `0`. -/
+/-- On the empty class every learner has mistake bound $`0`. -/
 @[simp]
 theorem mistakeBound_empty (A : Learner X) : mistakeBound A (∅ : Set (X → Bool)) = 0 :=
   nonpos_iff_eq_zero.1 <| mistakeBound_le_iff.2 fun s hs ↦ absurd hs (Set.not_isRealizable_empty s)

@@ -9,18 +9,22 @@ public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Bilinear
 public import TauCeti.LinearAlgebra.BilinearForm.Polarization
 public import TauCeti.Topology.Algebra.GroupExtension.FactorSet
 public import TauCeti.Topology.Algebra.Module.GeneralLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of the Heisenberg extension of a bilinear map
 
-For a jointly continuous bilinear map `B : W × W → C` between topological additive groups, the
-product topology makes the Heisenberg extension of `B` a topological group
-(`LinearMap.BilinMap.isTopologicalGroup_extension_bilinearFactorSet`): its law
-`(t, w) * (s, v) = (t + s + B w v, w + v)` is continuous in both factors. In particular the
-Heisenberg group `H(W)` of a polarization `W = X × Y`, in the half-form convention
-`½ (B x y' - B x' y)`, is a topological group when the pairing `B : X × Y → C` is jointly continuous
-(`LinearMap.isTopologicalGroup_extension_halfForm`); this is the group on which the induced and
-compactly induced models of the Schrödinger representation live.
+For a jointly continuous bilinear map $`B : W \times W \to C` between topological additive groups,
+the product topology makes the Heisenberg extension of $`B` a topological group
+({forward}`LinearMap.BilinMap.isTopologicalGroup_extension_bilinearFactorSet`): its law
+$`(t, w) \cdot (s, v) = (t + s + B(w, v), w + v)` is continuous in both factors. In particular the
+Heisenberg group $`H(W)` of a polarization $`W = X \times Y`, in the half-form convention
+$`\tfrac{1}{2} (B(x, y') - B(x', y))`, is a topological group when the pairing
+$`B : X \times Y \to C` is jointly continuous
+({forward}`LinearMap.isTopologicalGroup_extension_halfForm`); this is the group on which the induced
+and compactly induced models of the Schrödinger representation live.
 
 ## Joint continuity of the isometry action
 
@@ -29,20 +33,20 @@ isometry on the vector coordinate. For the native factor-set topology, its joint
 therefore equivalent to joint continuity of evaluation on the vector space. The converse uses the
 native continuous canonical section, so the equivalence needs no continuity of the bilinear form.
 
-For a finite module with its module topology, the isometry subgroup inherits the topology on
-linear automorphisms from `TauCeti.Topology.Algebra.Module.GeneralLinearGroup`. Evaluation, and
+For a finite module with its module topology, the isometry subgroup inherits the topology on linear
+automorphisms from {module}`TauCeti.Topology.Algebra.Module.GeneralLinearGroup`. Evaluation, and
 hence the native action, is jointly continuous. In particular this applies to finite-dimensional
-spaces over nondiscrete local fields, including the half-alternating convention for the
-oscillator action. The result applies to arbitrary bilinear forms.
+spaces over nondiscrete local fields, including the half-alternating convention for the oscillator
+action. The result applies to arbitrary bilinear forms.
 
 The fixed-coefficient and composition laws are already provided by
-`LinearMap.BilinForm.isometryGroupToMulAut_inl` and
-`LinearMap.BilinForm.IsometryEquiv.extensionCongr_trans`. Group multiplication applies the right
-factor first, while `IsometryEquiv.trans` applies its left argument first.
+{name}`LinearMap.BilinForm.isometryGroupToMulAut_inl` and
+{name}`LinearMap.BilinForm.IsometryEquiv.extensionCongr_trans`. Group multiplication applies the
+right factor first, while {name}`IsometryEquiv.trans` applies its left argument first.
 
 ## References
 
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.1, pp. 3–4, and I.2, p. 6.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.1, pp. 3–4, and I.2, p. 6.
 -/
 
 public section
@@ -110,7 +114,7 @@ attribute [local instance] TauCeti.trivialMulDistribMulAction
 variable {R W C : Type*} [CommSemiring R] [AddCommGroup W] [Module R W] [AddCommGroup C]
   [Module R C] [TopologicalSpace W] [TopologicalSpace C]
 
-/-- The factor set `(w, v) ↦ B w v` of a jointly continuous bilinear map is continuous. -/
+/-- The factor set $`(w, v) \mapsto B w v` of a jointly continuous bilinear map is continuous. -/
 theorem continuous_bilinearFactorSet {B : LinearMap.BilinMap R W C}
     (hB : Continuous fun p : W × W ↦ B p.1 p.2) : Continuous ⇑B.bilinearFactorSet := by
   have : ⇑B.bilinearFactorSet =
@@ -122,9 +126,9 @@ theorem continuous_bilinearFactorSet {B : LinearMap.BilinMap R W C}
   exact continuous_ofAdd.comp (hB.comp ((continuous_toAdd.comp continuous_fst).prodMk
     (continuous_toAdd.comp continuous_snd)))
 
-/-- **The Heisenberg extension of a continuous bilinear map is a topological group.** For a
-jointly continuous bilinear map `B : W × W → C` between topological additive groups, the law
-`(t, w) * (s, v) = (t + s + B w v, w + v)` and the inverse are continuous for the product
+/-- *The Heisenberg extension of a continuous bilinear map is a topological group.* For a
+jointly continuous bilinear map $`B : W \times W \to C` between topological additive groups, the law
+$`(t, w) \cdot (s, v) = (t + s + B(w, v), w + v)` and the inverse are continuous for the product
 topology. -/
 theorem isTopologicalGroup_extension_bilinearFactorSet [IsTopologicalAddGroup W]
     [IsTopologicalAddGroup C] {B : LinearMap.BilinMap R W C}
@@ -147,9 +151,9 @@ variable {R X Y C : Type*} [CommSemiring R] [AddCommGroup X] [Module R X] [AddCo
   [IsTopologicalAddGroup X] [TopologicalSpace Y] [IsTopologicalAddGroup Y] [TopologicalSpace C]
   [IsTopologicalAddGroup C] [ContinuousConstSMul R C]
 
-/-- **The Heisenberg group of a polarization is a topological group.** For a jointly continuous
-pairing `B : X × Y → C`, the half-form Heisenberg group of `W = X × Y`, with factor set
-`½ (B x y' - B x' y)`, is a topological group for the product topology. -/
+/-- *The Heisenberg group of a polarization is a topological group.* For a jointly continuous
+pairing $`B : X \times Y \to C`, the half-form Heisenberg group of $`W = X \times Y`, with factor
+set $`\tfrac{1}{2} (B(x, y') - B(x', y))`, is a topological group for the product topology. -/
 theorem isTopologicalGroup_extension_halfForm {B : X →ₗ[R] Y →ₗ[R] C}
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2) :
     IsTopologicalGroup

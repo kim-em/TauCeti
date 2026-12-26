@@ -10,29 +10,33 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 import Mathlib.GroupTheory.Index
 import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.Topology.Algebra.Group.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective endomorphisms of compact locally connected groups
 
-Let `K` be a compact Hausdorff topological group which is locally connected, such as a compact Lie
-group. An injective continuous endomorphism `φ` of `K` whose range is open is surjective
-(`MonoidHom.surjective_of_injective_of_isOpen_range`).
+Let $`K` be a compact Hausdorff topological group which is locally connected, such as a compact Lie
+group. An injective continuous endomorphism $`\varphi` of $`K` whose range is open is surjective
+({forward}`MonoidHom.surjective_of_injective_of_isOpen_range`).
 
-The identity component `K₀` of `K` is open, because `K` is locally connected, so it has finite
-index in the compact group `K`. It lies in the open subgroup `φ(K)`. The map `φ` is a closed
-embedding, so the preimage `φ⁻¹(K₀)` is homeomorphic to `K₀ ∩ φ(K) = K₀`; it is connected and
-contains `1`, hence equals `K₀`. Counting indices,
-`[K : K₀] = [φ(K) : K₀] [K : φ(K)]` and `[φ(K) : K₀] = [K : φ⁻¹(K₀)] = [K : K₀]`, so
-`[K : φ(K)] = 1`.
+The identity component $`K_0` of $`K` is open, because $`K` is locally connected, so it has finite
+index in the compact group $`K`. It lies in the open subgroup $`\varphi(K)`. The map $`\varphi` is a
+closed embedding, so the preimage $`\varphi^{-1}(K_0)` is homeomorphic to
+$`K_0 \cap \varphi(K) = K_0`; it is connected and contains $`1`, hence equals $`K_0`. Counting
+indices, $`[K : K_0] = [\varphi(K) : K_0] [K : \varphi(K)]` and
+$`[\varphi(K) : K_0] = [K : \varphi^{-1}(K_0)] = [K : K_0]`, so $`[K : \varphi(K)] = 1`.
 
-Local connectedness is needed. On the compact group `(ℤ / 2)^ℕ` of sequences, which is totally
-disconnected, the shift `(x₀, x₁, …) ↦ (0, x₀, x₁, …)` is an injective continuous endomorphism
-whose range `{x | x₀ = 0}` is an open subgroup of index two.
+Local connectedness is needed. On the compact group $`(\mathbb{Z} / 2)^{\mathbb{N}}` of sequences,
+which is totally disconnected, the shift $`(x_0, x_1, \ldots) \mapsto (0, x_0, x_1, \ldots)` is an
+injective continuous endomorphism whose range {forward_lean}`{x | x₀ = 0}` is an open subgroup of
+index two.
 
 ## Main results
 
-* `MonoidHom.surjective_of_injective_of_isOpen_range`: an injective continuous endomorphism with
-  open range of a compact locally connected Hausdorff group is surjective.
+* {forward}`MonoidHom.surjective_of_injective_of_isOpen_range`: an injective continuous endomorphism
+  with open range of a compact locally connected Hausdorff group is surjective.
 -/
 
 public section
@@ -42,11 +46,11 @@ open Function Topology
 variable {K : Type*} [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [CompactSpace K]
   [T2Space K] [LocallyConnectedSpace K]
 
-/-- **Injective endomorphisms with open range of compact locally connected groups are onto.** An
+/-- *Injective endomorphisms with open range of compact locally connected groups are onto.* An
 injective continuous endomorphism of a compact, locally connected, Hausdorff topological group,
 whose range is open, is surjective. -/
-@[to_additive /-- **Injective endomorphisms with open range of compact locally connected additive
-groups are onto.** An injective continuous endomorphism of a compact, locally connected, Hausdorff
+@[to_additive /-- *Injective endomorphisms with open range of compact locally connected additive
+groups are onto.* An injective continuous endomorphism of a compact, locally connected, Hausdorff
 additive topological group, whose range is open, is surjective. -/]
 theorem MonoidHom.surjective_of_injective_of_isOpen_range (φ : K →* K) (hφ : Continuous φ)
     (hinj : Injective φ) (hopen : IsOpen (φ.range : Set K)) : Surjective φ := by

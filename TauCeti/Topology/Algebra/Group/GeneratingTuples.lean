@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.GroupTheory.QuotientGroup.Map
 public import TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating tuples in quotients by open normal subgroups
@@ -18,10 +21,10 @@ generate the quotient by an open normal subgroup is closed. Generation descends 
 maps for arbitrary index types.
 
 For compact groups these quotients are finite, and compactness produces a single tuple that
-generates every quotient by an open normal subgroup containing a fixed subgroup `N`, as soon as
+generates every quotient by an open normal subgroup containing a fixed subgroup $`N`, as soon as
 each such quotient has a generating tuple indexed by the same finite type
-(`TauCeti.iInter_generatingTuples_nonempty`). No compatibility between the generating tuples of
-different quotients is needed.
+({forward}`TauCeti.iInter_generatingTuples_nonempty`). No compatibility between the generating
+tuples of different quotients is needed.
 -/
 
 public section
@@ -30,12 +33,13 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- The `ι`-indexed tuples whose images generate the quotient by an open normal subgroup.
-Repetitions are allowed; use `ι := Fin n` for tuples of length `n`. -/
+/-- The {lean}`ι`-indexed tuples whose images generate the quotient by an open normal subgroup.
+Repetitions are allowed; use $`\iota := \operatorname{Fin}(n)` for tuples of length $`n`. -/
 def generatingTuples (ι : Type*) (U : OpenNormalSubgroup G) : Set (ι → G) :=
   {x | Subgroup.closure (Set.range fun i ↦ (QuotientGroup.mk (x i) : G ⧸ U.toSubgroup)) = ⊤}
 
-/-- Membership in `generatingTuples` means that the images of the tuple generate the quotient. -/
+/-- Membership in {name}`generatingTuples` means that the images of the tuple generate the quotient.
+-/
 @[simp]
 theorem mem_generatingTuples (ι : Type*) (U : OpenNormalSubgroup G) (x : ι → G) :
     x ∈ generatingTuples ι U ↔
@@ -68,8 +72,8 @@ theorem isClosed_generatingTuples [SeparatelyContinuousMul G] (ι : Type*) [Fini
   rw [hEq]
   exact hS.preimage hq
 
-/-- If `U' ≤ U`, every tuple generating the finer quotient by `U'` also generates the quotient
-by `U`. -/
+/-- If $`U' \le U`, every tuple generating the finer quotient by {lean}`U'` also generates the
+quotient by {lean}`U`. -/
 theorem generatingTuples_mono (ι : Type*) {U U' : OpenNormalSubgroup G}
     (h : U' ≤ U) : generatingTuples ι U' ⊆ generatingTuples ι U :=
   fun _ hx ↦ (mem_generatingTuples ι U _).mpr
@@ -87,9 +91,9 @@ theorem generatingTuples_nonempty_iff (ι : Type*) (U : OpenNormalSubgroup G) :
   have hyx : (fun i ↦ (y i : G ⧸ U.toSubgroup)) = x := funext hy
   exact ⟨y, by rwa [mem_generatingTuples, hyx]⟩
 
-/-- **Compactness.** In a compact group, suppose that every quotient by an open normal subgroup
-containing `N` has a generating tuple indexed by the finite type `ι`. Then a single `ι`-tuple of
-the group generates all of these quotients at once. -/
+/-- *Compactness.* In a compact group, suppose that every quotient by an open normal subgroup
+containing {lean}`N` has a generating tuple indexed by the finite type {lean}`ι`. Then a single
+{lean}`ι`-tuple of the group generates all of these quotients at once. -/
 theorem iInter_generatingTuples_nonempty [CompactSpace G] [SeparatelyContinuousMul G]
     (ι : Type*) [Finite ι] (N : Subgroup G)
     (h : ∀ U : OpenNormalSubgroup G, N ≤ U.toSubgroup → (generatingTuples ι U).Nonempty) :

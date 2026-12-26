@@ -8,45 +8,52 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Character.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.CohomologicalDimension
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.SecondCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second cohomology of a Demushkin group with twisted coefficients
 
-Let `G` be an infinite Demushkin group with canonical character `χ = demushkinCharacter hG`, and
-let `I(χ)/pⁱ = TauCeti.ZModTwist χ i` be the twisted coefficients `ℤ/pⁱ` on which `G` acts through
-`χ`. Then `H²(G, I(χ)/pⁱ)` is cyclic of order `pⁱ`, so that `H²(G, I(χ)/pⁱ) ≅ ℤ/pⁱ`. This is the
-finite-level form of the statement that the dualizing module of `G` is `ℚ_p/ℤ_p` with `G` acting
-through its orientation (Serre's exposé, §9), and it is the target group of the perfect pairings
-`Hʲ(G, M) × H²⁻ʲ(G, Hom(M, I(χ)/pⁱ)) → H²(G, I(χ)/pⁱ)`.
+Let $`G` be an infinite Demushkin group with canonical character $`\chi` =
+{name}`TauCeti.demushkinCharacter` applied to the Demushkin hypothesis hG, and let $`I(\chi)/p^i` =
+{forward_lean}`TauCeti.ZModTwist χ i` be the twisted coefficients $`\mathbb{Z}/p^i` on which $`G`
+acts through $`\chi`. Then $`H^2(G, I(\chi)/p^i)` is cyclic of order $`p^i`, so that
+$`H^2(G, I(\chi)/p^i) \cong \mathbb{Z}/p^i`. This is the finite-level form of the statement that the
+dualizing module of $`G` is $`\mathbb{Q}_p/\mathbb{Z}_p` with $`G` acting through its orientation
+(Serre's exposé, §9), and it is the target group of the perfect pairings
+$`H^j(G, M) \times H^{2-j}(G, \operatorname{Hom}(M, I(\chi)/p^i)) \to H^2(G, I(\chi)/p^i)`.
 
 The proof assembles three facts: the canonical character has the prescription property, so
-multiplication by `p` is injective on `H²(G, I(χ)/pⁱ) → H²(G, I(χ)/pⁱ⁺¹)`; `cd_p G = 2`
-(`TauCeti.IsDemushkin.cohomologicalDimensionAt_eq_two`), so the reductions on `H²` are surjective;
-and `H²(G, I(χ)/p) = H²(G, 𝔽_p)` has order `p`, because the action of a pro-`p` group on `I(χ)/p`
-is trivial. The general argument is
-`TauCeti.HasPrescriptionProperty.isAddCyclic_H2_zModTwist` and its companions.
+multiplication by $`p` is injective on $`H^2(G, I(\chi)/p^i) \to H^2(G, I(\chi)/p^{i+1})`;
+$`cd_p G = 2` ({name}`TauCeti.IsDemushkin.cohomologicalDimensionAt_eq_two`), so the reductions on
+$`H^2` are surjective; and $`H^2(G, I(\chi)/p) = H^2(G, \mathbb{F}_p)` has order $`p`, because the
+action of a pro-$`p` group on $`I(\chi)/p` is trivial. The general argument is
+{name}`TauCeti.HasPrescriptionProperty.isAddCyclic_H2_zModTwist` and its companions.
 
 ## Main results
 
-* `TauCeti.IsDemushkin.natCard_H2_zModTwist_demushkinCharacter_one`: `H²(G, I(χ)/p)` has order `p`,
-  for every Demushkin group.
-* `TauCeti.IsDemushkin.surjective_explicitCoeff2_reduce_demushkinCharacter`: for an infinite
-  Demushkin group, every reduction `H²(G, I(χ)/pⁿ) → H²(G, I(χ)/pʲ)` is surjective.
-* `TauCeti.IsDemushkin.natCard_H2_zModTwist_demushkinCharacter`,
-  `TauCeti.IsDemushkin.isAddCyclic_H2_zModTwist_demushkinCharacter`,
-  `TauCeti.IsDemushkin.nonempty_addEquiv_H2_zModTwist_demushkinCharacter_zmod`: for an infinite
-  Demushkin group, `H²(G, I(χ)/pⁱ)` is cyclic of order `pⁱ`, isomorphic to `ℤ/pⁱ`.
-* `TauCeti.IsDemushkin.moduleBaer_H2_zModTwist_demushkinCharacter`: for an infinite Demushkin
-  group, `H²(G, I(χ)/pⁱ)` satisfies Baer's criterion over `ℤ/pⁱ`.
-* `TauCeti.IsDemushkin.exists_explicitCoeff2_mulPow_eq_of_nsmul_eq_zero`: for an infinite Demushkin
-  group, the `pⁱ`-torsion of `H²(G, I(χ)/pⁱ⁺ʲ)` is the image of `H²(G, I(χ)/pⁱ)` under
-  multiplication by `pʲ`.
+* {forward}`TauCeti.IsDemushkin.natCard_H2_zModTwist_demushkinCharacter_one`: $`H^2(G, I(\chi)/p)`
+  has order $`p`, for every Demushkin group.
+* {forward}`TauCeti.IsDemushkin.surjective_explicitCoeff2_reduce_demushkinCharacter`: for an
+  infinite Demushkin group, every reduction $`H^2(G, I(\chi)/p^n) \to H^2(G, I(\chi)/p^j)` is
+  surjective.
+* {forward}`TauCeti.IsDemushkin.natCard_H2_zModTwist_demushkinCharacter`,
+  {forward}`TauCeti.IsDemushkin.isAddCyclic_H2_zModTwist_demushkinCharacter`,
+  {forward}`TauCeti.IsDemushkin.nonempty_addEquiv_H2_zModTwist_demushkinCharacter_zmod`: for an
+  infinite Demushkin group, $`H^2(G, I(\chi)/p^i)` is cyclic of order $`p^i`, isomorphic to
+  $`\mathbb{Z}/p^i`.
+* {forward}`TauCeti.IsDemushkin.moduleBaer_H2_zModTwist_demushkinCharacter`: for an infinite
+  Demushkin group, $`H^2(G, I(\chi)/p^i)` satisfies Baer's criterion over $`\mathbb{Z}/p^i`.
+* {forward}`TauCeti.IsDemushkin.exists_explicitCoeff2_mulPow_eq_of_nsmul_eq_zero`: for an infinite
+  Demushkin group, the $`p^i`-torsion of $`H^2(G, I(\chi)/p^{i+j})` is the image of
+  $`H^2(G, I(\chi)/p^i)` under multiplication by $`p^j`.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2.
 -/
 
 public section
@@ -68,9 +75,9 @@ namespace IsDemushkin
 
 include hG
 
-/-- **`H²(G, I(χ)/p)` has order `p`** for a Demushkin group `G` with canonical character `χ`: a
-pro-`p` group acts trivially on the bottom level `I(χ)/p`, which is therefore `𝔽_p`, and
-`H²(G, 𝔽_p)` is one-dimensional. -/
+/-- *$`H^2(G, I(\chi)/p)` has order {lean}`p`* for a Demushkin group {lean}`G` with canonical
+character $`\chi`: a pro-{lean}`p` group acts trivially on the bottom level $`I(\chi)/p`, which is
+therefore $`\mathbb{F}_p`, and $`H^2(G, \mathbb{F}_p)` is one-dimensional. -/
 theorem natCard_H2_zModTwist_demushkinCharacter_one :
     Nat.card (H2 G (ZModTwist (demushkinCharacter hG) 1)) = p := by
   -- The explicit `H²(G, 𝔽_p)` needs an action of `G` on `𝔽_p`; the trivial one is installed.
@@ -88,16 +95,17 @@ theorem natCard_H2_zModTwist_demushkinCharacter_one :
 
 variable [Infinite G]
 
-/-- **`H²` is right exact on the twisted coefficients of an infinite Demushkin group**: every
-reduction `H²(G, I(χ)/pⁿ) → H²(G, I(χ)/pʲ)`, `j ≤ n`, is surjective, because `cd_p G = 2`. -/
+/-- *$`H^2` is right exact on the twisted coefficients of an infinite Demushkin group*: every
+reduction $`H^2(G, I(\chi)/p^n) \to H^2(G, I(\chi)/p^j)`, $`j \le n`, is surjective, because
+$`cd_p G = 2`. -/
 theorem surjective_explicitCoeff2_reduce_demushkinCharacter {j n : ℕ} (hj : j ≤ n) :
     Function.Surjective (explicitCoeff2 G (ZModTwist (demushkinCharacter hG) n)
       (ZModTwist.reduce _ hj) continuous_of_discreteTopology) :=
   ZModTwist.surjective_explicitCoeff2_reduce_of_cohomologicalDimensionAt_le_two _
     hG.cohomologicalDimensionAt_eq_two.le hj
 
-/-- **The order of `H²(G, I(χ)/pⁱ)`** for an infinite Demushkin group `G` with canonical character
-`χ`: it is `pⁱ`. -/
+/-- *The order of $`H^2(G, I(\chi)/p^i)`* for an infinite Demushkin group {lean}`G` with canonical
+character $`\chi`: it is $`p^i`. -/
 theorem natCard_H2_zModTwist_demushkinCharacter (i : ℕ) :
     Nat.card (H2 G (ZModTwist (demushkinCharacter hG) i)) = p ^ i :=
   (hasPrescriptionProperty_demushkinCharacter hG).natCard_H2_zModTwist
@@ -105,8 +113,8 @@ theorem natCard_H2_zModTwist_demushkinCharacter (i : ℕ) :
     hG.natCard_H2_zModTwist_demushkinCharacter_one i
 
 
-/-- **`H²(G, I(χ)/pⁱ)` is cyclic** for an infinite Demushkin group `G` with canonical character
-`χ`. -/
+/-- *$`H^2(G, I(\chi)/p^i)` is cyclic* for an infinite Demushkin group {lean}`G` with canonical
+character $`\chi`. -/
 theorem isAddCyclic_H2_zModTwist_demushkinCharacter (i : ℕ) :
     IsAddCyclic (H2 G (ZModTwist (demushkinCharacter hG) i)) :=
   (hasPrescriptionProperty_demushkinCharacter hG).isAddCyclic_H2_zModTwist
@@ -114,8 +122,9 @@ theorem isAddCyclic_H2_zModTwist_demushkinCharacter (i : ℕ) :
     hG.natCard_H2_zModTwist_demushkinCharacter_one i
 
 
-/-- **`H²(G, I(χ)/pⁱ) ≅ ℤ/pⁱ`** for an infinite Demushkin group `G` with canonical character `χ`:
-the top cohomology of the twisted coefficients at level `i` is cyclic of order `pⁱ`. -/
+/-- *$`H^2(G, I(\chi)/p^i) \cong \mathbb{Z}/p^i`* for an infinite Demushkin group {lean}`G` with
+canonical character $`\chi`: the top cohomology of the twisted coefficients at level {lean}`i` is
+cyclic of order $`p^i`. -/
 theorem nonempty_addEquiv_H2_zModTwist_demushkinCharacter_zmod (i : ℕ) :
     Nonempty (H2 G (ZModTwist (demushkinCharacter hG) i) ≃+ ZMod (p ^ i)) :=
   (hasPrescriptionProperty_demushkinCharacter hG).nonempty_addEquiv_H2_zModTwist_zmod
@@ -123,19 +132,21 @@ theorem nonempty_addEquiv_H2_zModTwist_demushkinCharacter_zmod (i : ℕ) :
     hG.natCard_H2_zModTwist_demushkinCharacter_one i
 
 
-/-- **`H²(G, I(χ)/pⁱ)` is self-injective over `ℤ/pⁱ`** for an infinite Demushkin group `G` with
-canonical character `χ`: being `ℤ/pⁱ`, it satisfies Baer's criterion over `ℤ/pⁱ`, so that
-`Hom(-, H²(G, I(χ)/pⁱ))` is exact on the groups killed by `pⁱ`. -/
+/-- *$`H^2(G, I(\chi)/p^i)` is self-injective over $`\mathbb{Z}/p^i`* for an infinite Demushkin
+group {lean}`G` with canonical character $`\chi`: being $`\mathbb{Z}/p^i`, it satisfies Baer's
+criterion over $`\mathbb{Z}/p^i`, so that $`\operatorname{Hom}(-, H^2(G, I(\chi)/p^i))` is exact on
+the groups killed by $`p^i`. -/
 theorem moduleBaer_H2_zModTwist_demushkinCharacter (i : ℕ) :
     Module.Baer (ZMod (p ^ i)) (H2 G (ZModTwist (demushkinCharacter hG) i)) :=
   (hasPrescriptionProperty_demushkinCharacter hG).moduleBaer_H2_zModTwist
     (fun _ ↦ hG.surjective_explicitCoeff2_reduce_demushkinCharacter _)
     hG.natCard_H2_zModTwist_demushkinCharacter_one i
 
-/-- **The `pⁱ`-torsion of `H²(G, I(χ)/pⁿ)` is the image of `H²(G, I(χ)/pⁱ)`**, for `i + j = n` and
-an infinite Demushkin group `G` with canonical character `χ`: multiplication by `pʲ` is injective on
-`H²` by the prescription property, its image lies in the `pⁱ`-torsion, and the `pⁱ`-torsion of the
-cyclic group `H²(G, I(χ)/pⁿ)` has at most `pⁱ` elements. -/
+/-- *The $`p^i`-torsion of $`H^2(G, I(\chi)/p^n)` is the image of $`H^2(G, I(\chi)/p^i)`*, for
+$`i + j = n` and an infinite Demushkin group {lean}`G` with canonical character $`\chi`:
+multiplication by $`p^j` is injective on $`H^2` by the prescription property, its image lies in the
+$`p^i`-torsion, and the $`p^i`-torsion of the cyclic group $`H^2(G, I(\chi)/p^n)` has at most $`p^i`
+elements. -/
 theorem exists_explicitCoeff2_mulPow_eq_of_nsmul_eq_zero {i j n : ℕ} (h : i + j = n)
     {y : H2 G (ZModTwist (demushkinCharacter hG) n)} (hy : p ^ i • y = 0) :
     ∃ x, explicitCoeff2 G (ZModTwist (demushkinCharacter hG) i)

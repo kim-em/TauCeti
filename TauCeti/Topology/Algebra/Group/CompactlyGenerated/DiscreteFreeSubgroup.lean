@@ -10,39 +10,42 @@ public import TauCeti.Topology.Algebra.Group.CompactlyGenerated
 import TauCeti.GroupTheory.FiniteAbelian.TorsionFree
 import TauCeti.Topology.Algebra.Group.Monothetic
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A discrete free subgroup with compact quotient
 
-A compactly generated, weakly locally compact, `T₁` commutative topological group `G` has a
-discrete subgroup `N` isomorphic to `ℤⁿ` for some `n`, with `G ⧸ N` compact
-(`TauCeti.IsCompactlyGeneratedGroup.exists_discrete_free_subgroup_compactSpace_quotient`). This
-is the first step towards the principal structure theorem, which identifies such a group with
-`ℝᵃ × ℤᵇ × K` for a compact group `K`: the quotient `G ⧸ N` is compact, and `N` is a discrete
-free abelian group of finite rank.
+A compactly generated, weakly locally compact, $`T_1` commutative topological group $`G` has a
+discrete subgroup $`N` isomorphic to $`\mathbb{Z}^n` for some $`n`, with $`G / N` compact
+({forward}`TauCeti.IsCompactlyGeneratedGroup.exists_discrete_free_subgroup_compactSpace_quotient`).
+This is the first step towards the principal structure theorem, which identifies such a group with
+$`\mathbb{R}^a \times \mathbb{Z}^b \times K` for a compact group $`K`: the quotient $`G / N` is
+compact, and $`N` is a discrete free abelian group of finite rank.
 
-The group `G` is `A * V` for a finitely generated subgroup `A` and a compact set `V`
-(`TauCeti.IsCompactlyGeneratedGroup.exists_fg_isCompact_mul_eq_univ`), so it suffices to find a
-discrete free subgroup `N` such that the image of `A` in `G ⧸ N` lies in a compact set. This is
-done by induction on a finite generating set of `A`, using **Weil's lemma**
-(`TauCeti.isCompact_closedZpowers_or_isClosedEmbedding_zpow`) at each step: given `N` for the
-first generators, the image `b` of the next generator `a` in `G ⧸ N` either generates a
-relatively compact subgroup, and `N` is kept, or its powers form a closed discrete copy of `ℤ`,
-and `N` is replaced by `N ⊔ zpowers a`, the preimage of the powers of `b`. That preimage is
-discrete (`Subgroup.discreteTopology_comap_mk'`) and torsion-free, since the powers of `b` are.
-A finitely generated torsion-free commutative group is free
-(`CommGroup.equiv_multiplicative_fin_int_of_isMulTorsionFree`).
+The group $`G` is $`A \cdot V` for a finitely generated subgroup $`A` and a compact set $`V`
+({name}`TauCeti.IsCompactlyGeneratedGroup.exists_fg_isCompact_mul_eq_univ`), so it suffices to find
+a discrete free subgroup $`N` such that the image of $`A` in $`G / N` lies in a compact set. This is
+done by induction on a finite generating set of $`A`, using *Weil's lemma*
+({name}`TauCeti.isCompact_closedZpowers_or_isClosedEmbedding_zpow`) at each step: given $`N` for the
+first generators, the image $`b` of the next generator $`a` in $`G / N` either generates a
+relatively compact subgroup, and $`N` is kept, or its powers form a closed discrete copy of
+$`\mathbb{Z}`, and $`N` is replaced by $`N \sqcup \operatorname{zpowers}(a)`, the preimage of the
+powers of $`b`. That preimage is discrete ({name}`Subgroup.discreteTopology_comap_mk'`) and
+torsion-free, since the powers of $`b` are. A finitely generated torsion-free commutative group is
+free ({name}`CommGroup.equiv_multiplicative_fin_int_of_isMulTorsionFree`).
 
 ## Main results
 
-* `TauCeti.IsCompactlyGeneratedGroup.exists_discrete_free_subgroup_compactSpace_quotient`: a
-  compactly generated, weakly locally compact, `T₁` commutative group has a discrete subgroup
-  `N ≃ₜ* ℤⁿ` with `G ⧸ N` compact.
+* {forward}`TauCeti.IsCompactlyGeneratedGroup.exists_discrete_free_subgroup_compactSpace_quotient`:
+  a compactly generated, weakly locally compact, $`T_1` commutative group has a discrete subgroup
+  $`N`, isomorphic as a topological group to $`\mathbb{Z}^n`, with $`G / N` compact.
 
 ## References
 
-* E. Hewitt and K. A. Ross, *Abstract Harmonic Analysis I*, 2nd ed., Springer (1979), §9.
-* S. A. Morris, *Pontryagin Duality and the Structure of Locally Compact Abelian Groups*,
+* E. Hewitt and K. A. Ross, _Abstract Harmonic Analysis I_, 2nd ed., Springer (1979), §9.
+* S. A. Morris, _Pontryagin Duality and the Structure of Locally Compact Abelian Groups_,
   Cambridge University Press (1977), Chapter 2.
 -/
 
@@ -55,10 +58,10 @@ namespace TauCeti
 
 variable {G : Type*} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The inductive step in the discrete case. Let `N` be a discrete subgroup without nontrivial
-elements of finite order, and let the powers of the image of `a` in `G ⧸ N` form a closed discrete
-copy of `ℤ`. Then `N ⊔ zpowers a` is again discrete and without nontrivial elements of finite
-order. -/
+/-- The inductive step in the discrete case. Let {lean}`N` be a discrete subgroup without nontrivial
+elements of finite order, and let the powers of the image of {lean}`a` in $`G / N` form a closed
+discrete copy of $`\mathbb{Z}`. Then $`N \sqcup \operatorname{zpowers}(a)` is again discrete and
+without nontrivial elements of finite order. -/
 private theorem discreteTopology_sup_zpowers_and_eq_one {N : Subgroup G} [DiscreteTopology N]
     (hN : ∀ x ∈ N, IsOfFinOrder x → x = 1) {a : G}
     (ha : IsClosedEmbedding fun k : ℤ ↦ (a : G ⧸ N) ^ k) :
@@ -84,9 +87,9 @@ private theorem discreteTopology_sup_zpowers_and_eq_one {N : Subgroup G} [Discre
 
 variable [WeaklyLocallyCompactSpace G] [T1Space G]
 
-/-- For a finite set `s` there is a discrete, finitely generated subgroup `N` without nontrivial
-elements of finite order such that the image in `G ⧸ N` of the subgroup generated by `s` lies in a
-compact set. -/
+/-- For a finite set {lean}`s` there is a discrete, finitely generated subgroup $`N` without
+nontrivial elements of finite order such that the image in $`G / N` of the subgroup generated by
+{lean}`s` lies in a compact set. -/
 private theorem exists_fg_discrete_subgroup_image_closure_subset_isCompact (s : Finset G) :
     ∃ N : Subgroup G, N.FG ∧ DiscreteTopology N ∧ (∀ x ∈ N, IsOfFinOrder x → x = 1) ∧
       ∃ K : Set (G ⧸ N), IsCompact K ∧ ∀ x ∈ Subgroup.closure (s : Set G), (x : G ⧸ N) ∈ K := by
@@ -127,8 +130,8 @@ private theorem exists_fg_discrete_subgroup_image_closure_subset_isCompact (s : 
       refine ⟨y, hsK y hy, ?_⟩
       simp [(QuotientGroup.eq_one_iff a).2 haN']
 
-/-- A compactly generated, weakly locally compact, `T₁` commutative group `G` has a discrete
-subgroup `N`, isomorphic to `ℤⁿ` for some `n`, such that `G ⧸ N` is compact. -/
+/-- A compactly generated, weakly locally compact, $`T_1` commutative group {lean}`G` has a discrete
+subgroup $`N`, isomorphic to $`\mathbb{Z}^n` for some $`n`, such that $`G / N` is compact. -/
 theorem IsCompactlyGeneratedGroup.exists_discrete_free_subgroup_compactSpace_quotient
     (hG : IsCompactlyGeneratedGroup G) :
     ∃ (N : Subgroup G) (n : ℕ), DiscreteTopology N ∧ CompactSpace (G ⧸ N) ∧

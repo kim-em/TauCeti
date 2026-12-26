@@ -12,56 +12,67 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.FinitePresentation
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.CohomFp
 import TauCeti.Data.ZMod.TrivialAction
 import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ℤ_p × ℤ_p` is a Demushkin group
+# $`\mathbb{Z}_p \times \mathbb{Z}_p` is a Demushkin group
 
-The additive group `ℤ_p × ℤ_p`, realized as `Multiplicative (Fin 2 → ℤ_[p])`, is the pro-`p`
-group `⟨x₁, x₂ ∣ (x₁, x₂)⟩` with the single surface relation `(x₁, x₂) = x₁⁻¹ x₂⁻¹ x₁ x₂`. It is
-the first infinite example of a Demushkin group, of rank two and with torsion-free abelianization
-(Labute, p. 106; Serre, *Galois Cohomology*, I §4.5). The three clauses of the predicate are proved
-as follows.
+The additive group $`\mathbb{Z}_p \times \mathbb{Z}_p`, realized as
+$`\operatorname{Multiplicative}(\operatorname{Fin} 2 \to \mathbb{Z}_p)`, is the pro-$`p` group
+$`\langle x_1, x_2 \mid (x_1, x_2)\rangle` with the single surface relation
+$`(x_1, x_2) = x_1^{-1} x_2^{-1} x_1 x_2`. It is the first infinite example of a Demushkin group, of
+rank two and with torsion-free abelianization (Labute, p. 106; Serre, _Galois Cohomology_, I §4.5).
+The three clauses of the predicate are proved as follows.
 
-* `d(ℤ_p × ℤ_p) = 2`, so `H¹(ℤ_p × ℤ_p, 𝔽_p)` is two-dimensional: this is the case `#X = 2` of
-  `d(ℤ_p^X) = #X` (`TauCeti.topologicalGeneratorRankNat_multiplicative_pi_padicInt` in
-  `TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.CohomFp`).
-* `H²(ℤ_p × ℤ_p, 𝔽_p)` is one-dimensional. The upper bound is the relation-rank bound for the
-  one-relator presentation `⟨x₁, x₂ ∣ (x₁, x₂)⟩`, whose presented group is identified with
-  `ℤ_p × ℤ_p` by the exponent-sum map (`TauCeti.presentedProPEquivPiPadicInt`): its kernel is the
-  closed commutator subgroup, which is the closed normal closure of the relator because the
-  commutator of the two free generators dies in the presented group
-  (`Subgroup.topologicalClosure_commutator_le_of_forall_commutatorElement_mem`). The lower bound
-  is the nonvanishing of the cup product of the two coordinate characters `e_1^*`, `e_2^*`
-  (`TauCeti.cupFp_piPadicIntCoordinateCharacter_ne_zero`).
-* The cup pairing is nondegenerate. Every class of `H¹` is the class of a continuous character
-  `χ : ℤ_p × ℤ_p → 𝔽_p`, and if `χ` is nonzero it is nonzero on some coordinate vector `e_i`. The
-  symmetry test `TauCeti.mul_eq_mul_of_cupFp_eq_zero` then shows that `χ` pairs nontrivially with
-  the other coordinate character `e_j^*`: a vanishing cup product would force
-  `χ(e_i) e_j^*(e_j) = χ(e_j) e_j^*(e_i)`, that is `χ(e_i) = 0`.
+* $`d(\mathbb{Z}_p \times \mathbb{Z}_p) = 2`, so
+  $`H^1(\mathbb{Z}_p \times \mathbb{Z}_p, \mathbb{F}_p)` is two-dimensional: this is the case
+  $`\#X = 2` of $`d(\mathbb{Z}_p^X) = \#X`
+  ({name}`TauCeti.topologicalGeneratorRankNat_multiplicative_pi_padicInt` in
+  {module}`TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.CohomFp`).
+* $`H^2(\mathbb{Z}_p \times \mathbb{Z}_p, \mathbb{F}_p)` is one-dimensional. The upper bound is the
+  relation-rank bound for the one-relator presentation $`\langle x_1, x_2 \mid (x_1, x_2)\rangle`,
+  whose presented group is identified with $`\mathbb{Z}_p \times \mathbb{Z}_p` by the exponent-sum
+  map ({forward}`TauCeti.presentedProPEquivPiPadicInt`): its kernel is the closed commutator
+  subgroup, which is the closed normal closure of the relator because the commutator of the two free
+  generators dies in the presented group
+  ({name}`Subgroup.topologicalClosure_commutator_le_of_forall_commutatorElement_mem`). The lower
+  bound is the nonvanishing of the cup product of the two coordinate characters $`e_1^*`, $`e_2^*`
+  ({name}`TauCeti.cupFp_piPadicIntCoordinateCharacter_ne_zero`).
+* The cup pairing is nondegenerate. Every class of $`H^1` is the class of a continuous character
+  $`\chi : \mathbb{Z}_p \times \mathbb{Z}_p \to \mathbb{F}_p`, and if $`\chi` is nonzero it is
+  nonzero on some coordinate vector $`e_i`. The symmetry test
+  {name}`TauCeti.mul_eq_mul_of_cupFp_eq_zero` then shows that $`\chi` pairs nontrivially with the
+  other coordinate character $`e_j^*`: a vanishing cup product would force
+  $`\chi(e_i) e_j^*(e_j) = \chi(e_j) e_j^*(e_i)`, that is $`\chi(e_i) = 0`.
 
-The relator is written as the `q = 0` normal-form word `TauCeti.demushkinWordNeTwo 0 2` of the
-classification, so that this example is the rank-two, `q = 0` normal form itself.
+The relator is written as the $`q = 0` normal-form word {name}`TauCeti.demushkinWordNeTwo` with
+arguments $`0` and $`2` of the classification, so that this example is the rank-two, $`q = 0` normal
+form itself.
 
 ## Main definitions
 
-* `TauCeti.presentedProPEquivPiPadicInt`: the identification `⟨x₁, x₂ ∣ (x₁, x₂)⟩ ≃ₜ* ℤ_p × ℤ_p`.
+* {forward}`TauCeti.presentedProPEquivPiPadicInt`: the identification
+  $`\langle x_1, x_2 \mid (x_1, x_2)\rangle \simeq_{t*} \mathbb{Z}_p \times \mathbb{Z}_p`.
 
 ## Main results
 
-* `TauCeti.topologicalClosure_normalClosure_demushkinWordNeTwo_zero_two`: the closed normal
-  closure of `(x₁, x₂)` in the free pro-`p` group on two generators is its closed commutator
+* {forward}`TauCeti.topologicalClosure_normalClosure_demushkinWordNeTwo_zero_two`: the closed normal
+  closure of $`(x_1, x_2)` in the free pro-$`p` group on two generators is its closed commutator
   subgroup.
-* `TauCeti.finrank_cohomFp_two_multiplicative_pi_padicInt_fin_two`: `H²(ℤ_p × ℤ_p, 𝔽_p)` is
-  one-dimensional.
-* `TauCeti.isDemushkin_multiplicative_pi_padicInt_fin_two`: **`ℤ_p × ℤ_p` is a Demushkin group**,
-  of rank two (`TauCeti.demushkinRank_multiplicative_pi_padicInt_fin_two`) and with `q`-invariant
-  `0` (`TauCeti.demushkinQ_multiplicative_pi_padicInt_fin_two`).
+* {forward}`TauCeti.finrank_cohomFp_two_multiplicative_pi_padicInt_fin_two`:
+  $`H^2(\mathbb{Z}_p \times \mathbb{Z}_p, \mathbb{F}_p)` is one-dimensional.
+* {forward}`TauCeti.isDemushkin_multiplicative_pi_padicInt_fin_two`:
+  *$`\mathbb{Z}_p \times \mathbb{Z}_p` is a Demushkin group*, of rank two
+  ({forward}`TauCeti.demushkinRank_multiplicative_pi_padicInt_fin_two`) and with $`q`-invariant $`0`
+  ({forward}`TauCeti.demushkinQ_multiplicative_pi_padicInt_fin_two`).
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, p. 106.
-* J.-P. Serre, *Galois Cohomology*, Springer (1997), Chapter I, §4.5.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, p. 106.
+* J.-P. Serre, _Galois Cohomology_, Springer (1997), Chapter I, §4.5.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter III, §9.
 -/
 
@@ -78,12 +89,13 @@ attribute [local instance 2000] Ring.toAddCommGroup
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-! ### The presentation `⟨x₁, x₂ ∣ (x₁, x₂)⟩` -/
+/-! ### The presentation $`\langle x_1, x_2 \mid (x_1, x_2)\rangle` -/
 
 section Presentation
 
 omit [Fact p.Prime] in
-/-- In `⟨x₁, x₂ ∣ (x₁, x₂)⟩` the two generators commute: the relator is their commutator. -/
+/-- In $`\langle x_1, x_2 \mid (x_1, x_2)\rangle` the two generators commute: the relator is their
+commutator. -/
 private theorem presentedProP.commute_of_zero_of_one :
     Commute (presentedProP.of p {demushkinWordNeTwo 0 2 (freeProPGen p 2)} 0)
       (presentedProP.of p {demushkinWordNeTwo 0 2 (freeProPGen p 2)} 1) := by
@@ -93,8 +105,8 @@ private theorem presentedProP.commute_of_zero_of_one :
     rw [Set.mem_singleton_iff, demushkinWordNeTwo_zero_two, freeProPGen_of_lt p zero_lt_two,
       freeProPGen_of_lt p one_lt_two, Fin.mk_zero, Fin.mk_one])
 
-/-- **The closed normal closure of `(x₁, x₂)` is the kernel of the exponent-sum map** of the free
-pro-`p` group on two generators, that is its closed commutator subgroup. -/
+/-- *The closed normal closure of $`(x_1, x_2)` is the kernel of the exponent-sum map* of the free
+pro-{lean}`p` group on two generators, that is its closed commutator subgroup. -/
 theorem topologicalClosure_normalClosure_demushkinWordNeTwo_zero_two :
     (normalClosure ({demushkinWordNeTwo 0 2 (freeProPGen p 2)} :
         Set (freeProP p (Fin 2)))).topologicalClosure =
@@ -123,8 +135,9 @@ theorem topologicalClosure_normalClosure_demushkinWordNeTwo_zero_two :
     · exact (presentedProP.commute_of_zero_of_one p).symm
     · exact Commute.refl _
 
-/-- **`⟨x₁, x₂ ∣ (x₁, x₂)⟩ ≃ₜ* ℤ_p × ℤ_p`**, the exponent-sum isomorphism: the generator `xᵢ` goes
-to the coordinate vector `eᵢ` (`TauCeti.presentedProPEquivPiPadicInt_of`). -/
+/-- *$`\langle x_1, x_2 \mid (x_1, x_2)\rangle \simeq_{t*} \mathbb{Z}_p \times \mathbb{Z}_p`*, the
+exponent-sum isomorphism: the generator $`x_i` goes to the coordinate vector $`e_i`
+({forward}`TauCeti.presentedProPEquivPiPadicInt_of`). -/
 noncomputable def presentedProPEquivPiPadicInt :
     presentedProP p (Fin 2) {demushkinWordNeTwo 0 2 (freeProPGen p 2)} ≃ₜ*
       Multiplicative (Fin 2 → ℤ_[p]) :=
@@ -141,7 +154,7 @@ theorem presentedProPEquivPiPadicInt_mk (y : freeProP p (Fin 2)) :
   rw [presentedProPEquivPiPadicInt, ContinuousMulEquiv.trans_apply,
     presentedProP.congrOfClosureEq_mk, presentedProP.equivOfSurjective_mk]
 
-/-- The exponent-sum isomorphism sends the generator `xᵢ` to the coordinate vector `eᵢ`. -/
+/-- The exponent-sum isomorphism sends the generator $`x_i` to the coordinate vector $`e_i`. -/
 @[simp]
 theorem presentedProPEquivPiPadicInt_of (i : Fin 2) :
     presentedProPEquivPiPadicInt p (presentedProP.of p _ i) = ofAdd (Pi.single i (1 : ℤ_[p])) := by
@@ -149,11 +162,12 @@ theorem presentedProPEquivPiPadicInt_of (i : Fin 2) :
 
 end Presentation
 
-/-! ### `ℤ_p × ℤ_p` is Demushkin -/
+/-! ### $`\mathbb{Z}_p \times \mathbb{Z}_p` is Demushkin -/
 
-/-- **`H²(ℤ_p × ℤ_p, 𝔽_p)` is one-dimensional.** At most one-dimensional, because `ℤ_p × ℤ_p` has
-the one-relator presentation `⟨x₁, x₂ ∣ (x₁, x₂)⟩`; at least one-dimensional, because the cup
-product of the two coordinate characters is nonzero. -/
+/-- *$`H^2(\mathbb{Z}_p \times \mathbb{Z}_p, \mathbb{F}_p)` is one-dimensional.* At most
+one-dimensional, because $`\mathbb{Z}_p \times \mathbb{Z}_p` has the one-relator presentation
+$`\langle x_1, x_2 \mid (x_1, x_2)\rangle`; at least one-dimensional, because the cup product of the
+two coordinate characters is nonzero. -/
 theorem finrank_cohomFp_two_multiplicative_pi_padicInt_fin_two :
     Module.finrank (ZMod p) (cohomFp p (Multiplicative (Fin 2 → ℤ_[p])) 2) = 1 := by
   set G := Multiplicative (Fin 2 → ℤ_[p])
@@ -183,11 +197,13 @@ theorem finrank_cohomFp_two_multiplicative_pi_padicInt_fin_two :
     (Module.finrank_pos_iff_exists_ne_zero.mpr
       ⟨_, cupFp_piPadicIntCoordinateCharacter_ne_zero p (Fin 2) Fin.zero_ne_one⟩)
 
-/-- **`ℤ_p × ℤ_p` is a Demushkin group** at every prime `p`: it is pro-`p`, `H¹(ℤ_p × ℤ_p, 𝔽_p)` is
-two-dimensional, `H²(ℤ_p × ℤ_p, 𝔽_p)` is one-dimensional, and the cup pairing is nondegenerate:
-a nonzero class is the class of a character `χ` which is nonzero on a coordinate vector `e_i`, and
-`χ` pairs nontrivially with the coordinate character `e_j^*` for `j ≠ i`, by the symmetry test
-`TauCeti.mul_eq_mul_of_cupFp_eq_zero` on the commuting elements `e_i`, `e_j`. -/
+/-- *$`\mathbb{Z}_p \times \mathbb{Z}_p` is a Demushkin group* at every prime {lean}`p`: it is
+pro-{lean}`p`, $`H^1(\mathbb{Z}_p \times \mathbb{Z}_p, \mathbb{F}_p)` is two-dimensional,
+$`H^2(\mathbb{Z}_p \times \mathbb{Z}_p, \mathbb{F}_p)` is one-dimensional, and the cup pairing is
+nondegenerate: a nonzero class is the class of a character $`\chi` which is nonzero on a coordinate
+vector $`e_i`, and $`\chi` pairs nontrivially with the coordinate character $`e_j^*` for $`j \ne i`,
+by the symmetry test {name}`TauCeti.mul_eq_mul_of_cupFp_eq_zero` on the commuting elements $`e_i`,
+$`e_j`. -/
 theorem isDemushkin_multiplicative_pi_padicInt_fin_two :
     IsDemushkin p (Multiplicative (Fin 2 → ℤ_[p])) := by
   set G := Multiplicative (Fin 2 → ℤ_[p])
@@ -224,15 +240,16 @@ theorem isDemushkin_multiplicative_pi_padicInt_fin_two :
     rwa [LinearEquiv.apply_symm_apply, piPadicIntCoordinateCharacter_ofAdd_single_self,
       piPadicIntCoordinateCharacter_ofAdd_single_of_ne p (Fin 2) hj, one_mul, zero_mul] at this
 
-/-- **`ℤ_p × ℤ_p` is a Demushkin group of rank two.** -/
+/-- *$`\mathbb{Z}_p \times \mathbb{Z}_p` is a Demushkin group of rank two.* -/
 @[simp]
 theorem demushkinRank_multiplicative_pi_padicInt_fin_two :
     demushkinRank (isDemushkin_multiplicative_pi_padicInt_fin_two p) = 2 := by
   rw [demushkinRank_def, topologicalGeneratorRankNat_multiplicative_pi_padicInt,
     Nat.card_eq_fintype_card, Fintype.card_fin]
 
-/-- **`ℤ_p × ℤ_p` is a Demushkin group with `q`-invariant `0`**: it is the `q = 0` normal form
-`⟨x₁, x₂ ∣ (x₁, x₂)⟩`, whose abelianization `ℤ_p × ℤ_p` is torsion-free. -/
+/-- *$`\mathbb{Z}_p \times \mathbb{Z}_p` is a Demushkin group with $`q`-invariant $`0`*: it is the
+$`q = 0` normal form $`\langle x_1, x_2 \mid (x_1, x_2)\rangle`, whose abelianization
+$`\mathbb{Z}_p \times \mathbb{Z}_p` is torsion-free. -/
 @[simp]
 theorem demushkinQ_multiplicative_pi_padicInt_fin_two
     (hG : IsDemushkin p (Multiplicative (Fin 2 → ℤ_[p]))) : demushkinQ hG = 0 := by

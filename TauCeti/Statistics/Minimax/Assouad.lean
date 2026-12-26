@@ -20,15 +20,19 @@ import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
 import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 import TauCeti.Probability.Kernel.Composition.TotalVariation
 import TauCeti.Topology.MetricSpace.NearestIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Assouad's lemma
 
-Let `P : (ι → Bool) → Measure X` be probability measures indexed by the cube `{0, 1}^ι` over a
-finite type `ι` with `m` elements, and let an estimator of the vertex be a Markov kernel
-`κ : Kernel X (ι → Bool)`. Assouad's lemma bounds the worst expected Hamming loss from below by
-the total variation between laws at neighbouring vertices (vertices at Hamming distance `1`):
-```text
+Let $`P : (\iota \to \mathrm{Bool}) \to \operatorname{Measure}(X)` be probability measures indexed
+by the cube $`\{0, 1\}^\iota` over a finite type $`\iota` with $`m` elements, and let an estimator
+of the vertex be a Markov kernel $`\kappa : \operatorname{Kernel}(X, \iota \to \mathrm{Bool})`.
+Assouad's lemma bounds the worst expected Hamming loss from below by the total variation between
+laws at neighbouring vertices (vertices at Hamming distance $`1`):
+```
 max_ω ∫ hammingDist ω' ω d(κ ∘ₘ P ω)(ω')
   ≥ (m / 2) · min_{ω, ω' neighbours} (1 - tvDist (P ω) (P ω') / 2).
 ```
@@ -36,33 +40,37 @@ max_ω ∫ hammingDist ω' ω d(κ ∘ₘ P ω)(ω')
 The Hamming distance is the sum over coordinates of the indicators of a wrong coordinate. The
 maximum over the cube is at least the average, and for each coordinate the vertices pair up with
 their neighbours across that coordinate. For each pair, the two error probabilities sum to at least
-`1 - tvDist / 2`, since the kernel does not increase total variation.
+$`1 - \operatorname{tvDist} / 2`, since the kernel does not increase total variation.
 
 ## Main results
 
-* `TauCeti.assouad`: Assouad's lemma in total variation form.
-* `TauCeti.assouad_klDiv`: the Kullback–Leibler form, through the Bretagnolle–Huber and Pinsker
-  inequalities: if `klDiv (P ω) (P ω') ≤ α` for neighbours, the bound is
-  `(m / 2) max (exp (-α) / 2) (1 - √(α / 2))`.
-* `TauCeti.assouad_metric`: the metric form for parameters `θ ω` in a pseudometric space with
-  `c · hammingDist ω ω' ≤ d (θ ω) (θ ω') ^ 2`: every estimator `κ : Kernel X Y` has worst squared
-  distance risk at least `(c / 8) m min_{neighbours} (1 - tvDist / 2)`.
-* `TauCeti.minimaxRisk_ge_of_assouad`: the metric form as a lower bound for Mathlib's minimax risk
-  under the squared distance loss, for laws `P (θ ω)` of a data generating kernel `P`.
-* `TauCeti.card_div_two_mul_le_iSup_integral_hammingDist`: the common form with an arbitrary lower
-  bound `b` for `1 - tvDist / 2` over neighbours.
-* `TauCeti.integral_hammingDist_eq_sum`: the expected Hamming distance is the sum of the
+* {forward}`TauCeti.assouad`: Assouad's lemma in total variation form.
+* {forward}`TauCeti.assouad_klDiv`: the Kullback–Leibler form, through the Bretagnolle–Huber and
+  Pinsker inequalities: if $`\operatorname{klDiv}(P(\omega), P(\omega')) \le \alpha` for neighbours,
+  the bound is $`(m / 2) \max (\exp (-\alpha) / 2) (1 - \sqrt{\alpha / 2})`.
+* {forward}`TauCeti.assouad_metric`: the metric form for parameters $`\theta \omega` in a
+  pseudometric space with
+  $`c \cdot \operatorname{hammingDist}(\omega, \omega') \le d(\theta(\omega), \theta(\omega'))^2`:
+  every estimator $`\kappa : \operatorname{Kernel}(X, Y)` has worst squared distance risk at least
+  $`(c / 8)\, m \min_{\text{neighbours}} (1 - \operatorname{tvDist} / 2)`.
+* {forward}`TauCeti.minimaxRisk_ge_of_assouad`: the metric form as a lower bound for Mathlib's
+  minimax risk under the squared distance loss, for laws $`P(\theta(\omega))` of a data generating
+  kernel $`P`.
+* {forward}`TauCeti.card_div_two_mul_le_iSup_integral_hammingDist`: the common form with an
+  arbitrary lower bound $`b` for $`1 - \operatorname{tvDist} / 2` over neighbours.
+* {forward}`TauCeti.integral_hammingDist_eq_sum`: the expected Hamming distance is the sum of the
   probabilities of a wrong coordinate.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer (2009), Lemma 2.12 and
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer (2009), Lemma 2.12 and
   Theorem 2.12, pp. 117–119.
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press (1998), Lemma 24.3,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press (1998), Lemma 24.3,
   p. 347.
 
-The total variation form is adapted from `CKSD/Nonparametric/LowerBounds/Testing.lean` in the
-lean-CKSD project, https://github.com/bjbraams/lean-CKSD.
+The total variation form is adapted from
+[CKSD/Nonparametric/LowerBounds/Testing.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Nonparametric/LowerBounds/Testing.lean)
+in the lean-CKSD project, https://github.com/bjbraams/lean-CKSD.
 -/
 
 public section
@@ -77,8 +85,9 @@ namespace TauCeti
 
 variable {X ι : Type*} [MeasurableSpace X] [Fintype ι]
 
-/-- The expected Hamming distance from `ω` under a finite measure on `ι → β` is the sum over the
-coordinates `j` of the masses of the events `{ω' | ω' j ≠ ω j}`. -/
+/-- The expected Hamming distance from {lean}`ω` under a finite measure on $`\iota \to \beta` is the
+sum over the coordinates $`j` of the masses of the events
+$`\{\omega' \mid \omega'(j) \ne \omega(j)\}`. -/
 theorem integral_hammingDist_eq_sum {β : Type*} [DecidableEq β] [MeasurableSpace β]
     [MeasurableSingletonClass β] (Q : Measure (ι → β)) [IsFiniteMeasure Q] (ω : ι → β) :
     ∫ ω', (hammingDist ω' ω : ℝ) ∂Q = ∑ j, Q.real {ω' | ω' j ≠ ω j} := by
@@ -94,10 +103,10 @@ theorem integral_hammingDist_eq_sum {β : Type*} [DecidableEq β] [MeasurableSpa
     rw [integral_indicator_const _ (measurableSet_apply_ne (β := fun _ ↦ β) j (ω j)),
       smul_eq_mul, mul_one]
 
-/-- **Assouad's lemma with a lower bound for the testing affinity.** If
-`b ≤ 1 - tvDist (P ω) (P ω') / 2` for all neighbouring vertices `ω`, `ω'` of the cube
-`ι → Bool`, then every estimator `κ` has worst expected Hamming loss at least
-`(Fintype.card ι / 2) * b`. -/
+/-- *Assouad's lemma with a lower bound for the testing affinity.* If
+$`b \le 1 - \operatorname{tvDist}(P(\omega), P(\omega')) / 2` for all neighbouring vertices
+$`\omega`, $`\omega'` of the cube {lean}`ι → Bool`, then every estimator {lean}`κ` has worst
+expected Hamming loss at least {lean}`(Fintype.card ι / 2) * b`. -/
 theorem card_div_two_mul_le_iSup_integral_hammingDist (P : (ι → Bool) → Measure X)
     [∀ ω, IsProbabilityMeasure (P ω)] (κ : Kernel X (ι → Bool)) [IsMarkovKernel κ] {b : ℝ}
     (hb : ∀ ω ω', hammingDist ω ω' = 1 → b ≤ 1 - tvDist (P ω) (P ω') / 2) :
@@ -141,10 +150,11 @@ theorem card_div_two_mul_le_iSup_integral_hammingDist (P : (ι → Bool) → Mea
           (Set.finite_range _).bddAbove ω
   exact le_of_mul_le_mul_left (hsum.trans hsup) (by exact_mod_cast Fintype.card_pos)
 
-/-- **Assouad's lemma.** For probability measures `P ω` indexed by the cube `ι → Bool` and every
-estimator `κ : Kernel X (ι → Bool)`, the worst expected Hamming loss is at least
-`(Fintype.card ι / 2) * min (1 - tvDist (P ω) (P ω') / 2)`, the minimum over neighbouring vertices
-`ω`, `ω'`. For empty `ι` both sides are `0`. -/
+/-- *Assouad's lemma.* For probability measures $`P \omega` indexed by the cube {lean}`ι → Bool` and
+every estimator {lean}`κ : Kernel X (ι → Bool)`, the worst expected Hamming loss is at least
+$`(\operatorname{card}(\iota) / 2) \cdot \min (1 - \operatorname{tvDist}(P(\omega), P(\omega')) / 2)`,
+the minimum over neighbouring vertices $`\omega`, $`\omega'`. For empty {lean}`ι` both sides are
+$`0`. -/
 theorem assouad (P : (ι → Bool) → Measure X) [∀ ω, IsProbabilityMeasure (P ω)]
     (κ : Kernel X (ι → Bool)) [IsMarkovKernel κ] :
     (Fintype.card ι : ℝ) / 2 * ⨅ p : {p : (ι → Bool) × (ι → Bool) // hammingDist p.1 p.2 = 1},
@@ -154,9 +164,10 @@ theorem assouad (P : (ι → Bool) → Measure X) [∀ ω, IsProbabilityMeasure 
     ciInf_le (Set.finite_range _).bddBelow (⟨(ω, ω'), h⟩ :
       {p : (ι → Bool) × (ι → Bool) // hammingDist p.1 p.2 = 1})
 
-/-- **Assouad's lemma in Kullback–Leibler form.** If `klDiv (P ω) (P ω') ≤ α` for all neighbouring
-vertices, with `0 ≤ α`, then every estimator `κ : Kernel X (ι → Bool)` has worst expected Hamming
-loss at least `(Fintype.card ι / 2) * max (exp (-α) / 2) (1 - √(α / 2))`. -/
+/-- *Assouad's lemma in Kullback–Leibler form.* If
+$`\operatorname{klDiv}(P(\omega), P(\omega')) \le \alpha` for all neighbouring vertices, with
+$`0 \le \alpha`, then every estimator {lean}`κ : Kernel X (ι → Bool)` has worst expected Hamming
+loss at least {lean}`(Fintype.card ι : ℝ) / 2 * max (Real.exp (-α) / 2) (1 - √(α / 2))`. -/
 theorem assouad_klDiv (P : (ι → Bool) → Measure X) [∀ ω, IsProbabilityMeasure (P ω)] {α : ℝ}
     (hα0 : 0 ≤ α) (hα : ∀ ω ω', hammingDist ω ω' = 1 → klDiv (P ω) (P ω') ≤ ENNReal.ofReal α)
     (κ : Kernel X (ι → Bool)) [IsMarkovKernel κ] :
@@ -165,11 +176,12 @@ theorem assouad_klDiv (P : (ι → Bool) → Measure X) [∀ ω, IsProbabilityMe
   card_div_two_mul_le_iSup_integral_hammingDist P κ fun ω ω' h ↦
     max_exp_neg_div_two_one_sub_sqrt_le_one_sub_tvDist_div_two hα0 (hα ω ω' h)
 
-/-- **Assouad's lemma for parameters in a pseudometric space.** If the parameters
-`θ : (ι → Bool) → Y` satisfy `c * hammingDist ω ω' ≤ dist (θ ω) (θ ω') ^ 2`, then every estimator
-`κ : Kernel X Y` has worst squared distance risk, an extended integral, at least
-`(c / 8) * Fintype.card ι * min (1 - tvDist (P ω) (P ω') / 2)`, the minimum over neighbouring
-vertices. For `c ≤ 0` the bound is `0`. -/
+/-- *Assouad's lemma for parameters in a pseudometric space.* If the parameters
+{lean}`θ : (ι → Bool) → Y` satisfy {lean}`∀ ω ω', c * hammingDist ω ω' ≤ dist (θ ω) (θ ω') ^ 2`,
+then every estimator {lean}`κ : Kernel X Y` has worst squared distance risk, an extended integral,
+at least
+$`(c / 8) \cdot \operatorname{card}(\iota) \cdot \min (1 - \operatorname{tvDist}(P(\omega), P(\omega')) / 2)`,
+the minimum over neighbouring vertices. For $`c \le 0` the bound is $`0`. -/
 theorem assouad_metric {Y : Type*} [PseudoMetricSpace Y] [MeasurableSpace Y]
     [OpensMeasurableSpace Y] (P : (ι → Bool) → Measure X) [∀ ω, IsProbabilityMeasure (P ω)]
     (θ : (ι → Bool) → Y) {c : ℝ} (hθ : ∀ ω ω', c * hammingDist ω ω' ≤ dist (θ ω) (θ ω') ^ 2)
@@ -212,10 +224,11 @@ theorem assouad_metric {Y : Type*} [PseudoMetricSpace Y] [MeasurableSpace Y]
         lintegral_map (measurable_of_countable _) hw
     _ ≤ _ := lintegral_mono fun y ↦ ENNReal.ofReal_le_ofReal (by nlinarith [hwd y ω₀])
 
-/-- **Assouad's lemma for the minimax risk.** For a data generating kernel `P : Kernel Θ X`, a map
-`g : Θ → Y` into a pseudometric space and parameters `θ : (ι → Bool) → Θ` with
-`c * hammingDist ω ω' ≤ dist (g (θ ω)) (g (θ ω')) ^ 2`, Mathlib's minimax risk under the squared
-distance loss is at least `(c / 8) * Fintype.card ι * min (1 - tvDist (P (θ ω)) (P (θ ω')) / 2)`,
+/-- *Assouad's lemma for the minimax risk.* For a data generating kernel {lean}`P : Kernel Θ X`, a
+map $`g : \Theta \to Y` into a pseudometric space and parameters {lean}`θ : (ι → Bool) → Θ` with
+{lean}`∀ ω ω', c * hammingDist ω ω' ≤ dist (g (θ ω)) (g (θ ω')) ^ 2`, Mathlib's minimax risk under
+the squared distance loss is at least
+$`(c / 8) \cdot \operatorname{card}(\iota) \cdot \min (1 - \operatorname{tvDist}(P(\theta(\omega)), P(\theta(\omega'))) / 2)`,
 the minimum over neighbouring vertices. -/
 theorem minimaxRisk_ge_of_assouad {Y : Type*} [PseudoMetricSpace Y] [MeasurableSpace Y]
     [OpensMeasurableSpace Y] {Θ : Type*} [MeasurableSpace Θ] (P : Kernel Θ X) [IsMarkovKernel P]

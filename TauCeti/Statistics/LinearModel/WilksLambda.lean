@@ -11,43 +11,49 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import TauCeti.Analysis.InnerProductSpace.Gram.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.ChangeOfFamily
 import TauCeti.Analysis.InnerProductSpace.Projection.Completeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wilks' ratio and the matrices of projected columns
 
-A sample of `p` real responses on a finite type `ι` of observations is a family
-`Y : ι → EuclideanSpace ℝ (Fin p)`; its `j`-th column is the vector `r ↦ Y r j` of
-`EuclideanSpace ℝ ι`. For a subspace `K` of the observation space, `projectedSSCP K Y` is the
-symmetric `p × p` matrix of sums of squares and products of the columns projected onto `K`: its
-`(j, k)` entry is `⟪P_K yⱼ, P_K yₖ⟫`. In a linear model with mean space `L` and a null subspace
-`L₀ ≤ L`, the error matrix is `E = projectedSSCP Lᗮ Y`, the hypothesis matrix is
-`H = projectedSSCP (L ⊓ L₀ᗮ) Y`, and Wilks' ratio is `wilksLambda E H = det E / det (E + H)`.
+A sample of $`p` real responses on a finite type $`\iota` of observations is a family $`Y` of type
+{forward_lean}`ι → EuclideanSpace ℝ (Fin p)`; its $`j`-th column is the vector $`r \mapsto Y r j` of
+{forward_lean}`EuclideanSpace ℝ ι`. For a subspace $`K` of the observation space,
+{forward}`Submodule.projectedSSCP` of $`K` and $`Y` is the symmetric $`p \times p` matrix of sums of
+squares and products of the columns projected onto $`K`: its $`(j, k)` entry is
+$`\langle P_K y_j, P_K y_k \rangle`. In a linear model with mean space $`L` and a null subspace
+$`L_0 \le L`, the error matrix is $`E = \operatorname{projectedSSCP}(L^\perp, Y)`, the hypothesis
+matrix is $`H = \operatorname{projectedSSCP}(L \sqcap L_0^\perp, Y)`, and Wilks' ratio is
+{forward_lean (ns := Matrix)}`wilksLambda E H = det E / det (E + H)`.
 
 ## Main definitions
 
-* `Matrix.wilksLambda E H`: Wilks' ratio `det E / det (E + H)`. It is `0` when
-  `det (E + H) = 0`, by the convention `x / 0 = 0` (`Matrix.wilksLambda_def`).
-* `Submodule.projectedSSCP K Y`: the Gram matrix of the columns of `Y` projected onto `K`, as an
-  element of the subspace of symmetric matrices.
+* {forward_lean}`Matrix.wilksLambda E H`: Wilks' ratio $`\det E / \det (E + H)`. It is $`0` when
+  $`\det (E + H) = 0`, by the convention $`x / 0 = 0` ({forward}`Matrix.wilksLambda_def`).
+* {forward}`Submodule.projectedSSCP` of $`K` and $`Y`: the Gram matrix of the columns of $`Y`
+  projected onto $`K`, as an element of the subspace of symmetric matrices.
 
 ## Main statements
 
-* `Submodule.IsOrtho.projectedSSCP_sup`: for orthogonal subspaces `K ⟂ K'`,
-  `projectedSSCP (K ⊔ K') Y = projectedSSCP K Y + projectedSSCP K' Y`.
-* `TauCeti.projectedSSCP_orthogonal_add_projectedSSCP_inf`: for `L₀ ≤ L`,
-  `projectedSSCP Lᗮ Y + projectedSSCP (L ⊓ L₀ᗮ) Y = projectedSSCP L₀ᗮ Y`, that is,
-  `E + H` is the error matrix of the model with mean space `L₀`.
-* `Matrix.projectedSSCP_toEuclideanLin_add`: if every column of `M` lies in `Kᗮ`, then the
-  rows `C Yᵣ + Mᵣ` give the matrix `C * projectedSSCP K Y * Cᵀ`.
-* `TauCeti.wilksLambda_mul_mul_transpose`: for `det C ≠ 0`,
-  `wilksLambda (C * E * Cᵀ) (C * H * Cᵀ) = wilksLambda E H`.
-* `TauCeti.wilksLambda_projectedSSCP_toEuclideanLin_add`: for `L₀ ≤ L`, `det C ≠ 0` and a shift
-  `M` with columns in `L₀`, Wilks' ratio of the rows `C Yᵣ + Mᵣ` equals Wilks' ratio of the
-  rows `Yᵣ`.
+* {forward}`Submodule.IsOrtho.projectedSSCP_sup`: for orthogonal subspaces $`K \perp K'`,
+  $`\operatorname{projectedSSCP}(K \sqcup K', Y) = \operatorname{projectedSSCP}(K, Y) + \operatorname{projectedSSCP}(K', Y)`.
+* {forward}`TauCeti.projectedSSCP_orthogonal_add_projectedSSCP_inf`: for $`L_0 \le L`,
+  $`\operatorname{projectedSSCP}(L^\perp, Y) + \operatorname{projectedSSCP}(L \sqcap L_0^\perp, Y) = \operatorname{projectedSSCP}(L_0^\perp, Y)`,
+  that is, $`E + H` is the error matrix of the model with mean space $`L_0`.
+* {forward}`Matrix.projectedSSCP_toEuclideanLin_add`: if every column of $`M` lies in $`K^\perp`,
+  then the rows $`C Y_r + M_r` give the matrix
+  $`C \cdot \operatorname{projectedSSCP}(K, Y) \cdot C^T`.
+* {forward}`TauCeti.wilksLambda_mul_mul_transpose`: for $`\det C \ne 0`,
+  {forward_lean (ns := Matrix)}`wilksLambda (C * E * Cᵀ) (C * H * Cᵀ) = wilksLambda E H`.
+* {forward}`TauCeti.wilksLambda_projectedSSCP_toEuclideanLin_add`: for $`L_0 \le L`, $`\det C \ne 0`
+  and a shift $`M` with columns in $`L_0`, Wilks' ratio of the rows $`C Y_r + M_r` equals Wilks'
+  ratio of the rows $`Y_r`.
 
 ## References
 
-* J. I. Marden, *Multivariate Statistics: Old School*, 2015,
+* J. I. Marden, _Multivariate Statistics: Old School_, 2015,
   http://istics.net/pdfs/multivariate.pdf: Section 7.2.5 ((7.40)-(7.50), pp. 130-132).
 -/
 
@@ -62,8 +68,8 @@ variable {p : ℕ}
 
 namespace Matrix
 
-/-- Wilks' ratio `det E / det (E + H)` of an error matrix `E` and a hypothesis matrix `H`.
-When `det (E + H) = 0` it is `0` by Lean's division convention. -/
+/-- Wilks' ratio {lean}`det E / det (E + H)` of an error matrix {lean}`E` and a hypothesis matrix
+{lean}`H`. When {lean}`det (E + H) = 0` it is $`0` by Lean's division convention. -/
 def wilksLambda (E H : Matrix (Fin p) (Fin p) ℝ) : ℝ :=
   E.det / (E + H).det
 
@@ -76,9 +82,9 @@ end Matrix
 
 namespace Submodule
 
-/-- The matrix of sums of squares and products of the columns of a sample projected onto a
-subspace `K` of the observation space: its `(j, k)` entry is `⟪P_K yⱼ, P_K yₖ⟫` for the columns
-`yⱼ = (r ↦ Y r j)`. -/
+/-- The matrix of sums of squares and products of the columns of a sample projected onto a subspace
+{lean}`K` of the observation space: its $`(j, k)` entry is $`\langle P_K y_j, P_K y_k \rangle` for
+the columns $`y_j = (r \mapsto Y r j)`. -/
 def projectedSSCP {ι : Type*} [Fintype ι] (K : Submodule ℝ (EuclideanSpace ℝ ι))
     (Y : ι → EuclideanSpace ℝ (Fin p)) : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) :=
   ⟨Matrix.gram ℝ fun j ↦ K.starProjection (WithLp.toLp 2 fun r ↦ Y r j),
@@ -88,8 +94,9 @@ end Submodule
 
 namespace TauCeti
 
-/-- For `det C ≠ 0`, Wilks' ratio is unchanged when `E` and `H` are replaced by `C * E * Cᵀ` and
-`C * H * Cᵀ`. This also holds when `det (E + H) = 0`, where both sides are `0`. -/
+/-- For $`\det C \ne 0`, Wilks' ratio is unchanged when {lean}`E` and {lean}`H` are replaced by
+$`C \cdot E \cdot C^T` and $`C \cdot H \cdot C^T`. This also holds when $`\det (E + H) = 0`, where
+both sides are $`0`. -/
 theorem wilksLambda_mul_mul_transpose {C : Matrix (Fin p) (Fin p) ℝ} (hC : C.det ≠ 0)
     (E H : Matrix (Fin p) (Fin p) ℝ) :
     (C * E * Cᵀ).wilksLambda (C * H * Cᵀ) = E.wilksLambda H := by
@@ -103,7 +110,8 @@ variable {ι : Type*} [Fintype ι]
 
 namespace Submodule
 
-/-- The matrix `projectedSSCP K Y` is the Gram matrix of the columns of `Y` projected onto `K`. -/
+/-- The matrix {lean}`projectedSSCP K Y` is the Gram matrix of the columns of {lean}`Y` projected
+onto {lean}`K`. -/
 theorem coe_projectedSSCP (K : Submodule ℝ (EuclideanSpace ℝ ι))
     (Y : ι → EuclideanSpace ℝ (Fin p)) :
     (K.projectedSSCP Y : Matrix (Fin p) (Fin p) ℝ) =
@@ -121,7 +129,7 @@ theorem projectedSSCP_bot (Y : ι → EuclideanSpace ℝ (Fin p)) : projectedSSC
   rw [coe_projectedSSCP, starProjection_bot, ZeroMemClass.coe_zero]
   exact Matrix.gram_zero
 
-/-- The projection onto the whole observation space gives the Gram sum `∑ᵣ Yᵣ Yᵣᵀ`. -/
+/-- The projection onto the whole observation space gives the Gram sum $`\sum_r Y_r Y_r^T`. -/
 @[simp]
 theorem projectedSSCP_top (Y : ι → EuclideanSpace ℝ (Fin p)) :
     projectedSSCP ⊤ Y = Probability.wishartGram Y := by
@@ -133,8 +141,8 @@ end TauCeti
 
 namespace Submodule.IsOrtho
 
-/-- For orthogonal subspaces `K ⟂ K'`,
-`projectedSSCP (K ⊔ K') Y = projectedSSCP K Y + projectedSSCP K' Y`. -/
+/-- For orthogonal subspaces {lean}`K ⟂ K'`,
+{lean}`projectedSSCP (K ⊔ K') Y = projectedSSCP K Y + projectedSSCP K' Y`. -/
 theorem projectedSSCP_sup {K K' : Submodule ℝ (EuclideanSpace ℝ ι)} (h : K ⟂ K')
     (Y : ι → EuclideanSpace ℝ (Fin p)) :
     projectedSSCP (K ⊔ K') Y = projectedSSCP K Y + projectedSSCP K' Y := by
@@ -153,9 +161,9 @@ end Submodule.IsOrtho
 
 namespace TauCeti
 
-/-- For `L₀ ≤ L`, `projectedSSCP Lᗮ Y + projectedSSCP (L ⊓ L₀ᗮ) Y = projectedSSCP L₀ᗮ Y`:
+/-- For $`L_0 \le L`, {lean}`projectedSSCP Lᗮ Y + projectedSSCP (L ⊓ L₀ᗮ) Y = projectedSSCP L₀ᗮ Y`:
 the error matrix plus the hypothesis matrix is the error matrix of the model with mean
-space `L₀`. -/
+space {lean}`L₀`. -/
 theorem projectedSSCP_orthogonal_add_projectedSSCP_inf {L L₀ : Submodule ℝ (EuclideanSpace ℝ ι)}
     (h : L₀ ≤ L) (Y : ι → EuclideanSpace ℝ (Fin p)) :
     projectedSSCP Lᗮ Y + projectedSSCP (L ⊓ L₀ᗮ) Y = projectedSSCP L₀ᗮ Y := by
@@ -168,8 +176,9 @@ end TauCeti
 
 namespace Matrix
 
-/-- If every column `r ↦ M r j` of `M` lies in `Kᗮ`, then replacing every row `Y r` by
-`C Y r + M r` replaces `projectedSSCP K Y` by `C * projectedSSCP K Y * Cᵀ`. -/
+/-- If every column $`r \mapsto M r j` of {lean}`M` lies in {lean}`Kᗮ`, then replacing every row
+$`Y(r)` by $`C Y(r) + M(r)` replaces {lean}`projectedSSCP K Y` by
+$`C \cdot \operatorname{projectedSSCP}(K, Y) \cdot C^T`. -/
 theorem projectedSSCP_toEuclideanLin_add {q : ℕ} {K : Submodule ℝ (EuclideanSpace ℝ ι)}
     (C : Matrix (Fin q) (Fin p) ℝ) (Y : ι → EuclideanSpace ℝ (Fin p))
     {M : ι → EuclideanSpace ℝ (Fin q)} (hM : ∀ j, (WithLp.toLp 2 fun r ↦ M r j) ∈ Kᗮ) :
@@ -196,9 +205,9 @@ end Matrix
 
 namespace TauCeti
 
-/-- For `L₀ ≤ L`, `det C ≠ 0` and a shift `M` whose columns `r ↦ M r j` lie in `L₀`, Wilks'
-ratio of the error and hypothesis matrices of the rows `C Y r + M r` equals Wilks' ratio of the
-error and hypothesis matrices of the rows `Y r`. -/
+/-- For $`L_0 \le L`, $`\det C \ne 0` and a shift {lean}`M` whose columns $`r \mapsto M r j` lie in
+{lean}`L₀`, Wilks' ratio of the error and hypothesis matrices of the rows $`C Y(r) + M(r)` equals
+Wilks' ratio of the error and hypothesis matrices of the rows $`Y(r)`. -/
 theorem wilksLambda_projectedSSCP_toEuclideanLin_add
     {L L₀ : Submodule ℝ (EuclideanSpace ℝ ι)} (h : L₀ ≤ L) {C : Matrix (Fin p) (Fin p) ℝ}
     (hC : C.det ≠ 0) (Y : ι → EuclideanSpace ℝ (Fin p)) {M : ι → EuclideanSpace ℝ (Fin p)}

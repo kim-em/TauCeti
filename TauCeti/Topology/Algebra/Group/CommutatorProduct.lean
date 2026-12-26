@@ -9,16 +9,19 @@ public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.Constructions
 public import TauCeti.GroupTheory.Commutator.Product
 import Mathlib.Topology.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the ordered commutator product
 
-For a topological group `G`, the ordered commutator product
-`TauCeti.commutatorProduct g : (Fin g → G × G) → G` is continuous.
+For a topological group $`G`, the ordered commutator product {forward}`TauCeti.commutatorProduct`
+$`g`, a map $`(\operatorname{Fin}(g) \to G \times G) \to G` is continuous.
 
 ## Main results
 
-* `TauCeti.continuous_commutatorProduct`: the ordered commutator product is continuous.
+* {forward}`TauCeti.continuous_commutatorProduct`: the ordered commutator product is continuous.
 -/
 
 public section
@@ -27,7 +30,8 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The ordered commutator product `commutatorProduct g` on a topological group is continuous. -/
+/-- The ordered commutator product $`\operatorname{commutatorProduct}(g)` on a topological group is
+continuous. -/
 theorem continuous_commutatorProduct (g : ℕ) : Continuous (commutatorProduct (G := G) g) := by
   simp_rw [funext (commutatorProduct_apply (G := G) (g := g)), List.ofFn_eq_map]
   refine continuous_list_prod (List.finRange g) fun j _ => ?_

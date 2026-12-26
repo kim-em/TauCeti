@@ -8,32 +8,36 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Rotation
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Basic
 public import Mathlib.Analysis.Convex.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotation paths in real Spin groups
 
-An orthonormal pair `x, y` determines a path in the Spin group.  At angle `t` the path is the
-product of the Clifford generators of `x` and `cos(t) x + sin(t) y`.  The rotating vector has
-norm one, so the product belongs to Spin; at angles zero and `π` it is respectively `1` and the
-scalar `-1`.
+An orthonormal pair $`x, y` determines a path in the Spin group.  At angle $`t` the path is the
+product of the Clifford generators of $`x` and $`\cos(t) x + \sin(t) y`.  The rotating vector has
+norm one, so the product belongs to Spin; at angles zero and $`\pi` it is respectively $`1` and the
+scalar $`-1`.
 
-The standard coordinate pair specializes this construction to a path between the canonical
-central elements `1` and `-1` of `Spin(2)`. This is the endpoint-closing path used when a lifted
-rotation ends at the nontrivial point of the two-element kernel.
+The standard coordinate pair specializes this construction to a path between the canonical central
+elements $`1` and $`-1` of $`\operatorname{Spin}(2)`. This is the endpoint-closing path used when a
+lifted rotation ends at the nontrivial point of the two-element kernel.
 
 ## Main definitions and results
 
-* `CliffordAlgebra.continuous_spinCircle`: the circle subgroup `z ↦ Re z + Im z ι u ι w` of the
-  Spin group, for orthogonal `u, w` with `Q u * Q w = 1`, is continuous.
-* `CliffordAlgebra.spinRotationPath`: the resulting path from `1` to `-1`.
-* `CliffordAlgebra.joined_one_negOne_realCliffordSpinGroupZero_two`: the two elements of the
-  double-cover kernel in `Spin(2)` are joined.
-* `CliffordAlgebra.joined_one_negOne_realCliffordSpinGroupZero_add_two`: the same holds in every
-  compact `Spin(n)` of dimension at least two.
+* {forward}`CliffordAlgebra.continuous_spinCircle`: the circle subgroup
+  $`z \mapsto \operatorname{Re} z + \operatorname{Im} z \iota u \iota w` of the Spin group, for
+  orthogonal $`u, w` with $`Q(u) \cdot Q(w) = 1`, is continuous.
+* {forward}`CliffordAlgebra.spinRotationPath`: the resulting path from $`1` to $`-1`.
+* {forward}`CliffordAlgebra.joined_one_negOne_realCliffordSpinGroupZero_two`: the two elements of
+  the double-cover kernel in $`\operatorname{Spin}(2)` are joined.
+* {forward}`CliffordAlgebra.joined_one_negOne_realCliffordSpinGroupZero_add_two`: the same holds in
+  every compact $`\operatorname{Spin}(n)` of dimension at least two.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §6.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §6.
 -/
 
 public section
@@ -54,7 +58,8 @@ variable {V : Type u} [AddCommGroup V] [Module ℝ V]
   (Q : QuadraticForm ℝ V) (x y : V)
 
 omit x y in
-/-- **The circle subgroup `spinCircle Q u w huw h` of `Spin(Q)` is continuous.** -/
+/-- *The circle subgroup {lean}`spinCircle Q u w huw h` of $`\operatorname{Spin}(Q)` is continuous.*
+-/
 @[fun_prop]
 theorem continuous_spinCircle {u w : V} (huw : Q.IsOrtho u w) (h : Q u * Q w = 1) :
     Continuous (spinCircle Q u w huw h) := by
@@ -80,7 +85,7 @@ theorem continuous_spinRotation (hx : Q x = 1) (hy : Q y = 1)
   simp only [Function.comp_apply, LinearMap.mulLeft_apply, coe_spinRotation, map_add, map_smul]
   rw [mul_add, mul_smul_comm, mul_smul_comm]
 
-/-- An orthonormal pair determines a path in the Spin group from `1` to the scalar `-1`. -/
+/-- An orthonormal pair determines a path in the Spin group from $`1` to the scalar $`-1`. -/
 def spinRotationPath (hx : Q x = 1) (hy : Q y = 1)
     (hxy : Q.IsOrtho x y) :
     Path (1 : spinGroup Q) (spinGroup.negOne Q (by
@@ -91,7 +96,7 @@ def spinRotationPath (hx : Q x = 1) (hy : Q y = 1)
     (spinRotation_zero Q x y hx hy hxy).symm
     (spinRotation_pi Q x y hx hy hxy).symm
 
-/-- Evaluating the rotation path at `t` gives the rotation with Spin parameter `π t`. -/
+/-- Evaluating the rotation path at {lean}`t` gives the rotation with Spin parameter $`\pi t`. -/
 @[simp]
 theorem spinRotationPath_apply (hx : Q x = 1) (hy : Q y = 1)
     (hxy : Q.IsOrtho x y) (t : unitInterval) :
@@ -117,7 +122,8 @@ private theorem spinTwoBasis_isOrtho :
   rw [QuadraticMap.isOrtho_def, spinTwoBasis_add_norm, h0, h1]
   norm_num
 
-/-- The identity and the canonical scalar `-1` are joined in the compact group `Spin(2)`. -/
+/-- The identity and the canonical scalar $`-1` are joined in the compact group
+$`\operatorname{Spin}(2)`. -/
 theorem joined_one_negOne_realCliffordSpinGroupZero_two :
     Joined (1 : realCliffordSpinGroupZero 2)
       (spinGroup.negOne (realCliffordForm 2 0)
@@ -128,7 +134,7 @@ theorem joined_one_negOne_realCliffordSpinGroupZero_two :
       (by simpa only [Pi.basisFun_apply] using realCliffordForm_zero_single_one 2 1)
       spinTwoBasis_isOrtho⟩
 
-/-- The identity and the canonical scalar `-1` are joined in every compact Spin group of
+/-- The identity and the canonical scalar $`-1` are joined in every compact Spin group of
 dimension at least two. -/
 theorem joined_one_negOne_realCliffordSpinGroupZero_add_two (n : ℕ) :
     Joined (1 : realCliffordSpinGroupZero (n + 2))

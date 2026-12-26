@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Topology.Algebra.Group.DerivedSeries
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated solvable quotients
 
-Write `G^n` for the quotient of a topological group by its `n`-th closed derived subgroup.
-Taking the `m`-step solvable quotient of `G^n` recovers `G^m` whenever `m ≤ n`. The isomorphism
-`SolvableQuotient.iteratedEquiv` sends the class of an element of `G^n` to its image under
-the transition homomorphism `G^n → G^m`.
+Write $`G^n` for the quotient of a topological group by its $`n`-th closed derived subgroup. Taking
+the $`m`-step solvable quotient of $`G^n` recovers $`G^m` whenever $`m \le n`. The isomorphism
+{forward (full := TauCeti.SolvableQuotient.iteratedEquiv)}`SolvableQuotient.iteratedEquiv` sends the
+class of an element of $`G^n` to its image under the transition homomorphism $`G^n \to G^m`.
 
-The image of every closed derived subgroup of `G` in `G^n` is the corresponding closed derived
-subgroup of `G^n`. Compactness is unnecessary here. At levels `m ≤ n` the image is the kernel
-of the transition to `G^m`, and beyond level `n` the series is trivial.
+The image of every closed derived subgroup of $`G` in $`G^n` is the corresponding closed derived
+subgroup of $`G^n`. Compactness is unnecessary here. At levels $`m \le n` the image is the kernel
+of the transition to $`G^m`, and beyond level $`n` the series is trivial.
 -/
 
 public section
@@ -29,7 +32,8 @@ variable (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 namespace SolvableQuotient
 
-/-- The canonical projection from the `n`-step to the `m`-step solvable quotient for `m ≤ n`. -/
+/-- The canonical projection from the {lean}`n`-step to the {lean}`m`-step solvable quotient for
+$`m \le n`. -/
 def transition {m n : ℕ} (h : m ≤ n) : SolvableQuotient G n →ₜ* SolvableQuotient G m :=
   QuotientGroup.mapOfLEContinuousMonoidHom (closedDerivedSeries_antitone G h)
 
@@ -95,28 +99,29 @@ theorem map_closedDerivedSeries_solvableQuotient (m n : ℕ) :
 
 namespace SolvableQuotient
 
-/-- The kernel of the transition to level `m` is the `m`-th closed derived subgroup of `G^n`. -/
+/-- The kernel of the transition to level {lean}`m` is the {lean}`m`-th closed derived subgroup of
+$`G^n`. -/
 @[simp]
 theorem ker_transition {m n : ℕ} (h : m ≤ n) :
     (transition G h : SolvableQuotient G n →* SolvableQuotient G m).ker =
       closedDerivedSeries (SolvableQuotient G n) m := by
   rw [coe_transition, QuotientGroup.ker_mapOfLE, map_closedDerivedSeries_solvableQuotient]
 
-/-- The canonical topological group isomorphism `(G^n)^m ≃ G^m` for `m ≤ n`. -/
+/-- The canonical topological group isomorphism $`(G^n)^m \simeq G^m` for $`m \le n`. -/
 noncomputable def iteratedEquiv {m n : ℕ} (h : m ≤ n) :
     SolvableQuotient (SolvableQuotient G n) m ≃ₜ* SolvableQuotient G m :=
   (Subgroup.quotientContinuousMulEquivOfEq
     (map_closedDerivedSeries_solvableQuotient G m n).symm).trans
     (Subgroup.quotientQuotientContinuousMulEquiv _ _ (closedDerivedSeries_antitone G h))
 
-/-- The isomorphism from the iterated quotient sends the class of `x : G^n` to its projection
-in `G^m`. -/
+/-- The isomorphism from the iterated quotient sends the class of $`x : G^n` to its projection
+in $`G^m`. -/
 @[simp]
 theorem iteratedEquiv_mk {m n : ℕ} (h : m ≤ n) (x : SolvableQuotient G n) :
     iteratedEquiv G h (x : SolvableQuotient (SolvableQuotient G n) m) = transition G h x :=
   QuotientGroup.induction_on x fun g ↦ by simp [iteratedEquiv]
 
-/-- The inverse sends the class of `g` to its class in the iterated quotient. -/
+/-- The inverse sends the class of {lean}`g` to its class in the iterated quotient. -/
 @[simp]
 theorem iteratedEquiv_symm_mk {m n : ℕ} (h : m ≤ n) (g : G) :
     (iteratedEquiv G h).symm (g : SolvableQuotient G m) =

@@ -9,6 +9,9 @@ public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.MeasureTheory.Measure.Prod
 import TauCeti.InformationTheory.KullbackLeibler.Variational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PAC-Bayesian change of measure inequality
@@ -19,15 +22,16 @@ entropy. The exceptional set is controlled by the exponential moment averaged ov
 This allows the posterior to be chosen after observing the sample.
 
 The argument combines Markov's inequality with the Donsker–Varadhan inequality
-`TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv`. See P. Alquier,
-*User-friendly introduction to PAC-Bayes bounds*, Lemma 2.2 and proof of Theorem 2.1,
-and O. Catoni, *PAC-Bayesian supervised classification*, Theorem 1.1.4.
+{name}`TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv`. See P. Alquier,
+_User-friendly introduction to PAC-Bayes bounds_, Lemma 2.2 and proof of Theorem 2.1,
+and O. Catoni, _PAC-Bayesian supervised classification_, Theorem 1.1.4.
 
-For a family of real random variables `X θ` whose moment generating functions are sub-Gaussian with
-a common parameter `σ`, the inequality applied to the exponent `β X θ − σ β² / 2` gives a
-PAC-Bayesian bound: with probability at least `1 − δ`, every posterior of finite relative entropy
-has `∫ X θ dρ(θ) ≤ σ β / 2 + (KL(ρ‖π) + log (1 / δ)) / β`
-(`TauCeti.measure_exists_integral_gt_klDiv_add_log_le_of_hasSubgaussianMGF`).
+For a family of real random variables $`X \theta` whose moment generating functions are sub-Gaussian
+with a common parameter $`\sigma`, the inequality applied to the exponent
+$`\beta X \theta - \sigma \beta^2 / 2` gives a PAC-Bayesian bound: with probability at least
+$`1 - \delta`, every posterior of finite relative entropy has
+$`\int X \theta \, d\rho(\theta) \le \sigma \beta / 2 + (\operatorname{KL}(\rho \| \pi) + \log (1 / \delta)) / \beta`
+({forward}`TauCeti.measure_exists_integral_gt_klDiv_add_log_le_of_hasSubgaussianMGF`).
 -/
 
 public section
@@ -38,10 +42,10 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- If `π`-almost every hypothesis has exponential moment at most one under the sample law `μ`, the
-samples on which some posterior violates the change of measure bound have outer probability
-at most `δ`. The prior `π` is fixed and the posterior ranges over all probability measures
-of finite relative entropy to `π`. -/
+/-- If {lean}`π`-almost every hypothesis has exponential moment at most one under the sample law
+{lean}`μ`, the samples on which some posterior violates the change of measure bound have outer
+probability at most {lean}`δ`. The prior {lean}`π` is fixed and the posterior ranges over all
+probability measures of finite relative entropy to {lean}`π`. -/
 theorem measure_exists_integral_gt_klDiv_add_log_le {Θ Ω : Type*}
     [MeasurableSpace Θ] [MeasurableSpace Ω] (μ : Measure Ω) [IsZeroOrProbabilityMeasure μ]
     (π : Measure Θ) [IsProbabilityMeasure π] {f : Θ → Ω → ℝ}
@@ -85,11 +89,13 @@ theorem measure_exists_integral_gt_klDiv_add_log_le {Θ Ω : Type*}
       _ ≤ 1 / ENNReal.ofReal (1 / δ) := by gcongr
       _ = _ := by simp [one_div, ENNReal.ofReal_inv_of_pos hδ]
 
-/-- **The PAC-Bayesian bound for sub-Gaussian families.** Let `X θ` be real random variables
-indexed by hypotheses, jointly measurable, such that for `π`-almost every hypothesis `X θ` has a
-sub-Gaussian moment generating function with parameter `σ` under `μ`. For `β > 0` and `δ > 0`, the
-outcomes on which some posterior `ρ` of finite relative entropy to `π` has
-`σ β / 2 + (KL(ρ‖π) + log (1 / δ)) / β < ∫ X θ dρ(θ)` have outer probability at most `δ`. -/
+/-- *The PAC-Bayesian bound for sub-Gaussian families.* Let $`X \theta` be real random variables
+indexed by hypotheses, jointly measurable, such that for {lean}`π`-almost every hypothesis
+$`X \theta` has a sub-Gaussian moment generating function with parameter {lean}`σ` under {lean}`μ`.
+For $`\beta > 0` and $`\delta > 0`, the outcomes on which some posterior $`\rho` of finite relative
+entropy to {lean}`π` has
+$`\sigma \beta / 2 + (\operatorname{KL}(\rho \| \pi) + \log (1 / \delta)) / \beta < \int X \theta \, d\rho(\theta)`
+have outer probability at most {lean}`δ`. -/
 theorem measure_exists_integral_gt_klDiv_add_log_le_of_hasSubgaussianMGF {Θ Ω : Type*}
     [MeasurableSpace Θ] [MeasurableSpace Ω] (μ : Measure Ω) [IsZeroOrProbabilityMeasure μ]
     (π : Measure Θ) [IsProbabilityMeasure π] {X : Θ → Ω → ℝ}

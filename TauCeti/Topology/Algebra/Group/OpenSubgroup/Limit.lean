@@ -6,38 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Nonarchimedean.OpenSubgroupBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A group as the limit of its coset spaces by all open subgroups
 
-For a topological group `G`, the map `g ↦ (g K)_K` sends `G` into the product of the discrete
-coset spaces `G ⧸ K`, where `K` ranges over all open subgroups, not only the normal ones. A
-family `x K` is compatible when a representative of `x K` represents `x K'` for every inclusion
-`K ≤ K'`. This file describes the image of the map in terms of compatible families, without
-assuming that `G` is compact.
+For a topological group $`G`, the map $`g \mapsto (g K)_K` sends $`G` into the product of the
+discrete coset spaces $`G / K`, where $`K` ranges over all open subgroups, not only the normal ones.
+A family $`x(K)` is compatible when a representative of $`x(K)` represents $`x(K')` for every
+inclusion $`K \le K'`. This file describes the image of the map in terms of compatible families,
+without assuming that $`G` is compact.
 
-* In a T₀ group in which the open subgroups form a basis of neighbourhoods of `1`, the map is a
+* In a T₀ group in which the open subgroups form a basis of neighbourhoods of $`1`, the map is a
   topological embedding.
-* If some open subgroup `K₀` is compact, every compatible family is the image of an element of
-  `G`: the cosets of the open subgroups inside `K₀` form a directed family of closed subsets of
+* If some open subgroup $`K_0` is compact, every compatible family is the image of an element of
+  $`G`: the cosets of the open subgroups inside $`K_0` form a directed family of closed subsets of
   one compact coset.
 * Together, the group is homeomorphic to the subspace of compatible families.
 
 ## Main results
 
-* `TauCeti.isEmbedding_pi_mk_openSubgroup`: the map `G → ∀ K, G ⧸ K` is a topological
+* {forward}`TauCeti.isEmbedding_pi_mk_openSubgroup`: the map $`G \to \prod_K G / K` is a topological
   embedding.
-* `TauCeti.exists_forall_mk_eq_openSubgroup`: a compatible family of cosets comes from an
-  element of `G`, if some open subgroup is compact.
-* `TauCeti.existsUnique_forall_mk_eq_openSubgroup`: the element is unique.
-* `TauCeti.range_pi_mk_openSubgroup`: the range of the map is the set of compatible families.
+* {forward}`TauCeti.exists_forall_mk_eq_openSubgroup`: a compatible family of cosets comes from an
+  element of $`G`, if some open subgroup is compact.
+* {forward}`TauCeti.existsUnique_forall_mk_eq_openSubgroup`: the element is unique.
+* {forward}`TauCeti.range_pi_mk_openSubgroup`: the range of the map is the set of compatible
+  families.
 
 ## References
 
 The compatibility condition on representatives and the directed intersection of compact cosets
-generalize `TauCeti.existsUnique_forall_mk_eq`, which treats compact groups.
+generalize
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Limit")}`TauCeti.existsUnique_forall_mk_eq`,
+which treats compact groups.
 
-* P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343 (2017), Lemma 10.13 and its proof.
+* P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343 (2017), Lemma 10.13 and its proof.
 -/
 
 public section
@@ -48,10 +54,10 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- In a T₀ group whose open subgroups form a basis of neighbourhoods of `1`, the map to the
-product of the coset spaces `G ⧸ K` over all open subgroups `K` is a topological embedding. All open
-subgroups are used, not only the normal ones: without compactness, the normal open subgroups need
-not form a basis of neighbourhoods of `1`. -/
+/-- In a T₀ group whose open subgroups form a basis of neighbourhoods of $`1`, the map to the
+product of the coset spaces $`G / K` over all open subgroups $`K` is a topological embedding. All
+open subgroups are used, not only the normal ones: without compactness, the normal open subgroups
+need not form a basis of neighbourhoods of $`1`. -/
 theorem isEmbedding_pi_mk_openSubgroup [NonarchimedeanGroup G] [T0Space G] :
     IsEmbedding fun (g : G) (K : OpenSubgroup G) ↦ (g : G ⧸ K.toSubgroup) := by
   have hcont : Continuous fun (g : G) (K : OpenSubgroup G) ↦ (g : G ⧸ K.toSubgroup) :=
@@ -72,10 +78,10 @@ theorem isEmbedding_pi_mk_openSubgroup [NonarchimedeanGroup G] [T0Space G] :
 
 variable [SeparatelyContinuousMul G]
 
-/-- **Compatible cosets of the open subgroups come from a group element.** If some open
-subgroup `K₀` is compact, then a family of cosets `x K` of the open subgroups `K`, such that a
-representative of `x K` represents `x K'` whenever `K ≤ K'`, is realized by an element of `G`.
-Neither compactness of `G` nor normality of the subgroups is assumed. -/
+/-- *Compatible cosets of the open subgroups come from a group element.* If some open subgroup
+{lean}`K₀` is compact, then a family of cosets $`x(K)` of the open subgroups $`K`, such that a
+representative of $`x(K)` represents $`x(K')` whenever $`K \le K'`, is realized by an element of
+{lean}`G`. Neither compactness of {lean}`G` nor normality of the subgroups is assumed. -/
 theorem exists_forall_mk_eq_openSubgroup {K₀ : OpenSubgroup G} (hK₀ : IsCompact (K₀ : Set G))
     (x : ∀ K : OpenSubgroup G, G ⧸ K.toSubgroup)
     (hx : ∀ K K' : OpenSubgroup G, K ≤ K' → ∀ g : G,
@@ -109,9 +115,9 @@ theorem exists_forall_mk_eq_openSubgroup {K₀ : OpenSubgroup G} (hK₀ : IsComp
   exact hx (K ⊓ K₀) K inf_le_left g (Set.mem_iInter.1 hg ⟨K ⊓ K₀, inf_le_right⟩).1
 
 omit [SeparatelyContinuousMul G] in
-/-- **Uniqueness and existence.** In a T₀ group whose open subgroups form a basis of
-neighbourhoods of `1` and which has a compact open subgroup, a compatible family of cosets of
-the open subgroups is realized by exactly one element of `G`. -/
+/-- *Uniqueness and existence.* In a T₀ group whose open subgroups form a basis of
+neighbourhoods of $`1` and which has a compact open subgroup, a compatible family of cosets of
+the open subgroups is realized by exactly one element of {lean}`G`. -/
 theorem existsUnique_forall_mk_eq_openSubgroup [NonarchimedeanGroup G] [T0Space G]
     {K₀ : OpenSubgroup G} (hK₀ : IsCompact (K₀ : Set G))
     (x : ∀ K : OpenSubgroup G, G ⧸ K.toSubgroup)
@@ -122,9 +128,10 @@ theorem existsUnique_forall_mk_eq_openSubgroup [NonarchimedeanGroup G] [T0Space 
   exact ⟨g, hg, fun h hh ↦ isEmbedding_pi_mk_openSubgroup.injective
     (funext fun K ↦ (hh K).trans (hg K).symm)⟩
 
-/-- The range of the map `G → ∀ K, G ⧸ K` over the open subgroups `K` is the set of compatible
-families, if some open subgroup is compact. If moreover `G` is T₀ and nonarchimedean, then `G` is
-homeomorphic to this subspace by `isEmbedding_pi_mk_openSubgroup`. -/
+/-- The range of the map $`G \to \prod_K G / K` over the open subgroups $`K` is the set of
+compatible families, if some open subgroup is compact. If moreover {lean}`G` is T₀ and
+nonarchimedean, then {lean}`G` is homeomorphic to this subspace by
+{name}`isEmbedding_pi_mk_openSubgroup`. -/
 theorem range_pi_mk_openSubgroup {K₀ : OpenSubgroup G} (hK₀ : IsCompact (K₀ : Set G)) :
     Set.range (fun (g : G) (K : OpenSubgroup G) ↦ (g : G ⧸ K.toSubgroup)) =
       {x : ∀ K : OpenSubgroup G, G ⧸ K.toSubgroup | ∀ K K' : OpenSubgroup G, K ≤ K' →

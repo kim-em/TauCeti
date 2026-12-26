@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Topology.Algebra.Group.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuous lifts through exact sequences of groups
 
@@ -23,9 +25,9 @@ open Topology
 variable {X A B C : Type*} [TopologicalSpace X] [MulOneClass A] [TopologicalSpace A] [Group B]
   [TopologicalSpace B] [IsTopologicalGroup B] [MulOneClass C]
 
-/-- **Two continuous lifts differ by a continuous cochain of the kernel**: if `i` is a topological
-embedding onto the kernel of `q`, two continuous functions `b, b'` with the same image under `q`
-satisfy `b' x = i (m x) * b x` for a continuous `m`. -/
+/-- *Two continuous lifts differ by a continuous cochain of the kernel*: if {lean}`i` is a
+topological embedding onto the kernel of {lean}`q`, two continuous functions $`b, b'` with the same
+image under {lean}`q` satisfy $`b'(x) = i(m(x)) \cdot b(x)` for a continuous $`m`. -/
 theorem Function.MulExact.exists_continuous_eq_mul {i : A →* B} {q : B →* C}
     (hexact : Function.MulExact i q) (hi : IsEmbedding i) {b b' : X → B}
     (hb : Continuous b) (hb' : Continuous b')

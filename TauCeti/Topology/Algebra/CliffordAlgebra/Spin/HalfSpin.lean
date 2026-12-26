@@ -9,14 +9,17 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.HalfSpin
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Group.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous half-spin representations
 
-The algebraic half-spin representations of `Spinᶜ(4)` act on the actual eigenspaces of the
-chirality operator. This file proves that they are continuous for the quotient topology on
-`Spinᶜ(4)` and the operator norm topology on endomorphisms. In particular, they give jointly
-continuous actions, as needed for associated topological spinor bundles. No choice of a
+The algebraic half-spin representations of $`\operatorname{Spin}^c(4)` act on the actual eigenspaces
+of the chirality operator. This file proves that they are continuous for the quotient topology on
+$`\operatorname{Spin}^c(4)` and the operator norm topology on endomorphisms. In particular, they
+give jointly continuous actions, as needed for associated topological spinor bundles. No choice of a
 representative of a quotient class, or matrix coordinates on the half-spinors, is made.
 
 The underlying Spin group has its subtype topology in the real Clifford algebra, whose topology
@@ -29,17 +32,19 @@ These results concern topology, not a smooth manifold structure on the quotient 
 
 ## Main results
 
-* `CliffordAlgebra.continuous_spinCGroupHalfSpinRep`: operator norm continuity on the quotient.
-* `CliffordAlgebra.spinCGroupHalfSpinContinuousHom`: the descended representation as a continuous
-  monoid homomorphism into continuous complex-linear endomorphisms.
-* `CliffordAlgebra.continuous_spinCGroupHalfSpinRep_apply`: joint continuity of the action.
-* `CliffordAlgebra.isClosed_stabilizer_spinCGroupHalfSpinRep`: the stabilizer of a fixed spinor
-  in `Spinᶜ(4)` is closed, with no topology assumed on `W`.
-* `CliffordAlgebra.continuous_halfSpinCliffordMul`: operator norm continuity of the odd action.
+* {forward}`CliffordAlgebra.continuous_spinCGroupHalfSpinRep`: operator norm continuity on the
+  quotient.
+* {forward}`CliffordAlgebra.spinCGroupHalfSpinContinuousHom`: the descended representation as a
+  continuous monoid homomorphism into continuous complex-linear endomorphisms.
+* {forward}`CliffordAlgebra.continuous_spinCGroupHalfSpinRep_apply`: joint continuity of the action.
+* {forward}`CliffordAlgebra.isClosed_stabilizer_spinCGroupHalfSpinRep`: the stabilizer of a fixed
+  spinor in $`\operatorname{Spin}^c(4)` is closed, with no topology assumed on $`W`.
+* {forward}`CliffordAlgebra.continuous_halfSpinCliffordMul`: operator norm continuity of the odd
+  action.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5 and Appendix D.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5 and Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
 -/
@@ -78,8 +83,8 @@ theorem continuous_halfSpinRep :
   exact continuous_clm_apply.mpr (continuous_halfSpinRep_apply_const o ρ ε)
 
 omit [FiniteDimensional ℂ W] in
-/-- On the product `Spin(4) × U(1)`, the weight-one half-spin action is continuous at each
-fixed spinor. -/
+/-- On the product $`\operatorname{Spin}(4) \times U(1)`, the weight-one half-spin action is
+continuous at each fixed spinor. -/
 @[fun_prop]
 theorem continuous_spinCHalfSpinRep_apply_const (ψ : eigenspace (ρ (chirality Q o)) ε) :
     Continuous (fun p : spinGroup Q × Circle ↦ spinCHalfSpinRep o ρ ε p ψ) := by
@@ -92,7 +97,7 @@ variable (hQ₀ : Q ≠ 0)
 
 omit [FiniteDimensional ℂ W] in
 /-- The descended half-spin action is continuous at each fixed spinor for the actual quotient
-topology on `Spinᶜ(4)`. -/
+topology on $`\operatorname{Spin}^c(4)`. -/
 @[fun_prop]
 theorem continuous_spinCGroupHalfSpinRep_apply_const
     (ψ : eigenspace (ρ (chirality Q o)) ε) :
@@ -109,8 +114,9 @@ theorem continuous_spinCGroupHalfSpinRep :
       (spinCGroupHalfSpinRep o ρ ε hQ₀ x).toContinuousLinearMap) := by
   exact continuous_clm_apply.mpr (continuous_spinCGroupHalfSpinRep_apply_const o ρ ε hQ₀)
 
-/-- The half-spin representation of `Spinᶜ(4)`, bundled as a continuous monoid homomorphism
-into complex-linear continuous endomorphisms. Multiplication in the target is composition. -/
+/-- The half-spin representation of $`\operatorname{Spin}^c(4)`, bundled as a continuous monoid
+homomorphism into complex-linear continuous endomorphisms. Multiplication in the target is
+composition. -/
 def spinCGroupHalfSpinContinuousHom :
     spinCGroup Q hQ₀ →ₜ* (eigenspace (ρ (chirality Q o)) ε →L[ℂ]
       eigenspace (ρ (chirality Q o)) ε) where
@@ -163,8 +169,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {W : Type*} [AddCommGroup W] [Module ℂ W]
   (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W) (ε : ℂ)
 
-/-- The stabilizer of a fixed half-spinor `ψ` under the `Spinᶜ(Q)` half-spin representation is
-closed in `spinCGroup Q hQ₀`, with no topology assumed on the spinor module `W`. -/
+/-- The stabilizer of a fixed half-spinor {lean}`ψ` under the $`\operatorname{Spin}^c(Q)` half-spin
+representation is closed in {lean}`spinCGroup Q hQ₀`, with no topology assumed on the spinor module
+{lean}`W`. -/
 theorem isClosed_stabilizer_spinCGroupHalfSpinRep (hQ₀ : Q ≠ 0)
     (ψ : eigenspace (ρ (chirality Q o)) ε) :
     IsClosed {x : spinCGroup Q hQ₀ | spinCGroupHalfSpinRep o ρ ε hQ₀ x ψ = ψ} := by

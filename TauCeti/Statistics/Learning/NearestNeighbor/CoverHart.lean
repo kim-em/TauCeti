@@ -9,40 +9,45 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cover–Hart inequalities
 
-For a function `η` with values in `[0, 1]` and a measure `μ` of total mass at most `1`, write
-`L* = ∫ min(η, 1 - η) dμ` and `L(1) = ∫ 2η(1 - η) dμ`. The Cover–Hart inequalities are
-`L* ≤ L(1) ≤ 2L*(1 - L*) ≤ 2L*`.
+For a function $`\eta` with values in $`[0, 1]` and a measure $`\mu` of total mass at most $`1`,
+write $`L^* = \int \min(\eta, 1 - \eta)\, d\mu` and $`L(1) = \int 2\eta(1 - \eta)\, d\mu`. The
+Cover–Hart inequalities are $`L^* \le L(1) \le 2L\cdot(1 - L^*) \le 2L^*`.
 
-In binary classification, when `μ` is the law of the features and `η` a measurable regression
-function `x ↦ P(Y = 1 | X = x)`, `L*` is the Bayes risk. Under the assumptions of a separate
-nearest-neighbour limit theorem (Cover and Hart's, for example), `L(1)` is the asymptotic risk of
-the 1-nearest-neighbour rule. The inequalities themselves concern only the two integrals.
+In binary classification, when $`\mu` is the law of the features and $`\eta` a measurable regression
+function $`x \mapsto P(Y = 1 | X = x)`, $`L^*` is the Bayes risk. Under the assumptions of a
+separate nearest-neighbour limit theorem (Cover and Hart's, for example), $`L(1)` is the asymptotic
+risk of the 1-nearest-neighbour rule. The inequalities themselves concern only the two integrals.
 
 ## Main results
 
-* `TauCeti.bayesRisk_le_nnRisk_le`: the Cover–Hart inequalities
-  `L* ≤ L(1) ≤ 2L*(1 - L*) ≤ 2L*`, for any `η` with values in `[0, 1]` almost everywhere, under
-  any measure of total mass at most `1`. No measurability of `η` is needed: if
-  `min(η, 1 - η)` is not almost everywhere strongly measurable, neither is `2η(1 - η)`, and both
-  integrals are `0`.
+* {forward}`TauCeti.bayesRisk_le_nnRisk_le`: the Cover–Hart inequalities
+  $`L^* \le L(1) \le 2L\cdot(1 - L^*) \le 2L^*`, for any $`\eta` with values in $`[0, 1]` almost
+  everywhere, under any measure of total mass at most $`1`. No measurability of $`\eta` is needed:
+  if $`\min(\eta, 1 - \eta)` is not almost everywhere strongly measurable, neither is
+  $`2\eta(1 - \eta)`, and both integrals are $`0`.
 
 ## References
 
-* T. M. Cover and P. E. Hart, *Nearest neighbor pattern classification*, IEEE Trans. Inform.
+* T. M. Cover and P. E. Hart, _Nearest neighbor pattern classification_, IEEE Trans. Inform.
   Theory 13 (1967), 21–27.
-* L. Devroye, L. Györfi and G. Lugosi, *A Probabilistic Theory of Pattern Recognition*,
+* L. Devroye, L. Györfi and G. Lugosi, _A Probabilistic Theory of Pattern Recognition_,
   Springer (1996), (3.1), p. 22.
 
 ## Attribution
 
-Adapted from lean-CKSD, `CKSD/Learning/LocalAveraging.lean` (`bayesRisk_le_nnRisk_le`), with AI
-assistance (Claude). Here the bound `2L*(1 - L*) ≤ 2L*` is added, `η` need not be measurable
-and takes values in `[0, 1]` only almost everywhere, and the measure need only have mass at most
-`1`.
+Adapted from lean-CKSD, [CKSD/Learning/LocalAveraging.lean][CKSD-LocalAveraging]
+({forward (full := TauCeti.bayesRisk_le_nnRisk_le)}`bayesRisk_le_nnRisk_le`), with AI assistance
+(Claude). Here the bound $`2L\cdot(1 - L^*) \le 2L^*` is added, $`\eta` need not be measurable and
+takes values in $`[0, 1]` only almost everywhere, and the measure need only have mass at most $`1`.
+
+[CKSD-LocalAveraging]: https://github.com/bjbraams/lean-CKSD/blob/4034e126378848c007a8e5b13d6ddc269a1f0bae/CKSD/Learning/LocalAveraging.lean
 -/
 
 public section
@@ -51,11 +56,12 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- **Cover–Hart inequalities.** For a measure `μ` of total mass at most `1` (in particular a
-probability law) and a function `η` with values in `[0, 1]` `μ`-almost everywhere, the integrals
-`L* = ∫ min(η, 1 - η) dμ` and `L(1) = ∫ 2η(1 - η) dμ` satisfy `L* ≤ L(1) ≤ 2L*(1 - L*) ≤ 2L*`.
-They are the Bayes risk and the asymptotic 1-nearest-neighbour risk when `η` is a measurable
-regression function and a nearest-neighbour limit theorem identifies `L(1)`. -/
+/-- *Cover–Hart inequalities.* For a measure {lean}`μ` of total mass at most $`1` (in particular a
+probability law) and a function {lean}`η` with values in $`[0, 1]` {lean}`μ`-almost everywhere, the
+integrals $`L^* = \int \min(\eta, 1 - \eta)\, d\mu` and $`L(1) = \int 2\eta(1 - \eta)\, d\mu`
+satisfy $`L^* \le L(1) \le 2L\cdot(1 - L^*) \le 2L^*`. They are the Bayes risk and the asymptotic
+1-nearest-neighbour risk when {lean}`η` is a measurable regression function and a nearest-neighbour
+limit theorem identifies $`L(1)`. -/
 theorem bayesRisk_le_nnRisk_le {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (hμ : μ univ ≤ 1) (η : X → ℝ) (h01 : ∀ᵐ x ∂μ, η x ∈ Icc (0 : ℝ) 1) :
     (∫ x, min (η x) (1 - η x) ∂μ) ≤ ∫ x, 2 * η x * (1 - η x) ∂μ ∧

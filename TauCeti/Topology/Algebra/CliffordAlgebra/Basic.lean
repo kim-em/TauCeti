@@ -12,6 +12,9 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Algebra.Star
 public import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology on Clifford algebras
@@ -28,29 +31,29 @@ actions. A basis appears only in the proof that the topology is Hausdorff.
 
 ## Main results
 
-* `CliffordAlgebra.instTopologicalSpaceCliffordAlgebra` installs the module topology.
-* `CliffordAlgebra.instIsTopologicalAddGroupCliffordAlgebra` makes addition continuous.
-* `CliffordAlgebra.continuous_ι` proves continuity of the canonical generator when the vector
-  module has its module topology.
-* `CliffordAlgebra.continuous_algHom_apply` proves continuity of a Clifford representation
+* {forward}`CliffordAlgebra.instTopologicalSpaceCliffordAlgebra` installs the module topology.
+* {forward}`CliffordAlgebra.instIsTopologicalAddGroupCliffordAlgebra` makes addition continuous.
+* {forward}`CliffordAlgebra.continuous_ι` proves continuity of the canonical generator when the
+  vector module has its module topology.
+* {forward}`CliffordAlgebra.continuous_algHom_apply` proves continuity of a Clifford representation
   evaluated at a fixed module element.
-* `CliffordAlgebra.continuous_ιInv` proves continuity of the vector-part map under the same
-  topology assumption when `2` is invertible.
-* `CliffordAlgebra.continuous_even_linearMap` proves continuity of every linear map out of the
-  even subalgebra, with its subspace topology, into a topological module.
-* `QuadraticMap.Isometry.continuous_cliffordAlgebraMap` proves continuity of maps induced by
-  quadratic isometries.
-* `CliffordAlgebra.instIsTopologicalRingCliffordAlgebra` makes multiplication continuous.
-* `CliffordAlgebra.instT2SpaceCliffordAlgebra` proves the topology is Hausdorff.
-* `CliffordAlgebra.instLocallyCompactSpaceCliffordAlgebra` proves the topology is locally compact
-  for a finite-dimensional space over a locally compact field in which `2` is invertible.
-* `CliffordAlgebra.instSigmaCompactSpaceCliffordAlgebra` proves the topology is σ-compact under
-  the same hypotheses with σ-compact in place of locally compact.
-* `CliffordAlgebra.isClosedEmbedding_algebraMap` identifies the scalar field as a closed
-  subspace over a Hausdorff topological field in which `2` is invertible.
-* `CliffordAlgebra.continuous_reverse` and `CliffordAlgebra.continuous_involute` prove continuity
-  of the two canonical Clifford involutions.
-* `CliffordAlgebra.instContinuousStarCliffordAlgebra` packages continuity of Clifford star.
+* {forward}`CliffordAlgebra.continuous_ιInv` proves continuity of the vector-part map under the same
+  topology assumption when $`2` is invertible.
+* {forward}`CliffordAlgebra.continuous_even_linearMap` proves continuity of every linear map out of
+  the even subalgebra, with its subspace topology, into a topological module.
+* {forward}`QuadraticMap.Isometry.continuous_cliffordAlgebraMap` proves continuity of maps induced
+  by quadratic isometries.
+* {forward}`CliffordAlgebra.instIsTopologicalRingCliffordAlgebra` makes multiplication continuous.
+* {forward}`CliffordAlgebra.instT2SpaceCliffordAlgebra` proves the topology is Hausdorff.
+* {forward}`CliffordAlgebra.instLocallyCompactSpaceCliffordAlgebra` proves the topology is locally
+  compact for a finite-dimensional space over a locally compact field in which $`2` is invertible.
+* {forward}`CliffordAlgebra.instSigmaCompactSpaceCliffordAlgebra` proves the topology is σ-compact
+  under the same hypotheses with σ-compact in place of locally compact.
+* {forward}`CliffordAlgebra.isClosedEmbedding_algebraMap` identifies the scalar field as a closed
+  subspace over a Hausdorff topological field in which $`2` is invertible.
+* {forward}`CliffordAlgebra.continuous_reverse` and {forward}`CliffordAlgebra.continuous_involute`
+  prove continuity of the two canonical Clifford involutions.
+* {forward}`CliffordAlgebra.instContinuousStarCliffordAlgebra` packages continuity of Clifford star.
 -/
 
 public section
@@ -101,7 +104,7 @@ theorem continuous_ιInv [Invertible (2 : R)] [TopologicalSpace V] [IsModuleTopo
 
 /-- Every linear map out of the even Clifford subalgebra, with its subspace topology, into a
 topological module is continuous: it extends along the projection onto the degree-zero summand of
-the `ZMod 2`-grading `evenOdd Q`, a linear map of the whole Clifford algebra. -/
+the {lean}`ZMod 2`-grading {lean}`evenOdd Q`, a linear map of the whole Clifford algebra. -/
 @[fun_prop]
 theorem continuous_even_linearMap {Q : QuadraticForm R V} {N : Type*} [AddCommGroup N]
     [Module R N] [TopologicalSpace N] [ContinuousAdd N] [ContinuousSMul R N]
@@ -177,7 +180,7 @@ variable {K V : Type*} [Field K] [TopologicalSpace K] [IsTopologicalSemiring K]
   [LocallyCompactSpace K] [Invertible (2 : K)] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V]
 
-/-- The Clifford algebra of a finite-dimensional space over a locally compact field in which `2`
+/-- The Clifford algebra of a finite-dimensional space over a locally compact field in which $`2`
 is invertible is locally compact for its module topology, being finite-dimensional. -/
 instance instLocallyCompactSpaceCliffordAlgebra (Q : QuadraticForm K V) :
     LocallyCompactSpace (CliffordAlgebra Q) :=
@@ -191,7 +194,7 @@ variable {K V : Type*} [Field K] [TopologicalSpace K] [IsTopologicalSemiring K]
   [SigmaCompactSpace K] [Invertible (2 : K)] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V]
 
-/-- The Clifford algebra of a finite-dimensional space over a σ-compact field in which `2` is
+/-- The Clifford algebra of a finite-dimensional space over a σ-compact field in which $`2` is
 invertible is σ-compact for its module topology, being finite-dimensional. -/
 instance instSigmaCompactSpaceCliffordAlgebra (Q : QuadraticForm K V) :
     SigmaCompactSpace (CliffordAlgebra Q) :=

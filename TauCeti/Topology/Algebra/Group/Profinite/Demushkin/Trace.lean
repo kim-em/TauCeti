@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.CupForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized trace on the second cohomology of a Demushkin group
 
-The second mod-`p` cohomology of a Demushkin group is a line. A choice of a nonzero class
-`ω : H²(G, 𝔽_p)` determines a unique linear trace to `𝔽_p` taking `ω` to `1`. This makes the
-scalar-valued cup pairing available with a specified normalization. Changing `ω` by a unit
-rescales the trace by the inverse unit.
+The second mod-$`p` cohomology of a Demushkin group is a line. A choice of a nonzero class
+$`\omega : H^2(G, \mathbb{F}_p)` determines a unique linear trace to $`\mathbb{F}_p` taking
+$`\omega` to $`1`. This makes the scalar-valued cup pairing available with a specified
+normalization. Changing $`\omega` by a unit rescales the trace by the inverse unit.
 
 ## Main results
 
-* `TauCeti.IsDemushkin.traceEquiv`: the normalized trace isomorphism.
-* `TauCeti.IsDemushkin.traceEquiv_unique`: its characterization by the chosen class.
-* `TauCeti.IsDemushkin.traceEquiv_smul`: the change-of-normalization law.
+* {forward}`TauCeti.IsDemushkin.traceEquiv`: the normalized trace isomorphism.
+* {forward}`TauCeti.IsDemushkin.traceEquiv_unique`: its characterization by the chosen class.
+* {forward}`TauCeti.IsDemushkin.traceEquiv_smul`: the change-of-normalization law.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), p. 106.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), p. 106.
 -/
 
 public section
@@ -39,8 +42,9 @@ namespace IsDemushkin
 
 variable (hG : IsDemushkin p G)
 
-/-- The unique linear isomorphism `H²(G, 𝔽_p) ≃ 𝔽_p` taking the chosen nonzero class `ω` to `1`.
-It is the trace used to turn the Demushkin cup product into a scalar-valued pairing. -/
+/-- The unique linear isomorphism $`H^2(G, \mathbb{F}_p) \simeq \mathbb{F}_p` taking the chosen
+nonzero class {lean}`ω` to $`1`. It is the trace used to turn the Demushkin cup product into a
+scalar-valued pairing. -/
 noncomputable def traceEquiv (ω : cohomFp p G 2) (hω : ω ≠ 0) :
     cohomFp p G 2 ≃ₗ[ZMod p] ZMod p := by
   let e := Classical.choice hG.nonempty_linearEquiv_cohomFp_two
@@ -48,14 +52,14 @@ noncomputable def traceEquiv (ω : cohomFp p G 2) (hω : ω ≠ 0) :
   let a : (ZMod p)ˣ := Units.mk0 (e ω) heω
   exact e.trans ((a⁻¹).mulLeftLinearEquiv (ZMod p) (ZMod p))
 
-/-- The trace of the class used to normalize it is `1`. -/
+/-- The trace of the class used to normalize it is $`1`. -/
 @[simp]
 theorem traceEquiv_apply_self (ω : cohomFp p G 2) (hω : ω ≠ 0) :
     hG.traceEquiv ω hω ω = 1 := by
   simp only [traceEquiv, LinearEquiv.trans_apply, Units.mulLeftLinearEquiv_apply]
   exact Units.inv_mul _
 
-/-- A linear map out of the one-dimensional `H²(G, 𝔽_p)` is determined by its value on a
+/-- A linear map out of the one-dimensional $`H^2(G, \mathbb{F}_p)` is determined by its value on a
 nonzero class. In particular, the normalized trace is unique. -/
 theorem traceEquiv_unique (ω : cohomFp p G 2) (hω : ω ≠ 0)
     (φ : cohomFp p G 2 →ₗ[ZMod p] ZMod p) (hφ : φ ω = 1) :

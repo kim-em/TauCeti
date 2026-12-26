@@ -8,18 +8,20 @@ module
 public import TauCeti.Topology.Algebra.Group.Generation.Basic
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
+set_option doc.verso true
+
 /-!
 # Descent of characters to cyclic quotients
 
-Let `g` generate a dense subgroup of `G`, and let `q : G → Q` be a continuous
-surjection onto a discrete group. The image of `g` generates `Q` algebraically.
-A continuous character `χ` descends through `q` exactly when the order of `χ g`
-divides the order of `q g`. The forward implication tests the relation on the
-generator. For the converse, Mathlib's `monoidHomOfForallMemZpowers` constructs
+Let $`g` generate a dense subgroup of $`G`, and let $`q : G \to Q` be a continuous
+surjection onto a discrete group. The image of $`g` generates $`Q` algebraically.
+A continuous character $`\chi` descends through $`q` exactly when the order of $`\chi g`
+divides the order of $`q(g)`. The forward implication tests the relation on the
+generator. For the converse, Mathlib's {name}`monoidHomOfForallMemZpowers` constructs
 the character downstairs, and density identifies its pullback.
 
-In a tower of cyclic quotients of orders `p ^ n`, this computes the first level
-of a character of exact order `p ^ r`, including the trivial character at level zero.
+In a tower of cyclic quotients of orders $`p^n`, this computes the first level
+of a character of exact order $`p^r`, including the trivial character at level zero.
 For the use of the first level in the conductor of anticyclotomic characters, see
 Burungale, Kobayashi and Ota, *Rubin's conjecture on local units in the
 anticyclotomic tower at inert primes*, §2.
@@ -59,8 +61,8 @@ theorem exists_comp_eq_iff_orderOf_apply_dvd_natCard
 
 variable {A : Type*} [CommMonoid A] [TopologicalSpace A] [ContinuousMul A] [T2Space A]
 
-/-- In a family of discrete quotients of sizes `p ^ n` of a topologically cyclic group, the
-least level through which a character of order `p ^ r` factors is `r`. -/
+/-- In a family of discrete quotients of sizes $`p^n` of a topologically cyclic group, the
+least level through which a character of order $`p^r` factors is {lean}`r`. -/
 theorem isLeast_level_of_orderOf_eq_pow (χ : G →ₜ* A)
     (hg : (Subgroup.closure {g}).topologicalClosure = ⊤)
     {p r : ℕ} (hp : 1 < p) (hχ : orderOf χ = p ^ r)

@@ -8,16 +8,18 @@ module
 public import TauCeti.Statistics.GaussianSample.Basic
 public import TauCeti.Probability.Distributions.StudentT.Quantile
 
+set_option doc.verso true
+
 /-!
 # Exact size of the two-sided Student test
 
 The Student law of the studentized mean calibrates a two-sided test of the mean of a
 Gaussian sample with unknown positive variance. The upper tail of the absolute statistic
-at the Student quantile of level `1 - α / 2` has probability `α`.
+at the Student quantile of level $`1 - \alpha / 2` has probability $`\alpha`.
 
 ## References
 
-* G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., §5.3.2.
+* G. Casella and R. L. Berger, _Statistical Inference_, 2nd ed., §5.3.2.
 -/
 
 public section
@@ -35,7 +37,7 @@ variable {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω] {P : Measure Ω}
   {X : Ω → (ι → ℝ)} {m : ℝ} {v : ℝ≥0}
 
 /-- With the sample centered at its true mean, the two-sided Student rejection event using
-the `1 - α / 2` quantile has probability exactly `α`. -/
+the $`1 - \alpha / 2` quantile has probability exactly {lean}`α`. -/
 theorem HasLaw.measureReal_abs_studentizedMean_gt_quantile
     (hX : HasLaw X (Measure.pi fun _ : ι ↦ gaussianReal m v) P) (hv : 0 < v)
     (hι : 2 ≤ Fintype.card ι) {α : ℝ} (hα : α ∈ Ioc 0 1) :

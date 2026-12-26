@@ -12,6 +12,8 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Dual
 
+set_option doc.verso true
+
 /-!
 # The mean map of a natural exponential family
 
@@ -22,7 +24,7 @@ along every nonconstant line segment, hence injective.
 
 ## References
 
-* L. D. Brown, *Fundamentals of Statistical Exponential Families* (1986), Corollary 2.5 and
+* L. D. Brown, _Fundamentals of Statistical Exponential Families_ (1986), Corollary 2.5 and
   Theorem 3.6.
 -/
 

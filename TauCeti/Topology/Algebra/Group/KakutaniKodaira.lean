@@ -13,43 +13,47 @@ import Mathlib.Topology.UniformSpace.Separation
 import TauCeti.Topology.Algebra.Group.Basic
 import TauCeti.Topology.Algebra.Group.Pointwise
 import TauCeti.Topology.Algebra.Group.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kakutani–Kodaira theorem for σ-compact locally compact groups
 
-Every σ-compact weakly locally compact topological group `G` admits arbitrarily small closed compact
-normal subgroups `K` whose quotient `G ⧸ K` is metrizable and second countable. No separation
-axiom on `G` itself is needed: because `K` is constructed as a countable intersection of closed
-compact symmetric identity neighbourhoods, `K` is closed as well as compact, so `G ⧸ K` is
-automatically Hausdorff (`T₁`, hence `T₃`) and therefore metrizable by the Birkhoff–Kakutani
-theorem (`IsTopologicalGroup.metrizableSpace`).
+Every σ-compact weakly locally compact topological group $`G` admits arbitrarily small closed
+compact normal subgroups $`K` whose quotient $`G / K` is metrizable and second countable. No
+separation axiom on $`G` itself is needed: because $`K` is constructed as a countable intersection
+of closed compact symmetric identity neighbourhoods, $`K` is closed as well as compact, so $`G / K`
+is automatically Hausdorff ($`T_1`, hence $`T_3`) and therefore metrizable by the Birkhoff–Kakutani
+theorem ({name}`IsTopologicalGroup.metrizableSpace`).
 
 From this basic existence result we deduce two consequences:
-* any countable family of closed normal subgroups of `G` whose quotients have countably generated
+* any countable family of closed normal subgroups of $`G` whose quotients have countably generated
   identity-neighbourhood filters can be simultaneously refined by a single closed compact normal
-  subgroup `K` with metrizable second-countable quotient;
-* any countable family of continuous maps from `G` into metrizable spaces factors simultaneously
-  through `G ⧸ K` for a single closed compact normal subgroup `K` with metrizable second-countable
+  subgroup $`K` with metrizable second-countable quotient;
+* any countable family of continuous maps from $`G` into metrizable spaces factors simultaneously
+  through $`G / K` for a single closed compact normal subgroup $`K` with metrizable second-countable
   quotient.
 
 ## Main results
 
-* `TauCeti.exists_compact_normal_subgroup_quotient_metrizable` /
-  `TauCeti.exists_compact_normal_addSubgroup_quotient_metrizable`: the Kakutani–Kodaira theorem.
-* `TauCeti.exists_compact_normal_subgroup_le` /
-  `TauCeti.exists_compact_normal_addSubgroup_le`: simultaneous refinement of countably many closed
-  normal subgroups with first-countable quotients.
-* `TauCeti.exists_compact_normal_subgroup_factor_continuous` /
-  `TauCeti.exists_compact_normal_addSubgroup_factor_continuous`: simultaneous factorization of
-  countably many continuous maps into metrizable spaces.
+* {forward}`TauCeti.exists_compact_normal_subgroup_quotient_metrizable` /
+  {forward}`TauCeti.exists_compact_normal_addSubgroup_quotient_metrizable`: the Kakutani–Kodaira
+  theorem.
+* {forward}`TauCeti.exists_compact_normal_subgroup_le` /
+  {forward}`TauCeti.exists_compact_normal_addSubgroup_le`: simultaneous refinement of countably many
+  closed normal subgroups with first-countable quotients.
+* {forward}`TauCeti.exists_compact_normal_subgroup_factor_continuous` /
+  {forward}`TauCeti.exists_compact_normal_addSubgroup_factor_continuous`: simultaneous factorization
+  of countably many continuous maps into metrizable spaces.
 
 ## References
 
-* S. Kakutani and K. Kodaira, *Über das Haarsche Maß in der lokal bikompakten Gruppe*,
-  Proc. Imp. Acad. Tokyo **20** (1944), 444–450.
-* E. Hewitt and K. A. Ross, *Abstract Harmonic Analysis*, Vol. I, 2nd ed., Springer (1979),
+* S. Kakutani and K. Kodaira, _Über das Haarsche Maß in der lokal bikompakten Gruppe_,
+  Proc. Imp. Acad. Tokyo *20* (1944), 444–450.
+* E. Hewitt and K. A. Ross, _Abstract Harmonic Analysis_, Vol. I, 2nd ed., Springer (1979),
   Theorem 8.7.
-* D. H. Fremlin, *Measure Theory*, Vol. 4, Torres Fremlin (2003), §443L.
+* D. H. Fremlin, _Measure Theory_, Vol. 4, Torres Fremlin (2003), §443L.
 -/
 
 public section
@@ -59,9 +63,9 @@ open scoped Pointwise Topology Uniformity
 
 namespace TauCeti
 
-/-- For an antitone sequence `V : ℕ → Set G` of closed neighbourhoods of `1` with `V 0` compact
-whose intersection is a normal subgroup `K`, the images of `interior (V n)` form a countable basis
-of `𝓝 (1 : G ⧸ K)`. -/
+/-- For an antitone sequence {lean}`V : ℕ → Set G` of closed neighbourhoods of $`1` with {lean}`V 0`
+compact whose intersection is a normal subgroup {lean}`K`, the images of
+$`\operatorname{interior}(V(n))` form a countable basis of {lean}`𝓝 (1 : G ⧸ K)`. -/
 @[to_additive]
 private theorem isCountablyGenerated_nhds_one_quotient_of_iInter {G : Type*} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] {V : ℕ → Set G} (hV_nhds : ∀ n, V n ∈ 𝓝 (1 : G))
@@ -96,9 +100,10 @@ section KakutaniKodaira
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [WeaklyLocallyCompactSpace G] [SigmaCompactSpace G]
 
-/-- One inductive step of the Kakutani–Kodaira construction: inside `U` and `interior V`, find a
-closed compact symmetric identity neighbourhood `W` with `W * W ⊆ interior V` and conjugate-stable
-into `interior V` under `⋃ k ≤ n, compactCovering G k`. -/
+/-- One inductive step of the Kakutani–Kodaira construction: inside {lean}`U` and
+{lean}`interior V`, find a closed compact symmetric identity neighbourhood $`W` with
+$`W \cdot W \subseteq \operatorname{interior}(V)` and conjugate-stable into {lean}`interior V` under
+{lean}`⋃ k ≤ n, compactCovering G k`. -/
 @[to_additive]
 private theorem exists_kakutaniKodaira_step_one {V U : Set G} (hV : V ∈ 𝓝 (1 : G))
     (hU : U ∈ 𝓝 (1 : G)) (n : ℕ) :
@@ -120,8 +125,9 @@ private theorem exists_kakutaniKodaira_step_one {V U : Set G} (hV : V ∈ 𝓝 (
     exact hW₁_mul a (hWW₁ ha) b (hWW₁ hb)
   · exact hW₂_conj x (mem_iUnion₂.mpr ⟨k, hk, hx⟩) y (hWW₂ hy)
 
-/-- Given `U : ℕ → Set G` in `𝓝 1`, construct the Kakutani–Kodaira sequence `V : ℕ → Set G` and the
-closed compact normal subgroup `K = ⋂ n, V n` together with its antitone basis at `1 : G ⧸ K`. -/
+/-- Given {lean}`U : ℕ → Set G` in {lean}`𝓝 1`, construct the Kakutani–Kodaira sequence $`V` of type
+{lean}`ℕ → Set G` and the closed compact normal subgroup $`K = \bigcap n, V n` together with its
+antitone basis at $`1 : G / K`. -/
 @[to_additive]
 private theorem exists_compact_normal_subgroup_nat (U : ℕ → Set G) (hU : ∀ n, U n ∈ 𝓝 (1 : G)) :
     ∃ (K : Subgroup G) (_ : K.Normal), IsCompact (K : Set G) ∧ IsClosed (K : Set G) ∧
@@ -168,13 +174,14 @@ private theorem exists_compact_normal_subgroup_nat (U : ℕ → Set G) (hU : ∀
     isCountablyGenerated_nhds_one_quotient_of_iInter (fun n ↦ (V n).property) hV_cl
       (hV_zero.symm ▸ hV₀_cp) hV_anti K rfl⟩
 
-/-- **The Kakutani–Kodaira theorem.** In a σ-compact weakly locally compact topological group `G`,
-for any countable family `U` of neighbourhoods of `1`, there exists a closed compact normal
-subgroup `K` contained in `⋂ i, U i` whose quotient `G ⧸ K` is metrizable and second countable. -/
-@[to_additive /-- **The Kakutani–Kodaira theorem** (additive form). In a σ-compact weakly locally
-compact topological additive group `G`, for any countable family `U` of neighbourhoods of `0`,
-there exists a closed compact normal additive subgroup `K` contained in `⋂ i, U i` whose quotient
-`G ⧸ K` is metrizable and second countable. -/]
+/-- *The Kakutani–Kodaira theorem.* In a σ-compact weakly locally compact topological group
+{lean}`G`, for any countable family {lean}`U` of neighbourhoods of $`1`, there exists a closed
+compact normal subgroup $`K` contained in {lean}`⋂ i, U i` whose quotient $`G / K` is metrizable and
+second countable. -/
+@[to_additive /-- *The Kakutani–Kodaira theorem* (additive form). In a σ-compact weakly locally
+compact topological additive group {lean}`G`, for any countable family {lean}`U` of neighbourhoods
+of $`0`, there exists a closed compact normal additive subgroup $`K` contained in {lean}`⋂ i, U i`
+whose quotient $`G / K` is metrizable and second countable. -/]
 theorem exists_compact_normal_subgroup_quotient_metrizable {ι : Type*} [Countable ι]
     (U : ι → Set G) (hU : ∀ i, U i ∈ 𝓝 (1 : G)) :
     ∃ (K : Subgroup G) (_ : K.Normal), IsCompact (K : Set G) ∧ IsClosed (K : Set G) ∧
@@ -195,12 +202,12 @@ theorem exists_compact_normal_subgroup_quotient_metrizable {ι : Type*} [Countab
   have : SecondCountableTopology (G ⧸ K) := IsTopologicalGroup.secondCountableTopology (G ⧸ K)
   exact ⟨K, hK_norm, hK_cp, hK_cl, hK_sub.trans hU'sub, hK_cg, inferInstance, inferInstance⟩
 
-/-- Any countable family of closed normal subgroups of `G` whose quotients have countably generated
-identity-neighbourhood filters can be simultaneously refined by a single closed compact normal
-subgroup `K` whose quotient `G ⧸ K` is metrizable and second countable. -/
-@[to_additive /-- Any countable family of closed normal additive subgroups of `G` whose quotients
-have countably generated zero-neighbourhood filters can be simultaneously refined by a single
-closed compact normal additive subgroup `K` whose quotient `G ⧸ K` is metrizable and second
+/-- Any countable family of closed normal subgroups of {lean}`G` whose quotients have countably
+generated identity-neighbourhood filters can be simultaneously refined by a single closed compact
+normal subgroup $`K` whose quotient $`G / K` is metrizable and second countable. -/
+@[to_additive /-- Any countable family of closed normal additive subgroups of {lean}`G` whose
+quotients have countably generated zero-neighbourhood filters can be simultaneously refined by a
+single closed compact normal additive subgroup $`K` whose quotient $`G / K` is metrizable and second
 countable. -/]
 theorem exists_compact_normal_subgroup_le {ι : Type*} [Countable ι] (L : ι → Subgroup G)
     (hL_norm : ∀ i, (L i).Normal) (hL_cl : ∀ i, IsClosed (L i : Set G))
@@ -228,12 +235,12 @@ theorem exists_compact_normal_subgroup_le {ι : Type*} [Countable ι] (L : ι �
   obtain ⟨m, _, hm⟩ := (hB i).toHasBasis.mem_iff.mp hnhds
   exact hm (mem_iInter.mp (hK_sub hx) (i, m)) rfl
 
-/-- Any countable family of continuous maps from `G` into metrizable spaces factors simultaneously
-through `G ⧸ K` for a single closed compact normal subgroup `K` whose quotient `G ⧸ K` is
-metrizable and second countable. -/
-@[to_additive /-- Any countable family of continuous maps from `G` into metrizable spaces factors
-simultaneously through `G ⧸ K` for a single closed compact normal additive subgroup `K` whose
-quotient `G ⧸ K` is metrizable and second countable. -/]
+/-- Any countable family of continuous maps from {lean}`G` into metrizable spaces factors
+simultaneously through $`G / K` for a single closed compact normal subgroup $`K` whose quotient
+$`G / K` is metrizable and second countable. -/
+@[to_additive /-- Any countable family of continuous maps from {lean}`G` into metrizable spaces
+factors simultaneously through $`G / K` for a single closed compact normal additive subgroup $`K`
+whose quotient $`G / K` is metrizable and second countable. -/]
 theorem exists_compact_normal_subgroup_factor_continuous {ι : Type*} [Countable ι]
     {Y : ι → Type*} [∀ i, TopologicalSpace (Y i)] [∀ i, MetrizableSpace (Y i)]
     (f : ∀ i, G → Y i) (hf : ∀ i, Continuous (f i)) :

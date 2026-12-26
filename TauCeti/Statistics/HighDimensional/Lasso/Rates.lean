@@ -9,67 +9,83 @@ public import TauCeti.Analysis.Matrix.DesignCol
 public import TauCeti.Statistics.HighDimensional.Lasso.Basic
 public import TauCeti.Statistics.HighDimensional.SparseRecovery.RestrictedEigenvalue.Basic
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lasso on the noise event: the cone condition and rates
 
-Let `y = Xβ + ε` for a design `X : Matrix (Fin n) ι ℝ`, a parameter `β` and a noise vector `ε`,
-and let `β̂` be any lasso solution (`TauCeti.IsLassoSolution`) at penalty level `λ`, with error
-`Δ = β̂ - β`. The noise event says that `2 |⟪X_j, ε⟫| / n ≤ λ` for every column `X_j` of `X`,
-where `⟪X_j, ε⟫` is the `j`-th coordinate of `Xᵀε`. It is the event `‖Xᵀε / n‖∞ ≤ λ / 2` of the
-sources, on which the error of the lasso is controlled deterministically: every probabilistic
-rate for the lasso is a bound for the probability of this event combined with the results here.
+Let $`y = X\beta + \varepsilon` for a design $`X`, a real matrix with rows indexed by
+$`\operatorname{Fin}(n)` and columns indexed by $`\iota`, a parameter $`\beta` and a noise vector
+$`\varepsilon`, and let $`\hat{\beta}` be any lasso solution ({name}`TauCeti.IsLassoSolution`) at
+penalty level $`\lambda`, with error $`\Delta = \hat{\beta} - \beta`. The noise event says that
+$`2 |\langle X_j, \varepsilon \rangle| / n \le \lambda` for every column $`X_j` of $`X`, where
+$`\langle X_j, \varepsilon \rangle` is the $`j`-th coordinate of $`X^T\varepsilon`. It is the event
+$`\|X^T\varepsilon / n\|_\infty \le \lambda / 2` of the sources, on which the error of the lasso is
+controlled deterministically: every probabilistic rate for the lasso is a bound for the probability
+of this event combined with the results here.
 
-The rates compare `‖Δ_S‖₁` with the prediction error `‖XΔ‖² / n` through a design constant on the
-cone `C_L(S) = {δ | ‖δ_{Sᶜ}‖₁ ≤ L ‖δ_S‖₁}`, where `‖δ_S‖₁` is the restricted `ℓ¹` norm
-`EuclideanSpace.restrictedL1Norm δ S`: the compatibility constant `Matrix.compatibilityConstant`
-or the restricted eigenvalue condition `Matrix.HasRestrictedEigenvalue`, both defined in
-`TauCeti.Statistics.HighDimensional.SparseRecovery.RestrictedEigenvalue.Basic`.
+The rates compare $`\|\Delta_S\|_1` with the prediction error $`\|X\Delta\|^2 / n` through a design
+constant on the cone $`C_L(S) = \{\delta \mid \|\delta_{S^c}\|_1 \le L \|\delta_S\|_1\}`, where
+$`\|\delta_S\|_1` is the restricted $`\mathcal{l}^1` norm
+{forward_lean}`EuclideanSpace.restrictedL1Norm δ S`: the compatibility constant
+{name}`Matrix.compatibilityConstant` or the restricted eigenvalue condition
+{name}`Matrix.HasRestrictedEigenvalue`, both defined in
+{module}`TauCeti.Statistics.HighDimensional.SparseRecovery.RestrictedEigenvalue.Basic`.
 
 ## Main definitions
 
-* `TauCeti.LassoNoiseEvent X ε λ`: the noise event `∀ j, 2 |(Xᵀε)ⱼ| / n ≤ λ`.
+* {forward}`TauCeti.LassoNoiseEvent` of $`X`, $`\varepsilon` and $`\lambda`: the noise event
+  $`\forall j,\ 2 |(X^T\varepsilon)_j| / n \le \lambda`.
 
 ## Main results
 
-* `TauCeti.lassoNoiseEvent_iff_inner_designCol`: the noise event in terms of the columns
-  `Matrix.designCol X j` of the design.
+* {forward}`TauCeti.lassoNoiseEvent_iff_inner_designCol`: the noise event in terms of the columns
+  {forward_lean}`Matrix.designCol X j` of the design.
 
-* `TauCeti.LassoNoiseEvent.abs_inner_div_le`: on the noise event,
-  `|⟪ε, Xd⟫| / n ≤ (λ / 2) ‖d‖₁` for every `d`.
-* `TauCeti.lasso_basic_inequality`: on the noise event,
-  `‖XΔ‖² / n ≤ (λ / 2) ‖Δ‖₁ + λ (‖β‖₁ - ‖β̂‖₁)`.
-* `TauCeti.lasso_slow_rate`: on the noise event, `‖XΔ‖² / n ≤ (3λ/2) ‖β‖₁ - (λ/2) ‖β̂‖₁`, with
-  no sparsity or design condition.
-* `TauCeti.lasso_cone`: if `β` vanishes off `S`, then on the noise event
-  `‖XΔ‖² / n + (λ/2) ‖Δ_{Sᶜ}‖₁ ≤ (3λ/2) ‖Δ_S‖₁`; for `λ > 0` this places `Δ` in the cone
-  `C_3(S)` (`TauCeti.lasso_restrictedL1Norm_compl_le`).
-* `TauCeti.lasso_compatibility`: if `β` vanishes off `S`, `φ = φ(S, 3) > 0` and `λ > 0`, then on
-  the noise event `‖XΔ‖² / n ≤ 9 λ² |S| / (4φ)` and `‖Δ‖₁ ≤ 2 λ |S| / φ` (van de Geer, Thm 2.1,
-  with her `λ_ε = λ / 2`, and the `ℓ¹` bound by the argument of her Thm 2.2).
-* `TauCeti.lasso_restrictedEigenvalue`: under the restricted eigenvalue condition on `C_3(S)`
-  with `κ > 0`, on the noise event `‖Δ‖ ≤ 3 λ √|S| / (2κ)` (Wainwright, Thm 7.13(a), by the same
-  argument; the printed constant is `3 √s λ / κ`).
+* {forward}`TauCeti.LassoNoiseEvent.abs_inner_div_le`: on the noise event,
+  $`|\langle \varepsilon, Xd \rangle| / n \le (\lambda / 2) \|d\|_1` for every $`d`.
+* {forward}`TauCeti.lasso_basic_inequality`: on the noise event,
+  $`\|X\Delta\|^2 / n \le (\lambda / 2) \|\Delta\|_1 + \lambda (\|\beta\|_1 - \|\hat{\beta}\|_1)`.
+* {forward}`TauCeti.lasso_slow_rate`: on the noise event,
+  $`\|X\Delta\|^2 / n \le (3\lambda/2) \|\beta\|_1 - (\lambda/2) \|\hat{\beta}\|_1`, with no
+  sparsity or design condition.
+* {forward}`TauCeti.lasso_cone`: if $`\beta` vanishes off $`S`, then on the noise event
+  $`\|X\Delta\|^2 / n + (\lambda/2) \|\Delta_{S^c}\|_1 \le (3\lambda/2) \|\Delta_S\|_1`; for
+  $`\lambda > 0` this places $`\Delta` in the cone $`C_3(S)`
+  ({forward}`TauCeti.lasso_restrictedL1Norm_compl_le`).
+* {forward}`TauCeti.lasso_compatibility`: if $`\beta` vanishes off $`S`,
+  $`\varphi = \varphi(S, 3) > 0` and $`\lambda > 0`, then on the noise event
+  $`\|X\Delta\|^2 / n \le 9 \lambda^2 |S| / (4\varphi)` and
+  $`\|\Delta\|_1 \le 2 \lambda |S| / \varphi` (van de Geer, Thm 2.1, with her
+  $`\lambda_\varepsilon = \lambda / 2`, and the $`\mathcal{l}^1` bound by the argument of her Thm
+  2.2).
+* {forward}`TauCeti.lasso_restrictedEigenvalue`: under the restricted eigenvalue condition on
+  $`C_3(S)` with $`\kappa > 0`, on the noise event
+  $`\|\Delta\| \le 3 \lambda \sqrt{|S|} / (2\kappa)` (Wainwright, Thm 7.13(a), by the same argument;
+  the printed constant is $`3 \sqrt{s} \lambda / \kappa`).
 
-None of the rates assumes `n ≥ 1`, and no sign of `λ` beyond the stated one: the noise event
-forces `λ ≥ 0` as soon as there is a coordinate (`TauCeti.LassoNoiseEvent.nonneg`).
+None of the rates assumes $`n \ge 1`, and no sign of $`\lambda` beyond the stated one: the noise
+event forces $`\lambda \ge 0` as soon as there is a coordinate
+({forward}`TauCeti.LassoNoiseEvent.nonneg`).
 
 ## References
 
-* M. J. Wainwright, *High-Dimensional Statistics: A Non-Asymptotic Viewpoint*, Cambridge
+* M. J. Wainwright, _High-Dimensional Statistics: A Non-Asymptotic Viewpoint_, Cambridge
   University Press, 2019, §7.3: Def 7.12 (p. 208), Thm 7.13 (p. 210), Thm 7.20 (p. 217).
-* S. van de Geer, *Estimation and Testing Under Sparsity*, Lecture Notes in Mathematics 2159,
+* S. van de Geer, _Estimation and Testing Under Sparsity_, Lecture Notes in Mathematics 2159,
   Springer, 2016, §2.4–2.6: Def 2.1 (p. 11), Thm 2.1 (p. 12), Thm 2.2 (p. 14).
 
-The basic inequality, the cone condition and the compatibility bounds also appear in the
-lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>), file
-`CKSD/Nonparametric/HighDimensional/Lasso.lean` (`IsLassoEstimator.norm_apply_sub_sq_div_le`,
-`IsLassoEstimator.restrictedL1Norm_compl_sub_le`,
-`IsLassoEstimator.norm_apply_sub_sq_div_le_of_hasCompatibility`,
-`IsLassoEstimator.restrictedL1Norm_sub_le`), stated there for a noise event quantified over all
-directions, a compatibility condition (`HasCompatibility`) in place of the constant, and the
-`ℓ¹` constant `6` in place of `2`. The proofs here are new: they derive everything from the
-variational inequality `TauCeti.IsLassoSolution.variational`.
+The basic inequality, the cone condition and the compatibility bounds also appear in the lean-CKSD
+project ({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Nonparametric/HighDimensional/Lasso.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Nonparametric/HighDimensional/Lasso.lean)
+(the source's basic prediction bound for a lasso estimator, the source's cone condition for a lasso
+estimator, the source's prediction bound under compatibility, the source's $`\mathcal{l}^1` error
+bound), stated there for a noise event quantified over all directions, a compatibility condition (a
+predicate of that project) in place of the constant, and the $`\mathcal{l}^1` constant $`6` in place
+of $`2`. The proofs here are new: they derive everything from the variational inequality
+{name}`TauCeti.IsLassoSolution.variational`.
 -/
 
 public section
@@ -86,37 +102,40 @@ namespace TauCeti
 variable {n : ℕ} {ι : Type*} {X : Matrix (Fin n) ι ℝ} {ε : EuclideanSpace ℝ (Fin n)}
   {lam lam' : ℝ}
 
-/-- The noise event of the lasso: `2 |⟪X_j, ε⟫| / n ≤ λ` for every column `X_j` of the design,
-where `⟪X_j, ε⟫` is the `j`-th coordinate of `Xᵀε`. -/
+/-- The noise event of the lasso: $`2 |\langle X_j, \varepsilon \rangle| / n \le \lambda` for every
+column $`X_j` of the design, where $`\langle X_j, \varepsilon \rangle` is the $`j`-th coordinate of
+$`X^T\varepsilon`. -/
 def LassoNoiseEvent (X : Matrix (Fin n) ι ℝ) (ε : EuclideanSpace ℝ (Fin n)) (lam : ℝ) : Prop :=
   ∀ j, 2 * |Matrix.toEuclideanLin Xᵀ ε j| / n ≤ lam
 
-/-- The noise event says that `2 |(Xᵀε)ⱼ| / n ≤ λ` for every `j`. -/
+/-- The noise event says that $`2 |(X^T\varepsilon)_j| / n \le \lambda` for every $`j`. -/
 theorem lassoNoiseEvent_def :
     LassoNoiseEvent X ε lam ↔ ∀ j, 2 * |Matrix.toEuclideanLin Xᵀ ε j| / n ≤ lam :=
   Iff.rfl
 
-/-- The noise event in terms of the columns of the design: `2 |⟪X_j, ε⟫| / n ≤ λ` for every `j`. -/
+/-- The noise event in terms of the columns of the design:
+$`2 |\langle X_j, \varepsilon \rangle| / n \le \lambda` for every $`j`. -/
 theorem lassoNoiseEvent_iff_inner_designCol :
     LassoNoiseEvent X ε lam ↔ ∀ j, 2 * |⟪X.designCol j, ε⟫| / n ≤ lam := by
   simp only [Matrix.inner_designCol, lassoNoiseEvent_def]
 
-/-- The noise event at `λ` implies the noise event at every larger `λ'`. -/
+/-- The noise event at $`\lambda` implies the noise event at every larger $`\lambda'`. -/
 theorem LassoNoiseEvent.mono (h : LassoNoiseEvent X ε lam) (hle : lam ≤ lam') :
     LassoNoiseEvent X ε lam' :=
   fun j ↦ (h j).trans hle
 
-/-- Zero noise lies in the noise event at every `λ ≥ 0`. -/
+/-- Zero noise lies in the noise event at every $`\lambda \ge 0`. -/
 theorem lassoNoiseEvent_zero (hlam : 0 ≤ lam) : LassoNoiseEvent X 0 lam :=
   fun j ↦ by simpa using hlam
 
-/-- If there is a coordinate, the noise event forces `λ ≥ 0`. -/
+/-- If there is a coordinate, the noise event forces $`\lambda \ge 0`. -/
 theorem LassoNoiseEvent.nonneg [Nonempty ι] (h : LassoNoiseEvent X ε lam) : 0 ≤ lam :=
   le_trans (by positivity) (h (Classical.arbitrary ι))
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- On the noise event, `|⟪ε, Xd⟫| / n ≤ (λ / 2) ‖d‖₁` for every `d`. -/
+/-- On the noise event, $`|\langle \varepsilon, Xd \rangle| / n \le (\lambda / 2) \|d\|_1` for every
+{lean}`d`. -/
 theorem LassoNoiseEvent.abs_inner_div_le (h : LassoNoiseEvent X ε lam)
     (d : EuclideanSpace ℝ ι) :
     |⟪ε, Matrix.toEuclideanLin X d⟫| / n ≤ lam / 2 * d.restrictedL1Norm univ := by
@@ -138,8 +157,10 @@ theorem LassoNoiseEvent.abs_inner_div_le (h : LassoNoiseEvent X ε lam)
 
 variable {β βh : EuclideanSpace ℝ ι} {S : Finset ι}
 
-/-- **The basic inequality of the lasso.** On the noise event, every lasso solution `β̂` for
-`y = Xβ + ε` satisfies `‖X(β̂ - β)‖² / n ≤ (λ / 2) ‖β̂ - β‖₁ + λ (‖β‖₁ - ‖β̂‖₁)`. -/
+/-- *The basic inequality of the lasso.* On the noise event, every lasso solution $`\hat{\beta}` for
+$`y = X\beta + \varepsilon` satisfies
+$`\|X(\hat{\beta} - \beta)\|^2 / n \le (\lambda / 2) \|\hat{\beta} - \beta\|_1 + \lambda (\|\beta\|_1 - \|\hat{\beta}\|_1)`.
+-/
 theorem lasso_basic_inequality (hε : LassoNoiseEvent X ε lam)
     (h : IsLassoSolution X (Matrix.toEuclideanLin X β + ε) lam βh) :
     ‖Matrix.toEuclideanLin X (βh - β)‖ ^ 2 / n ≤
@@ -154,9 +175,10 @@ theorem lasso_basic_inequality (hε : LassoNoiseEvent X ε lam)
     div_le_div_of_nonneg_right (le_abs_self _) n.cast_nonneg
   linarith [hε.abs_inner_div_le (βh - β)]
 
-/-- **The slow rate of the lasso.** On the noise event, every lasso solution `β̂` for
-`y = Xβ + ε` satisfies `‖X(β̂ - β)‖² / n ≤ (3λ/2) ‖β‖₁ - (λ/2) ‖β̂‖₁`, with no sparsity or
-design condition. -/
+/-- *The slow rate of the lasso.* On the noise event, every lasso solution $`\hat{\beta}` for
+$`y = X\beta + \varepsilon` satisfies
+$`\|X(\hat{\beta} - \beta)\|^2 / n \le (3\lambda/2) \|\beta\|_1 - (\lambda/2) \|\hat{\beta}\|_1`,
+with no sparsity or design condition. -/
 theorem lasso_slow_rate (hε : LassoNoiseEvent X ε lam)
     (h : IsLassoSolution X (Matrix.toEuclideanLin X β + ε) lam βh) :
     ‖Matrix.toEuclideanLin X (βh - β)‖ ^ 2 / n ≤
@@ -169,9 +191,10 @@ theorem lasso_slow_rate (hε : LassoNoiseEvent X ε lam)
     simpa [sub_eq_add_neg] using βh.restrictedL1Norm_add_le (-β) univ
   linarith [mul_le_mul_of_nonneg_left htri hε.nonneg]
 
-/-- **The cone condition of the lasso.** If `β` vanishes off `S`, then on the noise event every
-lasso solution `β̂` for `y = Xβ + ε` satisfies
-`‖X(β̂ - β)‖² / n + (λ/2) ‖(β̂ - β)_{Sᶜ}‖₁ ≤ (3λ/2) ‖(β̂ - β)_S‖₁`. -/
+/-- *The cone condition of the lasso.* If {lean}`β` vanishes off {lean}`S`, then on the noise event
+every lasso solution $`\hat{\beta}` for $`y = X\beta + \varepsilon` satisfies
+$`\|X(\hat{\beta} - \beta)\|^2 / n + (\lambda/2) \|(\hat{\beta} - \beta)_{S^c}\|_1 \le (3\lambda/2) \|(\hat{\beta} - \beta)_S\|_1`.
+-/
 theorem lasso_cone (hβ : ∀ j ∉ S, β j = 0) (hε : LassoNoiseEvent X ε lam)
     (h : IsLassoSolution X (Matrix.toEuclideanLin X β + ε) lam βh) :
     ‖Matrix.toEuclideanLin X (βh - β)‖ ^ 2 / n + lam / 2 * (βh - β).restrictedL1Norm Sᶜ ≤
@@ -184,8 +207,9 @@ theorem lasso_cone (hβ : ∀ j ∉ S, β j = 0) (hε : LassoNoiseEvent X ε lam
   rw [add_sub_cancel] at hdec
   linarith [mul_le_mul_of_nonneg_left hdec hε.nonneg]
 
-/-- For `λ > 0`, on the noise event the error of every lasso solution lies in the cone `C_3(S)`:
-`‖(β̂ - β)_{Sᶜ}‖₁ ≤ 3 ‖(β̂ - β)_S‖₁`, if `β` vanishes off `S`. -/
+/-- For $`\lambda > 0`, on the noise event the error of every lasso solution lies in the cone
+$`C_3(S)`: $`\|(\hat{\beta} - \beta)_{S^c}\|_1 \le 3 \|(\hat{\beta} - \beta)_S\|_1`, if {lean}`β`
+vanishes off {lean}`S`. -/
 theorem lasso_restrictedL1Norm_compl_le (hlam : 0 < lam) (hβ : ∀ j ∉ S, β j = 0)
     (hε : LassoNoiseEvent X ε lam)
     (h : IsLassoSolution X (Matrix.toEuclideanLin X β + ε) lam βh) :
@@ -197,9 +221,11 @@ theorem lasso_restrictedL1Norm_compl_le (hlam : 0 < lam) (hβ : ∀ j ∉ S, β 
 
 /-! ### Rates under design conditions -/
 
-/-- **Lasso rates under compatibility.** If `β` vanishes off `S`, `φ = φ(S, 3) > 0` and `λ > 0`,
-then on the noise event every lasso solution `β̂` for `y = Xβ + ε` satisfies the prediction bound
-`‖X(β̂ - β)‖² / n ≤ 9 λ² |S| / (4φ)` and the `ℓ¹` bound `‖β̂ - β‖₁ ≤ 2 λ |S| / φ`. -/
+/-- *Lasso rates under compatibility.* If {lean}`β` vanishes off {lean}`S`,
+$`\varphi = \varphi(S, 3) > 0` and $`\lambda > 0`, then on the noise event every lasso solution
+$`\hat{\beta}` for $`y = X\beta + \varepsilon` satisfies the prediction bound
+$`\|X(\hat{\beta} - \beta)\|^2 / n \le 9 \lambda^2 |S| / (4\varphi)` and the $`\mathcal{l}^1` bound
+$`\|\hat{\beta} - \beta\|_1 \le 2 \lambda |S| / \varphi`. -/
 theorem lasso_compatibility (hφ : 0 < X.compatibilityConstant S 3) (hβ : ∀ j ∉ S, β j = 0)
     (hlam : 0 < lam) (hε : LassoNoiseEvent X ε lam)
     (h : IsLassoSolution X (Matrix.toEuclideanLin X β + ε) lam βh) :
@@ -239,9 +265,11 @@ theorem lasso_compatibility (hφ : 0 < X.compatibilityConstant S 3) (hβ : ∀ j
     refine le_of_mul_le_mul_left ?_ hlam
     nlinarith [mul_le_mul_of_nonneg_right hc hφ.le]
 
-/-- **The lasso rate under a restricted eigenvalue condition.** If `β` vanishes off `S`, `X`
-satisfies the restricted eigenvalue condition on `C_3(S)` with `κ > 0`, and `λ > 0`, then on the
-noise event every lasso solution `β̂` for `y = Xβ + ε` satisfies `‖β̂ - β‖ ≤ 3 λ √|S| / (2κ)`. -/
+/-- *The lasso rate under a restricted eigenvalue condition.* If {lean}`β` vanishes off {lean}`S`,
+{lean}`X` satisfies the restricted eigenvalue condition on $`C_3(S)` with $`\kappa > 0`, and
+$`\lambda > 0`, then on the noise event every lasso solution $`\hat{\beta}` for
+$`y = X\beta + \varepsilon` satisfies
+$`\|\hat{\beta} - \beta\| \le 3 \lambda \sqrt{|S|} / (2\kappa)`. -/
 theorem lasso_restrictedEigenvalue {κ : ℝ} (hκ : 0 < κ) (hRE : X.HasRestrictedEigenvalue S 3 κ)
     (hβ : ∀ j ∉ S, β j = 0) (hlam : 0 < lam) (hε : LassoNoiseEvent X ε lam)
     (h : IsLassoSolution X (Matrix.toEuclideanLin X β + ε) lam βh) :

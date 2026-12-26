@@ -11,63 +11,70 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Endpoint
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Twisted
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.UnitsPlusMinus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Demushkin groups
 
-Labute's classification says that a Demushkin group is determined up to topological isomorphism
-by its rank `n` and the image of its canonical character `χ : G → ℤ_pˣ`. This file proves that
-uniqueness statement in full, in two forms. The relator form is Labute's Theorem 2: two relators
-`r, r'` of the free pro-`p` group `F` on `n` generators presenting Demushkin groups whose canonical
-characters have the same image are carried to each other by a continuous automorphism of `F`; such
-relators lie in `Φ(F)` automatically, since a one-relator presentation of a Demushkin group is
-minimal (`TauCeti.IsDemushkin.mem_proPFrattini_of_presentedProP_singleton`). The intrinsic form
-follows: two Demushkin groups of the same rank whose canonical characters
-have the same image are topologically isomorphic. The relator form is what turns "isomorphic" into
-"isomorphic by a change of basis of `F`", so that the normal forms of the classification are a
-normalization of the relator and not a choice.
+Labute's classification says that a Demushkin group is determined up to topological isomorphism by
+its rank $`n` and the image of its canonical character $`\chi : G \to \mathbb{Z}_p^x`. This file
+proves that uniqueness statement in full, in two forms. The relator form is Labute's Theorem 2: two
+relators $`r, r'` of the free pro-$`p` group $`F` on $`n` generators presenting Demushkin groups
+whose canonical characters have the same image are carried to each other by a continuous
+automorphism of $`F`; such relators lie in $`\Phi(F)` automatically, since a one-relator
+presentation of a Demushkin group is minimal
+({name}`TauCeti.IsDemushkin.mem_proPFrattini_of_presentedProP_singleton`). The intrinsic form
+follows: two Demushkin groups of the same rank whose canonical characters have the same image are
+topologically isomorphic. The relator form is what turns "isomorphic" into "isomorphic by a change
+of basis of $`F`", so that the normal forms of the classification are a normalization of the relator
+and not a choice.
 
 The proof reads the invariants and dispatches to the normal form of each family. The image
-determines the `q`-invariant (`TauCeti.demushkinQ_eq_of_range_demushkinCharacter_eq`). For
-`q ≠ 2` the normal form is `x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`
-(`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne_two`).
-For `q = 2`, so `p = 2`, and odd rank, it is `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)` at the level
-`f` of the image `{±1} × U^(f)`, or `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` when the image is `{±1}`
-(`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Odd.Image`). For `q = 2` and
-even rank the image is `{±1}`, `{±1} × U^(f)` or Labute's twisted subgroup `U^[f]`
-(`TauCeti.IsDemushkin.range_demushkinCharacter_trichotomy_of_demushkinQ_eq_two`), with normal
-forms `x₁² (x₁, x₂)(x₃, x₄) ⋯`, `x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯` and
-`x₁^{2 + 2^f} (x₁, x₂)(x₃, x₄) ⋯` respectively
-(`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Endpoint`,
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.UnitsPlusMinus`,
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Twisted`); the second does
-not occur at rank two, where the image is procyclic
-(`TauCeti.IsDemushkin.range_demushkinCharacter_ne_unitsPlusMinus_of_demushkinRank_eq_two`). Two
-relators with the same invariants are then compared through their common normal form, and two
-groups through presentations by relators in `Φ(F)`.
+determines the $`q`-invariant ({name}`TauCeti.demushkinQ_eq_of_range_demushkinCharacter_eq`). For
+$`q \ne 2` the normal form is $`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`
+({name}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_demushkinWordNeTwo_of_demushkinQ_ne_two`).
+For $`q = 2`, so $`p = 2`, and odd rank, it is $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)`
+at the level $`f` of the image $`\{\pm 1\} \times U^{(f)}`, or
+$`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` when the image is $`\{\pm 1\}`
+({module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Odd.Image`). For
+$`q = 2` and even rank the image is $`\{\pm 1\}`, $`\{\pm 1\} \times U^{(f)}` or Labute's twisted
+subgroup $`U^f`
+({name}`TauCeti.IsDemushkin.range_demushkinCharacter_trichotomy_of_demushkinQ_eq_two`), with normal
+forms $`x_1^2 (x_1, x_2)(x_3, x_4) \cdots`, $`x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots` and
+$`x_1^{2 + 2^f} (x_1, x_2)(x_3, x_4) \cdots` respectively
+({module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Endpoint`,
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.UnitsPlusMinus`,
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Twisted`); the
+second does not occur at rank two, where the image is procyclic
+({name}`TauCeti.IsDemushkin.range_demushkinCharacter_ne_unitsPlusMinus_of_demushkinRank_eq_two`).
+Two relators with the same invariants are then compared through their common normal form, and two
+groups through presentations by relators in $`\Phi(F)`.
 
 ## Main results
 
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_demushkinCharacter_eq`:
-  **Labute's Theorem 2**, two relators presenting Demushkin groups whose canonical characters have
-  the same image are carried to each other by a continuous automorphism of `F`.
-* `TauCeti.IsDemushkin.nonempty_continuousMulEquiv_of_range_demushkinCharacter_eq`: **uniqueness in
-  the classification of Demushkin groups**, two Demushkin groups of the same rank whose canonical
-  characters have the same image are topologically isomorphic.
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_demushkinQ_eq` and
-  `TauCeti.IsDemushkin.nonempty_continuousMulEquiv_of_demushkinQ_eq`: the two statements for
-  `q ≠ 2`, where the image is `1 + qℤ_p` and the invariant may be taken to be `q` itself.
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_demushkinCharacter_eq_of_odd`:
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_demushkinCharacter_eq`:
+  *Labute's Theorem 2*, two relators presenting Demushkin groups whose canonical characters have
+  the same image are carried to each other by a continuous automorphism of $`F`.
+* {forward}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_of_range_demushkinCharacter_eq`:
+  *uniqueness in the classification of Demushkin groups*, two Demushkin groups of the same rank
+  whose canonical characters have the same image are topologically isomorphic.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_demushkinQ_eq` and
+  {forward}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_of_demushkinQ_eq`: the two statements
+  for $`q \ne 2`, where the image is $`1 + q\mathbb{Z}_p` and the invariant may be taken to be $`q`
+  itself.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_demushkinCharacter_eq_of_odd`:
   Labute's Theorem 2 for odd rank, the dyadic case proved from the odd normal forms alone.
-* `TauCeti.IsDemushkin.nonempty_continuousMulEquiv_iff`: **the classification**, two Demushkin
-  groups are topologically isomorphic exactly when they have the same rank and the same image of
-  the canonical character.
+* {forward}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_iff`: *the classification*, two
+  Demushkin groups are topologically isomorphic exactly when they have the same rank and the same
+  image of the canonical character.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §3,
+* J. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §3,
   Theorems 2 and 3, and §4, Theorems 5 and 6.
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §4.5.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §4.5.
 -/
 
 public section
@@ -84,10 +91,10 @@ section Relator
 
 variable {n : ℕ}
 
-/-- **Labute's Theorem 2 for `q ≠ 2`.** Let `r, r'` be relators of the free pro-`p` group
-on `n` generators whose presented groups are Demushkin groups with the same `q`-invariant `q ≠ 2`.
-Then a continuous automorphism of `F` carries `r` to `r'`; in particular the closed normal
-closures of `r` and `r'` are carried to each other. -/
+/-- *Labute's Theorem 2 for $`q \ne 2`.* Let $`r, r'` be relators of the free pro-{lean}`p` group on
+{lean}`n` generators whose presented groups are Demushkin groups with the same $`q`-invariant
+$`q \ne 2`. Then a continuous automorphism of $`F` carries {lean}`r` to {lean}`r'`; in particular
+the closed normal closures of {lean}`r` and {lean}`r'` are carried to each other. -/
 theorem freeProP.exists_continuousMulEquiv_apply_eq_of_demushkinQ_eq
     {r r' : freeProP p (Fin n)}
     (hG : IsDemushkin p (presentedProP p (Fin n) {r}))
@@ -101,10 +108,11 @@ theorem freeProP.exists_continuousMulEquiv_apply_eq_of_demushkinQ_eq
   rw [← hq] at he'
   exact ⟨e.trans e'.symm, by rw [ContinuousMulEquiv.trans_apply, he, ← he', e'.symm_apply_apply]⟩
 
-/-- **Labute's Theorem 2 for odd rank.** Let `r, r' ∈ Φ(F)` be relators of the free pro-`2` group
-on an odd number `n` of generators whose presented groups are Demushkin groups whose canonical
-characters have the same image. Then a continuous automorphism of `F` carries `r` to `r'`; in
-particular the closed normal closures of `r` and `r'` are carried to each other. -/
+/-- *Labute's Theorem 2 for odd rank.* Let $`r, r' \in \Phi(F)` be relators of the free pro-$`2`
+group on an odd number {lean}`n` of generators whose presented groups are Demushkin groups whose
+canonical characters have the same image. Then a continuous automorphism of $`F` carries {lean}`r`
+to {lean}`r'`; in particular the closed normal closures of {lean}`r` and {lean}`r'` are carried to
+each other. -/
 theorem freeProP.exists_continuousMulEquiv_apply_eq_of_range_demushkinCharacter_eq_of_odd
     (hn : Odd n) {r r' : freeProP 2 (Fin n)} (hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r}))
     (hG' : IsDemushkin 2 (presentedProP 2 (Fin n) {r'}))
@@ -123,12 +131,13 @@ theorem freeProP.exists_continuousMulEquiv_apply_eq_of_range_demushkinCharacter_
       hG' hf (h.symm.trans hrange)
     exact ⟨e.trans e'.symm, by rw [ContinuousMulEquiv.trans_apply, he, ← he', e'.symm_apply_apply]⟩
 
-/-- **Labute's Theorem 2.** Let `r, r'` be relators of the free pro-`p` group `F` on `n`
+/-- *Labute's Theorem 2.* Let $`r, r'` be relators of the free pro-{lean}`p` group $`F` on {lean}`n`
 generators whose presented groups are Demushkin groups whose canonical characters have the same
-image. Then a continuous automorphism of `F` carries `r` to `r'`; in particular the closed normal
-closures of `r` and `r'` are carried to each other, so two Demushkin relators with the same
-invariants differ by a change of basis of `F`. The relators lie in `Φ(F)` and both groups have rank
-`n` automatically (`TauCeti.IsDemushkin.mem_proPFrattini_of_presentedProP_singleton`). -/
+image. Then a continuous automorphism of $`F` carries {lean}`r` to {lean}`r'`; in particular the
+closed normal closures of {lean}`r` and {lean}`r'` are carried to each other, so two Demushkin
+relators with the same invariants differ by a change of basis of $`F`. The relators lie in
+$`\Phi(F)` and both groups have rank {lean}`n` automatically
+({name}`TauCeti.IsDemushkin.mem_proPFrattini_of_presentedProP_singleton`). -/
 theorem freeProP.exists_continuousMulEquiv_apply_eq_of_range_demushkinCharacter_eq
     {r r' : freeProP p (Fin n)} (hG : IsDemushkin p (presentedProP p (Fin n) {r}))
     (hG' : IsDemushkin p (presentedProP p (Fin n) {r'}))
@@ -165,8 +174,8 @@ end Relator
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G]
 
-/-- **Uniqueness of Demushkin groups with `q ≠ 2`** (Labute, Theorems 2 and 3). Two Demushkin
-groups with the same `q`-invariant `q ≠ 2` and the same rank are topologically isomorphic. -/
+/-- *Uniqueness of Demushkin groups with $`q \ne 2`* (Labute, Theorems 2 and 3). Two Demushkin
+groups with the same $`q`-invariant $`q \ne 2` and the same rank are topologically isomorphic. -/
 theorem IsDemushkin.nonempty_continuousMulEquiv_of_demushkinQ_eq {H : Type v} [Group H]
     [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H] [TotallyDisconnectedSpace H]
     (hG : IsDemushkin p G) (hH : IsDemushkin p H) (hq : demushkinQ hG = demushkinQ hH)
@@ -179,13 +188,13 @@ theorem IsDemushkin.nonempty_continuousMulEquiv_of_demushkinQ_eq {H : Type v} [G
   rw [hn, hq] at e
   exact ⟨e.trans e'.symm⟩
 
-/-- **Uniqueness in the classification of Demushkin groups** (Labute, Theorems 2 and 3, with
-Theorems 5 and 6 for the dyadic groups of even rank). Two Demushkin groups of the same rank whose
-canonical characters have the same image are topologically isomorphic. The image determines the
-`q`-invariant (`TauCeti.demushkinQ_eq_of_range_demushkinCharacter_eq`), so with the existence
-theorems `TauCeti.exists_isDemushkin_range_demushkinCharacter_eq_iff_of_even` and
-`TauCeti.exists_isDemushkin_range_demushkinCharacter_eq_iff_of_odd` this classifies the Demushkin
-groups by the invariants `(n, Im χ)`. -/
+/-- *Uniqueness in the classification of Demushkin groups* (Labute, Theorems 2 and 3, with Theorems
+5 and 6 for the dyadic groups of even rank). Two Demushkin groups of the same rank whose canonical
+characters have the same image are topologically isomorphic. The image determines the $`q`-invariant
+({name}`TauCeti.demushkinQ_eq_of_range_demushkinCharacter_eq`), so with the existence theorems
+{name}`TauCeti.exists_isDemushkin_range_demushkinCharacter_eq_iff_of_even` and
+{name}`TauCeti.exists_isDemushkin_range_demushkinCharacter_eq_iff_of_odd` this classifies the
+Demushkin groups by the invariants $`(n, \operatorname{Im} \chi)`. -/
 theorem IsDemushkin.nonempty_continuousMulEquiv_of_range_demushkinCharacter_eq {H : Type v}
     [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
     [TotallyDisconnectedSpace H] (hG : IsDemushkin p G) (hH : IsDemushkin p H)
@@ -211,10 +220,10 @@ theorem IsDemushkin.nonempty_continuousMulEquiv_of_range_demushkinCharacter_eq {
         (h.trans (range_demushkinCharacter_of_equiv hH hHr e'.symm).symm))
   exact ⟨e.symm.trans ((presentedProP.congrSingleton φ hφ).trans e')⟩
 
-/-- **The classification of Demushkin groups** (Labute): two Demushkin groups are topologically
+/-- *The classification of Demushkin groups* (Labute): two Demushkin groups are topologically
 isomorphic if and only if they have the same rank and their canonical characters have the same
-image. The forward direction is the invariance of both invariants under isomorphism; the
-converse is `TauCeti.IsDemushkin.nonempty_continuousMulEquiv_of_range_demushkinCharacter_eq`. -/
+image. The forward direction is the invariance of both invariants under isomorphism; the converse is
+{name}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_of_range_demushkinCharacter_eq`. -/
 theorem IsDemushkin.nonempty_continuousMulEquiv_iff {H : Type v} [Group H] [TopologicalSpace H]
     [IsTopologicalGroup H] [CompactSpace H] [TotallyDisconnectedSpace H] (hG : IsDemushkin p G)
     (hH : IsDemushkin p H) :

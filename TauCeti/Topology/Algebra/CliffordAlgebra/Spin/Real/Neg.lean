@@ -9,49 +9,57 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Neg
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Basic
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Neg
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SpinC.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Spin groups of opposite signatures as topological groups
 
-The isomorphism `CliffordAlgebra.realCliffordSpinGroupEquivNeg p q` from the real Spin group of
-signature `(p, q)` to that of signature `(q, p)` is the comparison
-`CliffordAlgebra.spinGroupEquivNeg` of the Spin groups of `realCliffordForm p q` and of its
-negative, followed by the Spin isomorphism of the coordinate isometry
-`realCliffordFormNegIsometry p q`. Both are isomorphisms of topological groups for the subtype
-topologies inside the Clifford algebras (`CliffordAlgebra.spinGroupContinuousMulEquivNeg` and
-`QuadraticMap.IsometryEquiv.spinGroupContinuousMulEquiv`), so this file upgrades
-`realCliffordSpinGroupEquivNeg p q` to an isomorphism of topological groups.
+The isomorphism {forward_lean}`CliffordAlgebra.realCliffordSpinGroupEquivNeg p q` from the real Spin
+group of signature $`(p, q)` to that of signature $`(q, p)` is the comparison
+{name}`CliffordAlgebra.spinGroupEquivNeg` of the Spin groups of
+$`\operatorname{realCliffordForm}(p, q)` and of its negative, followed by the Spin isomorphism of
+the coordinate isometry $`\operatorname{realCliffordFormNegIsometry}(p, q)`. Both are isomorphisms
+of topological groups for the subtype topologies inside the Clifford algebras
+({name}`CliffordAlgebra.spinGroupContinuousMulEquivNeg` and
+{name}`QuadraticMap.IsometryEquiv.spinGroupContinuousMulEquiv`), so this file upgrades
+{forward_lean (ns := CliffordAlgebra)}`realCliffordSpinGroupEquivNeg p q` to an isomorphism of
+topological groups.
 
-For `p = n` and `q = 0` this identifies the compact Spin group `Spin(n)`, the Spin group of the
-positive-definite form `realCliffordForm n 0`, with the Spin group of the negative-definite form
-`realCliffordForm 0 n` used for geometric Clifford multiplication, as topological groups. The
-subtype topology on `Spin(n)` agrees with the topology it inherits from the Clifford units
-(`CliffordAlgebra.realCliffordSpinContinuousMulEquivUnitsRange`).
+For $`p = n` and $`q = 0` this identifies the compact Spin group $`\operatorname{Spin}(n)`, the Spin
+group of the positive-definite form $`\operatorname{realCliffordForm}(n, 0)`, with the Spin group of
+the negative-definite form $`\operatorname{realCliffordForm}(0, n)` used for geometric Clifford
+multiplication, as topological groups. The subtype topology on $`\operatorname{Spin}(n)` agrees with
+the topology it inherits from the Clifford units
+({name (scope := "TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Projection")}`CliffordAlgebra.realCliffordSpinContinuousMulEquivUnitsRange`).
 
-The comparison `OrthonormalBasis.realSpinGroupEquiv b hQ` of `Spin(n)` with the Spin group of a form
-`Q v = -‖v‖²` along an orthonormal frame `b` is continuous with continuous inverse, since it is
-the composite of the topological isomorphisms `CliffordAlgebra.spinGroupContinuousMulEquivNeg` and
-`QuadraticMap.IsometryEquiv.spinGroupContinuousMulEquiv`. On representatives the `Spinᶜ` frame
-comparison `OrthonormalBasis.realSpinCGroupHom` and the inverse of the `Spinᶜ` frame isomorphism
-apply these maps, so both are continuous for the quotient topologies.
+The comparison {name}`OrthonormalBasis.realSpinGroupEquiv` applied to $`b` and $`hQ` of
+$`\operatorname{Spin}(n)` with the Spin group of a form $`Q(v) = -\|v\|^2` along an orthonormal
+frame $`b` is continuous with continuous inverse, since it is the composite of the topological
+isomorphisms {name}`CliffordAlgebra.spinGroupContinuousMulEquivNeg` and
+{name}`QuadraticMap.IsometryEquiv.spinGroupContinuousMulEquiv`. On representatives the
+$`\operatorname{Spin}^c` frame comparison {name}`OrthonormalBasis.realSpinCGroupHom` and the inverse
+of the $`\operatorname{Spin}^c` frame isomorphism apply these maps, so both are continuous for the
+quotient topologies.
 
 ## Main definitions
 
-* `CliffordAlgebra.realCliffordSpinGroupContinuousMulEquivNeg p q`: the isomorphism
-  `realCliffordSpinGroupEquivNeg p q` of topological groups.
+* {forward_lean}`CliffordAlgebra.realCliffordSpinGroupContinuousMulEquivNeg p q`: the isomorphism
+  {forward_lean (ns := CliffordAlgebra)}`realCliffordSpinGroupEquivNeg p q` of topological groups.
 
 ## Main results
 
-* `OrthonormalBasis.continuous_realSpinGroupEquiv` and
-  `OrthonormalBasis.continuous_realSpinGroupEquiv_symm`: the Spin frame comparison and its inverse
-  are continuous.
-* `OrthonormalBasis.continuous_realSpinCGroupHom` and
-  `OrthonormalBasis.continuous_realSpinCGroupEquiv_symm`: the `Spinᶜ` frame comparison and its
+* {forward}`OrthonormalBasis.continuous_realSpinGroupEquiv` and
+  {forward}`OrthonormalBasis.continuous_realSpinGroupEquiv_symm`: the Spin frame comparison and its
   inverse are continuous.
+* {forward}`OrthonormalBasis.continuous_realSpinCGroupHom` and
+  {forward}`OrthonormalBasis.continuous_realSpinCGroupEquiv_symm`: the $`\operatorname{Spin}^c`
+  frame comparison and its inverse are continuous.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §§1–3.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §§1–3.
 -/
 
 public section
@@ -62,18 +70,18 @@ open TauCeti TauCeti.CliffordAlgebra
 
 variable (p q : ℕ)
 
-/-- The isomorphism `realCliffordSpinGroupEquivNeg p q` from the real Spin group of signature
-`(p, q)` to that of signature `(q, p)`, as an isomorphism of topological groups for the subtype
-topologies: the topological comparison `spinGroupContinuousMulEquivNeg` of the Spin groups of a
-form and of its negative, followed by that of the coordinate isometry
-`realCliffordFormNegIsometry p q`. -/
+/-- The isomorphism {lean}`realCliffordSpinGroupEquivNeg p q` from the real Spin group of signature
+$`(p, q)` to that of signature $`(q, p)`, as an isomorphism of topological groups for the subtype
+topologies: the topological comparison {name}`spinGroupContinuousMulEquivNeg` of the Spin groups of
+a form and of its negative, followed by that of the coordinate isometry
+{lean}`realCliffordFormNegIsometry p q`. -/
 noncomputable def realCliffordSpinGroupContinuousMulEquivNeg :
     realCliffordSpinGroup p q ≃ₜ* realCliffordSpinGroup q p :=
   (spinGroupContinuousMulEquivNeg (realCliffordForm p q)).trans
     (realCliffordFormNegIsometry p q).spinGroupContinuousMulEquiv
 
-/-- The topological isomorphism `realCliffordSpinGroupContinuousMulEquivNeg p q` evaluates as
-`realCliffordSpinGroupEquivNeg p q`. -/
+/-- The topological isomorphism {lean}`realCliffordSpinGroupContinuousMulEquivNeg p q` evaluates as
+{lean}`realCliffordSpinGroupEquivNeg p q`. -/
 @[simp]
 theorem coe_realCliffordSpinGroupContinuousMulEquivNeg :
     ⇑(realCliffordSpinGroupContinuousMulEquivNeg p q) = realCliffordSpinGroupEquivNeg p q := by
@@ -85,8 +93,8 @@ theorem coe_realCliffordSpinGroupContinuousMulEquivNeg :
     QuadraticMap.IsometryEquiv.spinGroupEquiv_apply, QuadraticMap.Isometry.coe_spinGroupMap_apply,
     coe_spinGroupContinuousMulEquivNeg, coe_spinGroupEquivNeg_apply]
 
-/-- The inverse of `realCliffordSpinGroupContinuousMulEquivNeg p q` evaluates as the inverse of
-`realCliffordSpinGroupEquivNeg p q`. -/
+/-- The inverse of {lean}`realCliffordSpinGroupContinuousMulEquivNeg p q` evaluates as the inverse
+of {lean}`realCliffordSpinGroupEquivNeg p q`. -/
 @[simp]
 theorem coe_realCliffordSpinGroupContinuousMulEquivNeg_symm :
     ⇑(realCliffordSpinGroupContinuousMulEquivNeg p q).symm =
@@ -122,7 +130,7 @@ theorem continuous_realSpinGroupEquiv_symm : Continuous (b.realSpinGroupEquiv hQ
 
 variable (hpos : realCliffordForm n 0 ≠ 0) (hQ₀ : Q ≠ 0)
 
-/-- The `Spinᶜ` frame comparison is continuous for the quotient topologies. -/
+/-- The $`\operatorname{Spin}^c` frame comparison is continuous for the quotient topologies. -/
 @[fun_prop]
 theorem continuous_realSpinCGroupHom : Continuous (b.realSpinCGroupHom hQ hpos hQ₀) := by
   apply (QuotientGroup.isQuotientMap_mk (spinCKernel _ hpos)).continuous_iff.mpr
@@ -130,7 +138,8 @@ theorem continuous_realSpinCGroupHom : Continuous (b.realSpinCGroupHom hQ hpos h
   exact (spinCGroup.continuous_mk Q hQ₀).comp
     (((b.continuous_realSpinGroupEquiv hQ).comp continuous_fst).prodMk continuous_snd)
 
-/-- The inverse of the `Spinᶜ` frame isomorphism is continuous for the quotient topologies. -/
+/-- The inverse of the $`\operatorname{Spin}^c` frame isomorphism is continuous for the quotient
+topologies. -/
 @[fun_prop]
 theorem continuous_realSpinCGroupEquiv_symm :
     Continuous (b.realSpinCGroupEquiv hQ hpos hQ₀).symm := by

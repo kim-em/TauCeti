@@ -10,6 +10,8 @@ public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 import Mathlib.Topology.Metrizable.ContinuousMap
 
+set_option doc.verso true
+
 /-!
 # Polish spaces of continuous homomorphisms
 

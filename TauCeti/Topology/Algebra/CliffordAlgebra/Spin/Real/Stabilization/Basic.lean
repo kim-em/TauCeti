@@ -9,67 +9,74 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Stabilization
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Prod
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Projection
 public import TauCeti.Topology.Algebra.QuadraticForm.RealSpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of compact real Spin stabilization and block sums
 
 This module equips the first-coordinate stabilization maps and block-sum homomorphisms of
-`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Stabilization` with their topological properties
-and transports them to the closed unit-group carriers of
-`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Projection`.
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Stabilization` with their topological
+properties and transports them to the closed unit-group carriers of
+{module}`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Projection`.
 
-On `Spin(n)` and `Spin(p) × Spin(q)`, continuity follows directly from continuity of quadratic
-isometry maps on Spin groups and `TauCeti.continuous_spinGroupProd`. Because the
-Spin projection `Spin(m) → SO(m)` is a continuous surjection from a compact group to a Hausdorff
-group in every dimension `m`, it is a quotient map; continuity of the corresponding `SO`
-stabilization and block-sum homomorphisms descends immediately through the Spin-to-`SO` commutative
-squares. Since compact real `Spin` and `SO` groups are compact and Hausdorff, the injective
-stabilization maps and the `SO` block sum are closed topological embeddings.
+On $`\operatorname{Spin}(n)` and $`\operatorname{Spin}(p) \times \operatorname{Spin}(q)`, continuity
+follows directly from continuity of quadratic isometry maps on Spin groups and
+{name}`TauCeti.continuous_spinGroupProd`. Because the Spin projection
+$`\operatorname{Spin}(m) \to \operatorname{SO}(m)` is a continuous surjection from a compact group
+to a Hausdorff group in every dimension $`m`, it is a quotient map; continuity of the corresponding
+$`\operatorname{SO}` stabilization and block-sum homomorphisms descends immediately through the
+Spin-to-$`\operatorname{SO}` commutative squares. Since compact real $`\operatorname{Spin}` and
+$`\operatorname{SO}` groups are compact and Hausdorff, the injective stabilization maps and the
+$`\operatorname{SO}` block sum are closed topological embeddings.
 
-Finally, conjugating by `realCliffordSpinContinuousMulEquivUnitsRange` and
-`realCliffordSpecialOrthogonalContinuousMulEquivRange` yields the corresponding continuous
-homomorphisms on the closed unit-range carriers in `(CliffordAlgebra (realCliffordForm n 0))ˣ` and
-`GL(n, ℝ)`, together with their compatibility squares with
-`realCliffordSpinToSpecialOrthogonalRange`.
+Finally, conjugating by {name}`TauCeti.CliffordAlgebra.realCliffordSpinContinuousMulEquivUnitsRange`
+and {name}`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalContinuousMulEquivRange` yields the
+corresponding continuous homomorphisms on the closed unit-range carriers in
+{forward_lean (ns := TauCeti)}`(CliffordAlgebra (realCliffordForm n 0))ˣ` and
+$`\operatorname{GL}(n, \mathbb{R})`, together with their compatibility squares with
+{name}`TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange`.
 
 ## Main definitions
 
-* `TauCeti.realCliffordSpinFirstInclusionContinuousMonoidHom` and
-  `TauCeti.realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom`:
-  first-coordinate stabilization bundled as `ContinuousMonoidHom`s.
-* `TauCeti.realCliffordSpinBlockSumContinuousMonoidHom` and
-  `TauCeti.realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom`: compact Spin
-  and `SO` block sums bundled as `ContinuousMonoidHom`s.
-* `TauCeti.realCliffordSpinUnitsRangeFirstInclusion`,
-  `TauCeti.realCliffordSpecialOrthogonalRangeFirstInclusion`,
-  `TauCeti.realCliffordSpinUnitsRangeBlockSum`, and
-  `TauCeti.realCliffordSpecialOrthogonalRangeBlockSum`: the corresponding continuous
+* {forward}`TauCeti.realCliffordSpinFirstInclusionContinuousMonoidHom` and
+  {forward}`TauCeti.realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom`:
+  first-coordinate stabilization bundled as {name}`ContinuousMonoidHom`s.
+* {forward}`TauCeti.realCliffordSpinBlockSumContinuousMonoidHom` and
+  {forward}`TauCeti.realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom`: compact Spin
+  and $`\operatorname{SO}` block sums bundled as {name}`ContinuousMonoidHom`s.
+* {forward}`TauCeti.realCliffordSpinUnitsRangeFirstInclusion`,
+  {forward}`TauCeti.realCliffordSpecialOrthogonalRangeFirstInclusion`,
+  {forward}`TauCeti.realCliffordSpinUnitsRangeBlockSum`, and
+  {forward}`TauCeti.realCliffordSpecialOrthogonalRangeBlockSum`: the corresponding continuous
   homomorphisms on the closed unit-range carriers.
 
 ## Main results
 
-* `TauCeti.continuous_realCliffordSpinFirstInclusion`,
-  `TauCeti.isClosedEmbedding_realCliffordSpinFirstInclusion`, and
-  `TauCeti.isEmbedding_realCliffordSpinFirstInclusion`: continuity and
-  closed-embedding properties of `Spin(n) → Spin(n + 1)`.
-* `TauCeti.continuous_realCliffordSpecialOrthogonalFirstInclusion`,
-  `TauCeti.isClosedEmbedding_realCliffordSpecialOrthogonalFirstInclusion`, and
-  `TauCeti.isEmbedding_realCliffordSpecialOrthogonalFirstInclusion`: continuity and
-  closed-embedding properties of `SO(n) → SO(n + 1)`.
-* `TauCeti.continuous_realCliffordSpinBlockSum`: continuity of
-  `Spin(p) × Spin(q) → Spin(p + q)`.
-* `TauCeti.continuous_realCliffordSpecialOrthogonalBlockSum`,
-  `TauCeti.isClosedEmbedding_realCliffordSpecialOrthogonalBlockSum`, and
-  `TauCeti.isEmbedding_realCliffordSpecialOrthogonalBlockSum`: continuity and
-  closed-embedding properties of `SO(p) × SO(q) → SO(p + q)`.
-* `TauCeti.realCliffordSpinToSpecialOrthogonalRange_comp_firstInclusion` and
-  `TauCeti.realCliffordSpinToSpecialOrthogonalRange_comp_blockSum`: compatibility
-  of the unit-range stabilization and block-sum homomorphisms with the native Spin-to-`SO` carrier
-  projection.
+* {forward}`TauCeti.continuous_realCliffordSpinFirstInclusion`,
+  {forward}`TauCeti.isClosedEmbedding_realCliffordSpinFirstInclusion`, and
+  {forward}`TauCeti.isEmbedding_realCliffordSpinFirstInclusion`: continuity and
+  closed-embedding properties of $`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)`.
+* {forward}`TauCeti.continuous_realCliffordSpecialOrthogonalFirstInclusion`,
+  {forward}`TauCeti.isClosedEmbedding_realCliffordSpecialOrthogonalFirstInclusion`, and
+  {forward}`TauCeti.isEmbedding_realCliffordSpecialOrthogonalFirstInclusion`: continuity and
+  closed-embedding properties of $`\operatorname{SO}(n) \to \operatorname{SO}(n + 1)`.
+* {forward}`TauCeti.continuous_realCliffordSpinBlockSum`: continuity of
+  $`\operatorname{Spin}(p) \times \operatorname{Spin}(q) \to \operatorname{Spin}(p + q)`.
+* {forward}`TauCeti.continuous_realCliffordSpecialOrthogonalBlockSum`,
+  {forward}`TauCeti.isClosedEmbedding_realCliffordSpecialOrthogonalBlockSum`, and
+  {forward}`TauCeti.isEmbedding_realCliffordSpecialOrthogonalBlockSum`: continuity and
+  closed-embedding properties of
+  $`\operatorname{SO}(p) \times \operatorname{SO}(q) \to \operatorname{SO}(p + q)`.
+* {forward}`TauCeti.realCliffordSpinToSpecialOrthogonalRange_comp_firstInclusion` and
+  {forward}`TauCeti.realCliffordSpinToSpecialOrthogonalRange_comp_blockSum`: compatibility of the
+  unit-range stabilization and block-sum homomorphisms with the native Spin-to-$`\operatorname{SO}`
+  carrier projection.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2 and Chapter II, §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2 and Chapter II, §1.
 -/
 
 public section
@@ -82,30 +89,34 @@ noncomputable section
 
 /-! ### Continuity and closed embeddings of stabilization and block sum -/
 
-/-- **First-coordinate Spin stabilization `Spin(n) → Spin(n + 1)` is continuous.** -/
+/-- *First-coordinate Spin stabilization $`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)` is
+continuous.* -/
 @[fun_prop]
 theorem continuous_realCliffordSpinFirstInclusion (n : ℕ) :
     Continuous (realCliffordSpinFirstInclusion n) := by
   rw [realCliffordSpinFirstInclusion_eq_spinGroupMap]
   exact (realCliffordSpinFirstInclusionIsometry n).continuous_spinGroupMap
 
-/-- **First-coordinate Spin stabilization `Spin(n) → Spin(n + 1)` is a closed embedding.** -/
+/-- *First-coordinate Spin stabilization $`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)` is
+a closed embedding.* -/
 theorem isClosedEmbedding_realCliffordSpinFirstInclusion (n : ℕ) :
     Topology.IsClosedEmbedding (realCliffordSpinFirstInclusion n) :=
   (continuous_realCliffordSpinFirstInclusion n).isClosedEmbedding
     (realCliffordSpinFirstInclusion_injective n)
 
-/-- **First-coordinate Spin stabilization `Spin(n) → Spin(n + 1)` is a topological embedding.** -/
+/-- *First-coordinate Spin stabilization $`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)` is
+a topological embedding.* -/
 theorem isEmbedding_realCliffordSpinFirstInclusion (n : ℕ) :
     Topology.IsEmbedding (realCliffordSpinFirstInclusion n) :=
   (isClosedEmbedding_realCliffordSpinFirstInclusion n).isEmbedding
 
-/-- **First-coordinate Spin stabilization, bundled as a continuous homomorphism.** -/
+/-- *First-coordinate Spin stabilization, bundled as a continuous homomorphism.* -/
 def realCliffordSpinFirstInclusionContinuousMonoidHom (n : ℕ) :
     realCliffordSpinGroupZero n →ₜ* realCliffordSpinGroupZero (n + 1) :=
   ⟨realCliffordSpinFirstInclusion n, continuous_realCliffordSpinFirstInclusion n⟩
 
-/-- The underlying monoid homomorphism of `realCliffordSpinFirstInclusionContinuousMonoidHom`. -/
+/-- The underlying monoid homomorphism of {name}`realCliffordSpinFirstInclusionContinuousMonoidHom`.
+-/
 @[simp]
 theorem coeMonoidHom_realCliffordSpinFirstInclusionContinuousMonoidHom (n : ℕ) :
     (realCliffordSpinFirstInclusionContinuousMonoidHom n :
@@ -113,8 +124,8 @@ theorem coeMonoidHom_realCliffordSpinFirstInclusionContinuousMonoidHom (n : ℕ)
       realCliffordSpinFirstInclusion n :=
   (rfl)
 
-/-- Evaluating `realCliffordSpinFirstInclusionContinuousMonoidHom` applies
-`realCliffordSpinFirstInclusion`. -/
+/-- Evaluating {name}`realCliffordSpinFirstInclusionContinuousMonoidHom` applies
+{name}`realCliffordSpinFirstInclusion`. -/
 @[simp]
 theorem realCliffordSpinFirstInclusionContinuousMonoidHom_apply (n : ℕ)
     (x : realCliffordSpinGroupZero n) :
@@ -122,7 +133,8 @@ theorem realCliffordSpinFirstInclusionContinuousMonoidHom_apply (n : ℕ)
       realCliffordSpinFirstInclusion n x :=
   (rfl)
 
-/-- **First-coordinate special-orthogonal stabilization `SO(n) → SO(n + 1)` is continuous.** -/
+/-- *First-coordinate special-orthogonal stabilization
+$`\operatorname{SO}(n) \to \operatorname{SO}(n + 1)` is continuous.* -/
 @[fun_prop]
 theorem continuous_realCliffordSpecialOrthogonalFirstInclusion (n : ℕ) :
     Continuous (realCliffordSpecialOrthogonalFirstInclusion n) := by
@@ -135,20 +147,20 @@ theorem continuous_realCliffordSpecialOrthogonalFirstInclusion (n : ℕ) :
     (continuous_realCliffordSpinFirstInclusion n)).congr fun x ↦
       spinToSpecialOrthogonal_realCliffordSpinFirstInclusion n x
 
-/-- **First-coordinate special-orthogonal stabilization `SO(n) → SO(n + 1)` is a closed
-embedding.** -/
+/-- *First-coordinate special-orthogonal stabilization
+$`\operatorname{SO}(n) \to \operatorname{SO}(n + 1)` is a closed embedding.* -/
 theorem isClosedEmbedding_realCliffordSpecialOrthogonalFirstInclusion (n : ℕ) :
     Topology.IsClosedEmbedding (realCliffordSpecialOrthogonalFirstInclusion n) :=
   (continuous_realCliffordSpecialOrthogonalFirstInclusion n).isClosedEmbedding
     (realCliffordSpecialOrthogonalFirstInclusion_injective n)
 
-/-- **First-coordinate special-orthogonal stabilization `SO(n) → SO(n + 1)` is a topological
-embedding.** -/
+/-- *First-coordinate special-orthogonal stabilization
+$`\operatorname{SO}(n) \to \operatorname{SO}(n + 1)` is a topological embedding.* -/
 theorem isEmbedding_realCliffordSpecialOrthogonalFirstInclusion (n : ℕ) :
     Topology.IsEmbedding (realCliffordSpecialOrthogonalFirstInclusion n) :=
   (isClosedEmbedding_realCliffordSpecialOrthogonalFirstInclusion n).isEmbedding
 
-/-- **First-coordinate special-orthogonal stabilization, bundled as a continuous homomorphism.** -/
+/-- *First-coordinate special-orthogonal stabilization, bundled as a continuous homomorphism.* -/
 def realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom (n : ℕ) :
     specialOrthogonalGroup (realCliffordForm n 0) →ₜ*
       specialOrthogonalGroup (realCliffordForm (n + 1) 0) :=
@@ -156,7 +168,7 @@ def realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom (n : ℕ) :
     continuous_realCliffordSpecialOrthogonalFirstInclusion n⟩
 
 /-- The underlying monoid homomorphism of
-`realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom`. -/
+{name}`realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom`. -/
 @[simp]
 theorem coeMonoidHom_realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom (n : ℕ) :
     (realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom n :
@@ -165,8 +177,8 @@ theorem coeMonoidHom_realCliffordSpecialOrthogonalFirstInclusionContinuousMonoid
       realCliffordSpecialOrthogonalFirstInclusion n :=
   (rfl)
 
-/-- Evaluating `realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom` applies
-`realCliffordSpecialOrthogonalFirstInclusion`. -/
+/-- Evaluating {name}`realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom` applies
+{name}`realCliffordSpecialOrthogonalFirstInclusion`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom_apply (n : ℕ)
     (g : specialOrthogonalGroup (realCliffordForm n 0)) :
@@ -174,7 +186,9 @@ theorem realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom_apply (n 
       realCliffordSpecialOrthogonalFirstInclusion n g :=
   (rfl)
 
-/-- **The compact Spin block-sum homomorphism `Spin(p) × Spin(q) → Spin(p + q)` is continuous.** -/
+/-- *The compact Spin block-sum homomorphism
+$`\operatorname{Spin}(p) \times \operatorname{Spin}(q) \to \operatorname{Spin}(p + q)` is
+continuous.* -/
 @[fun_prop]
 theorem continuous_realCliffordSpinBlockSum (p q : ℕ) :
     Continuous (realCliffordSpinBlockSum p q) :=
@@ -182,13 +196,13 @@ theorem continuous_realCliffordSpinBlockSum (p q : ℕ) :
     (continuous_spinGroupProd (realCliffordForm p 0) (realCliffordForm q 0))).congr
       fun x ↦ (realCliffordSpinBlockSum_apply p q x).symm
 
-/-- **The compact Spin block-sum homomorphism, bundled as a continuous homomorphism.** -/
+/-- *The compact Spin block-sum homomorphism, bundled as a continuous homomorphism.* -/
 def realCliffordSpinBlockSumContinuousMonoidHom (p q : ℕ) :
     realCliffordSpinGroupZero p × realCliffordSpinGroupZero q →ₜ*
       realCliffordSpinGroupZero (p + q) :=
   ⟨realCliffordSpinBlockSum p q, continuous_realCliffordSpinBlockSum p q⟩
 
-/-- The underlying monoid homomorphism of `realCliffordSpinBlockSumContinuousMonoidHom`. -/
+/-- The underlying monoid homomorphism of {name}`realCliffordSpinBlockSumContinuousMonoidHom`. -/
 @[simp]
 theorem coeMonoidHom_realCliffordSpinBlockSumContinuousMonoidHom (p q : ℕ) :
     (realCliffordSpinBlockSumContinuousMonoidHom p q :
@@ -197,8 +211,8 @@ theorem coeMonoidHom_realCliffordSpinBlockSumContinuousMonoidHom (p q : ℕ) :
       realCliffordSpinBlockSum p q :=
   (rfl)
 
-/-- Evaluating `realCliffordSpinBlockSumContinuousMonoidHom` applies
-`realCliffordSpinBlockSum`. -/
+/-- Evaluating {name}`realCliffordSpinBlockSumContinuousMonoidHom` applies
+{name}`realCliffordSpinBlockSum`. -/
 @[simp]
 theorem realCliffordSpinBlockSumContinuousMonoidHom_apply (p q : ℕ)
     (x : realCliffordSpinGroupZero p × realCliffordSpinGroupZero q) :
@@ -206,8 +220,8 @@ theorem realCliffordSpinBlockSumContinuousMonoidHom_apply (p q : ℕ)
       realCliffordSpinBlockSum p q x :=
   (rfl)
 
-/-- **The compact special-orthogonal block-sum homomorphism `SO(p) × SO(q) → SO(p + q)` is
-continuous.** -/
+/-- *The compact special-orthogonal block-sum homomorphism
+$`\operatorname{SO}(p) \times \operatorname{SO}(q) \to \operatorname{SO}(p + q)` is continuous.* -/
 @[fun_prop]
 theorem continuous_realCliffordSpecialOrthogonalBlockSum (p q : ℕ) :
     Continuous (realCliffordSpecialOrthogonalBlockSum p q) := by
@@ -224,21 +238,23 @@ theorem continuous_realCliffordSpecialOrthogonalBlockSum (p q : ℕ) :
     (continuous_realCliffordSpinBlockSum p q)).congr fun x ↦
       spinToSpecialOrthogonal_realCliffordSpinBlockSum p q x
 
-/-- **The compact special-orthogonal block-sum homomorphism `SO(p) × SO(q) → SO(p + q)` is a closed
-embedding.** -/
+/-- *The compact special-orthogonal block-sum homomorphism
+$`\operatorname{SO}(p) \times \operatorname{SO}(q) \to \operatorname{SO}(p + q)` is a closed
+embedding.* -/
 theorem isClosedEmbedding_realCliffordSpecialOrthogonalBlockSum (p q : ℕ) :
     Topology.IsClosedEmbedding (realCliffordSpecialOrthogonalBlockSum p q) :=
   (continuous_realCliffordSpecialOrthogonalBlockSum p q).isClosedEmbedding
     (realCliffordSpecialOrthogonalBlockSum_injective p q)
 
-/-- **The compact special-orthogonal block-sum homomorphism `SO(p) × SO(q) → SO(p + q)` is a
-topological embedding.** -/
+/-- *The compact special-orthogonal block-sum homomorphism
+$`\operatorname{SO}(p) \times \operatorname{SO}(q) \to \operatorname{SO}(p + q)` is a topological
+embedding.* -/
 theorem isEmbedding_realCliffordSpecialOrthogonalBlockSum (p q : ℕ) :
     Topology.IsEmbedding (realCliffordSpecialOrthogonalBlockSum p q) :=
   (isClosedEmbedding_realCliffordSpecialOrthogonalBlockSum p q).isEmbedding
 
-/-- **The compact special-orthogonal block-sum homomorphism, bundled as a continuous
-homomorphism.** -/
+/-- *The compact special-orthogonal block-sum homomorphism, bundled as a continuous
+homomorphism.* -/
 def realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom (p q : ℕ) :
     specialOrthogonalGroup (realCliffordForm p 0) ×
         specialOrthogonalGroup (realCliffordForm q 0) →ₜ*
@@ -247,7 +263,7 @@ def realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom (p q : ℕ) :
     continuous_realCliffordSpecialOrthogonalBlockSum p q⟩
 
 /-- The underlying monoid homomorphism of
-`realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom`. -/
+{name}`realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom`. -/
 @[simp]
 theorem coeMonoidHom_realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom (p q : ℕ) :
     (realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom p q :
@@ -257,8 +273,8 @@ theorem coeMonoidHom_realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom (p
       realCliffordSpecialOrthogonalBlockSum p q :=
   (rfl)
 
-/-- Evaluating `realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom` applies
-`realCliffordSpecialOrthogonalBlockSum`. -/
+/-- Evaluating {name}`realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom` applies
+{name}`realCliffordSpecialOrthogonalBlockSum`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom_apply (p q : ℕ)
     (g : specialOrthogonalGroup (realCliffordForm p 0) ×
@@ -269,7 +285,7 @@ theorem realCliffordSpecialOrthogonalBlockSumContinuousMonoidHom_apply (p q : �
 
 /-! ### Compatibility with the closed unit-range carriers -/
 
-/-- **First-coordinate Spin stabilization on the closed Clifford-unit range carriers.** -/
+/-- *First-coordinate Spin stabilization on the closed Clifford-unit range carriers.* -/
 def realCliffordSpinUnitsRangeFirstInclusion (n : ℕ) :
     MonoidHom.range (spinGroup.toUnits (Q := realCliffordForm n 0)) →ₜ*
       MonoidHom.range (spinGroup.toUnits (Q := realCliffordForm (n + 1) 0)) :=
@@ -277,8 +293,9 @@ def realCliffordSpinUnitsRangeFirstInclusion (n : ℕ) :
     ((realCliffordSpinFirstInclusionContinuousMonoidHom n).comp
       (realCliffordSpinContinuousMulEquivUnitsRange n).symm.toContinuousMonoidHom)
 
-/-- Evaluating `realCliffordSpinUnitsRangeFirstInclusion` transports
-`realCliffordSpinFirstInclusion` across `realCliffordSpinContinuousMulEquivUnitsRange`. -/
+/-- Evaluating {name}`realCliffordSpinUnitsRangeFirstInclusion` transports
+{name}`realCliffordSpinFirstInclusion` across {name}`realCliffordSpinContinuousMulEquivUnitsRange`.
+-/
 @[simp]
 theorem realCliffordSpinUnitsRangeFirstInclusion_apply (n : ℕ)
     (u : MonoidHom.range (spinGroup.toUnits (Q := realCliffordForm n 0))) :
@@ -290,8 +307,8 @@ theorem realCliffordSpinUnitsRangeFirstInclusion_apply (n : ℕ)
 
 -- Not `@[simp]`: `realCliffordSpinContinuousMulEquivUnitsRange_apply` simplifies the inner
 -- argument, and `realCliffordSpinUnitsRangeFirstInclusion_apply` already handles general inputs.
-/-- Evaluating `realCliffordSpinUnitsRangeFirstInclusion` on a canonical unit-range representative
-applies `realCliffordSpinFirstInclusion`. -/
+/-- Evaluating {name}`realCliffordSpinUnitsRangeFirstInclusion` on a canonical unit-range
+representative applies {name}`realCliffordSpinFirstInclusion`. -/
 theorem realCliffordSpinUnitsRangeFirstInclusion_apply_equiv (n : ℕ)
     (x : realCliffordSpinGroupZero n) :
     realCliffordSpinUnitsRangeFirstInclusion n
@@ -300,8 +317,8 @@ theorem realCliffordSpinUnitsRangeFirstInclusion_apply_equiv (n : ℕ)
         (realCliffordSpinFirstInclusion n x) := by
   simp
 
-/-- **First-coordinate special-orthogonal stabilization on the closed `GL(n, ℝ)` range
-carriers.** -/
+/-- *First-coordinate special-orthogonal stabilization on the closed
+$`\operatorname{GL}(n, \mathbb{R})` range carriers.* -/
 def realCliffordSpecialOrthogonalRangeFirstInclusion (n : ℕ) :
     -- `realCliffordForm n 0` lives on `Fin (n + 0) → ℝ`, which is `Fin n → ℝ` by definition;
     -- stating the carrier over `Fin n → ℝ` matches `realCliffordSpinToSpecialOrthogonalRange`.
@@ -313,9 +330,9 @@ def realCliffordSpecialOrthogonalRangeFirstInclusion (n : ℕ) :
     ((realCliffordSpecialOrthogonalFirstInclusionContinuousMonoidHom n).comp
       (realCliffordSpecialOrthogonalContinuousMulEquivRange n).symm.toContinuousMonoidHom)
 
-/-- Evaluating `realCliffordSpecialOrthogonalRangeFirstInclusion` transports
-`realCliffordSpecialOrthogonalFirstInclusion` across
-`realCliffordSpecialOrthogonalContinuousMulEquivRange`. -/
+/-- Evaluating {name}`realCliffordSpecialOrthogonalRangeFirstInclusion` transports
+{name}`realCliffordSpecialOrthogonalFirstInclusion` across
+{name}`realCliffordSpecialOrthogonalContinuousMulEquivRange`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalRangeFirstInclusion_apply (n : ℕ)
     (u : MonoidHom.range (QuadraticMap.specialOrthogonalToGeneralLinear
@@ -328,8 +345,8 @@ theorem realCliffordSpecialOrthogonalRangeFirstInclusion_apply (n : ℕ)
 
 -- Not `@[simp]`: `realCliffordSpecialOrthogonalContinuousMulEquivRange_apply` simplifies the inner
 -- argument, and `realCliffordSpecialOrthogonalRangeFirstInclusion_apply` handles general inputs.
-/-- Evaluating `realCliffordSpecialOrthogonalRangeFirstInclusion` on a canonical matrix-range
-representative applies `realCliffordSpecialOrthogonalFirstInclusion`. -/
+/-- Evaluating {name}`realCliffordSpecialOrthogonalRangeFirstInclusion` on a canonical matrix-range
+representative applies {name}`realCliffordSpecialOrthogonalFirstInclusion`. -/
 theorem realCliffordSpecialOrthogonalRangeFirstInclusion_apply_equiv (n : ℕ)
     (g : QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)) :
     realCliffordSpecialOrthogonalRangeFirstInclusion n
@@ -338,7 +355,8 @@ theorem realCliffordSpecialOrthogonalRangeFirstInclusion_apply_equiv (n : ℕ)
         (realCliffordSpecialOrthogonalFirstInclusion n g) := by
   simp
 
-/-- **First-coordinate stabilization commutes with `realCliffordSpinToSpecialOrthogonalRange`.** -/
+/-- *First-coordinate stabilization commutes with {name}`realCliffordSpinToSpecialOrthogonalRange`.*
+-/
 @[simp]
 theorem realCliffordSpinToSpecialOrthogonalRange_comp_firstInclusion (n : ℕ) :
     (realCliffordSpinToSpecialOrthogonalRange (n + 1)).comp
@@ -347,7 +365,7 @@ theorem realCliffordSpinToSpecialOrthogonalRange_comp_firstInclusion (n : ℕ) :
         (realCliffordSpinToSpecialOrthogonalRange n) :=
   ContinuousMonoidHom.ext fun _ ↦ by simp
 
-/-- **Compact Spin block sum on the closed Clifford-unit range carriers.** -/
+/-- *Compact Spin block sum on the closed Clifford-unit range carriers.* -/
 def realCliffordSpinUnitsRangeBlockSum (p q : ℕ) :
     MonoidHom.range (spinGroup.toUnits (Q := realCliffordForm p 0)) ×
         MonoidHom.range (spinGroup.toUnits (Q := realCliffordForm q 0)) →ₜ*
@@ -357,8 +375,8 @@ def realCliffordSpinUnitsRangeBlockSum (p q : ℕ) :
       ((realCliffordSpinContinuousMulEquivUnitsRange p).symm.toContinuousMonoidHom.prodMap
         (realCliffordSpinContinuousMulEquivUnitsRange q).symm.toContinuousMonoidHom))
 
-/-- Evaluating `realCliffordSpinUnitsRangeBlockSum` transports `realCliffordSpinBlockSum` across
-`realCliffordSpinContinuousMulEquivUnitsRange`. -/
+/-- Evaluating {name}`realCliffordSpinUnitsRangeBlockSum` transports
+{name}`realCliffordSpinBlockSum` across {name}`realCliffordSpinContinuousMulEquivUnitsRange`. -/
 @[simp]
 theorem realCliffordSpinUnitsRangeBlockSum_apply (p q : ℕ)
     (u : MonoidHom.range (spinGroup.toUnits (Q := realCliffordForm p 0)) ×
@@ -372,8 +390,8 @@ theorem realCliffordSpinUnitsRangeBlockSum_apply (p q : ℕ)
 
 -- Not `@[simp]`: `realCliffordSpinContinuousMulEquivUnitsRange_apply` simplifies the inner
 -- arguments, and `realCliffordSpinUnitsRangeBlockSum_apply` handles general inputs.
-/-- Evaluating `realCliffordSpinUnitsRangeBlockSum` on canonical unit-range representatives applies
-`realCliffordSpinBlockSum`. -/
+/-- Evaluating {name}`realCliffordSpinUnitsRangeBlockSum` on canonical unit-range representatives
+applies {name}`realCliffordSpinBlockSum`. -/
 theorem realCliffordSpinUnitsRangeBlockSum_apply_equiv (p q : ℕ)
     (x : realCliffordSpinGroupZero p) (y : realCliffordSpinGroupZero q) :
     realCliffordSpinUnitsRangeBlockSum p q
@@ -383,7 +401,7 @@ theorem realCliffordSpinUnitsRangeBlockSum_apply_equiv (p q : ℕ)
         (realCliffordSpinBlockSum p q (x, y)) := by
   simp
 
-/-- **Compact special-orthogonal block sum on the closed `GL` range carriers.** -/
+/-- *Compact special-orthogonal block sum on the closed $`\operatorname{GL}` range carriers.* -/
 def realCliffordSpecialOrthogonalRangeBlockSum (p q : ℕ) :
     -- `realCliffordForm m 0` lives on `Fin (m + 0) → ℝ`, which is `Fin m → ℝ` by definition;
     -- stating the carriers over `Fin m → ℝ` matches `realCliffordSpinToSpecialOrthogonalRange`.
@@ -398,9 +416,9 @@ def realCliffordSpecialOrthogonalRangeBlockSum (p q : ℕ) :
       ((realCliffordSpecialOrthogonalContinuousMulEquivRange p).symm.toContinuousMonoidHom.prodMap
         (realCliffordSpecialOrthogonalContinuousMulEquivRange q).symm.toContinuousMonoidHom))
 
-/-- Evaluating `realCliffordSpecialOrthogonalRangeBlockSum` transports
-`realCliffordSpecialOrthogonalBlockSum` across
-`realCliffordSpecialOrthogonalContinuousMulEquivRange`. -/
+/-- Evaluating {name}`realCliffordSpecialOrthogonalRangeBlockSum` transports
+{name}`realCliffordSpecialOrthogonalBlockSum` across
+{name}`realCliffordSpecialOrthogonalContinuousMulEquivRange`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalRangeBlockSum_apply (p q : ℕ)
     (u : MonoidHom.range (QuadraticMap.specialOrthogonalToGeneralLinear
@@ -416,8 +434,8 @@ theorem realCliffordSpecialOrthogonalRangeBlockSum_apply (p q : ℕ)
 
 -- Not `@[simp]`: `realCliffordSpecialOrthogonalContinuousMulEquivRange_apply` simplifies the inner
 -- arguments, and `realCliffordSpecialOrthogonalRangeBlockSum_apply` handles general inputs.
-/-- Evaluating `realCliffordSpecialOrthogonalRangeBlockSum` on canonical matrix-range
-representatives applies `realCliffordSpecialOrthogonalBlockSum`. -/
+/-- Evaluating {name}`realCliffordSpecialOrthogonalRangeBlockSum` on canonical matrix-range
+representatives applies {name}`realCliffordSpecialOrthogonalBlockSum`. -/
 theorem realCliffordSpecialOrthogonalRangeBlockSum_apply_equiv (p q : ℕ)
     (g : QuadraticMap.specialOrthogonalGroup (realCliffordForm p 0))
     (h : QuadraticMap.specialOrthogonalGroup (realCliffordForm q 0)) :
@@ -428,7 +446,7 @@ theorem realCliffordSpecialOrthogonalRangeBlockSum_apply_equiv (p q : ℕ)
         (realCliffordSpecialOrthogonalBlockSum p q (g, h)) := by
   simp
 
-/-- **Block sum commutes with `realCliffordSpinToSpecialOrthogonalRange`.** -/
+/-- *Block sum commutes with {name}`realCliffordSpinToSpecialOrthogonalRange`.* -/
 @[simp]
 theorem realCliffordSpinToSpecialOrthogonalRange_comp_blockSum (p q : ℕ) :
     (realCliffordSpinToSpecialOrthogonalRange (p + q)).comp

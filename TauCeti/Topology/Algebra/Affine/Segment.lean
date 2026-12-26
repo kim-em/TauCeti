@@ -8,27 +8,33 @@ module
 public import Mathlib.Topology.Algebra.Affine
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Segments in topological affine spaces
 
-The points `AffineMap.lineMap p q t` of the line through `p` and `q` tend to `p` as `t` tends to
-`0` (`AffineMap.tendsto_lineMap_zero`).
+The points {name}`AffineMap.lineMap` applied to $`p`, $`q` and $`t` of the line through $`p` and
+$`q` tend to $`p` as $`t` tends to $`0` ({forward}`AffineMap.tendsto_lineMap_zero`).
 
 The endpoints of a closed segment avoiding a closed set in a topological real affine
 space can be perturbed while keeping the segment disjoint from that set.
 
-Adapted from `Mei/Geometry/Affine/Segment.lean` in
+Adapted from [Mei/Geometry/Affine/Segment.lean][Segment] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Segment]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Affine/Segment.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
 
 open Set Filter Topology
 
-/-- The points `lineMap p q t` tend to `p` as `t` tends to `0`. -/
+/-- The points $`\operatorname{lineMap}(p, q, t)` tend to {lean}`p` as $`t` tends to $`0`. -/
 theorem AffineMap.tendsto_lineMap_zero {R V P : Type*} [Ring R] [TopologicalSpace R]
     [AddCommGroup V] [Module R V] [TopologicalSpace V] [ContinuousSMul R V] [AddTorsor V P]
     [TopologicalSpace P] [IsTopologicalAddTorsor P] (p q : P) :

@@ -13,32 +13,38 @@ import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.UrysohnsLemma
 import TauCeti.Topology.Algebra.Group.Quotient.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete subgroups with compact coset space
 
-Let `Γ` be a discrete subgroup of a locally compact topological group `G` whose coset space
-`G ⧸ Γ` is compact. This file proves three facts about such a pair.
+Let $`\Gamma` be a discrete subgroup of a locally compact topological group $`G` whose coset space
+$`G / \Gamma` is compact. This file proves three facts about such a pair.
 
-* **Finite generation.** If `G` is connected, then `Γ` is finitely generated
-  (`Subgroup.fg_of_compactSpace_quotient`). Choose an open neighbourhood `U` of `1` inside a
-  compact set `K` whose right translates by `Γ` cover `G`; the finitely many elements of `Γ` lying
-  in `K⁻¹ K` generate a subgroup `H`, and `U H` is open, closed and nonempty, hence all of `G`.
-* **Real cocycles.** Every homomorphism `χ : Γ → ℝ` is the coboundary of a continuous function:
-  there is a continuous `f : G → ℝ` with `f (g γ) = f g + χ γ` for all `g ∈ G` and `γ ∈ Γ`
-  (`Subgroup.exists_continuousMap_mul_eq_add`). It is `f = -(∑ᶠ γ, ψ(g γ) χ γ) / ∑ᶠ γ, ψ(g γ)`,
-  for a compactly supported bump function `ψ` equal to `1` on a compact set meeting every coset
-  `g Γ`; both sums are locally finite because `Γ` meets every compact set in a finite set
-  (`Subgroup.finite_preimage_coe_of_isCompact`).
-* **Compactness.** If `Γ` is compact, in particular finite, then `G` is compact
-  (`Subgroup.compactSpace_of_compactSpace_subgroup`), as the projection `G → G ⧸ Γ` is proper.
-  This uses neither discreteness nor local compactness.
+* *Finite generation.* If $`G` is connected, then $`\Gamma` is finitely generated
+  ({forward}`Subgroup.fg_of_compactSpace_quotient`). Choose an open neighbourhood $`U` of $`1`
+  inside a compact set $`K` whose right translates by $`\Gamma` cover $`G`; the finitely many
+  elements of $`\Gamma` lying in $`K^{-1} K` generate a subgroup $`H`, and $`U H` is open, closed
+  and nonempty, hence all of $`G`.
+* *Real cocycles.* Every homomorphism $`\chi : \Gamma \to \mathbb{R}` is the coboundary of a
+  continuous function: there is a continuous $`f : G \to \mathbb{R}` with
+  $`f(g \gamma) = f(g) + \chi(\gamma)` for all $`g \in G` and $`\gamma \in \Gamma`
+  ({forward}`Subgroup.exists_continuousMap_mul_eq_add`). It is
+  $`f(g) = -\left(\sum_{\gamma} \psi(g \gamma) \chi(\gamma)\right) / \sum_{\gamma} \psi(g \gamma)`,
+  for a compactly supported bump function $`\psi` equal to $`1` on a compact set meeting every coset
+  $`g \Gamma`; both sums are locally finite because $`\Gamma` meets every compact set in a finite
+  set ({forward}`Subgroup.finite_preimage_coe_of_isCompact`).
+* *Compactness.* If $`\Gamma` is compact, in particular finite, then $`G` is compact
+  ({forward}`Subgroup.compactSpace_of_compactSpace_subgroup`), as the projection $`G \to G / \Gamma`
+  is proper. This uses neither discreteness nor local compactness.
 
-The compact-set lifting lemma `QuotientGroup.exists_isCompact_subset_image_mk` gives a compact set
-meeting every coset, used in `Subgroup.exists_isOpen_isCompact_forall_exists_mul_mem`.
+The compact-set lifting lemma {name}`QuotientGroup.exists_isCompact_subset_image_mk` gives a compact
+set meeting every coset, used in {forward}`Subgroup.exists_isOpen_isCompact_forall_exists_mul_mem`.
 
-Real homomorphisms are written multiplicatively, as `χ : Γ →* Multiplicative ℝ`, so that they
-apply to groups written multiplicatively.
+Real homomorphisms are written multiplicatively, as $`\chi`, a monoid homomorphism from $`\Gamma` to
+{name}`Multiplicative` $`\mathbb{R}`, so that they apply to groups written multiplicatively.
 
 These are the topological inputs of the averaging argument that extends real characters from a
 discrete central subgroup with compact quotient, and so of Weyl's theorem that a compact connected
@@ -46,24 +52,24 @@ Lie group with semisimple Lie algebra has finite fundamental group.
 
 ## Main results
 
-* `QuotientGroup.isProperMap_mk_of_isCompact`: the projection `G → G ⧸ N` is proper when `N` is
-  compact.
-* `Subgroup.finite_preimage_coe_of_isCompact`: a discrete subgroup meets every compact set in a
-  finite set.
-* `Subgroup.compactSpace_of_compactSpace_subgroup`: if `Γ` and `G ⧸ Γ` are compact, `G` is
-  compact.
-* `Subgroup.exists_isOpen_isCompact_forall_exists_mul_mem`: an open neighbourhood of `1` inside a
-  compact set, meeting every coset `g Γ`.
-* `Subgroup.fg_of_compactSpace_quotient`: a discrete subgroup with compact coset space of a
+* {forward}`QuotientGroup.isProperMap_mk_of_isCompact`: the projection $`G \to G / N` is proper when
+  $`N` is compact.
+* {forward}`Subgroup.finite_preimage_coe_of_isCompact`: a discrete subgroup meets every compact set
+  in a finite set.
+* {forward}`Subgroup.compactSpace_of_compactSpace_subgroup`: if $`\Gamma` and $`G / \Gamma` are
+  compact, $`G` is compact.
+* {forward}`Subgroup.exists_isOpen_isCompact_forall_exists_mul_mem`: an open neighbourhood of $`1`
+  inside a compact set, meeting every coset $`g \Gamma`.
+* {forward}`Subgroup.fg_of_compactSpace_quotient`: a discrete subgroup with compact coset space of a
   connected locally compact group is finitely generated.
-* `Subgroup.exists_continuousMap_mul_eq_add`: every real homomorphism on `Γ` is
-  `γ ↦ f (g γ) - f g` for a continuous `f : G → ℝ`.
+* {forward}`Subgroup.exists_continuousMap_mul_eq_add`: every real homomorphism on $`\Gamma` is
+  $`\gamma \mapsto f(g \gamma) - f(g)` for a continuous $`f : G \to \mathbb{R}`.
 
 ## References
 
-* M. S. Raghunathan, *Discrete Subgroups of Lie Groups*, Springer (1972), for the finite
+* M. S. Raghunathan, _Discrete Subgroups of Lie Groups_, Springer (1972), for the finite
   generation of discrete subgroups with compact quotient.
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer (2012), Chapter 12,
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer (2012), Chapter 12,
   for Weyl's theorem on compact semisimple Lie groups.
 -/
 
@@ -75,8 +81,8 @@ open scoped Pointwise
 
 namespace QuotientGroup
 
-/-- **The projection onto the quotient by a compact subgroup is proper.** It is closed, and its
-fibres are the cosets `g N`, which are compact. -/
+/-- *The projection onto the quotient by a compact subgroup is proper.* It is closed, and its
+fibres are the cosets $`g N`, which are compact. -/
 @[to_additive /-- The projection onto the quotient by a compact additive subgroup is proper. -/]
 theorem isProperMap_mk_of_isCompact {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] {N : Subgroup G} (hN : IsCompact (N : Set G)) :
@@ -97,10 +103,10 @@ theorem finite_preimage_coe_of_isCompact {G : Type*} [Group G] [TopologicalSpace
   tendsto_cofinite_cocompact_iff.mp
     (Γ.tendsto_coe_cofinite_of_isDiscrete (isDiscrete_iff_discreteTopology.mpr ‹_›)) K hK
 
-/-- **A compact subgroup with compact coset space has compact ambient group.** If `Γ` and
-`G ⧸ Γ` are compact, then `G` is compact: the projection `G → G ⧸ Γ` is closed with compact
-fibres `g Γ`, hence proper. Neither local compactness nor discreteness is needed. A finite `Γ`
-is compact by `Finite.compactSpace`. -/
+/-- *A compact subgroup with compact coset space has compact ambient group.* If {lean}`Γ` and
+$`G / \Gamma` are compact, then {lean}`G` is compact: the projection $`G \to G / \Gamma` is closed
+with compact fibres $`g \Gamma`, hence proper. Neither local compactness nor discreteness is needed.
+A finite {lean}`Γ` is compact by {name}`Finite.compactSpace`. -/
 theorem compactSpace_of_compactSpace_subgroup {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] (Γ : Subgroup G) [CompactSpace Γ] [CompactSpace (G ⧸ Γ)] :
     CompactSpace G := by
@@ -111,9 +117,9 @@ theorem compactSpace_of_compactSpace_subgroup {G : Type*} [Group G] [Topological
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] (Γ : Subgroup G) [CompactSpace (G ⧸ Γ)]
 
-/-- **A compact set meeting every coset.** If the coset space `G ⧸ Γ` is compact and `G` is locally
-compact, some open neighbourhood `U` of `1`, contained in a compact set `K`, meets every coset
-`g Γ`. -/
+/-- *A compact set meeting every coset.* If the coset space $`G / \Gamma` is compact and {lean}`G`
+is locally compact, some open neighbourhood $`U` of $`1`, contained in a compact set $`K`, meets
+every coset $`g \Gamma`. -/
 theorem exists_isOpen_isCompact_forall_exists_mul_mem :
     ∃ U K : Set G, IsOpen U ∧ (1 : G) ∈ U ∧ IsCompact K ∧ U ⊆ K ∧
       ∀ g : G, ∃ γ ∈ Γ, g * γ ∈ U := by
@@ -129,10 +135,11 @@ theorem exists_isOpen_isCompact_forall_exists_mul_mem :
   rw [mul_inv_cancel_left]
   exact ⟨l, hl, 1, hV1, mul_one l⟩
 
-/-- **A discrete subgroup with compact coset space of a connected group is finitely generated.**
-Let `G` be a connected locally compact group and `Γ` a discrete subgroup with `G ⧸ Γ` compact.
-Then `Γ` is generated by its finitely many elements lying in `K⁻¹ K`, for a compact set `K`
-containing an open neighbourhood `U` of `1` that meets every coset `g Γ`. -/
+/-- *A discrete subgroup with compact coset space of a connected group is finitely generated.* Let
+{lean}`G` be a connected locally compact group and {lean}`Γ` a discrete subgroup with $`G / \Gamma`
+compact. Then {lean}`Γ` is generated by its finitely many elements lying in $`K^{-1} K`, for a
+compact set $`K` containing an open neighbourhood $`U` of $`1` that meets every coset $`g \Gamma`.
+-/
 theorem fg_of_compactSpace_quotient [ConnectedSpace G] [DiscreteTopology Γ] : Group.FG Γ := by
   obtain ⟨U, K, hU, hU1, hK, hUK, hcov⟩ := Γ.exists_isOpen_isCompact_forall_exists_mul_mem
   set S : Set Γ := (↑) ⁻¹' (K⁻¹ * K)
@@ -162,9 +169,10 @@ theorem fg_of_compactSpace_quotient [ConnectedSpace G] [DiscreteTopology Γ] : G
   obtain ⟨η, hη, hγη⟩ := mem_iUnion₂.mp (hAuniv ▸ mem_univ (γ : G))
   simpa using key γ η γ⁻¹ hη hγη (by simpa using hU1)
 
-/-- **Real homomorphisms on a discrete cocompact subgroup are coboundaries.** Let `Γ` be a
-discrete subgroup with compact coset space of a locally compact group `G`. For every
-homomorphism `χ : Γ → ℝ` there is a continuous `f : G → ℝ` with `f (g γ) = f g + χ γ`. -/
+/-- *Real homomorphisms on a discrete cocompact subgroup are coboundaries.* Let {lean}`Γ` be a
+discrete subgroup with compact coset space of a locally compact group {lean}`G`. For every
+homomorphism $`\chi : \Gamma \to \mathbb{R}` there is a continuous $`f : G \to \mathbb{R}` with
+$`f(g \gamma) = f(g) + \chi(\gamma)`. -/
 theorem exists_continuousMap_mul_eq_add [DiscreteTopology Γ]
     (χ : Γ →* Multiplicative ℝ) :
     ∃ f : C(G, ℝ), ∀ (g : G) (γ : Γ), f (g * γ) = f g + (χ γ).toAdd := by

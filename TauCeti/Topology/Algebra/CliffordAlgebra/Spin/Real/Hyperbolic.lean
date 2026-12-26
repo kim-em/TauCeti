@@ -9,6 +9,8 @@ public import TauCeti.FieldTheory.SquareClassGroup.Real
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.SpinorNorm.Hyperbolic
 public import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.Hyperbolic
 
+set_option doc.verso true
+
 /-!
 # The real Spin image of the hyperbolic plane
 

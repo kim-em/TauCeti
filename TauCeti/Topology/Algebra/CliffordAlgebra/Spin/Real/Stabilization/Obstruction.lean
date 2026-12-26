@@ -7,28 +7,35 @@ module
 
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Stabilization.Basic
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Covering.Obstruction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous lift obstructions for real Spin stabilization and one-block embeddings
 
-In rank `n + 2 ≥ 2`, neither the left and right one-block embeddings
-`g ↦ diag(g, I_m)` and `g ↦ diag(I_m, g)` nor first-coordinate stabilization `SO(n + 2) → SO(n + 3)`
-admits a continuous lift to `Spin`. Each obstruction follows from
-`TauCeti.not_exists_continuous_lift_of_spinLift_monoidHom` because the corresponding Spin-level map
-is a continuous homomorphism sending `-1` to `-1`.
+In rank $`n + 2 \ge 2`, neither the left and right one-block embeddings
+$`g \mapsto \operatorname{diag}(g, I_m)` and $`g \mapsto \operatorname{diag}(I_m, g)` nor
+first-coordinate stabilization $`\operatorname{SO}(n + 2) \to \operatorname{SO}(n + 3)` admits a
+continuous lift to $`\operatorname{Spin}`. Each obstruction follows from
+{name}`TauCeti.not_exists_continuous_lift_of_spinLift_monoidHom` because the corresponding
+Spin-level map is a continuous homomorphism sending $`-1` to $`-1`.
 
 ## Main results
 
-* `TauCeti.not_exists_continuous_lift_realCliffordSpecialOrthogonalBlockSum_mk_one`: non-existence
-  of a continuous Spin lift of `g ↦ diag(g, I_m)` in rank `≥ 2`.
-* `TauCeti.not_exists_continuous_lift_realCliffordSpecialOrthogonalBlockSum_one_mk`: non-existence
-  of a continuous Spin lift of `g ↦ diag(I_m, g)` in rank `≥ 2`.
-* `TauCeti.not_exists_continuous_lift_realCliffordSpecialOrthogonalFirstInclusion`: non-existence
-  of a continuous Spin lift of first-coordinate stabilization `SO(n + 2) → SO(n + 3)`.
+* {forward}`TauCeti.not_exists_continuous_lift_realCliffordSpecialOrthogonalBlockSum_mk_one`:
+  non-existence of a continuous Spin lift of $`g \mapsto \operatorname{diag}(g, I_m)` in rank
+  $`\ge 2`.
+* {forward}`TauCeti.not_exists_continuous_lift_realCliffordSpecialOrthogonalBlockSum_one_mk`:
+  non-existence of a continuous Spin lift of $`g \mapsto \operatorname{diag}(I_m, g)` in rank
+  $`\ge 2`.
+* {forward}`TauCeti.not_exists_continuous_lift_realCliffordSpecialOrthogonalFirstInclusion`:
+  non-existence of a continuous Spin lift of first-coordinate stabilization
+  $`\operatorname{SO}(n + 2) \to \operatorname{SO}(n + 3)`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2 and Chapter II, §1.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2 and Chapter II, §1.
 -/
 
 public section
@@ -39,8 +46,9 @@ open _root_.CliffordAlgebra TauCeti.CliffordAlgebra TauCeti.QuadraticMap
 
 noncomputable section
 
-/-- **No continuous lift of the left one-block embedding `SO(n + 2) → SO((n + 2) + m)`,
-`g ↦ diag(g, I_m)`, to `Spin((n + 2) + m)`.** -/
+/-- *No continuous lift of the left one-block embedding
+$`\operatorname{SO}(n + 2) \to \operatorname{SO}((n + 2) + m)`,
+$`g \mapsto \operatorname{diag}(g, I_m)`, to $`\operatorname{Spin}((n + 2) + m)`.* -/
 theorem not_exists_continuous_lift_realCliffordSpecialOrthogonalBlockSum_mk_one (n m : ℕ) :
     ¬ ∃ f : QuadraticMap.specialOrthogonalGroup (realCliffordForm (n + 2) 0) →
         realCliffordSpinGroupZero ((n + 2) + m),
@@ -57,8 +65,9 @@ theorem not_exists_continuous_lift_realCliffordSpecialOrthogonalBlockSum_mk_one 
       rw [realCliffordSpinBlockSum_mk_one,
         (realCliffordSpinBlockInlIsometry (n + 2) m).spinGroupMap_negOne])
 
-/-- **No continuous lift of the right one-block embedding `SO(n + 2) → SO(m + (n + 2))`,
-`g ↦ diag(I_m, g)`, to `Spin(m + (n + 2))`.** -/
+/-- *No continuous lift of the right one-block embedding
+$`\operatorname{SO}(n + 2) \to \operatorname{SO}(m + (n + 2))`,
+$`g \mapsto \operatorname{diag}(I_m, g)`, to $`\operatorname{Spin}(m + (n + 2))`.* -/
 theorem not_exists_continuous_lift_realCliffordSpecialOrthogonalBlockSum_one_mk (m n : ℕ) :
     ¬ ∃ f : QuadraticMap.specialOrthogonalGroup (realCliffordForm (n + 2) 0) →
         realCliffordSpinGroupZero (m + (n + 2)),
@@ -75,8 +84,8 @@ theorem not_exists_continuous_lift_realCliffordSpecialOrthogonalBlockSum_one_mk 
       rw [realCliffordSpinBlockSum_one_mk,
         (realCliffordSpinBlockInrIsometry m (n + 2)).spinGroupMap_negOne])
 
-/-- **No continuous lift of first-coordinate stabilization `SO(n + 2) → SO(n + 3)` to
-`Spin(n + 3)`.** -/
+/-- *No continuous lift of first-coordinate stabilization
+$`\operatorname{SO}(n + 2) \to \operatorname{SO}(n + 3)` to $`\operatorname{Spin}(n + 3)`.* -/
 theorem not_exists_continuous_lift_realCliffordSpecialOrthogonalFirstInclusion (n : ℕ) :
     ¬ ∃ f : QuadraticMap.specialOrthogonalGroup (realCliffordForm (n + 2) 0) →
         realCliffordSpinGroupZero ((n + 2) + 1),

@@ -10,42 +10,48 @@ public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Descent
 public import Mathlib.Topology.Covering.Quotient
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact real Spin double cover
 
 The projection from the compact real Spin group to the special orthogonal group is a covering map.
 Indeed, the real Spin group is compact
-(`CliffordAlgebra.instCompactSpaceRealCliffordSpinGroupZero`), so the projection is a continuous
-surjection from a compact space to a Hausdorff space, hence a quotient map. Its kernel is the
-finite image of the included group `Multiplicative (ZMod 2)`, so the standard quotient-covering
-construction applies.
+({name}`CliffordAlgebra.instCompactSpaceRealCliffordSpinGroupZero`), so the projection is a
+continuous surjection from a compact space to a Hausdorff space, hence a quotient map. Its kernel is
+the finite image of the included group {lean}`Multiplicative (ZMod 2)`, so the standard
+quotient-covering construction applies.
 
-The two lowest ranks are degenerate. In rank one, `Spin(1) = {1, -1}` is finite
-(`CliffordAlgebra.finite_realCliffordSpinGroupZero_one`), hence discrete, and `SO(1)` is trivial,
-so the double cover is the trivial two-sheeted cover of a point. In rank zero Mathlib's Spin
-group is trivial and the geometric double cover is instead the even unitary group `μ₂ = {1, -1}`
-of the Clifford algebra over the trivial group `SO(0)`
-(`CliffordAlgebra.evenUnitaryDoubleCoverOfSubsingleton`); its projection is again a covering map.
+The two lowest ranks are degenerate. In rank one, $`\operatorname{Spin}(1) = \{1, -1\}` is finite
+({name}`CliffordAlgebra.finite_realCliffordSpinGroupZero_one`), hence discrete, and
+$`\operatorname{SO}(1)` is trivial, so the double cover is the trivial two-sheeted cover of a point.
+In rank zero Mathlib's Spin group is trivial and the geometric double cover is instead the even
+unitary group $`\mu_2 = \{1, -1\}` of the Clifford algebra over the trivial group
+$`\operatorname{SO}(0)` ({name}`CliffordAlgebra.evenUnitaryDoubleCoverOfSubsingleton`); its
+projection is again a covering map.
 
 ## Main results
 
-* `CliffordAlgebra.isQuotientCoveringMap_realCliffordSpinDoubleCoverZero_rightHom` packages the
-  compact real Spin projection as a quotient covering map by its kernel.
-* `CliffordAlgebra.isCoveringMap_realCliffordSpinDoubleCoverZero_rightHom` packages the projection
-  as an ordinary covering map.
-* `CliffordAlgebra.isCoveringMap_spinToSpecialOrthogonal_realCliffordForm_zero` states the same
-  covering property directly for `spinToSpecialOrthogonal (realCliffordForm n 0)`.
-* `CliffordAlgebra.isCoveringMap_realCliffordSpinProjectionZero` gives the same result for the
-  bundled continuous homomorphism.
-* `CliffordAlgebra.realCliffordSpinHomEquivKer` identifies continuous homomorphisms out of
-  `SO(n)` with continuous homomorphisms out of `Spin(n)` that kill the double-cover kernel.
-* `CliffordAlgebra.isCoveringMap_evenUnitaryDoubleCoverOfSubsingleton_rightHom`: the rank-zero
-  double cover `μ₂ → SO(0)` is a covering map.
+* {forward}`CliffordAlgebra.isQuotientCoveringMap_realCliffordSpinDoubleCoverZero_rightHom` packages
+  the compact real Spin projection as a quotient covering map by its kernel.
+* {forward}`CliffordAlgebra.isCoveringMap_realCliffordSpinDoubleCoverZero_rightHom` packages the
+  projection as an ordinary covering map.
+* {forward}`CliffordAlgebra.isCoveringMap_spinToSpecialOrthogonal_realCliffordForm_zero` states the
+  same covering property directly for
+  $`\operatorname{spinToSpecialOrthogonal}(\operatorname{realCliffordForm}(n, 0))`.
+* {forward}`CliffordAlgebra.isCoveringMap_realCliffordSpinProjectionZero` gives the same result for
+  the bundled continuous homomorphism.
+* {forward}`CliffordAlgebra.realCliffordSpinHomEquivKer` identifies continuous homomorphisms out of
+  $`\operatorname{SO}(n)` with continuous homomorphisms out of $`\operatorname{Spin}(n)` that kill
+  the double-cover kernel.
+* {forward}`CliffordAlgebra.isCoveringMap_evenUnitaryDoubleCoverOfSubsingleton_rightHom`: the
+  rank-zero double cover $`\mu_2 \to \operatorname{SO}(0)` is a covering map.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section
@@ -88,7 +94,8 @@ theorem coe_realCliffordSpinProjectionZero (n : ℕ) [NeZero n] :
         (realCliffordSpinDoubleCoverZero n).rightHom :=
   funext (realCliffordSpinProjectionZero_apply n)
 
-/-- The compact Spin projection sends the element `-1` of `Spin(n)` to the identity of `SO(n)`. -/
+/-- The compact Spin projection sends the element $`-1` of $`\operatorname{Spin}(n)` to the identity
+of $`\operatorname{SO}(n)`. -/
 theorem realCliffordSpinProjectionZero_negOne (n : ℕ) [NeZero n] :
     realCliffordSpinProjectionZero n
         (spinGroup.negOne (realCliffordForm n 0) (nondegenerate_realCliffordForm n 0).ne_zero) =
@@ -115,7 +122,7 @@ theorem isCoveringMap_realCliffordSpinDoubleCoverZero_rightHom
     IsCoveringMap (realCliffordSpinDoubleCoverZero n).rightHom :=
   (isQuotientCoveringMap_realCliffordSpinDoubleCoverZero_rightHom n).isCoveringMap
 
-/-- The Spin projection `spinToSpecialOrthogonal (realCliffordForm n 0)` is a covering map. -/
+/-- The Spin projection {lean}`spinToSpecialOrthogonal (realCliffordForm n 0)` is a covering map. -/
 theorem isCoveringMap_spinToSpecialOrthogonal_realCliffordForm_zero
     (n : ℕ) :
     IsCoveringMap (spinToSpecialOrthogonal (realCliffordForm n 0)) := by
@@ -134,8 +141,9 @@ theorem isCoveringMap_realCliffordSpinProjectionZero
   rw [coe_realCliffordSpinProjectionZero]
   exact isCoveringMap_realCliffordSpinDoubleCoverZero_rightHom n
 
-/-- Continuous homomorphisms out of `SO(n)` are equivalent to continuous homomorphisms out of
-compact `Spin(n)` that kill the kernel of the double-cover projection. -/
+/-- Continuous homomorphisms out of $`\operatorname{SO}(n)` are equivalent to continuous
+homomorphisms out of compact $`\operatorname{Spin}(n)` that kill the kernel of the double-cover
+projection. -/
 noncomputable def realCliffordSpinHomEquivKer (n : ℕ) [NeZero n]
     {H : Type*} [Monoid H] [TopologicalSpace H] :
     (QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0) →ₜ* H) ≃
@@ -148,8 +156,8 @@ noncomputable def realCliffordSpinHomEquivKer (n : ℕ) [NeZero n]
       exact
         (isQuotientCoveringMap_realCliffordSpinDoubleCoverZero_rightHom n).toIsQuotientMap
 
-/-- The compact Spin correspondence sends a homomorphism on `SO(n)` to its composition with the
-Spin projection. -/
+/-- The compact Spin correspondence sends a homomorphism on $`\operatorname{SO}(n)` to its
+composition with the Spin projection. -/
 @[simp]
 theorem realCliffordSpinHomEquivKer_apply_coe (n : ℕ) [NeZero n]
     {H : Type*} [Monoid H] [TopologicalSpace H]
@@ -163,8 +171,8 @@ theorem realCliffordSpinHomEquivKer_apply_coe (n : ℕ) [NeZero n]
   rw [realCliffordSpinHomEquivKer]
   exact ContinuousMonoidHom.homEquivOfIsQuotientMap_apply_coe _ _ f
 
-/-- Descending a homomorphism from compact `Spin(n)` and composing again with the Spin projection
-recovers the original homomorphism. -/
+/-- Descending a homomorphism from compact $`\operatorname{Spin}(n)` and composing again with the
+Spin projection recovers the original homomorphism. -/
 @[simp]
 theorem realCliffordSpinHomEquivKer_symm_apply_comp (n : ℕ) [NeZero n]
     {H : Type*} [Monoid H] [TopologicalSpace H]
@@ -176,11 +184,11 @@ theorem realCliffordSpinHomEquivKer_symm_apply_comp (n : ℕ) [NeZero n]
   rw [realCliffordSpinHomEquivKer_apply_coe] at h
   exact h
 
-/-- In dimension zero, the projection of the even unitary group `μ₂ = {1, -1}` onto the trivial
-special orthogonal group is a covering map, for the subgroup topology on Clifford units and any
-topology on the one-point special orthogonal group, such as the coordinate topology on
-`ι → K`. For `realCliffordForm 0 0` this is the rank-zero geometric replacement for
-`CliffordAlgebra.isCoveringMap_realCliffordSpinDoubleCoverZero_rightHom`, since Mathlib's Spin
+/-- In dimension zero, the projection of the even unitary group $`\mu_2 = \{1, -1\}` onto the
+trivial special orthogonal group is a covering map, for the subgroup topology on Clifford units and
+any topology on the one-point special orthogonal group, such as the coordinate topology on
+$`\iota \to K`. For {lean}`realCliffordForm 0 0` this is the rank-zero geometric replacement for
+{name}`CliffordAlgebra.isCoveringMap_realCliffordSpinDoubleCoverZero_rightHom`, since Mathlib's Spin
 group is trivial in dimension zero. -/
 theorem isCoveringMap_evenUnitaryDoubleCoverOfSubsingleton_rightHom
     {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalSemiring K] [T2Space K]

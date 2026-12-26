@@ -16,45 +16,56 @@ import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 import Mathlib.Topology.Algebra.UniformMulAction
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomial approximation along approximating monoids
 
-Let `N` be an approximating submonoid of `K × ((Σ η, ι η) → K)` along a filter `l` with
-coefficients `c η i` (`Submonoid.IsApproximating`), and let `R : G →* Matrix n n K` and
-`r : (Σ η, ι η) → G →* Matrix n n K` be matrix-valued monoid homomorphisms whose trace pairs
-`((R g).trace, fun i ↦ (r i g).trace)` lie in `N` for all `g : G`.
+Let $`N` be an approximating submonoid of $`K \times ((\Sigma \eta, \iota \eta) \to K)` along a
+filter $`l` with coefficients $`c \eta i` ({name}`Submonoid.IsApproximating`), and let $`R` from
+$`G` to $`\operatorname{Matrix}(n, n, K)` and $`r`, indexed by $`(\Sigma \eta, \iota(\eta))`, from
+$`G` to $`\operatorname{Matrix}(n, n, K)` be matrix-valued monoid homomorphisms whose trace pairs
+$`(\operatorname{tr}(R(g)), i \mapsto \operatorname{tr}(r(i, g)))` lie in $`N` for all $`g : G`.
 
-By Newton's identities (`Matrix.eval_integralNewtonPolynomial_trace_pow`), the scaled coefficients
-`(-1) ^ j * j! * (R g).charpolyRev.coeff j` are uniformly approximated by those of `r` over any
-uniform commutative ring `K`. Whenever the relevant factorials are units in `K` (for instance, over
-any field of characteristic zero or characteristic `> Fintype.card n`), the coefficients of
-`charpolyRev` and `charpoly` themselves are uniformly approximated, and polynomial approximation
-along an arbitrary filter `ℱ` (such as `mostFrobenii`) passes from `r` to `R`. We also provide
-the corresponding `Module.End K (n → K)`-valued variant.
+By Newton's identities ({name}`Matrix.eval_integralNewtonPolynomial_trace_pow`), the scaled
+coefficients $`(-1)^j \cdot j! \cdot \operatorname{coeff}(\operatorname{charpolyRev}(R(g)), j)` are
+uniformly approximated by those of $`r` over any uniform commutative ring $`K`. Whenever the
+relevant factorials are units in $`K` (for instance, over any field of characteristic zero or
+characteristic $`> \operatorname{card}(n)`), the coefficients of {name}`Matrix.charpolyRev` and
+{name}`Matrix.charpoly` themselves are uniformly approximated, and polynomial approximation along an
+arbitrary filter $`\mathcal{F}` (such as the source's filter of most Frobenius elements) passes from
+$`r` to $`R`. We also provide the corresponding $`\operatorname{End}_K(n \to K)`-valued variant.
 
 ## Main results
 
-* `Submonoid.IsApproximating.tendstoUniformly_neg_one_pow_mul_factorial_mul_coeff_charpolyRev`:
-  uniform approximation of `(-1) ^ j * j! * (R g).charpolyRev.coeff j`.
-* `Submonoid.IsApproximating.tendstoUniformly_coeff_charpolyRev_of_isUnit`,
-  `Submonoid.IsApproximating.tendstoUniformly_coeff_charpoly_of_isUnit`: uniform approximation of
-  coefficients of `charpolyRev` and `charpoly` when the corresponding factorial is a unit.
-* `Submonoid.IsApproximating.eventually_coeff_charpoly_sub_mem_of_tendstoUniformlyOn`,
-  `Submonoid.IsApproximating.eventually_coeff_charpoly_sub_mem_of_mem`,
-  `Submonoid.IsApproximating.eventually_coeff_charpoly_sub_mem_of_neg_mem`: coefficientwise
-  approximation of `(R (f y)).charpoly` by `P y` along a filter `ℱ`.
-* `Submonoid.IsApproximating.eventually_coeff_charpoly_sub_mem_of_neg_mem_end`: the corresponding
-  variant for `Module.End K (n → K)`-valued monoid homomorphisms.
+* {forward}`Submonoid.IsApproximating.tendstoUniformly_neg_one_pow_mul_factorial_mul_coeff_charpolyRev`:
+  uniform approximation of
+  $`(-1)^j \cdot j! \cdot \operatorname{coeff}(\operatorname{charpolyRev}(R(g)), j)`.
+* {forward}`Submonoid.IsApproximating.tendstoUniformly_coeff_charpolyRev_of_isUnit`,
+  {forward}`Submonoid.IsApproximating.tendstoUniformly_coeff_charpoly_of_isUnit`: uniform
+  approximation of coefficients of {name}`Matrix.charpolyRev` and {name}`Matrix.charpoly` when the
+  corresponding factorial is a unit.
+* {forward}`Submonoid.IsApproximating.eventually_coeff_charpoly_sub_mem_of_tendstoUniformlyOn`,
+  {forward}`Submonoid.IsApproximating.eventually_coeff_charpoly_sub_mem_of_mem`,
+  {forward}`Submonoid.IsApproximating.eventually_coeff_charpoly_sub_mem_of_neg_mem`: coefficientwise
+  approximation of $`\operatorname{charpoly}(R(f(y)))` by $`P(y)` along a filter $`\mathcal{F}`.
+* {forward}`Submonoid.IsApproximating.eventually_coeff_charpoly_sub_mem_of_neg_mem_end`: the
+  corresponding variant for $`\operatorname{End}_K(n \to K)`-valued monoid homomorphisms.
 
 ## Provenance
 
-Adapted and generalized from the characteristic-polynomial approximation step of
-`New.GaloisRep.exists_attached_of_isApproximatingMonoid` in
-`src/Lib/GaloisRep/Main/SplitCase.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-(commit `cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `ℚ_ℓ^alg`-valued Galois representations along `mostFrobenii` to matrix-valued
-monoid homomorphisms over any uniform commutative ring with invertible factorials and any filter.
+Adapted and generalized from the characteristic-polynomial approximation step of the source's
+theorem attaching Galois representations to approximating monoids in
+[src/Lib/GaloisRep/Main/SplitCase.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/GaloisRep/Main/SplitCase.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (commit [cf8d579][grh-commit], Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized
+from $`\overline{\mathbb{Q}_\ell}`-valued Galois representations along the source's filter of most
+Frobenius elements to matrix-valued monoid homomorphisms over any uniform commutative ring with
+invertible factorials and any filter.
+
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/cf8d57980d503952316f62ee86a46790e7d60e8c
 -/
 
 public section
@@ -72,8 +83,10 @@ section Matrix
 
 variable [DecidableEq n] {R : G →* Matrix n n K} {r : (Σ η, ι η) → G →* Matrix n n K}
 
-/-- Uniform approximation of `(-1) ^ j * j! * (R g).charpolyRev.coeff j` when trace pairs
-`((R g).trace, fun i ↦ (r i g).trace)` lie in an approximating monoid `N`. -/
+/-- Uniform approximation of
+$`(-1)^j \cdot j! \cdot \operatorname{coeff}(\operatorname{charpolyRev}(R(g)), j)` when trace pairs
+$`(\operatorname{tr}(R(g)), i \mapsto \operatorname{tr}(r(i, g)))` lie in an approximating monoid
+{lean}`N`. -/
 theorem tendstoUniformly_neg_one_pow_mul_factorial_mul_coeff_charpolyRev
     (hN : N.IsApproximating l c)
     (hmem : ∀ g : G, ((R g).trace, fun i ↦ (r i g).trace) ∈ N) (j : ℕ) :
@@ -94,7 +107,8 @@ theorem tendstoUniformly_neg_one_pow_mul_factorial_mul_coeff_charpolyRev
   · ext g
     simp only [v, Function.comp_apply, map_pow, Matrix.eval_integralNewtonPolynomial_trace_pow]
 
-/-- Uniform approximation of `(R g).charpolyRev.coeff j` when `j!` is a unit in `K`. -/
+/-- Uniform approximation of {lean}`fun g ↦ (R g).charpolyRev.coeff j` when $`j!` is a unit in
+{lean}`K`. -/
 theorem tendstoUniformly_coeff_charpolyRev_of_isUnit (hN : N.IsApproximating l c)
     (hmem : ∀ g : G, ((R g).trace, fun i ↦ (r i g).trace) ∈ N)
     {j : ℕ} (hj : IsUnit (j.factorial : K)) :
@@ -116,7 +130,8 @@ theorem tendstoUniformly_coeff_charpolyRev_of_isUnit (hN : N.IsApproximating l c
   · ext g
     exact (hcancel _).symm
 
-/-- Uniform approximation of `(R g).charpoly.coeff j` when `(Fintype.card n - j)!` is a unit. -/
+/-- Uniform approximation of {lean}`fun g ↦ (R g).charpoly.coeff j` when
+{lean}`((Fintype.card n - j).factorial : K)` is a unit. -/
 theorem tendstoUniformly_coeff_charpoly_of_isUnit (hN : N.IsApproximating l c)
     (hmem : ∀ g : G, ((R g).trace, fun i ↦ (r i g).trace) ∈ N)
     {j : ℕ} (hj : IsUnit ((Fintype.card n - j).factorial : K)) :
@@ -129,9 +144,10 @@ theorem tendstoUniformly_coeff_charpoly_of_isUnit (hN : N.IsApproximating l c)
       simpa only [Matrix.coeff_charpoly_eq_zero_of_card_lt _ (not_le.mp hle), mul_zero,
         Finset.sum_const_zero] using refl_mem_uniformity hu
 
-/-- Coefficientwise approximation of `(R (f y)).charpoly` by `P y` along a filter `ℱ`, given
-uniform approximation of `(P y).coeff j` by the `c`-combinations of `(Q ⟨η, i⟩ y).coeff j` on a
-set `S ∈ ℱ` for `j ≤ Fintype.card n`. -/
+/-- Coefficientwise approximation of $`\operatorname{charpoly}(R(f(y)))` by $`P(y)` along a filter
+{lean}`ℱ`, given uniform approximation of $`\operatorname{coeff}(P(y), j)` by the
+{lean}`c`-combinations of $`\operatorname{coeff}(Q(\langle \eta, i \rangle, y), j)` on a set
+$`S \in \mathcal{F}` for $`j` at most {lean}`Fintype.card n`. -/
 theorem eventually_coeff_charpoly_sub_mem_of_tendstoUniformlyOn [l.NeBot]
     (hN : N.IsApproximating l c) (hmem : ∀ g : G, ((R g).trace, fun i ↦ (r i g).trace) ∈ N)
     (hunit : ∀ k ≤ Fintype.card n, IsUnit (k.factorial : K))
@@ -168,8 +184,10 @@ theorem eventually_coeff_charpoly_sub_mem_of_tendstoUniformlyOn [l.NeBot]
       Polynomial.coeff_eq_zero_of_natDegree_lt (hydeg.trans_lt hlt), sub_self]
     exact mem_of_mem_nhds hU
 
-/-- Coefficientwise approximation of `(R (f y)).charpoly` by `P y` along `ℱ` when the coefficient
-pairs `((P y).coeff j, fun i ↦ (Q i y).coeff j)` eventually lie in `N`. -/
+/-- Coefficientwise approximation of $`\operatorname{charpoly}(R(f(y)))` by $`P(y)` along {lean}`ℱ`
+when the coefficient pairs
+$`(\operatorname{coeff}(P(y), j), i \mapsto \operatorname{coeff}(Q(i, y), j))` eventually lie in
+{lean}`N`. -/
 theorem eventually_coeff_charpoly_sub_mem_of_mem [l.NeBot]
     (hN : N.IsApproximating l c) (hmem : ∀ g : G, ((R g).trace, fun i ↦ (r i g).trace) ∈ N)
     (hunit : ∀ k ≤ Fintype.card n, IsUnit (k.factorial : K))
@@ -184,8 +202,9 @@ theorem eventually_coeff_charpoly_sub_mem_of_mem [l.NeBot]
     (fun j hj ↦ (hN.tendstoUniformlyOn.comp fun y ↦ ((P y).coeff j, fun i ↦ (Q i y).coeff j)).mono
       fun _ hy ↦ hy j hj) hU
 
-/-- Sign-negated variant of `eventually_coeff_charpoly_sub_mem_of_mem`, for negated coefficient
-pairs `(-(P y).coeff j, fun i ↦ -(Q i y).coeff j)` in `N`. -/
+/-- Sign-negated variant of {name}`eventually_coeff_charpoly_sub_mem_of_mem`, for negated
+coefficient pairs $`(-\operatorname{coeff}(P(y), j), i \mapsto -\operatorname{coeff}(Q(i, y), j))`
+in {lean}`N`. -/
 theorem eventually_coeff_charpoly_sub_mem_of_neg_mem [l.NeBot]
     (hN : N.IsApproximating l c) (hmem : ∀ g : G, ((R g).trace, fun i ↦ (r i g).trace) ∈ N)
     (hunit : ∀ k ≤ Fintype.card n, IsUnit (k.factorial : K))
@@ -209,8 +228,8 @@ theorem eventually_coeff_charpoly_sub_mem_of_neg_mem [l.NeBot]
 
 end Matrix
 
-/-- Endomorphism-valued variant of `eventually_coeff_charpoly_sub_mem_of_neg_mem`, for
-`Module.End K (n → K)`-valued monoid homomorphisms. -/
+/-- Endomorphism-valued variant of {name}`eventually_coeff_charpoly_sub_mem_of_neg_mem`, for
+{lean}`Module.End K (n → K)`-valued monoid homomorphisms. -/
 theorem eventually_coeff_charpoly_sub_mem_of_neg_mem_end [l.NeBot]
     {R : G →* Module.End K (n → K)} {r : (Σ η, ι η) → G →* Module.End K (n → K)}
     (hN : N.IsApproximating l c)

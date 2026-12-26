@@ -9,6 +9,8 @@ public import TauCeti.Topology.Algebra.Group.WordLength
 import TauCeti.GroupTheory.Schreier.WordLength
 import Mathlib.Topology.Algebra.Group.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Bounding a change of orbit parameter
 
@@ -34,9 +36,10 @@ namespace Subgroup
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (U : Subgroup G) [PreconnectedSpace U] {B : Set U} {W : Set G}
 
-/-- For a closed preconnected subgroup `U`, a compact identity neighborhood `B` and a
-compact set `W`, choose `L > 0` independently of `g ∈ W` and `n`. If `u * g ∈ W * U` for all
-`u ∈ B ^ n`, each such `u` admits a correction `v ∈ B ^ (L * n)` with `u * g * v⁻¹ ∈ W`. -/
+/-- For a closed preconnected subgroup {lean}`U`, a compact identity neighborhood {lean}`B` and a
+compact set {lean}`W`, choose $`L > 0` independently of $`g \in W` and $`n`. If
+$`u \cdot g \in W \cdot U` for all $`u \in B^n`, each such $`u` admits a correction
+$`v \in B^{L \cdot n}` with $`u \cdot g \cdot v^{-1} \in W`. -/
 theorem exists_mul_inv_mem_pow_mul_of_isCompact (hu : IsClosed (U : Set G))
     (hb : IsCompact B) (h1 : B ∈ 𝓝 1) (hw : IsCompact W) :
     ∃ L : ℕ, 0 < L ∧ ∀ (g : G), g ∈ W → ∀ n : ℕ,

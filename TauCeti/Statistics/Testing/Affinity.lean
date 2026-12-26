@@ -12,31 +12,37 @@ import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Measure.TotalVariation.Integral
 import TauCeti.MeasureTheory.Measure.TotalVariation.RNDeriv
 import TauCeti.MeasureTheory.Integral.Bind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The testing affinity
 
-For probability measures `P` and `Q`, the least sum of the two error probabilities
-`∫ φ dP + ∫ (1 - φ) dQ` of a randomized test `φ` between `P` and `Q` is the overlap
-`∫ min (dP/dν) (dQ/dν) dν = 1 - tvDist P Q / 2`, `ν = P + Q` (Scheffé's identity), attained by the
-indicator of `{dP/dν < dQ/dν}`. The same number is the least value of
-`(ψ ∘ₘ P) {true} + (ψ ∘ₘ Q) {false}` over Markov kernels `ψ : Kernel X Bool`.
+For probability measures $`P` and $`Q`, the least sum of the two error probabilities
+$`\int \varphi \, dP + \int (1 - \varphi) \, dQ` of a randomized test $`\varphi` between $`P` and
+$`Q` is the overlap
+$`\int \min\left(\frac{dP}{d\nu}, \frac{dQ}{d\nu}\right) d\nu = 1 - \operatorname{tvDist}(P, Q) / 2`,
+$`\nu = P + Q` (Scheffé's identity), attained by the indicator of $`\{dP/d\nu < dQ/d\nu\}`. The same
+number is the least value of
+$`(\psi \circ_m P)(\{\mathrm{true}\}) + (\psi \circ_m Q)(\{\mathrm{false}\})` over Markov kernels
+$`\psi : \operatorname{Kernel}(X, \mathrm{Bool})`.
 
 ## Main results
 
-* `TauCeti.one_sub_tvDist_eq_integral_min`: Scheffé's identity and its attainment by the
-  indicator test of `{dP/dν < dQ/dν}`.
-* `TauCeti.one_sub_tvDist_div_two_le_integral_add_integral`: every test has total error at least
-  `1 - tvDist P Q / 2`.
-* `TauCeti.iInf_test_eq_one_sub_tvDist`: the testing affinity over randomized tests.
-* `ProbabilityTheory.Kernel.measureReal_comp_true_add_measureReal_comp_false`: the total error
-  of a Boolean Markov kernel equals the integral form of its associated test.
-* `TauCeti.iInf_kernel_test_eq_one_sub_tvDist`: the testing affinity over Markov kernels to
-  `Bool`.
+* {forward}`TauCeti.one_sub_tvDist_eq_integral_min`: Scheffé's identity and its attainment by the
+  indicator test of $`\{dP/d\nu < dQ/d\nu\}`.
+* {forward}`TauCeti.one_sub_tvDist_div_two_le_integral_add_integral`: every test has total error at
+  least $`1 - \operatorname{tvDist}(P, Q) / 2`.
+* {forward}`TauCeti.iInf_test_eq_one_sub_tvDist`: the testing affinity over randomized tests.
+* {forward}`ProbabilityTheory.Kernel.measureReal_comp_true_add_measureReal_comp_false`: the total
+  error of a Boolean Markov kernel equals the integral form of its associated test.
+* {forward}`TauCeti.iInf_kernel_test_eq_one_sub_tvDist`: the testing affinity over Markov kernels to
+  {name}`Bool`.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, Lemma 2.1, p. 84,
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, Lemma 2.1, p. 84,
   and the proof of Theorem 2.2, pp. 90–91.
 -/
 
@@ -46,9 +52,9 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace ProbabilityTheory.Kernel
 
-/-- For a Markov kernel `ψ : Kernel α Bool` and measures `P`, `Q`, the sum
-`(ψ ∘ₘ P).real {true} + (ψ ∘ₘ Q).real {false}` is
-`∫ (ψ x {true}).toReal dP + ∫ (1 - (ψ x {true}).toReal) dQ`. -/
+/-- For a Markov kernel {lean}`ψ : Kernel α Bool` and measures {lean}`P`, {lean}`Q`, the sum
+{lean}`(ψ ∘ₘ P).real {true} + (ψ ∘ₘ Q).real {false}` is
+$`\int \psi(x)(\{\mathrm{true}\}) \, dP + \int (1 - \psi(x)(\{\mathrm{true}\})) \, dQ`. -/
 theorem measureReal_comp_true_add_measureReal_comp_false {α : Type*} [MeasurableSpace α]
     {ψ : Kernel α Bool} [IsMarkovKernel ψ]
     {P Q : Measure α} :
@@ -73,9 +79,10 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- **Scheffé's identity for the testing affinity.** For probability measures `P` and `Q`, with
-`ν = P + Q`, `1 - tvDist P Q / 2 = ∫ min (dP/dν) (dQ/dν) dν`, and the indicator test of
-`{dP/dν < dQ/dν}` has total error `1 - tvDist P Q / 2`. -/
+/-- *Scheffé's identity for the testing affinity.* For probability measures {lean}`P` and {lean}`Q`,
+with $`\nu = P + Q`,
+$`1 - \operatorname{tvDist}(P, Q) / 2 = \int \min\left(\frac{dP}{d\nu}, \frac{dQ}{d\nu}\right) d\nu`,
+and the indicator test of $`\{dP/d\nu < dQ/d\nu\}` has total error {lean}`1 - tvDist P Q / 2`. -/
 theorem one_sub_tvDist_eq_integral_min (P Q : Measure X) [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] :
     1 - tvDist P Q / 2 =
@@ -106,8 +113,9 @@ theorem one_sub_tvDist_eq_integral_min (P Q : Measure X) [IsProbabilityMeasure P
     filter_upwards [Measure.rnDeriv_lt_top P (P + Q)] with x hx hxA
     exact (min_eq_right (ENNReal.toReal_mono hx.ne (not_lt.1 hxA))).symm
 
-/-- **Lower bound for the errors of a test.** For probability measures `P` and `Q`, every test
-`φ` has total error `∫ φ dP + ∫ (1 - φ) dQ` at least `1 - tvDist P Q / 2`. -/
+/-- *Lower bound for the errors of a test.* For probability measures {lean}`P` and {lean}`Q`, every
+test {lean}`φ` has total error $`\int \varphi \, dP + \int (1 - \varphi) \, dQ` at least
+{lean}`1 - tvDist P Q / 2`. -/
 theorem one_sub_tvDist_div_two_le_integral_add_integral (P Q : Measure X)
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q] {φ : X → ℝ} (hφ : IsStatisticalTest φ) :
     1 - tvDist P Q / 2 ≤ ∫ x, φ x ∂P + ∫ x, (1 - φ x) ∂Q := by
@@ -118,8 +126,9 @@ theorem one_sub_tvDist_div_two_le_integral_add_integral (P Q : Measure X)
   rw [hφ.integral_one_sub Q]
   linarith [(abs_le.1 h).1]
 
-/-- **The testing affinity.** For probability measures `P` and `Q`, the least total error
-`∫ φ dP + ∫ (1 - φ) dQ` of a test `φ` is `1 - tvDist P Q / 2`. -/
+/-- *The testing affinity.* For probability measures {lean}`P` and {lean}`Q`, the least total error
+$`\int \varphi \, dP + \int (1 - \varphi) \, dQ` of a test $`\varphi` is {lean}`1 - tvDist P Q / 2`.
+-/
 theorem iInf_test_eq_one_sub_tvDist (P Q : Measure X) [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] :
     ⨅ φ : {φ : X → ℝ // IsStatisticalTest φ}, (∫ x, φ.val x ∂P + ∫ x, (1 - φ.val x) ∂Q) =
@@ -133,9 +142,9 @@ theorem iInf_test_eq_one_sub_tvDist (P Q : Measure X) [IsProbabilityMeasure P]
   exact le_antisymm ((ciInf_le ⟨_, forall_mem_range.2 hlb⟩ ⟨_, htest⟩).trans
     (one_sub_tvDist_eq_integral_min P Q).2.le) (le_ciInf hlb)
 
-/-- **The testing affinity over Markov kernels.** For probability measures `P` and `Q`, the least
-value of `(ψ ∘ₘ P) {true} + (ψ ∘ₘ Q) {false}` over Markov kernels `ψ : Kernel X Bool` is
-`1 - tvDist P Q / 2`. -/
+/-- *The testing affinity over Markov kernels.* For probability measures {lean}`P` and {lean}`Q`,
+the least value of {forward_lean}`(ψ ∘ₘ P) {true} + (ψ ∘ₘ Q) {false}` over Markov kernels
+$`\psi : \operatorname{Kernel}(X, \mathrm{Bool})` is {lean}`1 - tvDist P Q / 2`. -/
 theorem iInf_kernel_test_eq_one_sub_tvDist (P Q : Measure X) [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] :
     ⨅ ψ : {ψ : Kernel X Bool // IsMarkovKernel ψ},

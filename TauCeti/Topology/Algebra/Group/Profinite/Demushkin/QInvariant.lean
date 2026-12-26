@@ -14,68 +14,77 @@ import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The abelianization of a Demushkin group and Labute's `q`-invariant
+# The abelianization of a Demushkin group and Labute's $`q`-invariant
 
-A Demushkin group `G` of rank `n` is a one-relator pro-`p` group, presented on `n` generators by a
-single relator `r` lying in the Frattini subgroup of the free pro-`p` group. Abelianizing that
+A Demushkin group $`G` of rank $`n` is a one-relator pro-$`p` group, presented on $`n` generators by
+a single relator $`r` lying in the Frattini subgroup of the free pro-$`p` group. Abelianizing that
 presentation exhibits the topological abelianization as
 
-`G^{ab} ≅ ℤ_p^{n-1} × ℤ_p ⧸ q ℤ_p`
+$`G^{ab} \cong \mathbb{Z}_p^{n-1} \times \mathbb{Z}_p / q \mathbb{Z}_p`
 
-for a coordinate `q` of the exponent vector of `r` (Labute, p. 106). Because `r` lies in the
-Frattini subgroup, `q` is divisible by `p`, so the factor `ℤ_p ⧸ q ℤ_p` is either `ℤ_p` (when
-`q = 0`) or a finite cyclic group of order `p ^ v_p(q) ≥ p`. Consequently the torsion subgroup of
-`G^{ab}` is finite and cyclic, and it is trivial exactly when `q = 0`.
+for a coordinate $`q` of the exponent vector of $`r` (Labute, p. 106). Because $`r` lies in the
+Frattini subgroup, $`q` is divisible by $`p`, so the factor $`\mathbb{Z}_p / q \mathbb{Z}_p` is
+either $`\mathbb{Z}_p` (when $`q = 0`) or a finite cyclic group of order $`p^v_p(q) \ge p`.
+Consequently the torsion subgroup of $`G^{ab}` is finite and cyclic, and it is trivial exactly when
+$`q = 0`.
 
-**Labute's `q`-invariant** `demushkinQ hG` is read off from the topological abelianization alone:
-it is `0` when `G^{ab}` is torsion-free and the order of the torsion subgroup otherwise. The
-structure theorem is then restated with this invariant as the modulus,
-`G^{ab} ≅ ℤ_p^{n-1} × ℤ_p ⧸ (q(G))`, which shows that `q(G)` is the invariant `q` of Labute's
-classification, an isomorphism invariant divisible by `p`. It is the first of the two invariants,
-together with the rank, that classify Demushkin groups with `q ≠ 2`.
+*Labute's $`q`-invariant* {forward}`TauCeti.demushkinQ` of $`G` is read off from the topological
+abelianization alone: it is $`0` when $`G^{ab}` is torsion-free and the order of the torsion
+subgroup otherwise. The structure theorem is then restated with this invariant as the modulus,
+$`G^{ab} \cong \mathbb{Z}_p^{n-1} \times \mathbb{Z}_p / (q(G))`, which shows that $`q(G)` is the
+invariant $`q` of Labute's classification, an isomorphism invariant divisible by $`p`. It is the
+first of the two invariants, together with the rank, that classify Demushkin groups with $`q \ne 2`.
 
 ## Main definitions
 
-* `TauCeti.demushkinQ`: Labute's `q`-invariant of a Demushkin group.
+* {forward}`TauCeti.demushkinQ`: Labute's $`q`-invariant of a Demushkin group.
 
 ## Main results
 
-* `TauCeti.IsDemushkin.finite_torsion_topologicalAbelianization`,
-  `TauCeti.IsDemushkin.isCyclic_torsion_topologicalAbelianization`: the torsion subgroup of the
-  abelianization of a Demushkin group is finite and cyclic.
-* `TauCeti.IsDemushkin.nonempty_continuousMulEquiv_topologicalAbelianization`: the
-  **abelianization structure theorem** `G^{ab} ≃ₜ* ℤ_p^{n-1} × ℤ_p ⧸ (q(G))`.
-* `TauCeti.IsDemushkin.prime_dvd_demushkinQ`: `p ∣ q(G)`, because the relator of a minimal
-  presentation lies in the Frattini subgroup.
-* `TauCeti.demushkinQ_eq_zero_iff`: `q(G) = 0` exactly when `G^{ab}` is torsion-free.
-* `TauCeti.IsDemushkin.exists_demushkinQ_eq_pow`: a nonzero `q(G)` is a positive power of `p`;
-  `TauCeti.IsDemushkin.exists_two_le_demushkinQ_eq_pow_of_ne`: if moreover `q(G) ≠ p`, the
-  exponent is at least `2`.
-* `TauCeti.demushkinQ_congr`: the `q`-invariant is invariant under topological isomorphism.
-* `TauCeti.isMulTorsionFree_topologicalAbelianization_of_mulEquiv`,
-  `TauCeti.demushkinQ_eq_zero_of_mulEquiv`, `TauCeti.demushkinQ_eq_pow_valuation_of_mulEquiv`:
-  the torsion of `G^{ab}` read off a model `G^{ab} ≅ ℤ_p^ι × ℤ_p ⧸ (q)` with `p ∣ q`: `G^{ab}` is
-  torsion-free and `q(G) = 0` when `q = 0`, and `q(G) = p^{v_p(q)}` otherwise.
-* `TauCeti.IsDemushkin.dvd_of_presentedProP_singleton`: for a Demushkin group given by a
-  one-relator presentation `⟨X ∣ r⟩` with `exponentSum r = q • w` and `w x₀ = 1`, `p ∣ q`.
-* `TauCeti.demushkinQ_presentedProP_eq_zero_iff`,
-  `TauCeti.demushkinQ_presentedProP_eq_zero_iff_mem_topologicalClosure_commutator`,
-  `TauCeti.demushkinQ_presentedProP_eq_pow_valuation`: for a Demushkin group given by a
-  one-relator presentation `⟨X ∣ r⟩` with `exponentSum r = q • w` and `w x₀ = 1`, the
-  `q`-invariant is `0` exactly when `q = 0`, that is when `r` lies in the closed commutator
-  subgroup, and is `p^{v_p(q)}` otherwise; `p ∣ q` holds automatically.
-* `TauCeti.demushkinQ_presentedProP_eq_iff_exists_not_dvd`,
-  `TauCeti.demushkinQ_presentedProP_eq_iff_exists_degreeOneBasis_repr_inl_ne_zero`: for a relator
-  `r` presenting a Demushkin group (which lies in `Φ(F)`), `q = p` exactly when some exponent sum
-  of `r` is not divisible by `p ^ 2`, that is, when the class of `r` in `gr_1(F)` has a nonzero
-  `p`-power coordinate.
+* {forward}`TauCeti.IsDemushkin.finite_torsion_topologicalAbelianization`,
+  {forward}`TauCeti.IsDemushkin.isCyclic_torsion_topologicalAbelianization`: the torsion subgroup of
+  the abelianization of a Demushkin group is finite and cyclic.
+* {forward}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_topologicalAbelianization`: the
+  *abelianization structure theorem*
+  $`G^{ab} \simeq_{\mathrm{t}*} \mathbb{Z}_p^{n-1} \times \mathbb{Z}_p / (q(G))`.
+* {forward}`TauCeti.IsDemushkin.prime_dvd_demushkinQ`: $`p \mid q(G)`, because the relator of a
+  minimal presentation lies in the Frattini subgroup.
+* {forward}`TauCeti.demushkinQ_eq_zero_iff`: $`q(G) = 0` exactly when $`G^{ab}` is torsion-free.
+* {forward}`TauCeti.IsDemushkin.exists_demushkinQ_eq_pow`: a nonzero $`q(G)` is a positive power of
+  $`p`; {forward}`TauCeti.IsDemushkin.exists_two_le_demushkinQ_eq_pow_of_ne`: if moreover
+  $`q(G) \ne p`, the exponent is at least $`2`.
+* {forward}`TauCeti.demushkinQ_congr`: the $`q`-invariant is invariant under topological
+  isomorphism.
+* {forward}`TauCeti.isMulTorsionFree_topologicalAbelianization_of_mulEquiv`,
+  {forward}`TauCeti.demushkinQ_eq_zero_of_mulEquiv`,
+  {forward}`TauCeti.demushkinQ_eq_pow_valuation_of_mulEquiv`: the torsion of $`G^{ab}` read off a
+  model $`G^{ab} \cong \mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (q)` with $`p \mid q`: $`G^{ab}`
+  is torsion-free and $`q(G) = 0` when $`q = 0`, and $`q(G) = p^{v_p(q)}` otherwise.
+* {forward}`TauCeti.IsDemushkin.dvd_of_presentedProP_singleton`: for a Demushkin group given by a
+  one-relator presentation $`\langle X \mid r\rangle` with
+  $`\operatorname{exponentSum}(r) = q \cdot w` and $`w x_0 = 1`, $`p \mid q`.
+* {forward}`TauCeti.demushkinQ_presentedProP_eq_zero_iff`,
+  {forward}`TauCeti.demushkinQ_presentedProP_eq_zero_iff_mem_topologicalClosure_commutator`,
+  {forward}`TauCeti.demushkinQ_presentedProP_eq_pow_valuation`: for a Demushkin group given by a
+  one-relator presentation $`\langle X \mid r\rangle` with
+  $`\operatorname{exponentSum}(r) = q \cdot w` and $`w x_0 = 1`, the $`q`-invariant is $`0` exactly
+  when $`q = 0`, that is when $`r` lies in the closed commutator subgroup, and is $`p^{v_p(q)}`
+  otherwise; $`p \mid q` holds automatically.
+* {forward}`TauCeti.demushkinQ_presentedProP_eq_iff_exists_not_dvd`,
+  {forward}`TauCeti.demushkinQ_presentedProP_eq_iff_exists_degreeOneBasis_repr_inl_ne_zero`: for a
+  relator $`r` presenting a Demushkin group (which lies in $`\Phi(F)`), $`q = p` exactly when some
+  exponent sum of $`r` is not divisible by $`p^2`, that is, when the class of $`r` in $`gr_1(F)` has
+  a nonzero $`p`-power coordinate.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, p. 106.
-* J.-P. Serre, *Galois Cohomology*, I §4.5.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, p. 106.
+* J.-P. Serre, _Galois Cohomology_, I §4.5.
 -/
 
 public section
@@ -91,30 +100,30 @@ variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G]
 
 open scoped Classical in
-/-- **Labute's `q`-invariant** of a Demushkin group. It is `0` when the topological abelianization
-`G^{ab}` is torsion-free, which is Labute's `q = p^∞` convention, and the number of torsion elements
-of `G^{ab}` otherwise. For a Demushkin group of rank `n` the torsion subgroup of `G^{ab}` is finite
-and cyclic, and `G^{ab} ≅ ℤ_p^{n-1} × ℤ_p ⧸ (q)`
-(`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_topologicalAbelianization`). -/
+/-- *Labute's $`q`-invariant* of a Demushkin group. It is $`0` when the topological abelianization
+$`G^{ab}` is torsion-free, which is Labute's $`q = p^{\infty}` convention, and the number of torsion
+elements of $`G^{ab}` otherwise. For a Demushkin group of rank $`n` the torsion subgroup of
+$`G^{ab}` is finite and cyclic, and $`G^{ab} \cong \mathbb{Z}_p^{n-1} \times \mathbb{Z}_p / (q)`
+({forward}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_topologicalAbelianization`). -/
 noncomputable def demushkinQ (_hG : IsDemushkin p G) : ℕ :=
   if torsion (TopologicalAbelianization G) = ⊥ then 0
   else Nat.card (torsion (TopologicalAbelianization G))
 
 variable (hG : IsDemushkin p G)
 
-/-- The `q`-invariant vanishes when the abelianization is torsion-free. -/
+/-- The $`q`-invariant vanishes when the abelianization is torsion-free. -/
 theorem demushkinQ_of_isMulTorsionFree (h : IsMulTorsionFree (TopologicalAbelianization G)) :
     demushkinQ hG = 0 := by
   simp [demushkinQ, CommGroup.isMulTorsionFree_iff_torsion_eq_bot.mp h]
 
-/-- When the abelianization is not torsion-free, the `q`-invariant is the number of its torsion
+/-- When the abelianization is not torsion-free, the $`q`-invariant is the number of its torsion
 elements. -/
 theorem demushkinQ_of_not_isMulTorsionFree
     (h : ¬ IsMulTorsionFree (TopologicalAbelianization G)) :
     demushkinQ hG = Nat.card (torsion (TopologicalAbelianization G)) := by
   simp [demushkinQ, CommGroup.isMulTorsionFree_iff_torsion_eq_bot.not.mp h]
 
-/-- **The `q`-invariant is an isomorphism invariant.** -/
+/-- *The $`q`-invariant is an isomorphism invariant.* -/
 theorem demushkinQ_congr {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (hH : IsDemushkin p H) (e : G ≃ₜ* H) :
     demushkinQ hG = demushkinQ hH := by
@@ -132,7 +141,7 @@ theorem demushkinQ_congr {H : Type v} [Group H] [TopologicalSpace H] [IsTopologi
   · rw [demushkinQ_of_not_isMulTorsionFree hG h,
       demushkinQ_of_not_isMulTorsionFree hH (hfree.not.mp h), hcard]
 
-/-! ### The `q`-invariant read off a model of the abelianization -/
+/-! ### The $`q`-invariant read off a model of the abelianization -/
 
 section Model
 
@@ -140,8 +149,9 @@ variable {ι : Type*} {q : ℤ_[p]}
   (e : TopologicalAbelianization G ≃* Multiplicative ((ι → ℤ_[p]) × (ℤ_[p] ⧸ Ideal.span {q})))
 
 include e in
-/-- **The model with `q = 0` is torsion-free.** If `G^{ab} ≅ ℤ_p^ι × ℤ_p ⧸ (q)` with `q = 0`, then
-`G^{ab}` is torsion-free. -/
+/-- *The model with $`q = 0` is torsion-free.* If
+$`G^{ab} \cong \mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (q)` with $`q = 0`, then $`G^{ab}` is
+torsion-free. -/
 theorem isMulTorsionFree_topologicalAbelianization_of_mulEquiv (hq : q = 0) :
     IsMulTorsionFree (TopologicalAbelianization G) := by
   subst hq
@@ -152,15 +162,16 @@ theorem isMulTorsionFree_topologicalAbelianization_of_mulEquiv (hq : q = 0) :
   exact Function.Injective.isMulTorsionFree e.toMonoidHom e.injective
 
 include e in
-/-- **The `q`-invariant vanishes on the torsion-free model.** If `G^{ab} ≅ ℤ_p^ι × ℤ_p ⧸ (q)` with
-`q = 0`, then `q(G) = 0`. -/
+/-- *The {lean}`q`-invariant vanishes on the torsion-free model.* If
+$`G^{ab} \cong \mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (q)` with $`q = 0`, then $`q(G) = 0`. -/
 theorem demushkinQ_eq_zero_of_mulEquiv (hq : q = 0) : demushkinQ hG = 0 :=
   demushkinQ_of_isMulTorsionFree hG (isMulTorsionFree_topologicalAbelianization_of_mulEquiv e hq)
 
 include e in
-/-- **The `q`-invariant is `p^{v_p(q)}` on the model with torsion.** If
-`G^{ab} ≅ ℤ_p^ι × ℤ_p ⧸ (q)` with `q ≠ 0` divisible by `p`, then the torsion subgroup of `G^{ab}`
-is the cyclic group `ℤ_p ⧸ (q)` of order `p^{v_p(q)}`, and that order is `q(G)`. -/
+/-- *The {lean}`q`-invariant is $`p^{v_p(q)}` on the model with torsion.* If
+$`G^{ab} \cong \mathbb{Z}_p^{\iota} \times \mathbb{Z}_p / (q)` with $`q \ne 0` divisible by
+{lean}`p`, then the torsion subgroup of $`G^{ab}` is the cyclic group $`\mathbb{Z}_p / (q)` of order
+$`p^{v_p(q)}`, and that order is $`q(G)`. -/
 theorem demushkinQ_eq_pow_valuation_of_mulEquiv (hpq : (p : ℤ_[p]) ∣ q) (hq : q ≠ 0) :
     demushkinQ hG = p ^ q.valuation := by
   have := PadicInt.finite_quotient_span hq
@@ -179,14 +190,14 @@ end Model
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 
 include hG in
-/-- **The torsion subgroup of the abelianization of a Demushkin group is finite**: the
-abelianization is a topologically finitely generated abelian pro-`p` group. -/
+/-- *The torsion subgroup of the abelianization of a Demushkin group is finite*: the
+abelianization is a topologically finitely generated abelian pro-{lean}`p` group. -/
 theorem IsDemushkin.finite_torsion_topologicalAbelianization :
     Finite (torsion (TopologicalAbelianization G)) :=
   hG.isProP.topologicalAbelianization_self.finite_torsion
     (hG.isTopologicallyFinitelyGenerated.quotient _)
 
-/-- **The `q`-invariant vanishes exactly when the abelianization is torsion-free.** -/
+/-- *The $`q`-invariant vanishes exactly when the abelianization is torsion-free.* -/
 @[simp]
 theorem demushkinQ_eq_zero_iff :
     demushkinQ hG = 0 ↔ IsMulTorsionFree (TopologicalAbelianization G) := by
@@ -199,10 +210,11 @@ namespace IsDemushkin
 
 include hG
 
-/-- The one-relator presentation of a Demushkin group, abelianized: for some coordinate `q` of the
-exponent vector of the relator, which is divisible by `p` because the relator lies in the Frattini
-subgroup, `G^{ab} ≅ ℤ_p^{n-1} × ℤ_p ⧸ (q)`. The public form,
-`nonempty_continuousMulEquiv_topologicalAbelianization`, replaces `q` by the `q`-invariant. -/
+/-- The one-relator presentation of a Demushkin group, abelianized: for some coordinate $`q` of the
+exponent vector of the relator, which is divisible by {lean}`p` because the relator lies in the
+Frattini subgroup, $`G^{ab} \cong \mathbb{Z}_p^{n-1} \times \mathbb{Z}_p / (q)`. The public form,
+{forward}`nonempty_continuousMulEquiv_topologicalAbelianization`, replaces $`q` by the
+$`q`-invariant. -/
 private theorem exists_dvd_nonempty_continuousMulEquiv_topologicalAbelianization :
     ∃ q : ℤ_[p], (p : ℤ_[p]) ∣ q ∧
       Nonempty (TopologicalAbelianization G ≃ₜ*
@@ -227,9 +239,10 @@ private theorem exists_dvd_nonempty_continuousMulEquiv_topologicalAbelianization
     ((presentedProP.oneRelatorAbelianizationEquiv r x₀ w hw _ hv).trans
       f.toContinuousAddEquiv.toMultiplicative.symm)⟩
 
-/-- The abelianization structure theorem together with the cyclicity of the torsion subgroup and
-the divisibility of the `q`-invariant, all read off the model `ℤ_p^{n-1} × ℤ_p ⧸ (q)` with `p ∣ q`;
-the public statements below are its projections. -/
+/-- The abelianization structure theorem together with the cyclicity of the torsion subgroup and the
+divisibility of the $`q`-invariant, all read off the model
+$`\mathbb{Z}_p^{n-1} \times \mathbb{Z}_p / (q)` with $`p \mid q`; the public statements below are
+its projections. -/
 private theorem torsion_spec :
     IsCyclic (torsion (TopologicalAbelianization G)) ∧ p ∣ demushkinQ hG ∧
       Nonempty (TopologicalAbelianization G ≃ₜ*
@@ -255,31 +268,32 @@ private theorem torsion_spec :
     · rw [hQ, Nat.cast_pow, ← PadicInt.span_singleton_eq_span_pow_valuation hq]
       exact ⟨e⟩
 
-/-- **The torsion subgroup of the abelianization of a Demushkin group is cyclic.** -/
+/-- *The torsion subgroup of the abelianization of a Demushkin group is cyclic.* -/
 theorem isCyclic_torsion_topologicalAbelianization :
     IsCyclic (torsion (TopologicalAbelianization G)) :=
   hG.torsion_spec.1
 
-/-- **The `q`-invariant of a Demushkin group is divisible by `p`**, because the relator of a
+/-- *The $`q`-invariant of a Demushkin group is divisible by {lean}`p`*, because the relator of a
 minimal presentation lies in the Frattini subgroup. -/
 theorem prime_dvd_demushkinQ : p ∣ demushkinQ hG :=
   hG.torsion_spec.2.1
 
-/-- **The abelianization structure theorem for Demushkin groups** (Labute, p. 106): for a Demushkin
-group `G` of rank `n` with `q`-invariant `q`,
+/-- *The abelianization structure theorem for Demushkin groups* (Labute, p. 106): for a Demushkin
+group {lean}`G` of rank $`n` with $`q`-invariant $`q`,
 
-`G^{ab} ≃ₜ* ℤ_p^{n-1} × ℤ_p ⧸ q ℤ_p`
+$`G^{ab} \simeq_{\mathrm{t}*} \mathbb{Z}_p^{n-1} \times \mathbb{Z}_p / q \mathbb{Z}_p`
 
-as topological groups. When `q = 0` the second factor is `ℤ_p` and `G^{ab} ≅ ℤ_p^n` is torsion-free;
-otherwise it is the cyclic group of order `q`, which is the torsion subgroup of `G^{ab}`. -/
+as topological groups. When $`q = 0` the second factor is $`\mathbb{Z}_p` and
+$`G^{ab} \cong \mathbb{Z}_p^n` is torsion-free; otherwise it is the cyclic group of order $`q`,
+which is the torsion subgroup of $`G^{ab}`. -/
 theorem nonempty_continuousMulEquiv_topologicalAbelianization :
     Nonempty (TopologicalAbelianization G ≃ₜ*
       Multiplicative ((Fin (demushkinRank hG - 1) → ℤ_[p]) ×
         (ℤ_[p] ⧸ Ideal.span {(demushkinQ hG : ℤ_[p])}))) :=
   hG.torsion_spec.2.2
 
-/-- **A nonzero `q`-invariant is a positive power of `p`**: it is the order of the finite cyclic
-`p`-group `ℤ_p ⧸ (q)`, the torsion subgroup of the abelianization. -/
+/-- *A nonzero $`q`-invariant is a positive power of {lean}`p`*: it is the order of the finite
+cyclic {lean}`p`-group $`\mathbb{Z}_p / (q)`, the torsion subgroup of the abelianization. -/
 theorem exists_demushkinQ_eq_pow (hq : demushkinQ hG ≠ 0) :
     ∃ k, 0 < k ∧ demushkinQ hG = p ^ k := by
   obtain ⟨e⟩ := hG.nonempty_continuousMulEquiv_topologicalAbelianization
@@ -294,7 +308,7 @@ theorem exists_demushkinQ_eq_pow (hq : demushkinQ hG ≠ 0) :
   rw [h0, pow_zero] at hcard
   exact (Fact.out : p.Prime).one_lt.ne' (Nat.dvd_one.mp (hcard ▸ hG.prime_dvd_demushkinQ))
 
-/-- **A `q`-invariant other than `0` and `p` is `p ^ k` with `k ≥ 2`.** -/
+/-- *A $`q`-invariant other than $`0` and {lean}`p` is $`p^k` with $`k \ge 2`.* -/
 theorem exists_two_le_demushkinQ_eq_pow_of_ne (hq0 : demushkinQ hG ≠ 0)
     (hqp : demushkinQ hG ≠ p) : ∃ k, 2 ≤ k ∧ demushkinQ hG = p ^ k := by
   obtain ⟨k, hk, hqk⟩ := hG.exists_demushkinQ_eq_pow hq0
@@ -307,16 +321,17 @@ end IsDemushkin
 
 /-! ### One-relator presentations
 
-For a Demushkin group given by a one-relator presentation `⟨X ∣ r⟩`, the `q`-invariant is read off
-the exponent vector `exponentSum r = q • w`, `w x₀ = 1`, of the relator, through the one-relator
-abelianization structure theorem `TauCeti.presentedProP.oneRelatorAbelianizationEquiv`: it is `0`
-when `q = 0`, that is when `r` lies in the closed commutator subgroup, and `p^{v_p(q)}` otherwise.
-The divisibility `p ∣ q` follows from the Demushkin hypothesis, since the relator of a minimal
-presentation lies in the Frattini subgroup; without it the presentation need not be minimal, and a
-relator with a unit coordinate, such as `x₃ (x₁, x₂)` presenting the free pro-`p` group on
-`x₁, x₂`, gives a quotient `ℤ_p ⧸ (q)` that is trivial. That group has torsion-free abelianization
-`ℤ_p × ℤ_p` and is not a Demushkin group, so this example lies outside the Demushkin hypothesis
-and no `q`-invariant is attached to it. -/
+For a Demushkin group given by a one-relator presentation $`\langle X \mid r\rangle`, the
+$`q`-invariant is read off the exponent vector $`\operatorname{exponentSum}(r) = q \cdot w`,
+$`w x_0 = 1`, of the relator, through the one-relator abelianization structure theorem
+{name}`TauCeti.presentedProP.oneRelatorAbelianizationEquiv`: it is $`0` when $`q = 0`, that is when
+$`r` lies in the closed commutator subgroup, and $`p^{v_p(q)}` otherwise. The divisibility
+$`p \mid q` follows from the Demushkin hypothesis, since the relator of a minimal presentation lies
+in the Frattini subgroup; without it the presentation need not be minimal, and a relator with a unit
+coordinate, such as $`x_3 (x_1, x_2)` presenting the free pro-$`p` group on $`x_1, x_2`, gives a
+quotient $`\mathbb{Z}_p / (q)` that is trivial. That group has torsion-free abelianization
+$`\mathbb{Z}_p \times \mathbb{Z}_p` and is not a Demushkin group, so this example lies outside the
+Demushkin hypothesis and no $`q`-invariant is attached to it. -/
 
 section OneRelator
 
@@ -324,8 +339,8 @@ variable {X : Type u} [Finite X] {r : freeProP p X} {x₀ : X} {w : X → ℤ_[p
   (hw : w x₀ = 1) (hr : (freeProP.exponentSum p X r).toAdd = q • w)
 
 include hw hr in
-/-- **The exponent coordinate `q` of the relator of a one-relator Demushkin group is divisible by
-`p`**, because the relator lies in the Frattini subgroup. -/
+/-- *The exponent coordinate {lean}`q` of the relator of a one-relator Demushkin group is divisible
+by {lean}`p`*, because the relator lies in the Frattini subgroup. -/
 theorem IsDemushkin.dvd_of_presentedProP_singleton (hG : IsDemushkin p (presentedProP p X {r})) :
     (p : ℤ_[p]) ∣ q := by
   have := freeProP.dvd_exponentSum_of_mem_proPFrattini p X
@@ -333,8 +348,8 @@ theorem IsDemushkin.dvd_of_presentedProP_singleton (hG : IsDemushkin p (presente
   rwa [hr, Pi.smul_apply, hw, smul_eq_mul, mul_one] at this
 
 include hw hr in
-/-- **The `q`-invariant of a one-relator Demushkin group vanishes exactly when the exponent
-coordinate `q` of its relator does.** -/
+/-- *The {lean}`q`-invariant of a one-relator Demushkin group vanishes exactly when the exponent
+coordinate {lean}`q` of its relator does.* -/
 theorem demushkinQ_presentedProP_eq_zero_iff (hG : IsDemushkin p (presentedProP p X {r})) :
     demushkinQ hG = 0 ↔ q = 0 := by
   have hpq := hG.dvd_of_presentedProP_singleton hw hr
@@ -344,9 +359,9 @@ theorem demushkinQ_presentedProP_eq_zero_iff (hG : IsDemushkin p (presentedProP 
     (presentedProP.oneRelatorAbelianizationEquiv r x₀ w hw q hr).toMulEquiv hpq hq] at h
   exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero h
 
-/-- **The `q`-invariant of a one-relator Demushkin group vanishes exactly when the relator lies in
-the closed commutator subgroup** of the free pro-`p` group. No normalization of the exponent vector
-of the relator is required. -/
+/-- *The $`q`-invariant of a one-relator Demushkin group vanishes exactly when the relator lies in
+the closed commutator subgroup* of the free pro-{lean}`p` group. No normalization of the exponent
+vector of the relator is required. -/
 theorem demushkinQ_presentedProP_eq_zero_iff_mem_topologicalClosure_commutator
     (hG : IsDemushkin p (presentedProP p X {r})) :
     demushkinQ hG = 0 ↔ r ∈ (commutator (freeProP p X)).topologicalClosure := by
@@ -357,19 +372,19 @@ theorem demushkinQ_presentedProP_eq_zero_iff_mem_topologicalClosure_commutator
     presentedProP.oneRelator_q_eq_zero_iff_mem_topologicalClosure_commutator r x₀ w hw q hr]
 
 include hw hr in
-/-- **The `q`-invariant of a one-relator Demushkin group is `p^{v_p(q)}`** for the exponent
-coordinate `q ≠ 0` of its relator: the torsion subgroup of `G^{ab}` is `ℤ_p ⧸ (q)`. -/
+/-- *The {lean}`q`-invariant of a one-relator Demushkin group is $`p^{v_p(q)}`* for the exponent
+coordinate $`q \ne 0` of its relator: the torsion subgroup of $`G^{ab}` is $`\mathbb{Z}_p / (q)`. -/
 theorem demushkinQ_presentedProP_eq_pow_valuation (hG : IsDemushkin p (presentedProP p X {r}))
     (hq : q ≠ 0) : demushkinQ hG = p ^ q.valuation :=
   demushkinQ_eq_pow_valuation_of_mulEquiv hG
     (presentedProP.oneRelatorAbelianizationEquiv r x₀ w hw q hr).toMulEquiv
     (hG.dvd_of_presentedProP_singleton hw hr) hq
 
-/-- **The `q`-invariant of a one-relator Demushkin group is `p` exactly when some exponent sum of
-the relator is not divisible by `p ^ 2`**. All exponent sums of the relator are divisible by `p`,
-as it lies in `Φ(F)`. Writing the exponent vector as `q • w` with a
-coordinate `w x₀ = 1`, the `q`-invariant is `p^{v_p(q)}`, and it is `p` exactly when
-`v_p(q) = 1`. -/
+/-- *The $`q`-invariant of a one-relator Demushkin group is {lean}`p` exactly when some exponent sum
+of the relator is not divisible by $`p^2`*. All exponent sums of the relator are divisible by
+{lean}`p`, as it lies in $`\Phi(F)`. Writing the exponent vector as $`q \cdot w` with a coordinate
+$`w x_0 = 1`, the $`q`-invariant is $`p^{v_p(q)}`, and it is {lean}`p` exactly when $`v_p(q) = 1`.
+-/
 theorem demushkinQ_presentedProP_eq_iff_exists_not_dvd
     (hG : IsDemushkin p (presentedProP p X {r})) :
     demushkinQ hG = p ↔ ∃ x, ¬ (p : ℤ_[p]) ^ 2 ∣ (freeProP.exponentSum p X r).toAdd x := by
@@ -412,10 +427,10 @@ attribute [local instance 2000] Ring.toAddCommGroup
 
 variable [LinearOrder X]
 
-/-- **The `q`-invariant is `p` exactly when the relator has a `p`-power part.** For a relator
-`r` presenting a Demushkin group (which lies in `Φ(F)`), the `q`-invariant of the group is `p`
-exactly when the class of `r` in `gr_1(F)` has a nonzero `p`-power coordinate, that is, when some
-exponent sum of `r` is not divisible by `p ^ 2`. -/
+/-- *The $`q`-invariant is {lean}`p` exactly when the relator has a {lean}`p`-power part.* For a
+relator {lean}`r` presenting a Demushkin group (which lies in $`\Phi(F)`), the $`q`-invariant of the
+group is {lean}`p` exactly when the class of {lean}`r` in $`gr_1(F)` has a nonzero {lean}`p`-power
+coordinate, that is, when some exponent sum of {lean}`r` is not divisible by $`p^2`. -/
 theorem demushkinQ_presentedProP_eq_iff_exists_degreeOneBasis_repr_inl_ne_zero
     (hG : IsDemushkin p (presentedProP p X {r})) :
     demushkinQ hG = p ↔ ∃ i, (freeProP.degreeOneBasis p X).repr (gradedMk p (freeProP p X) 1

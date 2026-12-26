@@ -9,67 +9,76 @@ public import TauCeti.Data.Fin.Tuple.OrderStatistic
 public import TauCeti.Probability.Process.EmpiricalMeasure
 public import TauCeti.Probability.Quantile
 import TauCeti.Probability.Quantile.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The empirical distribution function and the sample quantile
 
-For a finite real sample `x : κ → ℝ`, the *empirical distribution function* is the proportion of
-observations at most `t`, the mass that the empirical distribution
-`TauCeti.Probability.empiricalFiniteMeasure x` gives to `Iic t`,
+For a finite real sample $`x : \kappa \to \mathbb{R}`, the _empirical distribution function_ is the
+proportion of observations at most $`t`, the mass that the empirical distribution
+{name}`TauCeti.Probability.empiricalFiniteMeasure` of $`x` gives to
+{forward_lean (ns := TauCeti)}`Set.Iic (t : ℝ)`,
 
-`empiricalCdf x t = #{i | x i ≤ t} / card κ`,
+$`\operatorname{empiricalCdf}(x, t) = \#\{i \mid x(i) \le t\} / \operatorname{card}(\kappa)`,
 
-and the *sample quantile* at level `p` is the quantile function of the empirical distribution, the
+and the _sample quantile_ at level $`p` is the quantile function of the empirical distribution, the
 left generalized inverse
 
-`sampleQuantile x p = sInf {t | p ≤ empiricalCdf x t}`.
+$`\operatorname{sampleQuantile}(x, p) = \operatorname{sInf}\{t \mid p \le \operatorname{empiricalCdf}(x, t)\}`.
 
-For a nonempty sample these are the distribution function and the quantile function of the
-empirical distribution, so the general theory of `ProbabilityTheory.cdf` and
-`MeasureTheory.Measure.quantile` applies to them; for an empty sample both are the junk value `0`.
-The statements below are what is specific to a finite sample. The empirical distribution function
-takes its values in the grid `{k / card κ}` and vanishes below every observation; for a nonempty
-sample it is equal to `1` above every observation. For a nonempty sample and a level
-`p ∈ (0, 1]`, the sample quantile is a sample point, namely an explicit order statistic, and the
-Galois inequality `sampleQuantile x p ≤ t ↔ p ≤ empiricalCdf x t` holds, at the endpoint level
-`p = 1` as well, which is not the case for an arbitrary law on `ℝ`.
+For a nonempty sample these are the distribution function and the quantile function of the empirical
+distribution, so the general theory of {name}`ProbabilityTheory.cdf` and
+{name}`MeasureTheory.Measure.quantile` applies to them; for an empty sample both are the junk value
+$`0`. The statements below are what is specific to a finite sample. The empirical distribution
+function takes its values in the grid $`\{k / \operatorname{card}(\kappa)\}` and vanishes below
+every observation; for a nonempty sample it is equal to $`1` above every observation. For a nonempty
+sample and a level $`p \in (0, 1]`, the sample quantile is a sample point, namely an explicit order
+statistic, and the Galois inequality
+$`\operatorname{sampleQuantile}(x, p) \le t \iff p \le \operatorname{empiricalCdf}(x, t)` holds, at
+the endpoint level $`p = 1` as well, which is not the case for an arbitrary law on $`\mathbb{R}`.
 
 These are the objects through which asymptotic statements about empirical processes and sample
-quantiles (Glivenko–Cantelli, Donsker, the Bahadur representation) are formulated: a statistic
-of an i.i.d. sample of size `n` is a function of `x : Fin n → ℝ`, and the sequence form, the first
-`n` observations of `x : ℕ → ℝ`, is `fun i : Fin n ↦ x i`.
+quantiles (Glivenko–Cantelli, Donsker, the Bahadur representation) are formulated: a statistic of an
+i.i.d. sample of size $`n` is a function of $`x : \operatorname{Fin}(n) \to \mathbb{R}`, and the
+sequence form, the first $`n` observations of $`x : \mathbb{N} \to \mathbb{R}`, is
+{forward_lean (ns := TauCeti)}`fun i : Fin n ↦ (x : ℕ → ℝ) i`.
 
 ## Main definitions
 
-* `TauCeti.empiricalCdf` — the empirical distribution function of a finite sample;
-* `TauCeti.sampleQuantile` — the sample quantile, the left generalized inverse of
-  `TauCeti.empiricalCdf`.
+* {forward}`TauCeti.empiricalCdf` — the empirical distribution function of a finite sample;
+* {forward}`TauCeti.sampleQuantile` — the sample quantile, the left generalized inverse of
+  {forward}`TauCeti.empiricalCdf`.
 
 ## Main statements
 
-* `TauCeti.empiricalCdf_eq_card_filter_div` and `TauCeti.sampleQuantile_eq_sInf` — the defining
-  formulas of the empirical distribution function and the sample quantile;
-* `TauCeti.cdf_empiricalFiniteMeasure` — for a nonempty sample, the empirical distribution
+* {forward}`TauCeti.empiricalCdf_eq_card_filter_div` and {forward}`TauCeti.sampleQuantile_eq_sInf` —
+  the defining formulas of the empirical distribution function and the sample quantile;
+* {forward}`TauCeti.cdf_empiricalFiniteMeasure` — for a nonempty sample, the empirical distribution
   function is the distribution function of the empirical distribution;
-* `TauCeti.cdf_empiricalMeasure`, `TauCeti.cdf_empiricalMeasure_sub_one` and
-  `TauCeti.empiricalCdf_fin_eq_card_filter_range_div` — the sequence forms;
-* `TauCeti.monotone_empiricalCdf`, `TauCeti.continuousWithinAt_Ici_empiricalCdf`,
-  `TauCeti.tendsto_empiricalCdf_atBot` and `TauCeti.tendsto_empiricalCdf_atTop` — the empirical
-  distribution function of a nonempty sample is a distribution function;
-* `TauCeti.sampleQuantile_le_iff` — the Galois inequality for a nonempty sample at every level
-  `p ∈ (0, 1]`, and `TauCeti.monotoneOn_sampleQuantile` — monotonicity on `(0, 1]`;
-* `TauCeti.sampleQuantile_mem_range` and `TauCeti.sampleQuantile_eq_orderStatistic` — for a
-  nonempty sample and `p ∈ (0, 1]`, the sample `p`-quantile of `n` observations is the order
-  statistic in position `⌈n p⌉ - 1`;
-* `TauCeti.measurable_uncurry_empiricalCdf` and `TauCeti.measurable_uncurry_sampleQuantile` —
-  joint measurability in the sample and the point or level;
-* `MeasureTheory.Measure.empiricalCdf_quantile_comp` — the empirical distribution function of a
-  sample in `(0, 1)` transported by the quantile function of a law `P` is that of the sample
-  evaluated along the distribution function of `P`.
+* {forward}`TauCeti.cdf_empiricalMeasure`, {forward}`TauCeti.cdf_empiricalMeasure_sub_one` and
+  {forward}`TauCeti.empiricalCdf_fin_eq_card_filter_range_div` — the sequence forms;
+* {forward}`TauCeti.monotone_empiricalCdf`, {forward}`TauCeti.continuousWithinAt_Ici_empiricalCdf`,
+  {forward}`TauCeti.tendsto_empiricalCdf_atBot` and {forward}`TauCeti.tendsto_empiricalCdf_atTop` —
+  the empirical distribution function of a nonempty sample is a distribution function;
+* {forward}`TauCeti.sampleQuantile_le_iff` — the Galois inequality for a nonempty sample at every
+  level $`p \in (0, 1]`, and {forward}`TauCeti.monotoneOn_sampleQuantile` — monotonicity on
+  $`(0, 1]`;
+* {forward}`TauCeti.sampleQuantile_mem_range` and
+  {forward}`TauCeti.sampleQuantile_eq_orderStatistic` — for a nonempty sample and $`p \in (0, 1]`,
+  the sample $`p`-quantile of $`n` observations is the order statistic in position
+  $`\lceil n p\rceil - 1`;
+* {forward}`TauCeti.measurable_uncurry_empiricalCdf` and
+  {forward}`TauCeti.measurable_uncurry_sampleQuantile` — joint measurability in the sample and the
+  point or level;
+* {forward}`MeasureTheory.Measure.empiricalCdf_quantile_comp` — the empirical distribution function
+  of a sample in $`(0, 1)` transported by the quantile function of a law $`P` is that of the sample
+  evaluated along the distribution function of $`P`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §19.1 (p. 265)
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §19.1 (p. 265)
   for the empirical distribution function and Lemma 21.1 (p. 304) for the Galois inequality.
 -/
 
@@ -87,30 +96,33 @@ variable {κ κ' : Type*} [Fintype κ] [Fintype κ']
 
 /-! ### The empirical distribution function -/
 
-/-- The **empirical distribution function** of a finite real sample `x : κ → ℝ`: the mass
-`F̂(t)` that the empirical distribution `TauCeti.Probability.empiricalFiniteMeasure x` gives to
-`Iic t`, that is the proportion `#{i | x i ≤ t} / card κ` of observations at most `t`, counted
-with multiplicity (`TauCeti.empiricalCdf_eq_card_filter_div`).
+/-- The *empirical distribution function* of a finite real sample $`x : \kappa \to \mathbb{R}`: the
+mass $`\hat{F}(t)` that the empirical distribution
+{lean}`TauCeti.Probability.empiricalFiniteMeasure x` gives to {lean}`Iic t`, that is the proportion
+{lean}`(#{i | x i ≤ t} : ℝ) / Fintype.card κ` of observations at most {lean}`t`, counted with
+multiplicity ({forward}`TauCeti.empiricalCdf_eq_card_filter_div`).
 
 For a nonempty sample it is the distribution function of the empirical distribution
-(`TauCeti.cdf_empiricalFiniteMeasure`). For an empty sample it is the junk value `0`, whereas
-Mathlib's `ProbabilityTheory.cdf` of the zero measure is a genuine distribution function. -/
+({forward}`TauCeti.cdf_empiricalFiniteMeasure`). For an empty sample it is the junk value $`0`,
+whereas Mathlib's {name}`ProbabilityTheory.cdf` of the zero measure is a genuine distribution
+function. -/
 def empiricalCdf (x : κ → ℝ) (t : ℝ) : ℝ :=
   (empiricalFiniteMeasure x : Measure ℝ).real (Iic t)
 
-/-- The empirical distribution function is the mass of `Iic t` under the empirical distribution.
-The definition's body is not exposed, so this is the lemma downstream modules rewrite with. -/
+/-- The empirical distribution function is the mass of {lean}`Iic t` under the empirical
+distribution. The definition's body is not exposed, so this is the lemma downstream modules rewrite
+with. -/
 theorem empiricalCdf_def (x : κ → ℝ) (t : ℝ) :
     empiricalCdf x t = (empiricalFiniteMeasure x : Measure ℝ).real (Iic t) := (rfl)
 
-/-- The empirical distribution function is the proportion of observations at most `t`. -/
+/-- The empirical distribution function is the proportion of observations at most {lean}`t`. -/
 theorem empiricalCdf_eq_card_filter_div (x : κ → ℝ) (t : ℝ) :
     empiricalCdf x t = (#{i | x i ≤ t} : ℝ) / Fintype.card κ := by
   rw [empiricalCdf_def, measureReal_def,
     Probability.empiricalFiniteMeasure_apply_eq_card_filter measurableSet_Iic]
   simp [div_eq_inv_mul]
 
-/-- The empirical distribution function of an empty sample is the junk value `0`. -/
+/-- The empirical distribution function of an empty sample is the junk value $`0`. -/
 @[simp]
 theorem empiricalCdf_of_isEmpty [IsEmpty κ] (x : κ → ℝ) (t : ℝ) : empiricalCdf x t = 0 := by
   simp [empiricalCdf_def]
@@ -120,21 +132,22 @@ theorem empiricalCdf_nonneg (x : κ → ℝ) (t : ℝ) : 0 ≤ empiricalCdf x t 
   rw [empiricalCdf_def]
   exact measureReal_nonneg
 
-/-- The empirical distribution function is at most `1`. -/
+/-- The empirical distribution function is at most $`1`. -/
 theorem empiricalCdf_le_one (x : κ → ℝ) (t : ℝ) : empiricalCdf x t ≤ 1 := by
   rcases isEmpty_or_nonempty κ with hκ | hκ
   · simp
   · rw [empiricalCdf_def]
     exact measureReal_le_one
 
-/-- Two empirical distribution functions differ by at most `1`. -/
+/-- Two empirical distribution functions differ by at most $`1`. -/
 theorem abs_empiricalCdf_sub_le_one (x : κ → ℝ) (y : κ' → ℝ) (t : ℝ) :
     |empiricalCdf x t - empiricalCdf y t| ≤ 1 :=
   abs_sub_le_iff.2 ⟨by linarith [empiricalCdf_le_one x t, empiricalCdf_nonneg y t],
     by linarith [empiricalCdf_le_one y t, empiricalCdf_nonneg x t]⟩
 
-/-- Scaled by the sample size, the empirical distribution function counts the observations at
-most `t`: its value at `t` is `k / card κ`, where `k` is the number of observations at most `t`. -/
+/-- Scaled by the sample size, the empirical distribution function counts the observations at most
+{lean}`t`: its value at {lean}`t` is $`k / \operatorname{card} \kappa`, where $`k` is the number of
+observations at most {lean}`t`. -/
 theorem card_mul_empiricalCdf (x : κ → ℝ) (t : ℝ) :
     (Fintype.card κ : ℝ) * empiricalCdf x t = #{i | x i ≤ t} := by
   rcases isEmpty_or_nonempty κ with hκ | hκ
@@ -156,7 +169,7 @@ theorem empiricalCdf_eq_zero_iff {x : κ → ℝ} {t : ℝ} :
   · simp
   · simp [empiricalCdf_eq_card_filter_div, Fintype.card_ne_zero, filter_eq_empty_iff]
 
-/-- The empirical distribution function of a nonempty sample is `1` exactly above every
+/-- The empirical distribution function of a nonempty sample is $`1` exactly above every
 observation. -/
 @[simp]
 theorem empiricalCdf_eq_one_iff [Nonempty κ] {x : κ → ℝ} {t : ℝ} :
@@ -168,8 +181,8 @@ theorem empiricalCdf_eq_one_iff [Nonempty κ] {x : κ → ℝ} {t : ℝ} :
     div_eq_one_iff_eq (by exact_mod_cast Fintype.card_ne_zero), Nat.cast_inj, hcount]
 
 /-- Two samples with the same index type have the same empirical distribution function value at
-points above all their respective observations: the value is `1` for a nonempty index type and the
-junk value `0` for an empty one. -/
+points above all their respective observations: the value is $`1` for a nonempty index type and the
+junk value $`0` for an empty one. -/
 theorem empiricalCdf_eq_of_forall_le {x x' : κ → ℝ} {t t' : ℝ} (h : ∀ i, x i ≤ t)
     (h' : ∀ i, x' i ≤ t') : empiricalCdf x t = empiricalCdf x' t' := by
   rcases isEmpty_or_nonempty κ with hκ | hκ
@@ -189,28 +202,29 @@ theorem cdf_empiricalFiniteMeasure [Nonempty κ] (x : κ → ℝ) (t : ℝ) :
     cdf (empiricalFiniteMeasure x : Measure ℝ) t = empiricalCdf x t := by
   rw [cdf_eq_real, empiricalCdf_def]
 
-/-- The function form of `TauCeti.cdf_empiricalFiniteMeasure`, through which the empirical
-distribution function of a nonempty sample inherits the properties of `ProbabilityTheory.cdf`. -/
+/-- The function form of {name}`TauCeti.cdf_empiricalFiniteMeasure`, through which the empirical
+distribution function of a nonempty sample inherits the properties of {name}`ProbabilityTheory.cdf`.
+-/
 private theorem empiricalCdf_eq_cdf [Nonempty κ] (x : κ → ℝ) :
     empiricalCdf x = cdf (empiricalFiniteMeasure x : Measure ℝ) :=
   funext fun t ↦ (cdf_empiricalFiniteMeasure x t).symm
 
-/-- **Sequence form.** The empirical probability measure of the first `n + 1` terms of a real
+/-- *Sequence form.* The empirical probability measure of the first $`n + 1` terms of a real
 sequence has as distribution function the empirical distribution function of those terms. -/
 theorem cdf_empiricalMeasure (x : ℕ → ℝ) (n : ℕ) (t : ℝ) :
     cdf (empiricalMeasure x n : Measure ℝ) t = empiricalCdf (fun i : Fin (n + 1) ↦ x i) t := by
   rw [Probability.empiricalMeasure_toMeasure_eq_empiricalFiniteMeasure, cdf_empiricalFiniteMeasure]
 
-/-- **Sequence form, indexed by the sample size.** For `n > 0`, the empirical probability measure
-`empiricalMeasure x (n - 1)` of the first `n` terms of a real sequence has as distribution function
-the empirical distribution function of those terms. -/
+/-- *Sequence form, indexed by the sample size.* For $`n > 0`, the empirical probability measure
+{lean}`empiricalMeasure x (n - 1)` of the first {lean}`n` terms of a real sequence has as
+distribution function the empirical distribution function of those terms. -/
 theorem cdf_empiricalMeasure_sub_one (x : ℕ → ℝ) {n : ℕ} (hn : 0 < n) (t : ℝ) :
     cdf (empiricalMeasure x (n - 1) : Measure ℝ) t = empiricalCdf (fun i : Fin n ↦ x i) t := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hn.ne'
   exact cdf_empiricalMeasure x m t
 
-/-- **Sequence form.** The empirical distribution function of the first `n` terms of a real
-sequence is `#{i < n | x i ≤ t} / n`. -/
+/-- *Sequence form.* The empirical distribution function of the first {lean}`n` terms of a real
+sequence is {lean}`#{i < n | x i ≤ t} / n`. -/
 theorem empiricalCdf_fin_eq_card_filter_range_div (x : ℕ → ℝ) (n : ℕ) (t : ℝ) :
     empiricalCdf (fun i : Fin n ↦ x i) t = (#{i ∈ range n | x i ≤ t} : ℝ) / n := by
   have hcount : #{i : Fin n | x i ≤ t} = #{i ∈ range n | x i ≤ t} := by
@@ -228,7 +242,7 @@ theorem continuousWithinAt_Ici_empiricalCdf (x : κ → ℝ) (t : ℝ) :
   · rw [empiricalCdf_eq_cdf]
     exact (cdf _).right_continuous t
 
-/-- The empirical distribution function of any sample tends to `0` at `-∞`. -/
+/-- The empirical distribution function of any sample tends to $`0` at $`-\infty`. -/
 theorem tendsto_empiricalCdf_atBot (x : κ → ℝ) : Tendsto (empiricalCdf x) atBot (𝓝 0) := by
   rcases isEmpty_or_nonempty κ with hκ | hκ
   · have h : empiricalCdf x = fun _ ↦ 0 := funext (empiricalCdf_of_isEmpty x)
@@ -237,7 +251,7 @@ theorem tendsto_empiricalCdf_atBot (x : κ → ℝ) : Tendsto (empiricalCdf x) a
   · rw [empiricalCdf_eq_cdf]
     exact tendsto_cdf_atBot _
 
-/-- The empirical distribution function of a nonempty sample tends to `1` at `+∞`. -/
+/-- The empirical distribution function of a nonempty sample tends to $`1` at $`+\infty`. -/
 theorem tendsto_empiricalCdf_atTop [Nonempty κ] (x : κ → ℝ) :
     Tendsto (empiricalCdf x) atTop (𝓝 1) := by
   rw [empiricalCdf_eq_cdf]
@@ -266,20 +280,22 @@ theorem measurable_empiricalCdf (t : ℝ) : Measurable fun x : κ → ℝ ↦ em
 
 /-! ### The sample quantile -/
 
-/-- The **sample quantile** of a finite real sample `x : κ → ℝ` at level `p`: the quantile
-function of the empirical distribution `TauCeti.Probability.empiricalFiniteMeasure x`, that is the
-infimum `sInf {t | p ≤ empiricalCdf x t}` of the points at which the empirical distribution
-function reaches `p` (`TauCeti.sampleQuantile_eq_sInf`).
+/-- The *sample quantile* of a finite real sample $`x : \kappa \to \mathbb{R}` at level {lean}`p`:
+the quantile function of the empirical distribution
+{lean}`TauCeti.Probability.empiricalFiniteMeasure x`, that is the infimum
+{lean}`sInf {t | p ≤ empiricalCdf x t}` of the points at which the empirical distribution function
+reaches {lean}`p` ({forward}`TauCeti.sampleQuantile_eq_sInf`).
 
-For a nonempty sample at levels `p ∈ (0, 1]` this infimum is attained, so the sample quantile is
-the least such point, and it is a sample point (`TauCeti.sampleQuantile_mem_range`). At levels
-`p ≤ 0` and `1 < p` the value is the junk value `0` of `MeasureTheory.Measure.quantile`. For an
-empty sample the empirical distribution is the zero measure, whose quantile is the junk value `0`
-at every level (`MeasureTheory.Measure.quantile_zero`), even though the cumulative distribution
-function of the zero measure reaches every level `p ∈ (0, 1]` exactly on `Ici 0`. In the formula
-of `TauCeti.sampleQuantile_eq_sInf` for an empty sample, the level set
-`{t | p ≤ empiricalCdf x t}` is all of `ℝ` for `p ≤ 0` and empty otherwise, and its infimum is `0`
-as well. -/
+For a nonempty sample at levels $`p \in (0, 1]` this infimum is attained, so the sample quantile is
+the least such point, and it is a sample point ({forward}`TauCeti.sampleQuantile_mem_range`). At
+levels $`p \le 0` and $`1 < p` the value is the junk value $`0` of
+{name}`MeasureTheory.Measure.quantile`. For an empty sample the empirical distribution is the zero
+measure, whose quantile is the junk value $`0` at every level
+({name}`MeasureTheory.Measure.quantile_zero`), even though the cumulative distribution function of
+the zero measure reaches every level $`p \in (0, 1]` exactly on {lean}`Ici (0 : ℝ)`. In the formula
+of {forward}`TauCeti.sampleQuantile_eq_sInf` for an empty sample, the level set
+{lean}`{t | p ≤ empiricalCdf x t}` is all of $`\mathbb{R}` for $`p \le 0` and empty otherwise, and
+its infimum is $`0` as well. -/
 def sampleQuantile (x : κ → ℝ) (p : ℝ) : ℝ :=
   (empiricalFiniteMeasure x : Measure ℝ).quantile p
 
@@ -288,25 +304,25 @@ body is not exposed, so this is the lemma downstream modules rewrite with. -/
 theorem sampleQuantile_eq_quantile (x : κ → ℝ) (p : ℝ) :
     sampleQuantile x p = (empiricalFiniteMeasure x : Measure ℝ).quantile p := (rfl)
 
-/-- At a nonpositive level the sample quantile takes the junk value `0`. -/
+/-- At a nonpositive level the sample quantile takes the junk value $`0`. -/
 @[simp]
 theorem sampleQuantile_of_nonpos (x : κ → ℝ) {p : ℝ} (hp : p ≤ 0) : sampleQuantile x p = 0 := by
   rw [sampleQuantile_eq_quantile]
   exact Measure.quantile_of_nonpos _ hp
 
-/-- Above the level `1` the sample quantile takes the junk value `0`. -/
+/-- Above the level $`1` the sample quantile takes the junk value $`0`. -/
 @[simp]
 theorem sampleQuantile_of_one_lt (x : κ → ℝ) {p : ℝ} (hp : 1 < p) : sampleQuantile x p = 0 := by
   rw [sampleQuantile_eq_quantile]
   exact Measure.quantile_of_one_lt _ hp
 
-/-- The sample quantile of an empty sample takes the junk value `0`. -/
+/-- The sample quantile of an empty sample takes the junk value $`0`. -/
 @[simp]
 theorem sampleQuantile_of_isEmpty [IsEmpty κ] (x : κ → ℝ) (p : ℝ) : sampleQuantile x p = 0 := by
   simp [sampleQuantile_eq_quantile]
 
 /-- The sample quantile is the infimum of the points at which the empirical distribution function
-reaches the level. For an empty sample both sides are the junk value `0`. -/
+reaches the level. For an empty sample both sides are the junk value $`0`. -/
 theorem sampleQuantile_eq_sInf (x : κ → ℝ) (p : ℝ) :
     sampleQuantile x p = sInf {t | p ≤ empiricalCdf x t} := by
   rcases isEmpty_or_nonempty κ with hκ | hκ
@@ -323,8 +339,9 @@ theorem sampleQuantile_comp_equiv (e : κ' ≃ κ) (x : κ → ℝ) :
   rw [sampleQuantile_eq_quantile, sampleQuantile_eq_quantile,
     Probability.empiricalFiniteMeasure_comp_equiv]
 
-/-- For `n` observations and a level `p > 0`, the points at which the empirical distribution
-function reaches `p` form the closed ray above the order statistic in position `⌈n p⌉ - 1`. -/
+/-- For {lean}`n` observations and a level $`p > 0`, the points at which the empirical distribution
+function reaches {lean}`p` form the closed ray above the order statistic in position
+$`\lceil n p\rceil - 1`. -/
 private theorem setOf_le_empiricalCdf_eq_Ici_orderStatistic {n : ℕ} (x : Fin n → ℝ) {p : ℝ}
     (hp : 0 < p) (k : Fin n) (hk : (k : ℕ) = ⌈n * p⌉₊ - 1) :
     {t | p ≤ empiricalCdf x t} = Ici (orderStatistic k x) := by
@@ -338,11 +355,12 @@ private theorem setOf_le_empiricalCdf_eq_Ici_orderStatistic {n : ℕ} (x : Fin n
     empiricalCdf_eq_card_filter_div, Fintype.card_fin, hceil, hk]
   omega
 
-/-- **The Galois inequality.** For a nonempty sample and a level `p ∈ (0, 1]`, the sample
-`p`-quantile is at most `t` exactly when the empirical distribution function reaches `p` at `t`.
-Unlike `MeasureTheory.Measure.quantile_le_iff` for an arbitrary law, this includes the endpoint
-level `p = 1`: the empirical distribution is carried by the finite set of observations, so it
-reaches every level `p ≤ 1` (`MeasureTheory.Measure.quantile_le_iff_of_nonempty`). -/
+/-- *The Galois inequality.* For a nonempty sample and a level $`p \in (0, 1]`, the sample
+{lean}`p`-quantile is at most {lean}`t` exactly when the empirical distribution function reaches
+{lean}`p` at {lean}`t`. Unlike {name}`MeasureTheory.Measure.quantile_le_iff` for an arbitrary law,
+this includes the endpoint level $`p = 1`: the empirical distribution is carried by the finite set
+of observations, so it reaches every level $`p \le 1`
+({name}`MeasureTheory.Measure.quantile_le_iff_of_nonempty`). -/
 @[simp]
 theorem sampleQuantile_le_iff [Nonempty κ] (x : κ → ℝ) {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1)
     {t : ℝ} : sampleQuantile x p ≤ t ↔ p ≤ empiricalCdf x t := by
@@ -350,8 +368,8 @@ theorem sampleQuantile_le_iff [Nonempty κ] (x : κ → ℝ) {p : ℝ} (hp0 : 0 
     Measure.quantile_le_iff_of_nonempty _ hp0 (Measure.nonempty_setOf_le_cdf_of_ae_mem_finset _
       (Probability.ae_mem_image_empiricalFiniteMeasure x) hp1)]
 
-/-- The median of a nonempty finite sample is at most `t` exactly when at least half the
-observations are at most `t`. -/
+/-- The median of a nonempty finite sample is at most {lean}`t` exactly when at least half the
+observations are at most {lean}`t`. -/
 theorem sampleQuantile_half_le_iff [Nonempty κ] (y : κ → ℝ) (t : ℝ) :
     sampleQuantile y (1 / 2) ≤ t ↔ Fintype.card κ ≤ 2 * #{i | y i ≤ t} := by
   rw [sampleQuantile_le_iff y (by norm_num) (by norm_num), empiricalCdf_eq_card_filter_div,
@@ -359,33 +377,33 @@ theorem sampleQuantile_half_le_iff [Nonempty κ] (y : κ → ℝ) (t : ℝ) :
   push_cast
   constructor <;> intro h <;> linarith
 
-/-- The set-level form of the Galois inequality `TauCeti.sampleQuantile_le_iff`: at a level
-`p ∈ (0, 1]`, the empirical distribution function of a nonempty sample reaches `p` exactly on the
-closed ray above the sample quantile. -/
+/-- The set-level form of the Galois inequality {name}`TauCeti.sampleQuantile_le_iff`: at a level
+$`p \in (0, 1]`, the empirical distribution function of a nonempty sample reaches {lean}`p` exactly
+on the closed ray above the sample quantile. -/
 theorem setOf_le_empiricalCdf_eq_Ici [Nonempty κ] (x : κ → ℝ) {p : ℝ} (hp0 : 0 < p)
     (hp1 : p ≤ 1) : {t | p ≤ empiricalCdf x t} = Ici (sampleQuantile x p) :=
   Set.ext fun _ ↦ (sampleQuantile_le_iff x hp0 hp1).symm
 
-/-- The strict form of the Galois inequality `TauCeti.sampleQuantile_le_iff`: for a nonempty
-sample and a level `p ∈ (0, 1]`, a point lies below the sample quantile exactly when the empirical
-distribution function there is below `p`. -/
+/-- The strict form of the Galois inequality {name}`TauCeti.sampleQuantile_le_iff`: for a nonempty
+sample and a level $`p \in (0, 1]`, a point lies below the sample quantile exactly when the
+empirical distribution function there is below {lean}`p`. -/
 @[simp]
 theorem lt_sampleQuantile_iff [Nonempty κ] (x : κ → ℝ) {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1)
     {t : ℝ} : t < sampleQuantile x p ↔ empiricalCdf x t < p := by
   simpa only [not_le] using (sampleQuantile_le_iff x hp0 hp1 (t := t)).not
 
 /-- The empirical distribution function of a nonempty sample reaches the level at the sample
-quantile, at every level `p ≤ 1`. -/
+quantile, at every level $`p \le 1`. -/
 theorem le_empiricalCdf_sampleQuantile [Nonempty κ] (x : κ → ℝ) {p : ℝ} (hp1 : p ≤ 1) :
     p ≤ empiricalCdf x (sampleQuantile x p) := by
   rcases le_or_gt p 0 with hp0 | hp0
   · exact hp0.trans (empiricalCdf_nonneg x _)
   · exact (sampleQuantile_le_iff x hp0 hp1).1 le_rfl
 
-/-- The sample quantile is monotone in the level on `(0, 1]`, the endpoint level `1` included.
-`MeasureTheory.Measure.monotoneOn_quantile` for an arbitrary law only covers `(0, 1)`; this is the
-case of `MeasureTheory.Measure.monotoneOn_quantile_of_nonempty` for a law carried by a finite
-set. -/
+/-- The sample quantile is monotone in the level on $`(0, 1]`, the endpoint level $`1` included.
+{name}`MeasureTheory.Measure.monotoneOn_quantile` for an arbitrary law only covers $`(0, 1)`; this
+is the case of {name}`MeasureTheory.Measure.monotoneOn_quantile_of_nonempty` for a law carried by a
+finite set. -/
 theorem monotoneOn_sampleQuantile (x : κ → ℝ) : MonotoneOn (sampleQuantile x) (Ioc 0 1) := by
   rcases isEmpty_or_nonempty κ with hκ | hκ
   · intro p _ q _ _
@@ -395,7 +413,7 @@ theorem monotoneOn_sampleQuantile (x : κ → ℝ) : MonotoneOn (sampleQuantile 
       ⟨hp.1, Measure.nonempty_setOf_le_cdf_of_ae_mem_finset _
         (Probability.ae_mem_image_empiricalFiniteMeasure x) hp.2⟩
 
-/-- At a level `p ∈ (0, 1]` the sample quantile of a nonempty sample is one of the
+/-- At a level $`p \in (0, 1]` the sample quantile of a nonempty sample is one of the
 observations. -/
 theorem sampleQuantile_mem_range [Nonempty κ] (x : κ → ℝ) {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1) :
     sampleQuantile x p ∈ range x := by
@@ -403,9 +421,9 @@ theorem sampleQuantile_mem_range [Nonempty κ] (x : κ → ℝ) {p : ℝ} (hp0 :
     (Probability.ae_mem_image_empiricalFiniteMeasure x) ⟨hp0, hp1⟩)
   exact ⟨i, hi.trans (sampleQuantile_eq_quantile x p).symm⟩
 
-/-- **The sample quantile is an order statistic.** For `n > 0` observations and a level
-`p ∈ (0, 1]`, the sample `p`-quantile is the order statistic in position `⌈n p⌉ - 1` (counted
-from `0`). -/
+/-- *The sample quantile is an order statistic.* For $`n > 0` observations and a level
+$`p \in (0, 1]`, the sample {lean}`p`-quantile is the order statistic in position
+$`\lceil n p\rceil - 1` (counted from $`0`). -/
 theorem sampleQuantile_eq_orderStatistic {n : ℕ} [NeZero n] (x : Fin n → ℝ) {p : ℝ} (hp0 : 0 < p)
     (hp1 : p ≤ 1) :
     sampleQuantile x p = orderStatistic ⟨⌈n * p⌉₊ - 1,
@@ -449,12 +467,16 @@ open TauCeti
 
 variable {κ : Type*} [Fintype κ]
 
-/-- The empirical distribution function of a sample in `(0, 1)` transported by the quantile
-function of `P` is the empirical distribution function of the sample, evaluated along the
-distribution function of `P`.
+/-- The empirical distribution function of a sample in $`(0, 1)` transported by the quantile
+function of {lean}`P` is the empirical distribution function of the sample, evaluated along the
+distribution function of {lean}`P`.
 
 Adapted from B. Braams, [lean-CKSD](https://github.com/bjbraams/lean-CKSD),
-`CKSD/Nonparametric/GoodnessOfFit.lean`, `CKSD.finiteEmpiricalCDF_quantile_comp`. -/
+[CKSD/Nonparametric/GoodnessOfFit.lean][GoodnessOfFit], the source's lemma
+[finiteEmpiricalCDF\_quantile\_comp][GoodnessOfFit-248].
+
+[GoodnessOfFit]: https://github.com/bjbraams/lean-CKSD/blob/9ac221fcdce21d6abe2d22c716ee7b791e01cf31/CKSD/Nonparametric/GoodnessOfFit.lean
+[GoodnessOfFit-248]: https://github.com/bjbraams/lean-CKSD/blob/9ac221fcdce21d6abe2d22c716ee7b791e01cf31/CKSD/Nonparametric/GoodnessOfFit.lean#L248 -/
 theorem empiricalCdf_quantile_comp (P : Measure ℝ) {u : κ → ℝ} (hu : ∀ i, u i ∈ Ioo (0 : ℝ) 1)
     (t : ℝ) :
     empiricalCdf (fun i ↦ P.quantile (u i)) t = empiricalCdf u (cdf P t) := by

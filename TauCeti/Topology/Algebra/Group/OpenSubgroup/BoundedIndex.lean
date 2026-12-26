@@ -9,13 +9,16 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import Mathlib.GroupTheory.Coset.Card
 import Mathlib.Topology.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Groups with finitely many open subgroups of bounded index
 
-Let `G` be a group with a topology, with only finitely many open subgroups of finite index at most
-`n`. Then there are only finitely many continuous homomorphisms from `G` to a finite discrete
-group `Q` with `#Q ≤ n`. The property passes to open subgroups of finite index.
+Let $`G` be a group with a topology, with only finitely many open subgroups of finite index at most
+$`n`. Then there are only finitely many continuous homomorphisms from $`G` to a finite discrete
+group $`Q` with $`\#Q \le n`. The property passes to open subgroups of finite index.
 
 For the Galois group of the maximal extension of a number field unramified outside a finite set
 of places, Hermite's theorem gives this property. The homomorphism and subgroup results yield
@@ -24,11 +27,11 @@ also gives a finiteness bound for open subgroups of the domain containing the ke
 
 ## Main results
 
-* `TauCeti.finite_continuousMonoidHom_of_finite_setOf_isOpen_index_le`: finitely many open
-  subgroups of index at most `#Q` give finitely many continuous homomorphisms to `Q`.
-* `TauCeti.finite_setOf_isOpen_index_le_of_isOpen`: the property passes to an open subgroup of
-  finite index.
-* `MonoidHom.finite_setOf_isOpen_index_le_ker_le`: an open surjection pulls bounded-index
+* {forward}`TauCeti.finite_continuousMonoidHom_of_finite_setOf_isOpen_index_le`: finitely many open
+  subgroups of index at most $`\#Q` give finitely many continuous homomorphisms to $`Q`.
+* {forward}`TauCeti.finite_setOf_isOpen_index_le_of_isOpen`: the property passes to an open subgroup
+  of finite index.
+* {forward}`MonoidHom.finite_setOf_isOpen_index_le_ker_le`: an open surjection pulls bounded-index
   finiteness back to open subgroups containing its kernel.
 -/
 
@@ -38,9 +41,9 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- **Finitely many continuous homomorphisms to a finite group.** If a group `G` with a topology has
-only finitely many open subgroups of finite index at most `#Q`, then there are only finitely many
-continuous homomorphisms from `G` to the finite discrete group `Q`. -/
+/-- *Finitely many continuous homomorphisms to a finite group.* If a group {lean}`G` with a topology
+has only finitely many open subgroups of finite index at most $`\#Q`, then there are only finitely
+many continuous homomorphisms from {lean}`G` to the finite discrete group {lean}`Q`. -/
 theorem finite_continuousMonoidHom_of_finite_setOf_isOpen_index_le {Q : Type*} [Group Q]
     [TopologicalSpace Q] [DiscreteTopology Q] [Finite Q]
     (h : {H : Subgroup G | IsOpen (H : Set G) ∧ H.FiniteIndex ∧ H.index ≤ Nat.card Q}.Finite) :
@@ -66,9 +69,10 @@ theorem finite_continuousMonoidHom_of_finite_setOf_isOpen_index_le {Q : Type*} [
   · ext g
     exact congrFun hχ (g : G ⧸ N)
 
-/-- **Open subgroups of bounded index of an open subgroup.** Let `V` be an open subgroup of finite
-index of `G`. If `G` has only finitely many open subgroups of finite index at most `[G : V] * n`,
-then `V` has only finitely many open subgroups of finite index at most `n`. -/
+/-- *Open subgroups of bounded index of an open subgroup.* Let {lean}`V` be an open subgroup of
+finite index of {lean}`G`. If {lean}`G` has only finitely many open subgroups of finite index at
+most $`[G : V] \cdot n`, then {lean}`V` has only finitely many open subgroups of finite index at
+most {lean}`n`. -/
 theorem finite_setOf_isOpen_index_le_of_isOpen {V : Subgroup G} (hV : IsOpen (V : Set G))
     [V.FiniteIndex] (n : ℕ)
     (h : {W : Subgroup G | IsOpen (W : Set G) ∧ W.FiniteIndex ∧ W.index ≤ V.index * n}.Finite) :

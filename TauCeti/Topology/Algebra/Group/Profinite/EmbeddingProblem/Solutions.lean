@@ -8,14 +8,17 @@ module
 import Mathlib.Algebra.Group.Shrink
 public import TauCeti.Topology.Algebra.Group.Generation.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.PGroupKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting and finiteness for finite embedding problems
 
-The finite groups in an embedding problem can be moved to the universe of its source.
-Consequently `HasPGroupSolutions` lifts open-kernel maps through finite surjections in
-arbitrary universes. Finiteness of the solution set additionally follows from topological
-finite generation of the source.
+The finite groups in an embedding problem can be moved to the universe of its source. Consequently
+{forward_lean (ns := TauCeti.IsTopologicallyFinitelyGenerated)}`HasPGroupSolutions` lifts
+open-kernel maps through finite surjections in arbitrary universes. Finiteness of the solution set
+additionally follows from topological finite generation of the source.
 -/
 
 public section
@@ -26,7 +29,7 @@ universe u v w
 
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- Solvability with `p`-group kernel applies to finite target groups in any universe. -/
+/-- Solvability with {lean}`p`-group kernel applies to finite target groups in any universe. -/
 theorem HasPGroupSolutions.exists_isSolution (hG : HasPGroupSolutions p G)
     (P : FiniteEmbeddingProblem.{u, v, w} G) (hP : IsPGroup p P.α.ker) :
     ∃ β : G →* P.E, P.IsSolution β := by
@@ -60,7 +63,7 @@ theorem HasPGroupSolutions.exists_isSolution (hG : HasPGroupSolutions p G)
     simp only [P', α, π, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at h
     exact eQ.symm.injective h
 
-/-- An open-kernel map lifts through a finite surjection whose kernel is a `p`-group. -/
+/-- An open-kernel map lifts through a finite surjection whose kernel is a {lean}`p`-group. -/
 theorem HasPGroupSolutions.exists_comp_eq (hG : HasPGroupSolutions p G)
     {E : Type v} [Group E] [Finite E] {F : Type w} [Group F]
     (φ : E →* F) (hφ : Function.Surjective φ) (hker : IsPGroup p φ.ker)

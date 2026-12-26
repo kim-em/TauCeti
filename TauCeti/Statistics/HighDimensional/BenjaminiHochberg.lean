@@ -8,38 +8,41 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Nat.Find
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Benjamini–Hochberg count
 
-For p-values `p : Fin m → ℝ` and a level `α`, the Benjamini–Hochberg count is the largest
-`k ≤ m` such that at least `k` of the p-values are at most `k α / m` (Dickhaus, Def 5.6). The
-Benjamini–Hochberg procedure rejects the hypotheses whose p-values are at most `k α / m` for this
-`k`.
+For p-values $`p : \operatorname{Fin}(m) \to \mathbb{R}` and a level $`\alpha`, the
+Benjamini–Hochberg count is the largest $`k \le m` such that at least $`k` of the p-values are at
+most $`k \alpha / m` (Dickhaus, Def 5.6). The Benjamini–Hochberg procedure rejects the hypotheses
+whose p-values are at most $`k \alpha / m` for this $`k`.
 
 ## Main definitions
 
-* `TauCeti.benjaminiHochbergCount p α`: the Benjamini–Hochberg count.
+* {forward_lean}`TauCeti.benjaminiHochbergCount p α`: the Benjamini–Hochberg count.
 
 ## Main results
 
-* `TauCeti.benjaminiHochbergCount_le`: the count is at most `m`.
-* `TauCeti.benjaminiHochbergCount_comp_perm`: the count does not depend on the order of the
+* {forward}`TauCeti.benjaminiHochbergCount_le`: the count is at most $`m`.
+* {forward}`TauCeti.benjaminiHochbergCount_comp_perm`: the count does not depend on the order of the
   p-values.
-* `TauCeti.le_benjaminiHochbergCount`, `TauCeti.benjaminiHochbergCount_le_iff`: lower bounds
-  from a qualifying `k`, and upper bounds from the failure of every larger `j`.
-* `TauCeti.benjaminiHochbergCount_right_monotone`: the count is monotone in `α`.
-* `TauCeti.benjaminiHochbergCount_left_antitone`: the count is antitone in the p-values.
-* `TauCeti.card_filter_eq_benjaminiHochbergCount`: for `0 ≤ α`, exactly `k` p-values are at
-  most `k α / m`, where `k` is the count, so the procedure rejects exactly `k` hypotheses. For
-  negative `α` there can be more.
+* {forward}`TauCeti.le_benjaminiHochbergCount`, {forward}`TauCeti.benjaminiHochbergCount_le_iff`:
+  lower bounds from a qualifying $`k`, and upper bounds from the failure of every larger $`j`.
+* {forward}`TauCeti.benjaminiHochbergCount_right_monotone`: the count is monotone in $`\alpha`.
+* {forward}`TauCeti.benjaminiHochbergCount_left_antitone`: the count is antitone in the p-values.
+* {forward}`TauCeti.card_filter_eq_benjaminiHochbergCount`: for $`0 \le \alpha`, exactly $`k`
+  p-values are at most $`k \alpha / m`, where $`k` is the count, so the procedure rejects exactly
+  $`k` hypotheses. For negative $`\alpha` there can be more.
 
 ## References
 
-* T. Dickhaus, *Simultaneous Statistical Inference*, Springer, 2014, Def 5.6 (p. 80).
+* T. Dickhaus, _Simultaneous Statistical Inference_, Springer, 2014, Def 5.6 (p. 80).
 
-The definition is adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Nonparametric/Basic.lean`; the proofs are new.
+The definition is adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`),
+file CKSD/Nonparametric/Basic.lean; the proofs are new.
 -/
 
 public section
@@ -50,17 +53,18 @@ namespace TauCeti
 
 variable {m : ℕ}
 
-/-- The Benjamini–Hochberg count of the p-values `p` at level `α`: the largest `k ≤ m` such that
-at least `k` of the p-values are at most `k α / m`. It is `0` when no `k ≥ 1` qualifies. -/
+/-- The Benjamini–Hochberg count of the p-values {lean}`p` at level {lean}`α`: the largest
+$`k \le m` such that at least $`k` of the p-values are at most $`k \alpha / m`. It is $`0` when no
+$`k \ge 1` qualifies. -/
 noncomputable def benjaminiHochbergCount (p : Fin m → ℝ) (α : ℝ) : ℕ :=
   Nat.findGreatest (fun k ↦ k ≤ #{i | p i ≤ k * α / m}) m
 
-/-- The Benjamini–Hochberg count is the largest qualifying `k ≤ m`. -/
+/-- The Benjamini–Hochberg count is the largest qualifying $`k \le m`. -/
 theorem benjaminiHochbergCount_def (p : Fin m → ℝ) (α : ℝ) :
     benjaminiHochbergCount p α = Nat.findGreatest (fun k ↦ k ≤ #{i | p i ≤ k * α / m}) m :=
   (rfl)
 
-/-- Every `k` such that at least `k` p-values are at most `k α / m` is at most the
+/-- Every {lean}`k` such that at least {lean}`k` p-values are at most $`k \alpha / m` is at most the
 Benjamini–Hochberg count. -/
 theorem le_benjaminiHochbergCount (p : Fin m → ℝ) (α : ℝ) {k : ℕ}
     (h : k ≤ #{i | p i ≤ k * α / m}) : k ≤ benjaminiHochbergCount p α :=
@@ -71,7 +75,7 @@ theorem le_benjaminiHochbergCount (p : Fin m → ℝ) (α : ℝ) {k : ℕ}
 theorem benjaminiHochbergCount_le (p : Fin m → ℝ) (α : ℝ) : benjaminiHochbergCount p α ≤ m :=
   Nat.findGreatest_le m
 
-/-- The Benjamini–Hochberg count of no p-values is `0`. -/
+/-- The Benjamini–Hochberg count of no p-values is $`0`. -/
 @[simp]
 theorem benjaminiHochbergCount_fin_zero (p : Fin 0 → ℝ) (α : ℝ) : benjaminiHochbergCount p α = 0 :=
   Nat.le_zero.1 (benjaminiHochbergCount_le p α)
@@ -84,22 +88,23 @@ theorem benjaminiHochbergCount_comp_perm (p : Fin m → ℝ) (α : ℝ) (σ : Eq
   funext k
   rw [card_equiv σ (t := {i | p i ≤ k * α / m}) fun i ↦ by simp]
 
-/-- At least `k` p-values are at most `k α / m`, where `k` is the Benjamini–Hochberg count. -/
+/-- At least $`k` p-values are at most $`k \alpha / m`, where $`k` is the Benjamini–Hochberg count.
+-/
 @[grind! .]
 theorem benjaminiHochbergCount_le_card_filter (p : Fin m → ℝ) (α : ℝ) :
     benjaminiHochbergCount p α ≤ #{i | p i ≤ benjaminiHochbergCount p α * α / m} :=
   Nat.findGreatest_spec (P := fun k ↦ k ≤ #{i | p i ≤ k * α / m}) (Nat.zero_le m)
     (Nat.zero_le _)
 
-/-- The Benjamini–Hochberg count is at most `k` iff every `j > k` fails to qualify: fewer than
-`j` p-values are at most `j α / m`. -/
+/-- The Benjamini–Hochberg count is at most {lean}`k` iff every $`j > k` fails to qualify: fewer
+than $`j` p-values are at most $`j \alpha / m`. -/
 theorem benjaminiHochbergCount_le_iff (p : Fin m → ℝ) (α : ℝ) {k : ℕ} :
     benjaminiHochbergCount p α ≤ k ↔ ∀ j, k < j → #{i | p i ≤ j * α / m} < j := by
   refine ⟨fun h j hj ↦ lt_of_not_ge fun hq ↦ ?_, fun h ↦ le_of_not_gt fun hk ↦ ?_⟩
   · exact absurd ((le_benjaminiHochbergCount p α hq).trans h) (not_le.2 hj)
   · exact absurd (benjaminiHochbergCount_le_card_filter p α) (not_le.2 (h _ hk))
 
-/-- The Benjamini–Hochberg count is monotone in the level `α`. -/
+/-- The Benjamini–Hochberg count is monotone in the level $`\alpha`. -/
 theorem benjaminiHochbergCount_right_monotone (p : Fin m → ℝ) :
     Monotone (benjaminiHochbergCount p) := by
   intro α α' hαα'
@@ -118,8 +123,9 @@ theorem benjaminiHochbergCount_left_antitone (α : ℝ) :
   exact Nat.findGreatest_mono_left (fun k hk ↦
     hk.trans (card_le_card (monotone_filter_right _ fun i _ hi ↦ (hpq i).trans hi))) m
 
-/-- For a nonnegative level `α`, exactly `k` p-values are at most `k α / m`, where `k` is the
-Benjamini–Hochberg count: the Benjamini–Hochberg procedure rejects exactly `k` hypotheses. -/
+/-- For a nonnegative level {lean}`α`, exactly $`k` p-values are at most $`k \alpha / m`, where $`k`
+is the Benjamini–Hochberg count: the Benjamini–Hochberg procedure rejects exactly $`k` hypotheses.
+-/
 theorem card_filter_eq_benjaminiHochbergCount (p : Fin m → ℝ) {α : ℝ} (hα : 0 ≤ α) :
     #{i | p i ≤ benjaminiHochbergCount p α * α / m} = benjaminiHochbergCount p α := by
   set k := benjaminiHochbergCount p α

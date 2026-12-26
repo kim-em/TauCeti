@@ -11,46 +11,60 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Homeomorph.TransferInstance
 public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of the Heisenberg group
 
-For a topological ring `R`, the Heisenberg group `HeisenbergGroup R` of triples `(x, y, z)` with
-`(x, y, z) * (x', y', z') = (x + x', y + y', z + z' + x * y')` carries the product topology of
-`R × R × R`, transported along the coordinate equivalence `HeisenbergGroup.equivProd`. The group
-law and the inversion are polynomial in the coordinates, so this makes the Heisenberg group a
-topological group. Compactness, Hausdorffness and total disconnectedness pass from `R` to the
-Heisenberg group through the coordinate homeomorphism.
+For a topological ring $`R`, the Heisenberg group
+{forward_lean (ns := TauCeti.HeisenbergGroup)}`HeisenbergGroup R` of triples $`(x, y, z)` with
+$`(x, y, z) \cdot (x', y', z') = (x + x', y + y', z + z' + x \cdot y')` carries the product topology
+of $`R \times R \times R`, transported along the coordinate equivalence
+{name (full := TauCeti.HeisenbergGroup.equivProd)}`HeisenbergGroup.equivProd`. The group law and the
+inversion are polynomial in the coordinates, so this makes the Heisenberg group a topological group.
+Compactness, Hausdorffness and total disconnectedness pass from $`R` to the Heisenberg group through
+the coordinate homeomorphism.
 
-Over the `p`-adic integers this is a compact, totally disconnected group of nilpotency class two;
-it is pro-`p` by `TauCeti.HeisenbergGroup.isProP_padicInt`, and it detects the commutators of two
-generators of a free pro-`p` group. What makes the detection work is that, over any Hausdorff
-topological ring, the closed lower central series of the Heisenberg group stops at `γ_2 = 1`.
+Over the $`p`-adic integers this is a compact, totally disconnected group of nilpotency class two;
+it is pro-$`p` by
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.Heisenberg")}`TauCeti.HeisenbergGroup.isProP_padicInt`,
+and it detects the commutators of two generators of a free pro-$`p` group. What makes the detection
+work is that, over any Hausdorff topological ring, the closed lower central series of the Heisenberg
+group stops at $`\gamma_2 = 1`.
 
 ## Main definitions
 
-* `TauCeti.HeisenbergGroup.instTopologicalSpace`: the topology induced from `R × R × R`.
-* `TauCeti.HeisenbergGroup.homeomorphProd`: the coordinate equivalence as a homeomorphism
-  `HeisenbergGroup R ≃ₜ R × R × R`.
-* `TauCeti.HeisenbergGroup.intLattice`: the integer Heisenberg subgroup `H(ℤ) ≤ H(ℝ)`, identified
-  with `HeisenbergGroup ℤ` by `TauCeti.HeisenbergGroup.intLatticeEquiv`.
+* {forward}`TauCeti.HeisenbergGroup.instTopologicalSpace`: the topology induced from
+  $`R \times R \times R`.
+* {forward}`TauCeti.HeisenbergGroup.homeomorphProd`: the coordinate equivalence as a homeomorphism
+  $`\operatorname{HeisenbergGroup}(R) \simeq_{t} R \times R \times R`.
+* {forward}`TauCeti.HeisenbergGroup.intLattice`: the integer Heisenberg subgroup
+  $`H(\mathbb{Z}) \le H(\mathbb{R})`, identified with
+  {forward_lean (ns := TauCeti.HeisenbergGroup)}`HeisenbergGroup ℤ` by
+  {forward}`TauCeti.HeisenbergGroup.intLatticeEquiv`.
 
 ## Main results
 
-* `TauCeti.HeisenbergGroup.continuous_x`, `continuous_y`, `continuous_z`: the coordinates are
+* {forward}`TauCeti.HeisenbergGroup.continuous_x`,
+  {forward (full := TauCeti.HeisenbergGroup.continuous_y)}`continuous_y`,
+  {forward (full := TauCeti.HeisenbergGroup.continuous_z)}`continuous_z`: the coordinates are
   continuous.
-* `TauCeti.HeisenbergGroup.continuous_iff`: a map into the Heisenberg group is continuous exactly
-  when its three coordinates are.
-* `TauCeti.HeisenbergGroup.continuous_map`: a continuous ring homomorphism induces a continuous
-  homomorphism of Heisenberg groups.
-* The instances `IsTopologicalGroup`, `CompactSpace`, `T2Space`, `DiscreteTopology` and
-  `TotallyDisconnectedSpace` on `HeisenbergGroup R`, inherited from `R`.
-* `TauCeti.HeisenbergGroup.isClosed_zAxis`: over a Hausdorff ring the `z`-axis is closed.
-* `TauCeti.HeisenbergGroup.closedLowerCentralSeries_one_le_zAxis`,
-  `TauCeti.HeisenbergGroup.closedLowerCentralSeries_two_eq_bot`: over a Hausdorff topological
-  ring, `γ_1` of the closed lower central series lies in the `z`-axis and `γ_2` is trivial.
-* `TauCeti.HeisenbergGroup.instDiscreteTopologyIntLattice`: `H(ℤ)` is a discrete subgroup of
-  `H(ℝ)`.
+* {forward}`TauCeti.HeisenbergGroup.continuous_iff`: a map into the Heisenberg group is continuous
+  exactly when its three coordinates are.
+* {forward}`TauCeti.HeisenbergGroup.continuous_map`: a continuous ring homomorphism induces a
+  continuous homomorphism of Heisenberg groups.
+* The instances {name}`IsTopologicalGroup`, {name}`CompactSpace`, {name}`T2Space`,
+  {name}`DiscreteTopology` and {name}`TotallyDisconnectedSpace` on
+  {forward_lean (ns := TauCeti.HeisenbergGroup)}`HeisenbergGroup R`, inherited from $`R`.
+* {forward}`TauCeti.HeisenbergGroup.isClosed_zAxis`: over a Hausdorff ring the $`z`-axis is closed.
+* {forward}`TauCeti.HeisenbergGroup.closedLowerCentralSeries_one_le_zAxis`,
+  {forward}`TauCeti.HeisenbergGroup.closedLowerCentralSeries_two_eq_bot`: over a Hausdorff
+  topological ring, $`\gamma_1` of the closed lower central series lies in the $`z`-axis and
+  $`\gamma_2` is trivial.
+* {forward}`TauCeti.HeisenbergGroup.instDiscreteTopologyIntLattice`: $`H(\mathbb{Z})` is a discrete
+  subgroup of $`H(\mathbb{R})`.
 -/
 
 public section
@@ -61,12 +75,12 @@ namespace HeisenbergGroup
 
 variable {R : Type*} [TopologicalSpace R]
 
-/-- The topology on the Heisenberg group over a topological space `R`: the product topology of
-`R × R × R`, pulled back along the coordinate equivalence. -/
+/-- The topology on the Heisenberg group over a topological space {lean}`R`: the product topology of
+$`R \times R \times R`, pulled back along the coordinate equivalence. -/
 instance instTopologicalSpace : TopologicalSpace (HeisenbergGroup R) :=
   equivProd.topologicalSpace
 
-/-- The coordinate equivalence `HeisenbergGroup R ≃ R × R × R` is a homeomorphism. -/
+/-- The coordinate equivalence {lean}`HeisenbergGroup R ≃ R × R × R` is a homeomorphism. -/
 def homeomorphProd : HeisenbergGroup R ≃ₜ R × R × R :=
   equivProd.homeomorph
 
@@ -80,19 +94,19 @@ theorem homeomorphProd_symm_apply (a : R × R × R) :
     homeomorphProd.symm a = ⟨a.1, a.2.1, a.2.2⟩ :=
   equivProd_symm_apply a
 
-/-- The `x` coordinate is continuous for the transported product topology. -/
+/-- The {name}`x` coordinate is continuous for the transported product topology. -/
 @[continuity, fun_prop]
 theorem continuous_x : Continuous (x : HeisenbergGroup R → R) :=
   (continuous_fst.comp homeomorphProd.continuous).congr fun _ ↦ by
     simp only [Function.comp_apply, homeomorphProd_apply]
 
-/-- The `y` coordinate is continuous for the transported product topology. -/
+/-- The {name}`y` coordinate is continuous for the transported product topology. -/
 @[continuity, fun_prop]
 theorem continuous_y : Continuous (y : HeisenbergGroup R → R) :=
   (continuous_fst.comp (continuous_snd.comp homeomorphProd.continuous)).congr fun _ ↦ by
     simp only [Function.comp_apply, homeomorphProd_apply]
 
-/-- The `z` coordinate is continuous for the transported product topology. -/
+/-- The {name}`z` coordinate is continuous for the transported product topology. -/
 @[continuity, fun_prop]
 theorem continuous_z : Continuous (z : HeisenbergGroup R → R) :=
   (continuous_snd.comp (continuous_snd.comp homeomorphProd.continuous)).congr fun _ ↦ by
@@ -142,7 +156,7 @@ section ClosedLowerCentralSeries
 variable [Ring R] [IsTopologicalRing R] [T2Space R]
 
 omit [IsTopologicalRing R] in
-/-- The `z`-axis of the Heisenberg group over a ring with a Hausdorff topology is closed. -/
+/-- The {name}`z`-axis of the Heisenberg group over a ring with a Hausdorff topology is closed. -/
 theorem isClosed_zAxis :
     IsClosed ((zAxis : Subgroup (HeisenbergGroup R)) : Set (HeisenbergGroup R)) := by
   have h : ((zAxis : Subgroup (HeisenbergGroup R)) : Set (HeisenbergGroup R)) =
@@ -153,8 +167,8 @@ theorem isClosed_zAxis :
   exact (isClosed_eq continuous_x continuous_const).inter
     (isClosed_eq continuous_y continuous_const)
 
-/-- The first term `γ_1` of the closed lower central series of the Heisenberg group over a
-Hausdorff topological ring lies in the `z`-axis. -/
+/-- The first term $`\gamma_1` of the closed lower central series of the Heisenberg group over a
+Hausdorff topological ring lies in the {name}`z`-axis. -/
 theorem closedLowerCentralSeries_one_le_zAxis :
     closedLowerCentralSeries (HeisenbergGroup R) 1 ≤ zAxis := by
   rw [closedLowerCentralSeries_one]
@@ -162,7 +176,7 @@ theorem closedLowerCentralSeries_one_le_zAxis :
     (Subgroup.commutator_le.mpr fun a _ b _ ↦ commutatorElement_mem_zAxis a b) isClosed_zAxis
 
 /-- The closed lower central series of the Heisenberg group over a Hausdorff topological ring
-stops at `γ_2 = 1`. -/
+stops at $`\gamma_2 = 1`. -/
 theorem closedLowerCentralSeries_two_eq_bot :
     closedLowerCentralSeries (HeisenbergGroup R) 2 = ⊥ := by
   rw [closedLowerCentralSeries_succ, eq_bot_iff]
@@ -177,22 +191,24 @@ section IntLattice
 
 open Set
 
-/-- The **integer Heisenberg group** `H(ℤ)`, as a subgroup of the real Heisenberg group. -/
+/-- The *integer Heisenberg group* $`H(\mathbb{Z})`, as a subgroup of the real Heisenberg group. -/
 def intLattice : Subgroup (HeisenbergGroup ℝ) :=
   (map (Int.castRingHom ℝ)).range
 
-/-- An element of `H(ℝ)` lies in `H(ℤ)` exactly when its three coordinates are integers. -/
+/-- An element of $`H(\mathbb{R})` lies in $`H(\mathbb{Z})` exactly when its three coordinates are
+integers. -/
 theorem mem_intLattice {g : HeisenbergGroup ℝ} :
     g ∈ intLattice ↔ ∃ a b c : ℤ, g = ⟨a, b, c⟩ := by
   simp only [intLattice, MonoidHom.mem_range, map_apply, eq_intCast]
   exact ⟨fun ⟨n, hn⟩ ↦ ⟨n.x, n.y, n.z, hn.symm⟩, fun ⟨a, b, c, h⟩ ↦ ⟨⟨a, b, c⟩, h.symm⟩⟩
 
-/-- The integer Heisenberg group `HeisenbergGroup ℤ` is isomorphic to its image `H(ℤ)` in
-`H(ℝ)`. -/
+/-- The integer Heisenberg group {lean}`HeisenbergGroup ℤ` is isomorphic to its image
+$`H(\mathbb{Z})` in $`H(\mathbb{R})`. -/
 noncomputable def intLatticeEquiv : HeisenbergGroup ℤ ≃* intLattice :=
   MonoidHom.ofInjective (map_injective (Int.castRingHom ℝ).injective_int)
 
-/-- The isomorphism `HeisenbergGroup ℤ ≃* H(ℤ)` casts each coordinate to `ℝ`. -/
+/-- The isomorphism $`\operatorname{HeisenbergGroup}(\mathbb{Z}) \simeq_{*} H(\mathbb{Z})` casts
+each coordinate to $`\mathbb{R}`. -/
 @[simp]
 theorem intLatticeEquiv_apply (n : HeisenbergGroup ℤ) :
     (intLatticeEquiv n : HeisenbergGroup ℝ) = map (Int.castRingHom ℝ) n :=

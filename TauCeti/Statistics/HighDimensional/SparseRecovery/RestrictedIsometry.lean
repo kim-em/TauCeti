@@ -8,40 +8,47 @@ module
 public import TauCeti.Analysis.Matrix.RestrictedIsometry
 public import TauCeti.Statistics.HighDimensional.SparseRecovery.Nullspace
 import TauCeti.Analysis.InnerProductSpace.Euclidean.DecreasingBlocks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From the restricted isometry property to the restricted nullspace property
 
-If `n^{-1/2} X` has the restricted isometry property of order `2s` with a constant `δ < 1/3`,
-then `X` has the restricted nullspace property with respect to every set `S` of at most `s`
-coordinates (Wainwright, Prop 7.11). The proof sorts the coordinates of a kernel vector `v` by
-decreasing absolute value and cuts them into blocks `B₀, B₁, …` of `s` coordinates. Restricted
-orthogonality of the leading block against the others gives `(1 - δ) ‖v_{B₀}‖ ≤ δ ∑ₖ ‖v_{Bₖ₊₁}‖`
-(`Matrix.HasRIP.one_sub_mul_norm_le`); each block is dominated by the average of the preceding
-one, so `∑ₖ ‖v_{Bₖ₊₁}‖ ≤ ‖v‖₁ / √s`; and `‖v_S‖₁ ≤ ‖v_{B₀}‖₁ ≤ √s ‖v_{B₀}‖`. Together,
-`(1 - δ) ‖v_S‖₁ ≤ δ ‖v‖₁`, which for `δ < 1/3` rules out `‖v_{Sᶜ}‖₁ ≤ ‖v_S‖₁` unless `v = 0`.
+If $`n^{-1/2} X` has the restricted isometry property of order $`2s` with a constant
+$`\delta < 1/3`, then $`X` has the restricted nullspace property with respect to every set $`S` of
+at most $`s` coordinates (Wainwright, Prop 7.11). The proof sorts the coordinates of a kernel vector
+$`v` by decreasing absolute value and cuts them into blocks $`B_0, B_1, \ldots` of $`s` coordinates.
+Restricted orthogonality of the leading block against the others gives
+$`(1 - \delta) \|v_{B_0}\| \le \delta \sum_k \|v_{B_{k+1}}\|`
+({name}`Matrix.HasRIP.one_sub_mul_norm_le`); each block is dominated by the average of the preceding
+one, so $`\sum_k \|v_{B_{k+1}}\| \le \|v\|_1 / \sqrt{s}`; and
+$`\|v_S\|_1 \le \|v_{B_0}\|_1 \le \sqrt{s} \|v_{B_0}\|`. Together,
+$`(1 - \delta) \|v_S\|_1 \le \delta \|v\|_1`, which for $`\delta < 1/3` rules out
+$`\|v_{S^c}\|_1 \le \|v_S\|_1` unless $`v = 0`.
 
 ## Main results
 
-* `Matrix.HasRIP.one_sub_mul_restrictedL1Norm_le`: for `s > 0`, `A` with the restricted
-  isometry property of order `2s` with constant `δ` and `v` in the kernel of `A`,
-  `(1 - δ) ‖v_S‖₁ ≤ δ ‖v‖₁` for every set `S` of at most `s` coordinates.
-* `Matrix.HasRIP.hasRestrictedNullspace`: restricted isometry of order `2s` with constant
-  `δ < 1/3` gives the restricted nullspace property with respect to every `S` with `|S| ≤ s`.
-* `Matrix.hasRestrictedNullspace_of_rip`: the normalized form, for `n^{-1/2} X`.
+* {forward}`Matrix.HasRIP.one_sub_mul_restrictedL1Norm_le`: for $`s > 0`, $`A` with the restricted
+  isometry property of order $`2s` with constant $`\delta` and $`v` in the kernel of $`A`,
+  $`(1 - \delta) \|v_S\|_1 \le \delta \|v\|_1` for every set $`S` of at most $`s` coordinates.
+* {forward}`Matrix.HasRIP.hasRestrictedNullspace`: restricted isometry of order $`2s` with constant
+  $`\delta < 1/3` gives the restricted nullspace property with respect to every $`S` with
+  $`|S| \le s`.
+* {forward}`Matrix.hasRestrictedNullspace_of_rip`: the normalized form, for $`n^{-1/2} X`.
 
 ## References
 
-* M. J. Wainwright, *High-Dimensional Statistics: A Non-Asymptotic Viewpoint*, Cambridge
+* M. J. Wainwright, _High-Dimensional Statistics: A Non-Asymptotic Viewpoint_, Cambridge
   University Press, 2019, Prop 7.11 (p. 204).
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Birkhäuser,
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Birkhäuser,
   2013, Thm 6.9 (p. 141).
 
-The proof is adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>), file
-`CKSD/Nonparametric/SparseRecovery/Nullspace.lean`
-(`hasNullspaceProperty_of_hasRestrictedIsometry`), restated for the non-strict cone of
-`Matrix.HasRestrictedNullspace`, for matrices on arbitrary finite index types, and without the
-hypothesis `0 ≤ δ`.
+The proof is adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Nonparametric/SparseRecovery/Nullspace.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Nonparametric/SparseRecovery/Nullspace.lean)
+(the source's lemma deriving the nullspace property from restricted isometry), restated for the
+non-strict cone of {name}`Matrix.HasRestrictedNullspace`, for matrices on arbitrary finite index
+types, and without the hypothesis $`0 \le \delta`.
 -/
 
 public section
@@ -58,9 +65,10 @@ namespace HasRIP
 
 variable {A : Matrix m ι ℝ} {s : ℕ} {δ : ℝ}
 
-/-- **The key estimate of the block argument.** For `s > 0`, if `A` has the restricted isometry
-property of order `2s` with constant `δ` and `A v = 0`, then `(1 - δ) ‖v_S‖₁ ≤ δ ‖v‖₁` for every
-set `S` of at most `s` coordinates. -/
+/-- *The key estimate of the block argument.* For $`s > 0`, if {lean}`A` has the restricted isometry
+property of order $`2s` with constant {lean}`δ` and {lean}`toEuclideanLin A v = 0`, then
+$`(1 - \delta) \|v_S\|_1 \le \delta \|v\|_1` for every set {lean}`S` of at most {lean}`s`
+coordinates. -/
 theorem one_sub_mul_restrictedL1Norm_le (hA : A.HasRIP (2 * s) δ) (hs : 0 < s)
     {v : EuclideanSpace ℝ ι} (hv : toEuclideanLin A v = 0) {S : Finset ι} (hS : #S ≤ s) :
     (1 - δ) * v.restrictedL1Norm S ≤ δ * v.restrictedL1Norm univ := by
@@ -98,9 +106,9 @@ theorem one_sub_mul_restrictedL1Norm_le (hA : A.HasRIP (2 * s) δ) (hs : 0 < s)
         · exact hA.nonneg (by omega)
         · rwa [le_div_iff₀' hs'] at hX
 
-/-- **Restricted isometry gives the restricted nullspace property.** If `A` has the restricted
-isometry property of order `2s` with a constant `δ < 1/3`, then `A` has the restricted nullspace
-property with respect to every set `S` of at most `s` coordinates. -/
+/-- *Restricted isometry gives the restricted nullspace property.* If {lean}`A` has the restricted
+isometry property of order $`2s` with a constant $`\delta < 1/3`, then {lean}`A` has the restricted
+nullspace property with respect to every set {lean}`S` of at most {lean}`s` coordinates. -/
 theorem hasRestrictedNullspace (hA : A.HasRIP (2 * s) δ) (hδ : δ < 1 / 3) {S : Finset ι}
     (hS : #S ≤ s) : A.HasRestrictedNullspace S := by
   rw [hasRestrictedNullspace_def]
@@ -122,9 +130,9 @@ theorem hasRestrictedNullspace (hA : A.HasRIP (2 * s) δ) (hδ : δ < 1 / 3) {S 
 
 end HasRIP
 
-/-- **Wainwright, Prop 7.11.** If `n^{-1/2} X` has the restricted isometry property of order
-`2s` with a constant `δ < 1/3`, then `X` has the restricted nullspace property with respect to
-every set `S` of at most `s` coordinates. -/
+/-- *Wainwright, Prop 7.11.* If $`n^{-1/2} X` has the restricted isometry property of order $`2s`
+with a constant $`\delta < 1/3`, then {lean}`X` has the restricted nullspace property with respect
+to every set {lean}`S` of at most {lean}`s` coordinates. -/
 theorem hasRestrictedNullspace_of_rip {n : ℕ} (X : Matrix (Fin n) ι ℝ) {s : ℕ} {δ : ℝ}
     (hδ : δ < 1 / 3) (hX : HasRIP ((√(n : ℝ))⁻¹ • X) (2 * s) δ) (S : Finset ι)
     (hS : S.card ≤ s) : HasRestrictedNullspace X S :=

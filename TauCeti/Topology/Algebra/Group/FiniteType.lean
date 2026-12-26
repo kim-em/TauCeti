@@ -9,27 +9,33 @@ public import TauCeti.GroupTheory.DoubleCoset.ClassSum
 public import TauCeti.Topology.Algebra.Group.Cocompact
 import TauCeti.Topology.Algebra.GroupAction.Quotient
 
+set_option doc.verso true
+
 /-!
 # Finite class sets of compact quotients
 
-For an open subgroup `K`, a compact set meets only finitely many right `K`-cosets. Consequently,
-if `G ⧸ Γ` is compact, the double coset set `Γ \ G / K` is finite. Conversely, when `K` is
-compact, finiteness of that class set gives a compact set whose left `Γ`-translates cover `G`.
+For an open subgroup $`K`, a compact set meets only finitely many right $`K`-cosets. Consequently,
+if $`G / \Gamma` is compact, the double coset set $`\Gamma \backslash G / K` is finite. Conversely,
+when $`K` is compact, finiteness of that class set gives a compact set whose left
+$`\Gamma`-translates cover $`G`.
 
-If `Γ` is discrete, compactness of `K` also makes every stabilizer `Γ ∩ g K g⁻¹` finite.
-Thus, for a discrete subgroup and a compact open level, compactness of `G ⧸ Γ` is equivalent to
-`TauCeti.HasFiniteType Γ K`. This supplies the finite class sets and stabilizers needed for
-weighted class sums on definite groups.
+If $`\Gamma` is discrete, compactness of $`K` also makes every stabilizer $`\Gamma \cap g K g^{-1}`
+finite. Thus, for a discrete subgroup and a compact open level, compactness of $`G / \Gamma` is
+equivalent to {name}`TauCeti.HasFiniteType` for $`\Gamma` and $`K`. This supplies the finite
+class sets and stabilizers needed for weighted class sums on definite groups.
 
 ## References
 
-* B. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), §§2, 4.
+* B. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), §§2, 4.
 
-The finite-type conclusion is the topological step in `New.Space.hasFiniteType_of_isLevel` in
-`src/Lib/Adelic/Reduction/DefiniteClassSums.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0). The proofs here work for arbitrary topological groups and use the existing
-compact images of coset projections.
+The finite-type conclusion is the topological step in the source's finite-type lemma for levels in
+[src/Lib/Adelic/Reduction/DefiniteClassSums.lean][DefiniteClassSums] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0). The proofs here work for
+arbitrary topological groups and use the existing compact images of coset projections.
+
+[DefiniteClassSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/DefiniteClassSums.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,7 +47,7 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- An open level has a finite double coset set when `G ⧸ Γ` is compact. -/
+/-- An open level has a finite double coset set when $`G / \Gamma` is compact. -/
 theorem finite_doubleCoset_of_compactSpace_quotient
     (Γ K : Subgroup G) [CompactSpace (G ⧸ Γ)] (hK : IsOpen (K : Set G)) :
     Finite (DoubleCoset.Quotient (Γ : Set G) K) := by
@@ -72,8 +78,9 @@ theorem finite_doubleCoset_of_compactSpace_quotient
     simp [mul_inv_rev, mul_assoc]
   exact finite_univ_iff.mp (himage ▸ S.finite_toSet.image _)
 
-/-- If `K` is compact and `Γ \ G / K` is finite, a compact set has left `Γ`-translates covering
-`G`. No separation, openness or discreteness hypothesis is needed. -/
+/-- If {lean}`K` is compact and $`\Gamma \backslash G / K` is finite, a compact set has left
+{lean}`Γ`-translates covering {lean}`G`. No separation, openness or discreteness hypothesis is
+needed. -/
 theorem exists_isCompact_mul_eq_univ_of_finite_doubleCoset (Γ K : Subgroup G)
     (hK : IsCompact (K : Set G)) [Finite (DoubleCoset.Quotient (Γ : Set G) K)] :
     ∃ C : Set G, IsCompact C ∧ (Γ : Set G) * C = univ := by
@@ -89,7 +96,8 @@ theorem exists_isCompact_mul_eq_univ_of_finite_doubleCoset (Γ K : Subgroup G)
   refine ⟨DoubleCoset.mk Γ K g, ?_⟩
   exact ⟨_, mem_singleton _, k⁻¹, K.inv_mem hk, by rw [hout]; simp⟩
 
-/-- For a compact subgroup `K`, finiteness of `Γ \ G / K` implies compactness of `G ⧸ Γ`. -/
+/-- For a compact subgroup {lean}`K`, finiteness of $`\Gamma \backslash G / K` implies compactness
+of $`G / \Gamma`. -/
 theorem compactSpace_quotient_of_finite_doubleCoset
     (Γ K : Subgroup G) (hK : IsCompact (K : Set G))
     [Finite (DoubleCoset.Quotient (Γ : Set G) K)] : CompactSpace (G ⧸ Γ) := by

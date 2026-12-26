@@ -6,39 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Statistics.Spatial.Kriging.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contrasts in universal kriging
 
-For the field `Z_β(t) = f(t) ⬝ β + ε(t)` with a centred second-order residual field `ε`, a
-*contrast* of the observations is a linear combination `∑ cᵢ Z_β(xᵢ)` whose trend part vanishes
-for every `β`, that is `𝐅ᵀc = 0` with `𝐅 = designMatrix f x`. More generally a contrast of
-`(Z(x₀), 𝐙)` is `c₀ Z(x₀) + ∑ cᵢ Z(xᵢ)` with `c₀ f(x₀) + 𝐅ᵀc = 0`; its variance depends only on
-the residual field.
+For the field $`Z_{\beta}(t) = f(t) \cdot \beta + \varepsilon(t)` with a centred second-order
+residual field $`\varepsilon`, a _contrast_ of the observations is a linear combination
+$`\sum_i c_i Z_{\beta}(x_i)` whose trend part vanishes for every $`\beta`, that is
+$`\mathbf{F}^Tc = 0` with $`\mathbf{F} = \operatorname{designMatrix}(f, x)`. More generally a
+contrast of $`(Z(x_0), \mathbf{Z})` is $`c_0 Z(x_0) + \sum_i c_i Z(x_i)` with
+$`c_0 f(x_0) + \mathbf{F}^Tc = 0`; its variance depends only on the residual field.
 
-The error `Z_β(x₀) - ∑ wᵢ Z_β(xᵢ)` of a best linear unbiased predictor is such a contrast: it
-has mean zero for every `β`, and it is uncorrelated with every contrast of the observations.
-Conversely, best linear unbiased prediction depends on the residual field only through the
-variances of contrasts: two residual fields with equal contrast variances have the same best
-linear unbiased predictors, with the same mean squared errors. This is what makes kriging with
-a variogram, which determines only the variances of contrasts, possible.
+The error $`Z_{\beta}(x_0) - \sum_i w_i Z_{\beta}(x_i)` of a best linear unbiased predictor is such
+a contrast: it has mean zero for every $`\beta`, and it is uncorrelated with every contrast of the
+observations. Conversely, best linear unbiased prediction depends on the residual field only through
+the variances of contrasts: two residual fields with equal contrast variances have the same best
+linear unbiased predictors, with the same mean squared errors. This is what makes kriging with a
+variogram, which determines only the variances of contrasts, possible.
 
 ## Main results
 
-* `TauCeti.isBLUP_iff_forall_variance_le`: `w` gives a best linear unbiased predictor exactly
-  when `𝐅ᵀw = f(x₀)` and `w` minimises the variance of `ε(x₀) - ∑ vᵢ ε(xᵢ)` among such weights.
-* `TauCeti.IsBLUP.error_contrast`: the error of a best linear unbiased predictor has mean zero
-  and is uncorrelated with every contrast of the observations.
-* `TauCeti.isBLUP_iff_of_contrastVariance_eq`: residual fields with equal contrast variances
-  have the same best linear unbiased predictors, with the same mean squared errors.
+* {forward}`TauCeti.isBLUP_iff_forall_variance_le`: $`w` gives a best linear unbiased predictor
+  exactly when $`\mathbf{F}^Tw = f(x_0)` and $`w` minimises the variance of
+  $`\varepsilon(x_0) - \sum_i v_i \varepsilon(x_i)` among such weights.
+* {forward}`TauCeti.IsBLUP.error_contrast`: the error of a best linear unbiased predictor has mean
+  zero and is uncorrelated with every contrast of the observations.
+* {forward}`TauCeti.isBLUP_iff_of_contrastVariance_eq`: residual fields with equal contrast
+  variances have the same best linear unbiased predictors, with the same mean squared errors.
 
-The statements and proofs are adapted from `MSSS/Geostatistics/Kriging.lean` of B. Braams,
-`lean-MSSS` (<https://github.com/bjbraams/lean-MSSS>): `IsBLUP.error_contrast`,
-`isBLUP_iff_of_contrastVariance_eq` and `isBLUP_iff_min_residual_variance`.
+The statements and proofs are adapted from the file MSSS/Geostatistics/Kriging.lean of B. Braams,
+lean-MSSS ({url}`https://github.com/bjbraams/lean-MSSS`):
+{forward (full := TauCeti.IsBLUP.error_contrast)}`IsBLUP.error_contrast`,
+{forward (full := TauCeti.isBLUP_iff_of_contrastVariance_eq)}`isBLUP_iff_of_contrastVariance_eq` and
+the source's lemma characterising best linear unbiased predictors by minimal residual variance.
 
 ## References
 
-* M. L. Stein, *Interpolation of Spatial Data: Some Theory for Kriging*, Springer Series in
+* M. L. Stein, _Interpolation of Spatial Data: Some Theory for Kriging_, Springer Series in
   Statistics, Springer, 1999, §1.5, pp. 8–9.
 * A. E. Gelfand, P. J. Diggle, M. Fuentes and P. Guttorp (eds.), *Handbook of Spatial
   Statistics*, Chapman & Hall/CRC, 2010, Chapter 6 (M. L. Stein, *Asymptotics for spatial
@@ -55,7 +62,8 @@ variable {Ω T ι : Type*} [MeasurableSpace Ω] [Fintype ι] {p : ℕ} {P : Meas
   {ε : T → Ω → ℝ} {f : T → Fin p → ℝ} {x : ι → T} {x₀ : T}
 
 /-- For a centred second-order residual field under a finite measure, the variance of
-`ε(x₀) - ∑ vᵢ ε(xᵢ)` is the mean squared error of `∑ vᵢ ε(xᵢ)` as a predictor of `ε(x₀)`. -/
+$`\varepsilon(x_0) - \sum_i v_i \varepsilon(x_i)` is the mean squared error of
+$`\sum_i v_i \varepsilon(x_i)` as a predictor of $`\varepsilon(x_0)`. -/
 private theorem variance_sub_sum_eq_affineMSE [IsFiniteMeasure P] (hε : IsSecondOrderField ε P)
     (hc : ∀ t, P[ε t] = 0) (v : ι → ℝ) :
     Var[fun ω ↦ ε x₀ ω - ∑ i, v i * ε (x i) ω; P] =
@@ -70,10 +78,11 @@ private theorem variance_sub_sum_eq_affineMSE [IsFiniteMeasure P] (hε : IsSecon
     ((hε.memLp x₀).sub hS).aemeasurable hmean, affineMSE_def]
   simp only [sub_zero]
 
-/-- **Best linear unbiased predictors minimise the residual variance.** For a centred
-second-order residual field under a finite nonzero measure, `w` gives a best linear unbiased
-predictor exactly when `𝐅ᵀw = f(x₀)` and the variance of `ε(x₀) - ∑ wᵢ ε(xᵢ)` is least among all
-weights `v` with `𝐅ᵀv = f(x₀)`. -/
+/-- *Best linear unbiased predictors minimise the residual variance.* For a centred second-order
+residual field under a finite nonzero measure, {lean}`w` gives a best linear unbiased predictor
+exactly when $`\mathbf{F}^Tw = f(x_0)` and the variance of
+$`\varepsilon(x_0) - \sum_i w_i \varepsilon(x_i)` is least among all weights $`v` with
+$`\mathbf{F}^Tv = f(x_0)`. -/
 theorem isBLUP_iff_forall_variance_le [IsFiniteMeasure P] [NeZero P]
     (hε : IsSecondOrderField ε P) (hc : ∀ t, P[ε t] = 0) (w : ι → ℝ) :
     IsBLUP P ε f x x₀ w ↔ (designMatrix f x)ᵀ *ᵥ w = f x₀ ∧
@@ -85,10 +94,10 @@ theorem isBLUP_iff_forall_variance_le [IsFiniteMeasure P] [NeZero P]
   refine and_congr_right fun _ ↦ forall₂_congr fun v _ ↦ ?_
   constructor <;> intro h <;> linarith
 
-/-- **The error is a contrast.** For a centred second-order residual field under a finite
-measure, the error `Z_β(x₀) - ∑ wᵢ Z_β(xᵢ)` of a best linear unbiased predictor has mean zero for
-every `β`, and it is uncorrelated with every contrast `∑ cᵢ Z_β(xᵢ)`, `𝐅ᵀc = 0`, of the
-observations. -/
+/-- *The error is a contrast.* For a centred second-order residual field under a finite measure, the
+error $`Z_{\beta}(x_0) - \sum_i w_i Z_{\beta}(x_i)` of a best linear unbiased predictor has mean
+zero for every {lean}`β`, and it is uncorrelated with every contrast $`\sum_i c_i Z_{\beta}(x_i)`,
+$`\mathbf{F}^Tc = 0`, of the observations. -/
 theorem IsBLUP.error_contrast [IsFiniteMeasure P] (hε : IsSecondOrderField ε P)
     (hc : ∀ t, P[ε t] = 0) {w : ι → ℝ} (h : IsBLUP P ε f x x₀ w) (β : Fin p → ℝ) :
     (∫ ω, (f x₀ ⬝ᵥ β + ε x₀ ω - ∑ i, w i * (f (x i) ⬝ᵥ β + ε (x i) ω)) ∂P) = 0 ∧
@@ -123,10 +132,11 @@ theorem IsBLUP.error_contrast [IsFiniteMeasure P] (hε : IsSecondOrderField ε P
   rw [covariance_fun_sub_left (hε.memLp x₀) hW hC, hCross, hObs, ← dotProduct_sub,
     ← eq_sub_of_add_eq' hμ, dotProduct_mulVec, ← mulVec_transpose, hc', zero_dotProduct]
 
-/-- **Dependence on contrasts only.** Let `ε` and `ε'` be centred second-order residual fields
-under finite nonzero measures `P` and `P'`, such that every contrast `c₀ ε(x₀) + ∑ cᵢ ε(xᵢ)`,
-`c₀ f(x₀) + 𝐅ᵀc = 0`, has the same variance under both. Then the two fields have the same best
-linear unbiased predictors, with the same mean squared errors. -/
+/-- *Dependence on contrasts only.* Let {lean}`ε` and {lean}`ε'` be centred second-order residual
+fields under finite nonzero measures {lean}`P` and {lean}`P'`, such that every contrast
+$`c_0 \varepsilon(x_0) + \sum_i c_i \varepsilon(x_i)`, $`c_0 f(x_0) + \mathbf{F}^Tc = 0`, has the
+same variance under both. Then the two fields have the same best linear unbiased predictors, with
+the same mean squared errors. -/
 theorem isBLUP_iff_of_contrastVariance_eq [IsFiniteMeasure P] [NeZero P] {Ω' : Type*}
     [MeasurableSpace Ω'] {P' : Measure Ω'} [IsFiniteMeasure P'] [NeZero P'] {ε' : T → Ω' → ℝ}
     (hε : IsSecondOrderField ε P) (hc : ∀ t, P[ε t] = 0) (hε' : IsSecondOrderField ε' P')

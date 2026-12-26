@@ -29,8 +29,8 @@ of zero that is uncorrelated with both of them and so has variance zero.
 
 ## Main definitions
 
-* {forward}`TauCeti.IsUnbiasedEstimator` applied to $`P`, $`δ` and $`g`: $`\delta` is an unbiased
-  estimator of $`g`.
+* {forward}`TauCeti.IsUnbiasedEstimator` applied to $`P`, $`\delta` and $`g`: $`\delta` is
+  an unbiased estimator of $`g`.
 * {forward}`TauCeti.IsMinimumVarianceUnbiasedEstimator` applied to $`P`, $`W` and $`g`: $`W` is a
   UMVU estimator of $`g`.
 

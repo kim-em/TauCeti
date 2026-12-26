@@ -10,63 +10,80 @@ import TauCeti.Analysis.Matrix.PosSemidef.EqualityConstrained
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal and ordinary kriging in closed form
 
-For a random field `Z_β(t) = f(t) ⬝ β + ε(t)` with known regressors `f : T → Fin p → ℝ`, an
-unknown trend parameter `β` and a centred second-order residual field `ε`, write
-`𝐅 = designMatrix f x`, `𝐊 = obsCov P ε x`, `𝐤 = crossCov P ε x x₀` and `k₀ = Var ε(x₀)`. When `𝐊`
-is nonsingular and `𝐅` has full column rank, the kriging system of `TauCeti.isBLUP_iff` has an
-explicit solution, given through the generalized least-squares estimate of `β`.
+For a random field $`Z_{\beta}(t) = f(t) \cdot \beta + \varepsilon(t)` with known regressors
+$`f : T \to \operatorname{Fin}(p) \to \mathbb{R}`, an unknown trend parameter $`\beta` and a centred
+second-order residual field $`\varepsilon`, write $`\mathbf{F} = \operatorname{designMatrix}(f, x)`,
+$`\mathbf{K} = \operatorname{obsCov}(P, \varepsilon, x)`,
+$`\mathbf{k} = \operatorname{crossCov}(P, \varepsilon, x, x_0)` and
+$`k_0 = \operatorname{Var}(\varepsilon(x_0))`. When $`\mathbf{K}` is nonsingular and $`\mathbf{F}`
+has full column rank, the kriging system of {name}`TauCeti.isBLUP_iff` has an explicit solution,
+given through the generalized least-squares estimate of $`\beta`.
 
 ## Main definitions
 
-* `TauCeti.glsMatrix K F`: the generalized least-squares matrix `(𝐅ᵀ𝐊⁻¹𝐅)⁻¹𝐅ᵀ𝐊⁻¹`, so that
-  `glsMatrix K F *ᵥ 𝐳` is the generalized least-squares estimate `𝐛` from the data `𝐳`.
+* {forward}`TauCeti.glsMatrix` $`K` $`F`: the generalized least-squares matrix
+  $`(\mathbf{F}^T\mathbf{K}^{-1}\mathbf{F})^{-1}\mathbf{F}^T\mathbf{K}^{-1}`, so that
+  $`\operatorname{glsMatrix}(K, F)\,\mathbf{z}` is the generalized least-squares estimate
+  $`\mathbf{b}` from the data $`\mathbf{z}`.
 
 ## Main results
 
-* `TauCeti.glsMatrix_mul_eq_one`: `glsMatrix K F` is a left inverse of `F` whenever `𝐅ᵀ𝐊⁻¹𝐅` is
-  invertible.
-* `TauCeti.transpose_mul_inv_mul_glsMatrix`, `TauCeti.transpose_mulVec_inv_mulVec_gls_residual`:
-  the GLS matrix satisfies the normal equations, and its residual is orthogonal to the design
-  matrix with respect to `𝐊⁻¹`.
-* `TauCeti.glsMatrix_mul_eq_one_of_posDef`: for positive definite `𝐊` and `𝐅` of full column
-  rank, `glsMatrix K F * F = 1`.
-* `TauCeti.transpose_glsMatrix`: for symmetric `𝐊⁻¹`, `(glsMatrix K F)ᵀ = 𝐊⁻¹𝐅(𝐅ᵀ𝐊⁻¹𝐅)⁻¹`.
-* `TauCeti.glsMatrix_smul`: `glsMatrix (c • K) F = glsMatrix K F` for `c ≠ 0`.
-* `TauCeti.inv_dotProduct_contrast_eq`: the quadratic form of the contrasts `Aᵀy` for `AᵀSA` is
-  the quadratic form of the generalized least-squares residual for `S`.
-* `TauCeti.glsMatrix_one_one_mulVec`: for identity covariance and a constant mean, the GLS
+* {forward}`TauCeti.glsMatrix_mul_eq_one`: {forward}`TauCeti.glsMatrix` of $`K` and $`F` is a left
+  inverse of $`F` whenever $`\mathbf{F}^T\mathbf{K}^{-1}\mathbf{F}` is invertible.
+* {forward}`TauCeti.transpose_mul_inv_mul_glsMatrix`,
+  {forward}`TauCeti.transpose_mulVec_inv_mulVec_gls_residual`: the GLS matrix satisfies the normal
+  equations, and its residual is orthogonal to the design matrix with respect to $`\mathbf{K}^{-1}`.
+* {forward}`TauCeti.glsMatrix_mul_eq_one_of_posDef`: for positive definite $`\mathbf{K}` and
+  $`\mathbf{F}` of full column rank, $`\operatorname{glsMatrix}(K, F)\, F = 1`.
+* {forward}`TauCeti.transpose_glsMatrix`: for symmetric $`\mathbf{K}^{-1}`,
+  $`\operatorname{glsMatrix}(K, F)^T = \mathbf{K}^{-1}\mathbf{F}(\mathbf{F}^T\mathbf{K}^{-1}\mathbf{F})^{-1}`.
+* {forward}`TauCeti.glsMatrix_smul`:
+  $`\operatorname{glsMatrix}(c K, F) = \operatorname{glsMatrix}(K, F)` for $`c \ne 0`.
+* {forward}`TauCeti.inv_dotProduct_contrast_eq`: the quadratic form of the contrasts $`A^Ty` for
+  $`A^TSA` is the quadratic form of the generalized least-squares residual for $`S`.
+* {forward}`TauCeti.glsMatrix_one_one_mulVec`: for identity covariance and a constant mean, the GLS
   estimate is the sample mean.
-* `TauCeti.isBLUP_universalKriging`: for nonsingular `𝐊` and `𝐅` of full column rank, the weights
-  `𝐊⁻¹𝐤 + 𝐊⁻¹𝐅(𝐅ᵀ𝐊⁻¹𝐅)⁻¹g`, with `g = f(x₀) − 𝐅ᵀ𝐊⁻¹𝐤`, give the best linear unbiased predictor;
-  it equals `f(x₀)ᵀ𝐛 + 𝐤ᵀ𝐊⁻¹(𝐙 − 𝐅𝐛)`, and its mean squared error is
-  `k₀ − 𝐤ᵀ𝐊⁻¹𝐤 + gᵀ(𝐅ᵀ𝐊⁻¹𝐅)⁻¹g`.
-* `TauCeti.isBLUP_ordinaryKriging`: for a constant mean (`p = 1`, `f ≡ 1`), at least one site
-  and nonsingular `𝐊`, with `𝐞` the vector of ones, the weights
-  `𝐊⁻¹𝐤 + ((1 − 𝐞ᵀ𝐊⁻¹𝐤)/(𝐞ᵀ𝐊⁻¹𝐞)) 𝐊⁻¹𝐞` give the best linear unbiased predictor; they sum to `1`,
-  and its mean squared error is
-  `k₀ − 𝐤ᵀ𝐊⁻¹𝐤 + (1 − 𝐞ᵀ𝐊⁻¹𝐤)²/(𝐞ᵀ𝐊⁻¹𝐞)`.
+* {forward}`TauCeti.isBLUP_universalKriging`: for nonsingular $`\mathbf{K}` and $`\mathbf{F}` of
+  full column rank, the weights
+  $`\mathbf{K}^{-1}\mathbf{k} + \mathbf{K}^{-1}\mathbf{F}(\mathbf{F}^T\mathbf{K}^{-1}\mathbf{F})^{-1}g`,
+  with $`g = f(x_0) - \mathbf{F}^T\mathbf{K}^{-1}\mathbf{k}`, give the best linear unbiased
+  predictor; it equals
+  $`f(x_0)^T\mathbf{b} + \mathbf{k}^T\mathbf{K}^{-1}(\mathbf{Z} - \mathbf{F}\mathbf{b})`, and its
+  mean squared error is
+  $`k_0 - \mathbf{k}^T\mathbf{K}^{-1}\mathbf{k} + g^T(\mathbf{F}^T\mathbf{K}^{-1}\mathbf{F})^{-1}g`.
+* {forward}`TauCeti.isBLUP_ordinaryKriging`: for a constant mean ($`p = 1`, $`f \equiv 1`), at least
+  one site and nonsingular $`\mathbf{K}`, with $`\mathbf{e}` the vector of ones, the weights
+  $`\mathbf{K}^{-1}\mathbf{k} + ((1 - \mathbf{e}^T\mathbf{K}^{-1}\mathbf{k})/(\mathbf{e}^T\mathbf{K}^{-1}\mathbf{e})) \mathbf{K}^{-1}\mathbf{e}`
+  give the best linear unbiased predictor; they sum to $`1`, and its mean squared error is
+  $`k_0 - \mathbf{k}^T\mathbf{K}^{-1}\mathbf{k} + (1 - \mathbf{e}^T\mathbf{K}^{-1}\mathbf{k})^2/(\mathbf{e}^T\mathbf{K}^{-1}\mathbf{e})`.
 
-Here `⁻¹` is `Matrix.inv`, which is `0` for a singular matrix, so the closed forms assume
-nonsingularity. The kriging theorems assume a finite measure, not necessarily nonzero; a
+Here $`(\cdot)^{-1}` is {name}`Matrix.inv`, which is $`0` for a singular matrix, so the closed forms
+assume nonsingularity. The kriging theorems assume a finite measure, not necessarily nonzero; a
 probability measure is the case of interest.
 
-The definition of `glsMatrix` and the statement and proof of the universal kriging theorem
-are adapted from `MSSS/Geostatistics/Kriging.lean` of B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>) (`glsMatrix`, `isBLUP_universalKriging`).
+The definition of {forward (full := TauCeti.glsMatrix)}`glsMatrix` and the statement and proof of
+the universal kriging theorem are adapted from
+[MSSS/Geostatistics/Kriging.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/Geostatistics/Kriging.lean)
+of B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`) ({forward (full := TauCeti.glsMatrix)}`glsMatrix`,
+{forward (full := TauCeti.isBLUP_universalKriging)}`isBLUP_universalKriging`).
 
 ## References
 
-* M. L. Stein, *Interpolation of Spatial Data: Some Theory for Kriging*, Springer Series in
+* M. L. Stein, _Interpolation of Spatial Data: Some Theory for Kriging_, Springer Series in
   Statistics, Springer, 1999, §1.5, (10)–(11), p. 8.
-* C. Gaetan, X. Guyon, *Spatial Statistics and Modeling*, Springer Series in Statistics,
+* C. Gaetan, X. Guyon, _Spatial Statistics and Modeling_, Springer Series in Statistics,
   Springer, 2010, Proposition 1.10, (1.36)–(1.37), p. 44.
-* M. N. M. van Lieshout, *Theory of Spatial Statistics: A Concise Introduction*, Chapman and
+* M. N. M. van Lieshout, _Theory of Spatial Statistics: A Concise Introduction_, Chapman and
   Hall/CRC, 2019, Theorem 2.4, (2.12)–(2.13), p. 31, and §2.10, (2.14)–(2.15), pp. 32–33.
-* J.-P. Chilès, P. Delfiner, *Geostatistics: Modeling Spatial Uncertainty*, 2nd ed., Wiley,
+* J.-P. Chilès, P. Delfiner, _Geostatistics: Modeling Spatial Uncertainty_, 2nd ed., Wiley,
   2012, (3.17)–(3.18), p. 164.
 -/
 
@@ -80,9 +97,11 @@ section GLS
 
 variable {ι κ R : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] [CommRing R]
 
-/-- The **generalized least-squares matrix** `(𝐅ᵀ𝐊⁻¹𝐅)⁻¹𝐅ᵀ𝐊⁻¹` of a covariance matrix `𝐊` and a
-design matrix `𝐅`: `glsMatrix K F *ᵥ 𝐳` is the generalized least-squares estimate of the trend
-parameter from the data `𝐳`. Here `⁻¹` is `Matrix.inv`, which is `0` for a singular matrix. -/
+/-- The *generalized least-squares matrix*
+$`(\mathbf{F}^T\mathbf{K}^{-1}\mathbf{F})^{-1}\mathbf{F}^T\mathbf{K}^{-1}` of a covariance matrix
+$`\mathbf{K}` and a design matrix $`\mathbf{F}`: $`\operatorname{glsMatrix}(K, F)\,\mathbf{z}` is
+the generalized least-squares estimate of the trend parameter from the data $`\mathbf{z}`. Here
+$`(\cdot)^{-1}` is {name}`Matrix.inv`, which is $`0` for a singular matrix. -/
 noncomputable def glsMatrix (K : Matrix ι ι R) (F : Matrix ι κ R) : Matrix κ ι R :=
   (Fᵀ * K⁻¹ * F)⁻¹ * Fᵀ * K⁻¹
 
@@ -91,7 +110,7 @@ theorem glsMatrix_def (K : Matrix ι ι R) (F : Matrix ι κ R) :
   (rfl)
 
 /-- The generalized least-squares matrix is a left inverse of the design matrix whenever
-`𝐅ᵀ𝐊⁻¹𝐅` is invertible. -/
+$`\mathbf{F}^T\mathbf{K}^{-1}\mathbf{F}` is invertible. -/
 theorem glsMatrix_mul_eq_one {K : Matrix ι ι R} {F : Matrix ι κ R}
     (h : IsUnit (Fᵀ * K⁻¹ * F).det) : glsMatrix K F * F = 1 := by
   rw [glsMatrix_def, Matrix.mul_assoc _ K⁻¹, Matrix.mul_assoc, ← Matrix.mul_assoc Fᵀ,
@@ -103,23 +122,23 @@ theorem transpose_mul_inv_mul_glsMatrix {K : Matrix ι ι R} {F : Matrix ι κ R
     Fᵀ * K⁻¹ * F * glsMatrix K F = Fᵀ * K⁻¹ := by
   simp only [glsMatrix_def, ← Matrix.mul_assoc, mul_nonsing_inv _ h, Matrix.one_mul]
 
-/-- The GLS residual is orthogonal to the design matrix with respect to `K⁻¹`. -/
+/-- The GLS residual is orthogonal to the design matrix with respect to $`K^{-1}`. -/
 theorem transpose_mulVec_inv_mulVec_gls_residual {K : Matrix ι ι R} {F : Matrix ι κ R}
     (h : IsUnit (Fᵀ * K⁻¹ * F).det) (z : ι → R) :
     Fᵀ *ᵥ (K⁻¹ *ᵥ (z - F *ᵥ (glsMatrix K F *ᵥ z))) = 0 := by
   simp only [mulVec_sub, mulVec_mulVec, ← Matrix.mul_assoc,
     transpose_mul_inv_mul_glsMatrix h, sub_self]
 
-/-- For a symmetric `𝐊⁻¹`, the transpose of the generalized least-squares matrix is
-`𝐊⁻¹𝐅(𝐅ᵀ𝐊⁻¹𝐅)⁻¹`. -/
+/-- For a symmetric $`\mathbf{K}^{-1}`, the transpose of the generalized least-squares matrix is
+$`\mathbf{K}^{-1}\mathbf{F}(\mathbf{F}^T\mathbf{K}^{-1}\mathbf{F})^{-1}`. -/
 theorem transpose_glsMatrix {K : Matrix ι ι R} (hK : K⁻¹.IsSymm) (F : Matrix ι κ R) :
     (glsMatrix K F)ᵀ = K⁻¹ * F * (Fᵀ * K⁻¹ * F)⁻¹ := by
   rw [glsMatrix_def, transpose_mul, transpose_mul, transpose_transpose, hK.eq,
     (hK.inv_transpose_mul_mul F).eq]
   simp only [Matrix.mul_assoc]
 
-/-- For a real positive definite `𝐊` and a matrix `𝐅` of full column rank, the generalized
-least-squares matrix is a left inverse of `𝐅`. -/
+/-- For a real positive definite $`\mathbf{K}` and a matrix $`\mathbf{F}` of full column rank, the
+generalized least-squares matrix is a left inverse of $`\mathbf{F}`. -/
 theorem glsMatrix_mul_eq_one_of_posDef {K : Matrix ι ι ℝ} (hK : K.PosDef) {F : Matrix ι κ ℝ}
     (hF : Function.Injective F.mulVec) : glsMatrix K F * F = 1 :=
   glsMatrix_mul_eq_one (hK.isUnit_det_transpose_mul_inv_mul hF)
@@ -133,9 +152,10 @@ theorem glsMatrix_smul {𝕜 : Type*} [Field 𝕜] {c : 𝕜} (hc : c ≠ 0) (K 
 variable {μ : Type*} [Fintype μ] [DecidableEq μ]
   {X : Matrix ι κ ℝ} {A : Matrix ι μ ℝ} {S : Matrix ι ι ℝ}
 
-/-- **The quadratic form of the contrasts.** For `𝐗` of full column rank `q` and `n - q`
-independent contrasts `A`, the quadratic form of the inverse of `AᵀSA` at the contrasts `Aᵀy` is
-the quadratic form of `S⁻¹` at the generalized least-squares residual of `y`. -/
+/-- *The quadratic form of the contrasts.* For $`\mathbf{X}` of full column rank $`q` and $`n - q`
+independent contrasts {lean}`A`, the quadratic form of the inverse of $`A^TSA` at the contrasts
+$`A^Ty` is the quadratic form of $`S^{-1}` at the generalized least-squares residual of {lean}`y`.
+-/
 theorem inv_dotProduct_contrast_eq (hX : Function.Injective X.mulVec) (hA : Aᵀ * X = 0)
     (hAr : Function.Injective A.mulVec) (hcard : Fintype.card μ + Fintype.card κ = Fintype.card ι)
     (hS : S.PosDef) (y : ι → ℝ) :
@@ -178,12 +198,17 @@ end GLS
 variable {Ω T ι : Type*} [MeasurableSpace Ω] [Fintype ι] [DecidableEq ι] {p : ℕ}
   {P : Measure Ω} [IsFiniteMeasure P] {ε : T → Ω → ℝ} {f : T → Fin p → ℝ} (x : ι → T) (x₀ : T)
 
-/-- **Universal kriging**: for a centred second-order residual field under a finite measure, a
-nonsingular covariance matrix `𝐊` and a design matrix `𝐅` of full column rank, the weights
-`w = 𝐊⁻¹𝐤 + 𝐊⁻¹𝐅(𝐅ᵀ𝐊⁻¹𝐅)⁻¹g`, with `g = f(x₀) − 𝐅ᵀ𝐊⁻¹𝐤`, give a best linear unbiased predictor;
-for all data `𝐳` it equals `f(x₀)ᵀ𝐛 + 𝐤ᵀ𝐊⁻¹(𝐳 − 𝐅𝐛)`, with `𝐛 = glsMatrix K F *ᵥ 𝐳` the
-generalized least-squares estimate; and its mean squared error is
-`k₀ − 𝐤ᵀ𝐊⁻¹𝐤 + gᵀ(𝐅ᵀ𝐊⁻¹𝐅)⁻¹g` at every `β`. -/
+/-- *Universal kriging*: for a centred second-order residual field under a finite measure, a
+nonsingular covariance matrix $`\mathbf{K}` and a design matrix $`\mathbf{F}` of full column rank,
+the weights
+$`w = \mathbf{K}^{-1}\mathbf{k} + \mathbf{K}^{-1}\mathbf{F}(\mathbf{F}^T\mathbf{K}^{-1}\mathbf{F})^{-1}g`,
+with $`g = f(x_0) - \mathbf{F}^T\mathbf{K}^{-1}\mathbf{k}`, give a best linear unbiased predictor;
+for all data $`\mathbf{z}` it equals
+$`f(x_0)^T\mathbf{b} + \mathbf{k}^T\mathbf{K}^{-1}(\mathbf{z} - \mathbf{F}\mathbf{b})`, with
+$`\mathbf{b} = \operatorname{glsMatrix}(K, F)\,\mathbf{z}` the generalized least-squares estimate;
+and its mean squared error is
+$`k_0 - \mathbf{k}^T\mathbf{K}^{-1}\mathbf{k} + g^T(\mathbf{F}^T\mathbf{K}^{-1}\mathbf{F})^{-1}g` at
+every $`\beta`. -/
 theorem isBLUP_universalKriging (hε : IsSecondOrderField ε P) (hc : ∀ t, P[ε t] = 0)
     (hK : IsUnit (obsCov P ε x).det) (hF : Function.Injective (designMatrix f x).mulVec) :
     let K := obsCov P ε x
@@ -230,12 +255,13 @@ theorem isBLUP_universalKriging (hε : IsSecondOrderField ε P) (hc : ∀ t, P[�
     simp only [g, dotProduct_sub]
     ring
 
-/-- **Ordinary kriging**: for a constant unknown mean (`p = 1`, `f ≡ 1`), a centred
-second-order residual field under a finite measure, at least one site and a nonsingular
-covariance matrix `𝐊`, with `𝐞` the vector of ones, the weights
-`w = 𝐊⁻¹𝐤 + ((1 − 𝐞ᵀ𝐊⁻¹𝐤)/(𝐞ᵀ𝐊⁻¹𝐞)) 𝐊⁻¹𝐞` give a best linear unbiased predictor; they sum to `1`,
-and its mean squared error is
-`k₀ − 𝐤ᵀ𝐊⁻¹𝐤 + (1 − 𝐞ᵀ𝐊⁻¹𝐤)²/(𝐞ᵀ𝐊⁻¹𝐞)` at every `β`. -/
+/-- *Ordinary kriging*: for a constant unknown mean ($`p = 1`, $`f \equiv 1`), a centred
+second-order residual field under a finite measure, at least one site and a nonsingular covariance
+matrix $`\mathbf{K}`, with $`\mathbf{e}` the vector of ones, the weights
+$`w = \mathbf{K}^{-1}\mathbf{k} + ((1 - \mathbf{e}^T\mathbf{K}^{-1}\mathbf{k})/(\mathbf{e}^T\mathbf{K}^{-1}\mathbf{e})) \mathbf{K}^{-1}\mathbf{e}`
+give a best linear unbiased predictor; they sum to $`1`, and its mean squared error is
+$`k_0 - \mathbf{k}^T\mathbf{K}^{-1}\mathbf{k} + (1 - \mathbf{e}^T\mathbf{K}^{-1}\mathbf{k})^2/(\mathbf{e}^T\mathbf{K}^{-1}\mathbf{e})`
+at every $`\beta`. -/
 theorem isBLUP_ordinaryKriging [Nonempty ι] (hε : IsSecondOrderField ε P)
     (hc : ∀ t, P[ε t] = 0) (hK : IsUnit (obsCov P ε x).det) :
     let K := obsCov P ε x

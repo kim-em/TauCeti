@@ -7,43 +7,48 @@ module
 
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous finite quotients of a topological group
 
-A finite group `Q` **occurs as a continuous finite quotient** of a topological group `G`, written
-`IsFiniteContinuousQuotient G Q`, when `Q` is finite and some surjective homomorphism `G →* Q` has
-open kernel. The predicate is phrased through the kernel and not through a topology on `Q`: when
-`G` has continuous left translations, a homomorphism into a finite discrete group is
-continuous exactly when its kernel is open (`MonoidHom.continuous_iff_isOpen_ker`), so nothing is
-lost, and the predicate is manifestly invariant under isomorphism of `Q`. The continuous finite
-quotients of `G` are, up to isomorphism, the quotients `G ⧸ U` by its open normal subgroups of
-finite index; when `G` is compact with separately continuous multiplication (in particular a
-compact topological group) every open subgroup has finite index, so they are the quotients by all
-open normal subgroups.
+A finite group $`Q` *occurs as a continuous finite quotient* of a topological group $`G`, written
+{forward}`TauCeti.IsFiniteContinuousQuotient` $`G` $`Q`, when $`Q` is finite and some surjective
+homomorphism from $`G` to $`Q` has open kernel. The predicate is phrased through the kernel and not
+through a topology on $`Q`: when $`G` has continuous left translations, a homomorphism into a finite
+discrete group is continuous exactly when its kernel is open
+({name}`MonoidHom.continuous_iff_isOpen_ker`), so nothing is lost, and the predicate is manifestly
+invariant under isomorphism of $`Q`. The continuous finite quotients of $`G` are, up to isomorphism,
+the quotients $`G / U` by its open normal subgroups of finite index; when $`G` is compact with
+separately continuous multiplication (in particular a compact topological group) every open subgroup
+has finite index, so they are the quotients by all open normal subgroups.
 
 The finite-quotient determinacy of topologically finitely generated profinite groups, the main
-consumer of this predicate, is in `TauCeti.Topology.Algebra.Group.Profinite.FiniteQuotients`.
+consumer of this predicate, is in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.FiniteQuotients`.
 
 ## Main definitions
 
-* `TauCeti.IsFiniteContinuousQuotient`: `Q` occurs as a continuous finite quotient of `G`.
+* {forward}`TauCeti.IsFiniteContinuousQuotient`: $`Q` occurs as a continuous finite quotient of
+  $`G`.
 
 ## Main results
 
-* `TauCeti.isFiniteContinuousQuotient_iff_exists_openNormalSubgroup`: the continuous finite
-  quotients of `G` are the quotients by its open normal subgroups of finite index, up to
+* {forward}`TauCeti.isFiniteContinuousQuotient_iff_exists_openNormalSubgroup`: the continuous finite
+  quotients of $`G` are the quotients by its open normal subgroups of finite index, up to
   isomorphism.
-* `TauCeti.isFiniteContinuousQuotient_iff_exists_continuous`: for a finite discrete `Q` and a group
-  `G` with continuous left translations, the predicate is the existence of a continuous surjection
-  `G →* Q`.
-* `TauCeti.isFiniteContinuousQuotient_congr_left`,
-  `TauCeti.isFiniteContinuousQuotient_congr_right`: the predicate depends only on the topological
-  isomorphism class of `G` and on the isomorphism class of `Q`.
+* {forward}`TauCeti.isFiniteContinuousQuotient_iff_exists_continuous`: for a finite discrete $`Q`
+  and a group $`G` with continuous left translations, the predicate is the existence of a continuous
+  surjection from $`G` to $`Q`.
+* {forward}`TauCeti.isFiniteContinuousQuotient_congr_left`,
+  {forward}`TauCeti.isFiniteContinuousQuotient_congr_right`: the predicate depends only on the
+  topological isomorphism class of $`G` and on the isomorphism class of $`Q`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 3.2.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 3.2.
 -/
 
 public section
@@ -56,14 +61,15 @@ section Defs
 
 variable (G : Type u) [Group G] [TopologicalSpace G] (Q : Type v) [Group Q]
 
-/-- `Q` **occurs as a continuous finite quotient** of the topological group `G`: `Q` is finite and
-some surjective homomorphism `G →* Q` has open kernel. The group `Q` carries no topology; when `G`
-has continuous left translations and `Q` carries the discrete topology, an open
-kernel is the same as continuity (`isFiniteContinuousQuotient_iff_exists_continuous`). Finiteness
-is part of the predicate because an open kernel alone does not force it: a discrete group is a
-quotient of itself with open kernel. When `G` is compact with separately continuous multiplication
-(in particular a compact topological group) every open subgroup has finite index, so there
-finiteness is automatic (`OpenNormalSubgroup.isFiniteContinuousQuotient`). -/
+/-- {lean}`Q` *occurs as a continuous finite quotient* of the topological group {lean}`G`: {lean}`Q`
+is finite and some surjective homomorphism {lean}`G →* Q` has open kernel. The group {lean}`Q`
+carries no topology; when {lean}`G` has continuous left translations and {lean}`Q` carries the
+discrete topology, an open kernel is the same as continuity
+({forward}`isFiniteContinuousQuotient_iff_exists_continuous`). Finiteness is part of the predicate
+because an open kernel alone does not force it: a discrete group is a quotient of itself with open
+kernel. When {lean}`G` is compact with separately continuous multiplication (in particular a compact
+topological group) every open subgroup has finite index, so there finiteness is automatic
+({forward}`OpenNormalSubgroup.isFiniteContinuousQuotient`). -/
 def IsFiniteContinuousQuotient : Prop :=
   Finite Q ∧ ∃ f : G →* Q, Function.Surjective f ∧ IsOpen (f.ker : Set G)
 
@@ -73,8 +79,8 @@ section Basic
 
 variable {G : Type u} [Group G] [TopologicalSpace G] {Q : Type v} [Group Q]
 
-/-- A group `Q` is a continuous finite quotient of `G` exactly when it is finite and there is a
-surjective homomorphism `G →* Q` with open kernel. -/
+/-- A group {lean}`Q` is a continuous finite quotient of {lean}`G` exactly when it is finite and
+there is a surjective homomorphism {lean}`G →* Q` with open kernel. -/
 theorem isFiniteContinuousQuotient_iff :
     IsFiniteContinuousQuotient G Q ↔
       Finite Q ∧ ∃ f : G →* Q, Function.Surjective f ∧ IsOpen (f.ker : Set G) :=
@@ -82,10 +88,11 @@ theorem isFiniteContinuousQuotient_iff :
   -- this lemma instead.
   Iff.rfl
 
-/-- The quotient of `G` by an open normal subgroup of finite index is a continuous finite quotient
-of `G`. When `G` is compact with separately continuous multiplication (in particular a compact
-topological group) every open subgroup has finite index (`OpenSubgroup.finiteIndex_toSubgroup`),
-so the finite-index instance is then found automatically. -/
+/-- The quotient of {lean}`G` by an open normal subgroup of finite index is a continuous finite
+quotient of {lean}`G`. When {lean}`G` is compact with separately continuous multiplication (in
+particular a compact topological group) every open subgroup has finite index
+({name}`OpenSubgroup.finiteIndex_toSubgroup`), so the finite-index instance is then found
+automatically. -/
 theorem _root_.OpenNormalSubgroup.isFiniteContinuousQuotient (U : OpenNormalSubgroup G)
     [U.toSubgroup.FiniteIndex] : IsFiniteContinuousQuotient G (G ⧸ U.toSubgroup) :=
   ⟨inferInstance, QuotientGroup.mk' U.toSubgroup, QuotientGroup.mk'_surjective _, by
@@ -96,16 +103,17 @@ theorem _root_.OpenNormalSubgroup.isFiniteContinuousQuotient (U : OpenNormalSubg
 theorem IsFiniteContinuousQuotient.finite (h : IsFiniteContinuousQuotient G Q) : Finite Q :=
   h.1
 
-/-- For a group `G` with continuous left translations and a finite discrete group `Q`, occurring as
-a continuous finite quotient is the existence of a continuous surjective homomorphism onto `Q`. -/
+/-- For a group {lean}`G` with continuous left translations and a finite discrete group {lean}`Q`,
+occurring as a continuous finite quotient is the existence of a continuous surjective homomorphism
+onto {lean}`Q`. -/
 theorem isFiniteContinuousQuotient_iff_exists_continuous [ContinuousConstSMul G G] [Finite Q]
     [TopologicalSpace Q] [DiscreteTopology Q] :
     IsFiniteContinuousQuotient G Q ↔ ∃ f : G →* Q, Function.Surjective f ∧ Continuous f := by
   rw [isFiniteContinuousQuotient_iff, and_iff_right ‹Finite Q›]
   simp only [MonoidHom.continuous_iff_isOpen_ker]
 
-/-- If `G` is a continuous surjective image of `G'`, then every continuous finite quotient of `G`
-is also a continuous finite quotient of `G'`. -/
+/-- If {lean}`G` is a continuous surjective image of {lean}`G'`, then every continuous finite
+quotient of {lean}`G` is also a continuous finite quotient of {lean}`G'`. -/
 theorem IsFiniteContinuousQuotient.comp {G' : Type*} [Group G'] [TopologicalSpace G']
     (h : IsFiniteContinuousQuotient G Q) {φ : G' →* G} (hφ : Continuous φ)
     (hsurj : Function.Surjective φ) : IsFiniteContinuousQuotient G' Q := by
@@ -135,8 +143,8 @@ theorem isFiniteContinuousQuotient_congr_right {Q' : Type*} [Group Q'] (e : Q �
     IsFiniteContinuousQuotient G Q ↔ IsFiniteContinuousQuotient G Q' :=
   ⟨fun h ↦ h.of_mulEquiv e, fun h ↦ h.of_mulEquiv e.symm⟩
 
-/-- The continuous finite quotients of `G` are, up to isomorphism, exactly the quotients of `G` by
-its open normal subgroups of finite index. -/
+/-- The continuous finite quotients of {lean}`G` are, up to isomorphism, exactly the quotients of
+{lean}`G` by its open normal subgroups of finite index. -/
 theorem isFiniteContinuousQuotient_iff_exists_openNormalSubgroup :
     IsFiniteContinuousQuotient G Q ↔
       ∃ U : OpenNormalSubgroup G, U.toSubgroup.FiniteIndex ∧ Nonempty (G ⧸ U.toSubgroup ≃* Q) := by

@@ -8,56 +8,67 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Reproducing
 public import TauCeti.Statistics.Learning.Risk.Basic
 import TauCeti.Algebra.Order.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel support vector machines and their box-constrained dual
 
-Let `H` be a real reproducing-kernel Hilbert space of functions on `X`, with scalar kernel
-`K(x, y) = RKHS.kernel H x y 1`, and let `S : ι → X × Bool` be a finite labelled sample of size
-`n`, with points `xᵢ = (S i).1` and labels `yᵢ = labelSign (S i).2 = ±1`. The kernel support
-vector machine without offset minimizes
-`svmObjective H λ S h = n⁻¹ ∑ᵢ max(0, 1 - yᵢ h(xᵢ)) + λ ‖h‖²`
-over `h : H`. Its dual objective is
-`kernelDual H S α = ∑ᵢ αᵢ - (1/2) ∑ᵢⱼ αᵢ αⱼ yᵢ yⱼ K(xᵢ, xⱼ)`, maximized over the box
-`0 ≤ αᵢ ≤ C = (2λn)⁻¹`.
+Let $`H` be a real reproducing-kernel Hilbert space of functions on $`X`, with scalar kernel
+$`K(x, y)` given by {name}`RKHS.kernel` applied to $`H`, $`x`, $`y` and $`1`, and let
+$`S : \iota \to X \times \operatorname{Bool}` be a finite labelled sample of size $`n`, with
+points $`x_i`, the first component of $`S(i)` and labels $`y_i = \pm 1`, the
+{name}`TauCeti.labelSign` of the second component of $`S(i)`. The kernel support vector machine
+without offset minimizes
+$`\operatorname{svmObjective}(H, \lambda, S, h) = n^{-1} \sum_i \max(0, 1 - y_i h(x_i)) + \lambda \|h\|^2`
+over $`h : H`. Its dual objective is
+$`\operatorname{kernelDual}(H, S, \alpha) = \sum_i \alpha_i - \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j K(x_i, x_j)`,
+maximized over the box $`0 \le \alpha_i \le C = (2\lambda n)^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.svmObjective H λ S`: the regularized average hinge loss.
-* `TauCeti.svm H λ S`: a minimizer of `svmObjective H λ S` when one exists, chosen by
-  `Classical.epsilon` and arbitrary otherwise; for `λ > 0` it is the unique minimizer.
-* `TauCeti.kernelDual H S`: the dual objective.
-* `TauCeti.kernelExpansion H S`: the linear map sending a dual point `α` to its kernel expansion
-  `h_α = ∑ⱼ αⱼ yⱼ K(·, xⱼ)`.
+* $`\operatorname{svmObjective}(H, \lambda, S)`: the regularized average hinge loss.
+* $`\operatorname{svm}(H, \lambda, S)`: a minimizer of $`\operatorname{svmObjective}(H, \lambda, S)`
+  when one exists, chosen by {name}`Classical.epsilon` and arbitrary otherwise; for $`\lambda > 0`
+  it is the unique minimizer.
+* {forward}`TauCeti.kernelDual` applied to $`H` and $`S`: the dual objective.
+* {forward}`TauCeti.kernelExpansion` applied to $`H` and $`S`: the linear map sending a dual point
+  $`\alpha` to its kernel expansion $`h_{\alpha} = \sum_j \alpha_j y_j K(\cdot, x_j)`.
 
 ## Main results
 
-* `TauCeti.svmObjective_sub_two_mul_kernelDual`: the duality identity; for `h : H` and
-  `α : ι → ℝ`, with `h_α = ∑ⱼ αⱼ yⱼ K(·, xⱼ)`, margins `mᵢ = yᵢ h(xᵢ)` and slacks
-  `ξᵢ = max(0, 1 - mᵢ)`, `svmObjective H λ S h - 2λ kernelDual H S α` is
-  `λ ‖h - h_α‖² + ∑ᵢ (2λ αᵢ (mᵢ - 1 + ξᵢ) + (n⁻¹ - 2λ αᵢ) ξᵢ)`.
-* `TauCeti.two_mul_kernelDual_le_svmObjective`: weak duality on the box, for `λ ≥ 0`.
-* `TauCeti.exists_isMaxOn_kernelDual`: for `C ≥ 0` the dual has a maximizer on the box `[0, C]ⁿ`.
-* `TauCeti.isMaxOn_kernelDual_iff_of_mem_Icc`: a point of the box `[0, C]ⁿ` maximizes the dual
-  exactly when the margins of `h_α` satisfy the complementary slackness conditions.
-* `TauCeti.isMaxOn_kernelDual_iff`: for `λ > 0` the dual has a maximizer on the box; a box
-  point is a maximizer exactly when the margins of `h_α` satisfy the complementary slackness
-  conditions; for every maximizer, `svm H λ S = h_α` and the least value of the objective is
-  `2λ` times the largest dual value.
-* `TauCeti.isMinOn_svmObjective_iff`: for `λ > 0`, `svm H λ S` is the unique minimizer.
+* {forward}`TauCeti.svmObjective_sub_two_mul_kernelDual`: the duality identity; for $`h : H` and
+  $`\alpha : \iota \to \mathbb{R}`, with $`h_{\alpha} = \sum_j \alpha_j y_j K(\cdot, x_j)`, margins
+  $`m_i = y_i h(x_i)` and slacks $`\xi_i = \max(0, 1 - m_i)`,
+  $`\operatorname{svmObjective}(H, \lambda, S, h) - 2\lambda \operatorname{kernelDual}(H, S, \alpha)`
+  is
+  $`\lambda \|h - h_{\alpha}\|^2 + \sum_i \left(2\lambda \alpha_i (m_i - 1 + \xi_i) + (n^{-1} - 2\lambda \alpha_i) \xi_i\right)`.
+* {forward}`TauCeti.two_mul_kernelDual_le_svmObjective`: weak duality on the box, for
+  $`\lambda \ge 0`.
+* {forward}`TauCeti.exists_isMaxOn_kernelDual`: for $`C \ge 0` the dual has a maximizer on the box
+  $`[0, C]^n`.
+* {forward}`TauCeti.isMaxOn_kernelDual_iff_of_mem_Icc`: a point of the box $`[0, C]^n` maximizes the
+  dual exactly when the margins of $`h_{\alpha}` satisfy the complementary slackness conditions.
+* {forward}`TauCeti.isMaxOn_kernelDual_iff`: for $`\lambda > 0` the dual has a maximizer on the box;
+  a box point is a maximizer exactly when the margins of $`h_{\alpha}` satisfy the complementary
+  slackness conditions; for every maximizer, $`\operatorname{svm}(H, \lambda, S) = h_{\alpha}` and
+  the least value of the objective is $`2\lambda` times the largest dual value.
+* {forward}`TauCeti.isMinOn_svmObjective_iff`: for $`\lambda > 0`,
+  $`\operatorname{svm}(H, \lambda, S)` is the unique minimizer.
 
-The proof is self-contained: the identity above gives weak duality and identifies `h_α` as the
-unique minimizer at a dual point satisfying the complementary slackness conditions, and the
-exact second-order expansion of the concave quadratic `kernelDual H S` characterizes its
-maximizers on the box by these conditions.
+The proof is self-contained: the identity above gives weak duality and identifies $`h_{\alpha}` as
+the unique minimizer at a dual point satisfying the complementary slackness conditions, and the
+exact second-order expansion of the concave quadratic {forward}`TauCeti.kernelDual` for $`H` and
+$`S` characterizes its maximizers on the box by these conditions.
 
 ## References
 
-* S. Shalev-Shwartz and S. Ben-David, *Understanding Machine Learning*, Cambridge University
+* S. Shalev-Shwartz and S. Ben-David, _Understanding Machine Learning_, Cambridge University
   Press, 2014, (15.6), p. 207, for the objective.
-* M. Mohri, A. Rostamizadeh and A. Talwalkar, *Foundations of Machine Learning*, 2nd ed.,
+* M. Mohri, A. Rostamizadeh and A. Talwalkar, _Foundations of Machine Learning_, 2nd ed.,
   MIT Press, 2018, (5.26)–(5.30), p. 90, and (5.33), p. 91, for the dual.
-* T. S. Jaakkola and D. Haussler, *Probabilistic kernel regression models*, Proceedings of the
+* T. S. Jaakkola and D. Haussler, _Probabilistic kernel regression models_, Proceedings of the
   Seventh International Workshop on Artificial Intelligence and Statistics (1999), Def. 1, p. 2,
   for the dual without offset.
 -/
@@ -76,8 +87,8 @@ variable [RKHS ℝ H X ℝ]
 
 variable (H) in
 /-- The objective of the kernel support vector machine without offset:
-`n⁻¹ ∑ᵢ max(0, 1 - yᵢ h(xᵢ)) + λ ‖h‖²` on the sample `S` of size `n` (the average is `0` for
-the empty sample). -/
+$`n^{-1} \sum_i \max(0, 1 - y_i h(x_i)) + \lambda \|h\|^2` on the sample {lean}`S` of size $`n` (the
+average is $`0` for the empty sample). -/
 noncomputable def svmObjective (lam : ℝ) (S : ι → X × Bool) (h : H) : ℝ :=
   (∑ i, max 0 (1 - labelSign (S i).2 * h (S i).1)) / Fintype.card ι + lam * ‖h‖ ^ 2
 
@@ -88,9 +99,9 @@ theorem svmObjective_def (lam : ℝ) (S : ι → X × Bool) (h : H) :
   (rfl)
 
 variable (H) in
-/-- The kernel support vector machine without offset: a minimizer of `svmObjective` when one exists
-(chosen by `Classical.epsilon`, arbitrary otherwise). For `lam > 0` it is the unique minimizer
-(`isMinOn_svmObjective_iff`). -/
+/-- The kernel support vector machine without offset: a minimizer of {name}`svmObjective` when one
+exists (chosen by {name}`Classical.epsilon`, arbitrary otherwise). For {lean}`lam > 0` it is the
+unique minimizer ({forward}`isMinOn_svmObjective_iff`). -/
 noncomputable def svm (lam : ℝ) (S : ι → X × Bool) : H :=
   Classical.epsilon fun h : H ↦ IsMinOn (svmObjective H lam S) univ h
 
@@ -104,8 +115,9 @@ end Objective
 variable [CompleteSpace H] [RKHS ℝ H X ℝ]
 
 variable (H) in
-/-- The dual objective `∑ᵢ αᵢ - (1/2) ∑ᵢⱼ αᵢ αⱼ yᵢ yⱼ K(xᵢ, xⱼ)` of the support vector machine
-on the sample `S`. -/
+/-- The dual objective
+$`\sum_i \alpha_i - \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j K(x_i, x_j)` of the support
+vector machine on the sample {lean}`S`. -/
 noncomputable def kernelDual (S : ι → X × Bool) (α : ι → ℝ) : ℝ :=
   ∑ i, α i - (∑ i, ∑ j, α i * α j * labelSign (S i).2 * labelSign (S j).2 *
     RKHS.kernel H (S i).1 (S j).1 1) / 2
@@ -116,7 +128,8 @@ theorem kernelDual_def (S : ι → X × Bool) (α : ι → ℝ) :
       labelSign (S j).2 * RKHS.kernel H (S i).1 (S j).1 1) / 2 := (rfl)
 
 variable (H) in
-/-- The kernel expansion `h_α = ∑ⱼ αⱼ yⱼ K(·, xⱼ)` of a dual point `α`, as a linear map in `α`. -/
+/-- The kernel expansion $`h_{\alpha} = \sum_j \alpha_j y_j K(\cdot, x_j)` of a dual point
+$`\alpha`, as a linear map in $`\alpha`. -/
 noncomputable def kernelExpansion (S : ι → X × Bool) : (ι → ℝ) →ₗ[ℝ] H :=
   Fintype.linearCombination ℝ fun j ↦ labelSign (S j).2 • RKHS.kerFun H (S j).1 1
 
@@ -141,7 +154,8 @@ theorem kernelExpansion_apply (S : ι → X × Bool) (α : ι → ℝ) (x : X) :
   rw [← RKHS.eval_apply, kernelExpansion_def, map_sum]
   simp only [map_smul, RKHS.eval_apply, RKHS.kerFun_apply, smul_eq_mul]
 
-/-- The dual objective in terms of the kernel expansion: `∑ᵢ αᵢ - ‖h_α‖² / 2`. -/
+/-- The dual objective in terms of the kernel expansion: $`\sum_i \alpha_i - \|h_{\alpha}\|^2 / 2`.
+-/
 theorem kernelDual_eq_sum_sub_norm_sq (S : ι → X × Bool) (α : ι → ℝ) :
     kernelDual H S α = ∑ i, α i - ‖kernelExpansion H S α‖ ^ 2 / 2 := by
   rw [← real_inner_self_eq_norm_sq, inner_kernelExpansion, kernelDual_def]
@@ -150,10 +164,12 @@ theorem kernelDual_eq_sum_sub_norm_sq (S : ι → X × Bool) (α : ι → ℝ) :
   rw [kernelExpansion_apply, Finset.mul_sum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- **The duality identity.** For `h : H` and `α : ι → ℝ`, with the kernel expansion
-`h_α = kernelExpansion H S α`, margins `mᵢ = yᵢ h(xᵢ)` and slacks `ξᵢ = max(0, 1 - mᵢ)`, the
-gap between the objective and `2λ` times the dual objective is
-`λ ‖h - h_α‖² + ∑ᵢ (2λ αᵢ (mᵢ - 1 + ξᵢ) + (n⁻¹ - 2λ αᵢ) ξᵢ)`. -/
+/-- *The duality identity.* For $`h : H` and $`\alpha : \iota \to \mathbb{R}`, with the kernel
+expansion $`h_{\alpha} = \operatorname{kernelExpansion}(H, S, \alpha)`, margins $`m_i = y_i h(x_i)`
+and slacks $`\xi_i = \max(0, 1 - m_i)`, the gap between the objective and $`2\lambda` times the dual
+objective is
+$`\lambda \|h - h_{\alpha}\|^2 + \sum_i \left(2\lambda \alpha_i (m_i - 1 + \xi_i) + (n^{-1} - 2\lambda \alpha_i) \xi_i\right)`.
+-/
 theorem svmObjective_sub_two_mul_kernelDual (lam : ℝ) (S : ι → X × Bool) (h : H)
     (α : ι → ℝ) :
     svmObjective H lam S h - 2 * lam * kernelDual H S α =
@@ -177,7 +193,8 @@ theorem svmObjective_sub_two_mul_kernelDual (lam : ℝ) (S : ι → X × Bool) (
 variable {lam : ℝ}
 
 omit [CompleteSpace H] in
-/-- On the box, the terms of the duality identity beyond `λ ‖h - h_α‖²` are nonnegative. -/
+/-- On the box, the terms of the duality identity beyond $`\lambda \|h - h_{\alpha}\|^2` are
+nonnegative. -/
 private theorem sum_gap_nonneg (S : ι → X × Bool) (h : H) {α : ι → ℝ}
     (hα : α ∈ Icc 0 fun _ ↦ (2 * lam * Fintype.card ι)⁻¹) :
     0 ≤ ∑ i, (2 * lam * α i * (labelSign (S i).2 * h (S i).1 - 1 +
@@ -189,8 +206,8 @@ private theorem sum_gap_nonneg (S : ι → X × Bool) (h : H) {α : ι → ℝ}
   refine add_nonneg (mul_nonneg hi.1 ?_) (mul_nonneg (sub_nonneg.2 hi.2) (le_max_left _ _))
   linarith [le_max_right 0 (1 - labelSign (S i).2 * h (S i).1)]
 
-/-- **Weak duality**: for `λ ≥ 0`, the objective is at least `2λ` times the dual objective at
-every point of the box `[0, (2λn)⁻¹]ⁿ`. -/
+/-- *Weak duality*: for $`\lambda \ge 0`, the objective is at least $`2\lambda` times the dual
+objective at every point of the box $`[0, (2\lambda n)^{-1}]^n`. -/
 theorem two_mul_kernelDual_le_svmObjective (hlam : 0 ≤ lam) (S : ι → X × Bool) (h : H)
     {α : ι → ℝ} (hα : α ∈ Icc 0 fun _ ↦ (2 * lam * Fintype.card ι)⁻¹) :
     2 * lam * kernelDual H S α ≤ svmObjective H lam S h := by
@@ -198,8 +215,8 @@ theorem two_mul_kernelDual_le_svmObjective (hlam : 0 ≤ lam) (S : ι → X × B
   have := sum_gap_nonneg S h hα
   nlinarith [sq_nonneg ‖h - kernelExpansion H S α‖]
 
-/-- The dual objective is a concave quadratic: its exact expansion around `α`, with the margins
-`mᵢ = yᵢ h_α(xᵢ)` of the kernel expansion `h_α`. -/
+/-- The dual objective is a concave quadratic: its exact expansion around {lean}`α`, with the
+margins $`m_i = y_i h_{\alpha}(x_i)` of the kernel expansion $`h_{\alpha}`. -/
 theorem kernelDual_eq_add_sum_sub_norm_sq (S : ι → X × Bool) (α β : ι → ℝ) :
     kernelDual H S β = kernelDual H S α +
       ∑ i, (1 - labelSign (S i).2 * kernelExpansion H S α (S i).1) * (β i - α i) -
@@ -298,9 +315,9 @@ private theorem isMaxOn_of_margin {C : ℝ} (S : ι → X × Bool) {α : ι → 
         (by linarith [(hs i).2 (lt_of_lt_of_le h (hβ.2 i))]) (by linarith)
   nlinarith [sq_nonneg ‖kernelExpansion H S (β - α)‖]
 
-/-- **Complementary slackness.** A point `α` of the box `[0, C]ⁿ` maximizes the dual objective on
-the box exactly when the margins `mᵢ = yᵢ h_α(xᵢ)` of its kernel expansion `h_α` satisfy `mᵢ ≤ 1`
-where `αᵢ > 0` and `mᵢ ≥ 1` where `αᵢ < C`. -/
+/-- *Complementary slackness.* A point {lean}`α` of the box $`[0, C]^n` maximizes the dual objective
+on the box exactly when the margins $`m_i = y_i h_{\alpha}(x_i)` of its kernel expansion
+$`h_{\alpha}` satisfy $`m_i \le 1` where $`\alpha_i > 0` and $`m_i \ge 1` where $`\alpha_i < C`. -/
 theorem isMaxOn_kernelDual_iff_of_mem_Icc {C : ℝ} (S : ι → X × Bool) {α : ι → ℝ}
     (hα : α ∈ Icc 0 fun _ ↦ C) :
     IsMaxOn (kernelDual H S) (Icc 0 fun _ ↦ C) α ↔
@@ -309,7 +326,7 @@ theorem isMaxOn_kernelDual_iff_of_mem_Icc {C : ℝ} (S : ι → X × Bool) {α :
   ⟨margin_of_isMaxOn S hα, isMaxOn_of_margin S⟩
 
 /-- At a maximizer of the dual objective on the box, the objective at the kernel expansion
-equals `2λ` times the dual objective. -/
+equals $`2\lambda` times the dual objective. -/
 private theorem svmObjective_kernelExpansion (hlam : 0 < lam) (S : ι → X × Bool) {α : ι → ℝ}
     (hα : α ∈ Icc 0 fun _ ↦ (2 * lam * Fintype.card ι)⁻¹)
     (hmax : IsMaxOn (kernelDual H S) (Icc 0 fun _ ↦ (2 * lam * Fintype.card ι)⁻¹) α) :
@@ -360,7 +377,7 @@ private theorem eq_kernelExpansion_of_isMinOn (hlam : 0 < lam) (S : ι → X × 
   rw [← sub_eq_zero, ← norm_eq_zero]
   exact (sq_nonpos_iff _).mp hsq
 
-/-- For `C ≥ 0`, the dual objective has a maximizer on the box `[0, C]ⁿ`. -/
+/-- For $`C \ge 0`, the dual objective has a maximizer on the box $`[0, C]^n`. -/
 theorem exists_isMaxOn_kernelDual {C : ℝ} (hC : 0 ≤ C) (S : ι → X × Bool) :
     ∃ α ∈ Icc (0 : ι → ℝ) (fun _ ↦ C), IsMaxOn (kernelDual H S) (Icc 0 fun _ ↦ C) α := by
   have hc : Continuous (kernelDual H S) := by
@@ -377,7 +394,7 @@ private theorem svm_eq_kernelExpansion (hlam : 0 < lam) (S : ι → X × Bool) {
   eq_kernelExpansion_of_isMinOn hlam S hα hmax
     (Classical.epsilon_spec ⟨_, isMinOn_kernelExpansion hlam S hα hmax⟩)
 
-/-- For `λ > 0`, the support vector machine is the unique minimizer of its objective. -/
+/-- For $`\lambda > 0`, the support vector machine is the unique minimizer of its objective. -/
 theorem isMinOn_svmObjective_iff (hlam : 0 < lam) (S : ι → X × Bool) {h : H} :
     IsMinOn (svmObjective H lam S) univ h ↔ h = svm H lam S := by
   obtain ⟨α, hα, hmax⟩ := exists_isMaxOn_kernelDual (H := H)
@@ -386,11 +403,13 @@ theorem isMinOn_svmObjective_iff (hlam : 0 < lam) (S : ι → X × Bool) {h : H}
   exact ⟨eq_kernelExpansion_of_isMinOn hlam S hα hmax,
     fun hh ↦ hh ▸ isMinOn_kernelExpansion hlam S hα hmax⟩
 
-/-- **The box-constrained dual without offset.** For `λ > 0` and `C = (2λn)⁻¹`, the dual
-objective has a maximizer on the box `[0, C]ⁿ`. A box point `α` is a maximizer exactly when the
-margins `mᵢ = yᵢ h_α(xᵢ)` of `h_α = ∑ⱼ αⱼ yⱼ K(·, xⱼ)` satisfy `mᵢ ≥ 1` where `αᵢ = 0`,
-`mᵢ ≤ 1` where `αᵢ = C` and `mᵢ = 1` where `0 < αᵢ < C`. For every maximizer the machine is
-`h_α`, and its objective value is `2λ` times the dual value. -/
+/-- *The box-constrained dual without offset.* For $`\lambda > 0` and $`C = (2\lambda n)^{-1}`, the
+dual objective has a maximizer on the box $`[0, C]^n`. A box point $`\alpha` is a maximizer exactly
+when the margins $`m_i = y_i h_{\alpha}(x_i)` of $`h_{\alpha} = \sum_j \alpha_j y_j K(\cdot, x_j)`
+satisfy $`m_i \ge 1` where $`\alpha_i = 0`, $`m_i \le 1` where $`\alpha_i = C` and $`m_i = 1` where
+$`0 < \alpha_i < C`. For every maximizer the machine is $`h_{\alpha}`, and its objective value is
+$`2\lambda` times the dual value.
+-/
 theorem isMaxOn_kernelDual_iff (lam : ℝ) (hlam : 0 < lam) (S : ι → X × Bool) :
     (∃ α ∈ Icc (0 : ι → ℝ) (fun _ ↦ (2 * lam * Fintype.card ι)⁻¹),
       IsMaxOn (kernelDual H S) (Icc 0 fun _ ↦ (2 * lam * Fintype.card ι)⁻¹) α) ∧

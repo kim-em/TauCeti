@@ -11,43 +11,46 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.Algebra.ClopenNhdofOne
 import Mathlib.Topology.Category.Profinite.CofilteredLimit
 import TauCeti.Topology.Category.TopCat.Limits.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous homomorphisms out of cofiltered limits of profinite groups
 
-Let `c` be a limit cone over a cofiltered diagram `F : J ⥤ ProfiniteGrp`. A continuous
-homomorphism from the limit `c.pt` to a discrete group factors through a stage, and two
-continuous maps out of a stage to a discrete space that agree on the limit already agree at a
-later stage. The second statement is purely topological: it is
-`TopCat.exists_comp_map_eq_of_isLimit`, applied to the underlying compact Hausdorff spaces.
-For a finite target `A` this says that the hom-sets into `A` turn the cofiltered limit into a
+Let $`c` be a limit cone over a cofiltered diagram a functor $`F` from $`J` to {name}`ProfiniteGrp`.
+A continuous homomorphism from the limit {name}`CategoryTheory.Limits.Cone.pt` of $`c` to a discrete
+group factors through a stage, and two continuous maps out of a stage to a discrete space that agree
+on the limit already agree at a later stage. The second statement is purely topological: it is
+{name}`TopCat.exists_comp_map_eq_of_isLimit`, applied to the underlying compact Hausdorff spaces.
+For a finite target $`A` this says that the hom-sets into $`A` turn the cofiltered limit into a
 filtered colimit:
 
-`Hom_cont(lim_j F_j, A) ≃ colim_j Hom_cont(F_j, A)`.
+$`\operatorname{Hom}_{\mathrm{cont}}(\lim_j F_j, A) \simeq \operatorname{colim}_j \operatorname{Hom}_{\mathrm{cont}}(F_j, A)`.
 
 Neither surjective transition maps nor a countable or directed index are needed. This is the
-group version of `Profinite.exists_locallyConstant`, and it is the finite-target half of the
+group version of {name}`Profinite.exists_locallyConstant`, and it is the finite-target half of the
 universal property of the profinite completion of a pro-group.
 
 The proof that a homomorphism factors runs as follows. Its kernel is an open subgroup of the
-limit, so it contains the preimage of an open normal subgroup `N` of some stage `F_j`
-(`ProfiniteGrp.exists_openNormalSubgroup_preimage_subset_of_isLimit`), and the homomorphism
-factors through the image of the limit in the finite group `F_j ⧸ N`. That image is the image of
-some later stage `F_k`, because open subsets containing the image of the limit already contain
-the image of a later stage (`TopCat.exists_range_map_subset_of_isLimit`, applied to the
+limit, so it contains the preimage of an open normal subgroup $`N` of some stage $`F_j`
+({forward}`ProfiniteGrp.exists_openNormalSubgroup_preimage_subset_of_isLimit`), and the homomorphism
+factors through the image of the limit in the finite group $`F_j / N`. That image is the image of
+some later stage $`F_k`, because open subsets containing the image of the limit already contain
+the image of a later stage ({name}`TopCat.exists_range_map_subset_of_isLimit`, applied to the
 underlying spaces); both statements are compactness arguments.
 
 ## Main results
 
-* `ProfiniteGrp.exists_comp_eq_of_isLimit`: a continuous homomorphism from the limit to a
+* {forward}`ProfiniteGrp.exists_comp_eq_of_isLimit`: a continuous homomorphism from the limit to a
   discrete group factors through a stage.
-* `ProfiniteGrp.isColimitMapCoconeOpYonedaObj`: for a finite profinite group `A`, the hom-sets
-  into `A` turn a cofiltered limit cone into a filtered colimit cocone of types.
+* {forward}`ProfiniteGrp.isColimitMapCoconeOpYonedaObj`: for a finite profinite group $`A`, the
+  hom-sets into $`A` turn a cofiltered limit cone into a filtered colimit cocone of types.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 1.1.
-* A. Schmidt and J. Stix, *Anabelian geometry with étale homotopy types*, Ann. of Math. 184
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 1.1.
+* A. Schmidt and J. Stix, _Anabelian geometry with étale homotopy types_, Ann. of Math. 184
   (2016), discussion before Corollary 2.5.
 -/
 
@@ -63,8 +66,8 @@ variable {J : Type v} [SmallCategory J] [IsCofiltered J] {F : J ⥤ ProfiniteGrp
   {c : Cone F}
 
 /-- The underlying cone of profinite spaces of a limit cone of profinite groups is a limit cone.
-This is `PreservesLimits (forget₂ ProfiniteGrp Profinite)` for cones indexed by a category in a
-universe at most that of the profinite groups. -/
+This is {lean}`PreservesLimits (forget₂ ProfiniteGrp Profinite)` for cones indexed by a category in
+a universe at most that of the profinite groups. -/
 noncomputable def isLimitMapConeForget₂ (hc : IsLimit c) :
     IsLimit ((forget₂ ProfiniteGrp Profinite).mapCone c) :=
   have : PreservesLimitsOfSize.{v, v} (forget₂ ProfiniteGrp.{max u v} Profinite) :=
@@ -82,7 +85,7 @@ private instance (j : J) : T2Space ((toTopCat F).obj j) :=
   inferInstanceAs (T2Space (F.obj j))
 
 /-- The underlying cone of topological spaces of a limit cone of profinite groups is a limit cone,
-so the compactness lemmas for `TopCat` apply to it. -/
+so the compactness lemmas for {name}`TopCat` apply to it. -/
 private noncomputable def isLimitToTopCat (hc : IsLimit c) :
     IsLimit (Profinite.toTopCat.mapCone ((forget₂ ProfiniteGrp Profinite).mapCone c)) :=
   isLimitOfPreserves Profinite.toTopCat (isLimitMapConeForget₂ hc)
@@ -159,9 +162,9 @@ theorem exists_comp_eq_of_isLimit [Group A] (hc : IsLimit c) (f : c.pt →ₜ* A
       exact MonoidHom.liftOfRightInverse_comp_apply _ _ _ _ x
     exact hφ
 
-/-- For a finite profinite group `A`, the functor of morphisms into `A` sends a limit cone over a
-cofiltered diagram of profinite groups to a colimit cocone of types: every morphism from the
-limit to `A` factors through a stage, uniquely up to a later transition map. -/
+/-- For a finite profinite group {lean}`A`, the functor of morphisms into {lean}`A` sends a limit
+cone over a cofiltered diagram of profinite groups to a colimit cocone of types: every morphism from
+the limit to {lean}`A` factors through a stage, uniquely up to a later transition map. -/
 noncomputable def isColimitMapCoconeOpYonedaObj (hc : IsLimit c) (A : ProfiniteGrp.{max u v})
     [Finite A] : IsColimit ((yoneda.obj A).mapCocone c.op) :=
   Types.FilteredColimit.isColimitOf' _ _

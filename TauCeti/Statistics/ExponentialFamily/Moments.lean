@@ -11,16 +11,18 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Pettis
 
+set_option doc.verso true
+
 /-!
 # Exponential moments at interior natural parameters
 
 An interior parameter admits a strictly positive exponential moment of the norm under its
 tilted law. In finite dimensions, a finite family of signed directions bounds the norm.
-Consequently, the statistic belongs to every finite `Lᵖ` space under the tilted law.
+Consequently, the statistic belongs to every finite $`L^p` space under the tilted law.
 
 ## References
 
-* L. D. Brown, *Fundamentals of Statistical Exponential Families* (1986), Theorem 2.2.
+* L. D. Brown, _Fundamentals of Statistical Exponential Families_ (1986), Theorem 2.2.
 -/
 
 public section
@@ -52,8 +54,8 @@ theorem ball_subset_naturalParameterSpace
       exact (real_inner_le_norm _ _).trans
         (mul_le_mul_of_nonneg_right ht' (norm_nonneg _))
 
-/-- If `η` is an interior point of the natural parameter space and `E` is separable, the
-statistic `T` is almost everywhere strongly measurable with respect to `ν`. -/
+/-- If {lean}`η` is an interior point of the natural parameter space and {lean}`E` is separable, the
+statistic {lean}`T` is almost everywhere strongly measurable with respect to {lean}`ν`. -/
 theorem aestronglyMeasurable_of_mem_interior_naturalParameterSpace
     [TopologicalSpace.SeparableSpace E] (hη : η ∈ interior (naturalParameterSpace ν T)) :
     AEStronglyMeasurable T ν := by

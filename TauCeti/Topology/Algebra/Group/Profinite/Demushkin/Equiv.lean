@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Demushkin groups under topological isomorphism
 
 The cohomological definition of a Demushkin group is intrinsic to its topological group.
 Continuous group isomorphisms transport its finite-dimensionality and cup-pairing conditions.
-The maps on cohomology use the identity on trivial `ZMod p` coefficients.
+The maps on cohomology use the identity on trivial {forward_lean}`ZMod p` coefficients.
 
 ## Main results
 
-* `TauCeti.IsDemushkin.of_equiv`: transport the Demushkin property along a topological
+* {forward}`TauCeti.IsDemushkin.of_equiv`: transport the Demushkin property along a topological
   group isomorphism.
-* `TauCeti.isDemushkin_congr`: the Demushkin property is invariant under a topological
+* {forward}`TauCeti.isDemushkin_congr`: the Demushkin property is invariant under a topological
   group isomorphism.
 -/
 

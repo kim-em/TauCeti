@@ -8,63 +8,70 @@ module
 public import TauCeti.Statistics.Samples.EmpiricalCdf
 import TauCeti.Probability.Distributions.Uniform.Basic
 import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distribution-free goodness-of-fit statistics
 
-For a law `P` on the line with distribution function `F`, and a sample `x` of size `n` with
-empirical distribution function `F_x`, the *Cramér–von Mises statistic* is `n ∫ (F_x - F)² dP`.
-For two samples `x`, `y` with empirical distribution functions `F_x`, `F_y`, the *two-sample
-Kolmogorov–Smirnov statistic* is `sup_t |F_x(t) - F_y(t)|`. Both are distribution-free: when the
-observations are independent with a common law `P` whose distribution function is continuous, the
-law of the statistic does not depend on `P`.
+For a law $`P` on the line with distribution function $`F`, and a sample $`x` of size $`n` with
+empirical distribution function $`F_x`, the _Cramér–von Mises statistic_ is
+$`n \int (F_x - F)^2 \, dP`. For two samples $`x`, $`y` with empirical distribution functions
+$`F_x`, $`F_y`, the *two-sample Kolmogorov–Smirnov statistic* is $`\sup_t |F_x(t) - F_y(t)|`. Both
+are distribution-free: when the observations are independent with a common law $`P` whose
+distribution function is continuous, the law of the statistic does not depend on $`P`.
 
-The proofs transport samples by inverse transform sampling. If `u` is a sample from the uniform
-law on `(0, 1)`, then `i ↦ P.quantile (u i)` is a sample from `P`
-(`MeasureTheory.Measure.map_pi_quantile_volume_Ioo`, from `TauCeti.Probability.Quantile`), and
-its empirical distribution function at `t` is the empirical distribution function of `u` at
-`F(t)` (`MeasureTheory.Measure.empiricalCdf_quantile_comp`). For continuous `F` this turns each
-statistic of the transported sample into the statistic of `u` for the uniform law.
+The proofs transport samples by inverse transform sampling. If $`u` is a sample from the uniform law
+on $`(0, 1)`, then the map sending $`i` to {name}`MeasureTheory.Measure.quantile` of $`P` at $`u(i)`
+is a sample from $`P` ({name}`MeasureTheory.Measure.map_pi_quantile_volume_Ioo`, from
+{module}`TauCeti.Probability.Quantile`), and its empirical distribution function at $`t` is the
+empirical distribution function of $`u` at $`F(t)`
+({name}`MeasureTheory.Measure.empiricalCdf_quantile_comp`). For continuous $`F` this turns each
+statistic of the transported sample into the statistic of $`u` for the uniform law.
 
 ## Main definitions
 
-* `TauCeti.cvmStatistic P x`: the Cramér–von Mises statistic `n ∫ (F_x - F)² dP` of a sample `x`
-  of size `n`.
-* `TauCeti.ksTwoSample x y`: the two-sample Kolmogorov–Smirnov statistic, as the supremum of
-  `|F_x(t) - F_y(t)|` over rational `t`.
+* {forward}`TauCeti.cvmStatistic` of $`P` and $`x`: the Cramér–von Mises statistic
+  $`n \int (F_x - F)^2 \, dP` of a sample $`x` of size $`n`.
+* {forward}`TauCeti.ksTwoSample` of $`x` and $`y`: the two-sample Kolmogorov–Smirnov statistic, as
+  the supremum of $`|F_x(t) - F_y(t)|` over rational $`t`.
 
 ## Main results
 
-* `TauCeti.ksTwoSample_eq_iSup_real`: the supremum over the rationals in `TauCeti.ksTwoSample` is
-  the supremum over the reals, with `TauCeti.abs_empiricalCdf_sub_le_ksTwoSample`,
-  `TauCeti.ksTwoSample_nonneg` and `TauCeti.ksTwoSample_le_one`.
-* `MeasureTheory.Measure.measurable_cvmStatistic`, `TauCeti.measurable_uncurry_ksTwoSample`:
-  the statistics are measurable functions of the samples.
-* `MeasureTheory.Measure.cvmStatistic_quantile_comp`,
-  `MeasureTheory.Measure.ksTwoSample_quantile_comp`: for continuous `F`, the statistics of samples
-  transported by the quantile function of `P` are the statistics of the original samples in
-  `(0, 1)` for the uniform law.
-* `MeasureTheory.Measure.map_cvmStatistic_pi`: for a probability law `P` with continuous
-  distribution function, the law of the Cramér–von Mises statistic under `P ^ n` is its law under
-  the uniform law on `[0, 1]`.
-* `MeasureTheory.Measure.map_ksTwoSample_pi_eq`: the law of the two-sample Kolmogorov–Smirnov
-  statistic under `P ^ m ⊗ P ^ n` is the same for all probability laws `P` without atoms.
+* {forward}`TauCeti.ksTwoSample_eq_iSup_real`: the supremum over the rationals in
+  {forward}`TauCeti.ksTwoSample` is the supremum over the reals, with
+  {forward}`TauCeti.abs_empiricalCdf_sub_le_ksTwoSample`, {forward}`TauCeti.ksTwoSample_nonneg` and
+  {forward}`TauCeti.ksTwoSample_le_one`.
+* {forward}`MeasureTheory.Measure.measurable_cvmStatistic`,
+  {forward}`TauCeti.measurable_uncurry_ksTwoSample`: the statistics are measurable functions of the
+  samples.
+* {forward}`MeasureTheory.Measure.cvmStatistic_quantile_comp`,
+  {forward}`MeasureTheory.Measure.ksTwoSample_quantile_comp`: for continuous $`F`, the statistics of
+  samples transported by the quantile function of $`P` are the statistics of the original samples in
+  $`(0, 1)` for the uniform law.
+* {forward}`MeasureTheory.Measure.map_cvmStatistic_pi`: for a probability law $`P` with continuous
+  distribution function, the law of the Cramér–von Mises statistic under $`P^n` is its law under
+  the uniform law on $`[0, 1]`.
+* {forward}`MeasureTheory.Measure.map_ksTwoSample_pi_eq`: the law of the two-sample
+  Kolmogorov–Smirnov statistic under $`P^m \otimes P^n` is the same for all probability laws $`P`
+  without atoms.
 
-For an empty sample the empirical distribution function is the junk value `0`, so
-`ksTwoSample x y` is the supremum of `F_y` when `x` is empty, which is `1` for nonempty `y`; the
-statements above hold for all sample sizes.
+For an empty sample the empirical distribution function is the junk value $`0`, so
+{forward}`TauCeti.ksTwoSample` of $`x` and $`y` is the supremum of $`F_y` when $`x` is empty, which
+is $`1` for nonempty $`y`; the statements above hold for all sample sizes.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Example 12.13,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Example 12.13,
   pp. 170–171, and Corollary 19.21 with its proof, pp. 277–278.
 
-The definitions and the transport argument follow B. Braams, `lean-CKSD`
-(<https://github.com/bjbraams/lean-CKSD>), `CKSD/Nonparametric/GoodnessOfFit.lean`
-(`CKSD.cramerVonMisesStatistic`, `CKSD.twoSampleKolmogorovSmirnovStatistic`,
-`CKSD.pi_eq_map_pi_quantile`, `CKSD.finiteEmpiricalCDF_quantile_comp`,
-`CKSD.map_cramerVonMisesStatistic_eq_uniform`,
-`CKSD.map_twoSampleKolmogorovSmirnovStatistic_eq_uniform`).
+The definitions and the transport argument follow B. Braams, lean-CKSD
+({url}`https://github.com/bjbraams/lean-CKSD`), the file CKSD/Nonparametric/GoodnessOfFit.lean
+(CKSD.cramerVonMisesStatistic, CKSD.twoSampleKolmogorovSmirnovStatistic, its lemma writing a product
+law as the pushforward of the uniform product law by quantiles, its lemma on the empirical
+distribution function of a quantile-transformed sample, its transport lemma for the Cramér–von Mises
+statistic, its transport lemma for the two-sample Kolmogorov–Smirnov statistic).
 -/
 
 public section
@@ -79,8 +86,9 @@ namespace TauCeti
 
 /-! ### The Cramér–von Mises statistic -/
 
-/-- The **Cramér–von Mises statistic** `n ∫ (F_x - F)² dP` of a sample `x` of size `n`, where `F_x`
-is the empirical distribution function of `x` and `F` the distribution function of `P`. -/
+/-- The *Cramér–von Mises statistic* $`n \int (F_x - F)^2 \, dP` of a sample {lean}`x` of size $`n`,
+where $`F_x` is the empirical distribution function of {lean}`x` and $`F` the distribution function
+of {lean}`P`. -/
 def cvmStatistic (P : Measure ℝ) (x : κ → ℝ) : ℝ :=
   Fintype.card κ * ∫ t, (empiricalCdf x t - cdf P t) ^ 2 ∂P
 
@@ -88,12 +96,13 @@ def cvmStatistic (P : Measure ℝ) (x : κ → ℝ) : ℝ :=
 theorem cvmStatistic_def (P : Measure ℝ) (x : κ → ℝ) :
     cvmStatistic P x = Fintype.card κ * ∫ t, (empiricalCdf x t - cdf P t) ^ 2 ∂P := (rfl)
 
-/-- The Cramér–von Mises statistic of a sample indexed by `Fin n` is `n ∫ (F_x - F)² dP`. -/
+/-- The Cramér–von Mises statistic of a sample indexed by {lean}`Fin n` is
+$`n \int (F_x - F)^2 \, dP`. -/
 theorem cvmStatistic_fin (P : Measure ℝ) {n : ℕ} (x : Fin n → ℝ) :
     cvmStatistic P x = n * ∫ t, (empiricalCdf x t - cdf P t) ^ 2 ∂P := by
   rw [cvmStatistic_def, Fintype.card_fin]
 
-/-- The Cramér–von Mises statistic of the empty sample is `0`. -/
+/-- The Cramér–von Mises statistic of the empty sample is $`0`. -/
 @[simp]
 theorem cvmStatistic_of_isEmpty [IsEmpty κ] (P : Measure ℝ) (x : κ → ℝ) :
     cvmStatistic P x = 0 := by
@@ -106,9 +115,9 @@ theorem cvmStatistic_nonneg (P : Measure ℝ) (x : κ → ℝ) : 0 ≤ cvmStatis
 
 /-! ### The two-sample Kolmogorov–Smirnov statistic -/
 
-/-- The **two-sample Kolmogorov–Smirnov statistic** `sup_t |F_x(t) - F_y(t)|` of samples `x`, `y`
-with empirical distribution functions `F_x`, `F_y`, as a supremum over the rationals. It is the
-supremum over the reals, see `TauCeti.ksTwoSample_eq_iSup_real`. -/
+/-- The *two-sample Kolmogorov–Smirnov statistic* $`\sup_t |F_x(t) - F_y(t)|` of samples {lean}`x`,
+{lean}`y` with empirical distribution functions $`F_x`, $`F_y`, as a supremum over the rationals. It
+is the supremum over the reals, see {forward}`TauCeti.ksTwoSample_eq_iSup_real`. -/
 def ksTwoSample (x : κ → ℝ) (y : κ' → ℝ) : ℝ :=
   ⨆ t : ℚ, |empiricalCdf x t - empiricalCdf y t|
 
@@ -125,7 +134,7 @@ private theorem bddAbove_range_abs_empiricalCdf_sub (x : κ → ℝ) (y : κ' �
 theorem ksTwoSample_nonneg (x : κ → ℝ) (y : κ' → ℝ) : 0 ≤ ksTwoSample x y :=
   Real.iSup_nonneg fun _ ↦ abs_nonneg _
 
-/-- The two-sample Kolmogorov–Smirnov statistic is at most `1`. -/
+/-- The two-sample Kolmogorov–Smirnov statistic is at most $`1`. -/
 theorem ksTwoSample_le_one (x : κ → ℝ) (y : κ' → ℝ) : ksTwoSample x y ≤ 1 :=
   ciSup_le fun t ↦ abs_empiricalCdf_sub_le_one x y t
 
@@ -133,7 +142,7 @@ theorem ksTwoSample_le_one (x : κ → ℝ) (y : κ' → ℝ) : ksTwoSample x y 
 theorem ksTwoSample_comm (x : κ → ℝ) (y : κ' → ℝ) : ksTwoSample x y = ksTwoSample y x := by
   simp only [ksTwoSample_def, abs_sub_comm]
 
-/-- The two-sample Kolmogorov–Smirnov statistic of a sample with itself is `0`. -/
+/-- The two-sample Kolmogorov–Smirnov statistic of a sample with itself is $`0`. -/
 @[simp]
 theorem ksTwoSample_self (x : κ → ℝ) : ksTwoSample x x = 0 := by
   simp [ksTwoSample_def]
@@ -152,8 +161,8 @@ theorem abs_empiricalCdf_sub_le_ksTwoSample (x : κ → ℝ) (y : κ' → ℝ) (
   obtain ⟨q, hq₁, hq₂⟩ := exists_rat_btwn hb
   exact ⟨q, hsub ⟨hq₁, hq₂⟩, le_ciSup (bddAbove_range_abs_empiricalCdf_sub x y) q⟩
 
-/-- The two-sample Kolmogorov–Smirnov statistic is at most `a` exactly when the empirical
-distribution functions differ by at most `a` at every real point. -/
+/-- The two-sample Kolmogorov–Smirnov statistic is at most {lean}`a` exactly when the empirical
+distribution functions differ by at most {lean}`a` at every real point. -/
 theorem ksTwoSample_le_iff (x : κ → ℝ) (y : κ' → ℝ) {a : ℝ} :
     ksTwoSample x y ≤ a ↔ ∀ t : ℝ, |empiricalCdf x t - empiricalCdf y t| ≤ a := by
   constructor
@@ -163,8 +172,8 @@ theorem ksTwoSample_le_iff (x : κ → ℝ) (y : κ' → ℝ) {a : ℝ} :
     rw [ksTwoSample_def]
     exact ciSup_le fun q ↦ h q
 
-/-- The two-sample Kolmogorov–Smirnov statistic is the supremum of `|F_x(t) - F_y(t)|` over all real
-`t`. -/
+/-- The two-sample Kolmogorov–Smirnov statistic is the supremum of $`|F_x(t) - F_y(t)|` over all
+real $`t`. -/
 theorem ksTwoSample_eq_iSup_real (x : κ → ℝ) (y : κ' → ℝ) :
     ksTwoSample x y = ⨆ t : ℝ, |empiricalCdf x t - empiricalCdf y t| :=
   le_antisymm
@@ -194,9 +203,9 @@ theorem measurable_cvmStatistic (P : Measure ℝ) [SFinite P] :
     (measurable_uncurry_empiricalCdf.sub ((cdf P).mono.measurable.comp measurable_snd)).pow_const 2
   exact measurable_const.mul (h.stronglyMeasurable.integral_prod_right' (ν := P)).measurable
 
-/-- For a probability law `P` with continuous distribution function, the Cramér–von Mises
-statistic for `P` of a sample in `(0, 1)` transported by the quantile function of `P` is the
-Cramér–von Mises statistic of the sample for the uniform law on the open unit interval. -/
+/-- For a probability law {lean}`P` with continuous distribution function, the Cramér–von Mises
+statistic for {lean}`P` of a sample in $`(0, 1)` transported by the quantile function of {lean}`P`
+is the Cramér–von Mises statistic of the sample for the uniform law on the open unit interval. -/
 theorem cvmStatistic_quantile_comp (P : Measure ℝ) [IsProbabilityMeasure P]
     (hP : Continuous (cdf P)) {u : κ → ℝ} (hu : ∀ i, u i ∈ Ioo (0 : ℝ) 1) :
     cvmStatistic P (fun i ↦ P.quantile (u i)) =
@@ -214,9 +223,9 @@ theorem cvmStatistic_quantile_comp (P : Measure ℝ) [IsProbabilityMeasure P]
   rw [empiricalCdf_quantile_comp P hu, cdf_quantile P hP hs.1 hs.2,
     Probability.cdf_volume_restrict_Ioo hs]
 
-/-- For a law `P` with continuous distribution function, the two-sample Kolmogorov–Smirnov
-statistic of two samples in `(0, 1)` transported by the quantile function of `P` is the statistic
-of the original samples. -/
+/-- For a law {lean}`P` with continuous distribution function, the two-sample Kolmogorov–Smirnov
+statistic of two samples in $`(0, 1)` transported by the quantile function of {lean}`P` is the
+statistic of the original samples. -/
 theorem ksTwoSample_quantile_comp (P : Measure ℝ) (hP : Continuous (cdf P)) {u : κ → ℝ}
     {w : κ' → ℝ} (hu : ∀ i, u i ∈ Ioo (0 : ℝ) 1) (hw : ∀ j, w j ∈ Ioo (0 : ℝ) 1) :
     ksTwoSample (fun i ↦ P.quantile (u i)) (fun j ↦ P.quantile (w j)) = ksTwoSample u w := by
@@ -240,10 +249,10 @@ theorem ksTwoSample_quantile_comp (P : Measure ℝ) (hP : Continuous (cdf P)) {u
           (fun j ↦ (hw j).2.le.trans h₁) fun j ↦ (hT₂ (mem_range_self j)).trans (le_max_right _ _)]
       exact abs_empiricalCdf_sub_le_ksTwoSample _ _ _
 
-/-- **The Cramér–von Mises statistic is distribution-free.** For a probability law `P` on `ℝ`
-with continuous distribution function, the law of the Cramér–von Mises statistic for `P` of a
-sample from `P` is the law of the Cramér–von Mises statistic for the uniform law on `[0, 1]` of a
-sample from that law. -/
+/-- *The Cramér–von Mises statistic is distribution-free.* For a probability law {lean}`P` on
+$`\mathbb{R}` with continuous distribution function, the law of the Cramér–von Mises statistic for
+{lean}`P` of a sample from {lean}`P` is the law of the Cramér–von Mises statistic for the uniform
+law on $`[0, 1]` of a sample from that law. -/
 theorem map_cvmStatistic_pi (P : Measure ℝ) [IsProbabilityMeasure P] (hP : Continuous (cdf P)) :
     (Measure.pi fun _ : κ ↦ P).map (cvmStatistic P) =
       (Measure.pi fun _ : κ ↦ volume.restrict (Icc (0 : ℝ) 1)).map
@@ -255,8 +264,8 @@ theorem map_cvmStatistic_pi (P : Measure ℝ) [IsProbabilityMeasure P] (hP : Con
     ((Measure.ae_pi_of_ae fun _ ↦ ae_restrict_mem measurableSet_Ioo).mono fun u hu ↦
       cvmStatistic_quantile_comp P hP hu)
 
-/-- For a probability law `P` without atoms, the law of the two-sample Kolmogorov–Smirnov
-statistic of two samples from `P` is its law for two samples from the uniform law on the open
+/-- For a probability law {lean}`P` without atoms, the law of the two-sample Kolmogorov–Smirnov
+statistic of two samples from {lean}`P` is its law for two samples from the uniform law on the open
 unit interval. -/
 theorem map_ksTwoSample_pi_eq_volume_Ioo (P : Measure ℝ) [IsProbabilityMeasure P]
     [NullSingletonClass P] :
@@ -276,7 +285,7 @@ theorem map_ksTwoSample_pi_eq_volume_Ioo (P : Measure ℝ) [IsProbabilityMeasure
       (Measure.ae_pi_of_ae fun _ ↦ ae_restrict_mem measurableSet_Ioo))).mono fun z hz ↦
       ksTwoSample_quantile_comp P (continuous_cdf_of_noAtoms P) hz.1 hz.2)
 
-/-- **The two-sample Kolmogorov–Smirnov statistic is distribution-free.** The law of the
+/-- *The two-sample Kolmogorov–Smirnov statistic is distribution-free.* The law of the
 statistic of two independent samples from a common probability law without atoms is the same for
 all such laws. -/
 theorem map_ksTwoSample_pi_eq (P P' : Measure ℝ) [IsProbabilityMeasure P]

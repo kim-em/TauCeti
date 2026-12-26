@@ -7,20 +7,26 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Torsor
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine coordinates with a prescribed first coordinate
 
-A continuous linear equivalence `e : V ≃L[𝕜] 𝕜 × F'` identifies a topological affine space `P`
-over `V`, once an origin `z` is chosen, with `𝕜 × F'`. Its first coordinate can be replaced by any
-continuous functional `ℓ` taking a unit value on `e.symm (1, 0)`: keeping the second coordinate of
-`e`, the map `y ↦ (ℓ (y -ᵥ z), (e (y -ᵥ z)).2)` is still a homeomorphism `P ≃ₜ 𝕜 × F'`.
-The scalars form a ring with continuous addition and separately continuous multiplication.
+A continuous linear equivalence $`e` from $`V` to $`\mathbb{k} \times F'` identifies a topological
+affine space $`P` over $`V`, once an origin $`z` is chosen, with $`\mathbb{k} \times F'`. Its first
+coordinate can be replaced by any continuous functional $`\mathcal{l}` taking a unit value on
+$`e^{-1}(1, 0)`: keeping the second coordinate of $`e`, the map
+$`y \mapsto (\ell(y -_v z), (e(y -_v z))_2)` is still a homeomorphism
+$`P \simeq_t \mathbb{k} \times F'`. The scalars form a ring with continuous addition and separately
+continuous multiplication.
 
 ## Main results
 
-* `ContinuousLinearEquiv.exists_homeomorph_apply_eq`: the map `y ↦ (ℓ (y -ᵥ z), (e (y -ᵥ z)).2)`
-  is a homeomorphism `P ≃ₜ 𝕜 × F'`.
+* {forward}`ContinuousLinearEquiv.exists_homeomorph_apply_eq`: the map
+  $`y \mapsto (\ell(y -_v z), (e(y -_v z))_2)` is a homeomorphism
+  $`P \simeq_t \mathbb{k} \times F'`.
 -/
 
 public section
@@ -31,9 +37,10 @@ variable {𝕜 V P F' : Type*} [Ring 𝕜] [TopologicalSpace 𝕜] [IsSemitopolo
   [AddCommGroup V] [TopologicalSpace V] [Module 𝕜 V] [AddTorsor V P] [TopologicalSpace P]
   [IsTopologicalAddTorsor P] [AddCommGroup F'] [TopologicalSpace F'] [Module 𝕜 F']
 
-/-- A continuous linear equivalence `e : V ≃L[𝕜] 𝕜 × F'` can have its first coordinate replaced by
-any continuous functional `ℓ` taking a unit value on `e.symm (1, 0)`. Centred at `z`, the map
-`y ↦ (ℓ (y -ᵥ z), (e (y -ᵥ z)).2)` is a homeomorphism `P ≃ₜ 𝕜 × F'`. -/
+/-- A continuous linear equivalence {lean}`e : V ≃L[𝕜] 𝕜 × F'` can have its first coordinate
+replaced by any continuous functional {lean}`ℓ` taking a unit value on {lean}`e.symm (1, 0)`.
+Centred at {lean}`z`, the map $`y \mapsto (\ell(y -_v z), (e(y -_v z))_2)` is a homeomorphism
+{lean}`P ≃ₜ 𝕜 × F'`. -/
 theorem exists_homeomorph_apply_eq (e : V ≃L[𝕜] 𝕜 × F') (ℓ : V →L[𝕜] 𝕜)
     (hℓ : IsUnit (ℓ (e.symm (1, 0)))) (z : P) :
     ∃ Φ : P ≃ₜ 𝕜 × F', ∀ y, Φ y = (ℓ (y -ᵥ z), (e (y -ᵥ z)).2) := by

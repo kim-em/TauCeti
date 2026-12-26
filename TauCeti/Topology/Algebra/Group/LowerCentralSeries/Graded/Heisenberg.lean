@@ -7,64 +7,73 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Transgression
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The functional on `gr_1(G)` of a Heisenberg cochain
+# The functional on $`gr_1(G)` of a Heisenberg cochain
 
-Let `G` be a topological group, let `M`, `A` and `P` be `G`-modules with a pairing
-`μ : M →+ A →+ P`, let `a : G → M` and `b : G → A` be continuous `1`-cocycles and let `h : G → P`
-be a Heisenberg cochain for `(a, b)` (`TauCeti.ContCohomology.IsHeisenbergCochain`), so that
-`h (g * g') = h g + g • h g' + μ (a g) (g • b g')`.
+Let $`G` be a topological group, let $`M`, $`A` and $`P` be $`G`-modules with a pairing $`\mu`, an
+additive map from $`M` to the additive maps from $`A` to $`P`, let $`a : G \to M` and $`b : G \to A`
+be continuous $`1`-cocycles and let $`h : G \to P` be a Heisenberg cochain for $`(a, b)`
+({name}`TauCeti.ContCohomology.IsHeisenbergCochain`), so that
+$`h(g \cdot g') = h(g) + g \cdot h(g') + \mu(a(g), g \cdot b(g'))`.
 
-Suppose that the action on `P` is trivial, that `a` and `b` vanish on the first term `λ_1(G)` of
-the lower `p`-series, which is automatic for trivial actions when `M` and `A` are killed by `p`
-(`TauCeti.ContCohomology.apply_eq_zero_of_mem_Z1_of_mem_pLowerCentralSeries_one`), and that `P`
-is killed by `p`. Then the Heisenberg law makes `h` a continuous homomorphism on
-`λ_1(G)`, and its values on the `p`-th powers and on the commutators with `G` vanish, so `h`
-descends to an additive functional
+Suppose that the action on $`P` is trivial, that $`a` and $`b` vanish on the first term
+$`\lambda_1(G)` of the lower $`p`-series, which is automatic for trivial actions when $`M` and $`A`
+are killed by $`p`
+({forward}`TauCeti.ContCohomology.apply_eq_zero_of_mem_Z1_of_mem_pLowerCentralSeries_one`), and that
+$`P` is killed by $`p`. Then the Heisenberg law makes $`h` a continuous homomorphism on
+$`\lambda_1(G)`, and its values on the $`p`-th powers and on the commutators with $`G` vanish, so
+$`h` descends to an additive functional
 
-  `gr_1(G) = λ_1(G) ⧸ λ_2(G) →+ P`,
+  from $`\operatorname{gr}_1(G) = \lambda_1(G) / \lambda_2(G)` to $`P`,
 
-the **graded restriction** `TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict` of `h`. When
-the actions on `M` and `A` are trivial as well, its values on the two kinds of elements spanning
-`gr_1(G)` are the two components of the cup pairing of `a` and `b`:
+the *graded restriction* {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict` of
+$`h`. When the actions on $`M` and $`A` are trivial as well, its values on the two kinds of elements
+spanning $`gr_1(G)` are the two components of the cup pairing of $`a` and $`b`:
 
-* on a bracket `[x, y]` of degree-zero classes, the antisymmetric part
-  `μ (a x) (b y) - μ (a y) (b x)`;
-* on a `p`-th power `π x`, the diagonal value `(p choose 2) • μ (a x) (b x)`, which vanishes for
-  odd `p` and is `μ (a x) (b x)` for `p = 2`.
+* on a bracket $`[x, y]` of degree-zero classes, the antisymmetric part
+  $`\mu(a(x), b(y)) - \mu(a(y), b(x))`;
+* on a $`p`-th power $`\pi x`, the diagonal value $`\binom{p}{2} \cdot \mu(a(x), b(x))`, which
+  vanishes for odd $`p` and is $`\mu(a(x), b(x))` for $`p = 2`.
 
 By the transgression formula of
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Transgression`, the class of `-h|_N`
-for a closed normal `N ≤ λ_1(G)` transgresses to the cup product of the descended cocycles, and
-`TauCeti.ContCohomology.IsHeisenbergCochain.negRestrict_apply_eq_neg_gradedRestrict_gradedMk`
-records that this cocycle is `-gradedRestrict` composed with the projection `N → gr_1(G)`. The
-graded restriction is thus the `gr_1`-side input to Labute's Proposition 3, which reads the cup
-product of a pro-`p` group off the class of a relator in `gr_1` of the free group; that
-identification is not carried out here.
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Transgression`, the class of
+$`-h|_N` for a closed normal $`N \le \lambda_1(G)` transgresses to the cup product of the descended
+cocycles, and
+{forward}`TauCeti.ContCohomology.IsHeisenbergCochain.negRestrict_apply_eq_neg_gradedRestrict_gradedMk`
+records that this cocycle is the negative of
+{forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict` composed with the projection
+$`N \to gr_1(G)`. The graded restriction is thus the $`gr_1`-side input to Labute's Proposition 3,
+which reads the cup product of a pro-$`p` group off the class of a relator in $`gr_1` of the free
+group; that identification is not carried out here.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict`: the functional `gr_1(G) →+ P`
-  induced by a Heisenberg cochain.
+* {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict`: the functional
+  from $`\operatorname{gr}_1(G)` to $`P` induced by a Heisenberg cochain.
 
 ## Main results
 
-* `TauCeti.ContCohomology.apply_eq_zero_of_mem_Z1_of_mem_pLowerCentralSeries_one`: a continuous
-  `1`-cocycle for a trivial action on a group killed by `p` vanishes on `λ_1(G)`.
-* `TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedMk`: the defining equation
-  `gradedRestrict (gradedMk n) = h n`.
-* `TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedBracket_gradedMkZero`,
-  `TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedPow_gradedMkZero`: the values
-  on brackets and on `p`-th powers of degree-zero classes.
-* `TauCeti.ContCohomology.IsHeisenbergCochain.negRestrict_apply_eq_neg_gradedRestrict_gradedMk`:
-  the cocycle `-h|_{λ_1}` of the transgression formula is `-gradedRestrict` on classes.
+* {forward}`TauCeti.ContCohomology.apply_eq_zero_of_mem_Z1_of_mem_pLowerCentralSeries_one`: a
+  continuous $`1`-cocycle for a trivial action on a group killed by $`p` vanishes on
+  $`\lambda_1(G)`.
+* {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedMk`: the defining
+  equation $`\operatorname{gradedRestrict}(\operatorname{gradedMk}(n)) = h(n)`.
+* {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedBracket_gradedMkZero`,
+  {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedPow_gradedMkZero`: the
+  values on brackets and on $`p`-th powers of degree-zero classes.
+* {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.negRestrict_apply_eq_neg_gradedRestrict_gradedMk`:
+  the cocycle $`-h|_{\lambda_1}` of the transgression formula is the negative of
+  {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict` on classes.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §1.4
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §1.4
   and Proposition 3.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter III,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter III,
   §9.
 -/
 
@@ -83,9 +92,9 @@ variable {p : ℕ} {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGr
   {M : Type uM} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M] [T1Space M]
   [DistribMulAction G M]
 
-/-- **Cocycles for a trivial action on a group killed by `p` vanish on `λ_1(G)`.** A continuous
-`1`-cocycle for a trivial action is a continuous homomorphism, and its kernel is closed and contains
-the `p`-th powers and the commutators. -/
+/-- *Cocycles for a trivial action on a group killed by {lean}`p` vanish on $`\lambda_1(G)`.* A
+continuous $`1`-cocycle for a trivial action is a continuous homomorphism, and its kernel is closed
+and contains the {lean}`p`-th powers and the commutators. -/
 theorem apply_eq_zero_of_mem_Z1_of_mem_pLowerCentralSeries_one
     (htriv : ∀ (g : G) (m : M), g • m = m) (hpM : ∀ m : M, p • m = 0) {f : G → M}
     (hf : f ∈ Z1 G M) {g : G} (hg : g ∈ pLowerCentralSeries p G 1) : f g = 0 := by
@@ -123,9 +132,9 @@ variable {p : ℕ} {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGr
 
 namespace IsHeisenbergCochain
 
-/-- The restriction of a Heisenberg cochain to `λ_1(G)`, as a homomorphism to `Multiplicative P`:
-the action on `P` is trivial, and the cup term of the Heisenberg law vanishes on `λ_1(G)` because
-`a` does. -/
+/-- The restriction of a Heisenberg cochain to $`\lambda_1(G)`, as a homomorphism to
+{lean}`Multiplicative P`: the action on {lean}`P` is trivial, and the cup term of the Heisenberg law
+vanishes on $`\lambda_1(G)` because {lean}`a` does. -/
 private def restrictAux : pLowerCentralSeries p G 1 →* Multiplicative P where
   toFun n := Multiplicative.ofAdd (h n)
   map_one' := by rw [OneMemClass.coe_one, hh.apply_one, ofAdd_zero]
@@ -139,9 +148,9 @@ private theorem restrictAux_apply (n : pLowerCentralSeries p G 1) :
   rfl
 
 include hh htrivP haN hbN hP in
-/-- The restriction of a Heisenberg cochain to `λ_1(G)` kills `λ_2(G)`: it kills the `p`-th
-powers because `P` is killed by `p`, and it is conjugation-invariant because `a` and `b` vanish on
-`λ_1(G)`. -/
+/-- The restriction of a Heisenberg cochain to $`\lambda_1(G)` kills $`\lambda_2(G)`: it kills the
+{lean}`p`-th powers because {lean}`P` is killed by {lean}`p`, and it is conjugation-invariant
+because {lean}`a` and {lean}`b` vanish on $`\lambda_1(G)`. -/
 private theorem subgroupOf_le_ker_restrictAux :
     (pLowerCentralSeries p G (1 + 1)).subgroupOf (pLowerCentralSeries p G 1) ≤
       (restrictAux hh htrivP haN).ker := by
@@ -162,21 +171,22 @@ private theorem subgroupOf_le_ker_restrictAux :
     rw [inv_inv, htrivP, htrivP, add_sub_cancel_right] at e
     rw [e]
 
-/-- **The graded restriction of a Heisenberg cochain.** For a Heisenberg cochain `h` of the
-cocycles `a` and `b`, with trivial action on `P`, `a` and `b` vanishing on `λ_1(G)` and `P` killed
-by `p`, the restriction of `h` to `λ_1(G)` is a continuous homomorphism killing `λ_2(G)`, and this
-is the additive functional it induces on `gr_1(G) = λ_1(G) ⧸ λ_2(G)`. Its defining equation is
-`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedMk`, and when the actions on `M`
-and `A` are trivial as well, its values on brackets and `p`-th powers of degree-zero classes are the
-two components of the cup pairing of `a` and `b`
-(`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedBracket_gradedMkZero`,
-`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedPow_gradedMkZero`). -/
+/-- *The graded restriction of a Heisenberg cochain.* For a Heisenberg cochain {lean}`h` of the
+cocycles {lean}`a` and {lean}`b`, with trivial action on {lean}`P`, {lean}`a` and {lean}`b`
+vanishing on $`\lambda_1(G)` and {lean}`P` killed by {lean}`p`, the restriction of {lean}`h` to
+$`\lambda_1(G)` is a continuous homomorphism killing $`\lambda_2(G)`, and this is the additive
+functional it induces on $`\operatorname{gr}_1(G) = \lambda_1(G) / \lambda_2(G)`. Its defining
+equation is {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedMk`, and when
+the actions on {lean}`M` and {lean}`A` are trivial as well, its values on brackets and {lean}`p`-th
+powers of degree-zero classes are the two components of the cup pairing of {lean}`a` and {lean}`b`
+({forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedBracket_gradedMkZero`,
+{forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict_gradedPow_gradedMkZero`). -/
 def gradedRestrict : gradedPiece p G 1 →+ P :=
   MonoidHom.toAdditiveLeft (QuotientGroup.lift _ (restrictAux hh htrivP haN)
     (subgroupOf_le_ker_restrictAux hh htrivP haN hbN hP))
 
-/-- **The graded restriction on classes**: the defining equation of
-`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict`. -/
+/-- *The graded restriction on classes*: the defining equation of
+{name}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict`. -/
 @[simp]
 theorem gradedRestrict_gradedMk (n : pLowerCentralSeries p G 1) :
     hh.gradedRestrict htrivP haN hbN hP (gradedMk p G 1 n) = h n := by
@@ -184,7 +194,8 @@ theorem gradedRestrict_gradedMk (n : pLowerCentralSeries p G 1) :
     QuotientGroup.lift_mk, restrictAux_apply, toAdd_ofAdd]
 
 variable [IsTopologicalAddGroup P] in
-/-- The cocycle `-h|_{λ_1(G)}` of the transgression formula is `-gradedRestrict` on classes. -/
+/-- The cocycle $`-h|_{\lambda_1(G)}` of the transgression formula is the negative of
+{forward}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict` on classes. -/
 theorem negRestrict_apply_eq_neg_gradedRestrict_gradedMk (n : pLowerCentralSeries p G 1) :
     (hh.negRestrict haN hbN : pLowerCentralSeries p G 1 → P) n =
       -hh.gradedRestrict htrivP haN hbN hP (gradedMk p G 1 n) := by
@@ -193,8 +204,8 @@ theorem negRestrict_apply_eq_neg_gradedRestrict_gradedMk (n : pLowerCentralSerie
 variable (htrivM : ∀ (g : G) (m : M), g • m = m) (htrivA : ∀ (g : G) (x : A), g • x = x)
 include htrivM htrivA
 
-/-- **The graded restriction on a bracket** of degree-zero classes is the antisymmetric part of
-the cup pairing: `[x, y] ↦ μ (a x) (b y) - μ (a y) (b x)`. -/
+/-- *The graded restriction on a bracket* of degree-zero classes is the antisymmetric part of
+the cup pairing: $`[x, y] \mapsto \mu(a(x), b(y)) - \mu(a(y), b(x))`. -/
 theorem gradedRestrict_gradedBracket_gradedMkZero (g g' : G) :
     hh.gradedRestrict htrivP haN hbN hP
         (gradedBracket p G 0 0 (gradedMkZero p G g) (gradedMkZero p G g')) =
@@ -203,8 +214,9 @@ theorem gradedRestrict_gradedBracket_gradedMkZero (g g' : G) :
     hh.apply_commutatorElement_of_smul_eq_self htrivM htrivA htrivP]
 
 omit htrivM in
-/-- **The graded restriction on a `p`-th power** of a degree-zero class is the diagonal value of
-the cup pairing, weighted by `p choose 2`: `π x ↦ (p choose 2) • μ (a x) (b x)`. -/
+/-- *The graded restriction on a {lean}`p`-th power* of a degree-zero class is the diagonal value of
+the cup pairing, weighted by {lean}`p.choose 2`:
+$`\pi(x) \mapsto \binom{p}{2} \cdot \mu(a(x), b(x))`. -/
 theorem gradedRestrict_gradedPow_gradedMkZero (g : G) :
     hh.gradedRestrict htrivP haN hbN hP (gradedPow p G 0 (gradedMkZero p G g)) =
       p.choose 2 • μ ((a : G → M) g) ((b : G → A) g) := by
@@ -212,8 +224,8 @@ theorem gradedRestrict_gradedPow_gradedMkZero (g : G) :
     hh.apply_pow_of_smul_eq_self htrivA htrivP, hP, zero_add]
 
 omit htrivM in
-/-- For odd `p`, the graded restriction vanishes on the `p`-th powers of degree-zero classes:
-`p` divides `p choose 2`, and `P` is killed by `p`. -/
+/-- For odd {lean}`p`, the graded restriction vanishes on the {lean}`p`-th powers of degree-zero
+classes: {lean}`p` divides {lean}`p.choose 2`, and {lean}`P` is killed by {lean}`p`. -/
 theorem gradedRestrict_gradedPow_gradedMkZero_of_odd (hp : Odd p) (g : G) :
     hh.gradedRestrict htrivP haN hbN hP (gradedPow p G 0 (gradedMkZero p G g)) = 0 := by
   rw [gradedRestrict_gradedPow_gradedMkZero hh htrivP haN hbN hP htrivA,
@@ -221,8 +233,8 @@ theorem gradedRestrict_gradedPow_gradedMkZero_of_odd (hp : Odd p) (g : G) :
     nsmul_zero]
 
 omit htrivM in
-/-- For `p = 2`, the graded restriction on the square of a degree-zero class is the diagonal value
-`μ (a x) (b x)` of the cup pairing. -/
+/-- For $`p = 2`, the graded restriction on the square of a degree-zero class is the diagonal value
+$`\mu(a(x), b(x))` of the cup pairing. -/
 theorem gradedRestrict_gradedPow_gradedMkZero_of_two (hp : p = 2) (g : G) :
     hh.gradedRestrict htrivP haN hbN hP (gradedPow p G 0 (gradedMkZero p G g)) =
       μ ((a : G → M) g) ((b : G → A) g) := by
@@ -234,16 +246,16 @@ section DegreeOneFamily
 variable {ι : Type*} [LT ι] (y : ι → G)
 
 omit htrivM in
-/-- **The graded restriction on the `p`-power members of a degree-one family**:
-`π (y i) ↦ (p choose 2) • μ (a (y i)) (b (y i))`. -/
+/-- *The graded restriction on the {lean}`p`-power members of a degree-one family*:
+$`\pi(y(i)) \mapsto \binom{p}{2} \cdot \mu(a(y(i)), b(y(i)))`. -/
 theorem gradedRestrict_degreeOneFamily_inl (i : ι) :
     hh.gradedRestrict htrivP haN hbN hP (degreeOneFamily p y (Sum.inl i)) =
       p.choose 2 • μ ((a : G → M) (y i)) ((b : G → A) (y i)) := by
   rw [degreeOneFamily_inl,
     gradedRestrict_gradedPow_gradedMkZero hh htrivP haN hbN hP htrivA]
 
-/-- **The graded restriction on the bracket members of a degree-one family**:
-`[y i, y j] ↦ μ (a (y i)) (b (y j)) - μ (a (y j)) (b (y i))`. -/
+/-- *The graded restriction on the bracket members of a degree-one family*:
+$`[y(i), y(j)] \mapsto \mu(a(y(i)), b(y(j))) - \mu(a(y(j)), b(y(i)))`. -/
 theorem gradedRestrict_degreeOneFamily_inr (ij : {ij : ι × ι // ij.1 < ij.2}) :
     hh.gradedRestrict htrivP haN hbN hP (degreeOneFamily p y (Sum.inr ij)) =
       μ ((a : G → M) (y ij.val.1)) ((b : G → A) (y ij.val.2)) -

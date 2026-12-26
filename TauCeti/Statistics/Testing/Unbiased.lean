@@ -15,40 +15,45 @@ import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Probability.Kernel.Disintegration.Map
 import TauCeti.Statistics.ExponentialFamily.LogPartition
 import TauCeti.Statistics.Testing.NeymanPearson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbiased tests and Neyman structure
 
-In a one-parameter exponential family `exponentialFamilyMeasure ν T η`, the two-sided test
-rejecting when the statistic `T` falls outside `[c₁, c₂]`, of size `α` at `η₀` and with
-`E[T φ] = α E[T]` there, is uniformly most powerful unbiased for `η = η₀` against `η ≠ η₀`. For a
-general parameter space, unbiased tests with continuous power are similar on the common boundary
-of the hypotheses, and similar tests have Neyman structure under a boundedly complete sufficient
-statistic.
+In a one-parameter exponential family $`\operatorname{exponentialFamilyMeasure}(\nu, T, \eta)`, the
+two-sided test rejecting when the statistic $`T` falls outside $`[c_1, c_2]`, of size $`\alpha` at
+$`\eta_0` and with $`E[T \varphi] = \alpha E[T]` there, is uniformly most powerful unbiased for
+$`\eta = \eta_0` against $`\eta \ne \eta_0`. For a general parameter space, unbiased tests with
+continuous power are similar on the common boundary of the hypotheses, and similar tests have Neyman
+structure under a boundedly complete sufficient statistic.
 
 ## Main results
 
-* `TauCeti.integral_le_integral_of_two_tail_of_moment_eq`: a function equal to `1` outside
-  `[c₁, c₂]` and to `0` inside `(c₁, c₂)` is at least as powerful at every parameter as any test
-  with the same size and the same first moment `∫ T ψ` at an interior point `η₀` of the natural
-  parameter space.
-* `TauCeti.testPower_eq_and_integral_mul_eq_of_unbiased`: an a.e. bounded and nonnegative unbiased
-  function of level `α` for `η = η₀` (for instance a test) has size `α` and `E[T ψ] = α E[T]`
-  at `η₀`.
-* `TauCeti.isUniformlyMostPowerfulUnbiasedTest_of_two_tail_moment_constraints`: the two-sided
-  uniformly most powerful unbiased test.
-* `TauCeti.HasTestLevel.isSimilarTest_closure_inter_closure`: an unbiased test whose power is
-  continuous at every point of `closure H₀ ∩ closure H₁` is similar there.
-* `TauCeti.condExp_eq_const_of_isSimilarTest`: **Neyman structure** of similar tests.
+* {forward}`TauCeti.integral_le_integral_of_two_tail_of_moment_eq`: a function equal to $`1` outside
+  $`[c_1, c_2]` and to $`0` inside $`(c_1, c_2)` is at least as powerful at every parameter as any
+  test with the same size and the same first moment $`\int T \psi` at an interior point $`\eta_0` of
+  the natural parameter space.
+* {forward}`TauCeti.testPower_eq_and_integral_mul_eq_of_unbiased`: an a.e. bounded and nonnegative
+  unbiased function of level $`\alpha` for $`\eta = \eta_0` (for instance a test) has size $`\alpha`
+  and $`E[T \psi] = \alpha E[T]` at $`\eta_0`.
+* {forward}`TauCeti.isUniformlyMostPowerfulUnbiasedTest_of_two_tail_moment_constraints`: the
+  two-sided uniformly most powerful unbiased test.
+* {forward}`TauCeti.HasTestLevel.isSimilarTest_closure_inter_closure`: an unbiased test whose power
+  is continuous at every point of $`\operatorname{closure}(H_0) \cap \operatorname{closure}(H_1)` is
+  similar there.
+* {forward}`TauCeti.condExp_eq_const_of_isSimilarTest`: *Neyman structure* of similar tests.
 
 ## References
 
-* M. J. Schervish, *Theory of Statistics*, Springer (1995), Proposition 4.92, Theorem 4.104,
+* M. J. Schervish, _Theory of Statistics_, Springer (1995), Proposition 4.92, Theorem 4.104,
   Corollary 4.109 and Lemma 4.122.
-* E. L. Lehmann and J. P. Romano, *Testing Statistical Hypotheses*, Sections 4.2 and 4.3.
+* E. L. Lehmann and J. P. Romano, _Testing Statistical Hypotheses_, Sections 4.2 and 4.3.
 
-The proofs are adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>), file
-`CKSD/Inference/InvariantTesting.lean`.
+The proofs are adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`),
+file
+[CKSD/Inference/InvariantTesting.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/InvariantTesting.lean).
 -/
 
 public section
@@ -63,8 +68,8 @@ namespace TauCeti
 variable {Θ X S : Type*} [MeasurableSpace X]
 
 omit [MeasurableSpace X] in
-/-- A function equal to `1` where `T < c₁` or `c₂ < T` and to `0` where `c₁ < T < c₂` has
-absolute value at most `1` off `{T = c₁} ∪ {T = c₂}`. -/
+/-- A function equal to $`1` where $`T < c_1` or $`c_2 < T` and to $`0` where $`c_1 < T < c_2` has
+absolute value at most $`1` off $`\{T = c_1\} \cup \{T = c_2\}`. -/
 private lemma abs_le_one_of_two_tail {T φ : X → ℝ} {c₁ c₂ : ℝ}
     (htail : ∀ x, (T x < c₁ ∨ c₂ < T x → φ x = 1) ∧ (c₁ < T x ∧ T x < c₂ → φ x = 0)) {x : X}
     (h₁ : T x ≠ c₁) (h₂ : T x ≠ c₂) : |φ x| ≤ 1 := by
@@ -74,8 +79,9 @@ private lemma abs_le_one_of_two_tail {T φ : X → ℝ} {c₁ c₂ : ℝ}
       (not_lt.1 fun h ↦ hout (.inr h)).lt_of_ne h₂⟩]
     simp
 
-/-- If `|φ| ≤ 1` off `{T = c₁} ∪ {T = c₂}` and `T` is a.e.-measurable, then integrability of
-`φ e^{η₁ T}` gives integrability of `φ e^{η₂ T}` for every `η₂` in the natural parameter space. -/
+/-- If $`|\varphi| \le 1` off $`\{T = c_1\} \cup \{T = c_2\}` and {lean}`T` is a.e.-measurable, then
+integrability of $`\varphi e^{\eta_1 T}` gives integrability of $`\varphi e^{\eta_2 T}` for every
+{lean}`η₂` in the natural parameter space. -/
 private lemma integrable_mul_exp_mul_of_abs_le_one {ν : Measure X} {T φ : X → ℝ}
     {c₁ c₂ η₁ η₂ : ℝ} (hT : AEMeasurable T ν) (hφ : ∀ x, T x ≠ c₁ → T x ≠ c₂ → |φ x| ≤ 1)
     (hη₂ : η₂ ∈ naturalParameterSpace ν T) (h : Integrable (fun x ↦ φ x * exp (η₁ * T x)) ν) :
@@ -104,8 +110,8 @@ private lemma integrable_mul_exp_mul_of_abs_le_one {ν : Measure X} {T φ : X �
     nlinarith [mul_nonneg e₁.le hp]
   nlinarith [mul_le_mul_of_nonneg_right (hφ x h₁ h₂) hZ.le, mul_nonneg (add_pos e₁ e₂).le hp]
 
-/-- If `|φ| ≤ 1` off `{T = c₁} ∪ {T = c₂}`, `T` is a.e.-measurable and `φ e^{η T}` and
-`T e^{η T}` are integrable, then so is `φ T e^{η T}`. -/
+/-- If $`|\varphi| \le 1` off $`\{T = c_1\} \cup \{T = c_2\}`, {lean}`T` is a.e.-measurable and
+$`\varphi e^{\eta T}` and $`T e^{\eta T}` are integrable, then so is $`\varphi T e^{\eta T}`. -/
 private lemma integrable_mul_mul_exp_mul_of_abs_le_one {ν : Measure X} {T φ : X → ℝ}
     {c₁ c₂ η : ℝ} (hT : AEMeasurable T ν) (hφ : ∀ x, T x ≠ c₁ → T x ≠ c₂ → |φ x| ≤ 1)
     (h : Integrable (fun x ↦ φ x * exp (η * T x)) ν)
@@ -127,10 +133,10 @@ private lemma integrable_mul_mul_exp_mul_of_abs_le_one {ν : Measure X} {T φ : 
     mul_nonneg (add_nonneg (abs_nonneg c₁) (abs_nonneg c₂)) hp]
 
 omit [MeasurableSpace X] in
-/-- A function equal to `1` where `T < c₁` or `c₂ < T` and to `0` where `c₁ < T < c₂` satisfies
-the Neyman–Pearson threshold conditions for the objective `e^{a T} e^{d T}` against the
-constraint combination `k₀ e^{a T} + k₁ T e^{a T}`, when `k₀ + k₁ t` is a chord of `e^{d t}` over
-`[c₁, c₂]`. -/
+/-- A function equal to $`1` where $`T < c_1` or $`c_2 < T` and to $`0` where $`c_1 < T < c_2`
+satisfies the Neyman–Pearson threshold conditions for the objective $`e^{a T} e^{d T}` against the
+constraint combination $`k_0 e^{a T} + k_1 T e^{a T}`, when $`k_0 + k_1 t` is a chord of $`e^{d t}`
+over $`[c_1, c_2]`. -/
 private lemma two_tail_threshold {T φ : X → ℝ} {c₁ c₂ a d k₀ k₁ : ℝ}
     (hk : ∀ t, (c₁ ≤ t → t ≤ c₂ → exp (d * t) ≤ k₀ + k₁ * t) ∧
       (t ≤ c₁ ∨ c₂ ≤ t → k₀ + k₁ * t ≤ exp (d * t)))
@@ -148,11 +154,12 @@ private lemma two_tail_threshold {T φ : X → ℝ} {c₁ c₂ a d k₀ k₁ : �
     · nlinarith [(hk (T x)).2 (Or.inr (hT h₁))]
     · nlinarith [(hk (T x)).2 (Or.inl (not_lt.1 h₁))]
 
-/-- **Two-tailed tests in an exponential family.** Let `η₀` be an interior point of the natural
-parameter space. A function `φ` equal to `1` where `T < c₁` or `T > c₂` and to `0` where
-`c₁ < T < c₂` is at least as powerful at every `η` as every test `ψ` with the same size and the
-same moment `∫ T ψ` at `η₀`. No measurability or bound is asked of `φ` on `{T = c₁} ∪ {T = c₂}`:
-if `φ` is not integrable there, all its integrals vanish and `ψ = 0` almost everywhere. -/
+/-- *Two-tailed tests in an exponential family.* Let {lean}`η₀` be an interior point of the natural
+parameter space. A function {lean}`φ` equal to $`1` where $`T < c_1` or $`T > c_2` and to $`0` where
+$`c_1 < T < c_2` is at least as powerful at every {lean}`η` as every test {lean}`ψ` with the same
+size and the same moment $`\int T \psi` at {lean}`η₀`. No measurability or bound is asked of
+{lean}`φ` on $`\{T = c_1\} \cup \{T = c_2\}`: if {lean}`φ` is not integrable there, all its
+integrals vanish and $`\psi = 0` almost everywhere. -/
 theorem integral_le_integral_of_two_tail_of_moment_eq {ν : Measure X} {T : X → ℝ}
     {η₀ c₁ c₂ : ℝ} (hη₀ : η₀ ∈ interior (naturalParameterSpace ν T)) (η : ℝ) {φ ψ : X → ℝ}
     (hψ : IsStatisticalTest ψ)
@@ -211,10 +218,10 @@ theorem integral_le_integral_of_two_tail_of_moment_eq {ν : Measure X} {T : X �
     simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, e₂, hsize, hmom,
       le_refl]
 
-/-- **Unbiased tests in an exponential family.** A `ν`-a.e. nonnegative, `ν`-a.e. bounded and
-a.e.-strongly measurable `ψ` (for instance a test) whose power is at most `α` at `η₀` and at least
-`α` at every `η ≠ η₀` near `η₀` has power exactly `α` at `η₀` and satisfies `E[T ψ] = α E[T]`
-there. -/
+/-- *Unbiased tests in an exponential family.* A {lean}`ν`-a.e. nonnegative, {lean}`ν`-a.e. bounded
+and a.e.-strongly measurable {lean}`ψ` (for instance a test) whose power is at most {lean}`α` at
+{lean}`η₀` and at least {lean}`α` at every $`\eta \ne \eta_0` near {lean}`η₀` has power exactly
+{lean}`α` at {lean}`η₀` and satisfies $`E[T \psi] = \alpha E[T]` there. -/
 theorem testPower_eq_and_integral_mul_eq_of_unbiased {ν : Measure X} {T : X → ℝ} {η₀ α : ℝ}
     {ψ : X → ℝ} (hψm : AEStronglyMeasurable ψ ν) (hψ₀ : 0 ≤ᵐ[ν] ψ) {C : ℝ}
     (hψC : ∀ᵐ x ∂ν, |ψ x| ≤ C)
@@ -274,11 +281,11 @@ theorem testPower_eq_and_integral_mul_eq_of_unbiased {ν : Measure X} {T : X →
   rw [integral_exponentialFamilyMeasure_eq_div_mgf, integral_exponentialFamilyMeasure_eq_div_mgf,
     hM', mul_div_assoc]
 
-/-- **The two-sided uniformly most powerful unbiased test** in a one-parameter exponential
-family, on an open set `U` of natural parameters: the test rejecting when `T` falls outside
-`[c₁, c₂]` (with randomizations `γ₁`, `γ₂` at the endpoints), of size `α` at `η₀` and with
-`E[T φ] = α E[T]` there, is uniformly most powerful unbiased of level `α` for `η = η₀` against
-`η ≠ η₀`. -/
+/-- *The two-sided uniformly most powerful unbiased test* in a one-parameter exponential family, on
+an open set {lean}`U` of natural parameters: the test rejecting when {lean}`T` falls outside
+$`[c_1, c_2]` (with randomizations {lean}`γ₁`, {lean}`γ₂` at the endpoints), of size {lean}`α` at
+{lean}`η₀` and with $`E[T \varphi] = \alpha E[T]` there, is uniformly most powerful unbiased of
+level {lean}`α` for $`\eta = \eta_0` against $`\eta \ne \eta_0`. -/
 theorem isUniformlyMostPowerfulUnbiasedTest_of_two_tail_moment_constraints (ν : Measure X)
     (T : X → ℝ) (hT : Measurable T) (U : Set ℝ) (hU : IsOpen U)
     (hUN : U ⊆ naturalParameterSpace ν T) (η₀ : U) (α : ℝ) (c₁ c₂ γ₁ γ₂ : ℝ)
@@ -334,9 +341,9 @@ theorem isUniformlyMostPowerfulUnbiasedTest_of_two_tail_moment_constraints (ν :
       (by simpa only [testPower_def] using hψ.testPower_le rfl) hunb
     exact hcomp θ hψ.isStatisticalTest (by simpa only [testPower_def] using hs) hm
 
-/-- **Similarity on the common boundary** (Schervish, Proposition 4.92). An unbiased test of level
-`α` for `H₀` against `H₁`, whose power function is continuous at every point of
-`closure H₀ ∩ closure H₁`, is similar of size `α` on `closure H₀ ∩ closure H₁`. -/
+/-- *Similarity on the common boundary* (Schervish, Proposition 4.92). An unbiased test of level
+{lean}`α` for {lean}`H₀` against {lean}`H₁`, whose power function is continuous at every point of
+{lean}`closure H₀ ∩ closure H₁`, is similar of size {lean}`α` on {lean}`closure H₀ ∩ closure H₁`. -/
 theorem HasTestLevel.isSimilarTest_closure_inter_closure [TopologicalSpace Θ]
     {P : Θ → Measure X} {H₀ H₁ : Set Θ} {α : ℝ} {φ : X → ℝ} (hφ : HasTestLevel P H₀ α φ)
     (hu : ∀ θ ∈ H₁, α ≤ testPower P φ θ)
@@ -347,10 +354,10 @@ theorem HasTestLevel.isSimilarTest_closure_inter_closure [TopologicalSpace Θ]
       fun _ h ↦ hφ.testPower_le h)
     (continuousWithinAt_const.closure_le hθ.2 (hc θ hθ).continuousWithinAt hu)
 
-/-- **Neyman structure** (Schervish, Lemma 4.122). If `T` is a sufficient and boundedly complete
-statistic for a family of probability measures, every test similar of size `α` on the whole
-parameter space has conditional rejection probability `(P θ)[φ | σ(T)] = α` almost surely under
-every `P θ`. -/
+/-- *Neyman structure* (Schervish, Lemma 4.122). If {lean}`T` is a sufficient and boundedly complete
+statistic for a family of probability measures, every test similar of size {lean}`α` on the whole
+parameter space has conditional rejection probability $`(P \theta)[\varphi | \sigma(T)] = \alpha`
+almost surely under every {lean}`P θ`. -/
 theorem condExp_eq_const_of_isSimilarTest [MeasurableSpace S] (P : Θ → Measure X)
     [∀ θ, IsProbabilityMeasure (P θ)] (T : X → S) (hs : IsSufficientStatistic P T)
     (hc : IsBoundedlyCompleteStatistic P T) (φ : X → ℝ) (α : ℝ)

@@ -6,37 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.OpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructions of open normal subgroups
 
-Bundled constructions of `OpenNormalSubgroup` that Mathlib provides for `OpenSubgroup` but not
-for its normal variant: the preimage under a continuous group homomorphism, the product of two
-open normal subgroups, the trivial subgroup of a group with the discrete topology, and the whole
-group. All are stated for an arbitrary topological space structure on a group; no continuity of
-the group operations is required.
+Bundled constructions of {name}`OpenNormalSubgroup` that Mathlib provides for {name}`OpenSubgroup`
+but not for its normal variant: the preimage under a continuous group homomorphism, the product of
+two open normal subgroups, the trivial subgroup of a group with the discrete topology, and the whole
+group. All are stated for an arbitrary topological space structure on a group; no continuity of the
+group operations is required.
 
 ## Main definitions
 
-* `OpenNormalSubgroup.comap`: the preimage of an open normal subgroup under a continuous
+* {forward}`OpenNormalSubgroup.comap`: the preimage of an open normal subgroup under a continuous
   group homomorphism.
-* `OpenNormalSubgroup.prod`: the product of two open normal subgroups, as an open normal subgroup
-  of the product group.
+* {forward}`OpenNormalSubgroup.prod`: the product of two open normal subgroups, as an open normal
+  subgroup of the product group.
 
 ## Main instances
 
-* `OrderTop (OpenNormalSubgroup G)`: the whole group is the greatest open normal subgroup; in
-  particular `OpenNormalSubgroup G` is inhabited.
-* `BoundedOrder (OpenNormalSubgroup G)` for `G` with the discrete topology: the trivial subgroup
-  is the least open normal subgroup.
+* {name}`OrderTop` on {name}`OpenNormalSubgroup` of $`G`: the whole group is the greatest open
+  normal subgroup; in particular {name}`OpenNormalSubgroup` of $`G` is inhabited.
+* {name}`BoundedOrder` on {name}`OpenNormalSubgroup` of $`G` for $`G` with the discrete topology:
+  the trivial subgroup is the least open normal subgroup.
 
 ## Main results
 
-* `OpenNormalSubgroup.toSubgroup_inf`, `OpenNormalSubgroup.toSubgroup_sup`: the lattice operations
-  on open normal subgroups are those of the underlying subgroups.
-* `OpenNormalSubgroup.mem_top`, `OpenNormalSubgroup.mem_bot`: the top open normal subgroup
-  contains every element, and the bottom one only the identity.
-* `OpenNormalSubgroup.comap_mono`: taking preimages preserves inclusions.
+* {forward}`OpenNormalSubgroup.toSubgroup_inf`, {forward}`OpenNormalSubgroup.toSubgroup_sup`: the
+  lattice operations on open normal subgroups are those of the underlying subgroups.
+* {forward}`OpenNormalSubgroup.mem_top`, {forward}`OpenNormalSubgroup.mem_bot`: the top open normal
+  subgroup contains every element, and the bottom one only the identity.
+* {forward}`OpenNormalSubgroup.comap_mono`: taking preimages preserves inclusions.
 -/
 
 public section
@@ -72,7 +75,7 @@ instance instTopOpenNormalSubgroup : Top (OpenNormalSubgroup G) :=
 theorem coe_top : ((⊤ : OpenNormalSubgroup G) : Set G) = Set.univ :=
   (rfl)
 
-/-- The underlying subgroup of the top open normal subgroup is `⊤`. -/
+/-- The underlying subgroup of the top open normal subgroup is {lean}`(⊤ : Subgroup G)`. -/
 @[simp]
 theorem toSubgroup_top : (⊤ : OpenNormalSubgroup G).toSubgroup = ⊤ :=
   (rfl)
@@ -96,12 +99,12 @@ variable [DiscreteTopology G]
 instance instBotOpenNormalSubgroup : Bot (OpenNormalSubgroup G) :=
   ⟨⟨⟨⊥, isOpen_discrete _⟩, Subgroup.normal_bot⟩⟩
 
-/-- The bottom open normal subgroup of a discrete group as a set is `{1}`. -/
+/-- The bottom open normal subgroup of a discrete group as a set is {lean}`({1} : Set G)`. -/
 @[simp, norm_cast]
 theorem coe_bot : ((⊥ : OpenNormalSubgroup G) : Set G) = {1} :=
   (rfl)
 
-/-- The underlying subgroup of the bottom open normal subgroup is `⊥`. -/
+/-- The underlying subgroup of the bottom open normal subgroup is {lean}`(⊥ : Subgroup G)`. -/
 @[simp]
 theorem toSubgroup_bot : (⊥ : OpenNormalSubgroup G).toSubgroup = ⊥ :=
   (rfl)
@@ -114,14 +117,14 @@ theorem mem_bot {x : G} : x ∈ (⊥ : OpenNormalSubgroup G) ↔ x = 1 :=
 instance instOrderBotOpenNormalSubgroup : OrderBot (OpenNormalSubgroup G) where
   bot_le U _ hx := Subgroup.mem_bot.1 hx ▸ one_mem U
 
-/-- `OpenNormalSubgroup G` is a bounded order for discrete `G`. This is not synthesized from the
-`OrderTop` and `OrderBot` instances. -/
+/-- {lean}`OpenNormalSubgroup G` is a bounded order for discrete {lean}`G`. This is not synthesized
+from the {name}`OrderTop` and {name}`OrderBot` instances. -/
 instance instBoundedOrderOpenNormalSubgroup : BoundedOrder (OpenNormalSubgroup G) where
 
 end DiscreteTopology
 
 /-- The preimage of an open normal subgroup under a continuous group homomorphism.
-Its underlying subgroup is definitionally `U.toSubgroup.comap f`. -/
+Its underlying subgroup is definitionally {lean}`U.toSubgroup.comap f`. -/
 @[expose] def comap (U : OpenNormalSubgroup H) (f : G →* H) (hf : Continuous f) :
     OpenNormalSubgroup G where
   toOpenSubgroup := U.toOpenSubgroup.comap f hf

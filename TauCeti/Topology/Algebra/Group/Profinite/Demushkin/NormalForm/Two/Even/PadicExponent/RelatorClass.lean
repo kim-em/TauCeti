@@ -8,29 +8,31 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.RelatorClass
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.PadicExponent.Basic
 
+set_option doc.verso true
+
 /-!
-# The class of the dyadic relator with a `2`-adic exponent
+# The class of the dyadic relator with a $`2`-adic exponent
 
-For a closed normal subgroup `N` of a pro-`2` group `G`, write `E = N^{ab}` and
-`Λ = ℤ₂[[G ⧸ N]]`, acting by conjugation. If the unmarked generators lie in `N`, the
-class of `x₁^{2+α} (x₁,x₂) x₃^q (x₃,x₄) ⋯` in `E` is
+For a closed normal subgroup $`N` of a pro-$`2` group $`G`, write $`E = N^{ab}` and
+$`\Lambda = \mathbb{Z}_2[[G / N]]`, acting by conjugation. If the unmarked generators lie in $`N`,
+the class of $`x_1^{2+\alpha} (x_1,x_2) x_3^q (x_3,x_4) \cdots` in $`E` is
 
-`(1 + α + [x₂]⁻¹) • [x₁] + (q - 1 + [x₄]⁻¹) • [x₃]`.
+$`(1 + \alpha + [x_2]^{-1}) \cdot [x_1] + (q - 1 + [x_4]^{-1}) \cdot [x_3]`.
 
-Here `α` is any `2`-adic integer, including exponents that are not natural numbers;
-`q = 0` includes the infinite-level endpoint. For ranks at most three there is no
-commutator `(x₃,x₄)`, and the second coefficient is simply `q`. At rank two on a tuple
-with `x₃ = 1`, that term vanishes. These formulas allow coefficient division in the
-completed group algebra to be applied to the actual `2`-adic relator.
+Here $`\alpha` is any $`2`-adic integer, including exponents that are not natural numbers;
+$`q = 0` includes the infinite-level endpoint. For ranks at most three there is no
+commutator $`(x_3,x_4)`, and the second coefficient is simply $`q`. At rank two on a tuple
+with $`x_3 = 1`, that term vanishes. These formulas allow coefficient division in the
+completed group algebra to be applied to the actual $`2`-adic relator.
 
 The calculation extends the natural-exponent calculation in
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.RelatorClass`, reusing its
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.RelatorClass`, reusing its
 commutator formula and the calculation for the tail. Labute uses the inverse conjugation
-action, so his coefficients contain `[x₂]` and `[x₄]` where ours contain their inverses.
+action, so his coefficients contain $`[x_2]` and $`[x_4]` where ours contain their inverses.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967),
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967),
   Section 4, pp. 121–122.
 -/
 
@@ -44,7 +46,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 include hG
 
-/-- The class of the even dyadic relator with an arbitrary `2`-adic exponent, in the
+/-- The class of the even dyadic relator with an arbitrary $`2`-adic exponent, in the
 abelianization of a closed normal subgroup containing the unmarked generators. -/
 theorem ofMul_mk_demushkinWordTwoEvenPadic (α : ℤ_[2]) (q : ℕ) {n : ℕ} (hn : 3 < n)
     {x : ℕ → G} (hx : ∀ i, i ≠ 1 → i ≠ 3 → i < 2 * (n / 2) → x i ∈ N) :
@@ -86,7 +88,7 @@ theorem ofMul_mk_demushkinWordTwoEvenPadic (α : ℤ_[2]) (q : ℕ) {n : ℕ} (h
   norm_num [add_sub_right_comm]
 
 /-- At ranks at most three, the class of the even dyadic word is the sum of the
-first marked contribution and `q` times the class of its third entry. -/
+first marked contribution and {lean}`q` times the class of its third entry. -/
 theorem ofMul_mk_demushkinWordTwoEvenPadic_of_le_three (α : ℤ_[2]) (q : ℕ) {n : ℕ}
     (hn : n ≤ 3) {x : ℕ → G} (h0 : x 0 ∈ N) (h2 : x 2 ∈ N) :
     letI := (hG.topologicalAbelianization N).completedGroupAlgebraModule (G ⧸ N)

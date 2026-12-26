@@ -8,44 +8,51 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.DegreeOneForm
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.ExponentSumKernel
 import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.QInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The constrained span statement at the normal form `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)`
+# The constrained span statement at the normal form $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)`
 
-Let `F = freeProP p (Fin n)` with `n` even, let `r` be the normal-form word
-`TauCeti.demushkinWordNeTwo q n` on the generators of `F` with `p ∣ q`, and let `ρ ∈ gr_1(F)` be
-its class. Throughout this file indices are the `0`-based indices of `Fin n`: `x_j = of j` is the
-`j`-th generator, `ξ_j` its class in `gr_0(F)`, and `∂_j` is the partial derivative
-`TauCeti.freeProP.degreeOneDeriv p (Fin n) j` at `x_j`; in these indices the word is
-`r = x_0^q (x_0, x_1)(x_2, x_3) ⋯ (x_{n-2}, x_{n-1})`. The partial derivatives of `ρ` at the
-generators other than `x_0` are `∂_{2a+1} ρ = -ξ_{2a}` whenever `2a + 1 < n`, and
-`∂_{2a} ρ = ξ_{2a+1}` whenever `1 ≤ a` and `2a + 1 < n`
-(`TauCeti.freeProP.degreeOneDeriv_gradedMk_demushkinWordNeTwo_odd`,
-`TauCeti.freeProP.degreeOneDeriv_gradedMk_demushkinWordNeTwo_even`). So every generator class
-`ξ_j` with `j ≠ 1` is a combination of these derivatives, which is the hypothesis of the
-constrained span statement of `Free/ExponentSumKernel.lean` with `i₀ = 0` and `i₁ = 1`. The
-conclusion is Labute's Lemma 3: for the kernel `X` of the exponent sum at `x_1` and every `m ≥ 1`,
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p (Fin n)` with $`n` even, let $`r` be the
+normal-form word {name}`TauCeti.demushkinWordNeTwo` applied to $`q` and $`n` on the generators of
+$`F` with $`p \mid q`, and let $`\rho \in gr_1(F)` be its class. Throughout this file indices are
+the $`0`-based indices of {forward_lean}`Fin n`: $`x_j = of j` is the $`j`-th generator, $`\xi_j`
+its class in $`gr_0(F)`, and $`\partial_j` is the partial derivative
+{name}`TauCeti.freeProP.degreeOneDeriv` for $`p` and $`\operatorname{Fin}(n)` at the index
+$`j`, that is at $`x_j`; in these indices the word is
+$`r = x_0^q (x_0, x_1)(x_2, x_3) \cdots (x_{n-2}, x_{n-1})`. The partial derivatives of $`\rho` at
+the generators other than $`x_0` are $`\partial_{2a+1} \rho = -\xi_{2a}` whenever $`2a + 1 < n`, and
+$`\partial_{2a} \rho = \xi_{2a+1}` whenever $`1 \le a` and $`2a + 1 < n`
+({forward}`TauCeti.freeProP.degreeOneDeriv_gradedMk_demushkinWordNeTwo_odd`,
+{forward}`TauCeti.freeProP.degreeOneDeriv_gradedMk_demushkinWordNeTwo_even`). So every generator
+class $`\xi_j` with $`j \ne 1` is a combination of these derivatives, which is the hypothesis of the
+constrained span statement of
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Free.ExponentSumKernel` with $`i_0 = 0` and
+$`i_1 = 1`. The conclusion is Labute's Lemma 3: for the kernel $`X` of the exponent sum at $`x_1`
+and every $`m \ge 1`,
 
-  `gr_{m+1}(X) = δ_ρ(gr_m(X)^n) + T_{m+1}`,
+  $`gr_{m+1}(X) = \delta_{\rho}(gr_m(X)^n) + T_{m+1}`,
 
-where `T_{m+1}` is spanned by the `π^{m+1} ξ_j` with `j ≠ 1`. This is the span statement that the
-uniqueness argument for the dyadic even-rank Demushkin groups with orientation image `U^[f]` runs
-on: their relator `x₁^{2+2^f} (x₁, x₂)(x₃, x₄) ⋯` is this word at `p = 2` and `q = 2 + 2^f`, the
-orientation is the exponent sum at `x_1` composed with `γ ↦ χ(x_1)^γ`, and the basis corrections
-must be taken inside its kernel.
+where $`T_{m+1}` is spanned by the $`\pi^{m+1} \xi_j` with $`j \ne 1`. This is the span statement
+that the uniqueness argument for the dyadic even-rank Demushkin groups with orientation image $`U^f`
+runs on: their relator $`x_1^{2+2^f} (x_1, x_2)(x_3, x_4) \cdots` is this word at $`p = 2` and
+$`q = 2 + 2^f`, the orientation is the exponent sum at $`x_1` composed with
+$`\gamma \mapsto \chi(x_1)^{\gamma}`, and the basis corrections must be taken inside its kernel.
 
 ## Main results
 
-* `TauCeti.freeProP.degreeOneDeriv_gradedMk_demushkinWordNeTwo_odd`,
-  `TauCeti.freeProP.degreeOneDeriv_gradedMk_demushkinWordNeTwo_even`,
-  `TauCeti.freeProP.degreeOneDeriv_gradedMk_demushkinWordNeTwo_zero`: the partial derivatives of
-  the class of the word at the generators.
-* `gradedPieceOf_exponentSumKer_demushkinWordNeTwo_eq_map_basisModificationDelta_sup` (in
-  `TauCeti.freeProP`): the constrained span statement at this normal form.
+* {forward}`TauCeti.freeProP.degreeOneDeriv_gradedMk_demushkinWordNeTwo_odd`,
+  {forward}`TauCeti.freeProP.degreeOneDeriv_gradedMk_demushkinWordNeTwo_even`,
+  {forward}`TauCeti.freeProP.degreeOneDeriv_gradedMk_demushkinWordNeTwo_zero`: the partial
+  derivatives of the class of the word at the generators.
+* {forward (full := TauCeti.freeProP.gradedPieceOf_exponentSumKer_demushkinWordNeTwo_eq_map_basisModificationDelta_sup)}`gradedPieceOf_exponentSumKer_demushkinWordNeTwo_eq_map_basisModificationDelta_sup`
+  (in {name}`TauCeti.freeProP`): the constrained span statement at this normal form.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §4,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §4,
   Lemmas 1–3 and the proof of Theorem 5.
 -/
 
@@ -59,15 +66,15 @@ namespace freeProP
 
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
 
-/-- The normal-form word `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` lies in the kernel `X` of the exponent
-sum at `x₂`: its exponent vector is `q` at `x₁` and `0` elsewhere. -/
+/-- The normal-form word $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` lies in the kernel $`X` of the
+exponent sum at $`x_2`: its exponent vector is {lean}`q` at $`x_1` and $`0` elsewhere. -/
 theorem demushkinWordNeTwo_freeProPGen_mem_exponentSumKer (hn1 : 1 < n) (q : ℕ) :
     demushkinWordNeTwo q n (freeProPGen p n) ∈ exponentSumKer p (Fin n) ⟨1, hn1⟩ := by
   rw [mem_exponentSumKer_iff, toAdd_exponentSum_demushkinWordNeTwo, Pi.smul_apply,
     toAdd_exponentSum_freeProPGen_apply, ite_eq_right (by simp), smul_zero]
 
-/-- The derivative `∂_k` of a bracket `[ξ_{2b}, ξ_{2b+1}]` of the commutator part of the word, when
-`k` differs from both `2b` and `2b + 1`. -/
+/-- The derivative $`\partial_k` of a bracket $`[\xi_{2b}, \xi_{2b+1}]` of the commutator part of
+the word, when {lean}`k` differs from both $`2b` and $`2b + 1`. -/
 private theorem degreeOneDeriv_gradedBracket_freeProPGen_of_ne (k : Fin n) {b : ℕ}
     (hb : 2 * b + 1 < n) (h₁ : (k : ℕ) ≠ 2 * b) (h₂ : (k : ℕ) ≠ 2 * b + 1) :
     degreeOneDeriv p (Fin n) k (gradedBracket p (freeProP p (Fin n)) 0 0
@@ -77,9 +84,9 @@ private theorem degreeOneDeriv_gradedBracket_freeProPGen_of_ne (k : Fin n) {b : 
   exact degreeOneDeriv_gradedBracket_gradedMkZero_of_of_ne
     (fun h ↦ h₁ (congrArg Fin.val h).symm) fun h ↦ h₂ (congrArg Fin.val h).symm
 
-/-- The derivative `∂_k` of the class of the word at a generator `x_k` with `k ≠ 0` and
-`k ∈ {2a, 2a + 1}`: the `p`-power term and the brackets not containing `k` drop out, leaving the
-derivative of the single bracket `[ξ_{2a}, ξ_{2a+1}]`. -/
+/-- The derivative $`\partial_k` of the class of the word at a generator $`x_k` with $`k \ne 0` and
+$`k \in \{2a, 2a + 1\}`: the {lean}`p`-power term and the brackets not containing {lean}`k` drop
+out, leaving the derivative of the single bracket $`[\xi_{2a}, \xi_{2a+1}]`. -/
 private theorem degreeOneDeriv_gradedMk_demushkinWordNeTwo_eq {q : ℕ} (hq : p ∣ q) {a : ℕ}
     (ha : 2 * a + 1 < n) (k : Fin n) (hk₀ : (k : ℕ) ≠ 0)
     (hk : (k : ℕ) = 2 * a ∨ (k : ℕ) = 2 * a + 1) :
@@ -98,8 +105,9 @@ private theorem degreeOneDeriv_gradedMk_demushkinWordNeTwo_eq {q : ℕ} (hq : p 
       (fun h ↦ (h (Finset.mem_range.2 (by omega))).elim),
     freeProPGen_of_lt p (show 2 * a < n by omega), freeProPGen_of_lt p ha]
 
-/-- **The derivative of the class of `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` at the generator `x_{2a}`**
-(in the `0`-based indexing of `Fin n`), for `a ≥ 1`: `∂_{2a} ρ = ξ_{2a+1}`. -/
+/-- *The derivative of the class of $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` at the generator
+$`x_{2a}`* (in the $`0`-based indexing of {lean}`Fin n`), for $`a \ge 1`:
+$`\partial_{2a} \rho = \xi_{2a+1}`. -/
 theorem degreeOneDeriv_gradedMk_demushkinWordNeTwo_even {q : ℕ} (hq : p ∣ q) {a : ℕ} (ha₀ : 0 < a)
     (ha : 2 * a + 1 < n) :
     degreeOneDeriv p (Fin n) ⟨2 * a, by omega⟩ (gradedMk p (freeProP p (Fin n)) 1
@@ -111,8 +119,8 @@ theorem degreeOneDeriv_gradedMk_demushkinWordNeTwo_even {q : ℕ} (hq : p ∣ q)
     degreeOneDeriv_gradedBracket_gradedMkZero_of_left (Fin.mk_lt_mk.2 (Nat.lt_succ_self _)).ne,
     freeProPGen_of_lt p ha]
 
-/-- **The derivative of the class of `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` at the generator `x_{2a+1}`**
-(in the `0`-based indexing of `Fin n`): `∂_{2a+1} ρ = -ξ_{2a}`. -/
+/-- *The derivative of the class of $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` at the generator
+$`x_{2a+1}`* (in the $`0`-based indexing of {lean}`Fin n`): $`\partial_{2a+1} \rho = -\xi_{2a}`. -/
 theorem degreeOneDeriv_gradedMk_demushkinWordNeTwo_odd {q : ℕ} (hq : p ∣ q) {a : ℕ}
     (ha : 2 * a + 1 < n) :
     degreeOneDeriv p (Fin n) ⟨2 * a + 1, ha⟩ (gradedMk p (freeProP p (Fin n)) 1
@@ -124,9 +132,10 @@ theorem degreeOneDeriv_gradedMk_demushkinWordNeTwo_odd {q : ℕ} (hq : p ∣ q) 
     degreeOneDeriv_gradedBracket_gradedMkZero_of_right (Fin.mk_lt_mk.2 (Nat.lt_succ_self _)).ne,
     freeProPGen_of_lt p (show 2 * a < n by omega)]
 
-/-- **The derivative of the class of `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` at the generator `x_0`** (in
-the `0`-based indexing of `Fin n`), for `n ≥ 2`: `∂_0 ρ = (q / p) • (p choose 2) • ξ_0 + ξ_1`, the
-first term from the `p`-power factor `x_0^q` and the second from the bracket `[ξ_0, ξ_1]`. -/
+/-- *The derivative of the class of $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` at the generator
+$`x_0`* (in the $`0`-based indexing of {lean}`Fin n`), for $`n \ge 2`:
+$`\partial_0 \rho = (q / p) \cdot \binom{p}{2} \cdot \xi_0 + \xi_1`, the first term from the
+{lean}`p`-power factor $`x_0^q` and the second from the bracket $`[\xi_0, \xi_1]`. -/
 theorem degreeOneDeriv_gradedMk_demushkinWordNeTwo_zero {q : ℕ} (hq : p ∣ q) (hn1 : 1 < n) :
     degreeOneDeriv p (Fin n) ⟨0, by omega⟩ (gradedMk p (freeProP p (Fin n)) 1
         ⟨demushkinWordNeTwo q n (freeProPGen p n),
@@ -148,9 +157,9 @@ theorem degreeOneDeriv_gradedMk_demushkinWordNeTwo_zero {q : ℕ} (hq : p ∣ q)
       (by rw [Fin.val_mk]; omega))
       fun h ↦ (h (Finset.mem_range.2 (by omega))).elim, key]
 
-/-- **Every generator class other than `ξ_1` is a combination of the derivatives at the generators
-other than `x_0`** (in the `0`-based indexing of `Fin n`), for the class of
-`x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` with `n` even. -/
+/-- *Every generator class other than $`\xi_1` is a combination of the derivatives at the generators
+other than $`x_0`* (in the $`0`-based indexing of {lean}`Fin n`), for the class of
+$`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` with {lean}`n` even. -/
 theorem exists_sum_smul_degreeOneDeriv_gradedMk_demushkinWordNeTwo_eq (hn : Even n) {q : ℕ}
     (hq : p ∣ q) (hn1 : 1 < n) (j : Fin n) (hj : j ≠ ⟨1, hn1⟩) :
     ∃ b : Fin n → ZMod p, b ⟨0, by omega⟩ = 0 ∧
@@ -192,15 +201,16 @@ theorem exists_sum_smul_degreeOneDeriv_gradedMk_demushkinWordNeTwo_eq (hn : Even
     congr 2
     exact Fin.ext (by simp only; omega)
 
-/-- **The constrained span statement at the normal form `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)`**
-(Labute, §4, Lemma 3). For `n` even, `p ∣ q`, the class `ρ` of the word, `X` the kernel of the
-exponent sum at the generator `x_1` (in the `0`-based indexing of `Fin n`) and every `m ≥ 1`,
+/-- *The constrained span statement at the normal form $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)`*
+(Labute, §4, Lemma 3). For {lean}`n` even, $`p \mid q`, the class $`\rho` of the word, $`X` the
+kernel of the exponent sum at the generator $`x_1` (in the $`0`-based indexing of {lean}`Fin n`) and
+every $`m \ge 1`,
 
-  `gr_{m+1}(X) = δ_ρ(gr_m(X)^n) + T_{m+1}`,
+  $`gr_{m+1}(X) = \delta_{\rho}(gr_m(X)^n) + T_{m+1}`,
 
-where the tail `T_{m+1}` is spanned by the `p`-powers `π^{m+1} ξ_j` with `j ≠ 1`. At `p = 2` and
-`q = 2 + 2^f` this is the span statement for the relators `x₁^{2+2^f} (x₁, x₂)(x₃, x₄) ⋯` whose
-basis corrections must respect the orientation. -/
+where the tail $`T_{m+1}` is spanned by the {lean}`p`-powers $`\pi^{m+1} \xi_j` with $`j \ne 1`. At
+$`p = 2` and $`q = 2 + 2^f` this is the span statement for the relators
+$`x_1^{2+2^f} (x_1, x_2)(x_3, x_4) \cdots` whose basis corrections must respect the orientation. -/
 theorem gradedPieceOf_exponentSumKer_demushkinWordNeTwo_eq_map_basisModificationDelta_sup
     (hn : Even n) (hn1 : 1 < n) {q : ℕ} (hq : p ∣ q) {m : ℕ} (hm : 1 ≤ m) :
     gradedPieceOf p (exponentSumKer p (Fin n) ⟨1, hn1⟩) (m + 1) =

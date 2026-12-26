@@ -10,37 +10,41 @@ public import TauCeti.Probability.Cdf.KolmogorovDist
 import TauCeti.Order.ConditionallyCompleteLattice.Finite
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 import Mathlib.Data.Finset.CastCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bootstrap of the sample maximum
 
-For a sample of size `n ≥ 1` in a conditionally complete linear order, a resample of size `m ≥ 1`
-has the same maximum as the sample exactly when it includes a maximizing index. If singletons
-are measurable and the maximum is unique, this happens with probability `1 - (1 - 1/n)ᵐ`.
-Ties can only increase this probability.
+For a sample of size $`n \ge 1` in a conditionally complete linear order, a resample of size
+$`m \ge 1` has the same maximum as the sample exactly when it includes a maximizing index. If
+singletons are measurable and the maximum is unique, this happens with probability
+$`1 - (1 - 1/n)^m`. Ties can only increase this probability.
 
-For a real sample the bootstrap law of `b (X₍ₙ₎ - X*₍ₘ₎)` therefore has an atom of mass at least
-`1 - (1 - 1/n)ᵐ` at zero. By the jump bound its Kolmogorov distance from every law whose
-distribution function is continuous at zero is at least `(1 - (1 - 1/n)ᵐ)/2`. For `m = n` this is
-at least `(1 - e⁻¹)/2`, and `1 - (1 - 1/n)ⁿ` decreases to `1 - e⁻¹` (see
-`TauCeti.Analysis.SpecificLimits.OneSubDivPow`).
+For a real sample the bootstrap law of $`b(X_{(n)} - X^*_{(m)})` therefore has an atom of mass at
+least $`1 - (1 - 1/n)^m` at zero. By the jump bound its Kolmogorov distance from every law whose
+distribution function is continuous at zero is at least $`(1 - (1 - 1/n)^m)/2`. For $`m = n` this is
+at least $`(1 - e^{-1})/2`, and $`1 - (1 - 1/n)^n` decreases to $`1 - e^{-1}` (see
+{module -checked}`TauCeti.Analysis.SpecificLimits.OneSubDivPow`).
 
 ## Main results
 
-* `TauCeti.bootstrapKernel_iSup_eq_one_sub_pow` gives the exact atom for any sample with
+* {forward}`TauCeti.bootstrapKernel_iSup_eq_one_sub_pow` gives the exact atom for any sample with
   measurable singletons in the observation space.
-* `TauCeti.bootstrapKernel_iSup_eq` specializes this formula to a unique maximum under the
+* {forward}`TauCeti.bootstrapKernel_iSup_eq` specializes this formula to a unique maximum under the
   same measurability assumption.
-* `TauCeti.le_bootstrapKernel_iSup` bounds the outer measure from below even with ties and
+* {forward}`TauCeti.le_bootstrapKernel_iSup` bounds the outer measure from below even with ties and
   without assuming measurable singletons.
-* `TauCeti.le_kolmogorovDist_bootstrapLaw_max` gives the finite-sample inconsistency bound for
-  every resample size `m`.
-* `TauCeti.le_kolmogorovDist_bootstrapLaw_max_uniform` gives the bound uniform in `n` for `m = n`.
+* {forward}`TauCeti.le_kolmogorovDist_bootstrapLaw_max` gives the finite-sample inconsistency bound
+  for every resample size $`m`.
+* {forward}`TauCeti.le_kolmogorovDist_bootstrapLaw_max_uniform` gives the bound uniform in $`n` for
+  $`m = n`.
 
 ## References
 
-* J. Shao, D. Tu, *The Jackknife and Bootstrap*, Springer, 1995, (3.79) and Example 3.9, p. 123.
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Problem 23.3,
+* J. Shao, D. Tu, _The Jackknife and Bootstrap_, Springer, 1995, (3.79) and Example 3.9, p. 123.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Problem 23.3,
   p. 340.
 -/
 
@@ -54,8 +58,9 @@ section Atom
 
 variable {E : Type*} [ConditionallyCompleteLinearOrder E]
 
-/-- Among the index maps `k : Fin m → Fin n`, drawn uniformly, the proportion for which `x ∘ k`
-attains the maximum of `x` is one minus the proportion of those that avoid every maximizer. -/
+/-- Among the index maps $`k : \operatorname{Fin}(m) \to \operatorname{Fin}(n)`, drawn uniformly,
+the proportion for which $`x \circ k` attains the maximum of {lean}`x` is one minus the proportion
+of those that avoid every maximizer. -/
 private theorem uniformOn_iSup_comp_eq_one_sub_pow {n m : ℕ} [NeZero n] [NeZero m]
     (x : Fin n → E) :
     (uniformOn (Set.univ : Set (Fin m → Fin n))).real
@@ -69,7 +74,7 @@ private theorem uniformOn_iSup_comp_eq_one_sub_pow {n m : ℕ} [NeZero n] [NeZer
   rw [hpre, measureReal_compl A.measurableSet, probReal_univ, Finset.uniformOn_univ_real_finset A]
   simp [A, div_pow]
 
-/-- All but one of the `n` indices make up the proportion `1 - 1/n`. -/
+/-- All but one of the {lean}`n` indices make up the proportion $`1 - 1/n`. -/
 private theorem card_erase_div_eq {n : ℕ} (i : Fin n) :
     ((Finset.univ.erase i).card : ℝ) / n = 1 - 1 / (n : ℝ) := by
   rw [Finset.cast_card_erase_of_mem (R := ℝ) (Finset.mem_univ i), Finset.card_univ,
@@ -90,7 +95,7 @@ theorem bootstrapKernel_iSup_eq_one_sub_pow [MeasurableSingletonClass E] {n m : 
   rw [← uniformOn_iSup_comp_eq_one_sub_pow, measureReal_def, measureReal_def,
     Measure.map_apply₀ (measurable_of_finite _).aemeasurable hS]
 
-/-- **The bootstrap atom of the maximum** (Shao–Tu, (3.79)). For a unique maximum, the
+/-- *The bootstrap atom of the maximum* (Shao–Tu, (3.79)). For a unique maximum, the
 resample maximum equals it with probability one minus the probability of missing its index. -/
 theorem bootstrapKernel_iSup_eq [MeasurableSingletonClass E] {n m : ℕ} [NeZero m] (x : Fin n → E)
     (huniq : ∃! i, x i = ⨆ j, x j) :
@@ -102,9 +107,9 @@ theorem bootstrapKernel_iSup_eq [MeasurableSingletonClass E] {n m : ℕ} [NeZero
   rw [bootstrapKernel_iSup_eq_one_sub_pow, hs, card_erase_div_eq]
 
 /-- For every sample, ties allowed, the resample maximum equals the sample maximum with probability
-at least `1 - (1 - 1/n)ᵐ`, the probability of drawing a fixed maximizing index. If `E` does not have
-measurable singletons, the bound is for the outer measure of the event. For `n = 0` or `m = 0` it is
-`0`. -/
+at least $`1 - (1 - 1/n)^m`, the probability of drawing a fixed maximizing index. If {lean}`E` does
+not have measurable singletons, the bound is for the outer measure of the event. For $`n = 0` or
+$`m = 0` it is $`0`. -/
 theorem le_bootstrapKernel_iSup {n m : ℕ} (x : Fin n → E) :
     1 - (1 - 1 / (n : ℝ)) ^ m ≤ (bootstrapKernel n m x).real {y | ⨆ j, y j = ⨆ j, x j} := by
   obtain rfl | hn := eq_or_ne n 0
@@ -127,9 +132,10 @@ theorem le_bootstrapKernel_iSup {n m : ℕ} (x : Fin n → E) :
 
 end Atom
 
-/-- **Inconsistency of the bootstrap of the maximum** (Shao–Tu, Example 3.9). For any sample, any
-resample size `m` and any normalization `b`, the bootstrap law of `b (X₍ₙ₎ - X*₍ₘ₎)` is at distance
-at least `(1 - (1 - 1/n)ᵐ)/2` from any law whose distribution function is continuous at zero. -/
+/-- *Inconsistency of the bootstrap of the maximum* (Shao–Tu, Example 3.9). For any sample, any
+resample size {lean}`m` and any normalization {lean}`b`, the bootstrap law of
+$`b(X_{(n)} - X^*_{(m)})` is at distance at least $`(1 - (1 - 1/n)^m)/2` from any law whose
+distribution function is continuous at zero. -/
 theorem le_kolmogorovDist_bootstrapLaw_max {n m : ℕ} (x : Fin n → ℝ)
     (b : ℝ) (G : Measure ℝ) (hG : ContinuousAt (cdf G) 0) :
     (1 - (1 - 1 / (n : ℝ)) ^ m) / 2 ≤
@@ -146,7 +152,7 @@ theorem le_kolmogorovDist_bootstrapLaw_max {n m : ℕ} (x : Fin n → ℝ)
   simp only [Set.mem_ofPred_eq] at hy
   simp [hy]
 
-/-- The distance bound `(1 - e⁻¹)/2` for a resample of the size of the sample holds uniformly
+/-- The distance bound $`(1 - e^{-1})/2` for a resample of the size of the sample holds uniformly
 over all nonempty samples. -/
 theorem le_kolmogorovDist_bootstrapLaw_max_uniform {n : ℕ} [NeZero n] (x : Fin n → ℝ)
     (b : ℝ) (G : Measure ℝ) (hG : ContinuousAt (cdf G) 0) :

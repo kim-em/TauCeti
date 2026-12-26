@@ -11,51 +11,60 @@ import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.InnerProductSpace.LeastSquares.Estimable
 import TauCeti.Analysis.InnerProductSpace.Projection.CompAdjoint
 import TauCeti.Probability.Moments.Covariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss–Markov theorem
 
-Let `Y = μ + ε`, where `ε` is white noise of variance `σ²` in a real inner product space `F`: it
-has mean zero and covariance operator `σ²` times the identity, with no independence and no law
-assumed. Let `L` be a subspace containing the mean `μ`, and `P_L` the orthogonal projection onto
-it. The linear estimators `⟪b, Y⟫` that are unbiased for `⟪a, μ⟫` are those with `b - a ∈ Lᗮ`,
-and the least-squares estimator `⟪a, P_L Y⟫ = ⟪P_L a, Y⟫` is one of them. The Gauss–Markov
-theorem, here in the form of an identity, says that the variance of `⟪b, Y⟫` is that of the
-least-squares estimator plus `σ² ‖b - P_L a‖²`. It is the white-noise case of Aitken's theorem.
+Let $`Y = \mu + \varepsilon`, where $`\varepsilon` is white noise of variance $`\sigma^2` in a real
+inner product space $`F`: it has mean zero and covariance operator $`\sigma^2` times the identity,
+with no independence and no law assumed. Let $`L` be a subspace containing the mean $`\mu`, and
+$`P_L` the orthogonal projection onto it. The linear estimators $`\langle b, Y \rangle` that are
+unbiased for $`\langle a, \mu \rangle` are those with $`b - a \in L^\perp`, and the least-squares
+estimator $`\langle a, P_L Y \rangle = \langle P_L a, Y \rangle` is one of them. The Gauss–Markov
+theorem, here in the form of an identity, says that the variance of $`\langle b, Y \rangle` is that
+of the least-squares estimator plus $`\sigma^2 \|b - P_L a\|^2`. It is the white-noise case of
+Aitken's theorem.
 
-For a linear map `B` agreeing with `A` on `L`, between finite-dimensional spaces, the same holds
-for covariance operators: that of `B Y` is that of `A P_L Y` plus `σ² C C†` with `C = B - A P_L`,
-and the two are equal exactly when `σ = 0` or `B = A P_L`.
+For a linear map $`B` agreeing with $`A` on $`L`, between finite-dimensional spaces, the same holds
+for covariance operators: that of $`B Y` is that of $`A P_L Y` plus $`\sigma^2 C C^\dagger` with
+$`C = B - A P_L`, and the two are equal exactly when $`\sigma = 0` or $`B = A P_L`.
 
-For a design `X : E →ₗ[ℝ] F` between finite-dimensional spaces, of any rank, and
-`Y = X β + ε`, a functional `⟪c, β⟫` of the parameter has an unbiased affine estimator exactly
-when it is estimable, `c = X† b` for some `b`. Its value `⟪c, bh⟫` at any least-squares
-solution `bh` is then the best linear unbiased estimator, and for `c = X† a`, `c' = X† a'` the
-covariance of `⟪c, bh⟫` and `⟪c', bh⟫` is `σ² ⟪P a, P a'⟫`, where `P` is the projection onto the
-range of `X`. When `X† X` is invertible, `bh - β` is centred with covariance operator
-`σ² (X† X)⁻¹`. The least-squares solution only needs to be one almost surely.
+For a design $`X`, a real-linear map from $`E` to $`F` between finite-dimensional spaces, of any
+rank, and $`Y = X \beta + \varepsilon`, a functional $`\langle c, \beta \rangle` of the parameter
+has an unbiased affine estimator exactly when it is estimable, $`c = X^\dagger b` for some $`b`. Its
+value $`\langle c, bh \rangle` at any least-squares solution $`bh` is then the best linear unbiased
+estimator, and for $`c = X^\dagger a`, $`c' = X^\dagger a'` the covariance of
+$`\langle c, bh \rangle` and $`\langle c', bh \rangle` is $`\sigma^2 \langle P a, P a' \rangle`,
+where $`P` is the projection onto the range of $`X`. When $`X^\dagger X` is invertible,
+$`bh - \beta` is centred with covariance operator $`\sigma^2 (X^\dagger X)^{-1}`. The least-squares
+solution only needs to be one almost surely.
 
 ## Main results
 
-* `TauCeti.IsCenteredWithCovariance.variance_inner_eq_variance_inner_starProjection_add`: the
-  Gauss–Markov identity, with the inequality `variance_inner_starProjection_le` and the equality
-  case `variance_inner_eq_variance_inner_starProjection_iff`.
-* `TauCeti.IsCenteredWithCovariance.comp_of_eqOn`: the operator form, with the equality case
-  `TauCeti.IsCenteredWithCovariance.comp_iff_of_eqOn`.
-* `TauCeti.IsCenteredWithCovariance.exists_forall_integral_inner_add_const_eq_iff`: only
+* {forward}`TauCeti.IsCenteredWithCovariance.variance_inner_eq_variance_inner_starProjection_add`:
+  the Gauss–Markov identity, with the inequality
+  {forward (full := TauCeti.IsCenteredWithCovariance.variance_inner_starProjection_le)}`variance_inner_starProjection_le`
+  and the equality case
+  {forward (full := TauCeti.IsCenteredWithCovariance.variance_inner_eq_variance_inner_starProjection_iff)}`variance_inner_eq_variance_inner_starProjection_iff`.
+* {forward}`TauCeti.IsCenteredWithCovariance.comp_of_eqOn`: the operator form, with the equality
+  case {forward}`TauCeti.IsCenteredWithCovariance.comp_iff_of_eqOn`.
+* {forward}`TauCeti.IsCenteredWithCovariance.exists_forall_integral_inner_add_const_eq_iff`: only
   estimable functionals have unbiased affine estimators.
-* `TauCeti.IsCenteredWithCovariance.variance_inner_eq_variance_inner_isLeastSquares_add`: the
-  Gauss–Markov identity for a design.
-* `TauCeti.IsCenteredWithCovariance.covariance_inner_adjoint_isLeastSquares`: covariances of
-  least-squares estimators.
-* `TauCeti.IsCenteredWithCovariance.isLeastSquares_sub`: the covariance operator of the
+* {forward}`TauCeti.IsCenteredWithCovariance.variance_inner_eq_variance_inner_isLeastSquares_add`:
+  the Gauss–Markov identity for a design.
+* {forward}`TauCeti.IsCenteredWithCovariance.covariance_inner_adjoint_isLeastSquares`: covariances
+  of least-squares estimators.
+* {forward}`TauCeti.IsCenteredWithCovariance.isLeastSquares_sub`: the covariance operator of the
   least-squares solution.
 
 ## References
 
-* D. Chua, *Part IB Statistics*, notes on the Cambridge lectures of D. Spiegelhalter, Lent 2015,
+* D. Chua, _Part IB Statistics_, notes on the Cambridge lectures of D. Spiegelhalter, Lent 2015,
   §§3.1–3.2, for a design of full column rank.
-* C. R. Shalizi, *The Truth About Linear Regression*, draft of 20 October 2025, §21.3.
+* C. R. Shalizi, _The Truth About Linear Regression_, draft of 20 October 2025, §21.3.
 -/
 
 public section
@@ -74,9 +83,10 @@ section Subspace
 
 variable [IsProbabilityMeasure P] {L : Submodule ℝ F} [L.HasOrthogonalProjection] {a b : F}
 
-/-- **The Gauss–Markov theorem.** Let `Y = μ + ε` with `ε` white noise of variance `σ²`. If
-`b - a ∈ Lᗮ`, so that `⟪b, Y⟫` is unbiased for `⟪a, μ⟫` on `L`, then the variance of `⟪b, Y⟫` is
-the variance of the least-squares estimator `⟪P_L a, Y⟫` plus `σ² ‖b - P_L a‖²`. -/
+/-- *The Gauss–Markov theorem.* Let $`Y = \mu + \varepsilon` with {lean}`ε` white noise of variance
+$`\sigma^2`. If {lean}`b - a ∈ Lᗮ`, so that $`\langle b, Y \rangle` is unbiased for {lean}`⟪a, μ⟫`
+on {lean}`L`, then the variance of $`\langle b, Y \rangle` is the variance of the least-squares
+estimator $`\langle P_L a, Y \rangle` plus $`\sigma^2 \|b - P_L a\|^2`. -/
 theorem variance_inner_eq_variance_inner_starProjection_add
     (h : IsCenteredWithCovariance ε (σ ^ 2 • LinearMap.id) P) (hb : b - a ∈ Lᗮ) (μ : F) :
     Var[fun ω ↦ ⟪b, μ + ε ω⟫; P] =
@@ -88,17 +98,18 @@ theorem variance_inner_eq_variance_inner_starProjection_add
   rw [h.variance_inner_eq_add_of_apply_mem hS hb' μ, LinearMap.smul_apply, LinearMap.id_apply,
     real_inner_smul_right, real_inner_self_eq_norm_sq]
 
-/-- **The Gauss–Markov inequality.** For white noise, the least-squares estimator `⟪P_L a, Y⟫` has
-the least variance among the linear estimators `⟪b, Y⟫` that are unbiased for `⟪a, μ⟫` on `L`. -/
+/-- *The Gauss–Markov inequality.* For white noise, the least-squares estimator
+$`\langle P_L a, Y \rangle` has the least variance among the linear estimators
+$`\langle b, Y \rangle` that are unbiased for {lean}`⟪a, μ⟫` on {lean}`L`. -/
 theorem variance_inner_starProjection_le
     (h : IsCenteredWithCovariance ε (σ ^ 2 • LinearMap.id) P) (hb : b - a ∈ Lᗮ) (μ : F) :
     Var[fun ω ↦ ⟪L.starProjection a, μ + ε ω⟫; P] ≤ Var[fun ω ↦ ⟪b, μ + ε ω⟫; P] := by
   rw [h.variance_inner_eq_variance_inner_starProjection_add hb μ, le_add_iff_nonneg_right]
   positivity
 
-/-- **The equality case of the Gauss–Markov theorem.** For white noise of variance `σ²`, a linear
-estimator `⟪b, Y⟫` that is unbiased for `⟪a, μ⟫` on `L` has the variance of the least-squares
-estimator exactly when `σ = 0` or `b = P_L a`. -/
+/-- *The equality case of the Gauss–Markov theorem.* For white noise of variance $`\sigma^2`, a
+linear estimator $`\langle b, Y \rangle` that is unbiased for {lean}`⟪a, μ⟫` on {lean}`L` has the
+variance of the least-squares estimator exactly when $`\sigma = 0` or $`b = P_L a`. -/
 theorem variance_inner_eq_variance_inner_starProjection_iff
     (h : IsCenteredWithCovariance ε (σ ^ 2 • LinearMap.id) P) (hb : b - a ∈ Lᗮ) (μ : F) :
     Var[fun ω ↦ ⟪b, μ + ε ω⟫; P] = Var[fun ω ↦ ⟪L.starProjection a, μ + ε ω⟫; P] ↔
@@ -110,10 +121,11 @@ end Subspace
 
 /-! ### The operator form -/
 
-/-- **The operator form of the Gauss–Markov theorem.** Let `ε` be white noise of variance `σ²`,
-and let the linear maps `A` and `B` agree on the subspace `L`. The covariance operator of `B ε` is
-that of `A P_L ε`, which is `σ² (A P_L) (A P_L)†`, plus the positive semidefinite operator
-`σ² (B - A P_L) (B - A P_L)†`. -/
+/-- *The operator form of the Gauss–Markov theorem.* Let {lean}`ε` be white noise of variance
+$`\sigma^2`, and let the linear maps {lean}`A` and {lean}`B` agree on the subspace {lean}`L`. The
+covariance operator of $`B \varepsilon` is that of $`A P_L \varepsilon`, which is
+$`\sigma^2 (A P_L) (A P_L)^\dagger`, plus the positive semidefinite operator
+$`\sigma^2 (B - A P_L) (B - A P_L)^\dagger`. -/
 theorem comp_of_eqOn {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G]
     [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
     (h : IsCenteredWithCovariance ε (σ ^ 2 • LinearMap.id) P) {A B : F →ₗ[ℝ] G}
@@ -127,9 +139,10 @@ theorem comp_of_eqOn {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G
   rwa [LinearMap.smul_comp, LinearMap.id_comp, LinearMap.comp_smul, hAB.comp_adjoint_eq_add,
     smul_add] at hB
 
-/-- **The equality case of the operator form.** Let `ε` be white noise of variance `σ²`, and let
-the linear maps `A` and `B` agree on the subspace `L`. Then `B ε` has the covariance operator
-`σ² (A P_L) (A P_L)†` of `A P_L ε` exactly when `σ = 0` or `B = A P_L`. -/
+/-- *The equality case of the operator form.* Let {lean}`ε` be white noise of variance $`\sigma^2`,
+and let the linear maps {lean}`A` and {lean}`B` agree on the subspace {lean}`L`. Then
+$`B \varepsilon` has the covariance operator $`\sigma^2 (A P_L) (A P_L)^\dagger` of
+$`A P_L \varepsilon` exactly when $`\sigma = 0` or $`B = A P_L`. -/
 theorem comp_iff_of_eqOn {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G]
     [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
     (h : IsCenteredWithCovariance ε (σ ^ 2 • LinearMap.id) P) {A B : F →ₗ[ℝ] G}
@@ -153,9 +166,10 @@ section Design
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [FiniteDimensional ℝ F] {X : E →ₗ[ℝ] F} {β : E} {bh : Ω → E}
 
-/-- **Only estimable functionals have unbiased affine estimators.** For a design `X` and a centred
-error `ε`, some affine function of `Y = X β + ε` has mean `⟪c, β⟫` for every parameter `β` exactly
-when `c` lies in the range of the adjoint of `X`. -/
+/-- *Only estimable functionals have unbiased affine estimators.* For a design {lean}`X` and a
+centred error {lean}`ε`, some affine function of $`Y = X \beta + \varepsilon` has mean
+$`\langle c, \beta \rangle` for every parameter $`\beta` exactly when {lean}`c` lies in the range of
+the adjoint of {lean}`X`. -/
 theorem exists_forall_integral_inner_add_const_eq_iff [IsProbabilityMeasure P] {S : F →ₗ[ℝ] F}
     (h : IsCenteredWithCovariance ε S P) {c : E} :
     (∃ (b : F) (t : ℝ), ∀ β, ∫ ω, (⟪b, X β + ε ω⟫ + t) ∂P = ⟪c, β⟫) ↔ c ∈ X.adjoint.range := by
@@ -167,9 +181,10 @@ theorem exists_forall_integral_inner_add_const_eq_iff [IsProbabilityMeasure P] {
   · rintro ⟨b, H⟩
     exact ⟨b, 0, fun β ↦ by rw [add_zero, H]⟩
 
-/-- **The least-squares estimator is unbiased.** If `bh` is almost surely a least-squares solution
-for the observation `Y = X β + ε`, with `ε` centred, then the mean of the estimable functional
-`⟪X† a, bh⟫` is `⟪X† a, β⟫`. The covariance operator of the errors is arbitrary. -/
+/-- *The least-squares estimator is unbiased.* If {lean}`bh` is almost surely a least-squares
+solution for the observation $`Y = X \beta + \varepsilon`, with {lean}`ε` centred, then the mean of
+the estimable functional $`\langle X^\dagger a, bh \rangle` is
+$`\langle X^\dagger a, \beta \rangle`. The covariance operator of the errors is arbitrary. -/
 theorem integral_inner_adjoint_isLeastSquares [IsProbabilityMeasure P] {S : F →ₗ[ℝ] F}
     (h : IsCenteredWithCovariance ε S P) (hbh : ∀ᵐ ω ∂P, X.IsLeastSquares (X β + ε ω) (bh ω))
     (a : F) : ∫ ω, ⟪X.adjoint a, bh ω⟫ ∂P = ⟪X.adjoint a, β⟫ := by
@@ -177,11 +192,12 @@ theorem integral_inner_adjoint_isLeastSquares [IsProbabilityMeasure P] {S : F �
     h.integral_inner_add, Submodule.inner_starProjection_left_eq_right,
     X.range.starProjection_eq_self_iff.2 ⟨β, rfl⟩, LinearMap.adjoint_inner_left]
 
-/-- **The Gauss–Markov theorem for a design.** Let `Y = X β + ε` with `ε` white noise of variance
-`σ²` and a design `X` of any rank, and let `bh` be almost surely a least-squares solution for `Y`.
-The linear estimators that are unbiased for an estimable functional `⟪c, β⟫` are the `⟪b, Y⟫` with
-`X† b = c`, and the variance of each is that of the least-squares estimator `⟪c, bh⟫` plus
-`σ² ‖b - P b‖²`, where `P` is the projection onto the range of `X`. -/
+/-- *The Gauss–Markov theorem for a design.* Let $`Y = X \beta + \varepsilon` with {lean}`ε` white
+noise of variance $`\sigma^2` and a design {lean}`X` of any rank, and let {lean}`bh` be almost
+surely a least-squares solution for $`Y`. The linear estimators that are unbiased for an estimable
+functional $`\langle c, \beta \rangle` are the $`\langle b, Y \rangle` with $`X^\dagger b = c`, and
+the variance of each is that of the least-squares estimator $`\langle c, bh \rangle` plus
+$`\sigma^2 \|b - P b\|^2`, where {lean}`P` is the projection onto the range of {lean}`X`. -/
 theorem variance_inner_eq_variance_inner_isLeastSquares_add [IsProbabilityMeasure P]
     (h : IsCenteredWithCovariance ε (σ ^ 2 • LinearMap.id) P)
     (hbh : ∀ᵐ ω ∂P, X.IsLeastSquares (X β + ε ω) (bh ω)) (b : F) :
@@ -190,10 +206,11 @@ theorem variance_inner_eq_variance_inner_isLeastSquares_add [IsProbabilityMeasur
   rw [variance_congr (hbh.mono fun ω hω ↦ hω.inner_adjoint_eq_inner_starProjection b)]
   exact h.variance_inner_eq_variance_inner_starProjection_add (by simp) (X β)
 
-/-- **Covariances of least-squares estimators.** Let `Y = X β + ε` with `ε` white noise of variance
-`σ²`, and let `bh` be almost surely a least-squares solution for `Y`. The covariance of the
-estimable functionals `⟪X† a, bh⟫` and `⟪X† a', bh⟫` is `σ² ⟪P a, P a'⟫`, where `P` is the
-projection onto the range of `X`. -/
+/-- *Covariances of least-squares estimators.* Let $`Y = X \beta + \varepsilon` with {lean}`ε` white
+noise of variance $`\sigma^2`, and let {lean}`bh` be almost surely a least-squares solution for
+$`Y`. The covariance of the estimable functionals $`\langle X^\dagger a, bh \rangle` and
+$`\langle X^\dagger a', bh \rangle` is $`\sigma^2 \langle P a, P a' \rangle`, where {lean}`P` is the
+projection onto the range of {lean}`X`. -/
 theorem covariance_inner_adjoint_isLeastSquares [IsProbabilityMeasure P]
     (h : IsCenteredWithCovariance ε (σ ^ 2 • LinearMap.id) P)
     (hbh : ∀ᵐ ω ∂P, X.IsLeastSquares (X β + ε ω) (bh ω)) (a a' : F) :
@@ -204,10 +221,13 @@ theorem covariance_inner_adjoint_isLeastSquares [IsProbabilityMeasure P]
       (hbh.mono fun ω hω ↦ hω.inner_adjoint_eq_inner_starProjection a'),
     h.covariance_inner_add, LinearMap.smul_apply, LinearMap.id_apply, real_inner_smul_right]
 
-/-- **Covariances of least-squares estimators, by the normal equations.** Let `Y = X β + ε` with
-`ε` white noise of variance `σ²`, and let `bh` be almost surely a least-squares solution for `Y`.
-The covariance of the estimable functionals `⟪X† a, bh⟫` and `⟪X† a', bh⟫` is `σ² ⟪X† a, g⟫` for
-every solution `g` of `X† X g = X† a'`. -/
+/-- *Covariances of least-squares estimators, by the normal equations.* Let
+$`Y = X \beta + \varepsilon` with {lean}`ε` white noise of variance $`\sigma^2`, and let {lean}`bh`
+be almost surely a least-squares solution for $`Y`. The covariance of the estimable functionals
+$`\langle X^\dagger a, bh \rangle` and $`\langle X^\dagger a', bh \rangle` is
+$`\sigma^2 \langle X^\dagger a, g \rangle` for every solution {lean}`g` of
+{lean}`X.adjoint (X g) = X.adjoint a'`.
+-/
 theorem covariance_inner_adjoint_isLeastSquares_of_adjoint_apply_eq [IsProbabilityMeasure P]
     (h : IsCenteredWithCovariance ε (σ ^ 2 • LinearMap.id) P)
     (hbh : ∀ᵐ ω ∂P, X.IsLeastSquares (X β + ε ω) (bh ω)) (a : F) {a' : F} {g : E}
@@ -220,11 +240,11 @@ theorem covariance_inner_adjoint_isLeastSquares_of_adjoint_apply_eq [IsProbabili
     Submodule.inner_starProjection_left_eq_right, X.range.starProjection_eq_self_iff.2 ⟨g, rfl⟩,
     LinearMap.adjoint_inner_left]
 
-/-- **The covariance operator of the least-squares solution.** Let `Y = X β + ε` with `ε` white
-noise of variance `σ²`, let `bh` be almost surely a least-squares solution for `Y`, and let `T` be
-the inverse of `X† X`, which exists exactly when `X` is injective. Then `bh - β` is centred with
-covariance operator `σ² T`. When `P` is a probability measure, `bh` is therefore unbiased for
-`β`. -/
+/-- *The covariance operator of the least-squares solution.* Let $`Y = X \beta + \varepsilon` with
+{lean}`ε` white noise of variance $`\sigma^2`, let {lean}`bh` be almost surely a least-squares
+solution for $`Y`, and let {lean}`T` be the inverse of $`X^\dagger X`, which exists exactly when
+{lean}`X` is injective. Then $`bh - \beta` is centred with covariance operator $`\sigma^2 T`. When
+{lean}`P` is a probability measure, {lean}`bh` is therefore unbiased for {lean}`β`. -/
 theorem isLeastSquares_sub (h : IsCenteredWithCovariance ε (σ ^ 2 • LinearMap.id) P)
     (hbh : ∀ᵐ ω ∂P, X.IsLeastSquares (X β + ε ω) (bh ω)) {T : E →ₗ[ℝ] E}
     (hT : T ∘ₗ X.adjoint ∘ₗ X = LinearMap.id) :

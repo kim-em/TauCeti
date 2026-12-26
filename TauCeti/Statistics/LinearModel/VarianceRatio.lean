@@ -9,47 +9,53 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.Nested
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Projection
 public import TauCeti.Probability.Distributions.NoncentralF.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The variance ratio of a Gaussian linear model and the `F`-test
+# The variance ratio of a Gaussian linear model and the $`F`-test
 
-Let `Z` be a standard Gaussian vector in a finite-dimensional real inner product space `F`, let
-`σ ≠ 0`, and let `Y = μ + σ Z`. For orthogonal subspaces `K` and `M` of dimensions `k ≥ 1` and
-`ν ≥ 1`, a mean `μ` orthogonal to `M` and any vector `m₀`, the variance ratio
-`(‖P_K (Y - m₀)‖² / k) / (‖P_M Y‖² / ν)` has the noncentral `F` law with degrees `k` and `ν`
-and noncentrality `‖P_K (μ - m₀)‖² / σ²`. When `P_K (μ - m₀) = 0` it is the Fisher–Snedecor law.
-The denominator may come from any subspace `M` orthogonal to the mean, not only from the whole
-residual space.
+Let $`Z` be a standard Gaussian vector in a finite-dimensional real inner product space $`F`, let
+$`\sigma \ne 0`, and let $`Y = \mu + \sigma Z`. For orthogonal subspaces $`K` and $`M` of dimensions
+$`k \ge 1` and $`\nu \ge 1`, a mean $`\mu` orthogonal to $`M` and any vector $`m_0`, the variance
+ratio $`(\|P_K (Y - m_0)\|^2 / k) / (\|P_M Y\|^2 / \nu)` has the noncentral $`F` law with degrees
+$`k` and $`\nu` and noncentrality $`\|P_K (\mu - m_0)\|^2 / \sigma^2`. When $`P_K (\mu - m_0) = 0`
+it is the Fisher–Snedecor law. The denominator may come from any subspace $`M` orthogonal to the
+mean, not only from the whole residual space.
 
-In a linear model the mean lies in a subspace `L` of dimension `p < n = dim F`. For a submodel
-`L₀ ≤ L` of dimension `p₀ < p` and a vector `m₀ ∈ L`, take `K = L₀ᗮ ⊓ L` and `M = Lᗮ`. With
-`RSS = ‖Y - P_L Y‖²` and `RSS₀ = ‖(Y - m₀) - P_{L₀} (Y - m₀)‖²`, the statistic
-`((RSS₀ - RSS) / (p - p₀)) / (RSS / (n - p))` of the `F`-test of the hypothesis `μ - m₀ ∈ L₀`
-has the noncentral `F` law with degrees `p - p₀` and `n - p` and noncentrality the squared
-distance from `μ - m₀` to `L₀`, divided by `σ²`. Under the hypothesis this is the Fisher–Snedecor
-law, which gives the test its size, and under every alternative the noncentral law gives its
-power.
+In a linear model the mean lies in a subspace $`L` of dimension $`p < n = \dim F`. For a submodel
+$`L_0 \le L` of dimension $`p_0 < p` and a vector $`m_0 \in L`, take $`K = L_0^\perp \sqcap L` and
+$`M = L^\perp`. With $`\operatorname{RSS} = \|Y - P_L Y\|^2` and
+$`\operatorname{RSS}_0 = \|(Y - m_0) - P_{L_0} (Y - m_0)\|^2`, the statistic
+$`((\operatorname{RSS}_0 - \operatorname{RSS}) / (p - p_0)) / (\operatorname{RSS} / (n - p))` of the
+$`F`-test of the hypothesis $`\mu - m_0 \in L_0` has the noncentral $`F` law with degrees $`p - p_0`
+and $`n - p` and noncentrality the squared distance from $`\mu - m_0` to $`L_0`, divided by
+$`\sigma^2`. Under the hypothesis this is the Fisher–Snedecor law, which gives the test its size,
+and under every alternative the noncentral law gives its power.
 
-With one degree of freedom, `K` the line through a nonzero `a ∈ Mᗮ`, the variance ratio is the
-square of the studentized functional `(⟪a, Y⟫ - t₀) / (‖a‖ √(‖P_M Y‖² / ν))`, whose square
-therefore has the noncentral `F` law with degrees `1` and `ν` and noncentrality
-`((⟪a, μ⟫ - t₀) / (|σ| ‖a‖))²`.
+With one degree of freedom, $`K` the line through a nonzero $`a \in M^\perp`, the variance ratio is
+the square of the studentized functional
+$`(\langle a, Y \rangle - t_0) / (\|a\| \sqrt{\|P_M Y\|^2 / \nu})`, whose square therefore has the
+noncentral $`F` law with degrees $`1` and $`\nu` and noncentrality
+$`((\langle a, \mu \rangle - t_0) / (|\sigma| \|a\|))^2`.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.noncentralF_variance_ratio`: the noncentral `F` law of the variance
-  ratio, and `ProbabilityTheory.HasLaw.fisherSnedecor_variance_ratio` its central case.
-* `ProbabilityTheory.HasLaw.noncentralF_nested`,
-  `ProbabilityTheory.HasLaw.fisherSnedecor_nested`: the laws of the `F` statistic of a submodel,
-  under every alternative and under the hypothesis.
-* `ProbabilityTheory.HasLaw.noncentralF_sq_studentized`: the law of the square of the studentized
-  functional.
+* {forward}`ProbabilityTheory.HasLaw.noncentralF_variance_ratio`: the noncentral $`F` law of the
+  variance ratio, and {forward}`ProbabilityTheory.HasLaw.fisherSnedecor_variance_ratio` its central
+  case.
+* {forward}`ProbabilityTheory.HasLaw.noncentralF_nested`,
+  {forward}`ProbabilityTheory.HasLaw.fisherSnedecor_nested`: the laws of the $`F` statistic of a
+  submodel, under every alternative and under the hypothesis.
+* {forward}`ProbabilityTheory.HasLaw.noncentralF_sq_studentized`: the law of the square of the
+  studentized functional.
 
 ## References
 
-* D. Chua, *Part IB Statistics*, notes on the Cambridge lectures of D. Spiegelhalter, Lent 2015,
+* D. Chua, _Part IB Statistics_, notes on the Cambridge lectures of D. Spiegelhalter, Lent 2015,
   §3.8.
-* C. R. Shalizi, *The Truth About Linear Regression*, draft textbook (2025), Chapter 16.
+* C. R. Shalizi, _The Truth About Linear Regression_, draft textbook (2025), Chapter 16.
 -/
 
 public section
@@ -73,10 +79,11 @@ section VarianceRatio
 
 variable {K M : Submodule ℝ F} {μ : F}
 
-/-- **The variance ratio.** Let `Z` be standard Gaussian and `σ ≠ 0`, and let `K` and `M` be
-orthogonal subspaces of dimensions `k ≥ 1` and `ν ≥ 1`. For a mean `μ` orthogonal to `M` and any
-vector `m₀`, the ratio `(‖P_K (μ + σ Z - m₀)‖² / k) / (‖P_M (μ + σ Z)‖² / ν)` has the noncentral
-`F` law with degrees `k` and `ν` and noncentrality `‖P_K (μ - m₀)‖² / σ²`. -/
+/-- *The variance ratio.* Let {lean}`Z` be standard Gaussian and $`\sigma \ne 0`, and let {lean}`K`
+and {lean}`M` be orthogonal subspaces of dimensions $`k \ge 1` and $`\nu \ge 1`. For a mean
+{lean}`μ` orthogonal to {lean}`M` and any vector {lean}`m₀`, the ratio
+$`(\|P_K (\mu + \sigma Z - m_0)\|^2 / k) / (\|P_M (\mu + \sigma Z)\|^2 / \nu)` has the noncentral
+{lean}`F` law with degrees $`k` and $`\nu` and noncentrality $`\|P_K (\mu - m_0)\|^2 / \sigma^2`. -/
 theorem HasLaw.noncentralF_variance_ratio (hZ : HasLaw Z (stdGaussian F) P) (hKM : K ⟂ M)
     (hK : 0 < finrank ℝ K) (hM : 0 < finrank ℝ M) (hμ : μ ∈ Mᗮ) (hσ : σ ≠ 0) (m₀ : F) :
     HasLaw (fun ω ↦ (‖K.starProjection (μ + σ • Z ω - m₀)‖ ^ 2 / finrank ℝ K) /
@@ -104,9 +111,9 @@ theorem HasLaw.noncentralF_variance_ratio (hZ : HasLaw Z (stdGaussian F) P) (hKM
   rw [sub_add_eq_add_sub, div_right_comm _ (σ ^ 2), div_right_comm (‖_‖ ^ 2) (σ ^ 2),
     div_div_div_cancel_right₀ (pow_ne_zero 2 hσ)]
 
-/-- **The variance ratio, central case.** Under the hypotheses of
-`ProbabilityTheory.HasLaw.noncentralF_variance_ratio`, if moreover `P_K (μ - m₀) = 0`, the
-variance ratio has the Fisher–Snedecor law with degrees `k` and `ν`. -/
+/-- *The variance ratio, central case.* Under the hypotheses of
+{name}`ProbabilityTheory.HasLaw.noncentralF_variance_ratio`, if moreover $`P_K (\mu - m_0) = 0`, the
+variance ratio has the Fisher–Snedecor law with degrees $`k` and $`\nu`. -/
 theorem HasLaw.fisherSnedecor_variance_ratio (hZ : HasLaw Z (stdGaussian F) P) (hKM : K ⟂ M)
     (hK : 0 < finrank ℝ K) (hM : 0 < finrank ℝ M) (hμ : μ ∈ Mᗮ) (hσ : σ ≠ 0) {m₀ : F}
     (hm₀ : K.starProjection (μ - m₀) = 0) :
@@ -118,19 +125,21 @@ theorem HasLaw.fisherSnedecor_variance_ratio (hZ : HasLaw Z (stdGaussian F) P) (
 
 end VarianceRatio
 
-/-! ### The `F`-test of a submodel -/
+/-! ### The $`F`-test of a submodel -/
 
 section Nested
 
 variable {L₀ L : Submodule ℝ F} {μ m₀ : F}
 
-/-- **The `F`-test of a submodel.** Let `Z` be standard Gaussian and `σ ≠ 0`, let the mean `μ`
-lie in a subspace `L` of dimension `p < n = dim F`, and let `L₀ ≤ L` be a subspace of dimension
-`p₀ < p` and `m₀ ∈ L`. Put `Y = μ + σ Z`, `RSS = ‖Y - P_L Y‖²` and
-`RSS₀ = ‖(Y - m₀) - P_{L₀} (Y - m₀)‖²`. Then `((RSS₀ - RSS) / (p - p₀)) / (RSS / (n - p))` has
-the noncentral `F` law with degrees `p - p₀` and `n - p` and noncentrality
-`‖(μ - m₀) - P_{L₀} (μ - m₀)‖² / σ²`, the squared distance from `μ - m₀` to `L₀` divided by
-`σ²`. -/
+/-- *The {lean}`F`-test of a submodel.* Let {lean}`Z` be standard Gaussian and $`\sigma \ne 0`, let
+the mean {lean}`μ` lie in a subspace {lean}`L` of dimension $`p < n = \dim F`, and let $`L_0 \le L`
+be a subspace of dimension $`p_0 < p` and $`m_0 \in L`. Put $`Y = \mu + \sigma Z`,
+$`\operatorname{RSS} = \|Y - P_L Y\|^2` and
+$`\operatorname{RSS}_0 = \|(Y - m_0) - P_{L_0} (Y - m_0)\|^2`. Then
+$`((\operatorname{RSS}_0 - \operatorname{RSS}) / (p - p_0)) / (\operatorname{RSS} / (n - p))` has
+the noncentral {lean}`F` law with degrees $`p - p_0` and $`n - p` and noncentrality
+$`\|(\mu - m_0) - P_{L_0} (\mu - m_0)\|^2 / \sigma^2`, the squared distance from $`\mu - m_0` to
+{lean}`L₀` divided by $`\sigma^2`. -/
 theorem HasLaw.noncentralF_nested (hZ : HasLaw Z (stdGaussian F) P) (hL₀L : L₀ ≤ L)
     (hp₀ : finrank ℝ L₀ < finrank ℝ L) (hp : finrank ℝ L < finrank ℝ F) (hμ : μ ∈ L)
     (hm₀ : m₀ ∈ L) (hσ : σ ≠ 0) :
@@ -167,10 +176,10 @@ theorem HasLaw.noncentralF_nested (hZ : HasLaw Z (stdGaussian F) P) (hL₀L : L�
   rw [Submodule.starProjection_orthogonal_val, ← hP, sub_apply,
     Submodule.norm_sub_starProjection_sq_of_le hL₀L, hres, add_sub_cancel_left]
 
-/-- **The `F`-test of a submodel, under the hypothesis.** Under the hypotheses of
-`ProbabilityTheory.HasLaw.noncentralF_nested`, if moreover `μ - m₀ ∈ L₀`, the statistic
-`((RSS₀ - RSS) / (p - p₀)) / (RSS / (n - p))` has the Fisher–Snedecor law with degrees `p - p₀`
-and `n - p`. -/
+/-- *The {lean}`F`-test of a submodel, under the hypothesis.* Under the hypotheses of
+{name}`ProbabilityTheory.HasLaw.noncentralF_nested`, if moreover $`\mu - m_0 \in L_0`, the statistic
+$`((\operatorname{RSS}_0 - \operatorname{RSS}) / (p - p_0)) / (\operatorname{RSS} / (n - p))` has
+the Fisher–Snedecor law with degrees $`p - p_0` and $`n - p`. -/
 theorem HasLaw.fisherSnedecor_nested (hZ : HasLaw Z (stdGaussian F) P) (hL₀L : L₀ ≤ L)
     (hp₀ : finrank ℝ L₀ < finrank ℝ L) (hp : finrank ℝ L < finrank ℝ F) (hμ : μ ∈ L)
     (hm₀ : m₀ ∈ L) (hσ : σ ≠ 0) (hμm₀ : μ - m₀ ∈ L₀) :
@@ -191,12 +200,13 @@ section OneDegree
 
 variable {M : Submodule ℝ F} {μ a : F}
 
-/-- **The square of the studentized functional.** Let `Z` be standard Gaussian, `σ ≠ 0`, and
-let `M` be a subspace of dimension `ν ≥ 1`. For a mean `μ` and a nonzero vector `a`, both
-orthogonal to `M`, and a real `t₀`, the square of
-`(⟪a, μ + σ Z⟫ - t₀) / (‖a‖ √(‖P_M (μ + σ Z)‖² / ν))` has the noncentral `F` law with degrees
-`1` and `ν` and noncentrality `((⟪a, μ⟫ - t₀) / (|σ| ‖a‖))²`. It is the variance ratio of
-`ProbabilityTheory.HasLaw.noncentralF_variance_ratio` for the line `K` through `a`. -/
+/-- *The square of the studentized functional.* Let {lean}`Z` be standard Gaussian, $`\sigma \ne 0`,
+and let {lean}`M` be a subspace of dimension $`\nu \ge 1`. For a mean {lean}`μ` and a nonzero vector
+{lean}`a`, both orthogonal to {lean}`M`, and a real {lean}`t₀`, the square of
+$`(\langle a, \mu + \sigma Z \rangle - t_0) / (\|a\| \sqrt{\|P_M (\mu + \sigma Z)\|^2 / \nu})` has
+the noncentral {lean}`F` law with degrees $`1` and $`\nu` and noncentrality
+$`((\langle a, \mu \rangle - t_0) / (|\sigma| \|a\|))^2`. It is the variance ratio of
+{name}`ProbabilityTheory.HasLaw.noncentralF_variance_ratio` for the line $`K` through {lean}`a`. -/
 theorem HasLaw.noncentralF_sq_studentized (hZ : HasLaw Z (stdGaussian F) P)
     (hM : 0 < finrank ℝ M) (hμ : μ ∈ Mᗮ) (ha : a ∈ Mᗮ) (ha₀ : a ≠ 0) (hσ : σ ≠ 0)
     (t₀ : ℝ) :

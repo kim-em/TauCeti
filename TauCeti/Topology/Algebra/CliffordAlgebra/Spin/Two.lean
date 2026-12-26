@@ -15,43 +15,48 @@ import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.AlgebraicTopology.FundamentalGroup.PuncturedStarConvex
 import TauCeti.LinearAlgebra.QuadraticForm.SepClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-dimensional Spin group as a multiplicative group
 
-Over a field `K` in which `2` is invertible and which contains a square root `i` of `-1`, the Spin
-group of the sum of two squares on `K²` is the multiplicative group `Kˣ`: writing
-`J = ι e₀ * ι e₁`, so that `J * J = -1`, a Spin element is `u + v J` with `u² + v² = 1`, and
-`u + v J ↦ u + i v` is an isomorphism `CliffordAlgebra.spinGroupEquivUnitsWeightedSumSquaresOne`.
-This file shows that over a topological field both this isomorphism and its inverse `z ↦ u + v J`,
-with `u = (z + z⁻¹) / 2` and `v = i (z⁻¹ - z) / 2`, are continuous, so that it is an isomorphism
+Over a field $`K` in which $`2` is invertible and which contains a square root $`i` of $`-1`, the
+Spin group of the sum of two squares on $`K^2` is the multiplicative group $`K^x`: writing
+$`J = \iota(e_0) \cdot \iota(e_1)`, so that $`J \cdot J = -1`, a Spin element is $`u + v J` with
+$`u^2 + v^2 = 1`, and $`u + v J \mapsto u + i v` is an isomorphism
+{name}`CliffordAlgebra.spinGroupEquivUnitsWeightedSumSquaresOne`. This file shows that over a
+topological field both this isomorphism and its inverse $`z \mapsto u + v J`, with
+$`u = (z + z^{-1}) / 2` and $`v = i (z^{-1} - z) / 2`, are continuous, so that it is an isomorphism
 of topological groups.
 
-Over `ℂ` every nondegenerate quadratic form on a two-dimensional space is isometric to the sum of
-two squares. Its Spin group, with the subtype topology from the Clifford algebra, is therefore
-isomorphic to `ℂˣ` as a topological group. Consequently it is path-connected but not simply
-connected: `ℂˣ` deformation retracts onto the unit circle. Two is the exceptional dimension here,
-as the complex Spin groups of dimension at least three are simply connected.
+Over $`\mathbb{C}` every nondegenerate quadratic form on a two-dimensional space is isometric to the
+sum of two squares. Its Spin group, with the subtype topology from the Clifford algebra, is
+therefore isomorphic to $`\mathbb{C}^x` as a topological group. Consequently it is path-connected
+but not simply connected: $`\mathbb{C}^x` deformation retracts onto the unit circle. Two is the
+exceptional dimension here, as the complex Spin groups of dimension at least three are simply
+connected.
 
 ## Main definitions
 
-* `CliffordAlgebra.spinGroupContinuousMulEquivUnitsWeightedSumSquaresOne`: the isomorphism of
-  topological groups `Spin(x₀² + x₁²) ≃ₜ* Kˣ` over a topological field containing `√-1`, in
-  which `2` is invertible.
+* {forward}`CliffordAlgebra.spinGroupContinuousMulEquivUnitsWeightedSumSquaresOne`: the isomorphism
+  of topological groups $`\operatorname{Spin}(x_0^2 + x_1^2) \simeq_{t*} K^x` over a topological
+  field containing $`\sqrt{-}1`, in which $`2` is invertible.
 
 ## Main results
 
-* `CliffordAlgebra.nonempty_spinGroup_continuousMulEquiv_units_of_finrank_eq_two`: the Spin group
-  of a nondegenerate quadratic form on a two-dimensional complex space is isomorphic to `ℂˣ` as a
-  topological group.
-* `CliffordAlgebra.pathConnectedSpace_spinGroup_of_finrank_eq_two`: it is path-connected.
-* `CliffordAlgebra.not_simplyConnectedSpace_spinGroup_of_finrank_eq_two`: it is not simply
+* {forward}`CliffordAlgebra.nonempty_spinGroup_continuousMulEquiv_units_of_finrank_eq_two`: the Spin
+  group of a nondegenerate quadratic form on a two-dimensional complex space is isomorphic to
+  $`\mathbb{C}^x` as a topological group.
+* {forward}`CliffordAlgebra.pathConnectedSpace_spinGroup_of_finrank_eq_two`: it is path-connected.
+* {forward}`CliffordAlgebra.not_simplyConnectedSpace_spinGroup_of_finrank_eq_two`: it is not simply
   connected.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §20.2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §20.2.
 -/
 
 public section
@@ -60,7 +65,7 @@ open Module QuadraticMap
 
 namespace CliffordAlgebra
 
-/-! ### Over a topological field containing `√-1`, with `2` invertible -/
+/-! ### Over a topological field containing $`\sqrt{-}1`, with $`2` invertible -/
 
 section TopologicalField
 
@@ -81,9 +86,9 @@ private theorem continuous_coe_spinGroupEquivUnitsWeightedSumSquaresOne :
     evenWeightedSumSquaresOneAlgHom_apply, coe_spinGroupToEven_apply]
   exact ((continuous_apply 0).comp hw).add (continuous_const.mul ((continuous_apply 1).comp hw))
 
-/-- **The Spin group of the sum of two squares is `Kˣ` as a topological group**, over a
-topological field `K` in which `2` is invertible and which contains a square root `i` of `-1`.
-This is `spinGroupEquivUnitsWeightedSumSquaresOne`, sending `u + v J` to `u + i v`, for the
+/-- *The Spin group of the sum of two squares is $`K^x` as a topological group*, over a topological
+field {lean}`K` in which $`2` is invertible and which contains a square root {lean}`i` of $`-1`.
+This is {name}`spinGroupEquivUnitsWeightedSumSquaresOne`, sending $`u + v J` to $`u + i v`, for the
 subtype topology on the Spin group from the module topology of the Clifford algebra. -/
 noncomputable def spinGroupContinuousMulEquivUnitsWeightedSumSquaresOne :
     spinGroup (weightedSumSquares K ![(1 : K), 1]) ≃ₜ* Kˣ where
@@ -126,10 +131,10 @@ section Complex
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-/-- **The complex two-dimensional Spin group is `ℂˣ`**: the Spin group of a nondegenerate quadratic
-form on a two-dimensional complex space is isomorphic to `ℂˣ` as a topological group. The
-isomorphism depends on an isometry with the sum of two squares, and on the choice of `i` against
-`-i`. -/
+/-- *The complex two-dimensional Spin group is $`\mathbb{C}^x`*: the Spin group of a nondegenerate
+quadratic form on a two-dimensional complex space is isomorphic to $`\mathbb{C}^x` as a topological
+group. The isomorphism depends on an isometry with the sum of two squares, and on the choice of $`i`
+against $`-i`. -/
 theorem nonempty_spinGroup_continuousMulEquiv_units_of_finrank_eq_two (Q : QuadraticForm ℂ V)
     (hQ : Q.Nondegenerate) (hV : finrank ℂ V = 2) : Nonempty (spinGroup Q ≃ₜ* ℂˣ) := by
   let _ : Invertible (2 : ℂ) := invertibleOfNonzero two_ne_zero
@@ -142,14 +147,14 @@ theorem nonempty_spinGroup_continuousMulEquiv_units_of_finrank_eq_two (Q : Quadr
   exact ⟨e.spinGroupContinuousMulEquiv.trans
     (spinGroupContinuousMulEquivUnitsWeightedSumSquaresOne Complex.I Complex.I_mul_I)⟩
 
-/-- **The complex two-dimensional Spin group is path-connected.** -/
+/-- *The complex two-dimensional Spin group is path-connected.* -/
 theorem pathConnectedSpace_spinGroup_of_finrank_eq_two (Q : QuadraticForm ℂ V)
     (hQ : Q.Nondegenerate) (hV : finrank ℂ V = 2) : PathConnectedSpace (spinGroup Q) :=
   let ⟨e⟩ := nonempty_spinGroup_continuousMulEquiv_units_of_finrank_eq_two Q hQ hV
   e.symm.surjective.pathConnectedSpace e.symm.continuous
 
-/-- **The complex two-dimensional Spin group is not simply connected**, being homeomorphic to the
-punctured plane `ℂˣ`. -/
+/-- *The complex two-dimensional Spin group is not simply connected*, being homeomorphic to the
+punctured plane $`\mathbb{C}^x`. -/
 theorem not_simplyConnectedSpace_spinGroup_of_finrank_eq_two (Q : QuadraticForm ℂ V)
     (hQ : Q.Nondegenerate) (hV : finrank ℂ V = 2) : ¬ SimplyConnectedSpace (spinGroup Q) :=
   fun _ ↦

@@ -13,39 +13,46 @@ public import Mathlib.Topology.LocallyConstant.Basic
 
 import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive characters trivial on a neighbourhood of zero
 
-An additive character `ψ` of a topological additive group is trivial on a neighbourhood of `0`
-when `{x | ψ x = 1} ∈ 𝓝 0`. Over a nonarchimedean local field this is the condition under which
-a nontrivial `ψ` has a conductor, the largest fractional ideal on which it is trivial.
+An additive character $`\psi` of a topological additive group is trivial on a neighbourhood of $`0`
+when $`\{x \mid \psi(x) = 1\} \in \mathcal{N}(0)`. Over a nonarchimedean local field this is the
+condition under which a nontrivial $`\psi` has a conductor, the largest fractional ideal on which it
+is trivial.
 
 This file records two sources of such characters. A continuous circle-valued character of a
-nonarchimedean additive group is trivial on a neighbourhood of `0`: some open subgroup maps into
-the arc of angles less than `π / 2`, and the only subgroup of the circle inside that arc is
-trivial. The condition is also preserved by the shifts `x ↦ ψ (b * x)` of a character of a
-topological ring. Conversely, a character of an additive group with continuous translations that
-is trivial on a neighbourhood of `0` is constant on a neighbourhood of every point, so it is locally
-constant and continuous for every topology on its values. Finally, the inverse `ψ⁻¹ = ψ ∘ neg` of
-a continuous character is continuous.
+nonarchimedean additive group is trivial on a neighbourhood of $`0`: some open subgroup maps into
+the arc of angles less than $`\pi / 2`, and the only subgroup of the circle inside that arc is
+trivial. The condition is also preserved by the shifts $`x \mapsto \psi(b \cdot x)` of a character
+of a topological ring. Conversely, a character of an additive group with continuous translations
+that is trivial on a neighbourhood of $`0` is constant on a neighbourhood of every point, so it is
+locally constant and continuous for every topology on its values. Finally, the inverse
+$`\psi^{-1} = \psi \circ \operatorname{neg}` of a continuous character is continuous.
 
 ## Main results
 
-* `AddChar.setOf_eq_one_mem_nhds_zero`: a continuous circle-valued additive character of a
-  nonarchimedean additive group is trivial on a neighbourhood of `0`.
-* `AddChar.setOf_mulShift_eq_one_mem_nhds_zero`: the shift `ψ.mulShift b` of a character trivial
-  on a neighbourhood of `0` is again trivial on a neighbourhood of `0`.
-* `AddChar.isLocallyConstant_of_setOf_eq_one_mem_nhds_zero`: a character of an additive group with
-  continuous translations which is trivial on a neighbourhood of `0` is locally constant.
-* `AddChar.toContinuousMapCircle`: the complex-valued continuous lift of one character, with
-  evaluation and sup-norm simp lemmas.
-* `AddChar.addCharContinuousMap`: the bundled continuous lift of an additive character family.
-* `AddChar.continuous_inv`, `AddChar.continuous_inv_iff`: the inverse `x ↦ ψ (-x)` of a character is
-  continuous exactly when the character is.
-* `AddChar.isClosedEmbedding_pi_toAddMonoidHom_of_separates`: on a compact additive group, a
-  point-separating family of continuous additive characters into a Hausdorff topological monoid
-  induces a closed embedding via `AddMonoidHom.pi`.
+* {forward}`AddChar.setOf_eq_one_mem_nhds_zero`: a continuous circle-valued additive character of a
+  nonarchimedean additive group is trivial on a neighbourhood of $`0`.
+* {forward}`AddChar.setOf_mulShift_eq_one_mem_nhds_zero`: the shift
+  $`\operatorname{mulShift}(\psi, b)` of a character trivial on a neighbourhood of $`0` is again
+  trivial on a neighbourhood of $`0`.
+* {forward}`AddChar.isLocallyConstant_of_setOf_eq_one_mem_nhds_zero`: a character of an additive
+  group with continuous translations which is trivial on a neighbourhood of $`0` is locally
+  constant.
+* {forward}`AddChar.toContinuousMapCircle`: the complex-valued continuous lift of one character,
+  with evaluation and sup-norm simp lemmas.
+* {forward}`AddChar.addCharContinuousMap`: the bundled continuous lift of an additive character
+  family.
+* {forward}`AddChar.continuous_inv`, {forward}`AddChar.continuous_inv_iff`: the inverse
+  $`x \mapsto \psi (-x)` of a character is continuous exactly when the character is.
+* {forward}`AddChar.isClosedEmbedding_pi_toAddMonoidHom_of_separates`: on a compact additive group,
+  a point-separating family of continuous additive characters into a Hausdorff topological monoid
+  induces a closed embedding via {name}`AddMonoidHom.pi`.
 -/
 
 public section
@@ -55,7 +62,7 @@ open Filter Topology Complex
 namespace AddChar
 
 /-- A continuous additive character of a nonarchimedean additive group with values in the unit
-circle is trivial on a neighbourhood of `0`. -/
+circle is trivial on a neighbourhood of $`0`. -/
 theorem setOf_eq_one_mem_nhds_zero {G : Type*} [AddGroup G] [TopologicalSpace G]
     [NonarchimedeanAddGroup G] {ψ : AddChar G Circle} (hψ : Continuous ψ) :
     {x | ψ x = 1} ∈ 𝓝 (0 : G) := by
@@ -69,8 +76,8 @@ theorem setOf_eq_one_mem_nhds_zero {G : Type*} [AddGroup G] [TopologicalSpace G]
   rw [← map_nsmul_eq_pow]
   exact hV (nsmul_mem hx k)
 
-/-- The shift `x ↦ ψ (b * x)` of an additive character of a topological ring which is trivial on a
-neighbourhood of `0` is again trivial on a neighbourhood of `0`. -/
+/-- The shift $`x \mapsto \psi(b \cdot x)` of an additive character of a topological ring which is
+trivial on a neighbourhood of $`0` is again trivial on a neighbourhood of $`0`. -/
 theorem setOf_mulShift_eq_one_mem_nhds_zero {R M : Type*} [Ring R] [TopologicalSpace R]
     [ContinuousMul R] [CommMonoid M] {ψ : AddChar R M} (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : R)) (b : R) :
     {x | ψ.mulShift b x = 1} ∈ 𝓝 (0 : R) := by
@@ -79,30 +86,30 @@ theorem setOf_mulShift_eq_one_mem_nhds_zero {R M : Type*} [Ring R] [TopologicalS
   simpa using hb h0
 
 /-- An additive character of an additive group with continuous translations which is trivial on a
-neighbourhood of `0` is locally constant. This is `AddMonoidHom.isLocallyConstant_of_isOpen_ker`
-for `ψ.toAddMonoidHom`, whose kernel `{x | ψ x = 1}` is an open subgroup as it is a neighbourhood
-of `0`. -/
+neighbourhood of $`0` is locally constant. This is
+{name}`AddMonoidHom.isLocallyConstant_of_isOpen_ker` for {lean}`ψ.toAddMonoidHom`, whose kernel
+{lean}`{x | ψ x = 1}` is an open subgroup as it is a neighbourhood of $`0`. -/
 theorem isLocallyConstant_of_setOf_eq_one_mem_nhds_zero {G M : Type*} [AddGroup G]
     [TopologicalSpace G] [SeparatelyContinuousAdd G] [Monoid M] {ψ : AddChar G M}
     (h0 : {x | ψ x = 1} ∈ 𝓝 (0 : G)) : IsLocallyConstant ψ :=
   (ψ.toAddMonoidHom.isLocallyConstant_of_isOpen_ker
     (ψ.toAddMonoidHom.ker.isOpen_of_mem_nhds h0)).comp Additive.toMul
 
-/-- The inverse `x ↦ ψ (-x)` of a continuous additive character is continuous. -/
+/-- The inverse $`x \mapsto \psi (-x)` of a continuous additive character is continuous. -/
 theorem continuous_inv {G M : Type*} [AddCommGroup G] [TopologicalSpace G] [ContinuousNeg G]
     [CommMonoid M] [TopologicalSpace M] {ψ : AddChar G M} (hψ : Continuous ψ) :
     Continuous ⇑ψ⁻¹ :=
   (continuous_congr fun x ↦ (inv_apply ψ x).symm).1 (hψ.comp continuous_neg)
 
-/-- A character is continuous exactly when its inverse `x ↦ ψ (-x)` is. -/
+/-- A character is continuous exactly when its inverse $`x \mapsto \psi (-x)` is. -/
 theorem continuous_inv_iff {G M : Type*} [AddCommGroup G] [TopologicalSpace G] [ContinuousNeg G]
     [CommMonoid M] [TopologicalSpace M] {ψ : AddChar G M} :
     Continuous ⇑ψ⁻¹ ↔ Continuous ψ :=
   ⟨fun h ↦ by simpa only [inv_inv] using continuous_inv h, continuous_inv⟩
 
-/-- On a compact additive group `G`, a point-separating family of continuous additive characters
-into a Hausdorff topological monoid `M` induces a closed embedding via
-`AddMonoidHom.pi (fun i ↦ (χ i).toAddMonoidHom)`. -/
+/-- On a compact additive group {lean}`G`, a point-separating family of continuous additive
+characters into a Hausdorff topological monoid {lean}`M` induces a closed embedding via
+{lean}`AddMonoidHom.pi (fun i ↦ (χ i).toAddMonoidHom)`. -/
 theorem isClosedEmbedding_pi_toAddMonoidHom_of_separates {G I M : Type*} [AddGroup G]
     [TopologicalSpace G] [CompactSpace G] [Monoid M] [TopologicalSpace M] [T2Space M]
     {χ : I → AddChar G M} (hcont : ∀ i : I, Continuous (χ i))
@@ -118,13 +125,14 @@ def toContinuousMapCircle {G : Type*} [AddMonoid G] [TopologicalSpace G]
     (ψ : AddChar G Circle) (hψ : Continuous ψ) : C(G, ℂ) :=
   ⟨fun x ↦ (ψ x : ℂ), continuous_subtypeVal.comp hψ⟩
 
-/-- The continuous lift evaluates to the original circle-valued character coerced to `ℂ`. -/
+/-- The continuous lift evaluates to the original circle-valued character coerced to $`\mathbb{C}`.
+-/
 @[simp]
 theorem toContinuousMapCircle_apply {G : Type*} [AddMonoid G] [TopologicalSpace G]
     (ψ : AddChar G Circle) (hψ : Continuous ψ) (x : G) :
     ψ.toContinuousMapCircle hψ x = (ψ x : ℂ) := (rfl)
 
-/-- A continuous circle-valued character has sup-norm `1` on a compact additive monoid. -/
+/-- A continuous circle-valued character has sup-norm $`1` on a compact additive monoid. -/
 @[simp]
 theorem norm_toContinuousMapCircle {G : Type*} [AddMonoid G] [TopologicalSpace G] [CompactSpace G]
     (ψ : AddChar G Circle) (hψ : Continuous ψ) : ‖ψ.toContinuousMapCircle hψ‖ = 1 :=
@@ -143,13 +151,13 @@ def addCharContinuousMap [AddMonoid I] (χ : AddChar I (AddChar G Circle))
   map_zero_eq_one' := by ext x; simp
   map_add_eq_mul' i j := by ext x; simp [AddChar.map_add_eq_mul]
 
-/-- The bundled family at `i` is the continuous lift of its `i`-th character. -/
+/-- The bundled family at {lean}`i` is the continuous lift of its {lean}`i`-th character. -/
 @[simp]
 theorem addCharContinuousMap_apply [AddMonoid I] (χ : AddChar I (AddChar G Circle))
     (hcont : ∀ i : I, Continuous (χ i)) (i : I) :
     addCharContinuousMap χ hcont i = (χ i).toContinuousMapCircle (hcont i) := (rfl)
 
-/-- The `star` of a continuous character in an additive family is the character at `-i`. -/
+/-- The {name}`star` of a continuous character in an additive family is the character at $`-i`. -/
 theorem star_addCharContinuousMap [AddGroup I] (χ : AddChar I (AddChar G Circle))
     (hcont : ∀ i : I, Continuous (χ i)) (i : I) :
     star (addCharContinuousMap χ hcont i) = addCharContinuousMap χ hcont (-i) := by

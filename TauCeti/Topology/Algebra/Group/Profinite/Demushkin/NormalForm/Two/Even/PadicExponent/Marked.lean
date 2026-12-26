@@ -8,38 +8,43 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Uniqueness
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.PadicExponent.IsDemushkin
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.PadicExponent.RankTwoImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Marked dyadic normal forms with a `2`-adic exponent
+# Marked dyadic normal forms with a $`2`-adic exponent
 
 The even-rank dyadic normal form of a Demushkin group is
 
-`x₁^(2+α) (x₁, x₂) x₃^(2^f) (x₃, x₄) ⋯ (xₙ₋₁, xₙ)`
+$`x_1^{2+\alpha} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`
 
-with a genuinely `2`-adic exponent `α ∈ 4ℤ₂`. This file gives the marked classification
-with that relator. It complements the natural-exponent statements in
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Marked`: the target presentation is
-now formed with `TauCeti.demushkinWordTwoEvenPadic`, and the marking reads the factor `1 + α`
-in `ℤ₂` directly.
+with a genuinely $`2`-adic exponent $`\alpha \in 4\mathbb{Z}_2`. This file gives the marked
+classification with that relator. It complements the natural-exponent statements in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Marked`: the target
+presentation is now formed with {name}`TauCeti.demushkinWordTwoEvenPadic`, and the marking reads the
+factor $`1 + \alpha` in $`\mathbb{Z}_2` directly.
 
-At a finite level there are two branches. If `2^f ∣ α`, the orientation image is
-`{±1} × U^(f)`. If `α` has exact divisibility depth `g < f`, the image is the twisted
-procyclic subgroup `U^[g]`. The same twisted statement at rank two has no level parameter, while
-the endpoint `α = 0`, `f = ∞` is already covered by
-`TauCeti.isDemushkin_marked_of_q_two_even_top`. In every case the isomorphism preserves the marked
-character values prescribed by Labute's Theorem 4.
+At a finite level there are two branches. If $`2^f \mid \alpha`, the orientation image is
+$`\{\pm 1\} \times U^{(f)}`. If $`\alpha` has exact divisibility depth $`g < f`, the image is the
+twisted procyclic subgroup $`U^g`. The same twisted statement at rank two has no level parameter,
+while the endpoint $`\alpha = 0`, $`f = \infty` is already covered by
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Marked")}`TauCeti.isDemushkin_marked_of_q_two_even_top`.
+In every case the isomorphism preserves the marked character values prescribed by Labute's Theorem
+4.
 
 ## Main results
 
-* `TauCeti.isDemushkin_marked_of_q_two_even_unitsPlusMinus_padic`: the branch with image
-  `{±1} × U^(f)`.
-* `TauCeti.isDemushkin_marked_of_q_two_even_twisted_padic`: the branch with image `U^[g]`.
-* `TauCeti.isDemushkin_marked_of_q_two_even_padic`: both finite-level branches in one statement.
-* `TauCeti.isDemushkin_marked_of_q_two_rank_two_padic`: the rank-two twisted branch.
+* {forward}`TauCeti.isDemushkin_marked_of_q_two_even_unitsPlusMinus_padic`: the branch with image
+  $`\{\pm 1\} \times U^{(f)}`.
+* {forward}`TauCeti.isDemushkin_marked_of_q_two_even_twisted_padic`: the branch with image $`U^g`.
+* {forward}`TauCeti.isDemushkin_marked_of_q_two_even_padic`: both finite-level branches in one
+  statement.
+* {forward}`TauCeti.isDemushkin_marked_of_q_two_rank_two_padic`: the rank-two twisted branch.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132,
   Theorems 2, 4, 5 and 6.
 -/
 
@@ -54,11 +59,12 @@ universe u
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G]
 
-/-- **The marked classification with a `2`-adic exponent and image `{±1} × U^(f)`.**
-A Demushkin pro-`2` group of even rank at least four whose orientation has image
-`{±1} × U^(f)` is isomorphic to the even dyadic presentation with any `α ∈ ℤ₂` divisible by
-`2^f`. The isomorphism gives the canonical character the values `-(1 + α)⁻¹` on `x₂`,
-`(1 - 2^f)⁻¹` on `x₄`, and `1` on the other marked generators. -/
+/-- *The marked classification with a $`2`-adic exponent and image $`\{\pm 1\} \times U^{(f)}`.* A
+Demushkin pro-$`2` group of even rank at least four whose orientation has image
+$`\{\pm 1\} \times U^{(f)}` is isomorphic to the even dyadic presentation with any
+$`\alpha \in \mathbb{Z}_2` divisible by $`2^f`. The isomorphism gives the canonical character the
+values $`-(1 + \alpha)^{-1}` on $`x_2`, $`(1 - 2^f)^{-1}` on $`x_4`, and $`1` on the other marked
+generators. -/
 theorem isDemushkin_marked_of_q_two_even_unitsPlusMinus_padic (hG : IsDemushkin 2 G)
     (heven : Even (demushkinRank hG)) (hn : 4 ≤ demushkinRank hG) {α : ℤ_[2]} {f : ℕ}
     (hf : 2 ≤ f) (hα : (2 : ℤ_[2]) ^ f ∣ α)
@@ -88,11 +94,11 @@ theorem isDemushkin_marked_of_q_two_even_unitsPlusMinus_padic (hG : IsDemushkin 
   exact ⟨e, hsecond, by simpa using hfourth (by omega),
     fun i hi₁ hi₃ _ ↦ htrivial i hi₁ hi₃⟩
 
-/-- **The marked classification with a `2`-adic exponent and twisted image.**
-If `α ∈ ℤ₂` has exact divisibility depth `g ≥ 2`, `g < f`, and the orientation image is
-the closed subgroup generated by `-1 + 2^g`, then the group is isomorphic to the even dyadic
-presentation at level `f`. The isomorphism has the prescribed values on `x₂` and `x₄` and is
-trivial on all other marked generators. -/
+/-- *The marked classification with a $`2`-adic exponent and twisted image.* If
+$`\alpha \in \mathbb{Z}_2` has exact divisibility depth $`g \ge 2`, $`g < f`, and the orientation
+image is the closed subgroup generated by $`-1 + 2^g`, then the group is isomorphic to the even
+dyadic presentation at level {lean}`f`. The isomorphism has the prescribed values on $`x_2` and
+$`x_4` and is trivial on all other marked generators. -/
 theorem isDemushkin_marked_of_q_two_even_twisted_padic (hG : IsDemushkin 2 G)
     (heven : Even (demushkinRank hG)) (hn : 4 ≤ demushkinRank hG) {α : ℤ_[2]} {g f : ℕ}
     (hg : 2 ≤ g) (hαg : (2 : ℤ_[2]) ^ g ∣ α) (hαg' : ¬ (2 : ℤ_[2]) ^ (g + 1) ∣ α)
@@ -126,11 +132,12 @@ theorem isDemushkin_marked_of_q_two_even_twisted_padic (hG : IsDemushkin 2 G)
   exact ⟨e, hsecond, by simpa using hfourth (by omega),
     fun i hi₁ hi₃ _ ↦ htrivial i hi₁ hi₃⟩
 
-/-- **The finite-level marked classification with a `2`-adic exponent.**
-For even rank at least four and `f ≥ 2`, a Demushkin pro-`2` group has the marked presentation
-with exponent `α` whenever its orientation image is the entry assigned to `(α, f)` by Labute's
-table: `{±1} × U^(f)` if `2^f ∣ α`, or `U^[g]` if `α` has exact divisibility depth
-`g < f`. -/
+/-- *The finite-level marked classification with a $`2`-adic exponent.* For even rank at least four
+and $`f \ge 2`, a Demushkin pro-$`2` group has the marked presentation with exponent {lean}`α`
+whenever its orientation image is the entry assigned to $`(\alpha, f)` by Labute's table:
+$`\{\pm 1\} \times U^{(f)}` if $`2^f \mid \alpha`, or $`U^g` if {lean}`α` has exact divisibility
+depth $`g < f`.
+-/
 theorem isDemushkin_marked_of_q_two_even_padic (hG : IsDemushkin 2 G)
     (heven : Even (demushkinRank hG)) (hn : 4 ≤ demushkinRank hG) {α : ℤ_[2]} {f : ℕ}
     (hf : 2 ≤ f)
@@ -155,10 +162,10 @@ theorem isDemushkin_marked_of_q_two_even_padic (hG : IsDemushkin 2 G)
   · exact isDemushkin_marked_of_q_two_even_twisted_padic hG heven hn hg hαg hαg' hgf hw
       hrange
 
-/-- **The rank-two marked classification with a `2`-adic exponent.**
-If the orientation image is `U^[g]` and `α ∈ ℤ₂` has exact divisibility depth `g ≥ 2`, a
-rank-two Demushkin pro-`2` group is isomorphic to
-`⟨x₁, x₂ ∣ x₁^(2+α) (x₁, x₂)⟩`, with the prescribed marked character values. -/
+/-- *The rank-two marked classification with a $`2`-adic exponent.* If the orientation image is
+$`U^g` and $`\alpha \in \mathbb{Z}_2` has exact divisibility depth $`g \ge 2`, a rank-two Demushkin
+pro-$`2` group is isomorphic to $`\langle x_1, x_2 \mid x_1^{2+\alpha} (x_1, x_2)\rangle`, with the
+prescribed marked character values. -/
 theorem isDemushkin_marked_of_q_two_rank_two_padic (hG : IsDemushkin 2 G)
     (hn : demushkinRank hG = 2) {α : ℤ_[2]} {g : ℕ} (hg : 2 ≤ g)
     (hαg : (2 : ℤ_[2]) ^ g ∣ α) (hαg' : ¬ (2 : ℤ_[2]) ^ (g + 1) ∣ α) {w : ℤ_[2]ˣ}

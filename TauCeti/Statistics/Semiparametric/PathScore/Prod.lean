@@ -8,32 +8,36 @@ module
 public import TauCeti.Statistics.Semiparametric.PathScore.Basic
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scores of product paths
 
-If `t ↦ Q₁ t` and `t ↦ Q₂ t` are paths of finite measures with path scores `g₁` and `g₂`
-relative to σ-finite reference measures `ν₁` and `ν₂`, then the product path
-`t ↦ Q₁ t ⊗ Q₂ t` has path score `(x, y) ↦ g₁ x + g₂ y` relative to `ν₁ ⊗ ν₂`
-(van der Vaart, §25.3). Neither score need be measurable.
+If $`t \mapsto Q_1 t` and $`t \mapsto Q_2 t` are paths of finite measures with path scores $`g_1`
+and $`g_2` relative to σ-finite reference measures $`\nu_1` and $`\nu_2`, then the product path
+$`t \mapsto Q_1 t \otimes Q_2 t` has path score $`(x, y) \mapsto g_1 x + g_2 y` relative to
+$`\nu_1 \otimes \nu_2` (van der Vaart, §25.3). Neither score need be measurable.
 
-With `a_t = √(dQ₁ t/dν₁)` and `b_t = √(dQ₂ t/dν₂)`, the square-root density of `Q₁ t ⊗ Q₂ t` is
-`a_t ⊗ b_t`, and the remainder of the product path splits as
+With $`a_t = \sqrt{dQ_1 t/d\nu_1}` and $`b_t = \sqrt{dQ_2 t/d\nu_2}`, the square-root density of
+$`Q_1 t \otimes Q_2 t` is $`a_t \otimes b_t`, and the remainder of the product path splits as
 
-  `r₁(t) ⊗ b_t + (t / 2) (g₁ a_0) ⊗ (b_t - b_0) + a_0 ⊗ r₂(t)`,
+  $`r_1(t) \otimes b_t + (t / 2) (g_1 a_0) \otimes (b_t - b_0) + a_0 \otimes r_2(t)`,
 
-with `r₁`, `r₂` the remainders of the two paths. The `L²` seminorm of a tensor product is the
-product of the seminorms, `‖b_t‖ ≤ ‖b_0‖ + ‖b_t - b_0‖` and `‖b_t - b_0‖ → 0`, so the normalized
-remainder tends to `0`.
+with $`r_1`, $`r_2` the remainders of the two paths. The $`L^2` seminorm of a tensor product is the
+product of the seminorms, $`\|b_t\| \le \|b_0\| + \|b_t - b_0\|` and $`\|b_t - b_0\| \to 0`, so the
+normalized remainder tends to $`0`.
 
 ## Main results
 
-* `MeasureTheory.Measure.HasPathScore.prod`: the product of two paths with path scores `g₁`, `g₂`
-  has path score `(x, y) ↦ g₁ x + g₂ y` relative to the product reference measure.
+* {forward}`MeasureTheory.Measure.HasPathScore.prod`: the product of two paths with path scores
+  $`g_1`, $`g_2` has path score $`(x, y) \mapsto g_1 x + g_2 y` relative to the product reference
+  measure.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §25.3,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §25.3,
   pp. 362–364.
 -/
 
@@ -67,8 +71,8 @@ private theorem pathRemainder_prod_ae_eq [SigmaFinite ν₁] [SigmaFinite ν₂]
     ENNReal.toReal_mul, Real.sqrt_mul ENNReal.toReal_nonneg]
   ring
 
-/-- The `L²` seminorm of the remainder of the product path is at most
-`‖r₁(t)‖ ‖b_t‖ + |t / 2| ‖g₁ a_0‖ ‖b_t - b_0‖ + ‖a_0‖ ‖r₂(t)‖`. -/
+/-- The $`L^2` seminorm of the remainder of the product path is at most
+$`\|r_1(t)\| \|b_t\| + |t / 2| \|g_1 a_0\| \|b_t - b_0\| + \|a_0\| \|r_2(t)\|`. -/
 private theorem eLpNorm_pathRemainder_prod_le [SigmaFinite ν₁] [SigmaFinite ν₂]
     [∀ t, SFinite (Q₁ t)] [∀ t, SFinite (Q₂ t)]
     (h₁ : HasPathScore ν₁ Q₁ g₁) (h₂ : HasPathScore ν₂ Q₂ g₂) (t : ℝ) :
@@ -92,9 +96,10 @@ private theorem eLpNorm_pathRemainder_prod_le [SigmaFinite ν₁] [SigmaFinite �
   exact mul_le_mul' le_rfl
     (TauCeti.eLpNorm_prod_smul h₁.aestronglyMeasurable_mul_sqrt ((hb t).sub (hb 0))).le
 
-/-- **Scores of product paths.** If the paths `Q₁` and `Q₂` of finite measures have path scores
-`g₁` and `g₂` relative to σ-finite reference measures `ν₁` and `ν₂`, then the product path
-`t ↦ Q₁ t ⊗ Q₂ t` has path score `(x, y) ↦ g₁ x + g₂ y` relative to `ν₁ ⊗ ν₂`. -/
+/-- *Scores of product paths.* If the paths {lean}`Q₁` and {lean}`Q₂` of finite measures have path
+scores {lean}`g₁` and {lean}`g₂` relative to σ-finite reference measures {lean}`ν₁` and {lean}`ν₂`,
+then the product path $`t \mapsto Q_1 t \otimes Q_2 t` has path score
+$`(x, y) \mapsto g_1 x + g_2 y` relative to $`\nu_1 \otimes \nu_2`. -/
 theorem prod [SigmaFinite ν₁] [SigmaFinite ν₂] [∀ t, IsFiniteMeasure (Q₁ t)]
     [∀ t, IsFiniteMeasure (Q₂ t)] (h₁ : HasPathScore ν₁ Q₁ g₁) (h₂ : HasPathScore ν₂ Q₂ g₂) :
     HasPathScore (ν₁.prod ν₂) (fun t ↦ (Q₁ t).prod (Q₂ t)) (fun z ↦ g₁ z.1 + g₂ z.2) := by

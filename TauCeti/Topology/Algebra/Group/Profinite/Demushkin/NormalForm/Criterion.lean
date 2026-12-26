@@ -7,40 +7,44 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Criterion
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.DegreeOneForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Labute's normal forms modulo `λ_2` for the relator of a Demushkin group
+# Labute's normal forms modulo $`\lambda_2` for the relator of a Demushkin group
 
-Let `F = freeProP p (Fin n)` be the free pro-`p` group on `n` generators, let `r ∈ Φ(F)`, and let
-`G ≅ ⟨x₁, …, x_n ∣ r⟩` be a Demushkin group. By Labute's criterion
-(`TauCeti.IsDemushkin.nondegenerate_degreeOneForm`), the degree-one form of the class of `r` in
-`gr_1(F)` is nondegenerate, and it is alternating exactly when every cup square `a ⌣ a` on
-`H¹(G, 𝔽_p)` vanishes (`TauCeti.freeProP.isAlt_degreeOneForm_iff_forall_cupFp_self_eq_zero`).
-Feeding the relator through the normal forms of
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.DegreeOneForm` gives Labute's normal
-forms modulo `λ_2(F)`: when every cup square on `H¹(G, 𝔽_p)` vanishes, a change of basis of `F`
-brings `r` to `x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n)` modulo `λ_2(F)` with `q ∈ {0, p}`, and `n` is even;
-when some cup square does not vanish, which forces `p = 2`, it brings `r` to
-`x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)` for any `f ≥ 2`, equivalently to
-`x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` (for `f ≥ 2` the factor `x₂^{2^f}` is a fourth power, so the two
-words have the same class in `gr_1(F)`), for odd `n` and to
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)` for even `n`.
+Let {forward_lean (ns := TauCeti.IsDemushkin)}`F = freeProP p (Fin n)` be the free pro-$`p` group on
+$`n` generators, let $`r \in \Phi(F)`, and let $`G \cong \langle x_1, \ldots, x_n \mid r\rangle` be
+a Demushkin group. By Labute's criterion ({name}`TauCeti.IsDemushkin.nondegenerate_degreeOneForm`),
+the degree-one form of the class of $`r` in $`gr_1(F)` is nondegenerate, and it is alternating
+exactly when every cup square $`a \smile a` on $`H^1(G, \mathbb{F}_p)` vanishes
+({name}`TauCeti.freeProP.isAlt_degreeOneForm_iff_forall_cupFp_self_eq_zero`). Feeding the relator
+through the normal forms of
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.DegreeOneForm` gives Labute's
+normal forms modulo $`\lambda_2(F)`: when every cup square on $`H^1(G, \mathbb{F}_p)` vanishes, a
+change of basis of $`F` brings $`r` to $`x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n)` modulo
+$`\lambda_2(F)` with $`q \in \{0, p\}`, and $`n` is even; when some cup square does not vanish,
+which forces $`p = 2`, it brings $`r` to $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)` for any
+$`f \ge 2`, equivalently to $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` (for $`f \ge 2` the factor
+$`x_2^{2^f}` is a fourth power, so the two words have the same class in $`gr_1(F)`), for odd $`n`
+and to $`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)` for even $`n`.
 
 ## Main results
 
-* `TauCeti.IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo`,
-  `TauCeti.IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOdd`,
-  `TauCeti.IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop`,
-  `TauCeti.IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoEven`:
-  **Labute's normal forms modulo `λ_2(F)` for the relator of a Demushkin group**, according to
-  whether the cup form on `H¹(G, 𝔽_p)` is alternating or not.
+* {forward}`TauCeti.IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo`,
+  {forward}`TauCeti.IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOdd`,
+  {forward}`TauCeti.IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop`,
+  {forward}`TauCeti.IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoEven`:
+  *Labute's normal forms modulo $`\lambda_2(F)` for the relator of a Demushkin group*, according to
+  whether the cup form on $`H^1(G, \mathbb{F}_p)` is alternating or not.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §3,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §3,
   Propositions 3 and 4.
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §4.5.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter III, §9.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §4.5.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter III, §9.
 -/
 
 public section
@@ -61,12 +65,13 @@ variable {p : ℕ} [Fact p.Prime] {n : ℕ} {r : freeProP p (Fin n)}
   (hG : IsDemushkin p G)
 include hr e hG
 
-/-- **Labute's normal form modulo `λ_2` for a Demushkin relator, the alternating case.** Let
-`G ≅ ⟨x₁, …, x_n ∣ r⟩` with `r ∈ Φ(F)` be a Demushkin group on which every cup square
-`a ⌣ a` vanishes, which for odd `p` is automatic. Then `n` is even, and a continuous automorphism
-of `F` carries the class of `r` in `gr_1(F)` to the class of `(x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` or
-to the class of `x₁^p (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`: after a change of basis,
-`r ≡ x₁^q (x₁, x₂) ⋯ (x_{n-1}, x_n) mod λ_2(F)` with `q = 0` or `q = p`. -/
+/-- *Labute's normal form modulo $`\lambda_2` for a Demushkin relator, the alternating case.* Let
+$`G \cong \langle x_1, \ldots, x_n \mid r\rangle` with $`r \in \Phi(F)` be a Demushkin group on
+which every cup square $`a \smile a` vanishes, which for odd {lean}`p` is automatic. Then {lean}`n`
+is even, and a continuous automorphism of $`F` carries the class of {lean}`r` in $`gr_1(F)` to the
+class of $`(x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` or to the class of
+$`x_1^p (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`: after a change of basis,
+$`r \equiv x_1^q (x_1, x_2) \cdots (x_{n-1}, x_n) \bmod \lambda_2(F)` with $`q = 0` or $`q = p`. -/
 theorem IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordNeTwo
     (halt : ∀ a : cohomFp p G 1, cupFp p G a a = 0) :
     Even n ∧ ∃ e' : freeProP p (Fin n) ≃ₜ* freeProP p (Fin n),
@@ -97,11 +102,11 @@ variable {n : ℕ} {r : freeProP 2 (Fin n)}
 include hr e hG hnalt
 
 omit hnalt in
-/-- **Labute's normal form modulo `λ_2` for a Demushkin relator, the nonalternating case of odd
-rank.** Let `G ≅ ⟨x₁, …, x_n ∣ r⟩` with `r ∈ Φ(F)` be a Demushkin group at `p = 2` with `n` odd
-(so that the cup form is automatically not alternating). Then for every `f ≥ 2` a continuous
-automorphism of `F` carries the class of `r` in `gr_1(F)` to the class of
-`x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form modulo $`\lambda_2` for a Demushkin relator, the nonalternating case of
+odd rank.* Let $`G \cong \langle x_1, \ldots, x_n \mid r\rangle` with $`r \in \Phi(F)` be a
+Demushkin group at $`p = 2` with {lean}`n` odd (so that the cup form is automatically not
+alternating). Then for every $`f \ge 2` a continuous automorphism of $`F` carries the class of
+{lean}`r` in $`gr_1(F)` to the class of $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)`. -/
 theorem IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOdd
     (hn : Odd n) {f : ℕ} (hf : 2 ≤ f) :
     ∃ e' : freeProP 2 (Fin n) ≃ₜ* freeProP 2 (Fin n),
@@ -116,11 +121,11 @@ theorem IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWor
     hn hf
 
 omit hnalt in
-/-- **Labute's normal form modulo `λ_2` for a Demushkin relator, the nonalternating case of odd
-rank, at level `f = ∞`.** Let `G ≅ ⟨x₁, …, x_n ∣ r⟩` with `r ∈ Φ(F)` be a Demushkin group at
-`p = 2` with `n` odd (so that the cup form is automatically not alternating). Then a continuous
-automorphism of `F` carries the class of `r` in `gr_1(F)` to the class of
-`x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form modulo $`\lambda_2` for a Demushkin relator, the nonalternating case of
+odd rank, at level $`f = \infty`.* Let $`G \cong \langle x_1, \ldots, x_n \mid r\rangle` with
+$`r \in \Phi(F)` be a Demushkin group at $`p = 2` with {lean}`n` odd (so that the cup form is
+automatically not alternating). Then a continuous automorphism of $`F` carries the class of
+{lean}`r` in $`gr_1(F)` to the class of $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)`. -/
 theorem IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop
     (hn : Odd n) :
     ∃ e' : freeProP 2 (Fin n) ≃ₜ* freeProP 2 (Fin n),
@@ -134,11 +139,12 @@ theorem IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWor
     (hG.nondegenerate_degreeOneForm hr e)
     hn
 
-/-- **Labute's normal form modulo `λ_2` for a Demushkin relator, the nonalternating case of even
-rank.** Let `G ≅ ⟨x₁, …, x_n ∣ r⟩` with `r ∈ Φ(F)` be a Demushkin group at `p = 2` on which some
-cup square `a ⌣ a` does not vanish, with `n` even. Then for every `a` divisible by `4` and every
-`f ≥ 2` a continuous automorphism of `F` carries the class of `r` in `gr_1(F)` to the class of
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`. -/
+/-- *Labute's normal form modulo $`\lambda_2` for a Demushkin relator, the nonalternating case of
+even rank.* Let $`G \cong \langle x_1, \ldots, x_n \mid r\rangle` with $`r \in \Phi(F)` be a
+Demushkin group at $`p = 2` on which some cup square $`a \smile a` does not vanish, with {lean}`n`
+even. Then for every {lean}`a` divisible by $`4` and every $`f \ge 2` a continuous automorphism of
+$`F` carries the class of {lean}`r` in $`gr_1(F)` to the class of
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`. -/
 theorem IsDemushkin.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoEven
     (hn : Even n) {a f : ℕ} (ha : 4 ∣ a) (hf : 2 ≤ f) :
     ∃ e' : freeProP 2 (Fin n) ≃ₜ* freeProP 2 (Fin n),

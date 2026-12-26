@@ -13,70 +13,75 @@ import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Abelianization
 import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Finite
 import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.IsDemushkin
 import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Prescription
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The invariants of `D₀`: rank `3`, `q(D₀) = 2`, and orientation image `ℤ₂ˣ`
+# The invariants of $`D_0`: rank $`3`, $`q(D_0) = 2`, and orientation image $`\mathbb{Z}_2^x`
 
-The dyadic group `D₀ = ⟨A, S, Y ∣ A²S⁴(S,Y)⟩` is the odd-rank dyadic normal form with `n = 3` and
-`f = 2` (`TauCeti.d0Relator_eq_demushkinWordTwoOdd`), so it is a Demushkin group at `p = 2` by
-`TauCeti.isDemushkin_presentedProP_demushkinWordTwoOdd`. Its rank is `3`, the topological
-generator rank of its minimal presentation, so it is infinite, and its `q`-invariant is `2`, the
-number of torsion elements of its abelianization `D₀^{ab} ≅ ℤ₂ × ℤ₂ × ℤ/2` computed in
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Abelianization`. These are the invariants
-`(n, q) = (3, 2)` of the group Labute denotes `D₀` (Labute, p. 106); the name and the marked
-generators `A, S, Y` follow Roe–Turturean, §3.1.
+The dyadic group $`D_0 = \langle A, S, Y \mid A^2S^4(S,Y)\rangle` is the odd-rank dyadic normal form
+with $`n = 3` and $`f = 2` ({name}`TauCeti.d0Relator_eq_demushkinWordTwoOdd`), so it is a Demushkin
+group at $`p = 2` by {name}`TauCeti.isDemushkin_presentedProP_demushkinWordTwoOdd`. Its rank is
+$`3`, the topological generator rank of its minimal presentation, so it is infinite, and its
+$`q`-invariant is $`2`, the number of torsion elements of its abelianization
+$`D_0^{ab} \cong \mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}/2` computed in
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Abelianization`. These are the
+invariants $`(n, q) = (3, 2)` of the group Labute denotes $`D_0` (Labute, p. 106); the name and the
+marked generators $`A, S, Y` follow Roe–Turturean, §3.1.
 
-The canonical character of `D₀`, the unique continuous character `D₀ → ℤ₂ˣ` with the prescription
-property (`TauCeti.demushkinCharacter`), is its standard orientation
-`TauCeti.standardD0Orientation`, with values `-1`, `1`, `(-3)⁻¹` on `A`, `S`, `Y`: these are the
-tabulated character values `χ(x₁) = -1`, `χ(x₂) = 1`, `χ(x₃) = (1 - 2²)⁻¹` of the normal form
-`x₁² x₂^{2^f} (x₂, x₃)` at `f = 2`, and the tabulated values are the prescription property. The
-image of the canonical character is therefore all of `ℤ₂ˣ = {±1} × U^(2)`
-(`TauCeti.range_standardD0Orientation`), the second invariant of `D₀` in the classification of
-Demushkin groups: the invariants of `D₀` are `(n, Im χ) = (3, ℤ₂ˣ)`.
+The canonical character of $`D_0`, the unique continuous character $`D_0 \to \mathbb{Z}_2^x` with
+the prescription property ({name}`TauCeti.demushkinCharacter`), is its standard orientation
+{name}`TauCeti.standardD0Orientation`, with values $`-1`, $`1`, $`(-3)^{-1}` on $`A`, $`S`, $`Y`:
+these are the tabulated character values $`\chi(x_1) = -1`, $`\chi(x_2) = 1`,
+$`\chi(x_3) = (1 - 2^2)^{-1}` of the normal form $`x_1^2 x_2^{2^f} (x_2, x_3)` at $`f = 2`, and the
+tabulated values are the prescription property. The image of the canonical character is therefore
+all of $`\mathbb{Z}_2^x = \{\pm 1\} \times U^{(2)}` ({name}`TauCeti.range_standardD0Orientation`),
+the second invariant of $`D_0` in the classification of Demushkin groups: the invariants of $`D_0`
+are $`(n, \operatorname{Im} \chi) = (3, \mathbb{Z}_2^x)`.
 
 ## Main results
 
-* `TauCeti.isDemushkin_demushkinD0`: **`D₀` is a Demushkin group** at `p = 2`.
-* `TauCeti.demushkinRank_demushkinD0`, `TauCeti.demushkinQ_demushkinD0`: its rank is `3` and
-  `q(D₀) = 2`.
-* `D₀` is infinite (an `Infinite demushkinD0` instance).
-* `TauCeti.hasPrescriptionProperty_standardD0Orientation`,
-  `TauCeti.demushkinCharacter_demushkinD0`: **the standard orientation of `D₀` is its canonical
-  character**; with `TauCeti.range_standardD0Orientation`, `simp` then shows that the image of
-  the canonical character of `D₀` is `ℤ₂ˣ`.
+* {forward}`TauCeti.isDemushkin_demushkinD0`: *$`D_0` is a Demushkin group* at $`p = 2`.
+* {forward}`TauCeti.demushkinRank_demushkinD0`, {forward}`TauCeti.demushkinQ_demushkinD0`: its rank
+  is $`3` and $`q(D_0) = 2`.
+* $`D_0` is infinite (an {forward_lean (ns := TauCeti)}`Infinite demushkinD0` instance).
+* {forward}`TauCeti.hasPrescriptionProperty_standardD0Orientation`,
+  {forward}`TauCeti.demushkinCharacter_demushkinD0`: *the standard orientation of $`D_0` is its
+  canonical character*; with {name}`TauCeti.range_standardD0Orientation`, {tactic}`simp` then shows
+  that the image of the canonical character of $`D_0` is $`\mathbb{Z}_2^x`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §3,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §3,
   Theorems 3 and 4, and p. 106.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter III, §9.
-* D. Roe, D. Turturean, *A Presentation of the Absolute Galois Group of ℚ₂*, preprint (2026),
-  §3.1, <https://roed314.github.io/gq2/>.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter III, §9.
+* D. Roe, D. Turturean, _A Presentation of the Absolute Galois Group of ℚ₂_, preprint (2026),
+  §3.1, {url}`https://roed314.github.io/gq2/`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **`D₀ = ⟨A, S, Y ∣ A²S⁴(S,Y)⟩` is a Demushkin group at `p = 2`**: its relator is the dyadic
-odd-rank normal-form word with `n = 3` and `f = 2`. -/
+/-- *$`D_0 = \langle A, S, Y \mid A^2S^4(S,Y)\rangle` is a Demushkin group at $`p = 2`*: its relator
+is the dyadic odd-rank normal-form word with $`n = 3` and $`f = 2`. -/
 theorem isDemushkin_demushkinD0 : IsDemushkin 2 demushkinD0 := by
   have h := isDemushkin_presentedProP_demushkinWordTwoOdd (n := 3) ⟨1, rfl⟩ (f := 2) two_pos
   rwa [← d0Relator_eq_demushkinWordTwoOdd] at h
 
-/-- **`D₀` is a Demushkin group of rank `3`.** -/
+/-- *$`D_0` is a Demushkin group of rank $`3`.* -/
 @[simp]
 theorem demushkinRank_demushkinD0 (hG : IsDemushkin 2 demushkinD0) : demushkinRank hG = 3 := by
   rw [demushkinRank_def, topologicalGeneratorRankNat_demushkinD0]
 
-/-- **`D₀` is infinite**, being a Demushkin group of rank `3 ≥ 2`. -/
+/-- *$`D_0` is infinite*, being a Demushkin group of rank $`3 \ge 2`. -/
 instance : Infinite demushkinD0 :=
   isDemushkin_demushkinD0.infinite_of_two_le_demushkinRank
     (by rw [demushkinRank_demushkinD0]; omega)
 
-/-- **`q(D₀) = 2`**: the `q`-invariant of `D₀`, the number of torsion elements of its
-abelianization `D₀^{ab} ≅ ℤ₂ × ℤ₂ × ℤ/2`. -/
+/-- *$`q(D_0) = 2`*: the $`q`-invariant of $`D_0`, the number of torsion elements of its
+abelianization $`D_0^{ab} \cong \mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}/2`. -/
 @[simp]
 theorem demushkinQ_demushkinD0 (hG : IsDemushkin 2 demushkinD0) : demushkinQ hG = 2 := by
   have hcard := nat_card_torsion_topologicalAbelianization_demushkinD0
@@ -84,10 +89,10 @@ theorem demushkinQ_demushkinD0 (hG : IsDemushkin 2 demushkinD0) : demushkinQ hG 
   rw [CommGroup.isMulTorsionFree_iff_torsion_eq_bot.1 h, Subgroup.card_bot] at hcard
   omega
 
-/-- **The standard orientation of `D₀` has the prescription property**: its values `-1`, `1`,
-`(-3)⁻¹` on `A`, `S`, `Y` are the tabulated values `χ(x₁) = -1`, `χ(x₂) = 1`,
-`χ(x₃)(1 - 2²) = 1` of the odd-rank dyadic normal form `x₁² x₂^{2^f} (x₂, x₃)` at `n = 3`,
-`f = 2`. -/
+/-- *The standard orientation of $`D_0` has the prescription property*: its values $`-1`, $`1`,
+$`(-3)^{-1}` on $`A`, $`S`, $`Y` are the tabulated values $`\chi(x_1) = -1`, $`\chi(x_2) = 1`,
+$`\chi(x_3)(1 - 2^2) = 1` of the odd-rank dyadic normal form $`x_1^2 x_2^{2^f} (x_2, x_3)` at
+$`n = 3`, $`f = 2`. -/
 theorem hasPrescriptionProperty_standardD0Orientation :
     HasPrescriptionProperty standardD0Orientation := by
   -- The `ℕ`-indexed generators of `D₀` are its marked generators.
@@ -106,7 +111,7 @@ theorem hasPrescriptionProperty_standardD0Orientation :
       rw [h1, standardD0Orientation_d0S]
     · rw [presentedProPGen_eq_one_of_le _ _ _ hi, map_one]
 
-/-- **The canonical character of `D₀` is its standard orientation**: the standard orientation has
+/-- *The canonical character of $`D_0` is its standard orientation*: the standard orientation has
 the prescription property, and the canonical character is the only continuous character that
 does. -/
 @[simp]

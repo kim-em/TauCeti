@@ -11,51 +11,59 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Hopfian
 public import TauCeti.Topology.Algebra.Group.Profinite.Limit
 public import TauCeti.Topology.Compactness.InverseSystem
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-quotient determinacy of profinite groups
 
-A topologically finitely generated profinite group is determined by its continuous finite
-quotients (`TauCeti.IsFiniteContinuousQuotient`, defined in
-`TauCeti.Topology.Algebra.Group.FiniteQuotients`): if `G` is topologically finitely generated and
-the profinite groups `G` and `H` have the same continuous finite quotients, then `G ≃ₜ* H`. Finite
-generation is assumed on one side only, and is a conclusion on the other.
+A topologically finitely generated profinite group is determined by its continuous finite quotients
+({name}`TauCeti.IsFiniteContinuousQuotient`, defined in
+{module}`TauCeti.Topology.Algebra.Group.FiniteQuotients`): if $`G` is topologically finitely
+generated and the profinite groups $`G` and $`H` have the same continuous finite quotients, then
+there is a {name}`ContinuousMulEquiv` $`G \simeq_{t*} H`, an isomorphism of topological groups.
+Finite generation is assumed on one side only, and is a conclusion on the other.
 
 The theorem is assembled from three implications between finite-quotient data and maps.
 
-* **Finite generation descends.** If `G` is topologically finitely generated and every continuous
-  finite quotient of the profinite group `H` is one of `G`, then `H` is topologically finitely
-  generated (`IsTopologicallyFinitelyGenerated.of_forall_isFiniteContinuousQuotient`).
-* **Finite-quotient data produces a surjection.** If `H` is a topologically finitely generated
-  compact group and every quotient `G ⧸ N` of the profinite group `G` by an open normal subgroup
-  occurs as a continuous quotient of `H`, then there is a continuous surjection `H ↠ G`
-  (`exists_continuous_surjective_of_forall_isFiniteContinuousQuotient`).
-* **Surjections in both directions are isomorphisms.** If `G` is topologically finitely generated
-  and profinite, continuous surjections `G ↠ H` and `H ↠ G` make `G ↠ H` bijective
-  (`IsTopologicallyFinitelyGenerated.bijective_of_surjective_of_surjective`, the Hopf property of
-  `G`), hence a topological isomorphism when `H` is also compact Hausdorff.
+* *Finite generation descends.* If $`G` is topologically finitely generated and every continuous
+  finite quotient of the profinite group $`H` is one of $`G`, then $`H` is topologically finitely
+  generated
+  ({forward (full := TauCeti.IsTopologicallyFinitelyGenerated.of_forall_isFiniteContinuousQuotient)}`IsTopologicallyFinitelyGenerated.of_forall_isFiniteContinuousQuotient`).
+* *Finite-quotient data produces a surjection.* If $`H` is a topologically finitely generated
+  compact group and every quotient $`G / N` of the profinite group $`G` by an open normal subgroup
+  occurs as a continuous quotient of $`H`, then there is a continuous surjection
+  $`H \twoheadrightarrow G`
+  ({forward (full := TauCeti.exists_continuous_surjective_of_forall_isFiniteContinuousQuotient)}`exists_continuous_surjective_of_forall_isFiniteContinuousQuotient`).
+* *Surjections in both directions are isomorphisms.* If $`G` is topologically finitely generated and
+  profinite, continuous surjections $`G \twoheadrightarrow H` and $`H \twoheadrightarrow G` make
+  $`G \twoheadrightarrow H` bijective
+  ({name (full := TauCeti.IsTopologicallyFinitelyGenerated.bijective_of_surjective_of_surjective)}`IsTopologicallyFinitelyGenerated.bijective_of_surjective_of_surjective`,
+  the Hopf property of $`G`), hence a topological isomorphism when $`H` is also compact Hausdorff.
 
-Finite generation cannot be dropped on both sides: for a prime `p`, the products `∏_{i : ℕ} ℤ/p`
-and `∏_{i : ℝ} ℤ/p` have the same continuous finite quotients, namely the finite elementary abelian
-`p`-groups, but they have different cardinalities.
+Finite generation cannot be dropped on both sides: for a prime $`p`, the products
+$`\prod_{i : \mathbb{N}} \mathbb{Z}/p` and $`\prod_{i : \mathbb{R}} \mathbb{Z}/p` have the same
+continuous finite quotients, namely the finite elementary abelian $`p`-groups, but they have
+different cardinalities.
 
 ## Main results
 
-* `TauCeti.IsTopologicallyFinitelyGenerated.of_forall_isFiniteContinuousQuotient`: a profinite
-  group whose continuous finite quotients all occur for a topologically finitely generated one is
-  topologically finitely generated.
-* `TauCeti.exists_continuous_surjective_of_forall_isFiniteContinuousQuotient`: a topologically
-  finitely generated compact group surjects continuously onto a profinite group all of whose
-  finite quotients it has.
-* `TauCeti.exists_surjective_and_exists_surjective_of_forall_isFiniteContinuousQuotient_iff`:
-  two profinite groups with the same continuous finite quotients, one of them topologically
-  finitely generated, admit continuous surjections in both directions.
-* `TauCeti.nonempty_continuousMulEquiv_of_forall_isFiniteContinuousQuotient_iff`: **finite-quotient
-  determinacy**: such groups are topologically isomorphic.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.of_forall_isFiniteContinuousQuotient`: a
+  profinite group whose continuous finite quotients all occur for a topologically finitely generated
+  one is topologically finitely generated.
+* {forward}`TauCeti.exists_continuous_surjective_of_forall_isFiniteContinuousQuotient`: a
+  topologically finitely generated compact group surjects continuously onto a profinite group all of
+  whose finite quotients it has.
+* {forward}`TauCeti.exists_surjective_and_exists_surjective_of_forall_isFiniteContinuousQuotient_iff`:
+  two profinite groups with the same continuous finite quotients, one of them topologically finitely
+  generated, admit continuous surjections in both directions.
+* {forward}`TauCeti.nonempty_continuousMulEquiv_of_forall_isFiniteContinuousQuotient_iff`:
+  *finite-quotient determinacy*: such groups are topologically isomorphic.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 3.2.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 3.2.
 * J. D. Dixon, E. W. Formanek, J. C. Poland and L. Ribes, *Profinite completions and isomorphic
   finite quotients*, J. Pure Appl. Algebra 23 (1982), 227–231.
 -/
@@ -72,10 +80,10 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 variable {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
   [TotallyDisconnectedSpace H]
 
-/-- **Finite generation passes to a group with fewer continuous finite quotients.** If the
-topological group `G` is topologically finitely generated and every continuous finite quotient of
-the profinite group `H` occurs as a continuous finite quotient of `G`, then `H` is topologically
-finitely generated. -/
+/-- *Finite generation passes to a group with fewer continuous finite quotients.* If the topological
+group {lean}`G` is topologically finitely generated and every continuous finite quotient of the
+profinite group {lean}`H` occurs as a continuous finite quotient of {lean}`G`, then {lean}`H` is
+topologically finitely generated. -/
 theorem IsTopologicallyFinitelyGenerated.of_forall_isFiniteContinuousQuotient
     (hG : IsTopologicallyFinitelyGenerated G)
     (h : ∀ (Q : Type v) [Group Q] [Finite Q],
@@ -104,13 +112,14 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Com
 variable {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
 
 variable (H) in
-/-- The surjections from `H` onto the finite quotient `G ⧸ N` with open kernel: the level-`N` data
-of the inverse system whose compatible families are the continuous surjections `H ↠ G`. -/
+/-- The surjections from {lean}`H` onto the finite quotient $`G / N` with open kernel: the
+level-{lean}`N` data of the inverse system whose compatible families are the continuous surjections
+$`H \twoheadrightarrow G`. -/
 private def LevelSurjection (N : OpenNormalSubgroup G) :=
   {f : H →* G ⧸ N.toSubgroup // Function.Surjective f ∧ IsOpen (f.ker : Set H)}
 
 /-- The bonding map of the inverse system: composition with the quotient map
-`G ⧸ N → G ⧸ N'`, for `N ≤ N'`. -/
+$`G / N \to G / N'`, for $`N \le N'`. -/
 private def levelSurjectionMap ⦃N N' : OpenNormalSubgroup G⦄ (hle : N ≤ N')
     (f : LevelSurjection H N) : LevelSurjection H N' :=
   ⟨(QuotientGroup.mapOfLE hle).comp f.val, (QuotientGroup.mapOfLE_surjective hle).comp f.property.1,
@@ -123,10 +132,10 @@ private instance : DirectedSystem (LevelSurjection H (G := G))
   map_self _ _ := Subtype.ext <| by simp [levelSurjectionMap]
   map_map _ _ _ _ _ _ := Subtype.ext <| by simp [levelSurjectionMap, ← MonoidHom.comp_assoc]
 
-/-- **A continuous surjection from finite-quotient data.** Let `H` be a topologically finitely
-generated compact group and `G` a profinite group such that every quotient `G ⧸ N` of `G` by an
-open normal subgroup occurs as a continuous finite quotient of `H`. Then there is a continuous
-surjective homomorphism `H →* G`. -/
+/-- *A continuous surjection from finite-quotient data.* Let {lean}`H` be a topologically finitely
+generated compact group and {lean}`G` a profinite group such that every quotient $`G / N` of
+{lean}`G` by an open normal subgroup occurs as a continuous finite quotient of {lean}`H`. Then there
+is a continuous surjective homomorphism {lean}`H →* G`. -/
 theorem exists_continuous_surjective_of_forall_isFiniteContinuousQuotient
     (hH : IsTopologicallyFinitelyGenerated H)
     (h : ∀ N : OpenNormalSubgroup G, IsFiniteContinuousQuotient H (G ⧸ N.toSubgroup)) :
@@ -167,9 +176,10 @@ variable {G H : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [C
   [TotallyDisconnectedSpace G] [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [CompactSpace H] [TotallyDisconnectedSpace H]
 
-/-- **Two epimorphisms.** If `G` is topologically finitely generated and the profinite groups `G`
-and `H` have the same continuous finite quotients, then there are continuous surjections `G ↠ H`
-and `H ↠ G`. Finite generation of `H` is derived, not assumed. -/
+/-- *Two epimorphisms.* If {lean}`G` is topologically finitely generated and the profinite groups
+{lean}`G` and {lean}`H` have the same continuous finite quotients, then there are continuous
+surjections $`G \twoheadrightarrow H` and $`H \twoheadrightarrow G`. Finite generation of {lean}`H`
+is derived, not assumed. -/
 theorem exists_surjective_and_exists_surjective_of_forall_isFiniteContinuousQuotient_iff
     (hG : IsTopologicallyFinitelyGenerated G)
     (h : ∀ (Q : Type u) [Group Q] [Finite Q],
@@ -183,9 +193,10 @@ theorem exists_surjective_and_exists_surjective_of_forall_isFiniteContinuousQuot
     exists_continuous_surjective_of_forall_isFiniteContinuousQuotient hH
       fun N ↦ (h _).mp N.isFiniteContinuousQuotient⟩
 
-/-- **Finite-quotient determinacy.** If `G` is topologically finitely generated and the profinite
-groups `G` and `H` have the same continuous finite quotients, then `G` and `H` are topologically
-isomorphic. No finite-generation hypothesis is placed on `H`. -/
+/-- *Finite-quotient determinacy.* If {lean}`G` is topologically finitely generated and the
+profinite groups {lean}`G` and {lean}`H` have the same continuous finite quotients, then {lean}`G`
+and {lean}`H` are topologically isomorphic. No finite-generation hypothesis is placed on {lean}`H`.
+-/
 theorem nonempty_continuousMulEquiv_of_forall_isFiniteContinuousQuotient_iff
     (hG : IsTopologicallyFinitelyGenerated G)
     (h : ∀ (Q : Type u) [Group Q] [Finite Q],

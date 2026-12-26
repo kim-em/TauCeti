@@ -13,15 +13,17 @@ public import TauCeti.GroupTheory.GroupExtension.Pullback
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Basic
 public import TauCeti.Topology.Algebra.GroupExtension.Profinite
 
+set_option doc.verso true
+
 /-!
 # The pullback extension of a finite embedding problem
 
-For a finite embedding problem `G → Q ← E`, the pullback consists of pairs `(g, e)` with
-`π g = α e`. Its projection to `G` is an extension by `ker α`. A continuous splitting of this
-extension is equivalent to a solution of the embedding problem.
+For a finite embedding problem $`G \to Q \leftarrow E`, the pullback consists of pairs $`(g, e)`
+with $`\pi g = \alpha e`. Its projection to $`G` is an extension by $`\ker \alpha`. A continuous
+splitting of this extension is equivalent to a solution of the embedding problem.
 
-When `ker α` is abelian, conjugation descends to an action of `Q` on the kernel. Restricting
-along `π` gives the coefficient action of `G` induced by the pullback extension.
+When $`\ker \alpha` is abelian, conjugation descends to an action of $`Q` on the kernel. Restricting
+along $`\pi` gives the coefficient action of $`G` induced by the pullback extension.
 -/
 
 public section
@@ -35,8 +37,9 @@ universe u v w
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (P : FiniteEmbeddingProblem.{u, v, w} G)
 
-/-- The subgroup of compatible pairs in an embedding problem: the fibre product of `π` and `α`,
-`GroupExtension.pullbackSubgroup` for the extension `GroupExtension.ofSurjective P.α_surjective`. -/
+/-- The subgroup of compatible pairs in an embedding problem: the fibre product of {name}`π` and
+{name}`α`, {name}`GroupExtension.pullbackSubgroup` for the extension
+{lean}`GroupExtension.ofSurjective P.α_surjective`. -/
 def pullback : Subgroup (G × P.E) :=
   (GroupExtension.ofSurjective P.α_surjective).pullbackSubgroup P.π
 
@@ -44,8 +47,9 @@ def pullback : Subgroup (G × P.E) :=
 theorem mem_pullback (x : G × P.E) : x ∈ P.pullback ↔ P.π x.1 = P.α x.2 := by
   rw [pullback, GroupExtension.mem_pullbackSubgroup, GroupExtension.ofSurjective_rightHom]
 
-/-- The abstract extension of `G` by `ker α` obtained by pullback along `π`: the pullback
-`GroupExtension.pullback` of `GroupExtension.ofSurjective P.α_surjective` along `π`. -/
+/-- The abstract extension of {lean}`G` by $`\ker \alpha` obtained by pullback along {name}`π`: the
+pullback {name}`GroupExtension.pullback` of {lean}`GroupExtension.ofSurjective P.α_surjective` along
+{name}`π`. -/
 def pullbackGroupExtension : GroupExtension P.α.ker P.pullback G :=
   (GroupExtension.ofSurjective P.α_surjective).pullback P.π
 
@@ -68,7 +72,7 @@ theorem coe_pullbackGroupExtension_conjAct (x : P.pullback) (n : P.α.ker) :
   simpa only [Subgroup.coe_mul, Subgroup.coe_inv, Prod.snd_mul, Prod.snd_inv,
     pullbackGroupExtension_inl] using h
 
-/-- The quotient map of an embedding problem is continuous for any topology on `Q`. -/
+/-- The quotient map of an embedding problem is continuous for any topology on {name}`Q`. -/
 theorem continuous_π [TopologicalSpace P.Q] : Continuous P.π :=
   P.π.continuous_of_isOpen_ker P.isOpen_ker_π
 
@@ -119,7 +123,7 @@ theorem exists_splitting_iff_hasSolution :
 
 variable [TopologicalSpace P.Q] [DiscreteTopology P.Q]
 
-/-- The compatible-pair subgroup is closed in `G × E`. -/
+/-- The compatible-pair subgroup is closed in $`G \times E`. -/
 theorem isClosed_pullback : IsClosed (P.pullback : Set (G × P.E)) := by
   rw [show (P.pullback : Set (G × P.E)) = {x | P.π x.1 = P.α x.2} from Set.ext P.mem_pullback]
   exact isClosed_eq (P.continuous_π.comp continuous_fst)
@@ -135,13 +139,13 @@ section Abelian
 
 variable (hcomm : ∀ x ∈ P.α.ker, ∀ y ∈ P.α.ker, x * y = y * x)
 
-/-- Conjugation on the abelian kernel descends to the finite quotient `Q`. -/
+/-- Conjugation on the abelian kernel descends to the finite quotient {name}`Q`. -/
 noncomputable def kernelConj : P.Q →* MulAut P.α.ker := by
   haveI := IsMulCommutative.of_setLike_mul_comm hcomm
   exact GroupExtension.conjActOfSection
     (GroupExtension.ofSurjective P.α_surjective).surjInvRightHom
 
-/-- The action of the image of `e` is conjugation by `e`. -/
+/-- The action of the image of {lean}`e` is conjugation by {lean}`e`. -/
 theorem coe_kernelConj (e : P.E) (n : P.α.ker) :
     (P.kernelConj hcomm (P.α e) n : P.E) = e * n * e⁻¹ := by
   have := IsMulCommutative.of_setLike_mul_comm hcomm
@@ -155,12 +159,12 @@ theorem coe_kernelConj (e : P.E) (n : P.α.ker) :
   simpa only [S, GroupExtension.ofSurjective_inl, Subgroup.coe_subtype] using
     S.inl_conjAct_comm (e := e) (n := n)
 
-/-- The action on the kernel obtained by restricting conjugation along `π`. -/
+/-- The action on the kernel obtained by restricting conjugation along {name}`π`. -/
 @[instance_reducible]
 noncomputable def kernelAction : MulDistribMulAction G P.α.ker :=
   MulDistribMulAction.compHom P.α.ker ((P.kernelConj hcomm).comp P.π)
 
-/-- The kernel action evaluates the quotient action at `π g`. -/
+/-- The kernel action evaluates the quotient action at $`\pi g`. -/
 theorem kernelAction_smul (g : G) (n : P.α.ker) :
     letI := P.kernelAction hcomm
     g • n = P.kernelConj hcomm (P.π g) n :=
@@ -200,7 +204,7 @@ theorem continuousSMul_kernelAction :
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 
 /-- The profinite pullback extension of an embedding problem with abelian kernel, equipped with
-the conjugation action restricted along `π`. -/
+the conjugation action restricted along {name}`π`. -/
 noncomputable abbrev pullbackExtension :
     haveI := IsMulCommutative.of_setLike_mul_comm hcomm
     letI := P.kernelAction hcomm

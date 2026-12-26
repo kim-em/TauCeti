@@ -14,56 +14,59 @@ public import TauCeti.Algebra.Module.Submodule.OrbitRelQuotient
 import TauCeti.Topology.Algebra.Group.Cocompact
 import TauCeti.Topology.Algebra.Group.Subgroup
 import TauCeti.Topology.Algebra.ProperAction.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete subgroups act properly discontinuously and have infinite index
 
-A discrete subgroup `S` of a topological group `G` meets every compact set of `G` in a finite set:
-its inclusion tends to the cocompact filter along the cofinite filter
-(`Subgroup.tendsto_coe_cofinite_of_isDiscrete`). Hence `S` acts properly discontinuously on `G` by
-left multiplication.
-Mathlib proves this from the hypothesis that the inclusion `S → G` tends to the cocompact filter
-along the cofinite filter (`Subgroup.properlyDiscontinuousSMul_of_tendsto_cofinite`); this file
-records it as an instance for subgroups carrying the discrete topology, and for discrete
-submodules of a topological module acting by translation, such as a lattice in a real or complex
-vector space.
+A discrete subgroup $`S` of a topological group $`G` meets every compact set of $`G` in a finite
+set: its inclusion tends to the cocompact filter along the cofinite filter
+({name}`Subgroup.tendsto_coe_cofinite_of_isDiscrete`). Hence $`S` acts properly discontinuously on
+$`G` by left multiplication. Mathlib proves this from the hypothesis that the inclusion $`S \to G`
+tends to the cocompact filter along the cofinite filter
+({name}`Subgroup.properlyDiscontinuousSMul_of_tendsto_cofinite`); this file records it as an
+instance for subgroups carrying the discrete topology, and for discrete submodules of a topological
+module acting by translation, such as a lattice in a real or complex vector space.
 
-Conversely, in a Hausdorff group, a subgroup meeting some compact neighbourhood of the identity
-in a finite set is discrete (`Subgroup.discreteTopology_iff_finite_inter_of_isCompact`). For a group
-with a compact open subgroup `U`, such as the finite adele ring of a number field with its integral
-adeles, a subgroup `Γ` is therefore discrete exactly when `Γ ∩ U` is finite.
+Conversely, in a Hausdorff group, a subgroup meeting some compact neighbourhood of the identity in a
+finite set is discrete ({forward}`Subgroup.discreteTopology_iff_finite_inter_of_isCompact`). For a
+group with a compact open subgroup $`U`, such as the finite adele ring of a number field with its
+integral adeles, a subgroup $`\Gamma` is therefore discrete exactly when $`\Gamma \cap U` is finite.
 
-When a Hausdorff group `G` acts properly on a weakly locally compact space `X`, such as a Lie
-group acting on a homogeneous space with compact stabilizers, a subgroup `Γ` of `G` acts properly
-discontinuously on `X` exactly when it is discrete
-(`Subgroup.properlyDiscontinuousSMul_iff_discreteTopology`). A discrete subgroup is closed, so it
-acts properly; conversely the elements of `Γ` carrying a point `x` into a compact neighbourhood of
-`x` are finitely many, and they are the points of `Γ` in a compact neighbourhood of the identity,
-the preimage of that neighbourhood under the proper orbit map.
+When a Hausdorff group $`G` acts properly on a weakly locally compact space $`X`, such as a Lie
+group acting on a homogeneous space with compact stabilizers, a subgroup $`\Gamma` of $`G` acts
+properly discontinuously on $`X` exactly when it is discrete
+({forward}`Subgroup.properlyDiscontinuousSMul_iff_discreteTopology`). A discrete subgroup is closed,
+so it acts properly; conversely the elements of $`\Gamma` carrying a point $`x` into a compact
+neighbourhood of $`x` are finitely many, and they are the points of $`\Gamma` in a compact
+neighbourhood of the identity, the preimage of that neighbourhood under the proper orbit map.
 
 A discrete subgroup of finite index in a Hausdorff topological group makes the whole group
-discrete (`Subgroup.discreteTopology_iff_of_finiteIndex`). So when the group has no isolated
+discrete ({name}`Subgroup.discreteTopology_iff_of_finiteIndex`). So when the group has no isolated
 points, for instance a nonzero real or complex vector space, every discrete subgroup has infinite
 index. In particular the orbit space of translation by a discrete submodule, such as a complex
-torus `E / L` with `E ≠ 0`, is infinite.
+torus $`E / L` with $`E \ne 0`, is infinite.
 
 ## Main results
 
-* `Subgroup.properlyDiscontinuousSMul_of_discreteTopology`,
-  `AddSubgroup.properlyDiscontinuousVAdd_of_discreteTopology`: a discrete subgroup acts properly
-  discontinuously on the ambient group.
-* `Submodule.properlyDiscontinuousVAdd_of_discreteTopology`: a discrete submodule acts properly
-  discontinuously on the ambient module by translation.
-* `Subgroup.discreteTopology_iff_finite_inter_of_isCompact`,
-  `AddSubgroup.discreteTopology_iff_finite_inter_of_isCompact`: a subgroup of a Hausdorff group is
-  discrete exactly when it meets a given compact neighbourhood of the identity in a finite set.
-* `Subgroup.properlyDiscontinuousSMul_iff_discreteTopology`: for a proper action of a Hausdorff
-  group on a weakly locally compact space, a subgroup acts properly discontinuously exactly when
-  it is discrete.
-* `Subgroup.infinite_quotient_of_discreteTopology`,
-  `AddSubgroup.infinite_quotient_of_discreteTopology`: a discrete subgroup of a Hausdorff group
-  without isolated points has infinite index.
-* `Submodule.instInfiniteOrbitRelQuotient`: the orbit space of translation by a discrete
+* {forward}`Subgroup.properlyDiscontinuousSMul_of_discreteTopology`,
+  {forward}`AddSubgroup.properlyDiscontinuousVAdd_of_discreteTopology`: a discrete subgroup acts
+  properly discontinuously on the ambient group.
+* {forward}`Submodule.properlyDiscontinuousVAdd_of_discreteTopology`: a discrete submodule acts
+  properly discontinuously on the ambient module by translation.
+* {forward}`Subgroup.discreteTopology_iff_finite_inter_of_isCompact`,
+  {forward}`AddSubgroup.discreteTopology_iff_finite_inter_of_isCompact`: a subgroup of a Hausdorff
+  group is discrete exactly when it meets a given compact neighbourhood of the identity in a finite
+  set.
+* {forward}`Subgroup.properlyDiscontinuousSMul_iff_discreteTopology`: for a proper action of a
+  Hausdorff group on a weakly locally compact space, a subgroup acts properly discontinuously
+  exactly when it is discrete.
+* {forward}`Subgroup.infinite_quotient_of_discreteTopology`,
+  {forward}`AddSubgroup.infinite_quotient_of_discreteTopology`: a discrete subgroup of a Hausdorff
+  group without isolated points has infinite index.
+* {forward}`Submodule.instInfiniteOrbitRelQuotient`: the orbit space of translation by a discrete
   submodule of a Hausdorff topological module without isolated points is infinite.
 -/
 
@@ -87,14 +90,15 @@ instance Submodule.properlyDiscontinuousVAdd_of_discreteTopology {R M : Type*} [
   AddSubgroup.properlyDiscontinuousVAdd_of_discreteTopology p.toAddSubgroup
 
 open scoped Topology in
-/-- **Discreteness by a compact neighbourhood of the identity.** A subgroup `Γ` of a Hausdorff
-topological group is discrete exactly when it meets a compact neighbourhood `U` of the identity in
-a finite set. A discrete `Γ` meets every compact set in a finite set
-(`Subgroup.finite_preimage_coe_of_isCompact`); conversely, a finite `Γ ∩ U` makes `Γ`, the range
-of its inclusion, discrete (`MonoidHom.discreteTopology_range_of_finite_preimage`). -/
-@[to_additive /-- **Discreteness by a compact neighbourhood of zero.** An additive subgroup `Γ` of a
-Hausdorff additive topological group is discrete exactly when it meets a compact neighbourhood `U`
-of zero in a finite set. -/]
+/-- *Discreteness by a compact neighbourhood of the identity.* A subgroup {lean}`Γ` of a Hausdorff
+topological group is discrete exactly when it meets a compact neighbourhood {lean}`U` of the
+identity in a finite set. A discrete {lean}`Γ` meets every compact set in a finite set
+({name}`Subgroup.finite_preimage_coe_of_isCompact`); conversely, a finite $`\Gamma \cap U` makes
+{lean}`Γ`, the range of its inclusion, discrete
+({name}`MonoidHom.discreteTopology_range_of_finite_preimage`). -/
+@[to_additive /-- *Discreteness by a compact neighbourhood of zero.* An additive subgroup {lean}`Γ`
+of a Hausdorff additive topological group is discrete exactly when it meets a compact neighbourhood
+{lean}`U` of zero in a finite set. -/]
 theorem Subgroup.discreteTopology_iff_finite_inter_of_isCompact {G : Type*} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] (Γ : Subgroup G) {U : Set G}
     (hU : IsCompact U) (hU1 : U ∈ 𝓝 (1 : G)) :
@@ -107,12 +111,13 @@ theorem Subgroup.discreteTopology_iff_finite_inter_of_isCompact {G : Type*} [Gro
   exact Γ.range_subtype ▸ Γ.subtype.discreteTopology_range_of_finite_preimage hU1 h
 
 open scoped Topology in
-/-- **Discrete subgroups are those acting properly discontinuously.** Let a Hausdorff topological
-group `G` act properly on a nonempty weakly locally compact space `X`. Then a subgroup `Γ` of `G`
-acts properly discontinuously on `X` exactly when it is discrete. A discrete subgroup is closed,
-hence acts properly, and a proper action of a discrete group is properly discontinuous. Conversely,
-for a compact neighbourhood `N` of a point `x`, the elements `g` with `g • x ∈ N` form a compact
-neighbourhood of the identity, which a properly discontinuous `Γ` meets in a finite set. -/
+/-- *Discrete subgroups are those acting properly discontinuously.* Let a Hausdorff topological
+group {lean}`G` act properly on a nonempty weakly locally compact space {lean}`X`. Then a subgroup
+{lean}`Γ` of {lean}`G` acts properly discontinuously on {lean}`X` exactly when it is discrete. A
+discrete subgroup is closed, hence acts properly, and a proper action of a discrete group is
+properly discontinuous. Conversely, for a compact neighbourhood $`N` of a point $`x`, the elements
+$`g` with $`g \cdot x \in N` form a compact neighbourhood of the identity, which a properly
+discontinuous {lean}`Γ` meets in a finite set. -/
 theorem Subgroup.properlyDiscontinuousSMul_iff_discreteTopology {G X : Type*} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [TopologicalSpace X] [MulAction G X]
     [ProperSMul G X] [WeaklyLocallyCompactSpace X] [Nonempty X] (Γ : Subgroup G) :
@@ -135,12 +140,12 @@ theorem Subgroup.properlyDiscontinuousSMul_iff_discreteTopology {G X : Type*} [G
     infer_instance
 
 open scoped Topology in
-/-- **A discrete subgroup of a group without isolated points has infinite index.** A discrete
+/-- *A discrete subgroup of a group without isolated points has infinite index.* A discrete
 subgroup of finite index in a Hausdorff topological group makes the group itself discrete
-(`Subgroup.discreteTopology_iff_of_finiteIndex`). -/
-@[to_additive /-- **A discrete subgroup of an additive group without isolated points has infinite
-index.** A discrete subgroup of finite index in a Hausdorff additive topological group makes the
-group itself discrete (`AddSubgroup.discreteTopology_iff_of_finiteIndex`). -/]
+({name}`Subgroup.discreteTopology_iff_of_finiteIndex`). -/
+@[to_additive /-- *A discrete subgroup of an additive group without isolated points has infinite
+index.* A discrete subgroup of finite index in a Hausdorff additive topological group makes the
+group itself discrete ({name}`AddSubgroup.discreteTopology_iff_of_finiteIndex`). -/]
 theorem Subgroup.infinite_quotient_of_discreteTopology {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [T2Space G] [(𝓝[≠] (1 : G)).NeBot] (H : Subgroup G)
     [DiscreteTopology H] : Infinite (G ⧸ H) := by
@@ -150,10 +155,10 @@ theorem Subgroup.infinite_quotient_of_discreteTopology {G : Type*} [Group G] [To
   exact not_isOpen_singleton (1 : G) (isOpen_discrete _)
 
 open scoped Topology in
-/-- The orbit space of translation by a discrete submodule of a Hausdorff topological module
-without isolated points is infinite, since the submodule has infinite index
-(`AddSubgroup.infinite_quotient_of_discreteTopology`). For instance, a complex torus `E / L` with
-`E ≠ 0` is infinite. -/
+/-- The orbit space of translation by a discrete submodule of a Hausdorff topological module without
+isolated points is infinite, since the submodule has infinite index
+({name}`AddSubgroup.infinite_quotient_of_discreteTopology`). For instance, a complex torus $`E / L`
+with $`E \ne 0` is infinite. -/
 instance Submodule.instInfiniteOrbitRelQuotient {R M : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [TopologicalSpace M] [IsTopologicalAddGroup M] [T2Space M]
     [(𝓝[≠] (0 : M)).NeBot] (p : Submodule R M) [DiscreteTopology p] :

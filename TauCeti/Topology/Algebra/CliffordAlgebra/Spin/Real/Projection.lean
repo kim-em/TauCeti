@@ -10,6 +10,9 @@ public import Mathlib.Topology.Covering.Basic
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Kernel
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Covering.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real Spin projection on closed unit-group carriers
@@ -28,36 +31,38 @@ definite, so its Spin action surjects onto the special orthogonal group. Consequ
 closed carriers are given their Lie-group structures, automatic smoothness makes this map available
 to the Lie functor without changing either carrier.
 
-The carrier homomorphism is a covering map in every dimension. In dimension zero both carriers
-are points and the covering is trivial (one sheet); its kernel consists of the unit `1` only. In
-positive dimension it is again the Spin double cover: its kernel consists of the units `1` and
-`-1`, and the covering is the compact real Spin covering
-`CliffordAlgebra.isCoveringMap_realCliffordSpinProjectionZero`, transported along the
-homeomorphisms of `Spin(n)` and `SO(n)` with the unit-group carriers that serve as frame structure
-groups.
+The carrier homomorphism is a covering map in every dimension. In dimension zero both carriers are
+points and the covering is trivial (one sheet); its kernel consists of the unit $`1` only. In
+positive dimension it is again the Spin double cover: its kernel consists of the units $`1` and
+$`-1`, and the covering is the compact real Spin covering
+{name}`CliffordAlgebra.isCoveringMap_realCliffordSpinProjectionZero`, transported along the
+homeomorphisms of $`\operatorname{Spin}(n)` and $`\operatorname{SO}(n)` with the unit-group carriers
+that serve as frame structure groups.
 
 ## Main results
 
-* `TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalContinuousMulEquivRange` identifies the
-  coordinate special orthogonal group `SO(n)` with its range in `GL(n, ℝ)` as a topological group.
-* `TauCeti.CliffordAlgebra.realCliffordSpinContinuousMulEquivUnitsRange` identifies the usual
-  compact real Spin group with the source range carrier as a topological group.
-* `TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange` is the continuous
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalContinuousMulEquivRange` identifies
+  the coordinate special orthogonal group $`\operatorname{SO}(n)` with its range in
+  $`\operatorname{GL}(n, \mathbb{R})` as a topological group.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinContinuousMulEquivUnitsRange` identifies the
+  usual compact real Spin group with the source range carrier as a topological group.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange` is the continuous
   homomorphism between the closed real Spin and special-orthogonal carriers.
-* `TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange_apply` computes it on an
-  arbitrary source carrier, and `realCliffordSpinToSpecialOrthogonalRange_apply_toUnits`
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange_apply` computes it on
+  an arbitrary source carrier, and
+  {forward (full := TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange_apply_toUnits)}`realCliffordSpinToSpecialOrthogonalRange_apply_toUnits`
   specializes the formula to the canonical representative of a Spin element.
-* `TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange_surjective` proves that the
-  carrier homomorphism is onto.
-* `TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange_eq_one_iff` characterizes the
-  kernel as the Spin-carrier points equal to the unit `1` or `-1` (`{1, -1}` in positive dimension,
-  `{1}` in dimension zero).
-* `TauCeti.CliffordAlgebra.isCoveringMap_realCliffordSpinToSpecialOrthogonalRange` proves that it
-  is a covering map.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange_surjective` proves that
+  the carrier homomorphism is onto.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRange_eq_one_iff`
+  characterizes the kernel as the Spin-carrier points equal to the unit $`1` or $`-1` ($`\{1, -1\}`
+  in positive dimension, $`\{1\}` in dimension zero).
+* {forward}`TauCeti.CliffordAlgebra.isCoveringMap_realCliffordSpinToSpecialOrthogonalRange` proves
+  that it is a covering map.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section
@@ -121,8 +126,8 @@ theorem realCliffordSpinContinuousMulEquivUnitsRange_symm_apply
   rw [← realCliffordSpinContinuousMulEquivUnitsRange_apply]
   exact (realCliffordSpinContinuousMulEquivUnitsRange n).symm_apply_apply x
 
-/-- The inclusion of the coordinate special orthogonal group `SO(n)` into `GL(n, ℝ)`, indexed by
-`Fin n`, is a topological embedding. -/
+/-- The inclusion of the coordinate special orthogonal group $`\operatorname{SO}(n)` into
+$`\operatorname{GL}(n, \mathbb{R})`, indexed by {lean}`Fin n`, is a topological embedding. -/
 theorem isEmbedding_realCliffordSpecialOrthogonalToGeneralLinear (n : ℕ) :
     Topology.IsEmbedding (QuadraticMap.specialOrthogonalToGeneralLinear
       (show QuadraticForm ℝ (Fin n → ℝ) from realCliffordForm n 0)) := by
@@ -139,8 +144,8 @@ private def realCliffordSpecialOrthogonalToGeneralLinearContinuousMonoidHom (n :
       (show QuadraticForm ℝ (Fin n → ℝ) from realCliffordForm n 0),
     (isEmbedding_realCliffordSpecialOrthogonalToGeneralLinear n).continuous⟩
 
-/-- The coordinate special orthogonal group `SO(n)` is topologically isomorphic to its range in
-`GL(n, ℝ)`. -/
+/-- The coordinate special orthogonal group $`\operatorname{SO}(n)` is topologically isomorphic to
+its range in $`\operatorname{GL}(n, \mathbb{R})`. -/
 noncomputable def realCliffordSpecialOrthogonalContinuousMulEquivRange (n : ℕ) :
     QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0) ≃ₜ*
       MonoidHom.range (QuadraticMap.specialOrthogonalToGeneralLinear
@@ -148,7 +153,8 @@ noncomputable def realCliffordSpecialOrthogonalContinuousMulEquivRange (n : ℕ)
   (realCliffordSpecialOrthogonalToGeneralLinearContinuousMonoidHom n).equivRangeOfIsEmbedding
     (isEmbedding_realCliffordSpecialOrthogonalToGeneralLinear n)
 
-/-- The topological equivalence with the range sends an element of `SO(n)` to its matrix. -/
+/-- The topological equivalence with the range sends an element of $`\operatorname{SO}(n)` to its
+matrix. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalContinuousMulEquivRange_apply (n : ℕ)
     (g : QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)) :
@@ -158,7 +164,8 @@ theorem realCliffordSpecialOrthogonalContinuousMulEquivRange_apply (n : ℕ)
   rw [realCliffordSpecialOrthogonalContinuousMulEquivRange]
   exact ContinuousMonoidHom.equivRangeOfIsEmbedding_apply _ _ g
 
-/-- The inverse topological equivalence sends the matrix of an element of `SO(n)` back to it. -/
+/-- The inverse topological equivalence sends the matrix of an element of $`\operatorname{SO}(n)`
+back to it. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalContinuousMulEquivRange_symm_apply (n : ℕ)
     (g : QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)) :
@@ -224,8 +231,8 @@ theorem realCliffordSpinToSpecialOrthogonalRange_surjective (n : ℕ) :
   exact ⟨⟨spinGroup.toUnits x, ⟨x, rfl⟩⟩,
     realCliffordSpinToSpecialOrthogonalRange_apply_toUnits n x⟩
 
-/-- A point of the Spin carrier lies over the identity exactly when it is the unit `1` or the
-unit `-1`. -/
+/-- A point of the Spin carrier lies over the identity exactly when it is the unit $`1` or the
+unit $`-1`. -/
 theorem realCliffordSpinToSpecialOrthogonalRange_eq_one_iff (n : ℕ)
     (x : MonoidHom.range (spinGroup.toUnits (Q := realCliffordForm n 0))) :
     realCliffordSpinToSpecialOrthogonalRange n x = 1 ↔

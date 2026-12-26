@@ -16,18 +16,20 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation
 import TauCeti.Geometry.Convex.ConvexSpace.NNReal
 import Mathlib.MeasureTheory.Function.Floor
 
+set_option doc.verso true
+
 /-!
 # The conditional binomial test for two Poisson rates
 
-For two independent Poisson counts with positive rates, test whether the first rate is at
-most the second. At equal rates, conditional on a total of `n`, the first count has law
-`Bin(n, 1/2)`. A randomized upper threshold calibrated under this law has exact conditional
-size even for the total zero.
+For two independent Poisson counts with positive rates, test whether the first rate is at most the
+second. At equal rates, conditional on a total of $`n`, the first count has law
+$`\operatorname{Bin}(n, 1/2)`. A randomized upper threshold calibrated under this law has exact
+conditional size even for the total zero.
 
 The first count and the total have natural parameters given by the log rate ratio and the
 log of the second rate. This identifies the test as a conditional one-sided test in an
 exponential family, so it is uniformly most powerful among unbiased tests
-(Schervish, *Theory of Statistics*, Theorem 4.124, pp. 268–269).
+(Schervish, _Theory of Statistics_, Theorem 4.124, pp. 268–269).
 -/
 
 public section
@@ -42,7 +44,7 @@ namespace TauCeti
 open Probability
 
 /-- The conditional binomial test rejects for large first counts, with critical value
-`c n` and probability `γ n` of rejection at equality when the total is `n`. -/
+$`c(n)` and probability $`\gamma n` of rejection at equality when the total is $`n`. -/
 def conditionalBinomialTest (c γ : ℕ → ℝ) (x : Fin 2 → ℕ) : ℝ :=
   thresholdTest Nat.cast (c (∑ i, x i)) (γ (∑ i, x i)) (x 0)
 
@@ -154,10 +156,10 @@ private lemma poissonPair_umpu (hγ : ∀ n, γ n ∈ Icc 0 1)
   rw [hzero]
   exact condExp_conditionalBinomialTest 1 hγ hsize
 
-/-- **Conditional binomial test for two Poisson rates** (Schervish, Theorem 4.124).
-An upper threshold calibrated to size `α` under `Bin(n, 1/2)` for each `n` is uniformly most
-powerful unbiased for the null that the first rate is at most the second, against a larger
-first rate. -/
+/-- *Conditional binomial test for two Poisson rates* (Schervish, Theorem 4.124). An upper threshold
+calibrated to size {lean}`α` under $`\operatorname{Bin}(n, 1/2)` for each $`n` is uniformly most
+powerful unbiased for the null that the first rate is at most the second, against a larger first
+rate. -/
 theorem isUniformlyMostPowerfulUnbiasedTest_conditionalBinomialTest
     (hγ : ∀ n, γ n ∈ Icc 0 1)
     (hsize : ∀ n, ∫ k, thresholdTest Nat.cast (c n) (γ n) k

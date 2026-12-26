@@ -28,7 +28,8 @@ vanishing Bochner integral under the law are integrability and a vanishing Bochn
 exponentially weighted observable under the reference measure; for integrable observables the former
 is a zero mean. The log partition function is convex on the natural parameter space
 ({forward}`TauCeti.convexOn_logPartition`), by Hölder's inequality for the weights
-`exp (a ⟪η, T x⟫) = (exp ⟪η, T x⟫) ^ a`. In a minimal family it is strictly midpoint convex
+$`\exp(a \langle \eta, T(x) \rangle) = (\exp \langle \eta, T(x) \rangle)^a`. In a minimal family it
+is strictly midpoint convex
 ({forward}`TauCeti.IsMinimalExponentialFamily.logPartition_midpoint_lt`), by the equality case of
 the Cauchy–Schwarz inequality. For a real statistic, integrals under the law are reference integrals
 divided by the moment-generating function. Off the natural parameter space the family is the zero
@@ -42,8 +43,9 @@ exponential is integrable ({forward}`TauCeti.integrable_exp_inner_sub_exponentia
 * L. D. Brown, _Fundamentals of Statistical Exponential Families_ (1986), Definition 1.1 and
   Theorem 1.13.
 
-The strict midpoint convexity is adapted from `CKSD/Inference/ExponentialFamilyMLE.lean` in the
-lean-CKSD project, https://github.com/bjbraams/lean-CKSD.
+The strict midpoint convexity is adapted from
+[CKSD/Inference/ExponentialFamilyMLE.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/ExponentialFamilyMLE.lean)
+in the lean-CKSD project, https://github.com/bjbraams/lean-CKSD.
 -/
 
 public section
@@ -86,7 +88,7 @@ theorem exponentialFamilyMeasure_def (ν : Measure X) (T : X → E) (η : E) :
     exponentialFamilyMeasure ν T η = ν.tilted (fun x ↦ ⟪η, T x⟫) := (rfl)
 
 /-- *Change of natural parameter.* The exponential family at any parameter {lean}`p` is the family
-at a parameter {lean}`p₁` of the natural parameter space tilted by `⟪p - p₁, T ·⟫`. -/
+at a parameter {lean}`p₁` of the natural parameter space tilted by {lean}`fun x ↦ ⟪p - p₁, T x⟫`. -/
 theorem exponentialFamilyMeasure_eq_tilted {p₁ : E}
     (hp₁ : p₁ ∈ naturalParameterSpace ν T) (p : E) :
     exponentialFamilyMeasure ν T p =
@@ -115,8 +117,8 @@ theorem integrable_exponentialFamilyMeasure_iff {F : Type*} [NormedAddCommGroup 
       Integrable (fun x ↦ exp ⟪η, T x⟫ • g x) ν := by
   rw [exponentialFamilyMeasure_def, integrable_tilted_iff (mem_naturalParameterSpace.mp hη)]
 
-/-- The likelihood ratio `exp ⟪p - p₀, T ·⟫` of two natural parameters is integrable under the
-law at {lean}`p₀`. -/
+/-- The likelihood ratio {lean}`fun x ↦ exp ⟪p - p₀, T x⟫` of two natural parameters is integrable
+under the law at {lean}`p₀`. -/
 theorem integrable_exp_inner_sub_exponentialFamilyMeasure {p₀ p : E}
     (hp₀ : p₀ ∈ naturalParameterSpace ν T) (hp : p ∈ naturalParameterSpace ν T) :
     Integrable (fun x ↦ exp ⟪p - p₀, T x⟫) (exponentialFamilyMeasure ν T p₀) := by
@@ -128,7 +130,7 @@ theorem integrable_exp_inner_sub_exponentialFamilyMeasure {p₀ p : E}
 /-- On the natural parameter space, an observable with values in a real normed space has
 vanishing Bochner integral under the exponential-family measure iff its product with the
 exponential weight has vanishing Bochner integral under the reference measure. This is
-{name}`TauCeti.integral_tilted_eq_zero_iff` for the tilt by `x ↦ ⟪η, T x⟫`. -/
+{name}`TauCeti.integral_tilted_eq_zero_iff` for the tilt by {lean}`fun x ↦ ⟪η, T x⟫`. -/
 theorem integral_exponentialFamilyMeasure_eq_zero_iff {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (hη : η ∈ naturalParameterSpace ν T) {g : X → F} :
     ∫ x, g x ∂exponentialFamilyMeasure ν T η = 0 ↔ ∫ x, exp ⟪η, T x⟫ • g x ∂ν = 0 := by
@@ -214,8 +216,8 @@ theorem logPartition_eq_cgf (T : X → ℝ) : logPartition ν T = cgf T ν := by
 /-- *Strict Cauchy–Schwarz inequality for the partition function* of a minimal family: at two
 distinct natural parameters $`\zeta \ne \eta`, the square of the normalizing integral at the
 midpoint is strictly less than the product of the normalizing integrals at {lean}`ζ` and {lean}`η`.
-This is the equality case of the Cauchy–Schwarz inequality for `exp (⟪ζ, T x⟫ / 2)` and
-`exp (⟪η, T x⟫ / 2)`. -/
+This is the equality case of the Cauchy–Schwarz inequality for {lean}`fun x ↦ exp (⟪ζ, T x⟫ / 2)`
+and {lean}`fun x ↦ exp (⟪η, T x⟫ / 2)`. -/
 theorem IsMinimalExponentialFamily.sq_integral_exp_inner_midpoint_lt
     (hmin : IsMinimalExponentialFamily ν T) {ζ : E} (hζ : ζ ∈ naturalParameterSpace ν T)
     (hη : η ∈ naturalParameterSpace ν T) (hζη : ζ ≠ η) :

@@ -10,86 +10,97 @@ public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.CompletedGroupAlgebraModule
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relator classes of the Demushkin normal forms in Labute's module
 
-Let `G` be a pro-`p` group, `N` a closed normal subgroup, and `N^{ab} = N ⧸ (N, N)` its topological
-abelianization, a compact module over the completed group algebra `Λ = ℤ_p[[G ⧸ N]]` through the
-conjugation action `[g] • [x] = [g x g⁻¹]` (`TauCeti.IsProP.completedGroupAlgebraModule`). This
-file computes the classes in `N^{ab}` of the three Demushkin normal-form relator words of
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Basic`, read on a tuple `x` whose
-entries occurring in the word, other than the marked generators, lie in `N`, as explicit
-`Λ`-combinations of the classes of the entries lying in `N`.
+Let $`G` be a pro-$`p` group, $`N` a closed normal subgroup, and $`N^{ab} = N / (N, N)` its
+topological abelianization, a compact module over the completed group algebra
+$`\Lambda = \mathbb{Z}_p[[G / N]]` through the conjugation action $`[g] \cdot [x] = [g x g^{-1}]`
+({name}`TauCeti.IsProP.completedGroupAlgebraModule`). This file computes the classes in $`N^{ab}` of
+the three Demushkin normal-form relator words of
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Basic`, read on a tuple $`x`
+whose entries occurring in the word, other than the marked generators, lie in $`N`, as explicit
+$`\Lambda`-combinations of the classes of the entries lying in $`N`.
 
-The computation rests on two facts about classes in `N^{ab}`. Labute's commutator
-`(x, g) = x⁻¹ (g⁻¹ x g)` of `x ∈ N` with `g ∈ G` has class `([g]⁻¹ - 1) • [x]`
-(`TauCeti.IsProP.ofMul_mk_labuteComm`), so the marked factor `x^k (x, g)` has class
-`(k - 1 + [g]⁻¹) • [x]` (`TauCeti.IsProP.ofMul_mk_pow_mul_labuteComm`), and a commutator of two
-elements of `N` has class zero (`TopologicalAbelianization.ofMul_mk_eq_zero_of_mem_commutator`).
-Hence, writing `[x_i]` for the class of a generator and `[x_i]` inside a coefficient for its image
-in `Λ`, and `m = n / 2` for the number of commutator factors of the words (so that the last
-pair is `(x_{n-1}, x_n)` when `n` has the parity of the normal form in question), the words have
-the classes
+The computation rests on two facts about classes in $`N^{ab}`. Labute's commutator
+$`(x, g) = x^{-1} (g^{-1} x g)` of $`x \in N` with $`g \in G` has class $`([g]^{-1} - 1) \cdot [x]`
+({forward}`TauCeti.IsProP.ofMul_mk_labuteComm`), so the marked factor $`x^k (x, g)` has class
+$`(k - 1 + [g]^{-1}) \cdot [x]` ({forward}`TauCeti.IsProP.ofMul_mk_pow_mul_labuteComm`), and a
+commutator of two elements of $`N` has class zero
+({name}`TopologicalAbelianization.ofMul_mk_eq_zero_of_mem_commutator`). Hence, writing $`[x_i]` for
+the class of a generator and $`[x_i]` inside a coefficient for its image in $`\Lambda`, and
+$`m = n / 2` for the number of commutator factors of the words (so that the last pair is
+$`(x_{n-1}, x_n)` when $`n` has the parity of the normal form in question), the words have the
+classes
 
-* `x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{2m-1}, x_{2m}) ↦ (q - 1 + [x₂]⁻¹) • [x₁]`, for `x_i ∈ N` when
-  `i ≤ 2m`, `i ≠ 2`;
-* `x₁² x₂^{2^f} (x₂, x₃)(x₄, x₅) ⋯ (x_{2m}, x_{2m+1}) ↦ [x₁²] + (2^f - 1 + [x₃]⁻¹) • [x₂]`, for
-  `x₁² ∈ N` and `x_i ∈ N` when `i ≤ 2m + 1`, `i ≠ 1, 3`;
-* `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{2m-1}, x_{2m}) ↦ (1 + a + [x₂]⁻¹) • [x₁] +
-  (2^f - 1 + [x₄]⁻¹) • [x₃]`, for `x_i ∈ N` when `i ≤ 2m`, `i ≠ 2, 4`, and `n ≥ 4`; for `n ≤ 3`
-  the word is `x₁^{2+a} (x₁, x₂) x₃^{2^f}`, and the second coefficient is `2^f`.
+* $`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{2m-1}, x_{2m}) \mapsto (q - 1 + [x_2]^{-1}) \cdot [x_1]`,
+  for $`x_i \in N` when $`i \le 2m`, $`i \ne 2`;
+* $`x_1^2 x_2^{2^f} (x_2, x_3)(x_4, x_5) \cdots (x_{2m}, x_{2m+1}) \mapsto [x_1^2] + (2^f - 1 + [x_3]^{-1}) \cdot [x_2]`,
+  for $`x_1^2 \in N` and $`x_i \in N` when $`i \le 2m + 1`, $`i \ne 1, 3`;
+* $`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{2m-1}, x_{2m}) \mapsto (1 + a + [x_2]^{-1}) \cdot [x_1] + (2^f - 1 + [x_4]^{-1}) \cdot [x_3]`,
+  for $`x_i \in N` when $`i \le 2m`, $`i \ne 2, 4`, and $`n \ge 4`; for $`n \le 3` the word is
+  $`x_1^{2+a} (x_1, x_2) x_3^{2^f}`, and the second coefficient is $`2^f`.
 
-The entries of `x` beyond those occurring in a word do not enter its hypotheses. The membership
-of the words themselves in `N` is `TauCeti.demushkinWordNeTwo_mem` and its companions, which ask
+The entries of $`x` beyond those occurring in a word do not enter its hypotheses. The membership of
+the words themselves in $`N` is {name}`TauCeti.demushkinWordNeTwo_mem` and its companions, which ask
 only for the power factors and the left entries of the commutators.
 
-The case of interest is `N = X = ker χ` for a continuous character `χ : G → ℤ_pˣ`, with the
-membership hypotheses read as `χ (x_i) = 1`; the second half of the file states the three
-computations in that form. For `G` free pro-`p` on `x₁, …, x_n` and `χ` the standard orientation
-of a normal form, which is trivial on the unmarked generators
-(`TauCeti.orientationNeTwo_presentedProPGen_of_ne` and its companions, composed with the
-presentation map), `X^{ab}` is Labute's module `E = X ⧸ (X, X)` (§4 Definition, p. 121), and the
-third formula is his expression of the relator class in the dyadic even-rank case (p. 122), which
-in his letters reads `⟦r⟧ = (1 + a + (1 + T)^a) ⟦y₁⟧ + (2^g + (1 + T)^{ab} - 1) ⟦y₃⟧`. There his
-`2^g` is the `2^f` of this file, `1 + T` is a topological generator of `Λ = ℤ₂[[Γ]]`,
-`Γ = Im χ`, and `(1 + T)^a`, `(1 + T)^{ab}` are the images `[x₂]`, `[x₄]` of the marked
-generators in `Γ`, written as powers of that generator; the exponents `a`, `ab` of `1 + T` are
-Labute's names for those images and are not the exponent `a` of the word. In the letters of this
-file his formula reads `(1 + a + [x₂]) ⟦y₁⟧ + (2^f + [x₄] - 1) ⟦y₃⟧`.
+The case of interest is $`N = X = \ker \chi` for a continuous character
+$`\chi : G \to \mathbb{Z}_p^x`, with the membership hypotheses read as $`\chi (x_i) = 1`; the second
+half of the file states the three computations in that form. For $`G` free pro-$`p` on
+$`x_1, \ldots, x_n` and $`\chi` the standard orientation of a normal form, which is trivial on the
+unmarked generators
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Orientation")}`TauCeti.orientationNeTwo_presentedProPGen_of_ne`
+and its companions, composed with the presentation map), $`X^{ab}` is Labute's module
+$`E = X / (X, X)` (§4 Definition, p. 121), and the third formula is his expression of the relator
+class in the dyadic even-rank case (p. 122), which in his letters reads
+$`[\![ r ]\!] = (1 + a + (1 + T)^a) [\![ y_1 ]\!] + (2^g + (1 + T)^{ab} - 1) [\![ y_3 ]\!]`. There
+his $`2^g` is the $`2^f` of this file, $`1 + T` is a topological generator of
+$`\Lambda = \mathbb{Z}_2[[\Gamma]]`, $`\Gamma = \operatorname{Im} \chi`, and $`(1 + T)^a`,
+$`(1 + T)^{ab}` are the images $`[x_2]`, $`[x_4]` of the marked generators in $`\Gamma`, written as
+powers of that generator; the exponents $`a`, $`ab` of $`1 + T` are Labute's names for those images
+and are not the exponent $`a` of the word. In the letters of this file his formula reads
+$`(1 + a + [x_2]) [\![ y_1 ]\!] + (2^f + [x_4] - 1) [\![ y_3 ]\!]`.
 
-**Conventions.** Labute lets `Γ` act by `[y] · [x] = [y⁻¹ x y]`, the inverse of the conjugation
-action used here (see `TopologicalAbelianization.mk_inv_smul_mk`); accordingly, every coefficient
-below carries `[g]⁻¹` where Labute writes `[g]`. The exponents `q`, `2 + a` and `2^f` are natural
-numbers, as in the definitions of the words.
+*Conventions.* Labute lets $`\Gamma` act by $`[y] \cdot [x] = [y^{-1} x y]`, the inverse of the
+conjugation action used here (see {name}`TopologicalAbelianization.mk_inv_smul_mk`); accordingly,
+every coefficient below carries $`[g]^{-1}` where Labute writes $`[g]`. The exponents $`q`, $`2 + a`
+and $`2^f` are natural numbers, as in the definitions of the words.
 
-The marked-factor calculation also allows an arbitrary `p`-adic exponent `l`: its coefficient
-is `l - 1 + [g]⁻¹`, with `l` read through the structure map `ℤ_p → Λ`. The scalar action is
-the existing `p`-adic action on the topological abelianization.
+The marked-factor calculation also allows an arbitrary $`p`-adic exponent $`l`: its coefficient is
+$`l - 1 + [g]^{-1}`, with $`l` read through the structure map $`\mathbb{Z}_p \to \Lambda`. The
+scalar action is the existing $`p`-adic action on the topological abelianization.
 
 ## Main results
 
-* `TauCeti.IsProP.ofMul_mk_padicPow`, `TauCeti.IsProP.ofMul_mk_padicPow_mul_labuteComm`:
-  the classes of `x^l` and `x^l (x,g)` for an arbitrary `p`-adic exponent.
+* {forward}`TauCeti.IsProP.ofMul_mk_padicPow`,
+  {forward}`TauCeti.IsProP.ofMul_mk_padicPow_mul_labuteComm`: the classes of $`x^l` and $`x^l (x,g)`
+  for an arbitrary $`p`-adic exponent.
 
-* `TauCeti.IsProP.ofMul_mk_labuteComm`: the class of Labute's commutator `(x, g)`, `x ∈ N`, is
-  `([g]⁻¹ - 1) • [x]`.
-* `TauCeti.IsProP.ofMul_mk_pow_mul_labuteComm`: the class of `x^k (x, g)`, `x ∈ N`, is
-  `(k - 1 + [g]⁻¹) • [x]`.
-* `TauCeti.IsProP.ofMul_mk_demushkinWordNeTwo`, `TauCeti.IsProP.ofMul_mk_demushkinWordTwoOdd`,
-  `TauCeti.IsProP.ofMul_mk_demushkinWordTwoEven`,
-  `TauCeti.IsProP.ofMul_mk_demushkinWordTwoEven_of_le_three`: the relator classes of the three
-  normal-form words in `N^{ab}`, for a tuple whose unmarked entries occurring in the word lie in
-  `N`.
-* `TauCeti.IsProP.ofMul_mk_demushkinWordNeTwo_ker`,
-  `TauCeti.IsProP.ofMul_mk_demushkinWordTwoOdd_ker`,
-  `TauCeti.IsProP.ofMul_mk_demushkinWordTwoEven_ker`,
-  `TauCeti.IsProP.ofMul_mk_demushkinWordTwoEven_ker_of_le_three`: the same in the abelianized
-  kernel of a continuous character trivial on the unmarked generators occurring in the word.
+* {forward}`TauCeti.IsProP.ofMul_mk_labuteComm`: the class of Labute's commutator $`(x, g)`,
+  $`x \in N`, is $`([g]^{-1} - 1) \cdot [x]`.
+* {forward}`TauCeti.IsProP.ofMul_mk_pow_mul_labuteComm`: the class of $`x^k (x, g)`, $`x \in N`, is
+  $`(k - 1 + [g]^{-1}) \cdot [x]`.
+* {forward}`TauCeti.IsProP.ofMul_mk_demushkinWordNeTwo`,
+  {forward}`TauCeti.IsProP.ofMul_mk_demushkinWordTwoOdd`,
+  {forward}`TauCeti.IsProP.ofMul_mk_demushkinWordTwoEven`,
+  {forward}`TauCeti.IsProP.ofMul_mk_demushkinWordTwoEven_of_le_three`: the relator classes of the
+  three normal-form words in $`N^{ab}`, for a tuple whose unmarked entries occurring in the word lie
+  in $`N`.
+* {forward}`TauCeti.IsProP.ofMul_mk_demushkinWordNeTwo_ker`,
+  {forward}`TauCeti.IsProP.ofMul_mk_demushkinWordTwoOdd_ker`,
+  {forward}`TauCeti.IsProP.ofMul_mk_demushkinWordTwoEven_ker`,
+  {forward}`TauCeti.IsProP.ofMul_mk_demushkinWordTwoEven_ker_of_le_three`: the same in the
+  abelianized kernel of a continuous character trivial on the unmarked generators occurring in the
+  word.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §4,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §4,
   pp. 121–122.
 -/
 
@@ -110,7 +121,7 @@ variable {p : ℕ} [Fact p.Prime] {G : Type*} [Group G] [TopologicalSpace G] [Is
   [IsClosed (N : Set G)]
 include hG
 
-/-- In the topological abelianization of a closed normal subgroup, a `p`-adic power has
+/-- In the topological abelianization of a closed normal subgroup, a {lean}`p`-adic power has
 class equal to the scalar multiple of the class of its base. The scalar is read through
 the structure map of the completed group algebra. -/
 theorem ofMul_mk_padicPow {x : G} (hx : x ∈ N) (l : ℤ_[p]) :
@@ -128,10 +139,10 @@ theorem ofMul_mk_padicPow {x : G} (hx : x ∈ N) (l : ℤ_[p]) :
     Subtype.ext ((hG.subgroup N).map_padicPow hG N.subtype continuous_subtypeVal ⟨x, hx⟩ l).symm
   rw [hpow, (hG.subgroup N).ofMul_mk_padicPow_quotient, algebraMap_smul]
 
-/-- **The class of Labute's commutator `(x, g)`, for `x ∈ N`**, in `N^{ab}` as a module over
-`ℤ_p[[G ⧸ N]]`: it is `([g]⁻¹ - 1) • [x]`, for the conjugation action `[g] • [x] = [g x g⁻¹]`
-of `TauCeti.IsProP.completedGroupAlgebraModule`. In Labute's convention `[g] · [x] = [g⁻¹ x g]`
-the coefficient reads `[g] - 1`. -/
+/-- *The class of Labute's commutator $`(x, g)`, for $`x \in N`*, in $`N^{ab}` as a module over
+$`\mathbb{Z}_p[[G / N]]`: it is $`([g]^{-1} - 1) \cdot [x]`, for the conjugation action
+$`[g] \cdot [x] = [g x g^{-1}]` of {name}`TauCeti.IsProP.completedGroupAlgebraModule`. In Labute's
+convention $`[g] \cdot [x] = [g^{-1} x g]` the coefficient reads $`[g] - 1`. -/
 theorem ofMul_mk_labuteComm {x : G} (hx : x ∈ N) (g : G) :
     letI := (hG.topologicalAbelianization N).completedGroupAlgebraModule (G ⧸ N)
     Additive.ofMul ((⟨labuteComm x g, labuteComm_mem_of_mem_left hx g⟩ : N) :
@@ -146,8 +157,8 @@ theorem ofMul_mk_labuteComm {x : G} (hx : x ∈ N) (g : G) :
     sub_smul, one_smul, (hG.topologicalAbelianization N).completedGroupAlgebraModule_of_smul,
     ← Additive.ofMul_smul, TopologicalAbelianization.mk_inv_smul_mk]
 
-/-- The class of `x^l (x, g)` in the topological abelianization of a closed normal subgroup
-is `(l - 1 + [g]⁻¹) • [x]`, for a `p`-adic exponent `l`. -/
+/-- The class of $`x^l (x, g)` in the topological abelianization of a closed normal subgroup
+is $`(l - 1 + [g]^{-1}) \cdot [x]`, for a {lean}`p`-adic exponent {lean}`l`. -/
 theorem ofMul_mk_padicPow_mul_labuteComm {x : G} (hx : x ∈ N) (g : G) (l : ℤ_[p]) :
     letI := (hG.topologicalAbelianization N).completedGroupAlgebraModule (G ⧸ N)
     Additive.ofMul ((⟨hG.padicPow x l * labuteComm x g,
@@ -163,9 +174,9 @@ theorem ofMul_mk_padicPow_mul_labuteComm {x : G} (hx : x ∈ N) (g : G) (l : ℤ
   rw [h, QuotientGroup.mk_mul, ofMul_mul, hG.ofMul_mk_padicPow hx,
     hG.ofMul_mk_labuteComm hx, ← add_smul, ← add_sub_assoc, add_sub_right_comm]
 
-/-- **The class of the marked factor `x^k (x, g)`, for `x ∈ N`**, in `N^{ab}` as a module over
-`ℤ_p[[G ⧸ N]]`: it is `(k - 1 + [g]⁻¹) • [x]`. Each marked generator of a normal-form word enters
-through a factor of this shape. -/
+/-- *The class of the marked factor $`x^k (x, g)`, for $`x \in N`*, in $`N^{ab}` as a module over
+$`\mathbb{Z}_p[[G / N]]`: it is $`(k - 1 + [g]^{-1}) \cdot [x]`. Each marked generator of a
+normal-form word enters through a factor of this shape. -/
 theorem ofMul_mk_pow_mul_labuteComm {x : G} (hx : x ∈ N) (g : G) (k : ℕ) :
     letI := (hG.topologicalAbelianization N).completedGroupAlgebraModule (G ⧸ N)
     Additive.ofMul ((⟨x ^ k * labuteComm x g,
@@ -182,10 +193,10 @@ theorem ofMul_mk_pow_mul_labuteComm {x : G} (hx : x ∈ N) (g : G) (k : ℕ) :
     hG.ofMul_mk_labuteComm hx g, ← Nat.cast_smul_eq_nsmul (completedGroupAlgebra ℤ_[p] (G ⧸ N)),
     ← add_smul, ← add_sub_assoc, add_sub_right_comm]
 
-/-- **The relator class of the `q ≠ 2` normal form.** For a tuple `x` whose entries
-`x₁, …, x_{2m}` other than `x₂ = x 1` lie in `N`, `m = n / 2`, the class of
-`x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{2m-1}, x_{2m})` in `N^{ab}` is `(q - 1 + [x₂]⁻¹) • [x₁]` over
-`ℤ_p[[G ⧸ N]]`. -/
+/-- *The relator class of the $`q \ne 2` normal form.* For a tuple {lean}`x` whose entries
+$`x_1, \ldots, x_{2m}` other than $`x_2 = x 1` lie in {lean}`N`, $`m = n / 2`, the class of
+$`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{2m-1}, x_{2m})` in $`N^{ab}` is
+$`(q - 1 + [x_2]^{-1}) \cdot [x_1]` over $`\mathbb{Z}_p[[G / N]]`. -/
 theorem ofMul_mk_demushkinWordNeTwo (q : ℕ) {n : ℕ} (hn : 1 < n) {x : ℕ → G}
     (hx : ∀ i, i ≠ 1 → i < 2 * (n / 2) → x i ∈ N) :
     letI := (hG.topologicalAbelianization N).completedGroupAlgebraModule (G ⧸ N)
@@ -212,10 +223,11 @@ theorem ofMul_mk_demushkinWordNeTwo (q : ℕ) {n : ℕ} (hn : 1 < n) {x : ℕ �
   rw [h, QuotientGroup.mk_mul, ofMul_mul, hG.ofMul_mk_pow_mul_labuteComm h0 (x 1) q,
     TopologicalAbelianization.ofMul_mk_eq_zero_of_mem_commutator _ ht, add_zero]
 
-/-- **The relator class of the `q = 2`, `n` odd normal form.** For a tuple `x` with `x₁² ∈ N`
-whose entries `x₁, …, x_{2m+1}` other than `x₁ = x 0` and `x₃ = x 2` lie in `N`, `m = n / 2`, the
-class of `x₁² x₂^{2^f} (x₂, x₃)(x₄, x₅) ⋯ (x_{2m}, x_{2m+1})` in `N^{ab}` is
-`[x₁²] + (2^f - 1 + [x₃]⁻¹) • [x₂]` over `ℤ_p[[G ⧸ N]]`. -/
+/-- *The relator class of the $`q = 2`, {lean}`n` odd normal form.* For a tuple {lean}`x` with
+$`x_1^2 \in N` whose entries $`x_1, \ldots, x_{2m+1}` other than $`x_1 = x 0` and $`x_3 = x 2` lie
+in {lean}`N`, $`m = n / 2`, the class of
+$`x_1^2 x_2^{2^f} (x_2, x_3)(x_4, x_5) \cdots (x_{2m}, x_{2m+1})` in $`N^{ab}` is
+$`[x_1^2] + (2^f - 1 + [x_3]^{-1}) \cdot [x_2]` over $`\mathbb{Z}_p[[G / N]]`. -/
 theorem ofMul_mk_demushkinWordTwoOdd (f : ℕ) {n : ℕ} (hn : 1 < n) {x : ℕ → G}
     (hx₀ : x 0 ^ 2 ∈ N) (hx : ∀ i, i ≠ 0 → i ≠ 2 → i ≤ 2 * (n / 2) → x i ∈ N) :
     letI := (hG.topologicalAbelianization N).completedGroupAlgebraModule (G ⧸ N)
@@ -249,11 +261,13 @@ theorem ofMul_mk_demushkinWordTwoOdd (f : ℕ) {n : ℕ} (hn : 1 < n) {x : ℕ �
     TopologicalAbelianization.ofMul_mk_eq_zero_of_mem_commutator _ ht, add_zero, Nat.cast_pow,
     Nat.cast_ofNat]
 
-/-- **The relator class of the `q = 2`, `n` even normal form**, for `n ≥ 4`. For a tuple `x`
-whose entries `x₁, …, x_{2m}` other than `x₂ = x 1` and `x₄ = x 3` lie in `N`, `m = n / 2`, the
-class of `x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{2m-1}, x_{2m})` in `N^{ab}` is
-`(1 + a + [x₂]⁻¹) • [x₁] + (2^f - 1 + [x₄]⁻¹) • [x₃]` over `ℤ_p[[G ⧸ N]]`. This is the expression
-Labute computes on p. 122, up to the inversion of the acting group. -/
+/-- *The relator class of the $`q = 2`, {lean}`n` even normal form*, for $`n \ge 4`. For a tuple
+{lean}`x` whose entries $`x_1, \ldots, x_{2m}` other than $`x_2 = x 1` and $`x_4 = x 3` lie in
+{lean}`N`, $`m = n / 2`, the class of
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{2m-1}, x_{2m})` in $`N^{ab}` is
+$`(1 + a + [x_2]^{-1}) \cdot [x_1] + (2^f - 1 + [x_4]^{-1}) \cdot [x_3]` over
+$`\mathbb{Z}_p[[G / N]]`. This is the expression Labute computes on p. 122, up to the inversion of
+the acting group. -/
 theorem ofMul_mk_demushkinWordTwoEven (a f : ℕ) {n : ℕ} (hn : 3 < n) {x : ℕ → G}
     (hx : ∀ i, i ≠ 1 → i ≠ 3 → i < 2 * (n / 2) → x i ∈ N) :
     letI := (hG.topologicalAbelianization N).completedGroupAlgebraModule (G ⧸ N)
@@ -293,11 +307,11 @@ theorem ofMul_mk_demushkinWordTwoEven (a f : ℕ) {n : ℕ} (hn : 3 < n) {x : �
     TopologicalAbelianization.ofMul_mk_eq_zero_of_mem_commutator _ ht, add_zero]
   congr 2 <;> norm_num [add_sub_right_comm]
 
-/-- **The relator class of the `q = 2`, `n` even normal form**, for `n ≤ 3`, where the word is
-`x₁^{2+a} (x₁, x₂) x₃^{2^f}`. For `x₁, x₃ ∈ N` the class in `N^{ab}` is
-`(1 + a + [x₂]⁻¹) • [x₁] + 2^f • [x₃]` over `ℤ_p[[G ⧸ N]]`. On the generator tuples
-`TauCeti.freeProPGen` and `TauCeti.presentedProPGen`, which are `1` out of range, `x₃ = 1` at
-`n = 2` and the second term vanishes. -/
+/-- *The relator class of the $`q = 2`, {lean}`n` even normal form*, for $`n \le 3`, where the word
+is $`x_1^{2+a} (x_1, x_2) x_3^{2^f}`. For $`x_1, x_3 \in N` the class in $`N^{ab}` is
+$`(1 + a + [x_2]^{-1}) \cdot [x_1] + 2^f \cdot [x_3]` over $`\mathbb{Z}_p[[G / N]]`. On the
+generator tuples {name}`TauCeti.freeProPGen` and {name}`TauCeti.presentedProPGen`, which are $`1`
+out of range, $`x_3 = 1` at $`n = 2` and the second term vanishes. -/
 theorem ofMul_mk_demushkinWordTwoEven_of_le_three (a f : ℕ) {n : ℕ} (hn : n ≤ 3) {x : ℕ → G}
     (h0 : x 0 ∈ N) (h2 : x 2 ∈ N) :
     letI := (hG.topologicalAbelianization N).completedGroupAlgebraModule (G ⧸ N)
@@ -327,12 +341,13 @@ section Kernel
 
 variable {A : Type*} [CommGroup A] [TopologicalSpace A] [T1Space A] (χ : G →ₜ* A)
 
-/-- **The relator class of the `q ≠ 2` normal form in the abelianized kernel of a character.**
-For a continuous character `χ` of a pro-`p` group `G` to a commutative `T1` group and a tuple `x`
-with `χ (x i) = 1` for `i ≠ 1`, `i < 2 * (n / 2)`, the class of
-`x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{2m-1}, x_{2m})`, `m = n / 2`, in `X^{ab}`, `X = ker χ`, is
-`(q - 1 + [x₂]⁻¹) • [x₁]` over `ℤ_p[[G ⧸ X]]`. For `G` free pro-`p` on `x₁, …, x_n` and `χ` the
-standard orientation, `X^{ab}` is Labute's module `E`. -/
+/-- *The relator class of the $`q \ne 2` normal form in the abelianized kernel of a character.* For
+a continuous character {lean}`χ` of a pro-{lean}`p` group {lean}`G` to a commutative $`T_1` group
+and a tuple {lean}`x` with $`\chi(x(i)) = 1` for $`i \ne 1`, $`i < 2 \cdot (n / 2)`, the class of
+$`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{2m-1}, x_{2m})`, $`m = n / 2`, in $`X^{ab}`,
+$`X = \ker \chi`, is $`(q - 1 + [x_2]^{-1}) \cdot [x_1]` over $`\mathbb{Z}_p[[G / X]]`. For
+{lean}`G` free pro-{lean}`p` on $`x_1, \ldots, x_n` and {lean}`χ` the standard orientation,
+$`X^{ab}` is Labute's module $`E`. -/
 theorem ofMul_mk_demushkinWordNeTwo_ker (q : ℕ) {n : ℕ} (hn : 1 < n) {x : ℕ → G}
     (hx : ∀ i, i ≠ 1 → i < 2 * (n / 2) → χ (x i) = 1) :
     haveI := χ.isClosed_ker
@@ -350,11 +365,13 @@ theorem ofMul_mk_demushkinWordNeTwo_ker (q : ℕ) {n : ℕ} (hn : 1 < n) {x : �
   haveI := χ.isClosed_ker
   hG.ofMul_mk_demushkinWordNeTwo q hn fun i hi hi' ↦ MonoidHom.mem_ker.mpr (hx i hi hi')
 
-/-- **The relator class of the `q = 2`, `n` odd normal form in the abelianized kernel of a
-character.** For a continuous character `χ` of a pro-`p` group `G` to a commutative `T1` group and
-a tuple `x` with `χ (x 0) ^ 2 = 1` and `χ (x i) = 1` for `i ≠ 0, 2`, `i ≤ 2 * (n / 2)`, the
-class of `x₁² x₂^{2^f} (x₂, x₃)(x₄, x₅) ⋯ (x_{2m}, x_{2m+1})`, `m = n / 2`, in `X^{ab}`,
-`X = ker χ`, is `[x₁²] + (2^f - 1 + [x₃]⁻¹) • [x₂]` over `ℤ_p[[G ⧸ X]]`. -/
+/-- *The relator class of the $`q = 2`, {lean}`n` odd normal form in the abelianized kernel of a
+character.* For a continuous character {lean}`χ` of a pro-{lean}`p` group {lean}`G` to a commutative
+$`T_1` group and a tuple {lean}`x` with {lean}`χ (x 0) ^ 2 = 1` and $`\chi(x(i)) = 1` for
+$`i \ne 0, 2`, $`i \le 2 \cdot (n / 2)`, the class of
+$`x_1^2 x_2^{2^f} (x_2, x_3)(x_4, x_5) \cdots (x_{2m}, x_{2m+1})`, $`m = n / 2`, in $`X^{ab}`,
+$`X = \ker \chi`, is $`[x_1^2] + (2^f - 1 + [x_3]^{-1}) \cdot [x_2]` over $`\mathbb{Z}_p[[G / X]]`.
+-/
 theorem ofMul_mk_demushkinWordTwoOdd_ker (f : ℕ) {n : ℕ} (hn : 1 < n) {x : ℕ → G}
     (hx₀ : χ (x 0) ^ 2 = 1) (hx : ∀ i, i ≠ 0 → i ≠ 2 → i ≤ 2 * (n / 2) → χ (x i) = 1) :
     haveI := χ.isClosed_ker
@@ -375,14 +392,15 @@ theorem ofMul_mk_demushkinWordTwoOdd_ker (f : ℕ) {n : ℕ} (hn : 1 < n) {x : �
   hG.ofMul_mk_demushkinWordTwoOdd f hn _ fun i hi₀ hi₂ hi ↦
     MonoidHom.mem_ker.mpr (hx i hi₀ hi₂ hi)
 
-/-- **The relator class of the `q = 2`, `n` even normal form in the abelianized kernel of a
-character**, for `n ≥ 4`. For a continuous character `χ` of a pro-`p` group `G` to a commutative
-`T1` group and a tuple `x` with `χ (x i) = 1` for `i ≠ 1, 3`, `i < 2 * (n / 2)`, the class of
-`x₁^{2+a} (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{2m-1}, x_{2m})`, `m = n / 2`, in `X^{ab}`,
-`X = ker χ`, is
-`(1 + a + [x₂]⁻¹) • [x₁] + (2^f - 1 + [x₄]⁻¹) • [x₃]` over `ℤ_p[[G ⧸ X]]`. For `G` free pro-`2` on
-`x₁, …, x_n` and `χ` the standard orientation, this is the expression of Labute, p. 122, up to
-the inversion of the acting group. -/
+/-- *The relator class of the $`q = 2`, {lean}`n` even normal form in the abelianized kernel of a
+character*, for $`n \ge 4`. For a continuous character {lean}`χ` of a pro-{lean}`p` group {lean}`G`
+to a commutative $`T_1` group and a tuple {lean}`x` with $`\chi(x(i)) = 1` for $`i \ne 1, 3`,
+$`i < 2 \cdot (n / 2)`, the class of
+$`x_1^{2+a} (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{2m-1}, x_{2m})`, $`m = n / 2`, in $`X^{ab}`,
+$`X = \ker \chi`, is $`(1 + a + [x_2]^{-1}) \cdot [x_1] + (2^f - 1 + [x_4]^{-1}) \cdot [x_3]` over
+$`\mathbb{Z}_p[[G / X]]`. For {lean}`G` free pro-$`2` on $`x_1, \ldots, x_n` and {lean}`χ` the
+standard orientation, this is the expression of Labute, p. 122, up to the inversion of the acting
+group. -/
 theorem ofMul_mk_demushkinWordTwoEven_ker (a f : ℕ) {n : ℕ} (hn : 3 < n) {x : ℕ → G}
     (hx : ∀ i, i ≠ 1 → i ≠ 3 → i < 2 * (n / 2) → χ (x i) = 1) :
     haveI := χ.isClosed_ker
@@ -408,13 +426,14 @@ theorem ofMul_mk_demushkinWordTwoEven_ker (a f : ℕ) {n : ℕ} (hn : 3 < n) {x 
   hG.ofMul_mk_demushkinWordTwoEven a f hn fun i hi₁ hi₃ hi ↦
     MonoidHom.mem_ker.mpr (hx i hi₁ hi₃ hi)
 
-/-- **The relator class of the `q = 2`, `n` even normal form in the abelianized kernel of a
-character**, for `n ≤ 3`, where the word is `x₁^{2+a} (x₁, x₂) x₃^{2^f}`. For a continuous
-character `χ` of a pro-`p` group `G` to a commutative `T1` group and a tuple `x` with
-`χ (x 0) = 1` and `χ (x 2) = 1`, the class in `X^{ab}`, `X = ker χ`, is
-`(1 + a + [x₂]⁻¹) • [x₁] + 2^f • [x₃]` over `ℤ_p[[G ⧸ X]]`. On the generator tuples
-`TauCeti.freeProPGen` and `TauCeti.presentedProPGen`, which are `1` out of range, `x₃ = 1` at
-`n = 2` and the second term vanishes. -/
+/-- *The relator class of the $`q = 2`, {lean}`n` even normal form in the abelianized kernel of a
+character*, for $`n \le 3`, where the word is $`x_1^{2+a} (x_1, x_2) x_3^{2^f}`. For a continuous
+character {lean}`χ` of a pro-{lean}`p` group {lean}`G` to a commutative $`T_1` group and a tuple
+{lean}`x` with {lean}`χ (x 0) = 1` and {lean}`χ (x 2) = 1`, the class in $`X^{ab}`,
+$`X = \ker \chi`, is $`(1 + a + [x_2]^{-1}) \cdot [x_1] + 2^f \cdot [x_3]` over
+$`\mathbb{Z}_p[[G / X]]`. On the generator tuples {name}`TauCeti.freeProPGen` and
+{name}`TauCeti.presentedProPGen`, which are $`1` out of range, $`x_3 = 1` at $`n = 2` and the second
+term vanishes. -/
 theorem ofMul_mk_demushkinWordTwoEven_ker_of_le_three (a f : ℕ) {n : ℕ} (hn : n ≤ 3) {x : ℕ → G}
     (h0 : χ (x 0) = 1) (h2 : χ (x 2) = 1) :
     haveI := χ.isClosed_ker

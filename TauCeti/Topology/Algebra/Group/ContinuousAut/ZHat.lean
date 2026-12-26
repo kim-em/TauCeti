@@ -8,26 +8,30 @@ module
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Pow.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous automorphisms of the profinite integers
 
-Every continuous automorphism of the additive group of the profinite integers is multiplication
-by a unique unit of their ring. In the multiplicative presentation `TauCeti.zHat`, multiplication
-by a profinite integer `a` is the profinite power map `x ↦ x ^ᶻ a`. Consequently evaluation at
-the canonical generator identifies `ContinuousAut TauCeti.zHat` with the unit group of
-`Additive TauCeti.zHat`.
+Every continuous automorphism of the additive group of the profinite integers is multiplication by a
+unique unit of their ring. In the multiplicative presentation {name}`TauCeti.zHat`, multiplication
+by a profinite integer $`a` is the profinite power map $`x \mapsto x^{a}`. Consequently evaluation
+at the canonical generator identifies
+{forward_lean (ns := TauCeti.zHat)}`ContinuousAut TauCeti.zHat` with the unit group of
+{lean}`Additive TauCeti.zHat`.
 
 ## Main definitions
 
-* `TauCeti.zHat.continuousAutOfUnit`: the continuous automorphism given by profinite powering by
-  a unit.
-* `TauCeti.zHat.continuousAutEquivUnits`: the group isomorphism from continuous automorphisms of
-  `TauCeti.zHat` to `(Additive TauCeti.zHat)ˣ`.
+* {forward}`TauCeti.zHat.continuousAutOfUnit`: the continuous automorphism given by profinite
+  powering by a unit.
+* {forward}`TauCeti.zHat.continuousAutEquivUnits`: the group isomorphism from continuous
+  automorphisms of {name}`TauCeti.zHat` to {lean}`(Additive TauCeti.zHat)ˣ`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 4.1.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 4.1.
 -/
 
 public section
@@ -40,8 +44,8 @@ namespace zHat
 
 universe u
 
-/-- A unit `a` of the profinite integers acts on their multiplicative presentation by the
-profinite power map `x ↦ x ^ᶻ a`. Its inverse is powering by `a⁻¹`. -/
+/-- A unit {lean}`a` of the profinite integers acts on their multiplicative presentation by the
+profinite power map $`x \mapsto x^{a}`. Its inverse is powering by $`a^{-1}`. -/
 noncomputable def continuousAutOfUnit (a : (Additive zHat.{u})ˣ) : ContinuousAut zHat.{u} where
   toFun x := x ^ᶻ (a : Additive zHat.{u})
   invFun x := x ^ᶻ (a⁻¹ : (Additive zHat.{u})ˣ)
@@ -73,8 +77,8 @@ theorem continuousAutOfUnit_apply (a : (Additive zHat.{u})ˣ) (x : zHat.{u}) :
     continuousAutOfUnit a x = x ^ᶻ (a : Additive zHat.{u}) :=
   (rfl)
 
-/-- The inverse of the continuous automorphism attached to `a` is the automorphism attached to
-`a⁻¹`. -/
+/-- The inverse of the continuous automorphism attached to {lean}`a` is the automorphism attached to
+$`a^{-1}`. -/
 @[simp]
 theorem continuousAutOfUnit_symm_apply (a : (Additive zHat.{u})ˣ) (x : zHat.{u}) :
     (continuousAutOfUnit a).symm x = x ^ᶻ (a⁻¹ : (Additive zHat.{u})ˣ) :=
@@ -128,10 +132,10 @@ private theorem unitsToContinuousAut_surjective :
   rw [← toMul_ofMul x, toMul_zpowHat, mul_comm, toMul_mul, toMul_ofMul,
     ← continuousAut_apply_eq_lift φ]
 
-/-- **Continuous automorphisms of the profinite integers.** Evaluation at the canonical
-generator identifies the continuous automorphism group of `TauCeti.zHat` with the units of its
-ring `Additive TauCeti.zHat`. The inverse sends a unit `a` to the profinite power map
-`x ↦ x ^ᶻ a`. -/
+/-- *Continuous automorphisms of the profinite integers.* Evaluation at the canonical
+generator identifies the continuous automorphism group of {name}`TauCeti.zHat` with the units of its
+ring {lean}`Additive TauCeti.zHat`. The inverse sends a unit $`a` to the profinite power map
+$`x \mapsto x^{a}`. -/
 noncomputable def continuousAutEquivUnits :
     ContinuousAut zHat.{u} ≃* (Additive zHat.{u})ˣ :=
   (MulEquiv.ofBijective unitsToContinuousAut

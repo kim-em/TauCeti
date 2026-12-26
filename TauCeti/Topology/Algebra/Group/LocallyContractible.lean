@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Homotopy.LocallyContractible
 import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local contractibility of groups is checked at the identity
@@ -15,9 +18,10 @@ import Mathlib.Topology.Homeomorph.Lemmas
 In a group whose multiplication is separately continuous, left translations are homeomorphisms
 carrying the neighbourhoods of the identity onto those of any other point. So such a group, for
 instance a topological group, is strongly locally contractible
-(`StronglyLocallyContractibleSpace`) as soon as every neighbourhood of the identity contains a
-contractible neighbourhood of the identity (`StronglyLocallyContractibleSpace.of_nhds_one`), and
-likewise for additive groups (`StronglyLocallyContractibleSpace.of_nhds_zero`).
+({name}`StronglyLocallyContractibleSpace`) as soon as every neighbourhood of the identity contains a
+contractible neighbourhood of the identity
+({forward}`StronglyLocallyContractibleSpace.of_nhds_one`), and likewise for additive groups
+({forward}`StronglyLocallyContractibleSpace.of_nhds_zero`).
 -/
 
 public section

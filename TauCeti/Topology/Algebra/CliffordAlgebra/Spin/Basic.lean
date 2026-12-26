@@ -12,77 +12,84 @@ public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology on Clifford Spin groups
 
-This file uses the canonical subtype topology on a Spin group inside a topological Clifford
-algebra. The surrounding Clifford algebra has its module topology from
-`TauCeti.Topology.Algebra.CliffordAlgebra.Basic`. A special orthogonal group in coordinates has the
-independently induced topology from `TauCeti.Topology.Algebra.QuadraticForm.SpecialOrthogonal`.
+This file uses the canonical subtype topology on a Spin group inside a topological Clifford algebra.
+The surrounding Clifford algebra has its module topology from
+{module}`TauCeti.Topology.Algebra.CliffordAlgebra.Basic`. A special orthogonal group in coordinates
+has the independently induced topology from
+{module}`TauCeti.Topology.Algebra.QuadraticForm.SpecialOrthogonal`.
 
-When `2` is invertible, the vector space has its module topology, and Clifford multiplication is
+When $`2` is invertible, the vector space has its module topology, and Clifford multiplication is
 continuous, the Spin action is jointly continuous by the explicit Clifford conjugation formula for
-`spinVectorAction`. Under the same hypotheses, this proves continuity of the Spin projection for a
-quadratic form on a finite coordinate space. In particular, this gives the topological-group bridge
-for the compact real double cover at signature `(n, 0)`. It makes no smoothness, compactness,
-connectedness, simple-connectivity, fibration, or universal-cover claim.
+{forward}`CliffordAlgebra.spinVectorAction`. Under the same hypotheses, this proves continuity of
+the Spin projection for a quadratic form on a finite coordinate space. In particular, this gives the
+topological-group bridge for the compact real double cover at signature $`(n, 0)`. It makes no
+smoothness, compactness, connectedness, simple-connectivity, fibration, or universal-cover claim.
 
 ## Continuity argument
 
-For `x : spinGroup Q` and a vector `v`, the public action equation gives
+For $`x : \operatorname{spinGroup}(Q)` and a vector $`v`, the public action equation gives
 
-`ι Q (spinVectorAction Q x v) = x * ι Q v * star x`.
+$`\iota(Q, \operatorname{spinVectorAction}(Q, x, v)) = x \cdot \iota(Q, v) \cdot \operatorname{star}(x)`.
 
-On the Spin group, `star x` is the inverse of `x`. The subtype coercion and Clifford star are
-continuous, so the right-hand side is jointly continuous in `x` and `v`. The continuous vector-part
-map `ιInv Q` is a left inverse to `ι Q`; applying it proves continuity of the Spin action.
+On the Spin group, $`\operatorname{star}(x)` is the inverse of $`x`. The subtype coercion and
+Clifford star are continuous, so the right-hand side is jointly continuous in $`x` and $`v`. The
+continuous vector-part map {name}`CliffordAlgebra.ιInv` applied to $`Q` is a left inverse to
+$`\iota Q`; applying it proves continuity of the Spin action.
 
-A map into matrices is continuous exactly when each matrix entry is continuous. The `(i, j)` entry
-of the standard matrix of the Spin action is the `i`th coordinate of the action on
-`Pi.single j 1`. The fixed-vector result therefore proves continuity into the independently
-topologized special orthogonal group.
+A map into matrices is continuous exactly when each matrix entry is continuous. The $`(i, j)` entry
+of the standard matrix of the Spin action is the $`i`th coordinate of the action on
+{name}`Pi.single` at $`j` with value $`1`. The fixed-vector result therefore proves continuity into
+the independently topologized special orthogonal group.
 
 ## Main results
 
-* `QuadraticMap.Isometry.continuous_spinGroupMap` proves continuity of the Spin-group map induced
-  by an isometry of quadratic spaces, and `QuadraticMap.IsometryEquiv.continuous_spinGroupEquiv`
-  that of the Spin-group equivalence induced by an isometric equivalence.
-* `QuadraticMap.IsometryEquiv.spinGroupContinuousMulEquiv` upgrades the latter to an isomorphism
-  of topological groups.
-* `QuadraticMap.Isometry.isEmbedding_spinGroupMap` restricts an embedding of the induced Clifford
-  map to the corresponding Spin groups.
-* `CliffordAlgebra.instIsTopologicalGroupSpinGroup` equips `spinGroup Q` with a topological
-  group structure for its canonical subtype topology.
-* `CliffordAlgebra.continuous_spinVectorAction` proves joint continuity of the Spin action when
-  `2` is invertible, the vector space has its module topology, and Clifford multiplication is
+* {forward}`QuadraticMap.Isometry.continuous_spinGroupMap` proves continuity of the Spin-group map
+  induced by an isometry of quadratic spaces, and
+  {forward}`QuadraticMap.IsometryEquiv.continuous_spinGroupEquiv` that of the Spin-group equivalence
+  induced by an isometric equivalence.
+* {forward}`QuadraticMap.IsometryEquiv.spinGroupContinuousMulEquiv` upgrades the latter to an
+  isomorphism of topological groups.
+* {forward}`QuadraticMap.Isometry.isEmbedding_spinGroupMap` restricts an embedding of the induced
+  Clifford map to the corresponding Spin groups.
+* {forward}`CliffordAlgebra.instIsTopologicalGroupSpinGroup` equips $`\operatorname{spinGroup}(Q)`
+  with a topological group structure for its canonical subtype topology.
+* {forward}`CliffordAlgebra.continuous_spinVectorAction` proves joint continuity of the Spin action
+  when $`2` is invertible, the vector space has its module topology, and Clifford multiplication is
   continuous.
-* `CliffordAlgebra.continuous_spinVectorAction_apply` proves fixed-vector continuity under the same
-  hypotheses.
-* `CliffordAlgebra.joined_of_coe_eq_prod_mul_ι_mul_prod` moves one factor of a Spin element
+* {forward}`CliffordAlgebra.continuous_spinVectorAction_apply` proves fixed-vector continuity under
+  the same hypotheses.
+* {forward}`CliffordAlgebra.joined_of_coe_eq_prod_mul_ι_mul_prod` moves one factor of a Spin element
   written as a product of vectors along a path in its level set.
-* `QuadraticForm.isClosed_spinVectorStabilizer` proves that every vector stabilizer is closed when
-  the vector space is T1, under the same hypotheses.
-* `CliffordAlgebra.continuous_spinToSpecialOrthogonal_pi` proves continuity of the Spin projection
-  for every quadratic form on a finite coordinate space with its module topology, continuous
-  Clifford multiplication, and `2` invertible.
-* `CliffordAlgebra.continuous_realCliffordSpinDoubleCoverZero_rightHom` specializes this result to
-  the projection field of the packaged compact real double cover.
-* `CliffordAlgebra.continuous_realCliffordSpinInclusion` proves continuity of the lower-rank
-  inclusion used in the compact stabilizer construction.
-* `CliffordAlgebra.isEmbedding_realCliffordSpinInclusion` strengthens this inclusion to a
+* {forward}`QuadraticForm.isClosed_spinVectorStabilizer` proves that every vector stabilizer is
+  closed when the vector space is T1, under the same hypotheses.
+* {forward}`CliffordAlgebra.continuous_spinToSpecialOrthogonal_pi` proves continuity of the Spin
+  projection for every quadratic form on a finite coordinate space with its module topology,
+  continuous Clifford multiplication, and $`2` invertible.
+* {forward}`CliffordAlgebra.continuous_realCliffordSpinDoubleCoverZero_rightHom` specializes this
+  result to the projection field of the packaged compact real double cover.
+* {forward}`CliffordAlgebra.continuous_realCliffordSpinInclusion` proves continuity of the
+  lower-rank inclusion used in the compact stabilizer construction.
+* {forward}`CliffordAlgebra.isEmbedding_realCliffordSpinInclusion` strengthens this inclusion to a
   topological embedding.
-* `CliffordAlgebra.isEmbedding_realCliffordSpinStabilizerInclusion` proves that the lower-rank
-  inclusion into the last-vector stabilizer is a topological embedding.
-* `CliffordAlgebra.isClosed_realCliffordSpinLastStabilizer` proves that this stabilizer is closed.
-* `CliffordAlgebra.continuous_realCliffordSpinStabilizerInclusion` proves continuity after
+* {forward}`CliffordAlgebra.isEmbedding_realCliffordSpinStabilizerInclusion` proves that the
+  lower-rank inclusion into the last-vector stabilizer is a topological embedding.
+* {forward}`CliffordAlgebra.isClosed_realCliffordSpinLastStabilizer` proves that this stabilizer is
+  closed.
+* {forward}`CliffordAlgebra.continuous_realCliffordSpinStabilizerInclusion` proves continuity after
   restricting the inclusion's codomain to the last-vector stabilizer.
-* `CliffordAlgebra.realCliffordSpinContinuousMulEquivLastStabilizer` identifies the lower-rank
-  Spin group with the full last-vector stabilizer as a topological group.
+* {forward}`CliffordAlgebra.realCliffordSpinContinuousMulEquivLastStabilizer` identifies the
+  lower-rank Spin group with the full last-vector stabilizer as a topological group.
 
 ## References
 
-H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §2.
+H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §2.
 -/
 
 public section
@@ -252,10 +259,11 @@ theorem continuous_spinToSpecialOrthogonal_pi [Invertible (2 : R)]
         (continuous_spinVectorAction_apply Q (Pi.single j 1))
   simpa only [MonoidHom.coe_comp] using h
 
-/-- **Moving one factor of a product of vectors.** Let a Spin element be a product
-`P₁ * ι b * P₂` of vectors whose norms multiply to one, with `P₁` and `P₂` products of vectors.
-Moving the factor `b` to `b'` along a path inside its level set `{v | Q v = Q b}` keeps the product
-in the Spin group, and so joins the element to `P₁ * ι b' * P₂`. -/
+/-- *Moving one factor of a product of vectors.* Let a Spin element be a product
+$`P_1 \cdot \iota(b) \cdot P_2` of vectors whose norms multiply to one, with $`P_1` and $`P_2`
+products of vectors. Moving the factor {lean}`b` to {lean}`b'` along a path inside its level set
+{lean}`{v | Q v = Q b}` keeps the product in the Spin group, and so joins the element to
+$`P_1 \cdot \iota(b') \cdot P_2`. -/
 theorem joined_of_coe_eq_prod_mul_ι_mul_prod [TopologicalSpace V] [IsModuleTopology R V]
     {Q : QuadraticForm R V} [ContinuousMul (CliffordAlgebra Q)] {l₁ l₂ : List V} {b b' : V}
     (hl : Even (l₁.length + l₂.length + 1)) (hQ : (l₁.map Q).prod * Q b * (l₂.map Q).prod = 1)
@@ -288,7 +296,9 @@ theorem continuous_realCliffordSpinDoubleCoverZero_rightHom (n : ℕ) [NeZero n]
   rw [realCliffordSpinDoubleCoverZero_rightHom]
   exact continuous_spinToSpecialOrthogonal_pi (realCliffordForm n 0)
 
-/-- The canonical inclusion `Spin(n) → Spin(n + 1)` is a topological embedding for every `n`. -/
+/-- The canonical inclusion $`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)` is a
+topological embedding for every {lean}`n`.
+-/
 theorem isEmbedding_realCliffordSpinInclusion (n : ℕ) :
     Topology.IsEmbedding (realCliffordSpinInclusion n) := by
   have hmap : Topology.IsEmbedding
@@ -299,14 +309,14 @@ theorem isEmbedding_realCliffordSpinInclusion (n : ℕ) :
   rw [realCliffordSpinInclusion_eq_spinGroupMap]
   exact (realCliffordSpinInclusionIsometry n).isEmbedding_spinGroupMap hmap
 
-/-- The lower-rank inclusion `Spin(n) → Spin(n + 1)` is continuous for the canonical real
-Clifford-algebra subtype topologies. -/
+/-- The lower-rank inclusion $`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)` is continuous
+for the canonical real Clifford-algebra subtype topologies. -/
 @[fun_prop]
 theorem continuous_realCliffordSpinInclusion (n : ℕ) :
     Continuous (realCliffordSpinInclusion n) :=
   (isEmbedding_realCliffordSpinInclusion n).continuous
 
-/-- The subgroup of `Spin(n + 1)` fixing the last coordinate vector is closed. -/
+/-- The subgroup of $`\operatorname{Spin}(n + 1)` fixing the last coordinate vector is closed. -/
 theorem isClosed_realCliffordSpinLastStabilizer (n : ℕ) :
     IsClosed (realCliffordSpinLastStabilizer n :
       Set (realCliffordSpinGroupZero (n + 1))) := by
@@ -315,8 +325,8 @@ theorem isClosed_realCliffordSpinLastStabilizer (n : ℕ) :
   ext x
   exact mem_realCliffordSpinLastStabilizer_iff
 
-/-- The canonical inclusion `Spin(n) → Spin(n + 1)`, restricted to the last-vector stabilizer, is
-a topological embedding. -/
+/-- The canonical inclusion $`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)`, restricted to
+the last-vector stabilizer, is a topological embedding. -/
 theorem isEmbedding_realCliffordSpinStabilizerInclusion (n : ℕ) :
     Topology.IsEmbedding (realCliffordSpinStabilizerInclusion n) := by
   convert (isEmbedding_realCliffordSpinInclusion n).codRestrict _
@@ -324,15 +334,15 @@ theorem isEmbedding_realCliffordSpinStabilizerInclusion (n : ℕ) :
   ext x
   exact congrArg Subtype.val (coe_realCliffordSpinStabilizerInclusion_apply n x)
 
-/-- The canonical inclusion `Spin(n) → Spin(n + 1)` is continuous after restricting its codomain
-to the last-vector stabilizer. -/
+/-- The canonical inclusion $`\operatorname{Spin}(n) \to \operatorname{Spin}(n + 1)` is continuous
+after restricting its codomain to the last-vector stabilizer. -/
 @[fun_prop]
 theorem continuous_realCliffordSpinStabilizerInclusion (n : ℕ) :
     Continuous (realCliffordSpinStabilizerInclusion n) :=
   (isEmbedding_realCliffordSpinStabilizerInclusion n).continuous
 
-/-- For positive `n`, the lower-rank compact Spin group is isomorphic as a topological group to
-the full last-vector stabilizer in `Spin(n + 1)`. -/
+/-- For positive {lean}`n`, the lower-rank compact Spin group is isomorphic as a topological group
+to the full last-vector stabilizer in $`\operatorname{Spin}(n + 1)`. -/
 noncomputable def realCliffordSpinContinuousMulEquivLastStabilizer
     (n : ℕ) [NeZero n] :
     realCliffordSpinGroupZero n ≃ₜ* realCliffordSpinLastStabilizer n :=

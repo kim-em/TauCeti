@@ -8,30 +8,35 @@ module
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Basic
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Covering.Basic
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Rotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous lift obstructions for the compact real Spin double cover
 
 Using path-lifting uniqueness along the Spin covering map
-`CliffordAlgebra.isCoveringMap_spinToSpecialOrthogonal_realCliffordForm_zero` and the explicit
-rotation path from `1` to `-1` in `Spin(n + 2)`
-(`CliffordAlgebra.joined_one_negOne_realCliffordSpinGroupZero_add_two`),
-any map `φ : SO(n + 2) → SO(N)` covered by a continuous map `ψ : Spin(n + 2) → Spin(N)` with
-`ψ (-1) ≠ ψ 1` admits no continuous lift `SO(n + 2) → Spin(N)`. In particular, the Spin double
-cover `Spin(n + 2) → SO(n + 2)` admits no continuous section.
+{name}`CliffordAlgebra.isCoveringMap_spinToSpecialOrthogonal_realCliffordForm_zero` and the explicit
+rotation path from $`1` to $`-1` in $`\operatorname{Spin}(n + 2)`
+({name}`CliffordAlgebra.joined_one_negOne_realCliffordSpinGroupZero_add_two`), any map
+$`\varphi : \operatorname{SO}(n + 2) \to \operatorname{SO}(N)` covered by a continuous map
+$`\psi : \operatorname{Spin}(n + 2) \to \operatorname{Spin}(N)` with $`\psi (-1) \ne \psi 1` admits
+no continuous lift $`\operatorname{SO}(n + 2) \to \operatorname{Spin}(N)`. In particular, the Spin
+double cover $`\operatorname{Spin}(n + 2) \to \operatorname{SO}(n + 2)` admits no continuous
+section.
 
 ## Main results
 
-* `TauCeti.not_exists_continuous_lift_of_spinLift_ne`: general Spin-lift obstruction in rank `≥ 2`
-  from a continuous cover `ψ` separating `-1` and `1`.
-* `TauCeti.not_exists_continuous_lift_of_spinLift_monoidHom`: homomorphic specialization when `ψ`
-  is a continuous homomorphism sending `-1` to `-1`.
-* `TauCeti.not_exists_continuous_section_realCliffordSpin`: non-existence of a continuous section
-  of `Spin(n + 2) → SO(n + 2)`.
+* {forward}`TauCeti.not_exists_continuous_lift_of_spinLift_ne`: general Spin-lift obstruction in
+  rank $`\ge 2` from a continuous cover $`\psi` separating $`-1` and $`1`.
+* {forward}`TauCeti.not_exists_continuous_lift_of_spinLift_monoidHom`: homomorphic specialization
+  when $`\psi` is a continuous homomorphism sending $`-1` to $`-1`.
+* {forward}`TauCeti.not_exists_continuous_section_realCliffordSpin`: non-existence of a continuous
+  section of $`\operatorname{Spin}(n + 2) \to \operatorname{SO}(n + 2)`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section
@@ -42,9 +47,10 @@ open _root_.CliffordAlgebra
 
 noncomputable section
 
-/-- **General Spin-lift obstruction in rank `≥ 2`**: if a map `φ : SO(n + 2) → SO(N)` is covered by
-a continuous map `ψ : Spin(n + 2) → Spin(N)` satisfying `ψ (-1) ≠ ψ 1`, then `φ` admits no
-continuous lift `SO(n + 2) → Spin(N)`. -/
+/-- *General Spin-lift obstruction in rank $`\ge 2`*: if a map
+$`\varphi : \operatorname{SO}(n + 2) \to \operatorname{SO}(N)` is covered by a continuous map
+$`\psi : \operatorname{Spin}(n + 2) \to \operatorname{Spin}(N)` satisfying $`\psi (-1) \ne \psi 1`,
+then {lean}`φ` admits no continuous lift $`\operatorname{SO}(n + 2) \to \operatorname{Spin}(N)`. -/
 theorem not_exists_continuous_lift_of_spinLift_ne {n N : ℕ}
     {φ : QuadraticMap.specialOrthogonalGroup (realCliffordForm (n + 2) 0) →
       QuadraticMap.specialOrthogonalGroup (realCliffordForm N 0)}
@@ -81,9 +87,11 @@ theorem not_exists_continuous_lift_of_spinLift_ne {n N : ℕ}
     inv_mul_cancel, mul_one] at h1
   exact hψ_ne h1.symm
 
-/-- **Homomorphic Spin-lift obstruction in rank `≥ 2`**: if a map `φ : SO(n + 2) → SO(N)` is
-covered by a continuous homomorphism `ψ : Spin(n + 2) →* Spin(N)` sending `-1` to `-1`, then `φ`
-admits no continuous lift `SO(n + 2) → Spin(N)`. -/
+/-- *Homomorphic Spin-lift obstruction in rank $`\ge 2`*: if a map
+$`\varphi : \operatorname{SO}(n + 2) \to \operatorname{SO}(N)` is covered by a continuous
+homomorphism {lean}`ψ` from $`\operatorname{Spin}(n + 2)` to $`\operatorname{Spin}(N)` sending $`-1`
+to $`-1`, then {lean}`φ` admits no continuous lift
+$`\operatorname{SO}(n + 2) \to \operatorname{Spin}(N)`. -/
 theorem not_exists_continuous_lift_of_spinLift_monoidHom {n N : ℕ} [NeZero N]
     {φ : QuadraticMap.specialOrthogonalGroup (realCliffordForm (n + 2) 0) →
       QuadraticMap.specialOrthogonalGroup (realCliffordForm N 0)}
@@ -101,7 +109,8 @@ theorem not_exists_continuous_lift_of_spinLift_monoidHom {n N : ℕ} [NeZero N]
     rw [hψ_negOne, map_one]
     exact spinGroup.negOne_ne_one _ _
 
-/-- **The Spin double cover `Spin(n + 2) → SO(n + 2)` has no continuous section.** -/
+/-- *The Spin double cover $`\operatorname{Spin}(n + 2) \to \operatorname{SO}(n + 2)` has no
+continuous section.* -/
 theorem not_exists_continuous_section_realCliffordSpin (n : ℕ) :
     ¬ ∃ f : QuadraticMap.specialOrthogonalGroup (realCliffordForm (n + 2) 0) →
         realCliffordSpinGroupZero (n + 2),

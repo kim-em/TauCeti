@@ -12,41 +12,50 @@ public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
 import TauCeti.Algebra.Module.CharacterModule
 import TauCeti.Algebra.Module.CharacterModule.Range
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homomorphisms with open kernel and compact `ℚ/ℤ`-character evaluation
+# Homomorphisms with open kernel and compact $`\mathbb{Q}/\mathbb{Z}`-character evaluation
 
-For a group `G` with separately continuous multiplication and a commutative group `A`, the
-homomorphisms `χ : G →* A` whose kernel is open form a subgroup `TauCeti.openKerHom G A`.
-When `G` is compact, every finitely generated subgroup of `openKerHom G A` is finite
-(via `TauCeti.Group.IsLocallyFinite`), and every homomorphism from the open-kernel
-`ℚ/ℤ`-characters `openKerHom G (Multiplicative (AddCircle (1 : ℚ)))` to `ℚ/ℤ` is evaluation at a
-point of `G` (`TauCeti.exists_forall_openKerHom_apply_eq`).
-Over a nonarchimedean group `G`, open-kernel
-`ℚ/ℤ`-characters separate points from closed kernels of homomorphisms into commutative groups
-(`MonoidHom.exists_isOpen_ker_apply_ne_one_of_notMem_ker`).
+For a group $`G` with separately continuous multiplication and a commutative group $`A`, the
+homomorphisms $`\chi` from $`G` to $`A` whose kernel is open form a subgroup
+{name}`TauCeti.openKerHom`, written $`\operatorname{openKerHom}(G, A)`. When $`G` is compact, every
+finitely generated subgroup of $`\operatorname{openKerHom}(G, A)` is finite (via
+{name}`TauCeti.Group.IsLocallyFinite`), and every homomorphism from the open-kernel
+$`\mathbb{Q}/\mathbb{Z}`-characters {name}`TauCeti.openKerHom` of $`G` and
+{lean}`Multiplicative (AddCircle (1 : ℚ))` to $`\mathbb{Q}/\mathbb{Z}` is evaluation at a point of
+$`G` ({forward}`TauCeti.exists_forall_openKerHom_apply_eq`). Over a nonarchimedean group $`G`,
+open-kernel $`\mathbb{Q}/\mathbb{Z}`-characters separate points from closed kernels of homomorphisms
+into commutative groups ({forward}`MonoidHom.exists_isOpen_ker_apply_ne_one_of_notMem_ker`).
 
 ## Main definitions and results
 
-* `TauCeti.openKerHom` and `TauCeti.mem_openKerHom`: the subgroup of homomorphisms `G →* A` with
-  open kernel.
-* The `TauCeti.Group.IsLocallyFinite` instance makes finitely generated subgroups finite.
-* `TauCeti.exists_forall_openKerHom_apply_eq`: for a compact group `G`, every homomorphism from
-  the open-kernel `ℚ/ℤ`-characters of `G` to `ℚ/ℤ` is evaluation at a point of `G`.
-* `MonoidHom.exists_isOpen_ker_apply_ne_one_of_notMem_ker`: in a nonarchimedean group `G`,
-  open-kernel `ℚ/ℤ`-characters separate points from closed kernels of homomorphisms into
-  commutative groups.
+* {name}`TauCeti.openKerHom` and {name}`TauCeti.mem_openKerHom`: the subgroup of homomorphisms
+  from $`G` to $`A` with open kernel.
+* The {name}`TauCeti.Group.IsLocallyFinite` instance makes finitely generated subgroups finite.
+* {forward}`TauCeti.exists_forall_openKerHom_apply_eq`: for a compact group $`G`, every homomorphism
+  from the open-kernel $`\mathbb{Q}/\mathbb{Z}`-characters of $`G` to $`\mathbb{Q}/\mathbb{Z}` is
+  evaluation at a point of $`G`.
+* {forward}`MonoidHom.exists_isOpen_ker_apply_ne_one_of_notMem_ker`: in a nonarchimedean group $`G`,
+  open-kernel $`\mathbb{Q}/\mathbb{Z}`-characters separate points from closed kernels of
+  homomorphisms into commutative groups.
 
 ## Provenance
 
-Adapted from `New.QZChar.exists_apply_ne_zero_of_notMem_ker`,
-`New.QZChar.exists_eval_eq_on_finset`, and `New.QZChar.exists_eval_eq` in
-`src/Lib/General/Groups/ProfiniteCharacters.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma that a character is nonzero at a point outside a kernel, the
+source's lemma on evaluation over a finite set, and the source's lemma that such homomorphisms are
+evaluations in [src/Lib/General/Groups/ProfiniteCharacters.lean][ProfiniteCharacters] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, 2nd ed., Springer, 2010, §2.9.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, 2nd ed., Springer, 2010, §2.9.
+
+[ProfiniteCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Groups/ProfiniteCharacters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -55,9 +64,9 @@ open Subgroup QuotientGroup MonoidHom
 
 namespace MonoidHom
 
-/-- In a nonarchimedean group `G`, if `f : G →* C` is a homomorphism into a commutative group with
-closed kernel and `σ ∉ f.ker`, then some open-kernel `ℚ/ℤ`-character vanishes on `f.ker` and is
-nontrivial at `σ`. -/
+/-- In a nonarchimedean group {lean}`G`, if {lean}`f : G →* C` is a homomorphism into a commutative
+group with closed kernel and {lean}`σ ∉ f.ker`, then some open-kernel
+$`\mathbb{Q}/\mathbb{Z}`-character vanishes on {lean}`f.ker` and is nontrivial at {lean}`σ`. -/
 theorem exists_isOpen_ker_apply_ne_one_of_notMem_ker {G C : Type*} [Group G] [TopologicalSpace G]
     [NonarchimedeanGroup G] [CommGroup C] (f : G →* C) (σ : G) (hf : IsClosed (f.ker : Set G))
     (hσ : σ ∉ f.ker) :
@@ -96,8 +105,9 @@ section CompactEval
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G] [CompactSpace G]
 
-/-- For a compact group `G`, every homomorphism from the open-kernel `ℚ/ℤ`-characters of `G` to
-`ℚ/ℤ` agrees with evaluation at some point of `G`. -/
+/-- For a compact group {lean}`G`, every homomorphism from the open-kernel
+$`\mathbb{Q}/\mathbb{Z}`-characters of {lean}`G` to $`\mathbb{Q}/\mathbb{Z}` agrees with evaluation
+at some point of {lean}`G`. -/
 theorem exists_forall_openKerHom_apply_eq
     (t : openKerHom G (Multiplicative (AddCircle (1 : ℚ))) →* Multiplicative (AddCircle (1 : ℚ))) :
     ∃ g : G, ∀ χ : openKerHom G (Multiplicative (AddCircle (1 : ℚ))), χ.val g = t χ := by

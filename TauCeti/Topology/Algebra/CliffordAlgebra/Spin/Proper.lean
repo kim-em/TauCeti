@@ -17,23 +17,27 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Real
 import TauCeti.LinearAlgebra.QuadraticForm.Representation
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Spin projection is proper over a local field
 
-Let `Q` be a nondegenerate quadratic form on a finite-dimensional space over a locally compact
-nontrivially normed field `K` in which `2` is invertible, such as `ℝ` or `ℚ_p`. The projections
-from the Spin group to the orthogonal and special orthogonal groups are proper maps for the
-canonical topologies. Consequently the Spin group is compact exactly when `Q` is anisotropic.
+Let $`Q` be a nondegenerate quadratic form on a finite-dimensional space over a locally compact
+nontrivially normed field $`K` in which $`2` is invertible, such as $`\mathbb{R}` or
+$`\mathbb{Q}_p`. The projections from the Spin group to the orthogonal and special orthogonal groups
+are proper maps for the canonical topologies. Consequently the Spin group is compact exactly when
+$`Q` is anisotropic.
 
-Properness is not a formal consequence of having a continuous homomorphism with finite kernel,
-so the proof goes through the Lipschitz group. The vector representation of the Lipschitz group is
-an open surjection onto `O(Q)` from a locally compact group, so every compact set of isometries is
-contained in the image of a compact set `L` of Lipschitz elements. A Spin element `x` lying over
-that compact set differs from some `y ∈ L` by a scalar `c`, since the kernel of the vector
-representation consists of the scalars. Comparing Clifford norms gives `1 = c ^ 2 * N y`, and
-`N y` stays away from zero on `L`, so `c` is bounded. Hence `x` lies in the compact set of scalar
-multiples `c • y` with `c` bounded and `y ∈ L`, and the Spin group is closed.
+Properness is not a formal consequence of having a continuous homomorphism with finite kernel, so
+the proof goes through the Lipschitz group. The vector representation of the Lipschitz group is an
+open surjection onto $`O(Q)` from a locally compact group, so every compact set of isometries is
+contained in the image of a compact set $`L` of Lipschitz elements. A Spin element $`x` lying over
+that compact set differs from some $`y \in L` by a scalar $`c`, since the kernel of the vector
+representation consists of the scalars. Comparing Clifford norms gives $`1 = c^2 \cdot N(y)`, and
+$`N(y)` stays away from zero on $`L`, so $`c` is bounded. Hence $`x` lies in the compact set of
+scalar multiples $`c \cdot y` with $`c` bounded and $`y \in L`, and the Spin group is closed.
 
 For the compactness criterion, an anisotropic form has a compact orthogonal group, whose preimage
 is the whole Spin group. An isotropic form has a hyperbolic pair, and the split torus element at
@@ -42,24 +46,25 @@ form an unbounded family. This direction holds over any nontrivially normed fiel
 
 ## Main results
 
-* `CliffordAlgebra.isCompact_preimage_spinToOrthogonal`: compact sets of isometries have compact
-  preimages in the Spin group.
-* `CliffordAlgebra.isProperMap_spinToOrthogonal`: the projection from Spin to `O(Q)` is proper.
-* `CliffordAlgebra.isProperMap_spinToSpecialOrthogonal`: the projection from Spin to `SO(Q)` is
+* {forward}`CliffordAlgebra.isCompact_preimage_spinToOrthogonal`: compact sets of isometries have
+  compact preimages in the Spin group.
+* {forward}`CliffordAlgebra.isProperMap_spinToOrthogonal`: the projection from Spin to $`O(Q)` is
   proper.
-* `CliffordAlgebra.not_isCompact_spinGroup`: the Spin group of an isotropic nondegenerate form is
-  not compact.
-* `CliffordAlgebra.isCompact_spinGroup_iff`: the Spin group of a nondegenerate form is compact
-  exactly when the form is anisotropic.
-* `CliffordAlgebra.isCompact_spinGroup_iff_posDef_or_negDef`: over `ℝ`, the Spin group of a
-  nondegenerate form is compact exactly when the form is positive or negative definite.
-* `CliffordAlgebra.compactSpace_spinGroup_of_posDef_or_negDef`: over `ℝ`, the Spin group of a
-  positive- or negative-definite form is a compact space.
+* {forward}`CliffordAlgebra.isProperMap_spinToSpecialOrthogonal`: the projection from Spin to
+  $`\operatorname{SO}(Q)` is proper.
+* {forward}`CliffordAlgebra.not_isCompact_spinGroup`: the Spin group of an isotropic nondegenerate
+  form is not compact.
+* {forward}`CliffordAlgebra.isCompact_spinGroup_iff`: the Spin group of a nondegenerate form is
+  compact exactly when the form is anisotropic.
+* {forward}`CliffordAlgebra.isCompact_spinGroup_iff_posDef_or_negDef`: over $`\mathbb{R}`, the Spin
+  group of a nondegenerate form is compact exactly when the form is positive or negative definite.
+* {forward}`CliffordAlgebra.compactSpace_spinGroup_of_posDef_or_negDef`: over $`\mathbb{R}`, the
+  Spin group of a positive- or negative-definite form is a compact space.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §55.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §55.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 -/
 
 public section
@@ -75,8 +80,8 @@ section Noncompact
 variable {K V : Type*} [NontriviallyNormedField K] [Invertible (2 : K)] [AddCommGroup V]
   [Module K V] [FiniteDimensional K V] (Q : QuadraticForm K V)
 
-/-- **The Spin group of an isotropic form is not compact.** For an isotropic nondegenerate
-quadratic form on a finite-dimensional space over a nontrivially normed field in which `2` is
+/-- *The Spin group of an isotropic form is not compact.* For an isotropic nondegenerate
+quadratic form on a finite-dimensional space over a nontrivially normed field in which $`2` is
 invertible, the Spin group is not a compact subset of the Clifford algebra. -/
 theorem not_isCompact_spinGroup (hQ : Q.Nondegenerate) (hiso : ¬Q.Anisotropic) :
     ¬IsCompact (spinGroup Q : Set (CliffordAlgebra Q)) := by
@@ -107,8 +112,8 @@ end Noncompact
 variable {K V : Type*} [NontriviallyNormedField K] [WeaklyLocallyCompactSpace K]
   [Invertible (2 : K)] [AddCommGroup V] [Module K V] [FiniteDimensional K V] (Q : QuadraticForm K V)
 
-/-- **Compact sets of isometries have compact preimages in Spin.** For a nondegenerate quadratic
-form on a finite-dimensional space over a locally compact nontrivially normed field in which `2`
+/-- *Compact sets of isometries have compact preimages in Spin.* For a nondegenerate quadratic
+form on a finite-dimensional space over a locally compact nontrivially normed field in which $`2`
 is invertible, the preimage in the Spin group of a compact set of isometries is compact. -/
 theorem isCompact_preimage_spinToOrthogonal (hQ : Q.Nondegenerate)
     {C : Set (QuadraticMap.orthogonalGroup Q)} (hC : IsCompact C) :
@@ -159,18 +164,18 @@ theorem isCompact_preimage_spinToOrthogonal (hQ : Q.Nondegenerate)
   rw [hemb.isCompact_iff]
   exact hS.of_isClosed_subset (hemb.isClosedMap _ (hC.isClosed.preimage (by fun_prop))) hsub
 
-/-- **The Spin projection to `O(Q)` is proper.** For a nondegenerate quadratic form on a
-finite-dimensional space over a locally compact nontrivially normed field in which `2` is
-invertible, such as `ℝ` or `ℚ_p`, the projection from the Spin group to the orthogonal group is a
-proper map. -/
+/-- *The Spin projection to $`O(Q)` is proper.* For a nondegenerate quadratic form on a
+finite-dimensional space over a locally compact nontrivially normed field in which $`2` is
+invertible, such as $`\mathbb{R}` or $`\mathbb{Q}_p`, the projection from the Spin group to the
+orthogonal group is a proper map. -/
 theorem isProperMap_spinToOrthogonal (hQ : Q.Nondegenerate) :
     IsProperMap (spinToOrthogonal Q) :=
   isProperMap_iff_isCompact_preimage.mpr
     ⟨by fun_prop, fun _ hC => isCompact_preimage_spinToOrthogonal Q hQ hC⟩
 
-/-- **The Spin projection to `SO(Q)` is proper.** Under the hypotheses of
-`isProperMap_spinToOrthogonal`, the projection from the Spin group to the special orthogonal group
-is a proper map. -/
+/-- *The Spin projection to $`\operatorname{SO}(Q)` is proper.* Under the hypotheses of
+{name}`isProperMap_spinToOrthogonal`, the projection from the Spin group to the special orthogonal
+group is a proper map. -/
 theorem isProperMap_spinToSpecialOrthogonal (hQ : Q.Nondegenerate) :
     IsProperMap (spinToSpecialOrthogonal Q) := by
   have h : QuadraticMap.specialOrthogonalToOrthogonal Q ∘ spinToSpecialOrthogonal Q =
@@ -180,9 +185,9 @@ theorem isProperMap_spinToSpecialOrthogonal (hQ : Q.Nondegenerate) :
     (_root_.QuadraticMap.continuous_specialOrthogonalToOrthogonal Q)
     (h ▸ isProperMap_spinToOrthogonal Q hQ)
 
-/-- **Compactness of the Spin group.** For a nondegenerate quadratic form on a finite-dimensional
-space over a locally compact nontrivially normed field in which `2` is invertible, such as `ℝ` or
-`ℚ_p`, the Spin group is compact exactly when the form is anisotropic. -/
+/-- *Compactness of the Spin group.* For a nondegenerate quadratic form on a finite-dimensional
+space over a locally compact nontrivially normed field in which $`2` is invertible, such as
+$`\mathbb{R}` or $`\mathbb{Q}_p`, the Spin group is compact exactly when the form is anisotropic. -/
 theorem isCompact_spinGroup_iff (hQ : Q.Nondegenerate) :
     IsCompact (spinGroup Q : Set (CliffordAlgebra Q)) ↔ Q.Anisotropic := by
   refine ⟨fun h => by_contra fun hiso => not_isCompact_spinGroup Q hQ hiso h, fun hani => ?_⟩
@@ -194,7 +199,7 @@ theorem isCompact_spinGroup_iff (hQ : Q.Nondegenerate) :
     Subtype.range_coe] at this
   exact this
 
-/-- **Compactness of a real Spin group.** The Spin group of a nondegenerate quadratic form on a
+/-- *Compactness of a real Spin group.* The Spin group of a nondegenerate quadratic form on a
 finite-dimensional real vector space is compact exactly when the form is positive or negative
 definite. This includes dimension zero, where both sides hold. -/
 theorem isCompact_spinGroup_iff_posDef_or_negDef {W : Type*} [AddCommGroup W] [Module ℝ W]

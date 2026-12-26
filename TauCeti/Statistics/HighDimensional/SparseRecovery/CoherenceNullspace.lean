@@ -7,38 +7,42 @@ module
 
 public import TauCeti.Analysis.Matrix.Coherence
 public import TauCeti.Statistics.HighDimensional.SparseRecovery.StableNullspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basis pursuit under the coherence condition
 
-Let `μ₁` be the `ℓ¹`-coherence function of a real matrix `A` with columns `a_j`. If
-`μ₁(s) + μ₁(s - 1) < ‖a_j‖²` for every `j` in a set `S` of at most `s` columns, then `A` has the
-restricted nullspace property with respect to `S`. For unit columns the condition reads
-`μ₁(s) + μ₁(s - 1) < 1`, and it makes every `s`-sparse vector `x` the unique basis pursuit
-solution for its measurements `y = A x`.
+Let $`\mu_1` be the $`\mathcal{l}^1`-coherence function of a real matrix $`A` with columns $`a_j`.
+If $`\mu_1(s) + \mu_1(s - 1) < \|a_j\|^2` for every $`j` in a set $`S` of at most $`s` columns, then
+$`A` has the restricted nullspace property with respect to $`S`. For unit columns the condition
+reads $`\mu_1(s) + \mu_1(s - 1) < 1`, and it makes every $`s`-sparse vector $`x` the unique basis
+pursuit solution for its measurements $`y = A x`.
 
-The argument expands `⟪a_i, A v⟫ = 0` for `v` in the kernel and `i ∈ S`, which bounds
-`‖a_i‖² |v_i|` by a weighted sum of the other entries of `v`, and sums over `i ∈ S`: an entry
-`v_j` is counted with total weight at most `μ₁(s - 1)` if `j ∈ S`, and at most `μ₁(s)` if not.
-For unit columns this is the stable null space property with the explicit constant
-`μ₁(s) / (1 - μ₁(s - 1))`.
+The argument expands $`\langle a_i, A v \rangle = 0` for $`v` in the kernel and $`i \in S`, which
+bounds $`\|a_i\|^2 |v_i|` by a weighted sum of the other entries of $`v`, and sums over $`i \in S`:
+an entry $`v_j` is counted with total weight at most $`\mu_1(s - 1)` if $`j \in S`, and at most
+$`\mu_1(s)` if not. For unit columns this is the stable null space property with the explicit
+constant $`\mu_1(s) / (1 - \mu_1(s - 1))`.
 
 ## Main results
 
-* `Matrix.sum_norm_designCol_sq_mul_abs_le_coherenceFunction`: for a kernel vector `v` and a set
-  `S` of at most `s` indices, `∑_{i ∈ S} ‖a_i‖² |v_i| ≤ μ₁(s - 1) ‖v_S‖₁ + μ₁(s) ‖v_{Sᶜ}‖₁`.
-* `Matrix.one_sub_coherenceFunction_mul_restrictedL1Norm_le`,
-  `Matrix.hasStableNullspace_of_coherenceFunction`: for unit columns,
-  `(1 - μ₁(s - 1)) ‖v_S‖₁ ≤ μ₁(s) ‖v_{Sᶜ}‖₁`, which is the stable null space property with
-  constant `μ₁(s) / (1 - μ₁(s - 1))` when `μ₁(s - 1) < 1`.
-* `Matrix.hasRestrictedNullspace_of_coherenceFunction`: the restricted nullspace property from the
-  coherence condition, for columns of arbitrary norms.
-* `Matrix.isBasisPursuitSolution_iff_of_coherenceFunction`: exact recovery of `s`-sparse vectors
-  by basis pursuit, for unit columns.
+* {forward}`Matrix.sum_norm_designCol_sq_mul_abs_le_coherenceFunction`: for a kernel vector $`v` and
+  a set $`S` of at most $`s` indices,
+  $`\sum_{i \in S} \|a_i\|^2 |v_i| \le \mu_1(s - 1) \|v_S\|_1 + \mu_1(s) \|v_{S^c}\|_1`.
+* {forward}`Matrix.one_sub_coherenceFunction_mul_restrictedL1Norm_le`,
+  {forward}`Matrix.hasStableNullspace_of_coherenceFunction`: for unit columns,
+  $`(1 - \mu_1(s - 1)) \|v_S\|_1 \le \mu_1(s) \|v_{S^c}\|_1`, which is the stable null space
+  property with constant $`\mu_1(s) / (1 - \mu_1(s - 1))` when $`\mu_1(s - 1) < 1`.
+* {forward}`Matrix.hasRestrictedNullspace_of_coherenceFunction`: the restricted nullspace property
+  from the coherence condition, for columns of arbitrary norms.
+* {forward}`Matrix.isBasisPursuitSolution_iff_of_coherenceFunction`: exact recovery of $`s`-sparse
+  vectors by basis pursuit, for unit columns.
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Applied and
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Applied and
   Numerical Harmonic Analysis, Birkhäuser, 2013, Theorem 5.15, p. 124.
 -/
 
@@ -53,8 +57,8 @@ namespace Matrix
 
 variable {m ι : Type*} [Fintype m] [Fintype ι] [DecidableEq ι]
 
-/-- For `v` in the kernel of `A`, the entry `v_i` weighted by `‖a_i‖²` is at most the sum of the
-other entries weighted by the correlations of their columns with `a_i`. -/
+/-- For {lean}`v` in the kernel of {lean}`A`, the entry $`v_i` weighted by $`\|a_i\|^2` is at most
+the sum of the other entries weighted by the correlations of their columns with $`a_i`. -/
 private theorem norm_designCol_sq_mul_abs_le {A : Matrix m ι ℝ} {v : EuclideanSpace ℝ ι}
     (hv : toEuclideanLin A v = 0) (i : ι) :
     ‖A.designCol i‖ ^ 2 * |v i| ≤
@@ -71,9 +75,9 @@ private theorem norm_designCol_sq_mul_abs_le {A : Matrix m ι ℝ} {v : Euclidea
     _ ≤ ∑ j ∈ univ.erase i, |⟪A.designCol j, A.designCol i⟫ * v j| := abs_sum_le_sum_abs _ _
     _ = _ := by simp only [abs_mul, Real.norm_eq_abs]
 
-/-- For `v` in the kernel of `A` and a set `S` of at most `s` indices, the entries of `v` on `S`
-weighted by the squared column norms satisfy
-`∑_{i ∈ S} ‖a_i‖² |v_i| ≤ μ₁(s - 1) ‖v_S‖₁ + μ₁(s) ‖v_{Sᶜ}‖₁`. -/
+/-- For {lean}`v` in the kernel of {lean}`A` and a set {lean}`S` of at most {lean}`s` indices, the
+entries of {lean}`v` on {lean}`S` weighted by the squared column norms satisfy
+$`\sum_{i \in S} \|a_i\|^2 |v_i| \le \mu_1(s - 1) \|v_S\|_1 + \mu_1(s) \|v_{S^c}\|_1`. -/
 theorem sum_norm_designCol_sq_mul_abs_le_coherenceFunction {A : Matrix m ι ℝ} {s : ℕ}
     {S : Finset ι} (hS : S.card ≤ s) {v : EuclideanSpace ℝ ι} (hv : toEuclideanLin A v = 0) :
     ∑ i ∈ S, ‖A.designCol i‖ ^ 2 * |v i| ≤
@@ -101,8 +105,8 @@ theorem sum_norm_designCol_sq_mul_abs_le_coherenceFunction {A : Matrix m ι ℝ}
         gcongr with j hj j hj
         exacts [hin j hj, hout j hj]
 
-/-- For a kernel vector `v` of `A` and a set `S` of at most `s` unit columns,
-`(1 - μ₁(s - 1)) ‖v_S‖₁ ≤ μ₁(s) ‖v_{Sᶜ}‖₁`. -/
+/-- For a kernel vector {lean}`v` of {lean}`A` and a set {lean}`S` of at most {lean}`s` unit
+columns, $`(1 - \mu_1(s - 1)) \|v_S\|_1 \le \mu_1(s) \|v_{S^c}\|_1`. -/
 theorem one_sub_coherenceFunction_mul_restrictedL1Norm_le {A : Matrix m ι ℝ} {s : ℕ}
     {S : Finset ι} (hcol : ∀ j ∈ S, ‖A.designCol j‖ = 1) (hS : S.card ≤ s)
     {v : EuclideanSpace ℝ ι} (hv : toEuclideanLin A v = 0) :
@@ -113,8 +117,8 @@ theorem one_sub_coherenceFunction_mul_restrictedL1Norm_le {A : Matrix m ι ℝ} 
     exact sum_congr rfl fun i hi ↦ by rw [hcol i hi, one_pow, one_mul]
   linarith [sum_norm_designCol_sq_mul_abs_le_coherenceFunction hS hv]
 
-/-- For a set `S` of at most `s` unit columns with `μ₁(s - 1) < 1`, `A` has the stable null
-space property for `S` with constant `μ₁(s) / (1 - μ₁(s - 1))`. -/
+/-- For a set {lean}`S` of at most {lean}`s` unit columns with $`\mu_1(s - 1) < 1`, {lean}`A` has
+the stable null space property for {lean}`S` with constant $`\mu_1(s) / (1 - \mu_1(s - 1))`. -/
 theorem hasStableNullspace_of_coherenceFunction {A : Matrix m ι ℝ} {s : ℕ} {S : Finset ι}
     (hcol : ∀ j ∈ S, ‖A.designCol j‖ = 1) (hS : S.card ≤ s)
     (hμ : A.coherenceFunction (s - 1) < 1) :
@@ -123,9 +127,10 @@ theorem hasStableNullspace_of_coherenceFunction {A : Matrix m ι ℝ} {s : ℕ} 
     rw [div_mul_eq_mul_div, le_div_iff₀ (sub_pos.2 hμ), mul_comm]
     exact one_sub_coherenceFunction_mul_restrictedL1Norm_le hcol hS hv
 
-/-- **The nullspace property from the coherence condition**: if `S` has at most `s` elements and
-`μ₁(s) + μ₁(s - 1) < ‖a_j‖²` for every `j ∈ S`, then `A` has the restricted nullspace property
-with respect to `S`. The columns are not required to be normalized. -/
+/-- *The nullspace property from the coherence condition*: if {lean}`S` has at most {lean}`s`
+elements and $`\mu_1(s) + \mu_1(s - 1) < \|a_j\|^2` for every $`j \in S`, then {lean}`A` has the
+restricted nullspace property with respect to {lean}`S`. The columns are not required to be
+normalized. -/
 theorem hasRestrictedNullspace_of_coherenceFunction {A : Matrix m ι ℝ} {s : ℕ} {S : Finset ι}
     (hS : S.card ≤ s)
     (h : ∀ j ∈ S, A.coherenceFunction s + A.coherenceFunction (s - 1) < ‖A.designCol j‖ ^ 2) :
@@ -146,9 +151,9 @@ theorem hasRestrictedNullspace_of_coherenceFunction {A : Matrix m ι ℝ} {s : �
   by_contra hne
   exact (restrictedL1Norm_pos_of_compl_le hne (by rwa [one_mul])).ne' hzero
 
-/-- **Basis pursuit under the coherence condition** (Foucart–Rauhut, Theorem 5.15): if the columns
-of `A` are unit vectors and `μ₁(s) + μ₁(s - 1) < 1`, then every `s`-sparse vector `x` is the unique
-basis pursuit solution for its measurements `A x`. -/
+/-- *Basis pursuit under the coherence condition* (Foucart–Rauhut, Theorem 5.15): if the columns of
+{lean}`A` are unit vectors and $`\mu_1(s) + \mu_1(s - 1) < 1`, then every {lean}`s`-sparse vector
+{lean}`x` is the unique basis pursuit solution for its measurements {lean}`toEuclideanLin A x`. -/
 theorem isBasisPursuitSolution_iff_of_coherenceFunction {A : Matrix m ι ℝ} {s : ℕ}
     (hcol : ∀ j, ‖A.designCol j‖ = 1)
     (hμ : A.coherenceFunction s + A.coherenceFunction (s - 1) < 1)

@@ -6,75 +6,81 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The basis-modification map at level zero
 
-Let `F = freeProP p X` be the free pro-`p` group on a finite linearly ordered type `X`, with
-canonical generators `x_i = freeProP.of i` and lower `p`-series `λ_k = λ_k(F)`. A family
-`w : X → λ_0(F) = F` defines the basis modification `θ_w : x_i ↦ x_i * w_i`
-(`TauCeti.freeProP.basisModification`), which at this level is an arbitrary continuous endomorphism
-of `F` (`TauCeti.freeProP.eq_basisModification`). For a relator `r ∈ λ_1(F)` with class
-`ρ ∈ gr_1(F)` it moves `r` inside its coset by the element `r⁻¹ * θ_w r ∈ λ_1(F)`, whose class in
-`gr_1(F)` depends only on the classes `ω_i ∈ gr_0(F)` of the `w_i`.
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` be the free pro-$`p` group on a finite
+linearly ordered type $`X`, with canonical generators `x_i = freeProP.of i` and lower $`p`-series
+`λ_k = λ_k(F)`. A family `w : X → λ_0(F) = F` defines the basis modification
+$`\theta_w : x_i \mapsto x_i \cdot w_i` ({name}`TauCeti.freeProP.basisModification`), which at this
+level is an arbitrary continuous endomorphism of $`F`
+({name}`TauCeti.freeProP.eq_basisModification`). For a relator `r ∈ λ_1(F)` with class
+$`\rho \in gr_1(F)` it moves $`r` inside its coset by the element `r⁻¹ * θ_w r ∈ λ_1(F)`, whose
+class in $`gr_1(F)` depends only on the classes $`\omega_i \in gr_0(F)` of the $`w_i`.
 
-That class is the **level-zero basis-modification map** `δ⁰_ρ(ω)`
-(`TauCeti.freeProP.basisModificationDeltaZero`), the map `δ_1` into `gr_1(F)` in the indexing of
-the maps by their target degree: writing
-`ρ = Σ_i c_i π ξ_i + Σ_{i<k} a_{ik} [ξ_i, ξ_k]` in the standard basis
-`TauCeti.freeProP.degreeOneBasis`, with `ξ_i ∈ gr_0(F)` the class of `x_i`,
+That class is the *level-zero basis-modification map* $`\delta^0_{\rho}(\omega)`
+({forward}`TauCeti.freeProP.basisModificationDeltaZero`), the map $`\delta_1` into $`gr_1(F)` in the
+indexing of the maps by their target degree: writing
+$`\rho = \Sigma_i c_i \pi \xi_i + \Sigma_{i<k} a_{ik} [\xi_i, \xi_k]` in the standard basis
+{name}`TauCeti.freeProP.degreeOneBasis`, with $`\xi_i \in gr_0(F)` the class of $`x_i`,
 
-  `δ⁰_ρ(ω) = Σ_i c_i (π ω_i + (p choose 2) • [ω_i, ξ_i])
-             + Σ_{i<k} a_{ik} ([ω_i, ξ_k] - [ω_k, ξ_i] + [ω_i, ω_k])`.
+  `δ⁰_ρ(ω) = Σ_i c_i (π ω_i + (p choose 2) • \[ω_i, ξ_i\]) + Σ_{i<k} a_{ik} (\[ω_i, ξ_k\] - \[ω_k, ξ_i\] + \[ω_i, ω_k\])`.
 
-It is `𝔽_p`-linear in `ρ`, and it is the level-zero instance of the maps `δ` of
-`TauCeti.freeProP.basisModificationDelta`, which are stated there for modifications by elements of
-`λ_m(F)` with `m ≥ 1` and are `𝔽_p`-linear in the classes `ω_i` as well. At level zero the map is
-**not** linear in `ω`, for two reasons that are both visible in the formula: the `p`-power operator
-`π` is not additive on `gr_0(F)` when `p = 2` (`TauCeti.gradedPow_add_zero`), and the bracket part
-of `ρ` contributes the quadratic terms `a_{ik} [ω_i, ω_k]`, because `[ξ_i + ω_i, ξ_k + ω_k]`
-expands bilinearly. The **polarization identity**
-(`TauCeti.freeProP.basisModificationDeltaZero_add`) records the exact defect:
+It is $`\mathbb{F}_p`-linear in $`\rho`, and it is the level-zero instance of the maps $`\delta` of
+{name}`TauCeti.freeProP.basisModificationDelta`, which are stated there for modifications by
+elements of `λ_m(F)` with $`m \ge 1` and are $`\mathbb{F}_p`-linear in the classes $`\omega_i` as
+well. At level zero the map is *not* linear in $`\omega`, for two reasons that are both visible in
+the formula: the $`p`-power operator $`\pi` is not additive on $`gr_0(F)` when $`p = 2`
+({name}`TauCeti.gradedPow_add_zero`), and the bracket part of $`\rho` contributes the quadratic
+terms $`a_{ik} [\omega_i, \omega_k]`, because $`[\xi_i + \omega_i, \xi_k + \omega_k]` expands
+bilinearly. The *polarization identity* ({forward}`TauCeti.freeProP.basisModificationDeltaZero_add`)
+records the exact defect:
 
-  `δ⁰_ρ(v + w) - δ⁰_ρ(v) - δ⁰_ρ(w)
-     = (p choose 2) • Σ_i c_i [w_i, v_i] + Σ_{i<k} a_{ik} ([v_i, w_k] + [w_i, v_k])`,
+  `δ⁰_ρ(v + w) - δ⁰_ρ(v) - δ⁰_ρ(w) = (p choose 2) • Σ_i c_i \[w_i, v_i\] + Σ_{i<k} a_{ik} (\[v_i, w_k\] + \[w_i, v_k\])`,
 
-so for odd `p` only the bracket part of `ρ` obstructs additivity, and for `p = 2` the `p`-power
-part contributes `Σ_i c_i [v_i, w_i]` in addition. The second sum is not an artifact of the
-presentation: for the bracket class `ρ = [ξ_0, ξ_1]` in rank two, the modification
-`x_0 ↦ x_0 * x_1`, `x_1 ↦ x_1 * x_0` has deviation `δ⁰_ρ(ω) = -ρ`
-(`TauCeti.freeProP.basisModificationDeltaZero_gradedBracket_gradedMkZero_fin_two`), whereas the
-terms linear in `ω` vanish there. Equivalently, the induced map `θ_*` sends `ρ` to
-`ρ + δ⁰_ρ(ω) = 0`: with `r = [x_0, x_1]` one has `θ_w r = [x_0 * x_1, x_1 * x_0] ∈ λ_2(F)`, so
-`θ_w r ≡ 1` modulo `λ_2(F)` and `r⁻¹ * θ_w r ≡ r⁻¹`.
+so for odd $`p` only the bracket part of $`\rho` obstructs additivity, and for $`p = 2` the
+$`p`-power part contributes $`\Sigma_i c_i [v_i, w_i]` in addition. The second sum is not an
+artifact of the presentation: for the bracket class $`\rho = [\xi_0, \xi_1]` in rank two, the
+modification $`x_0 \mapsto x_0 \cdot x_1`, $`x_1 \mapsto x_1 \cdot x_0` has deviation
+$`\delta^0_{\rho}(\omega) = -\rho`
+({forward}`TauCeti.freeProP.basisModificationDeltaZero_gradedBracket_gradedMkZero_fin_two`), whereas
+the terms linear in $`\omega` vanish there. Equivalently, the induced map `θ_*` sends $`\rho` to
+$`\rho + \delta^0_{\rho}(\omega) = 0`: with $`r = [x_0, x_1]` one has
+`θ_w r = [x_0 * x_1, x_1 * x_0] ∈ λ_2(F)`, so $`\theta_w r \equiv 1` modulo `λ_2(F)` and
+$`r^{-1} \cdot \theta_w(r) \equiv r^{-1}`.
 
-Through the deviation `θ_* - id` of an arbitrary endomorphism, the same formula computes the
-induced map of any continuous endomorphism `φ` of `F` on `gr_1(F)` from its effect on the generator
-classes (`TauCeti.freeProP.gradedMap_one_eq_add_basisModificationDeltaZero`).
+Through the deviation `θ_* - id` of an arbitrary endomorphism, the same formula computes the induced
+map of any continuous endomorphism $`\varphi` of $`F` on $`gr_1(F)` from its effect on the generator
+classes ({forward}`TauCeti.freeProP.gradedMap_one_eq_add_basisModificationDeltaZero`).
 
 ## Main definitions
 
-* `TauCeti.freeProP.basisModificationDeltaZero`: the level-zero basis-modification map
-  `δ⁰ : gr_0(F)^X → (gr_1(F) →ₗ[𝔽_p] gr_1(F))`, `(ω, ρ) ↦ δ⁰_ρ(ω)`.
+* {forward}`TauCeti.freeProP.basisModificationDeltaZero`: the level-zero basis-modification map
+  `δ⁰ : gr_0(F)^X → (gr_1(F) →ₗ[𝔽_p] gr_1(F))`, $`(\omega, \rho) \mapsto \delta^0_{\rho}(\omega)`.
 
 ## Main results
 
-* `TauCeti.freeProP.gradedDeviation_basisModification_zero`,
-  `TauCeti.freeProP.gradedMk_inv_mul_basisModification_zero`: the class of `r⁻¹ * θ_w r` in
-  `gr_1(F)` is `δ⁰_ρ(ω)`; in particular it depends only on the classes `ω_i`.
-* `TauCeti.freeProP.basisModificationDeltaZero_apply`,
-  `TauCeti.freeProP.basisModificationDeltaZero_eq_sum_gradedPow_add_sum_add_sum`: the formula for
-  `δ⁰_ρ(ω)`, in the standard basis and through the partial derivatives
+* {forward}`TauCeti.freeProP.gradedDeviation_basisModification_zero`,
+  {forward}`TauCeti.freeProP.gradedMk_inv_mul_basisModification_zero`: the class of
+  $`r^{-1} \cdot \theta_w(r)` in $`gr_1(F)` is $`\delta^0_{\rho}(\omega)`; in particular it depends
+  only on the classes $`\omega_i`.
+* {forward}`TauCeti.freeProP.basisModificationDeltaZero_apply`,
+  {forward}`TauCeti.freeProP.basisModificationDeltaZero_eq_sum_gradedPow_add_sum_add_sum`: the
+  formula for $`\delta^0_{\rho}(\omega)`, in the standard basis and through the partial derivatives
   `δ⁰_ρ(ω) = Σ_i c_i • π ω_i + Σ_i [ω_i, ∂_i ρ] + Σ_{i<k} a_{ik} [ω_i, ω_k]`.
-* `TauCeti.freeProP.basisModificationDeltaZero_add`,
-  `TauCeti.freeProP.basisModificationDeltaZero_add_of_odd`,
-  `TauCeti.freeProP.basisModificationDeltaZero_add_of_two`: the polarization identity.
-* `TauCeti.freeProP.gradedMap_one_eq_add_basisModificationDeltaZero`: the induced map of a
-  continuous endomorphism of `F` on `gr_1(F)` is `ρ ↦ ρ + δ⁰_ρ(φ_* ξ - ξ)`.
+* {forward}`TauCeti.freeProP.basisModificationDeltaZero_add`,
+  {forward}`TauCeti.freeProP.basisModificationDeltaZero_add_of_odd`,
+  {forward}`TauCeti.freeProP.basisModificationDeltaZero_add_of_two`: the polarization identity.
+* {forward}`TauCeti.freeProP.gradedMap_one_eq_add_basisModificationDeltaZero`: the induced map of a
+  continuous endomorphism of $`F` on $`gr_1(F)` is `ρ ↦ ρ + δ⁰_ρ(φ_* ξ - ξ)`.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canadian J. Math. 19 (1967), §2,
+* J. Labute, _Classification of Demushkin groups_, Canadian J. Math. 19 (1967), §2,
   Proposition 5 and the formula on p. 124.
 -/
 
@@ -89,31 +95,33 @@ universe u
 
 variable {p : ℕ} {X : Type u} [Fact p.Prime] [LinearOrder X]
 
-/-! ### The map `δ⁰` -/
+/-! ### The map $`\delta^0` -/
 
 section
 
 variable [Finite X]
 
 variable (p X) in
-/-- **The level-zero basis-modification map `δ⁰`**: for a family `ω : X → gr_0(F)` of degree-zero
-classes, the `𝔽_p`-linear map `gr_1(F) → gr_1(F)` sending a class `ρ ∈ gr_1(F)` to
+/-- *The level-zero basis-modification map $`\delta^0`*: for a family $`\omega : X \to gr_0(F)` of
+degree-zero classes, the $`\mathbb{F}_p`-linear map $`gr_1(F) \to gr_1(F)` sending a class
+$`\rho \in gr_1(F)` to
 
-  `δ⁰_ρ(ω) = Σ_i c_i (π ω_i + (p choose 2) • [ω_i, ξ_i])
-             + Σ_{i<k} a_{ik} ([ω_i, ξ_k] - [ω_k, ξ_i] + [ω_i, ω_k])`
+  `δ⁰_ρ(ω) = Σ_i c_i (π ω_i + (p choose 2) • \[ω_i, ξ_i\]) + Σ_{i<k} a_{ik} (\[ω_i, ξ_k\] - \[ω_k, ξ_i\] + \[ω_i, ω_k\])`
 
-where `c_i` and `a_{ik}` are the coordinates of `ρ` in the standard basis
-`TauCeti.freeProP.degreeOneBasis` of `gr_1(F)`, that is
-`ρ = Σ_i c_i π ξ_i + Σ_{i<k} a_{ik} [ξ_i, ξ_k]` with `ξ_i ∈ gr_0(F)` the class of `x_i`. It is
-defined by its values on that basis
-(`TauCeti.freeProP.basisModificationDeltaZero_degreeOneBasis_inl`,
-`TauCeti.freeProP.basisModificationDeltaZero_degreeOneBasis_inr`), and its value at a general `ρ`
-is `TauCeti.freeProP.basisModificationDeltaZero_apply`. For a relator `r ∈ λ_1(F)` with class `ρ`
-and a family `w : X → F` with classes `ω_i ∈ gr_0(F)`, `δ⁰_ρ(ω)` is the class in `gr_1(F)` of
-`r⁻¹ * θ_w r`, the amount by which the basis modification `θ_w : x_i ↦ x_i * w_i` moves `r`
-(`TauCeti.freeProP.gradedMk_inv_mul_basisModification_zero`). Unlike the maps
-`TauCeti.freeProP.basisModificationDelta` at the levels `m ≥ 1`, it is quadratic and not linear in
-`ω`, with polarization `TauCeti.freeProP.basisModificationDeltaZero_add`. -/
+where $`c_i` and $`a_{ik}` are the coordinates of $`\rho` in the standard basis
+{name}`TauCeti.freeProP.degreeOneBasis` of $`gr_1(F)`, that is
+$`\rho = \Sigma_i c_i \pi \xi_i + \Sigma_{i<k} a_{ik} [\xi_i, \xi_k]` with $`\xi_i \in gr_0(F)` the
+class of $`x_i`. It is defined by its values on that basis
+({forward}`TauCeti.freeProP.basisModificationDeltaZero_degreeOneBasis_inl`,
+{forward}`TauCeti.freeProP.basisModificationDeltaZero_degreeOneBasis_inr`), and its value at a
+general $`\rho` is {forward}`TauCeti.freeProP.basisModificationDeltaZero_apply`. For a relator
+`r ∈ λ_1(F)` with class $`\rho` and a family $`w : X \to F` with classes $`\omega_i \in gr_0(F)`,
+$`\delta^0_{\rho}(\omega)` is the class in $`gr_1(F)` of $`r^{-1} \cdot \theta_w(r)`, the amount by
+which the basis modification $`\theta_w : x_i \mapsto x_i \cdot w_i` moves $`r`
+({forward}`TauCeti.freeProP.gradedMk_inv_mul_basisModification_zero`). Unlike the maps
+{name}`TauCeti.freeProP.basisModificationDelta` at the levels $`m \ge 1`, it is quadratic and not
+linear in {lean}`ω`, with polarization {forward}`TauCeti.freeProP.basisModificationDeltaZero_add`.
+-/
 noncomputable def basisModificationDeltaZero (ω : X → gradedPiece p (freeProP p X) 0) :
     gradedPiece p (freeProP p X) 1 →ₗ[ZMod p] gradedPiece p (freeProP p X) 1 :=
   (degreeOneBasis p X).constr (ZMod p) <| Sum.elim
@@ -126,7 +134,7 @@ noncomputable def basisModificationDeltaZero (ω : X → gradedPiece p (freeProP
             (of ij.val.1)) +
         gradedBracket p (freeProP p X) 0 0 (ω ij.val.1) (ω ij.val.2)
 
-/-- **The value of `δ⁰` on a `p`-power basis vector**:
+/-- *The value of $`\delta^0` on a {lean}`p`-power basis vector*:
 `δ⁰_{π ξ_i}(ω) = π ω_i + (p choose 2) • [ω_i, ξ_i]`. -/
 theorem basisModificationDeltaZero_degreeOneBasis_inl (ω : X → gradedPiece p (freeProP p X) 0)
     (i : X) :
@@ -136,8 +144,9 @@ theorem basisModificationDeltaZero_degreeOneBasis_inl (ω : X → gradedPiece p 
           (gradedMkZero p (freeProP p X) (of i)) := by
   rw [basisModificationDeltaZero, Module.Basis.constr_basis, Sum.elim_inl]
 
-/-- **The value of `δ⁰` on a bracket basis vector**:
-`δ⁰_{[ξ_i, ξ_k]}(ω) = [ω_i, ξ_k] - [ω_k, ξ_i] + [ω_i, ω_k]`. -/
+/-- *The value of $`\delta^0` on a bracket basis vector*:
+$`\delta^0_{[\xi_i, \xi_k]}(\omega) = [\omega_i, \xi_k] - [\omega_k, \xi_i] + [\omega_i, \omega_k]`.
+-/
 theorem basisModificationDeltaZero_degreeOneBasis_inr (ω : X → gradedPiece p (freeProP p X) 0)
     (ij : {ij : X × X // ij.1 < ij.2}) :
     basisModificationDeltaZero p X ω (degreeOneBasis p X (Sum.inr ij)) =
@@ -150,9 +159,10 @@ theorem basisModificationDeltaZero_degreeOneBasis_inr (ω : X → gradedPiece p 
 
 end
 
-/-- **The value of `δ⁰`**: with `ρ = Σ_i c_i π ξ_i + Σ_{i<k} a_{ik} [ξ_i, ξ_k]`,
-`δ⁰_ρ(ω) = Σ_i c_i (π ω_i + (p choose 2) • [ω_i, ξ_i])
-  + Σ_{i<k} a_{ik} ([ω_i, ξ_k] - [ω_k, ξ_i] + [ω_i, ω_k])`. -/
+/-- *The value of $`\delta^0`*: with
+$`\rho = \Sigma_i c_i \pi \xi_i + \Sigma_{i<k} a_{ik} [\xi_i, \xi_k]`,
+`δ⁰_ρ(ω) = Σ_i c_i (π ω_i + (p choose 2) • \[ω_i, ξ_i\]) + Σ_{i<k} a_{ik} (\[ω_i, ξ_k\] - \[ω_k, ξ_i\] + \[ω_i, ω_k\])`.
+-/
 theorem basisModificationDeltaZero_apply [Fintype X] (ω : X → gradedPiece p (freeProP p X) 0)
     (ρ : gradedPiece p (freeProP p X) 1) :
     basisModificationDeltaZero p X ω ρ =
@@ -176,9 +186,9 @@ section
 
 variable [Finite X]
 
-/-- **The class of the moved relator is `δ⁰_ρ(ω)`.** For `w : X → λ_0(F) = F` and `ρ ∈ gr_1(F)`,
-the graded deviation of the basis modification `θ_w` on `ρ` is `δ⁰_ρ(ω)`, where `ω_i ∈ gr_0(F)` is
-the class of `w_i`. -/
+/-- *The class of the moved relator is $`\delta^0_{\rho}(\omega)`.* For `w : X → λ_0(F) = F` and
+$`\rho \in gr_1(F)`, the graded deviation of the basis modification $`\theta_w` on {lean}`ρ` is
+$`\delta^0_{\rho}(\omega)`, where $`\omega_i \in gr_0(F)` is the class of $`w_i`. -/
 theorem gradedDeviation_basisModification_zero (w : X → pLowerCentralSeries p (freeProP p X) 0)
     (ρ : gradedPiece p (freeProP p X) 1) :
     gradedDeviation (basisModification w).toMonoidHom (basisModification w).continuous
@@ -200,10 +210,11 @@ theorem gradedDeviation_basisModification_zero (w : X → pLowerCentralSeries p 
         gradedDeviation_basisModification_gradedMkZero_of, gradedMk_zero, gradedMk_zero]
   exact LinearMap.congr_fun key ρ
 
-/-- **The basis modification `θ_w` by an arbitrary family `w : X → F` moves a relator
-`r ∈ λ_1(F)` by `δ⁰_ρ(ω)`**: the class in `gr_1(F)` of `r⁻¹ * θ_w r` is `δ⁰_ρ(ω)`, where
-`ρ ∈ gr_1(F)` is the class of `r` and `ω_i ∈ gr_0(F)` the class of `w_i`. In particular that class
-depends only on the classes `ω_i` of the modifications. -/
+/-- *The basis modification $`\theta_w` by an arbitrary family $`w : X \to F` moves a relator
+`r ∈ λ_1(F)` by $`\delta^0_{\rho}(\omega)`*: the class in $`gr_1(F)` of $`r^{-1} \cdot \theta_w(r)`
+is $`\delta^0_{\rho}(\omega)`, where $`\rho \in gr_1(F)` is the class of {lean}`r` and
+$`\omega_i \in gr_0(F)` the class of $`w_i`. In particular that class depends only on the classes
+$`\omega_i` of the modifications. -/
 @[simp]
 theorem gradedMk_inv_mul_basisModification_zero (w : X → pLowerCentralSeries p (freeProP p X) 0)
     (r : pLowerCentralSeries p (freeProP p X) 1) :
@@ -216,9 +227,9 @@ theorem gradedMk_inv_mul_basisModification_zero (w : X → pLowerCentralSeries p
   have h := gradedDeviation_basisModification_zero w (gradedMk p (freeProP p X) 1 r)
   rwa [gradedDeviation_gradedMk] at h
 
-/-- **The induced map of a continuous endomorphism on `gr_1(F)`**, from its effect on the generator
-classes: `φ_* ρ = ρ + δ⁰_ρ(ω)` with `ω_i = φ_* ξ_i - ξ_i`, since `φ` is the basis modification by
-`x_i⁻¹ * φ x_i`. -/
+/-- *The induced map of a continuous endomorphism on $`gr_1(F)`*, from its effect on the generator
+classes: `φ_* ρ = ρ + δ⁰_ρ(ω)` with `ω_i = φ_* ξ_i - ξ_i`, since {lean}`φ` is the basis modification
+by $`x_i^{-1} \cdot \varphi(x_i)`. -/
 theorem gradedMap_one_eq_add_basisModificationDeltaZero (φ : freeProP p X →ₜ* freeProP p X)
     (ρ : gradedPiece p (freeProP p X) 1) :
     gradedMap p φ.toMonoidHom φ.continuous 1 ρ =
@@ -237,12 +248,12 @@ end
 
 /-! ### The formula through the partial derivatives -/
 
-/-- **`δ⁰` through the partial derivatives**:
-`δ⁰_ρ(ω) = Σ_i c_i • π ω_i + Σ_i [ω_i, ∂_i ρ] + Σ_{i<k} a_{ik} [ω_i, ω_k]`, where `c_i` and
-`a_{ik}` are the coordinates of `ρ`. The terms linear in `ω` are those of the higher-degree maps
-`TauCeti.freeProP.basisModificationDelta_eq_gradedPow_add_sum`, except that the `p`-powers are not
-collected into a single `π (Σ_i c_i ω_i)`, since `π` is not additive in degree zero; the quadratic
-terms are the bracket part of `ρ` evaluated on `ω`. -/
+/-- *$`\delta^0` through the partial derivatives*:
+`δ⁰_ρ(ω) = Σ_i c_i • π ω_i + Σ_i [ω_i, ∂_i ρ] + Σ_{i<k} a_{ik} [ω_i, ω_k]`, where $`c_i` and
+$`a_{ik}` are the coordinates of {lean}`ρ`. The terms linear in {lean}`ω` are those of the
+higher-degree maps {name}`TauCeti.freeProP.basisModificationDelta_eq_gradedPow_add_sum`, except that
+the {lean}`p`-powers are not collected into a single `π (Σ_i c_i ω_i)`, since $`\pi` is not additive
+in degree zero; the quadratic terms are the bracket part of {lean}`ρ` evaluated on {lean}`ω`. -/
 theorem basisModificationDeltaZero_eq_sum_gradedPow_add_sum_add_sum [Fintype X]
     (ω : X → gradedPiece p (freeProP p X) 0) (ρ : gradedPiece p (freeProP p X) 1) :
     basisModificationDeltaZero p X ω ρ =
@@ -291,13 +302,12 @@ theorem basisModificationDeltaZero_eq_sum_gradedPow_add_sum_add_sum [Fintype X]
 
 /-! ### The polarization identity -/
 
-/-- **The polarization identity for `δ⁰`.** The level-zero basis-modification map is quadratic in
-the family of classes: for `v, w : X → gr_0(F)`,
-`δ⁰_ρ(v + w) = δ⁰_ρ(v) + δ⁰_ρ(w) + (p choose 2) • Σ_i c_i [w_i, v_i]
-  + Σ_{i<k} a_{ik} ([v_i, w_k] + [w_i, v_k])`,
-where `c_i` and `a_{ik}` are the coordinates of `ρ`. The first correction is the defect of
-additivity of `π` in degree zero (`TauCeti.gradedPow_add_zero`), the second the bilinear expansion
-of the quadratic brackets `a_{ik} [ω_i, ω_k]`. -/
+/-- *The polarization identity for $`\delta^0`.* The level-zero basis-modification map is quadratic
+in the family of classes: for $`v, w : X \to gr_0(F)`,
+`δ⁰_ρ(v + w) = δ⁰_ρ(v) + δ⁰_ρ(w) + (p choose 2) • Σ_i c_i \[w_i, v_i\] + Σ_{i<k} a_{ik} (\[v_i, w_k\] + \[w_i, v_k\])`,
+where $`c_i` and $`a_{ik}` are the coordinates of {lean}`ρ`. The first correction is the defect of
+additivity of $`\pi` in degree zero ({name}`TauCeti.gradedPow_add_zero`), the second the bilinear
+expansion of the quadratic brackets $`a_{ik} [\omega_i, \omega_k]`. -/
 theorem basisModificationDeltaZero_add [Fintype X] (v w : X → gradedPiece p (freeProP p X) 0)
     (ρ : gradedPiece p (freeProP p X) 1) :
     basisModificationDeltaZero p X (v + w) ρ =
@@ -312,9 +322,10 @@ theorem basisModificationDeltaZero_add [Fintype X] (v w : X → gradedPiece p (f
     Finset.smul_sum, smul_comm (p.choose 2)]
   abel
 
-/-- **The polarization identity for odd `p`**: `π` is additive in degree zero, so only the bracket
-part of `ρ` obstructs the additivity of `δ⁰`:
-`δ⁰_ρ(v + w) = δ⁰_ρ(v) + δ⁰_ρ(w) + Σ_{i<k} a_{ik} ([v_i, w_k] + [w_i, v_k])`. -/
+/-- *The polarization identity for odd {lean}`p`*: $`\pi` is additive in degree zero, so only the
+bracket part of {lean}`ρ` obstructs the additivity of $`\delta^0`:
+$`\delta^0_{\rho}(v + w) = \delta^0_{\rho}(v) + \delta^0_{\rho}(w) + \Sigma_{i<k} a_{ik} ([v_i, w_k] + [w_i, v_k])`.
+-/
 theorem basisModificationDeltaZero_add_of_odd [Fintype X] (hp : Odd p)
     (v w : X → gradedPiece p (freeProP p X) 0) (ρ : gradedPiece p (freeProP p X) 1) :
     basisModificationDeltaZero p X (v + w) ρ =
@@ -325,10 +336,11 @@ theorem basisModificationDeltaZero_add_of_odd [Fintype X] (hp : Odd p)
   rw [basisModificationDeltaZero_add, choose_two_nsmul_gradedPiece_eq_zero_of_odd hp]
   abel
 
-/-- **The polarization identity for `p = 2`**: the `2`-power part of `ρ` contributes the brackets
-`Σ_i c_i [v_i, w_i]` of the two families, and the bracket part its bilinear expansion:
-`δ⁰_ρ(v + w) = δ⁰_ρ(v) + δ⁰_ρ(w) + Σ_i c_i [v_i, w_i]
-  + Σ_{i<k} a_{ik} ([v_i, w_k] + [w_i, v_k])`. -/
+/-- *The polarization identity for $`p = 2`*: the $`2`-power part of {lean}`ρ` contributes the
+brackets $`\Sigma_i c_i [v_i, w_i]` of the two families, and the bracket part its bilinear
+expansion:
+`δ⁰_ρ(v + w) = δ⁰_ρ(v) + δ⁰_ρ(w) + Σ_i c_i \[v_i, w_i\] + Σ_{i<k} a_{ik} (\[v_i, w_k\] + \[w_i, v_k\])`.
+-/
 theorem basisModificationDeltaZero_add_of_two [Fintype X] (hp : p = 2)
     (v w : X → gradedPiece p (freeProP p X) 0) (ρ : gradedPiece p (freeProP p X) 1) :
     basisModificationDeltaZero p X (v + w) ρ =
@@ -349,13 +361,15 @@ theorem basisModificationDeltaZero_add_of_two [Fintype X] (hp : p = 2)
 
 /-! ### The quadratic term is not an artifact -/
 
-/-- **A basis modification moving a bracket class by a quadratic term.** In `F = freeProP p (Fin 2)`
-the modification `x_0 ↦ x_0 * x_1`, `x_1 ↦ x_1 * x_0`, with classes `ω = (ξ_1, ξ_0)`, has
-deviation `δ⁰_ρ(ω) = -ρ` at the bracket class `ρ = [ξ_0, ξ_1]`: the terms of `δ⁰_ρ(ω)` linear in
-`ω` are `[ξ_1, ξ_1] - [ξ_0, ξ_0] = 0`, and the quadratic term is `[ξ_1, ξ_0] = -[ξ_0, ξ_1]`. The
-induced map `θ_*` therefore sends `ρ` to `ρ + δ⁰_ρ(ω) = 0`, as `[ξ_0 + ξ_1, ξ_1 + ξ_0] = 0`
-confirms. For `p = 2` the class `-ρ` is nonzero (`TauCeti.gradedBracket_freeProP_two_ne_zero`),
-so the quadratic term of `δ⁰` cannot be dropped. -/
+/-- *A basis modification moving a bracket class by a quadratic term.* In
+{forward_lean}`F = freeProP p (Fin 2)` the modification $`x_0 \mapsto x_0 \cdot x_1`,
+$`x_1 \mapsto x_1 \cdot x_0`, with classes $`\omega = (\xi_1, \xi_0)`, has deviation
+$`\delta^0_{\rho}(\omega) = -\rho` at the bracket class $`\rho = [\xi_0, \xi_1]`: the terms of
+$`\delta^0_{\rho}(\omega)` linear in $`\omega` are $`[\xi_1, \xi_1] - [\xi_0, \xi_0] = 0`, and the
+quadratic term is $`[\xi_1, \xi_0] = -[\xi_0, \xi_1]`. The induced map `θ_*` therefore sends $`\rho`
+to $`\rho + \delta^0_{\rho}(\omega) = 0`, as $`[\xi_0 + \xi_1, \xi_1 + \xi_0] = 0` confirms. For
+$`p = 2` the class $`-\rho` is nonzero ({name}`TauCeti.gradedBracket_freeProP_two_ne_zero`), so the
+quadratic term of $`\delta^0` cannot be dropped. -/
 theorem basisModificationDeltaZero_gradedBracket_gradedMkZero_fin_two :
     basisModificationDeltaZero p (Fin 2)
         ![gradedMkZero p (freeProP p (Fin 2)) (of 1), gradedMkZero p (freeProP p (Fin 2)) (of 0)]

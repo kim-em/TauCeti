@@ -7,31 +7,37 @@ module
 
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Closed
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.PadicModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded bracket of the closed lower central series
 
-The successive quotients of the closed lower central series are the case `p = 0` of Tau Ceti's
-graded pieces for the lower `p`-series. This file gives that specialization its consumer-facing
-names; its commutator formula is `lcsBracket_lcsGradedMk`. The `ℤ_p`-module structure and
-bilinearity results for a pro-`p` group are the case `q = 0` of the results in
-`TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.PadicModule`.
+The successive quotients of the closed lower central series are the case $`p = 0` of Tau Ceti's
+graded pieces for the lower $`p`-series. This file gives that specialization its consumer-facing
+names; its commutator formula is
+{forward (full := TauCeti.lcsBracket_lcsGradedMk)}`lcsBracket_lcsGradedMk`. The
+$`\mathbb{Z}_p`-module structure and bilinearity results for a pro-$`p` group are the case $`q = 0`
+of the results in {module}`TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.PadicModule`.
 
 ## Main definitions
 
-* `TauCeti.lcsGradedPiece`: the successive quotient `γ_n(G) / γ_{n+1}(G)`, written additively.
-* `TauCeti.lcsGradedMk`: the class of an element of `γ_n(G)`.
-* `TauCeti.lcsBracket`: the bracket induced by the group commutator.
+* {forward}`TauCeti.lcsGradedPiece`: the successive quotient $`\gamma_n(G) / \gamma_{n+1}(G)`,
+  written additively.
+* {forward}`TauCeti.lcsGradedMk`: the class of an element of $`\gamma_n(G)`.
+* {forward}`TauCeti.lcsBracket`: the bracket induced by the group commutator.
 
 ## Main results
 
-* `TauCeti.lcsGradedMk_conj`: conjugation is trivial on each graded piece.
-* `TauCeti.lcsGradedMk_surjective`: every graded class has a closed-series representative.
-* `TauCeti.lcsBracket_lcsGradedMk`: the bracket of two classes is the class of the commutator.
+* {forward}`TauCeti.lcsGradedMk_conj`: conjugation is trivial on each graded piece.
+* {forward}`TauCeti.lcsGradedMk_surjective`: every graded class has a closed-series representative.
+* {forward}`TauCeti.lcsBracket_lcsGradedMk`: the bracket of two classes is the class of the
+  commutator.
 
 ## References
 
-* M. Lazard, *Sur les groupes nilpotents et les anneaux de Lie*, Ann. Sci. École Norm. Sup. 71
+* M. Lazard, _Sur les groupes nilpotents et les anneaux de Lie_, Ann. Sci. École Norm. Sup. 71
   (1954).
 -/
 
@@ -46,13 +52,13 @@ universe u
 
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The `n`-th graded piece of the closed lower central series, written additively. It is a
-profinite abelian group when `G` is profinite. -/
+/-- The {lean}`n`-th graded piece of the closed lower central series, written additively. It is a
+profinite abelian group when {lean}`G` is profinite. -/
 abbrev lcsGradedPiece (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (n : ℕ) : Type u :=
   gradedPiece 0 G n
 
-/-- The class in `γ_n(G) / γ_{n+1}(G)` of an element of `γ_n(G)`. -/
+/-- The class in $`\gamma_n(G) / \gamma_{n+1}(G)` of an element of $`\gamma_n(G)`. -/
 abbrev lcsGradedMk (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (n : ℕ) (x : closedLowerCentralSeries G n) : lcsGradedPiece G n :=
   gradedMk 0 G n ⟨x, by rw [← closedLowerCentralSeries_def]; exact x.property⟩
@@ -77,7 +83,7 @@ theorem lcsGradedMk_conj (n : ℕ) (g : G) (x : closedLowerCentralSeries G n) :
     (closedLowerCentralSeries_def G n ▸ x.property) g
 
 /-- The bracket on the graded pieces of the closed lower central series. Its degree is
-`j + k + 1` because the series is indexed from zero. -/
+$`j + k + 1` because the series is indexed from zero. -/
 abbrev lcsBracket (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (j k : ℕ) :
     lcsGradedPiece G j →+ lcsGradedPiece G k →+ lcsGradedPiece G (j + k + 1) :=

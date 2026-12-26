@@ -6,52 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frattini series of a topological group
 
-The **Frattini series** `Φ_k = TauCeti.proPFrattiniSeries p G k` of a topological group is the
-sequence of closed normal subgroups
+The *Frattini series* $`\Phi_k` = {forward_lean}`TauCeti.proPFrattiniSeries p G k` of a topological
+group is the sequence of closed normal subgroups
 
-```text
+```
 Φ₀ = G,   Φ_{k+1} = closure (Φ_kᵖ ⬝ [Φ_k, Φ_k]),
 ```
 
-obtained by iterating the verbal form of the pro-`p` Frattini subgroup. One step of the recursion
-is `TauCeti.proPFrattiniStep`, the verbal step `TauCeti.pVerbalStep` of a subgroup against itself;
-its characteristic property `TauCeti.proPFrattiniStep_le_iff` characterizes containment in a closed
-subgroup. The series is descending with closed normal terms, and continuous homomorphisms carry
-`Φ_k` into `Φ_k`.
+obtained by iterating the verbal form of the pro-$`p` Frattini subgroup. One step of the recursion
+is {forward}`TauCeti.proPFrattiniStep`, the verbal step {name}`TauCeti.pVerbalStep` of a subgroup
+against itself; its characteristic property {forward}`TauCeti.proPFrattiniStep_le_iff` characterizes
+containment in a closed subgroup. The series is descending with closed normal terms, and continuous
+homomorphisms carry $`\Phi_k` into $`\Phi_k`.
 
-The Frattini series lies below the lower `p`-series `λ_k = TauCeti.pLowerCentralSeries p G k` of
-`TauCeti.Topology.Algebra.Group.LowerCentralSeries`, term by term: the two steps differ only in
-that the Frattini step takes commutators inside the subgroup while the lower `p`-series step takes
-them against the whole group.
+The Frattini series lies below the lower $`p`-series $`\lambda_k` =
+{forward_lean}`TauCeti.pLowerCentralSeries p G k` of
+{module}`TauCeti.Topology.Algebra.Group.LowerCentralSeries`, term by term: the two steps differ only
+in that the Frattini step takes commutators inside the subgroup while the lower $`p`-series step
+takes them against the whole group.
 
-Nothing here assumes `p` prime or `G` profinite. For a profinite `G` and a prime `p` the step is
-the honest pro-`p` Frattini subgroup, so `Φ_{k+1} = Φ(Φ_k)`; and in a topologically finitely
-generated pro-`p` group the inclusion `Φ_k ≤ λ_k` reverses cofinally — every `Φ_k` contains some
-`λ_j` — so there the two series are cofinal in one another. See
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Series`.
+Nothing here assumes $`p` prime or $`G` profinite. For a profinite $`G` and a prime $`p` the step is
+the honest pro-$`p` Frattini subgroup, so $`\Phi_{k+1} = \Phi(\Phi_k)`; and in a topologically
+finitely generated pro-$`p` group the inclusion $`\Phi_k \le \lambda_k` reverses cofinally — every
+$`\Phi_k` contains some $`\lambda_j` — so there the two series are cofinal in one another. See
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Series`.
 
 ## Main definitions
 
-* `TauCeti.proPFrattiniStep`: one step `H ↦ closure (Hᵖ ⬝ [H, H])` of the recursion.
-* `TauCeti.proPFrattiniSeries`: the Frattini series `Φ_k`.
+* {forward}`TauCeti.proPFrattiniStep`: one step
+  $`H \mapsto \operatorname{closure}(H^p \cdot [H, H])` of the recursion.
+* {forward}`TauCeti.proPFrattiniSeries`: the Frattini series $`\Phi_k`.
 
 ## Main results
 
-* `TauCeti.proPFrattiniStep_le_iff`: a closed subgroup contains `proPFrattiniStep p H` exactly
-  when it contains the `p`-th powers of `H` and the commutators `⁅H, H⁆`.
-* `TauCeti.proPFrattiniSeries_le_pLowerCentralSeries`: `Φ_k ≤ λ_k`.
-* `MonoidHom.map_proPFrattiniSeries_le`,
-  `MonoidHom.map_proPFrattiniSeries_eq_of_surjective`,
-  `ContinuousMulEquiv.map_proPFrattiniSeries_eq`: functoriality of the series.
+* {forward}`TauCeti.proPFrattiniStep_le_iff`: a closed subgroup contains
+  {forward}`TauCeti.proPFrattiniStep` of $`p` and $`H` exactly when it contains the $`p`-th powers
+  of $`H` and the commutators $`[H, H]`.
+* {forward}`TauCeti.proPFrattiniSeries_le_pLowerCentralSeries`: $`\Phi_k \le \lambda_k`.
+* {forward}`MonoidHom.map_proPFrattiniSeries_le`,
+  {forward}`MonoidHom.map_proPFrattiniSeries_eq_of_surjective`,
+  {forward}`ContinuousMulEquiv.map_proPFrattiniSeries_eq`: functoriality of the series.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.8, Proposition 2.8.13.
-* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, *Analytic pro-`p` groups*, Section 1.2.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.8, Proposition 2.8.13.
+* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, _Analytic pro-$`p` groups_, Section 1.2.
 -/
 
 public section
@@ -67,11 +73,12 @@ section Step
 
 variable (p : ℕ) {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- One step of the **Frattini series**: `H ↦ closure (Hᵖ ⬝ [H, H])`, the verbal step
-`TauCeti.pVerbalStep` of `H` against itself. For a prime `p` and a closed subgroup of a profinite
-group it is the pro-`p` Frattini subgroup of `H`, viewed inside the ambient group
-(`TauCeti.proPFrattiniStep_eq_map_proPFrattini`). Its characteristic property is
-`TauCeti.proPFrattiniStep_le_iff`. -/
+/-- One step of the *Frattini series*: $`H \mapsto \operatorname{closure}(H^p \cdot [H, H])`, the
+verbal step {name}`TauCeti.pVerbalStep` of {lean}`H` against itself. For a prime {lean}`p` and a
+closed subgroup of a profinite group it is the pro-{lean}`p` Frattini subgroup of {lean}`H`, viewed
+inside the ambient group
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Step")}`TauCeti.proPFrattiniStep_eq_map_proPFrattini`).
+Its characteristic property is {forward}`TauCeti.proPFrattiniStep_le_iff`. -/
 def proPFrattiniStep (H : Subgroup G) : Subgroup G := pVerbalStep p H H
 
 /-- One step of the Frattini series is the verbal step of a subgroup against itself. -/
@@ -79,8 +86,9 @@ theorem proPFrattiniStep_eq_pVerbalStep (H : Subgroup G) :
     proPFrattiniStep p H = pVerbalStep p H H := by
   rw [proPFrattiniStep]
 
-/-- The defining equation `proPFrattiniStep p H = closure (Hᵖ ⬝ [H, H])`, with topological
-closure, expresses the next Frattini step in terms of powers and commutators. -/
+/-- The defining equation
+$`\operatorname{proPFrattiniStep}(p, H) = \operatorname{closure}(H^p \cdot [H, H])`, with
+topological closure, expresses the next Frattini step in terms of powers and commutators. -/
 theorem proPFrattiniStep_def (H : Subgroup G) :
     proPFrattiniStep p H =
       (Subgroup.closure ((· ^ p) '' (H : Set G)) ⊔ ⁅H, H⁆).topologicalClosure := by
@@ -94,26 +102,26 @@ theorem isClosed_proPFrattiniStep (H : Subgroup G) :
   rw [proPFrattiniStep_eq_pVerbalStep]
   exact isClosed_pVerbalStep H H
 
-/-- The `p`-th power of an element of `H` lies in `proPFrattiniStep p H`. -/
+/-- The {lean}`p`-th power of an element of {lean}`H` lies in {lean}`proPFrattiniStep p H`. -/
 theorem pow_mem_proPFrattiniStep {H : Subgroup G} {x : G} (hx : x ∈ H) :
     x ^ p ∈ proPFrattiniStep p H := by
   rw [proPFrattiniStep_eq_pVerbalStep]
   exact pow_mem_pVerbalStep hx
 
-/-- The commutators `⁅H, H⁆` lie in `proPFrattiniStep p H`. -/
+/-- The commutators {lean}`⁅H, H⁆` lie in {lean}`proPFrattiniStep p H`. -/
 theorem commutator_le_proPFrattiniStep (H : Subgroup G) :
     ⁅H, H⁆ ≤ proPFrattiniStep p H := by
   rw [proPFrattiniStep_eq_pVerbalStep]
   exact commutator_le_pVerbalStep H H
 
-/-- The commutator of two elements of `H` lies in `proPFrattiniStep p H`. -/
+/-- The commutator of two elements of {lean}`H` lies in {lean}`proPFrattiniStep p H`. -/
 theorem commutator_mem_proPFrattiniStep {H : Subgroup G} {x y : G} (hx : x ∈ H) (hy : y ∈ H) :
     ⁅x, y⁆ ∈ proPFrattiniStep p H :=
   commutator_le_proPFrattiniStep H (commutator_mem_commutator hx hy)
 
-/-- **The characteristic property of one step.** A closed subgroup contains
-`proPFrattiniStep p H` exactly when it contains the `p`-th powers of the elements of `H` and the
-commutators `⁅H, H⁆`. -/
+/-- *The characteristic property of one step.* A closed subgroup contains
+{lean}`proPFrattiniStep p H` exactly when it contains the {lean}`p`-th powers of the elements of
+{lean}`H` and the commutators {lean}`⁅H, H⁆`. -/
 theorem proPFrattiniStep_le_iff {H K : Subgroup G} (hK : IsClosed (K : Set G)) :
     proPFrattiniStep p H ≤ K ↔ (∀ x ∈ H, x ^ p ∈ K) ∧ ⁅H, H⁆ ≤ K := by
   rw [proPFrattiniStep_eq_pVerbalStep, pVerbalStep_le_iff hK]
@@ -124,8 +132,8 @@ theorem proPFrattiniStep_mono {H K : Subgroup G} (h : H ≤ K) :
   rw [proPFrattiniStep_eq_pVerbalStep, proPFrattiniStep_eq_pVerbalStep]
   exact pVerbalStep_mono h h
 
-/-- One step of the Frattini series lies in the corresponding step of the lower `p`-series: the
-two differ only in that the latter takes commutators against the whole group. -/
+/-- One step of the Frattini series lies in the corresponding step of the lower {lean}`p`-series:
+the two differ only in that the latter takes commutators against the whole group. -/
 theorem proPFrattiniStep_le_pLowerCentralStep (H : Subgroup G) :
     proPFrattiniStep p H ≤ pLowerCentralStep p H := by
   rw [proPFrattiniStep_eq_pVerbalStep, pLowerCentralStep_eq_pVerbalStep]
@@ -152,9 +160,9 @@ theorem _root_.MonoidHom.map_proPFrattiniStep_le (f : G →* H) (hf : Continuous
   exact f.map_pVerbalStep_le hf K K
 
 /-- A continuous closed map (for instance a continuous homomorphism from a compact group to a
-Hausdorff group, by `Continuous.isClosedMap`) carries one step of the Frattini series of a
-subgroup onto the corresponding step for its image. Unlike for the lower `p`-series, no
-surjectivity is needed: the Frattini step of `K` refers to `K` alone. -/
+Hausdorff group, by {name}`Continuous.isClosedMap`) carries one step of the Frattini series of a
+subgroup onto the corresponding step for its image. Unlike for the lower {lean}`p`-series, no
+surjectivity is needed: the Frattini step of {lean}`K` refers to {lean}`K` alone. -/
 theorem _root_.MonoidHom.map_proPFrattiniStep_eq_of_isClosedMap (f : G →* H) (hf : Continuous f)
     (hfc : IsClosedMap f) (K : Subgroup G) :
     (proPFrattiniStep p K).map f = proPFrattiniStep p (K.map f) := by
@@ -169,13 +177,15 @@ section Series
 
 variable (p : ℕ) (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The **Frattini series** of a topological group, 0-based like the lower `p`-series:
-`Φ₀ = G` and `Φ_{k+1} = closure (Φ_kᵖ ⬝ [Φ_k, Φ_k])`. For a prime `p` and a profinite group it
-is the iterated pro-`p` Frattini subgroup
-(`TauCeti.proPFrattiniSeries_succ_eq_map_proPFrattini`), and it always lies below the lower
-`p`-series (`TauCeti.proPFrattiniSeries_le_pLowerCentralSeries`); in a topologically finitely
-generated pro-`p` group the two series are moreover cofinal in one another
-(`TauCeti.IsProP.exists_pLowerCentralSeries_le_proPFrattiniSeries`). -/
+/-- The *Frattini series* of a topological group, 0-based like the lower {lean}`p`-series:
+$`\Phi_0 = G` and $`\Phi_{k+1} = \operatorname{closure}(\Phi_k^p \cdot [\Phi_k, \Phi_k])`. For a
+prime {lean}`p` and a profinite group it is the iterated pro-{lean}`p` Frattini subgroup
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Series")}`TauCeti.proPFrattiniSeries_succ_eq_map_proPFrattini`),
+and it always lies below the lower {lean}`p`-series
+({forward}`TauCeti.proPFrattiniSeries_le_pLowerCentralSeries`); in a topologically finitely
+generated pro-{lean}`p` group the two series are moreover cofinal in one another
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Series")}`TauCeti.IsProP.exists_pLowerCentralSeries_le_proPFrattiniSeries`).
+-/
 def proPFrattiniSeries : ℕ → Subgroup G
   | 0 => ⊤
   | k + 1 => proPFrattiniStep p (proPFrattiniSeries k)
@@ -214,20 +224,21 @@ theorem proPFrattiniSeries_succ_le (k : ℕ) :
 theorem proPFrattiniSeries_antitone : Antitone (proPFrattiniSeries p G) :=
   antitone_nat_of_succ_le proPFrattiniSeries_succ_le
 
-/-- The `p`-th power of an element of `Φ_k` lies in `Φ_{k+1}`. -/
+/-- The {lean}`p`-th power of an element of $`\Phi_k` lies in $`\Phi_{k+1}`. -/
 theorem pow_mem_proPFrattiniSeries {k : ℕ} {x : G} (hx : x ∈ proPFrattiniSeries p G k) :
     x ^ p ∈ proPFrattiniSeries p G (k + 1) := by
   rw [proPFrattiniSeries_succ]
   exact pow_mem_proPFrattiniStep hx
 
-/-- The commutators of `Φ_k` with itself lie in `Φ_{k+1}`. -/
+/-- The commutators of $`\Phi_k` with itself lie in $`\Phi_{k+1}`. -/
 theorem commutator_proPFrattiniSeries_le (k : ℕ) :
     ⁅proPFrattiniSeries p G k, proPFrattiniSeries p G k⁆ ≤ proPFrattiniSeries p G (k + 1) := by
   rw [proPFrattiniSeries_succ]
   exact commutator_le_proPFrattiniStep _
 
-/-- **The Frattini series lies below the lower `p`-series**, term by term: the Frattini step takes
-commutators inside the subgroup, the lower `p`-series step takes them against the whole group. -/
+/-- *The Frattini series lies below the lower {lean}`p`-series*, term by term: the Frattini step
+takes commutators inside the subgroup, the lower {lean}`p`-series step takes them against the whole
+group. -/
 theorem proPFrattiniSeries_le_pLowerCentralSeries (k : ℕ) :
     proPFrattiniSeries p G k ≤ pLowerCentralSeries p G k := by
   induction k with
@@ -240,7 +251,7 @@ theorem proPFrattiniSeries_le_pLowerCentralSeries (k : ℕ) :
 
 variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- A continuous homomorphism carries `Φ_k` into `Φ_k`. -/
+/-- A continuous homomorphism carries $`\Phi_k` into $`\Phi_k`. -/
 theorem _root_.MonoidHom.map_proPFrattiniSeries_le (f : G →* H) (hf : Continuous f) (k : ℕ) :
     (proPFrattiniSeries p G k).map f ≤ proPFrattiniSeries p H k := by
   induction k with
@@ -250,7 +261,7 @@ theorem _root_.MonoidHom.map_proPFrattiniSeries_le (f : G →* H) (hf : Continuo
     exact (f.map_proPFrattiniStep_le hf _).trans (proPFrattiniStep_mono ih)
 
 /-- A continuous closed surjection (for instance a continuous surjection from a compact group onto
-a Hausdorff group, by `Continuous.isClosedMap`) carries `Φ_k` onto `Φ_k`. -/
+a Hausdorff group, by {name}`Continuous.isClosedMap`) carries $`\Phi_k` onto $`\Phi_k`. -/
 theorem _root_.MonoidHom.map_proPFrattiniSeries_eq_of_surjective (f : G →* H) (hf : Continuous f)
     (hfc : IsClosedMap f) (hsurj : Function.Surjective f) (k : ℕ) :
     (proPFrattiniSeries p G k).map f = proPFrattiniSeries p H k := by

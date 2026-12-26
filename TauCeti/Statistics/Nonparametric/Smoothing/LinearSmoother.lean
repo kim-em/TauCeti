@@ -11,70 +11,78 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.Star.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear smoothers: Nadaraya–Watson, local polynomials and leave-one-out
 
-Regression data are pairs `(x i, Y i)` indexed by a finite type `ι`, with real design points
-`x i` and responses `Y i`. For a kernel `K : ℝ → ℝ` and a bandwidth `h`, the observation `i`
-gets the weight `K((x i - t)/h)` at the point `t`.
+Regression data are pairs $`(x(i), Y(i))` indexed by a finite type $`\iota`, with real design points
+$`x(i)` and responses $`Y(i)`. For a kernel $`K : \mathbb{R} \to \mathbb{R}` and a bandwidth $`h`,
+the observation $`i` gets the weight $`K((x(i) - t)/h)` at the point $`t`.
 
-* The **Nadaraya–Watson estimator** at `t` is the weighted mean
-  `∑ i, w i(t) Y i` with `w i(t) = K((x i - t)/h) / ∑ j, K((x j - t)/h)`. Lean's division makes
-  the weights, and the estimator, `0` when the weights sum to `0`.
-* The **local polynomial estimator** of degree `p` at `t` is the weighted least-squares
-  coefficient vector `β̂(t) = (Xᵀ W X)⁻¹ Xᵀ W Y` (Fan–Gijbels, (3.5), p. 59), where
-  `X = ((x i - t)^k)_{i, k ≤ p}` is the design matrix and `W` is the diagonal matrix of the
-  weights, with Mathlib's matrix inverse, which is `0` for a singular matrix. When `Xᵀ W X` is
-  invertible, `β̂(t)` is the only zero of the gradient of the weighted least-squares criterion
-  `∑ i, K((x i - t)/h) (Y i - ∑ k, β k (x i - t)^k)²`, which is an exact quadratic in `β`, and it
-  reproduces the Taylor coefficients at `t` of every polynomial of degree at most `p`; if moreover
-  the weights are nonnegative, `β̂(t)` is the unique minimizer. For `p = 0` the estimator is
-  Nadaraya–Watson.
-* A **linear smoother** is a matrix `L` with fitted values `L Y`. The **leave-one-out identity**
-  says that, when `L i i ≠ 1`, the residual of the prediction `∑_{j ≠ i} L i j Y j / (1 - L i i)`
-  is `(Y i - (L Y) i) / (1 - L i i)`; for Nadaraya–Watson with weights nonnegative at the design
-  points this prediction is the estimator at `x i` computed without observation `i`.
+* The *Nadaraya–Watson estimator* at $`t` is the weighted mean $`\sum_i w_i(t) Y(i)` with
+  $`w_i(t) = K((x(i) - t)/h) / \sum_j K((x(j) - t)/h)`. Lean's division makes the weights, and the
+  estimator, $`0` when the weights sum to $`0`.
+* The *local polynomial estimator* of degree $`p` at $`t` is the weighted least-squares coefficient
+  vector $`\hat{\beta}(t) = (X^T W X)^{-1} X^T W Y` (Fan–Gijbels, (3.5), p. 59), where
+  $`X = ((x i - t)^k)_{i, k \le p}` is the design matrix and $`W` is the diagonal matrix of the
+  weights, with Mathlib's matrix inverse, which is $`0` for a singular matrix. When $`X^T W X` is
+  invertible, $`\hat{\beta}(t)` is the only zero of the gradient of the weighted least-squares
+  criterion $`\sum_i K((x(i) - t)/h) (Y(i) - \sum_k \beta(k) (x(i) - t)^k)^2`, which is an exact
+  quadratic in $`\beta`, and it reproduces the Taylor coefficients at $`t` of every polynomial of
+  degree at most $`p`; if moreover the weights are nonnegative, $`\hat{\beta}(t)` is the unique
+  minimizer. For $`p = 0` the estimator is Nadaraya–Watson.
+* A *linear smoother* is a matrix $`L` with fitted values $`L Y`. The *leave-one-out identity* says
+  that, when $`L i i \ne 1`, the residual of the prediction
+  $`\sum_{j \ne i} L i j Y j / (1 - L i i)` is $`(Y(i) - (L Y)(i)) / (1 - L(i, i))`; for
+  Nadaraya–Watson with weights nonnegative at the design points this prediction is the estimator at
+  $`x(i)` computed without observation $`i`.
 
 ## Main definitions
 
-* `TauCeti.nadarayaWatsonWeight`, `TauCeti.nadarayaWatson`: the Nadaraya–Watson weights and
-  estimator.
-* `TauCeti.localPolynomialDesign`, `TauCeti.localPolynomialGram`: the design matrix `X` and the
-  matrix `Xᵀ W X`.
-* `TauCeti.localPolynomialCoeff`: the local polynomial coefficients `β̂(t)`.
-* `TauCeti.localPolynomialCriterion`: the weighted least-squares criterion.
+* {forward}`TauCeti.nadarayaWatsonWeight`, {forward}`TauCeti.nadarayaWatson`: the Nadaraya–Watson
+  weights and estimator.
+* {forward}`TauCeti.localPolynomialDesign`, {forward}`TauCeti.localPolynomialGram`: the design
+  matrix $`X` and the matrix $`X^T W X`.
+* {forward}`TauCeti.localPolynomialCoeff`: the local polynomial coefficients $`\hat{\beta}(t)`.
+* {forward}`TauCeti.localPolynomialCriterion`: the weighted least-squares criterion.
 
 ## Main results
 
-* `TauCeti.nadarayaWatson_eq_div`, `TauCeti.sum_nadarayaWatsonWeight`: the estimator is a
-  ratio of weighted sums, and the weights sum to `1` unless they all sum to `0`.
-* `TauCeti.nadarayaWatson_comp_equiv`, `TauCeti.localPolynomialCoeff_comp_equiv`: the estimators do
-  not change when the data are re-indexed.
-* `TauCeti.localPolynomialCriterion_add`: the exact quadratic expansion of the criterion.
-* `TauCeti.localPolynomialCoeff_eq_iff`: for an invertible `Xᵀ W X`, `β̂(t)` is the unique
-  solution of the normal equations `Xᵀ W (Y - X β) = 0`, the zeros of the gradient.
-* `TauCeti.posDef_localPolynomialGram`: for an invertible `Xᵀ W X` and nonnegative weights,
-  `Xᵀ W X` is positive definite.
-* `TauCeti.localPolynomialCriterion_lt`: for an invertible `Xᵀ W X` and nonnegative weights,
-  `β̂(t)` is the unique minimizer of the criterion.
-* `TauCeti.localPolynomialCoeff_eval`: reproduction of polynomials of degree at most `p`.
-* `TauCeti.localPolynomialCoeff_zero_eq_nadarayaWatson`: the case `p = 0` is Nadaraya–Watson.
-* `Matrix.leaveOneOut_eq`, `Matrix.sum_sq_leaveOneOut_eq`: the leave-one-out identity for a
-  linear smoother.
-* `TauCeti.nadarayaWatson_leaveOneOut`: the leave-one-out prediction of Nadaraya–Watson is the
-  estimator without the observation; `TauCeti.nadarayaWatson_leaveOneOut_fin` is the form for data
-  indexed by `Fin (n + 1)`, with `Fin.succAbove`.
+* {forward}`TauCeti.nadarayaWatson_eq_div`, {forward}`TauCeti.sum_nadarayaWatsonWeight`: the
+  estimator is a ratio of weighted sums, and the weights sum to $`1` unless they all sum to $`0`.
+* {forward}`TauCeti.nadarayaWatson_comp_equiv`, {forward}`TauCeti.localPolynomialCoeff_comp_equiv`:
+  the estimators do not change when the data are re-indexed.
+* {forward}`TauCeti.localPolynomialCriterion_add`: the exact quadratic expansion of the criterion.
+* {forward}`TauCeti.localPolynomialCoeff_eq_iff`: for an invertible $`X^T W X`, $`\hat{\beta}(t)` is
+  the unique solution of the normal equations $`X^T W (Y - X \beta) = 0`, the zeros of the gradient.
+* {forward}`TauCeti.posDef_localPolynomialGram`: for an invertible $`X^T W X` and nonnegative
+  weights, $`X^T W X` is positive definite.
+* {forward}`TauCeti.localPolynomialCriterion_lt`: for an invertible $`X^T W X` and nonnegative
+  weights, $`\hat{\beta}(t)` is the unique minimizer of the criterion.
+* {forward}`TauCeti.localPolynomialCoeff_eval`: reproduction of polynomials of degree at most $`p`.
+* {forward}`TauCeti.localPolynomialCoeff_zero_eq_nadarayaWatson`: the case $`p = 0` is
+  Nadaraya–Watson.
+* {forward}`Matrix.leaveOneOut_eq`, {forward}`Matrix.sum_sq_leaveOneOut_eq`: the leave-one-out
+  identity for a linear smoother.
+* {forward}`TauCeti.nadarayaWatson_leaveOneOut`: the leave-one-out prediction of Nadaraya–Watson is
+  the estimator without the observation; {forward}`TauCeti.nadarayaWatson_leaveOneOut_fin` is the
+  form for data indexed by {forward_lean}`Fin (n + 1)`, with {name}`Fin.succAbove`.
 
 ## References
 
 * B. Braams, [lean-CKSD](https://github.com/bjbraams/lean-CKSD),
-  `CKSD/Nonparametric/Models.lean` (Apache 2.0): the definition of `nadarayaWatson` follows its
-  pattern; no code was copied.
-* J. Fan and I. Gijbels, *Local Polynomial Modelling and Its Applications*, Chapman & Hall,
+  [CKSD/Nonparametric/Models.lean][CKSD-Models]
+  (Apache 2.0): the definition of {forward (full := TauCeti.nadarayaWatson)}`nadarayaWatson` follows
+  its pattern; no code was copied.
+* J. Fan and I. Gijbels, _Local Polynomial Modelling and Its Applications_, Chapman & Hall,
   1996, §3.1, (3.5), p. 59.
-* P. J. Green and B. W. Silverman, *Nonparametric Regression and Generalized Linear Models*,
+* P. J. Green and B. W. Silverman, _Nonparametric Regression and Generalized Linear Models_,
   Chapman & Hall, 1994, Lemma 3.1, p. 32.
+
+[CKSD-Models]: https://github.com/bjbraams/lean-CKSD/blob/4034e126378848c007a8e5b13d6ddc269a1f0bae/CKSD/Nonparametric/Models.lean
 -/
 
 public section
@@ -93,28 +101,29 @@ section NadarayaWatson
 
 variable (K : ℝ → ℝ) (h : ℝ) (x : ι → ℝ)
 
-/-- The Nadaraya–Watson weight `K((x i - t)/h) / ∑ j, K((x j - t)/h)` of observation `i` at the
-point `t`; all weights are `0` when the kernel values sum to `0`. -/
+/-- The Nadaraya–Watson weight {lean}`K ((x i - t) / h) / ∑ j, K ((x j - t) / h)` of observation
+{lean}`i` at the point {lean}`t`; all weights are $`0` when the kernel values sum to $`0`. -/
 def nadarayaWatsonWeight (t : ℝ) (i : ι) : ℝ :=
   K ((x i - t) / h) / ∑ j, K ((x j - t) / h)
 
-/-- The defining formula of `nadarayaWatsonWeight`. -/
+/-- The defining formula of {name}`nadarayaWatsonWeight`. -/
 theorem nadarayaWatsonWeight_def (t : ℝ) (i : ι) :
     nadarayaWatsonWeight K h x t i = K ((x i - t) / h) / ∑ j, K ((x j - t) / h) := by
   rw [nadarayaWatsonWeight]
 
-/-- The Nadaraya–Watson estimator `∑ i, w i(t) Y i` at the point `t`, for design `x`, responses
-`Y`, kernel `K` and bandwidth `h`. It is `0` when the kernel values sum to `0`. -/
+/-- The Nadaraya–Watson estimator $`\sum_i w_i(t) Y(i)` at the point {lean}`t`, for design
+{lean}`x`, responses {lean}`Y`, kernel {lean}`K` and bandwidth {lean}`h`. It is $`0` when the kernel
+values sum to $`0`. -/
 def nadarayaWatson (Y : ι → ℝ) (t : ℝ) : ℝ :=
   ∑ i, nadarayaWatsonWeight K h x t i * Y i
 
-/-- The defining formula of `nadarayaWatson`. -/
+/-- The defining formula of {name}`nadarayaWatson`. -/
 theorem nadarayaWatson_def (Y : ι → ℝ) (t : ℝ) :
     nadarayaWatson K h x Y t = ∑ i, nadarayaWatsonWeight K h x t i * Y i := by
   rw [nadarayaWatson]
 
 /-- The Nadaraya–Watson estimator is the ratio
-`(∑ i, K((x i - t)/h) Y i) / ∑ j, K((x j - t)/h)`. -/
+{lean}`(∑ i, K ((x i - t) / h) * Y i) / ∑ j, K ((x j - t) / h)`. -/
 theorem nadarayaWatson_eq_div (Y : ι → ℝ) (t : ℝ) :
     nadarayaWatson K h x Y t = (∑ i, K ((x i - t) / h) * Y i) / ∑ j, K ((x j - t) / h) := by
   simp only [nadarayaWatson_def, nadarayaWatsonWeight_def, div_mul_eq_mul_div, ← sum_div]
@@ -153,7 +162,7 @@ theorem nadarayaWatson_comp_equiv {κ : Type*} [Fintype κ] (e : κ ≃ ι) (Y :
     e.sum_comp fun i ↦ nadarayaWatsonWeight K h x t i * Y i]
 
 variable {K h x} in
-/-- Each Nadaraya–Watson weight is `0` when the kernel values sum to `0`. -/
+/-- Each Nadaraya–Watson weight is $`0` when the kernel values sum to $`0`. -/
 @[simp]
 theorem nadarayaWatsonWeight_of_sum_eq_zero {t : ℝ}
     (hK : ∑ j, K ((x j - t) / h) = 0) (i : ι) :
@@ -161,14 +170,14 @@ theorem nadarayaWatsonWeight_of_sum_eq_zero {t : ℝ}
   rw [nadarayaWatsonWeight_def, hK, div_zero]
 
 variable {K h x} in
-/-- The Nadaraya–Watson weights sum to `1` when the kernel values do not sum to `0`. -/
+/-- The Nadaraya–Watson weights sum to $`1` when the kernel values do not sum to $`0`. -/
 @[simp]
 theorem sum_nadarayaWatsonWeight {t : ℝ} (hK : ∑ j, K ((x j - t) / h) ≠ 0) :
     ∑ i, nadarayaWatsonWeight K h x t i = 1 := by
   rw [Fintype.sum_congr _ _ (nadarayaWatsonWeight_def K h x t), ← sum_div, div_self hK]
 
 variable {K h x} in
-/-- The Nadaraya–Watson estimator is `0` when the kernel values sum to `0`. -/
+/-- The Nadaraya–Watson estimator is $`0` when the kernel values sum to $`0`. -/
 @[simp]
 theorem nadarayaWatson_of_sum_eq_zero {t : ℝ} (hK : ∑ j, K ((x j - t) / h) = 0) (Y : ι → ℝ) :
     nadarayaWatson K h x Y t = 0 := by
@@ -182,25 +191,25 @@ section LocalPolynomial
 
 variable [DecidableEq ι] (K : ℝ → ℝ) (h : ℝ) (p : ℕ) (x : ι → ℝ)
 
-/-- The design matrix `X = ((x i - t)^k)_{i, k ≤ p}` of local polynomial regression of degree `p`
-at the point `t`. -/
+/-- The design matrix $`X = ((x i - t)^k)_{i, k \le p}` of local polynomial regression of degree
+{lean}`p` at the point {lean}`t`. -/
 def localPolynomialDesign (t : ℝ) : Matrix ι (Fin (p + 1)) ℝ :=
   Matrix.of fun i k ↦ (x i - t) ^ (k : ℕ)
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- The entries of `localPolynomialDesign`. -/
+/-- The entries of {name}`localPolynomialDesign`. -/
 @[simp]
 theorem localPolynomialDesign_apply (t : ℝ) (i : ι) (k : Fin (p + 1)) :
     localPolynomialDesign p x t i k = (x i - t) ^ (k : ℕ) := by
   rw [localPolynomialDesign, of_apply]
 
-/-- The matrix `Xᵀ W X` of local polynomial regression, with `W` the diagonal matrix of the
-weights `K((x i - t)/h)`. -/
+/-- The matrix $`X^T W X` of local polynomial regression, with $`W` the diagonal matrix of the
+weights $`K((x(i) - t)/h)`. -/
 def localPolynomialGram (t : ℝ) : Matrix (Fin (p + 1)) (Fin (p + 1)) ℝ :=
   (localPolynomialDesign p x t)ᵀ * diagonal (fun i ↦ K ((x i - t) / h)) *
     localPolynomialDesign p x t
 
-/-- The defining formula of `localPolynomialGram`. -/
+/-- The defining formula of {name}`localPolynomialGram`. -/
 theorem localPolynomialGram_def (t : ℝ) :
     localPolynomialGram K h p x t = (localPolynomialDesign p x t)ᵀ *
       diagonal (fun i ↦ K ((x i - t) / h)) * localPolynomialDesign p x t := by
@@ -225,13 +234,14 @@ theorem localPolynomialGram_comp_equiv {κ : Type*} [Fintype κ] [DecidableEq κ
   simp only [localPolynomialGram_apply, Function.comp_apply,
     e.sum_comp fun i ↦ K ((x i - t) / h) * (x i - t) ^ ((j : ℕ) + (l : ℕ))]
 
-/-- The local polynomial coefficients `β̂(t) = (Xᵀ W X)⁻¹ Xᵀ W Y` of degree `p` at `t`
-(Fan–Gijbels, (3.5)), with Mathlib's inverse, which is `0` for a singular `Xᵀ W X`. -/
+/-- The local polynomial coefficients $`\hat{\beta}(t) = (X^T W X)^{-1} X^T W Y` of degree {lean}`p`
+at {lean}`t` (Fan–Gijbels, (3.5)), with Mathlib's inverse, which is $`0` for a singular $`X^T W X`.
+-/
 def localPolynomialCoeff (Y : ι → ℝ) (t : ℝ) : Fin (p + 1) → ℝ :=
   (localPolynomialGram K h p x t)⁻¹ *ᵥ
     ((localPolynomialDesign p x t)ᵀ *ᵥ fun i ↦ K ((x i - t) / h) * Y i)
 
-/-- The defining formula of `localPolynomialCoeff`. -/
+/-- The defining formula of {name}`localPolynomialCoeff`. -/
 theorem localPolynomialCoeff_def (Y : ι → ℝ) (t : ℝ) :
     localPolynomialCoeff K h p x Y t = (localPolynomialGram K h p x t)⁻¹ *ᵥ
       ((localPolynomialDesign p x t)ᵀ *ᵥ fun i ↦ K ((x i - t) / h) * Y i) := by
@@ -276,13 +286,14 @@ theorem localPolynomialCoeff_of_det_eq_zero {t : ℝ}
     localPolynomialCoeff K h p x Y t = 0 := by
   rw [localPolynomialCoeff_def, nonsing_inv_apply_not_isUnit _ (by simp [hG]), zero_mulVec]
 
-/-- The weighted least-squares criterion `∑ i, K((x i - t)/h) (Y i - ∑ k, β k (x i - t)^k)²` of
-local polynomial regression, written with the design matrix. -/
+/-- The weighted least-squares criterion
+$`\sum_i K((x(i) - t)/h) (Y(i) - \sum_k \beta(k) (x(i) - t)^k)^2` of local polynomial regression,
+written with the design matrix. -/
 def localPolynomialCriterion (Y : ι → ℝ) (t : ℝ) (β : Fin (p + 1) → ℝ) : ℝ :=
   ∑ i, K ((x i - t) / h) * (Y i - (localPolynomialDesign p x t *ᵥ β) i) ^ 2
 
 omit [DecidableEq ι] in
-/-- The defining formula of `localPolynomialCriterion`. -/
+/-- The defining formula of {name}`localPolynomialCriterion`. -/
 theorem localPolynomialCriterion_def (Y : ι → ℝ) (t : ℝ) (β : Fin (p + 1) → ℝ) :
     localPolynomialCriterion K h p x Y t β =
       ∑ i, K ((x i - t) / h) * (Y i - ∑ k, β k * (x i - t) ^ (k : ℕ)) ^ 2 := by
@@ -298,7 +309,7 @@ theorem localPolynomialCriterion_comp_equiv {κ : Type*} [Fintype κ] (e : κ �
   simp only [localPolynomialCriterion_def, Function.comp_apply,
     e.sum_comp fun i ↦ K ((x i - t) / h) * (Y i - ∑ k, β k * (x i - t) ^ (k : ℕ)) ^ 2]
 
-/-- `Xᵀ W X v = Xᵀ (w · X v)`. -/
+/-- $`X^T W X v = X^T (w \cdot X v)`. -/
 private theorem localPolynomialGram_mulVec (t : ℝ) (v : Fin (p + 1) → ℝ) :
     localPolynomialGram K h p x t *ᵥ v =
       (localPolynomialDesign p x t)ᵀ *ᵥ fun i ↦
@@ -308,8 +319,9 @@ private theorem localPolynomialGram_mulVec (t : ℝ) (v : Fin (p + 1) → ℝ) :
   ext i
   rw [mulVec_diagonal]
 
-/-- **Quadratic expansion of the local polynomial criterion.** For all `β` and `v`, the criterion
-at `β + v` is the criterion at `β`, minus `2 v ⬝ Xᵀ W (Y - X β)`, plus `v ⬝ Xᵀ W X v`. -/
+/-- *Quadratic expansion of the local polynomial criterion.* For all {lean}`β` and {lean}`v`, the
+criterion at $`\beta + v` is the criterion at {lean}`β`, minus $`2 v \cdot X^T W (Y - X \beta)`,
+plus $`v \cdot X^T W X v`. -/
 theorem localPolynomialCriterion_add (Y : ι → ℝ) (t : ℝ) (β v : Fin (p + 1) → ℝ) :
     localPolynomialCriterion K h p x Y t (β + v) = localPolynomialCriterion K h p x Y t β -
       2 * v ⬝ᵥ ((localPolynomialDesign p x t)ᵀ *ᵥ
@@ -320,7 +332,7 @@ theorem localPolynomialCriterion_add (Y : ι → ℝ) (t : ℝ) (β v : Fin (p +
     ← sum_sub_distrib, ← sum_add_distrib]
   exact sum_congr rfl fun i _ ↦ by ring
 
-/-- `Xᵀ W (Y - X β) = Xᵀ W Y - Xᵀ W X β`. -/
+/-- $`X^T W (Y - X \beta) = X^T W Y - X^T W X \beta`. -/
 private theorem localPolynomial_normal (Y : ι → ℝ) (t : ℝ) (β : Fin (p + 1) → ℝ) :
     ((localPolynomialDesign p x t)ᵀ *ᵥ
         fun i ↦ K ((x i - t) / h) * (Y i - (localPolynomialDesign p x t *ᵥ β) i)) =
@@ -332,9 +344,9 @@ private theorem localPolynomial_normal (Y : ι → ℝ) (t : ℝ) (β : Fin (p +
   simp only [Pi.sub_apply, mul_sub]
 
 variable {K h p x} in
-/-- **The local polynomial coefficients solve the normal equations.** If `Xᵀ W X` is invertible,
-`β̂(t)` is the unique `β` with `Xᵀ W (Y - X β) = 0`; since the criterion is the exact quadratic
-`localPolynomialCriterion_add`, these are the zeros of its gradient. -/
+/-- *The local polynomial coefficients solve the normal equations.* If $`X^T W X` is invertible,
+$`\hat{\beta}(t)` is the unique {lean}`β` with $`X^T W (Y - X \beta) = 0`; since the criterion is
+the exact quadratic {name}`localPolynomialCriterion_add`, these are the zeros of its gradient. -/
 theorem localPolynomialCoeff_eq_iff {t : ℝ} (hG : IsUnit (localPolynomialGram K h p x t).det)
     (Y : ι → ℝ) (β : Fin (p + 1) → ℝ) :
     localPolynomialCoeff K h p x Y t = β ↔ ((localPolynomialDesign p x t)ᵀ *ᵥ
@@ -347,7 +359,7 @@ theorem localPolynomialCoeff_eq_iff {t : ℝ} (hG : IsUnit (localPolynomialGram 
     rw [hβ, mulVec_mulVec, nonsing_inv_mul _ hG, one_mulVec]
 
 variable {K h p x} in
-/-- For nonnegative weights and an invertible `Xᵀ W X`, the matrix `Xᵀ W X` is positive
+/-- For nonnegative weights and an invertible $`X^T W X`, the matrix $`X^T W X` is positive
 definite. -/
 theorem posDef_localPolynomialGram {t : ℝ} (hK : ∀ i, 0 ≤ K ((x i - t) / h))
     (hG : IsUnit (localPolynomialGram K h p x t).det) : (localPolynomialGram K h p x t).PosDef := by
@@ -357,8 +369,8 @@ theorem posDef_localPolynomialGram {t : ℝ} (hK : ∀ i, 0 ≤ K ((x i - t) / h
   exact hPSD.posDef_iff_det_ne_zero.2 (isUnit_iff_ne_zero.1 hG)
 
 variable {K h p x} in
-/-- **The local polynomial coefficients minimize the criterion.** If `Xᵀ W X` is invertible and
-the weights are nonnegative, `β̂(t)` is the unique minimizer of the weighted least-squares
+/-- *The local polynomial coefficients minimize the criterion.* If $`X^T W X` is invertible and
+the weights are nonnegative, $`\hat{\beta}(t)` is the unique minimizer of the weighted least-squares
 criterion. -/
 theorem localPolynomialCriterion_lt {t : ℝ} (hK : ∀ i, 0 ≤ K ((x i - t) / h))
     (hG : IsUnit (localPolynomialGram K h p x t).det) (Y : ι → ℝ) {β : Fin (p + 1) → ℝ}
@@ -374,9 +386,11 @@ theorem localPolynomialCriterion_lt {t : ℝ} (hK : ∀ i, 0 ≤ K ((x i - t) / 
   linarith
 
 variable {K h p x} in
-/-- **Polynomial reproduction.** If `Xᵀ W X` is invertible, the local polynomial coefficients of
-the responses `P (x i)` of a polynomial `P` of degree at most `p` are the Taylor coefficients of
-`P` at `t`. In particular `m̂_ν(t) = ν! β̂_ν(t)` is the `ν`-th derivative of `P` at `t`. -/
+/-- *Polynomial reproduction.* If $`X^T W X` is invertible, the local polynomial coefficients of the
+responses $`P(x(i))` of a polynomial {lean}`P` of degree at most {lean}`p` are the Taylor
+coefficients of {lean}`P` at {lean}`t`. In particular
+$`\hat{m}_{\nu}(t) = \nu! \hat{\beta}_{\nu}(t)` is the $`\nu`-th derivative of {lean}`P` at
+{lean}`t`. -/
 theorem localPolynomialCoeff_eval {t : ℝ} (hG : IsUnit (localPolynomialGram K h p x t).det)
     {P : ℝ[X]} (hP : P.natDegree ≤ p) :
     localPolynomialCoeff K h p x (fun i ↦ P.eval (x i)) t =
@@ -391,8 +405,8 @@ theorem localPolynomialCoeff_eval {t : ℝ} (hG : IsUnit (localPolynomialGram K 
     simp only [mulVec, dotProduct, localPolynomialDesign_apply, mul_comm]
   rw [this, taylor_eval, sub_add_cancel, sub_self, mul_zero, Pi.zero_apply]
 
-/-- **Degree zero is Nadaraya–Watson.** The local constant coefficient is the Nadaraya–Watson
-estimator, including the value `0` when the weights sum to `0`. -/
+/-- *Degree zero is Nadaraya–Watson.* The local constant coefficient is the Nadaraya–Watson
+estimator, including the value $`0` when the weights sum to $`0`. -/
 theorem localPolynomialCoeff_zero_eq_nadarayaWatson (Y : ι → ℝ) (t : ℝ) :
     localPolynomialCoeff K h 0 x Y t 0 = nadarayaWatson K h x Y t := by
   have hG : localPolynomialGram K h 0 x t = of fun _ _ ↦ ∑ i, K ((x i - t) / h) := by
@@ -414,9 +428,9 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Type*} [Field R]
 
-/-- **Leave-one-out identity.** For a linear smoother `L` with `L i i ≠ 1`, the residual of the
-leave-one-out prediction `∑_{j ≠ i} L i j Y j / (1 - L i i)` is
-`(Y i - (L Y) i) / (1 - L i i)`. -/
+/-- *Leave-one-out identity.* For a linear smoother {lean}`L` with {lean}`L i i ≠ 1`, the residual
+of the leave-one-out prediction $`\sum_{j \ne i} L i j Y j / (1 - L i i)` is
+$`(Y(i) - (L Y)(i)) / (1 - L(i, i))`. -/
 theorem leaveOneOut_eq (L : Matrix ι ι R) (Y : ι → R) {i : ι} (hL : L i i ≠ 1) :
     Y i - (∑ j ∈ univ.erase i, L i j * Y j) / (1 - L i i) = (Y i - (L *ᵥ Y) i) / (1 - L i i) := by
   have h1 : 1 - L i i ≠ 0 := sub_ne_zero.2 hL.symm
@@ -424,8 +438,10 @@ theorem leaveOneOut_eq (L : Matrix ι ι R) (Y : ι → R) {i : ι} (hL : L i i 
   field_simp
   ring
 
-/-- **Leave-one-out cross-validation score.** For a linear smoother `L` with `L i i ≠ 1` for every
-`i`, the sum of the squared leave-one-out residuals is `∑ ((Y i - (L Y) i) / (1 - L i i))²`. -/
+/-- *Leave-one-out cross-validation score.* For a linear smoother {lean}`L` with $`L i i \ne 1` for
+every $`i`, the sum of the squared leave-one-out residuals is
+$`\sum_i ((Y(i) - (L Y)(i)) / (1 - L(i, i)))^2`.
+-/
 theorem sum_sq_leaveOneOut_eq (L : Matrix ι ι R) (Y : ι → R) (hL : ∀ i, L i i ≠ 1) :
     ∑ i, (Y i - (∑ j ∈ univ.erase i, L i j * Y j) / (1 - L i i)) ^ 2 =
       ∑ i, ((Y i - (L *ᵥ Y) i) / (1 - L i i)) ^ 2 :=
@@ -437,10 +453,11 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Leave-one-out for Nadaraya–Watson.** For the smoother matrix `L i j = w j(x i)` of the
-Nadaraya–Watson estimator at the design points, with the weights nonnegative at `x i`, the
-leave-one-out prediction `∑_{j ≠ i} L i j Y j / (1 - L i i)` is the Nadaraya–Watson estimator at
-`x i` computed without observation `i`. When `L i i = 1` both sides are `0` by Lean's division. -/
+/-- *Leave-one-out for Nadaraya–Watson.* For the smoother matrix $`L(i, j) = w_j(x(i))` of the
+Nadaraya–Watson estimator at the design points, with the weights nonnegative at {lean}`x i`, the
+leave-one-out prediction $`\sum_{j \ne i} L i j Y j / (1 - L i i)` is the Nadaraya–Watson estimator
+at {lean}`x i` computed without observation {lean}`i`. When $`L(i, i) = 1` both sides are $`0` by
+Lean's division. -/
 theorem nadarayaWatson_leaveOneOut (K : ℝ → ℝ) (h : ℝ) (x Y : ι → ℝ) {i : ι}
     (hK : ∀ j, 0 ≤ K ((x j - x i) / h)) :
     (∑ j ∈ univ.erase i, nadarayaWatsonWeight K h x (x i) j * Y j) /
@@ -461,8 +478,9 @@ theorem nadarayaWatson_leaveOneOut (K : ℝ → ℝ) (h : ℝ) (x Y : ι → ℝ
   · rw [hsum] at hS ⊢
     rw [one_sub_div hS, add_sub_cancel_left, div_div_div_cancel_right₀ hS]
 
-/-- **Leave-one-out for Nadaraya–Watson, for data indexed by `Fin (n + 1)`.** The data without
-observation `i` are `x ∘ i.succAbove` and `Y ∘ i.succAbove`, indexed by `Fin n`. -/
+/-- *Leave-one-out for Nadaraya–Watson, for data indexed by {lean}`Fin (n + 1)`.* The data without
+observation {lean}`i` are {lean}`x ∘ i.succAbove` and {lean}`Y ∘ i.succAbove`, indexed by
+{lean}`Fin n`. -/
 theorem nadarayaWatson_leaveOneOut_fin (K : ℝ → ℝ) (h : ℝ) {n : ℕ} (x Y : Fin (n + 1) → ℝ)
     {i : Fin (n + 1)} (hK : ∀ j, 0 ≤ K ((x j - x i) / h)) :
     (∑ j ∈ univ.erase i, nadarayaWatsonWeight K h x (x i) j * Y j) /

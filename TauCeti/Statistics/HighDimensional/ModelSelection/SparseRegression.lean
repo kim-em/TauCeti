@@ -10,35 +10,41 @@ public import TauCeti.Analysis.Matrix.DesignCol
 public import TauCeti.Statistics.HighDimensional.ModelSelection.Penalized
 import TauCeti.Analysis.SpecialFunctions.Choose
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper bound for sparse regression
 
-Let `X` be a fixed `n × p` design and `f = Xβ`. For a set `m` of columns, `X.columnSpan m` is
-the span of the columns indexed by `m`, and the weight `p.subsetWeight m = 2^{-|m|-1} C(p, |m|)⁻¹`
-spreads the mass `2^{-k-1}` evenly over the `C(p, k)` subsets of size `k`. The weights sum to
-`1 - 2^{-p-1} ≤ 1` and satisfy `log (1 / π_m) ≤ (|m| + 1) log 2 + |m| log (e p / |m|)`. With the
-penalty `κ σ² (dim S_m + log (1 / π_m)) / n` of penalized model selection over all column
-subsets, the oracle inequality at the support `m = supp β` gives the sparse regression upper
-bound: the risk is at most `C σ² D log (e p / D)` when `β` has `D ≥ 1` nonzero coordinates. The
-column span `Matrix.columnSpan` and its API live in `TauCeti.Analysis.Matrix.DesignCol`.
+Let $`X` be a fixed $`n \times p` design and $`f = X\beta`. For a set $`m` of columns,
+{name}`Matrix.columnSpan` of $`X` at $`m` is the span of the columns indexed by $`m`, and the weight
+$`\operatorname{subsetWeight}(p, m) = 2^{-|m|-1} C(p, |m|)^{-1}` spreads the mass $`2^{-k-1}` evenly
+over the $`C(p, k)` subsets of size $`k`. The weights sum to $`1 - 2^{-p-1} \le 1` and satisfy
+$`\log (1 / \pi_m) \le (|m| + 1) \log 2 + |m| \log (e p / |m|)`. With the penalty
+$`\kappa \sigma^2 (\dim S_m + \log (1 / \pi_m)) / n` of penalized model selection over all column
+subsets, the oracle inequality at the support $`m = \operatorname{supp}(\beta)` gives the sparse
+regression upper bound: the risk is at most $`C \sigma^2 D \log (e p / D)` when $`\beta` has
+$`D \ge 1` nonzero coordinates. The column span {name}`Matrix.columnSpan` and its API live in
+{module}`TauCeti.Analysis.Matrix.DesignCol`.
 
 ## Main definitions
 
-* `Nat.subsetWeight p m`: the model weight `2^{-|m|-1} C(p, |m|)⁻¹`.
+* {forward_lean}`Nat.subsetWeight p m`: the model weight $`2^{-|m|-1} C(p, |m|)^{-1}`.
 
 ## Main results
 
-* `Nat.sum_subsetWeight`: `∑_m π_m = 1 - 2^{-p-1}`.
-* `Finset.log_one_div_subsetWeight_le`: `log (1 / π_m) ≤ (|m| + 1) log 2 + |m| log (e p / |m|)`.
-* `Matrix.integrable_and_integral_norm_starProjection_columnSpan_sub_sq_le`: the explicit upper
-  bound `(8 κ + 23) σ² D log (e p / D)` for `8 ≤ κ`.
-* `TauCeti.sparse_regression_upper`: the upper bound `C σ² D log (e p / D)` for the risk of
-  penalized selection over column subsets.
+* {forward}`Nat.sum_subsetWeight`: $`\sum_m \pi_m = 1 - 2^{-p-1}`.
+* {forward}`Finset.log_one_div_subsetWeight_le`:
+  $`\log (1 / \pi_m) \le (|m| + 1) \log 2 + |m| \log (e p / |m|)`.
+* {forward}`Matrix.integrable_and_integral_norm_starProjection_columnSpan_sub_sq_le`: the explicit
+  upper bound $`(8 \kappa + 23) \sigma^2 D \log (e p / D)` for $`8 \le \kappa`.
+* {forward}`TauCeti.sparse_regression_upper`: the upper bound $`C \sigma^2 D \log (e p / D)` for the
+  risk of penalized selection over column subsets.
 
 ## References
 
-* C. Giraud, *Introduction to High-Dimensional Statistics*, 2nd ed., Chapman and Hall/CRC, 2021,
+* C. Giraud, _Introduction to High-Dimensional Statistics_, 2nd ed., Chapman and Hall/CRC, 2021,
   (3.16), p. 67.
 -/
 
@@ -49,8 +55,8 @@ open scoped RealInnerProductSpace
 
 namespace Nat
 
-/-- The model weight `π_m = 2^{-|m|-1} C(p, |m|)⁻¹` of a set `m` of columns: the mass `2^{-k-1}`
-spread evenly over the subsets of size `k`. -/
+/-- The model weight $`\pi_m = 2^{-|m|-1} C(p, |m|)^{-1}` of a set {lean}`m` of columns: the mass
+$`2^{-k-1}` spread evenly over the subsets of size $`k`. -/
 noncomputable def subsetWeight (p : ℕ) (m : Finset (Fin p)) : ℝ :=
   (2 : ℝ)⁻¹ ^ (m.card + 1) / (p.choose m.card)
 
@@ -58,7 +64,7 @@ theorem subsetWeight_def (p : ℕ) (m : Finset (Fin p)) :
     p.subsetWeight m = (2 : ℝ)⁻¹ ^ (m.card + 1) / (p.choose m.card) :=
   (rfl)
 
-/-- The weights sum to `1 - 2^{-p-1}`. -/
+/-- The weights sum to $`1 - 2^{-p-1}`. -/
 theorem sum_subsetWeight (p : ℕ) :
     ∑ m : Finset (Fin p), p.subsetWeight m = 1 - (2 : ℝ)⁻¹ ^ (p + 1) := by
   have hgeom (N : ℕ) : ∑ k ∈ range N, (2 : ℝ)⁻¹ ^ (k + 1) = 1 - (2 : ℝ)⁻¹ ^ N := by
@@ -76,7 +82,7 @@ theorem sum_subsetWeight (p : ℕ) :
     exact_mod_cast (Nat.choose_pos (Nat.lt_succ_iff.1 (mem_range.1 hk))).ne'
   field_simp
 
-/-- The weights are summable, with sum at most `1`. -/
+/-- The weights are summable, with sum at most $`1`. -/
 theorem summable_subsetWeight_and_tsum_le_one (p : ℕ) :
     Summable p.subsetWeight ∧ ∑' m, p.subsetWeight m ≤ 1 := by
   refine ⟨.of_finite, ?_⟩
@@ -95,7 +101,7 @@ theorem subsetWeight_pos (m : Finset (Fin p)) : 0 < p.subsetWeight m := by
   rw [Nat.subsetWeight_def]
   positivity
 
-/-- `log (1 / π_m) ≤ (|m| + 1) log 2 + |m| log (e p / |m|)`. -/
+/-- $`\log (1 / \pi_m) \le (|m| + 1) \log 2 + |m| \log (e p / |m|)`. -/
 theorem log_one_div_subsetWeight_le (m : Finset (Fin p)) :
     Real.log (1 / p.subsetWeight m) ≤
       (m.card + 1) * Real.log 2 + m.card * Real.log (Real.exp 1 * p / m.card) := by
@@ -115,10 +121,12 @@ open TauCeti
 
 variable {n p : ℕ}
 
-/-- **The explicit upper bound for sparse regression**: for `8 ≤ κ`, penalized selection over all
-column subsets with the penalty `κ σ² (dim S_m + log (1 / π_m)) / n` has integrable squared error,
-with risk at most `(8 κ + 23) σ² D log (e p / D)` at `Xβ` when `β` has exactly `D ≥ 1` nonzero
-coordinates. The noise scale `σ` is an arbitrary real number. -/
+/-- *The explicit upper bound for sparse regression*: for $`8 \le \kappa`, penalized selection over
+all column subsets with the penalty $`\kappa \sigma^2 (\dim S_m + \log (1 / \pi_m)) / n` has
+integrable squared error, with risk at most $`(8 \kappa + 23) \sigma^2 D \log (e p / D)` at
+$`X\beta` when {lean}`β` has exactly $`D \ge 1` nonzero coordinates. The noise scale {lean}`σ` is an
+arbitrary real number.
+-/
 theorem integrable_and_integral_norm_starProjection_columnSpan_sub_sq_le
     (X : Matrix (Fin n) (Fin p) ℝ) {κ σ : ℝ} (hκ : 8 ≤ κ)
     {mh : EuclideanSpace ℝ (Fin n) → Finset (Fin p)} (hmh : Measurable mh)
@@ -185,12 +193,14 @@ end Matrix
 
 namespace TauCeti
 
-/-- **The upper bound for sparse regression** (Giraud, (3.16), by the same argument): there is a
-threshold `κ₀ > 0` such that for every `κ > κ₀` some constant `C > 0`, independent of `n`, `p`, `D`,
-the design `X` and the noise scale `σ`, makes penalized selection over all column subsets with the
-penalty `κ σ² (dim S_m + log (1 / π_m)) / n` have risk at most `C σ² D log (e p / D)` at every `Xβ`
-with `β` having exactly `D` nonzero coordinates, for every `D ≥ 1` (so `1 ≤ D ≤ p`). For explicit
-constants, see `Matrix.integrable_and_integral_norm_starProjection_columnSpan_sub_sq_le`. -/
+/-- *The upper bound for sparse regression* (Giraud, (3.16), by the same argument): there is a
+threshold $`\kappa_0 > 0` such that for every $`\kappa > \kappa_0` some constant $`C > 0`,
+independent of $`n`, $`p`, $`D`, the design $`X` and the noise scale $`\sigma`, makes penalized
+selection over all column subsets with the penalty
+$`\kappa \sigma^2 (\dim S_m + \log (1 / \pi_m)) / n` have risk at most
+$`C \sigma^2 D \log (e p / D)` at every $`X\beta` with $`\beta` having exactly $`D` nonzero
+coordinates, for every $`D \ge 1` (so $`1 \le D \le p`). For explicit constants, see
+{name}`Matrix.integrable_and_integral_norm_starProjection_columnSpan_sub_sq_le`. -/
 theorem sparse_regression_upper :
     ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∀ κ > κ₀, ∃ C : ℝ, 0 < C ∧
       ∀ (n p D : ℕ) (X : Matrix (Fin n) (Fin p) ℝ) (σ : ℝ)

@@ -10,52 +10,60 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.Rank.Parity
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.ElementaryAbelian
 public import TauCeti.Topology.Algebra.GroupExtension.ZModFour
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclic group of order two is a Demushkin group
 
-The cyclic group `ℤ/p` has `H¹(ℤ/p, 𝔽_p)` and `H²(ℤ/p, 𝔽_p)` both one-dimensional, the case `d = 1`
-of the dimension counts for a finite elementary abelian `p`-group
-(`TauCeti.finrank_cohomFp_one_multiplicative_zmod` and
-`TauCeti.finrank_cohomFp_two_multiplicative_zmod` in
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.ElementaryAbelian`). Whether it is a Demushkin group
-is therefore decided by the cup square of the nonzero class of `H¹(ℤ/p, 𝔽_p)`. At an odd prime the
-cup square vanishes, because the cup pairing is alternating, so `ℤ/p` is not Demushkin; this is
-the rank-one case of `TauCeti.IsDemushkin.demushkinRank_ne_one_of_ne_two`. At `p = 2` the cup
-square is nonzero, and **`ℤ/2` is a Demushkin group of rank one**, the first example of the theory
-(Labute, p. 106).
+The cyclic group $`\mathbb{Z}/p` has $`H^1(\mathbb{Z}/p, \mathbb{F}_p)` and
+$`H^2(\mathbb{Z}/p, \mathbb{F}_p)` both one-dimensional, the case $`d = 1` of the dimension counts
+for a finite elementary abelian $`p`-group ({name}`TauCeti.finrank_cohomFp_one_multiplicative_zmod`
+and {name}`TauCeti.finrank_cohomFp_two_multiplicative_zmod` in
+{module}`TauCeti.Topology.Algebra.Group.Profinite.ProP.ElementaryAbelian`). Whether it is a
+Demushkin group is therefore decided by the cup square of the nonzero class of
+$`H^1(\mathbb{Z}/p, \mathbb{F}_p)`. At an odd prime the cup square vanishes, because the cup pairing
+is alternating, so $`\mathbb{Z}/p` is not Demushkin; this is the rank-one case of
+{name}`TauCeti.IsDemushkin.demushkinRank_ne_one_of_ne_two`. At $`p = 2` the cup square is nonzero,
+and *$`\mathbb{Z}/2` is a Demushkin group of rank one*, the first example of the theory (Labute, p.
+106).
 
-The cup square is computed on Mathlib's homogeneous cochains. The nonzero class of `H¹(ℤ/2, 𝔽₂)`
-(`TauCeti.cyclicTwoClass`) is the class of the identity character `ℤ/2 → 𝔽₂` under the
-identification `TauCeti.cohomFpLinearEquivContinuousZModDual` of `H¹(ℤ/2, 𝔽₂)` with the continuous
-`𝔽₂`-dual of `ℤ/2`, represented by the homogeneous cocycle `(g₀, g₁) ↦ g₀⁻¹ g₁` of that character
-(`TauCeti.characterCocycle`); the cup square of that cocycle is the homogeneous two-cochain
-`(g₀, g₁, g₂) ↦ (g₀⁻¹ g₁) (g₁⁻¹ g₂)`, which takes the value `1` at `(1, s, 1)` and `0` at
-`(1, 1, 1)`, where `s` is the generator. A homogeneous one-cochain `b` is invariant, so
-`b s 1 = b 1 s`, and its coboundary takes the value `b 1 1` at both `(1, s, 1)` and `(1, 1, 1)`;
-hence the cup square is not a coboundary.
+The cup square is computed on Mathlib's homogeneous cochains. The nonzero class of
+$`H^1(\mathbb{Z}/2, \mathbb{F}_2)` ({forward}`TauCeti.cyclicTwoClass`) is the class of the identity
+character $`\mathbb{Z}/2 \to \mathbb{F}_2` under the identification
+{name}`TauCeti.cohomFpLinearEquivContinuousZModDual` of $`H^1(\mathbb{Z}/2, \mathbb{F}_2)` with the
+continuous $`\mathbb{F}_2`-dual of $`\mathbb{Z}/2`, represented by the homogeneous cocycle
+$`(g_0, g_1) \mapsto g_0^{-1} g_1` of that character ({name}`TauCeti.characterCocycle`); the cup
+square of that cocycle is the homogeneous two-cochain
+$`(g_0, g_1, g_2) \mapsto (g_0^{-1} g_1) (g_1^{-1} g_2)`, which takes the value $`1` at $`(1, s, 1)`
+and $`0` at $`(1, 1, 1)`, where $`s` is the generator. A homogeneous one-cochain $`b` is invariant,
+so $`b(s, 1) = b(1, s)`, and its coboundary takes the value $`b(1, 1)` at both $`(1, s, 1)` and
+$`(1, 1, 1)`; hence the cup square is not a coboundary.
 
-Since `H²(ℤ/2, 𝔽₂)` is a line, the cup square is the unique nonzero class, and so it is the class
-of the extension `1 → ℤ/2 → ℤ/4 → ℤ/2 → 1` (`TauCeti.zmodFourExtensionClass`), which is nonzero
-because that extension does not split. This is the classical description of the cup square on
-`H¹(ℤ/2, 𝔽₂)` as the Bockstein of the generator, the class of the extension `ℤ/4`.
+Since $`H^2(\mathbb{Z}/2, \mathbb{F}_2)` is a line, the cup square is the unique nonzero class, and
+so it is the class of the extension $`1 \to \mathbb{Z}/2 \to \mathbb{Z}/4 \to \mathbb{Z}/2 \to 1`
+({name}`TauCeti.zmodFourExtensionClass`), which is nonzero because that extension does not split.
+This is the classical description of the cup square on $`H^1(\mathbb{Z}/2, \mathbb{F}_2)` as the
+Bockstein of the generator, the class of the extension $`\mathbb{Z}/4`.
 
 ## Main results
 
-* `TauCeti.cyclicTwoClass`: the class in `H¹(ℤ/2, 𝔽₂)` of the identity character `ℤ/2 → 𝔽₂`;
-  `TauCeti.cyclicTwoClass_ne_zero` and
-  `TauCeti.cupFp_cyclicTwoClass_self_ne_zero`: it is nonzero and its cup square is nonzero.
-* `TauCeti.cupFp_cyclicTwoClass_self_eq_zmodFourExtensionClass`: **the cup square of the generator
-  of `H¹(ℤ/2, 𝔽₂)` is the class of the extension `ℤ/4`.**
-* `TauCeti.isDemushkin_multiplicative_zmod_two`: **`ℤ/2` is a Demushkin group at `p = 2`**, and
-  `TauCeti.demushkinRank_multiplicative_zmod_two`: its rank is `1`.
-* `TauCeti.not_isDemushkin_multiplicative_zmod_of_ne_two`: at an odd prime, `ℤ/p` is not Demushkin.
+* {forward}`TauCeti.cyclicTwoClass`: the class in $`H^1(\mathbb{Z}/2, \mathbb{F}_2)` of the identity
+  character $`\mathbb{Z}/2 \to \mathbb{F}_2`; {forward}`TauCeti.cyclicTwoClass_ne_zero` and
+  {forward}`TauCeti.cupFp_cyclicTwoClass_self_ne_zero`: it is nonzero and its cup square is nonzero.
+* {forward}`TauCeti.cupFp_cyclicTwoClass_self_eq_zmodFourExtensionClass`: *the cup square of the
+  generator of $`H^1(\mathbb{Z}/2, \mathbb{F}_2)` is the class of the extension $`\mathbb{Z}/4`.*
+* {forward}`TauCeti.isDemushkin_multiplicative_zmod_two`: *$`\mathbb{Z}/2` is a Demushkin group at
+  $`p = 2`*, and {forward}`TauCeti.demushkinRank_multiplicative_zmod_two`: its rank is $`1`.
+* {forward}`TauCeti.not_isDemushkin_multiplicative_zmod_of_ne_two`: at an odd prime, $`\mathbb{Z}/p`
+  is not Demushkin.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, p. 106.
-* J.-P. Serre, *Galois Cohomology*, Springer (1997), Chapter I, §4.5.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, p. 106.
+* J.-P. Serre, _Galois Cohomology_, Springer (1997), Chapter I, §4.5.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   (3.9.10).
 -/
 
@@ -70,13 +78,13 @@ open CategoryTheory TauCeti.ContCohomology _root_.ContinuousCohomology TopRep
 -- `TauCeti.Topology.Algebra.Group.Profinite.ProP.ElementaryAbelian`.
 attribute [local instance 2000] Ring.toAddCommGroup
 
-/-! ### `ℤ/p` at an odd prime -/
+/-! ### $`\mathbb{Z}/p` at an odd prime -/
 
 section ZMod
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **At an odd prime, `ℤ/p` is not a Demushkin group**: it has rank one, and the rank of a
+/-- *At an odd prime, $`\mathbb{Z}/p` is not a Demushkin group*: it has rank one, and the rank of a
 Demushkin group at an odd prime is even. -/
 theorem not_isDemushkin_multiplicative_zmod_of_ne_two (hp : p ≠ 2) :
     ¬ IsDemushkin p (Multiplicative (ZMod p)) := fun h ↦
@@ -85,17 +93,19 @@ theorem not_isDemushkin_multiplicative_zmod_of_ne_two (hp : p ≠ 2) :
 
 end ZMod
 
-/-! ### The cup square of the generator of `H¹(ℤ/2, 𝔽₂)` -/
+/-! ### The cup square of the generator of $`H^1(\mathbb{Z}/2, \mathbb{F}_2)` -/
 
-/-- **The generator of `H¹(ℤ/2, 𝔽₂)`**: the class of the identity character `ℤ/2 → 𝔽₂`, represented
-by the homogeneous cocycle `(g₀, g₁) ↦ g₀⁻¹ g₁` (`TauCeti.characterCocycle`). -/
+/-- *The generator of $`H^1(\mathbb{Z}/2, \mathbb{F}_2)`*: the class of the identity character
+$`\mathbb{Z}/2 \to \mathbb{F}_2`, represented by the homogeneous cocycle
+$`(g_0, g_1) \mapsto g_0^{-1} g_1` ({name}`TauCeti.characterCocycle`). -/
 noncomputable def cyclicTwoClass : cohomFp 2 (Multiplicative (ZMod 2)) 1 :=
   (cohomFpLinearEquivContinuousZModDual 2 (Multiplicative (ZMod 2))).symm
     (Additive.ofMul (ContinuousMonoidHom.id (Multiplicative (ZMod 2))))
 
-/-- **The cup square of the generator of `H¹(ℤ/2, 𝔽₂)` is nonzero.** The cup square of the
-homogeneous cocycle `(g₀, g₁) ↦ g₀⁻¹ g₁` is the two-cochain `(g₀, g₁, g₂) ↦ (g₀⁻¹ g₁) (g₁⁻¹ g₂)`,
-which is not the coboundary of any invariant one-cochain. -/
+/-- *The cup square of the generator of $`H^1(\mathbb{Z}/2, \mathbb{F}_2)` is nonzero.* The cup
+square of the homogeneous cocycle $`(g_0, g_1) \mapsto g_0^{-1} g_1` is the two-cochain
+$`(g_0, g_1, g_2) \mapsto (g_0^{-1} g_1) (g_1^{-1} g_2)`, which is not the coboundary of any
+invariant one-cochain. -/
 @[simp]
 theorem cupFp_cyclicTwoClass_self_ne_zero :
     cupFp 2 (Multiplicative (ZMod 2)) cyclicTwoClass cyclicTwoClass ≠ 0 := by
@@ -143,13 +153,14 @@ theorem cupFp_cyclicTwoClass_self_ne_zero :
   revert u v
   decide
 
-/-- The generator of `H¹(ℤ/2, 𝔽₂)` is nonzero: its cup square is. -/
+/-- The generator of $`H^1(\mathbb{Z}/2, \mathbb{F}_2)` is nonzero: its cup square is. -/
 @[simp]
 theorem cyclicTwoClass_ne_zero : cyclicTwoClass ≠ 0 := fun h ↦
   cupFp_cyclicTwoClass_self_ne_zero (by rw [h]; simp)
 
-/-- **The cup square of the generator of `H¹(ℤ/2, 𝔽₂)` is the class of the extension `ℤ/4`**: both
-are nonzero, and `H²(ℤ/2, 𝔽₂)` is a line over `𝔽₂`, whose only nonzero scalar is `1`. -/
+/-- *The cup square of the generator of $`H^1(\mathbb{Z}/2, \mathbb{F}_2)` is the class of the
+extension $`\mathbb{Z}/4`*: both are nonzero, and $`H^2(\mathbb{Z}/2, \mathbb{F}_2)` is a line over
+$`\mathbb{F}_2`, whose only nonzero scalar is $`1`. -/
 theorem cupFp_cyclicTwoClass_self_eq_zmodFourExtensionClass :
     cupFp 2 (Multiplicative (ZMod 2)) cyclicTwoClass cyclicTwoClass = zmodFourExtensionClass := by
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ cupFp_cyclicTwoClass_self_ne_zero).1
@@ -163,10 +174,11 @@ theorem cupFp_cyclicTwoClass_self_eq_zmodFourExtensionClass :
     decide
   rw [← hc, hc1, one_smul]
 
-/-! ### `ℤ/2` is Demushkin -/
+/-! ### $`\mathbb{Z}/2` is Demushkin -/
 
-/-- **The cyclic group `ℤ/2` is a Demushkin group at `p = 2`**: `H¹(ℤ/2, 𝔽₂)` and `H²(ℤ/2, 𝔽₂)`
-are one-dimensional, and the cup square of the generator of `H¹(ℤ/2, 𝔽₂)` is nonzero. -/
+/-- *The cyclic group $`\mathbb{Z}/2` is a Demushkin group at $`p = 2`*:
+$`H^1(\mathbb{Z}/2, \mathbb{F}_2)` and $`H^2(\mathbb{Z}/2, \mathbb{F}_2)` are one-dimensional, and
+the cup square of the generator of $`H^1(\mathbb{Z}/2, \mathbb{F}_2)` is nonzero. -/
 theorem isDemushkin_multiplicative_zmod_two : IsDemushkin 2 (Multiplicative (ZMod 2)) := by
   have hP : IsProP 2 (Multiplicative (ZMod 2)) :=
     isProP_of_proPFrattini_eq_bot (proPFrattini_multiplicative_zmod_eq_bot 2)
@@ -189,7 +201,7 @@ theorem isDemushkin_multiplicative_zmod_two : IsDemushkin 2 (Multiplicative (ZMo
       cup_separatingRight := fun b hb ↦
         ⟨cyclicTwoClass, by rw [key b hb]; exact cupFp_cyclicTwoClass_self_ne_zero⟩ }
 
-/-- **`ℤ/2` is a Demushkin group of rank one.** -/
+/-- *$`\mathbb{Z}/2` is a Demushkin group of rank one.* -/
 @[simp]
 theorem demushkinRank_multiplicative_zmod_two :
     demushkinRank isDemushkin_multiplicative_zmod_two = 1 := by

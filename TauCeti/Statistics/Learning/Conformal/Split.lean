@@ -11,40 +11,46 @@ public import TauCeti.Data.Fin.Tuple.OrderStatistic
 public import TauCeti.Probability.Exchangeability.Family
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Data.Fin.Tuple.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split conformal prediction
 
-For calibration scores `s : Fin n → ℝ`, the conformal threshold `S_(k)` is the `k`-th smallest
-score, with `S_(0) = -∞` and `S_(k) = +∞` for `k > n`. If the calibration scores and a test score
-`S₀, …, Sₙ` form an exchangeable family, the test score `Sₙ` is at most the threshold of rank `k`
-of the calibration scores with probability at least `k / (n + 1)`, for `k ≤ n + 1`, and exactly
-`k / (n + 1)` if the scores are almost surely distinct. At `k = ⌈(n + 1)(1 - α)⌉` this is the
-coverage guarantee of split conformal prediction (Vovk, Gammerman and Shafer, *Algorithmic
-learning in a random world*, 2005; Lei, G'Sell, Rinaldo, Tibshirani and Wasserman,
-*Distribution-free predictive inference for regression*, 2018).
+For calibration scores $`s : \operatorname{Fin}(n) \to \mathbb{R}`, the conformal threshold $`S_k`
+is the $`k`-th smallest score, with $`S_0 = -\infty` and $`S_k = +\infty` for $`k > n`. If the
+calibration scores and a test score $`S_0, \ldots, S_n` form an exchangeable family, the test score
+$`S_n` is at most the threshold of rank $`k` of the calibration scores with probability at least
+$`k / (n + 1)`, for $`k \le n + 1`, and exactly $`k / (n + 1)` if the scores are almost surely
+distinct. At $`k = \lceil(n + 1)(1 - \alpha)\rceil` this is the coverage guarantee of split
+conformal prediction (Vovk, Gammerman and Shafer, *Algorithmic learning in a random world*, 2005;
+Lei, G'Sell, Rinaldo, Tibshirani and Wasserman, _Distribution-free predictive inference for
+regression_, 2018).
 
-The test score is at most `S_(k)` exactly when fewer than `k` calibration scores lie strictly
-below it, that is, when its strict rank among all `n + 1` scores is below `k`. By exchangeability
-every position has the same probability of strict rank below `k`, so `n + 1` times the coverage
-is the expected number of positions of strict rank below `k`. That number is at least `k`, ties
-only lowering strict ranks, and exactly `k` for distinct scores.
+The test score is at most $`S_k` exactly when fewer than $`k` calibration scores lie strictly
+below it, that is, when its strict rank among all $`n + 1` scores is below $`k`. By exchangeability
+every position has the same probability of strict rank below $`k`, so $`n + 1` times the coverage
+is the expected number of positions of strict rank below $`k`. That number is at least $`k`, ties
+only lowering strict ranks, and exactly $`k` for distinct scores.
 
 ## Main definitions
 
-* `TauCeti.conformalThreshold s k`: the conformal threshold `S_(k)` in `EReal`.
+* {forward_lean}`TauCeti.conformalThreshold s k`: the conformal threshold $`S_k` in {name}`EReal`.
 
 ## Main results
 
-* `TauCeti.coe_le_conformalThreshold_iff`: `x ≤ S_(k)` iff fewer than `k` scores are below `x`.
-* `TauCeti.div_le_measureReal_le_conformalThreshold`: coverage at least `k / (n + 1)`.
-* `TauCeti.measureReal_le_conformalThreshold_eq_div`: coverage exactly `k / (n + 1)` for almost
-  surely distinct scores.
-* `TauCeti.splitConformal_coverage`: coverage at least `1 - α` at `k = ⌈(n + 1)(1 - α)⌉`,
-  and at most `1 - α + 1 / (n + 1)` for almost surely distinct scores.
+* {forward}`TauCeti.coe_le_conformalThreshold_iff`: $`x \le S_k` iff fewer than $`k` scores are
+  below $`x`.
+* {forward}`TauCeti.div_le_measureReal_le_conformalThreshold`: coverage at least $`k / (n + 1)`.
+* {forward}`TauCeti.measureReal_le_conformalThreshold_eq_div`: coverage exactly $`k / (n + 1)` for
+  almost surely distinct scores.
+* {forward}`TauCeti.splitConformal_coverage`: coverage at least $`1 - \alpha` at
+  $`k = \lceil(n + 1)(1 - \alpha)\rceil`, and at most $`1 - \alpha + 1 / (n + 1)` for almost surely
+  distinct scores.
 
-The rank argument is adapted from `CKSD/Learning/Generalization/Conformal.lean` in the lean-CKSD
-project, https://github.com/bjbraams/lean-CKSD.
+The rank argument is adapted from the file CKSD/Learning/Generalization/Conformal.lean in the
+lean-CKSD project, https://github.com/bjbraams/lean-CKSD.
 -/
 
 public section
@@ -55,8 +61,8 @@ open MeasureTheory Finset
 
 namespace TauCeti
 
-/-- The **conformal threshold** `S_(k)`: the `k`-th smallest of the calibration scores `s`, with
-`S_(0) = -∞` and `S_(k) = +∞` for `k > n`. -/
+/-- The *conformal threshold* $`S_k`: the {lean}`k`-th smallest of the calibration scores {lean}`s`,
+with $`S_0 = -\infty` and $`S_k = +\infty` for $`k > n`. -/
 def conformalThreshold {n : ℕ} (s : Fin n → ℝ) (k : ℕ) : EReal :=
   if h : k = 0 then ⊥ else
     if hk : k ≤ n then ((orderStatistic ⟨k - 1, by omega⟩ s : ℝ) : EReal) else ⊤
@@ -75,8 +81,8 @@ theorem conformalThreshold_of_le {n : ℕ} (s : Fin n → ℝ) {k : ℕ} (hk0 : 
   unfold conformalThreshold
   split_ifs <;> first | rfl | omega
 
-/-- A real number `x` is at most the conformal threshold `S_(k)` exactly when fewer than `k` of the
-scores lie strictly below `x`. -/
+/-- A real number {lean}`x` is at most the conformal threshold $`S_k` exactly when fewer than
+{lean}`k` of the scores lie strictly below {lean}`x`. -/
 @[simp]
 theorem coe_le_conformalThreshold_iff {n : ℕ} (s : Fin n → ℝ) (k : ℕ) (x : ℝ) :
     (x : EReal) ≤ conformalThreshold s k ↔ #{i | s i < x} < k := by
@@ -92,8 +98,8 @@ theorem coe_le_conformalThreshold_iff {n : ℕ} (s : Fin n → ℝ) (k : ℕ) (x
 
 variable {Ω : Type*}
 
-/-- The test score is at most the conformal threshold of rank `k` exactly when its strict rank
-among all `n + 1` scores is below `k`. -/
+/-- The test score is at most the conformal threshold of rank {lean}`k` exactly when its strict rank
+among all $`n + 1` scores is below {lean}`k`. -/
 private theorem setOf_le_conformalThreshold_eq {n : ℕ} (S : Fin (n + 1) → Ω → ℝ) (k : ℕ) :
     {ω | (S (Fin.last n) ω : EReal) ≤ conformalThreshold (fun i : Fin n ↦ S i.castSucc ω) k} =
       {ω | strictRank (fun j ↦ S j ω) (Fin.last n) < k} := by
@@ -109,8 +115,8 @@ private theorem setOf_le_conformalThreshold_eq {n : ℕ} (S : Fin (n + 1) → Ω
 
 variable [MeasurableSpace Ω]
 
-/-- Under exchangeability, `n + 1` times the coverage is the expected number of positions of
-strict rank below `k`. This holds for every measure: when the coverage event has infinite
+/-- Under exchangeability, $`n + 1` times the coverage is the expected number of positions of
+strict rank below {lean}`k`. This holds for every measure: when the coverage event has infinite
 measure, both sides vanish. -/
 private theorem natCast_add_one_mul_measureReal_le_conformalThreshold (μ : Measure Ω)
     {n : ℕ} (S : Fin (n + 1) → Ω → ℝ) (hS : ∀ i, Measurable (S i))
@@ -154,9 +160,9 @@ private theorem natCast_add_one_mul_measureReal_le_conformalThreshold (μ : Meas
     Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ENNReal.toReal_mul, measureReal_def]
   norm_cast
 
-/-- **Conformal coverage.** For an exchangeable family of measurable scores `S₀, …, Sₙ` and
-`k ≤ n + 1`, the test score `Sₙ` is at most the conformal threshold of rank `k` of the
-calibration scores `S₀, …, Sₙ₋₁` with probability at least `k / (n + 1)`. -/
+/-- *Conformal coverage.* For an exchangeable family of measurable scores $`S_0, \ldots, S_n` and
+$`k \le n + 1`, the test score $`S_n` is at most the conformal threshold of rank {lean}`k` of the
+calibration scores $`S_0, \ldots, S_{n-1}` with probability at least $`k / (n + 1)`. -/
 theorem div_le_measureReal_le_conformalThreshold (μ : Measure Ω) [IsProbabilityMeasure μ]
     {n : ℕ} (S : Fin (n + 1) → Ω → ℝ) (hS : ∀ i, Measurable (S i))
     (hex : Probability.ExchangeableFamily μ S) {k : ℕ} (hk : k ≤ n + 1) :
@@ -174,8 +180,8 @@ theorem div_le_measureReal_le_conformalThreshold (μ : Measure Ω) [IsProbabilit
         fun ω ↦ by
           exact_mod_cast le_card_strictRank_lt _ (hk.trans_eq (Fintype.card_fin _).symm)
 
-/-- **Conformal coverage for distinct scores.** If moreover the scores are almost surely
-distinct, the coverage probability is exactly `k / (n + 1)`. -/
+/-- *Conformal coverage for distinct scores.* If moreover the scores are almost surely
+distinct, the coverage probability is exactly $`k / (n + 1)`. -/
 theorem measureReal_le_conformalThreshold_eq_div (μ : Measure Ω) [IsProbabilityMeasure μ]
     {n : ℕ} (S : Fin (n + 1) → Ω → ℝ) (hS : ∀ i, Measurable (S i))
     (hex : Probability.ExchangeableFamily μ S) {k : ℕ} (hk : k ≤ n + 1)
@@ -190,10 +196,11 @@ theorem measureReal_le_conformalThreshold_eq_div (μ : Measure Ω) [IsProbabilit
             (hk.trans_eq (Fintype.card_fin _).symm))
     _ = k := by simp
 
-/-- **Split conformal prediction.** For an exchangeable family of measurable scores
-`S₀, …, Sₙ` and `0 ≤ α ≤ 1`, the test score `Sₙ` is at most the conformal threshold of rank
-`⌈(n + 1)(1 - α)⌉` of the calibration scores with probability at least `1 - α`, and at most
-`1 - α + 1 / (n + 1)` when the scores are almost surely distinct. -/
+/-- *Split conformal prediction.* For an exchangeable family of measurable scores
+$`S_0, \ldots, S_n` and $`0 \le \alpha \le 1`, the test score $`S_n` is at most the conformal
+threshold of rank $`\lceil(n + 1)(1 - \alpha)\rceil` of the calibration scores with probability at
+least $`1 - \alpha`, and at most $`1 - \alpha + 1 / (n + 1)` when the scores are almost surely
+distinct. -/
 theorem splitConformal_coverage (μ : Measure Ω) [IsProbabilityMeasure μ] {n : ℕ}
     (S : Fin (n + 1) → Ω → ℝ) (hS : ∀ i, Measurable (S i))
     (hex : Probability.ExchangeableFamily μ S) {α : ℝ} (hα : 0 ≤ α) (hα1 : α ≤ 1) :

@@ -9,43 +9,55 @@ public import Mathlib.GroupTheory.Abelianization.Defs
 public import TauCeti.GroupTheory.Commutator.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A central copy of `ℤ_p` in a finite-by-`ℤ_p` profinite group
+# A central copy of $`\mathbb{Z}_p` in a finite-by-$`\mathbb{Z}_p` profinite group
 
-Let `Q` be a profinite group with a continuous surjection `φ : Q → ℤ_p` (written multiplicatively)
-whose kernel is finite. Then `Q` contains an open subgroup `P` that is **central**, is
-topologically isomorphic to `ℤ_p`, and is carried by `φ` isomorphically onto the open subgroup
-`p ^ m ℤ_p` for some `m` (`TauCeti.exists_openSubgroup_le_center_of_finite_ker`).
+Let $`Q` be a profinite group with a continuous surjection $`\varphi : Q \to \mathbb{Z}_p` (written
+multiplicatively) whose kernel is finite. Then $`Q` contains an open subgroup $`P` that is
+*central*, is topologically isomorphic to $`\mathbb{Z}_p`, and is carried by $`\varphi`
+isomorphically onto the open subgroup $`p^m \mathbb{Z}_p` for some $`m`
+({forward}`TauCeti.exists_openSubgroup_le_center_of_finite_ker`).
 
-The typical example is the quotient `G ⧸ J` of a profinite group `G` with a normal subgroup `H`,
-`G ⧸ H ≅ ℤ_p`, by a normal subgroup `J ≤ H` of `G` that is open in `H`: the kernel of
-`G ⧸ J → G ⧸ H` is the finite group `H ⧸ J` (`TauCeti.exists_openSubgroup_quotient_le_center`).
-In the Iwasawa algebra `ℤ_p[[G ⧸ J]]` the completed group algebra `ℤ_p[[P]]` is then a central
-subalgebra (`TauCeti.completedGroupAlgebra.range_map_le_center`), embedded injectively
-(`TauCeti.completedGroupAlgebra.map_subtype_injective`), isomorphic to the power-series ring
-`ℤ_p⟦X⟧` (`TauCeti.completedGroupAlgebra.powerSeriesCoordinate`), and the whole algebra is finite
-free over it (`TauCeti.completedGroupAlgebra.free_of_isOpen`). This is how Coates, Fukaya, Kato,
-Sujatha and Venjakob reduce questions about the canonical Ore set of `ℤ_p[[G]]` to algebra over a
-central power-series ring.
+The typical example is the quotient $`G / J` of a profinite group $`G` with a normal subgroup $`H`,
+$`G / H \cong \mathbb{Z}_p`, by a normal subgroup $`J \le H` of $`G` that is open in $`H`: the
+kernel of $`G / J \to G / H` is the finite group $`H / J`
+({forward}`TauCeti.exists_openSubgroup_quotient_le_center`). In the Iwasawa algebra
+$`\mathbb{Z}_p[[G / J]]` the completed group algebra $`\mathbb{Z}_p[[P]]` is then a central
+subalgebra
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Map")}`TauCeti.completedGroupAlgebra.range_map_le_center`),
+embedded injectively
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Restrict")}`TauCeti.completedGroupAlgebra.map_subtype_injective`),
+isomorphic to the power-series ring $`\mathbb{Z}_p[[X]]`
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.PowerSeries")}`TauCeti.completedGroupAlgebra.powerSeriesCoordinate`),
+and the whole algebra is finite free over it
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.CosetBasis")}`TauCeti.completedGroupAlgebra.free_of_isOpen`).
+This is how Coates, Fukaya, Kato, Sujatha and Venjakob reduce questions about the canonical Ore set
+of $`\mathbb{Z}_p[[G]]` to algebra over a central power-series ring.
 
 The construction is short. A finite subgroup of a profinite group meets some open normal subgroup
-trivially (`Subgroup.exists_openNormalSubgroup_inf_eq_bot`), and an open normal subgroup `W` meeting
-the kernel of a homomorphism to a commutative group trivially is central, since its commutators with
-`Q` lie both in `W` and in that kernel (`Subgroup.le_center_of_inf_commutator_eq_bot`). Intersecting
-`W` with the preimage of a level `p ^ m ℤ_p` contained in the open subgroup `φ(W)` gives `P`. The
-argument needs no Sylow subgroup and no lift of a topological generator of `ℤ_p`.
+trivially ({name}`Subgroup.exists_openNormalSubgroup_inf_eq_bot`), and an open normal subgroup $`W`
+meeting the kernel of a homomorphism to a commutative group trivially is central, since its
+commutators with $`Q` lie both in $`W` and in that kernel
+({name}`Subgroup.le_center_of_inf_commutator_eq_bot`). Intersecting $`W` with the preimage of a
+level $`p^m \mathbb{Z}_p` contained in the open subgroup $`\varphi(W)` gives $`P`. The argument
+needs no Sylow subgroup and no lift of a topological generator of $`\mathbb{Z}_p`.
 
 ## Main results
 
-* `TauCeti.exists_openSubgroup_le_center_of_finite_ker`: a profinite group mapping onto `ℤ_p` with
-  finite kernel has an open central subgroup `P ≅ ℤ_p` on which the map is `t ↦ p ^ m t`.
-* `TauCeti.exists_openSubgroup_quotient_le_center`: the case of the quotient `G ⧸ J`.
+* {forward}`TauCeti.exists_openSubgroup_le_center_of_finite_ker`: a profinite group mapping onto
+  $`\mathbb{Z}_p` with finite kernel has an open central subgroup $`P \cong \mathbb{Z}_p` on which
+  the map is $`t \mapsto p^m t`.
+* {forward}`TauCeti.exists_openSubgroup_quotient_le_center`: the case of the quotient $`G / J`.
 
 ## References
 
-* J. Coates, T. Fukaya, K. Kato, R. Sujatha, O. Venjakob, *The `GL₂` main conjecture for elliptic
-  curves without complex multiplication*, Publ. Math. IHÉS 101 (2005), §2, equation (5).
+* J. Coates, T. Fukaya, K. Kato, R. Sujatha, O. Venjakob, *The $`\operatorname{GL}_2` main
+  conjecture for elliptic curves without complex multiplication*, Publ. Math. IHÉS 101 (2005), §2,
+  equation (5).
 -/
 
 public section
@@ -57,12 +69,13 @@ variable {Q : Type*} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [Comp
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **A central copy of `ℤ_p`.** Let `φ : Q → ℤ_p` be a continuous surjective homomorphism, with
-finite kernel, from a profinite group `Q` onto the additive group of the `p`-adic integers, written
-multiplicatively. Then `Q` has an open subgroup `P` contained in the centre of `Q`, together with a
-topological isomorphism `e : ℤ_p ≃ P` and an exponent `m` such that `φ (e t) = t ^ p ^ m`, that is
-`p ^ m t` additively. In particular `φ` maps `P` isomorphically onto the open subgroup
-`p ^ m ℤ_p`. -/
+/-- *A central copy of $`\mathbb{Z}_p`.* Let $`\varphi : Q \to \mathbb{Z}_p` be a continuous
+surjective homomorphism, with finite kernel, from a profinite group {lean}`Q` onto the additive
+group of the {lean}`p`-adic integers, written multiplicatively. Then {lean}`Q` has an open subgroup
+$`P` contained in the centre of {lean}`Q`, together with a topological isomorphism
+$`e : \mathbb{Z}_p \simeq P` and an exponent $`m` such that $`\varphi(e(t)) = t^{p^m}`, that is
+$`p^m t` additively. In particular {lean}`φ` maps $`P` isomorphically onto the open subgroup
+$`p^m \mathbb{Z}_p`. -/
 theorem exists_openSubgroup_le_center_of_finite_ker (φ : Q →ₜ* Multiplicative ℤ_[p])
     (hφ : Function.Surjective φ) (hker : ((φ : Q →* Multiplicative ℤ_[p]).ker : Set Q).Finite) :
     ∃ (P : OpenSubgroup Q) (m : ℕ) (e : Multiplicative ℤ_[p] ≃ₜ* P),
@@ -109,11 +122,12 @@ theorem exists_openSubgroup_le_center_of_finite_ker (φ : Q →ₜ* Multiplicati
   refine ⟨P, m, (padicIntLevelEquiv p m).trans χe.symm, hPW.trans hWc, fun t ↦ ?_⟩
   rw [ContinuousMulEquiv.trans_apply, ← hχe, χe.apply_symm_apply, coe_padicIntLevelEquiv_apply]
 
-/-- **A central copy of `ℤ_p` in `G ⧸ J`.** Let `G` be a profinite group, `H` a normal subgroup with
-a topological isomorphism `e : G ⧸ H ≃ ℤ_p`, and `J ≤ H` a normal subgroup of `G` that is open in
-`H`. Then `G ⧸ J` has an open subgroup `P` contained in its centre, with a topological isomorphism
-`e' : ℤ_p ≃ P` and an exponent `m` such that `G ⧸ J → G ⧸ H ≃ ℤ_p` sends `e' t` to `t ^ p ^ m`.
-In particular `P` maps isomorphically onto an open subgroup of `G ⧸ H`. -/
+/-- *A central copy of $`\mathbb{Z}_p` in $`G / J`.* Let {lean}`G` be a profinite group, {lean}`H` a
+normal subgroup with a topological isomorphism $`e : G / H \simeq \mathbb{Z}_p`, and $`J \le H` a
+normal subgroup of {lean}`G` that is open in {lean}`H`. Then $`G / J` has an open subgroup $`P`
+contained in its centre, with a topological isomorphism $`e' : \mathbb{Z}_p \simeq P` and an
+exponent $`m` such that $`G / J \to G / H \simeq \mathbb{Z}_p` sends $`e'(t)` to $`t^{p^m}`. In
+particular $`P` maps isomorphically onto an open subgroup of $`G / H`. -/
 theorem exists_openSubgroup_quotient_le_center {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G] {H : Subgroup G}
     [H.Normal] (e : G ⧸ H ≃ₜ* Multiplicative ℤ_[p]) {J : Subgroup G} [J.Normal] (hJH : J ≤ H)

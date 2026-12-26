@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Statistics.HighDimensional.SparseRecovery.StableNullspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The robust null space property on a fixed support
 
-The robust null space property on a coordinate set `S` bounds the restricted ℓ¹ norm by
-`ρ` times the norm off `S` plus `τ` times the Euclidean norm of the measurements. Unlike
+The robust null space property on a coordinate set $`S` bounds the restricted ℓ¹ norm by
+$`\rho` times the norm off $`S` plus $`\tau` times the Euclidean norm of the measurements. Unlike
 the stable null space property, it controls all vectors, including those outside the kernel.
 
-`Matrix.hasRobustNullspaceAt_iff` characterizes this property by a comparison inequality for
-arbitrary vectors with possibly different measurements. This yields
-`Matrix.restrictedL1Norm_sub_le_of_hasRobustNullspaceAt`, the ℓ¹ error bound for a feasible
-minimizer of quadratically constrained basis pursuit, with constants
-`2 (1 + ρ) / (1 - ρ)` and `4 τ / (1 - ρ)`.
+{forward}`Matrix.hasRobustNullspaceAt_iff` characterizes this property by a comparison inequality
+for arbitrary vectors with possibly different measurements. This yields
+{forward}`Matrix.restrictedL1Norm_sub_le_of_hasRobustNullspaceAt`, the ℓ¹ error bound for a feasible
+minimizer of quadratically constrained basis pursuit, with constants $`2 (1 + \rho) / (1 - \rho)`
+and $`4 \tau / (1 - \rho)`.
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Birkhäuser,
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Birkhäuser,
   2013, Definition 4.17 and Theorems 4.19–4.20, pp. 86–87.
 
-The comparison argument follows the support splitting in
-`Matrix.hasStableNullspace_iff` and reuses `EuclideanSpace.restrictedL1Norm_compl_sub_le`.
+The comparison argument follows the support splitting in {name}`Matrix.hasStableNullspace_iff` and
+reuses {name}`EuclideanSpace.restrictedL1Norm_compl_sub_le`.
 -/
 
 public section
@@ -39,8 +42,8 @@ namespace Matrix
 
 variable {m ι : Type*} [Fintype m] [Fintype ι] [DecidableEq ι]
 
-/-- The robust null space property on `S`, with the ℓ¹ norm on the signal and the Euclidean
-norm on the measurements: `‖v_S‖₁ ≤ ρ ‖v_{Sᶜ}‖₁ + τ ‖A v‖` for every `v`. -/
+/-- The robust null space property on {lean}`S`, with the ℓ¹ norm on the signal and the Euclidean
+norm on the measurements: $`\|v_S\|_1 \le \rho \|v_{S^c}\|_1 + \tau \|A v\|` for every $`v`. -/
 def HasRobustNullspaceAt (A : Matrix m ι ℝ) (S : Finset ι) (ρ τ : ℝ) : Prop :=
   ∀ v : EuclideanSpace ℝ ι,
     v.restrictedL1Norm S ≤ ρ * v.restrictedL1Norm Sᶜ + τ * ‖toEuclideanLin A v‖
@@ -60,7 +63,7 @@ theorem HasRobustNullspaceAt.mono {A : Matrix m ι ℝ} {S : Finset ι} {ρ τ �
     (mul_le_mul_of_nonneg_right hρ (v.restrictedL1Norm_nonneg _))
     (mul_le_mul_of_nonneg_right hτ (norm_nonneg _)))
 
-/-- For `ρ ≥ -1`, the robust null space property passes to smaller supports. -/
+/-- For $`\rho \ge -1`, the robust null space property passes to smaller supports. -/
 theorem HasRobustNullspaceAt.anti {A : Matrix m ι ℝ} {S T : Finset ι} {ρ τ : ℝ}
     (hA : A.HasRobustNullspaceAt S ρ τ) (hρ : -1 ≤ ρ) (hTS : T ⊆ S) :
     A.HasRobustNullspaceAt T ρ τ := by
@@ -71,7 +74,7 @@ theorem HasRobustNullspaceAt.anti {A : Matrix m ι ℝ} {S T : Finset ι} {ρ τ
     v.restrictedL1Norm_add_restrictedL1Norm_compl T]
 
 /-- On the kernel the measurement term vanishes, so the robust property implies the stable
-null space property with the same constant `ρ`, without a sign condition on `τ`. -/
+null space property with the same constant {lean}`ρ`, without a sign condition on {lean}`τ`. -/
 theorem HasRobustNullspaceAt.hasStableNullspace {A : Matrix m ι ℝ} {S : Finset ι} {ρ τ : ℝ}
     (hA : A.HasRobustNullspaceAt S ρ τ) : A.HasStableNullspace S ρ := by
   refine (hasStableNullspace_def A S ρ).2 ?_
@@ -79,8 +82,8 @@ theorem HasRobustNullspaceAt.hasStableNullspace {A : Matrix m ι ℝ} {S : Finse
   simpa only [hv, norm_zero, mul_zero, add_zero] using hA v
 
 /-- The robust null space property is equivalent to the comparison inequality of
-Foucart–Rauhut, Theorem 4.20. The range `-1 ≤ ρ < 1` includes the usual `0 ≤ ρ < 1`,
-and no sign condition on `τ` is needed. -/
+Foucart–Rauhut, Theorem 4.20. The range $`-1 \le \rho < 1` includes the usual $`0 \le \rho < 1`,
+and no sign condition on {lean}`τ` is needed. -/
 theorem hasRobustNullspaceAt_iff {A : Matrix m ι ℝ} {S : Finset ι} {ρ τ : ℝ}
     (hρ1 : -1 ≤ ρ) (hρ : ρ < 1) :
     A.HasRobustNullspaceAt S ρ τ ↔
@@ -106,9 +109,9 @@ theorem hasRobustNullspaceAt_iff {A : Matrix m ι ℝ} {S : Finset ι} {ρ τ : 
     linarith
 
 /-- Robust recovery in ℓ¹ (Foucart–Rauhut, Theorem 4.19). If the robust null space property
-holds on every support of size at most `s`, a feasible ℓ¹ minimizer for measurements with
-noise at most `η` has error at most
-`2 (1 + ρ) / (1 - ρ) σ_s(x)₁ + 4 τ / (1 - ρ) η`. This includes `s = 0`. -/
+holds on every support of size at most {lean}`s`, a feasible ℓ¹ minimizer for measurements with
+noise at most {lean}`η` has error at most
+$`2 (1 + \rho) / (1 - \rho) \sigma_s(x)_1 + 4 \tau / (1 - \rho) \eta`. This includes $`s = 0`. -/
 theorem restrictedL1Norm_sub_le_of_hasRobustNullspaceAt {A : Matrix m ι ℝ} {s : ℕ}
     {ρ τ : ℝ} (hρ1 : -1 ≤ ρ) (hρ : ρ < 1) (hτ : 0 ≤ τ)
     (hA : ∀ S : Finset ι, #S ≤ s → A.HasRobustNullspaceAt S ρ τ)

@@ -14,51 +14,64 @@ import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Empirical Rademacher complexity, contraction and Massart's lemma
 
-For an indexed class `f : T → Z → ℝ` and a sample `z : Fin n → Z`, the empirical Rademacher
-complexity is the average over the `2^n` sign vectors `σ : Fin n → Bool` of
-`sup_t n⁻¹ ∑ i, labelSign (σ i) * f t (z i)`. It is valued in `EReal`: the empty class has
-complexity `⊥`, and a supremum that is unbounded above contributes `⊤`.
+For an indexed class $`f : T \to Z \to \mathbb{R}` and a sample $`z : \operatorname{Fin}(n) \to Z`,
+the empirical Rademacher complexity is the average over the $`2^n` sign vectors
+$`\sigma : \operatorname{Fin}(n) \to \operatorname{Bool}` of
+$`\sup_t n^{-1} \sum_i \operatorname{labelSign}(\sigma(i)) \, f(t, z(i))`. It is valued in
+{name}`EReal`: the empty class has complexity {lean}`(⊥ : EReal)`, and a supremum that is unbounded
+above contributes {lean}`(⊤ : EReal)`.
 
 ## Main definitions
 
-* `TauCeti.empiricalRademacherComplexity f z`: the empirical Rademacher complexity.
+* {forward_lean}`TauCeti.empiricalRademacherComplexity f z`: the empirical Rademacher complexity.
 
 ## Main results
 
-* `TauCeti.empiricalRademacherComplexity_of_isEmpty`, `_of_unique`, `_of_sample_empty`: the
-  empty class has complexity `⊥`; a one-member class, and a nonempty class on the empty sample,
-  have complexity `0`.
-* `TauCeti.sum_iSup_add_sum_labelSign_mul_le`, `TauCeti.sum_iSup_sum_labelSign_mul_le`: the
-  comparison principle for Rademacher sums, with and without an offset. If each coordinate of one
-  family of vectors has increments bounded by the absolute increments of the same coordinate of
-  another, then the summed Rademacher suprema of the first are at most those of the second.
-* `TauCeti.empiricalRademacherComplexity_comp_le`: the contraction inequality. Composing the class
-  with maps `φ w` that are `L`-Lipschitz multiplies the complexity by at most `L`; no condition
-  `φ w 0 = 0` is needed.
-* `TauCeti.sum_exp_sum_labelSign_mul_le`: the exponential moment of a Rademacher sum,
-  `∑ σ, exp (∑ i, σ i x i) ≤ 2^|ι| exp (∑ i, x i ^ 2 / 2)` over sign vectors `σ : ι → Bool`.
-* `TauCeti.empiricalRademacherComplexity_le_massart`: Massart's lemma. A finite class whose vectors
-  of values on the sample have Euclidean norm at most `r` has complexity at most
-  `r √(2 log |T|) / n`.
+* {forward}`TauCeti.empiricalRademacherComplexity_of_isEmpty`,
+  {forward}`TauCeti.empiricalRademacherComplexity_of_unique`,
+  {forward}`TauCeti.empiricalRademacherComplexity_of_sample_empty`: the
+  empty class has complexity {lean}`(⊥ : EReal)`; a one-member class, and a nonempty class on the
+  empty sample, have complexity $`0`.
+* {forward}`TauCeti.sum_iSup_add_sum_labelSign_mul_le`,
+  {forward}`TauCeti.sum_iSup_sum_labelSign_mul_le`: the comparison principle for Rademacher sums,
+  with and without an offset. If each coordinate of one family of vectors has increments bounded by
+  the absolute increments of the same coordinate of another, then the summed Rademacher suprema of
+  the first are at most those of the second.
+* {forward}`TauCeti.empiricalRademacherComplexity_comp_le`: the contraction inequality. Composing
+  the class with maps $`\varphi w` that are $`L`-Lipschitz multiplies the complexity by at most
+  $`L`; no condition $`\varphi w 0 = 0` is needed.
+* {forward}`TauCeti.sum_exp_sum_labelSign_mul_le`: the exponential moment of a Rademacher sum,
+  $`\sum_\sigma \exp(\sum_i \sigma(i) x(i)) \le 2^{|\iota|} \exp(\sum_i x(i)^2 / 2)` over sign
+  vectors $`\sigma : \iota \to \operatorname{Bool}`.
+* {forward}`TauCeti.empiricalRademacherComplexity_le_massart`: Massart's lemma. A finite class whose
+  vectors of values on the sample have Euclidean norm at most $`r` has complexity at most
+  $`r \sqrt{2 \log |T|} / n`.
 
 ## References
 
-* M. Mohri, A. Rostamizadeh and A. Talwalkar, *Foundations of Machine Learning*, 2nd ed., MIT
+* M. Mohri, A. Rostamizadeh and A. Talwalkar, _Foundations of Machine Learning_, 2nd ed., MIT
   Press, 2018: Def. 3.1 (p. 30), Thm. 3.7 (Massart's lemma, p. 35), Lemma 5.7 (Talagrand's
   contraction lemma, p. 93).
 * V. Koltchinskii, *Oracle Inequalities in Empirical Risk Minimization and Sparse Recovery
   Problems*, Springer, 2011, Thm. 2.2 (p. 20).
 
-The contraction inequality is adapted from B. Braams, `lean-CKSD`
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Learning/Generalization/Contraction.lean`:
-the one-coordinate step `sum_bool_iSup_add_labelSign_mul_le` from `sSup_add_sSup_le_of_lipschitz`,
-and the comparison principle `sum_iSup_add_sum_labelSign_mul_le` (through which
-`empiricalRademacherComplexity_comp_le` is proved) from `sum_sSup_rademacher_comp_le`, with the
-induction recast over `n`; both here for arbitrary classes with suprema in `EReal`.
+The contraction inequality is adapted from B. Braams, lean-CKSD
+({url}`https://github.com/bjbraams/lean-CKSD`), file CKSD/Learning/Generalization/Contraction.lean:
+the one-coordinate step
+{forward (full := TauCeti.sum_bool_iSup_add_labelSign_mul_le)}`sum_bool_iSup_add_labelSign_mul_le`
+from the source's Lipschitz lemma for sums of two suprema, and the comparison principle
+{forward (full := TauCeti.sum_iSup_add_sum_labelSign_mul_le)}`sum_iSup_add_sum_labelSign_mul_le`
+(through which
+{forward (full := TauCeti.empiricalRademacherComplexity_comp_le)}`empiricalRademacherComplexity_comp_le`
+is proved) from the source's Rademacher comparison lemma for suprema, with the induction recast over
+$`n`; both here for arbitrary classes with suprema in {name}`EReal`.
 -/
 
 public section
@@ -73,21 +86,22 @@ variable {T Z : Type*} {n : ℕ}
 
 /-! ### The definition -/
 
-/-- The empirical Rademacher complexity `E_σ sup_t n⁻¹ ∑ i, σ_i f t (z i)` of an indexed class
-`f : T → Z → ℝ` on a sample `z : Fin n → Z`: the average over the `2^n` sign vectors
-`σ : Fin n → Bool`, with signs `labelSign (σ i)`. It is valued in `EReal`; it is `⊥` for an empty
-class, and `⊤` as soon as one of the suprema is unbounded above. -/
+/-- The empirical Rademacher complexity $`E_\sigma \sup_t n^{-1} \sum_i \sigma_i f(t, z(i))` of an
+indexed class $`f : T \to Z \to \mathbb{R}` on a sample {lean}`z : Fin n → Z`: the average over the
+$`2^n` sign vectors $`\sigma : \operatorname{Fin}(n) \to \operatorname{Bool}`, with signs
+$`\operatorname{labelSign}(\sigma(i))`. It is valued in {name}`EReal`; it is {lean}`(⊥ : EReal)` for
+an empty class, and {lean}`(⊤ : EReal)` as soon as one of the suprema is unbounded above. -/
 def empiricalRademacherComplexity (f : T → Z → ℝ) (z : Fin n → Z) : EReal :=
   (((2 : ℝ) ^ n)⁻¹ : ℝ) *
     ∑ σ : Fin n → Bool, ⨆ t, (((n : ℝ)⁻¹ * ∑ i, labelSign (σ i) * f t (z i) : ℝ) : EReal)
 
-/-- The defining formula of `empiricalRademacherComplexity`. -/
+/-- The defining formula of {name}`empiricalRademacherComplexity`. -/
 theorem empiricalRademacherComplexity_def (f : T → Z → ℝ) (z : Fin n → Z) :
     empiricalRademacherComplexity f z = (((2 : ℝ) ^ n)⁻¹ : ℝ) *
       ∑ σ : Fin n → Bool, ⨆ t, (((n : ℝ)⁻¹ * ∑ i, labelSign (σ i) * f t (z i) : ℝ) : EReal) :=
   (rfl)
 
-/-- The empty class has empirical Rademacher complexity `⊥`. -/
+/-- The empty class has empirical Rademacher complexity {lean}`(⊥ : EReal)`. -/
 @[simp]
 theorem empiricalRademacherComplexity_of_isEmpty [IsEmpty T] (f : T → Z → ℝ) (z : Fin n → Z) :
     empiricalRademacherComplexity f z = ⊥ := by
@@ -96,8 +110,8 @@ theorem empiricalRademacherComplexity_of_isEmpty [IsEmpty T] (f : T → Z → �
   rw [Fintype.sum_eq_add_sum_compl (fun _ => true), EReal.bot_add]
   exact EReal.mul_bot_of_pos (EReal.coe_pos.2 (by positivity))
 
-/-- A one-member class has empirical Rademacher complexity `0`: a fixed Rademacher sum averages
-to `0`. -/
+/-- A one-member class has empirical Rademacher complexity $`0`: a fixed Rademacher sum averages
+to $`0`. -/
 @[simp]
 theorem empiricalRademacherComplexity_of_unique [Unique T] (f : T → Z → ℝ) (z : Fin n → Z) :
     empiricalRademacherComplexity f z = 0 := by
@@ -108,7 +122,7 @@ theorem empiricalRademacherComplexity_of_unique [Unique T] (f : T → Z → ℝ)
   simp only [iSup_unique]
   rw [← EReal.coe_finsetSum, h, EReal.coe_zero, mul_zero]
 
-/-- On the empty sample a nonempty class has empirical Rademacher complexity `0`. -/
+/-- On the empty sample a nonempty class has empirical Rademacher complexity $`0`. -/
 @[simp]
 theorem empiricalRademacherComplexity_of_sample_empty [Nonempty T] (f : T → Z → ℝ)
     (z : Fin 0 → Z) : empiricalRademacherComplexity f z = 0 := by
@@ -116,9 +130,9 @@ theorem empiricalRademacherComplexity_of_sample_empty [Nonempty T] (f : T → Z 
 
 /-! ### Contraction -/
 
-/-- The one-coordinate comparison step: if the increments of `u` are bounded by the absolute
-increments of `v`, then replacing `u` by `v` in `a t + s u t` does not decrease the sum over both
-signs `s = ±1` of the suprema over `t`. -/
+/-- The one-coordinate comparison step: if the increments of {lean}`u` are bounded by the absolute
+increments of {lean}`v`, then replacing {lean}`u` by {lean}`v` in $`a(t) + s\,u(t)` does not
+decrease the sum over both signs $`s = \pm1` of the suprema over $`t`. -/
 theorem sum_bool_iSup_add_labelSign_mul_le (a u v : T → ℝ)
     (h : ∀ s t, u s - u t ≤ |v s - v t|) :
     ∑ b : Bool, ⨆ t, ((a t + labelSign b * u t : ℝ) : EReal) ≤
@@ -137,10 +151,11 @@ theorem sum_bool_iSup_add_labelSign_mul_le (a u v : T → ℝ)
     rw [← EReal.coe_add, EReal.coe_le_coe_iff]
     linarith [h s t, abs_of_nonpos (sub_nonpos.2 hv)]
 
-/-- The comparison principle for Rademacher sums. Let `G` and `G'` be families of vectors in
-`ℝⁿ` indexed by `T`, such that in each coordinate `i` the increments `G s i - G t i` are at most
-the absolute increments `|G' s i - G' t i|`. Then, for every offset `a : T → ℝ`, the sum over all
-sign vectors of `sup_t (a t + ∑ i, σ_i G t i)` is at most the same sum for `G'`. -/
+/-- The comparison principle for Rademacher sums. Let {lean}`G` and {lean}`G'` be families of
+vectors in $`\mathbb{R}^n` indexed by {lean}`T`, such that in each coordinate $`i` the increments
+$`G(s, i) - G(t, i)` are at most the absolute increments $`|G'(s, i) - G'(t, i)|`. Then, for every
+offset $`a : T \to \mathbb{R}`, the sum over all sign vectors of
+$`\sup_t (a(t) + \sum_i \sigma_i G(t, i))` is at most the same sum for {lean}`G'`. -/
 theorem sum_iSup_add_sum_labelSign_mul_le (a : T → ℝ) (G G' : T → Fin n → ℝ)
     (h : ∀ i s t, G s i - G t i ≤ |G' s i - G' t i|) :
     ∑ σ : Fin n → Bool, ⨆ t, ((a t + ∑ i, labelSign (σ i) * G t i : ℝ) : EReal) ≤
@@ -170,18 +185,19 @@ theorem sum_iSup_add_sum_labelSign_mul_le (a : T → ℝ) (G G' : T → Fin n �
       _ ≤ _ := Finset.sum_le_sum fun ρ _ =>
             sum_bool_iSup_add_labelSign_mul_le _ _ _ (h 0)
 
-/-- The comparison principle for Rademacher sums without offset: if in each coordinate `i` the
-increments `G s i - G t i` are at most the absolute increments `|G' s i - G' t i|`, then the sum
-over all sign vectors of `sup_t ∑ i, σ_i G t i` is at most the same sum for `G'`. -/
+/-- The comparison principle for Rademacher sums without offset: if in each coordinate $`i` the
+increments $`G(s, i) - G(t, i)` are at most the absolute increments $`|G'(s, i) - G'(t, i)|`, then
+the sum over all sign vectors of $`\sup_t \sum_i \sigma_i G(t, i)` is at most the same sum for
+{lean}`G'`. -/
 theorem sum_iSup_sum_labelSign_mul_le (G G' : T → Fin n → ℝ)
     (h : ∀ i s t, G s i - G t i ≤ |G' s i - G' t i|) :
     ∑ σ : Fin n → Bool, ⨆ t, ((∑ i, labelSign (σ i) * G t i : ℝ) : EReal) ≤
       ∑ σ : Fin n → Bool, ⨆ t, ((∑ i, labelSign (σ i) * G' t i : ℝ) : EReal) := by
   simpa using sum_iSup_add_sum_labelSign_mul_le 0 G G' h
 
-/-- **Talagrand's contraction inequality.** If `φ w` is `L`-Lipschitz for every `w`, the class
-`(t, w) ↦ φ w (f t w)` has empirical Rademacher complexity at most `L` times that of `f`. No
-condition `φ w 0 = 0` is needed for this signed complexity. -/
+/-- *Talagrand's contraction inequality.* If $`\varphi w` is {lean}`L`-Lipschitz for every $`w`, the
+class {lean}`fun t w ↦ φ w (f t w)` has empirical Rademacher complexity at most {lean}`L` times that
+of {lean}`f`. No condition $`\varphi w 0 = 0` is needed for this signed complexity. -/
 theorem empiricalRademacherComplexity_comp_le (f : T → Z → ℝ) (φ : Z → ℝ → ℝ) (L : NNReal)
     (hφ : ∀ w, LipschitzWith L (φ w)) (z : Fin n → Z) :
     empiricalRademacherComplexity (fun t w ↦ φ w (f t w)) z ≤
@@ -231,9 +247,10 @@ theorem empiricalRademacherComplexity_comp_le (f : T → Z → ℝ) (φ : Z → 
 
 /-! ### Massart's lemma -/
 
-/-- The exponential moment of a Rademacher sum: summed over all sign vectors `σ : ι → Bool`,
-`exp (∑ i, σ_i x i)` is at most `2^|ι| exp (∑ i, x i ^ 2 / 2)`, since each coordinate
-contributes `2 cosh (x i) ≤ 2 exp (x i ^ 2 / 2)`. -/
+/-- The exponential moment of a Rademacher sum: summed over all sign vectors
+$`\sigma : \iota \to \operatorname{Bool}`, $`\exp(\sum_i \sigma_i x(i))` is at most
+$`2^{|\iota|} \exp(\sum_i x(i)^2 / 2)`, since each coordinate contributes
+$`2 \cosh(x(i)) \le 2 \exp(x(i)^2 / 2)`. -/
 theorem sum_exp_sum_labelSign_mul_le {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → ℝ) :
     ∑ σ : ι → Bool, Real.exp (∑ i, labelSign (σ i) * x i) ≤
       2 ^ Fintype.card ι * Real.exp (∑ i, x i ^ 2 / 2) := by
@@ -248,9 +265,10 @@ theorem sum_exp_sum_labelSign_mul_le {ι : Type*} [Fintype ι] [DecidableEq ι] 
   exact Finset.prod_le_prod₀ (fun i _ => by positivity) fun i _ =>
     mul_le_mul_of_nonneg_left (Real.cosh_le_exp_half_sq _) zero_le_two
 
-/-- The exponential-moment step of Massart's lemma: for a selection `τ` of a member of a finite
-class for each sign vector, and every real `λ`, `λ E ≤ log |T| + λ² r² / 2`, where `E` is the
-average over the sign vectors of the Rademacher sum of the selected member. -/
+/-- The exponential-moment step of Massart's lemma: for a selection {lean}`τ` of a member of a
+finite class for each sign vector, and every real $`\lambda`,
+$`\lambda E \le \log |T| + \lambda^2 r^2 / 2`, where $`E` is the average over the sign vectors of
+the Rademacher sum of the selected member. -/
 private theorem mul_inv_two_pow_mul_sum_le [Fintype T] (a : T → Fin n → ℝ)
     (τ : (Fin n → Bool) → T) {r : ℝ} (hr : ∀ t, ∑ i, a t i ^ 2 ≤ r ^ 2) (l : ℝ) :
     l * (((2 : ℝ) ^ n)⁻¹ * ∑ σ, ∑ i, labelSign (σ i) * a (τ σ) i) ≤
@@ -287,9 +305,10 @@ private theorem mul_inv_two_pow_mul_sum_le [Fintype T] (a : T → Fin n → ℝ)
   rw [Finset.mul_sum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => by ring
 
-/-- Massart's lemma for an arbitrary selection: if every member of a finite class has Euclidean
-norm `√(∑ i, a t i ^ 2)` at most `r`, then for every choice `τ σ` of a member for each sign vector
-the average over the sign vectors of `∑ i, σ_i a (τ σ) i` is at most `r √(2 log |T|)`. -/
+/-- Massart's lemma for an arbitrary selection: if every member of a finite class has Euclidean norm
+$`\sqrt{\sum_i a(t, i)^2}` at most {lean}`r`, then for every choice $`\tau \sigma` of a member for
+each sign vector the average over the sign vectors of $`\sum_i \sigma_i a(\tau(\sigma), i)` is at
+most $`r \sqrt{2 \log |T|}`. -/
 theorem inv_two_pow_mul_sum_sum_labelSign_mul_le [Fintype T] (a : T → Fin n → ℝ)
     (τ : (Fin n → Bool) → T) {r : ℝ} (hr : ∀ t, √(∑ i, a t i ^ 2) ≤ r) :
     ((2 : ℝ) ^ n)⁻¹ * ∑ σ, ∑ i, labelSign (σ i) * a (τ σ) i ≤
@@ -304,10 +323,10 @@ theorem inv_two_pow_mul_sum_sum_labelSign_mul_le [Fintype T] (a : T → Fin n �
     (mul_inv_two_pow_mul_sum_le a τ hr2 l).trans_eq (by ring)
   rwa [mul_comm 2 (r ^ 2), mul_assoc, Real.sqrt_mul (sq_nonneg r), Real.sqrt_sq hr0] at h
 
-/-- **Massart's lemma.** A finite class whose vectors of values on the sample have Euclidean norm
-`√(∑ i, f t (z i) ^ 2)` at most `r` has empirical Rademacher complexity at most
-`r √(2 log |T|) / n` (both sides are `0` for `n = 0` and a nonempty class, and the left side is
-`⊥` for the empty class). -/
+/-- *Massart's lemma.* A finite class whose vectors of values on the sample have Euclidean norm
+$`\sqrt{\sum_i f(t, z(i))^2}` at most {lean}`r` has empirical Rademacher complexity at most
+$`r \sqrt{2 \log |T|} / n` (both sides are $`0` for $`n = 0` and a nonempty class, and the left side
+is {lean}`(⊥ : EReal)` for the empty class). -/
 theorem empiricalRademacherComplexity_le_massart [Fintype T] (f : T → Z → ℝ) (z : Fin n → Z)
     (r : ℝ) (hr : ∀ t, √(∑ i, f t (z i) ^ 2) ≤ r) :
     empiricalRademacherComplexity f z ≤

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Topology.Algebra.Group.Neighborhood
 
+set_option doc.verso true
+
 /-!
 # Finite approximation along dense maps
 

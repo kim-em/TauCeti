@@ -9,34 +9,37 @@ public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Compact
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Lipschitz.CliffordGroup
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Basic
 public import Mathlib.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed Spin carriers
 
 For a nondegenerate quadratic form on a finite-dimensional space over a Hausdorff topological field
-in which `2` is invertible, Mathlib's Spin group is closed in the Clifford algebra with its module
+in which $`2` is invertible, Mathlib's Spin group is closed in the Clifford algebra with its module
 topology. In positive dimension the Spin group is the set of even unitary elements whose twisted
 conjugation preserves the vectors, each of which is a closed condition: the unitary group is closed,
 the even part and the space of vectors are finite-dimensional subspaces, and twisted conjugation is
-continuous. On the zero space the Spin group is trivial. Over a locally compact field the Spin
-group is therefore a locally compact Hausdorff topological group, the Spin point group over `ℝ` and
-`ℚ_p`.
+continuous. On the zero space the Spin group is trivial. Over a locally compact field the Spin group
+is therefore a locally compact Hausdorff topological group, the Spin point group over $`\mathbb{R}`
+and $`\mathbb{Q}_p`.
 
 This module also proves that every nondegenerate Spin carrier is closed in the units of its
 Clifford algebra, providing the closed-subgroup input for Lie-group structures. The corresponding
-real special-orthogonal carrier is provided separately in `RealSpecialOrthogonal.lean`.
+real special-orthogonal carrier is provided separately in the sibling module RealSpecialOrthogonal.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 
 ## Main results
 
-* `CliffordAlgebra.isClosed_spinGroup`: the Spin group of a nondegenerate form is closed in the
-  Clifford algebra.
-* `CliffordAlgebra.locallyCompactSpace_spinGroup`: over a locally compact field it is locally
-  compact.
-* `CliffordAlgebra.isClosed_range_spinGroup_toUnits`: the range of the Spin group in the
+* {forward}`CliffordAlgebra.isClosed_spinGroup`: the Spin group of a nondegenerate form is closed in
+  the Clifford algebra.
+* {forward}`CliffordAlgebra.locallyCompactSpace_spinGroup`: over a locally compact field it is
+  locally compact.
+* {forward}`CliffordAlgebra.isClosed_range_spinGroup_toUnits`: the range of the Spin group in the
   Clifford-algebra units is closed.
 -/
 
@@ -51,7 +54,7 @@ variable {K V : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K] [T2S
   (Q : QuadraticForm K V)
 
 /-- The Spin group of a nondegenerate quadratic form on a finite-dimensional space over a
-Hausdorff topological field in which `2` is invertible is closed in the Clifford algebra with its
+Hausdorff topological field in which $`2` is invertible is closed in the Clifford algebra with its
 module topology. -/
 theorem isClosed_spinGroup (hQ : Q.Nondegenerate) :
     IsClosed (spinGroup Q : Set (CliffordAlgebra Q)) := by
@@ -82,7 +85,7 @@ theorem isClosed_spinGroup (hQ : Q.Nondegenerate) :
     fun_prop
 
 /-- The Spin group of a nondegenerate quadratic form on a finite-dimensional space over a
-Hausdorff locally compact topological field in which `2` is invertible is locally compact, being
+Hausdorff locally compact topological field in which $`2` is invertible is locally compact, being
 closed in the locally compact Clifford algebra. -/
 theorem locallyCompactSpace_spinGroup [LocallyCompactSpace K] (hQ : Q.Nondegenerate) :
     LocallyCompactSpace (spinGroup Q) :=

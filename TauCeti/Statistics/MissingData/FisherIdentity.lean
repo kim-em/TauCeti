@@ -9,50 +9,59 @@ public import TauCeti.Analysis.Calculus.Gradient.ParametricIntegral
 public import TauCeti.Statistics.MissingData.EM
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.Calculus.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fisher's identity for the EM algorithm
 
-The setting is that of `TauCeti.Statistics.MissingData.EM`: the observed data are fixed, the
-missing part `z` ranges over a measurable space `Z` with a reference measure `ρ`, and `f θ z` is
-the complete-data density, now for a parameter `θ` in a real Hilbert space `E` (in applications
-a Euclidean space). The **complete-data score** is the gradient in `θ` of the complete-data
-log-likelihood, `S(θ, z) = ∇_θ log f θ z`.
+The setting is that of {module}`TauCeti.Statistics.MissingData.EM`: the observed data are fixed, the
+missing part $`z` ranges over a measurable space $`Z` with a reference measure $`\rho`, and
+$`f \theta z` is the complete-data density, now for a parameter $`\theta` in a real Hilbert space
+$`E` (in applications a Euclidean space). The *complete-data score* is the gradient in $`\theta` of
+the complete-data log-likelihood, $`S(\theta, z) = \nabla_{\theta} \log f \theta z`.
 
-**Fisher's identity** says that the observed-data score is the conditional expectation of the
+*Fisher's identity* says that the observed-data score is the conditional expectation of the
 complete-data score given the observed data:
 
-  `∇ log L(θ) = E_{k_θ}[S(θ, ·)]`,
+  $`\nabla \log L(\theta) = E_{k_{\theta}}[S(\theta, \cdot)]`,
 
-with `L(θ) = ∫ f θ dρ` and `k_θ` the conditional law of the missing part (Louis, 1982; see
-Little–Rubin, Section 8.4; differentiating it once more gives Louis's formula, their (8.26)–(8.27),
-p. 198). It holds when the gradients of `f · z` are dominated near `θ` by a `ρ`-integrable
-function, so that `L` can be differentiated under the integral sign, and `f θ` is almost
-everywhere positive.
+with $`L(\theta) = \int f \theta \, d\rho` and $`k_{\theta}` the conditional law of the missing part
+(Louis, 1982; see Little–Rubin, Section 8.4; differentiating it once more gives Louis's formula,
+their (8.26)–(8.27), p. 198). It holds when the gradients of $`f \cdot z` are dominated near
+$`\theta` by a $`\rho`-integrable function, so that $`L` can be differentiated under the integral
+sign, and $`f \theta` is almost everywhere positive.
 
-The gradient of the totalized EM criterion `Q(· | θ')` at `θ` is likewise the integral of
-`S(θ, ·)` under the totalized measure `k_θ' = missingLaw ρ f θ'`, when the complete-data scores
-are dominated under `k_θ'`. This integral is the conditional expectation `E_{k_θ'}[S(θ, ·)]` under
-the side conditions documented on `missingLaw` and `emQ`: `f θ'` is a density slice (almost
-everywhere nonnegative and integrable with `0 < L(θ')`) and `0 < f θ` almost everywhere under
-`k_θ'`. At `θ' = θ`, under the positivity hypothesis of Fisher's identity, the two gradients
-coincide, which is Fisher's identity in the form `∇ log L(θ) = ∇₁Q(θ | θ)`. It discharges the
-hypothesis of the stationarity of EM
-(`MeasureTheory.Measure.IsEMStep.hasGradientAt_obsLogLikelihood_zero`): an interior fixed point
-of EM is a stationary point of the observed-data log-likelihood.
+The gradient of the totalized EM criterion $`Q(\cdot | \theta')` at $`\theta` is likewise the
+integral of $`S(\theta, \cdot)` under the totalized measure
+$`k_{\theta}' = \operatorname{missingLaw}(\rho, f, \theta')`, when the complete-data scores are
+dominated under $`k_{\theta}'`. This integral is the conditional expectation
+$`E_{k_{\theta}'}[S(\theta, \cdot)]` under the side conditions documented on
+{name}`MeasureTheory.Measure.missingLaw` and {name}`MeasureTheory.Measure.emQ`: $`f \theta'` is a
+density slice (almost everywhere nonnegative and integrable with $`0 < L(\theta')`) and
+$`0 < f \theta` almost everywhere under $`k_{\theta}'`. At $`\theta' = \theta`, under the positivity
+hypothesis of Fisher's identity, the two gradients coincide, which is Fisher's identity in the form
+$`\nabla \log L(\theta) = \nabla_1 Q(\theta | \theta)`. It discharges the hypothesis of the
+stationarity of EM ({name}`MeasureTheory.Measure.IsEMStep.hasGradientAt_obsLogLikelihood_zero`): an
+interior fixed point of EM is a stationary point of the observed-data log-likelihood.
 
 ## Main definitions
 
-* `TauCeti.completeScore f θ z`: the complete-data score `∇_θ log f θ z`.
+* {forward}`TauCeti.completeScore` $`f \theta z`: the complete-data score
+  $`\nabla_{\theta} \log f \theta z`.
 
 ## Main results
 
-* `TauCeti.completeScore_eq_inv_smul`: `S(θ, z) = (f θ z)⁻¹ ∇_θ f θ z` where `f θ z ≠ 0`.
-* `MeasureTheory.Measure.hasGradientAt_obsLikelihood`: `∇L(θ) = ∫ ∇_θ f θ dρ` under domination.
-* `MeasureTheory.Measure.hasGradientAt_obsLogLikelihood`: **Fisher's identity**,
-  `∇ log L(θ) = E_{k_θ}[S(θ, ·)]`.
-* `MeasureTheory.Measure.hasGradientAt_emQ`: `∇₁Q(θ | θ') = ∫ S(θ, ·) dk_θ'` under domination.
-* `MeasureTheory.Measure.IsEMStep.hasGradientAt_obsLogLikelihood_zero_of_dominated`: the
+* {forward}`TauCeti.completeScore_eq_inv_smul`:
+  $`S(\theta, z) = (f \theta z)^{-1} \nabla_{\theta} f \theta z` where $`f \theta z \ne 0`.
+* {forward}`MeasureTheory.Measure.hasGradientAt_obsLikelihood`:
+  $`\nabla L(\theta) = \int \nabla_{\theta} f \theta \, d\rho` under domination.
+* {forward}`MeasureTheory.Measure.hasGradientAt_obsLogLikelihood`: *Fisher's identity*,
+  $`\nabla \log L(\theta) = E_{k_{\theta}}[S(\theta, \cdot)]`.
+* {forward}`MeasureTheory.Measure.hasGradientAt_emQ`:
+  $`\nabla_1 Q(\theta | \theta') = \int S(\theta, \cdot) \, dk_{\theta}'` under domination.
+* {forward}`MeasureTheory.Measure.IsEMStep.hasGradientAt_obsLogLikelihood_zero_of_dominated`: the
   stationarity of EM at an interior fixed point, with Fisher's identity proved rather than
   assumed.
 
@@ -60,9 +69,9 @@ A closing example computes both sides of Fisher's identity on a two-point missin
 
 ## References
 
-* R. J. A. Little and D. B. Rubin, *Statistical Analysis with Missing Data*, 3rd ed., Wiley
+* R. J. A. Little and D. B. Rubin, _Statistical Analysis with Missing Data_, 3rd ed., Wiley
   (2019), Section 8.4, pp. 193–199.
-* T. A. Louis, *Finding the observed information matrix when using the EM algorithm*, J. Roy.
+* T. A. Louis, _Finding the observed information matrix when using the EM algorithm_, J. Roy.
   Statist. Soc. Ser. B 44 (1982), 226–233.
 -/
 
@@ -79,25 +88,26 @@ namespace TauCeti
 variable {E Z : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {f : E → Z → ℝ} {θ : E} {z : Z}
 
-/-- The **complete-data score** `S(θ, z) = ∇_θ log f θ z`: the gradient in the parameter of the
-complete-data log-likelihood at the missing part `z`. It is the junk value `0` where
-`θ ↦ log f θ z` is not differentiable. For a real parameter the gradient is the derivative
-(`gradient_eq_deriv'`), and this is the score `TauCeti.likelihoodScore` of a real-parameter
-likelihood. -/
+/-- The *complete-data score* $`S(\theta, z) = \nabla_{\theta} \log f \theta z`: the gradient in the
+parameter of the complete-data log-likelihood at the missing part {lean}`z`. It is the junk value
+$`0` where $`\theta \mapsto \log f \theta z` is not differentiable. For a real parameter the
+gradient is the derivative ({name}`gradient_eq_deriv'`), and this is the score
+{name (scope := "TauCeti.Statistics.Estimation.Information")}`TauCeti.likelihoodScore` of a
+real-parameter likelihood. -/
 def completeScore (f : E → Z → ℝ) (θ : E) (z : Z) : E :=
   ∇ (fun θ' ↦ Real.log (f θ' z)) θ
 
 theorem completeScore_def (f : E → Z → ℝ) (θ : E) (z : Z) :
     completeScore f θ z = ∇ (fun θ' ↦ Real.log (f θ' z)) θ := (rfl)
 
-/-- Where the complete-data density is nonzero and has gradient `g` in the parameter, the
-complete-data score is `(f θ z)⁻¹ • g`. -/
+/-- Where the complete-data density is nonzero and has gradient {lean}`g` in the parameter, the
+complete-data score is {lean}`(f θ z)⁻¹ • g`. -/
 theorem completeScore_eq_inv_smul {g : E} (hf : HasGradientAt (f · z) g θ) (h0 : f θ z ≠ 0) :
     completeScore f θ z = (f θ z)⁻¹ • g :=
   ((Real.hasDerivAt_log h0).comp_hasGradientAt (g := (f · z)) hf).gradient
 
-/-- Where the complete-data density is nonzero and has gradient `g` in the parameter, the density
-times the complete-data score is that gradient: `f θ z • S(θ, z) = g`. -/
+/-- Where the complete-data density is nonzero and has gradient {lean}`g` in the parameter, the
+density times the complete-data score is that gradient: $`f \theta z \cdot S(\theta, z) = g`. -/
 theorem smul_completeScore {g : E} (hf : HasGradientAt (f · z) g θ) (h0 : f θ z ≠ 0) :
     f θ z • completeScore f θ z = g := by
   rw [completeScore_eq_inv_smul hf h0, smul_inv_smul₀ h0]
@@ -112,11 +122,12 @@ variable {E Z : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Complet
   [MeasurableSpace Z] {ρ : Measure Z} {f : E → Z → ℝ} {f' : E → Z → E} {θ θ' : E} {s : Set E}
   {G : Z → ℝ}
 
-/-- The gradient of the observed-data likelihood `L(θ) = ∫ f θ dρ` is the integral of the
-gradients of the complete-data density, `∇L(θ) = ∫ ∇_θ f θ z dρ(z)`, when the slices `f θ'` near
-`θ` are almost everywhere strongly measurable, `f θ` is integrable, and for almost every `z` the
-gradients `f' θ' z` of `f · z` at the points `θ'` of a neighbourhood `s` of `θ` are dominated by a
-`ρ`-integrable `G z`. -/
+/-- The gradient of the observed-data likelihood $`L(\theta) = \int f \theta \, d\rho` is the
+integral of the gradients of the complete-data density,
+$`\nabla L(\theta) = \int \nabla_{\theta} f \theta z \, d\rho(z)`, when the slices $`f \theta'` near
+{lean}`θ` are almost everywhere strongly measurable, {lean}`f θ` is integrable, and for almost every
+$`z` the gradients $`f' \theta' z` of $`f \cdot z` at the points $`\theta'` of a neighbourhood
+{lean}`s` of {lean}`θ` are dominated by a {lean}`ρ`-integrable $`G(z)`. -/
 theorem hasGradientAt_obsLikelihood (hs : s ∈ 𝓝 θ)
     (hf_meas : ∀ᶠ θ' in 𝓝 θ, AEStronglyMeasurable (f θ') ρ) (hf_int : Integrable (f θ) ρ)
     (hf'_meas : AEStronglyMeasurable (f' θ) ρ) (hG : ∀ᵐ z ∂ρ, ∀ θ' ∈ s, ‖f' θ' z‖ ≤ G z)
@@ -126,12 +137,14 @@ theorem hasGradientAt_obsLikelihood (hs : s ∈ 𝓝 θ)
   exact hasGradientAt_integral_of_dominated_of_gradient_le hs hf_meas hf_int hf'_meas hG hG_int
     hf'
 
-/-- **Fisher's identity** (Louis, 1982; Little–Rubin, Section 8.4): the observed-data score is
-the conditional expectation of the complete-data score given the observed data,
-`∇ log L(θ) = E_{k_θ}[S(θ, ·)]` with `k_θ = missingLaw ρ f θ`. The conditions are those of
-`hasGradientAt_obsLikelihood`, under which `L` is differentiated under the integral sign, and the
-almost everywhere positivity of `f θ`, under which the observed-data likelihood is positive
-(unless `ρ = 0`, when both sides vanish) and `f θ • S(θ, ·) = ∇_θ f θ`. -/
+/-- *Fisher's identity* (Louis, 1982; Little–Rubin, Section 8.4): the observed-data score is the
+conditional expectation of the complete-data score given the observed data,
+$`\nabla \log L(\theta) = E_{k_{\theta}}[S(\theta, \cdot)]` with
+$`k_{\theta} = \operatorname{missingLaw}(\rho, f, \theta)`. The conditions are those of
+{name}`hasGradientAt_obsLikelihood`, under which $`L` is differentiated under the integral sign, and
+the almost everywhere positivity of {lean}`f θ`, under which the observed-data likelihood is
+positive (unless $`\rho = 0`, when both sides vanish) and
+$`f \theta \bullet S(\theta, \cdot) = \nabla_{\theta} f \theta`. -/
 theorem hasGradientAt_obsLogLikelihood (hs : s ∈ 𝓝 θ)
     (hf_meas : ∀ᶠ θ' in 𝓝 θ, AEStronglyMeasurable (f θ') ρ) (hf_int : Integrable (f θ) ρ)
     (hpos : ∀ᵐ z ∂ρ, 0 < f θ z) (hf'_meas : AEStronglyMeasurable (f' θ) ρ)
@@ -151,15 +164,18 @@ theorem hasGradientAt_obsLogLikelihood (hs : s ∈ 𝓝 θ)
   exact smul_completeScore (hz' θ (mem_of_mem_nhds hs)) hz.ne'
 
 /-- The gradient of the totalized EM criterion in its first argument is the integral of the
-complete-data score under the totalized measure `k_θ' = missingLaw ρ f θ'`:
-`∇₁Q(θ | θ') = ∫ S(θ, z) dk_θ'(z)`, when the complete-data log-likelihoods `log f θ''` for `θ''`
-near `θ` are almost everywhere strongly measurable under `k_θ'`, `log f θ` is `k_θ'`-integrable,
-and for `k_θ'`-almost every `z` the log-likelihood `log f · z` is differentiable at the points
-`θ''` of a neighbourhood `s` of `θ`, with scores `S(θ'', z)` dominated by a `k_θ'`-integrable
-`H z`. The integral is the conditional expectation `E_{k_θ'}[S(θ, ·)]` of the complete-data score
-given the observed data under the side conditions documented on `missingLaw` and `emQ`: `f θ'`
-is a density slice (almost everywhere nonnegative and integrable with `0 < L(θ')`) and
-`0 < f θ` almost everywhere under `k_θ'`. -/
+complete-data score under the totalized measure
+$`k_{\theta}' = \operatorname{missingLaw}(\rho, f, \theta')`:
+$`\nabla_1 Q(\theta | \theta') = \int S(\theta, z) \, dk_{\theta}'(z)`, when the complete-data
+log-likelihoods $`\log f \theta''` for $`\theta''` near {lean}`θ` are almost everywhere strongly
+measurable under $`k_{\theta}'`, $`\log f \theta` is $`k_{\theta}'`-integrable, and for
+$`k_{\theta}'`-almost every $`z` the log-likelihood $`\log f \cdot z` is differentiable at the
+points $`\theta''` of a neighbourhood {lean}`s` of {lean}`θ`, with scores $`S(\theta'', z)`
+dominated by a $`k_{\theta}'`-integrable $`H(z)`. The integral is the conditional expectation
+$`E_{k_{\theta}'}[S(\theta, \cdot)]` of the complete-data score given the observed data under the
+side conditions documented on {name}`missingLaw` and {name}`emQ`: {lean}`f θ'` is a density slice
+(almost everywhere nonnegative and integrable with $`0 < L(\theta')`) and {lean}`0 < f θ` almost
+everywhere under $`k_{\theta}'`. -/
 theorem hasGradientAt_emQ {H : Z → ℝ} (hs : s ∈ 𝓝 θ)
     (hf_meas : ∀ᶠ θ'' in 𝓝 θ,
       AEStronglyMeasurable (fun z ↦ Real.log (f θ'' z)) (ρ.missingLaw f θ'))
@@ -174,13 +190,14 @@ theorem hasGradientAt_emQ {H : Z → ℝ} (hs : s ∈ 𝓝 θ)
   exact hasGradientAt_integral_of_dominated_of_gradient_le hs hf_meas hf_int hS_meas hH hH_int
     (hdiff.mono fun _ hz θ'' hθ'' ↦ (hz θ'' hθ'').hasGradientAt)
 
-/-- **Stationarity of EM** (Little–Rubin, Theorem 8.2, p. 195, by the same argument), with
-Fisher's identity proved: at an interior fixed point `θ` of EM, the observed-data log-likelihood
-has gradient `0`. The conditions are those of Fisher's identity `hasGradientAt_obsLogLikelihood`
-at `θ`, and the integrability, domination and differentiability conditions of
-`hasGradientAt_emQ` under the conditional law `k_θ` (its measurability conditions follow from
-those of Fisher's identity, since `k_θ ≪ ρ`), which make `∇ log L(θ)` and `∇₁Q(θ | θ)` both equal
-to `E_{k_θ}[S(θ, ·)]`. -/
+/-- *Stationarity of EM* (Little–Rubin, Theorem 8.2, p. 195, by the same argument), with Fisher's
+identity proved: at an interior fixed point {lean}`θ` of EM, the observed-data log-likelihood has
+gradient $`0`. The conditions are those of Fisher's identity {name}`hasGradientAt_obsLogLikelihood`
+at {lean}`θ`, and the integrability, domination and differentiability conditions of
+{name}`hasGradientAt_emQ` under the conditional law $`k_{\theta}` (its measurability conditions
+follow from those of Fisher's identity, since $`k_{\theta} \ll \rho`), which make
+$`\nabla \log L(\theta)` and $`\nabla_1 Q(\theta | \theta)` both equal to
+$`E_{k_{\theta}}[S(\theta, \cdot)]`. -/
 theorem IsEMStep.hasGradientAt_obsLogLikelihood_zero_of_dominated {Θ : Set E} {H : Z → ℝ}
     (h : ρ.IsEMStep Θ f θ θ) (hΘ : Θ ∈ 𝓝 θ) (hs : s ∈ 𝓝 θ)
     (hf_meas : ∀ᶠ θ' in 𝓝 θ, AEStronglyMeasurable (f θ') ρ) (hf_int : Integrable (f θ) ρ)
@@ -208,10 +225,12 @@ theorem IsEMStep.hasGradientAt_obsLogLikelihood_zero_of_dominated {Θ : Set E} {
 
 /-! ### Example: a two-point missing part
 
-The missing part is `z : Bool` under counting measure, with complete-data density `θ` at `true`
-and `1` at `false`, for `θ > 0`. Then `L(θ) = θ + 1`, so `∇ log L(θ) = (θ + 1)⁻¹`. The
-complete-data score is `θ⁻¹` at `true` and `0` at `false`, and the conditional law gives `true`
-the probability `θ / (θ + 1)`, so `E_{k_θ}[S(θ, ·)] = (θ + 1)⁻¹` as well. -/
+The missing part is $`z` of type {name}`Bool` under counting measure, with complete-data density
+$`\theta` at {name}`true` and $`1` at {name}`false`, for $`\theta > 0`. Then
+$`L(\theta) = \theta + 1`, so $`\nabla \log L(\theta) = (\theta + 1)^{-1}`. The complete-data score
+is $`\theta^{-1}` at {name}`true` and $`0` at {name}`false`, and the conditional law gives
+{name}`true` the probability $`\theta / (\theta + 1)`, so
+$`E_{k_{\theta}}[S(\theta, \cdot)] = (\theta + 1)^{-1}` as well. -/
 
 example {θ : ℝ} (hθ : 0 < θ) :
     HasGradientAt ((count : Measure Bool).obsLogLikelihood fun θ b ↦ if b then θ else 1)

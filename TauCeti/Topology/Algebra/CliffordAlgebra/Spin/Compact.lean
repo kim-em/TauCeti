@@ -11,6 +11,9 @@ import TauCeti.Data.List.Pair
 import TauCeti.LinearAlgebra.QuadraticForm.CartanDieudonne.SpecialOrthogonal
 import Mathlib.Analysis.Normed.Group.BallSphere
 import Mathlib.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of compact real Spin groups
@@ -22,17 +25,17 @@ In dimension zero the group is trivial, and therefore compact.
 
 The uniform bound comes from the bounded Cartan--Dieudonne factorization. Its reflection word has
 even length over the special orthogonal group, hence can be grouped into pairs. One additional pair
-accounts for the possible scalar `-1` in the kernel of the Spin projection. Repeated equal vectors
+accounts for the possible scalar $`-1` in the kernel of the Spin projection. Repeated equal vectors
 pad the product without changing it.
 
 ## Main result
 
-* `CliffordAlgebra.instCompactSpaceRealCliffordSpinGroupZero` proves that `Spin(n)` is compact in
-  every dimension.
+* {forward}`CliffordAlgebra.instCompactSpaceRealCliffordSpinGroupZero` proves that
+  $`\operatorname{Spin}(n)` is compact in every dimension.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section

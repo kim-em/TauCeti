@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Filtration.Equiv
 import Mathlib.Algebra.Group.MinimalAxioms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Outer filtered isomorphisms
@@ -14,18 +17,18 @@ import Mathlib.Algebra.Group.MinimalAxioms
 Outer filtered isomorphisms are filtered isomorphisms modulo postcomposition with an
 inner automorphism of the codomain. Composition and inversion descend to outer classes.
 For a filtration compared with itself, the outer classes form a group, with multiplication
-given by composition as in `TauCeti.ContinuousAut`. The equivalence
-`TauCeti.FilteredOut.continuousOutMulEquiv` identifies this group with the image of
-`TauCeti.filteredAut` in `TauCeti.ContinuousOut`.
+given by composition as in {name}`TauCeti.ContinuousAut`. The equivalence
+{forward}`TauCeti.FilteredOut.continuousOutMulEquiv` identifies this group with the image of
+{name}`TauCeti.filteredAut` in {name}`TauCeti.ContinuousOut`.
 
 The quotient is the orbit quotient of the action of the target group by postcomposition with
-`TauCeti.ContinuousAut.conj`. A map out of the quotient can be defined on filtered isomorphisms
-by showing that it is invariant under this action.
+{name}`TauCeti.ContinuousAut.conj`. A map out of the quotient can be defined on filtered
+isomorphisms by showing that it is invariant under this action.
 
 ## References
 
-* S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local fields*,
-  J. London Math. Soc. (2) **112** (2025), e70402, §2.
+* S.-H. Hyeon, _The m-step solvable anabelian geometry of mixed-characteristic local fields_,
+  J. London Math. Soc. (2) *112* (2025), e70402, §2.
 -/
 
 public section
@@ -214,7 +217,7 @@ instance : Group (FilteredOut F F S) := by
     simp only [toOuterImage_trans, toOuterImage_symm, toOuterImage_refl, inv_mul_cancel]
 
 /-- The group of outer filtered automorphisms is the image of the filtration-preserving
-automorphisms in `ContinuousOut G`. -/
+automorphisms in {lean}`ContinuousOut G`. -/
 noncomputable def continuousOutMulEquiv :
     FilteredOut F F S ≃* (filteredAut F S).map ContinuousOut.mk := by
   refine MulEquiv.ofBijective (f := (⟨toOuterImage, fun a b ↦ toOuterImage_trans b a⟩ :
@@ -225,7 +228,7 @@ noncomputable def continuousOutMulEquiv :
   refine ⟨mk ⟨e, mem_filteredAut.mp he⟩, Subtype.ext ?_⟩
   exact (coe_toOuterImage_mk _).trans h
 
-/-- The image in `ContinuousOut G` is the outer class of the same representative. -/
+/-- The image in {lean}`ContinuousOut G` is the outer class of the same representative. -/
 @[simp]
 theorem continuousOutMulEquiv_mk (e : FilteredEquiv F F S) :
     (continuousOutMulEquiv (mk e) : ContinuousOut G) = ContinuousOut.mk e.val :=

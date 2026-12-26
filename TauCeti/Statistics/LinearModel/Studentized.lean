@@ -8,41 +8,52 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Projection
 public import TauCeti.Probability.Distributions.NoncentralT.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The studentized functional of a Gaussian linear model and the `t` law
+# The studentized functional of a Gaussian linear model and the $`t` law
 
-Let `Z` be a standard Gaussian vector in a finite-dimensional real inner product space `F`, let
-`σ ≠ 0`, and let `Y = μ + σ Z`. For a subspace `M` of dimension `ν ≥ 1` orthogonal to the mean
-`μ`, a nonzero vector `a` orthogonal to `M` and a real `t₀`, the studentized functional
-`(⟪a, Y⟫ - t₀) / (‖a‖ √(‖P_M Y‖² / ν))` has the noncentral `t` law with `ν` degrees of freedom
-and noncentrality `(⟪a, μ⟫ - t₀) / (|σ| ‖a‖)`. For `t₀ = ⟪a, μ⟫` it is Student's law. Only
-`|σ|` enters the noncentrality, not the sign of `σ`.
+Let $`Z` be a standard Gaussian vector in a finite-dimensional real inner product space $`F`, let
+$`\sigma \ne 0`, and let $`Y = \mu + \sigma Z`. For a subspace $`M` of dimension $`\nu \ge 1`
+orthogonal to the mean $`\mu`, a nonzero vector $`a` orthogonal to $`M` and a real $`t_0`, the
+studentized functional
+$`(\langle a, Y\rangle - t_0) / (\lVert a\rVert \sqrt{\lVert P_M Y\rVert^2 / \nu})` has the
+noncentral $`t` law with $`\nu` degrees of freedom and noncentrality
+$`(\langle a, \mu\rangle - t_0) / (|\sigma| \lVert a\rVert)`. For $`t_0 = \langle a, \mu\rangle` it
+is Student's law. Only $`|\sigma|` enters the noncentrality, not the sign of $`\sigma`.
 
-In a linear model the mean lies in a subspace `L` of dimension `p < n = dim F`, and the
-denominator comes from the residual space `M = Lᗮ` of dimension `n - p`. With
-`RSS = ‖Y - P_L Y‖²`, `s = √(RSS / (n - p))` and a vector `a` with `P_L a ≠ 0`, the statistic
-`(⟪a, P_L Y⟫ - t₀) / (‖P_L a‖ s)` studentizes the least-squares estimator `⟪a, P_L Y⟫` of
-`⟪a, μ⟫`; it has the noncentral `t` law with `n - p` degrees of freedom and noncentrality
-`(⟪a, μ⟫ - t₀) / (|σ| ‖P_L a‖)`. Consequently, for every real `q`, the random interval with
-endpoints `⟪a, P_L Y⟫ ± q ‖P_L a‖ s` contains `⟪a, μ⟫` with probability exactly the mass that
-Student's law with `n - p` degrees of freedom gives to `[-q, q]`: this is the exact `t`
-confidence interval for a linear functional of the mean.
+In a linear model the mean lies in a subspace $`L` of dimension $`p < n = \dim F`, and the
+denominator comes from the residual space $`M = L^\perp` of dimension $`n - p`. With
+$`\operatorname{RSS} = \lVert Y - P_L Y\rVert^2`, $`s = \sqrt{\operatorname{RSS} / (n - p)}` and a
+vector $`a` with $`P_L a \ne 0`, the statistic
+$`(\langle a, P_L Y\rangle - t_0) / (\lVert P_L a\rVert s)` studentizes the least-squares estimator
+$`\langle a, P_L Y\rangle` of $`\langle a, \mu\rangle`; it has the noncentral $`t` law with $`n - p`
+degrees of freedom and noncentrality
+$`(\langle a, \mu\rangle - t_0) / (|\sigma| \lVert P_L a\rVert)`. Consequently, for every real $`q`,
+the random interval with endpoints $`\langle a, P_L Y\rangle \pm q \lVert P_L a\rVert s` contains
+$`\langle a, \mu\rangle` with probability exactly the mass that Student's law with $`n - p` degrees
+of freedom gives to $`[-q, q]`: this is the exact $`t` confidence interval for a linear functional
+of the mean.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.noncentralT_studentized`: the noncentral `t` law of the studentized
-  functional, and `ProbabilityTheory.HasLaw.studentT_studentized` its central case.
-* `ProbabilityTheory.HasLaw.measureReal_inner_mem_Icc_studentized`: the coverage probability of
-  the interval `⟪a, Y⟫ ± q ‖a‖ √(‖P_M Y‖² / ν)` for `⟪a, μ⟫`.
-* `ProbabilityTheory.HasLaw.noncentralT_studentized_starProjection`,
-  `ProbabilityTheory.HasLaw.measureReal_inner_mem_Icc_starProjection`: the same two statements
-  for the least-squares estimator `⟪a, P_L Y⟫` in a linear model, studentized by the residual
-  sum of squares.
+* {forward}`ProbabilityTheory.HasLaw.noncentralT_studentized`: the noncentral $`t` law of the
+  studentized functional, and {forward}`ProbabilityTheory.HasLaw.studentT_studentized` its central
+  case.
+* {forward}`ProbabilityTheory.HasLaw.measureReal_inner_mem_Icc_studentized`: the coverage
+  probability of the interval
+  $`\langle a, Y\rangle \pm q \lVert a\rVert \sqrt{\lVert P_M Y\rVert^2 / \nu}` for
+  $`\langle a, \mu\rangle`.
+* {forward}`ProbabilityTheory.HasLaw.noncentralT_studentized_starProjection`,
+  {forward}`ProbabilityTheory.HasLaw.measureReal_inner_mem_Icc_starProjection`: the same two
+  statements for the least-squares estimator $`\langle a, P_L Y\rangle` in a linear model,
+  studentized by the residual sum of squares.
 
 ## References
 
-* D. Chua, *Part IB Statistics*, notes on the Cambridge lectures of D. Spiegelhalter, Lent 2015,
+* D. Chua, _Part IB Statistics_, notes on the Cambridge lectures of D. Spiegelhalter, Lent 2015,
   §§3.5–3.6.
 -/
 
@@ -67,10 +78,12 @@ section Studentized
 
 variable {M : Submodule ℝ F} {μ a : F}
 
-/-- **The studentized functional.** Let `Z` be standard Gaussian, `σ ≠ 0`, and let `M` be a
-subspace of dimension `ν ≥ 1`. For a mean `μ` and a nonzero vector `a`, both orthogonal to `M`,
-and a real `t₀`, the statistic `(⟪a, μ + σ Z⟫ - t₀) / (‖a‖ √(‖P_M (μ + σ Z)‖² / ν))` has the
-noncentral `t` law with `ν` degrees of freedom and noncentrality `(⟪a, μ⟫ - t₀) / (|σ| ‖a‖)`. -/
+/-- *The studentized functional.* Let {lean}`Z` be standard Gaussian, $`\sigma \ne 0`, and let
+{lean}`M` be a subspace of dimension $`\nu \ge 1`. For a mean {lean}`μ` and a nonzero vector
+{lean}`a`, both orthogonal to {lean}`M`, and a real {lean}`t₀`, the statistic
+$`(\langle a, \mu + \sigma Z\rangle - t_0) / (\lVert a\rVert \sqrt{\lVert P_M (\mu + \sigma Z)\rVert^2 / \nu})`
+has the noncentral $`t` law with $`\nu` degrees of freedom and noncentrality
+$`(\langle a, \mu\rangle - t_0) / (|\sigma| \lVert a\rVert)`. -/
 theorem HasLaw.noncentralT_studentized (hZ : HasLaw Z (stdGaussian F) P)
     (hM : 0 < finrank ℝ M) (hμ : μ ∈ Mᗮ) (ha : a ∈ Mᗮ) (ha₀ : a ≠ 0) (hσ : σ ≠ 0) (t₀ : ℝ) :
     HasLaw (fun ω ↦ (⟪a, μ + σ • Z ω⟫ - t₀) /
@@ -109,10 +122,10 @@ theorem HasLaw.noncentralT_studentized (hZ : HasLaw Z (stdGaussian F) P)
   field_simp
   ring
 
-/-- **The studentized functional, central case.** Under the hypotheses of
-`ProbabilityTheory.HasLaw.noncentralT_studentized`, the statistic
-`(⟪a, μ + σ Z⟫ - ⟪a, μ⟫) / (‖a‖ √(‖P_M (μ + σ Z)‖² / ν))` has Student's law with `ν` degrees of
-freedom. -/
+/-- *The studentized functional, central case.* Under the hypotheses of
+{name}`ProbabilityTheory.HasLaw.noncentralT_studentized`, the statistic
+$`(\langle a, \mu + \sigma Z\rangle - \langle a, \mu\rangle) / (\lVert a\rVert \sqrt{\lVert P_M (\mu + \sigma Z)\rVert^2 / \nu})`
+has Student's law with $`\nu` degrees of freedom. -/
 theorem HasLaw.studentT_studentized (hZ : HasLaw Z (stdGaussian F) P)
     (hM : 0 < finrank ℝ M) (hμ : μ ∈ Mᗮ) (ha : a ∈ Mᗮ) (ha₀ : a ≠ 0) (hσ : σ ≠ 0) :
     HasLaw (fun ω ↦ (⟪a, μ + σ • Z ω⟫ - ⟪a, μ⟫) /
@@ -121,10 +134,12 @@ theorem HasLaw.studentT_studentized (hZ : HasLaw Z (stdGaussian F) P)
   simpa [noncentralTMeasure_zero_noncentrality] using
     hZ.noncentralT_studentized hM hμ ha ha₀ hσ ⟪a, μ⟫
 
-/-- **The `t` confidence interval.** Under the hypotheses of
-`ProbabilityTheory.HasLaw.noncentralT_studentized`, for every real `q` the random interval with
-endpoints `⟪a, μ + σ Z⟫ ± q ‖a‖ √(‖P_M (μ + σ Z)‖² / ν)` contains `⟪a, μ⟫` with probability the
-mass that Student's law with `ν` degrees of freedom gives to `[-q, q]`. -/
+/-- *The $`t` confidence interval.* Under the hypotheses of
+{name}`ProbabilityTheory.HasLaw.noncentralT_studentized`, for every real {lean}`q` the random
+interval with endpoints
+$`\langle a, \mu + \sigma Z\rangle \pm q \lVert a\rVert \sqrt{\lVert P_M (\mu + \sigma Z)\rVert^2 / \nu}`
+contains {lean}`⟪a, μ⟫` with probability the mass that Student's law with $`\nu` degrees of freedom
+gives to $`[-q, q]`. -/
 theorem HasLaw.measureReal_inner_mem_Icc_studentized (hZ : HasLaw Z (stdGaussian F) P)
     (hM : 0 < finrank ℝ M) (hμ : μ ∈ Mᗮ) (ha : a ∈ Mᗮ) (ha₀ : a ≠ 0) (hσ : σ ≠ 0) (q : ℝ) :
     P.real {ω | ⟪a, μ⟫ ∈ Icc
@@ -158,11 +173,13 @@ section LinearModel
 
 variable {L : Submodule ℝ F} {μ a : F}
 
-/-- **The studentized least-squares estimator.** Let `Z` be standard Gaussian and `σ ≠ 0`, let
-the mean `μ` lie in a subspace `L` of dimension `p < n = dim F`, and put `Y = μ + σ Z` and
-`RSS = ‖Y - P_L Y‖²`. For a vector `a` with `P_L a ≠ 0` and a real `t₀`, the statistic
-`(⟪a, P_L Y⟫ - t₀) / (‖P_L a‖ √(RSS / (n - p)))` has the noncentral `t` law with `n - p` degrees
-of freedom and noncentrality `(⟪a, μ⟫ - t₀) / (|σ| ‖P_L a‖)`. -/
+/-- *The studentized least-squares estimator.* Let {lean}`Z` be standard Gaussian and
+$`\sigma \ne 0`, let the mean {lean}`μ` lie in a subspace {lean}`L` of dimension $`p < n = \dim F`,
+and put $`Y = \mu + \sigma Z` and $`\operatorname{RSS} = \lVert Y - P_L Y\rVert^2`. For a vector
+{lean}`a` with $`P_L a \ne 0` and a real {lean}`t₀`, the statistic
+$`(\langle a, P_L Y\rangle - t_0) / (\lVert P_L a\rVert \sqrt{\operatorname{RSS} / (n - p)})` has
+the noncentral $`t` law with $`n - p` degrees of freedom and noncentrality
+$`(\langle a, \mu\rangle - t_0) / (|\sigma| \lVert P_L a\rVert)`. -/
 theorem HasLaw.noncentralT_studentized_starProjection (hZ : HasLaw Z (stdGaussian F) P)
     (hp : finrank ℝ L < finrank ℝ F) (hμ : μ ∈ L) (ha : L.starProjection a ≠ 0) (hσ : σ ≠ 0)
     (t₀ : ℝ) :
@@ -181,10 +198,13 @@ theorem HasLaw.noncentralT_studentized_starProjection (hZ : HasLaw Z (stdGaussia
     Submodule.starProjection_orthogonal_val] at h
   exact h
 
-/-- **The `t` confidence interval for a functional of the mean.** Under the hypotheses of
-`ProbabilityTheory.HasLaw.noncentralT_studentized_starProjection`, for every real `q` the random
-interval with endpoints `⟪a, P_L Y⟫ ± q ‖P_L a‖ √(RSS / (n - p))` contains `⟪a, μ⟫` with
-probability the mass that Student's law with `n - p` degrees of freedom gives to `[-q, q]`. -/
+/-- *The $`t` confidence interval for a functional of the mean.* Under the hypotheses of
+{name}`ProbabilityTheory.HasLaw.noncentralT_studentized_starProjection`, for every real {lean}`q`
+the random interval with endpoints
+$`\langle a, P_L Y\rangle \pm q \lVert P_L a\rVert \sqrt{\operatorname{RSS} / (n - p)}` contains
+{lean}`⟪a, μ⟫` with probability the mass that Student's law with $`n - p` degrees of freedom gives
+to $`[-q, q]`.
+-/
 theorem HasLaw.measureReal_inner_mem_Icc_starProjection (hZ : HasLaw Z (stdGaussian F) P)
     (hp : finrank ℝ L < finrank ℝ F) (hμ : μ ∈ L) (ha : L.starProjection a ≠ 0) (hσ : σ ≠ 0)
     (q : ℝ) :

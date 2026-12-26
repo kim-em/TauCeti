@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.LocallyConstant.Algebra
 public import TauCeti.Algebra.Group.AddSubgroup.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite coset expansions with compact projected support
@@ -17,15 +20,18 @@ its support has compact image under a continuous map that preserves those cosets
 itself need not be compact. This is useful for functions on a restricted product that depend
 only on a selected set of coordinates.
 
-The result supplies the coset expansion used for Schwartz–Bruhat functions above a set of
-places. That statement is `New.IsSchwartzBruhat.eq_sum_cosetIndicator` in [ShortProof],
-grh-lean (https://github.com/lsernau/grh-lean), commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`,
-`src/Lib/Weil/MixedModel/SchwartzBruhat.lean` (Apache 2.0). The argument here uses compactness
-of the image in the discrete coset space.
+The result supplies the coset expansion used for Schwartz–Bruhat functions above a set of places.
+That statement is the source's lemma expanding a Schwartz–Bruhat function as a sum of coset
+indicators in \[ShortProof\], grh-lean (https://github.com/lsernau/grh-lean), commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
+[src/Lib/Weil/MixedModel/SchwartzBruhat.lean][SchwartzBruhat] (Apache 2.0). The argument here uses
+compactness of the image in the discrete coset space.
 
-The coset indicators `x ↦ 1_H (x - a)` themselves are locally constant
-(`OpenAddSubgroup.isLocallyConstant_indicator_sub`).
+The coset indicators $`x \mapsto 1_H (x - a)` themselves are locally constant
+({forward}`OpenAddSubgroup.isLocallyConstant_indicator_sub`).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SchwartzBruhat]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/MixedModel/SchwartzBruhat.lean
 -/
 
 public section
@@ -38,9 +44,9 @@ variable {V M : Type*} [AddCommGroup V] [TopologicalSpace V] [IsTopologicalAddGr
   [AddCommMonoid M]
 
 open scoped Classical in
-/-- A function invariant under `H` is a finite sum of coset indicators with coefficients its
-values, if its support has compact image under a continuous map preserving the `H`-cosets.
-Representatives can all be chosen in the support. No compactness of `H` is required. -/
+/-- A function invariant under {lean}`H` is a finite sum of coset indicators with coefficients its
+values, if its support has compact image under a continuous map preserving the {lean}`H`-cosets.
+Representatives can all be chosen in the support. No compactness of {lean}`H` is required. -/
 theorem exists_eq_sum_indicator_sub_mem (H : OpenAddSubgroup V) {f : V → M}
     (hf : ∀ x ∈ support f, ∀ u ∈ H, f (x + u) = f x)
     (p : C(V, V)) (hp : ∀ x, x - p x ∈ H) (hc : IsCompact (p '' support f)) :
@@ -94,7 +100,8 @@ section Indicator
 variable {G M : Type*} [AddGroup G] [TopologicalSpace G] [SeparatelyContinuousAdd G] [Zero M]
   [One M]
 
-/-- The indicator `x ↦ 1_H (x - a)` of a coset `a + H` of an open subgroup is locally constant. -/
+/-- The indicator $`x \mapsto 1_H (x - a)` of a coset $`a + H` of an open subgroup is locally
+constant. -/
 theorem isLocallyConstant_indicator_sub (H : OpenAddSubgroup G) (a : G) :
     IsLocallyConstant fun x ↦ (H : Set G).indicator (1 : G → M) (x - a) := by
   simpa [Function.comp_def, sub_eq_add_neg] using

@@ -16,39 +16,53 @@ import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Gaussian.PDF
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Soft thresholding and its Gaussian risk
 
-Soft thresholding at level `λ` is `η_λ(y) = sign y · (|y| - λ)₊`; its one-coordinate risk is
-`r(λ, θ) = E (η_λ(θ + Z) - θ)²` for `Z ~ N(0, 1)` (Johnstone, *Gaussian Estimation: Sequence and
-Wavelet Models*, §8.2).
+Soft thresholding at level $`\lambda` is
+$`\eta_\lambda(y) = \operatorname{sign}(y) \cdot (|y| - \lambda)_+`; its one-coordinate risk is
+$`r(\lambda, \theta) = E (\eta_\lambda(\theta + Z) - \theta)^2` for $`Z \sim N(0, 1)` (Johnstone,
+*Gaussian Estimation: Sequence and Wavelet Models*, §8.2).
 
 ## Main definitions
 
-* `TauCeti.softThreshold λ y`: soft thresholding `sign y · max (|y| - λ) 0`.
-* `TauCeti.softThresholdRisk λ θ`: the risk `∫ (η_λ(θ + z) - θ)² dΦ(z)`.
+* {forward}`TauCeti.softThreshold` λ y: soft thresholding
+  $`\operatorname{sign}(y) \cdot \max(|y| - \lambda, 0)`.
+* {forward}`TauCeti.softThresholdRisk` λ θ: the risk
+  $`\int (\eta_\lambda(\theta + z) - \theta)^2 \, d\Phi(z)`.
 
 ## Main results
 
-* `TauCeti.eq_softThreshold_iff`: for `λ ≥ 0`, `b = η_λ(z)` iff `z - b` is a subgradient of
-  `λ |·|` at `b`.
-* `TauCeti.softThresholdRisk_zero_le`: `r(λ, 0) ≤ e^{-λ²/2}` for `λ ≥ 0` (Johnstone, (8.7)).
-* `TauCeti.softThresholdRisk_le_one_add_sq`: `r(λ, θ) ≤ 1 + λ²` for `λ ≥ 0`.
-* `TauCeti.hasDerivAt_softThresholdRisk_sub_sq`: for `λ ≥ 0`,
-  `∂/∂θ (r(λ, θ) - θ²) = -2θ P(|θ + Z| > λ)` (Johnstone, (8.5)).
-* `TauCeti.softThresholdRisk_le_add_sq`: `r(λ, θ) ≤ r(λ, 0) + θ²`.
-* `TauCeti.softThresholdRisk_le`: the two forms of the risk bound of Johnstone, Lemma 8.3 and
-  (8.12).
-* `TauCeti.integral_softThreshold_sub_sq_gaussianReal`: the risk of thresholding `N(m, σ²)` at
-  level `σ λ` is `σ² r(λ, m / σ)`.
-* `TauCeti.soft_threshold_oracle`: the oracle inequality at `λ = σ √(2 log n)` in the finite
-  Gaussian sequence model (Johnstone, Proposition 8.8).
+* {forward}`TauCeti.eq_softThreshold_iff`: for $`\lambda \ge 0`, $`b = \eta_\lambda(z)` iff $`z - b`
+  is a subgradient of $`\lambda |\cdot|` at $`b`.
+* {forward}`TauCeti.softThresholdRisk_zero_le`: $`r(\lambda, 0) \le e^{-\lambda^2/2}` for
+  $`\lambda \ge 0` (Johnstone, (8.7)).
+* {forward}`TauCeti.softThresholdRisk_le_one_add_sq`: $`r(\lambda, \theta) \le 1 + \lambda^2` for
+  $`\lambda \ge 0`.
+* {forward}`TauCeti.hasDerivAt_softThresholdRisk_sub_sq`: for $`\lambda \ge 0`,
+  $`\partial/\partial\theta \, (r(\lambda, \theta) - \theta^2) = -2\theta P(|\theta + Z| > \lambda)`
+  (Johnstone, (8.5)).
+* {forward}`TauCeti.softThresholdRisk_le_add_sq`:
+  $`r(\lambda, \theta) \le r(\lambda, 0) + \theta^2`.
+* {forward}`TauCeti.softThresholdRisk_le`: the two forms of the risk bound of Johnstone, Lemma 8.3
+  and (8.12).
+* {forward}`TauCeti.integral_softThreshold_sub_sq_gaussianReal`: the risk of thresholding
+  $`N(m, \sigma^2)` at level $`\sigma \lambda` is $`\sigma^2 r(\lambda, m / \sigma)`.
+* {forward}`TauCeti.soft_threshold_oracle`: the oracle inequality at
+  $`\lambda = \sigma \sqrt{2 \log n}` in the finite Gaussian sequence model (Johnstone, Proposition
+  8.8).
 
-The bound `|y - η_λ(y)| ≤ |λ|` and the integrability of the squared error follow
-`CKSD.abs_softThreshold_sub_le` and `CKSD.lintegral_softThreshold_sub_sq_le` of the
-project `lean-CKSD` (`https://github.com/bjbraams/lean-CKSD`), file
-`CKSD/Nonparametric/HighDimensional/SparseMinimax.lean`.
+The bound $`|y - \eta_\lambda(y)| \le |\lambda|` and the integrability of the squared error follow
+the source's bound on the part removed by soft thresholding and its bound on the Gaussian risk of
+soft thresholding at a nonzero mean, in the project lean-CKSD
+([https://github.com/bjbraams/lean-CKSD][leanCKSD]), file
+CKSD/Nonparametric/HighDimensional/SparseMinimax.lean.
+
+[leanCKSD]: https://github.com/bjbraams/lean-CKSD
 -/
 
 public section
@@ -62,14 +76,15 @@ namespace TauCeti
 
 /-! ### Soft thresholding -/
 
-/-- **Soft thresholding** at level `λ`: `η_λ(y) = sign y · (|y| - λ)₊`. -/
+/-- *Soft thresholding* at level $`\lambda`:
+$`\eta_\lambda(y) = \operatorname{sign}(y) \cdot (|y| - \lambda)_+`. -/
 def softThreshold (lam y : ℝ) : ℝ := Real.sign y * max (|y| - lam) 0
 
 /-- The defining formula of soft thresholding. -/
 theorem softThreshold_def (lam y : ℝ) : softThreshold lam y = Real.sign y * max (|y| - lam) 0 :=
   (rfl)
 
-/-- Soft thresholding is `y - λ` at and above `λ ≥ 0`. -/
+/-- Soft thresholding is $`y - \lambda` at and above $`\lambda \ge 0`. -/
 theorem softThreshold_of_le {lam y : ℝ} (hlam : 0 ≤ lam) (h : lam ≤ y) :
     softThreshold lam y = y - lam := by
   rcases h.eq_or_lt with rfl | h'
@@ -77,7 +92,7 @@ theorem softThreshold_of_le {lam y : ℝ} (hlam : 0 ≤ lam) (h : lam ≤ y) :
   rw [softThreshold_def, Real.sign_of_pos (hlam.trans_lt h'), abs_of_pos (hlam.trans_lt h'),
     max_eq_left (by linarith), one_mul]
 
-/-- Soft thresholding is `y + λ` at and below `-λ ≤ 0`. -/
+/-- Soft thresholding is $`y + \lambda` at and below $`-\lambda \le 0`. -/
 theorem softThreshold_of_le_neg {lam y : ℝ} (hlam : 0 ≤ lam) (h : y ≤ -lam) :
     softThreshold lam y = y + lam := by
   rcases h.eq_or_lt with rfl | h'
@@ -86,11 +101,11 @@ theorem softThreshold_of_le_neg {lam y : ℝ} (hlam : 0 ≤ lam) (h : y ≤ -lam
     max_eq_left (by linarith)]
   ring
 
-/-- Soft thresholding vanishes on `[-λ, λ]`. -/
+/-- Soft thresholding vanishes on $`[-\lambda, \lambda]`. -/
 theorem softThreshold_of_abs_le {lam y : ℝ} (h : |y| ≤ lam) : softThreshold lam y = 0 := by
   rw [softThreshold_def, max_eq_right (by linarith), mul_zero]
 
-/-- Soft thresholding at level `0` is the identity. -/
+/-- Soft thresholding at level $`0` is the identity. -/
 @[simp]
 theorem softThreshold_zero_left (y : ℝ) : softThreshold 0 y = y := by
   rcases le_total 0 y with h | h
@@ -128,8 +143,8 @@ theorem measurable_softThreshold (lam : ℝ) : Measurable (softThreshold lam) :=
   unfold softThreshold
   exact measurable_real_sign.mul (by fun_prop)
 
-/-- At a level `λ ≤ 0`, soft thresholding moves every nonzero point away from `0` by `|λ|`:
-`η_λ(y) = y - λ sign y`. -/
+/-- At a level $`\lambda \le 0`, soft thresholding moves every nonzero point away from $`0` by
+$`|\lambda|`: $`\eta_\lambda(y) = y - \lambda \operatorname{sign}(y)`. -/
 theorem softThreshold_of_nonpos {lam : ℝ} (hlam : lam ≤ 0) (y : ℝ) :
     softThreshold lam y = y - lam * Real.sign y := by
   rcases lt_trichotomy y 0 with h | rfl | h
@@ -139,7 +154,8 @@ theorem softThreshold_of_nonpos {lam : ℝ} (hlam : lam ≤ 0) (y : ℝ) :
   · rw [softThreshold_def, Real.sign_of_pos h, abs_of_pos h, max_eq_left (by linarith)]
     ring
 
-/-- The part `y - η_λ(y)` removed by soft thresholding is at most `|λ|` in absolute value. -/
+/-- The part $`y - \eta_\lambda(y)` removed by soft thresholding is at most $`|\lambda|` in absolute
+value. -/
 theorem abs_sub_softThreshold_le (lam y : ℝ) : |y - softThreshold lam y| ≤ |lam| := by
   rcases le_total lam 0 with hlam | hlam
   · rw [softThreshold_of_nonpos hlam, sub_sub_cancel, abs_mul]
@@ -157,7 +173,8 @@ theorem sub_softThreshold_sq_le (lam y : ℝ) : (y - softThreshold lam y) ^ 2 �
   rw [← sq_abs, ← sq_abs lam]
   exact pow_le_pow_left₀ (abs_nonneg _) (abs_sub_softThreshold_le lam y) 2
 
-/-- For a nonnegative level, the part removed by soft thresholding is clamping to `[-λ, λ]`. -/
+/-- For a nonnegative level, the part removed by soft thresholding is clamping to
+$`[-\lambda, \lambda]`. -/
 theorem sub_softThreshold_eq_max_min {lam : ℝ} (hlam : 0 ≤ lam) (y : ℝ) :
     y - softThreshold lam y = max (-lam) (min lam y) := by
   rcases le_total lam y with h | h
@@ -177,16 +194,18 @@ theorem continuous_softThreshold {lam : ℝ} (hlam : 0 ≤ lam) : Continuous (so
   simp_rw [funext h]
   fun_prop
 
-/-- For `λ ≥ 0`, the part `y - η_λ(y)` removed by soft thresholding is monotone in `y`. -/
+/-- For $`\lambda \ge 0`, the part $`y - \eta_\lambda(y)` removed by soft thresholding is monotone
+in $`y`. -/
 theorem monotone_sub_softThreshold {lam : ℝ} (hlam : 0 ≤ lam) :
     Monotone fun y ↦ y - softThreshold lam y := by
   intro y y' hy
   simp only [sub_softThreshold_eq_max_min hlam]
   exact max_le_max le_rfl (min_le_min le_rfl hy)
 
-/-- For `λ ≥ 0`, `b = η_λ(z)` iff `z - b` is a subgradient of `λ |·|` at `b`: `z - b = λ sign b`
-when `b ≠ 0`, and `|z - b| ≤ λ` when `b = 0`. This is the subgradient (first-order optimality)
-condition of the strictly convex problem `b ↦ b² / 2 - z b + λ |b|`. -/
+/-- For $`\lambda \ge 0`, $`b = \eta_\lambda(z)` iff $`z - b` is a subgradient of $`\lambda |\cdot|`
+at {lean}`b`: $`z - b = \lambda \operatorname{sign}(b)` when $`b \ne 0`, and $`|z - b| \le \lambda`
+when $`b = 0`. This is the subgradient (first-order optimality) condition of the strictly convex
+problem $`b \mapsto b^2 / 2 - z b + \lambda |b|`. -/
 theorem eq_softThreshold_iff {lam z b : ℝ} (hlam : 0 ≤ lam) :
     b = softThreshold lam z ↔
       (b ≠ 0 → z - b = lam * Real.sign b) ∧ (b = 0 → |z - b| ≤ lam) := by
@@ -214,8 +233,8 @@ theorem eq_softThreshold_iff {lam z b : ℝ} (hlam : 0 ≤ lam) :
 
 /-! ### The risk -/
 
-/-- The one-coordinate **risk of soft thresholding**: `r(λ, θ) = E (η_λ(θ + Z) - θ)²` for a
-standard Gaussian `Z`. -/
+/-- The one-coordinate *risk of soft thresholding*:
+$`r(\lambda, \theta) = E (\eta_\lambda(\theta + Z) - \theta)^2` for a standard Gaussian $`Z`. -/
 def softThresholdRisk (lam θ : ℝ) : ℝ :=
   ∫ z, (softThreshold lam (θ + z) - θ) ^ 2 ∂gaussianReal 0 1
 
@@ -229,13 +248,13 @@ theorem softThresholdRisk_nonneg (lam θ : ℝ) : 0 ≤ softThresholdRisk lam θ
   rw [softThresholdRisk_def]
   exact integral_nonneg fun _ ↦ sq_nonneg _
 
-/-- At level `0` soft thresholding is the identity, with risk `1`. -/
+/-- At level $`0` soft thresholding is the identity, with risk $`1`. -/
 @[simp]
 theorem softThresholdRisk_zero_left (θ : ℝ) : softThresholdRisk 0 θ = 1 := by
   simp [softThresholdRisk_def, Probability.integral_sq_gaussianReal]
 
-/-- The squared error `(η_λ(a + z) - b)²` of soft thresholding is integrable under every real
-Gaussian law. -/
+/-- The squared error $`(\eta_\lambda(a + z) - b)^2` of soft thresholding is integrable under every
+real Gaussian law. -/
 theorem integrable_softThreshold_add_sub_sq (lam a b μ : ℝ) (v : ℝ≥0) :
     Integrable (fun z ↦ (softThreshold lam (a + z) - b) ^ 2) (gaussianReal μ v) := by
   have hq : Integrable (fun z ↦ (a + z - b) ^ 2) (gaussianReal μ v) := by
@@ -252,8 +271,10 @@ theorem integrable_softThreshold_add_sub_sq (lam a b μ : ℝ) (v : ℝ≥0) :
   simp only [Pi.add_apply]
   nlinarith [sq_nonneg (a + z - b + (a + z - softThreshold lam (a + z)))]
 
-/-- **The risk bound `1 + λ²`**: for `λ ≥ 0`, `r(λ, θ) ≤ 1 + λ²`. The error is `Z - c(θ + Z)` with
-`c = id - η_λ` monotone and bounded by `λ`, and `E [Z (c(θ + Z) - c(θ))] ≥ 0`. -/
+/-- *The risk bound $`1 + \lambda^2`*: for $`\lambda \ge 0`,
+$`r(\lambda, \theta) \le 1 + \lambda^2`. The error is $`Z - c(\theta + Z)` with
+$`c = \operatorname{id} - \eta_\lambda` monotone and bounded by $`\lambda`, and
+$`E [Z (c(\theta + Z) - c(\theta))] \ge 0`. -/
 theorem softThresholdRisk_le_one_add_sq {lam : ℝ} (hlam : 0 ≤ lam) (θ : ℝ) :
     softThresholdRisk lam θ ≤ 1 + lam ^ 2 := by
   set c : ℝ → ℝ := fun y ↦ y - softThreshold lam y
@@ -280,9 +301,9 @@ theorem softThresholdRisk_le_one_add_sq {lam : ℝ} (hlam : 0 ≤ lam) (θ : ℝ
           Probability.integral_sq_gaussianReal]
         simp
 
-/-- The pointwise bound behind the risk at zero: for `λ ≥ 0`,
-`φ(z) η_λ(z)² ≤ e^{-λ²/2} ((z - λ)₊² φ(z - λ) + (z + λ)₋² φ(z + λ))`, where
-`(z + λ)₋ = min (z + λ) 0`. -/
+/-- The pointwise bound behind the risk at zero: for $`\lambda \ge 0`,
+$`\varphi(z) \eta_\lambda(z)^2 \le e^{-\lambda^2/2} ((z - \lambda)_+^2 \varphi(z - \lambda) + (z + \lambda)_-^2 \varphi(z + \lambda))`,
+where $`(z + \lambda)_- = \min(z + \lambda, 0)`. -/
 theorem gaussianPDFReal_mul_softThreshold_sq_le {lam : ℝ} (hlam : 0 ≤ lam) (z : ℝ) :
     gaussianPDFReal 0 1 z * softThreshold lam z ^ 2 ≤ Real.exp (-lam ^ 2 / 2) *
       (max (z - lam) 0 ^ 2 * gaussianPDFReal 0 1 (z - lam) +
@@ -313,8 +334,9 @@ theorem gaussianPDFReal_mul_softThreshold_sq_le {lam : ℝ} (hlam : 0 ≤ lam) (
     have := hp (z + lam)
     positivity
 
-/-- **The risk at zero** (Johnstone, (8.7)): for `λ ≥ 0`, `r(λ, 0) ≤ e^{-λ²/2}`. Each tail is
-`∫_0^∞ u² φ(λ + u) du`, and `φ(λ + u) ≤ e^{-λ²/2} φ(u)` for `u ≥ 0`. -/
+/-- *The risk at zero* (Johnstone, (8.7)): for $`\lambda \ge 0`,
+$`r(\lambda, 0) \le e^{-\lambda^2/2}`. Each tail is $`\int_0^\infty u^2 \varphi(\lambda + u) \, du`,
+and $`\varphi(\lambda + u) \le e^{-\lambda^2/2} \varphi(u)` for $`u \ge 0`. -/
 theorem softThresholdRisk_zero_le {lam : ℝ} (hlam : 0 ≤ lam) :
     softThresholdRisk lam 0 ≤ Real.exp (-lam ^ 2 / 2) := by
   set p := gaussianPDFReal 0 1
@@ -358,9 +380,9 @@ theorem softThresholdRisk_zero_le {lam : ℝ} (hlam : 0 ≤ lam) :
           positivity) (hh.const_mul _) (ae_of_all _ hpt)
     _ = Real.exp (-lam ^ 2 / 2) := by rw [integral_const_mul, hint, mul_one]
 
-/-- The risk minus `θ²` as two Gaussian tail integrals: for `λ ≥ 0`,
-`r(λ, θ) - θ² = ∫_{λ - θ}^∞ φ(z) ((z - λ)² - θ²) dz + ∫_{λ + θ}^∞ φ(z) ((z - λ)² - θ²) dz`, the two
-tails being the events `θ + Z > λ` and `θ + Z < -λ`. -/
+/-- The risk minus $`\theta^2` as two Gaussian tail integrals: for $`\lambda \ge 0`,
+$`r(\lambda, \theta) - \theta^2 = \int_{\lambda - \theta}^\infty \varphi(z) ((z - \lambda)^2 - \theta^2) \, dz + \int_{\lambda + \theta}^\infty \varphi(z) ((z - \lambda)^2 - \theta^2) \, dz`,
+the two tails being the events $`\theta + Z > \lambda` and $`\theta + Z < -\lambda`. -/
 theorem softThresholdRisk_sub_sq_eq {lam : ℝ} (hlam : 0 ≤ lam) (θ : ℝ) :
     softThresholdRisk lam θ - θ ^ 2 =
       (∫ z in Ioi (lam - θ), gaussianPDFReal 0 1 z * ((z - lam) ^ 2 - θ ^ 2)) +
@@ -406,9 +428,9 @@ theorem softThresholdRisk_sub_sq_eq {lam : ℝ} (hlam : 0 ≤ lam) (θ : ℝ) :
           integral_neg_eq_self (fun z ↦ (Ioi (lam + θ)).indicator g z),
           integral_indicator measurableSet_Ioi, integral_indicator measurableSet_Ioi]
 
-/-- **The derivative of the risk** (Johnstone, (8.5)): for `λ ≥ 0`,
-`∂/∂θ (r(λ, θ) - θ²) = -2θ P(|θ + Z| > λ)`, where
-`P(|θ + Z| > λ) = P(Z > λ - θ) + P(Z > λ + θ)`. -/
+/-- *The derivative of the risk* (Johnstone, (8.5)): for $`\lambda \ge 0`,
+$`\partial/\partial\theta \, (r(\lambda, \theta) - \theta^2) = -2\theta P(|\theta + Z| > \lambda)`,
+where $`P(|\theta + Z| > \lambda) = P(Z > \lambda - \theta) + P(Z > \lambda + \theta)`. -/
 theorem hasDerivAt_softThresholdRisk_sub_sq {lam : ℝ} (hlam : 0 ≤ lam) (θ : ℝ) :
     HasDerivAt (fun t ↦ softThresholdRisk lam t - t ^ 2)
       (-(2 * θ * ((gaussianReal 0 1).real (Ioi (lam - θ)) +
@@ -451,8 +473,10 @@ theorem hasDerivAt_softThresholdRisk_sub_sq {lam : ℝ} (hlam : 0 ≤ lam) (θ :
   simp only [Function.comp_def, B, p]
   ring
 
-/-- At a level `λ ≤ 0` the risk is largest at `θ = 0`: `r(λ, θ) ≤ r(λ, 0)`, since the error
-`Z - λ sign (θ + Z)` is at most `|Z| + |λ|` in absolute value, with equality at `θ = 0`. -/
+/-- At a level $`\lambda \le 0` the risk is largest at $`\theta = 0`:
+$`r(\lambda, \theta) \le r(\lambda, 0)`, since the error
+$`Z - \lambda \operatorname{sign}(\theta + Z)` is at most $`|Z| + |\lambda|` in absolute value, with
+equality at $`\theta = 0`. -/
 theorem softThresholdRisk_le_of_nonpos {lam : ℝ} (hlam : lam ≤ 0) (θ : ℝ) :
     softThresholdRisk lam θ ≤ softThresholdRisk lam 0 := by
   have hpt (z : ℝ) : (softThreshold lam (θ + z) - θ) ^ 2 ≤ (|z| - lam) ^ 2 := by
@@ -480,8 +504,9 @@ theorem softThresholdRisk_le_of_nonpos {lam : ℝ} (hlam : lam ≤ 0) (θ : ℝ)
         · rw [Real.sign_of_pos h, abs_of_pos h]
           ring
 
-/-- **The risk bound `r(λ, 0) + θ²`** (Johnstone, Lemma 8.3): `r(λ, θ) ≤ r(λ, 0) + θ²` for every
-level `λ`. For `λ ≥ 0`, `r(λ, θ) - θ²` decreases in `|θ|`. -/
+/-- *The risk bound $`r(\lambda, 0) + \theta^2`* (Johnstone, Lemma 8.3):
+$`r(\lambda, \theta) \le r(\lambda, 0) + \theta^2` for every level $`\lambda`. For $`\lambda \ge 0`,
+$`r(\lambda, \theta) - \theta^2` decreases in $`|\theta|`. -/
 theorem softThresholdRisk_le_add_sq (lam θ : ℝ) :
     softThresholdRisk lam θ ≤ softThresholdRisk lam 0 + θ ^ 2 := by
   rcases le_total lam 0 with hlam | hlam
@@ -504,8 +529,9 @@ theorem softThresholdRisk_le_add_sq (lam θ : ℝ) :
     have := hP t
     nlinarith
 
-/-- **The risk bound** (Johnstone, Lemma 8.3 and (8.12)): for `λ ≥ 0` and every `θ`,
-`r(λ, θ) ≤ min (r(λ, 0) + θ²) (1 + λ²)` and `r(λ, θ) ≤ r(λ, 0) + min θ² (1 + λ²)`. -/
+/-- *The risk bound* (Johnstone, Lemma 8.3 and (8.12)): for $`\lambda \ge 0` and every {lean}`θ`,
+$`r(\lambda, \theta) \le \min(r(\lambda, 0) + \theta^2, 1 + \lambda^2)` and
+$`r(\lambda, \theta) \le r(\lambda, 0) + \min(\theta^2, 1 + \lambda^2)`. -/
 theorem softThresholdRisk_le {lam : ℝ} (hlam : 0 ≤ lam) (θ : ℝ) :
     softThresholdRisk lam θ ≤ min (softThresholdRisk lam 0 + θ ^ 2) (1 + lam ^ 2) ∧
       softThresholdRisk lam θ ≤ softThresholdRisk lam 0 + min (θ ^ 2) (1 + lam ^ 2) := by
@@ -520,8 +546,8 @@ theorem softThresholdRisk_le {lam : ℝ} (hlam : 0 ≤ lam) (θ : ℝ) :
 
 /-! ### The oracle inequality -/
 
-/-- **Scaling of the risk**: for `σ ≥ 0`, soft thresholding at level `σ λ` of an observation
-`Y ~ N(m, σ²)` has mean squared error `σ² r(λ, m / σ)`. -/
+/-- *Scaling of the risk*: for $`\sigma \ge 0`, soft thresholding at level $`\sigma \lambda` of an
+observation $`Y \sim N(m, \sigma^2)` has mean squared error $`\sigma^2 r(\lambda, m / \sigma)`. -/
 theorem integral_softThreshold_sub_sq_gaussianReal {σ : ℝ} (hσ : 0 ≤ σ) (lam m : ℝ) :
     ∫ y, (softThreshold (σ * lam) y - m) ^ 2 ∂gaussianReal m (σ ^ 2).toNNReal =
       σ ^ 2 * softThresholdRisk lam (m / σ) := by
@@ -538,8 +564,9 @@ theorem integral_softThreshold_sub_sq_gaussianReal {σ : ℝ} (hσ : 0 ≤ σ) (
   simp only [e, softThreshold_mul hσ.le]
   field_simp
 
-/-- The one-coordinate oracle bound: for `σ ≥ 0`, soft thresholding at level `σ λ` of
-`Y ~ N(m, σ²)` has mean squared error at most `σ² r(λ, 0) + (1 + λ²) min (m², σ²)`. -/
+/-- The one-coordinate oracle bound: for $`\sigma \ge 0`, soft thresholding at level
+$`\sigma \lambda` of $`Y \sim N(m, \sigma^2)` has mean squared error at most
+$`\sigma^2 r(\lambda, 0) + (1 + \lambda^2) \min(m^2, \sigma^2)`. -/
 theorem integral_softThreshold_sub_sq_gaussianReal_le {σ : ℝ} (hσ : 0 ≤ σ) (lam m : ℝ) :
     ∫ y, (softThreshold (σ * lam) y - m) ^ 2 ∂gaussianReal m (σ ^ 2).toNNReal ≤
       σ ^ 2 * softThresholdRisk lam 0 + (1 + lam ^ 2) * min (m ^ 2) (σ ^ 2) := by
@@ -560,9 +587,11 @@ theorem integral_softThreshold_sub_sq_gaussianReal_le {σ : ℝ} (hσ : 0 ≤ σ
       nlinarith [min_le_right ((m / σ) ^ 2) (1 + lam ^ 2), sq_nonneg σ]
   nlinarith [sq_nonneg σ]
 
-/-- **The soft-threshold oracle inequality** (Johnstone, Proposition 8.8): in the finite Gaussian
-sequence model `Y = θ + σ ξ` on `ι → ℝ` with `n = |ι|` coordinates and `σ ≥ 0`, soft thresholding
-at `λ = σ √(2 log n)` satisfies `E ‖η_λ(Y) - θ‖² ≤ (2 log n + 1) (σ² + ∑ min (θ i²) σ²)`. -/
+/-- *The soft-threshold oracle inequality* (Johnstone, Proposition 8.8): in the finite Gaussian
+sequence model $`Y = \theta + \sigma \xi` on $`\iota \to \mathbb{R}` with $`n = |\iota|` coordinates
+and $`\sigma \ge 0`, soft thresholding at $`\lambda = \sigma \sqrt{2 \log n}` satisfies
+$`E \|\eta_\lambda(Y) - \theta\|^2 \le (2 \log n + 1) (\sigma^2 + \sum_i \min(\theta_i^2, \sigma^2))`.
+-/
 theorem soft_threshold_oracle {ι : Type*} [Fintype ι] {σ : ℝ} (hσ : 0 ≤ σ) (θ : ι → ℝ) :
     ∫ y, ∑ i, (softThreshold (σ * √(2 * Real.log (Fintype.card ι))) (y i) - θ i) ^ 2
         ∂(Measure.pi fun i ↦ gaussianReal (θ i) (σ ^ 2).toNNReal) ≤

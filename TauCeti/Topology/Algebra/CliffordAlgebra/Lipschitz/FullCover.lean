@@ -12,13 +12,16 @@ public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Closed
 public import Mathlib.Topology.Covering.Quotient
 import TauCeti.Topology.Algebra.CliffordAlgebra.Pin.Basic
 import Mathlib.Topology.Baire.LocallyCompactRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized Clifford full cover is a covering of the orthogonal group
 
-The normalized full Clifford cover `CliffordAlgebra.cliffordFullCover Q` is the subgroup of the
-Lipschitz group on which the reverse Clifford norm is `1` or `-1`. This file studies it with the
-subspace topology inherited from the units of the Clifford algebra.
+The normalized full Clifford cover {name}`CliffordAlgebra.cliffordFullCover` $`Q` is the subgroup of
+the Lipschitz group on which the reverse Clifford norm is $`1` or $`-1`. This file studies it with
+the subspace topology inherited from the units of the Clifford algebra.
 
 On a finite-dimensional space over a Hausdorff topological field the reverse norm is continuous,
 so the full cover is closed in the Lipschitz group. For a nondegenerate form it is therefore a
@@ -27,35 +30,38 @@ Clifford algebra, is in turn a closed subgroup of the full cover. The action of 
 the quadratic space, the restriction of the twisted-conjugation action of the Lipschitz group, is
 continuous.
 
-An element of the full cover acting trivially is a scalar `r` whose norm `r ^ 2` is `±1`, so
-`r ^ 4 = 1`: the kernel of the action is finite over every field
-(`CliffordAlgebra.finite_ker_cliffordFullCoverToOrthogonal`). When every element of the field
-is a square up to sign, as over `ℝ` (`IsRealClosed.isSquare_or_isSquare_neg`) or `ℂ`, the action is
-onto the orthogonal group (`CliffordAlgebra.cliffordFullCoverToOrthogonal_surjective`). Over a
-locally compact σ-compact field the full cover is σ-compact, being closed in the σ-compact
-Lipschitz group, so the open mapping theorem for topological groups makes the surjective action
-open. A continuous open surjective homomorphism of topological groups with discrete kernel is a
-covering map, so the full cover is a covering of the orthogonal group. Over `ℝ`, in positive
-dimension, the kernel is `{±1}` (`CliffordAlgebra.ker_cliffordFullCoverToOrthogonal`), so the
-covering is two-sheeted.
+An element of the full cover acting trivially is a scalar $`r` whose norm $`r^2` is $`\pm1`, so
+$`r^4 = 1`: the kernel of the action is finite over every field
+({name}`CliffordAlgebra.finite_ker_cliffordFullCoverToOrthogonal`). When every element of the field
+is a square up to sign, as over $`\mathbb{C}` or over $`\mathbb{R}` by
+{name (scope := "Mathlib.FieldTheory.IsRealClosed.Basic")}`IsRealClosed.isSquare_or_isSquare_neg`
+the action is onto the orthogonal group
+({name}`CliffordAlgebra.cliffordFullCoverToOrthogonal_surjective`). Over a locally compact σ-compact
+field the full cover is σ-compact, being closed in the σ-compact Lipschitz group, so the open
+mapping theorem for topological groups makes the surjective action open. A continuous open
+surjective homomorphism of topological groups with discrete kernel is a covering map, so the full
+cover is a covering of the orthogonal group. Over $`\mathbb{R}`, in positive dimension, the kernel
+is $`\{\pm 1\}` ({name}`CliffordAlgebra.ker_cliffordFullCoverToOrthogonal`), so the covering is
+two-sheeted.
 
 ## Main results
 
-* `CliffordAlgebra.isClosed_cliffordFullCover`: the full cover is closed in the Lipschitz group.
-* `CliffordAlgebra.isClosedEmbedding_cliffordFullCover_val`: the inclusion of the full cover in
-  the Clifford units is a closed embedding.
-* `CliffordAlgebra.isClosedEmbedding_spinToCliffordFullCover`: the Spin group is a closed
+* {forward}`CliffordAlgebra.isClosed_cliffordFullCover`: the full cover is closed in the Lipschitz
+  group.
+* {forward}`CliffordAlgebra.isClosedEmbedding_cliffordFullCover_val`: the inclusion of the full
+  cover in the Clifford units is a closed embedding.
+* {forward}`CliffordAlgebra.isClosedEmbedding_spinToCliffordFullCover`: the Spin group is a closed
   subgroup of the full cover, with its own topology.
-* `CliffordAlgebra.continuous_cliffordFullCoverToOrthogonal`: the action is continuous.
-* `CliffordAlgebra.isOpenMap_cliffordFullCoverToOrthogonal`: over a locally compact σ-compact field
-  in which every element is a square up to sign, the action is open.
-* `CliffordAlgebra.isQuotientCoveringMap_cliffordFullCoverToOrthogonal` and
-  `CliffordAlgebra.isCoveringMap_cliffordFullCoverToOrthogonal`: under the same hypotheses the
-  action is a covering map, the quotient by its kernel.
+* {forward}`CliffordAlgebra.continuous_cliffordFullCoverToOrthogonal`: the action is continuous.
+* {forward}`CliffordAlgebra.isOpenMap_cliffordFullCoverToOrthogonal`: over a locally compact
+  σ-compact field in which every element is a square up to sign, the action is open.
+* {forward}`CliffordAlgebra.isQuotientCoveringMap_cliffordFullCoverToOrthogonal` and
+  {forward}`CliffordAlgebra.isCoveringMap_cliffordFullCoverToOrthogonal`: under the same hypotheses
+  the action is a covering map, the quotient by its kernel.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 * J. Gallier, *Clifford Algebras, Clifford Groups, and a Generalization of the Quaternions: The
   Pin and Spin Groups*, arXiv:0805.0311v3, Definition 1.6 and Proposition 1.21.
 -/
@@ -80,7 +86,7 @@ theorem continuous_cliffordFullCoverToOrthogonal [IsTopologicalSemiring K] :
 variable [IsTopologicalRing K] [T2Space K]
 
 /-- The normalized full cover is closed in the Lipschitz group: it is the inverse image of the
-closed set `{1, -1}` under the continuous reverse Clifford norm. -/
+closed set {lean}`({1, -1} : Set K)` under the continuous reverse Clifford norm. -/
 theorem isClosed_cliffordFullCover :
     IsClosed (cliffordFullCover Q : Set (lipschitzGroup Q)) := by
   have h : (cliffordFullCover Q : Set (lipschitzGroup Q)) =
@@ -140,10 +146,10 @@ theorem sigmaCompactSpace_cliffordFullCover [SigmaCompactSpace K] (hQ : Q.Nondeg
 
 variable [LocallyCompactSpace K] [SigmaCompactSpace K]
 
-/-- **The full-cover action is open.** For a nondegenerate quadratic form on a finite-dimensional
-space over a Hausdorff, locally compact and σ-compact topological field in which every element is
-a square up to sign, such as `ℝ` or `ℂ`, the action of the normalized full cover on the orthogonal
-group is an open map. -/
+/-- *The full-cover action is open.* For a nondegenerate quadratic form on a finite-dimensional
+space over a Hausdorff, locally compact and σ-compact topological field in which every element is a
+square up to sign, such as $`\mathbb{R}` or $`\mathbb{C}`, the action of the normalized full cover
+on the orthogonal group is an open map. -/
 theorem isOpenMap_cliffordFullCoverToOrthogonal (hQ : Q.Nondegenerate)
     (hK : ∀ a : K, IsSquare a ∨ IsSquare (-a)) :
     IsOpenMap (cliffordFullCoverToOrthogonal Q) := by
@@ -153,7 +159,7 @@ theorem isOpenMap_cliffordFullCoverToOrthogonal (hQ : Q.Nondegenerate)
   exact (cliffordFullCoverToOrthogonal Q).isOpenMap_of_sigmaCompact
     (cliffordFullCoverToOrthogonal_surjective hQ hK) (continuous_cliffordFullCoverToOrthogonal Q)
 
-/-- **The full cover is a covering of the orthogonal group.** For a nondegenerate quadratic form on
+/-- *The full cover is a covering of the orthogonal group.* For a nondegenerate quadratic form on
 a finite-dimensional space over a Hausdorff, locally compact and σ-compact topological field in
 which every element is a square up to sign, the action of the normalized full cover onto the
 orthogonal group is the quotient covering map associated to the action of its finite kernel. -/
@@ -166,9 +172,9 @@ theorem isQuotientCoveringMap_cliffordFullCoverToOrthogonal (hQ : Q.Nondegenerat
     |>.isQuotientCoveringMap_of_isDiscrete_ker_monoidHom
       (finite_ker_cliffordFullCoverToOrthogonal hQ).isDiscrete
 
-/-- **The full cover is a covering map** onto the orthogonal group, for a nondegenerate quadratic
+/-- *The full cover is a covering map* onto the orthogonal group, for a nondegenerate quadratic
 form on a finite-dimensional space over a Hausdorff, locally compact and σ-compact topological
-field in which every element is a square up to sign, such as `ℝ` or `ℂ`. -/
+field in which every element is a square up to sign, such as $`\mathbb{R}` or $`\mathbb{C}`. -/
 theorem isCoveringMap_cliffordFullCoverToOrthogonal (hQ : Q.Nondegenerate)
     (hK : ∀ a : K, IsSquare a ∨ IsSquare (-a)) :
     IsCoveringMap (cliffordFullCoverToOrthogonal Q) :=

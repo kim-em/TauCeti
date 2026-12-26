@@ -8,15 +8,19 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.RealForm.Basic
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Basic
 public import Mathlib.Analysis.Matrix.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normed real and complex Clifford algebras
 
-This file equips every real Clifford algebra `Cliff(p, q)`, and the Clifford algebra of every
-quadratic form on a complex coordinate space `ℂⁿ`, with a normed-algebra structure whose topology is
-the existing module topology. The norm is induced from the matrix norm along the left-regular
-representation in the Clifford basis of the standard basis. Left multiplication is injective, so
-this is a genuine norm, and its realization as a ring homomorphism makes it submultiplicative.
+This file equips every real Clifford algebra $`\operatorname{Cliff}(p, q)`, and the Clifford algebra
+of every quadratic form on a complex coordinate space $`\mathbb{C}^n`, with a normed-algebra
+structure whose topology is the existing module topology. The norm is induced from the matrix norm
+along the left-regular representation in the Clifford basis of the standard basis. Left
+multiplication is injective, so this is a genuine norm, and its realization as a ring homomorphism
+makes it submultiplicative.
 
 The topology does not depend on this presentation: an injective linear map from a
 finite-dimensional real or complex vector space is a closed embedding, so the induced norm topology
@@ -28,22 +32,26 @@ groups inside it.
 
 ## Main results
 
-* `CliffordAlgebra.isClosedEmbedding_leftMulMatrix`: for a quadratic form on `𝕜ⁿ`, the
-  left-regular matrix representation is a closed embedding for the module topology.
-* `CliffordAlgebra.instNormedRingRealCliffordAlgebra` gives `Cliff(p, q)` a normed-ring structure.
-* `CliffordAlgebra.instNormOneClassRealCliffordAlgebra` proves that the unit has norm one.
-* `CliffordAlgebra.instNormedAlgebraRealCliffordAlgebra` makes it a real normed algebra.
-* `CliffordAlgebra.norm_def` and `CliffordAlgebra.nnNorm_def` characterize the norm by the
-  left-regular representation.
-* `CliffordAlgebra.instNormedRingComplexCliffordAlgebra`,
-  `CliffordAlgebra.instNormOneClassComplexCliffordAlgebra` and
-  `CliffordAlgebra.instNormedAlgebraComplexCliffordAlgebra` are the same structures for the
-  Clifford algebra of a quadratic form `Q` on `Fin n → ℂ`, and `CliffordAlgebra.norm_complex_def`
-  and `CliffordAlgebra.nnnorm_complex_def` characterize its norm.
-* `CliffordAlgebra.instNormedAlgebraRealComplexCliffordAlgebra`,
-  `CliffordAlgebra.instNormedSpaceRealComplexCliffordAlgebra` and
-  `CliffordAlgebra.instFiniteDimensionalRealComplexCliffordAlgebra` make that complex Clifford
-  algebra a finite-dimensional real normed algebra, with real scalars acting through `ℂ`.
+* {forward}`CliffordAlgebra.isClosedEmbedding_leftMulMatrix`: for a quadratic form on
+  $`\mathbb{k}^n`, the left-regular matrix representation is a closed embedding for the module
+  topology.
+* {forward}`CliffordAlgebra.instNormedRingRealCliffordAlgebra` gives $`\operatorname{Cliff}(p, q)` a
+  normed-ring structure.
+* {forward}`CliffordAlgebra.instNormOneClassRealCliffordAlgebra` proves that the unit has norm one.
+* {forward}`CliffordAlgebra.instNormedAlgebraRealCliffordAlgebra` makes it a real normed algebra.
+* {forward}`CliffordAlgebra.norm_def` and {forward}`CliffordAlgebra.nnNorm_def` characterize the
+  norm by the left-regular representation.
+* {forward}`CliffordAlgebra.instNormedRingComplexCliffordAlgebra`,
+  {forward}`CliffordAlgebra.instNormOneClassComplexCliffordAlgebra` and
+  {forward}`CliffordAlgebra.instNormedAlgebraComplexCliffordAlgebra` are the same structures for the
+  Clifford algebra of a quadratic form $`Q` on {forward_lean}`Fin n → ℂ`, and
+  {forward}`CliffordAlgebra.norm_complex_def` and {forward}`CliffordAlgebra.nnnorm_complex_def`
+  characterize its norm.
+* {forward}`CliffordAlgebra.instNormedAlgebraRealComplexCliffordAlgebra`,
+  {forward}`CliffordAlgebra.instNormedSpaceRealComplexCliffordAlgebra` and
+  {forward}`CliffordAlgebra.instFiniteDimensionalRealComplexCliffordAlgebra` make that complex
+  Clifford algebra a finite-dimensional real normed algebra, with real scalars acting through
+  $`\mathbb{C}`.
 -/
 
 public section
@@ -55,10 +63,10 @@ namespace CliffordAlgebra
 open TauCeti
 open scoped Matrix.Norms.Operator
 
-/-- For a quadratic form on a coordinate space `𝕜ⁿ` over a complete nontrivially normed field, the
-left-regular matrix representation in the Clifford basis of the standard basis is a closed
-embedding for the module topology of the Clifford algebra. Both the real and the complex normed
-structures below transport their norm along it without changing the topology. -/
+/-- For a quadratic form on a coordinate space $`\mathbb{k}^n` over a complete nontrivially normed
+field, the left-regular matrix representation in the Clifford basis of the standard basis is a
+closed embedding for the module topology of the Clifford algebra. Both the real and the complex
+normed structures below transport their norm along it without changing the topology. -/
 theorem isClosedEmbedding_leftMulMatrix {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     [Invertible (2 : 𝕜)] {n : ℕ} (Q : QuadraticForm 𝕜 (Fin n → 𝕜)) :
     Topology.IsClosedEmbedding (Algebra.leftMulMatrix (basis Q (Pi.basisFun 𝕜 (Fin n)))) := by
@@ -131,7 +139,7 @@ section Complex
 variable {n : ℕ} (Q : QuadraticForm ℂ (Fin n → ℂ))
 
 /-- The metric induced by the left-regular matrix norm on the Clifford algebra of a quadratic form
-on `ℂⁿ`. Its topology is the existing module topology. -/
+on $`\mathbb{C}^n`. Its topology is the existing module topology. -/
 noncomputable instance instMetricSpaceComplexCliffordAlgebra :
     MetricSpace (CliffordAlgebra Q) := by
   let b := basis Q (Pi.basisFun ℂ (Fin n))
@@ -141,8 +149,8 @@ noncomputable instance instMetricSpaceComplexCliffordAlgebra :
   exact induced.toMetricSpace.replaceTopology
     (isClosedEmbedding_leftMulMatrix _).isEmbedding.eq_induced
 
-/-- The Clifford algebra of a quadratic form on `ℂⁿ` is a normed ring for its left-regular matrix
-norm. -/
+/-- The Clifford algebra of a quadratic form on $`\mathbb{C}^n` is a normed ring for its
+left-regular matrix norm. -/
 noncomputable instance instNormedRingComplexCliffordAlgebra : NormedRing (CliffordAlgebra Q) := by
   let b := basis Q (Pi.basisFun ℂ (Fin n))
   let induced := NormedRing.induced (CliffordAlgebra Q) (Matrix (Finset (Fin n)) (Finset (Fin n)) ℂ)
@@ -153,25 +161,25 @@ noncomputable instance instNormedRingComplexCliffordAlgebra : NormedRing (Cliffo
     norm_mul_le := induced.norm_mul_le
   }
 
-/-- The norm on the Clifford algebra of a quadratic form on `ℂⁿ` is the operator norm of its
-left-regular matrix in the Clifford basis of the standard basis. -/
+/-- The norm on the Clifford algebra of a quadratic form on $`\mathbb{C}^n` is the operator norm of
+its left-regular matrix in the Clifford basis of the standard basis. -/
 theorem norm_complex_def (x : CliffordAlgebra Q) :
     ‖x‖ = ‖Algebra.leftMulMatrix (basis Q (Pi.basisFun ℂ (Fin n))) x‖ :=
   rfl
 
-/-- The nonnegative norm on the Clifford algebra of a quadratic form on `ℂⁿ` is the operator
-nonnegative norm of its left-regular matrix in the Clifford basis of the standard basis. -/
+/-- The nonnegative norm on the Clifford algebra of a quadratic form on $`\mathbb{C}^n` is the
+operator nonnegative norm of its left-regular matrix in the Clifford basis of the standard basis. -/
 theorem nnnorm_complex_def (x : CliffordAlgebra Q) :
     ‖x‖₊ = ‖Algebra.leftMulMatrix (basis Q (Pi.basisFun ℂ (Fin n))) x‖₊ :=
   rfl
 
-/-- The unit of the Clifford algebra of a quadratic form on `ℂⁿ` has norm one for the left-regular
-matrix norm. -/
+/-- The unit of the Clifford algebra of a quadratic form on $`\mathbb{C}^n` has norm one for the
+left-regular matrix norm. -/
 noncomputable instance instNormOneClassComplexCliffordAlgebra : NormOneClass (CliffordAlgebra Q) :=
   NormOneClass.induced (CliffordAlgebra Q) (Matrix (Finset (Fin n)) (Finset (Fin n)) ℂ)
     (Algebra.leftMulMatrix (basis Q (Pi.basisFun ℂ (Fin n))))
 
-/-- The Clifford algebra of a quadratic form on `ℂⁿ` is a complex normed algebra for its
+/-- The Clifford algebra of a quadratic form on $`\mathbb{C}^n` is a complex normed algebra for its
 left-regular matrix norm. -/
 noncomputable instance instNormedAlgebraComplexCliffordAlgebra :
     NormedAlgebra ℂ (CliffordAlgebra Q) where
@@ -179,12 +187,12 @@ noncomputable instance instNormedAlgebraComplexCliffordAlgebra :
     (NormedAlgebra.induced ℂ (CliffordAlgebra Q) (Matrix (Finset (Fin n)) (Finset (Fin n)) ℂ)
       (Algebra.leftMulMatrix (basis Q (Pi.basisFun ℂ (Fin n))))).norm_smul_le
 
-/-- The Clifford algebra of a quadratic form on `ℂⁿ` is a real normed algebra for its left-regular
-matrix norm, with real scalars acting through `ℂ`.
+/-- The Clifford algebra of a quadratic form on $`\mathbb{C}^n` is a real normed algebra for its
+left-regular matrix norm, with real scalars acting through $`\mathbb{C}`.
 
-The algebra structure is the Clifford algebra's own `CliffordAlgebra.instAlgebra'`, rather than
-Mathlib's restriction of scalars `Algebra.complexToReal`, so that real scalar multiplication is
-syntactically the one that the Clifford algebra API produces. -/
+The algebra structure is the Clifford algebra's own {name}`CliffordAlgebra.instAlgebra'`, rather
+than Mathlib's restriction of scalars {name}`Algebra.complexToReal`, so that real scalar
+multiplication is syntactically the one that the Clifford algebra API produces. -/
 noncomputable instance instNormedAlgebraRealComplexCliffordAlgebra :
     NormedAlgebra ℝ (CliffordAlgebra Q) where
   toAlgebra := instAlgebra' Q
@@ -192,14 +200,16 @@ noncomputable instance instNormedAlgebraRealComplexCliffordAlgebra :
     rw [← IsScalarTower.algebraMap_smul ℂ r x]
     simpa only [Complex.coe_algebraMap, Complex.norm_real] using norm_smul_le (algebraMap ℝ ℂ r) x
 
-/-- The real normed-space structure of the Clifford algebra of a quadratic form on `ℂⁿ`, through
-its own real scalar multiplication. This takes precedence over `NormedSpace.complexToReal`. -/
+/-- The real normed-space structure of the Clifford algebra of a quadratic form on $`\mathbb{C}^n`,
+through its own real scalar multiplication. This takes precedence over
+{name}`NormedSpace.complexToReal`. -/
 noncomputable instance instNormedSpaceRealComplexCliffordAlgebra :
     NormedSpace ℝ (CliffordAlgebra Q) :=
   @NormedAlgebra.toNormedSpace ℝ (CliffordAlgebra Q) _ _
     (instNormedAlgebraRealComplexCliffordAlgebra Q)
 
-/-- The Clifford algebra of a quadratic form on `ℂⁿ` is finite-dimensional over `ℝ`. -/
+/-- The Clifford algebra of a quadratic form on $`\mathbb{C}^n` is finite-dimensional over
+$`\mathbb{R}`. -/
 instance instFiniteDimensionalRealComplexCliffordAlgebra :
     FiniteDimensional ℝ (CliffordAlgebra Q) :=
   Module.Finite.trans ℂ (CliffordAlgebra Q)

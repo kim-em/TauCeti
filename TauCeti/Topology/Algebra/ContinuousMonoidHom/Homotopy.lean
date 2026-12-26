@@ -9,26 +9,31 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Constructions
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of continuous monoid homomorphisms through monoid homomorphisms
 
-A homotopy between continuous monoid homomorphisms `f₀, f₁ : G →ₜ* G'` *through monoid
-homomorphisms* is a homotopy `H : I × G → G'` from `f₀` to `f₁` each of whose time slices
-`H(t, ·)` is a monoid homomorphism (`TauCeti.MonoidHomotopy`). It is Mathlib's
-`ContinuousMap.HomotopyWith` for the property of being multiplicative and unital.
+A homotopy between continuous monoid homomorphisms $`f_0, f_1` from $`G` to $`G'` (terms of
+{name}`ContinuousMonoidHom`) *through monoid homomorphisms* is a homotopy $`H : I \times G \to G'`
+from $`f_0` to $`f_1` each of whose time slices $`H(t, \cdot)` is a monoid homomorphism
+({forward}`TauCeti.MonoidHomotopy`). It is Mathlib's {name}`ContinuousMap.HomotopyWith` for the
+property of being multiplicative and unital.
 
-Such a homotopy has a **cylinder** `G' × I` (`TauCeti.MonoidHomotopy.Cylinder`), on which `G'`
-acts on the left on the first factor and `G` acts on the right through the slice of `H` at the
-second coordinate, `(x, s) · g = (x H(s, g), s)`. The two actions commute, and they are continuous
-when the monoids are topological monoids.
+Such a homotopy has a *cylinder* $`G' \times I` ({forward}`TauCeti.MonoidHomotopy.Cylinder`), on
+which $`G'` acts on the left on the first factor and $`G` acts on the right through the slice of
+$`H` at the second coordinate, $`(x, s) \cdot g = (x H(s, g), s)`. The two actions commute, and they
+are continuous when the monoids are topological monoids.
 
 ## Main definitions
 
-* `TauCeti.MonoidHomotopy f₀ f₁`: a homotopy between continuous monoid homomorphisms through
-  monoid homomorphisms.
-* `TauCeti.MonoidHomotopy.Cylinder H`: the cylinder `G' × I` with its two actions, and
-  `TauCeti.MonoidHomotopy.Cylinder.homeomorphProd` its identification with the product.
+* {forward}`TauCeti.MonoidHomotopy` from $`f_0` to $`f_1`: a homotopy between continuous monoid
+  homomorphisms through monoid homomorphisms.
+* {forward}`TauCeti.MonoidHomotopy.Cylinder` of $`H`: the cylinder $`G' \times I` with its two
+  actions, and {forward}`TauCeti.MonoidHomotopy.Cylinder.homeomorphProd` its identification with the
+  product.
 -/
 
 public section
@@ -42,8 +47,9 @@ universe u v
 variable {G : Type u} {G' : Type v} [Monoid G] [TopologicalSpace G] [Monoid G']
   [TopologicalSpace G']
 
-/-- A **homotopy of continuous monoid homomorphisms** from `f₀` to `f₁ : G →ₜ* G'` through monoid
-homomorphisms: a homotopy each of whose time slices `H(t, ·)` is a monoid homomorphism. -/
+/-- A *homotopy of continuous monoid homomorphisms* from {lean}`f₀` to {lean}`f₁ : G →ₜ* G'` through
+monoid homomorphisms: a homotopy each of whose time slices $`H(t, \cdot)` is a monoid homomorphism.
+-/
 abbrev MonoidHomotopy (f₀ f₁ : G →ₜ* G') :=
   ContinuousMap.HomotopyWith f₀.toContinuousMap f₁.toContinuousMap
     fun f ↦ f 1 = 1 ∧ ∀ x y, f (x * y) = f x * f y
@@ -63,14 +69,15 @@ theorem apply_mk_mul (t : I) (x y : G) : H (t, x * y) = H (t, x) * H (t, y) := b
   simpa only [ContinuousMap.Homotopy.curry_apply, ContinuousMap.HomotopyWith.coe_toHomotopy]
     using (H.prop t).2 x y
 
-/-- The **cylinder** of a monoid homotopy `H` from `f₀` to `f₁ : G →ₜ* G'`: the space `G' × I`,
-with `G'` acting on the left on the first factor, `g' · (x, s) = (g' x, s)`, and `G` acting on the
-right through the slice of `H` at the second coordinate, `(x, s) · g = (x H(s, g), s)`. -/
+/-- The *cylinder* of a monoid homotopy {lean}`H` from {lean}`f₀` to {lean}`f₁ : G →ₜ* G'`: the
+space $`G' \times I`, with {lean}`G'` acting on the left on the first factor,
+$`g' \cdot (x, s) = (g' x, s)`, and {lean}`G` acting on the right through the slice of {lean}`H` at
+the second coordinate, $`(x, s) \cdot g = (x H(s, g), s)`. -/
 @[ext]
 structure Cylinder (H : MonoidHomotopy f₀ f₁) where
-  /-- The point `(x, s)` of the cylinder. -/
+  /-- The point $`(x, s)` of the cylinder. -/
   mk ::
-  /-- The coordinate in `G'`. -/
+  /-- The coordinate in {lean}`G'`. -/
   fst : G'
   /-- The time coordinate. -/
   snd : I
@@ -79,11 +86,11 @@ namespace Cylinder
 
 variable {H}
 
-/-- The cylinder carries the topology of the product `G' × I`. -/
+/-- The cylinder carries the topology of the product $`G' \times I`. -/
 instance : TopologicalSpace H.Cylinder :=
   TopologicalSpace.induced (fun p ↦ (p.fst, p.snd)) inferInstance
 
-/-- The cylinder is homeomorphic to the product `G' × I`. -/
+/-- The cylinder is homeomorphic to the product $`G' \times I`. -/
 def homeomorphProd : H.Cylinder ≃ₜ G' × I where
   toFun p := (p.fst, p.snd)
   invFun q := ⟨q.1, q.2⟩
@@ -113,7 +120,7 @@ theorem continuous_mk {X : Type*} [TopologicalSpace X] {f : X → G'} {g : X →
 
 variable (H)
 
-/-- `G'` acts on the left on the first factor. -/
+/-- {lean}`G'` acts on the left on the first factor. -/
 instance : MulAction G' H.Cylinder where
   smul g p := ⟨g * p.fst, p.snd⟩
   one_smul _ := Cylinder.ext (one_mul _) rfl
@@ -128,7 +135,7 @@ theorem fst_smul (g : G') (p : H.Cylinder) : (g • p).fst = g * p.fst := (rfl)
 @[simp]
 theorem snd_smul (g : G') (p : H.Cylinder) : (g • p).snd = p.snd := (rfl)
 
-/-- `G` acts on the right through the slice of `H` at the second coordinate. -/
+/-- {lean}`G` acts on the right through the slice of {lean}`H` at the second coordinate. -/
 instance : MulAction Gᵐᵒᵖ H.Cylinder where
   smul g p := ⟨p.fst * H (p.snd, g.unop), p.snd⟩
   one_smul p := Cylinder.ext ((congrArg (p.fst * ·) (H.apply_mk_one p.snd)).trans (mul_one _)) rfl

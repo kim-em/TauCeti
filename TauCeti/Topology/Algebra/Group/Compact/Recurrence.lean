@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Group.SubmonoidClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform recurrence of powers in a compact group
 
-In a compact topological group `G`, for every neighbourhood `U` of `1` there is a bound `N` such
-that every element `g` has a power `g ^ n` in `U` with `1 ≤ n ≤ N`. Mathlib's
-`mapClusterPt_one_atTop_pow` says that `1` is a limit point of the powers of each `g`, so the
-open sets `{g | g ^ n ∈ interior U}` with `n ≥ 1` cover `G`; finitely many of them do, which
-gives a bound that does not depend on `g`.
+In a compact topological group $`G`, for every neighbourhood $`U` of $`1` there is a bound $`N` such
+that every element $`g` has a power $`g^n` in $`U` with $`1 \le n \le N`. Mathlib's
+{name}`mapClusterPt_one_atTop_pow` says that $`1` is a limit point of the powers of each $`g`, so
+the open sets $`\{g \mid g^n \in \operatorname{interior}(U)\}` with $`n \ge 1` cover $`G`; finitely
+many of them do, which gives a bound that does not depend on $`g`.
 
 ## Main results
 
-* `TauCeti.exists_forall_exists_pow_mem_of_mem_nhds_one`: uniform recurrence of powers, with its
-  additive version `TauCeti.exists_forall_exists_nsmul_mem_of_mem_nhds_zero`.
+* {forward}`TauCeti.exists_forall_exists_pow_mem_of_mem_nhds_one`: uniform recurrence of powers,
+  with its additive version {forward}`TauCeti.exists_forall_exists_nsmul_mem_of_mem_nhds_zero`.
 -/
 
 public section
@@ -30,12 +33,12 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
 
-/-- **Uniform recurrence of powers in a compact group.** In a compact topological group, for
-every neighbourhood `U` of `1` there is a bound `N` such that every element `g` has a power
-`g ^ n` in `U` with `1 ≤ n ≤ N`. -/
-@[to_additive /-- **Uniform recurrence of multiples in a compact additive group.** In a compact
-topological additive group, for every neighbourhood `U` of `0` there is a bound `N` such that
-every element `g` has a multiple `n • g` in `U` with `1 ≤ n ≤ N`. -/]
+/-- *Uniform recurrence of powers in a compact group.* In a compact topological group, for
+every neighbourhood {lean}`U` of $`1` there is a bound $`N` such that every element $`g` has a power
+$`g^n` in {lean}`U` with $`1 \le n \le N`. -/
+@[to_additive /-- *Uniform recurrence of multiples in a compact additive group.* In a compact
+topological additive group, for every neighbourhood {lean}`U` of $`0` there is a bound $`N` such
+that every element $`g` has a multiple $`n \cdot g` in {lean}`U` with $`1 \le n \le N`. -/]
 theorem exists_forall_exists_pow_mem_of_mem_nhds_one {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
     ∃ N : ℕ, ∀ g : G, ∃ n ∈ Finset.Icc 1 N, g ^ n ∈ U := by
   -- the open sets `{g | g ^ (n + 1) ∈ interior U}` cover `G`: `1` is a limit point of the powers

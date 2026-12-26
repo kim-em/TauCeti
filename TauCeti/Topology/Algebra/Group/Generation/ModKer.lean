@@ -9,53 +9,66 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Algebra.Ring.Basic
 
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological generation modulo the kernel of a homomorphism
 
-An element `γ : Γ` **generates `Γ` modulo the kernel** of a homomorphism `κ : Γ →* A`
-(`MonoidHom.IsGeneratorModKer κ γ`) when every closed subgroup of `Γ` containing `γ` and `κ.ker` is
-`⊤`. For a topological group `Γ`, this is equivalent to
-`(κ.ker ⊔ Subgroup.zpowers γ).topologicalClosure = ⊤`
-(`MonoidHom.isGeneratorModKer_iff_topologicalClosure_sup_eq_top`).
+An element $`\gamma : \Gamma` *generates $`\Gamma` modulo the kernel* of a homomorphism
+$`\kappa : \Gamma \to A` ({forward}`MonoidHom.IsGeneratorModKer`) when every closed subgroup of
+$`\Gamma` containing $`\gamma` and $`\ker \kappa` is $`\top`. For a topological group
+$`\Gamma`, this is equivalent to $`\overline{\ker \kappa \sqcup \langle \gamma \rangle} = \top`
+(the {name}`Subgroup.topologicalClosure` of the join of $`\ker \kappa` with
+{name}`Subgroup.zpowers` of $`\gamma`)
+({forward}`MonoidHom.isGeneratorModKer_iff_topologicalClosure_sup_eq_top`).
 
-For a continuous homomorphism `κ : Γ →* A` from a compact group `Γ` into a Hausdorff topological
-group `A`, any `γ : Γ` whose image `κ γ` topologically generates `κ.range` generates `Γ` modulo
-`κ.ker` (`MonoidHom.isGeneratorModKer_of_topologicalClosure_zpowers_eq_range`). If `γ` generates
-`Γ` modulo `κ.ker` (`κ.IsGeneratorModKer γ`) and `Γ` is a compact topological group with closed
-`κ.ker`, then every element factors as `h * q` with `h ∈ κ.ker` and
-`q ∈ (Subgroup.zpowers γ).topologicalClosure` (`MonoidHom.IsGeneratorModKer.exists_mul_eq`). If
-`γ` generates `Γ` modulo `κ.ker` (`κ.IsGeneratorModKer γ`) for a continuous homomorphism
-`κ : Γ →* Rˣ` into the units of a compact Hausdorff commutative topological ring `R`, then
-`(κ γ ^ a : R) - 1` divides `(κ g ^ a : R) - 1` for every `a : ℕ` and `g : Γ`
-(`MonoidHom.IsGeneratorModKer.pow_sub_one_dvd`).
+For a continuous homomorphism $`\kappa : \Gamma \to A` from a compact group $`\Gamma` into a
+Hausdorff topological group $`A`, any $`\gamma : \Gamma` whose image $`\kappa \gamma` topologically
+generates $`\operatorname{range} \kappa` generates $`\Gamma` modulo $`\ker \kappa`
+({forward}`MonoidHom.isGeneratorModKer_of_topologicalClosure_zpowers_eq_range`). If $`\gamma`
+generates $`\Gamma` modulo $`\ker \kappa` ({forward}`MonoidHom.IsGeneratorModKer`) and $`\Gamma` is
+a compact topological group with closed $`\ker \kappa`, then every element factors as
+$`h \cdot q` with $`h \in \ker \kappa` and $`q` in the {name}`Subgroup.topologicalClosure` of
+{name}`Subgroup.zpowers` of $`\gamma` ({forward}`MonoidHom.IsGeneratorModKer.exists_mul_eq`). If
+$`\gamma` generates $`\Gamma` modulo $`\ker \kappa` ({forward}`MonoidHom.IsGeneratorModKer`) for a
+continuous homomorphism $`\kappa : \Gamma \to R^\times` into the units of a compact Hausdorff
+commutative topological ring $`R`, then $`(\kappa \gamma^a : R) - 1` divides
+$`(\kappa g^a : R) - 1` for every $`a : \mathbb{N}` and $`g : \Gamma`
+({forward}`MonoidHom.IsGeneratorModKer.pow_sub_one_dvd`).
 
-For the existence of a generator modulo the kernel of a continuous `ℓ`-adic character
-`κ : Γ →* ℤ_[ℓ]ˣ`, see `TauCeti/Topology/Algebra/Group/Generation/PadicCharacter.lean`.
+For the existence of a generator modulo the kernel of a continuous $`\mathcal{l}`-adic character
+$`\kappa : \Gamma \to \mathbb{Z}_\ell^\times`, see
+{module -checked}`TauCeti.Topology.Algebra.Group.Generation.PadicCharacter`.
 
 ## Main definitions
 
-* `MonoidHom.IsGeneratorModKer`: `γ : Γ` generates `Γ` modulo `κ.ker` if every closed subgroup
-  containing `γ` and `κ.ker` is `⊤`.
+* {forward}`MonoidHom.IsGeneratorModKer`: $`\gamma : \Gamma` generates $`\Gamma` modulo
+  $`\ker \kappa` if every closed subgroup containing $`\gamma` and $`\ker \kappa` is $`\top`.
 
 ## Main results
 
-* `MonoidHom.isGeneratorModKer_iff`,
-  `MonoidHom.isGeneratorModKer_iff_topologicalClosure_sup_eq_top`,
-  `MonoidHom.IsGeneratorModKer.eq_top`, `MonoidHom.IsGeneratorModKer.inv_iff`: characteristic,
-  topological-closure, elimination, and inversion lemmas.
-* `MonoidHom.IsGeneratorModKer.exists_mul_eq`, `MonoidHom.IsGeneratorModKer.pow_sub_one_dvd`:
-  factorization modulo the kernel and divisibility of `(κ g ^ a : R) - 1` by `(κ γ ^ a : R) - 1`
-  for any compact Hausdorff commutative topological ring `R`.
-* `MonoidHom.isGeneratorModKer_of_topologicalClosure_zpowers_eq_range`: for a continuous
-  homomorphism `κ : Γ →* A` from a compact group `Γ` into a Hausdorff topological group `A`,
-  topological generation of `κ.range` by `κ γ` implies `κ.IsGeneratorModKer γ`.
+* {forward}`MonoidHom.isGeneratorModKer_iff`,
+  {forward}`MonoidHom.isGeneratorModKer_iff_topologicalClosure_sup_eq_top`,
+  {forward}`MonoidHom.IsGeneratorModKer.eq_top`, {forward}`MonoidHom.IsGeneratorModKer.inv_iff`:
+  characteristic, topological-closure, elimination, and inversion lemmas.
+* {forward}`MonoidHom.IsGeneratorModKer.exists_mul_eq`,
+  {forward}`MonoidHom.IsGeneratorModKer.pow_sub_one_dvd`: factorization modulo the kernel and
+  divisibility of $`(\kappa g^a : R) - 1` by $`(\kappa \gamma^a : R) - 1` for any compact Hausdorff
+  commutative topological ring $`R`.
+* {forward}`MonoidHom.isGeneratorModKer_of_topologicalClosure_zpowers_eq_range`: for a continuous
+  homomorphism $`\kappa : \Gamma \to A` from a compact group $`\Gamma` into a Hausdorff topological
+  group $`A`, topological generation of $`\operatorname{range} \kappa` by $`\kappa \gamma` implies
+  that $`\gamma` generates $`\Gamma` modulo $`\ker \kappa`
+  ({forward}`MonoidHom.IsGeneratorModKer`).
 
 ## Provenance
 
-Adapted from `MonoidHom.IsGeneratorModKer` in `src/Lib/General/Topology.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to
-arbitrary Hausdorff target groups and compact Hausdorff commutative topological rings.
+Adapted from {forward}`MonoidHom.IsGeneratorModKer` in the source file src/Lib/General/Topology.lean
+of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized to arbitrary Hausdorff target groups and compact Hausdorff commutative topological
+rings.
 -/
 
 public section
@@ -64,21 +77,21 @@ open Subgroup Units
 
 namespace MonoidHom
 
-/-- An element `γ : Γ` generates `Γ` modulo the kernel of `κ : Γ →* A` when the only closed
-subgroup of `Γ` containing `γ` and `κ.ker` is `⊤`. -/
+/-- An element $`\gamma : \Gamma` generates {lean}`Γ` modulo the kernel of {lean}`κ : Γ →* A` when
+the only closed subgroup of {lean}`Γ` containing {lean}`γ` and {lean}`κ.ker` is $`\top`. -/
 def IsGeneratorModKer {Γ A : Type*} [Group Γ] [TopologicalSpace Γ] [Group A]
     (κ : Γ →* A) (γ : Γ) : Prop :=
   ∀ S : Subgroup Γ, IsClosed (S : Set Γ) → κ.ker ≤ S → γ ∈ S → S = ⊤
 
-/-- Characteristic unfolding of `MonoidHom.IsGeneratorModKer`. -/
+/-- Characteristic unfolding of {name}`MonoidHom.IsGeneratorModKer`. -/
 theorem isGeneratorModKer_iff {Γ A : Type*} [Group Γ] [TopologicalSpace Γ] [Group A]
     {κ : Γ →* A} {γ : Γ} :
     κ.IsGeneratorModKer γ ↔
       ∀ S : Subgroup Γ, IsClosed (S : Set Γ) → κ.ker ≤ S → γ ∈ S → S = ⊤ :=
   Iff.rfl
 
-/-- In a topological group `Γ`, `γ` generates `Γ` modulo `κ.ker` if and only if
-`(κ.ker ⊔ zpowers γ).topologicalClosure = ⊤`. -/
+/-- In a topological group {lean}`Γ`, {lean}`γ` generates {lean}`Γ` modulo {lean}`κ.ker` if and only
+if {lean}`(κ.ker ⊔ zpowers γ).topologicalClosure = ⊤`. -/
 theorem isGeneratorModKer_iff_topologicalClosure_sup_eq_top
     {Γ A : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Group A]
     {κ : Γ →* A} {γ : Γ} :
@@ -95,20 +108,21 @@ namespace IsGeneratorModKer
 
 variable {Γ A : Type*} [Group Γ] [TopologicalSpace Γ] [Group A]
 
-/-- If `γ` generates `Γ` modulo `κ.ker`, then every closed subgroup containing `γ` and `κ.ker` is
-`⊤`. -/
+/-- If {lean}`γ` generates {lean}`Γ` modulo {lean}`κ.ker`, then every closed subgroup containing
+{lean}`γ` and {lean}`κ.ker` is $`\top`. -/
 theorem eq_top {κ : Γ →* A} {γ : Γ} (hγ : κ.IsGeneratorModKer γ) {S : Subgroup Γ}
     (hS : IsClosed (S : Set Γ)) (hker : κ.ker ≤ S) (hmem : γ ∈ S) : S = ⊤ :=
   hγ S hS hker hmem
 
-/-- `γ⁻¹` generates `Γ` modulo `κ.ker` if and only if `γ` does. -/
+/-- $`\gamma^{-1}` generates {lean}`Γ` modulo {lean}`κ.ker` if and only if {lean}`γ` does. -/
 @[simp]
 theorem inv_iff {κ : Γ →* A} {γ : Γ} : κ.IsGeneratorModKer γ⁻¹ ↔ κ.IsGeneratorModKer γ :=
   ⟨fun h S hS hker hmem ↦ h S hS hker (inv_mem_iff.mpr hmem),
     fun h S hS hker hmem ↦ h S hS hker (inv_mem_iff.mp hmem)⟩
 
-/-- If `γ` generates a compact topological group `Γ` modulo the closed kernel of `κ`, then every
-`g : Γ` factors as `h * q` with `h ∈ κ.ker` and `q ∈ (zpowers γ).topologicalClosure`. -/
+/-- If {lean}`γ` generates a compact topological group {lean}`Γ` modulo the closed kernel of
+{lean}`κ`, then every $`g : \Gamma` factors as $`h \cdot q` with $`h \in \ker \kappa` and
+$`q` in {lean}`(zpowers γ).topologicalClosure`. -/
 theorem exists_mul_eq [IsTopologicalGroup Γ] [CompactSpace Γ] {κ : Γ →* A} {γ : Γ}
     (hγ : κ.IsGeneratorModKer γ) (hker : IsClosed (κ.ker : Set Γ)) (g : Γ) :
     ∃ h ∈ κ.ker, ∃ q ∈ (zpowers γ).topologicalClosure, h * q = g := by
@@ -119,9 +133,10 @@ theorem exists_mul_eq [IsTopologicalGroup Γ] [CompactSpace Γ] {κ : Γ →* A}
     hγ _ hclosed le_sup_left (mem_sup_right (le_topologicalClosure _ (mem_zpowers γ)))
   exact Subgroup.mem_sup_of_normal_left.mp (htop.ge (mem_top g))
 
-/-- If `γ` generates `Γ` modulo the kernel of a continuous homomorphism `κ : Γ →* Rˣ` into the
-units of a compact Hausdorff commutative topological ring `R`, then `(κ γ ^ a : R) - 1` divides
-`(κ g ^ a : R) - 1` for every `a : ℕ` and `g : Γ`. -/
+/-- If {lean}`γ` generates {lean}`Γ` modulo the kernel of a continuous homomorphism
+{lean}`κ : Γ →* Rˣ` into the units of a compact Hausdorff commutative topological ring {lean}`R`,
+then {lean}`(κ γ ^ a : R) - 1` divides {lean}`(κ g ^ a : R) - 1` for every $`a : \mathbb{N}` and
+$`g : \Gamma`. -/
 theorem pow_sub_one_dvd {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [CompactSpace R] [T2Space R] {κ : Γ →* Rˣ} {γ : Γ}
     (hγ : κ.IsGeneratorModKer γ) (hκ : Continuous κ) (a : ℕ) (g : Γ) :
@@ -142,9 +157,9 @@ theorem pow_sub_one_dvd {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopolog
 
 end IsGeneratorModKer
 
-/-- For a continuous homomorphism `κ : Γ →* A` from a compact group `Γ` into a Hausdorff
-topological group `A`, any `γ : Γ` whose image `κ γ` topologically generates `κ.range` generates
-`Γ` modulo `κ.ker`. -/
+/-- For a continuous homomorphism {lean}`κ : Γ →* A` from a compact group {lean}`Γ` into a Hausdorff
+topological group {lean}`A`, any $`\gamma : \Gamma` whose image {lean}`κ γ` topologically generates
+{lean}`κ.range` generates {lean}`Γ` modulo {lean}`κ.ker`. -/
 theorem isGeneratorModKer_of_topologicalClosure_zpowers_eq_range
     {Γ A : Type*} [Group Γ] [TopologicalSpace Γ] [CompactSpace Γ]
     [Group A] [TopologicalSpace A] [T2Space A] [IsTopologicalGroup A]

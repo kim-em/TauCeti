@@ -10,41 +10,52 @@ public import Mathlib.Probability.Moments.Variance
 public import TauCeti.Data.Fin.Tuple.Rank
 import TauCeti.Data.Nat.Choose.Sum
 import TauCeti.Probability.Distributions.OrderStatistic.Ranks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear rank statistics and exact scores
 
-For coefficients `c : Fin N → ℝ` and scores `a : ℕ → ℝ`, the linear rank statistic of a sample
-`x : Fin N → ℝ` is `T = ∑ᵢ c i · a (rank x i)`. Under an i.i.d. sample from a probability law with
-null singletons the rank vector is a uniform random permutation of `1, …, N`, so the moments of `T`
-are finite averages: with `cbar = N⁻¹ ∑ᵢ c i` and `abar = N⁻¹ ∑_{k = 1}^N a k` the averages,
+For coefficients $`c : \operatorname{Fin}(N) \to \mathbb{R}` and scores
+$`a : \mathbb{N} \to \mathbb{R}`, the linear rank statistic of a sample
+$`x : \operatorname{Fin}(N) \to \mathbb{R}` is
+$`T = \sum_i c(i) \cdot a(\operatorname{rank}(x, i))`. Under an i.i.d. sample from a probability law
+with null singletons the rank vector is a uniform random permutation of $`1, \ldots, N`, so the
+moments of $`T` are finite averages: with $`\bar{c} = N^{-1} \sum_i c(i)` and
+$`\bar{a} = N^{-1} \sum_{k = 1}^N a(k)` the averages,
 
-`E T = N cbar abar`,  `Var T = (N - 1)⁻¹ ∑ᵢ (c i - cbar)² ∑_{k = 1}^N (a k - abar)²`.
+$`E\,T = N \bar{c}\,\bar{a}`,
+$`\operatorname{Var} T = (N - 1)^{-1} \sum_i (c(i) - \bar{c})^2 \sum_{k = 1}^N (a(k) - \bar{a})^2`.
 
-The mean uses that each rank is uniform on `{1, …, N}`, the variance that the ranks of two distinct
-observations are uniform on the ordered pairs of distinct values (both in
-`TauCeti.Probability.Distributions.OrderStatistic.Ranks`).
+The mean uses that each rank is uniform on $`\{1, \ldots, N\}`, the variance that the ranks of two
+distinct observations are uniform on the ordered pairs of distinct values (both in
+{module}`TauCeti.Probability.Distributions.OrderStatistic.Ranks`).
 
-For a score-generating function `φ`, the exact score `exactScore φ N i` is the integral of `φ`
-against the beta density of `Beta(i, N - i + 1)`, the law of the `i`-th order statistic of `N`
-uniform observations; the exact scores sum to `N ∫₀¹ φ`, because the `N` beta densities sum to `N`.
+For a score-generating function $`\varphi`, the exact score
+{forward_lean (ns := TauCeti)}`exactScore φ N i` is the integral of $`\varphi` against the beta
+density of $`\operatorname{Beta}(i, N - i + 1)`, the law of the $`i`-th order statistic of $`N`
+uniform observations; the exact scores sum to $`N \int_0^1 \varphi`, because the $`N` beta densities
+sum to $`N`.
 
 ## Main definitions
 
-* `TauCeti.linearRankStatistic`: the linear rank statistic `∑ᵢ c i · a (rank x i)`.
-* `TauCeti.exactScore`: the exact score
-  `∫₀¹ φ u · N! / ((i - 1)! (N - i)!) u^(i - 1) (1 - u)^(N - i) du`.
+* {forward}`TauCeti.linearRankStatistic`: the linear rank statistic
+  $`\sum_i c(i) \cdot a(\operatorname{rank}(x, i))`.
+* {forward}`TauCeti.exactScore`: the exact score
+  $`\int_0^1 \varphi(u) \cdot \frac{N!}{(i - 1)!\,(N - i)!} u^{i - 1} (1 - u)^{N - i} \, du`.
 
 ## Main results
 
-* `TauCeti.measurable_linearRankStatistic`: a linear rank statistic is measurable.
-* `MeasureTheory.Measure.integral_linearRankStatistic`: the mean of a linear rank statistic.
-* `MeasureTheory.Measure.variance_linearRankStatistic`: its variance.
-* `TauCeti.sum_exactScore`: the exact scores sum to `N ∫₀¹ φ`.
+* {forward}`TauCeti.measurable_linearRankStatistic`: a linear rank statistic is measurable.
+* {forward}`MeasureTheory.Measure.integral_linearRankStatistic`: the mean of a linear rank
+  statistic.
+* {forward}`MeasureTheory.Measure.variance_linearRankStatistic`: its variance.
+* {forward}`TauCeti.sum_exactScore`: the exact scores sum to $`N \int_0^1 \varphi`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Lemma 13.1(vi),
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Lemma 13.1(vi),
   p. 174, and (13.3), p. 175.
 -/
 
@@ -58,8 +69,8 @@ namespace TauCeti
 
 variable {N : ℕ}
 
-/-- The **linear rank statistic** `∑ᵢ c i · a (rank x i)` of a sample `x`, for coefficients `c`
-and scores `a`. -/
+/-- The *linear rank statistic* $`\sum_i c(i) \cdot a(\operatorname{rank}(x, i))` of a sample
+{lean}`x`, for coefficients {lean}`c` and scores {lean}`a`. -/
 def linearRankStatistic (c : Fin N → ℝ) (a : ℕ → ℝ) (x : Fin N → ℝ) : ℝ :=
   ∑ i, c i * a (rank x i)
 
@@ -67,15 +78,16 @@ theorem linearRankStatistic_def (c : Fin N → ℝ) (a : ℕ → ℝ) (x : Fin N
     linearRankStatistic c a x = ∑ i, c i * a (rank x i) := (rfl)
 
 /-- A linear rank statistic is measurable: it is a function of the rank vector, which takes
-values in the countable type `Fin N → ℕ`. -/
+values in the countable type {lean}`Fin N → ℕ`. -/
 @[fun_prop]
 theorem measurable_linearRankStatistic (c : Fin N → ℝ) (a : ℕ → ℝ) :
     Measurable (linearRankStatistic c a) :=
   (measurable_of_countable fun s : Fin N → ℕ ↦ ∑ i, c i * a (s i)).comp measurable_ranks
 
-/-- The **exact score** `E φ(U_{N(i)})`: the integral of `φ` against the density
-`N! / ((i - 1)! (N - i)!) uⁱ⁻¹ (1 - u)ᴺ⁻ⁱ` of the beta law `Beta(i, N - i + 1)` of the `i`-th
-order statistic of `N` uniform observations on `(0, 1)`, for `1 ≤ i ≤ N`. -/
+/-- The *exact score* $`E \varphi(U_{N(i)})`: the integral of {lean}`φ` against the density
+$`\frac{N!}{(i - 1)!\,(N - i)!} u^{i - 1} (1 - u)^{N - i}` of the beta law
+$`\operatorname{Beta}(i, N - i + 1)` of the {lean}`i`-th order statistic of {lean}`N` uniform
+observations on $`(0, 1)`, for $`1 \le i \le N`. -/
 def exactScore (φ : ℝ → ℝ) (N i : ℕ) : ℝ :=
   ∫ u in (0 : ℝ)..1, φ u * ((N.factorial : ℝ) / ((i - 1).factorial * (N - i).factorial)) *
     u ^ (i - 1) * (1 - u) ^ (N - i)
@@ -85,9 +97,9 @@ theorem exactScore_def (φ : ℝ → ℝ) (N i : ℕ) :
       φ u * ((N.factorial : ℝ) / ((i - 1).factorial * (N - i).factorial)) *
         u ^ (i - 1) * (1 - u) ^ (N - i) := (rfl)
 
-/-- **The exact scores sum to `N ∫₀¹ φ`**: for `φ` integrable on `[0, 1]`,
-`∑_{i = 1}^N exactScore φ N i = N ∫₀¹ φ`, since the beta densities of the `N` uniform order
-statistics sum to `N`. -/
+/-- *The exact scores sum to $`N \int_0^1 \varphi`*: for {lean}`φ` integrable on $`[0, 1]`,
+$`\sum_{i = 1}^N \operatorname{exactScore}(\varphi, N, i) = N \int_0^1 \varphi`, since the beta
+densities of the {lean}`N` uniform order statistics sum to {lean}`N`. -/
 theorem sum_exactScore {φ : ℝ → ℝ} (hφ : IntervalIntegrable φ volume 0 1) (N : ℕ) :
     ∑ i ∈ Icc 1 N, exactScore φ N i = N * ∫ u in (0 : ℝ)..1, φ u := by
   simp only [exactScore_def]
@@ -101,8 +113,9 @@ theorem sum_exactScore {φ : ℝ → ℝ} (hφ : IntervalIntegrable φ volume 0 
   rw [← h, sum_mul]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- The statistic minus its mean is almost surely `∑ᵢ (c i - cbar) (a (rank x i) - abar)`, with
-`cbar` and `abar` the averages of `c` and of `a 1, …, a N`. -/
+/-- The statistic minus its mean is almost surely
+$`\sum_i (c(i) - \bar{c}) (a(\operatorname{rank}(x, i)) - \bar{a})`, with $`\bar{c}` and $`\bar{a}`
+the averages of {lean}`c` and of $`a 1, \ldots, a N`. -/
 private theorem linearRankStatistic_sub_ae_eq (P : MeasureTheory.Measure ℝ) [SigmaFinite P]
     [NullSingletonClass P] (c : Fin N → ℝ) (a : ℕ → ℝ) :
     ∀ᵐ x ∂(Measure.pi fun _ : Fin N ↦ P),
@@ -117,8 +130,9 @@ private theorem linearRankStatistic_sub_ae_eq (P : MeasureTheory.Measure ℝ) [S
   field_simp
   ring
 
-/-- The second moment of `∑ᵢ d i · b (rank x i)` is the quadratic form of `d` in the matrix of
-moments `∫ b (rank x i) b (rank x j)`. -/
+/-- The second moment of $`\sum_i d(i) \cdot b(\operatorname{rank}(x, i))` is the quadratic form of
+{lean}`d` in the matrix of moments
+$`\int b(\operatorname{rank}(x, i))\, b(\operatorname{rank}(x, j))`. -/
 private theorem integral_sum_mul_rank_sq (P : MeasureTheory.Measure ℝ) [IsFiniteMeasure P]
     (d : Fin N → ℝ) (b : ℕ → ℝ) :
     ∫ x, (∑ i, d i * b (rank x i)) ^ 2 ∂(Measure.pi fun _ : Fin N ↦ P) =
@@ -133,8 +147,10 @@ private theorem integral_sum_mul_rank_sq (P : MeasureTheory.Measure ℝ) [IsFini
   rw [← integral_const_mul]
   exact integral_congr_ae (ae_of_all _ fun x ↦ by ring)
 
-/-- For centred scores `b`, with `∑_{k < N} b (k + 1) = 0`, the moment matrix of the ranks is
-`(N - 1) ∫ b (rank x i) b (rank x j) = (N δᵢⱼ - 1) N⁻¹ ∑_{k < N} b (k + 1)²`. -/
+/-- For centred scores {lean}`b`, with $`\sum_{k < N} b (k + 1) = 0`, the moment matrix of the ranks
+is
+$`(N - 1) \int b(\operatorname{rank}(x, i))\, b(\operatorname{rank}(x, j)) = (N \delta_{ij} - 1) N^{-1} \sum_{k < N} b(k + 1)^2`.
+-/
 private theorem sub_one_mul_integral_rank_mul_rank (P : MeasureTheory.Measure ℝ)
     [IsProbabilityMeasure P] [NullSingletonClass P] {b : ℕ → ℝ}
     (hb : ∑ k ∈ range N, b (k + 1) = 0) (i j : Fin N) :
@@ -159,10 +175,10 @@ open TauCeti
 
 variable {N : ℕ}
 
-/-- **The mean of a linear rank statistic** (van der Vaart, Lemma 13.1(vi)): for an i.i.d. sample
-of size `N` from a probability law with null singletons,
-`E T = (∑ᵢ c i) N⁻¹ ∑_{k = 1}^N a k = N cbar abar`, with `cbar` and `abar` the averages of `c`
-and of `a 1, …, a N`. -/
+/-- *The mean of a linear rank statistic* (van der Vaart, Lemma 13.1(vi)): for an i.i.d. sample of
+size {lean}`N` from a probability law with null singletons,
+$`E\,T = \left(\sum_i c(i)\right) N^{-1} \sum_{k = 1}^N a(k) = N \bar{c}\,\bar{a}`, with $`\bar{c}`
+and $`\bar{a}` the averages of {lean}`c` and of $`a 1, \ldots, a N`. -/
 theorem integral_linearRankStatistic (P : Measure ℝ) [IsProbabilityMeasure P]
     [NullSingletonClass P] (c : Fin N → ℝ) (a : ℕ → ℝ) :
     ∫ x, linearRankStatistic c a x ∂(Measure.pi fun _ ↦ P) =
@@ -172,10 +188,11 @@ theorem integral_linearRankStatistic (P : Measure ℝ) [IsProbabilityMeasure P]
     (integrable_comp_ranks _ fun s ↦ a (s i)).const_mul (c i)]
   simp only [integral_const_mul, P.integral_rank_apply, sum_mul, mul_assoc]
 
-/-- **The variance of a linear rank statistic** (van der Vaart, Lemma 13.1(vi)): for an i.i.d.
-sample of size `N` from a probability law with null singletons,
-`Var T = (N - 1)⁻¹ ∑ᵢ (c i - cbar)² ∑_{k = 1}^N (a k - abar)²`, with `cbar` and `abar` the
-averages of `c` and of `a 1, …, a N`. For `N ≤ 1` both sides are `0`. -/
+/-- *The variance of a linear rank statistic* (van der Vaart, Lemma 13.1(vi)): for an i.i.d. sample
+of size {lean}`N` from a probability law with null singletons,
+$`\operatorname{Var} T = (N - 1)^{-1} \sum_i (c(i) - \bar{c})^2 \sum_{k = 1}^N (a(k) - \bar{a})^2`,
+with $`\bar{c}` and $`\bar{a}` the averages of {lean}`c` and of $`a 1, \ldots, a N`. For $`N \le 1`
+both sides are $`0`. -/
 theorem variance_linearRankStatistic (P : Measure ℝ) [IsProbabilityMeasure P]
     [NullSingletonClass P] (c : Fin N → ℝ) (a : ℕ → ℝ) :
     Var[linearRankStatistic c a; Measure.pi fun _ ↦ P] =

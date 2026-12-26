@@ -9,12 +9,14 @@ public import TauCeti.GroupTheory.LocallyFinite
 public import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Algebra.Group.Subgroup.Ker
 
+set_option doc.verso true
+
 /-!
 # Homomorphisms with open kernel
 
-`TauCeti.openKerHom G A` is the subgroup of homomorphisms `G →* A` with open kernel.
-For compact `G`, the `TauCeti.Group.IsLocallyFinite` instance makes every finitely generated
-subgroup finite, since each open-kernel homomorphism has finite order.
+{forward}`TauCeti.openKerHom` applied to $`G` and $`A` is the subgroup of homomorphisms from $`G` to
+$`A` with open kernel. For compact $`G`, the {name}`TauCeti.Group.IsLocallyFinite` instance makes
+every finitely generated subgroup finite, since each open-kernel homomorphism has finite order.
 -/
 
 public section
@@ -25,7 +27,7 @@ section OpenKerHom
 
 variable (G A : Type*) [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G] [CommGroup A]
 
-/-- The subgroup of homomorphisms `G →* A` whose kernel is open in `G`. -/
+/-- The subgroup of homomorphisms {lean}`G →* A` whose kernel is open in {lean}`G`. -/
 def openKerHom : Subgroup (G →* A) where
   carrier := {χ : G →* A | IsOpen (χ.ker : Set G)}
   mul_mem' {χ ψ} hχ hψ :=
@@ -35,7 +37,7 @@ def openKerHom : Subgroup (G →* A) where
 
 variable {G A}
 
-/-- Membership in `openKerHom G A` is openness of the kernel. -/
+/-- Membership in {lean}`openKerHom G A` is openness of the kernel. -/
 @[simp]
 theorem mem_openKerHom {χ : G →* A} : χ ∈ openKerHom G A ↔ IsOpen (χ.ker : Set G) := by
   exact Iff.rfl

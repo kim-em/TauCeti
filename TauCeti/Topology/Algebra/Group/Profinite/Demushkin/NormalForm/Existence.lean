@@ -10,103 +10,114 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.CupSquare
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.IsDemushkin
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Prescription
 public import TauCeti.Topology.Algebra.Group.Profinite.Index.PadicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The existence theorem of the classification of Demushkin groups
 
-The classification of Demushkin groups attaches to a Demushkin group `G` its rank `n` and the
-image `A ≤ ℤ_pˣ` of its canonical character, the unique continuous character with the prescription
-property (`TauCeti.HasPrescriptionProperty`). Labute's existence theorem (Theorem 1 with Remark 2,
-after Serre) says which pairs `(n, A)`, with `A` a closed pro-`p` subgroup of `ℤ_pˣ`, occur:
+The classification of Demushkin groups attaches to a Demushkin group $`G` its rank $`n` and the
+image $`A \le \mathbb{Z}_p^x` of its canonical character, the unique continuous character with the
+prescription property ({name}`TauCeti.HasPrescriptionProperty`). Labute's existence theorem (Theorem
+1 with Remark 2, after Serre) says which pairs $`(n, A)`, with $`A` a closed pro-$`p` subgroup of
+$`\mathbb{Z}_p^x`, occur:
 
-1. `n` even and `p ^ n > (A : A^p)`;
-2. `n` odd with `n ≥ 3`, so `p = 2`, and `A = {±1} × U^(f)` with `2 ≤ f ≤ ∞`;
-3. `n = 1` and `A = {±1}`.
+1. $`n` even and $`p^n > (A : A^p)`;
+2. $`n` odd with $`n \ge 3`, so $`p = 2`, and $`A = \{\pm 1\} \times U^{(f)}` with
+   $`2 \le f \le \infty`;
+3. $`n = 1` and $`A = \{\pm 1\}`.
 
-This file proves the realization half for every pair of the three situations: each such pair is
-the pair of invariants of a Demushkin group, exhibited as a one-relator pro-`p` group
-`⟨x₁, …, xₙ ∣ r⟩` on `n` generators, presented by one of the normal-form words of
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Basic`. The realizing group is
-Demushkin of rank `n` (`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.IsDemushkin`),
-it has exactly one continuous character with the prescription property
-(`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Prescription`), and the image of
-that character is `A`, which is what the statements here add: for each normal form, the image of
-*every* character with the prescription property, read off the forced values of that character.
-The pairs are matched to the words through the classification of the closed subgroups of `ℤ_pˣ`,
-the principal unit groups for odd `p` and Labute's four families
-`U^(f)`, `{±1} × U^(f)`, `{±1}`, `U^[f]` for `p = 2`:
+This file proves the realization half for every pair of the three situations: each such pair is the
+pair of invariants of a Demushkin group, exhibited as a one-relator pro-$`p` group
+$`\langle x_1, \ldots, x_n \mid r\rangle` on $`n` generators, presented by one of the normal-form
+words of {module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Basic`. The
+realizing group is Demushkin of rank $`n`
+({module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.IsDemushkin`), it has
+exactly one continuous character with the prescription property
+({module}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Prescription`), and the
+image of that character is $`A`, which is what the statements here add: for each normal form, the
+image of _every_ character with the prescription property, read off the forced values of that
+character. The pairs are matched to the words through the classification of the closed subgroups of
+$`\mathbb{Z}_p^x`, the principal unit groups for odd $`p` and Labute's four families $`U^f`,
+$`\{\pm 1\} \times U^{(f)}`, $`\{\pm 1\}`, $`U^f` for $`p = 2`:
 
-| `A`                        | realizing relator                                    |
+```table
+| $`A`                        | realizing relator                                    |
 |----------------------------|------------------------------------------------------|
-| `1`                        | `(x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`, `q = 0`           |
-| `U^(f) = 1 + p^f ℤ_p`      | `x₁^{p^f} (x₁, x₂) ⋯ (x_{n-1}, x_n)`                    |
-| `{±1}`, `n` even           | `x₁² (x₁, x₂) ⋯ (x_{n-1}, x_n)`, `q = 2`                |
-| `{±1} × U^(f)`, `n` even   | `x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`, `n ≥ 4` |
-| `{±1} × U^(f)`, `n` odd    | `x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)`                |
-| `{±1}`, `n` odd, `n ≥ 3`   | `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)`, the level `f = ∞`      |
-| `U^[g]`, `n = 2`           | `x₁^{2 + 2^g} (x₁, x₂)`                                |
-| `U^[g]`, `n ≥ 4`           | `x₁^{2 + 2^g} (x₁, x₂) x₃^{2^{g+1}} (x₃, x₄) ⋯`         |
-| `{±1}`, `n = 1`            | `x₁²`, the group `ℤ/2`                                |
+| $`1`                        | $`(x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`, $`q = 0`           |
+| $`U^f = 1 + p^f \mathbb{Z}_p`      | $`x_1^{p^f} (x_1, x_2) \cdots (x_{n-1}, x_n)`                    |
+| `{±1}`, $`n` even           | $`x_1^2 (x_1, x_2) \cdots (x_{n-1}, x_n)`, $`q = 2`                |
+| `{±1} × U^(f)`, $`n` even   | $`x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`, $`n \ge 4` |
+| `{±1} × U^(f)`, $`n` odd    | $`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)`                |
+| `{±1}`, $`n` odd, $`n \ge 3`   | $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)`, the level $`f = \infty`      |
+| $`U^g`, $`n = 2`           | $`x_1^{2 + 2^g} (x_1, x_2)`                                |
+| $`U^g`, $`n \ge 4`           | $`x_1^{2 + 2^g} (x_1, x_2) x_3^{2^{g+1}} (x_3, x_4) \cdots` |
+| `{±1}`, $`n = 1`            | $`x_1^2`, the group $`\mathbb{Z}/2`                                |
+```
 
-The condition `p ^ n > (A : A^p)` of the even case is exactly what excludes `n = 0` and, at
-`p = 2`, the non-procyclic family `{±1} × U^(f)` in rank two, where `(A : A²) = 4`. In the odd
-case the endpoint `f = ∞` is the row `A = {±1} = {±1} × U^(∞)`, realized by the odd word at level
-`f = ∞`, and the rank-one situation is its instance `n = 1`, where that word reads `x₁²`.
+The condition $`p^n > (A : A^p)` of the even case is exactly what excludes $`n = 0` and, at
+$`p = 2`, the non-procyclic family $`\{\pm 1\} \times U^{(f)}` in rank two, where $`(A : A^2) = 4`.
+In the odd case the endpoint $`f = \infty` is the row
+$`A = \{\pm 1\} = \{\pm 1\} \times U^{(\infty)}`, realized by the odd word at level $`f = \infty`,
+and the rank-one situation is its instance $`n = 1`, where that word reads $`x_1^2`.
 
 The converse half of the existence theorem, that no other pair occurs, is proved here for the
-Demushkin groups with `q ≠ 2`, which are those whose canonical character lands in `1 + 4ℤ_2` when
-`p = 2` (`TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`). It needs no normal form:
-the rank is even because the cup form is alternating
-(`TauCeti.IsDemushkin.even_demushkinRank_of_demushkinQ_ne_two`), and the image is `1 + qℤ_p` or
-trivial (`TauCeti.range_demushkinCharacter_eq_unitsPrincipal`), with `(A : A^p) ≤ p < p ^ n`. On
-that locus the existence theorem is therefore an equivalence. For `q = 2` the converse is Labute's
-Theorem 1 through the dyadic normal forms and is not proved here.
+Demushkin groups with $`q \ne 2`, which are those whose canonical character lands in
+$`1 + 4\mathbb{Z}_2` when $`p = 2`
+({name}`TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`). It needs no normal form: the
+rank is even because the cup form is alternating
+({name}`TauCeti.IsDemushkin.even_demushkinRank_of_demushkinQ_ne_two`), and the image is
+$`1 + q\mathbb{Z}_p` or trivial ({name}`TauCeti.range_demushkinCharacter_eq_unitsPrincipal`), with
+$`(A : A^p) \le p < p^n`. On that locus the existence theorem is therefore an equivalence. For
+$`q = 2` the converse is Labute's Theorem 1 through the dyadic normal forms and is not proved here.
 
 ## Main results
 
-* `TauCeti.range_eq_unitsPrincipal_of_hasPrescriptionProperty_demushkinWordNeTwo`,
-  `TauCeti.range_eq_bot_of_hasPrescriptionProperty_demushkinWordNeTwo`,
-  `TauCeti.range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordNeTwo`,
-  `TauCeti.range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoOdd`,
-  `TauCeti.range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordTwoOdd_one`,
-  `TauCeti.range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordTwoOddTop`,
-  `TauCeti.range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoEven`,
-  `TauCeti.range_eq_of_hasPrescriptionProperty_demushkinWordTwoEven_of_not_dvd`,
-  `TauCeti.range_eq_of_hasPrescriptionProperty_demushkinWordTwoRankTwo_of_not_dvd`: the image of
-  the canonical character of each normal form, as the image of any character with the prescription
-  property; the last two are the twisted subgroups `U^[g]` of the words whose exponent `α` has
-  exact divisibility depth `g`, below the level `f` in the even-rank word on `n ≥ 4` generators
-  and with no level condition in rank two.
-* `TauCeti.exists_isDemushkin_range_eq_bot_of_even`,
-  `TauCeti.exists_isDemushkin_range_eq_unitsPrincipal_of_even`,
-  `TauCeti.exists_isDemushkin_range_eq_zpowers_neg_one_of_even`,
-  `TauCeti.exists_isDemushkin_range_eq_unitsPlusMinus_of_even`,
-  `TauCeti.exists_isDemushkin_range_eq_topologicalClosure_zpowers_of_even`: each family of closed
-  subgroups of `ℤ_pˣ` is realized in even rank by the normal form of the table.
-* `TauCeti.exists_isDemushkin_range_eq_of_even_of_lt`: **the existence theorem in even rank**: for
-  `n` even and `A ≤ ℤ_pˣ` closed and pro-`p` with `(A : A^p) < p ^ n`, a Demushkin group of rank
-  `n` presented on `n` generators by one relator, whose unique character with the prescription
-  property has image `A`.
-* `TauCeti.exists_isDemushkin_range_eq_unitsPlusMinus_of_odd`: **the existence theorem in odd rank
-  `n ≥ 3`**, for `A = {±1} × U^(f)` with `2 ≤ f < ∞`.
-* `TauCeti.exists_isDemushkin_range_eq_zpowers_neg_one_of_odd`: **the existence theorem in odd
-  rank at level `f = ∞`**, for `A = {±1}` and every odd `n`.
-* `TauCeti.exists_isDemushkin_one_range_eq_zpowers_neg_one`: **the existence theorem in rank
-  one**, for `A = {±1}`, the instance `n = 1` of the previous statement.
-* `TauCeti.IsDemushkin.profiniteIndex_subgroupOf_map_powMonoidHom_range_lt_of_demushkinQ_ne_two`:
-  **the necessity half for `q ≠ 2`**: the image `A` of the canonical character of a Demushkin group
-  of rank `n` with `q ≠ 2` has `(A : A^p) < p ^ n`.
-* `TauCeti.exists_isDemushkin_range_demushkinCharacter_eq_iff`: **the existence theorem for
-  `q ≠ 2` as an equivalence**: for `A ≤ ℤ_pˣ` closed and pro-`p`, contained in `1 + 4ℤ_2` when
-  `p = 2`, the pair `(n, A)` is realized exactly when `n` is even and `(A : A^p) < p ^ n`.
+* {forward}`TauCeti.range_eq_unitsPrincipal_of_hasPrescriptionProperty_demushkinWordNeTwo`,
+  {forward}`TauCeti.range_eq_bot_of_hasPrescriptionProperty_demushkinWordNeTwo`,
+  {forward}`TauCeti.range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordNeTwo`,
+  {forward}`TauCeti.range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoOdd`,
+  {forward}`TauCeti.range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordTwoOdd_one`,
+  {forward}`TauCeti.range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordTwoOddTop`,
+  {forward}`TauCeti.range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoEven`,
+  {forward}`TauCeti.range_eq_of_hasPrescriptionProperty_demushkinWordTwoEven_of_not_dvd`,
+  {forward}`TauCeti.range_eq_of_hasPrescriptionProperty_demushkinWordTwoRankTwo_of_not_dvd`: the
+  image of the canonical character of each normal form, as the image of any character with the
+  prescription property; the last two are the twisted subgroups $`U^g` of the words whose exponent
+  $`\alpha` has exact divisibility depth $`g`, below the level $`f` in the even-rank word on
+  $`n \ge 4` generators and with no level condition in rank two.
+* {forward}`TauCeti.exists_isDemushkin_range_eq_bot_of_even`,
+  {forward}`TauCeti.exists_isDemushkin_range_eq_unitsPrincipal_of_even`,
+  {forward}`TauCeti.exists_isDemushkin_range_eq_zpowers_neg_one_of_even`,
+  {forward}`TauCeti.exists_isDemushkin_range_eq_unitsPlusMinus_of_even`,
+  {forward}`TauCeti.exists_isDemushkin_range_eq_topologicalClosure_zpowers_of_even`: each family of
+  closed subgroups of $`\mathbb{Z}_p^x` is realized in even rank by the normal form of the table.
+* {forward}`TauCeti.exists_isDemushkin_range_eq_of_even_of_lt`: *the existence theorem in even
+  rank*: for $`n` even and $`A \le \mathbb{Z}_p^x` closed and pro-$`p` with $`(A : A^p) < p^n`, a
+  Demushkin group of rank $`n` presented on $`n` generators by one relator, whose unique character
+  with the prescription property has image $`A`.
+* {forward}`TauCeti.exists_isDemushkin_range_eq_unitsPlusMinus_of_odd`: *the existence theorem in
+  odd rank $`n \ge 3`*, for $`A = \{\pm 1\} \times U^{(f)}` with $`2 \le f < \infty`.
+* {forward}`TauCeti.exists_isDemushkin_range_eq_zpowers_neg_one_of_odd`: *the existence theorem in
+  odd rank at level $`f = \infty`*, for $`A = \{\pm 1\}` and every odd $`n`.
+* {forward}`TauCeti.exists_isDemushkin_one_range_eq_zpowers_neg_one`: *the existence theorem in rank
+  one*, for $`A = \{\pm 1\}`, the instance $`n = 1` of the previous statement.
+* {forward}`TauCeti.IsDemushkin.profiniteIndex_subgroupOf_map_powMonoidHom_range_lt_of_demushkinQ_ne_two`:
+  *the necessity half for $`q \ne 2`*: the image $`A` of the canonical character of a Demushkin
+  group of rank $`n` with $`q \ne 2` has $`(A : A^p) < p^n`.
+* {forward}`TauCeti.exists_isDemushkin_range_demushkinCharacter_eq_iff`: *the existence theorem for
+  $`q \ne 2` as an equivalence*: for $`A \le \mathbb{Z}_p^x` closed and pro-$`p`, contained in
+  $`1 + 4\mathbb{Z}_2` when $`p = 2`, the pair $`(n, A)` is realized exactly when $`n` is even and
+  $`(A : A^p) < p^n`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132,
   Theorem 1, Theorem 4 and its corollary, and Remark 2.
-* J.-P. Serre, *Structure de certains pro-p-groupes*, Séminaire Bourbaki 252 (1962/63),
+* J.-P. Serre, _Structure de certains pro-p-groupes_, Séminaire Bourbaki 252 (1962/63),
   Theorem 3.2.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.9.10) and
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.9.10) and
   (3.9.19).
 -/
 
@@ -123,8 +134,8 @@ section NeTwo
 variable {p : ℕ} [Fact p.Prime] {q n : ℕ}
   {χ : presentedProP p (Fin n) {demushkinWordNeTwo q n (freeProPGen p n)} →ₜ* ℤ_[p]ˣ}
 
-/-- The image of a character with the prescription property of the `q ≠ 2` normal form is the
-closed subgroup generated by its value on `x₂`, for `p ∣ q` and `n ≥ 2` even. -/
+/-- The image of a character with the prescription property of the $`q \ne 2` normal form is the
+closed subgroup generated by its value on $`x_2`, for $`p \mid q` and $`n \ge 2` even. -/
 theorem range_eq_topologicalClosure_zpowers_of_hasPrescriptionProperty_demushkinWordNeTwo
     (hq : p ∣ q) (hn : Even n) (hn₁ : 1 < n) (hχ : HasPrescriptionProperty χ) :
     χ.toMonoidHom.range = (zpowers (χ (presentedProPGen p n _ 1))).topologicalClosure := by
@@ -133,9 +144,10 @@ theorem range_eq_topologicalClosure_zpowers_of_hasPrescriptionProperty_demushkin
     ((presentedProP.isProP p _ _).mem_unitsPrincipal_one χ _) hn₁
   rwa [← h] at hr
 
-/-- **The image of the canonical character of the `q ≠ 2` normal form is `U^(f) = 1 + qℤ_p`**, for
-`q = p ^ f` with `f ≥ 1`, and `f ≥ 2` when `p = 2`, and `n ≥ 2` even: any character with the
-prescription property takes `x₂` to `(1 - q)⁻¹`, of exact level `f`. -/
+/-- *The image of the canonical character of the $`q \ne 2` normal form is
+$`U^{(f)} = 1 + q\mathbb{Z}_p`*, for $`q = p^f` with $`f \ge 1`, and $`f \ge 2` when $`p = 2`, and
+$`n \ge 2` even: any character with the prescription property takes $`x_2` to $`(1 - q)^{-1}`, of
+exact level {lean}`f`. -/
 theorem range_eq_unitsPrincipal_of_hasPrescriptionProperty_demushkinWordNeTwo (hn : Even n)
     (hn₁ : 1 < n) {f : ℕ} (hq : q = p ^ f) (hf : 0 < f) (hf₂ : p = 2 → 2 ≤ f)
     (hχ : HasPrescriptionProperty χ) : χ.toMonoidHom.range = unitsPrincipal p f := by
@@ -148,9 +160,10 @@ theorem range_eq_unitsPrincipal_of_hasPrescriptionProperty_demushkinWordNeTwo (h
   push_cast at h₁
   exact topologicalClosure_zpowers_eq_unitsPrincipal_of_val_mul_one_sub_pow_eq_one hf₂ h₁
 
-/-- **The image of the canonical character of the `q = 0` normal form is trivial**, for `n` even:
-the relator `(x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` has no `p`-power part, and any character with
-the prescription property takes `x₂` to `(1 - 0)⁻¹ = 1`. For `n = 0` the group is trivial. -/
+/-- *The image of the canonical character of the $`q = 0` normal form is trivial*, for {lean}`n`
+even: the relator $`(x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` has no {lean}`p`-power part, and any
+character with the prescription property takes $`x_2` to $`(1 - 0)^{-1} = 1`. For $`n = 0` the group
+is trivial. -/
 theorem range_eq_bot_of_hasPrescriptionProperty_demushkinWordNeTwo (hn : Even n)
     (hq : q = 0) (hχ : HasPrescriptionProperty χ) : χ.toMonoidHom.range = ⊥ := by
   rcases Nat.lt_or_ge 1 n with hn₁ | hn₁
@@ -177,10 +190,10 @@ section NeTwoDyadic
 
 variable {n : ℕ} {χ : presentedProP 2 (Fin n) {demushkinWordNeTwo 2 n (freeProPGen 2 n)} →ₜ* ℤ_[2]ˣ}
 
-/-- **The image of the canonical character of the `q = 2` even-rank form `x₁² (x₁, x₂) ⋯` is
-`{±1}`**, for `n ≥ 2` even: any character with the prescription property takes `x₂` to
-`(1 - 2)⁻¹ = -1`. This is the even-rank form with `α = 0` and level `f = ∞`, whose image is the
-endpoint `V^(∞) = {±1}` of the table. -/
+/-- *The image of the canonical character of the $`q = 2` even-rank form $`x_1^2 (x_1, x_2) \cdots`
+is $`\{\pm 1\}`*, for $`n \ge 2` even: any character with the prescription property takes $`x_2` to
+$`(1 - 2)^{-1} = -1`. This is the even-rank form with $`\alpha = 0` and level $`f = \infty`, whose
+image is the endpoint $`V^{(\infty)} = \{\pm 1\}` of the table. -/
 theorem range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordNeTwo (hn : Even n)
     (hn₁ : 1 < n) (hχ : HasPrescriptionProperty χ) :
     χ.toMonoidHom.range = zpowers (-1 : ℤ_[2]ˣ) := by
@@ -201,9 +214,9 @@ section TwoOdd
 
 variable {f n : ℕ}
 
-/-- **The image of the canonical character of the `q = 2`, `n` odd normal form is
-`{±1} × U^(f)`**, for `f ≥ 2` and `n ≥ 3` odd: any character with the prescription property takes
-`x₁` to `-1` and `x₃` to `(1 - 2^f)⁻¹`. -/
+/-- *The image of the canonical character of the $`q = 2`, {lean}`n` odd normal form is
+$`\{\pm 1\} \times U^{(f)}`*, for $`f \ge 2` and $`n \ge 3` odd: any character with the prescription
+property takes $`x_1` to $`-1` and $`x_3` to $`(1 - 2^f)^{-1}`. -/
 theorem range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoOdd (hf : 2 ≤ f)
     (hn : Odd n) (hn₂ : 2 < n)
     {χ : presentedProP 2 (Fin n) {demushkinWordTwoOdd f n (freeProPGen 2 n)} →ₜ* ℤ_[2]ˣ}
@@ -214,9 +227,9 @@ theorem range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoOdd (
   have hr := range_orientationTwoOdd_eq_unitsPlusMinus f n _ hn₂ hf h₂
   rwa [← h] at hr
 
-/-- **The image of the canonical character of `ℤ/2` is `{±1}`**: presented on one generator by
-`x₁²`, which is the odd word at rank one for every level `f`, any character with the prescription
-property is the sign character `χ(x₁) = -1`. -/
+/-- *The image of the canonical character of $`\mathbb{Z}/2` is $`\{\pm 1\}`*: presented on one
+generator by $`x_1^2`, which is the odd word at rank one for every level {lean}`f`, any character
+with the prescription property is the sign character $`\chi(x_1) = -1`. -/
 theorem range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordTwoOdd_one
     {χ : presentedProP 2 (Fin 1) {demushkinWordTwoOdd f 1 (freeProPGen 2 1)} →ₜ* ℤ_[2]ˣ}
     (hχ : HasPrescriptionProperty χ) : χ.toMonoidHom.range = zpowers (-1 : ℤ_[2]ˣ) := by
@@ -237,9 +250,9 @@ section TwoOddTop
 
 variable {n : ℕ}
 
-/-- **The image of the canonical character of the `q = 2`, `n` odd normal form at level `f = ∞`
-is `{±1}`**, for `n` odd: any character with the prescription property takes `x₁` to `-1` and every
-other generator to `1`. -/
+/-- *The image of the canonical character of the $`q = 2`, {lean}`n` odd normal form at level
+$`f = \infty` is $`\{\pm 1\}`*, for {lean}`n` odd: any character with the prescription property
+takes $`x_1` to $`-1` and every other generator to $`1`. -/
 theorem range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordTwoOddTop (hn : Odd n)
     {χ : presentedProP 2 (Fin n) {demushkinWordTwoOddTop n (freeProPGen 2 n)} →ₜ* ℤ_[2]ˣ}
     (hχ : HasPrescriptionProperty χ) : χ.toMonoidHom.range = zpowers (-1 : ℤ_[2]ˣ) := by
@@ -252,9 +265,10 @@ section TwoEven
 
 variable {a f n : ℕ}
 
-/-- **The image of the canonical character of the `q = 2`, `n` even normal form when
-`2^f ∣ α` is `{±1} × U^(f)`**, for `f ≥ 2` and `n ≥ 4` even: any character with the prescription
-property takes `x₂` to `-(1 + α)⁻¹ ∈ -U^(f)` and `x₄` to `(1 - 2^f)⁻¹`. This includes `α = 0`. -/
+/-- *The image of the canonical character of the $`q = 2`, {lean}`n` even normal form when
+$`2^f \mid \alpha` is $`\{\pm 1\} \times U^{(f)}`*, for $`f \ge 2` and $`n \ge 4` even: any
+character with the prescription property takes $`x_2` to $`-(1 + \alpha)^{-1} \in -U^f` and $`x_4`
+to $`(1 - 2^f)^{-1}`. This includes $`\alpha = 0`. -/
 theorem range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoEven (hf : 2 ≤ f)
     (hn : Even n) (hn₃ : 3 < n) (ha' : (2 : ℤ_[2]) ^ f ∣ (a : ℤ_[2]))
     {χ : presentedProP 2 (Fin n) {demushkinWordTwoEven a f n (freeProPGen 2 n)} →ₜ* ℤ_[2]ˣ}
@@ -272,13 +286,14 @@ theorem range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoEven 
   have hr := range_orientationTwoEven_eq_unitsPlusMinus_of_dvd a f n _ _ hn₃ hf h₁ h₃ ha'
   rwa [← h] at hr
 
-/-- **The image of the canonical character of the `q = 2`, `n` even normal form whose exponent
-`α` has exact divisibility depth `g` below the level `f` is the twisted subgroup `U^[g]`**, the
-closed subgroup generated by `-1 + 2^g`, for `g ≥ 2` and `n ≥ 4` even: any character with the
-prescription property takes `x₂` to `-(1 + α)⁻¹`, which generates `U^[g]` because `-(1 + α)⁻¹` has
-exact level `g`, and `x₄` to `(1 - 2^f)⁻¹ ∈ U^(f) ≤ U^(g+1) ≤ U^[g]`. Neither `α` within its
-valuation nor the level `f` above `g = v₂(α)` is an invariant: every such pair presents a group
-with the same invariants. -/
+/-- *The image of the canonical character of the $`q = 2`, {lean}`n` even normal form whose exponent
+$`\alpha` has exact divisibility depth {lean}`g` below the level {lean}`f` is the twisted subgroup
+$`U^g`*, the closed subgroup generated by $`-1 + 2^g`, for $`g \ge 2` and $`n \ge 4` even: any
+character with the prescription property takes $`x_2` to $`-(1 + \alpha)^{-1}`, which generates
+$`U^g` because $`-(1 + \alpha)^{-1}` has exact level {lean}`g`, and $`x_4` to
+$`(1 - 2^f)^{-1} \in U^f \le U^{g+1} \le U^g`. Neither $`\alpha` within its valuation nor the level
+{lean}`f` above $`g = v_2(\alpha)` is an invariant: every such pair presents a group with the same
+invariants. -/
 theorem range_eq_of_hasPrescriptionProperty_demushkinWordTwoEven_of_not_dvd {g : ℕ} (hg : 2 ≤ g)
     (hag : (2 : ℤ_[2]) ^ g ∣ (a : ℤ_[2])) (hag' : ¬ (2 : ℤ_[2]) ^ (g + 1) ∣ (a : ℤ_[2]))
     (hgf : g < f) (hn : Even n) (hn₃ : 3 < n) {w : ℤ_[2]ˣ}
@@ -308,10 +323,11 @@ end TwoEven
 
 section TwoRankTwo
 
-/-- **The image of the canonical character of the rank-two `q = 2` normal form whose exponent `α`
-has exact divisibility depth `g` is the twisted subgroup `U^[g]`**, the closed subgroup generated
-by `-1 + 2^g`, for `g ≥ 2`: any character with the prescription property takes `x₂` to
-`-(1 + α)⁻¹`, which generates `U^[g]` because `-(1 + α)⁻¹` has exact level `g`. -/
+/-- *The image of the canonical character of the rank-two $`q = 2` normal form whose exponent
+$`\alpha` has exact divisibility depth {lean}`g` is the twisted subgroup $`U^g`*, the closed
+subgroup generated by $`-1 + 2^g`, for $`g \ge 2`: any character with the prescription property
+takes $`x_2` to $`-(1 + \alpha)^{-1}`, which generates $`U^g` because $`-(1 + \alpha)^{-1}` has
+exact level {lean}`g`. -/
 theorem range_eq_of_hasPrescriptionProperty_demushkinWordTwoRankTwo_of_not_dvd {a g : ℕ}
     (hg : 2 ≤ g) (hag : (2 : ℤ_[2]) ^ g ∣ (a : ℤ_[2]))
     (hag' : ¬ (2 : ℤ_[2]) ^ (g + 1) ∣ (a : ℤ_[2])) {w : ℤ_[2]ˣ}
@@ -331,15 +347,16 @@ end TwoRankTwo
 
 /-! ### The existence theorem
 
-Each family of closed subgroups of `ℤ_pˣ` is realized by one normal form; the existence theorem
-in even rank is the case analysis over the classification of the closed subgroups. -/
+Each family of closed subgroups of $`\mathbb{Z}_p^x` is realized by one normal form; the existence
+theorem in even rank is the case analysis over the classification of the closed subgroups. -/
 
 section Existence
 
 variable {p : ℕ} [hp : Fact p.Prime] {n : ℕ}
 
-/-- **The trivial subgroup is realized in every even rank `n ≥ 2`**, by the relator
-`(x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` with `q = 0`, whose canonical character is trivial. -/
+/-- *The trivial subgroup is realized in every even rank $`n \ge 2`*, by the relator
+$`(x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` with $`q = 0`, whose canonical character is trivial.
+-/
 theorem exists_isDemushkin_range_eq_bot_of_even (hn : Even n) (hn0 : n ≠ 0) :
     ∃ r : freeProP p (Fin n), ∃ hG : IsDemushkin p (presentedProP p (Fin n) {r}),
       demushkinRank hG = n ∧
@@ -352,8 +369,9 @@ theorem exists_isDemushkin_range_eq_bot_of_even (hn : Even n) (hn0 : n ≠ 0) :
     existsUnique_hasPrescriptionProperty_presentedProP_demushkinWordNeTwo 0 n (dvd_zero p) hn,
     fun _ hχ ↦ range_eq_bot_of_hasPrescriptionProperty_demushkinWordNeTwo hn rfl hχ⟩
 
-/-- **The principal unit group `U^(f) = 1 + p^f ℤ_p` is realized in every even rank `n ≥ 2`**, for
-`f ≥ 1`, and `f ≥ 2` when `p = 2`, by the relator `x₁^{p^f} (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`. -/
+/-- *The principal unit group $`U^f = 1 + p^f \mathbb{Z}_p` is realized in every even rank
+$`n \ge 2`*, for $`f \ge 1`, and $`f \ge 2` when $`p = 2`, by the relator
+$`x_1^{p^f} (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`. -/
 theorem exists_isDemushkin_range_eq_unitsPrincipal_of_even (hn : Even n) (hn0 : n ≠ 0) {f : ℕ}
     (hf : 0 < f) (hf₂ : p = 2 → 2 ≤ f) :
     ∃ r : freeProP p (Fin n), ∃ hG : IsDemushkin p (presentedProP p (Fin n) {r}),
@@ -370,9 +388,9 @@ theorem exists_isDemushkin_range_eq_unitsPrincipal_of_even (hn : Even n) (hn0 : 
     fun _ hχ ↦ range_eq_unitsPrincipal_of_hasPrescriptionProperty_demushkinWordNeTwo hn hn₁ rfl hf
       hf₂ hχ⟩
 
-/-- **The subgroup `{±1}` is realized in every even rank `n ≥ 2`**, by the relator
-`x₁² (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)` with `q = 2`: the even dyadic form with `α = 0` at level
-`f = ∞`. -/
+/-- *The subgroup $`\{\pm 1\}` is realized in every even rank $`n \ge 2`*, by the relator
+$`x_1^2 (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)` with $`q = 2`: the even dyadic form with
+$`\alpha = 0` at level $`f = \infty`. -/
 theorem exists_isDemushkin_range_eq_zpowers_neg_one_of_even (hn : Even n) (hn0 : n ≠ 0) :
     ∃ r : freeProP 2 (Fin n), ∃ hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r}),
       demushkinRank hG = n ∧
@@ -386,9 +404,10 @@ theorem exists_isDemushkin_range_eq_zpowers_neg_one_of_even (hn : Even n) (hn0 :
     existsUnique_hasPrescriptionProperty_presentedProP_demushkinWordNeTwo 2 n dvd_rfl hn,
     fun _ hχ ↦ range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordNeTwo hn hn₁ hχ⟩
 
-/-- **The subgroup `{±1} × U^(f)` is realized in every even rank `n ≥ 4`**, by the relator
-`x₁² (x₁, x₂) x₃^{2^f} (x₃, x₄) ⋯ (x_{n-1}, x_n)`: the even dyadic form with `α = 0`, for `f ≥ 2`.
-For `f < 2` the subgroup is all of `ℤ_2ˣ`, which is the case `f = 2`. -/
+/-- *The subgroup $`\{\pm 1\} \times U^{(f)}` is realized in every even rank $`n \ge 4`*, by the
+relator $`x_1^2 (x_1, x_2) x_3^{2^f} (x_3, x_4) \cdots (x_{n-1}, x_n)`: the even dyadic form with
+$`\alpha = 0`, for $`f \ge 2`. For $`f < 2` the subgroup is all of $`\mathbb{Z}_2^x`, which is the
+case $`f = 2`. -/
 theorem exists_isDemushkin_range_eq_unitsPlusMinus_of_even (hn : Even n) (hn₄ : 4 ≤ n) {f : ℕ} :
     ∃ r : freeProP 2 (Fin n), ∃ hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r}),
       demushkinRank hG = n ∧
@@ -406,10 +425,10 @@ theorem exists_isDemushkin_range_eq_unitsPlusMinus_of_even (hn : Even n) (hn₄ 
     fun _ hχ ↦ range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoEven hf hn
       (by omega) (by simp) hχ⟩
 
-/-- **The twisted subgroup `U^[g]`, generated by `-1 + 2^g`, is realized in every even rank
-`n ≥ 2`**, for `g ≥ 2`: by the relator `x₁^{2 + 2^g} (x₁, x₂)` in rank two, and by
-`x₁^{2 + 2^g} (x₁, x₂) x₃^{2^{g+1}} (x₃, x₄) ⋯ (x_{n-1}, x_n)` in rank `n ≥ 4`; these are the even
-dyadic forms with `α = 2^g` and `v₂(α) < f`. -/
+/-- *The twisted subgroup $`U^g`, generated by $`-1 + 2^g`, is realized in every even rank
+$`n \ge 2`*, for $`g \ge 2`: by the relator $`x_1^{2 + 2^g} (x_1, x_2)` in rank two, and by
+$`x_1^{2 + 2^g} (x_1, x_2) x_3^{2^{g+1}} (x_3, x_4) \cdots (x_{n-1}, x_n)` in rank $`n \ge 4`; these
+are the even dyadic forms with $`\alpha = 2^g` and $`v_2(\alpha) < f`. -/
 theorem exists_isDemushkin_range_eq_topologicalClosure_zpowers_of_even (hn : Even n) (hn0 : n ≠ 0)
     {g : ℕ} (hg : 2 ≤ g) {w : ℤ_[2]ˣ} (hw : (w : ℤ_[2]) = -1 + (2 : ℤ_[2]) ^ g) :
     ∃ r : freeProP 2 (Fin n), ∃ hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r}),
@@ -442,16 +461,18 @@ theorem exists_isDemushkin_range_eq_topologicalClosure_zpowers_of_even (hn : Eve
       fun _ hχ ↦ range_eq_of_hasPrescriptionProperty_demushkinWordTwoEven_of_not_dvd hg hag hag'
         g.lt_succ_self hn (by omega) hw hχ⟩
 
-/-- **The existence theorem of the classification of Demushkin groups, even rank** (Labute,
-Theorem 1 and Remark 2; Serre, Theorem 3.2). Let `n` be even and let `A ≤ ℤ_pˣ` be a closed pro-`p`
-subgroup with `(A : A^p) < p ^ n` as supernatural numbers. Then there is a Demushkin group of rank
-`n`, presented on `n` generators by a single relator `r`, which has exactly one continuous
-character with the prescription property, and that character has image `A`.
+/-- *The existence theorem of the classification of Demushkin groups, even rank* (Labute, Theorem 1
+and Remark 2; Serre, Theorem 3.2). Let {lean}`n` be even and let $`A \le \mathbb{Z}_p^x` be a closed
+pro-{lean}`p` subgroup with $`(A : A^p) < p^n` as supernatural numbers. Then there is a Demushkin
+group of rank {lean}`n`, presented on {lean}`n` generators by a single relator $`r`, which has
+exactly one continuous character with the prescription property, and that character has image
+{lean}`A`.
 
-The hypothesis `(A : A^p) < p ^ n` excludes `n = 0` and, at `p = 2`, the subgroups `{±1} × U^(f)`
-in rank two, where `(A : A²) = 4`; every other closed pro-`p` subgroup is realized in every even
-rank `n ≥ 2`. The pro-`p` hypothesis on `A` is used for odd `p`, where it places `A` inside the
-principal units `1 + pℤ_p`; every closed subgroup of `ℤ_2ˣ` is pro-`2`. -/
+The hypothesis $`(A : A^p) < p^n` excludes $`n = 0` and, at $`p = 2`, the subgroups
+$`\{\pm 1\} \times U^{(f)}` in rank two, where $`(A : A^2) = 4`; every other closed pro-{lean}`p`
+subgroup is realized in every even rank $`n \ge 2`. The pro-{lean}`p` hypothesis on {lean}`A` is
+used for odd {lean}`p`, where it places {lean}`A` inside the principal units $`1 + p\mathbb{Z}_p`;
+every closed subgroup of $`\mathbb{Z}_2^x` is pro-$`2`. -/
 theorem exists_isDemushkin_range_eq_of_even_of_lt {A : Subgroup ℤ_[p]ˣ}
     (hA : IsClosed (A : Set ℤ_[p]ˣ)) (hAp : IsProP p A) (hn : Even n)
     (hlt : profiniteIndex ((A.map (powMonoidHom p)).subgroupOf A) <
@@ -491,13 +512,13 @@ theorem exists_isDemushkin_range_eq_of_even_of_lt {A : Subgroup ℤ_[p]ˣ}
       hAp.le_unitsPrincipal_one hA'
     exact exists_isDemushkin_range_eq_unitsPrincipal_of_even hn hn0 hf fun h ↦ absurd h hp2
 
-/-- **The existence theorem of the classification of Demushkin groups, odd rank `n ≥ 3`** (Labute,
-Theorem 1; Serre, Theorem 3.2). For `n ≥ 3` odd and `2 ≤ f < ∞`, there is a Demushkin group of
-rank `n`, presented on `n` generators by the single relator
-`x₁² x₂^{2^f} (x₂, x₃) ⋯ (x_{n-1}, x_n)`, which has exactly one continuous character with the
-prescription property, and that character has image `{±1} × U^(f)`. For `f < 2` the image is all of
-`ℤ_2ˣ`, which is the case `f = 2`. Here `p = 2`, the only prime with Demushkin groups of odd
-rank. -/
+/-- *The existence theorem of the classification of Demushkin groups, odd rank $`n \ge 3`* (Labute,
+Theorem 1; Serre, Theorem 3.2). For $`n \ge 3` odd and $`2 \le f < \infty`, there is a Demushkin
+group of rank {lean}`n`, presented on {lean}`n` generators by the single relator
+$`x_1^2 x_2^{2^f} (x_2, x_3) \cdots (x_{n-1}, x_n)`, which has exactly one continuous character with
+the prescription property, and that character has image $`\{\pm 1\} \times U^{(f)}`. For $`f < 2`
+the image is all of $`\mathbb{Z}_2^x`, which is the case $`f = 2`. Here $`p = 2`, the only prime
+with Demushkin groups of odd rank. -/
 theorem exists_isDemushkin_range_eq_unitsPlusMinus_of_odd (hn : Odd n) (hn₃ : 3 ≤ n) {f : ℕ} :
     ∃ r : freeProP 2 (Fin n), ∃ hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r}),
       demushkinRank hG = n ∧
@@ -515,11 +536,12 @@ theorem exists_isDemushkin_range_eq_unitsPlusMinus_of_odd (hn : Odd n) (hn₃ : 
     fun _ hχ ↦ range_eq_unitsPlusMinus_of_hasPrescriptionProperty_demushkinWordTwoOdd hf hn
       (by omega) hχ⟩
 
-/-- **The existence theorem of the classification of Demushkin groups, odd rank at level `f = ∞`**
-(Labute, Theorem 1 and Remark 2; Serre, Theorem 3.2). For `n` odd, there is a Demushkin group of
-rank `n`, presented on `n` generators by the single relator `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)`, which
-has exactly one continuous character with the prescription property, and that character has image
-`{±1} = {±1} × U^(∞)`. Here `p = 2`, the only prime with Demushkin groups of odd rank. -/
+/-- *The existence theorem of the classification of Demushkin groups, odd rank at level
+$`f = \infty`* (Labute, Theorem 1 and Remark 2; Serre, Theorem 3.2). For {lean}`n` odd, there is a
+Demushkin group of rank {lean}`n`, presented on {lean}`n` generators by the single relator
+$`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)`, which has exactly one continuous character with the
+prescription property, and that character has image $`\{\pm 1\} = \{\pm 1\} \times U^{(\infty)}`.
+Here $`p = 2`, the only prime with Demushkin groups of odd rank. -/
 theorem exists_isDemushkin_range_eq_zpowers_neg_one_of_odd (hn : Odd n) :
     ∃ r : freeProP 2 (Fin n), ∃ hG : IsDemushkin 2 (presentedProP 2 (Fin n) {r}),
       demushkinRank hG = n ∧
@@ -531,11 +553,11 @@ theorem exists_isDemushkin_range_eq_zpowers_neg_one_of_odd (hn : Odd n) :
     existsUnique_hasPrescriptionProperty_presentedProP_demushkinWordTwoOddTop n hn,
     fun _ hχ ↦ range_eq_zpowers_neg_one_of_hasPrescriptionProperty_demushkinWordTwoOddTop hn hχ⟩
 
-/-- **The existence theorem of the classification of Demushkin groups, rank one** (Labute,
-Remark 2 (iii); NSW (3.9.10)). There is a Demushkin group of rank `1`, presented on one generator by
-the single relator `x₁²`, namely `ℤ/2`, which has exactly one continuous character with the
-prescription property, and that character has image `{±1}`. This is the instance `n = 1` of the
-odd-rank statement at level `f = ∞`, whose relator word reads `x₁²` at rank one. -/
+/-- *The existence theorem of the classification of Demushkin groups, rank one* (Labute, Remark 2
+(iii); NSW (3.9.10)). There is a Demushkin group of rank $`1`, presented on one generator by the
+single relator $`x_1^2`, namely $`\mathbb{Z}/2`, which has exactly one continuous character with the
+prescription property, and that character has image $`\{\pm 1\}`. This is the instance $`n = 1` of
+the odd-rank statement at level $`f = \infty`, whose relator word reads $`x_1^2` at rank one. -/
 theorem exists_isDemushkin_one_range_eq_zpowers_neg_one :
     ∃ r : freeProP 2 (Fin 1), ∃ hG : IsDemushkin 2 (presentedProP 2 (Fin 1) {r}),
       demushkinRank hG = 1 ∧
@@ -546,18 +568,18 @@ theorem exists_isDemushkin_one_range_eq_zpowers_neg_one :
 
 end Existence
 
-/-! ### The necessity half for `q ≠ 2` -/
+/-! ### The necessity half for $`q \ne 2` -/
 
 section Necessity
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- **The necessity half of the existence theorem for `q ≠ 2`** (Labute, Theorem 1). For a
-Demushkin group `G` of rank `n` with `q(G) ≠ 2`, the image `A` of its canonical character has
-`(A : A^p) < p ^ n`. Indeed `A` is trivial, with `(A : A^p) = 1`, or the principal unit group
-`1 + qℤ_p`, with `(A : A^p) = p`, while `n ≥ 2`. Together with the parity of the rank
-(`TauCeti.IsDemushkin.even_demushkinRank_of_demushkinQ_ne_two`), this places `(n, A)` in the first
-situation of the existence theorem. -/
+/-- *The necessity half of the existence theorem for $`q \ne 2`* (Labute, Theorem 1). For a
+Demushkin group {lean}`G` of rank $`n` with $`q(G) \ne 2`, the image $`A` of its canonical character
+has $`(A : A^p) < p^n`. Indeed $`A` is trivial, with $`(A : A^p) = 1`, or the principal unit group
+$`1 + q\mathbb{Z}_p`, with $`(A : A^p) = p`, while $`n \ge 2`. Together with the parity of the rank
+({name}`TauCeti.IsDemushkin.even_demushkinRank_of_demushkinQ_ne_two`), this places $`(n, A)` in the
+first situation of the existence theorem. -/
 theorem IsDemushkin.profiniteIndex_subgroupOf_map_powMonoidHom_range_lt_of_demushkinQ_ne_two
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     [TotallyDisconnectedSpace G] (hG : IsDemushkin p G) (hq2 : demushkinQ hG ≠ 2) :
@@ -588,15 +610,16 @@ theorem IsDemushkin.profiniteIndex_subgroupOf_map_powMonoidHom_range_lt_of_demus
       profiniteIndex_subgroupOf_map_powMonoidHom_unitsPrincipal hs hs₂]
     exact hlt le_rfl
 
-/-- **The existence theorem of the classification for `q ≠ 2`, as an equivalence** (Labute,
-Theorem 1 and Remark 2; Demushkin and Serre). Let `A ≤ ℤ_pˣ` be a closed pro-`p` subgroup,
-contained in `1 + 4ℤ_2` when `p = 2`; these are the possible images of the canonical characters of
-the Demushkin groups with `q ≠ 2`
-(`TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`). Then `(n, A)` is the pair of
-invariants of a Demushkin group, presented on `n` generators by one relator, exactly when `n` is
-even and `(A : A^p) < p ^ n`. Together with
-`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_of_range_demushkinCharacter_eq`, this classifies
-the Demushkin groups with `q ≠ 2` by their rank and the image of their canonical character. -/
+/-- *The existence theorem of the classification for $`q \ne 2`, as an equivalence* (Labute, Theorem
+1 and Remark 2; Demushkin and Serre). Let $`A \le \mathbb{Z}_p^x` be a closed pro-{lean}`p`
+subgroup, contained in $`1 + 4\mathbb{Z}_2` when $`p = 2`; these are the possible images of the
+canonical characters of the Demushkin groups with $`q \ne 2`
+({name}`TauCeti.demushkinQ_ne_two_iff_range_demushkinCharacter_le`). Then $`(n, A)` is the pair of
+invariants of a Demushkin group, presented on {lean}`n` generators by one relator, exactly when
+{lean}`n` is even and $`(A : A^p) < p^n`. Together with
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Uniqueness")}`TauCeti.IsDemushkin.nonempty_continuousMulEquiv_of_range_demushkinCharacter_eq`,
+this classifies the Demushkin groups with $`q \ne 2` by their rank and the image of their canonical
+character. -/
 theorem exists_isDemushkin_range_demushkinCharacter_eq_iff {n : ℕ} {A : Subgroup ℤ_[p]ˣ}
     (hA : IsClosed (A : Set ℤ_[p]ˣ)) (hAp : IsProP p A) (hA₂ : p = 2 → A ≤ unitsPrincipal p 2) :
     (∃ r : freeProP p (Fin n), ∃ hG : IsDemushkin p (presentedProP p (Fin n) {r}),

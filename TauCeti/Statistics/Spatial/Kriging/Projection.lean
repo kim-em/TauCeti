@@ -7,38 +7,44 @@ module
 
 public import TauCeti.Probability.Moments.Covariance.Basic
 public import TauCeti.Statistics.Spatial.Kriging.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Best affine prediction as an orthogonal projection
 
-Let `c + ∑ wᵢ Yᵢ` be an affine predictor of a square-integrable random variable `ψ` from finitely
-many square-integrable observations `Yᵢ` on a probability space. This file gives the geometric
-form of the characterization of best affine predictors (`TauCeti.IsBestAffinePredictor`): the
-predictor is best exactly when its error is uncorrelated with every observation and has mean
-zero, the variance of `ψ` then splits into the variance of the predictor and the mean squared
-error, best affine predictors depend linearly on the predictand, and in `L²(P)` the centred best
-affine predictor is the orthogonal projection of the centred predictand onto the span of the
-centred observations.
+Let $`c + \sum_i w_i Y_i` be an affine predictor of a square-integrable random variable $`\psi` from
+finitely many square-integrable observations $`Y_i` on a probability space. This file gives the
+geometric form of the characterization of best affine predictors
+({name}`TauCeti.IsBestAffinePredictor`): the predictor is best exactly when its error is
+uncorrelated with every observation and has mean zero, the variance of $`\psi` then splits into the
+variance of the predictor and the mean squared error, best affine predictors depend linearly on the
+predictand, and in $`L^2(P)` the centred best affine predictor is the orthogonal projection of the
+centred predictand onto the span of the centred observations.
 
 ## Main results
 
-* `TauCeti.covariance_sub_sub_sum_mul_eq_crossCov_sub`: the covariance of an observation `Z(xᵢ)`
-  with the error `ψ − c − ∑ wⱼ Yⱼ` is the entry `(𝐤 − 𝐊w)ᵢ`.
-* `TauCeti.isBestAffinePredictor_iff_cov_eq_zero`,
-  `TauCeti.isBestAffinePredictor_iff_cov_eq_zero_of_memLp`: orthogonality characterization.
-* `TauCeti.IsBestAffinePredictor.variance_eq_add`,
-  `TauCeti.IsBestAffinePredictor.variance_eq_add_of_memLp`: Pythagoras,
-  `Var ψ = Var(∑ wᵢ Yᵢ) + E(ψ − c − ∑ wᵢ Yᵢ)²`.
-* `TauCeti.IsBestAffinePredictor.add_smul`: linearity in the predictand, for a finite measure.
-* `TauCeti.starProjection_span_eq_of_isBestAffinePredictor`,
-  `TauCeti.starProjection_span_eq_of_isBestAffinePredictor_of_memLp`: the projection in `L²(P)`.
+* {forward}`TauCeti.covariance_sub_sub_sum_mul_eq_crossCov_sub`: the covariance of an observation
+  $`Z(x_i)` with the error $`\psi - c - \sum_j w_j Y_j` is the entry
+  $`(\mathbf{k} - \mathbf{K}w)_i`.
+* {forward}`TauCeti.isBestAffinePredictor_iff_cov_eq_zero`,
+  {forward}`TauCeti.isBestAffinePredictor_iff_cov_eq_zero_of_memLp`: orthogonality characterization.
+* {forward}`TauCeti.IsBestAffinePredictor.variance_eq_add`,
+  {forward}`TauCeti.IsBestAffinePredictor.variance_eq_add_of_memLp`: Pythagoras,
+  $`\operatorname{Var} \psi = \operatorname{Var}(\sum_i w_i Y_i) + E(\psi - c - \sum_i w_i Y_i)^2`.
+* {forward}`TauCeti.IsBestAffinePredictor.add_smul`: linearity in the predictand, for a finite
+  measure.
+* {forward}`TauCeti.starProjection_span_eq_of_isBestAffinePredictor`,
+  {forward}`TauCeti.starProjection_span_eq_of_isBestAffinePredictor_of_memLp`: the projection in
+  $`L^2(P)`.
 
-The forms without `_of_memLp` are stated for a second-order field `Z` observed at sites `x i`
-with predictand `Z x₀`; the others for arbitrary square-integrable `Y` and `ψ`.
+The forms without {lit}`_of_memLp` are stated for a second-order field $`Z` observed at sites
+$`x(i)` with predictand $`Z x_0`; the others for arbitrary square-integrable $`Y` and $`\psi`.
 
 ## References
 
-* M. L. Stein, *Interpolation of Spatial Data: Some Theory for Kriging*, Springer, 1999, §1.3,
+* M. L. Stein, _Interpolation of Spatial Data: Some Theory for Kriging_, Springer, 1999, §1.3,
   pp. 4–5.
 -/
 
@@ -76,8 +82,8 @@ private theorem IsBestAffinePredictor.add_smul_of_isProbabilityMeasure [IsProbab
       smul_eq_mul]
     ring
 
-/-- **Linearity in the predictand**: for a finite measure, best affine predictors of `ψ` and `ψ'`
-from the same observations combine to a best affine predictor of `a ψ + b ψ'`. -/
+/-- *Linearity in the predictand*: for a finite measure, best affine predictors of {lean}`ψ` and
+{lean}`ψ'` from the same observations combine to a best affine predictor of $`a \psi + b \psi'`. -/
 theorem IsBestAffinePredictor.add_smul [IsFiniteMeasure P] {Y : ι → Ω → ℝ}
     (hY : ∀ i, MemLp (Y i) 2 P) {ψ ψ' : Ω → ℝ} (hψ : MemLp ψ 2 P) (hψ' : MemLp ψ' 2 P)
     {c c' : ℝ} {w w' : ι → ℝ} (h : IsBestAffinePredictor P Y ψ c w)
@@ -98,7 +104,7 @@ theorem IsBestAffinePredictor.add_smul [IsFiniteMeasure P] {Y : ι → Ω → �
 variable [IsProbabilityMeasure P] {Z : T → Ω → ℝ} (x : ι → T) (x₀ : T)
 
 /-- The covariance of an observation with the error of an affine predictor is the corresponding
-entry of `𝐤 − 𝐊w`. -/
+entry of $`\mathbf{k} - \mathbf{K}w`. -/
 theorem covariance_sub_sub_sum_mul_eq_crossCov_sub (hZ : IsSecondOrderField Z P) (c : ℝ)
     (w : ι → ℝ) (i : ι) :
     cov[Z (x i), fun ω ↦ Z x₀ ω - c - ∑ j, w j * Z (x j) ω; P] =
@@ -107,9 +113,9 @@ theorem covariance_sub_sub_sum_mul_eq_crossCov_sub (hZ : IsSecondOrderField Z P)
     crossCov_apply, mulVec, dotProduct_comm, dotProduct]
   simp only [obsCov_apply]
 
-/-- **Orthogonality characterization of best affine predictors**: `c + ∑ wⱼ Z(xⱼ)` is a best
-affine predictor of `Z x₀` if and only if its error is uncorrelated with every observation and
-`c = m(x₀) − wᵀ𝐦`. -/
+/-- *Orthogonality characterization of best affine predictors*: $`c + \sum_j w_j Z(x_j)` is a best
+affine predictor of {lean}`Z x₀` if and only if its error is uncorrelated with every observation and
+$`c = m(x_0) - w^T\mathbf{m}`. -/
 theorem isBestAffinePredictor_iff_cov_eq_zero (hZ : IsSecondOrderField Z P) (c : ℝ)
     (w : ι → ℝ) :
     IsBestAffinePredictor P (fun i ↦ Z (x i)) (Z x₀) c w ↔
@@ -119,9 +125,9 @@ theorem isBestAffinePredictor_iff_cov_eq_zero (hZ : IsSecondOrderField Z P) (c :
   refine and_congr_left fun _ ↦ forall_congr' fun i ↦ ?_
   rw [covariance_sub_sub_sum_mul_eq_crossCov_sub x x₀ hZ, sub_eq_zero, eq_comm]
 
-/-- **Orthogonality characterization of best affine predictors** for arbitrary square-integrable
-observations `Y` and predictand `ψ`: `c + ∑ wⱼ Yⱼ` is best if and only if its error is
-uncorrelated with every `Yᵢ` and `c = E ψ − ∑ wᵢ E Yᵢ`. -/
+/-- *Orthogonality characterization of best affine predictors* for arbitrary square-integrable
+observations {lean}`Y` and predictand {lean}`ψ`: $`c + \sum_j w_j Y_j` is best if and only if its
+error is uncorrelated with every $`Y_i` and $`c = E \psi - \sum_i w_i E Y_i`. -/
 theorem isBestAffinePredictor_iff_cov_eq_zero_of_memLp {Y : ι → Ω → ℝ}
     (hY : ∀ i, MemLp (Y i) 2 P) {ψ : Ω → ℝ} (hψ : MemLp ψ 2 P) (c : ℝ) (w : ι → ℝ) :
     IsBestAffinePredictor P Y ψ c w ↔
@@ -132,8 +138,9 @@ theorem isBestAffinePredictor_iff_cov_eq_zero_of_memLp {Y : ι → Ω → ℝ}
   isBestAffinePredictor_iff_cov_eq_zero Sum.inl (Sum.inr ())
     ((isSecondOrderField_iff.2 hY).sumElim (isSecondOrderField_iff.2 fun _ : Unit ↦ hψ)) c w
 
-/-- **Pythagoras for best affine prediction**: for a best affine predictor `c + ∑ wᵢ Z(xᵢ)` of
-`Z x₀`, the variance of `Z x₀` is the variance of the predictor plus the mean squared error. -/
+/-- *Pythagoras for best affine prediction*: for a best affine predictor $`c + \sum_i w_i Z(x_i)` of
+{lean}`Z x₀`, the variance of {lean}`Z x₀` is the variance of the predictor plus the mean squared
+error. -/
 theorem IsBestAffinePredictor.variance_eq_add (hZ : IsSecondOrderField Z P) {c : ℝ}
     {w : ι → ℝ} (h : IsBestAffinePredictor P (fun i ↦ Z (x i)) (Z x₀) c w) :
     Var[Z x₀; P] = Var[fun ω ↦ ∑ i, w i * Z (x i) ω; P] +
@@ -142,8 +149,8 @@ theorem IsBestAffinePredictor.variance_eq_add (hZ : IsSecondOrderField Z P) {c :
   rw [affineMSE_eq_sub_of_obsCov_mulVec_eq x x₀ hZ hw, ← dotProduct_obsCov_mulVec hZ, hw,
     add_sub_cancel]
 
-/-- **Pythagoras for best affine prediction**, for arbitrary square-integrable observations `Y`
-and predictand `ψ`. -/
+/-- *Pythagoras for best affine prediction*, for arbitrary square-integrable observations {lean}`Y`
+and predictand {lean}`ψ`. -/
 theorem IsBestAffinePredictor.variance_eq_add_of_memLp {Y : ι → Ω → ℝ}
     (hY : ∀ i, MemLp (Y i) 2 P) {ψ : Ω → ℝ} (hψ : MemLp ψ 2 P) {c : ℝ} {w : ι → ℝ}
     (h : IsBestAffinePredictor P Y ψ c w) :
@@ -153,10 +160,10 @@ theorem IsBestAffinePredictor.variance_eq_add_of_memLp {Y : ι → Ω → ℝ}
   IsBestAffinePredictor.variance_eq_add Sum.inl (Sum.inr ())
     ((isSecondOrderField_iff.2 hY).sumElim (isSecondOrderField_iff.2 fun _ : Unit ↦ hψ)) h
 
-/-- **The best affine predictor is an orthogonal projection**, for arbitrary square-integrable
-observations `Y` and predictand `ψ`: in `L²(P)`, the projection of the centred predictand
-`ψ − E ψ` onto the span of the centred observations `Yᵢ − E Yᵢ` is the centred best affine
-predictor `∑ wᵢ (Yᵢ − E Yᵢ)`. -/
+/-- *The best affine predictor is an orthogonal projection*, for arbitrary square-integrable
+observations {lean}`Y` and predictand {lean}`ψ`: in $`L^2(P)`, the projection of the centred
+predictand $`\psi - E \psi` onto the span of the centred observations $`Y_i - E Y_i` is the centred
+best affine predictor $`\sum_i w_i (Y_i - E Y_i)`. -/
 theorem starProjection_span_eq_of_isBestAffinePredictor_of_memLp {Y : ι → Ω → ℝ}
     (hY : ∀ i, MemLp (Y i) 2 P) {ψ : Ω → ℝ} (hψ : MemLp ψ 2 P) {c : ℝ} {w : ι → ℝ}
     (h : IsBestAffinePredictor P Y ψ c w) :
@@ -180,10 +187,10 @@ theorem starProjection_span_eq_of_isBestAffinePredictor_of_memLp {Y : ι → Ω 
     simp only [inner_smul_left, inner_toLp_sub_integral (hY _) (hY j), conj_trivial]
     rw [hj, sub_self, mul_zero]
 
-/-- **The best affine predictor is an orthogonal projection**: in `L²(P)`, the projection of the
-centred predictand `Z(x₀) − m(x₀)` onto the span of the centred observations `Z(xᵢ) − m(xᵢ)` is
-the centred best affine predictor `∑ wᵢ (Z(xᵢ) − m(xᵢ))`. The span is the range of
-`Fintype.linearCombination`. -/
+/-- *The best affine predictor is an orthogonal projection*: in $`L^2(P)`, the projection of the
+centred predictand $`Z(x_0) - m(x_0)` onto the span of the centred observations $`Z(x_i) - m(x_i)`
+is the centred best affine predictor $`\sum_i w_i (Z(x_i) - m(x_i))`. The span is the range of
+{name}`Fintype.linearCombination`. -/
 theorem starProjection_span_eq_of_isBestAffinePredictor (hZ : IsSecondOrderField Z P) {c : ℝ}
     {w : ι → ℝ} (h : IsBestAffinePredictor P (fun i ↦ Z (x i)) (Z x₀) c w) :
     let e : T → Lp ℝ 2 P := fun t ↦ ((hZ.memLp t).sub (memLp_const P[Z t])).toLp

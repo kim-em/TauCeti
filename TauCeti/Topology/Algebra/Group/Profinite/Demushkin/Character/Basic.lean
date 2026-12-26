@@ -16,57 +16,62 @@ import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.NumberTheory.Padics.Matrix
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.CrossedHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical character of a Demushkin group
 
-A Demushkin group `G` has exactly one continuous character `χ : G → ℤ_pˣ` with Labute's prescription
-property (`TauCeti.HasPrescriptionProperty`): every reduction `H¹(G, I(χ)/pⁱ) → H¹(G, I(χ)/p)` of
-the twisted coefficients is surjective (Labute, Theorem 4). This file proves that theorem and
-defines the character, `TauCeti.demushkinCharacter`, the *canonical character* or *orientation*
-of `G`, whose image is the second invariant of the classification of Demushkin groups.
+A Demushkin group $`G` has exactly one continuous character $`\chi : G \to \mathbb{Z}_p^x` with
+Labute's prescription property ({name}`TauCeti.HasPrescriptionProperty`): every reduction
+$`H^1(G, I(\chi)/p^i) \to H^1(G, I(\chi)/p)` of the twisted coefficients is surjective (Labute,
+Theorem 4). This file proves that theorem and defines the character,
+{forward}`TauCeti.demushkinCharacter`, the _canonical character_ or _orientation_ of $`G`, whose
+image is the second invariant of the classification of Demushkin groups.
 
-Write `G = ⟨x₁, …, x_n ∣ r⟩` with `r ∈ Φ(F)` in the free pro-`p` group `F`. A continuous character
-`χ` of `G` is determined by its values `u_i = χ(x_i)`, which are principal units `1 + pℤ_p`, and by
-the relator criterion
-(`TauCeti.presentedProP.hasPrescriptionProperty_iff_forall_isCrossedHom_eq_zero`) it has the
-prescription property exactly when every continuous crossed homomorphism `F → ℤ_p` for the induced
-character of `F` vanishes at `r`. The existence and uniqueness theorem holds for every
-one-relator pro-`p` group whose relator has nondegenerate degree-one form
-(`TauCeti.freeProP.degreeOneForm`), a condition every Demushkin group satisfies
-(`TauCeti.IsDemushkin.nondegenerate_degreeOneForm`); it needs no normal form of the relator and is
-uniform in `p`.
+Write $`G = \langle x_1, \ldots, x_n \mid r\rangle` with $`r \in \Phi(F)` in the free pro-$`p` group
+$`F`. A continuous character $`\chi` of $`G` is determined by its values $`u_i = \chi(x_i)`, which
+are principal units $`1 + p\mathbb{Z}_p`, and by the relator criterion
+({name}`TauCeti.presentedProP.hasPrescriptionProperty_iff_forall_isCrossedHom_eq_zero`) it has the
+prescription property exactly when every continuous crossed homomorphism $`F \to \mathbb{Z}_p` for
+the induced character of $`F` vanishes at $`r`. The existence and uniqueness theorem holds for every
+one-relator pro-$`p` group whose relator has nondegenerate degree-one form
+({name}`TauCeti.freeProP.degreeOneForm`), a condition every Demushkin group satisfies
+({name}`TauCeti.IsDemushkin.nondegenerate_degreeOneForm`); it needs no normal form of the relator
+and is uniform in $`p`.
 
 ## Main definitions
 
-* `TauCeti.demushkinCharacter`: the canonical character of a Demushkin group.
+* {forward}`TauCeti.demushkinCharacter`: the canonical character of a Demushkin group.
 
 ## Main results
 
-* `TauCeti.existsUnique_hasPrescriptionProperty_presentedProP_of_nondegenerate`: a one-relator
-  pro-`p` group whose relator has nondegenerate degree-one form has exactly one continuous
-  character with the prescription property.
-* `TauCeti.IsDemushkin.existsUnique_hasPrescriptionProperty`: Labute's Theorem 4, existence and
-  uniqueness of the canonical character of a Demushkin group.
-* `TauCeti.hasPrescriptionProperty_demushkinCharacter`,
-  `TauCeti.HasPrescriptionProperty.eq_demushkinCharacter`,
-  `TauCeti.hasPrescriptionProperty_iff_eq_demushkinCharacter`: the canonical character has the
-  prescription property, and it is the only character that does.
-* `TauCeti.demushkinCharacter_of_equiv`, `TauCeti.range_demushkinCharacter_of_equiv`: the
-  canonical character, and its image, are invariant under topological isomorphism, across
-  universes.
-* `TauCeti.range_demushkinCharacter_eq_of_equiv`: the image of the canonical character of `G` is
-  `A` as soon as `G` is isomorphic to a group all of whose characters with the prescription property
-  have image `A`; this reads the image table of the normal forms on the canonical character.
-* `TauCeti.isClosed_range_demushkinCharacter`: the image of the canonical character is a closed
-  subgroup of `ℤ_pˣ`, contained in the principal units
-  (`TauCeti.demushkinCharacter_apply_mem_unitsPrincipal_one`).
+* {forward}`TauCeti.existsUnique_hasPrescriptionProperty_presentedProP_of_nondegenerate`: a
+  one-relator pro-$`p` group whose relator has nondegenerate degree-one form has exactly one
+  continuous character with the prescription property.
+* {forward}`TauCeti.IsDemushkin.existsUnique_hasPrescriptionProperty`: Labute's Theorem 4, existence
+  and uniqueness of the canonical character of a Demushkin group.
+* {forward}`TauCeti.hasPrescriptionProperty_demushkinCharacter`,
+  {forward}`TauCeti.HasPrescriptionProperty.eq_demushkinCharacter`,
+  {forward}`TauCeti.hasPrescriptionProperty_iff_eq_demushkinCharacter`: the canonical character has
+  the prescription property, and it is the only character that does.
+* {forward}`TauCeti.demushkinCharacter_of_equiv`,
+  {forward}`TauCeti.range_demushkinCharacter_of_equiv`: the canonical character, and its image, are
+  invariant under topological isomorphism, across universes.
+* {forward}`TauCeti.range_demushkinCharacter_eq_of_equiv`: the image of the canonical character of
+  $`G` is $`A` as soon as $`G` is isomorphic to a group all of whose characters with the
+  prescription property have image $`A`; this reads the image table of the normal forms on the
+  canonical character.
+* {forward}`TauCeti.isClosed_range_demushkinCharacter`: the image of the canonical character is a
+  closed subgroup of $`\mathbb{Z}_p^x`, contained in the principal units
+  ({forward}`TauCeti.demushkinCharacter_apply_mem_unitsPrincipal_one`).
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2,
   Proposition 6 and Theorem 4.
-* J.-P. Serre, *Structure de certains pro-p-groupes*, Séminaire Bourbaki 252 (1962/63).
+* J.-P. Serre, _Structure de certains pro-p-groupes_, Séminaire Bourbaki 252 (1962/63).
 -/
 
 public section
@@ -83,9 +88,9 @@ attribute [local instance 2000] Ring.toAddCommGroup
 
 variable {p : ℕ} [Fact p.Prime] {X : Type u}
 
-/-- **Newton's method for the relator.** Under a nondegenerate degree-one form, there is exactly
-one continuous character of the free pro-`p` group, trivial modulo `p` on the generators, whose
-Kronecker crossed homomorphisms all vanish at the relator. -/
+/-- *Newton's method for the relator.* Under a nondegenerate degree-one form, there is exactly one
+continuous character of the free pro-{lean}`p` group, trivial modulo {lean}`p` on the generators,
+whose Kronecker crossed homomorphisms all vanish at the relator. -/
 private theorem existsUnique_character_forall_crossedHom_single_eq_zero [Finite X] [DecidableEq X]
     {r : freeProP p X}
     (hr : r ∈ proPFrattini p (freeProP p X))
@@ -149,14 +154,16 @@ section Presented
 
 variable [Finite X] {r : freeProP p X}
 
-/-- **A one-relator pro-`p` group whose relator has nondegenerate degree-one form has exactly one
-continuous character with the prescription property** (Labute, Theorem 4, without normal forms).
-Let `F` be the free pro-`p` group on a finite type `X` and `r ∈ Φ(F)` a relator whose class in
-`gr_1(F)` has nondegenerate degree-one form. Then the presented group `⟨X ∣ r⟩` has exactly one
-continuous character `χ : ⟨X ∣ r⟩ → ℤ_pˣ` with the prescription property, that is, exactly one
-continuous character for which every continuous crossed homomorphism `F → ℤ_p` for the induced
-character of `F` vanishes at `r` (the relator criterion,
-`TauCeti.presentedProP.hasPrescriptionProperty_iff_forall_isCrossedHom_eq_zero`). -/
+/-- *A one-relator pro-{lean}`p` group whose relator has nondegenerate degree-one form has exactly
+one continuous character with the prescription property* (Labute, Theorem 4, without normal forms).
+Let $`F` be the free pro-{lean}`p` group on a finite type {lean}`X` and $`r \in \Phi(F)` a relator
+whose class in $`gr_1(F)` has nondegenerate degree-one form. Then the presented group
+$`\langle X \mid r\rangle` has exactly one continuous character
+$`\chi : \langle X \mid r\rangle \to \mathbb{Z}_p^x` with the prescription property, that is,
+exactly one continuous character for which every continuous crossed homomorphism
+$`F \to \mathbb{Z}_p` for the induced character of $`F` vanishes at {lean}`r` (the relator
+criterion, {name}`TauCeti.presentedProP.hasPrescriptionProperty_iff_forall_isCrossedHom_eq_zero`).
+-/
 theorem existsUnique_hasPrescriptionProperty_presentedProP_of_nondegenerate
     (hr : r ∈ proPFrattini p (freeProP p X))
     (hnd : (degreeOneForm (gradedMk p (freeProP p X) 1
@@ -202,8 +209,8 @@ variable {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Com
   [TotallyDisconnectedSpace G] (hG : IsDemushkin p G)
 include hG
 
-/-- **Labute's Theorem 4: a Demushkin group has exactly one continuous character with the
-prescription property.** -/
+/-- *Labute's Theorem 4: a Demushkin group has exactly one continuous character with the
+prescription property.* -/
 theorem IsDemushkin.existsUnique_hasPrescriptionProperty :
     ∃! χ : G →ₜ* ℤ_[p]ˣ, HasPrescriptionProperty χ := by
   obtain ⟨r, hr, ⟨e⟩⟩ := hG.exists_mem_proPFrattini_continuousMulEquiv_presentedProP
@@ -217,8 +224,8 @@ theorem IsDemushkin.existsUnique_hasPrescriptionProperty :
   have := DFunLike.congr_fun h (e.symm g)
   simpa using this
 
-/-- **The canonical character (orientation) of a Demushkin group**: the unique continuous
-character `χ : G → ℤ_pˣ` with the prescription property (Labute, Theorem 4). Its image is the
+/-- *The canonical character (orientation) of a Demushkin group*: the unique continuous character
+$`\chi : G \to \mathbb{Z}_p^x` with the prescription property (Labute, Theorem 4). Its image is the
 invariant that, together with the rank, classifies Demushkin groups. -/
 noncomputable def demushkinCharacter : G →ₜ* ℤ_[p]ˣ :=
   hG.existsUnique_hasPrescriptionProperty.exists.choose
@@ -228,7 +235,7 @@ theorem hasPrescriptionProperty_demushkinCharacter :
     HasPrescriptionProperty (demushkinCharacter hG) :=
   hG.existsUnique_hasPrescriptionProperty.exists.choose_spec
 
-/-- **The canonical character is the only continuous character with the prescription property.**
+/-- *The canonical character is the only continuous character with the prescription property.*
 This is the uniqueness half of Labute's Theorem 4 and the normalization consumed by the marked
 classification. -/
 theorem HasPrescriptionProperty.eq_demushkinCharacter {χ : G →ₜ* ℤ_[p]ˣ}
@@ -242,12 +249,12 @@ theorem hasPrescriptionProperty_iff_eq_demushkinCharacter (χ : G →ₜ* ℤ_[p
     HasPrescriptionProperty χ ↔ χ = demushkinCharacter hG :=
   ⟨fun h ↦ h.eq_demushkinCharacter hG, fun h ↦ h ▸ hasPrescriptionProperty_demushkinCharacter hG⟩
 
-/-- The canonical character takes values in the principal units `1 + pℤ_p`. -/
+/-- The canonical character takes values in the principal units $`1 + p\mathbb{Z}_p`. -/
 theorem demushkinCharacter_apply_mem_unitsPrincipal_one (g : G) :
     demushkinCharacter hG g ∈ unitsPrincipal p 1 :=
   hG.isProP.mem_unitsPrincipal_one _ g
 
-/-- **The image of the canonical character is closed**: it is the image of a compact group under
+/-- *The image of the canonical character is closed*: it is the image of a compact group under
 a continuous map. -/
 theorem isClosed_range_demushkinCharacter :
     IsClosed ((demushkinCharacter hG).toMonoidHom.range : Set ℤ_[p]ˣ) := by
@@ -256,19 +263,19 @@ theorem isClosed_range_demushkinCharacter :
 
 variable {H : Type w} [Group H] [TopologicalSpace H]
 
-/-- Pulling the canonical character back along a topological group isomorphism `e : H ≃ₜ* G` does
-not change its image. The group `H` may live in any universe and need not be known to be
+/-- Pulling the canonical character back along a topological group isomorphism {lean}`e : H ≃ₜ* G`
+does not change its image. The group {lean}`H` may live in any universe and need not be known to be
 Demushkin. -/
 theorem range_demushkinCharacter_comp_equiv (e : H ≃ₜ* G) :
     ((demushkinCharacter hG).comp e.toContinuousMonoidHom).toMonoidHom.range =
       (demushkinCharacter hG).toMonoidHom.range :=
   MonoidHom.range_comp_of_surjective _ _ e.surjective
 
-/-- **The image of the canonical character, read through an isomorphism**: if `e : G ≃ₜ* H` and
-every continuous character of `H` with the prescription property has image `A`, then the canonical
-character of `G` has image `A`. This is how the image table of the normal forms, stated for any
-character with the prescription property of the presented group, is read on the canonical
-character of a Demushkin group isomorphic to that presented group. -/
+/-- *The image of the canonical character, read through an isomorphism*: if {lean}`e : G ≃ₜ* H` and
+every continuous character of {lean}`H` with the prescription property has image {lean}`A`, then the
+canonical character of {lean}`G` has image {lean}`A`. This is how the image table of the normal
+forms, stated for any character with the prescription property of the presented group, is read on
+the canonical character of a Demushkin group isomorphic to that presented group. -/
 theorem range_demushkinCharacter_eq_of_equiv (e : G ≃ₜ* H) {A : Subgroup ℤ_[p]ˣ}
     (hA : ∀ χ : H →ₜ* ℤ_[p]ˣ, HasPrescriptionProperty χ → χ.toMonoidHom.range = A) :
     (demushkinCharacter hG).toMonoidHom.range = A := by
@@ -278,15 +285,15 @@ theorem range_demushkinCharacter_eq_of_equiv (e : G ≃ₜ* H) {A : Subgroup ℤ
 variable [IsTopologicalGroup H] [CompactSpace H] [TotallyDisconnectedSpace H]
   (hH : IsDemushkin p H)
 
-/-- **The canonical character is invariant under topological isomorphism**: along `e : G ≃ₜ* H`,
-the canonical character of `H` is the canonical character of `G` pulled back along `e⁻¹`. The two
-groups may live in different universes. -/
+/-- *The canonical character is invariant under topological isomorphism*: along {lean}`e : G ≃ₜ* H`,
+the canonical character of {lean}`H` is the canonical character of {lean}`G` pulled back along
+$`e^{-1}`. The two groups may live in different universes. -/
 theorem demushkinCharacter_of_equiv (e : G ≃ₜ* H) :
     demushkinCharacter hH = (demushkinCharacter hG).comp e.symm.toContinuousMonoidHom :=
   (((hasPrescriptionProperty_demushkinCharacter hG).comp_equiv (e := e.symm)).eq_demushkinCharacter
     hH).symm
 
-/-- **The image of the canonical character is invariant under topological isomorphism.** -/
+/-- *The image of the canonical character is invariant under topological isomorphism.* -/
 theorem range_demushkinCharacter_of_equiv (e : G ≃ₜ* H) :
     (demushkinCharacter hH).toMonoidHom.range = (demushkinCharacter hG).toMonoidHom.range := by
   rw [demushkinCharacter_of_equiv hG hH e]

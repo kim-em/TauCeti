@@ -7,20 +7,25 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.ScalarTrace.RealPower
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of the real powers of `g† g`
+# Continuity of the real powers of $`g^\dagger g`
 
-Let `Q` be a real quadratic form with a real orthonormal basis `b`, and `e_s` the ordered-product
-basis of the complexified Clifford algebra `Cℓ(ℂ ⊗ V, Q_ℂ)` for `1 ⊗ b`. For a unit `g` the matrix
-of `g† g` in the basis `e_s` is strictly positive, where `g† = complexConj (reverse g)`, so its real
-powers `(g† g) ^ t` are defined through `Algebra.leftMulMatrixRpow`. This file proves that they are
-jointly continuous in the unit `g` and the exponent `t`, for the module topology.
+Let $`Q` be a real quadratic form with a real orthonormal basis $`b`, and $`e_s` the ordered-product
+basis of the complexified Clifford algebra $`C\ell(\mathbb{C} \otimes V, Q_{\mathbb{C}})` for
+$`1 \otimes b`. For a unit $`g` the matrix of $`g^\dagger g` in the basis $`e_s` is strictly
+positive, where $`g^\dagger = \operatorname{complexConj}(\operatorname{reverse}(g))`, with
+{name}`CliffordAlgebra.complexConj` and {name}`CliffordAlgebra.reverse`, so its real powers
+$`(g^\dagger g)^t` are defined through {name}`Algebra.leftMulMatrixRpow`. This file proves that they
+are jointly continuous in the unit $`g` and the exponent $`t`, for the module topology.
 
 ## Main results
 
-* `CliffordAlgebra.continuousOn_leftMulMatrixRpow_complexConj_reverse_mul_self`: the real powers
-  `(g† g) ^ t` are jointly continuous in the unit `g` and the exponent `t`.
+* {forward}`CliffordAlgebra.continuousOn_leftMulMatrixRpow_complexConj_reverse_mul_self`: the real
+  powers $`(g^\dagger g)^t` are jointly continuous in the unit $`g` and the exponent $`t`.
 -/
 
 public section
@@ -32,9 +37,10 @@ namespace CliffordAlgebra
 variable {V I : Type*} [AddCommGroup V] [Module ℝ V] [LinearOrder I] [Fintype I]
   {Q : QuadraticForm ℝ V} {b : Module.Basis I ℝ V}
 
-/-- **The real powers of `g† g` are jointly continuous** in the unit `g` and the exponent `t`, where
-`g† = complexConj (reverse g)` and the powers are taken through the matrix of `g† * g` in the
-ordered-product basis of a real orthonormal basis. -/
+/-- *The real powers of $`g^\dagger g` are jointly continuous* in the unit $`g` and the exponent
+$`t`, where $`g^\dagger = \operatorname{complexConj}(\operatorname{reverse}(g))` and the powers are
+taken through the matrix of $`g^\dagger * g` in the ordered-product basis of a real orthonormal
+basis. -/
 theorem continuousOn_leftMulMatrixRpow_complexConj_reverse_mul_self
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, Q (b i) = 1) :
     ContinuousOn (fun p : CliffordAlgebra (Q.baseChange ℂ) × ℝ ↦

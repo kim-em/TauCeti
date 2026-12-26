@@ -9,24 +9,27 @@ public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Torsor.Basic
 public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous parametrizations of two affine rays
 
-Two rays from a point `z` along directions on which a linear functional `ℓ` takes opposite
-signs form the range of a continuous section of the coordinate `y ↦ ℓ (y -ᵥ z)`. The section
-uses one direction for negative parameters and the other for positive parameters. This gives a
-graph description of two rays meeting at a vertex, used to construct local charts for polygonal
-curves.
+Two rays from a point $`z` along directions on which a linear functional $`\mathcal{l}` takes
+opposite signs form the range of a continuous section of the coordinate
+$`y \mapsto \ell(y -_{\mathrm{v}} z)`. The section uses one direction for negative parameters and
+the other for positive parameters. This gives a graph description of two rays meeting at a vertex,
+used to construct local charts for polygonal curves.
 
 The scalars form any linearly ordered field with an order-closed topology and continuous
-multiplication, such as `ℝ`. No norm or continuity of `ℓ` is needed: continuity of scalar
-multiplication and the affine action suffices.
+multiplication, such as $`\mathbb{R}`. No norm or continuity of $`\mathcal{l}` is needed: continuity
+of scalar multiplication and the affine action suffices.
 
 ## Main results
 
-* `LinearMap.exists_continuous_range_eq_rays`: two rays with opposite signs under `ℓ` are the
-  range of a continuous section of `y ↦ ℓ (y -ᵥ z)`.
+* {forward}`LinearMap.exists_continuous_range_eq_rays`: two rays with opposite signs under
+  $`\mathcal{l}` are the range of a continuous section of $`y \mapsto \ell(y -_{\mathrm{v}} z)`.
 -/
 
 public section
@@ -37,9 +40,10 @@ variable {𝕜 V P : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing
   [OrderClosedTopology 𝕜] [ContinuousMul 𝕜] [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V]
   [ContinuousSMul 𝕜 V] [AddTorsor V P] [TopologicalSpace P] [ContinuousVAdd V P]
 
-/-- If `ℓ d₁ < 0 < ℓ d₂`, the union of the rays from `z` along `d₁` and along `d₂` is the range of
-a continuous map `g` with `ℓ (g s -ᵥ z) = s`: it runs out along `d₁` for negative parameters and
-along `d₂` for positive ones. -/
+/-- If $`\mathcal{l} d_1 < 0 < \mathcal{l} d_2`, the union of the rays from {lean}`z` along
+{lean}`d₁` and along {lean}`d₂` is the range of a continuous map $`g` with
+$`\ell(g(s) -_{\mathrm{v}} z) = s`: it runs out along {lean}`d₁` for negative parameters and along
+{lean}`d₂` for positive ones. -/
 theorem exists_continuous_range_eq_rays (ℓ : V →ₗ[𝕜] 𝕜) {d₁ d₂ : V} (h₁ : ℓ d₁ < 0)
     (h₂ : 0 < ℓ d₂) (z : P) : ∃ g : 𝕜 → P, Continuous g ∧ (∀ s, ℓ (g s -ᵥ z) = s) ∧
       ∀ y, y ∈ Set.range g ↔

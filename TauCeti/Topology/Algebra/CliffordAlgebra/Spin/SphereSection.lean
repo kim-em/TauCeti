@@ -9,43 +9,46 @@ public import Mathlib.Analysis.Real.Sqrt
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.ReflectionPair
 public import TauCeti.Topology.Algebra.CliffordAlgebra.RealForm
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A local section of the compact Spin sphere action
 
-Let `e` be the last coordinate unit vector. On the unit level of the positive-definite real
-Clifford form, away from `-e`, the normalized vector
+Let $`e` be the last coordinate unit vector. On the unit level of the positive-definite real
+Clifford form, away from $`-e`, the normalized vector
 
-`u(x) = (sqrt (Q (e + x)))⁻¹ • (e + x)`
+$`u(x) = \left(\sqrt{Q(e + x)}\right)^{-1} \cdot (e + x)`
 
-has quadratic norm one. The reflection-pair lift `u(x) * e` belongs to `Spin(n + 1)` and sends
-`e` to `x`: reflection in `e` first sends `e` to `-e`, and reflection in `e + x` then sends
-`-e` to `x`.
+has quadratic norm one. The reflection-pair lift $`u(x) \cdot e` belongs to
+$`\operatorname{Spin}(n + 1)` and sends $`e` to $`x`: reflection in $`e` first sends $`e` to $`-e`,
+and reflection in $`e + x` then sends $`-e` to $`x`.
 
 This file packages that lift as a function on the unit level, totalized by the identity at the
 excluded antipode. The punctured neighborhood is open, the lift is continuous there, and its
-action on `e` is the identity map of the neighborhood. These are the local-section data used in
+action on $`e` is the identity map of the neighborhood. These are the local-section data used in
 sphere bundle charts for compact Spin groups; no global transitivity or bundle statement is made
 here.
 
 ## Main declarations
 
-* `TauCeti.realCliffordSpinLastUnitNeighborhood` is the unit level away from the antipode
+* {forward}`TauCeti.realCliffordSpinLastUnitNeighborhood` is the unit level away from the antipode
   of the last coordinate vector.
-* `TauCeti.realCliffordSpinLastLocalSectionDirection` is the normalized direction used by
+* {forward}`TauCeti.realCliffordSpinLastLocalSectionDirection` is the normalized direction used by
   the lift.
-* `TauCeti.realCliffordSpinLastLocalSection` is the normalized reflection-pair lift.
-* `TauCeti.realCliffordSpinLastLocalSection_eq_one_of_not_mem` gives its totalized value at the
-  excluded antipode.
-* `TauCeti.realCliffordSpinLastLocalSection_apply` evaluates the lift on its neighborhood.
-* `TauCeti.continuousOn_realCliffordSpinLastLocalSection` proves its continuity on the
+* {forward}`TauCeti.realCliffordSpinLastLocalSection` is the normalized reflection-pair lift.
+* {forward}`TauCeti.realCliffordSpinLastLocalSection_eq_one_of_not_mem` gives its totalized value at
+  the excluded antipode.
+* {forward}`TauCeti.realCliffordSpinLastLocalSection_apply` evaluates the lift on its neighborhood.
+* {forward}`TauCeti.continuousOn_realCliffordSpinLastLocalSection` proves its continuity on the
   neighborhood.
-* `TauCeti.realCliffordSpinLastLocalSection_action` proves that the lift carries the last
+* {forward}`TauCeti.realCliffordSpinLastLocalSection_action` proves that the lift carries the last
   coordinate vector to the prescribed unit vector.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section
@@ -64,8 +67,8 @@ private abbrev compactUnitLevel (n : ℕ) :=
 private def lastUnitVector (n : ℕ) : Fin (n + 1) → ℝ :=
   Pi.single (Fin.last n) 1
 
-/-- The unit level of `realCliffordForm (n + 1) 0` with the antipode of the last coordinate unit
-vector removed. -/
+/-- The unit level of {lean}`realCliffordForm (n + 1) 0` with the antipode of the last coordinate
+unit vector removed. -/
 def realCliffordSpinLastUnitNeighborhood (n : ℕ) :
     Set {x : Fin (n + 1) → ℝ // realCliffordForm (n + 1) 0 x = 1} :=
   {x | x.val ≠ -(lastUnitVector n)}
