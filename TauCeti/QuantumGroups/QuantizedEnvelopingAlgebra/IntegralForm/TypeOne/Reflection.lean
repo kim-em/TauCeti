@@ -7,7 +7,9 @@ module
 
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.IntegralForm.TypeOne.DividedPower
 import Mathlib.Algebra.FiniteSupport.Basic
-import TauCeti.LinearAlgebra.LinearMap.PointwiseFinsum
+import TauCeti.Algebra.BigOperators.Finprod
+import TauCeti.Algebra.FiniteSupport.Basic
+import TauCeti.Algebra.Module.LinearMap.BigOperators
 import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.IntegralForm.Specialization.DividedPower
 import TauCeti.QuantumGroups.QuantumInteger.Laurent.Binomial
 
@@ -188,7 +190,8 @@ private noncomputable def nilpotentSum (s : k) (n : ℕ) (f e : ℕ → V →ₗ
     (he : ∀ x, ∃ B, ∀ r, B ≤ r → e r x = 0) : V →ₗ[k] V :=
   LinearMap.pointwiseFinsum (fun c => s ^ c • f (n + c) ∘ₗ e c) fun x =>
     .fun_smul_right (fun c => s ^ c) <|
-      .map_apply (fun c => f (n + c)) (.of_forall_ge_eq_zero (he x))
+      .map_apply (fun c => f (n + c)) <|
+        (he x).elim fun B hB => hasFiniteSupport_of_forall_eq_zero B hB
 
 private theorem nilpotentSum_apply (s : k) (n : ℕ) (f e : ℕ → V →ₗ[k] V)
     (he : ∀ x, ∃ B, ∀ r, B ≤ r → e r x = 0) (x : V) :
