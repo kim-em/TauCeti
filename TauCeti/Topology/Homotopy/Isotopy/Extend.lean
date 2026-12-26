@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
 import TauCeti.Topology.Homeomorph.Extend
 
+set_option doc.verso true
+
 /-!
 # Extension of supported ambient isotopies
 

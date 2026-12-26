@@ -11,31 +11,35 @@ public import TauCeti.Topology.Homotopy.MappingPath.Fiber
 public import TauCeti.Topology.Homotopy.MappingPath.LiftingFunction
 public import TauCeti.Topology.Homotopy.MappingPath.WeakHomotopyEquivalence
 public import TauCeti.Topology.Homotopy.SerreFibration.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise weak homotopy equivalences between Hurewicz fibrations
 
-For Hurewicz fibrations `p : C(E, B)` and `q : C(E', B)` over a common base `B` in possibly
-distinct universes, lifting all three spaces to a common universe via `Homeomorph.ulift` transfers
-the Serre-fibration fibrewise weak-equivalence criterion
-`TauCeti.TopCat.isWeakHomotopyEquivalence_iff_forall_fiberMap` without universe restrictions.
-Applying this to the mapping-path replacement `MappingPathSpace.incl p` yields the
-strict-to-homotopy fibre weak homotopy equivalence `MappingPathFiber.ofFiber p b` across arbitrary
-universes.
+For Hurewicz fibrations $`p : C(E, B)` and $`q : C(E', B)` over a common base $`B` in possibly
+distinct universes, lifting all three spaces to a common universe via {name}`Homeomorph.ulift`
+transfers the Serre-fibration fibrewise weak-equivalence criterion
+{name}`TauCeti.TopCat.isWeakHomotopyEquivalence_iff_forall_fiberMap` without universe restrictions.
+Applying this to the mapping-path replacement {name}`TauCeti.MappingPathSpace.incl` of $`p` yields
+the strict-to-homotopy fibre weak homotopy equivalence {name}`TauCeti.MappingPathFiber.ofFiber`
+applied to $`p` and $`b` across arbitrary universes.
 
 ## Main results
 
-* `TauCeti.IsHurewiczFibration.isWeakHomotopyEquivalence_iff_forall_fiberMap`: over a common base
-  `B`, a map `f` between Hurewicz fibrations in arbitrary universes is a weak homotopy equivalence
-  if and only if `TauCeti.fiberMap f hf b` is one for every `b : B`.
-* `TauCeti.IsHurewiczFibration.isWeakHomotopyEquivalence_ofFiber`: for a Hurewicz fibration `p` in
-  arbitrary universes, the constant-path inclusion `MappingPathFiber.ofFiber p b` is a weak
-  homotopy equivalence for every `b : B`.
+* {forward}`TauCeti.IsHurewiczFibration.isWeakHomotopyEquivalence_iff_forall_fiberMap`: over a
+  common base $`B`, a map $`f` between Hurewicz fibrations in arbitrary universes is a weak homotopy
+  equivalence if and only if {name}`TauCeti.fiberMap` applied to $`f`, $`hf` and $`b` is one for
+  every $`b : B`.
+* {forward}`TauCeti.IsHurewiczFibration.isWeakHomotopyEquivalence_ofFiber`: for a Hurewicz fibration
+  $`p` in arbitrary universes, the constant-path inclusion {name}`TauCeti.MappingPathFiber.ofFiber`
+  applied to $`p` and $`b` is a weak homotopy equivalence for every $`b : B`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Proposition 4.65.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter IV.8.
+* A. Hatcher, _Algebraic Topology_, Proposition 4.65.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter IV.8.
 -/
 
 public section
@@ -46,9 +50,9 @@ universe u u' v w w'
 
 namespace TauCeti.IsHurewiczFibration
 
-/-- Over a common base `B`, a map `f` between Hurewicz fibrations `p : C(E, B)` and `q : C(E', B)`
-in arbitrary universes is a weak homotopy equivalence if and only if `fiberMap f hf b` is one for
-every `b : B`. -/
+/-- Over a common base {lean}`B`, a map {lean}`f` between Hurewicz fibrations $`p : C(E, B)` and
+$`q : C(E', B)` in arbitrary universes is a weak homotopy equivalence if and only if
+{lean}`fiberMap f hf` at $`b` is one for every $`b : B`. -/
 theorem isWeakHomotopyEquivalence_iff_forall_fiberMap {E : Type u} {E' : Type u'} {B : Type v}
     [TopologicalSpace E] [TopologicalSpace E'] [TopologicalSpace B] {p : C(E, B)} {q : C(E', B)}
     (hp : IsHurewiczFibration.{w} p) (hq : IsHurewiczFibration.{w'} q)
@@ -90,9 +94,10 @@ theorem isWeakHomotopyEquivalence_iff_forall_fiberMap {E : Type u} {E' : Type u'
   exact (TopCat.isWeakHomotopyEquivalence_iff_forall_fiberMap hpu hqu sq .id).trans
     ⟨fun h b ↦ (hfib b).mp (h (ULift.up b)), fun h bu ↦ (hfib bu.down).mpr (h bu.down)⟩
 
-/-- **Strict-to-homotopy fibre comparison for Hurewicz fibrations.** For a Hurewicz fibration
-`p : C(E, B)` in arbitrary universes and any point `b : B` (including when `p ⁻¹' {b}` is empty),
-the constant-path inclusion `MappingPathFiber.ofFiber p b` is a weak homotopy equivalence. -/
+/-- *Strict-to-homotopy fibre comparison for Hurewicz fibrations.* For a Hurewicz fibration
+$`p : C(E, B)` in arbitrary universes and any point $`b : B` (including when {lean}`p ⁻¹' {b}` is
+empty), the constant-path inclusion {lean}`MappingPathFiber.ofFiber p b` is a weak homotopy
+equivalence. -/
 theorem isWeakHomotopyEquivalence_ofFiber {E : Type u} {B : Type v}
     [TopologicalSpace E] [TopologicalSpace B] {p : C(E, B)} (hp : IsHurewiczFibration.{w} p)
     (b : B) : (MappingPathFiber.ofFiber p b).IsWeakHomotopyEquivalence := by

@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.UniformSpace.Defs
 public import TauCeti.Topology.SeparatedMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering maps from local sections
@@ -16,36 +19,36 @@ A continuous separated, locally injective map to a locally connected space is a 
 if every base point has a neighbourhood over which there are continuous sections through every
 point of its preimage. The neighbourhood may depend on the base point; no metric is required.
 
-The general evenly-covered criterion takes a preconnected neighbourhood `V` of `x` and continuous
-sections over `V` through every point of the preimage of `V`. Separatedness and local injectivity
-make two such sections that agree at one point agree on all of `V`, so distinct points of the fibre
-give sections that differ throughout `V`. The sheets over `x` are the images of the interior of `V`
-under the sections through the points of the fibre over `x`; this interior need not be connected.
-Local injectivity makes the sheets open, rigidity on `V` makes them disjoint and makes them exhaust
-the preimage of the interior, and Mathlib's `IsOpen.trivializationDiscrete` assembles them into a
-trivialization over the interior of `V`. On a locally connected space the neighbourhood criterion
-chooses `V` open and connected inside the given neighbourhood.
+The general evenly-covered criterion takes a preconnected neighbourhood $`V` of $`x` and continuous
+sections over $`V` through every point of the preimage of $`V`. Separatedness and local injectivity
+make two such sections that agree at one point agree on all of $`V`, so distinct points of the fibre
+give sections that differ throughout $`V`. The sheets over $`x` are the images of the interior of
+$`V` under the sections through the points of the fibre over $`x`; this interior need not be
+connected. Local injectivity makes the sheets open, rigidity on $`V` makes them disjoint and makes
+them exhaust the preimage of the interior, and Mathlib's {name}`IsOpen.trivializationDiscrete`
+assembles them into a trivialization over the interior of $`V`. On a locally connected space the
+neighbourhood criterion chooses $`V` open and connected inside the given neighbourhood.
 
-The uniform-size criterion on a uniform space is a special case. Its sections, over the balls
-of one fixed entourage `U`, have images that are neighbourhoods of the points they pass through,
-which supply local injectivity, and the ball of a symmetric entourage `V` with `V ○ V ⊆ U` fits
-inside the section domain of every point lying over it. On a pseudometric space this is the
-uniform-radius criterion with the half-radius ball, which applies to gluing constructions such
-as Poincaré's polygon theorem.
+The uniform-size criterion on a uniform space is a special case. Its sections, over the balls of one
+fixed entourage $`U`, have images that are neighbourhoods of the points they pass through, which
+supply local injectivity, and the ball of a symmetric entourage $`V` with $`V \circ V \subseteq U`
+fits inside the section domain of every point lying over it. On a pseudometric space this is the
+uniform-radius criterion with the half-radius ball, which applies to gluing constructions such as
+Poincaré's polygon theorem.
 
 ## Main results
 
-* `IsEvenlyCovered.of_leftInvOn_sections`: continuous sections through every point over a
+* {forward}`IsEvenlyCovered.of_leftInvOn_sections`: continuous sections through every point over a
   preconnected neighbourhood give an evenly covered point for a continuous separated,
   locally injective map.
-* `IsCoveringMap.of_isLocallyInjective_of_forall_exists_section`: the neighbourhood criterion
-  for a continuous separated, locally injective map to a locally connected space.
-* `IsCoveringMap.of_forall_exists_section`: the uniform-size criterion for a continuous
+* {forward}`IsCoveringMap.of_isLocallyInjective_of_forall_exists_section`: the neighbourhood
+  criterion for a continuous separated, locally injective map to a locally connected space.
+* {forward}`IsCoveringMap.of_forall_exists_section`: the uniform-size criterion for a continuous
   separated map to a locally connected uniform space, whose section images are neighbourhoods.
 
 ## References
 
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (covering spaces).
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (covering spaces).
 -/
 
 public section
@@ -56,8 +59,8 @@ namespace TauCeti
 
 variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] {p : E → X}
 
-/-- Continuous sections through every point over a preconnected neighbourhood of `x` make
-`x` evenly covered by a continuous separated, locally injective map. -/
+/-- Continuous sections through every point over a preconnected neighbourhood of {lean}`x` make
+{lean}`x` evenly covered by a continuous separated, locally injective map. -/
 theorem _root_.IsEvenlyCovered.of_leftInvOn_sections (hp : Continuous p)
     (hinj : IsLocallyInjective p) (hsep : IsSeparatedMap p) {x : X} {V : Set X}
     (hVx : V ∈ 𝓝 x) (hVc : IsPreconnected V) {s : E → X → E}
@@ -136,12 +139,14 @@ theorem _root_.IsCoveringMap.of_isLocallyInjective_of_forall_exists_section
     (fun e he ↦ (hsc e (hVU he)).mono hVU) (fun e he ↦ (hps e (hVU he)).mono hVU)
     (fun e he ↦ hse e (hVU he))
 
-/-- **A map with local sections of uniform size is a covering map.** Let `p : E → X` be a
-continuous separated map to a locally connected uniform space, and let `U` be an entourage of
-`X`. If every point `e` has a section of `p` over the `U`-ball about `p e` which is continuous
-on that ball and maps it onto a neighbourhood of `e`, then `p` is a covering map. Such a section
-passes through `e`. For a pseudometric space, `U` may be the entourage `{q | dist q.1 q.2 < ε}`
-for some `ε > 0`, whose balls are the open `ε`-balls (`Metric.ball_eq_ball'`). -/
+/-- *A map with local sections of uniform size is a covering map.* Let $`p : E \to X` be a
+continuous separated map to a locally connected uniform space, and let {lean}`U` be an entourage of
+{lean}`X`. If every point $`e` has a section of {lean}`p` over the {lean}`U`-ball about $`p(e)`
+which is continuous on that ball and maps it onto a neighbourhood of $`e`, then {lean}`p` is a
+covering map. Such a section passes through $`e`. For a pseudometric space, {lean}`U` may be the
+entourage $`\{q \mid \operatorname{dist}(q_1, q_2) < \varepsilon\}` for some $`\varepsilon > 0`,
+whose balls are the open $`\varepsilon`-balls
+({name (scope := "Mathlib.Topology.MetricSpace.Pseudo.Defs")}`Metric.ball_eq_ball'`). -/
 theorem _root_.IsCoveringMap.of_forall_exists_section {X : Type*} [UniformSpace X]
     [LocallyConnectedSpace X] {p : E → X} (hp : Continuous p) (hsep : IsSeparatedMap p)
     {U : SetRel X X} (hU : U ∈ 𝓤 X)

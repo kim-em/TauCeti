@@ -9,42 +9,48 @@ public import TauCeti.Topology.ContinuousMap.Sigma
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 public import TauCeti.Topology.PathComponent
 import TauCeti.Topology.Homotopy.GenLoop.Homotopic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups only see the path component of the base point
 
-In positive dimension a generalized loop `I^N → X` based at `x` takes all its values in the path
-component of `x`, since the cube is path-connected and its boundary, which goes to `x`, is
-nonempty (`GenLoop.apply_mem_pathComponent`). So the map induced on `π_N(X, x)` by a continuous
-map depends only on its restriction to that path component
-(`HomotopyGroup.map_eq_of_eqOn_pathComponent`), and a subspace containing that path component
-has the same homotopy groups at `x`
-(`HomotopyGroup.bijective_map_subtypeVal_of_pathComponent_subset`).
+In positive dimension a generalized loop $`I^N \to X` based at $`x` takes all its values in the path
+component of $`x`, since the cube is path-connected and its boundary, which goes to $`x`, is
+nonempty ({forward}`GenLoop.apply_mem_pathComponent`). So the map induced on $`\pi_N(X, x)` by a
+continuous map depends only on its restriction to that path component
+({forward}`HomotopyGroup.map_eq_of_eqOn_pathComponent`), and a subspace containing that path
+component has the same homotopy groups at $`x`
+({forward}`HomotopyGroup.bijective_map_subtypeVal_of_pathComponent_subset`).
 
-In particular, for a disjoint union `Σ i, X i` the inclusion of the summand `X i` induces
-bijections `π_N(X i, x) → π_N(Σ i, X i, ⟨i, x⟩)` in positive dimension
-(`HomotopyGroup.bijective_map_sigmaMk`): it has a retraction (`ContinuousMap.sigmaRetraction`),
-collapsing every other summand to `x`, and the composite the other way round is the identity on the
-summand, which contains the path component of `⟨i, x⟩`. In dimension zero this fails as soon as
-there is a second nonempty summand. These are the homotopy groups of a CW approximation assembled
-from one approximation for each path component.
+In particular, for a disjoint union $`\Sigma i, X i` the inclusion of the summand $`X i` induces
+bijections $`\pi_N(X i, x) \to \pi_N(\Sigma i, X i, \langle i, x\rangle)` in positive dimension
+({forward}`HomotopyGroup.bijective_map_sigmaMk`): it has a retraction
+({name}`ContinuousMap.sigmaRetraction`), collapsing every other summand to $`x`, and the composite
+the other way round is the identity on the summand, which contains the path component of
+$`\langle i, x\rangle`. In dimension zero this fails as soon as there is a second nonempty summand.
+These are the homotopy groups of a CW approximation assembled from one approximation for each path
+component.
 
 ## Main results
 
-* `GenLoop.apply_mem_pathComponent`: a positive-dimensional generalized loop stays in the path
-  component of its base point.
-* `HomotopyGroup.map_eq_of_eqOn_pathComponent`: maps agreeing on the path component of the base
-  point induce the same map on positive-dimensional homotopy groups.
-* `HomotopyGroup.bijective_map_subtypeVal_of_pathComponent_subset`: a subspace containing the path
-  component of the base point has the same positive-dimensional homotopy groups.
-* `HomotopyGroup.subsingleton_iff_of_pathComponent_subset`: in positive dimension, such a subspace
-  has trivial `N`-th homotopy group if and only if the ambient space does.
-* `FundamentalGroup.bijective_mapOfEq_subtypeVal_of_pathComponent_subset`: the inclusion of such a
-  subspace induces a bijection on fundamental groups.
-* `HomotopyGroup.subtypeValMulEquivOfPathComponentSubset`: the same, as a group isomorphism.
-* `HomotopyGroup.map_subtypeVal_map_pathComponent`: restricting a homeomorphism to path components
-  and then including is including and then applying the homeomorphism, on homotopy groups.
-* `HomotopyGroup.bijective_map_sigmaMk`: a summand of a disjoint union has the same
+* {forward}`GenLoop.apply_mem_pathComponent`: a positive-dimensional generalized loop stays in the
+  path component of its base point.
+* {forward}`HomotopyGroup.map_eq_of_eqOn_pathComponent`: maps agreeing on the path component of the
+  base point induce the same map on positive-dimensional homotopy groups.
+* {forward}`HomotopyGroup.bijective_map_subtypeVal_of_pathComponent_subset`: a subspace containing
+  the path component of the base point has the same positive-dimensional homotopy groups.
+* {forward}`HomotopyGroup.subsingleton_iff_of_pathComponent_subset`: in positive dimension, such a
+  subspace has trivial $`N`-th homotopy group if and only if the ambient space does.
+* {forward}`FundamentalGroup.bijective_mapOfEq_subtypeVal_of_pathComponent_subset`: the inclusion of
+  such a subspace induces a bijection on fundamental groups.
+* {forward}`HomotopyGroup.subtypeValMulEquivOfPathComponentSubset`: the same, as a group
+  isomorphism.
+* {forward}`HomotopyGroup.map_subtypeVal_map_pathComponent`: restricting a homeomorphism to path
+  components and then including is including and then applying the homeomorphism, on homotopy
+  groups.
+* {forward}`HomotopyGroup.bijective_map_sigmaMk`: a summand of a disjoint union has the same
   positive-dimensional homotopy groups as the disjoint union.
 -/
 
@@ -57,8 +63,8 @@ variable {N X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : 
 
 namespace GenLoop
 
-/-- In positive dimension a generalized loop based at `x` takes its values in the path component
-of `x`. -/
+/-- In positive dimension a generalized loop based at {lean}`x` takes its values in the path
+component of {lean}`x`. -/
 theorem apply_mem_pathComponent [Nonempty N] (p : Ω^ N X x) (t : I^N) : p t ∈ pathComponent x := by
   obtain ⟨i⟩ := ‹Nonempty N›
   have : PathConnectedSpace I :=
@@ -67,8 +73,8 @@ theorem apply_mem_pathComponent [Nonempty N] (p : Ω^ N X x) (t : I^N) : p t ∈
   rw [_root_.GenLoop.boundary p 0 ⟨i, Or.inl rfl⟩] at h
   exact h
 
-/-- In positive dimension, postcomposing a generalized loop based at `x` with two maps that agree
-on the path component of `x` gives the same generalized loop. -/
+/-- In positive dimension, postcomposing a generalized loop based at {lean}`x` with two maps that
+agree on the path component of {lean}`x` gives the same generalized loop. -/
 theorem map_eq_of_eqOn_pathComponent [Nonempty N] {f g : C(X, Y)}
     (h : Set.EqOn f g (pathComponent x)) (hf : f x = y) (hg : g x = y) (p : Ω^ N X x) :
     map f hf p = map g hg p :=
@@ -80,18 +86,18 @@ end GenLoop
 
 namespace HomotopyGroup
 
-/-- In positive dimension, the map induced on the homotopy group at `x` depends only on the values
-of the continuous map on the path component of `x`. -/
+/-- In positive dimension, the map induced on the homotopy group at {lean}`x` depends only on the
+values of the continuous map on the path component of {lean}`x`. -/
 theorem map_eq_of_eqOn_pathComponent [Nonempty N] {f g : C(X, Y)}
     (h : Set.EqOn f g (pathComponent x)) (hf : f x = y) (hg : g x = y) :
     map (N := N) f hf = map g hg :=
   funext fun a ↦ Quotient.inductionOn a fun p ↦
     congrArg _ (GenLoop.map_eq_of_eqOn_pathComponent h hf hg p)
 
-/-- **Homotopy groups of a subspace containing a path component.** In positive dimension, if a
-subspace `S` contains the path component of `x ∈ S`, its inclusion induces a bijection
-`π_N(S, x) → π_N(X, x)`: generalized loops based at `x`, and homotopies between them relative to
-the boundary of the cube, take their values in the path component of `x`. -/
+/-- *Homotopy groups of a subspace containing a path component.* In positive dimension, if a
+subspace {lean}`S` contains the path component of $`x \in S`, its inclusion induces a bijection
+$`\pi_N(S, x) \to \pi_N(X, x)`: generalized loops based at {lean}`x`, and homotopies between them
+relative to the boundary of the cube, take their values in the path component of {lean}`x`. -/
 theorem bijective_map_subtypeVal_of_pathComponent_subset [Nonempty N] {S : Set X} {x : S}
     {x' : X} (hS : pathComponent (x : X) ⊆ S) (hx : (x : X) = x') :
     Function.Bijective (map (N := N) ⟨Subtype.val, continuous_subtypeVal⟩ hx) := by
@@ -124,24 +130,24 @@ theorem bijective_map_subtypeVal_of_pathComponent_subset [Nonempty N] {S : Set X
   · induction a using Quotient.inductionOn with | h p => ?_
     exact ⟨⟦lift p⟧, congrArg _ (_root_.GenLoop.ext _ _ fun t ↦ GenLoop.map_apply _ _ _ t)⟩
 
-/-- In positive dimension, a subspace containing the path component of `x ∈ S` has trivial `N`-th
-homotopy group at `x` if and only if the ambient space does. -/
+/-- In positive dimension, a subspace containing the path component of $`x \in S` has trivial
+{lean}`N`-th homotopy group at {lean}`x` if and only if the ambient space does. -/
 theorem subsingleton_iff_of_pathComponent_subset [Nonempty N] {S : Set X} {x : S}
     {x' : X} (hS : pathComponent (x : X) ⊆ S) (hx : (x : X) = x') :
     Subsingleton (HomotopyGroup N S x) ↔ Subsingleton (HomotopyGroup N X x') :=
   (Equiv.ofBijective _ (bijective_map_subtypeVal_of_pathComponent_subset hS hx)).subsingleton_congr
 
-/-- If a subspace `S` contains the path component of `x ∈ S`, its inclusion induces a bijection
-`π₁(S, x) → π₁(X, x')` on fundamental groups. -/
+/-- If a subspace {lean}`S` contains the path component of $`x \in S`, its inclusion induces a
+bijection $`\pi_1(S, x) \to \pi_1(X, x')` on fundamental groups. -/
 theorem _root_.FundamentalGroup.bijective_mapOfEq_subtypeVal_of_pathComponent_subset
     {S : Set X} {x : S} {x' : X} (hS : pathComponent (x : X) ⊆ S) (hx : (x : X) = x') :
     Function.Bijective (FundamentalGroup.mapOfEq (ContinuousMap.subtypeVal S) hx) :=
   (bijective_map_iff_bijective_mapOfEq (ContinuousMap.subtypeVal S) hx).1
     (bijective_map_subtypeVal_of_pathComponent_subset hS hx)
 
-/-- **The homotopy groups of a subspace containing a path component**, as a group isomorphism. In
-positive dimension, if a subspace `S` contains the path component of `x ∈ S`, its inclusion
-induces an isomorphism `π_N(S, x) ≃* π_N(X, x)`. -/
+/-- *The homotopy groups of a subspace containing a path component*, as a group isomorphism. In
+positive dimension, if a subspace {lean}`S` contains the path component of $`x \in S`, its inclusion
+induces an isomorphism $`\pi_N(S, x) \simeq_{*} \pi_N(X, x)`. -/
 noncomputable def subtypeValMulEquivOfPathComponentSubset [DecidableEq N] [Nonempty N]
     {S : Set X} {x : S} {x' : X} (hS : pathComponent (x : X) ⊆ S) (hx : (x : X) = x') :
     HomotopyGroup N S x ≃* HomotopyGroup N X x' :=
@@ -149,7 +155,8 @@ noncomputable def subtypeValMulEquivOfPathComponentSubset [DecidableEq N] [Nonem
     funext (mapHom_apply (N := N) (⟨Subtype.val, continuous_subtypeVal⟩ : C(S, X)) hx) ▸
       bijective_map_subtypeVal_of_pathComponent_subset hS hx
 
-/-- `HomotopyGroup.subtypeValMulEquivOfPathComponentSubset` is the map induced by the inclusion. -/
+/-- {name}`HomotopyGroup.subtypeValMulEquivOfPathComponentSubset` is the map induced by the
+inclusion. -/
 @[simp]
 theorem subtypeValMulEquivOfPathComponentSubset_apply [DecidableEq N] [Nonempty N] {S : Set X}
     {x : S} {x' : X} (hS : pathComponent (x : X) ⊆ S) (hx : (x : X) = x')
@@ -158,11 +165,11 @@ theorem subtypeValMulEquivOfPathComponentSubset_apply [DecidableEq N] [Nonempty 
       map ⟨Subtype.val, continuous_subtypeVal⟩ hx a := by
   rw [subtypeValMulEquivOfPathComponentSubset, MulEquiv.ofBijective_apply, mapHom_apply]
 
-/-- **Restricting a homeomorphism to path components commutes with the inclusions on homotopy
-groups.** For a homeomorphism `e` with `e a = b`, mapping a class along the restriction
-`e.pathComponent h` of `e` to the path components of `a` and `b` and then along the inclusion of
-the path component of `b` gives the same class as mapping along the inclusion of the path component
-of `a` and then along `e`. -/
+/-- *Restricting a homeomorphism to path components commutes with the inclusions on homotopy
+groups.* For a homeomorphism {lean}`e` with {lean}`e a = b`, mapping a class along the restriction
+{lean}`e.pathComponent h` of {lean}`e` to the path components of {lean}`a` and {lean}`b` and then
+along the inclusion of the path component of {lean}`b` gives the same class as mapping along the
+inclusion of the path component of {lean}`a` and then along {lean}`e`. -/
 theorem map_subtypeVal_map_pathComponent (e : X ≃ₜ Y) {a : X} {b : Y} (h : e a = b)
     (hab : (e.pathComponent h).toContinuousMap (TauCeti.pathComponentSelf a) =
       TauCeti.pathComponentSelf b)
@@ -179,9 +186,9 @@ section Sigma
 
 variable {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
 
-/-- **Homotopy groups of a disjoint union.** In positive dimension, the inclusion of a summand
-`Z i` into the disjoint union `Σ j, Z j` induces a bijection on homotopy groups at every point
-of the summand. -/
+/-- *Homotopy groups of a disjoint union.* In positive dimension, the inclusion of a summand
+{lean}`Z i` into the disjoint union {lean}`Σ j, Z j` induces a bijection on homotopy groups at every
+point of the summand. -/
 theorem bijective_map_sigmaMk [Nonempty N] (i : ι) (z : Z i) :
     Function.Bijective (map (N := N) (x := z) (ContinuousMap.sigmaMk (X := Z) i) rfl) := by
   let ι' : C(Z i, Σ j, Z j) := ContinuousMap.sigmaMk i

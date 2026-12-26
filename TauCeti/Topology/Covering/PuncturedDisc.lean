@@ -23,55 +23,61 @@ import TauCeti.Topology.Covering.Clopen
 import TauCeti.Topology.IsLocalHomeomorph.Basic
 
 import TauCeti.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite connected covers of the punctured disc
 
-Let `𝔻* = ball 0 1 \ {0}` be the punctured unit disc in `ℂ`. For `e ≠ 0` the power map
-`z ↦ z ^ e` sends `𝔻*` onto itself, and it is a covering map with `e` sheets: the fibre over `w`
-is the set of `e`-th roots of `w`. This is the local model of a branched cover near a point of
-ramification index `e`.
+Let $`\mathbb{D}^* = \operatorname{ball}(0, 1) \setminus \{0\}` be the punctured unit disc in
+$`\mathbb{C}`. For $`e \ne 0` the power map $`z \mapsto z^e` sends $`\mathbb{D}^*` onto itself, and
+it is a covering map with $`e` sheets: the fibre over $`w` is the set of $`e`-th roots of $`w`. This
+is the local model of a branched cover near a point of ramification index $`e`.
 
-Conversely, every connected cover of `𝔻*` with `e ≠ 0` sheets is isomorphic over `𝔻*` to this
-model. The fundamental group of `𝔻*` is infinite cyclic, so a connected cover of `𝔻*` is
-determined up to isomorphism by its number of sheets
-(`IsCoveringMap.exists_homeomorph_comp_eq_of_card_fiber_eq`). The isomorphism can moreover be
-chosen to carry any given point over `w` to any given `e`-th root of `w`; it is therefore not
-unique, but only unique up to the rotations of `𝔻*` by `e`-th roots of unity.
+Conversely, every connected cover of $`\mathbb{D}^*` with $`e \ne 0` sheets is isomorphic over
+$`\mathbb{D}^*` to this model. The fundamental group of $`\mathbb{D}^*` is infinite cyclic, so a
+connected cover of $`\mathbb{D}^*` is determined up to isomorphism by its number of sheets
+({name}`IsCoveringMap.exists_homeomorph_comp_eq_of_card_fiber_eq`). The isomorphism can moreover be
+chosen to carry any given point over $`w` to any given $`e`-th root of $`w`; it is therefore not
+unique, but only unique up to the rotations of $`\mathbb{D}^*` by $`e`-th roots of unity.
 
 ## Main declarations
 
-* `TauCeti.pow_mem_ball_zero_one_diff_singleton_iff`: for `e ≠ 0`, `z ^ e` lies in the punctured
-  unit ball exactly when `z` does.
-* `TauCeti.puncturedDiscPow`: the map `z ↦ z ^ e` from `𝔻*` to itself, for `e ≠ 0`.
-* `TauCeti.puncturedDiscPow_mul`: the power maps compose, `z ^ (e * f) = (z ^ f) ^ e`.
-* `TauCeti.isCoveringMap_puncturedDiscPow`: it is a covering map.
-* `TauCeti.isQuotientCoveringMap_puncturedDiscPow`: it is the quotient covering by the rotations
-  through the `e`-th roots of unity.
-* `TauCeti.card_puncturedDiscPow_preimage_singleton`: each of its fibres has `e` points.
-* `TauCeti.puncturedDiscCircle`: the canonical counterclockwise generator based at `1/2`.
-* `TauCeti.isCycleOn_monodromyPerm_puncturedDiscCircle`: monodromy of the power map around this
-  generator is one cycle on its `e`-element fibre.
-* `TauCeti.puncturedDiscPowDeckMulEquiv`: **its deck group is the group of `e`-th roots of
-  unity**, acting by rotations.
-* `IsCoveringMap.exists_homeomorph_puncturedDiscPow_comp_eq`: **a connected cover of `𝔻*`
-  with `e ≠ 0` sheets is isomorphic over `𝔻*` to `z ↦ z ^ e`**, by an isomorphism matching any
-  given points of the two fibres over a point.
-* `IsCoveringMap.exists_homeomorph_puncturedDiscPow_comp_eq_iff`: a connected cover of `𝔻*` is
-  isomorphic over `𝔻*` to `z ↦ z ^ e` exactly when it has `e` sheets.
-* `IsCoveringMap.exists_homeomorph_connectedComponent_puncturedDiscPow_comp_eq_iff`: for a cover
-  of `𝔻*` with finite fibres that need not be connected, the same holds for the restriction to
-  each connected component, with `e` the number of points of the component over a point.
-* `TauCeti.existsUnique_rootsOfUnity_smul_homeomorph`: any two such isomorphisms differ by
-  rotation through a unique `e`-th root of unity.
-* `IsCoveringMap.existsUnique_homeomorph_puncturedDiscPow_comp_eq`: prescribing the image of
-  one point makes the isomorphism with the power-map model unique.
+* {forward}`TauCeti.pow_mem_ball_zero_one_diff_singleton_iff`: for $`e \ne 0`, $`z^e` lies in the
+  punctured unit ball exactly when $`z` does.
+* {forward}`TauCeti.puncturedDiscPow`: the map $`z \mapsto z^e` from $`\mathbb{D}^*` to itself, for
+  $`e \ne 0`.
+* {forward}`TauCeti.puncturedDiscPow_mul`: the power maps compose, $`z^{e \cdot f} = (z^f)^e`.
+* {forward}`TauCeti.isCoveringMap_puncturedDiscPow`: it is a covering map.
+* {forward}`TauCeti.isQuotientCoveringMap_puncturedDiscPow`: it is the quotient covering by the
+  rotations through the $`e`-th roots of unity.
+* {forward}`TauCeti.card_puncturedDiscPow_preimage_singleton`: each of its fibres has $`e` points.
+* {forward}`TauCeti.puncturedDiscCircle`: the canonical counterclockwise generator based at $`1/2`.
+* {forward}`TauCeti.isCycleOn_monodromyPerm_puncturedDiscCircle`: monodromy of the power map around
+  this generator is one cycle on its $`e`-element fibre.
+* {forward}`TauCeti.puncturedDiscPowDeckMulEquiv`: *its deck group is the group of $`e`-th roots of
+  unity*, acting by rotations.
+* {forward}`IsCoveringMap.exists_homeomorph_puncturedDiscPow_comp_eq`: *a connected cover of
+  $`\mathbb{D}^*` with $`e \ne 0` sheets is isomorphic over $`\mathbb{D}^*` to $`z \mapsto z^e`*, by
+  an isomorphism matching any given points of the two fibres over a point.
+* {forward}`IsCoveringMap.exists_homeomorph_puncturedDiscPow_comp_eq_iff`: a connected cover of
+  $`\mathbb{D}^*` is isomorphic over $`\mathbb{D}^*` to $`z \mapsto z^e` exactly when it has $`e`
+  sheets.
+* {forward}`IsCoveringMap.exists_homeomorph_connectedComponent_puncturedDiscPow_comp_eq_iff`: for a
+  cover of $`\mathbb{D}^*` with finite fibres that need not be connected, the same holds for the
+  restriction to each connected component, with $`e` the number of points of the component over a
+  point.
+* {forward}`TauCeti.existsUnique_rootsOfUnity_smul_homeomorph`: any two such isomorphisms differ by
+  rotation through a unique $`e`-th root of unity.
+* {forward}`IsCoveringMap.existsUnique_homeomorph_puncturedDiscPow_comp_eq`: prescribing the image
+  of one point makes the isomorphism with the power-map model unique.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer 1981,
-  §5, Theorem 5.10 (a finite cover of the punctured disc with `k` sheets is `z ↦ z ^ k`).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (the classification of
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer 1981,
+  §5, Theorem 5.10 (a finite cover of the punctured disc with $`k` sheets is $`z \mapsto z^k`).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (the classification of
   covering spaces).
 -/
 
@@ -94,27 +100,27 @@ private theorem puncturedDiscSphere_subset : sphere (0 : ℂ) (1 / 2) ⊆ ball 0
 private theorem puncturedDiscStarConvex : StarConvex ℝ (0 : ℂ) (ball 0 1) :=
   (convex_ball (0 : ℂ) 1).starConvex (mem_ball_self one_pos)
 
-/-- The basepoint `1/2` in the punctured unit disc. -/
+/-- The basepoint $`1/2` in the punctured unit disc. -/
 noncomputable def puncturedDiscBasepoint : ↥(ball (0 : ℂ) 1 \ {0}) :=
   puncturedDiscStarConvex.sphereHomotopyEquiv puncturedDiscRadius_pos
     puncturedDiscSphere_subset ((sphereCircleHomeomorph 0 puncturedDiscRadius_pos).symm 1)
 
-/-- The punctured-disc basepoint is the positive real point `1/2`. -/
+/-- The punctured-disc basepoint is the positive real point $`1/2`. -/
 @[simp]
 theorem coe_puncturedDiscBasepoint : (puncturedDiscBasepoint : ℂ) = 1 / 2 := by
   rw [puncturedDiscBasepoint, StarConvex.coe_sphereHomotopyEquiv_apply,
     coe_sphereCircleHomeomorph_symm_apply]
   norm_num
 
-/-- The counterclockwise circle of radius `1/2` about zero, regarded as a loop in the punctured
-unit disc based at `puncturedDiscBasepoint`. -/
+/-- The counterclockwise circle of radius $`1/2` about zero, regarded as a loop in the punctured
+unit disc based at {name}`puncturedDiscBasepoint`. -/
 noncomputable def puncturedDiscCircle : Path puncturedDiscBasepoint puncturedDiscBasepoint :=
   (Complex.sphereLoop 0 puncturedDiscRadius_pos).map
     (puncturedDiscStarConvex.sphereHomotopyEquiv puncturedDiscRadius_pos
       puncturedDiscSphere_subset).toFun.continuous
 
 /-- The punctured-disc circle is the usual positive parametrization
-`t ↦ (1/2) * exp (2πit)`. -/
+$`t \mapsto \frac{1}{2} \exp(2\pi i t)`. -/
 @[simp]
 theorem coe_puncturedDiscCircle_apply (t : unitInterval) :
     (puncturedDiscCircle t : ℂ) = circleMap 0 (1 / 2) (2 * Real.pi * t) := by
@@ -142,7 +148,7 @@ theorem zpowers_puncturedDiscCircle_eq_top :
   exact puncturedDiscStarConvex.fundamentalGroupMulEquivInt_sphereLoop puncturedDiscRadius_pos
     puncturedDiscSphere_subset
 
-/-- The scalar action of the `e`-th roots of unity on the punctured disc is rotation. -/
+/-- The scalar action of the {lean}`e`-th roots of unity on the punctured disc is rotation. -/
 noncomputable instance puncturedDiscSMul [NeZero e] :
     SMul (rootsOfUnity e ℂ) ↥(ball (0 : ℂ) 1 \ {0}) where
   smul ζ z := ⟨ζ • (z : ℂ), by
@@ -154,7 +160,7 @@ noncomputable instance puncturedDiscSMul [NeZero e] :
     · rw [mem_singleton_iff, rootsOfUnity.smul_eq_mul]
       exact mul_ne_zero (ζ : ℂˣ).ne_zero hz0⟩
 
-/-- The action of the `e`-th roots of unity on the punctured disc is rotation. -/
+/-- The action of the {lean}`e`-th roots of unity on the punctured disc is rotation. -/
 noncomputable instance puncturedDiscMulAction [NeZero e] :
     MulAction (rootsOfUnity e ℂ) ↥(ball (0 : ℂ) 1 \ {0}) where
   one_smul z := Subtype.ext (one_smul _ (z : ℂ))
@@ -182,13 +188,13 @@ noncomputable instance puncturedDiscIsCancelSMul [NeZero e] :
       simpa only [coe_rootsOfUnity_smul_puncturedDisc, rootsOfUnity.smul_eq_mul] using
         congrArg Subtype.val h
 
-/-- For `e ≠ 0`, `z ^ e` lies in the punctured unit ball exactly when `z` does. -/
+/-- For $`e \ne 0`, $`z^e` lies in the punctured unit ball exactly when {lean}`z` does. -/
 theorem pow_mem_ball_zero_one_diff_singleton_iff {𝕜 : Type*} [NormedDivisionRing 𝕜] (he : e ≠ 0)
     {z : 𝕜} : z ^ e ∈ ball (0 : 𝕜) 1 \ {0} ↔ z ∈ ball (0 : 𝕜) 1 \ {0} := by
   simp [norm_pow, pow_lt_one_iff_of_nonneg (norm_nonneg z) he, he]
 
-/-- The **power map** `z ↦ z ^ e` from the punctured unit disc `ball 0 1 \ {0}` to itself, for
-`e ≠ 0`. -/
+/-- The *power map* $`z \mapsto z^e` from the punctured unit disc {lean}`ball 0 1 \ {0}` to itself,
+for $`e \ne 0`. -/
 def puncturedDiscPow (he : e ≠ 0) : C(↥(ball (0 : ℂ) 1 \ {0}), ↥(ball (0 : ℂ) 1 \ {0})) where
   toFun z := ⟨(z : ℂ) ^ e, (pow_mem_ball_zero_one_diff_singleton_iff he).2 z.property⟩
   continuous_toFun := by fun_prop
@@ -204,16 +210,16 @@ theorem puncturedDiscPow_one : puncturedDiscPow one_ne_zero = ContinuousMap.id _
   ext
   simp
 
-/-- The power maps of the punctured disc compose: `z ↦ z ^ (e * f)` is `z ↦ z ^ e` after
-`z ↦ z ^ f`. -/
+/-- The power maps of the punctured disc compose: $`z \mapsto z^{e \cdot f}` is $`z \mapsto z^e`
+after $`z \mapsto z^f`. -/
 theorem puncturedDiscPow_mul {f : ℕ} (he : e ≠ 0) (hf : f ≠ 0) :
     puncturedDiscPow (mul_ne_zero he hf) = (puncturedDiscPow he).comp (puncturedDiscPow hf) := by
   ext
   simp [pow_mul']
 
-/-- **The power map of the punctured disc is a covering map.** It is the restriction of the
-covering map `z ↦ z ^ e` of `ℂ \ {0}` to the preimage of the punctured disc, which is the punctured
-disc itself. -/
+/-- *The power map of the punctured disc is a covering map.* It is the restriction of the covering
+map $`z \mapsto z^e` of $`\mathbb{C} \setminus \{0\}` to the preimage of the punctured disc, which
+is the punctured disc itself. -/
 theorem isCoveringMap_puncturedDiscPow (he : e ≠ 0) : IsCoveringMap (puncturedDiscPow he) := by
   have hs : (· ^ e) ⁻¹' (ball (0 : ℂ) 1 \ {0}) = ball (0 : ℂ) 1 \ {0} :=
     Set.ext fun _ => pow_mem_ball_zero_one_diff_singleton_iff he
@@ -223,9 +229,9 @@ theorem isCoveringMap_puncturedDiscPow (he : e ≠ 0) : IsCoveringMap (punctured
     fun _ (hz : _ ∈ ball (0 : ℂ) 1 \ {0}) => hz.2).isCoveringMap_restrictPreimage).comp_homeomorph
       (.setCongr hs.symm)
 
-/-- **Monodromy of the power map around the puncture is one cycle.** For the positive generator
-`puncturedDiscCircle` of the fundamental group, monodromy acts transitively by the powers of a
-single permutation on the entire fibre over `puncturedDiscBasepoint`. -/
+/-- *Monodromy of the power map around the puncture is one cycle.* For the positive generator
+{name}`puncturedDiscCircle` of the fundamental group, monodromy acts transitively by the powers of a
+single permutation on the entire fibre over {name}`puncturedDiscBasepoint`. -/
 theorem isCycleOn_monodromyPerm_puncturedDiscCircle (he : e ≠ 0) :
     ((isCoveringMap_puncturedDiscPow he).monodromyPerm puncturedDiscBasepoint
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk puncturedDiscCircle))).IsCycleOn
@@ -243,7 +249,7 @@ theorem isCycleOn_monodromyPerm_puncturedDiscCircle (he : e ≠ 0) :
   exact (hp.monodromyPerm puncturedDiscBasepoint).isCycleOn_apply_of_zpowers_eq_top
     htransitive zpowers_puncturedDiscCircle_eq_top
 
-/-- **The power map is the quotient covering by rotations through the `e`-th roots of unity.**
+/-- *The power map is the quotient covering by rotations through the {lean}`e`-th roots of unity.*
 Its fibres are exactly the rotation orbits. -/
 theorem isQuotientCoveringMap_puncturedDiscPow [NeZero e] :
     IsQuotientCoveringMap (puncturedDiscPow (NeZero.ne e)) (rootsOfUnity e ℂ) := by
@@ -267,9 +273,9 @@ theorem isQuotientCoveringMap_puncturedDiscPow [NeZero e] :
       exact (congrArg (fun u : ℂ ↦ u ^ e) (congrArg Subtype.val hζ)).symm.trans
         (rootsOfUnity.smul_pow ζ (w : ℂ))
 
-/-- **The deck group of the punctured-disc power map is the group of `e`-th roots of unity.**
+/-- *The deck group of the punctured-disc power map is the group of {lean}`e`-th roots of unity.*
 Under this isomorphism a root of unity acts by rotation
-(`puncturedDiscPowDeckMulEquiv_apply`). -/
+({forward}`puncturedDiscPowDeckMulEquiv_apply`). -/
 noncomputable def puncturedDiscPowDeckMulEquiv (he : e ≠ 0) :
     rootsOfUnity e ℂ ≃* deck (puncturedDiscPow he) :=
   letI : NeZero e := ⟨he⟩
@@ -280,7 +286,7 @@ noncomputable def puncturedDiscPowDeckMulEquiv (he : e ≠ 0) :
     ⟨⟨(1 / 2 : ℂ), by norm_num [mem_ball_zero_iff]⟩⟩
   (isQuotientCoveringMap_puncturedDiscPow (e := e)).deckMulEquiv
 
-/-- A root of unity acts through `puncturedDiscPowDeckMulEquiv` by multiplying points of the
+/-- A root of unity acts through {name}`puncturedDiscPowDeckMulEquiv` by multiplying points of the
 punctured disc. -/
 @[simp]
 theorem puncturedDiscPowDeckMulEquiv_apply (he : e ≠ 0) (ζ : rootsOfUnity e ℂ)
@@ -292,7 +298,7 @@ theorem puncturedDiscPowDeckMulEquiv_apply (he : e ≠ 0) (ζ : rootsOfUnity e �
     coe_rootsOfUnity_smul_puncturedDisc]
 
 /-- Every deck transformation of the punctured-disc power map is rotation by the corresponding
-root of unity under `puncturedDiscPowDeckMulEquiv`. -/
+root of unity under {name}`puncturedDiscPowDeckMulEquiv`. -/
 @[simp]
 theorem puncturedDiscPowDeckMulEquiv_symm_apply (he : e ≠ 0)
     (φ : deck (puncturedDiscPow he)) (z : ↥(ball (0 : ℂ) 1 \ {0})) :
@@ -302,15 +308,15 @@ theorem puncturedDiscPowDeckMulEquiv_symm_apply (he : e ≠ 0)
     congrArg (fun ψ : deck (puncturedDiscPow he) => (ψ.val z : ℂ))
       ((puncturedDiscPowDeckMulEquiv he).apply_symm_apply φ)
 
-/-- The deck group of `z ↦ z ^ e` has order `e`. -/
+/-- The deck group of $`z \mapsto z^e` has order {lean}`e`. -/
 theorem card_deck_puncturedDiscPow (he : e ≠ 0) :
     Nat.card (deck (puncturedDiscPow he)) = e := by
   rw [← Nat.card_congr (puncturedDiscPowDeckMulEquiv he).toEquiv]
   let _ : NeZero e := ⟨he⟩
   exact Complex.card_rootsOfUnity e
 
-/-- **The power map of the punctured disc has `e` sheets:** the fibre over any point `w` consists
-of the `e` distinct `e`-th roots of `w`. -/
+/-- *The power map of the punctured disc has {lean}`e` sheets:* the fibre over any point {lean}`w`
+consists of the {lean}`e` distinct {lean}`e`-th roots of {lean}`w`. -/
 theorem card_puncturedDiscPow_preimage_singleton (he : e ≠ 0) (w : ↥(ball (0 : ℂ) 1 \ {0})) :
     Nat.card (puncturedDiscPow he ⁻¹' {w}) = e := by
   classical
@@ -331,10 +337,11 @@ theorem card_puncturedDiscPow_preimage_singleton (he : e ≠ 0) (w : ↥(ball (0
 
 variable {E : Type*} [TopologicalSpace E] [ConnectedSpace E] {p : E → ↥(ball (0 : ℂ) 1 \ {0})}
 
-/-- **Every finite connected cover of the punctured disc is a power map.** Let `p : E → 𝔻*` be a
-covering map from a connected space whose fibre over `w` has `e ≠ 0` points. Then `p` is
-isomorphic over `𝔻*` to `z ↦ z ^ e`, by a homeomorphism `E ≃ₜ 𝔻*` carrying any given point `y₀`
-over `w` to any given `e`-th root `z₀` of `w`. -/
+/-- *Every finite connected cover of the punctured disc is a power map.* Let
+$`p : E \to \mathbb{D}^*` be a covering map from a connected space whose fibre over {lean}`w` has
+$`e \ne 0` points. Then {lean}`p` is isomorphic over $`\mathbb{D}^*` to $`z \mapsto z^e`, by a
+homeomorphism $`E \simeq_{t} \mathbb{D}^*` carrying any given point {lean}`y₀` over {lean}`w` to any
+given {lean}`e`-th root {lean}`z₀` of {lean}`w`. -/
 theorem _root_.IsCoveringMap.exists_homeomorph_puncturedDiscPow_comp_eq (hp : IsCoveringMap p)
     (he : e ≠ 0) {w : ↥(ball (0 : ℂ) 1 \ {0})} (hcard : Nat.card (p ⁻¹' {w}) = e)
     (y₀ : p ⁻¹' {w}) (z₀ : puncturedDiscPow he ⁻¹' {w}) :
@@ -352,9 +359,10 @@ theorem _root_.IsCoveringMap.exists_homeomorph_puncturedDiscPow_comp_eq (hp : Is
   exact hp.exists_homeomorph_comp_eq_of_card_fiber_eq (isCoveringMap_puncturedDiscPow he) y₀ z₀
     (by rw [hcard, card_puncturedDiscPow_preimage_singleton])
 
-/-- **The finite connected covers of the punctured disc are classified by their degree.** A
-covering map `p : E → 𝔻*` from a connected space is isomorphic over `𝔻*` to `z ↦ z ^ e`, for
-`e ≠ 0`, exactly when its fibre over some (equivalently, every) point `w` has `e` points. -/
+/-- *The finite connected covers of the punctured disc are classified by their degree.* A covering
+map $`p : E \to \mathbb{D}^*` from a connected space is isomorphic over $`\mathbb{D}^*` to
+$`z \mapsto z^e`, for $`e \ne 0`, exactly when its fibre over some (equivalently, every) point
+{lean}`w` has {lean}`e` points. -/
 theorem _root_.IsCoveringMap.exists_homeomorph_puncturedDiscPow_comp_eq_iff (hp : IsCoveringMap p)
     (he : e ≠ 0) (w : ↥(ball (0 : ℂ) 1 \ {0})) :
     (∃ h : E ≃ₜ ↥(ball (0 : ℂ) 1 \ {0}), puncturedDiscPow he ∘ h = p) ↔
@@ -369,10 +377,11 @@ theorem _root_.IsCoveringMap.exists_homeomorph_puncturedDiscPow_comp_eq_iff (hp 
       (Classical.arbitrary _)).imp fun _ h => h.2
 
 omit [ConnectedSpace E] in
-/-- **Each component of a finite cover of the punctured disc is a power map.** Let `p : E → 𝔻*`
-be a covering map with finite fibres, with `E` not necessarily connected. The restriction of `p`
-to the connected component of `x` is isomorphic over `𝔻*` to `z ↦ z ^ e`, for `e ≠ 0`, exactly
-when that component has `e` points over some (equivalently, every) point `w`. -/
+/-- *Each component of a finite cover of the punctured disc is a power map.* Let
+$`p : E \to \mathbb{D}^*` be a covering map with finite fibres, with {lean}`E` not necessarily
+connected. The restriction of {lean}`p` to the connected component of {lean}`x` is isomorphic over
+$`\mathbb{D}^*` to $`z \mapsto z^e`, for $`e \ne 0`, exactly when that component has {lean}`e`
+points over some (equivalently, every) point {lean}`w`. -/
 theorem _root_.IsCoveringMap.exists_homeomorph_connectedComponent_puncturedDiscPow_comp_eq_iff
     (hp : IsCoveringMap p) (hfin : ∀ w, (p ⁻¹' {w}).Finite) (x : E) (he : e ≠ 0)
     (w : ↥(ball (0 : ℂ) 1 \ {0})) :
@@ -390,13 +399,14 @@ theorem _root_.IsCoveringMap.exists_homeomorph_connectedComponent_puncturedDiscP
     (Equiv.subtypeSubtypeEquivSubtypeInter (· ∈ connectedComponent x) (p · = w))))
 
 omit [ConnectedSpace E] in
-/-- **Two identifications of a cover with the punctured-disc power map differ by a unique
-rotation.** More precisely, if `h` and `k` are homeomorphisms from the same space to the
-punctured disc and both identify a map `p` with `z ↦ z ^ e`, then there is a unique `e`-th root
-of unity `ζ` such that, after coercion to `ℂ`, `k y = ζ · h y` for every `y`.
+/-- *Two identifications of a cover with the punctured-disc power map differ by a unique rotation.*
+More precisely, if {lean}`h` and {lean}`k` are homeomorphisms from the same space to the punctured
+disc and both identify a map {lean}`p` with $`z \mapsto z^e`, then there is a unique {lean}`e`-th
+root of unity $`\zeta` such that, after coercion to $`\mathbb{C}`, $`k y = \zeta \cdot h y` for
+every $`y`.
 
-No covering or connectedness hypothesis is needed: the difference `k ∘ h⁻¹` is a deck
-transformation of the power map, whose deck group is the group of `e`-th roots of unity. -/
+No covering or connectedness hypothesis is needed: the difference $`k \circ h^{-1}` is a deck
+transformation of the power map, whose deck group is the group of {lean}`e`-th roots of unity. -/
 theorem existsUnique_rootsOfUnity_smul_homeomorph (he : e ≠ 0)
     (h k : E ≃ₜ ↥(ball (0 : ℂ) 1 \ {0}))
     (hh : puncturedDiscPow he ∘ h = p) (hk : puncturedDiscPow he ∘ k = p) :
@@ -424,11 +434,11 @@ theorem existsUnique_rootsOfUnity_smul_homeomorph (he : e ≠ 0)
         (puncturedDiscPowDeckMulEquiv_symm_apply he φ z).symm
     simpa only [h.apply_symm_apply] using (hη (h.symm z)).symm.trans hζ
 
-/-- **A point-rigidified finite connected cover of the punctured disc has a unique power-map
-model.** Given points `y₀` and `z₀` in corresponding fibres, there is exactly one
-homeomorphism over the punctured disc carrying `y₀` to `z₀`. Without the point condition,
-the homeomorphism is unique only up to the rotations described by
-`existsUnique_rootsOfUnity_smul_homeomorph`. -/
+/-- *A point-rigidified finite connected cover of the punctured disc has a unique power-map model.*
+Given points {lean}`y₀` and {lean}`z₀` in corresponding fibres, there is exactly one homeomorphism
+over the punctured disc carrying {lean}`y₀` to {lean}`z₀`. Without the point condition, the
+homeomorphism is unique only up to the rotations described by
+{name}`existsUnique_rootsOfUnity_smul_homeomorph`. -/
 theorem _root_.IsCoveringMap.existsUnique_homeomorph_puncturedDiscPow_comp_eq
     (hp : IsCoveringMap p) (he : e ≠ 0) {w : ↥(ball (0 : ℂ) 1 \ {0})}
     (hcard : Nat.card (p ⁻¹' {w}) = e) (y₀ : p ⁻¹' {w})

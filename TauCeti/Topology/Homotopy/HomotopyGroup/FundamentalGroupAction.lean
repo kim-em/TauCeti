@@ -8,74 +8,81 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange
 import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of the fundamental group on the higher homotopy groups
 
-Transporting a generalized loop along a path `γ` from `x` to `y` gives an isomorphism
-`π_n(X, x) ≃* π_n(X, y)` depending only on the homotopy class of `γ`
-(`TauCeti.homotopyGroupMulEquivOfPath`). Taking `y = x` turns that isomorphism into extra
-structure carried by a single homotopy group: the fundamental group at `x` acts on the type
-`π_n(X, x)`, and in positive dimensions — where that type carries a group structure — it acts
+Transporting a generalized loop along a path $`\gamma` from $`x` to $`y` gives an isomorphism
+$`\pi_n(X, x) \simeq_{*} \pi_n(X, y)` depending only on the homotopy class of $`\gamma`
+({name}`TauCeti.homotopyGroupMulEquivOfPath`). Taking $`y = x` turns that isomorphism into extra
+structure carried by a single homotopy group: the fundamental group at $`x` acts on the type
+$`\pi_n(X, x)`, and in positive dimensions — where that type carries a group structure — it acts
 by group automorphisms. This file builds that action and identifies its orbits.
 
-The action is the higher-dimensional analogue of the conjugation action of `π₁(X, x)` on
-itself, and in dimensions at least two, where `π_n` is abelian, it is what the phrase
-"`π_n` is a `π₁`-module" abbreviates. Its orbits have a purely topological meaning, recorded
-here in `TauCeti.homotopyGroup_mem_orbit_iff_exists_homotopyAlong`: two generalized loops based
-at `x` lie in the same orbit exactly when they are *freely* homotopic, that is, when some
-homotopy connects them through generalized loops whose base points sweep out a loop at `x`.
-So the quotient of
-`π_n(X, x)` by the action is, in positive dimensions, the set of free homotopy classes of maps
-`Sⁿ → X` landing in the path component of `x`. In dimension zero, it instead records the
-classes for which the distinguished point of `S⁰` remains in the path component of `x`. The
+The action is the higher-dimensional analogue of the conjugation action of $`\pi_1(X, x)` on itself,
+and in dimensions at least two, where $`\pi_n` is abelian, it is what the phrase "$`\pi_n` is a
+$`\pi_1`-module" abbreviates. Its orbits have a purely topological meaning, recorded here in
+{forward}`TauCeti.homotopyGroup_mem_orbit_iff_exists_homotopyAlong`: two generalized loops based at
+$`x` lie in the same orbit exactly when they are _freely_ homotopic, that is, when some homotopy
+connects them through generalized loops whose base points sweep out a loop at $`x`. So the quotient
+of $`\pi_n(X, x)` by the action is, in positive dimensions, the set of free homotopy classes of maps
+$`S^n \to X` landing in the path component of $`x`. In dimension zero, it instead records the
+classes for which the distinguished point of $`S^0` remains in the path component of $`x`. The
 action is trivial precisely when the corresponding based and free homotopy classes agree.
 
 ## Conventions
 
-Transport composes covariantly — transporting along `γ` and then along `δ` transports along
-`γ.trans δ` — while multiplication in `FundamentalGroup X x` is
-`FundamentalGroup.mul_def : p * q = q.trans p`. The two conventions match, so transport is a
-*left* action and no `ᵐᵒᵖ` is needed; this is the same bookkeeping that makes Mathlib's
-monodromy action `IsCoveringMap.fundamentalGroupMulAction` a left action.
+Transport composes covariantly — transporting along $`\gamma` and then along $`\delta` transports
+along the concatenation {name}`Path.trans` of $`\gamma` and $`\delta` — while multiplication in
+{name}`FundamentalGroup` of $`X` at $`x` is, by {name}`FundamentalGroup.mul_def`, given by
+$`p \cdot q = \operatorname{trans}(q, p)` (first $`q`, then $`p`). The two conventions match,
+so transport is a _left_ action and no {name}`MulOpposite` is needed; this is the same
+bookkeeping that makes Mathlib's monodromy action
+{name (scope := "Mathlib.Topology.Homotopy.Lifting")}`IsCoveringMap.fundamentalGroupMulAction` a
+left action.
 
 ## Main declarations
 
-* `TauCeti.homotopyGroupTransportQuotient`: transport of homotopy classes along a homotopy
-  class of paths, with `TauCeti.homotopyGroupTransportQuotient_refl` and
-  `TauCeti.homotopyGroupTransportQuotient_trans`.
-* `TauCeti.homotopyGroupMulAction`: **the fundamental group acts on every homotopy group at
-  the same base point**, with `TauCeti.fundamentalGroup_smul_mk` computing the action of the
+* {forward}`TauCeti.homotopyGroupTransportQuotient`: transport of homotopy classes along a homotopy
+  class of paths, with {forward}`TauCeti.homotopyGroupTransportQuotient_refl` and
+  {forward}`TauCeti.homotopyGroupTransportQuotient_trans`.
+* {forward}`TauCeti.homotopyGroupMulAction`: *the fundamental group acts on every homotopy group at
+  the same base point*, with {forward}`TauCeti.fundamentalGroup_smul_mk` computing the action of the
   class of a loop.
-* `TauCeti.homotopyGroupMulDistribMulAction` and `TauCeti.fundamentalGroupMulAut`: **in
-  positive dimensions the action is by group automorphisms**.
-* `TauCeti.pi1MulEquivFundamentalGroup_smul` and
-  `TauCeti.congr_fundamentalGroupMulAut_piOne`: **under the canonical identification
-  `π₁(X, x) ≃* FundamentalGroup X x`, the action in dimension one is the conjugation
-  representation**.
-* `TauCeti.map_fundamentalGroup_smul`: a based continuous map is equivariant for the actions on
-  source and target, along the homomorphism it induces on fundamental groups.
-* `ContinuousMap.mapOfEq_smul_map_eq_self`: for a map out of a product, loop classes through the
-  first factor act trivially on homotopy classes through the second.
-* `Path.homotopyGroupEquivOfPath_smul`: change of base point along a path is equivariant for
-  the isomorphism of fundamental groups induced by the path; hence triviality of the action
-  passes along paths (`Joined.smul_eq_self`).
-* `TauCeti.homotopyGroup_mem_orbit_iff` and
-  `TauCeti.homotopyGroup_mem_orbit_iff_exists_homotopyAlong`: **the orbits of the action are
-  the free homotopy classes into the path component of `x` in positive dimensions (with the
-  distinguished point restricted to the component of `x` in dimension zero)**, the latter through
-  `TauCeti.GenLoop.exists_homotopyAlong_iff_exists_homotopic_transport`, which reads free
+* {forward}`TauCeti.homotopyGroupMulDistribMulAction` and {forward}`TauCeti.fundamentalGroupMulAut`:
+  *in positive dimensions the action is by group automorphisms*.
+* {forward}`TauCeti.pi1MulEquivFundamentalGroup_smul` and
+  {forward}`TauCeti.congr_fundamentalGroupMulAut_piOne`: *under the canonical identification
+  $`\pi_1(X, x) \simeq_{*} \operatorname{FundamentalGroup}(X, x)`, the action in dimension one is
+  the conjugation representation*.
+* {forward}`TauCeti.map_fundamentalGroup_smul`: a based continuous map is equivariant for the
+  actions on source and target, along the homomorphism it induces on fundamental groups.
+* {forward}`ContinuousMap.mapOfEq_smul_map_eq_self`: for a map out of a product, loop classes
+  through the first factor act trivially on homotopy classes through the second.
+* {forward}`Path.homotopyGroupEquivOfPath_smul`: change of base point along a path is equivariant
+  for the isomorphism of fundamental groups induced by the path; hence triviality of the action
+  passes along paths ({forward}`Joined.smul_eq_self`).
+* {forward}`TauCeti.homotopyGroup_mem_orbit_iff` and
+  {forward}`TauCeti.homotopyGroup_mem_orbit_iff_exists_homotopyAlong`: *the orbits of the action are
+  the free homotopy classes into the path component of $`x` in positive dimensions (with the
+  distinguished point restricted to the component of $`x` in dimension zero)*, the latter through
+  {forward}`TauCeti.GenLoop.exists_homotopyAlong_iff_exists_homotopic_transport`, which reads free
   homotopy as transport up to based homotopy.
-* `TauCeti.fundamentalGroup_smul_eq_self`: on a simply connected space the action is trivial.
-* `TauCeti.one_mem_orbit_of_forall_mem_of_nullhomotopic`: a generalized loop staying in a set
-  whose inclusion is null-homotopic is freely homotopic to the constant loop.
-* `TauCeti.subsingleton_homotopyGroup_of_compact_nullhomotopic`: a space in which every map from a
-  compact space is null-homotopic has trivial finite positive-dimensional homotopy groups at `x`.
+* {forward}`TauCeti.fundamentalGroup_smul_eq_self`: on a simply connected space the action is
+  trivial.
+* {forward}`TauCeti.one_mem_orbit_of_forall_mem_of_nullhomotopic`: a generalized loop staying in a
+  set whose inclusion is null-homotopic is freely homotopic to the constant loop.
+* {forward}`TauCeti.subsingleton_homotopyGroup_of_compact_nullhomotopic`: a space in which every map
+  from a compact space is null-homotopic has trivial finite positive-dimensional homotopy groups at
+  $`x`.
 
 ## References
 
-See Hatcher, *Algebraic Topology*, Section 4.1, where the action is introduced immediately after
-base-point change and the description of its orbits is the definition of an `n`-simple space.
+See Hatcher, _Algebraic Topology_, Section 4.1, where the action is introduced immediately after
+base-point change and the description of its orbits is the definition of an $`n`-simple space.
 -/
 
 public section
@@ -91,9 +98,9 @@ variable {N : Type*} [Fintype N] {X Y : Type*} [TopologicalSpace X] [Topological
 
 /-! ### Transport along a homotopy class of paths -/
 
-/-- Transport of homotopy classes along a homotopy *class* of paths. This is
-`TauCeti.homotopyGroupTransport` descended to `Path.Homotopic.Quotient`, which is legitimate
-because homotopic paths transport alike. -/
+/-- Transport of homotopy classes along a homotopy _class_ of paths. This is
+{name}`TauCeti.homotopyGroupTransport` descended to {name}`Path.Homotopic.Quotient`, which is
+legitimate because homotopic paths transport alike. -/
 def homotopyGroupTransportQuotient (γ : Path.Homotopic.Quotient x x') :
     HomotopyGroup N X x → HomotopyGroup N X x' :=
   Quotient.liftOn γ homotopyGroupTransport fun _ _ h => homotopyGroupTransport_congr h
@@ -125,8 +132,8 @@ theorem homotopyGroupTransportQuotient_trans {x'' : X} (γ : Path.Homotopic.Quot
 
 /-! ### The action of the fundamental group -/
 
-/-- The fundamental group at `x` acts on a homotopy group based at `x` by transport around
-loops; `TauCeti.homotopyGroupMulAction` shows that this is a group action. -/
+/-- The fundamental group at {lean}`x` acts on a homotopy group based at {lean}`x` by transport
+around loops; {forward}`TauCeti.homotopyGroupMulAction` shows that this is a group action. -/
 instance homotopyGroupSMul : SMul (FundamentalGroup X x) (HomotopyGroup N X x) where
   smul γ a := homotopyGroupTransportQuotient γ.toPath a
 
@@ -135,10 +142,10 @@ theorem fundamentalGroup_smul_def (γ : FundamentalGroup X x) (a : HomotopyGroup
     γ • a = homotopyGroupTransportQuotient γ.toPath a := by
   rfl
 
-/-- **The fundamental group at `x` acts on every homotopy group based at `x`**, an element of
-`π₁(X, x)` acting by transport around the loop it represents.
+/-- *The fundamental group at {lean}`x` acts on every homotopy group based at {lean}`x`*, an element
+of $`\pi_1(X, x)` acting by transport around the loop it represents.
 
-The action is a left action: transport composes covariantly and `FundamentalGroup.mul_def`
+The action is a left action: transport composes covariantly and {name}`FundamentalGroup.mul_def`
 reverses the order of concatenation, so the two reversals cancel. -/
 instance homotopyGroupMulAction : MulAction (FundamentalGroup X x) (HomotopyGroup N X x) where
   one_smul a := by
@@ -148,28 +155,29 @@ instance homotopyGroupMulAction : MulAction (FundamentalGroup X x) (HomotopyGrou
     rw [fundamentalGroup_smul_def, fundamentalGroup_smul_def, fundamentalGroup_smul_def,
       FundamentalGroup.mul_def, homotopyGroupTransportQuotient_trans, Function.comp_apply]
 
-/-- An element of `π₁(X, x)` represented by a loop `p` acts by transport along `p`. -/
+/-- An element of $`\pi_1(X, x)` represented by a loop {lean}`p` acts by transport along {lean}`p`.
+-/
 theorem fundamentalGroup_smul_eq_transport {γ : FundamentalGroup X x} {p : Path x x}
     (h : γ.toPath = .mk p) (a : HomotopyGroup N X x) :
     γ • a = homotopyGroupTransport p a := by
   rw [fundamentalGroup_smul_def, h]
   exact congrFun (homotopyGroupTransportQuotient_mk p) a
 
-/-- The class of a loop `p` acts by transport along `p`. -/
+/-- The class of a loop {lean}`p` acts by transport along {lean}`p`. -/
 @[simp]
 theorem fundamentalGroup_smul_mk (p : Path x x) (a : HomotopyGroup N X x) :
     (FundamentalGroup.fromPath (.mk p) : FundamentalGroup X x) • a =
       homotopyGroupTransport p a :=
   fundamentalGroup_smul_eq_transport rfl a
 
-/-- Acting by an element of `π₁(X, x)` is base-point change along a representing loop. -/
+/-- Acting by an element of $`\pi_1(X, x)` is base-point change along a representing loop. -/
 theorem fundamentalGroup_smul_eq_homotopyGroupMulEquivOfPath [Nonempty N] [DecidableEq N]
     (p : Path x x) (a : HomotopyGroup N X x) :
     (FundamentalGroup.fromPath (.mk p) : FundamentalGroup X x) • a =
       homotopyGroupMulEquivOfPath p a := by
   rw [fundamentalGroup_smul_mk, homotopyGroupMulEquivOfPath_apply]
 
-/-- **In positive dimensions the fundamental group acts by group automorphisms.** -/
+/-- *In positive dimensions the fundamental group acts by group automorphisms.* -/
 instance homotopyGroupMulDistribMulAction [Nonempty N] [DecidableEq N] :
     MulDistribMulAction (FundamentalGroup X x) (HomotopyGroup N X x) where
   __ := (inferInstance : MulAction (FundamentalGroup X x) (HomotopyGroup N X x))
@@ -185,10 +193,10 @@ instance homotopyGroupMulDistribMulAction [Nonempty N] [DecidableEq N] :
     rw [fundamentalGroup_smul_eq_homotopyGroupMulEquivOfPath, map_one]
 
 variable (N) in
-/-- **The action of the fundamental group on a positive-dimensional homotopy group, as a
-homomorphism into the automorphism group.** In dimensions at least two, where `π_n` is abelian,
-this is the `π₁`-module structure on `π_n`; in dimension one it is an action of `π₁(X, x)` on
-itself by group automorphisms. -/
+/-- *The action of the fundamental group on a positive-dimensional homotopy group, as a homomorphism
+into the automorphism group.* In dimensions at least two, where $`\pi_n` is abelian, this is the
+$`\pi_1`-module structure on $`\pi_n`; in dimension one it is an action of $`\pi_1(X, x)` on itself
+by group automorphisms. -/
 def fundamentalGroupMulAut [Nonempty N] [DecidableEq N] (x : X) :
     FundamentalGroup X x →* MulAut (HomotopyGroup N X x) :=
   MulDistribMulAction.toMulAut _ _
@@ -201,8 +209,8 @@ theorem fundamentalGroupMulAut_apply [Nonempty N] [DecidableEq N] (γ : Fundamen
 
 /-! ### The action in dimension one -/
 
-/-- In dimension one, transporting a loop `f` along a path `p` gives a loop `r` with
-`f * p` homotopic to `p * r`, rel endpoints. -/
+/-- In dimension one, transporting a loop {lean}`f` along a path {lean}`p` gives a loop $`r` with
+$`f \cdot p` homotopic to $`p \cdot r`, rel endpoints. -/
 private theorem genLoopEquivOfUnique_trans_homotopic_transport {x : X} (p : Path x x)
     (f : Ω^ (Fin 1) X x) :
     ((_root_.genLoopEquivOfUnique (Fin 1) f).trans p).Homotopic
@@ -241,12 +249,13 @@ private theorem genLoopEquivOfUnique_trans_homotopic_transport {x : X} (p : Path
   rw [hq, hr] at hKcast
   simpa only [p₀, p₁, hp₀, hp₁] using hKcast
 
-/-- **Under the canonical identification of the first homotopy group with the fundamental
-group, the fundamental-group action is conjugation.**
+/-- *Under the canonical identification of the first homotopy group with the fundamental
+group, the fundamental-group action is conjugation.*
 
-The order in `MulAut.conj γ g = γ * g * γ⁻¹` agrees with transport: multiplication in
-`FundamentalGroup` reverses path concatenation, so this product is represented by first following
-`γ⁻¹`, then a representative of `g`, and finally `γ`. -/
+The order in {lean}`∀ g : FundamentalGroup X x, MulAut.conj γ g = γ * g * γ⁻¹` agrees with
+transport: multiplication in {name}`FundamentalGroup` reverses path concatenation, so this product
+is represented by first following $`\gamma^{-1}`, then a representative of $`g`, and finally
+{lean}`γ`. -/
 @[simp]
 theorem pi1MulEquivFundamentalGroup_smul {γ : FundamentalGroup X x} {a : π_ 1 X x} :
     HomotopyGroup.pi1MulEquivFundamentalGroup (γ • a) =
@@ -278,7 +287,7 @@ theorem pi1MulEquivFundamentalGroup_smul {γ : FundamentalGroup X x} {a : π_ 1 
       ((Path.Homotopic.refl p.symm).hcomp hqr.symm)
 
 /-- Conjugating the positive-dimensional action along
-`HomotopyGroup.pi1MulEquivFundamentalGroup` gives the usual conjugation representation of the
+{name}`HomotopyGroup.pi1MulEquivFundamentalGroup` gives the usual conjugation representation of the
 fundamental group on itself. -/
 theorem congr_fundamentalGroupMulAut_piOne (x : X) :
     (MulAut.congr HomotopyGroup.pi1MulEquivFundamentalGroup).toMonoidHom.comp
@@ -303,7 +312,7 @@ theorem map_homotopyGroupTransportQuotient (F : C(X, Y)) (γ : Path.Homotopic.Qu
   simp only [homotopyGroupTransport_mk, _root_.HomotopyGroup.map_mk]
   rw [GenLoop.map_transport]
 
-/-- **A based continuous map is equivariant** for the actions of the fundamental groups on
+/-- *A based continuous map is equivariant* for the actions of the fundamental groups on
 source and target, along the homomorphism it induces on fundamental groups. -/
 @[simp]
 theorem map_fundamentalGroup_smul (F : C(X, Y)) (γ : FundamentalGroup X x)
@@ -314,12 +323,13 @@ theorem map_fundamentalGroup_smul (F : C(X, Y)) (γ : FundamentalGroup X x)
     map_homotopyGroupTransportQuotient]
   rfl
 
-/-- **Loops through one factor act trivially on spheres through the other.** Let
-`F : X × Y → Z` be continuous, with restrictions `f = F(·, y)` and `g = F(x, ·)`, and let
-`f x = z`, so that also `g y = F (x, y) = z`. Then the image under `f` of a loop class at `x` acts
-trivially on the image under `g` of any homotopy class at `y`: for a loop `γ` and a generalized
-loop `l`, the map `(t, s) ↦ F (γ t, l s)` is a homotopy of `g ∘ l` to itself along the loop
-`f ∘ γ`. -/
+/-- *Loops through one factor act trivially on spheres through the other.* Let
+$`F : X \times Y \to Z` be continuous, with restrictions $`f = F(\cdot, y)` and $`g = F(x, \cdot)`,
+and let {lean}`f x = z`, so that also $`g(y) = F(x, y) = z`. Then the image under {lean}`f` of a
+loop class at {lean}`x` acts trivially on the image under {lean}`g` of any homotopy class at
+{lean}`y`: for a loop {lean}`γ` and a generalized loop $`l`, the map
+$`(t, s) \mapsto F(\gamma(t), l(s))` is a homotopy of $`g \circ l` to itself along the loop
+$`f \circ \gamma`. -/
 theorem _root_.ContinuousMap.mapOfEq_smul_map_eq_self {Z : Type*} [TopologicalSpace Z]
     (F : C(X × Y, Z)) {f : C(X, Z)} {g : C(Y, Z)} {x : X} {y : Y} {z : Z}
     (hf : ∀ x', F (x', y) = f x') (hg : ∀ y', F (x, y') = g y') (hfx : f x = z)
@@ -342,10 +352,10 @@ theorem _root_.ContinuousMap.mapOfEq_smul_map_eq_self {Z : Type*} [TopologicalSp
       map_boundary t s hs :=
         (congrArg (fun w ↦ F (p t, w)) (_root_.GenLoop.boundary l s hs)).trans (hf (p t)) })).symm
 
-/-- **Change of base point is equivariant.** Transport of homotopy classes along a path `p` from
-`x` to `x'` carries the action of a loop class `γ` at `x` to the action at `x'` of its image under
-the isomorphism of fundamental groups induced by `p`, the class of the loop that runs back along
-`p`, around `γ` and forward along `p`. -/
+/-- *Change of base point is equivariant.* Transport of homotopy classes along a path {lean}`p` from
+{lean}`x` to {lean}`x'` carries the action of a loop class {lean}`γ` at {lean}`x` to the action at
+{lean}`x'` of its image under the isomorphism of fundamental groups induced by {lean}`p`, the class
+of the loop that runs back along {lean}`p`, around {lean}`γ` and forward along {lean}`p`. -/
 theorem _root_.Path.homotopyGroupEquivOfPath_smul (p : Path x x') (γ : FundamentalGroup X x)
     (a : HomotopyGroup N X x) :
     homotopyGroupEquivOfPath p (γ • a) =
@@ -358,9 +368,10 @@ theorem _root_.Path.homotopyGroupEquivOfPath_smul (p : Path x x') (γ : Fundamen
     homotopyGroupTransportQuotient_trans, homotopyGroupTransportQuotient_mk, Function.comp_apply,
     ha]
 
-/-- **Triviality of the action passes along paths.** If the fundamental group at `x` acts
-trivially on the homotopy group indexed by `N` at `x`, then the fundamental group at any point
-`x'` joined to `x` acts trivially on the homotopy group indexed by `N` at `x'`. -/
+/-- *Triviality of the action passes along paths.* If the fundamental group at {lean}`x` acts
+trivially on the homotopy group indexed by {lean}`N` at {lean}`x`, then the fundamental group at any
+point {lean}`x'` joined to {lean}`x` acts trivially on the homotopy group indexed by {lean}`N` at
+{lean}`x'`. -/
 theorem _root_.Joined.smul_eq_self (h : Joined x x')
     (H : ∀ (γ : FundamentalGroup X x) (a : HomotopyGroup N X x), γ • a = a)
     (δ : FundamentalGroup X x') (b : HomotopyGroup N X x') : δ • b = b := by
@@ -370,8 +381,8 @@ theorem _root_.Joined.smul_eq_self (h : Joined x x')
 
 /-! ### The orbits of the action -/
 
-/-- Membership in an orbit of the action is transport: a class `b` lies in the orbit of `a`
-exactly when some loop at `x` transports `a` to `b`. -/
+/-- Membership in an orbit of the action is transport: a class {lean}`b` lies in the orbit of
+{lean}`a` exactly when some loop at {lean}`x` transports {lean}`a` to {lean}`b`. -/
 theorem homotopyGroup_mem_orbit_iff (a b : HomotopyGroup N X x) :
     b ∈ MulAction.orbit (FundamentalGroup X x) a ↔
       ∃ p : Path x x, homotopyGroupTransport p a = b := by
@@ -384,8 +395,8 @@ theorem homotopyGroup_mem_orbit_iff (a b : HomotopyGroup N X x) :
 
 namespace GenLoop
 
-/-- **Free homotopy is transport up to based homotopy.** A homotopy connecting two generalized
-loops based at `x` through generalized loops, its base point sweeping out a loop, exists
+/-- *Free homotopy is transport up to based homotopy.* A homotopy connecting two generalized
+loops based at {lean}`x` through generalized loops, its base point sweeping out a loop, exists
 exactly when one of them is homotopic, relative to the cube boundary, to the transport of the
 other along a loop. -/
 theorem exists_homotopyAlong_iff_exists_homotopic_transport (f g : Ω^ N X x) :
@@ -400,13 +411,13 @@ theorem exists_homotopyAlong_iff_exists_homotopic_transport (f g : Ω^ N X x) :
 
 end GenLoop
 
-/-- **In positive dimensions, the orbits of the action of `π₁(X, x)` on `π_n(X, x)` are the
-free homotopy classes.** Classes of two generalized loops based at `x` lie in the same orbit
-exactly when some homotopy connects the two loops through generalized loops, the base point
-sweeping out a loop at `x`. Thus in positive dimensions the quotient of `π_n(X, x)` by the
-action is the set of free homotopy classes of maps `Sⁿ → X` landing in the path component of
-`x`. In dimension zero, it instead classifies the free homotopy classes of maps `S⁰ → X` whose
-distinguished point lies in the path component of `x`. -/
+/-- *In positive dimensions, the orbits of the action of $`\pi_1(X, x)` on $`\pi_n(X, x)` are the
+free homotopy classes.* Classes of two generalized loops based at {lean}`x` lie in the same orbit
+exactly when some homotopy connects the two loops through generalized loops, the base point sweeping
+out a loop at {lean}`x`. Thus in positive dimensions the quotient of $`\pi_n(X, x)` by the action is
+the set of free homotopy classes of maps $`S^n \to X` landing in the path component of {lean}`x`. In
+dimension zero, it instead classifies the free homotopy classes of maps $`S^0 \to X` whose
+distinguished point lies in the path component of {lean}`x`. -/
 theorem homotopyGroup_mem_orbit_iff_exists_homotopyAlong {a b : HomotopyGroup N X x}
     {f g : Ω^ N X x}
     (ha : a = ⟦f⟧) (hb : b = ⟦g⟧) :
@@ -418,10 +429,10 @@ theorem homotopyGroup_mem_orbit_iff_exists_homotopyAlong {a b : HomotopyGroup N 
   rw [ha, hb, homotopyGroupTransport_mk]
   exact Quotient.eq
 
-/-- On a space with trivial fundamental group at `x` — a simply connected space, for instance —
-the action is trivial. Thus in positive dimensions based and free homotopy classes of maps
-`Sⁿ → X` landing in the path component of `x` agree; in dimension zero this uses the
-interpretation with the distinguished point restricted to the path component of `x`. -/
+/-- On a space with trivial fundamental group at {lean}`x` — a simply connected space, for instance
+— the action is trivial. Thus in positive dimensions based and free homotopy classes of maps
+$`S^n \to X` landing in the path component of {lean}`x` agree; in dimension zero this uses the
+interpretation with the distinguished point restricted to the path component of {lean}`x`. -/
 @[simp]
 theorem fundamentalGroup_smul_eq_self [Subsingleton (FundamentalGroup X x)]
     (γ : FundamentalGroup X x) (a : HomotopyGroup N X x) : γ • a = a := by
@@ -458,7 +469,7 @@ theorem one_mem_orbit_of_forall_mem_of_nullhomotopic [Nonempty N] [DecidableEq N
     ⟨γ.trans γ.symm, ⟨Hforward.trans Hback⟩⟩
 
 /-- On a space in which every continuous map from a compact space is null-homotopic, every finite
-positive-dimensional homotopy group at `x` is trivial. -/
+positive-dimensional homotopy group at {lean}`x` is trivial. -/
 theorem subsingleton_homotopyGroup_of_compact_nullhomotopic.{u} {X : Type u} [TopologicalSpace X]
     (N : Type*) [Finite N] [Nonempty N] (x : X)
     (hnull : ∀ {K : Type u} [TopologicalSpace K] [CompactSpace K] (f : C(K, X)), f.Nullhomotopic) :

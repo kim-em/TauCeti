@@ -8,31 +8,38 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.UnitInterval
 import TauCeti.Topology.OpenPartialHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial compressions of a normed space
 
-For `0 < r` and `0 ≤ s`, the radial compression `v ↦ (1 + s ‖v‖ / r)⁻¹ • v` of a real normed
-space `V` is a homeomorphism of `V` onto the open set `{u | s ‖u‖ < r}`, the ball of radius `r / s`
-when `s > 0`, with inverse `u ↦ (1 - s ‖u‖ / r)⁻¹ • u`. At `s = 0` it is the identity, and it is
-tangent to the identity at `0`. Running `s` over `[0, 1]` gives an isotopy of open embeddings of
-`X × V` from the identity to the fibrewise compression onto `X × B(0, r)`; it shrinks a tube
-`X × V → M` into a ball without changing it up to isotopy.
+For $`0 < r` and $`0 \le s`, the radial compression $`v \mapsto (1 + s \|v\| / r)^{-1} \cdot v` of a
+real normed space $`V` is a homeomorphism of $`V` onto the open set $`\{u \mid s \|u\| < r\}`, the
+ball of radius $`r / s` when $`s > 0`, with inverse $`u \mapsto (1 - s \|u\| / r)^{-1} \cdot u`. At
+$`s = 0` it is the identity, and it is tangent to the identity at $`0`. Running $`s` over $`[0, 1]`
+gives an isotopy of open embeddings of $`X \times V` from the identity to the fibrewise compression
+onto $`X \times B(0, r)`; it shrinks a tube $`X \times V \to M` into a ball without changing it up
+to isotopy.
 
 ## Main definitions
 
-* `TauCeti.radialShrink r s`: the radial compression `v ↦ (1 + s ‖v‖ / r)⁻¹ • v`.
-* `TauCeti.radialExpand r s`: its inverse `u ↦ (1 - s ‖u‖ / r)⁻¹ • u` on `{u | s ‖u‖ < r}`.
+* {forward}`TauCeti.radialShrink` applied to $`r` and $`s`: the radial compression
+  $`v \mapsto (1 + s \|v\| / r)^{-1} \cdot v`.
+* {forward}`TauCeti.radialExpand` applied to $`r` and $`s`: its inverse
+  $`u \mapsto (1 - s \|u\| / r)^{-1} \cdot u` on $`\{u \mid s \|u\| < r\}`.
 
 ## Main results
 
-* `TauCeti.radialExpand_radialShrink`, `TauCeti.radialShrink_radialExpand`: the two maps are
-  mutually inverse.
-* `TauCeti.norm_radialShrink_sub_le`: the compression moves `v` by at most `s ‖v‖² / r`.
-* `TauCeti.isOpenEmbedding_prodMap_radialShrink`: the fibrewise compression of `X × V` is an open
-  embedding.
-* `TauCeti.isOpenEmbedding_radialShrink_family`: the compressions for `s ∈ [0, 1]` form an
-  isotopy of open embeddings of `X × V`.
+* {forward}`TauCeti.radialExpand_radialShrink`, {forward}`TauCeti.radialShrink_radialExpand`: the
+  two maps are mutually inverse.
+* {forward}`TauCeti.norm_radialShrink_sub_le`: the compression moves $`v` by at most
+  $`s \|v\|^2 / r`.
+* {forward}`TauCeti.isOpenEmbedding_prodMap_radialShrink`: the fibrewise compression of
+  $`X \times V` is an open embedding.
+* {forward}`TauCeti.isOpenEmbedding_radialShrink_family`: the compressions for $`s \in [0, 1]` form
+  an isotopy of open embeddings of $`X \times V`.
 -/
 
 public section
@@ -43,13 +50,14 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The radial compression `v ↦ (1 + s ‖v‖ / r)⁻¹ • v`. For `0 ≤ s` and `0 < r` it is a
-homeomorphism of `V` onto the open set `{u | s ‖u‖ < r}`, the ball of radius `r / s` when `s > 0`,
-with inverse `TauCeti.radialExpand r s`. -/
+/-- The radial compression $`v \mapsto (1 + s \|v\| / r)^{-1} \cdot v`. For $`0 \le s` and $`0 < r`
+it is a homeomorphism of {lean}`V` onto the open set $`\{u \mid s \|u\| < r\}`, the ball of radius
+$`r / s` when $`s > 0`, with inverse {forward}`TauCeti.radialExpand` applied to $`r` and $`s`. -/
 noncomputable def radialShrink (r s : ℝ) (v : V) : V :=
   (1 + s * ‖v‖ / r)⁻¹ • v
 
-/-- The inverse `u ↦ (1 - s ‖u‖ / r)⁻¹ • u` of the radial compression on `{u | s ‖u‖ < r}`. -/
+/-- The inverse $`u \mapsto (1 - s \|u\| / r)^{-1} \cdot u` of the radial compression on
+$`\{u \mid s \|u\| < r\}`. -/
 noncomputable def radialExpand (r s : ℝ) (u : V) : V :=
   (1 - s * ‖u‖ / r)⁻¹ • u
 
@@ -65,7 +73,7 @@ theorem radialExpand_def (r s : ℝ) (u : V) : radialExpand r s u = (1 - s * ‖
 theorem radialShrink_zero (r s : ℝ) : radialShrink r s (0 : V) = 0 := by
   simp [radialShrink_def]
 
-/-- At `s = 0` the compression is the identity. -/
+/-- At $`s = 0` the compression is the identity. -/
 @[simp]
 theorem radialShrink_zero_left (r : ℝ) (v : V) : radialShrink r 0 v = v := by
   simp [radialShrink_def]
@@ -80,7 +88,7 @@ theorem norm_radialShrink (hr : 0 < r) (hs : 0 ≤ s) (v : V) :
   rw [radialShrink, norm_smul, norm_inv, Real.norm_of_nonneg (radialShrink_factor_pos hr hs v).le,
     inv_mul_eq_div]
 
-/-- The compression maps `V` into `{u | s ‖u‖ < r}`. -/
+/-- The compression maps {lean}`V` into $`\{u \mid s \|u\| < r\}`. -/
 theorem mul_norm_radialShrink_lt (hr : 0 < r) (hs : 0 ≤ s) (v : V) :
     s * ‖radialShrink r s v‖ < r := by
   have h := radialShrink_factor_pos hr hs v
@@ -113,7 +121,9 @@ theorem radialShrink_radialExpand (hr : 0 < r) {u : V} (hu : s * ‖u‖ < r) :
     ring
   rw [radialShrink, key, inv_inv, radialExpand, smul_smul, mul_inv_cancel₀ h.ne', one_smul]
 
-/-- The compression moves `v` by at most `s ‖v‖² / r`; it is tangent to the identity at `0`. -/
+/-- The compression moves {lean}`v` by at most $`s \|v\|^2 / r`; it is tangent to the identity at
+$`0`.
+-/
 theorem norm_radialShrink_sub_le (hr : 0 < r) (hs : 0 ≤ s) (v : V) :
     ‖radialShrink r s v - v‖ ≤ s * ‖v‖ ^ 2 / r := by
   set a := 1 + s * ‖v‖ / r with ha
@@ -146,8 +156,8 @@ theorem continuousOn_radialExpand (hr : 0 < r) {X : Type*} [TopologicalSpace X]
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- For `0 ≤ s`, the fibrewise compression `(x, v) ↦ (x, (1 + s ‖v‖ / r)⁻¹ • v)` is an open
-embedding of `X × V`. -/
+/-- For $`0 \le s`, the fibrewise compression $`(x, v) \mapsto (x, (1 + s \|v\| / r)^{-1} \cdot v)`
+is an open embedding of $`X \times V`. -/
 theorem isOpenEmbedding_prodMap_radialShrink (hr : 0 < r) (hs : 0 ≤ s) :
     IsOpenEmbedding (Prod.map id (radialShrink r s) : X × V → X × V) :=
   IsOpenEmbedding.id.prodMap <| IsOpenEmbedding.of_continuousOn_inverse (W := {u | s * ‖u‖ < r})
@@ -157,9 +167,10 @@ theorem isOpenEmbedding_prodMap_radialShrink (hr : 0 < r) (hs : 0 ≤ s) :
     (mul_norm_radialShrink_lt hr hs) (radialExpand_radialShrink hr hs)
     fun _ hu ↦ radialShrink_radialExpand hr hu
 
-/-- The compressions for `s ∈ [0, 1]` form an isotopy of open embeddings, from the identity to the
-compression onto `X × B(0, r)`: the total map `(s, x, v) ↦ (s, x, (1 + s ‖v‖ / r)⁻¹ • v)` is an
-open embedding of `[0, 1] × (X × V)`. -/
+/-- The compressions for $`s \in [0, 1]` form an isotopy of open embeddings, from the identity to
+the compression onto $`X \times B(0, r)`: the total map
+$`(s, x, v) \mapsto (s, x, (1 + s \|v\| / r)^{-1} \cdot v)` is an open embedding of
+$`[0, 1] \times (X \times V)`. -/
 theorem isOpenEmbedding_radialShrink_family (hr : 0 < r) :
     IsOpenEmbedding fun q : unitInterval × (X × V) ↦ (q.1, (q.2.1, radialShrink r q.1 q.2.2)) := by
   refine IsOpenEmbedding.of_continuousOn_inverse (W := {q | (q.1 : ℝ) * ‖q.2.2‖ < r})

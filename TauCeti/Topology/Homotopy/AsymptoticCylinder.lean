@@ -10,46 +10,54 @@ public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.Path
 public import TauCeti.Topology.Homotopy.TimeReparam
 import TauCeti.Analysis.SpecialFunctions.Sigmoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free homotopy of loops traced by a cylinder with asymptotic loops
 
-Let `w : ℝ × ℝ → X` be a continuous map of the cylinder, with coordinates `(s, t)`, whose
-restrictions `t ↦ w (s, t)` to `[0, 1]` are loops (`w (s, 0) = w (s, 1)`), and which converges to a
-loop `γ₀` at `x` as `s → -∞` and to a loop `γ₁` at `y` as `s → +∞`, in the sense that
-`w (s, t') → γ₀ t` as `s → -∞` and `t' → t` together, and `w (s, t') → γ₁ t` as `s → +∞` and
-`t' → t` together. This is the convergence of a finite-energy Floer cylinder to its asymptotic
-orbits, and of a plane, read in polar coordinates, to its centre and to its asymptotic orbit. It
-follows from uniform convergence of the loops `w (s, ·)` to the continuous loops `γ₀` and `γ₁`
-(`TendstoUniformly.tendsto_comp`).
+Let $`w : \mathbb{R} \times \mathbb{R} \to X` be a continuous map of the cylinder, with coordinates
+$`(s, t)`, whose restrictions $`t \mapsto w (s, t)` to $`[0, 1]` are loops ($`w(s, 0) = w(s, 1)`),
+and which converges to a loop $`\gamma_0` at $`x` as $`s \to -\infty` and to a loop $`\gamma_1` at
+$`y` as $`s \to +\infty`, in the sense that $`w (s, t') \to \gamma_0 t` as $`s \to -\infty` and
+$`t' \to t` together, and $`w (s, t') \to \gamma_1 t` as $`s \to +\infty` and $`t' \to t` together.
+This is the convergence of a finite-energy Floer cylinder to its asymptotic orbits, and of a plane,
+read in polar coordinates, to its centre and to its asymptotic orbit. It follows from uniform
+convergence of the loops $`w (s, \cdot)` to the continuous loops $`\gamma_0` and $`\gamma_1`
+({name}`TendstoUniformly.tendsto_comp`).
 
-Reparametrizing `s ∈ ℝ` by `r ∈ (0, 1)` through the logit coordinate `s = log (r / (1 - r))`
-and closing up with the two limits gives a homotopy of loops whose base point moves, from `γ₀` to
-`γ₁` (`TauCeti.asymptoticLoopHomotopy`): its loop at time `r ∈ (0, 1)` is the loop of `w` at
-height `s = log (r / (1 - r))` (`TauCeti.asymptoticLoopHomotopy_apply_of_mem_Ioo`), and its loops
-at times `0` and `1` are `γ₀` and `γ₁`; these loops determine it
-(`TauCeti.eq_asymptoticLoopHomotopy`), as the maps at the times `r ∈ (0, 1)` determine any
-homotopy (`ContinuousMap.HomotopyWith.ext_of_mem_Ioo`). The same logit coordinate reparametrizes a
-connecting trajectory of a flow into a path (`Flow.connectingPath`); here every height carries a
-whole loop.
-A free homotopy of loops is the form of a cylinder taken by the transport of caps of loops
-(`TauCeti.Floer.RawCap.transportAlong`), which is how the caps of a plane are obtained from its
-end loops (`TauCeti.Floer.PSSPlane.rawCap`). A stationary cylinder, all of whose loops are one
-loop `γ`, traces the constant homotopy of `γ` (`TauCeti.asymptoticLoopHomotopy_eq_refl`).
+Reparametrizing $`s \in \mathbb{R}` by $`r \in (0, 1)` through the logit coordinate
+$`s = \log (r / (1 - r))` and closing up with the two limits gives a homotopy of loops whose base
+point moves, from $`\gamma_0` to $`\gamma_1` ({forward}`TauCeti.asymptoticLoopHomotopy`): its loop
+at time $`r \in (0, 1)` is the loop of $`w` at height $`s = \log (r / (1 - r))`
+({forward}`TauCeti.asymptoticLoopHomotopy_apply_of_mem_Ioo`), and its loops at times $`0` and $`1`
+are $`\gamma_0` and $`\gamma_1`; these loops determine it
+({forward}`TauCeti.eq_asymptoticLoopHomotopy`), as the maps at the times $`r \in (0, 1)` determine
+any homotopy ({name}`ContinuousMap.HomotopyWith.ext_of_mem_Ioo`). The same logit coordinate
+reparametrizes a connecting trajectory of a flow into a path
+({name (scope := "TauCeti.Dynamics.Flow.ConnectingOrbit")}`TauCeti.Flow.connectingPath`); here every
+height carries a whole loop. A free homotopy of loops is the form of a cylinder taken by the
+transport of caps of loops
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Transport")}`TauCeti.Floer.RawCap.transportAlong`),
+which is how the caps of a plane are obtained from its end loops
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Plane")}`TauCeti.Floer.PSSPlane.rawCap`). A
+stationary cylinder, all of whose loops are one loop $`\gamma`, traces the constant homotopy of
+$`\gamma` ({forward}`TauCeti.asymptoticLoopHomotopy_eq_refl`).
 
-For a family of cylinders `w μ`, continuous jointly in the member `μ` and the point, whose loops
-converge to their asymptotic loops locally uniformly in `μ`, the free homotopies of the members
-are continuous jointly in `μ` and the point of the square
-(`TauCeti.continuous_asymptoticLoopHomotopy_family`). This is how a moduli space of Floer
-cylinders or planes with fixed asymptotics becomes a deformation of free homotopies of loops,
-along which transported caps do not change.
+For a family of cylinders $`w \mu`, continuous jointly in the member $`\mu` and the point, whose
+loops converge to their asymptotic loops locally uniformly in $`\mu`, the free homotopies of the
+members are continuous jointly in $`\mu` and the point of the square
+({forward}`TauCeti.continuous_asymptoticLoopHomotopy_family`). This is how a moduli space of Floer
+cylinders or planes with fixed asymptotics becomes a deformation of free homotopies of loops, along
+which transported caps do not change.
 
-Cutting a cylinder `w` at a height `a` splits its free homotopy into those traced by its two
-halves, below and above `a`, whose loops at the logit height `σ` are the loops of `w` at the heights
-`min σ a` and `max σ a`: their concatenation is the free homotopy of `w` with its time
-reparametrized by a self-map of `[0, 1]` fixing `0` and `1`
-(`TauCeti.exists_trans_eq_reparamTime_of_cut`). This is how the class of a Floer solution splits
-when a cylinder breaks off along one of its ends.
+Cutting a cylinder $`w` at a height $`a` splits its free homotopy into those traced by its two
+halves, below and above $`a`, whose loops at the logit height $`\sigma` are the loops of $`w` at the
+heights $`\min \sigma a` and $`\max \sigma a`: their concatenation is the free homotopy of $`w` with
+its time reparametrized by a self-map of $`[0, 1]` fixing $`0` and $`1`
+({forward}`TauCeti.exists_trans_eq_reparamTime_of_cut`). This is how the class of a Floer solution
+splits when a cylinder breaks off along one of its ends.
 -/
 
 public section
@@ -61,7 +69,8 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] {x y : X}
 
-/-- The logit coordinate `r ↦ log (r / (1 - r))`, which identifies `(0, 1)` with `ℝ`. -/
+/-- The logit coordinate $`r \mapsto \log (r / (1 - r))`, which identifies $`(0, 1)` with
+$`\mathbb{R}`. -/
 private noncomputable def logitCoord (r : I) : ℝ :=
   Real.log (r / (1 - r))
 
@@ -70,14 +79,14 @@ private theorem continuousAt_logitCoord {r : I} (h₀ : 0 < (r : ℝ)) (h₁ : (
   (Real.continuousOn_log_div_one_sub.continuousAt (Ioo_mem_nhds h₀ h₁)).comp
     continuous_subtypeVal.continuousAt
 
-/-- The logit coordinate tends to `-∞` at `0`, away from `0`. -/
+/-- The logit coordinate tends to $`-\infty` at $`0`, away from $`0`. -/
 private theorem tendsto_logitCoord_zero :
     Tendsto logitCoord (𝓝[{r | (r : ℝ) ≠ 0}] 0) atBot :=
   Real.tendsto_log_div_one_sub_nhdsGT_zero.comp (tendsto_nhdsWithin_iff.2
     ⟨(continuous_subtypeVal.tendsto 0).mono_left nhdsWithin_le_nhds,
       eventually_nhdsWithin_of_forall fun r hr ↦ lt_of_le_of_ne r.property.1 (Ne.symm hr)⟩)
 
-/-- The logit coordinate tends to `+∞` at `1`, away from `1`. -/
+/-- The logit coordinate tends to $`+\infty` at $`1`, away from $`1`. -/
 private theorem tendsto_logitCoord_one :
     Tendsto logitCoord (𝓝[{r | (r : ℝ) ≠ 1}] 1) atTop :=
   Real.tendsto_log_div_one_sub_nhdsLT_one.comp (tendsto_nhdsWithin_iff.2
@@ -86,9 +95,9 @@ private theorem tendsto_logitCoord_one :
 
 variable (w : ℝ × ℝ → X) (γ₀ : Path x x) (γ₁ : Path y y)
 
-/-- The map of the square underlying `TauCeti.asymptoticLoopHomotopy`: the loop `γ₀` at time `0`,
-the loop `γ₁` at time `1`, and the loop of `w` at height `log (r / (1 - r))` at time `r` in
-between. -/
+/-- The map of the square underlying {forward}`TauCeti.asymptoticLoopHomotopy`: the loop {lean}`γ₀`
+at time $`0`, the loop {lean}`γ₁` at time $`1`, and the loop of {lean}`w` at height
+$`\log (r / (1 - r))` at time $`r` in between. -/
 private noncomputable def asymptoticLoopFun (p : I × I) : X :=
   if (p.1 : ℝ) = 0 then γ₀ p.2 else if (p.1 : ℝ) = 1 then γ₁ p.2 else w (logitCoord p.1, p.2)
 
@@ -102,10 +111,10 @@ section Family
 
 variable {Λ : Type*} [TopologicalSpace Λ]
 
-/-- At an endpoint `a` of the unit interval, where the loops of the members `w μ` of a family of
-cylinders converge to loops `γ μ` along the filter `l` of heights, locally uniformly in the
-member, the maps of the square converge to the value of `γ`, provided that the logit coordinate
-tends to `l` at `a`. -/
+/-- At an endpoint {lean}`a` of the unit interval, where the loops of the members {lean}`w μ` of a
+family of cylinders converge to loops {lean}`γ μ` along the filter {lean}`l` of heights, locally
+uniformly in the member, the maps of the square converge to the value of {lean}`γ`, provided that
+the logit coordinate tends to {lean}`l` at {lean}`a`. -/
 private theorem continuousAt_asymptoticLoopFun_of_endpoint {x y z : Λ → X}
     {w : Λ → ℝ × ℝ → X} {γ₀ : ∀ μ, Path (x μ) (x μ)} {γ₁ : ∀ μ, Path (y μ) (y μ)}
     {γ : ∀ μ, Path (z μ) (z μ)} {a : I} {l : Filter ℝ}
@@ -143,10 +152,11 @@ private theorem continuousAt_asymptoticLoopFun_of_endpoint {x y z : Λ → X}
     exact (continuous_subtypeVal.continuousAt.comp continuous_snd.snd.continuousAt).mono_left
       nhdsWithin_le_nhds
 
-/-- **Joint continuity of the maps of the square of a family of cylinders.** For a family of
-cylinders `w μ`, continuous jointly in the member and the point, whose loops converge to loops
-`γ₀ μ` and `γ₁ μ` at `∓∞` locally uniformly in the member, the maps of the square underlying
-`TauCeti.asymptoticLoopHomotopy` are continuous jointly in the member and the point. -/
+/-- *Joint continuity of the maps of the square of a family of cylinders.* For a family of cylinders
+$`w \mu`, continuous jointly in the member and the point, whose loops converge to loops
+$`\gamma_0 \mu` and $`\gamma_1 \mu` at $`\mp\infty` locally uniformly in the member, the maps of the
+square underlying {forward}`TauCeti.asymptoticLoopHomotopy` are continuous jointly in the member and
+the point. -/
 private theorem continuous_asymptoticLoopFun_family {x y : Λ → X} {w : Λ → ℝ × ℝ → X}
     {γ₀ : ∀ μ, Path (x μ) (x μ)} {γ₁ : ∀ μ, Path (y μ) (y μ)}
     (hw : Continuous fun q : Λ × ℝ × ℝ ↦ w q.1 q.2)
@@ -198,12 +208,13 @@ private theorem continuous_asymptoticLoopFun (hw : Continuous w)
     (fun _ t ↦ (h₁ t).comp tendsto_snd)).comp
     ((continuous_const : Continuous fun _ : I × I ↦ ()).prodMk continuous_id)
 
-/-- **The free homotopy of loops traced by a cylinder with asymptotic loops.** Let
-`w : ℝ × ℝ → X` be continuous, with loops `t ↦ w (s, t)` on `[0, 1]`, converging to the loop `γ₀`
-as `s → -∞` and to the loop `γ₁` as `s → +∞`, jointly with the angular coordinate. Then the
-loops of `w`, reparametrized by the logit coordinate `s = log (r / (1 - r))` of `r ∈ (0, 1)`, and
-closed up by `γ₀` at `r = 0` and `γ₁` at `r = 1`, form a homotopy of loops from `γ₀` to `γ₁`
-whose base point moves along `r ↦ w (log (r / (1 - r)), 0)`. -/
+/-- *The free homotopy of loops traced by a cylinder with asymptotic loops.* Let
+$`w : \mathbb{R} \times \mathbb{R} \to X` be continuous, with loops $`t \mapsto w (s, t)` on
+$`[0, 1]`, converging to the loop {lean}`γ₀` as $`s \to -\infty` and to the loop {lean}`γ₁` as
+$`s \to +\infty`, jointly with the angular coordinate. Then the loops of {lean}`w`, reparametrized
+by the logit coordinate $`s = \log (r / (1 - r))` of $`r \in (0, 1)`, and closed up by {lean}`γ₀` at
+$`r = 0` and {lean}`γ₁` at $`r = 1`, form a homotopy of loops from {lean}`γ₀` to {lean}`γ₁` whose
+base point moves along $`r \mapsto w (\log (r / (1 - r)), 0)`. -/
 noncomputable def asymptoticLoopHomotopy (hw : Continuous w) (hloop : ∀ s, w (s, 0) = w (s, 1))
     (h₀ : ∀ t : I, Tendsto w (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₀ t)))
     (h₁ : ∀ t : I, Tendsto w (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₁ t))) :
@@ -226,8 +237,8 @@ private theorem asymptoticLoopHomotopy_apply (hw : Continuous w)
     asymptoticLoopHomotopy hw hloop h₀ h₁ p = asymptoticLoopFun w γ₀ γ₁ p :=
   (rfl)
 
-/-- At a time `r ∈ (0, 1)`, the loop of `TauCeti.asymptoticLoopHomotopy` is the loop of the
-cylinder at the height `log (r / (1 - r))`. -/
+/-- At a time $`r \in (0, 1)`, the loop of {name}`TauCeti.asymptoticLoopHomotopy` is the loop of the
+cylinder at the height $`\log (r / (1 - r))`. -/
 theorem asymptoticLoopHomotopy_apply_of_mem_Ioo (hw : Continuous w)
     (hloop : ∀ s, w (s, 0) = w (s, 1)) (h₀ : ∀ t : I, Tendsto w (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₀ t)))
     (h₁ : ∀ t : I, Tendsto w (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₁ t))) {r : I} (hr : (r : ℝ) ∈ Ioo 0 1)
@@ -235,9 +246,9 @@ theorem asymptoticLoopHomotopy_apply_of_mem_Ioo (hw : Continuous w)
     asymptoticLoopHomotopy hw hloop h₀ h₁ (r, t) = w (Real.log (r / (1 - r)), t) := by
   rw [asymptoticLoopHomotopy_apply, asymptoticLoopFun_of_ne r hr.1.ne' hr.2.ne t, logitCoord]
 
-/-- **A characterization of `TauCeti.asymptoticLoopHomotopy`.** A free homotopy of loops from `γ₀`
-to `γ₁` whose loop at every time `r ∈ (0, 1)` is the loop of the cylinder at the height
-`log (r / (1 - r))` is the free homotopy traced by the cylinder. -/
+/-- *A characterization of {name}`TauCeti.asymptoticLoopHomotopy`.* A free homotopy of loops from
+{lean}`γ₀` to {lean}`γ₁` whose loop at every time $`r \in (0, 1)` is the loop of the cylinder at the
+height $`\log (r / (1 - r))` is the free homotopy traced by the cylinder. -/
 theorem eq_asymptoticLoopHomotopy (hw : Continuous w) (hloop : ∀ s, w (s, 0) = w (s, 1))
     (h₀ : ∀ t : I, Tendsto w (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₀ t)))
     (h₁ : ∀ t : I, Tendsto w (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ₁ t)))
@@ -247,12 +258,13 @@ theorem eq_asymptoticLoopHomotopy (hw : Continuous w) (hloop : ∀ s, w (s, 0) =
   ContinuousMap.HomotopyWith.ext_of_mem_Ioo fun r t hr ↦ by
     rw [hF r t hr, asymptoticLoopHomotopy_apply_of_mem_Ioo hw hloop h₀ h₁ hr t]
 
-/-- **The free homotopies traced by a continuous family of cylinders depend continuously on the
-member.** Let `w μ` be cylinders, for `μ` in a topological space `Λ`, continuous jointly in `μ` and
-the point, whose loops converge to loops `γ₀ μ` as `s → -∞` and `γ₁ μ` as `s → +∞`, jointly with
-the angular coordinate and locally uniformly in `μ`, where `γ₀` and `γ₁` are continuous in `μ`
-and the angle. Then the free homotopies of loops `TauCeti.asymptoticLoopHomotopy` of the members
-are continuous jointly in `μ` and the point of the square. -/
+/-- *The free homotopies traced by a continuous family of cylinders depend continuously on the
+member.* Let $`w \mu` be cylinders, for $`\mu` in a topological space {lean}`Λ`, continuous jointly
+in $`\mu` and the point, whose loops converge to loops $`\gamma_0 \mu` as $`s \to -\infty` and
+$`\gamma_1 \mu` as $`s \to +\infty`, jointly with the angular coordinate and locally uniformly in
+$`\mu`, where {lean}`γ₀` and {lean}`γ₁` are continuous in $`\mu` and the angle. Then the free
+homotopies of loops {name}`TauCeti.asymptoticLoopHomotopy` of the members are continuous jointly in
+$`\mu` and the point of the square. -/
 theorem continuous_asymptoticLoopHomotopy_family {Λ : Type*} [TopologicalSpace Λ]
     {x y : Λ → X} {w : Λ → ℝ × ℝ → X} {γ₀ : ∀ μ, Path (x μ) (x μ)} {γ₁ : ∀ μ, Path (y μ) (y μ)}
     (hw : ∀ μ, Continuous (w μ)) (hloop : ∀ μ s, w μ (s, 0) = w μ (s, 1))
@@ -280,8 +292,8 @@ theorem asymptoticLoopHomotopy_congr {w' : ℝ × ℝ → X} (h : w = w') {hw : 
   subst h
   rfl
 
-/-- **A stationary cylinder traces the constant homotopy.** If every loop of the cylinder is the
-loop `γ`, the free homotopy of loops it traces is the constant homotopy of `γ`. -/
+/-- *A stationary cylinder traces the constant homotopy.* If every loop of the cylinder is the
+loop {lean}`γ`, the free homotopy of loops it traces is the constant homotopy of {lean}`γ`. -/
 theorem asymptoticLoopHomotopy_eq_refl {γ : Path x x} (hw : Continuous w)
     (hloop : ∀ s, w (s, 0) = w (s, 1)) (h₀ : ∀ t : I, Tendsto w (atBot ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t)))
     (h₁ : ∀ t : I, Tendsto w (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) (hγ : ∀ s (t : I), w (s, t) = γ t) :
@@ -297,14 +309,15 @@ theorem asymptoticLoopHomotopy_eq_refl {γ : Path x x} (hw : Continuous w)
   simp [asymptoticLoopFun_of_ne r hr₀ hr₁, hγ]
 
 
-/-- **Cutting a cylinder at a height.** Let `F` be a free homotopy of loops from `γ₀` to `γ₁` whose
-loop at every time `r ∈ (0, 1)` is the loop of the cylinder `w` at the height
-`σ = log (r / (1 - r))`, as for `TauCeti.asymptoticLoopHomotopy`, and cut `w` at the height `a`,
-whose loop is `ℓ`. Let `F₀` be a free homotopy of loops from `γ₀` to `ℓ` whose loop at every time
-`r ∈ (0, 1)` is the loop of `w` at the height `min σ a`, and `F₁` one from `ℓ` to `γ₁` whose loop
-at `r` is the loop of `w` at the height `max σ a`: the free homotopies traced by the two halves of
-the cylinder below and above the height `a`. Then `F₀` followed by `F₁` is `F` with its time
-reparametrized by a self-map of `[0, 1]` fixing `0` and `1`. -/
+/-- *Cutting a cylinder at a height.* Let {lean}`F` be a free homotopy of loops from {lean}`γ₀` to
+{lean}`γ₁` whose loop at every time $`r \in (0, 1)` is the loop of the cylinder {lean}`w` at the
+height $`\sigma = \log (r / (1 - r))`, as for {name}`TauCeti.asymptoticLoopHomotopy`, and cut
+{lean}`w` at the height {lean}`a`, whose loop is {lean}`ℓ`. Let {lean}`F₀` be a free homotopy of
+loops from {lean}`γ₀` to {lean}`ℓ` whose loop at every time $`r \in (0, 1)` is the loop of {lean}`w`
+at the height $`\min \sigma a`, and {lean}`F₁` one from {lean}`ℓ` to {lean}`γ₁` whose loop at $`r`
+is the loop of {lean}`w` at the height $`\max \sigma a`: the free homotopies traced by the two
+halves of the cylinder below and above the height {lean}`a`. Then {lean}`F₀` followed by {lean}`F₁`
+is {lean}`F` with its time reparametrized by a self-map of $`[0, 1]` fixing $`0` and $`1`. -/
 theorem exists_trans_eq_reparamTime_of_cut {w : ℝ × ℝ → X} {z : X} (a : ℝ) {ℓ : Path z z}
     (hℓ : ∀ t : I, ℓ t = w (a, t))
     {F : ContinuousMap.HomotopyWith γ₀.toContinuousMap γ₁.toContinuousMap fun g ↦ g 0 = g 1}

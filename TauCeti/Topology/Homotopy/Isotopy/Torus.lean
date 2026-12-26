@@ -14,39 +14,46 @@ import Mathlib.Topology.Homotopy.Lifting
 import TauCeti.Topology.Covering.Prod
 import TauCeti.Topology.Homotopy.Isotopy.Alexander
 import TauCeti.Topology.Homotopy.Isotopy.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphisms of the torus fixing the two coordinate circles
 
-A homeomorphism `h` of the torus `S¹ × S¹` which fixes every point of the two coordinate circles
-`S¹ × {1}` and `{1} × S¹` is isotopic to the identity, through homeomorphisms fixing those circles
-(`Homeomorph.exists_ambientIsotopy_final_eq_of_apply_mk_one_eq`). Consequently two homeomorphisms
-of the torus which agree on the two coordinate circles are isotopic
-(`Homeomorph.isotopic_of_apply_mk_one_eq`). This is the last step of the Alexander method for the
-torus: the two circles cut the torus into a disc, and a homeomorphism of a disc fixing its boundary
-is isotopic to the identity by Alexander's trick (`Homeomorph.alexanderIsotopyClosedBall`).
+A homeomorphism $`h` of the torus $`S^1 \times S^1` which fixes every point of the two coordinate
+circles $`S^1 \times \{1\}` and $`\{1\} \times S^1` is isotopic to the identity, through
+homeomorphisms fixing those circles
+({forward}`Homeomorph.exists_ambientIsotopy_final_eq_of_apply_mk_one_eq`). Consequently two
+homeomorphisms of the torus which agree on the two coordinate circles are isotopic
+({forward}`Homeomorph.isotopic_of_apply_mk_one_eq`). This is the last step of the Alexander method
+for the torus: the two circles cut the torus into a disc, and a homeomorphism of a disc fixing its
+boundary is isotopic to the identity by Alexander's trick
+({name}`Homeomorph.alexanderIsotopyClosedBall`).
 
-The torus is the image of the square `[-1, 1]²`, the closed unit ball of `ℝ × ℝ` for the sup norm,
-under the covering `(x, y) ↦ (exp (iπ(x + 1)), exp (iπ(y + 1)))`, which sends the boundary of the
-square onto the two coordinate circles and is injective on its interior. The proof has three steps.
+The torus is the image of the square $`[-1, 1]^2`, the closed unit ball of
+$`\mathbb{R} \times \mathbb{R}` for the sup norm, under the covering
+$`(x, y) \mapsto (\exp(i\pi(x + 1)), \exp(i\pi(y + 1)))`, which sends the boundary of the square
+onto the two coordinate circles and is injective on its interior. The proof has three steps.
 
-* **The lift preserves the square.** Since `h` fixes the point `(1, 1)`, the composite of `h` with
-  the covering lifts to a continuous map `G` of `ℝ × ℝ` fixing `(-1, -1)`. Along each of the four
-  lines through the sides of the square, the covering lands in the coordinate circles, where `h` is
-  the identity; so `G` restricted to such a line is a lift of the covering itself, and is the
-  identity by uniqueness of lifts. Off the coordinate circles `h` takes values off the coordinate
-  circles, so the coordinates of `G` avoid `±1` on the open square. Since the first coordinate of
-  `G` equals `0` at the point `(0, -1)` of the bottom side, the intermediate value theorem on the
-  preconnected set `(-1, 1) × [-1, 1)` keeps it in `(-1, 1)`, and similarly for the second
-  coordinate. So `G` maps the square to itself, fixing its boundary. The lift of `h⁻¹` is inverse
-  to it, again by uniqueness of lifts, so `G` restricts to a homeomorphism of the square.
-* **Alexander's trick** joins this homeomorphism of the square to the identity through
+* *The lift preserves the square.* Since $`h` fixes the point $`(1, 1)`, the composite of $`h` with
+  the covering lifts to a continuous map $`G` of $`\mathbb{R} \times \mathbb{R}` fixing $`(-1, -1)`.
+  Along each of the four lines through the sides of the square, the covering lands in the coordinate
+  circles, where $`h` is the identity; so $`G` restricted to such a line is a lift of the covering
+  itself, and is the identity by uniqueness of lifts. Off the coordinate circles $`h` takes values
+  off the coordinate circles, so the coordinates of $`G` avoid $`\pm1` on the open square. Since the
+  first coordinate of $`G` equals $`0` at the point $`(0, -1)` of the bottom side, the intermediate
+  value theorem on the preconnected set $`(-1, 1) \times [-1, 1)` keeps it in $`(-1, 1)`, and
+  similarly for the second coordinate. So $`G` maps the square to itself, fixing its boundary. The
+  lift of $`h^{-1}` is inverse to it, again by uniqueness of lifts, so $`G` restricts to a
+  homeomorphism of the square.
+* *Alexander's trick* joins this homeomorphism of the square to the identity through
   homeomorphisms of the square fixing its boundary.
-* **Descent.** Two distinct points of the square with the same image in the torus lie on its
-  boundary, which is fixed throughout. So the isotopy of the square descends to the torus, through
-  the quotient map `[0, 1] × [-1, 1]² → [0, 1] × (S¹ × S¹)` from a compact space to a Hausdorff
-  space. Its level-preserving total map is a continuous bijection of the compact Hausdorff space
-  `[0, 1] × (S¹ × S¹)`, hence a homeomorphism.
+* *Descent.* Two distinct points of the square with the same image in the torus lie on its boundary,
+  which is fixed throughout. So the isotopy of the square descends to the torus, through the
+  quotient map $`[0, 1] \times [-1, 1]^2 \to [0, 1] \times (S^1 \times S^1)` from a compact space to
+  a Hausdorff space. Its level-preserving total map is a continuous bijection of the compact
+  Hausdorff space $`[0, 1] \times (S^1 \times S^1)`, hence a homeomorphism.
 
 The remaining step of the classification of homeomorphisms of the torus up to isotopy, that a
 homeomorphism homotopic to a linear one can be isotoped to agree with it on the two coordinate
@@ -54,15 +61,15 @@ circles, is not proved here.
 
 ## Main results
 
-* `Homeomorph.exists_ambientIsotopy_final_eq_of_apply_mk_one_eq`: a homeomorphism of the torus
-  fixing the two coordinate circles pointwise is the end of an ambient isotopy fixing them at every
-  time.
-* `Homeomorph.isotopic_of_apply_mk_one_eq`: two homeomorphisms of the torus agreeing on the two
-  coordinate circles are isotopic.
+* {forward}`Homeomorph.exists_ambientIsotopy_final_eq_of_apply_mk_one_eq`: a homeomorphism of the
+  torus fixing the two coordinate circles pointwise is the end of an ambient isotopy fixing them at
+  every time.
+* {forward}`Homeomorph.isotopic_of_apply_mk_one_eq`: two homeomorphisms of the torus agreeing on the
+  two coordinate circles are isotopic.
 
 ## References
 
-* B. Farb, D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press (2012),
+* B. Farb, D. Margalit, _A Primer on Mapping Class Groups_, Princeton University Press (2012),
   Section 2.2, Lemma 2.1 (the Alexander lemma) and Theorem 2.5 (the mapping class group of the
   torus), and Section 2.3 (the Alexander method).
 -/
@@ -77,8 +84,9 @@ namespace TauCeti.TorusIsotopy
 
 /-! ### The covering of the torus by the square -/
 
-/-- The covering `ℝ × ℝ → S¹ × S¹`, `(x, y) ↦ (exp (iπ(x + 1)), exp (iπ(y + 1)))`, which maps the
-square `[-1, 1]²` onto the torus and its boundary onto the two coordinate circles. -/
+/-- The covering $`\mathbb{R} \times \mathbb{R} \to S^1 \times S^1`,
+$`(x, y) \mapsto (\exp(i\pi(x + 1)), \exp(i\pi(y + 1)))`, which maps the square $`[-1, 1]^2` onto
+the torus and its boundary onto the two coordinate circles. -/
 private def cover : C(ℝ × ℝ, Circle × Circle) :=
   ⟨fun v ↦ (Circle.exp (π * (v.1 + 1)), Circle.exp (π * (v.2 + 1))), by fun_prop⟩
 
@@ -86,14 +94,14 @@ private theorem cover_apply (v : ℝ × ℝ) :
     cover v = (Circle.exp (π * (v.1 + 1)), Circle.exp (π * (v.2 + 1))) :=
   (rfl)
 
-/-- The covering sends the lines through the sides of the square to `1`. -/
+/-- The covering sends the lines through the sides of the square to $`1`. -/
 private theorem exp_pi_mul_add_one_eq_one {x : ℝ} (hx : x = -1 ∨ x = 1) :
     Circle.exp (π * (x + 1)) = 1 := by
   rcases hx with rfl | rfl
   · simp
   · rw [show π * (1 + 1) = 2 * π by ring, Circle.exp_two_pi]
 
-/-- The covering sends the open interval `(-1, 1)` away from `1`. -/
+/-- The covering sends the open interval $`(-1, 1)` away from $`1`. -/
 private theorem exp_pi_mul_add_one_ne_one {x : ℝ} (hx : |x| < 1) :
     Circle.exp (π * (x + 1)) ≠ 1 := by
   rw [Ne, Circle.exp_eq_one]
@@ -106,21 +114,22 @@ private theorem exp_pi_mul_add_one_ne_one {x : ℝ} (hx : |x| < 1) :
   omega
 
 /-- The covering is a covering map: it is the product of two copies of the exponential
-`ℝ → S¹`, precomposed with the affine homeomorphism `x ↦ π(x + 1)`. -/
+$`\mathbb{R} \to S^1`, precomposed with the affine homeomorphism $`x \mapsto \pi(x + 1)`. -/
 private theorem isCoveringMap_cover : IsCoveringMap cover := by
   let a : ℝ ≃ₜ ℝ := (Homeomorph.addRight 1).trans (Homeomorph.mulLeft₀ π pi_ne_zero)
   have ha : IsCoveringMap (Circle.exp ∘ a) := Circle.isCoveringMap_exp.comp_homeomorph a
   exact ha.prodMap ha
 
-/-- **Uniqueness of lifts through the covering.** Two continuous maps from a preconnected space to
-`ℝ × ℝ` with the same image in the torus, and agreeing at one point, are equal. -/
+/-- *Uniqueness of lifts through the covering.* Two continuous maps from a preconnected space to
+$`\mathbb{R} \times \mathbb{R}` with the same image in the torus, and agreeing at one point, are
+equal. -/
 private theorem eq_of_cover_eq {A : Type*} [TopologicalSpace A] [PreconnectedSpace A]
     {F F' : A → ℝ × ℝ} (hF : Continuous F) (hF' : Continuous F')
     (h : ∀ a, cover (F a) = cover (F' a)) {a₀ : A} (h₀ : F a₀ = F' a₀) (a : A) : F a = F' a :=
   congrFun (isCoveringMap_cover.eq_of_comp_eq hF hF' (funext h) a₀ h₀) a
 
-/-- A homeomorphism of the torus fixing `(1, 1)`, read through the covering, lifts to a continuous
-self-map of `ℝ × ℝ` fixing `(-1, -1)`. -/
+/-- A homeomorphism of the torus fixing $`(1, 1)`, read through the covering, lifts to a continuous
+self-map of $`\mathbb{R} \times \mathbb{R}` fixing $`(-1, -1)`. -/
 private theorem exists_lift (h : Circle × Circle ≃ₜ Circle × Circle) (h₁₁ : h (1, 1) = (1, 1)) :
     ∃ G : C(ℝ × ℝ, ℝ × ℝ), G (-1, -1) = (-1, -1) ∧ ∀ v, cover (G v) = h (cover v) := by
   have hcover : cover (-1, -1) = (1, 1) := by simp [cover_apply]
@@ -132,8 +141,8 @@ private theorem exists_lift (h : Circle × Circle ≃ₜ Circle × Circle) (h₁
 /-! ### The lift of a homeomorphism fixing the coordinate circles -/
 
 /-- The lift fixes the boundary of the square: on each line through a side of the square the
-covering lands in a coordinate circle, where `h` is the identity, so the lift restricted to that
-line is a lift of the covering and is the identity. -/
+covering lands in a coordinate circle, where {lean}`h` is the identity, so the lift restricted to
+that line is a lift of the covering and is the identity. -/
 private theorem lift_apply_of_side {h : Circle × Circle ≃ₜ Circle × Circle}
     (h₁ : ∀ a, h (a, 1) = (a, 1)) (h₂ : ∀ b, h (1, b) = (1, b)) {G : C(ℝ × ℝ, ℝ × ℝ)}
     (hG₀ : G (-1, -1) = (-1, -1)) (hG : ∀ v, cover (G v) = h (cover v)) {v : ℝ × ℝ}
@@ -162,9 +171,9 @@ private theorem lift_apply_of_side {h : Circle × Circle ≃ₜ Circle × Circle
   rcases hv with rfl | rfl | rfl | rfl
   exacts [hl y, hr y, hb x, ht x]
 
-/-- On the open square the coordinates of the lift avoid `±1`: there the covering avoids the
-coordinate circles, and a point which `h` maps onto a coordinate circle is fixed by `h`, so it lies
-on that circle already. -/
+/-- On the open square the coordinates of the lift avoid $`\pm1`: there the covering avoids the
+coordinate circles, and a point which {lean}`h` maps onto a coordinate circle is fixed by {lean}`h`,
+so it lies on that circle already. -/
 private theorem lift_ne_of_abs_lt_one {h : Circle × Circle ≃ₜ Circle × Circle}
     (h₁ : ∀ a, h (a, 1) = (a, 1)) (h₂ : ∀ b, h (1, b) = (1, b)) {G : C(ℝ × ℝ, ℝ × ℝ)}
     (hG : ∀ v, cover (G v) = h (cover v)) {w : ℝ × ℝ} (hw₁ : |w.1| < 1) (hw₂ : |w.2| < 1) :
@@ -186,9 +195,10 @@ private theorem lift_ne_of_abs_lt_one {h : Circle × Circle ≃ₜ Circle × Cir
     ⟨fun he ↦ hoff (.inr (exp_pi_mul_add_one_eq_one (.inr he))),
     fun he ↦ hoff (.inr (exp_pi_mul_add_one_eq_one (.inl he)))⟩⟩
 
-/-- The lift maps the open square into itself. Its first coordinate is `0` at the point `(0, -1)`
-of the bottom side, which is fixed, and never `±1` on the preconnected set `(-1, 1) × [-1, 1)`, so
-it stays in `(-1, 1)` there; similarly for the second coordinate on `[-1, 1) × (-1, 1)`. -/
+/-- The lift maps the open square into itself. Its first coordinate is $`0` at the point $`(0, -1)`
+of the bottom side, which is fixed, and never $`\pm1` on the preconnected set
+$`(-1, 1) \times [-1, 1)`, so it stays in $`(-1, 1)` there; similarly for the second coordinate on
+$`[-1, 1) \times (-1, 1)`. -/
 private theorem abs_lift_lt_one {h : Circle × Circle ≃ₜ Circle × Circle}
     (h₁ : ∀ a, h (a, 1) = (a, 1)) (h₂ : ∀ b, h (1, b) = (1, b)) {G : C(ℝ × ℝ, ℝ × ℝ)}
     (hG₀ : G (-1, -1) = (-1, -1)) (hG : ∀ v, cover (G v) = h (cover v)) {v : ℝ × ℝ}
@@ -227,9 +237,9 @@ private theorem abs_lift_lt_one {h : Circle × Circle ≃ₜ Circle × Circle}
       exact ⟨hw.2.2.ne, hw.2.1.ne'⟩
     · exact (hne (habs.2 ⟨hw₁, hw.1.2⟩) (habs.2 hw.2)).2
 
-/-- **The lift of a homeomorphism fixing the coordinate circles.** It fixes the boundary of the
-square `[-1, 1]²`, the unit sphere of `ℝ × ℝ` for the sup norm, and maps its interior into
-itself. -/
+/-- *The lift of a homeomorphism fixing the coordinate circles.* It fixes the boundary of the square
+$`[-1, 1]^2`, the unit sphere of $`\mathbb{R} \times \mathbb{R}` for the sup norm, and maps its
+interior into itself. -/
 private theorem exists_lift_of_apply_eq {h : Circle × Circle ≃ₜ Circle × Circle}
     (h₁ : ∀ a, h (a, 1) = (a, 1)) (h₂ : ∀ b, h (1, b) = (1, b)) :
     ∃ G : C(ℝ × ℝ, ℝ × ℝ), G (-1, -1) = (-1, -1) ∧ (∀ v, cover (G v) = h (cover v)) ∧
@@ -243,9 +253,9 @@ private theorem exists_lift_of_apply_eq {h : Circle × Circle ≃ₜ Circle × C
   · rw [Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs, max_lt_iff] at hv ⊢
     exact abs_lift_lt_one h₁ h₂ hG₀ hG hv.1 hv.2
 
-/-- **A homeomorphism of the torus fixing the coordinate circles comes from the square.** It is
-covered by a homeomorphism of the square `[-1, 1]²` fixing the boundary: the lift of `h`, whose
-inverse is the lift of `h⁻¹`. -/
+/-- *A homeomorphism of the torus fixing the coordinate circles comes from the square.* It is
+covered by a homeomorphism of the square $`[-1, 1]^2` fixing the boundary: the lift of {lean}`h`,
+whose inverse is the lift of $`h^{-1}`. -/
 private theorem exists_homeomorph_closedBall {h : Circle × Circle ≃ₜ Circle × Circle}
     (h₁ : ∀ a, h (a, 1) = (a, 1)) (h₂ : ∀ b, h (1, b) = (1, b)) :
     ∃ f : closedBall (0 : ℝ × ℝ) 1 ≃ₜ closedBall (0 : ℝ × ℝ) 1,
@@ -374,10 +384,10 @@ private theorem cover_apply_eq_cover_apply_iff
     · obtain ⟨hx, hy⟩ := norm_eq_one_of_cover_eq (hB x) (hB y) hxy hne
       rw [hA t x hx, hA t y hy, hxy]
 
-/-- **An isotopy of the square fixing its boundary descends to the torus**, along the quotient map
-`[0, 1] × [-1, 1]² → [0, 1] × (S¹ × S¹)` from a compact space to a Hausdorff space. Its
-level-preserving total map is a continuous bijection of a compact Hausdorff space, hence a
-homeomorphism. -/
+/-- *An isotopy of the square fixing its boundary descends to the torus*, along the quotient map
+$`[0, 1] \times [-1, 1]^2 \to [0, 1] \times (S^1 \times S^1)` from a compact space to a Hausdorff
+space. Its level-preserving total map is a continuous bijection of a compact Hausdorff space, hence
+a homeomorphism. -/
 private theorem exists_ambientIsotopy_cover_eq (A : AmbientIsotopy (closedBall (0 : ℝ × ℝ) 1))
     (hA : ∀ t (x : closedBall (0 : ℝ × ℝ) 1), ‖(x : ℝ × ℝ)‖ = 1 → A.toContinuousMap (t, x) = x) :
     ∃ Φ : AmbientIsotopy (Circle × Circle),
@@ -416,9 +426,10 @@ open TauCeti TauCeti.TorusIsotopy
 
 namespace Homeomorph
 
-/-- **A homeomorphism of the torus fixing the two coordinate circles is isotopic to the
-identity.** If a homeomorphism `h` of `S¹ × S¹` fixes every point of `S¹ × {1}` and of `{1} × S¹`,
-it is the end of an ambient isotopy of the torus fixing those two circles at every time. -/
+/-- *A homeomorphism of the torus fixing the two coordinate circles is isotopic to the identity.* If
+a homeomorphism {lean}`h` of $`S^1 \times S^1` fixes every point of $`S^1 \times \{1\}` and of
+$`\{1\} \times S^1`, it is the end of an ambient isotopy of the torus fixing those two circles at
+every time. -/
 theorem exists_ambientIsotopy_final_eq_of_apply_mk_one_eq (h : Circle × Circle ≃ₜ Circle × Circle)
     (h₁ : ∀ a, h (a, 1) = (a, 1)) (h₂ : ∀ b, h (1, b) = (1, b)) :
     ∃ Φ : AmbientIsotopy (Circle × Circle), Φ.final = h.toContinuousMap ∧
@@ -438,7 +449,7 @@ theorem exists_ambientIsotopy_final_eq_of_apply_mk_one_eq (h : Circle × Circle 
   rw [AmbientIsotopy.final_apply, hΦ, ← AmbientIsotopy.final_apply,
     alexanderIsotopyClosedBall_final, hfh, Homeomorph.coe_toContinuousMap]
 
-/-- **Homeomorphisms of the torus agreeing on the two coordinate circles are isotopic.** -/
+/-- *Homeomorphisms of the torus agreeing on the two coordinate circles are isotopic.* -/
 theorem isotopic_of_apply_mk_one_eq (g k : Circle × Circle ≃ₜ Circle × Circle)
     (h₁ : ∀ a, g (a, 1) = k (a, 1)) (h₂ : ∀ b, g (1, b) = k (1, b)) :
     Isotopic g.toContinuousMap k.toContinuousMap := by

@@ -6,33 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.FiberBundle.Associated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of associated bundles
 
-A section of `P ×_G F` is equivalent to a function on the principal total space satisfying
-`u(p • g) = g⁻¹ • u(p)`. The correspondence is characterized by `s(b) = [p,u(p)]` for
-**every** frame `p` over `b`, so it does not depend on a choice of local section.
+A section of $`P \times_G F` is equivalent to a function on the principal total space satisfying
+$`u(p \cdot g) = g^{-1} \cdot u(p)`. The correspondence is characterized by $`s(b) = [p,u(p)]` for
+*every* frame $`p` over $`b`, so it does not depend on a choice of local section.
 It restricts to continuous sections and continuous equivariant functions. This dictionary is
 used to describe associated tensor fields and, subsequently, their covariant derivatives.
 
 The fibre may be any space with a continuous group action; vector-space, finite-rank and
 nonempty-base assumptions are unnecessary.
 
-A vector `v` of `F` fixed by `G` defines the section `b ↦ [p, v]`, which does not depend on the
-frame `p` (`TauCeti.AssociatedBundle.fixedPointSection`): its representing function is the constant
-function `v`. It is continuous, and in every preferred trivialization its coordinate is `v`
-(`TauCeti.AssociatedBundle.trivializationAt_fixedPointSection_snd`). On an associated vector
-bundle these sections are parallel for every induced connection
-(`TauCeti.AssociatedBundle.covariantDerivative_fixedPointSection`).
+A vector $`v` of $`F` fixed by $`G` defines the section $`b \mapsto [p, v]`, which does not depend
+on the frame $`p` ({forward}`TauCeti.AssociatedBundle.fixedPointSection`): its representing function
+is the constant function $`v`. It is continuous, and in every preferred trivialization its
+coordinate is $`v` ({forward}`TauCeti.AssociatedBundle.trivializationAt_fixedPointSection_snd`). On
+an associated vector bundle these sections are parallel for every induced connection
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivative")}`TauCeti.AssociatedBundle.covariantDerivative_fixedPointSection`).
 
-A continuous global section `s` of the principal bundle trivializes every associated bundle:
-`(b, v) ↦ [s b, v]` is a homeomorphism `B × F ≃ₜ P ×_G F`
-(`TauCeti.AssociatedBundle.prodHomeomorphOfSection`).
+A continuous global section $`s` of the principal bundle trivializes every associated bundle:
+$`(b, v) \mapsto [s b, v]` is a homeomorphism $`B \times F \simeq_{t} P \times_G F`
+({forward}`TauCeti.AssociatedBundle.prodHomeomorphOfSection`).
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_,
   Springer, 1993, §10.12 (sections of associated bundles).
 -/
 
@@ -48,7 +51,7 @@ variable {G B F : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace B]
   [TopologicalSpace F] [MulAction G F] [ContinuousSMul G F]
 
 /-- The function of frames representing a section, characterized by
-`mk G p (sectionFunction s ⟨b,p⟩) = s b`. -/
+$`\operatorname{mk}(G, p, \operatorname{sectionFunction}(s, \langle b, p \rangle)) = s(b)`. -/
 noncomputable def sectionFunction (s : ∀ b, AssociatedBundle G P F b) (p : TotalSpace G P) : F :=
   (Equiv.ofBijective (mk G p.snd) (mk_bijective p.snd)).symm (s p.proj)
 
@@ -138,27 +141,27 @@ theorem sectionFunction_injective :
 
 /-! ### The section of a fixed vector -/
 
-/-- The **section of a fixed vector**: for a vector `v` of `F` fixed by `G`, the section
-`b ↦ [p, v]` of `P ×_G F`, which does not depend on the frame `p` over `b`
-(`TauCeti.AssociatedBundle.fixedPointSection_apply`). Its representing function is the constant
-function `v`. -/
+/-- The *section of a fixed vector*: for a vector {lean}`v` of {lean}`F` fixed by {lean}`G`, the
+section $`b \mapsto [p, v]` of $`P \times_G F`, which does not depend on the frame $`p` over
+{lean}`b` ({forward}`TauCeti.AssociatedBundle.fixedPointSection_apply`). Its representing function
+is the constant function {lean}`v`. -/
 noncomputable def fixedPointSection (v : MulAction.fixedPoints G F) :
     ∀ b, AssociatedBundle G P F b :=
   sectionEquiv.symm ⟨fun _ ↦ v, fun _ _ g ↦ (MulAction.mem_fixedPoints.1 v.property g⁻¹).symm⟩
 
-/-- The section of a fixed vector `v` is `[p, v]` in every frame `p`. -/
+/-- The section of a fixed vector {lean}`v` is $`[p, v]` in every frame {lean}`p`. -/
 theorem fixedPointSection_apply (v : MulAction.fixedPoints G F) {b : B} (p : P b) :
     fixedPointSection v b = mk G p (v : F) :=
   sectionEquiv_symm_apply _ p
 
-/-- The representing function of the section of a fixed vector `v` is constantly `v`. -/
+/-- The representing function of the section of a fixed vector {lean}`v` is constantly {lean}`v`. -/
 @[simp]
 theorem sectionFunction_fixedPointSection (v : MulAction.fixedPoints G F) :
     sectionFunction (fixedPointSection (P := P) v) = fun _ ↦ (v : F) :=
   sectionFunction_sectionEquiv_symm _
 
-/-- A section is the section of a fixed vector `v` exactly when it is `[p, v]` in every frame
-`p`. -/
+/-- A section is the section of a fixed vector {lean}`v` exactly when it is $`[p, v]` in every frame
+$`p`. -/
 theorem eq_fixedPointSection_iff {s : ∀ b, AssociatedBundle G P F b}
     {v : MulAction.fixedPoints G F} :
     s = fixedPointSection v ↔ ∀ (b : B) (p : P b), s b = mk G p (v : F) := by
@@ -174,8 +177,8 @@ theorem fixedPointSection_injective [Nonempty B] :
   obtain ⟨b⟩ := ‹Nonempty B›
   exact Subtype.ext (congrFun hf ⟨b, (FiberBundle.homeomorphAt G P b).symm 1⟩)
 
-/-- In every preferred trivialization of `P ×_G F`, the section of a fixed vector `v` has
-coordinate `v` over the base set. -/
+/-- In every preferred trivialization of $`P \times_G F`, the section of a fixed vector {lean}`v`
+has coordinate {lean}`v` over the base set. -/
 theorem trivializationAt_fixedPointSection_snd (v : MulAction.fixedPoints G F) {b' b : B}
     (hb : b ∈ (trivializationAt G P b').baseSet) :
     (trivializationAt F (AssociatedBundle G P F) b' ⟨b, fixedPointSection v b⟩).2 = v := by
@@ -183,8 +186,8 @@ theorem trivializationAt_fixedPointSection_snd (v : MulAction.fixedPoints G F) {
     trivializationAt_mk_snd hb]
   exact MulAction.mem_fixedPoints.1 v.property _
 
-/-- Near `x`, the section of a fixed vector `v` has coordinate `v` in the preferred trivialization
-of `P ×_G F` at `x`. -/
+/-- Near {lean}`x`, the section of a fixed vector {lean}`v` has coordinate {lean}`v` in the
+preferred trivialization of $`P \times_G F` at {lean}`x`. -/
 theorem eventually_trivializationAt_fixedPointSection_snd (v : MulAction.fixedPoints G F) (x : B) :
     ∀ᶠ y in 𝓝 x,
       (trivializationAt F (AssociatedBundle G P F) x ⟨y, fixedPointSection v y⟩).2 = v := by
@@ -271,9 +274,9 @@ theorem continuousSectionEquiv_symm_apply
 
 /-! ### Global sections of the principal bundle -/
 
-/-- **A global section of the principal bundle trivializes its associated bundles.** For a
-continuous section `s` of `P`, the map `(b, v) ↦ [s b, v]` is a homeomorphism from `B × F` onto
-the total space of the associated bundle. -/
+/-- *A global section of the principal bundle trivializes its associated bundles.* For a continuous
+section {lean}`s` of {lean}`P`, the map $`(b, v) \mapsto [s b, v]` is a homeomorphism from
+$`B \times F` onto the total space of the associated bundle. -/
 noncomputable def prodHomeomorphOfSection (s : ∀ b, P b)
     (hs : Continuous fun b ↦ TotalSpace.mk' G b (s b)) :
     B × F ≃ₜ TotalSpace F (AssociatedBundle G P F) where
@@ -304,14 +307,14 @@ noncomputable def prodHomeomorphOfSection (s : ∀ b, P b)
     simp only [Pi.smul_apply', Pi.inv_apply, Equiv.ofBijective_symm_apply_apply]
     rw [trivializationAt_mk_snd hy, inv_smul_smul]
 
-/-- The trivialization by a global section sends `(b, v)` to `[s b, v]`. -/
+/-- The trivialization by a global section sends $`(b, v)` to $`[s(b), v]`. -/
 @[simp]
 theorem prodHomeomorphOfSection_apply (s : ∀ b, P b)
     (hs : Continuous fun b ↦ TotalSpace.mk' G b (s b)) (x : B × F) :
     prodHomeomorphOfSection s hs x = ⟨x.1, mk G (s x.1) x.2⟩ :=
   (rfl)
 
-/-- The inverse of the trivialization by a global section sends `[s b, v]` to `(b, v)`. -/
+/-- The inverse of the trivialization by a global section sends $`[s(b), v]` to $`(b, v)`. -/
 @[simp]
 theorem prodHomeomorphOfSection_symm_mk (s : ∀ b, P b)
     (hs : Continuous fun b ↦ TotalSpace.mk' G b (s b)) (b : B) (v : F) :
@@ -325,16 +328,16 @@ theorem fst_prodHomeomorphOfSection_symm (s : ∀ b, P b)
     ((prodHomeomorphOfSection s hs).symm y).1 = y.proj :=
   (rfl)
 
-/-- The second component of the inverse of the trivialization by a global section `s` is the
-representative of a point in the frame `s`. -/
+/-- The second component of the inverse of the trivialization by a global section {lean}`s` is the
+representative of a point in the frame {lean}`s`. -/
 @[simp]
 theorem mk_snd_prodHomeomorphOfSection_symm (s : ∀ b, P b)
     (hs : Continuous fun b ↦ TotalSpace.mk' G b (s b)) (y : TotalSpace F (AssociatedBundle G P F)) :
     mk G (s y.proj) ((prodHomeomorphOfSection s hs).symm y).2 = y.snd :=
   congrArg TotalSpace.snd ((prodHomeomorphOfSection s hs).apply_symm_apply y)
 
-/-- The second component of the inverse of the trivialization by a global section `s` is `v`
-exactly when the point is the class of `s` and `v`. -/
+/-- The second component of the inverse of the trivialization by a global section {lean}`s` is
+{lean}`v` exactly when the point is the class of {lean}`s` and {lean}`v`. -/
 theorem snd_prodHomeomorphOfSection_symm_eq_iff (s : ∀ b, P b)
     (hs : Continuous fun b ↦ TotalSpace.mk' G b (s b)) (y : TotalSpace F (AssociatedBundle G P F))
     (v : F) : ((prodHomeomorphOfSection s hs).symm y).2 = v ↔ mk G (s y.proj) v = y.snd := by

@@ -7,51 +7,64 @@ module
 
 public import TauCeti.Topology.ImplicitAtlas.DeformationSpace.Basic
 public import TauCeti.Topology.ImplicitAtlas.Shrinking
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deformation spaces of a restricted implicit atlas
 
-Let `𝒜` be the core of an implicit atlas on `X` (`TauCeti.ImplicitAtlas.Core`), let `C_I ⊆ X_I` be
-a subthickening over a subset `Y ⊆ X` (`TauCeti.ImplicitAtlas.Core.IsSubthickening`), and let
-`R_I ⊆ C_I` be a shrinking of the regular loci of the restriction
-(`TauCeti.ImplicitAtlas.Core.IsRegLocusShrinking`). The restricted atlas
-`𝒞 = (𝒜.restrictThickening hC Y hY).restrictRegLocus hR` on `Y` has the thickenings `C_I`, the
-Kuranishi and footprint maps of `𝒜`, and the regular loci `R_I`. It is the data of a transverse
-cut (`TauCeti.ImplicitAtlas.Core.transverseCut`), and in particular of the fiber product
-`Z = X₁ ×_M X₂` of two implicit atlases, whose data are those of the restriction of the product
-atlas `𝒜₁.prod 𝒜₂` on `X₁ × X₂` to the matching fiber products of its thickenings
-(`TauCeti.ImplicitAtlas.toCore_fiberProd`).
+Let $`\mathcal{A}` be the core of an implicit atlas on $`X` ({name}`TauCeti.ImplicitAtlas.Core`),
+let $`C_I \subseteq X_I` be a subthickening over a subset $`Y \subseteq X`
+({name}`TauCeti.ImplicitAtlas.Core.IsSubthickening`), and let $`R_I \subseteq C_I` be a shrinking of
+the regular loci of the restriction ({name}`TauCeti.ImplicitAtlas.Core.IsRegLocusShrinking`). The
+restricted atlas
+$`\mathcal{C} = \operatorname{restrictRegLocus}(\operatorname{restrictThickening}(\mathcal{A}, hC, Y, hY), hR)`
+on $`Y` has the thickenings $`C_I`, the Kuranishi and footprint maps of $`\mathcal{A}`, and the
+regular loci $`R_I`. It is the data of a transverse cut
+({name (scope := "TauCeti.Topology.ImplicitAtlas.FiberProduct")}`TauCeti.ImplicitAtlas.Core.transverseCut`),
+and in particular of the fiber product $`Z = X_1 \times_M X_2` of two implicit atlases, whose data
+are those of the restriction of the product atlas
+$`\operatorname{prod}(\mathcal{A}_1, \mathcal{A}_2)` on $`X_1 \times X_2` to the matching fiber
+products of its thickenings
+({name (scope := "TauCeti.Topology.ImplicitAtlas.FiberProduct")}`TauCeti.ImplicitAtlas.toCore_fiberProd`).
 
-This file compares the deformation spaces of `𝒞` with those of `𝒜` (Pardon's deformation spaces,
-`TauCeti.ImplicitAtlas.Core.deformationSpace`). A point `(e, t, x)` of `D^𝒞_(I,J,B)` has
-`x ∈ C_J ⊆ X_J`, satisfies the same equations `s_α(x) = t_α e_α`, and its footprint
-`ψ_SJ(x) ∈ R_S` lies in `X_S^reg`, for `S = {α | t_α > 0}`. So `(e, t, x)` is a point of
-`D^𝒜_(I,J,B)`, and this is the **inclusion of deformation spaces**
-`ι : D^𝒞_(I,J,B) → D^𝒜_(I,J,B)` (`TauCeti.ImplicitAtlas.Core.deformationInclusion`). For the fiber
-product it is the inclusion `D^Z_(I,J,B) → D^(X₁ × X₂)_(I,J,B)` induced by the joint models, the
+This file compares the deformation spaces of $`\mathcal{C}` with those of $`\mathcal{A}` (Pardon's
+deformation spaces, {name}`TauCeti.ImplicitAtlas.Core.deformationSpace`). A point $`(e, t, x)` of
+$`D^{\mathcal{C}}_{I,J,B}` has $`x \in C_J \subseteq X_J`, satisfies the same equations
+$`s_{\alpha}(x) = t_{\alpha} e_{\alpha}`, and its footprint $`\psi_{SJ}(x) \in R_S` lies in
+$`X_S^{\mathrm{reg}}`, for $`S = \{\alpha \mid t_{\alpha} > 0\}`. So $`(e, t, x)` is a point of
+$`D^{\mathcal{A}}_{I,J,B}`, and this is the *inclusion of deformation spaces*
+$`\iota : D^{\mathcal{C}}_{I,J,B} \to D^{\mathcal{A}}_{I,J,B}`
+({forward}`TauCeti.ImplicitAtlas.Core.deformationInclusion`). For the fiber product it is the
+inclusion $`D^Z_{I,J,B} \to D^{X_1 \times X_2}_{I,J,B}` induced by the joint models, the
 deformation-pair inclusion through which the virtual class of a fiber product is compared with that
 of the product.
 
-* **It is an embedding** (`TauCeti.ImplicitAtlas.Core.isEmbedding_deformationInclusion`): both
-  deformation spaces carry the subspace topologies of `E_B × ℝ^B × X_J`, and `C_J` that of `X_J`.
-* **It keeps the obstruction and parameter coordinates** `(e, t)`
-  (`TauCeti.ImplicitAtlas.Core.val_deformationInclusion_apply`), so it commutes with the projection
-  `pr_e` to the obstruction space `E_B`.
-* **It is equivariant** for the actions of `Γ_B`
-  (`TauCeti.ImplicitAtlas.Core.deformationInclusion_deformationAction`): the groups and
-  representations of `𝒞` are those of `𝒜`, and `Γ_J` acts on `C_J` by restriction.
-* **It is a map of pairs.** A point of `D^𝒞` lies over a subset `K ⊆ X` exactly when its image
-  does: the image of `p` lies in the support `Z_K ⊆ D^𝒜` exactly when `p` lies in the support of
-  the trace `K ∩ Y` (`TauCeti.ImplicitAtlas.Core.deformationInclusion_mem_deformationSupport_iff`).
-  So `ι` maps `D^𝒞 ∖ Z_K'` into `D^𝒜 ∖ Z_K` whenever `K ∩ Y ⊆ K'`, and `D^𝒞 ∖ e⁻¹(0)` into
-  `D^𝒜 ∖ e⁻¹(0)`.
-* **It commutes with the comparison maps** (`TauCeti.ImplicitAtlas.Core.deformationMap`), the
+* *It is an embedding* ({forward}`TauCeti.ImplicitAtlas.Core.isEmbedding_deformationInclusion`):
+  both deformation spaces carry the subspace topologies of $`E_B \times \mathbb{R}^B \times X_J`,
+  and $`C_J` that of $`X_J`.
+* *It keeps the obstruction and parameter coordinates* $`(e, t)`
+  ({forward}`TauCeti.ImplicitAtlas.Core.val_deformationInclusion_apply`), so it commutes with the
+  projection $`pr_e` to the obstruction space $`E_B`.
+* *It is equivariant* for the actions of $`\Gamma_B`
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationInclusion_deformationAction`): the groups and
+  representations of $`\mathcal{C}` are those of $`\mathcal{A}`, and $`\Gamma_J` acts on $`C_J` by
+  restriction.
+* *It is a map of pairs.* A point of $`D^{\mathcal{C}}` lies over a subset $`K \subseteq X` exactly
+  when its image does: the image of $`p` lies in the support $`Z_K \subseteq D^{\mathcal{A}}`
+  exactly when $`p` lies in the support of the trace $`K \cap Y`
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationInclusion_mem_deformationSupport_iff`). So
+  $`\iota` maps $`D^{\mathcal{C}} \setminus Z_K'` into $`D^{\mathcal{A}} \setminus Z_K` whenever
+  $`K \cap Y \subseteq K'`, and $`D^{\mathcal{C}} \setminus e^{-1}(0)` into
+  $`D^{\mathcal{A}} \setminus e^{-1}(0)`.
+* *It commutes with the comparison maps* ({name}`TauCeti.ImplicitAtlas.Core.deformationMap`), the
   interval arrows of the virtual complexes and the comparisons of a finite subatlas with a larger
-  one (`TauCeti.ImplicitAtlas.Core.deformationInclusion_deformationMap`), since the footprint maps
-  of `𝒞` are those of `𝒜`.
+  one ({forward}`TauCeti.ImplicitAtlas.Core.deformationInclusion_deformationMap`), since the
+  footprint maps of $`\mathcal{C}` are those of $`\mathcal{A}`.
 
 The induced maps of deformation pairs and of partial virtual complexes are in
-`TauCeti.Topology.ImplicitAtlas.PartialComplex.Restrict`.
+{module -checked}`TauCeti.Topology.ImplicitAtlas.PartialComplex.Restrict`.
 
 ## References
 
@@ -80,10 +93,10 @@ variable {𝒜 : ImplicitAtlas.Core Γ E ρ T act X} {C : ∀ I : Finset A, Set 
   {hC : 𝒜.IsSubthickening C} {Y : Set X} {hY : C ∅ = 𝒜.baseHomeomorph ⁻¹' Y}
   {R : ∀ I : Finset A, Set (C I)} (hR : (𝒜.restrictThickening hC Y hY).IsRegLocusShrinking R)
 
-/-- A point `(e, t, x)` of a deformation space of the restricted atlas
-`(𝒜.restrictThickening hC Y hY).restrictRegLocus hR` is, with `x ∈ C_J` read in `X_J`, a point of
-the same deformation space of `𝒜`: the equations are those of `𝒜`, and the footprint
-`ψ_SJ(x) ∈ R_S` lies in `X_S^reg`. -/
+/-- A point $`(e, t, x)` of a deformation space of the restricted atlas
+{lean}`(𝒜.restrictThickening hC Y hY).restrictRegLocus hR` is, with $`x \in C_J` read in $`X_J`, a
+point of the same deformation space of {lean}`𝒜`: the equations are those of {lean}`𝒜`, and the
+footprint $`\psi_{SJ}(x) \in R_S` lies in $`X_S^{\mathrm{reg}}`. -/
 theorem mem_deformationSpace_of_mem_restrictRegLocus {I J B : Finset A} {hJB : J ⊆ B}
     {p : ((α : B) → E α) × (B → ℝ) × C J}
     (hp : p ∈ ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).deformationSpace I hJB) :
@@ -99,10 +112,12 @@ theorem mem_deformationSpace_of_mem_restrictRegLocus {I J B : Finset A} {hJB : J
       coe_footprintMap_restrictThickening] at h'
     exact h'
 
-/-- **The inclusion of deformation spaces** `D^𝒞_(I,J,B) → D^𝒜_(I,J,B)` of the restriction
-`𝒞 = (𝒜.restrictThickening hC Y hY).restrictRegLocus hR` of an implicit atlas `𝒜` to a
-subthickening `C_I ⊆ X_I` with regular loci `R_I`, such as a transverse cut or a fiber product:
-`(e, t, x) ↦ (e, t, x)`, reading `x ∈ C_J` in `X_J`. -/
+/-- *The inclusion of deformation spaces* $`D^{\mathcal{C}}_{I,J,B} \to D^{\mathcal{A}}_{I,J,B}` of
+the restriction
+$`\mathcal{C} = \operatorname{restrictRegLocus}(\operatorname{restrictThickening}(\mathcal{A}, hC, Y, hY), hR)`
+of an implicit atlas {lean}`𝒜` to a subthickening $`C_I \subseteq X_I` with regular loci $`R_I`,
+such as a transverse cut or a fiber product: $`(e, t, x) \mapsto (e, t, x)`, reading $`x \in C_J` in
+$`X_J`. -/
 def deformationInclusion (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     C(((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).deformationSpace I hJB,
       𝒜.deformationSpace I hJB) where
@@ -112,8 +127,8 @@ def deformationInclusion (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     exact continuous_subtypeVal.fst.prodMk (continuous_subtypeVal.snd.fst.prodMk
       (continuous_subtypeVal.comp continuous_subtypeVal.snd.snd))
 
-/-- The inclusion of deformation spaces keeps the obstruction and parameter coordinates `(e, t)`
-and reads the thickening coordinate `x ∈ C_J` in `X_J`. -/
+/-- The inclusion of deformation spaces keeps the obstruction and parameter coordinates $`(e, t)`
+and reads the thickening coordinate $`x \in C_J` in $`X_J`. -/
 @[simp]
 theorem val_deformationInclusion_apply {I J B : Finset A} {hJB : J ⊆ B}
     (p : ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).deformationSpace I hJB) :
@@ -135,9 +150,9 @@ theorem deformationInclusion_injective (I : Finset A) {J B : Finset A} (hJB : J 
     Function.Injective (deformationInclusion hR I hJB) :=
   (isEmbedding_deformationInclusion hR I hJB).injective
 
-/-- **The inclusion of deformation spaces is equivariant** for the actions of `Γ_B`
-(`TauCeti.ImplicitAtlas.Core.deformationAction`): `Γ_J` acts on `C_J` by the restriction of its
-action on `X_J`. -/
+/-- *The inclusion of deformation spaces is equivariant* for the actions of $`\Gamma_B`
+({name}`TauCeti.ImplicitAtlas.Core.deformationAction`): $`\Gamma_J` acts on $`C_J` by the
+restriction of its action on $`X_J`. -/
 theorem deformationInclusion_deformationAction {I J B : Finset A} {hJB : J ⊆ B}
     (g : (α : B) → Γ α)
     (p : ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).deformationSpace I hJB) :
@@ -147,10 +162,11 @@ theorem deformationInclusion_deformationAction {I J B : Finset A} {hJB : J ⊆ B
   refine Subtype.ext ?_
   simp only [val_deformationInclusion_apply, val_deformationAction_apply, coe_restrictAct_apply]
 
-/-- **The inclusion of deformation spaces is a map of pairs.** The image of a point `p` lies in the
-support `Z_K ⊆ D^𝒜_(I,J,B)` of a subset `K ⊆ X` exactly when `p` lies in the support of the trace
-`K ∩ Y`, read as a subset of `Y`: both ask for `e = 0` and for the base point `ψ_∅J(x)`, which is
-the same point of `Y ⊆ X`, to lie in `K`. -/
+/-- *The inclusion of deformation spaces is a map of pairs.* The image of a point {lean}`p` lies in
+the support $`Z_K \subseteq D^{\mathcal{A}}_{I,J,B}` of a subset $`K \subseteq X` exactly when
+{lean}`p` lies in the support of the trace $`K \cap Y`, read as a subset of {lean}`Y`: both ask for
+$`e = 0` and for the base point $`\psi_{\emptyset J}(x)`, which is the same point of
+$`Y \subseteq X`, to lie in {lean}`K`. -/
 @[simp]
 theorem deformationInclusion_mem_deformationSupport_iff {I J B : Finset A} {hJB : J ⊆ B}
     {K : Set X} (p : ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).deformationSpace I hJB) :
@@ -166,10 +182,11 @@ theorem deformationInclusion_mem_deformationSupport_iff {I J B : Finset A} {hJB 
   · exact (mem_kuranishiZeroSet_restrictThickening hC hY).1
       ((mem_kuranishiZeroSet_restrictRegLocus hR).1 hx)
 
-/-- **The inclusion of deformation spaces commutes with the comparison maps**
-`D_(I,J,B) × E_(B' \ B) → D_(I',J',B')` (`TauCeti.ImplicitAtlas.Core.deformationMap`): the
-footprint maps of the restriction are those of `𝒜`. For `B = B'` these are the interval arrows of
-the virtual complexes, and for `B ⊆ B'` the comparisons of a finite subatlas with a larger one. -/
+/-- *The inclusion of deformation spaces commutes with the comparison maps*
+$`D_{I,J,B} \times E_{B' \setminus B} \to D_{I',J',B'}`
+({name}`TauCeti.ImplicitAtlas.Core.deformationMap`): the footprint maps of the restriction are those
+of {lean}`𝒜`. For $`B = B'` these are the interval arrows of the virtual complexes, and for
+$`B \subseteq B'` the comparisons of a finite subatlas with a larger one. -/
 theorem deformationInclusion_deformationMap {I I' J J' B B' : Finset A} (hII' : I ⊆ I')
     (hIJ' : I ⊆ J') (hJ'J : J' ⊆ J) (hJB : J ⊆ B) (hBB' : B ⊆ B')
     (p : ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).deformationSpace I hJB)

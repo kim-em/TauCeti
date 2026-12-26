@@ -8,18 +8,20 @@ module
 public import TauCeti.Topology.Homotopy.Lifting.Relative
 public import TauCeti.Topology.Homotopy.Cube.OpenBox
 
+set_option doc.verso true
+
 /-!
 # Relative lifting on parameterized cube cylinders
 
-Homotopy lifting for `A × (I × Iᴺ)` gives lifting relative to the bottom and boundary sides
-of each cube cylinder, continuously in the parameter space `A`. The prescribed lift need only
-be defined on that subspace. The proof applies zero-set strong-deformation-retract lifting
-to the radial deformation, keeping the `A` coordinate fixed.
+Homotopy lifting for $`A \times (I \times I^N)` gives lifting relative to the bottom and boundary
+sides of each cube cylinder, continuously in the parameter space $`A`. The prescribed lift need only
+be defined on that subspace. The proof applies zero-set strong-deformation-retract lifting to the
+radial deformation, keeping the $`A` coordinate fixed.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.2, relative homotopy lifting for fibrations.
-* A. Strøm, *Note on cofibrations II*, Math. Scand. 22 (1968), 130–142.
+* A. Hatcher, _Algebraic Topology_, Section 4.2, relative homotopy lifting for fibrations.
+* A. Strøm, _Note on cofibrations II_, Math. Scand. 22 (1968), 130–142.
 -/
 
 public noncomputable section
@@ -32,7 +34,7 @@ variable {N : Type*} [Finite N] {A : Type*} [TopologicalSpace A]
 variable {E B : Type*} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
 
 /-- Homotopy lifting for a parameterized cube cylinder extends compatible lifts on its bottom
-and boundary sides, continuously in an arbitrary parameter space `A`. -/
+and boundary sides, continuously in an arbitrary parameter space {lean}`A`. -/
 theorem HasHomotopyLiftingProperty.exists_lift_openBox
     (hp : HasHomotopyLiftingProperty p (A × (I × (N → I))))
     (f : C({y : A × (I × (N → I)) | y.2 ∈ cylinderExtensionDomain (Cube.boundary N)}, E))

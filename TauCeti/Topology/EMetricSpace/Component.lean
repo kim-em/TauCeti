@@ -8,25 +8,27 @@ module
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Sets.Opens
 
+set_option doc.verso true
+
 /-!
 # Metrics on finite-distance components
 
-The finite-distance component of `x` in an extended pseudometric space is the existing subtype
-`Metric.eball x ∞`. Its extended distances are finite, so Mathlib's
-`PseudoEMetricSpace.toPseudoMetricSpace` gives it a pseudometric with the inherited extended
-distance and uniformity. For a separated ambient space, Mathlib's `metricSpaceEMetricBall`
+The finite-distance component of $`x` in an extended pseudometric space is the existing subtype
+{name}`Metric.eball` of $`x` with radius $`\infty`. Its extended distances are finite, so Mathlib's
+{name}`PseudoEMetricSpace.toPseudoMetricSpace` gives it a pseudometric with the inherited extended
+distance and uniformity. For a separated ambient space, Mathlib's {name}`metricSpaceEMetricBall`
 supplies the corresponding metric. If the ambient space is complete, so is the component, since
 it is closed.
 
 These instances allow the usual metric-valued theory of absolutely continuous curves and gradient
-flows to be applied on a finite-distance component of an extended metric space. The metric
-instances have low priority so that an ambient (pseudo)metric space retains its usual subtype
-instance. In either case, `dist_edist` identifies the distance with the real value of the inherited
+flows to be applied on a finite-distance component of an extended metric space. The metric instances
+have low priority so that an ambient (pseudo)metric space retains its usual subtype instance. In
+either case, {name}`dist_edist` identifies the distance with the real value of the inherited
 extended distance. Anchors at finite distance define the same component.
 
-The component is open, and `TauCeti.eballTopOpens x` is the same component as an element of
-`TopologicalSpace.Opens`, the form used for open submanifolds. The canonical instances above are
-also registered on this open-set view.
+The component is open, and {forward}`TauCeti.eballTopOpens` applied to $`x` is the same component as
+an element of {name}`TopologicalSpace.Opens`, the form used for open submanifolds. The canonical
+instances above are also registered on this open-set view.
 -/
 
 public section
@@ -64,31 +66,32 @@ theorem eball_top_eq_of_edist_ne_top [TopologicalSpace X] [WeakPseudoEMetricSpac
   Set.Subset.antisymm (Metric.eball_subset le_top hxy)
     (Metric.eball_subset le_top (by simpa only [edist_comm] using hxy))
 
-/-- The finite-distance component of `x`, as an open set. It is reducible so that the metric
-instances below, transferred from `Metric.eball x ∞`, unfold at instance transparency to the
+/-- The finite-distance component of {lean}`x`, as an open set. It is reducible so that the metric
+instances below, transferred from {lean}`Metric.eball x ∞`, unfold at instance transparency to the
 subtype topology used by the charts of open submanifolds. -/
 abbrev eballTopOpens [PseudoEMetricSpace X] (x : X) : TopologicalSpace.Opens X :=
   ⟨Metric.eball x ∞, Metric.isOpen_eball⟩
 
-/-- The open-set view of the finite-distance component has the points of `Metric.eball x ∞`. -/
+/-- The open-set view of the finite-distance component has the points of {lean}`Metric.eball x ∞`.
+-/
 @[simp]
 theorem coe_eballTopOpens [PseudoEMetricSpace X] (x : X) :
     (eballTopOpens x : Set X) = Metric.eball x ∞ :=
   rfl
 
-/-- A point lies in the finite-distance component of `x` if and only if it is at finite distance
-from `x`. -/
+/-- A point lies in the finite-distance component of {lean}`x` if and only if it is at finite
+distance from {lean}`x`. -/
 theorem mem_eballTopOpens [PseudoEMetricSpace X] {x y : X} :
     y ∈ eballTopOpens x ↔ edist y x < ∞ :=
   Iff.rfl
 
-/-- The pseudometric `TauCeti.instPseudoMetricSpaceEBallTop`, on the open-set view of the
+/-- The pseudometric {name}`TauCeti.instPseudoMetricSpaceEBallTop`, on the open-set view of the
 finite-distance component. -/
 noncomputable instance (priority := low) instPseudoMetricSpaceEBallTopOpens
     [PseudoEMetricSpace X] (x : X) : PseudoMetricSpace (eballTopOpens x) :=
   instPseudoMetricSpaceEBallTop x
 
-/-- The metric `TauCeti.instMetricSpaceEBallTop`, on the open-set view of the finite-distance
+/-- The metric {name}`TauCeti.instMetricSpaceEBallTop`, on the open-set view of the finite-distance
 component. Its topology is the subtype topology up to unfolding instances, so it is compatible
 with the charts of open submanifolds. -/
 noncomputable instance (priority := low) instMetricSpaceEBallTopOpens [EMetricSpace X] (x : X) :

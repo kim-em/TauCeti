@@ -10,86 +10,96 @@ public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import TauCeti.Topology.MetricSpace.HausdorffDistance
 
 import TauCeti.Data.ENNReal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric couplings of two extended pseudometric spaces
 
-Two extended pseudometric spaces `X` and `Y` can be compared only after placing them in a common
-space. The most economical common space is their disjoint union `X ⊕ Y`, equipped with an extended
-pseudometric that restricts to the given distances on `X` and on `Y`. Such a pseudometric is
-determined by its *cross distances* `f x y` between a point of `X` and a point of `Y`, and
-`TauCeti.IsMetricCoupling f` says that these cross distances, together with the distances of `X` and
-`Y`, satisfy the triangle inequality on `X ⊕ Y`
-(`TauCeti.isMetricCoupling_iff_exists_pseudoEMetricSpace`). Sturm calls such a pseudometric on the
-disjoint union a *coupling* of the two metrics, by analogy with couplings of two measures; here its
-cross distances `f` are called a *metric coupling* of `X` and `Y`.
+Two extended pseudometric spaces $`X` and $`Y` can be compared only after placing them in a common
+space. The most economical common space is their disjoint union $`X \oplus Y`, equipped with an
+extended pseudometric that restricts to the given distances on $`X` and on $`Y`. Such a pseudometric
+is determined by its _cross distances_ $`f(x, y)` between a point of $`X` and a point of $`Y`, and
+{forward}`TauCeti.IsMetricCoupling` of $`f` says that these cross distances, together with the
+distances of $`X` and $`Y`, satisfy the triangle inequality on $`X \oplus Y`
+({forward}`TauCeti.isMetricCoupling_iff_exists_pseudoEMetricSpace`). Sturm calls such a pseudometric
+on the disjoint union a _coupling_ of the two metrics, by analogy with couplings of two measures;
+here its cross distances $`f` are called a _metric coupling_ of $`X` and $`Y`.
 
 Metric couplings are the metric half of Sturm's transportation distance between metric-measure
-spaces, `TauCeti.sturmEDist`, which minimises a transport cost over a metric coupling and a
-coupling of the two measures, and of the Gromov–Prokhorov distance
-`TauCeti.gromovProkhorovEDist`, which minimises a Lévy–Prokhorov distance over metric couplings.
-These distances use the following facts proved here.
+spaces,
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.TransportationDistance.Basic")}`TauCeti.sturmEDist`,
+which minimises a transport cost over a metric coupling and a coupling of the two measures, and of
+the Gromov–Prokhorov distance
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.MetricMeasure.GromovProkhorov")}`TauCeti.gromovProkhorovEDist`,
+which minimises a Lévy–Prokhorov distance over metric couplings. These distances use the following
+facts proved here.
 
 * In any metric coupling, the discrepancy between two within-space distances is bounded by the
   sum of the two cross distances.
 
 * Every pair of isometric embeddings into a common space induces a metric coupling
-  (`TauCeti.IsMetricCoupling.of_isometry`); in particular the distance of `X` is a metric coupling
-  of `X` with itself, and two spaces can always be glued at a point
-  (`TauCeti.isMetricCoupling_edist_add_edist`).
-* Metric couplings of `X` with `Y` and of `Y` with `Z` glue to a metric coupling of `X` with `Z`,
-  whose cross distance is the length of the shortest path through `Y`
-  (`TauCeti.IsMetricCoupling.comp`). This is the metric gluing behind the triangle inequality.
-* The cross distances are `1`-Lipschitz in each variable, hence jointly continuous
-  (`TauCeti.IsMetricCoupling.continuous`), so they are measurable whenever the open sets of
-  `X × Y` are.
-* The glued pseudometric itself, `TauCeti.IsMetricCoupling.pseudoEMetricSpace`, places measures on
-  `X` and on `Y` in one space, where they can be compared by the Lévy–Prokhorov distance. The
-  points of `Y` at cross distance less than `a` from a set of `X` form an open set
-  (`TauCeti.IsMetricCoupling.isOpen_setOf_exists_lt`).
+  ({forward}`TauCeti.IsMetricCoupling.of_isometry`); in particular the distance of $`X` is a metric
+  coupling of $`X` with itself, and two spaces can always be glued at a point
+  ({forward}`TauCeti.isMetricCoupling_edist_add_edist`).
+* Metric couplings of $`X` with $`Y` and of $`Y` with $`Z` glue to a metric coupling of $`X` with
+  $`Z`, whose cross distance is the length of the shortest path through $`Y`
+  ({forward}`TauCeti.IsMetricCoupling.comp`). This is the metric gluing behind the triangle
+  inequality.
+* The cross distances are $`1`-Lipschitz in each variable, hence jointly continuous
+  ({forward}`TauCeti.IsMetricCoupling.continuous`), so they are measurable whenever the open sets of
+  $`X \times Y` are.
+* The glued pseudometric itself, {forward}`TauCeti.IsMetricCoupling.pseudoEMetricSpace`, places
+  measures on $`X` and on $`Y` in one space, where they can be compared by the Lévy–Prokhorov
+  distance. The points of $`Y` at cross distance less than $`a` from a set of $`X` form an open set
+  ({forward}`TauCeti.IsMetricCoupling.isOpen_setOf_exists_lt`).
 
-The cross distances take values in `[0, ∞]`. On ordinary pseudometric spaces this is no extra
+The cross distances take values in $`[0, \infty]`. On ordinary pseudometric spaces this is no extra
 generality where it matters: a metric coupling with one finite cross distance has only finite ones
-(`TauCeti.IsMetricCoupling.ne_top_iff`), so a metric coupling is either a finite pseudometric
-coupling or identically `∞`.
+({forward}`TauCeti.IsMetricCoupling.ne_top_iff`), so a metric coupling is either a finite
+pseudometric coupling or identically $`\infty`.
 
 ## Main definitions
 
-* `TauCeti.IsMetricCoupling f`: the cross distances `f : X → Y → ℝ≥0∞` extend the distances of `X`
-  and `Y` to an extended pseudometric on `X ⊕ Y`.
-* `TauCeti.IsMetricCoupling.pseudoEMetricSpace hf`: that extended pseudometric on `X ⊕ Y`.
+* {forward}`TauCeti.IsMetricCoupling` of $`f`: the cross distances
+  $`f : X \to Y \to \mathbb{R}\ge0\infty` extend the distances of $`X` and $`Y` to an extended
+  pseudometric on $`X \oplus Y`.
+* {forward}`TauCeti.IsMetricCoupling.pseudoEMetricSpace` applied to $`hf`: that extended
+  pseudometric on $`X \oplus Y`.
 
 ## Main statements
 
-* `TauCeti.IsMetricCoupling.edist_edist_le_add`: the two cross distances bound the change
+* {forward}`TauCeti.IsMetricCoupling.edist_edist_le_add`: the two cross distances bound the change
   in within-space distance.
 
-* `TauCeti.isMetricCoupling_iff_exists_pseudoEMetricSpace`: the characterization by extended
-  pseudometrics on the disjoint union.
-* `TauCeti.IsMetricCoupling.swap`, `TauCeti.IsMetricCoupling.of_isometry`,
-  `TauCeti.isMetricCoupling_edist`, `TauCeti.isMetricCoupling_const`,
-  `TauCeti.isMetricCoupling_top` and `TauCeti.isMetricCoupling_edist_add_edist`: the basic
-  constructions.
-* `TauCeti.IsMetricCoupling.comp`: gluing two metric couplings along a common space.
-* `TauCeti.IsMetricCoupling.edist_sum_ne_top`, `TauCeti.IsMetricCoupling.isometry_inl`,
-  `TauCeti.IsMetricCoupling.isometry_inr` and `TauCeti.IsMetricCoupling.compactSpace`: finiteness,
-  the two inclusion isometries and compactness for the glued pseudometric.
-* `TauCeti.IsMetricCoupling.continuous`: joint continuity of the cross distances.
-* `TauCeti.IsMetricCoupling.isOpen_setOf_exists_lt`: cross thickenings are open.
-* `TauCeti.IsMetricCoupling.hausdorffEDist_range_inl_inr` and
-  `TauCeti.IsMetricCoupling.hausdorffEDist_comp_le`: the Hausdorff edistance between the two
-  carriers, and its subadditivity under composition.
+* {forward}`TauCeti.isMetricCoupling_iff_exists_pseudoEMetricSpace`: the characterization by
+  extended pseudometrics on the disjoint union.
+* {forward}`TauCeti.IsMetricCoupling.swap`, {forward}`TauCeti.IsMetricCoupling.of_isometry`,
+  {forward}`TauCeti.isMetricCoupling_edist`, {forward}`TauCeti.isMetricCoupling_const`,
+  {forward}`TauCeti.isMetricCoupling_top` and {forward}`TauCeti.isMetricCoupling_edist_add_edist`:
+  the basic constructions.
+* {forward}`TauCeti.IsMetricCoupling.comp`: gluing two metric couplings along a common space.
+* {forward}`TauCeti.IsMetricCoupling.edist_sum_ne_top`,
+  {forward}`TauCeti.IsMetricCoupling.isometry_inl`, {forward}`TauCeti.IsMetricCoupling.isometry_inr`
+  and {forward}`TauCeti.IsMetricCoupling.compactSpace`: finiteness, the two inclusion isometries and
+  compactness for the glued pseudometric.
+* {forward}`TauCeti.IsMetricCoupling.continuous`: joint continuity of the cross distances.
+* {forward}`TauCeti.IsMetricCoupling.isOpen_setOf_exists_lt`: cross thickenings are open.
+* {forward}`TauCeti.IsMetricCoupling.hausdorffEDist_range_inl_inr` and
+  {forward}`TauCeti.IsMetricCoupling.hausdorffEDist_comp_le`: the Hausdorff edistance between the
+  two carriers, and its subadditivity under composition.
 
 ## References
 
 * R. Abraham, J.-F. Delmas and P. Hoscheit, *A note on the Gromov–Hausdorff–Prokhorov distance
   between (locally) compact metric measure spaces*, Electron. J. Probab. 18 (2013), paper
   no. 14; read in arXiv:1202.5464v1, Lemma 4.2, p. 7, for
-  `TauCeti.IsMetricCoupling.hausdorffEDist_comp_le`.
-* K.-T. Sturm, *On the geometry of metric measure spaces. I*, Acta Math. 196 (2006), 65--131,
-  §3.1, where a pseudometric on `X ⊔ Y` restricting to the two given metrics is called a coupling
-  of them.
-* D. Burago, Yu. Burago and S. Ivanov, *A Course in Metric Geometry*, GSM 33, AMS 2001, §7.3,
+  {forward}`TauCeti.IsMetricCoupling.hausdorffEDist_comp_le`.
+* K.-T. Sturm, _On the geometry of metric measure spaces. I_, Acta Math. 196 (2006), 65--131, §3.1,
+  where a pseudometric on $`X \sqcup Y` restricting to the two given metrics is called a coupling of
+  them.
+* D. Burago, Yu. Burago and S. Ivanov, _A Course in Metric Geometry_, GSM 33, AMS 2001, §7.3,
   where the same metrics on disjoint unions realize the Gromov–Hausdorff distance.
 -/
 
@@ -101,28 +111,30 @@ namespace TauCeti
 
 variable {X Y Z : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [PseudoEMetricSpace Z]
 
-/-- A **metric coupling** of `X` and `Y`: the cross distances `f x y` extend the distances of `X`
-and `Y` to an extended pseudometric on the disjoint union `X ⊕ Y`
-(`TauCeti.isMetricCoupling_iff_exists_pseudoEMetricSpace`). The four fields are the triangle
-inequalities of the triangles with vertices in both spaces; the remaining ones hold in `X` and in
-`Y`. -/
+/-- A *metric coupling* of {lean}`X` and {lean}`Y`: the cross distances $`f(x, y)` extend the
+distances of {lean}`X` and {lean}`Y` to an extended pseudometric on the disjoint union $`X \oplus Y`
+({forward}`TauCeti.isMetricCoupling_iff_exists_pseudoEMetricSpace`). The four fields are the
+triangle inequalities of the triangles with vertices in both spaces; the remaining ones hold in
+{lean}`X` and in {lean}`Y`. -/
 structure IsMetricCoupling (f : X → Y → ℝ≥0∞) : Prop where
-  /-- Moving the point of `X` changes a cross distance by at most the distance moved. -/
+  /-- Moving the point of {lean}`X` changes a cross distance by at most the distance moved. -/
   le_edist_add_left (x x' : X) (y : Y) : f x y ≤ edist x x' + f x' y
-  /-- Moving the point of `Y` changes a cross distance by at most the distance moved. -/
+  /-- Moving the point of {lean}`Y` changes a cross distance by at most the distance moved. -/
   le_add_edist_right (x : X) (y y' : Y) : f x y ≤ f x y' + edist y' y
-  /-- Two points of `X` are no farther apart than their cross distances to a point of `Y`. -/
+  /-- Two points of {lean}`X` are no farther apart than their cross distances to a point of
+  {lean}`Y`. -/
   edist_left_le (x x' : X) (y : Y) : edist x x' ≤ f x y + f x' y
-  /-- Two points of `Y` are no farther apart than their cross distances to a point of `X`. -/
+  /-- Two points of {lean}`Y` are no farther apart than their cross distances to a point of
+  {lean}`X`. -/
   edist_right_le (x : X) (y y' : Y) : edist y y' ≤ f x y + f x y'
 
 namespace IsMetricCoupling
 
 variable {f : X → Y → ℝ≥0∞}
 
-/-- The extended pseudometric on `X ⊕ Y` glued from a metric coupling `f`: it restricts to the
-distances of `X` and of `Y`, and its cross distances are given by `f`. It is not an instance, since
-it depends on the coupling. -/
+/-- The extended pseudometric on $`X \oplus Y` glued from a metric coupling {lean}`f`: it restricts
+to the distances of {lean}`X` and of {lean}`Y`, and its cross distances are given by {lean}`f`. It
+is not an instance, since it depends on the coupling. -/
 @[instance_reducible]
 noncomputable def pseudoEMetricSpace (hf : IsMetricCoupling f) : PseudoEMetricSpace (X ⊕ Y) where
   edist := Sum.elim (fun x ↦ Sum.elim (edist x) (f x)) fun y ↦ Sum.elim (fun x ↦ f x y) (edist y)
@@ -200,9 +212,10 @@ theorem compactSpace [CompactSpace X] [CompactSpace Y]
 
 end IsMetricCoupling
 
-/-- **Metric couplings are pseudometrics on the disjoint union.** A function `f : X → Y → ℝ≥0∞`
-is a metric coupling exactly when there is an extended pseudometric on `X ⊕ Y` restricting to the
-distances of `X` and `Y` and with cross distances `f`. -/
+/-- *Metric couplings are pseudometrics on the disjoint union.* A function
+$`f : X \to Y \to \mathbb{R}\ge0\infty` is a metric coupling exactly when there is an extended
+pseudometric on $`X \oplus Y` restricting to the distances of {lean}`X` and {lean}`Y` and with cross
+distances {lean}`f`. -/
 theorem isMetricCoupling_iff_exists_pseudoEMetricSpace {f : X → Y → ℝ≥0∞} :
     IsMetricCoupling f ↔ ∃ d : PseudoEMetricSpace (X ⊕ Y),
       (∀ x x' : X, d.edist (.inl x) (.inl x') = edist x x') ∧
@@ -232,12 +245,13 @@ theorem IsMetricCoupling.of_isometry {T : X → Z} {S : Y → Z} (hT : Isometry 
   edist_left_le x x' y := hT x x' ▸ edist_comm (T x') (S y) ▸ edist_triangle (T x) (S y) (T x')
   edist_right_le x y y' := hS y y' ▸ edist_comm (T x) (S y) ▸ edist_triangle (S y) (T x) (S y')
 
-/-- The distance of `X` is a metric coupling of `X` with itself. -/
+/-- The distance of {lean}`X` is a metric coupling of {lean}`X` with itself. -/
 theorem isMetricCoupling_edist : IsMetricCoupling fun x x' : X ↦ edist x x' :=
   IsMetricCoupling.of_isometry isometry_id isometry_id
 
-/-- A constant cross distance `c` is a metric coupling as soon as both diameters are at most
-`2 * c`: every point of `X` is placed at distance `c` from every point of `Y`. -/
+/-- A constant cross distance {lean}`c` is a metric coupling as soon as both diameters are at most
+$`2 \cdot c`: every point of {lean}`X` is placed at distance {lean}`c` from every point of
+{lean}`Y`. -/
 theorem isMetricCoupling_const {c : ℝ≥0∞} (hX : Metric.ediam (Set.univ : Set X) ≤ 2 * c)
     (hY : Metric.ediam (Set.univ : Set Y) ≤ 2 * c) :
     IsMetricCoupling fun (_ : X) (_ : Y) ↦ c where
@@ -248,13 +262,14 @@ theorem isMetricCoupling_const {c : ℝ≥0∞} (hX : Metric.ediam (Set.univ : S
   edist_right_le _ y y' := (Metric.edist_le_ediam_of_mem (Set.mem_univ y) (Set.mem_univ y')).trans
     (hY.trans_eq (two_mul c))
 
-/-- The constant cross distance `∞` is a metric coupling: it places `X` and `Y` infinitely far
-apart. -/
+/-- The constant cross distance $`\infty` is a metric coupling: it places {lean}`X` and {lean}`Y`
+infinitely far apart. -/
 theorem isMetricCoupling_top : IsMetricCoupling fun (_ : X) (_ : Y) ↦ (∞ : ℝ≥0∞) :=
   isMetricCoupling_const (by simp) (by simp)
 
-/-- **Gluing at a point.** Identifying `x₀ ∈ X` with `y₀ ∈ Y` gives the metric coupling whose cross
-distance is the length `edist x₀ x + edist y₀ y` of the path through the glued point. -/
+/-- *Gluing at a point.* Identifying $`x_0 \in X` with $`y_0 \in Y` gives the metric coupling whose
+cross distance is the length $`\operatorname{edist}(x_0, x) + \operatorname{edist}(y_0, y)` of the
+path through the glued point. -/
 theorem isMetricCoupling_edist_add_edist (x₀ : X) (y₀ : Y) :
     IsMetricCoupling fun x y ↦ edist x₀ x + edist y₀ y where
   le_edist_add_left x x' y := by
@@ -310,9 +325,9 @@ theorem edist_edist_le_add (hf : IsMetricCoupling f)
     simpa [add_comm, add_left_comm, add_assoc] using h
 
 /-- Whether a cross distance of a metric coupling is finite depends only on the finite-distance
-components of the two points: if `x` is at finite distance from `x₀` and `y` from `y₀`, then
-`f x y` is finite exactly when `f x₀ y₀` is. In particular, on ordinary pseudometric spaces a
-metric coupling is either finite everywhere or identically `∞`. -/
+components of the two points: if {lean}`x` is at finite distance from {lean}`x₀` and {lean}`y` from
+{lean}`y₀`, then {lean}`f x y` is finite exactly when {lean}`f x₀ y₀` is. In particular, on ordinary
+pseudometric spaces a metric coupling is either finite everywhere or identically $`\infty`. -/
 theorem ne_top_iff (hf : IsMetricCoupling f) {x₀ x : X} {y₀ y : Y} (hx : edist x₀ x ≠ ∞)
     (hy : edist y₀ y ≠ ∞) : f x y ≠ ∞ ↔ f x₀ y₀ ≠ ∞ := by
   refine ⟨fun h ↦ ne_top_of_le_ne_top ?_ (hf.le_edist_add_add_edist x₀ x y₀ y),
@@ -321,8 +336,8 @@ theorem ne_top_iff (hf : IsMetricCoupling f) {x₀ x : X} {y₀ y : Y} (hx : edi
   · exact ENNReal.add_ne_top.2 ⟨ENNReal.add_ne_top.2 ⟨by rwa [edist_comm], h⟩, hy⟩
 
 /-- The cross distances of a metric coupling are jointly continuous: by
-`TauCeti.IsMetricCoupling.le_edist_add_add_edist` they are `2`-Lipschitz for the product distance,
-which is the maximum of the two distances. -/
+{name}`TauCeti.IsMetricCoupling.le_edist_add_add_edist` they are $`2`-Lipschitz for the product
+distance, which is the maximum of the two distances. -/
 theorem continuous (hf : IsMetricCoupling f) : Continuous fun z : X × Y ↦ f z.1 z.2 := by
   refine continuous_of_le_add_edist 2 ENNReal.ofNat_ne_top fun z z' ↦ ?_
   have h₁ : edist z.1 z'.1 ≤ edist z z' := by
@@ -336,8 +351,9 @@ theorem continuous (hf : IsMetricCoupling f) : Continuous fun z : X × Y ↦ f z
     _ ≤ edist z z' + f z'.1 z'.2 + edist z z' := by gcongr
     _ = f z'.1 z'.2 + 2 * edist z z' := by ring
 
-/-- The points of `Y` at cross distance less than `a` from some point of a set `A ⊆ X` form an
-open set: it is the trace on `Y` of the open `a`-thickening of `A` in the glued space. -/
+/-- The points of {lean}`Y` at cross distance less than {lean}`a` from some point of a set
+$`A \subseteq X` form an open set: it is the trace on {lean}`Y` of the open {lean}`a`-thickening of
+{lean}`A` in the glued space. -/
 theorem isOpen_setOf_exists_lt (hf : IsMetricCoupling f) (A : Set X) (a : ℝ≥0∞) :
     IsOpen {y | ∃ x ∈ A, f x y < a} := by
   have : {y | ∃ x ∈ A, f x y < a} = ⋃ x ∈ A, {y | f x y < a} := by ext; simp
@@ -345,9 +361,9 @@ theorem isOpen_setOf_exists_lt (hf : IsMetricCoupling f) (A : Set X) (a : ℝ≥
   exact isOpen_biUnion fun x _ ↦
     isOpen_lt (hf.continuous.comp (Continuous.prodMk_right x)) continuous_const
 
-/-- **Gluing metric couplings.** Metric couplings of `X` with `Y` and of `Y` with `Z` glue along
-`Y` to a metric coupling of `X` with `Z`, whose cross distance from `x` to `z` is the length of the
-shortest path through a point of `Y`. -/
+/-- *Gluing metric couplings.* Metric couplings of {lean}`X` with {lean}`Y` and of {lean}`Y` with
+{lean}`Z` glue along {lean}`Y` to a metric coupling of {lean}`X` with {lean}`Z`, whose cross
+distance from $`x` to $`z` is the length of the shortest path through a point of {lean}`Y`. -/
 theorem comp (hf : IsMetricCoupling f) (hg : IsMetricCoupling g) :
     IsMetricCoupling fun x z ↦ ⨅ y, f x y + g y z where
   le_edist_add_left x x' z := by
@@ -382,8 +398,8 @@ theorem comp (hf : IsMetricCoupling f) (hg : IsMetricCoupling g) :
       _ = f x y + g y z + (f x y' + g y' z') := by ring
 
 open Metric Set in
-/-- **The Hausdorff term of a metric coupling.** In `X ⊕ Y` glued by `f`, the Hausdorff edistance
-between the two carriers is `max (⨆ x, ⨅ y, f x y) (⨆ y, ⨅ x, f x y)`. -/
+/-- *The Hausdorff term of a metric coupling.* In $`X \oplus Y` glued by {lean}`f`, the Hausdorff
+edistance between the two carriers is {lean}`max (⨆ x, ⨅ y, f x y) (⨆ y, ⨅ x, f x y)`. -/
 theorem hausdorffEDist_range_inl_inr (hf : IsMetricCoupling f) :
     letI := hf.pseudoEMetricSpace
     hausdorffEDist (range (Sum.inl : X → X ⊕ Y)) (range Sum.inr) =
@@ -396,7 +412,7 @@ open Metric Set in
 /-- The Hausdorff edistance between the carriers for a composite coupling is at most the sum of
 those for the two couplings. This is the Hausdorff part of the proof of
 Abraham–Delmas–Hoscheit, Lemma 4.2 (arXiv:1202.5464v1, p. 7), through
-`ENNReal.max_iSup_iInf_comp_le`. -/
+{name}`ENNReal.max_iSup_iInf_comp_le`. -/
 theorem hausdorffEDist_comp_le (hf : IsMetricCoupling f) (hg : IsMetricCoupling g) :
     letI := (hf.comp hg).pseudoEMetricSpace
     hausdorffEDist (range (Sum.inl : X → X ⊕ Z)) (range Sum.inr) ≤

@@ -11,6 +11,8 @@ public import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Tactic.TypeStar
 import Mathlib.Topology.Homotopy.Lifting
 
+set_option doc.verso true
+
 /-!
 # Equivariant lifts of maps homotopic to the identity
 
@@ -20,10 +22,15 @@ and project to the same path. Uniqueness of path lifts gives equivariance at the
 
 ## References
 
-The endpoint argument adapts `Geometry/Auxiliary/Topology/Covering/HomotopicIdentityLift.lean`
-under `LowDimensionalTopology/` from
-[lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology),
-revision `32410dd4a6d25ba4f63e21e4a71680a7dfb45d85` (Apache 2.0).
+The endpoint argument adapts
+[Geometry/Auxiliary/Topology/Covering/HomotopicIdentityLift.lean][HomotopicIdentityLift] under
+[LowDimensionalTopology/](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/tree/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology)
+from [lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology),
+revision [32410dd4a6d25ba4f63e21e4a71680a7dfb45d85][leanlowdimensionaltopology-32410dd] (Apache
+2.0).
+
+[HomotopicIdentityLift]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Auxiliary/Topology/Covering/HomotopicIdentityLift.lean
+[leanlowdimensionaltopology-32410dd]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/tree/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85
 -/
 
 public section

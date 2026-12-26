@@ -23,16 +23,17 @@ of pointwise application of a bounded continuous family of continuous linear map
 
 The main estimate, {forward}`BoundedContinuousFunction.norm_comp_le`, bounds the sup norm of the
 postcomposition $`N \circ f` of a bounded continuous function $`f` by an $`\varepsilon`-Lipschitz
-map $`N` by $`\|N(0)\| + \varepsilon \cdot \|f\|`. Thus a globally Lipschitz nonlinearity maps bounded continuous
-functions to bounded ones with an explicit affine norm bound. In
+map $`N` by $`\|N(0)\| + \varepsilon \cdot \|f\|`. Thus a globally Lipschitz nonlinearity maps
+bounded continuous functions to bounded ones with an explicit affine norm bound. In
 {module -checked}`TauCeti.Analysis.ODE.LyapunovPerron.Basic` it supplies the uniform bound on the
-forcing term $`s \mapsto N(\gamma(s))` that makes the Lyapunov–Perron integral converge and defines the
-Lyapunov–Perron operator on bounded continuous curves.
+forcing term $`s \mapsto N(\gamma(s))` that makes the Lyapunov–Perron integral converge and defines
+the Lyapunov–Perron operator on bounded continuous curves.
 
 {forward}`BoundedContinuousFunction.applyCLM` applies a bounded continuous family $`\varphi` of
-continuous linear maps pointwise, $`(\varphi, h) \mapsto (t \mapsto \varphi(t)(h(t)))`, as a continuous bilinear map, and
-{forward}`BoundedContinuousFunction.norm_applyCLM_apply_le` bounds the operator norm of {forward (full := BoundedContinuousFunction.applyCLM)}`applyCLM` applied to $`φ`
-by $`\|\varphi\|`. {forward}`BoundedContinuousFunction.diagCLM` is the diagonal
+continuous linear maps pointwise, $`(\varphi, h) \mapsto (t \mapsto \varphi(t)(h(t)))`, as a
+continuous bilinear map, and {forward}`BoundedContinuousFunction.norm_applyCLM_apply_le` bounds the
+operator norm of {forward (full := BoundedContinuousFunction.applyCLM)}`applyCLM` applied to $`φ` by
+$`\|\varphi\|`. {forward}`BoundedContinuousFunction.diagCLM` is the diagonal
 $`F \mapsto (t \mapsto F t t)` of a bounded continuous family of bounded continuous functions on the
 same space, a continuous linear map of norm at most one
 ({forward}`BoundedContinuousFunction.norm_diagCLM_apply_le`).
@@ -40,22 +41,22 @@ same space, a continuous linear map of norm at most one
 {forward}`BoundedContinuousFunction.constProdCLM` pairs a constant with a bounded continuous
 function, $`(c, f) \mapsto (t \mapsto (c, f t))`; both are continuous linear maps. The derivative of
 a superposition operator $`f \mapsto G \circ f` at $`f` is
-{forward (full := BoundedContinuousFunction.applyCLM)}`applyCLM` of the family $`t \mapsto G'(f(t))` of
-derivatives of $`G`; see
+{forward (full := BoundedContinuousFunction.applyCLM)}`applyCLM` of the family $`t \mapsto G'(f(t))`
+of derivatives of $`G`; see
 {module -checked}`TauCeti.Analysis.Calculus.FDeriv.BoundedContinuousFunction`.
 
 {forward}`BoundedContinuousFunction.continuousAt_of_forall_apply_eq` says that an operator that is
-given near $`f_0` by $`\Theta(f)(t) = G(f(t))`, with $`G` uniformly continuous on a set containing a tube
-around the range of $`f_0`, is continuous at $`f_0`
+given near $`f_0` by $`\Theta(f)(t) = G(f(t))`, with $`G` uniformly continuous on a set containing a
+tube around the range of $`f_0`, is continuous at $`f_0`
 ({forward}`BoundedContinuousFunction.apply_mem_of_mem_ball` and
 {forward}`BoundedContinuousFunction.ball_half_subset_of_mem_ball` are the facts about the tube).
 {forward}`BoundedContinuousFunction.uniformEquicontinuousOn_of_uniformContinuousOn` says that a
-family $`g : \alpha \to X \to Y` whose bundling $`F(x)(t) = g(t)(x)` into bounded continuous functions is
-uniformly continuous on a set is uniformly equicontinuous on it, and
+family $`g : \alpha \to X \to Y` whose bundling $`F(x)(t) = g(t)(x)` into bounded continuous
+functions is uniformly continuous on a set is uniformly equicontinuous on it, and
 {forward}`BoundedContinuousFunction.uniformEquicontinuous_of_uniformContinuous` is its global form.
 
 {forward}`BoundedContinuousFunction.compContinuousₗᵢ` is precomposition with a homeomorphism, as a
-linear isometry equivalence of a submodule of `α →ᵇ β` that it preserves,
+linear isometry equivalence of a submodule of $`\alpha \to^{b} \beta` that it preserves,
 {forward}`BoundedContinuousFunction.compContinuousPositiveLinearMap` is precomposition with any
 continuous map, as a positive linear map between lattices of bounded continuous functions over a
 semiring with a bounded scalar action, and
@@ -66,9 +67,10 @@ bounds for postcomposition with a continuous linear map, and
 {forward}`ContinuousLinearMap.norm_apply_sub_apply_le` bounds $`\|f x a - f y a\|` by
 $`\|f\| \cdot \|x - y\|` for a continuous linear map $`f` into bounded continuous functions.
 {forward}`ContinuousLinearMap.compLeftContinuousBounded₂` is the pointwise action
-$`(f, g) \mapsto (t \mapsto B(f(t))(g(t)))` of a continuous bilinear map $`B` on bounded continuous functions, of
-operator norm at most $`\|B\|` ({forward}`ContinuousLinearMap.norm_compLeftContinuousBounded₂_le`),
-and {forward}`LinearIsometry.norm_compLeftContinuousBounded` says that postcomposition with a linear
+$`(f, g) \mapsto (t \mapsto B(f(t))(g(t)))` of a continuous bilinear map $`B` on bounded continuous
+functions, of operator norm at most $`\|B\|`
+({forward}`ContinuousLinearMap.norm_compLeftContinuousBounded₂_le`), and
+{forward}`LinearIsometry.norm_compLeftContinuousBounded` says that postcomposition with a linear
 isometry preserves the norm.
 
 {forward}`BoundedContinuousFunction.compContinuousₗ` is linear precomposition over a semiring with a
@@ -99,8 +101,9 @@ see {module -checked}`TauCeti.Analysis.Normed.Order.GeneralizedLimit`.
 
 {forward}`LipschitzWith.offDiagSlope` sends a $`K`-Lipschitz map $`g : \mathbb{k} \to E` on a normed
 division ring $`\mathbb{k}` to its bounded continuous difference-quotient
-$`(t, s) \mapsto (t - s)^{-1} \cdot (g t - g s)` on $`\operatorname{offDiag}(\operatorname{univ})` of norm at most $`K`, with
-converse {forward}`BoundedContinuousFunction.lipschitzWith_of_sub_eq_smul`, and
+$`(t, s) \mapsto (t - s)^{-1} \cdot (g t - g s)` on $`\operatorname{offDiag}(\operatorname{univ})`
+of norm at most $`K`, with converse
+{forward}`BoundedContinuousFunction.lipschitzWith_of_sub_eq_smul`, and
 {forward}`BoundedContinuousFunction.pinnedCurve` recovers $`t \mapsto g t - g 0` from an
 off-diagonal difference quotient by pinning at $`0`.
 
@@ -143,8 +146,9 @@ theorem norm_smul_apply_le {α 𝕜 E : Type*} [TopologicalSpace α] [Seminormed
 variable {α 𝕜 X Y : Type*} [TopologicalSpace α] [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup X] [NormedSpace 𝕜 X] [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
-/-- Pointwise application $`(\varphi, h) \mapsto (t \mapsto \varphi(t)(h(t)))` of a bounded continuous family $`\varphi` of
-continuous linear maps to a bounded continuous function $`h`, as a continuous bilinear map. -/
+/-- Pointwise application $`(\varphi, h) \mapsto (t \mapsto \varphi(t)(h(t)))` of a bounded
+continuous family $`\varphi` of continuous linear maps to a bounded continuous function $`h`, as a
+continuous bilinear map. -/
 noncomputable def applyCLM : (α →ᵇ (X →L[𝕜] Y)) →L[𝕜] (α →ᵇ X) →L[𝕜] α →ᵇ Y :=
   LinearMap.mkContinuous₂
     (LinearMap.mk₂ 𝕜
@@ -251,9 +255,9 @@ theorem continuousAt_of_forall_apply_eq (hG : UniformContinuousOn G s) (hδ : 0 
   exact hGη _ (apply_mem_of_mem_ball hf₀ hfδ t) _
     (hf₀ t (mem_ball_self hδ)) ((dist_coe_le_dist t).trans (hf.le.trans (min_le_right _ _)))
 
-/-- A family {lean}`g` whose bundling $`F(x)(t) = g(t)(x)` into bounded continuous functions is uniformly
-continuous on {lean}`s` is uniformly equicontinuous on {lean}`s`: uniformly continuous on {lean}`s`
-in the value, uniformly in the point. -/
+/-- A family {lean}`g` whose bundling $`F(x)(t) = g(t)(x)` into bounded continuous functions is
+uniformly continuous on {lean}`s` is uniformly equicontinuous on {lean}`s`: uniformly continuous on
+{lean}`s` in the value, uniformly in the point. -/
 theorem uniformEquicontinuousOn_of_uniformContinuousOn {g : α → X → Y} {F : X → α →ᵇ Y}
     (hF : ∀ x t, F x t = g t x) (hFu : UniformContinuousOn F s) :
     UniformEquicontinuousOn g s := by
@@ -262,9 +266,9 @@ theorem uniformEquicontinuousOn_of_uniformContinuousOn {g : α → X → Y} {F :
   exact ⟨δ, hδ, fun x hx x' hx' hxx' t ↦ by
     simpa only [hF] using (dist_coe_le_dist t).trans_lt (hFδ x hx x' hx' hxx')⟩
 
-/-- A family {lean}`g` whose bundling $`F(x)(t) = g(t)(x)` into bounded continuous functions is uniformly
-continuous is uniformly equicontinuous: uniformly continuous in the value, uniformly in the
-point. -/
+/-- A family {lean}`g` whose bundling $`F(x)(t) = g(t)(x)` into bounded continuous functions is
+uniformly continuous is uniformly equicontinuous: uniformly continuous in the value, uniformly in
+the point. -/
 theorem uniformEquicontinuous_of_uniformContinuous {g : α → X → Y} {F : X → α →ᵇ Y}
     (hF : ∀ x t, F x t = g t x) (hFu : UniformContinuous F) : UniformEquicontinuous g := by
   rw [← uniformEquicontinuousOn_univ]
@@ -464,7 +468,8 @@ def compContinuousₗᵢ (s : S) (a b : C(α, α)) (hab : ∀ x, a (b x) = x) (h
           exact congrArg (f : α →ᵇ β) (hab x).symm
       _ ≤ ‖(f : α →ᵇ β).compContinuous a‖ := norm_compContinuous_le _ _
 
-/-- {lean}`compContinuousₗᵢ (𝕜 := 𝕜) s a b hab hba ha hb f` is the precomposition of {lean}`f` with {lean}`a`. -/
+/-- {lean}`compContinuousₗᵢ (𝕜 := 𝕜) s a b hab hba ha hb f` is the precomposition of {lean}`f` with
+{lean}`a`. -/
 @[simp]
 theorem compContinuousₗᵢ_apply (s : S) (a b : C(α, α)) (hab : ∀ x, a (b x) = x)
     (hba : ∀ x, b (a x) = x) (ha : ∀ f ∈ s, f.compContinuous a ∈ s)
@@ -473,7 +478,8 @@ theorem compContinuousₗᵢ_apply (s : S) (a b : C(α, α)) (hab : ∀ x, a (b 
       (f : α →ᵇ β).compContinuous a :=
   (rfl)
 
-/-- The inverse of {lean}`compContinuousₗᵢ (𝕜 := 𝕜) s a b hab hba ha hb` is precomposition with {lean}`b`. -/
+/-- The inverse of {lean}`compContinuousₗᵢ (𝕜 := 𝕜) s a b hab hba ha hb` is precomposition with
+{lean}`b`. -/
 @[simp]
 theorem compContinuousₗᵢ_symm_apply (s : S) (a b : C(α, α)) (hab : ∀ x, a (b x) = x)
     (hba : ∀ x, b (a x) = x) (ha : ∀ f ∈ s, f.compContinuous a ∈ s)

@@ -8,35 +8,41 @@ module
 public import TauCeti.Topology.ImplicitAtlas.FiberProduct
 public import TauCeti.Topology.ImplicitAtlas.LocallyOrientable.Prod
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local orientability of transverse cuts and fiber products
 
-The fiber product of two implicit atlases (`TauCeti.ImplicitAtlas.fiberProd`) is cut out of
-their product by the matching condition `f_(I₁)(x) = g_(I₂)(y)`, through joint charts whose first,
-*normal*, coordinate vanishes exactly on the matching fiber products
-(`TauCeti.ImplicitAtlas.Core.transverseCut`). For a fiber product over an `n`-manifold `M` this
-normal coordinate is `ν_Δ ∘ (f_(I₁) × g_(I₂))`, for local normal coordinates `ν_Δ` of the
-diagonal of `M`, each defined near one point of the diagonal (a single one on all of `M × M`
-exists only when the normal bundle of the diagonal is trivial). This file proves that the fiber
-product of locally orientable atlases is locally orientable when the joint charts at its regular
-zeros have such a normal coordinate (`TauCeti.ImplicitAtlas.IsLocallyOrientable.fiberProd`), as
-the construction of its virtual fundamental class requires.
+The fiber product of two implicit atlases ({name}`TauCeti.ImplicitAtlas.fiberProd`) is cut out of
+their product by the matching condition $`f_{I_1}(x) = g_{I_2}(y)`, through joint charts whose
+first, _normal_, coordinate vanishes exactly on the matching fiber products
+({name}`TauCeti.ImplicitAtlas.Core.transverseCut`). For a fiber product over an $`n`-manifold $`M`
+this normal coordinate is $`\nu_{\Delta} \circ (f_{I_1} \times g_{I_2})`, for local normal
+coordinates $`\nu_{\Delta}` of the diagonal of $`M`, each defined near one point of the diagonal (a
+single one on all of $`M \times M` exists only when the normal bundle of the diagonal is trivial).
+This file proves that the fiber product of locally orientable atlases is locally orientable when the
+joint charts at its regular zeros have such a normal coordinate
+({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.fiberProd`), as the construction of its virtual
+fundamental class requires.
 
 The reason is that the normal coordinate is invariant under the isotropy groups, since the maps
-`f_(I₁)` and `g_(I₂)` are. In general (`TauCeti.ImplicitAtlas.IsLocallyOrientable.transverseCut`):
-let `𝒜` be a locally orientable atlas of virtual dimension `d + k` and cut it along
-subthickenings `C_I`, with charts at the regular zeros `x` of the cut whose normal coordinate, with
-values in a space `V` of dimension `k`, cuts out `C_I` and is invariant under the elements of
-`Γ_I` fixing `x`. Such an element `g` then acts on the local orientation line of the cut,
-`H_(d + m_I)(C_I, C_I ∖ {x}; ℤ)`, as it acts on the local orientation line
-`H_(d + k + m_I)(X_I, X_I ∖ {x}; ℤ)` of the ambient thickening
-(`TauCeti.localHomologyMap_uliftInt_slice_eq_smul`). By local orientability of `𝒜` this is the
-sign of its determinant on `E_I`, which the cut shares with `𝒜`.
+$`f_{I_1}` and $`g_{I_2}` are. In general
+({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.transverseCut`): let $`\mathcal{A}` be a
+locally orientable atlas of virtual dimension $`d + k` and cut it along subthickenings $`C_I`, with
+charts at the regular zeros $`x` of the cut whose normal coordinate, with values in a space $`V` of
+dimension $`k`, cuts out $`C_I` and is invariant under the elements of $`\Gamma_I` fixing $`x`. Such
+an element $`g` then acts on the local orientation line of the cut,
+$`H_{d + m_I}(C_I, C_I \setminus \{x\}; \mathbb{Z})`, as it acts on the local orientation line
+$`H_{d + k + m_I}(X_I, X_I \setminus \{x\}; \mathbb{Z})` of the ambient thickening
+({name}`TauCeti.localHomologyMap_uliftInt_slice_eq_smul`). By local orientability of $`\mathcal{A}`
+this is the sign of its determinant on $`E_I`, which the cut shares with $`\mathcal{A}`.
 
-In terms of orientation lines, the stabilizer acts trivially on the line `o_M^∨` of the normal
-directions, so on `o_X ⊗ o_Y ⊗ o_M^∨` it acts as on `o_X ⊗ o_Y`, the local orientation line of the
-product atlas, which is locally orientable (`TauCeti.ImplicitAtlas.IsLocallyOrientable.prod`).
+In terms of orientation lines, the stabilizer acts trivially on the line $`o_M^\vee` of the normal
+directions, so on $`o_X \otimes o_Y \otimes o_M^\vee` it acts as on $`o_X \otimes o_Y`, the local
+orientation line of the product atlas, which is locally orientable
+({name}`TauCeti.ImplicitAtlas.IsLocallyOrientable.prod`).
 
 ## References
 
@@ -65,14 +71,15 @@ variable {A : Type*} [DecidableEq A] {Γ : A → Type*} [∀ α, Group (Γ α)] 
   {hR : (𝒜.restrictThickening hC Y hY).IsRegLocusShrinking R}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {d : ℤ}
 
-/-- **Local orientability of a transverse cut with an invariant normal coordinate.** Let `𝒜` be
-the data of a locally orientable implicit atlas `𝒜'` of virtual dimension `d + dim V`, with
-thickenings in `Type`, and let its transverse cut along subthickenings `C_I`
-(`TauCeti.ImplicitAtlas.Core.transverseCut`) have virtual dimension `d`. Suppose that at every
-regular zero `x` of the cut there is a chart of `X_I` around `x`, with values in
-`V × ℝ^(d + m_I)`, whose first, normal, coordinate cuts out `C_I` on its source and is preserved
-by every element of `Γ_I` fixing `x`: this is the case `I = J` of joint charts with a normal
-coordinate invariant near `x`. Then the transverse cut is locally orientable. -/
+/-- *Local orientability of a transverse cut with an invariant normal coordinate.* Let {lean}`𝒜` be
+the data of a locally orientable implicit atlas {lean}`𝒜'` of virtual dimension $`d + \dim V`, with
+thickenings in {lean}`Type`, and let its transverse cut along subthickenings $`C_I`
+({name}`TauCeti.ImplicitAtlas.Core.transverseCut`) have virtual dimension {lean}`d`. Suppose that at
+every regular zero {lean}`x` of the cut there is a chart of $`X_I` around {lean}`x`, with values in
+$`V \times \mathbb{R}^{d + m_I}`, whose first, normal, coordinate cuts out $`C_I` on its source and
+is preserved by every element of $`\Gamma_I` fixing {lean}`x`: this is the case $`I = J` of joint
+charts with a normal coordinate invariant near {lean}`x`. Then the transverse cut is locally
+orientable. -/
 theorem IsLocallyOrientable.transverseCut {𝒜' : ImplicitAtlas Γ E ρ T act X d'}
     (h : 𝒜'.IsLocallyOrientable) (h𝒜 : 𝒜'.toCore = 𝒜)
     (hJ : 𝒜.HasJointCharts hC hY hR V d) (hd : d' = d + finrank ℝ V)
@@ -126,17 +133,18 @@ variable {A₁ A₂ : Type*} [DecidableEq A₁] [DecidableEq A₂]
   {f : ∀ I : Finset A₁, T₁ I → M} {g : ∀ I : Finset A₂, T₂ I → M}
   {W : ∀ I : Finset (A₁ ⊕ A₂), Set (fiberThickening f g I)}
 
-/-- **The fiber product of locally orientable atlases is locally orientable.** Let `𝒜₁` and `𝒜₂`
-be locally orientable implicit atlases, with thickenings in `Type`, and let their fiber product
-over compatible maps `f` and `g` to `M` (`TauCeti.ImplicitAtlas.fiberProd`) be cut out by joint
-charts with `n` normal coordinates. Suppose that at every regular zero `(x, y)` of the fiber
-product there are a map `ν_Δ : M × M → ℝⁿ` vanishing exactly on the diagonal within some
-`U ⊆ M × M`, and a chart of `X₁_(I₁) × X₂_(I₂)` around `(x, y)`, with values in
-`ℝⁿ × ℝ^(d₁ + d₂ - n + m_I)`, that `f_(I₁) × g_(I₂)` maps into `U` and whose first coordinate is
-`ν_Δ ∘ (f_(I₁) × g_(I₂))`, as for a local normal coordinate of the diagonal of an `n`-manifold
-`M` on a neighbourhood `U` of `(f_(I₁) x, g_(I₂) y)`. Then the fiber product is locally
-orientable: its isotropy groups act trivially on the normal coordinate, since `f` and `g` are
-invariant. -/
+/-- *The fiber product of locally orientable atlases is locally orientable.* Let {lean}`𝒜₁` and
+{lean}`𝒜₂` be locally orientable implicit atlases, with thickenings in {lean}`Type`, and let their
+fiber product over compatible maps {lean}`f` and {lean}`g` to {lean}`M`
+({name}`TauCeti.ImplicitAtlas.fiberProd`) be cut out by joint charts with {lean}`n` normal
+coordinates. Suppose that at every regular zero $`(x, y)` of the fiber product there are a map
+$`\nu_{\Delta} : M \times M \to \mathbb{R}^n` vanishing exactly on the diagonal within some
+$`U \subseteq M \times M`, and a chart of $`{X_1}_{I_1} \times {X_2}_{I_2}` around $`(x, y)`, with
+values in $`\mathbb{R}^n \times \mathbb{R}^{d_1 + d_2 - n + m_I}`, that $`f_{I_1} \times g_{I_2}`
+maps into $`U` and whose first coordinate is $`\nu_{\Delta} \circ (f_{I_1} \times g_{I_2})`, as for
+a local normal coordinate of the diagonal of an {lean}`n`-manifold {lean}`M` on a neighbourhood $`U`
+of $`(f_{I_1} x, g_{I_2} y)`. Then the fiber product is locally orientable: its isotropy groups act
+trivially on the normal coordinate, since {lean}`f` and {lean}`g` are invariant. -/
 theorem IsLocallyOrientable.fiberProd {𝒜₁ : ImplicitAtlas Γ₁ E₁ ρ₁ T₁ act₁ X₁ d₁}
     {𝒜₂ : ImplicitAtlas Γ₂ E₂ ρ₂ T₂ act₂ X₂ d₂} (h₁ : 𝒜₁.IsLocallyOrientable)
     (h₂ : 𝒜₂.IsLocallyOrientable) (hf : 𝒜₁.toCore.IsCompatibleMap f)

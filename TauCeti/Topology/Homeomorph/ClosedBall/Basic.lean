@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import TauCeti.Analysis.Normed.Module.Ball.Retraction
 
+set_option doc.verso true
+
 /-!
 # Extending boundary-fixing homeomorphisms of a closed ball
 
@@ -20,7 +22,7 @@ without a separate gluing argument.
 
 ## References
 
-* B. Farb, D. Margalit, *A Primer on Mapping Class Groups*, Section 2.2.1, Lemma 2.1.
+* B. Farb, D. Margalit, _A Primer on Mapping Class Groups_, Section 2.2.1, Lemma 2.1.
 -/
 
 public section

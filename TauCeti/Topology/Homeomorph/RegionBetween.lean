@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.PartialHomeomorph.Basic
 public import TauCeti.Topology.Order.RegionBetween
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphisms of bands
@@ -17,22 +20,23 @@ In particular, the construction applies to bands over closed simplices whose wid
 on some faces. Bases can themselves be subspaces, so continuity is only required on the
 actual base.
 
-The underlying map is `TauCeti.regionBetweenMap`. Its continuity at collapsed fibres and
-its inverse, identity and composition laws are supplied by the closed-band calculus.
-Here we bundle the result as `Homeomorph.closedRegionBetween` and prove its functorial laws.
+The underlying map is {name}`TauCeti.regionBetweenMap`. Its continuity at collapsed fibres and its
+inverse, identity and composition laws are supplied by the closed-band calculus. Here we bundle the
+result as {forward}`Homeomorph.closedRegionBetween` and prove its functorial laws.
 
-The same interpolation trivializes an open band: if `φ < φ'` on `s`, with both continuous on `s`,
-the relative height `(t - φ x) / (φ' x - φ x)` identifies `regionBetween φ φ' s` with the prism
-`s ×ˢ Ioo 0 1` (`TauCeti.regionBetweenHomeomorph`). It is the band partial homeomorphism
-`PartialHomeomorph.regionBetween` over the identity of `s`, restricted to its source and target,
-so no openness of `s` is needed. This is how the
-open regions bounded by two graphs, such as the complementary regions of curves drawn as graphs
-on a surface, are recognized as discs or annuli.
+The same interpolation trivializes an open band: if $`\varphi < \varphi'` on $`s`, with both
+continuous on $`s`, the relative height $`(t - \varphi x) / (\varphi' x - \varphi x)` identifies
+{forward_lean}`regionBetween φ φ' s` with the prism {forward_lean}`s ×ˢ Set.Ioo (0 : ℝ) 1`
+({forward}`TauCeti.regionBetweenHomeomorph`). It is the band partial homeomorphism
+{name}`PartialHomeomorph.regionBetween` over the identity of $`s`, restricted to its source and
+target, so no openness of $`s` is needed. This is how the open regions bounded by two graphs, such
+as the complementary regions of curves drawn as graphs on a surface, are recognized as discs or
+annuli.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3)
-  **18** (1964), 449–474, §2, Lemmas 12 and 14.
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3)
+  *18* (1964), 449–474, §2, Lemmas 12 and 14.
 -/
 
 public section
@@ -129,11 +133,12 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] {s : Set X} {φ φ' : X → ℝ}
 
-/-- **An open band is a prism.** If `φ < φ'` on `s` and both are continuous on `s`, the open band
-`regionBetween φ φ' s` is homeomorphic to `s ×ˢ Ioo 0 1` by the relative height
-`(t - φ x) / (φ' x - φ x)` in each fibre. The inverse interpolates affinely,
-`t ↦ φ x + t (φ' x - φ x)` (`TauCeti.coe_regionBetweenHomeomorph_apply`,
-`TauCeti.coe_regionBetweenHomeomorph_symm_apply`). -/
+/-- *An open band is a prism.* If $`\varphi < \varphi'` on {lean}`s` and both are continuous on
+{lean}`s`, the open band {lean}`regionBetween φ φ' s` is homeomorphic to {lean}`s ×ˢ Ioo 0 1` by the
+relative height $`(t - \varphi x) / (\varphi' x - \varphi x)` in each fibre. The inverse
+interpolates affinely, $`t \mapsto \varphi x + t (\varphi' x - \varphi x)`
+({forward}`TauCeti.coe_regionBetweenHomeomorph_apply`,
+{forward}`TauCeti.coe_regionBetweenHomeomorph_symm_apply`). -/
 noncomputable def regionBetweenHomeomorph (hφ : ContinuousOn φ s) (hφ' : ContinuousOn φ' s)
     (h : ∀ x ∈ s, φ x < φ' x) : regionBetween φ φ' s ≃ₜ s ×ˢ Ioo (0 : ℝ) 1 :=
   let e := ((Homeomorph.refl X).toPartialHomeomorphOfImageEq s s (image_id s)).regionBetween φ φ'

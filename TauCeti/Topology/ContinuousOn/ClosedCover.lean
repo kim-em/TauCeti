@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.ContinuousOn
 
+set_option doc.verso true
+
 /-!
 # Continuity from a cover by two closed sets
 
@@ -14,9 +16,10 @@ A map that is continuous within each of two closed sets covering the space, at t
 that contain a point, is continuous at that point: continuity within a closed set not containing
 the point holds vacuously. This glues maps defined by cases on closed pieces, such as the two
 closed half-planes on either side of a line
-(`TauCeti.Analysis.Complex.EvenReflection`).
+({module -checked}`TauCeti.Analysis.Complex.EvenReflection`).
 
-The derivative counterpart is `TauCeti.hasFDerivAt_of_isClosed_of_union_eq_univ`.
+The derivative counterpart is
+{name (scope := "TauCeti.Analysis.Calculus.FDeriv.ClosedCover")}`TauCeti.hasFDerivAt_of_isClosed_of_union_eq_univ`.
 -/
 
 public section
@@ -29,7 +32,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} {
   {x : X}
 
 /-- A map continuous within each of two closed sets covering the space, at those of them that
-contain `x`, is continuous at `x`. -/
+contain {lean}`x`, is continuous at {lean}`x`. -/
 theorem continuousAt_of_isClosed_of_union_eq_univ (hs : IsClosed s) (ht : IsClosed t)
     (hst : s ∪ t = univ) (h₁ : x ∈ s → ContinuousWithinAt f s x)
     (h₂ : x ∈ t → ContinuousWithinAt f t x) : ContinuousAt f x := by

@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.FiberBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre inclusions into disjoint unions of fibre bundles
 
-In a disjoint union `Σ i, TotalSpace (F i) (E i)` of fibre bundles, including a single fibre
-`E i b` into the `i`th summand is a topological inducing map
-(`FiberBundle.isInducing_sigmaMk_totalSpaceMk`), and pulling back along any inducing map into
-that disjoint union preserves inducingness of fibre inclusions
-(`FiberBundle.isInducing_of_comp_eq_sigmaMk_totalSpaceMk`).
+In a disjoint union $`\Sigma_i \operatorname{TotalSpace}(F(i), E(i))` of fibre bundles, including a
+single fibre $`E(i, b)` into the $`i`th summand is a topological inducing map
+({forward}`FiberBundle.isInducing_sigmaMk_totalSpaceMk`), and pulling back along any inducing map
+into that disjoint union preserves inducingness of fibre inclusions
+({forward}`FiberBundle.isInducing_of_comp_eq_sigmaMk_totalSpaceMk`).
 
 This is used to prove that single-fibre inclusions into glued variable-rank total spaces are
 inducing.
@@ -28,8 +31,8 @@ namespace FiberBundle
 
 variable {ι : Type*} {B : ι → Type*} [∀ i, TopologicalSpace (B i)]
 
-/-- Including a single fibre `E i b` into the disjoint union `Σ j, TotalSpace (F j) (E j)` of
-fibre bundles is inducing. -/
+/-- Including a single fibre {lean}`E i b` into the disjoint union
+{lean}`Σ j, TotalSpace (F j) (E j)` of fibre bundles is inducing. -/
 theorem isInducing_sigmaMk_totalSpaceMk (F : ι → Type*) [∀ i, TopologicalSpace (F i)]
     (E : ∀ i, B i → Type*) [∀ i b, TopologicalSpace (E i b)]
     [∀ i, TopologicalSpace (TotalSpace (F i) (E i))] [∀ i, FiberBundle (F i) (E i)]
@@ -37,8 +40,9 @@ theorem isInducing_sigmaMk_totalSpaceMk (F : ι → Type*) [∀ i, TopologicalSp
     IsInducing (fun v : E i b ↦ (⟨i, ⟨b, v⟩⟩ : Σ j, TotalSpace (F j) (E j))) :=
   IsEmbedding.sigmaMk.isInducing.comp (FiberBundle.totalSpaceMk_isInducing (F i) (E i) b)
 
-/-- If an inducing map `φ : Z → Σ j, TotalSpace (F j) (E j)` sends `g v` to `⟨i, ⟨b, v⟩⟩` for
-all `v : E i b`, then `g : E i b → Z` is inducing. -/
+/-- If an inducing map {lean}`φ : Z → Σ j, TotalSpace (F j) (E j)` sends $`g(v)` to
+$`\langle i, \langle b, v\rangle\rangle` for all $`v \in E(i, b)`, then {lean}`g : E i b → Z` is
+inducing. -/
 theorem isInducing_of_comp_eq_sigmaMk_totalSpaceMk {F : ι → Type*} [∀ i, TopologicalSpace (F i)]
     {E : ∀ i, B i → Type*} [∀ i b, TopologicalSpace (E i b)]
     [∀ i, TopologicalSpace (TotalSpace (F i) (E i))] [∀ i, FiberBundle (F i) (E i)]

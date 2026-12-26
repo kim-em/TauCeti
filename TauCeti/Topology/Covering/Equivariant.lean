@@ -8,22 +8,24 @@ module
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Recovering an equivariant space by pulling back its orbit space
 
-Suppose `p : X → Y` is equivariant for actions of `G` and `β : Y → Z` is a quotient
-covering by `G`. If `f : X/G → Z` is the descent of `β ∘ p`, then
-`x ↦ (p x, [x])` identifies `X` with the literal fibre product `Y ×_Z (X/G)`.
+Suppose $`p : X \to Y` is equivariant for actions of $`G` and $`\beta : Y \to Z` is a quotient
+covering by $`G`. If $`f : X/G \to Z` is the descent of $`\beta \circ p`, then
+$`x \mapsto (p x, [x])` identifies $`X` with the literal fibre product $`Y \times_Z (X/G)`.
 Its topology is the inherited product and subtype topology. The inverse chooses a
-representative of an orbit and translates it to the prescribed point of `Y`; freeness
-on `Y` makes the result independent of that choice.
+representative of an orbit and translates it to the prescribed point of $`Y`; freeness
+on $`Y` makes the result independent of that choice.
 
 This comparison applies to families with nontrivial fibre monodromy: pulling back a
 quotient family through the base covering recovers the upstairs family.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §1.3 (quotient coverings and their pullbacks).
+* A. Hatcher, _Algebraic Topology_, §1.3 (quotient coverings and their pullbacks).
 -/
 
 public section
@@ -89,7 +91,7 @@ theorem isQuotientCoveringMap_orbitRelQuotientMk (hp : Continuous p)
     exact ⟨p (g • a), ⟨p a, ha, (p.map_smul g a).symm⟩, hga⟩
 
 /-- Pulling the descended projection back through the base quotient covering recovers
-the original equivariant space. No local triviality of `p` is required. -/
+the original equivariant space. No local triviality of {lean}`p` is required. -/
 noncomputable def orbitRelQuotientPullbackHomeomorph (hp : Continuous p)
     (hβ : IsQuotientCoveringMap β G) (hfc : Continuous f) : X ≃ₜ β.Pullback f :=
   ((p.isQuotientCoveringMap_orbitRelQuotientMk β hp hβ).isLocalHomeomorph.of_comp
@@ -104,7 +106,7 @@ noncomputable def orbitRelQuotientPullbackHomeomorph (hp : Continuous p)
     p.orbitRelQuotientPullbackHomeomorph β f hf hp hβ hfc x =
       p.orbitRelQuotientPullback β f hf x := (rfl)
 
-/-- The inverse over the orbit of `x`, at the base point `g • p x`, is `g • x`. -/
+/-- The inverse over the orbit of {lean}`x`, at the base point {lean}`g • p x`, is $`g \cdot x`. -/
 @[simp] theorem orbitRelQuotientPullbackHomeomorph_symm_mk (hp : Continuous p)
     (hβ : IsQuotientCoveringMap β G) (hfc : Continuous f) (g : G) (x : X) :
     (p.orbitRelQuotientPullbackHomeomorph β f hf hp hβ hfc).symm

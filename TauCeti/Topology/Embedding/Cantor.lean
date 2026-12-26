@@ -9,19 +9,22 @@ public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.Clopen
 public import Mathlib.Topology.InductiveDimension.Functions
 
+set_option doc.verso true
+
 /-!
 # Embeddings into Cantor space
 
-A topological space embeds into `ℕ → Bool` precisely when it is T₀, second countable,
+A topological space embeds into {lean}`ℕ → Bool` precisely when it is T₀, second countable,
 and zero dimensional. Empty spaces are included.
 
-The construction uses a countable clopen basis and its Boolean indicator coordinates.
-The clopen-coordinate embedding argument also appears in Mathlib's `Nobeling.isClosedEmbedding`.
+The construction uses a countable clopen basis and its Boolean indicator coordinates. The
+clopen-coordinate embedding argument also appears in Mathlib's
+{name (scope := "Mathlib.Topology.Category.Profinite.Nobeling.Induction")}`Nobeling.isClosedEmbedding`.
 
 ## References
 
-* M. Francis, *Two topological uniqueness theorems for spaces of real numbers*, Proposition 3.
-* A. Tserunyan, *Introduction to descriptive set theory*, Theorem 5.6.
+* M. Francis, _Two topological uniqueness theorems for spaces of real numbers_, Proposition 3.
+* A. Tserunyan, _Introduction to descriptive set theory_, Theorem 5.6.
 -/
 
 public section

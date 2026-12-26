@@ -14,6 +14,9 @@ public import TauCeti.Topology.UnitInterval
 -- `exists_trans_homotopic_trans_of_homotopicWith` and `map_nullhomotopic_of_nullhomotopic` below,
 -- so this import is not re-exported.
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path homotopy helpers
@@ -24,112 +27,125 @@ especially [#31576](https://github.com/leanprover-community/mathlib4/pull/31576)
 [#38292](https://github.com/leanprover-community/mathlib4/pull/38292), following the earlier
 Tau Ceti work in [#42](https://github.com/TauCetiProject/TauCeti/pull/42).
 
-`Path.exists_homotopy_forall_mem_of_isSimplyConnected` is not from that source: it records that
-`SimplyConnectedSpace.paths_homotopic`, applied in a subspace `↥V`, yields a homotopy in the
-ambient space whose intermediate paths all stay in `V`. Analytic continuation consumes it in
-`Analysis/Complex/Conformal/GlobalBranch.lean`.
+{forward}`Path.exists_homotopy_forall_mem_of_isSimplyConnected` is not from that source: it records
+that {name}`SimplyConnectedSpace.paths_homotopic`, applied in a subspace $`\uparrow V`, yields a
+homotopy in the ambient space whose intermediate paths all stay in $`V`. Analytic continuation
+consumes it in {module -checked}`TauCeti.Analysis.Complex.Conformal.GlobalBranch`.
 
-`Path.continuousFamily` packages a jointly continuous map on `Y × [0, 1]` with fixed ends as a
-continuous family of paths, and `Path.ofContinuousFamily` reads the case `Y = [0, 1]` with
-prescribed end paths as a path between paths. The smoothing of caps in
-`Geometry/Symplectic/Floer/Cap/Smoothing.lean` feeds such families to
-`Path.homotopic_of_continuous_square`, and `IsSmoothBasedCap.toPath` in
-`Geometry/Symplectic/Floer/Cap/Area.lean` is built with `Path.ofContinuousFamily`.
-`ContinuousMap.pathTrans` and `ContinuousMap.pathSymm` concatenate and reverse continuous families
-of paths pointwise. A homotopy between constant maps is such a family
-(`ContinuousMap.Homotopy.evalAtEquiv`), and this identification matches the concatenation and
-reversal of homotopies with `pathTrans` and `pathSymm`; the paths traced by concatenated and
-reversed homotopies are computed by `ContinuousMap.Homotopy.evalAt_trans` and `evalAt_symm`, and
-those traced by reversed pullbacks with their ends rewritten by
-`ContinuousMap.Homotopy.coe_map_evalAt_cast_symm_compContinuousMap` and
-`coe_cast_evalAt_cast_symm_compContinuousMap`.
-`Topology/Homotopy/Homotopic/Homotopy.lean` reads homotopy of homotopies between constant maps
-through `evalAtEquiv`.
+{forward}`Path.continuousFamily` packages a jointly continuous map on $`Y \times [0, 1]` with fixed
+ends as a continuous family of paths, and {forward}`Path.ofContinuousFamily` reads the case
+$`Y = [0, 1]` with prescribed end paths as a path between paths. The smoothing of caps in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Smoothing` feeds such families to
+{forward}`Path.homotopic_of_continuous_square`, and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Area")}`IsSmoothBasedCap.toPath` in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Area` is built with
+{forward}`Path.ofContinuousFamily`. {forward}`ContinuousMap.pathTrans` and
+{forward}`ContinuousMap.pathSymm` concatenate and reverse continuous families of paths pointwise. A
+homotopy between constant maps is such a family ({forward}`ContinuousMap.Homotopy.evalAtEquiv`), and
+this identification matches the concatenation and reversal of homotopies with
+{forward (full := ContinuousMap.pathTrans)}`pathTrans` and
+{forward (full := ContinuousMap.pathSymm)}`pathSymm`; the paths traced by concatenated and reversed
+homotopies are computed by {forward}`ContinuousMap.Homotopy.evalAt_trans` and
+{forward (full := ContinuousMap.Homotopy.evalAt_symm)}`evalAt_symm`, and those traced by reversed
+pullbacks with their ends rewritten by
+{forward}`ContinuousMap.Homotopy.coe_map_evalAt_cast_symm_compContinuousMap` and
+{forward (full := ContinuousMap.Homotopy.coe_cast_evalAt_cast_symm_compContinuousMap)}`coe_cast_evalAt_cast_symm_compContinuousMap`.
+{module -checked}`TauCeti.Topology.Homotopy.Homotopic.Homotopy` reads homotopy of homotopies between
+constant maps through {forward (full := ContinuousMap.Homotopy.evalAtEquiv)}`evalAtEquiv`.
 
-`Path.exists_homotopy_trans` slides the endpoint of a path `γ` along a path `δ`: it is a homotopy
-from `γ` to `γ.trans δ` fixing the starting point, whose endpoint at time `s` is `δ s`. The
-classification of nondegenerate symplectic paths in
-`Analysis/Matrix/SymplecticGroup/ConleyZehnder/Classification.lean` uses it to move the endpoint of
-a path within the nondegenerate matrices.
+{forward}`Path.exists_homotopy_trans` slides the endpoint of a path $`\gamma` along a path
+$`\delta`: it is a homotopy from $`\gamma` to $`\gamma \cdot \delta` fixing the starting point,
+whose endpoint at time $`s` is $`\delta s`. The classification of nondegenerate symplectic paths in
+{module -checked}`TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder.Classification` uses it to
+move the endpoint of a path within the nondegenerate matrices.
 
-`Path.homotopic_of_continuous_square` is likewise adapted from Kim Morrison's
+{forward}`Path.homotopic_of_continuous_square` is likewise adapted from Kim Morrison's
 [#38292](https://github.com/leanprover-community/mathlib4/pull/38292). It is used by
-`AlgebraicTopology/UniversalCover/BasedPath.lean`, where it previously lived privately, and by
-`AlgebraicTopology/Sphere/Puncture.lean`. With `Path.continuousFamily` it shows that any two
-paths between the same two paths in `[0, 1]` are homotopic, through the straight line between them
-(`Path.homotopic_of_unitInterval`); paths of loops running along a path `p` are compared through
-this case in `Topology/Homotopy/HomotopyGroup/Conjugation/LoopTrans.lean`. The moving-basepoint
-variant of `Path.homotopic_of_continuous_square`
-`Path.exists_trans_homotopic_trans_of_homotopicWith` reads a homotopy of loops through closed paths
-as the square `γ₀ · δ ≃ δ · γ₁` along the track `δ` of the base point; it identifies free homotopy
-classes of loops with conjugacy classes in
-`AlgebraicTopology/FundamentalGroup/FreeLoop.lean`, together with the converse
-`Path.homotopicWith_trans_trans_symm`: a conjugate loop `χ · ℓ · χ⁻¹` is homotopic to `ℓ` through
-closed paths. Its family version `Path.homotopicWith_uncurry_trans_trans_symm` gives the conjugation
-homotopy of families of loops in `Topology/MappingSpace/Sphere/LoopFamily.lean`. The family version
-`Path.homotopic_trans_symm_trans_trans_symm` of the cancellation `ρ⁻¹ · ρ ≃ refl` shrinks a
-detour `(α · ρ⁻¹) · (ρ · β⁻¹)` to `α · β⁻¹` uniformly in a parameter, as a homotopy of maps into the
-space of paths; it compares families of loops on spheres with products of loops in
-`AlgebraicTopology/Sphere/Stiefel/MeridianProduct.lean`. The lemma
-`Path.Homotopic.refl_of_forall_mem_of_nullhomotopic` is not from #38292; it was factored out of
-`AlgebraicTopology/SemilocallySimplyConnected/Basic.lean`,
-`Path.Homotopic.refl_of_compact_nullhomotopic` specializes it to spaces in which every map from a
-compact space is null-homotopic, and `TauCeti.simplyConnectedSpace_of_compact_nullhomotopic`
-upgrades compact-source null-homotopy on a path-connected space to `SimplyConnectedSpace`.
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.BasedPath`, where it previously lived
+privately, and by {module -checked}`TauCeti.AlgebraicTopology.Sphere.Puncture`. With
+{forward}`Path.continuousFamily` it shows that any two paths between the same two paths in $`[0, 1]`
+are homotopic, through the straight line between them ({forward}`Path.homotopic_of_unitInterval`);
+paths of loops running along a path $`p` are compared through this case in
+{module -checked}`TauCeti.Topology.Homotopy.HomotopyGroup.Conjugation.LoopTrans`. The
+moving-basepoint variant of {forward}`Path.homotopic_of_continuous_square`
+{forward}`Path.exists_trans_homotopic_trans_of_homotopicWith` reads a homotopy of loops through
+closed paths as the square $`\gamma_0 \cdot \delta \simeq \delta \cdot \gamma_1` along the track
+$`\delta` of the base point; it identifies free homotopy classes of loops with conjugacy classes in
+{module -checked}`TauCeti.AlgebraicTopology.FundamentalGroup.FreeLoop`, together with the converse
+{forward}`Path.homotopicWith_trans_trans_symm`: a conjugate loop
+$`\chi \cdot \mathcal{l} \cdot \chi^{-1}` is homotopic to $`\mathcal{l}` through closed paths. Its
+family version {forward}`Path.homotopicWith_uncurry_trans_trans_symm` gives the conjugation homotopy
+of families of loops in {module -checked}`TauCeti.Topology.MappingSpace.Sphere.LoopFamily`. The
+family version {forward}`Path.homotopic_trans_symm_trans_trans_symm` of the cancellation
+$`\rho^{-1} \cdot \rho \simeq \operatorname{refl}` shrinks a detour
+$`(\alpha \cdot \rho^{-1}) \cdot (\rho \cdot \beta^{-1})` to $`\alpha \cdot \beta^{-1}` uniformly in
+a parameter, as a homotopy of maps into the space of paths; it compares families of loops on spheres
+with products of loops in
+{module -checked}`TauCeti.AlgebraicTopology.Sphere.Stiefel.MeridianProduct`. The lemma
+{forward}`Path.Homotopic.refl_of_forall_mem_of_nullhomotopic` is not from #38292; it was factored
+out of {module -checked}`TauCeti.AlgebraicTopology.SemilocallySimplyConnected.Basic`,
+{forward}`Path.Homotopic.refl_of_compact_nullhomotopic` specializes it to spaces in which every map
+from a compact space is null-homotopic, and
+{forward}`TauCeti.simplyConnectedSpace_of_compact_nullhomotopic` upgrades compact-source
+null-homotopy on a path-connected space to {name}`SimplyConnectedSpace`.
 
-`Path.exists_monotone_range_subpath_subset` subdivides a path, by the Lebesgue number lemma on the
-unit interval, so that each consecutive subpath lies in a member of a given family of sets. It is
-used for the generation half of the groupoid van Kampen theorem in
-`AlgebraicTopology/FundamentalGroupoid/CoverGeneration.lean`, and, repackaged over a
-`unitInterval.Partition` as `Path.exists_partition_with_property`, for the tube construction in
-`Topology/Homotopy/TubeNeighborhood.lean`. That construction also uses
-`unitInterval.exists_vertex_family`, the path-connected vertex neighbourhoods of such a
-subdivision; `IsPathHomotopyTrivial`, the property of a set that paths in it with common endpoints
-are homotopic in the ambient space; and the pasting lemma
-`Path.Homotopic.trans_of_subpath_trans`, which assembles homotopies over the segments of a
+{forward}`Path.exists_monotone_range_subpath_subset` subdivides a path, by the Lebesgue number lemma
+on the unit interval, so that each consecutive subpath lies in a member of a given family of sets.
+It is used for the generation half of the groupoid van Kampen theorem in
+{module -checked}`TauCeti.AlgebraicTopology.FundamentalGroupoid.CoverGeneration`, and, repackaged
+over a {name}`unitInterval.Partition` as {forward}`Path.exists_partition_with_property`, for the
+tube construction in {module -checked}`TauCeti.Topology.Homotopy.TubeNeighborhood`. That
+construction also uses {forward}`unitInterval.exists_vertex_family`, the path-connected vertex
+neighbourhoods of such a subdivision; {forward}`IsPathHomotopyTrivial`, the property of a set that
+paths in it with common endpoints are homotopic in the ambient space; and the pasting lemma
+{forward}`Path.Homotopic.trans_of_subpath_trans`, which assembles homotopies over the segments of a
 partition into a homotopy of the whole paths.
 
-`IsSimplyConnected.isPathHomotopyTrivial` records that a simply connected set is
-path-homotopy-trivial. `AlgebraicTopology/ThricePuncturedSphere/LoopAtInfinity.lean` uses it to
-compare paths inside a closed half-plane.
+{forward}`IsSimplyConnected.isPathHomotopyTrivial` records that a simply connected set is
+path-homotopy-trivial.
+{module -checked}`TauCeti.AlgebraicTopology.ThricePuncturedSphere.LoopAtInfinity` uses it to compare
+paths inside a closed half-plane.
 
-`Path.trans_apply_of_eq_two_mul` and `Path.trans_apply_of_eq_two_mul_sub_one` express a value of a
-concatenation as a value of one of its two halves, and `Path.subpath_apply_mem` bounds the values
-of a subpath by the values of the path on an interval containing its endpoints. `Path.coe_subpath`
-and `Path.subpath_subpath_apply` evaluate a subpath and a subpath of a subpath, and
-`Path.cast_subpath_eq_codRestrict` identifies a subpath of a path in a subset, cast to the
+{forward}`Path.trans_apply_of_eq_two_mul` and {forward}`Path.trans_apply_of_eq_two_mul_sub_one`
+express a value of a concatenation as a value of one of its two halves, and
+{forward}`Path.subpath_apply_mem` bounds the values of a subpath by the values of the path on an
+interval containing its endpoints. {forward}`Path.coe_subpath` and
+{forward}`Path.subpath_subpath_apply` evaluate a subpath and a subpath of a subpath, and
+{forward}`Path.cast_subpath_eq_codRestrict` identifies a subpath of a path in a subset, cast to the
 endpoints of a corestricted subpath, with that corestriction. The last two are used by the gluing
-construction in `AlgebraicTopology/FundamentalGroupoid/Glue.lean`.
-`Path.subpath_apply_of_apply` says that a subpath of a path that is pointwise the image of another
-path under a map is pointwise the image of the corresponding subpath.
+construction in {module -checked}`TauCeti.AlgebraicTopology.FundamentalGroupoid.Glue`.
+{forward}`Path.subpath_apply_of_apply` says that a subpath of a path that is pointwise the image of
+another path under a map is pointwise the image of the corresponding subpath.
 
-The path-homotopy quotient API also records that reversing twice is the identity, that the
-reverse of the constant class is constant, left and right cancellation of concatenation
-(`Path.Homotopic.Quotient.trans_left_cancel`, `Path.Homotopic.Quotient.trans_right_cancel`),
-naturality of homotopy traces along path classes (`Path.Homotopic.Quotient.map_trans_evalAt`,
-`Path.Homotopic.Quotient.evalAt_trans_map_of_mk_evalAt_eq`,
-`Path.Homotopic.Quotient.homotopic_refl_evalAt_of_mk_evalAt_eq`), endpoint-cast rules
-(`Path.Homotopic.Quotient.cast_refl_trans`, `Path.Homotopic.Quotient.trans_cast_refl`), and that
-mapping a composite class and casting its endpoints composes the cast images of the factors
-(`Path.Homotopic.Quotient.map_trans_cast`). `Path.refl_trans_eq_reparam`, the left counterpart of
-Mathlib's `Path.Homotopy.trans_refl_reparam`, and `map_trans_cast` are used by the gluing of caps
-along a pair of pants in `Geometry/Symplectic/Floer/Cap/Loop.lean`.
-`Path.Homotopic.of_coe_eq` transfers a homotopy to paths with the same values whose end points are
-written differently.
-`Path.Homotopy.reflTransSymm_apply` evaluates Mathlib's homotopy from the constant path to
-`p.trans p.symm`, which has no `simps` lemmas of its own.
-`Path.symm_apply_continuous_family` and `Path.trans_apply_continuous_family` reverse and
-concatenate continuous families of paths between paths whose ends move with the member, such as
-paths of loops at moving base points. Such paths of paths do not lie in one fixed path space, so
-Mathlib's `Path.symm_continuous_family` and `Path.trans_continuous_family` do not apply to them
-directly; concatenation applies the latter to the paths in the underlying space traced at each
-fixed loop time.
+The path-homotopy quotient API also records that reversing twice is the identity, that the reverse
+of the constant class is constant, left and right cancellation of concatenation
+({forward}`Path.Homotopic.Quotient.trans_left_cancel`,
+{forward}`Path.Homotopic.Quotient.trans_right_cancel`), naturality of homotopy traces along path
+classes ({forward}`Path.Homotopic.Quotient.map_trans_evalAt`,
+{forward}`Path.Homotopic.Quotient.evalAt_trans_map_of_mk_evalAt_eq`,
+{forward}`Path.Homotopic.Quotient.homotopic_refl_evalAt_of_mk_evalAt_eq`), endpoint-cast rules
+({forward}`Path.Homotopic.Quotient.cast_refl_trans`,
+{forward}`Path.Homotopic.Quotient.trans_cast_refl`), and that mapping a composite class and casting
+its endpoints composes the cast images of the factors
+({forward}`Path.Homotopic.Quotient.map_trans_cast`). {forward}`Path.refl_trans_eq_reparam`, the left
+counterpart of Mathlib's {name}`Path.Homotopy.trans_refl_reparam`, and
+{forward (full := Path.Homotopic.Quotient.map_trans_cast)}`map_trans_cast` are used by the gluing of
+caps along a pair of pants in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Loop`.
+{forward}`Path.Homotopic.of_coe_eq` transfers a homotopy to paths with the same values whose end
+points are written differently. {forward}`Path.Homotopy.reflTransSymm_apply` evaluates Mathlib's
+homotopy from the constant path to $`p \cdot p^{-1}`, which has no {attr}`simps` lemmas of its own.
+{forward}`Path.symm_apply_continuous_family` and {forward}`Path.trans_apply_continuous_family`
+reverse and concatenate continuous families of paths between paths whose ends move with the member,
+such as paths of loops at moving base points. Such paths of paths do not lie in one fixed path
+space, so Mathlib's {name}`Path.symm_continuous_family` and {name}`Path.trans_continuous_family` do
+not apply to them directly; concatenation applies the latter to the paths in the underlying space
+traced at each fixed loop time.
 
-Every point of a path lies in the path component of its source (`Path.mem_pathComponent`). So the
-paths in a subspace `S` starting at a point whose path component lies in `S` are the paths of the
-ambient space: the inclusion of `S` induces a homeomorphism of path spaces
-(`Path.subtypeValHomeomorph`). In particular a path component, with the subspace topology, has
-the loop space of the ambient space at each of its points.
+Every point of a path lies in the path component of its source ({forward}`Path.mem_pathComponent`).
+So the paths in a subspace $`S` starting at a point whose path component lies in $`S` are the paths
+of the ambient space: the inclusion of $`S` induces a homeomorphism of path spaces
+({forward}`Path.subtypeValHomeomorph`). In particular a path component, with the subspace topology,
+has the loop space of the ambient space at each of its points.
 -/
 
 public section
@@ -142,7 +158,7 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- Restrict a path whose image lies in a subset to a path in the corresponding subtype.
 The source and target are the given subtype endpoints, and coercing the restricted path back to
-`X` recovers the original path pointwise. -/
+{lean}`X` recovers the original path pointwise. -/
 def codRestrict {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : ∀ t, γ t ∈ s) :
     Path x y where
   toFun := s.codRestrict γ hmem
@@ -150,13 +166,14 @@ def codRestrict {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : ∀ t, γ 
   source' := Subtype.ext γ.source
   target' := Subtype.ext γ.target
 
-/-- The underlying point of `γ.codRestrict hmem` at time `t` is just `γ t`, viewed in `X`. -/
+/-- The underlying point of {lean}`γ.codRestrict hmem` at time {lean}`t` is just {lean}`γ t`, viewed
+in {lean}`X`. -/
 @[simp]
 theorem codRestrict_coe {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : ∀ t, γ t ∈ s) (t : I) :
     (γ.codRestrict hmem t : X) = γ t := by
   rfl
 
-/-- Mapping `γ.codRestrict hmem` back along the subtype inclusion recovers `γ`. -/
+/-- Mapping {lean}`γ.codRestrict hmem` back along the subtype inclusion recovers {lean}`γ`. -/
 @[simp]
 theorem map_codRestrict {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : ∀ t, γ t ∈ s) :
     (γ.codRestrict hmem).map continuous_subtypeVal = γ := by
@@ -169,7 +186,8 @@ theorem map_refl {Y : Type*} [TopologicalSpace Y] {f : X → Y} (hf : Continuous
     (refl a).map hf = refl (f a) :=
   rfl
 
-/-- The value of `γ.trans δ` at `u` is the value of `γ` at any `v` with `v = 2 * u`. -/
+/-- The value of {lean}`γ.trans δ` at {lean}`u` is the value of {lean}`γ` at any {lean}`v` with
+$`v = 2 \cdot u`. -/
 theorem trans_apply_of_eq_two_mul {x y z : X} (γ : Path x y) (δ : Path y z) {u : I}
     (v : I) (hv : (v : ℝ) = 2 * u) : γ.trans δ u = γ v := by
   rw [trans_apply]
@@ -178,7 +196,8 @@ theorem trans_apply_of_eq_two_mul {x y z : X} (γ : Path x y) (δ : Path y z) {u
   · exfalso
     linarith [v.property.2]
 
-/-- The value of `γ.trans δ` at `u` is the value of `δ` at any `v` with `v = 2 * u - 1`. -/
+/-- The value of {lean}`γ.trans δ` at {lean}`u` is the value of {lean}`δ` at any {lean}`v` with
+$`v = 2 \cdot u - 1`. -/
 theorem trans_apply_of_eq_two_mul_sub_one {x y z : X} (γ : Path x y) (δ : Path y z) {u : I}
     (v : I) (hv : (v : ℝ) = 2 * u - 1) : γ.trans δ u = δ v := by
   rw [trans_apply]
@@ -190,7 +209,8 @@ theorem trans_apply_of_eq_two_mul_sub_one {x y z : X} (γ : Path x y) (δ : Path
     exact Subtype.ext (by norm_num [hu'])
   · exact congrArg δ (Subtype.ext hv.symm)
 
-/-- A subpath of `γ` between two parameters of an interval that `γ` maps into `V` lies in `V`. -/
+/-- A subpath of {lean}`γ` between two parameters of an interval that {lean}`γ` maps into {lean}`V`
+lies in {lean}`V`. -/
 theorem subpath_apply_mem {x y : X} {γ : Path x y} {V : Set X} {lo hi : I}
     (hγ : ∀ t ∈ Icc lo hi, γ t ∈ V) {a b : I} (ha : a ∈ Icc lo hi) (hb : b ∈ Icc lo hi) (t : I) :
     γ.subpath a b t ∈ V := by
@@ -203,8 +223,9 @@ theorem subpath_apply_mem {x y : X} {γ : Path x y} {V : Set X} {lo hi : I}
 theorem coe_subpath {x y : X} (γ : Path x y) (s t : I) :
     ⇑(γ.subpath s t) = γ ∘ Icc.convexComb s t := (rfl)
 
-/-- A subpath of a subpath of `γ` between parameters `r`, `s` of the inner interval `[lo, hi]` is
-the subpath of `γ` between their images in `[lo, hi]`, evaluated at the combined parameter. -/
+/-- A subpath of a subpath of {lean}`γ` between parameters {lean}`r`, {lean}`s` of the inner
+interval {lean}`[lo, hi]` is the subpath of {lean}`γ` between their images in {lean}`[lo, hi]`,
+evaluated at the combined parameter. -/
 theorem subpath_subpath_apply {x y : X} (γ : Path x y) (lo hi r s t : I) :
     γ.subpath (Icc.convexComb lo hi r) (Icc.convexComb lo hi s) t =
       γ (Icc.convexComb lo hi (Icc.convexComb r s t)) := by
@@ -212,15 +233,16 @@ theorem subpath_subpath_apply {x y : X} (γ : Path x y) (lo hi r s t : I) :
   simp only [Icc.coe_convexComb]
   ring
 
-/-- If a path `γ` is pointwise the image under `f` of a path `δ`, every subpath of `γ` is pointwise
-the image of the subpath of `δ` between the same parameters. -/
+/-- If a path {lean}`γ` is pointwise the image under {lean}`f` of a path {lean}`δ`, every subpath of
+{lean}`γ` is pointwise the image of the subpath of {lean}`δ` between the same parameters. -/
 theorem subpath_apply_of_apply {Z : Type*} [TopologicalSpace Z] (f : Z → X) {x y : X} {x' y' : Z}
     {γ : Path x y} {δ : Path x' y'} (h : ∀ t, γ t = f (δ t)) (r s t : I) :
     γ.subpath r s t = f (δ.subpath r s t) :=
   h _
 
-/-- Casting the subpath `r → s` of a path `p` in `S` that parametrises `γ` on `[lo, hi]` agrees with
-the corestriction to `S` of the corresponding subpath of `γ`. -/
+/-- Casting the subpath $`r \to s` of a path {lean}`p` in {lean}`S` that parametrises {lean}`γ` on
+{lean}`[lo, hi]` agrees with the corestriction to {lean}`S` of the corresponding subpath of
+{lean}`γ`. -/
 theorem cast_subpath_eq_codRestrict {x y : X} {S : Set X} (γ : Path x y) {lo hi : I}
     {u v : S} (p : Path u v) (hp : ∀ t, (p t : X) = γ (Icc.convexComb lo hi t)) (r s : I) :
     (p.subpath r s).cast
@@ -237,8 +259,8 @@ theorem cast_subpath_eq_codRestrict {x y : X} {S : Set X} (γ : Path x y) {lo hi
   rw [hp]
   exact (subpath_subpath_apply γ lo hi r s t).symm
 
-/-- If the extended path stays inside `U` throughout `[t₀, t₁]`, then the truncated subpath has
-range in `U`. -/
+/-- If the extended path stays inside {lean}`U` throughout $`[t_0, t_1]`, then the truncated subpath
+has range in {lean}`U`. -/
 theorem truncateOfLE_range_subset {a b : X} (γ : Path a b) {t₀ t₁ : ℝ}
     (h : t₀ ≤ t₁) {U : Set X} (hU : Set.Icc t₀ t₁ ⊆ γ.extend ⁻¹' U) :
     Set.range (γ.truncateOfLE h) ⊆ U := by
@@ -249,11 +271,12 @@ theorem truncateOfLE_range_subset {a b : X} (γ : Path a b) {t₀ t₁ : ℝ}
   · exact le_min (le_max_right _ _) h
   · exact min_le_right _ _
 
-/-- The family of initial segments of `γ : Path a b`: at parameter `t : I`, the path
-`s ↦ γ.extend (min s t)` from `a` to `γ t` (`initialSegmentFamily_apply`). At `t = 0` this is
-the constant path at `a` (`initialSegmentFamily_zero`); at `t = 1` it is `γ` itself, up to a
-trivial right-endpoint cast (`initialSegmentFamily_one`). The property consumers actually need
-is joint continuity in `(t, s)`, recorded as `continuous_initialSegmentFamily_uncurry`. -/
+/-- The family of initial segments of {lean}`γ : Path a b`: at parameter $`t : I`, the path
+{lean}`fun s : ℝ => γ.extend (min s t)` from {lean}`a` to {lean}`γ t`
+({forward}`initialSegmentFamily_apply`). At $`t = 0` this is the constant path at {lean}`a`
+({forward}`initialSegmentFamily_zero`); at $`t = 1` it is {lean}`γ` itself, up to a trivial
+right-endpoint cast ({forward}`initialSegmentFamily_one`). The property consumers actually need is
+joint continuity in $`(t, s)`, recorded as {forward}`continuous_initialSegmentFamily_uncurry`. -/
 noncomputable def initialSegmentFamily {a b : X} (γ : Path a b) (t : I) :
     Path a (γ t) :=
   (γ.truncate 0 t).cast (by rw [min_eq_left t.property.1, γ.extend_zero])
@@ -268,10 +291,10 @@ theorem mem_pathComponent_of_mem {a b x₀ : X} (γ : Path a b) (ha : a ∈ path
     (t : I) : γ t ∈ pathComponent x₀ :=
   Joined.mem_pathComponent (γ.mem_pathComponent t) ha
 
-/-- **Paths in a subspace containing a path component.** If the path component of `a` lies in a
-subspace `S`, the inclusion of `S` induces a homeomorphism from the paths in `S` from `a` to `b`
-to the paths in the ambient space from `a` to `b`: every such path stays in the path component of
-`a`, hence in `S`. -/
+/-- *Paths in a subspace containing a path component.* If the path component of {lean}`a` lies in a
+subspace {lean}`S`, the inclusion of {lean}`S` induces a homeomorphism from the paths in {lean}`S`
+from {lean}`a` to {lean}`b` to the paths in the ambient space from {lean}`a` to {lean}`b`: every
+such path stays in the path component of {lean}`a`, hence in {lean}`S`. -/
 def subtypeValHomeomorph {S : Set X} {a b : S} (hS : pathComponent (a : X) ⊆ S) :
     Path a b ≃ₜ Path (a : X) b where
   toFun γ := γ.map continuous_subtypeVal
@@ -320,12 +343,12 @@ theorem continuous_initialSegmentFamily_uncurry {a b : X} (γ : Path a b) :
   ext s
   simp [initialSegmentFamily_apply, min_eq_left s.property.2, γ.extend_apply s.property]
 
-/-- **Two paths with the same endpoints in a simply connected set are homotopic inside it.** For
-`p` and `q` running in `V` between the same two points of `V`, there is a homotopy from `p` to `q`
-every intermediate path of which again lies in `V`.
+/-- *Two paths with the same endpoints in a simply connected set are homotopic inside it.* For
+{lean}`p` and {lean}`q` running in {lean}`V` between the same two points of {lean}`V`, there is a
+homotopy from {lean}`p` to {lean}`q` every intermediate path of which again lies in {lean}`V`.
 
-The homotopy is stated in the ambient space rather than in `↥V`, with membership in `V` as a
-separate conclusion: that is the form consumers want, and it spares them transporting along the
+The homotopy is stated in the ambient space rather than in {lean}`↥V`, with membership in {lean}`V`
+as a separate conclusion: that is the form consumers want, and it spares them transporting along the
 subtype. -/
 theorem exists_homotopy_forall_mem_of_isSimplyConnected {V : Set X} (hV : IsSimplyConnected V)
     {a b : X} {p q : Path a b} (hp : ∀ t, p t ∈ V) (hq : ∀ t, q t ∈ V) :
@@ -342,8 +365,9 @@ theorem exists_homotopy_forall_mem_of_isSimplyConnected {V : Set X} (hV : IsSimp
     (map_codRestrict (x := ⟨a, haV⟩) (y := ⟨b, hbV⟩) q hq), fun t x => ?_⟩
   simp
 
-/-- The continuous family of paths from `x₀` to `x₁` given by a jointly continuous map `F` on
-`Y × [0, 1]` which sends `Y × {0}` to `x₀` and `Y × {1}` to `x₁`. -/
+/-- The continuous family of paths from {lean}`x₀` to {lean}`x₁` given by a jointly continuous map
+{lean}`F` on $`Y \times [0, 1]` which sends $`Y \times \{0\}` to {lean}`x₀` and $`Y \times \{1\}` to
+{lean}`x₁`. -/
 def continuousFamily {Y : Type*} [TopologicalSpace Y] {x₀ x₁ : X} (F : Y → I → X)
     (hF : Continuous ↿F) (h₀ : ∀ y, F y 0 = x₀) (h₁ : ∀ y, F y 1 = x₁) : C(Y, Path x₀ x₁) where
   toFun y := ⟨⟨F y, hF.comp (continuous_const.prodMk continuous_id)⟩, h₀ y, h₁ y⟩
@@ -355,9 +379,10 @@ theorem continuousFamily_apply {Y : Type*} [TopologicalSpace Y] {x₀ x₁ : X} 
     continuousFamily F hF h₀ h₁ y t = F y t :=
   (rfl)
 
-/-- The path from `p` to `q` in the space of paths from `x₀` to `x₁` given by a jointly continuous
-map `F` on `[0, 1] × [0, 1]` which sends `[0, 1] × {0}` to `x₀` and `[0, 1] × {1}` to `x₁`, and
-restricts to `p` on `{0} × [0, 1]` and to `q` on `{1} × [0, 1]`. -/
+/-- The path from {lean}`p` to {lean}`q` in the space of paths from {lean}`x₀` to {lean}`x₁` given
+by a jointly continuous map {lean}`F` on $`[0, 1] \times [0, 1]` which sends $`[0, 1] \times \{0\}`
+to {lean}`x₀` and $`[0, 1] \times \{1\}` to {lean}`x₁`, and restricts to {lean}`p` on
+$`\{0\} \times [0, 1]` and to {lean}`q` on $`\{1\} \times [0, 1]`. -/
 def ofContinuousFamily {x₀ x₁ : X} {p q : Path x₀ x₁} (F : I → I → X) (hF : Continuous ↿F)
     (h₀ : ∀ s, F s 0 = x₀) (h₁ : ∀ s, F s 1 = x₁) (hp : ∀ t, F 0 t = p t)
     (hq : ∀ t, F 1 t = q t) : Path p q where
@@ -393,9 +418,9 @@ theorem _root_.ContinuousMap.pathSymm_apply {Y : Type*} [TopologicalSpace Y] {x�
     (α : C(Y, Path x₀ x₁)) (y : Y) : α.pathSymm y = (α y).symm :=
   (rfl)
 
-/-- **A square with prescribed edges is a path homotopy.** A continuous map on `I × I` that
-restricts to `p` at `t = 0` and to `q` at `t = 1`, and is constant along each of the edges `s = 0`
-and `s = 1`, exhibits `p` and `q` as homotopic paths. -/
+/-- *A square with prescribed edges is a path homotopy.* A continuous map on $`I \times I` that
+restricts to {lean}`p` at $`t = 0` and to {lean}`q` at $`t = 1`, and is constant along each of the
+edges $`s = 0` and $`s = 1`, exhibits {lean}`p` and {lean}`q` as homotopic paths. -/
 theorem homotopic_of_continuous_square {a b : X} {p q : Path a b} (K : I × I → X)
     (hK_cont : Continuous K) (hK_zero : ∀ s, K (0, s) = p s) (hK_one : ∀ s, K (1, s) = q s)
     (hK_left : ∀ t, K (t, 0) = a) (hK_right : ∀ t, K (t, 1) = b) : p.Homotopic q :=
@@ -411,8 +436,8 @@ theorem homotopic_of_continuous_square {a b : X} {p q : Path a b} (K : I × I �
          subst hs
          exact (hK_right t).trans p.target.symm }⟩
 
-/-- **Paths of paths in `[0, 1]` are homotopic.** Any two paths between the same two paths in
-`[0, 1]` are homotopic, through the straight line between them. -/
+/-- *Paths of paths in $`[0, 1]` are homotopic.* Any two paths between the same two paths in
+$`[0, 1]` are homotopic, through the straight line between them. -/
 theorem homotopic_of_unitInterval {a b : I} {γ₀ γ₁ : Path a b} (A B : Path γ₀ γ₁) :
     A.Homotopic B := by
   have hF : Continuous ↿fun (w : I × I) (t : I) => Icc.convexComb (A w.2 t) (B w.2 t) w.1 :=
@@ -426,9 +451,10 @@ theorem homotopic_of_unitInterval {a b : I} {γ₀ γ₁ : Path a b} (A B : Path
   refine homotopic_of_continuous_square K K.continuous (fun s => ?_) (fun s => ?_) (fun w => ?_)
     (fun w => ?_) <;> ext t <;> simp [K, Icc.convexComb_zero, Icc.convexComb_one, Icc.convexComb_eq]
 
-/-- **Sliding the endpoint of a path along a path.** For paths `γ` from `x` to `y` and `δ` from `y`
-to `z`, there is a homotopy from `γ` to `γ.trans δ` that fixes the starting point `x` and moves the
-endpoint along `δ`: at time `s` its endpoint is `δ s`. -/
+/-- *Sliding the endpoint of a path along a path.* For paths {lean}`γ` from {lean}`x` to {lean}`y`
+and {lean}`δ` from {lean}`y` to {lean}`z`, there is a homotopy from {lean}`γ` to {lean}`γ.trans δ`
+that fixes the starting point {lean}`x` and moves the endpoint along {lean}`δ`: at time $`s` its
+endpoint is $`\delta s`. -/
 theorem exists_homotopy_trans {x y z : X} (γ : Path x y) (δ : Path y z) :
     ∃ F : ContinuousMap.Homotopy γ.toContinuousMap (γ.trans δ).toContinuousMap,
       (∀ s, F (s, 0) = x) ∧ ∀ s, F (s, 1) = δ s := by
@@ -458,9 +484,10 @@ theorem exists_homotopy_trans {x y z : X} (γ : Path x y) (δ : Path y z) :
       · rw [add_sub_cancel_left, Path.extend_extends']
   exact ⟨⟨G, hG₀, hG₁⟩, hGs₀, hGs₁⟩
 
-/-- **A homotopy through closed paths is a square.** If the loop `γ₀` at `x` is homotopic to the
-loop `γ₁` at `y` through closed paths, then along the track `δ` of the base point,
-`γ₀ · δ` and `δ · γ₁` are homotopic paths from `x` to `y`. -/
+/-- *A homotopy through closed paths is a square.* If the loop {lean}`γ₀` at {lean}`x` is homotopic
+to the loop {lean}`γ₁` at {lean}`y` through closed paths, then along the track $`\delta` of the base
+point, $`\gamma_0 \cdot \delta` and $`\delta \cdot \gamma_1` are homotopic paths from {lean}`x` to
+{lean}`y`. -/
 theorem exists_trans_homotopic_trans_of_homotopicWith {x y : X} {γ₀ : Path x x} {γ₁ : Path y y}
     (h : γ₀.toContinuousMap.HomotopicWith γ₁.toContinuousMap fun p ↦ p 0 = p 1) :
     ∃ δ : Path x y, (γ₀.trans δ).Homotopic (δ.trans γ₁) := by
@@ -486,9 +513,9 @@ section Conjugation
 
 variable {A : Type*} {x y : A → X}
 
-/-- The explicit free homotopy from `χ · ℓ · χ⁻¹` to `ℓ`: at time `r` it runs along `χ` from
-`χ r` to its end, along `ℓ` on a middle interval that grows to all of `I` as `r → 1`, and back
-along `χ` to `χ r`. -/
+/-- The explicit free homotopy from $`\chi \cdot \mathcal{l} \cdot \chi^{-1}` to {lean}`ℓ`: at time
+$`r` it runs along {lean}`χ` from $`\chi r` to its end, along {lean}`ℓ` on a middle interval that
+grows to all of $`I` as $`r \to 1`, and back along {lean}`χ` to $`\chi r`. -/
 private noncomputable def conjHomotopyFun (χ : ∀ a, Path (x a) (y a)) (ℓ : ∀ a, Path (y a) (y a))
     (q : (I × A) × I) : X :=
   if (q.2 : ℝ) ≤ (1 - q.1.1) / 4 then (χ q.1.2).extend (q.1.1 + 4 * q.2)
@@ -564,11 +591,13 @@ private theorem conjHomotopyFun_one (χ : ∀ a, Path (x a) (y a)) (ℓ : ∀ a,
   · rw [show ((t : ℝ) - 0) / ((1 + 3 * 1) / 4) = t by ring, Path.extend_apply _ ⟨ht0, ht1⟩]
   · exfalso; linarith
 
-/-- **Conjugate loops are homotopic through closed paths**, in families: for continuous families
-of paths `χ a` from `x a` to `y a` and of loops `ℓ a` at `y a`, the family of loops
-`χ a · ℓ a · (χ a)⁻¹`, read as a map `A × I → X`, is homotopic to the family `ℓ` through maps `G`
-with `G (a, 0) = G (a, 1)` for every `a`. Descending along the circle, this is
-`TauCeti.homotopic_loopFamilyCircleMap_trans_symm`. -/
+/-- *Conjugate loops are homotopic through closed paths*, in families: for continuous families of
+paths $`\chi a` from $`x(a)` to $`y(a)` and of loops $`\mathcal{l} a` at $`y(a)`, the family of
+loops $`\chi a \cdot \mathcal{l} a \cdot (\chi a)^{-1}`, read as a map $`A \times I \to X`, is
+homotopic to the family {lean}`ℓ` through maps $`G` with $`G(a, 0) = G(a, 1)` for every $`a`.
+Descending along the circle, this is
+{name (scope := "TauCeti.Topology.MappingSpace.Sphere.LoopFamily")}`TauCeti.homotopic_loopFamilyCircleMap_trans_symm`.
+-/
 theorem homotopicWith_uncurry_trans_trans_symm [TopologicalSpace A] (χ : ∀ a, Path (x a) (y a))
     (hχ : Continuous ↿χ) (ℓ : ∀ a, Path (y a) (y a)) (hℓ : Continuous ↿ℓ) :
     (⟨↿fun a ↦ ((χ a).trans (ℓ a)).trans (χ a).symm,
@@ -581,10 +610,12 @@ theorem homotopicWith_uncurry_trans_trans_symm [TopologicalSpace A] (χ : ∀ a,
      map_one_left q := conjHomotopyFun_one χ ℓ q.1 q.2
      prop' s a := conjHomotopyFun_zero_eq_one χ ℓ (s, a) }⟩
 
-/-- **A conjugate loop is homotopic through closed paths to the loop.** For a path `χ` from `a`
-to `b` and a loop `ℓ` at `b`, the loop `χ · ℓ · χ⁻¹` at `a` and `ℓ` are homotopic as maps
-`I → X` through maps taking the same value at `0` and at `1`. This is the single-loop case of
-`Path.homotopicWith_uncurry_trans_trans_symm`; through `TauCeti.circleMapHomeomorphClosedUnitPath`
+/-- *A conjugate loop is homotopic through closed paths to the loop.* For a path {lean}`χ` from
+{lean}`a` to {lean}`b` and a loop {lean}`ℓ` at {lean}`b`, the loop
+$`\chi \cdot \mathcal{l} \cdot \chi^{-1}` at {lean}`a` and {lean}`ℓ` are homotopic as maps
+$`I \to X` through maps taking the same value at $`0` and at $`1`. This is the single-loop case of
+{name}`Path.homotopicWith_uncurry_trans_trans_symm`; through
+{name (scope := "TauCeti.Topology.MappingSpace.FreeLoop")}`TauCeti.circleMapHomeomorphClosedUnitPath`
 it gives the same statement on the complex circle. -/
 theorem homotopicWith_trans_trans_symm {a b : X} (χ : Path a b) (ℓ : Path b b) :
     ((χ.trans ℓ).trans χ.symm).toContinuousMap.HomotopicWith ℓ.toContinuousMap
@@ -603,9 +634,10 @@ section Cancellation
 
 variable {A : Type*} {x y z w : X}
 
-/-- The explicit homotopy from `(α · ρ⁻¹) · (ρ · β⁻¹)` to `α · β⁻¹`: at time `r`, with
-`c = (1 + r) / 4`, it runs along `α` on `[0, c]`, then on `[c, 1 - c]` backwards along `ρ` down to
-`ρ r` and forwards again, and finally backwards along `β` on `[1 - c, 1]`. -/
+/-- The explicit homotopy from $`(\alpha \cdot \rho^{-1}) \cdot (\rho \cdot \beta^{-1})` to
+$`\alpha \cdot \beta^{-1}`: at time $`r`, with $`c = (1 + r) / 4`, it runs along {lean}`α` on
+$`[0, c]`, then on $`[c, 1 - c]` backwards along {lean}`ρ` down to $`\rho r` and forwards again, and
+finally backwards along {lean}`β` on $`[1 - c, 1]`. -/
 private noncomputable def cancelHomotopyFun (α : A → Path x y) (ρ : A → Path w y)
     (β : A → Path z y) (q : (I × A) × I) : X :=
   if (q.2 : ℝ) ≤ (1 + (q.1.1 : ℝ)) / 4 then (α q.1.2).extend ((q.2 : ℝ) / ((1 + q.1.1) / 4))
@@ -692,13 +724,15 @@ private theorem cancelHomotopyFun_target (α : A → Path x y) (ρ : A → Path 
 
 variable [TopologicalSpace A]
 
-/-- **Cancelling a back-and-forth path, in families.** For continuous families of paths
-`α a : x ⇝ y`, `ρ a : w ⇝ y` and `β a : z ⇝ y`, the two families of paths from `x` to `z`
+/-- *Cancelling a back-and-forth path, in families.* For continuous families of paths
+$`\alpha(a) : x \rightsquigarrow y`, $`\rho(a) : w \rightsquigarrow y` and
+$`\beta(a) : z \rightsquigarrow y`, the two families of paths from {lean}`x` to {lean}`z`
 
-`a ↦ (α a · (ρ a)⁻¹) · (ρ a · (β a)⁻¹)` and `a ↦ α a · (β a)⁻¹`
+$`a \mapsto (\alpha a \cdot (\rho a)^{-1}) \cdot (\rho a \cdot (\beta a)^{-1})` and
+$`a \mapsto \alpha a \cdot (\beta a)^{-1}`
 
-are homotopic as maps from `A` to the space of paths: the detour along `ρ a` and back is
-shrunk to the end point `y`, uniformly in `a`. -/
+are homotopic as maps from {lean}`A` to the space of paths: the detour along $`\rho a` and back is
+shrunk to the end point {lean}`y`, uniformly in $`a`. -/
 theorem homotopic_trans_symm_trans_trans_symm {α : A → Path x y} {ρ : A → Path w y}
     {β : A → Path z y} (hα : Continuous α) (hρ : Continuous ρ) (hβ : Continuous β) :
     (⟨fun a ↦ ((α a).trans (ρ a).symm).trans ((ρ a).trans (β a).symm),
@@ -721,20 +755,21 @@ section Family
 
 variable {ι : Type*} [TopologicalSpace ι]
 
-/-- **Reversal of paths of paths in families.** For a continuous family of paths `d i` between
-paths with moving ends `x i` and `y i`, read as paths in `X`, the reversed paths form a continuous
-family. Mathlib's `Path.symm_continuous_family` asks for the continuity of `d` into one fixed path
-space, which `Path (x i) (y i)` is not when its ends move. -/
+/-- *Reversal of paths of paths in families.* For a continuous family of paths $`d(i)` between paths
+with moving ends $`x(i)` and $`y(i)`, read as paths in {lean}`X`, the reversed paths form a
+continuous family. Mathlib's {name}`Path.symm_continuous_family` asks for the continuity of
+{lean}`d` into one fixed path space, which $`\operatorname{Path}(x(i), y(i))` is not when its ends
+move. -/
 theorem symm_apply_continuous_family {x y : ι → X} {a b : ∀ i, Path (x i) (y i)}
     (d : ∀ i, Path (a i) (b i)) (hd : Continuous ↿fun v : ι × I => d v.1 v.2) :
     Continuous ↿fun v : ι × I => (d v.1).symm v.2 :=
   hd.comp (f := fun w : (ι × I) × I => ((w.1.1, σ w.1.2), w.2)) (by fun_prop)
 
-/-- **Concatenation of paths of paths in families.** For continuous families of paths `d i` from
-`a i` to `b i` and `e i` from `b i` to `c i`, between paths with moving ends `x i` and `y i` and
-read as paths in `X`, the concatenated paths form a continuous family. The path spaces
-`Path (x i) (y i)` move with `i`, so this applies Mathlib's `Path.trans_continuous_family` to the
-paths in `X` traced at each fixed loop time. -/
+/-- *Concatenation of paths of paths in families.* For continuous families of paths $`d(i)` from
+$`a(i)` to $`b(i)` and $`e(i)` from $`b(i)` to $`c(i)`, between paths with moving ends $`x(i)` and
+$`y(i)` and read as paths in {lean}`X`, the concatenated paths form a continuous family. The path
+spaces $`\operatorname{Path}(x(i), y(i))` move with $`i`, so this applies Mathlib's
+{name}`Path.trans_continuous_family` to the paths in {lean}`X` traced at each fixed loop time. -/
 theorem trans_apply_continuous_family {x y : ι → X} {a b c : ∀ i, Path (x i) (y i)}
     (d : ∀ i, Path (a i) (b i)) (hd : Continuous ↿fun v : ι × I => d v.1 v.2)
     (e : ∀ i, Path (b i) (c i)) (he : Continuous ↿fun v : ι × I => e v.1 v.2) :
@@ -751,9 +786,9 @@ theorem trans_apply_continuous_family {x y : ι → X} {a b c : ∀ i, Path (x i
 
 end Family
 
-/-- If every parameter `s` has some `γ ⁻¹' U i` as a neighbourhood, then `γ` can be subdivided
-at finitely many monotone times, starting at `0` and ending at `1`, so that the subpath between
-any two consecutive times has range in some `U i`. -/
+/-- If every parameter $`s` has some $`\gamma^{-1}(U(i))` as a neighbourhood, then {lean}`γ` can be
+subdivided at finitely many monotone times, starting at $`0` and ending at $`1`, so that the subpath
+between any two consecutive times has range in some $`U(i)`. -/
 theorem exists_monotone_range_subpath_subset {ι : Type*} {U : ι → Set X} {x y : X}
     (γ : Path x y) (hU : ∀ s, ∃ i, γ ⁻¹' U i ∈ 𝓝 s) :
     ∃ (n : ℕ) (t : Fin (n + 1) → I), t 0 = 0 ∧ t (Fin.last n) = 1 ∧ Monotone t ∧
@@ -775,9 +810,9 @@ theorem exists_monotone_range_subpath_subset {ι : Type*} {U : ι → Set X} {x 
   exact hs'
 
 -- The statement is ported from https://github.com/leanprover-community/mathlib4/pull/44183.
-/-- If every point on a path has an open neighborhood satisfying `P`, then there is a partition
-`0 = t₀ ≤ ⋯ ≤ tₙ = 1` such that each segment `γ [tᵢ, tᵢ₊₁]` lies in an open set satisfying
-`P`. -/
+/-- If every point on a path has an open neighborhood satisfying {lean}`P`, then there is a
+partition $`0 = t_0 \le \cdots \le t_n = 1` such that each segment $`\gamma [t_i, t_{i+1}]` lies in
+an open set satisfying {lean}`P`. -/
 theorem exists_partition_with_property {x y : X} (γ : Path x y) (P : Set X → Prop)
     (h : ∀ z ∈ range γ, ∃ U : Set X, IsOpen U ∧ z ∈ U ∧ P U) :
     ∃ (n : ℕ) (part : unitInterval.Partition n),
@@ -799,7 +834,7 @@ namespace ContinuousMap.Homotopy
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f₀ f₁ f₂ : C(X, Y)}
 
-/-! ### Paths traced by concatenated and reversed homotopies -/
+/-! ## Paths traced by concatenated and reversed homotopies -/
 
 @[simp]
 theorem evalAt_refl (f : C(X, Y)) (x : X) : (Homotopy.refl f).evalAt x = Path.refl (f x) := by
@@ -817,11 +852,12 @@ theorem evalAt_trans (F : Homotopy f₀ f₁) (G : Homotopy f₁ f₂) (x : X) :
   ext t
   simp only [evalAt_apply, trans_apply, Path.trans_apply]
 
-/-- Evaluating the reversed pullback of a homotopy `F` along `g`, with its ends rewritten, at `z`
-and mapping it by `φ` traces the reverse of the evaluation of `F` at `g z` mapped by a map `ψ`
-agreeing with `φ`. It is stated for the underlying functions, so that `exact` matches it against
-evaluations whose spaces are only definitionally equal to the ones here, such as objects of
-`TopCat`, which rewriting does not see through. -/
+/-- Evaluating the reversed pullback of a homotopy {lean}`F` along {lean}`g`, with its ends
+rewritten, at {lean}`z` and mapping it by {lean}`φ` traces the reverse of the evaluation of
+{lean}`F` at {lean}`g z` mapped by a map {lean}`ψ` agreeing with {lean}`φ`. It is stated for the
+underlying functions, so that {tactic}`exact` matches it against evaluations whose spaces are only
+definitionally equal to the ones here, such as objects of {name}`TopCat`, which rewriting does not
+see through. -/
 theorem coe_map_evalAt_cast_symm_compContinuousMap {Z W : Type*} [TopologicalSpace Z]
     [TopologicalSpace W] (F : f₀.Homotopy f₁) (g : C(Z, X)) {k₀ k₁ : C(Z, Y)}
     (h₀ : f₁.comp g = k₀) (h₁ : f₀.comp g = k₁) (z : Z) {φ ψ : Y → W} (hφ : Continuous φ)
@@ -831,10 +867,10 @@ theorem coe_map_evalAt_cast_symm_compContinuousMap {Z W : Type*} [TopologicalSpa
   funext t
   simp [hφψ]
 
-/-- Evaluating the reversed pullback of a homotopy `F` along `g`, with its ends rewritten, at a
-point `z` with `g z = x` traces the reverse of the evaluation of `F` at `x`, whatever the end
-points of the two paths are written as. Like `coe_map_evalAt_cast_symm_compContinuousMap`, it is
-stated for the underlying functions. -/
+/-- Evaluating the reversed pullback of a homotopy {lean}`F` along {lean}`g`, with its ends
+rewritten, at a point {lean}`z` with {lean}`g z = x` traces the reverse of the evaluation of
+{lean}`F` at {lean}`x`, whatever the end points of the two paths are written as. Like
+{name}`coe_map_evalAt_cast_symm_compContinuousMap`, it is stated for the underlying functions. -/
 theorem coe_cast_evalAt_cast_symm_compContinuousMap {Z : Type*} [TopologicalSpace Z]
     (F : f₀.Homotopy f₁) (g : C(Z, X)) {k₀ k₁ : C(Z, Y)} (h₀ : f₁.comp g = k₀)
     (h₁ : f₀.comp g = k₁) {z : Z} {x : X} (hz : g z = x) {a b a' b' : Y} (ha : a = k₀ z)
@@ -852,8 +888,8 @@ theorem symm_refl (f : C(X, Y)) : (Homotopy.refl f).symm = Homotopy.refl f := by
 
 /-! ### Homotopies between constant maps -/
 
-/-- A homotopy between the constant maps at `y₀` and `y₁` is a continuous family, indexed by
-`X`, of paths from `y₀` to `y₁`: the path traced by each point. -/
+/-- A homotopy between the constant maps at {lean}`y₀` and {lean}`y₁` is a continuous family,
+indexed by {lean}`X`, of paths from {lean}`y₀` to {lean}`y₁`: the path traced by each point. -/
 def evalAtEquiv {y₀ y₁ : Y} : Homotopy (const X y₀) (const X y₁) ≃ C(X, Path y₀ y₁) where
   toFun F := ⟨F.evalAt, Path.continuous_uncurry_iff.1 (F.continuous.comp continuous_swap)⟩
   invFun α :=
@@ -923,9 +959,10 @@ theorem evalAtEquiv_symm_pathSymm {y₀ y₁ : Y} (α : C(X, Path y₀ y₁)) :
 end ContinuousMap.Homotopy
 
 -- Ported from https://github.com/leanprover-community/mathlib4/pull/44183.
-/-- Given open sets `U i` into which `f` maps the consecutive segments `[t i, t (i + 1)]` of a
-monotone sequence in the unit interval, the path components of `f (t j)` in the intersections of
-the adjacent `U i` are open, path-connected vertex sets, each contained in its adjacent `U i`. -/
+/-- Given open sets $`U(i)` into which {lean}`f` maps the consecutive segments $`[t(i), t(i + 1)]`
+of a monotone sequence in the unit interval, the path components of $`f(t(j))` in the intersections
+of the adjacent $`U(i)` are open, path-connected vertex sets, each contained in its adjacent
+$`U(i)`. -/
 theorem unitInterval.exists_vertex_family {X : Type*} [TopologicalSpace X]
     [LocallyPathConnectedSpace X] {n : ℕ} {f : I → X} {t : Fin (n + 1) → I} {U : Fin n → Set X}
     (h_mono : Monotone t)
@@ -951,8 +988,8 @@ theorem unitInterval.exists_vertex_family {X : Type*} [TopologicalSpace X]
 namespace Path
 variable {X : Type*} [TopologicalSpace X] {x y : X}
 
-/-- The constant path followed by `p` is a reparametrization of `p`, the counterpart of
-`Path.Homotopy.trans_refl_reparam`. -/
+/-- The constant path followed by {lean}`p` is a reparametrization of {lean}`p`, the counterpart of
+{name}`Path.Homotopy.trans_refl_reparam`. -/
 theorem refl_trans_eq_reparam {y z : X} (p : Path y z) :
     (refl y).trans p =
       p.reparam (fun t => Set.projIcc 0 1 zero_le_one (2 * (t : ℝ) - 1)) (by fun_prop)
@@ -964,9 +1001,10 @@ theorem refl_trans_eq_reparam {y z : X} (p : Path y z) :
     exact p.source.symm
   · exact congrArg p (Set.projIcc_of_mem _ ⟨by linarith, by linarith [t.property.2]⟩).symm
 
-/-- The value of Mathlib's `Path.Homotopy.reflTransSymm p` at `(s, t)`: the path `p` at time
-`Path.Homotopy.reflTransSymmAux (s, t)`. Mathlib defines `reflTransSymm` as a plain `def` with no
-`simps` lemmas. -/
+/-- The value of Mathlib's {lean}`Path.Homotopy.reflTransSymm p` at $`(s, t)`: the path {lean}`p` at
+time {forward_lean}`Path.Homotopy.reflTransSymmAux (s, t)`. Mathlib defines
+{name (full := Path.Homotopy.reflTransSymm)}`reflTransSymm` as a plain {lit}`def`
+with no {attr}`simps` lemmas. -/
 @[simp]
 theorem Homotopy.reflTransSymm_apply {y z : X} (p : Path y z) (x : I × I) :
     Homotopy.reflTransSymm p x =
@@ -987,8 +1025,8 @@ theorem symm_refl (x : X) : (refl x).symm = refl x := by
   rw [← mk_refl, ← mk_symm, Path.refl_symm, mk_refl]
 
 /-- The quotient topology on path-homotopy classes. This instance is load-bearing:
-`Path.Homotopic.Quotient` is a `def` over `Quotient`, and instance search does not unfold it to
-find the generic `TopologicalSpace (Quotient _)`. -/
+{name}`Path.Homotopic.Quotient` is a {lit}`def` over {name}`Quotient`, and instance search does not
+unfold it to find the generic {lean}`TopologicalSpace (Quotient (_ : Setoid X))`. -/
 instance instTopologicalSpace (x₀ x : X) :
     TopologicalSpace (Path.Homotopic.Quotient x₀ x) :=
   inferInstanceAs (TopologicalSpace (Quotient _))
@@ -1002,7 +1040,7 @@ theorem isOpen_iff_preimage_mk {x₀ x₁ : X} {S : Set (Path.Homotopic.Quotient
   -- topology (`inferInstanceAs`), so `IsOpen S` unfolds to openness of the `mk`-preimage.
   Iff.rfl
 
-/-- The concatenation identity `Path.Homotopic.mk_subpath_trans_mk_subpath` with endpoints
+/-- The concatenation identity {name}`Path.Homotopic.mk_subpath_trans_mk_subpath` with endpoints
 recast to given points. This cuts a path into pieces with prescribed, named endpoints. -/
 theorem subpath_cast_trans {x y : X} (p : Path x y) (a b c : unitInterval) {x₀ x₁ x₂ : X}
     (h₀ : x₀ = p a) (h₁ : x₁ = p b) (h₂ : x₂ = p c) :
@@ -1017,8 +1055,8 @@ theorem subpath_self {x y : X} (p : Path x y) (a : unitInterval) :
   simp only [← mk_refl, eq]
   rw [Path.subpath_self]
 
-/-- The full `[0,1]` subpath represents the original path, up to the endpoint casts inserted by
-`Path.subpath`. -/
+/-- The full $`[0,1]` subpath represents the original path, up to the endpoint casts inserted by
+{name}`Path.subpath`. -/
 theorem subpath_zero_one {x y : X} (p : Path x y) :
     mk (p.subpath 0 1) = (mk p).cast (by simp) (by simp) := by
   simp only [← mk_cast, eq]
@@ -1041,8 +1079,8 @@ theorem trans_right_of_nullhomotopic {γ₀ : Path x₀ x₁} {γ₁ : Path x₁
     (hγ₁ : γ₁.Homotopic (Path.refl x₁)) : (γ₀.trans γ₁).Homotopic γ₀ :=
   (hcomp (.refl γ₀) hγ₁).trans (trans_refl γ₀)
 
-/-- If `γ.trans γ'.symm` is nullhomotopic, then `γ` and `γ'` are homotopic.
-This is the path-homotopy analogue of `a * b⁻¹ = 1 → a = b`. -/
+/-- If {lean}`γ.trans γ'.symm` is nullhomotopic, then {lean}`γ` and {lean}`γ'` are homotopic.
+This is the path-homotopy analogue of $`a \cdot b^{-1} = 1 \to a = b`. -/
 theorem of_trans_symm {γ γ' : Path x₀ x₁}
     (h : (γ.trans γ'.symm).Homotopic (Path.refl x₀)) : γ.Homotopic γ' :=
   (trans_refl γ).symm |>.trans <|
@@ -1051,8 +1089,9 @@ theorem of_trans_symm {γ γ' : Path x₀ x₁}
   (hcomp h (.refl γ')) |>.trans <|
   refl_trans γ'
 
-/-- Right cancellation in the fundamental groupoid: if `γ.trans e` and `δ.trans e` are homotopic,
-then `γ` and `δ` are homotopic. This is the path-homotopy analogue of `a * c = b * c → a = b`. -/
+/-- Right cancellation in the fundamental groupoid: if {lean}`γ.trans e` and {lean}`δ.trans e` are
+homotopic, then {lean}`γ` and {lean}`δ` are homotopic. This is the path-homotopy analogue of
+$`a \cdot c = b \cdot c \to a = b`. -/
 theorem trans_right_cancel {x₀ x₁ x₂ : X} {γ δ : Path x₀ x₁} {e : Path x₁ x₂}
     (h : (γ.trans e).Homotopic (δ.trans e)) : γ.Homotopic δ := by
   have hγ : ((γ.trans e).trans e.symm).Homotopic γ :=
@@ -1061,17 +1100,18 @@ theorem trans_right_cancel {x₀ x₁ x₂ : X} {γ δ : Path x₀ x₁} {e : Pa
     (trans_assoc δ e e.symm).trans (trans_right_of_nullhomotopic (trans_symm e))
   exact hγ.symm.trans ((h.hcomp (refl e.symm)).trans hδ)
 
-/-- **Paths with the values of homotopic paths are homotopic.** If `p` and `q` have the same values
-as the homotopic paths `p'` and `q'`, possibly with end points written differently, then `p` and
-`q` are homotopic. -/
+/-- *Paths with the values of homotopic paths are homotopic.* If {lean}`p` and {lean}`q` have the
+same values as the homotopic paths {lean}`p'` and {lean}`q'`, possibly with end points written
+differently, then {lean}`p` and {lean}`q` are homotopic. -/
 theorem of_coe_eq {a b a' b' : X} {p q : Path a b} {p' q' : Path a' b'} (hp : ⇑p = ⇑p')
     (hq : ⇑q = ⇑q') (h : p'.Homotopic q') : p.Homotopic q := by
   obtain rfl : a = a' := p.source.symm.trans ((congrFun hp 0).trans p'.source)
   obtain rfl : b = b' := p.target.symm.trans ((congrFun hp 1).trans p'.target)
   rwa [Path.ext hp, Path.ext hq]
 
-/-- Left cancellation in the fundamental groupoid: if `e.trans γ` and `e.trans δ` are homotopic,
-then `γ` and `δ` are homotopic. This is the path-homotopy analogue of `c * a = c * b → a = b`. -/
+/-- Left cancellation in the fundamental groupoid: if {lean}`e.trans γ` and {lean}`e.trans δ` are
+homotopic, then {lean}`γ` and {lean}`δ` are homotopic. This is the path-homotopy analogue of
+$`c \cdot a = c \cdot b \to a = b`. -/
 theorem trans_left_cancel {x₀ x₁ x₂ : X} {e : Path x₀ x₁} {γ δ : Path x₁ x₂}
     (h : (e.trans γ).Homotopic (e.trans δ)) : γ.Homotopic δ := by
   have hγ : (e.symm.trans (e.trans γ)).Homotopic γ :=
@@ -1081,7 +1121,7 @@ theorem trans_left_cancel {x₀ x₁ x₂ : X} {e : Path x₀ x₁} {γ δ : Pat
   exact hγ.symm.trans (((refl e.symm).hcomp h).trans hδ)
 
 /-- A loop whose conjugate by a path is null-homotopic is itself null-homotopic. This is the
-path-homotopy analogue of `a * b * a⁻¹ = 1 → b = 1`. -/
+path-homotopy analogue of $`a \cdot b \cdot a^{-1} = 1 \to b = 1`. -/
 theorem of_conj_nullhomotopic {x₀ x₁ : X} {α : Path x₀ x₁} {δ : Path x₁ x₁}
     (h : ((α.trans δ).trans α.symm).Homotopic (Path.refl x₀)) :
     δ.Homotopic (Path.refl x₁) :=
@@ -1112,15 +1152,16 @@ theorem refl_of_forall_mem_of_nullhomotopic {s : Set X}
 namespace Quotient
 variable {x₀ x₁ : X}
 
-/-- Casting the reflexivity class at `x` along `h : y = x` gives the reflexivity class at `y`. -/
+/-- Casting the reflexivity class at {lean}`x` along $`h : y = x` gives the reflexivity class at
+{lean}`y`. -/
 @[simp, grind =]
 theorem refl_cast {x y : X} (h : y = x) : (refl x).cast h h = refl y := by
   -- After `cases h` the cast is along `rfl`, and `Quotient.cast` on a literal `refl` class
   -- reduces definitionally, so `rfl` closes the goal.
   cases h; rfl
 
-/-- The image under `f` of a composite of path classes, with endpoints cast along `h₀` and `h₂`,
-is the composite of the cast images of the two factors. -/
+/-- The image under {lean}`f` of a composite of path classes, with endpoints cast along {lean}`h₀`
+and {lean}`h₂`, is the composite of the cast images of the two factors. -/
 theorem map_trans_cast {Y : Type*} [TopologicalSpace Y] {a b c : X} {f : C(X, Y)}
     (A : Homotopic.Quotient a b) (B : Homotopic.Quotient b c) {y₀ y₁ y₂ : Y}
     (h₀ : y₀ = f a) (h₁ : y₁ = f b) (h₂ : y₂ = f c) :
@@ -1130,8 +1171,8 @@ theorem map_trans_cast {Y : Type*} [TopologicalSpace Y] {a b c : X} {f : C(X, Y)
   induction A, B using Quotient.ind₂ with
   | mk A B => simp only [← mk_trans, ← mk_map, Path.map_trans]
 
-/-- If `trans γ (symm γ') = refl`, then `γ = γ'`.
-This is the quotient analogue of `eq_of_div_eq_one : a / b = 1 → a = b`. -/
+/-- If {tactic}`trans γ (symm γ') = refl`, then $`\gamma = \gamma'`.
+This is the quotient analogue of {name}`eq_of_div_eq_one`, stating $`a / b = 1 \to a = b`. -/
 theorem eq_of_trans_symm {γ γ' : Homotopic.Quotient x₀ x₁}
     (h : trans γ (symm γ') = refl x₀) : γ = γ' := by
   induction γ using Quotient.ind with | mk γ =>
@@ -1139,7 +1180,8 @@ theorem eq_of_trans_symm {γ γ' : Homotopic.Quotient x₀ x₁}
   simp only [← mk_trans, ← mk_symm, ← mk_refl] at h
   exact Quotient.sound (Homotopic.of_trans_symm (Quotient.exact h))
 
-/-- Right cancellation in the path-homotopy quotient: if `γ.trans e = δ.trans e`, then `γ = δ`. -/
+/-- Right cancellation in the path-homotopy quotient: if {lean}`γ.trans e = δ.trans e`, then
+$`\gamma = \delta`. -/
 theorem trans_right_cancel {x₀ x₁ x₂ : X} {γ δ : Homotopic.Quotient x₀ x₁}
     {e : Homotopic.Quotient x₁ x₂} (h : γ.trans e = δ.trans e) : γ = δ := by
   induction γ using Quotient.ind with | mk γ =>
@@ -1148,7 +1190,8 @@ theorem trans_right_cancel {x₀ x₁ x₂ : X} {γ δ : Homotopic.Quotient x₀
   simp only [← mk_trans] at h
   exact Quotient.sound (Homotopic.trans_right_cancel (Quotient.exact h))
 
-/-- Left cancellation in the path-homotopy quotient: if `e.trans γ = e.trans δ`, then `γ = δ`. -/
+/-- Left cancellation in the path-homotopy quotient: if {lean}`e.trans γ = e.trans δ`, then
+$`\gamma = \delta`. -/
 theorem trans_left_cancel {x₀ x₁ x₂ : X} {e : Homotopic.Quotient x₀ x₁}
     {γ δ : Homotopic.Quotient x₁ x₂} (h : e.trans γ = e.trans δ) : γ = δ := by
   induction e using Quotient.ind with | mk e =>
@@ -1157,9 +1200,9 @@ theorem trans_left_cancel {x₀ x₁ x₂ : X} {e : Homotopic.Quotient x₀ x₁
   simp only [← mk_trans] at h
   exact Quotient.sound (Homotopic.trans_left_cancel (Quotient.exact h))
 
-/-- Naturality of homotopy traces on path-homotopy classes: for a homotopy `F` from `f` to `g` and
-a class `P` from `x₁` to `x₂`, `(P.map f).trans (mk (F.evalAt x₂))` equals
-`(mk (F.evalAt x₁)).trans (P.map g)`. -/
+/-- Naturality of homotopy traces on path-homotopy classes: for a homotopy {lean}`F` from {lean}`f`
+to {lean}`g` and a class {lean}`P` from {lean}`x₁` to {lean}`x₂`,
+{lean}`(P.map f).trans (mk (F.evalAt x₂))` equals {lean}`(mk (F.evalAt x₁)).trans (P.map g)`. -/
 theorem map_trans_evalAt {Y : Type*} [TopologicalSpace Y] {f g : C(X, Y)} (F : f.Homotopy g)
     {x₁ x₂ : X} (P : Homotopic.Quotient x₁ x₂) :
     (P.map f).trans (mk (F.evalAt x₂)) = (mk (F.evalAt x₁)).trans (P.map g) := by
@@ -1182,9 +1225,10 @@ theorem trans_cast_refl {u v w : X} (P : Homotopic.Quotient u v) (h : v = w) :
   subst h
   simp
 
-/-- **Solving trace naturality when the far-endpoint trace is `(f ∘ p)⁻¹ · (g ∘ p)`.** If a
-homotopy `F : f.Homotopy h` moves the endpoint `v` of `p : Path u v` along the class of
-`(f ∘ p)⁻¹ · (g ∘ p)`, then `[F.evalAt u] · [h ∘ p]` equals `[g ∘ p]` up to endpoint casts. -/
+/-- *Solving trace naturality when the far-endpoint trace is $`(f \circ p)^{-1} \cdot (g \circ p)`.*
+If a homotopy {lean}`F : f.Homotopy h` moves the endpoint {lean}`v` of {lean}`p : Path u v` along
+the class of $`(f \circ p)^{-1} \cdot (g \circ p)`, then
+$`[\operatorname{evalAt}(F, u)] \cdot [h \circ p]` equals $`[g \circ p]` up to endpoint casts. -/
 theorem evalAt_trans_map_of_mk_evalAt_eq {Y : Type*} [TopologicalSpace Y]
     {f g h : C(X, Y)} (F : f.Homotopy h) {u v : X} (p : Path u v)
     (hg : g u = f u) (hhv : h v = g v)
@@ -1196,9 +1240,9 @@ theorem evalAt_trans_map_of_mk_evalAt_eq {Y : Type*} [TopologicalSpace Y]
   rw [← mk_map, ← mk_map, hF, ← Path.map_symm, mk_symm, ← trans_assoc, trans_symm] at hnat
   simpa using hnat
 
-/-- If a homotopy `F : f.Homotopy g` between maps agreeing at `u` moves the far endpoint `v` of a
-path `p : Path u v` along the class of `(f ∘ p)⁻¹ · (g ∘ p)`, then the trace of `F` at `u` is
-null-homotopic. -/
+/-- If a homotopy {lean}`F : f.Homotopy g` between maps agreeing at {lean}`u` moves the far endpoint
+{lean}`v` of a path {lean}`p : Path u v` along the class of $`(f \circ p)^{-1} \cdot (g \circ p)`,
+then the trace of {lean}`F` at {lean}`u` is null-homotopic. -/
 theorem homotopic_refl_evalAt_of_mk_evalAt_eq {Y : Type*} [TopologicalSpace Y]
     {f g : C(X, Y)} (F : f.Homotopy g) {u v : X} (p : Path u v) (hg : g u = f u)
     (hF : mk (F.evalAt v) =
@@ -1216,11 +1260,11 @@ section IsPathHomotopyTrivial
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- A subset `U` of a topological space `X` is *path-homotopy-trivial* if any two paths
-in `X` whose images lie in `U` and which share endpoints are homotopic in `X`.
-This is the form of "`U` is simply connected" used in the universal-cover
-construction: it is weaker than `IsSimplyConnected U` because the homotopy is not required
-to lie inside `U` (`IsSimplyConnected.isPathHomotopyTrivial`). -/
+/-- A subset {lean}`U` of a topological space {lean}`X` is _path-homotopy-trivial_ if any two paths
+in {lean}`X` whose images lie in {lean}`U` and which share endpoints are homotopic in {lean}`X`.
+This is the form of "{lean}`U` is simply connected" used in the universal-cover
+construction: it is weaker than {lean}`IsSimplyConnected U` because the homotopy is not required
+to lie inside {lean}`U` ({forward}`IsSimplyConnected.isPathHomotopyTrivial`). -/
 def IsPathHomotopyTrivial (U : Set X) : Prop :=
   ∀ ⦃a b : X⦄ (p q : Path a b), range p ⊆ U → range q ⊆ U → Path.Homotopic p q
 
@@ -1235,7 +1279,7 @@ theorem IsPathHomotopyTrivial.nullhomotopic {U : Set X} (hU : IsPathHomotopyTriv
     {x : X} (γ : Path x x) (hγ : range γ ⊆ U) : γ.Homotopic (Path.refl x) :=
   hU γ _ hγ (by simpa using hγ ⟨0, γ.source⟩)
 
-/-- **A simply connected set is path-homotopy-trivial.** Two paths with the same endpoints whose
+/-- *A simply connected set is path-homotopy-trivial.* Two paths with the same endpoints whose
 ranges lie in a simply connected set are homotopic in the ambient space. -/
 theorem IsSimplyConnected.isPathHomotopyTrivial {U : Set X} (hU : IsSimplyConnected U) :
     IsPathHomotopyTrivial U :=
@@ -1250,8 +1294,8 @@ section Pasting
 variable {X : Type*} [TopologicalSpace X] {n : ℕ}
 
 -- Ported from https://github.com/leanprover-community/mathlib4/pull/44183.
-/-- The class of `p.subpath` over the endpoints of a partition is the class of `p`. Casts keep the
-endpoints fixed when rewriting the partition endpoints. -/
+/-- The class of {lean}`p.subpath` over the endpoints of a partition is the class of {lean}`p`.
+Casts keep the endpoints fixed when rewriting the partition endpoints. -/
 private theorem Path.Homotopic.Quotient.cast_mk_subpath_t_zero_t_last {x y : X} (p : Path x y)
     (part : unitInterval.Partition n) (h₁ : x = p (part.t 0)) (h₂ : y = p (part.t (Fin.last n))) :
     (Path.Homotopic.Quotient.mk (p.subpath (part.t 0) (part.t (Fin.last n)))).cast h₁ h₂ =
@@ -1262,10 +1306,11 @@ private theorem Path.Homotopic.Quotient.cast_mk_subpath_t_zero_t_last {x y : X} 
   rw [Path.Homotopic.Quotient.subpath_zero_one]
   simp
 
-/-- The pasting lemma. Let `γ : Path x y` and `γ' : Path x' y'`, and let `α j` be "rung" paths
-from `γ (t j)` to `γ' (t j)` at the vertices of a partition. If on each segment
-`γ|[tᵢ, tᵢ₊₁] · αᵢ₊₁` is homotopic to `αᵢ · γ'|[tᵢ, tᵢ₊₁]`, then `γ · αₙ` is homotopic to
-`α₀ · γ'`. -/
+/-- The pasting lemma. Let {lean}`γ : Path x y` and {lean}`γ' : Path x' y'`, and let $`\alpha j` be
+"rung" paths from $`\gamma(t(j))` to $`\gamma'(t(j))` at the vertices of a partition. If on each
+segment $`\gamma|[t_i, t_{i+1}] \cdot \alpha_{i+1}` is homotopic to
+$`\alpha_i \cdot \gamma'|[t_i, t_{i+1}]`, then $`\gamma \cdot \alpha_n` is homotopic to
+$`\alpha_0 \cdot \gamma'`. -/
 theorem Path.Homotopic.trans_of_subpath_trans {x y x' y' : X}
     (γ : Path x y) (γ' : Path x' y') (part : unitInterval.Partition n)
     (α : (j : Fin (n + 1)) → Path (γ (part.t j)) (γ' (part.t j)))

@@ -9,18 +9,20 @@ public import TauCeti.Topology.FiberBundle.Principal.Basic
 public import TauCeti.Topology.FiberBundle.Prod
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Properness of principal bundle actions
 
-For a topological principal bundle, the map `(p, g) ↦ (p, p·g)` is a homeomorphism onto
-the total space of the fibrewise product. Its inverse is `(p, q) ↦ (p, δ(p,q))`, using
+For a topological principal bundle, the map $`(p, g) \mapsto (p, p\cdot g)` is a homeomorphism onto
+the total space of the fibrewise product. Its inverse is $`(p, q) \mapsto (p, \delta(p,q))`, using
 the division map. The fibrewise product has the topology inherited from the product of total
 spaces, and is closed when the base is Hausdorff. Consequently the right action on the total
 space is proper. No local compactness, countability or smoothness is required.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_,
   Springer (1993), §10.2 (principal bundles and their division maps).
 -/
 
@@ -37,8 +39,8 @@ variable {B G : Type*} [TopologicalSpace B] [Group G] [TopologicalSpace G]
 variable [IsTopologicalGroup G]
 
 variable (G P) in
-/-- The action identifies `P × G` with the fibrewise product of `P` with itself, by
-`(p,g) ↦ (p,p·g)`. The latter carries its topology induced from `P × P`. -/
+/-- The action identifies $`P \times G` with the fibrewise product of {lean}`P` with itself, by
+$`(p,g) \mapsto (p,p\cdot g)`. The latter carries its topology induced from $`P \times P`. -/
 noncomputable def actionHomeomorph :
     TotalSpace G P × G ≃ₜ TotalSpace (G × G) (P ×ᵇ P) where
   toFun x := ⟨x.1.proj, x.1.snd, op x.2 • x.1.snd⟩

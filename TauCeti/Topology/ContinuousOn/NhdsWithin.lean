@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative neighbourhoods pulled back along maps continuous within a set
 
-For a map `f : Y → X` continuous within `U` at `z`, a neighbourhood `t` of `f z` within `s` pulls
-back to a neighbourhood of `z` within the part of `U` lying over `s ∩ A`, for any further set `A`
-(`ContinuousWithinAt.inter_preimage_inter_mem_nhdsWithin`). For the inverse of a chart, possibly
-extended through a model with corners, this lets a property of maps that is local on the domain
-of a manifold be checked in the chart domains of relative neighbourhoods.
+For a map $`f : Y \to X` continuous within $`U` at $`z`, a neighbourhood $`t` of $`f(z)` within $`s`
+pulls back to a neighbourhood of $`z` within the part of $`U` lying over $`s \cap A`, for any
+further set $`A` ({forward}`ContinuousWithinAt.inter_preimage_inter_mem_nhdsWithin`). For the
+inverse of a chart, possibly extended through a model with corners, this lets a property of maps
+that is local on the domain of a manifold be checked in the chart domains of relative
+neighbourhoods.
 
 A map continuous on a neighbourhood of a point is continuous at every point near it
-(`ContinuousOn.eventually_continuousAt`).
+({forward}`ContinuousOn.eventually_continuousAt`).
 -/
 
 public section
@@ -26,9 +30,9 @@ open Filter Set Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **Relative neighbourhoods pulled back to a set.** For `f` continuous within `U` at `z`, a
-neighbourhood `t` of `f z` within `s` pulls back to a neighbourhood of `z` within the part of `U`
-lying over `s ∩ A`. -/
+/-- *Relative neighbourhoods pulled back to a set.* For {lean}`f` continuous within {lean}`U` at
+{lean}`z`, a neighbourhood {lean}`t` of {lean}`f z` within {lean}`s` pulls back to a neighbourhood
+of {lean}`z` within the part of {lean}`U` lying over $`s \cap A`. -/
 theorem ContinuousWithinAt.inter_preimage_inter_mem_nhdsWithin {f : Y → X} {U : Set Y}
     {s t A : Set X} {z : Y} (hf : ContinuousWithinAt f U z) (ht : t ∈ 𝓝[s] f z) :
     U ∩ f ⁻¹' (t ∩ A) ∈ 𝓝[U ∩ f ⁻¹' (s ∩ A)] z := by
@@ -38,7 +42,8 @@ theorem ContinuousWithinAt.inter_preimage_inter_mem_nhdsWithin {f : Y → X} {U 
   filter_upwards [self_mem_nhdsWithin, hpre] with w hw hwt
   exact ⟨hw.1, hwt, hw.2.2⟩
 
-/-- A map continuous on a neighbourhood `U` of `p` is continuous at every point near `p`. -/
+/-- A map continuous on a neighbourhood {lean}`U` of {lean}`p` is continuous at every point near
+{lean}`p`. -/
 theorem ContinuousOn.eventually_continuousAt {f : Y → X} {U : Set Y} {p : Y}
     (hf : ContinuousOn f U) (hU : U ∈ 𝓝 p) : ∀ᶠ q in 𝓝 p, ContinuousAt f q :=
   (eventually_eventually_nhds.2 hU).mono fun _ hq ↦ hf.continuousAt hq

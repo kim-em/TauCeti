@@ -9,31 +9,35 @@ public import Mathlib.Topology.EMetricSpace.BoundedVariation
 import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import TauCeti.Topology.EMetricSpace.BoundedVariation
 import TauCeti.Topology.Order.Monotone.Helly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Helly's selection theorem for functions of bounded variation
 
-Let `I` be a subset of a linear order `α`, for instance any subset of `ℝ`, and let `x₀ ∈ I`.
-A sequence of real functions `f n` with a common bound `|f n x₀| ≤ M` at `x₀` and a common bound
-`eVariationOn (f n) I ≤ V` on their variations over `I` has a subsequence that converges at every
-point of `I` to a function `g` with `eVariationOn g I ≤ V`
-(`TauCeti.exists_subseq_tendsto_of_eVariationOn_le`).
+Let $`I` be a subset of a linear order $`\alpha`, for instance any subset of $`\mathbb{R}`, and let
+$`x_0 \in I`. A sequence of real functions $`f(n)` with a common bound $`|f n x_0| \le M` at $`x_0`
+and a common bound $`\operatorname{eVariationOn}(f(n), I) \le V` on their variations over $`I` has a
+subsequence that converges at every point of $`I` to a function $`g` with
+$`\operatorname{eVariationOn}(g, I) \le V`
+({forward}`TauCeti.exists_subseq_tendsto_of_eVariationOn_le`).
 
-By the Jordan decomposition, `f n = p n - (p n - f n)` with `p n x` the signed variation of `f n`
-on `I` from `x₀` to `x` (`variationOnFromTo`); both `p n` and `p n - f n` are monotone on `I` and
-bounded there uniformly in `n`, by `V` and by `M + 2V`. Helly's selection theorem for monotone
-functions (`TauCeti.exists_strictMono_forall_tendsto_of_monotoneOn`), applied twice, gives a
-subsequence along which both converge on `I`. The variation bound for the limit is the lower
-semicontinuity of the variation under pointwise convergence
-(`TauCeti.eVariationOn_le_liminf_of_eventually_le`).
+By the Jordan decomposition, $`f(n) = p(n) - (p(n) - f(n))` with $`p(n, x)` the signed variation of
+$`f(n)` on $`I` from $`x_0` to $`x` ({name}`variationOnFromTo`); both $`p(n)` and $`p(n) - f(n)` are
+monotone on $`I` and bounded there uniformly in $`n`, by $`V` and by $`M + 2V`. Helly's selection
+theorem for monotone functions ({name}`TauCeti.exists_strictMono_forall_tendsto_of_monotoneOn`),
+applied twice, gives a subsequence along which both converge on $`I`. The variation bound for the
+limit is the lower semicontinuity of the variation under pointwise convergence
+({name}`TauCeti.eVariationOn_le_liminf_of_eventually_le`).
 
 ## Main results
 
-* `TauCeti.exists_subseq_tendsto_of_eVariationOn_le`: Helly's selection theorem.
+* {forward}`TauCeti.exists_subseq_tendsto_of_eVariationOn_le`: Helly's selection theorem.
 
 ## References
 
-* G. Leoni, *A First Course in Sobolev Spaces*, 2nd ed., Graduate Studies in Mathematics 181,
+* G. Leoni, _A First Course in Sobolev Spaces_, 2nd ed., Graduate Studies in Mathematics 181,
   American Mathematical Society, 2017, Theorem 2.44, p. 49, and Proposition 2.47, p. 51.
 -/
 
@@ -46,10 +50,11 @@ namespace TauCeti
 
 variable {α : Type*} [LinearOrder α]
 
-/-- **Helly's selection theorem.** On a subset `I` of a linear order (for instance any subset of
-`ℝ`) containing `x₀`, a sequence of real functions with a
-common bound `|f n x₀| ≤ M` and a common bound `V` on their variations over `I` has a subsequence
-that converges at every point of `I` to a function `g` whose variation over `I` is at most `V`. -/
+/-- *Helly's selection theorem.* On a subset {lean}`I` of a linear order (for instance any subset of
+$`\mathbb{R}`) containing {lean}`x₀`, a sequence of real functions with a common bound
+$`|f n x_0| \le M` and a common bound {lean}`V` on their variations over {lean}`I` has a subsequence
+that converges at every point of {lean}`I` to a function $`g` whose variation over {lean}`I` is at
+most {lean}`V`. -/
 theorem exists_subseq_tendsto_of_eVariationOn_le {I : Set α} {x₀ : α} (hx₀ : x₀ ∈ I)
     {f : ℕ → α → ℝ} {M : ℝ} {V : ℝ≥0} (hM : ∀ n, |f n x₀| ≤ M)
     (hV : ∀ n, eVariationOn (f n) I ≤ V) :

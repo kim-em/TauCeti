@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Topology.Homotopy.SerreFibration.Basic
 public import TauCeti.Topology.Homotopy.Lifting.OpenBox
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre lifting with prescribed cube boundaries
@@ -22,31 +25,33 @@ at a continuously varying time which is zero on the prescribed subspace. An ordi
 homotopy lift, evaluated at that time, therefore retains the prescribed values exactly.
 In particular, no regular lifting function is required. The zero-dimensional cube is included.
 
-Two maps `G₀`, `G₁ : I × Iᴺ → E` that agree with a point `x₀` on the face `{1} × Iᴺ` and on the
-sides `I × ∂Iᴺ`, together with a homotopy of their projections that stays at `p x₀` there, form
-exactly such data on the box `I × I^(Option N)`: the coordinate `none` is the homotopy parameter,
-the time of the cube is reversed, and the prescribed values are `G₀` and `G₁` on the two ends of
-the parameter and `x₀` elsewhere. So the homotopy lifts to a homotopy from `G₀` to `G₁` through
-maps that agree with `x₀` there (`TauCeti.TopCat.exists_lift_homotopy_of_mem_serreFibrations`).
-This compares two lifts of homotopic cubes: the boundary map of the fibration homotopy sequence
-is well defined, and a Serre fibration induces injections of relative homotopy sets.
+Two maps $`G_0`, $`G_1 : I \times I^N \to E` that agree with a point $`x_0` on the face
+$`\{1\} \times I^N` and on the sides $`I \times \partial I^N`, together with a homotopy of their
+projections that stays at $`p x_0` there, form exactly such data on the box
+$`I \times I^{\operatorname{Option}(N)}`: the coordinate {name}`none` is the homotopy parameter, the
+time of the cube is reversed, and the prescribed values are $`G_0` and $`G_1` on the two ends of the
+parameter and $`x_0` elsewhere. So the homotopy lifts to a homotopy from $`G_0` to $`G_1` through
+maps that agree with $`x_0` there
+({forward}`TauCeti.TopCat.exists_lift_homotopy_of_mem_serreFibrations`). This compares two lifts of
+homotopic cubes: the boundary map of the fibration homotopy sequence is well defined, and a Serre
+fibration induces injections of relative homotopy sets.
 
 ## Main results
 
-* `TauCeti.TopCat.exists_lift_openBox_of_mem_serreFibrations`: relative cube lifting with a
+* {forward}`TauCeti.TopCat.exists_lift_openBox_of_mem_serreFibrations`: relative cube lifting with a
   prescribed bottom and boundary cylinder.
-* `TauCeti.TopCat.exists_lift_homotopy_of_mem_serreFibrations`: lifting a homotopy of cubes with
-  prescribed ends, fixed on the face `{1} × Iᴺ` and on the sides.
+* {forward}`TauCeti.TopCat.exists_lift_homotopy_of_mem_serreFibrations`: lifting a homotopy of cubes
+  with prescribed ends, fixed on the face $`\{1\} \times I^N` and on the sides.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.2, relative homotopy lifting for fibrations.
-* A. Strøm, *Note on cofibrations II*, Math. Scand. 22 (1968), 130–142.
+* A. Hatcher, _Algebraic Topology_, Section 4.2, relative homotopy lifting for fibrations.
+* A. Strøm, _Note on cofibrations II_, Math. Scand. 22 (1968), 130–142.
 
 The radial geometry is shared with the square lifting construction in
-`TauCeti.Topology.Homotopy.OpenBoxLifting` through
-`TauCeti.Topology.Homotopy.Cube.OpenBox`. The final lifting step reuses
-`HasHomotopyLiftingProperty.zeroSetSDR_liftingInclusion`.
+{module -checked}`TauCeti.Topology.Homotopy.OpenBoxLifting` through
+{module}`TauCeti.Topology.Homotopy.Cube.OpenBox`. The final lifting step reuses
+{name (full := TauCeti.HasHomotopyLiftingProperty.zeroSetSDR_liftingInclusion)}`HasHomotopyLiftingProperty.zeroSetSDR_liftingInclusion`.
 -/
 
 public noncomputable section
@@ -61,8 +66,8 @@ open CategoryTheory
 
 universe u
 
-/-- **Relative cube lifting for a Serre fibration.** A continuous lift on the bottom face and
-all boundary sides of `I × Iᴺ`, for any finite index type `N`, extends to a lift of the
+/-- *Relative cube lifting for a Serre fibration.* A continuous lift on the bottom face and
+all boundary sides of $`I \times I^N`, for any finite index type {lean}`N`, extends to a lift of the
 entire homotopy. There is no nonemptiness assumption, and an empty index type recovers
 lifting with a prescribed starting point. -/
 theorem exists_lift_openBox_of_mem_serreFibrations {E B : TopCat.{u}} {p : E ⟶ B}
@@ -88,9 +93,10 @@ section HomotopyLift
 
 variable {E : Type*} [TopologicalSpace E] {N : Type*} {G₀ G₁ : C(I × (N → I), E)} {x₀ : E}
 
-/-- The values prescribed on the bottom and on the sides of the box `I × I^(Option N)` when lifting
-a homotopy from `G₀` to `G₁`, with the coordinate `none` as the homotopy parameter and the time
-reversed: `G₀` and `G₁` where the parameter is `0` and `1`, and `x₀` elsewhere. -/
+/-- The values prescribed on the bottom and on the sides of the box
+$`I \times I^{\operatorname{Option}(N)}` when lifting a homotopy from {lean}`G₀` to {lean}`G₁`, with
+the coordinate {name}`none` as the homotopy parameter and the time reversed: {lean}`G₀` and
+{lean}`G₁` where the parameter is $`0` and $`1`, and {lean}`x₀` elsewhere. -/
 private def boxData (G₀ G₁ : C(I × (N → I), E)) (x₀ : E) (x : I × (Option N → I)) : E :=
   if x.2 none = 0 then G₀ (σ x.1, fun k ↦ x.2 (some k))
   else if x.2 none = 1 then G₁ (σ x.1, fun k ↦ x.2 (some k)) else x₀
@@ -113,7 +119,7 @@ private theorem boxData_eq (hG₀ : ∀ s t, (s = 1 ∨ t ∈ Cube.boundary N) �
   exacts [hG₀ _ _ h, hG₁ _ _ h, rfl]
 
 /-- The prescribed values are continuous on the bottom and the sides of the box, where they agree
-with `x₀`, `G₀` or `G₁` on closed pieces. -/
+with {lean}`x₀`, {lean}`G₀` or {lean}`G₁` on closed pieces. -/
 private theorem continuousOn_boxData [Finite N]
     (hG₀ : ∀ s t, (s = 1 ∨ t ∈ Cube.boundary N) → G₀ (s, t) = x₀)
     (hG₁ : ∀ s t, (s = 1 ∨ t ∈ Cube.boundary N) → G₁ (s, t) = x₀) :
@@ -140,10 +146,11 @@ private theorem continuousOn_boxData [Finite N]
 
 end HomotopyLift
 
-/-- **Lifting a homotopy of cubes with prescribed ends.** Let `p` be a Serre fibration, and let
-`G₀`, `G₁ : I × Iᴺ → E` take the value `x₀` on the face `{1} × Iᴺ` and on the sides `I × ∂Iᴺ`. A
-homotopy `K` from `p ∘ G₀` to `p ∘ G₁` through maps taking the value `p x₀` there lifts to a
-homotopy from `G₀` to `G₁` through maps taking the value `x₀` there. Only the face `{0} × Iᴺ` is
+/-- *Lifting a homotopy of cubes with prescribed ends.* Let {lean}`p` be a Serre fibration, and let
+{lean}`G₀`, $`G_1 : I \times I^N \to E` take the value {lean}`x₀` on the face $`\{1\} \times I^N`
+and on the sides $`I \times \partial I^N`. A homotopy {lean}`K` from $`p \circ G_0` to
+$`p \circ G_1` through maps taking the value {lean}`p x₀` there lifts to a homotopy from {lean}`G₀`
+to {lean}`G₁` through maps taking the value {lean}`x₀` there. Only the face $`\{0\} \times I^N` is
 left free. -/
 theorem exists_lift_homotopy_of_mem_serreFibrations {E B : TopCat.{u}} {p : E ⟶ B}
     (hp : serreFibrations p) {N : Type*} [Finite N] {x₀ : E} {G₀ G₁ : C(I × (N → I), E)}

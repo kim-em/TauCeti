@@ -8,53 +8,57 @@ module
 public import TauCeti.Topology.Homotopy.Extension.Basic
 public import TauCeti.Topology.Homotopy.Quotient
 public import Mathlib.Topology.Homotopy.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsing a contractible subspace is a homotopy equivalence
 
-Let `A ⊆ X` be a contractible subspace with the homotopy extension property. Then the quotient
-map `X → X / A` collapsing `A` to a point is a homotopy equivalence (Hatcher, Proposition 0.17).
-For instance, collapsing a contractible subcomplex of a CW complex, such as an embedded tree in a
-graph or in a cell structure of a manifold, does not change the homotopy type.
+Let $`A \subseteq X` be a contractible subspace with the homotopy extension property. Then the
+quotient map $`X \to X / A` collapsing $`A` to a point is a homotopy equivalence (Hatcher,
+Proposition 0.17). For instance, collapsing a contractible subcomplex of a CW complex, such as an
+embedded tree in a graph or in a cell structure of a manifold, does not change the homotopy type.
 
-The quotient `X / A` is not fixed here as a particular construction: the statement applies to
-every quotient map `q : X → Y` whose fibres are the points outside `A` and the set `A` itself,
-`q x = q y ↔ x = y ∨ x ∈ A ∧ y ∈ A`. The homotopy equivalence
-(`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv`) is `q`
-(`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv_apply`), and its homotopy inverse
-sends the collapsed point back into `A`
-(`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv_symm_apply_mem`).
+The quotient $`X / A` is not fixed here as a particular construction: the statement applies to every
+quotient map $`q : X \to Y` whose fibres are the points outside $`A` and the set $`A` itself,
+$`q x = q y \leftrightarrow x = y \lor x \in A \land y \in A`. The homotopy equivalence
+({forward}`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv`) is $`q`
+({forward}`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv_apply`), and its homotopy
+inverse sends the collapsed point back into $`A`
+({forward}`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv_symm_apply_mem`).
 
-The homotopy extension property itself passes to the quotient: if `A` is closed and a quotient map
-`q` identifies only points of `A` with each other, then `q '' A` has the homotopy extension property
-in `Y` (`TauCeti.HasHomotopyExtensionProperty.image_of_isQuotientMap`). No contractibility is
-needed for this. For instance, collapsing the boundary of the cube `Iᵏ` onto the basepoint of the
-sphere `Sᵏ` shows that the basepoint of the sphere has the homotopy extension property.
+The homotopy extension property itself passes to the quotient: if $`A` is closed and a quotient map
+$`q` identifies only points of $`A` with each other, then $`q '' A` has the homotopy extension
+property in $`Y` ({forward}`TauCeti.HasHomotopyExtensionProperty.image_of_isQuotientMap`). No
+contractibility is needed for this. For instance, collapsing the boundary of the cube $`I^k` onto
+the basepoint of the sphere $`S^k` shows that the basepoint of the sphere has the homotopy extension
+property.
 
 ## Proof
 
-A contraction of `A` is a homotopy from the identity of `A` to a constant map, and the homotopy
-extension property extends it to a deformation `f_t` of `X` starting at the identity
-(`TauCeti.HasHomotopyExtensionProperty.exists_deformation_of_contractible`). It carries `A` into
-`A` at every time and collapses `A` to a point at time one. So `q ∘ f_t` is constant on the fibres
-of `q` and descends to a homotopy of `Y` from the identity to `q ∘ g`, where `g : Y → X` is the map
-induced by `f_1` (`Topology.IsQuotientMap.liftHomotopy`); and `g ∘ q = f_1` is homotopic to the
-identity of `X` through `f_t`.
+A contraction of $`A` is a homotopy from the identity of $`A` to a constant map, and the homotopy
+extension property extends it to a deformation $`f_t` of $`X` starting at the identity
+({forward}`TauCeti.HasHomotopyExtensionProperty.exists_deformation_of_contractible`). It carries
+$`A` into $`A` at every time and collapses $`A` to a point at time one. So $`q \circ f_t` is
+constant on the fibres of $`q` and descends to a homotopy of $`Y` from the identity to $`q \circ g`,
+where $`g : Y \to X` is the map induced by $`f_1` ({name}`Topology.IsQuotientMap.liftHomotopy`); and
+$`g \circ q = f_1` is homotopic to the identity of $`X` through $`f_t`.
 
 ## Main results
 
-* `TauCeti.HasHomotopyExtensionProperty.exists_deformation_of_contractible`: a contractible
+* {forward}`TauCeti.HasHomotopyExtensionProperty.exists_deformation_of_contractible`: a contractible
   subspace with the homotopy extension property is collapsed to a point by a deformation of the
   ambient space which keeps it inside itself.
-* `TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv`: **collapsing a contractible
-  subspace with the homotopy extension property is a homotopy equivalence.**
-* `TauCeti.HasHomotopyExtensionProperty.image_of_isQuotientMap`: the image of a closed subspace
-  with the homotopy extension property, under a quotient map identifying only its points, has the
-  homotopy extension property.
+* {forward}`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv`: *collapsing a contractible
+  subspace with the homotopy extension property is a homotopy equivalence.*
+* {forward}`TauCeti.HasHomotopyExtensionProperty.image_of_isQuotientMap`: the image of a closed
+  subspace with the homotopy extension property, under a quotient map identifying only its points,
+  has the homotopy extension property.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Proposition 0.17.
 -/
 
@@ -70,10 +74,11 @@ universe u v
 
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {A : Set X}
 
-/-- **A contractible subspace with the homotopy extension property is collapsed by a deformation
-of the ambient space.** If `A ⊆ X` is contractible and has the homotopy extension property, there
-is a homotopy `f_t : X → X`, `f_t x = F (t, x)`, starting at the identity, which carries `A` into
-`A` at every time and sends all of `A` to a single point `a₀ ∈ A` at time one. -/
+/-- *A contractible subspace with the homotopy extension property is collapsed by a deformation of
+the ambient space.* If $`A \subseteq X` is contractible and has the homotopy extension property,
+there is a homotopy $`f_t : X \to X`, $`f_t x = F (t, x)`, starting at the identity, which carries
+{lean}`A` into {lean}`A` at every time and sends all of {lean}`A` to a single point $`a_0 \in A` at
+time one. -/
 theorem HasHomotopyExtensionProperty.exists_deformation_of_contractible
     (hA : HasHomotopyExtensionProperty A) [ContractibleSpace A] :
     ∃ F : C(I × X, X), (∀ x, F (0, x) = x) ∧ (∀ (t : I) (a : X), a ∈ A → F (t, a) ∈ A) ∧
@@ -88,8 +93,8 @@ theorem HasHomotopyExtensionProperty.exists_deformation_of_contractible
   · rw [hFA 1 ⟨a, ha⟩]
     simp
 
-/-- The deformation of `TauCeti.HasHomotopyExtensionProperty.exists_deformation_of_contractible`,
-chosen once. -/
+/-- The deformation of
+{name}`TauCeti.HasHomotopyExtensionProperty.exists_deformation_of_contractible`, chosen once. -/
 private def collapseDeformation (hA : HasHomotopyExtensionProperty A) [ContractibleSpace A] :
     C(I × X, X) :=
   hA.exists_deformation_of_contractible.choose
@@ -110,7 +115,8 @@ private lemma collapseDeformation_one_eq (hA : HasHomotopyExtensionProperty A)
 
 variable {q : C(X, Y)}
 
-/-- The deformation collapsing `A` respects the fibres of a quotient map collapsing `A`. -/
+/-- The deformation collapsing {lean}`A` respects the fibres of a quotient map collapsing {lean}`A`.
+-/
 private lemma collapseDeformation_fiber (hA : HasHomotopyExtensionProperty A) [ContractibleSpace A]
     (hqA : ∀ x y, q x = q y ↔ x = y ∨ x ∈ A ∧ y ∈ A) (t : I) {x y : X} (hxy : q x = q y) :
     q (collapseDeformation hA (t, x)) = q (collapseDeformation hA (t, y)) := by
@@ -118,7 +124,7 @@ private lemma collapseDeformation_fiber (hA : HasHomotopyExtensionProperty A) [C
   · rfl
   · exact (hqA _ _).2 (.inr ⟨collapseDeformation_mem hA t hx, collapseDeformation_mem hA t hy⟩)
 
-/-- The time-one map of the deformation collapsing `A`. -/
+/-- The time-one map of the deformation collapsing {lean}`A`. -/
 private def collapseTimeOne (hA : HasHomotopyExtensionProperty A) [ContractibleSpace A] :
     C(X, X) :=
   ⟨fun x => collapseDeformation hA (1, x), by fun_prop⟩
@@ -130,8 +136,8 @@ private lemma factorsThrough_collapseTimeOne (hA : HasHomotopyExtensionProperty 
   · rfl
   · exact collapseDeformation_one_eq hA hx hy
 
-/-- The homotopy inverse of the collapse: the time-one map of the deformation collapsing `A`,
-which is constant on the fibres of `q`, descended along `q`. -/
+/-- The homotopy inverse of the collapse: the time-one map of the deformation collapsing {lean}`A`,
+which is constant on the fibres of {lean}`q`, descended along {lean}`q`. -/
 private def collapseInverse (hA : HasHomotopyExtensionProperty A) [ContractibleSpace A]
     (hq : Topology.IsQuotientMap ⇑q) (hqA : ∀ x y, q x = q y ↔ x = y ∨ x ∈ A ∧ y ∈ A) :
     C(Y, X) :=
@@ -142,11 +148,11 @@ private lemma collapseInverse_apply (hA : HasHomotopyExtensionProperty A) [Contr
     collapseInverse hA hq hqA (q x) = collapseDeformation hA (1, x) :=
   DFunLike.congr_fun (hq.lift_comp _ (factorsThrough_collapseTimeOne hA hqA)) x
 
-/-- **Collapsing a contractible subspace with the homotopy extension property is a homotopy
-equivalence** (Hatcher, Proposition 0.17). Let `A ⊆ X` be contractible with the homotopy extension
-property, and let `q : X → Y` be a quotient map collapsing exactly `A` to a point:
-`q x = q y ↔ x = y ∨ x ∈ A ∧ y ∈ A`. Then `q` is a homotopy equivalence
-(`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv_apply`). -/
+/-- *Collapsing a contractible subspace with the homotopy extension property is a homotopy
+equivalence* (Hatcher, Proposition 0.17). Let $`A \subseteq X` be contractible with the homotopy
+extension property, and let $`q : X \to Y` be a quotient map collapsing exactly {lean}`A` to a
+point: $`q x = q y \leftrightarrow x = y \lor x \in A \land y \in A`. Then {lean}`q` is a homotopy
+equivalence ({forward}`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv_apply`). -/
 def HasHomotopyExtensionProperty.collapseHomotopyEquiv (hA : HasHomotopyExtensionProperty A)
     [ContractibleSpace A] (hq : Topology.IsQuotientMap ⇑q)
     (hqA : ∀ x y, q x = q y ↔ x = y ∨ x ∈ A ∧ y ∈ A) : X ≃ₕ Y :=
@@ -173,7 +179,7 @@ theorem HasHomotopyExtensionProperty.collapseHomotopyEquiv_apply
     hA.collapseHomotopyEquiv hq hqA x = q x :=
   (rfl)
 
-/-- The homotopy inverse of the collapse `X → X / A` sends the collapsed point into `A`. -/
+/-- The homotopy inverse of the collapse $`X \to X / A` sends the collapsed point into {lean}`A`. -/
 theorem HasHomotopyExtensionProperty.collapseHomotopyEquiv_symm_apply_mem
     (hA : HasHomotopyExtensionProperty A) [ContractibleSpace A] (hq : Topology.IsQuotientMap ⇑q)
     (hqA : ∀ x y, q x = q y ↔ x = y ∨ x ∈ A ∧ y ∈ A) {a : X} (ha : a ∈ A) :
@@ -182,12 +188,13 @@ theorem HasHomotopyExtensionProperty.collapseHomotopyEquiv_symm_apply_mem
 
 /-! ### The homotopy extension property of the collapsed set -/
 
-/-- **The homotopy extension property passes to a quotient collapsing the subspace.** Let `A ⊆ X`
-be closed with the homotopy extension property, and let `q : X → Y` be a quotient map which only
-identifies points of `A` with each other: `q x = q y` implies `x = y` or `x, y ∈ A`. Then `q '' A`
-has the homotopy extension property in `Y`. A retraction of `I × X` onto `{0} × X ∪ I × A` fixes
-`I × A`, so it is compatible with `I × q` and descends to a retraction of `I × Y` onto
-`{0} × Y ∪ I × q '' A`. -/
+/-- *The homotopy extension property passes to a quotient collapsing the subspace.* Let
+$`A \subseteq X` be closed with the homotopy extension property, and let $`q : X \to Y` be a
+quotient map which only identifies points of {lean}`A` with each other: $`q(x) = q(y)` implies
+$`x = y` or $`x, y \in A`. Then $`q '' A` has the homotopy extension property in {lean}`Y`. A
+retraction of $`I \times X` onto $`\{0\} \times X \cup I \times A` fixes $`I \times A`, so it is
+compatible with $`I \times q` and descends to a retraction of $`I \times Y` onto
+$`\{0\} \times Y \cup I \times q '' A`. -/
 theorem HasHomotopyExtensionProperty.image_of_isQuotientMap (hA : HasHomotopyExtensionProperty A)
     (hAc : IsClosed A) {q : X → Y} (hq : Topology.IsQuotientMap q)
     (hqA : ∀ x y, q x = q y → x = y ∨ x ∈ A ∧ y ∈ A) :

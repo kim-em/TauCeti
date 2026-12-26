@@ -9,22 +9,26 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Topology.Algebra.Group.Subgroup
 public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.ContinuousMap.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponentials in the units of `C(X, ℂ)`
+# Exponentials in the units of $`C(X, \mathbb{C})`
 
-For a locally compact space `X`, the units of the ring `C(X, ℂ)` of continuous complex functions,
-with the compact-open topology, form a topological group. A unit that is pointwise the exponential
-`exp ∘ g` of a continuous function `g` lies in its identity component: the path `s ↦ exp (s g)`
-of units joins `1` to it (`ContinuousMap.mem_connectedComponentOfOne_of_exp`).
+For a locally compact space $`X`, the units of the ring $`C(X, \mathbb{C})` of continuous complex
+functions, with the compact-open topology, form a topological group. A unit that is pointwise the
+exponential $`\exp \circ g` of a continuous function $`g` lies in its identity component: the path
+$`s \mapsto \exp(s g)` of units joins $`1` to it
+({forward}`ContinuousMap.mem_connectedComponentOfOne_of_exp`).
 -/
 
 public section
 
 namespace ContinuousMap
 
-/-- A unit of `C(X, ℂ)` that is the exponential of a continuous function `g` lies in the identity
-component of the unit group: `s ↦ exp (s g)` joins it to `1` through units. -/
+/-- A unit of $`C(X, \mathbb{C})` that is the exponential of a continuous function {lean}`g` lies in
+the identity component of the unit group: $`s \mapsto \exp(s g)` joins it to $`1` through units. -/
 theorem mem_connectedComponentOfOne_of_exp {X : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] {u : C(X, ℂ)ˣ} {g : C(X, ℂ)}
     (hg : ∀ x, (u : C(X, ℂ)) x = Complex.exp (g x)) :

@@ -12,64 +12,98 @@ public import Mathlib.Topology.Covering.Basic
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import TauCeti.Topology.Category.TopCat.Over
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of covering spaces over a fixed base
 
-For a topological space `X`, this file defines `TauCeti.CoveringSpace X`, whose objects are
-covering maps to `X` and whose morphisms are continuous maps over `X`. It is constructed as the
-full subcategory of `TopCat / X` cut out by `IsCoveringMap`, so its category structure and the
-commuting triangle carried by every morphism come from Mathlib's `Over` and
-`ObjectProperty.FullSubcategory` APIs.
+For a topological space $`X`, this file defines {forward_lean}`TauCeti.CoveringSpace X`, whose
+objects are covering maps to $`X` and whose morphisms are continuous maps over $`X`. It is
+constructed as the full subcategory of {forward_lean}`CategoryTheory.Over (X : TopCat)` cut out by
+{name}`IsCoveringMap`, so its category structure and the commuting triangle carried by every
+morphism come from Mathlib's {name (full := CategoryTheory.Over)}`Over` and
+{name (full := CategoryTheory.ObjectProperty.FullSubcategory)}`ObjectProperty.FullSubcategory` APIs.
 
-Full subcategories of `TauCeti.CoveringSpace X` cut out by a further property of the underlying
-object of `TopCat / X` are packaged once as `TauCeti.CoveringSpace.FullSubcategory X P`, which
-carries the constructor API. `TauCeti.ConnectedCoveringSpace X`, the covers with connected total
-space, is the instance taking `P` to be connectedness; `TauCeti.FiniteCoveringSpace` in
-`TauCeti.Topology.Covering.Finite.Basic` is the other.
+Full subcategories of {forward_lean}`TauCeti.CoveringSpace X` cut out by a further property of the
+underlying object of {forward_lean}`CategoryTheory.Over (X : TopCat)` are packaged once as
+{forward_lean}`TauCeti.CoveringSpace.FullSubcategory X P`, which carries the constructor API.
+{forward_lean}`TauCeti.ConnectedCoveringSpace X`, the covers with connected total space, is the
+instance taking $`P` to be connectedness;
+{name (scope := "TauCeti.Topology.Covering.Finite.Basic")}`TauCeti.FiniteCoveringSpace` in
+{module -checked}`TauCeti.Topology.Covering.Finite.Basic` is the other.
 
 Each is a reducible abbreviation, so the general API applies to it unchanged. What a subcategory
-restates is its constructor together with the computation lemmas that mention it — `mk`,
-`mk_coe`, `mk_proj`, `forget_obj_mk` — and its own `forget`, which fixes `P`; it adds whatever its
-property gives, such as `TauCeti.ConnectedCoveringSpace.connectedSpace`. The docstring of
-`TauCeti.CoveringSpace.FullSubcategory` says how to name the rest from a subcategory.
+restates is its constructor together with the computation lemmas that mention it —
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk`,
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk_coe`,
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk_proj`,
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`forget_obj_mk` — and its own
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`forget`, which fixes $`P`; it adds
+whatever its property gives, such as {forward}`TauCeti.ConnectedCoveringSpace.connectedSpace`. The
+docstring of {forward}`TauCeti.CoveringSpace.FullSubcategory` says how to name the rest from a
+subcategory.
 
 The connected covers are the source category for the classification by transitive
 fundamental-group actions.
 
 ## Main declarations
 
-* `TauCeti.Over.isCoveringMap` and `TauCeti.Over.isCoveringMap_iff`: the property of an object
-  of `TopCat / X` that its structure morphism is a covering map, and its membership lemma.
-* `TauCeti.CoveringSpace X`: covering spaces over `X` and maps over `X`.
-* `TauCeti.CoveringSpace.mk`, `proj`, `homMk`, `isoMk`: constructors for covering spaces and
-  their morphisms and isomorphisms.
-* `TauCeti.CoveringSpace.forget`, `fullyFaithfulForget`: the inclusion into `TopCat / X` and its
-  full faithfulness.
-* `TauCeti.CoveringSpace.totalSpace`: the functor taking a cover to its total space.
-* `TauCeti.CoveringSpace.isInitial_iff_isEmpty`: a cover is an initial object exactly when its
-  total space is empty.
-* `TauCeti.CoveringSpace.FullSubcategory X P`: the full subcategory of covers whose underlying
-  object satisfies `P`.
-* `TauCeti.CoveringSpace.FullSubcategory.mk`, `mk_coe`, `mk_proj`, `forget_obj_mk`, `proj`,
-  `homMk`, `isoMk`: the constructor API shared by every such subcategory.
-* `TauCeti.CoveringSpace.FullSubcategory.prop_obj`: the cutting property of an object.
-* `TauCeti.CoveringSpace.FullSubcategory.totalSpace`, `totalSpace_obj`, `totalSpace_map`: the
-  functor taking an object to its total space, and its characteristic equations.
-* `TauCeti.CoveringSpace.FullSubcategory.forget`: the inclusion into all covers.
-* `TauCeti.ConnectedCoveringSpace X`: connected covering spaces over `X`, with
-  `TauCeti.ConnectedCoveringSpace.mk`, `mk_coe`, `mk_proj`, `forget_obj_mk` and `forget`.
-* `TauCeti.ConnectedCoveringSpace.connectedSpace`: the total space of a connected covering space
-  is connected.
+* {forward}`TauCeti.Over.isCoveringMap` and {forward}`TauCeti.Over.isCoveringMap_iff`: the property
+  of an object of {forward_lean}`CategoryTheory.Over (X : TopCat)` that its structure morphism is a
+  covering map, and its membership lemma.
+* {forward_lean}`TauCeti.CoveringSpace X`: covering spaces over $`X` and maps over $`X`.
+* {forward}`TauCeti.CoveringSpace.mk`,
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`proj`,
+  {forward (full := TauCeti.CoveringSpace.FullSubcategory.homMk)}`homMk`,
+  {forward (full := TauCeti.CoveringSpace.FullSubcategory.isoMk)}`isoMk`: constructors for covering
+  spaces and their morphisms and isomorphisms.
+* {forward}`TauCeti.CoveringSpace.forget`,
+  {forward (full := TauCeti.CoveringSpace.fullyFaithfulForget)}`fullyFaithfulForget`: the inclusion
+  into {forward_lean}`CategoryTheory.Over (X : TopCat)` and its full faithfulness.
+* {forward}`TauCeti.CoveringSpace.totalSpace`: the functor taking a cover to its total space.
+* {forward}`TauCeti.CoveringSpace.isInitial_iff_isEmpty`: a cover is an initial object exactly when
+  its total space is empty.
+* {forward_lean}`TauCeti.CoveringSpace.FullSubcategory X P`: the full subcategory of covers whose
+  underlying object satisfies $`P`.
+* {forward}`TauCeti.CoveringSpace.FullSubcategory.mk`,
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk_coe`,
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk_proj`,
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`forget_obj_mk`,
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`proj`,
+  {forward (full := TauCeti.CoveringSpace.FullSubcategory.homMk)}`homMk`,
+  {forward (full := TauCeti.CoveringSpace.FullSubcategory.isoMk)}`isoMk`: the constructor API shared
+  by every such subcategory.
+* {forward}`TauCeti.CoveringSpace.FullSubcategory.prop_obj`: the cutting property of an object.
+* {forward}`TauCeti.CoveringSpace.FullSubcategory.totalSpace`,
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`totalSpace_obj`,
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`totalSpace_map`: the functor taking
+  an object to its total space, and its characteristic equations.
+* {forward}`TauCeti.CoveringSpace.FullSubcategory.forget`: the inclusion into all covers.
+* {forward_lean}`TauCeti.ConnectedCoveringSpace X`: connected covering spaces over $`X`, with
+  {forward}`TauCeti.ConnectedCoveringSpace.mk`,
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk_coe`,
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk_proj`,
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`forget_obj_mk` and
+  {forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`forget`.
+* {forward}`TauCeti.ConnectedCoveringSpace.connectedSpace`: the total space of a connected covering
+  space is connected.
 
 ## References
 
-The construction follows Mathlib's `CategoryTheory.MonoOver`: both are full subcategories of an
-over category selected by a property of the structure morphism. The `forget`, `mk`, `proj`,
-`homMk`, and `isoMk` APIs are adapted from
-`Mathlib/CategoryTheory/Subobject/MonoOver.lean`, using the generic `Over` and
-`ObjectProperty.FullSubcategory` constructors directly, and are stated once for
-`TauCeti.CoveringSpace.FullSubcategory`.
+The construction follows Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Subobject.MonoOver")}`CategoryTheory.MonoOver`: both are
+full subcategories of an over category selected by a property of the structure morphism. The
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`forget`,
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk`,
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`proj`,
+{forward (full := TauCeti.CoveringSpace.FullSubcategory.homMk)}`homMk`, and
+{forward (full := TauCeti.CoveringSpace.FullSubcategory.isoMk)}`isoMk` APIs are adapted from
+{module -checked}`Mathlib.CategoryTheory.Subobject.MonoOver`, using the generic
+{name (full := CategoryTheory.Over)}`Over` and
+{name (full := CategoryTheory.ObjectProperty.FullSubcategory)}`ObjectProperty.FullSubcategory`
+constructors directly, and are stated once for {forward}`TauCeti.CoveringSpace.FullSubcategory`.
 -/
 
 public section
@@ -82,14 +116,16 @@ open CategoryTheory
 
 namespace Over
 
-/-- The property of an object of `TopCat / X` that its structure morphism is a covering map. -/
+/-- The property of an object of {forward_lean}`CategoryTheory.Over (X : TopCat)` that its structure
+morphism is a covering map. -/
 def isCoveringMap (X : TopCat.{u}) : ObjectProperty (CategoryTheory.Over X) :=
   fun p ↦ _root_.IsCoveringMap p.hom
 
-/-- Membership in the covering-map property of objects of `TopCat / X`.
+/-- Membership in the covering-map property of objects of
+{forward_lean}`CategoryTheory.Over (X : TopCat)`.
 
 This is the lemma downstream modules use to build objects of the full subcategories that
-`TauCeti.Over.isCoveringMap` cuts out from a bare proof of `IsCoveringMap`. -/
+{name}`TauCeti.Over.isCoveringMap` cuts out from a bare proof of {name}`IsCoveringMap`. -/
 @[simp]
 theorem isCoveringMap_iff {X : TopCat.{u}} {p : CategoryTheory.Over X} :
     isCoveringMap X p ↔ _root_.IsCoveringMap p.hom :=
@@ -97,8 +133,8 @@ theorem isCoveringMap_iff {X : TopCat.{u}} {p : CategoryTheory.Over X} :
 
 end Over
 
-/-- The category of covering spaces over `X`. Its objects are covering maps to `X`, and its
-morphisms are continuous maps commuting with the projections to `X`. -/
+/-- The category of covering spaces over {lean}`X`. Its objects are covering maps to {lean}`X`, and
+its morphisms are continuous maps commuting with the projections to {lean}`X`. -/
 abbrev CoveringSpace (X : TopCat.{u}) : Type _ :=
   (Over.isCoveringMap X).FullSubcategory
 
@@ -106,7 +142,8 @@ namespace CoveringSpace
 
 variable {X : TopCat.{u}}
 
-/-- The fully faithful inclusion of covering spaces over `X` into `TopCat / X`. -/
+/-- The fully faithful inclusion of covering spaces over {lean}`X` into
+{forward_lean}`CategoryTheory.Over (X : TopCat)`. -/
 abbrev forget (X : TopCat.{u}) : CoveringSpace X ⥤ Over X :=
   ObjectProperty.ι _
 
@@ -114,12 +151,13 @@ abbrev forget (X : TopCat.{u}) : CoveringSpace X ⥤ Over X :=
 abbrev totalSpace (X : TopCat.{u}) : CoveringSpace X ⥤ TopCat :=
   forget X ⋙ CategoryTheory.Over.forget X
 
-/-- A covering space over `X` coerces to its total space. -/
+/-- A covering space over {lean}`X` coerces to its total space. -/
 instance : CoeOut (CoveringSpace X) TopCat where
   coe p := p.obj.left
 
-/-- Construct a covering space over `X` from a covering map `p`. The definition is `@[expose]`d
-so that its total space is `E` and its projection is `p` by `rfl` in downstream modules. -/
+/-- Construct a covering space over {lean}`X` from a covering map {lean}`p`. The definition is
+{attr}`@[expose]`d so that its total space is {lean}`E` and its projection is {lean}`p` by
+{name}`rfl` in downstream modules. -/
 @[expose] def mk {E : TopCat.{u}} (p : E ⟶ X) (hp : _root_.IsCoveringMap p) : CoveringSpace X where
   obj := CategoryTheory.Over.mk p
   property := Over.isCoveringMap_iff.2 hp
@@ -146,11 +184,11 @@ theorem mk_proj {E : TopCat.{u}} (p : E ⟶ X) (hp : _root_.IsCoveringMap p) :
     (mk p hp).proj = p :=
   rfl
 
-/-- The projection from an object of `CoveringSpace X` is a covering map. -/
+/-- The projection from an object of {lean}`CoveringSpace X` is a covering map. -/
 theorem isCoveringMap_proj (p : CoveringSpace X) : _root_.IsCoveringMap p.proj :=
   p.property
 
-/-- The inclusion `CoveringSpace X ⥤ TopCat / X` is fully faithful. -/
+/-- The inclusion {lean}`CoveringSpace X ⥤ CategoryTheory.Over (X : TopCat)` is fully faithful. -/
 def fullyFaithfulForget (X : TopCat.{u}) : (forget X).FullyFaithful :=
   ObjectProperty.fullyFaithfulι _
 
@@ -216,10 +254,10 @@ theorem mkProjIso_inv_hom_left (p : CoveringSpace X) :
     (mkProjIso p).inv.hom.left = eqToHom (mk_coe p.proj p.isCoveringMap_proj).symm :=
   (rfl)
 
-/-- **A covering space of `X` is an initial object of `TauCeti.CoveringSpace X` exactly when its
-total space is empty.** The empty space covers `X` — vacuously, by
-`IsCoveringMap.of_isEmpty` — and is the initial object, so a cover is "non-initial" exactly when
-it is nonempty. No hypothesis on `X` is needed. -/
+/-- *A covering space of {lean}`X` is an initial object of {lean}`TauCeti.CoveringSpace X` exactly
+when its total space is empty.* The empty space covers {lean}`X` — vacuously, by
+{name}`IsCoveringMap.of_isEmpty` — and is the initial object, so a cover is "non-initial" exactly
+when it is nonempty. No hypothesis on {lean}`X` is needed. -/
 @[simp]
 theorem isInitial_iff_isEmpty (p : CoveringSpace X) :
     Nonempty (Limits.IsInitial p) ↔ IsEmpty (p : TopCat) := by
@@ -235,24 +273,38 @@ theorem isInitial_iff_isEmpty (p : CoveringSpace X) :
 
 end CoveringSpace
 
-/-- The full subcategory of `TauCeti.CoveringSpace X` cut out by a further property `P` of the
-underlying object of `TopCat / X`.
+/-- The full subcategory of {lean}`TauCeti.CoveringSpace X` cut out by a further property {lean}`P`
+of the underlying object of {forward_lean}`CategoryTheory.Over (X : TopCat)`.
 
-A subcategory of covers is built by abbreviating this type at its own `P`, as
-`TauCeti.ConnectedCoveringSpace` and `TauCeti.FiniteCoveringSpace` do. Such a subcategory restates
-only its constructor and the lemmas naming it — `mk`, `mk_coe`, `mk_proj`, `forget_obj_mk` — since
-each takes its property in a different form, and its own `forget`, which fixes `P`. The rest of
-the API below is used from it rather than restated:
+A subcategory of covers is built by abbreviating this type at its own {lean}`P`, as
+{forward}`TauCeti.ConnectedCoveringSpace` and
+{name (scope := "TauCeti.Topology.Covering.Finite.Basic")}`TauCeti.FiniteCoveringSpace` do. Such a
+subcategory restates only its constructor and the lemmas naming it —
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk`,
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk_coe`,
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`mk_proj`,
+{forward_lean (ns := TauCeti.CoveringSpace.FullSubcategory)}`forget_obj_mk` — since each takes its
+property in a different form, and its own {name}`forget`, which fixes {lean}`P`. The rest of the API
+below is used from it rather than restated:
 
-* object accessors support dot notation: `p.proj`, `p.prop_obj`, `p.isCoveringMap_proj`,
-  and `p.mkProjIso`;
+* object accessors support dot notation:
+  {forward_lean}`fun (p : TauCeti.CoveringSpace.FullSubcategory X P) ↦ p.proj`,
+  {forward_lean}`fun (p : TauCeti.CoveringSpace.FullSubcategory X P) ↦ p.prop_obj`,
+  {forward_lean}`fun (p : TauCeti.CoveringSpace.FullSubcategory X P) ↦ p.isCoveringMap_proj`, and
+  {forward_lean}`fun (p : TauCeti.CoveringSpace.FullSubcategory X P) ↦ p.mkProjIso`;
 * morphism constructors and the commuting triangle can be named as
-  `CoveringSpace.FullSubcategory.homMk f w`, `CoveringSpace.FullSubcategory.isoMk e w`, and
-  `CoveringSpace.FullSubcategory.w f`. The forms `p.homMk f w`, `p.isoMk e w`, and `p.w f`
-  also work: generalized field notation supplies the implicit source object `(p := p)`;
-* `f.w` does not resolve because the morphism type is headed by
-  `CategoryTheory.InducedCategory.Hom`; use the qualified form or `p.w f` instead;
-* a member parameterized only by `X` and `P` is named through this namespace. -/
+  {forward_lean}`CoveringSpace.FullSubcategory.homMk f w`,
+  {forward_lean}`CoveringSpace.FullSubcategory.isoMk e w`, and
+  {forward_lean}`CoveringSpace.FullSubcategory.w f`. The dot-notation forms
+  {forward_lean}`fun (p q : TauCeti.CoveringSpace.FullSubcategory X P) f w ↦ p.homMk (q := q) f w`,
+  {forward_lean}`fun (p q : TauCeti.CoveringSpace.FullSubcategory X P) e w ↦ p.isoMk (q := q) e w`,
+  and {forward_lean}`fun (p q : TauCeti.CoveringSpace.FullSubcategory X P) (f : p ⟶ q) ↦ p.w f`
+  also work: generalized field notation supplies the implicit source object $`p`;
+* dot notation for {forward}`TauCeti.CoveringSpace.FullSubcategory.w` on a morphism $`f` does not
+  resolve because the morphism type is headed by {name}`CategoryTheory.InducedCategory.Hom`; use
+  the qualified form or {forward}`TauCeti.CoveringSpace.FullSubcategory.w` with $`p` and $`f`
+  instead;
+* a member parameterized only by {lean}`X` and {lean}`P` is named through this namespace. -/
 abbrev CoveringSpace.FullSubcategory (X : TopCat.{u})
     (P : ObjectProperty (CategoryTheory.Over X)) : Type _ :=
   (Over.isCoveringMap X ⊓ P).FullSubcategory
@@ -261,10 +313,13 @@ namespace CoveringSpace.FullSubcategory
 
 variable {X : TopCat.{u}} {P : ObjectProperty (CategoryTheory.Over X)}
 
-/-- The inclusion into all covering spaces. It is fully faithful: `Full` and `Faithful` are
-found by instance search from Mathlib's `ObjectProperty.full_ιOfLE` and
-`ObjectProperty.faithful_ιOfLE`, and the bundled witness is
-`ObjectProperty.fullyFaithfulιOfLE inf_le_left`. -/
+/-- The inclusion into all covering spaces. It is fully faithful:
+{name (full := CategoryTheory.Functor.Full)}`Full` and
+{name (full := CategoryTheory.Functor.Faithful)}`Faithful` are found by instance search from
+Mathlib's {name}`ObjectProperty.full_ιOfLE` and {name}`ObjectProperty.faithful_ιOfLE`, and the
+bundled witness is
+{forward_lean}`(CategoryTheory.ObjectProperty.fullyFaithfulιOfLE inf_le_left : (TauCeti.CoveringSpace.FullSubcategory.forget X P).FullyFaithful)`.
+-/
 abbrev forget (X : TopCat.{u}) (P : ObjectProperty (CategoryTheory.Over X)) :
     CoveringSpace.FullSubcategory X P ⥤ CoveringSpace X :=
   ObjectProperty.ιOfLE inf_le_left
@@ -273,9 +328,9 @@ abbrev forget (X : TopCat.{u}) (P : ObjectProperty (CategoryTheory.Over X)) :
 instance : CoeOut (CoveringSpace.FullSubcategory X P) TopCat where
   coe p := p.obj.left
 
-/-- Construct an object from a covering map whose underlying object satisfies `P`. The definition
-is `@[expose]`d so that its total space is `E` and its projection is `p` by `rfl` in downstream
-modules. -/
+/-- Construct an object from a covering map whose underlying object satisfies {lean}`P`. The
+definition is {attr}`@[expose]`d so that its total space is {lean}`E` and its projection is
+{lean}`p` by {name}`rfl` in downstream modules. -/
 @[expose] def mk {E : TopCat.{u}} (p : E ⟶ X) (hp : _root_.IsCoveringMap p)
     (hP : P (CategoryTheory.Over.mk p)) : CoveringSpace.FullSubcategory X P where
   obj := CategoryTheory.Over.mk p
@@ -329,7 +384,8 @@ theorem forget_obj_mk {E : TopCat.{u}} (p : E ⟶ X) (hp : _root_.IsCoveringMap 
 theorem isCoveringMap_proj (p : CoveringSpace.FullSubcategory X P) : _root_.IsCoveringMap p.proj :=
   Over.isCoveringMap_iff.1 p.property.1
 
-/-- The cutting property holds of the underlying object of `TopCat / X`. -/
+/-- The cutting property holds of the underlying object of
+{forward_lean}`CategoryTheory.Over (X : TopCat)`. -/
 theorem prop_obj (p : CoveringSpace.FullSubcategory X P) : P p.obj :=
   p.property.2
 
@@ -387,7 +443,7 @@ theorem mkProjIso_inv_hom_left (p : CoveringSpace.FullSubcategory X P) :
 
 end CoveringSpace.FullSubcategory
 
-/-- The category of connected covering spaces over `X`. -/
+/-- The category of connected covering spaces over {lean}`X`. -/
 abbrev ConnectedCoveringSpace (X : TopCat.{u}) : Type _ :=
   CoveringSpace.FullSubcategory X (fun p ↦ ConnectedSpace p.left)
 

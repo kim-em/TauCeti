@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descending homotopies along quotient maps
 
-Let `q : X → Y` be a quotient map. A continuous map out of `X` which is constant on the fibres of
-`q` descends to a continuous map out of `Y` (`Topology.IsQuotientMap.lift`). The same holds for
-homotopies: a homotopy `F : I × X → Z` which, at every time, is constant on the fibres of `q`
-descends to a homotopy `I × Y → Z` (`Topology.IsQuotientMap.liftHomotopy`). The continuity of the
-descended homotopy is the point: the product `I × q : I × X → I × Y` is again a quotient map,
-because the unit interval is locally compact (`Topology.IsQuotientMap.continuous_lift_prod_right`).
+Let $`q : X \to Y` be a quotient map. A continuous map out of $`X` which is constant on the fibres
+of $`q` descends to a continuous map out of $`Y` ({name}`Topology.IsQuotientMap.lift`). The same
+holds for homotopies: a homotopy $`F : I \times X \to Z` which, at every time, is constant on the
+fibres of $`q` descends to a homotopy $`I \times Y \to Z`
+({forward}`Topology.IsQuotientMap.liftHomotopy`). The continuity of the descended homotopy is the
+point: the product $`I \times q : I \times X \to I \times Y` is again a quotient map, because the
+unit interval is locally compact ({name}`Topology.IsQuotientMap.continuous_lift_prod_right`).
 
 This is how deformations of a space which preserve an equivalence relation are pushed down to
 the quotient, for instance in the proof that collapsing a contractible subspace with the
@@ -23,15 +27,16 @@ homotopy extension property is a homotopy equivalence.
 
 ## Main declarations
 
-* `Topology.IsQuotientMap.liftHomotopy`: a homotopy constant on the fibres of a quotient map
-  descends to a homotopy between the descended end maps.
-* `Topology.IsQuotientMap.liftHomotopy_apply`: the descended homotopy at `(t, q x)` is `F (t, x)`.
+* {forward}`Topology.IsQuotientMap.liftHomotopy`: a homotopy constant on the fibres of a quotient
+  map descends to a homotopy between the descended end maps.
+* {forward}`Topology.IsQuotientMap.liftHomotopy_apply`: the descended homotopy at $`(t, q(x))` is
+  $`F(t, x)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0, proof of Proposition 0.17, where a deformation of `X` preserving a subspace `A` is
-  passed to the quotient `X / A`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Chapter 0, proof of Proposition 0.17, where a deformation of $`X` preserving a subspace $`A` is
+  passed to the quotient $`X / A`.
 -/
 
 public section
@@ -45,10 +50,10 @@ namespace Topology.IsQuotientMap
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   {q : X → Y}
 
-/-- A homotopy `F` between maps `f₀ f₁ : X → Z` which is constant on the fibres of a quotient map
-`q : X → Y` at every time descends to a homotopy between maps `g₀ g₁ : Y → Z` with
-`g₀ ∘ q = f₀` and `g₁ ∘ q = f₁`. Its value at `(t, q x)` is `F (t, x)`
-(`Topology.IsQuotientMap.liftHomotopy_apply`). -/
+/-- A homotopy {lean}`F` between maps $`f_0 f_1 : X \to Z` which is constant on the fibres of a
+quotient map $`q : X \to Y` at every time descends to a homotopy between maps $`g_0 g_1 : Y \to Z`
+with $`g_0 \circ q = f_0` and $`g_1 \circ q = f_1`. Its value at $`(t, q(x))` is $`F(t, x)`
+({forward}`Topology.IsQuotientMap.liftHomotopy_apply`). -/
 def liftHomotopy (hq : IsQuotientMap q) {f₀ f₁ : C(X, Z)} (F : f₀.Homotopy f₁)
     (hF : ∀ (t : I) (x y : X), q x = q y → F (t, x) = F (t, y)) {g₀ g₁ : C(Y, Z)}
     (h₀ : ∀ x, g₀ (q x) = f₀ x) (h₁ : ∀ x, g₁ (q x) = f₁ x) : g₀.Homotopy g₁ where

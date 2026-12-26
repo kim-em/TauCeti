@@ -10,56 +10,66 @@ public import TauCeti.Topology.Grassmannian.FrameQuotient
 public import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unitary Stiefel fibration `U(m) → U(r + m) → V_r(𝕜^(r + m))`
+# The unitary Stiefel fibration $`U(m) \to U(r + m) \to V_r(\mathbb{k}^{r + m})`
 
-For `𝕜 = ℝ` or `ℂ` (any `RCLike 𝕜`), applying a unitary matrix to the standard frame
-`(e₀, …, e_{r-1})` gives the map `U(r + m) → V_r(𝕜^(r + m))`, `A ↦ (A e₀, …, A e_{r-1})`, to the
-orthonormal `r`-frames (`TauCeti.unitaryFrameMap`): it reads off the first `r` columns of `A`.
-It is surjective, its fibre over the standard frame is the block subgroup `diag(1_r, U(m))`, the
-image of `Matrix.UnitaryGroup.fromBlocksOne 𝕜 r m`, and its fibres are the left cosets of that
-subgroup. It is a locally trivial bundle with fibre `U(m)`, and hence a Serre fibration. Over `ℂ`
-and for `r = 2` this is the principal bundle `U(n - 2) → U(n) → V₂(ℂⁿ)` of the ordered orthonormal
-two-frames; over `ℝ` it is `O(m) → O(r + m) → V_r(ℝ^(r + m))`. Unlike the special orthogonal case,
-there is no condition on `m`: for `m = 0` the map is a homeomorphism `U(r) ≃ₜ V_r(𝕜^r)`.
+For $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` (any {forward_lean}`RCLike 𝕜`), applying a unitary
+matrix to the standard frame $`(e_0, \ldots, e_{r-1})` gives the map
+$`U(r + m) \to V_r(\mathbb{k}^{r + m})`, $`A \mapsto (A e_0, \ldots, A e_{r-1})`, to the orthonormal
+$`r`-frames ({forward}`TauCeti.unitaryFrameMap`): it reads off the first $`r` columns of $`A`. It is
+surjective, its fibre over the standard frame is the block subgroup
+$`\operatorname{diag}(1_r, U(m))`, the image of {name}`Matrix.UnitaryGroup.fromBlocksOne` at
+$`\mathbb{k}`, $`r` and $`m`, and its fibres are the left cosets of that subgroup. It is a locally
+trivial bundle with fibre $`U(m)`, and hence a Serre fibration. Over $`\mathbb{C}` and for $`r = 2`
+this is the principal bundle
+$`U(n - 2) \to U(n) \to V_2(\mathbb{C}^n)` of the ordered orthonormal two-frames; over $`\mathbb{R}`
+it is $`O(m) \to O(r + m) \to V_r(\mathbb{R}^{r + m})`. Unlike the special orthogonal case, there is
+no condition on $`m`: for $`m = 0` the map is a homeomorphism $`U(r) \to V_r(\mathbb{k}^r)`.
 
 The charts come from explicit local sections given by the Gram–Schmidt process. Complete a frame
-`f` to the family `(f₀, …, f_{r-1}, e_r, …, e_{r+m-1})`. Near the standard frame this family is a
-basis, and its normalized Gram–Schmidt orthonormalization is an orthonormal basis whose first `r`
-vectors are those of `f`, because they are already orthonormal
-(`InnerProductSpace.gramSchmidtNormed_eq_self_of_inner_eq_zero`). The matrix with these columns is
-unitary and depends continuously on `f` by the continuity of the Gram–Schmidt process, and it is
-the identity at the standard frame (`TauCeti.exists_unitaryFrameMap_localSection`). Translating
-this section by `U(r + m)` gives one near every frame, and such a section defines a chart with
-fibre the stabilizer of the standard frame (`Subgroup.localSectionTrivializationOfCosetFibers`),
-which is `U(m)`. The special unitary Stiefel fibration
-`TauCeti.Topology.Grassmannian.StiefelFibration.SpecialUnitary`, and with it the special
-orthogonal one, corrects the same section to determinant `1` in a column outside the first `r`.
+$`f` to the family $`(f_0, \ldots, f_{r-1}, e_r, \ldots, e_{r+m-1})`. Near the standard frame this
+family is a basis, and its normalized Gram–Schmidt orthonormalization is an orthonormal basis whose
+first $`r` vectors are those of $`f`, because they are already orthonormal
+({name}`InnerProductSpace.gramSchmidtNormed_eq_self_of_inner_eq_zero`). The matrix with these
+columns is unitary and depends continuously on $`f` by the continuity of the Gram–Schmidt process,
+and it is the identity at the standard frame
+({forward}`TauCeti.exists_unitaryFrameMap_localSection`). Translating this section by $`U(r + m)`
+gives one near every frame, and such a section defines a chart with fibre the stabilizer of the
+standard frame ({name}`Subgroup.localSectionTrivializationOfCosetFibers`), which is $`U(m)`. The
+special unitary Stiefel fibration
+{module -checked}`TauCeti.Topology.Grassmannian.StiefelFibration.SpecialUnitary`, and with it the
+special orthogonal one, corrects the same section to determinant $`1` in a column outside the first
+$`r`.
 
 ## Main definitions
 
-* `TauCeti.unitaryFrameMap`: the map `U(r + m) → V_r(𝕜^(r + m))`, `A ↦ (A e₀, …, A e_{r-1})`.
-* `TauCeti.unitaryFrameFiberHomeomorph`: `U(m)` is homeomorphic to the fibre of this map over the
-  standard frame, through `B ↦ diag(1_r, B)`.
+* {forward}`TauCeti.unitaryFrameMap`: the map $`U(r + m) \to V_r(\mathbb{k}^{r + m})`,
+  $`A \mapsto (A e_0, \ldots, A e_{r-1})`.
+* {forward}`TauCeti.unitaryFrameFiberHomeomorph`: $`U(m)` is homeomorphic to the fibre of this map
+  over the standard frame, through $`B \mapsto \operatorname{diag}(1_r, B)`.
 
 ## Main results
 
-* `TauCeti.unitaryFrameMap_eq_unitaryFrameMap_iff`: the fibres are the left cosets of the
+* {forward}`TauCeti.unitaryFrameMap_eq_unitaryFrameMap_iff`: the fibres are the left cosets of the
   stabilizer of the standard frame.
-* `TauCeti.unitaryFrameMap_eq_unitaryFrameMap_one_iff`: the fibre over the standard frame is the
-  image of `U(m)`.
-* `TauCeti.exists_unitaryFrameMap_localSection`: a continuous section of the frame map near the
-  standard frame, taking the value `1` there.
-* `TauCeti.exists_trivialization_unitaryFrameMap`: a chart with fibre `U(m)` around each frame.
-* `TauCeti.unitaryFrameMap_mem_serreFibrations`: `U(r + m) → V_r(𝕜^(r + m))` is a Serre
-  fibration.
+* {forward}`TauCeti.unitaryFrameMap_eq_unitaryFrameMap_one_iff`: the fibre over the standard frame
+  is the image of $`U(m)`.
+* {forward}`TauCeti.exists_unitaryFrameMap_localSection`: a continuous section of the frame map near
+  the standard frame, taking the value $`1` there.
+* {forward}`TauCeti.exists_trivialization_unitaryFrameMap`: a chart with fibre $`U(m)` around each
+  frame.
+* {forward}`TauCeti.unitaryFrameMap_mem_serreFibrations`: $`U(r + m) \to V_r(\mathbb{k}^{r + m})` is
+  a Serre fibration.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §4.2 (Stiefel manifolds and
-  the fibrations `U(n - k) → U(n) → V_k(ℂⁿ)`).
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §7.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §4.2 (Stiefel manifolds and
+  the fibrations $`U(n - k) \to U(n) \to V_k(\mathbb{C}^n)`).
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §7.
 -/
 
 public section
@@ -74,15 +84,16 @@ open finiteOrthonormalFrame
 
 variable {𝕜 : Type*} [RCLike 𝕜] {r m : ℕ}
 
-/-! ### The frame map `U(r + m) → V_r(𝕜^(r + m))` -/
+/-! ### The frame map $`U(r + m) \to V_r(\mathbb{k}^{r + m})` -/
 
 variable (r m) in
-/-- The unitary Stiefel map `U(r + m) → V_r(𝕜^(r + m))`, `A ↦ (A e₀, …, A e_{r-1})`, sending a
-unitary matrix to its first `r` columns. -/
+/-- The unitary Stiefel map $`U(r + m) \to V_r(\mathbb{k}^{r + m})`,
+$`A \mapsto (A e_0, \ldots, A e_{r-1})`, sending a unitary matrix to its first {lean}`r` columns. -/
 def unitaryFrameMap (A : unitaryGroup (Fin (r + m)) 𝕜) : finiteOrthonormalFrame 𝕜 r (r + m) :=
   unitaryMap A (standard 𝕜 (Nat.le_add_right r m))
 
-/-- In coordinates, the `i`-th vector of `unitaryFrameMap r m A` is the column `A e_i` of `A`. -/
+/-- In coordinates, the $`i`-th vector of {lean}`unitaryFrameMap r m A` is the column $`A e_i` of
+{lean}`A`. -/
 @[simp]
 theorem coe_unitaryFrameMap (A : unitaryGroup (Fin (r + m)) 𝕜) :
     (unitaryFrameMap r m A : Fin r → Fin (r + m) → 𝕜) =
@@ -93,12 +104,12 @@ theorem coe_unitaryFrameMap (A : unitaryGroup (Fin (r + m)) 𝕜) :
   rfl
 
 variable (𝕜 r m) in
-/-- The frame map `U(r + m) → V_r(𝕜^(r + m))` is continuous. -/
+/-- The frame map $`U(r + m) \to V_r(\mathbb{k}^{r + m})` is continuous. -/
 @[fun_prop]
 theorem continuous_unitaryFrameMap : Continuous (unitaryFrameMap (𝕜 := 𝕜) r m) :=
   continuous_unitaryMap.comp (continuous_id.prodMk continuous_const)
 
-/-- The frame map is equivariant: `(A B) • e = A • (B • e)`. -/
+/-- The frame map is equivariant: $`(A B) \cdot e = A \cdot (B \cdot e)`. -/
 theorem unitaryFrameMap_mul (A B : unitaryGroup (Fin (r + m)) 𝕜) :
     unitaryFrameMap r m (A * B) = unitaryMap A (unitaryFrameMap r m B) :=
   unitaryMap_mul A B _
@@ -109,8 +120,8 @@ theorem unitaryFrameMap_one :
     unitaryFrameMap r m (1 : unitaryGroup (Fin (r + m)) 𝕜) = standard 𝕜 (Nat.le_add_right r m) :=
   unitaryMap_one _
 
-/-- The frame map is the orbit map `A ↦ A • e` of the standard frame `e` under
-`TauCeti.finiteOrthonormalFrame.unitaryMulAction`. -/
+/-- The frame map is the orbit map $`A \mapsto A \cdot e` of the standard frame $`e` under
+{name}`TauCeti.finiteOrthonormalFrame.unitaryMulAction`. -/
 theorem unitaryFrameMap_eq_smul_standard (A : unitaryGroup (Fin (r + m)) 𝕜) :
     letI := unitaryMulAction 𝕜 r (r + m)
     unitaryFrameMap r m A = A • standard 𝕜 (Nat.le_add_right r m) :=
@@ -131,15 +142,16 @@ theorem unitaryFrameMap_eq_unitaryFrameMap_iff {A B : unitaryGroup (Fin (r + m))
   · intro h
     rw [← mul_inv_cancel_left A B, unitaryFrameMap_mul A, h, ← unitaryFrameMap_mul, mul_one]
 
-/-- The fibre of the frame map over the standard frame is the block subgroup `diag(1_r, U(m))`. -/
+/-- The fibre of the frame map over the standard frame is the block subgroup
+$`\operatorname{diag}(1_r, U(m))`. -/
 theorem unitaryFrameMap_eq_unitaryFrameMap_one_iff {A : unitaryGroup (Fin (r + m)) 𝕜} :
     unitaryFrameMap r m A = unitaryFrameMap r m 1 ↔
       A ∈ (UnitaryGroup.fromBlocksOne 𝕜 r m).range := by
   rw [eq_comm, unitaryFrameMap_eq_unitaryFrameMap_iff, inv_one, one_mul,
     range_fromBlocksOne_eq_unitaryStabilizer]
 
-/-- Every orthonormal `r`-frame of `𝕜^(r + m)` consists of the first `r` columns of a unitary
-matrix. -/
+/-- Every orthonormal {lean}`r`-frame of $`\mathbb{k}^{r + m}` consists of the first {lean}`r`
+columns of a unitary matrix. -/
 theorem surjective_unitaryFrameMap :
     Function.Surjective (unitaryFrameMap (𝕜 := 𝕜) r m) :=
   unitaryMap_standard_surjective (Nat.le_add_right r m)
@@ -147,9 +159,9 @@ theorem surjective_unitaryFrameMap :
 /-! ### The fibre over the standard frame -/
 
 variable (𝕜 r m) in
-/-- The fibre of the frame map over the standard frame is `U(m)`: the block embedding
-`B ↦ diag(1_r, B)` is a homeomorphism of `U(m)` onto the unitary matrices fixing the standard
-frame. -/
+/-- The fibre of the frame map over the standard frame is $`U(m)`: the block embedding
+$`B \mapsto \operatorname{diag}(1_r, B)` is a homeomorphism of $`U(m)` onto the unitary matrices
+fixing the standard frame. -/
 def unitaryFrameFiberHomeomorph :
     unitaryGroup (Fin m) 𝕜 ≃ₜ
       unitaryFrameMap r m ⁻¹' {unitaryFrameMap r m (1 : unitaryGroup (Fin (r + m)) 𝕜)} :=
@@ -165,15 +177,15 @@ theorem coe_unitaryFrameFiberHomeomorph_apply (B : unitaryGroup (Fin m) 𝕜) :
       UnitaryGroup.fromBlocksOne 𝕜 r m B :=
   coe_unitaryStabilizerHomeomorph_apply m B
 
-/-- A unitary matrix fixing the standard frame is the block matrix `diag(1_r, B)` of its image `B`
-in `U(m)`. -/
+/-- A unitary matrix fixing the standard frame is the block matrix $`\operatorname{diag}(1_r, B)` of
+its image $`B` in $`U(m)`. -/
 @[simp]
 theorem fromBlocksOne_unitaryFrameFiberHomeomorph_symm_apply
     (A : unitaryFrameMap r m ⁻¹' {unitaryFrameMap r m (1 : unitaryGroup (Fin (r + m)) 𝕜)}) :
     UnitaryGroup.fromBlocksOne 𝕜 r m ((unitaryFrameFiberHomeomorph 𝕜 r m).symm A) = A := by
   rw [← coe_unitaryFrameFiberHomeomorph_apply, Homeomorph.apply_symm_apply]
 
-/-- The identity of `U(m)` corresponds to the identity of `U(r + m)` in the fibre. -/
+/-- The identity of $`U(m)` corresponds to the identity of $`U(r + m)` in the fibre. -/
 @[simp]
 theorem unitaryFrameFiberHomeomorph_one :
     unitaryFrameFiberHomeomorph 𝕜 r m 1 = ⟨1, rfl⟩ :=
@@ -181,8 +193,9 @@ theorem unitaryFrameFiberHomeomorph_one :
 
 /-! ### A local section near the standard frame by the Gram–Schmidt process -/
 
-/-- The completion `(f₀, …, f_{r-1}, e_r, …, e_{r+m-1})` of a frame by the last `m` standard basis
-vectors, as a family of vectors of `EuclideanSpace 𝕜 (Fin (r + m))`. -/
+/-- The completion $`(f_0, \ldots, f_{r-1}, e_r, \ldots, e_{r+m-1})` of a frame by the last
+{lean}`m` standard basis vectors, as a family of vectors of {lean}`EuclideanSpace 𝕜 (Fin (r + m))`.
+-/
 private def frameCompletion (f : finiteOrthonormalFrame 𝕜 r (r + m)) :
     Fin (r + m) → EuclideanSpace 𝕜 (Fin (r + m)) :=
   Fin.append (fun i ↦ WithLp.toLp 2 (f.val i)) fun j ↦ EuclideanSpace.single (Fin.natAdd r j) 1
@@ -248,8 +261,8 @@ private theorem frameGramSchmidt_mem_unitaryGroup {f : finiteOrthonormalFrame �
     RCLike.inner_apply]
   exact Finset.sum_congr rfl fun a _ ↦ mul_comm _ _
 
-/-- The first `r` columns of the Gram–Schmidt matrix of a frame are the vectors of the frame, since
-these vectors are already orthonormal. -/
+/-- The first {lean}`r` columns of the Gram–Schmidt matrix of a frame are the vectors of the frame,
+since these vectors are already orthonormal. -/
 private theorem frameGramSchmidt_mulVec_single (f : finiteOrthonormalFrame 𝕜 r (r + m))
     (i : Fin r) :
     frameGramSchmidt f *ᵥ Pi.single (Fin.castAdd m i) 1 = f.val i := by
@@ -280,7 +293,7 @@ private theorem frameGramSchmidt_standard :
   simp [frameGramSchmidt, hgs]
 
 open Classical in
-/-- The Gram–Schmidt local section of the frame map near the standard frame, extended by `1`. -/
+/-- The Gram–Schmidt local section of the frame map near the standard frame, extended by $`1`. -/
 private def frameSection (f : finiteOrthonormalFrame 𝕜 r (r + m)) : unitaryGroup (Fin (r + m)) 𝕜 :=
   if hf : f ∈ frameSectionDomain then ⟨frameGramSchmidt f, frameGramSchmidt_mem_unitaryGroup hf⟩
   else 1
@@ -290,10 +303,10 @@ private theorem coe_frameSection {f : finiteOrthonormalFrame 𝕜 r (r + m)}
     (frameSection f : Matrix (Fin (r + m)) (Fin (r + m)) 𝕜) = frameGramSchmidt f := by
   simp [frameSection, hf]
 
-/-- **Gram–Schmidt local section of the unitary Stiefel map**: near the standard frame there is a
-continuous map `s` to `U(r + m)` with `s f` carrying the standard frame to `f`, and `s e = 1` at the
-standard frame `e`. The value of `s f` is the matrix whose columns are the normalized Gram–Schmidt
-orthonormalization of `(f₀, …, f_{r-1}, e_r, …, e_{r+m-1})`. -/
+/-- *Gram–Schmidt local section of the unitary Stiefel map*: near the standard frame there is a
+continuous map $`s` to $`U(r + m)` with $`s(f)` carrying the standard frame to $`f`, and $`s(e) = 1`
+at the standard frame $`e`. The value of $`s(f)` is the matrix whose columns are the normalized
+Gram–Schmidt orthonormalization of $`(f_0, \ldots, f_{r-1}, e_r, \ldots, e_{r+m-1})`. -/
 theorem exists_unitaryFrameMap_localSection :
     ∃ U : Set (finiteOrthonormalFrame 𝕜 r (r + m)), IsOpen U ∧
       standard 𝕜 (Nat.le_add_right r m) ∈ U ∧
@@ -311,8 +324,8 @@ theorem exists_unitaryFrameMap_localSection :
 
 /-! ### Local triviality -/
 
-/-- The frame map `U(r + m) → V_r(𝕜^(r + m))` has a chart with fibre `U(m)` around each orthonormal
-frame. -/
+/-- The frame map $`U(r + m) \to V_r(\mathbb{k}^{r + m})` has a chart with fibre $`U(m)` around each
+orthonormal frame. -/
 theorem exists_trivialization_unitaryFrameMap (b : finiteOrthonormalFrame 𝕜 r (r + m)) :
     ∃ e : Bundle.Trivialization (unitaryGroup (Fin m) 𝕜) (unitaryFrameMap r m), b ∈ e.baseSet := by
   -- `g` carries the standard frame to `b`; translating the Gram–Schmidt section by `g` gives a
@@ -336,8 +349,8 @@ theorem exists_trivialization_unitaryFrameMap (b : finiteOrthonormalFrame 𝕜 r
     ← unitaryFrameMap_mul, inv_mul_cancel, unitaryFrameMap_one]
   exact hstd
 
-/-- The frame map `U(r + m) → V_r(𝕜^(r + m))`, `A ↦ (A e₀, …, A e_{r-1})`, is a Serre fibration:
-it is locally trivial with fibre `U(m)`. -/
+/-- The frame map $`U(r + m) \to V_r(\mathbb{k}^{r + m})`, $`A \mapsto (A e_0, \ldots, A e_{r-1})`,
+is a Serre fibration: it is locally trivial with fibre $`U(m)`. -/
 theorem unitaryFrameMap_mem_serreFibrations :
     TopCat.serreFibrations
       (_root_.TopCat.ofHom ⟨unitaryFrameMap r m, continuous_unitaryFrameMap 𝕜 r m⟩ :

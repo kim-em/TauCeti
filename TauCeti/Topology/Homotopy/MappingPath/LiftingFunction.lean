@@ -7,55 +7,64 @@ module
 
 public import TauCeti.Topology.Homotopy.HurewiczFibration.Basic
 public import TauCeti.Topology.Homotopy.MappingPath.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting functions
 
-A **lifting function** for a continuous map `p : E → B` is a continuous map
-`Λ : E ×_B C(I, B) → C(I, E)` such that `Λ (e, γ)` starts at `e` and lies over `γ`. Its domain is
-the mapping-path space `TauCeti.MappingPathSpace p` of pairs `(e, γ)` with `γ 0 = p e`, with the
-compact-open topology on paths.
+A *lifting function* for a continuous map $`p : E \to B` is a continuous map
+$`\Lambda : E \times_B C(I, B) \to C(I, E)` such that $`\Lambda (e, \gamma)` starts at $`e` and lies
+over $`\gamma`. Its domain is the mapping-path space {name}`TauCeti.MappingPathSpace` $`p` of pairs
+$`(e, \gamma)` with $`\gamma 0 = p e`, with the compact-open topology on paths.
 
 A lifting function lifts homotopies parametrized by arbitrary spaces, in every universe, so a map
 with a lifting function is a Hurewicz fibration. Conversely, a Hurewicz fibration lifts the
-tautological homotopy parametrized by `MappingPathSpace p` itself, and currying that lift gives a
-lifting function. Hence a map is a Hurewicz fibration for test spaces in `Type (max u v)` if and
-only if it admits a lifting function, and then it is a Hurewicz fibration for test spaces in every
-universe.
+tautological homotopy parametrized by {name (full := TauCeti.MappingPathSpace)}`MappingPathSpace`
+$`p` itself, and currying that lift gives a lifting function. Hence a map is a Hurewicz fibration
+for test spaces in {forward_lean}`Type (max u v)` if and only if it admits a lifting function, and
+then it is a Hurewicz fibration for test spaces in every universe.
 
-As an application, the endpoint map of any mapping-path replacement `MappingPathSpace f → K`
-has an explicit lifting function: the lift of a path `δ` from `(b, γ)` at time `s` is `(b, γ')`
-where `γ'` runs through `γ` and then through `δ` on `[0, s]`, at speed `1 + s`. So the endpoint
-map is a Hurewicz fibration for every continuous `f`, without any hypothesis on its source or
-target.
+As an application, the endpoint map of any mapping-path replacement
+{name (full := TauCeti.MappingPathSpace)}`MappingPathSpace` $`f` $`\to K` has an explicit lifting
+function: the lift of a path $`\delta` from $`(b, \gamma)` at time $`s` is $`(b, \gamma')` where
+$`\gamma'` runs through $`\gamma` and then through $`\delta` on $`[0, s]`, at speed $`1 + s`. So the
+endpoint map is a Hurewicz fibration for every continuous $`f`, without any hypothesis on its source
+or target.
 
 ## Main definitions
 
-* `TauCeti.LiftingFunction p`: lifting functions for `p : C(E, B)`, with
-  `TauCeti.LiftingFunction.lift`.
-* `TauCeti.LiftingFunction.liftFamily`: the lifts of a continuous family of paths, as a continuous
-  map, with `liftFamily_apply`, `liftFamily_zero` and `apply_liftFamily`.
-* `TauCeti.LiftingFunction.fst`: the canonical lifting function of the projection `B × F → B`.
-* `TauCeti.LiftingFunction.ofHomeomorphOver`: transfer of a lifting function along a homeomorphism
-  over the base.
-* `TauCeti.MappingPathSpace.endpointLiftingFunction f`: the path-concatenation lifting function
-  of the endpoint map of `MappingPathSpace f`.
+* {forward}`TauCeti.LiftingFunction` $`p`: lifting functions for $`p : C(E, B)`, with
+  {forward}`TauCeti.LiftingFunction.lift`.
+* {forward}`TauCeti.LiftingFunction.liftFamily`: the lifts of a continuous family of paths, as a
+  continuous map, with
+  {forward (full := TauCeti.LiftingFunction.liftFamily_apply)}`liftFamily_apply`,
+  {forward (full := TauCeti.LiftingFunction.liftFamily_zero)}`liftFamily_zero` and
+  {forward (full := TauCeti.LiftingFunction.apply_liftFamily)}`apply_liftFamily`.
+* {forward}`TauCeti.LiftingFunction.fst`: the canonical lifting function of the projection
+  $`B \times F \to B`.
+* {forward}`TauCeti.LiftingFunction.ofHomeomorphOver`: transfer of a lifting function along a
+  homeomorphism over the base.
+* {forward}`TauCeti.MappingPathSpace.endpointLiftingFunction` $`f`: the path-concatenation lifting
+  function of the endpoint map of {name (full := TauCeti.MappingPathSpace)}`MappingPathSpace` $`f`.
 
 ## Main results
 
-* `TauCeti.LiftingFunction.isHurewiczFibration`: a map with a lifting function is a Hurewicz
-  fibration for test spaces in every universe.
-* `TauCeti.isHurewiczFibration_iff_nonempty_liftingFunction`: a map `p : C(E, B)` is a Hurewicz
-  fibration for test spaces in `Type (max u v)` if and only if it has a lifting function.
-* `TauCeti.IsHurewiczFibration.up`: a Hurewicz fibration for test spaces in `Type (max u v)` is
-  one for test spaces in every universe.
-* `TauCeti.MappingPathSpace.isHurewiczFibration_endpoint`: the endpoint map of a mapping-path
-  replacement is a Hurewicz fibration.
+* {forward}`TauCeti.LiftingFunction.isHurewiczFibration`: a map with a lifting function is a
+  Hurewicz fibration for test spaces in every universe.
+* {forward}`TauCeti.isHurewiczFibration_iff_nonempty_liftingFunction`: a map $`p : C(E, B)` is a
+  Hurewicz fibration for test spaces in {forward_lean}`Type (max u v)` if and only if it has a
+  lifting function.
+* {forward}`TauCeti.IsHurewiczFibration.up`: a Hurewicz fibration for test spaces in
+  {forward_lean}`Type (max u v)` is one for test spaces in every universe.
+* {forward}`TauCeti.MappingPathSpace.isHurewiczFibration_endpoint`: the endpoint map of a
+  mapping-path replacement is a Hurewicz fibration.
 
 ## References
 
-* W. Hurewicz, *On the concept of fiber space*, Proc. Nat. Acad. Sci. 41 (1955), 956–961.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I.7.
+* W. Hurewicz, _On the concept of fiber space_, Proc. Nat. Acad. Sci. 41 (1955), 956–961.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter I.7.
 -/
 
 public section
@@ -68,14 +77,15 @@ namespace TauCeti
 
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B]
 
-/-- A **lifting function** for `p : C(E, B)`: a continuous map `Λ : E ×_B C(I, B) → C(I, E)`
-such that `Λ (e, γ)` starts at `e` and lies over `γ`. -/
+/-- A *lifting function* for $`p : C(E, B)`: a continuous map
+$`\Lambda : E \times_B C(I, B) \to C(I, E)` such that $`\Lambda (e, \gamma)` starts at $`e` and lies
+over $`\gamma`. -/
 structure LiftingFunction (p : C(E, B)) where
-  /-- The lifting function, as a continuous map on the mapping-path space of `p`. -/
+  /-- The lifting function, as a continuous map on the mapping-path space of {lean}`p`. -/
   toContinuousMap : C(MappingPathSpace p, C(I, E))
-  /-- The lift of `(e, γ)` starts at `e`. -/
+  /-- The lift of $`(e, \gamma)` starts at $`e`. -/
   apply_zero' : ∀ x, toContinuousMap x 0 = x.val.1
-  /-- The lift of `(e, γ)` lies over `γ`. -/
+  /-- The lift of $`(e, \gamma)` lies over $`\gamma`. -/
   comp_apply' : ∀ x, p.comp (toContinuousMap x) = x.val.2
 
 namespace LiftingFunction
@@ -90,7 +100,7 @@ theorem ext {Λ Λ' : LiftingFunction p} (h : Λ.toContinuousMap = Λ'.toContinu
   cases Λ'
   congr
 
-/-- The lift from `e` of a path `γ` starting at `p e`. -/
+/-- The lift from {lean}`e` of a path {lean}`γ` starting at {lean}`p e`. -/
 def lift (e : E) (γ : C(I, B)) (h : γ 0 = p e) : C(I, E) :=
   Λ.toContinuousMap ⟨(e, γ), h⟩
 
@@ -123,8 +133,8 @@ theorem continuous_lift {Y : Type*} [TopologicalSpace Y] {f : Y → E} {g : Y �
     Continuous fun y ↦ Λ.lift (f y) (g y) (h y) :=
   Λ.toContinuousMap.continuous.comp ((hf.prodMk hg).subtype_mk h)
 
-/-- The lifts, starting at the points `f y`, of a family `γ` of paths in `B` with
-`γ (y, 0) = p (f y)`, as a continuous map on `Y × I`. -/
+/-- The lifts, starting at the points $`f(y)`, of a family {lean}`γ` of paths in {lean}`B` with
+{lean}`∀ y, γ (y, 0) = p (f y)`, as a continuous map on $`Y \times I`. -/
 def liftFamily {Y : Type*} [TopologicalSpace Y] (f : C(Y, E)) (γ : C(Y × I, B))
     (h : ∀ y, γ (y, 0) = p (f y)) : C(Y × I, E) :=
   ⟨fun z ↦ Λ.lift (f z.1) (γ.curry z.1) (h z.1) z.2,
@@ -157,8 +167,8 @@ theorem isHurewiczFibration (Λ : LiftingFunction p) : IsHurewiczFibration.{w} p
   · simp [γ]
   · simp
 
-/-- The canonical lifting function for the first projection `B × F → B`: the lift of a path `γ`
-from `(b, x)` at time `t` is `(γ t, x)`, keeping the fiber coordinate constant. -/
+/-- The canonical lifting function for the first projection $`B \times F \to B`: the lift of a path
+$`\gamma` from $`(b, x)` at time $`t` is $`(\gamma t, x)`, keeping the fiber coordinate constant. -/
 def fst (B : Type v) (F : Type u') [TopologicalSpace B] [TopologicalSpace F] :
     LiftingFunction (ContinuousMap.fst : C(B × F, B)) where
   toContinuousMap := ContinuousMap.curry ⟨fun q ↦ (q.1.val.2 q.2, q.1.val.1.2), by fun_prop⟩
@@ -172,8 +182,9 @@ theorem fst_lift_apply {B : Type v} {F : Type u'} [TopologicalSpace B] [Topologi
     (fst B F).lift x γ h t = (γ t, x.2) :=
   (rfl)
 
-/-- Transfer a lifting function along a homeomorphism `e : E' ≃ₜ E` over the base `B`:
-a path starting at `p' x` is lifted in `E` from `e x` and carried back to `E'` by `e.symm`. -/
+/-- Transfer a lifting function along a homeomorphism {lean}`e : E' ≃ₜ E` over the base {lean}`B`: a
+path starting at $`p'(x)` is lifted in {lean}`E` from $`e(x)` and carried back to {lean}`E'` by
+{lean}`e.symm`. -/
 def ofHomeomorphOver {E' : Type u'} [TopologicalSpace E'] {p' : C(E', B)}
     (Λ : LiftingFunction p) (e : E' ≃ₜ E) (h : ∀ x, p (e x) = p' x) :
     LiftingFunction p' where
@@ -188,7 +199,8 @@ def ofHomeomorphOver {E' : Type u'} [TopologicalSpace E'] {p' : C(E', B)}
     ext t
     simp [← h]
 
-/-- The lift transferred along `e : E' ≃ₜ E` lifts from `e x` and applies `e.symm`. -/
+/-- The lift transferred along {lean}`e : E' ≃ₜ E` lifts from {lean}`e x` and applies
+{lean}`e.symm`. -/
 @[simp]
 theorem ofHomeomorphOver_lift_apply {E' : Type u'} [TopologicalSpace E'] {p' : C(E', B)}
     (Λ : LiftingFunction p) (e : E' ≃ₜ E) (h : ∀ x, p (e x) = p' x)
@@ -199,8 +211,8 @@ theorem ofHomeomorphOver_lift_apply {E' : Type u'} [TopologicalSpace E'] {p' : C
 
 end LiftingFunction
 
-/-- A Hurewicz fibration for test spaces in `Type (max u v)` has a lifting function: lifting the
-tautological homotopy parametrized by the mapping-path space and currying gives one. -/
+/-- A Hurewicz fibration for test spaces in {lean}`Type (max u v)` has a lifting function: lifting
+the tautological homotopy parametrized by the mapping-path space and currying gives one. -/
 theorem IsHurewiczFibration.nonempty_liftingFunction {p : C(E, B)}
     (h : IsHurewiczFibration.{max u v} p) : Nonempty (LiftingFunction p) := by
   let H : C(I × MappingPathSpace p, B) := ⟨fun x ↦ x.2.val.2 x.1, by fun_prop⟩
@@ -210,13 +222,13 @@ theorem IsHurewiczFibration.nonempty_liftingFunction {p : C(E, B)}
            apply_zero' x := by simpa using hG₀ x
            comp_apply' x := ContinuousMap.ext fun t ↦ by simpa [H] using congrFun hG (t, x) }⟩
 
-/-- A map is a Hurewicz fibration for test spaces in `Type (max u v)` if and only if it has a
+/-- A map is a Hurewicz fibration for test spaces in {lean}`Type (max u v)` if and only if it has a
 lifting function. -/
 theorem isHurewiczFibration_iff_nonempty_liftingFunction {p : C(E, B)} :
     IsHurewiczFibration.{max u v} p ↔ Nonempty (LiftingFunction p) :=
   ⟨IsHurewiczFibration.nonempty_liftingFunction, fun ⟨Λ⟩ ↦ Λ.isHurewiczFibration⟩
 
-/-- A Hurewicz fibration for test spaces in `Type (max u v)` is a Hurewicz fibration for test
+/-- A Hurewicz fibration for test spaces in {lean}`Type (max u v)` is a Hurewicz fibration for test
 spaces in every universe. -/
 theorem IsHurewiczFibration.up {p : E → B} (h : IsHurewiczFibration.{max u v} p) :
     IsHurewiczFibration.{w} p :=
@@ -229,8 +241,8 @@ namespace MappingPathSpace
 
 variable {B : Type u'} {K : Type v'} [TopologicalSpace B] [TopologicalSpace K] (f : C(B, K))
 
-/-- The path `γ` followed by `δ` on `[0, s]`, at speed `1 + s`. When `γ 1 = δ 0` this is a
-continuous path from `γ 0` to `δ s`, equal to `γ` at `s = 0`. -/
+/-- The path {lean}`γ` followed by {lean}`δ` on $`[0, s]`, at speed $`1 + s`. When {lean}`γ 1 = δ 0`
+this is a continuous path from {lean}`γ 0` to {lean}`δ s`, equal to {lean}`γ` at $`s = 0`. -/
 private noncomputable def extendPath (γ δ : C(I, K)) (s u : I) : K :=
   if (1 + (s : ℝ)) * u ≤ 1 then IccExtend zero_le_one γ ((1 + (s : ℝ)) * u)
   else IccExtend zero_le_one δ ((1 + (s : ℝ)) * u - 1)
@@ -263,9 +275,9 @@ private theorem path_one_eq (x : MappingPathSpace (endpoint f)) :
     x.val.1.val.2 1 = x.val.2 0 :=
   (endpoint_apply f _).symm.trans x.property.symm
 
-/-- The lifting function of the endpoint map of `MappingPathSpace f`: the lift of a path `δ`
-from `(b, γ)` at time `s` is `b` together with `γ` followed by `δ` on `[0, s]`, at speed
-`1 + s`. -/
+/-- The lifting function of the endpoint map of {lean}`MappingPathSpace f`: the lift of a path
+$`\delta` from $`(b, \gamma)` at time $`s` is $`b` together with $`\gamma` followed by $`\delta` on
+$`[0, s]`, at speed $`1 + s`. -/
 noncomputable def endpointLiftingFunction : LiftingFunction (endpoint f) where
   toContinuousMap := ContinuousMap.curry
     { toFun q := ⟨(q.1.val.1.val.1,
@@ -296,8 +308,8 @@ theorem endpointLiftingFunction_lift_val_fst (x : MappingPathSpace f) (δ : C(I,
     ((endpointLiftingFunction f).lift x δ h s).val.1 = x.val.1 := by
   simp [LiftingFunction.lift_def, endpointLiftingFunction]
 
-/-- The path of a lift of the endpoint map: at time `s`, the original path `γ` followed by `δ` on
-`[0, s]`, at speed `1 + s`. -/
+/-- The path of a lift of the endpoint map: at time {lean}`s`, the original path $`\gamma` followed
+by {lean}`δ` on $`[0, s]`, at speed $`1 + s`. -/
 theorem endpointLiftingFunction_lift_val_snd (x : MappingPathSpace f) (δ : C(I, K))
     (h : δ 0 = endpoint f x) (s u : I) :
     ((endpointLiftingFunction f).lift x δ h s).val.2 u =

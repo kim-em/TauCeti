@@ -8,24 +8,28 @@ module
 public import TauCeti.Topology.Homotopy.Cube.Sphere
 public import TauCeti.Topology.Homotopy.Extension.Collapse
 import TauCeti.Topology.Homotopy.Extension.Cube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A point of a sphere is a closed cofibration
 
-Every point `s₀` of the unit sphere `Sᵏ ⊆ ℝᵏ⁺¹` has the homotopy extension property in the sphere
-(`TauCeti.hasHomotopyExtensionProperty_singleton_sphere`). For `k ≥ 1` the sphere is the cube `Iᵏ`
-with its boundary collapsed to `s₀` (`TauCeti.sphereCollapse`), and the boundary of the cube has
-the homotopy extension property (`TauCeti.hasHomotopyExtensionProperty_cubeBoundary`), which passes
-to the collapsed point (`TauCeti.HasHomotopyExtensionProperty.image_of_isQuotientMap`). For `k = 0`
-the sphere is a zero-dimensional manifold, hence discrete, so every point is open and closed.
+Every point $`s_0` of the unit sphere $`S^k \subseteq \mathbb{R}^{k+1}` has the homotopy extension
+property in the sphere ({forward}`TauCeti.hasHomotopyExtensionProperty_singleton_sphere`). For
+$`k \ge 1` the sphere is the cube $`I^k` with its boundary collapsed to $`s_0`
+({name}`TauCeti.sphereCollapse`), and the boundary of the cube has the homotopy extension property
+({name}`TauCeti.hasHomotopyExtensionProperty_cubeBoundary`), which passes to the collapsed point
+({name}`TauCeti.HasHomotopyExtensionProperty.image_of_isQuotientMap`). For $`k = 0` the sphere is a
+zero-dimensional manifold, hence discrete, so every point is open and closed.
 
 Restriction to a closed cofibration is a Hurewicz fibration of mapping spaces, so this makes
-evaluation `Map(Sᵏ, X) → X` at the basepoint a Hurewicz fibration, with fibre the based mapping
-space `Map_*(Sᵏ, X)`.
+evaluation $`\operatorname{Map}(S^k, X) \to X` at the basepoint a Hurewicz fibration, with fibre the
+based mapping space $`\operatorname{Map}_*(S^k, X)`.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter I.
 -/
 
 public section
@@ -34,9 +38,9 @@ open Metric Set Topology
 
 namespace TauCeti
 
-/-- **A point of a sphere has the homotopy extension property.** Every point `s₀` of the unit
-sphere `Sᵏ` in `ℝᵏ⁺¹` has the homotopy extension property in the sphere, so the inclusion of the
-basepoint is a closed cofibration. -/
+/-- *A point of a sphere has the homotopy extension property.* Every point {lean}`s₀` of the unit
+sphere $`S^k` in $`\mathbb{R}^{k+1}` has the homotopy extension property in the sphere, so the
+inclusion of the basepoint is a closed cofibration. -/
 theorem hasHomotopyExtensionProperty_singleton_sphere (k : ℕ)
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) :
     HasHomotopyExtensionProperty ({s₀} : Set (sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1)) := by

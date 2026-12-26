@@ -13,32 +13,38 @@ import Mathlib.Analysis.Convex.PartitionOfUnity
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Normed.Module.GeneralPosition
 
+set_option doc.verso true
+
 /-!
 # Partitions of unity of bounded order and maps avoiding a point
 
-In a paracompact normal space of covering dimension at most `d`, every open cover has a
-subordinate partition of unity of order at most `d + 1`: at every point at most `d + 1` of its
-functions are nonzero (`TauCeti.HasCoveringDimensionLE.exists_partitionOfUnity`). It is obtained
-from a subordinate partition of unity of an open shrinking of order at most `d + 1`.
+In a paracompact normal space of covering dimension at most $`d`, every open cover has a
+subordinate partition of unity of order at most $`d + 1`: at every point at most $`d + 1` of its
+functions are nonzero
+({forward}`TauCeti.HasCoveringDimensionLE.exists_partitionOfUnity`). It is obtained
+from a subordinate partition of unity of an open shrinking of order at most $`d + 1`.
 
 Such partitions of unity approximate maps by maps whose value at each point is a convex
-combination of at most `d + 1` prescribed points. Let `X` be a compact normal space of covering
-dimension at most `d` and `E` a real normed space of dimension greater than `d`. Every continuous
-map `f : X → E` is uniformly close to a convex combination `x ↦ ∑ ρᵢ(x) yᵢ` of points `yᵢ` near
-values of `f`, with at most `d + 1` nonzero coefficients at each point. Choosing the `yᵢ` so that
-every `d + 1` of them are linearly independent, such a combination never vanishes. Hence the
-continuous maps `X → E` missing `0` are dense
-(`TauCeti.HasCoveringDimensionLE.dense_setOf_forall_ne_zero`).
+combination of at most $`d + 1` prescribed points. Let $`X` be a compact normal space of covering
+dimension at most $`d` and $`E` a real normed space of dimension greater than $`d`. Every
+continuous map $`f : X \to E` is uniformly close to a convex combination
+$`x \mapsto \sum_i \rho_i(x) y_i` of points $`y_i` near values of $`f`, with at most $`d + 1`
+nonzero coefficients at each point. Choosing the $`y_i` so that every $`d + 1` of them are
+linearly independent, such a combination never vanishes. Hence the continuous maps $`X \to E`
+missing $`0` are dense
+({forward}`TauCeti.HasCoveringDimensionLE.dense_setOf_forall_ne_zero`).
 
-For `E = 𝕜ⁿ` with `𝕜 = ℝ` or `ℂ` these maps are the unimodular rows of `C(X, 𝕜)`, so this gives the
-upper bounds in Vaserstein's computation of the stable range of `C(X, 𝕜)`.
+For $`E = \mathbb{K}^n` with $`\mathbb{K} = \mathbb{R}` or $`\mathbb{C}` these maps are the
+unimodular rows of $`C(X, \mathbb{K})`, so this gives the upper bounds in Vaserstein's
+computation of the stable range of $`C(X, \mathbb{K})`.
 
 ## References
 
-* L. N. Vaserstein, *Stable rank of rings and dimensionality of topological spaces*, Funct. Anal.
-  Appl. 5 (1971), 102–110, §2 (stable values of maps into `ℝⁿ` and the stable rank of `C(X)`).
-* M. A. Rieffel, *Dimension and stable rank in the K-theory of C*-algebras*, Proc. London Math.
-  Soc. (3) 46 (1983), 301–333 (the topological stable rank of `C(X)` from covering dimension).
+* L. N. Vaserstein, _Stable rank of rings and dimensionality of topological spaces_, Funct. Anal.
+  Appl. 5 (1971), 102–110, §2 (stable values of maps into $`\mathbb{R}^n` and the stable rank of
+  $`C(X)`).
+* M. A. Rieffel, _Dimension and stable rank in the K-theory of C\*-algebras_, Proc. London Math.
+  Soc. (3) 46 (1983), 301–333 (the topological stable rank of $`C(X)` from covering dimension).
 -/
 
 public section
@@ -49,9 +55,9 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- In a paracompact normal space of covering dimension at most `d`, every open cover `U` has a
-subordinate partition of unity of order at most `d + 1`: at every point at most `d + 1` of its
-functions are nonzero. -/
+/-- In a paracompact normal space of covering dimension at most {lean}`d`, every open cover
+{lean}`U` has a subordinate partition of unity of order at most $`d + 1`: at every point at most
+$`d + 1` of its functions are nonzero. -/
 theorem HasCoveringDimensionLE.exists_partitionOfUnity [NormalSpace X] [ParacompactSpace X]
     {d : ℕ} (h : HasCoveringDimensionLE X d) {ι : Type*} {U : ι → Set X}
     (hUo : ∀ i, IsOpen (U i)) (hU : ⋃ i, U i = univ) :
@@ -62,9 +68,9 @@ theorem HasCoveringDimensionLE.exists_partitionOfUnity [NormalSpace X] [Paracomp
   exact ⟨ρ, fun i ↦ (hρ i).trans (hVU i), fun x ↦
     (encard_le_encard fun i hi ↦ hρ i (subset_tsupport _ hi)).trans (hVm x)⟩
 
-/-- **Maps avoiding `0` are dense.** Let `X` be a compact normal space of covering dimension at
-most `d`, and `E` a real normed space of dimension greater than `d`. Then the continuous maps
-`X → E` that never vanish are dense in `C(X, E)` for the uniform metric. -/
+/-- *Maps avoiding $`0` are dense.* Let {lean}`X` be a compact normal space of covering dimension at
+most {lean}`d`, and {lean}`E` a real normed space of dimension greater than {lean}`d`. Then the
+continuous maps $`X \to E` that never vanish are dense in $`C(X, E)` for the uniform metric. -/
 theorem HasCoveringDimensionLE.dense_setOf_forall_ne_zero [CompactSpace X] [NormalSpace X]
     {d : ℕ} (h : HasCoveringDimensionLE X d) {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hd : d < finrank ℝ E) :

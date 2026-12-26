@@ -8,16 +8,19 @@ module
 public import Mathlib.Algebra.Order.Group.Pointwise.Interval
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflecting the first variable of a function of two variables
 
-For `T` in an ordered additive commutative group `G`, the reflection `t ↦ T - t` maps the interval
-`[0, T]` onto itself. So for a function `v : G → α → β` and a set `s : Set α`, the reflected
-function `fun t ↦ v (T - t)` takes the same values as `v` on `[0, T] ×ˢ s`
-(`TauCeti.image_uncurry_comp_const_sub`), and it is continuous there whenever `v` is
-(`ContinuousOn.uncurry_comp_const_sub`). This is the time reversal that turns a terminal-value
-problem on `[0, T]` into an initial-value problem.
+For $`T` in an ordered additive commutative group $`G`, the reflection $`t \mapsto T - t` maps the
+interval $`[0, T]` onto itself. So for a function $`v : G \to \alpha \to \beta` and a set
+$`s : \operatorname{Set}(\alpha)`, the reflected function $`t \mapsto v(T - t)` takes the same
+values as $`v` on {forward_lean}`[0, T] ×ˢ s` ({forward}`TauCeti.image_uncurry_comp_const_sub`), and
+it is continuous there whenever $`v` is ({forward}`ContinuousOn.uncurry_comp_const_sub`). This is
+the time reversal that turns a terminal-value problem on $`[0, T]` into an initial-value problem.
 -/
 
 public section
@@ -28,8 +31,8 @@ variable {G α β : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid
 
 namespace TauCeti
 
-/-- The reflection `t ↦ T - t` of the first variable maps `[0, T] ×ˢ s` onto itself, so a
-function of two variables and its reflection take the same values there. -/
+/-- The reflection $`t \mapsto T - t` of the first variable maps {forward_lean}`[0, T] ×ˢ s` onto
+itself, so a function of two variables and its reflection take the same values there. -/
 theorem image_uncurry_comp_const_sub (T : G) (v : G → α → β) (s : Set α) :
     uncurry (fun t ↦ v (T - t)) '' Icc 0 T ×ˢ s = uncurry v '' Icc 0 T ×ˢ s := by
   rw [show uncurry (fun t ↦ v (T - t)) = uncurry v ∘ Prod.map (T - ·) id from rfl, image_comp,
@@ -37,8 +40,8 @@ theorem image_uncurry_comp_const_sub (T : G) (v : G → α → β) (s : Set α) 
 
 end TauCeti
 
-/-- The reflection `t ↦ T - t` of the first variable of a function continuous on `[0, T] ×ˢ s`
-is continuous there. -/
+/-- The reflection $`t \mapsto T - t` of the first variable of a function continuous on
+{forward_lean}`[0, T] ×ˢ s` is continuous there. -/
 theorem ContinuousOn.uncurry_comp_const_sub [TopologicalSpace G] [ContinuousSub G]
     [TopologicalSpace α] [TopologicalSpace β] {T : G} {v : G → α → β} {s : Set α}
     (hv : ContinuousOn (uncurry v) (Icc 0 T ×ˢ s)) :

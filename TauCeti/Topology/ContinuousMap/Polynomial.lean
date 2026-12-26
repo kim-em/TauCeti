@@ -10,45 +10,53 @@ public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.Topology.Algebra.Algebra
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.ContinuousMap.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial functions with values in an algebra
 
-A polynomial `P` over a topological commutative semiring `A` defines the continuous function
-`P.toContinuousMap : C(A, A)`. For a topological `A`-algebra `R`, pushing its values into `R`
-gives the continuous function `x ↦ P.eval x • 1 : C(A, R)`. This is the same as evaluating `P` in
-the `A`-algebra `C(A, R)` at the coordinate function `x_R = ContinuousMap.id A • 1`.
+A polynomial $`P` over a topological commutative semiring $`A` defines the continuous function
+{name}`Polynomial.toContinuousMap` of $`P`, in $`C(A, A)`. For a topological $`A`-algebra $`R`,
+pushing its values into $`R` gives the continuous function $`x \mapsto P(x) \cdot 1 : C(A, R)`. This
+is the same as evaluating $`P` in the $`A`-algebra $`C(A, R)` at the coordinate function
+$`x_R = \operatorname{id}_A \cdot 1`.
 
 On a finite subset of a topological field every continuous function is a polynomial function, by
 Lagrange interpolation.
 
-For a topological `R`-module `E`, the `E`-valued polynomial functions on `R` form the submodule
-`TauCeti.ContinuousMap.polynomialFunctions R E` of `C(R, E)`, spanned by the monomials
-`x ↦ xᵏ • a`. Over a ring its elements are the functions `x ↦ ∑ₖ xᵏ • aₖ` of the polynomials with
-coefficients in `E`, stated with Mathlib's `PolynomialModule`. For a topological `R`-algebra `A`,
-for instance `A = R`, the `A`-valued ones are exactly the functions of polynomials in `A[X]`. The
-submodule is stable under scalars acting continuously and commuting with `R`.
+For a topological $`R`-module $`E`, the $`E`-valued polynomial functions on $`R` form the submodule
+{forward}`TauCeti.ContinuousMap.polynomialFunctions` of $`R` and $`E` in $`C(R, E)`, spanned by
+the monomials $`x \mapsto x^k \cdot a`. Over a ring its elements are the functions
+$`x \mapsto \sum_k x^k \cdot a_k` of the polynomials with coefficients in $`E`, stated with
+Mathlib's {name}`PolynomialModule`. For a topological $`R`-algebra $`A`, for instance $`A = R`, the
+$`A`-valued ones are exactly the functions of polynomials in $`A[X]`. The submodule is stable under
+scalars acting continuously and commuting with $`R`.
 
 ## Main results
 
-* `Polynomial.toContinuousMap_smul_one_eq_aeval`: `P.toContinuousMap • 1 = aeval x_R P`.
-* `polynomialFunctions.eq_top_of_finite`: `polynomialFunctions s = ⊤` for finite `s`.
-* `TauCeti.ContinuousMap.polynomialFunctions`: the submodule of `E`-valued polynomial functions.
-* `TauCeti.ContinuousMap.polynomialFunctions.induction_on`: its induction principle.
-* `TauCeti.ContinuousMap.mem_polynomialFunctions`: its elements are the functions of the
-  polynomials with coefficients in `E`.
-* `TauCeti.ContinuousMap.mem_polynomialFunctions_iff_exists_polynomial`: for an `R`-algebra `A`,
-  its elements are the functions of the polynomials in `A[X]`.
-* `TauCeti.ContinuousMap.smul_mem_polynomialFunctions`: stability under commuting scalars.
+* {forward}`Polynomial.toContinuousMap_smul_one_eq_aeval`:
+  $`\operatorname{toContinuousMap}(P) \cdot 1 = \operatorname{aeval}(x_R, P)`.
+* {forward}`polynomialFunctions.eq_top_of_finite`: {name}`polynomialFunctions` of $`s` is $`\top`
+  for finite $`s`.
+* {forward}`TauCeti.ContinuousMap.polynomialFunctions`: the submodule of $`E`-valued polynomial
+  functions.
+* {forward}`TauCeti.ContinuousMap.polynomialFunctions.induction_on`: its induction principle.
+* {forward}`TauCeti.ContinuousMap.mem_polynomialFunctions`: its elements are the functions of the
+  polynomials with coefficients in $`E`.
+* {forward}`TauCeti.ContinuousMap.mem_polynomialFunctions_iff_exists_polynomial`: for an
+  $`R`-algebra $`A`, its elements are the functions of the polynomials in $`A[X]`.
+* {forward}`TauCeti.ContinuousMap.smul_mem_polynomialFunctions`: stability under commuting scalars.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- A polynomial function on a topological commutative semiring `A`, pushed into a topological
-`A`-algebra `R`, is the same polynomial evaluated at the coordinate function
-`x_R = ContinuousMap.id A • 1 : C(A, R)`. -/
+/-- A polynomial function on a topological commutative semiring {lean}`A`, pushed into a topological
+{lean}`A`-algebra {lean}`R`, is the same polynomial evaluated at the coordinate function
+$`x_R` $`=` {lean}`(ContinuousMap.id A • 1 : C(A, R))`. -/
 theorem toContinuousMap_smul_one_eq_aeval {A R : Type*} [CommSemiring A] [TopologicalSpace A]
     [IsTopologicalSemiring A] [Semiring R] [TopologicalSpace R] [IsTopologicalSemiring R]
     [Algebra A R] [ContinuousSMul A R] (P : A[X]) :
@@ -62,7 +70,7 @@ theorem toContinuousMap_smul_one_eq_aeval {A R : Type*} [CommSemiring A] [Topolo
 
 end Polynomial
 
-/-- On a finite subset `s` of a topological field, including the empty set, every continuous
+/-- On a finite subset {lean}`s` of a topological field, including the empty set, every continuous
 function is a polynomial function. -/
 theorem polynomialFunctions.eq_top_of_finite {F : Type*} [Field F] [TopologicalSpace F]
     [IsTopologicalSemiring F] {s : Set F} (hs : s.Finite) : polynomialFunctions s = ⊤ := by
@@ -86,25 +94,26 @@ section Semiring
 variable (R E : Type*) [CommSemiring R] [TopologicalSpace R] [IsTopologicalSemiring R]
   [AddCommMonoid E] [TopologicalSpace E] [ContinuousAdd E] [Module R E] [ContinuousSMul R E]
 
-/-- The `E`-valued polynomial functions on a topological commutative semiring `R`: the `R`-span
-of the monomials `x ↦ xᵏ • a` in `C(R, E)`. Over a ring they are the functions `x ↦ ∑ₖ xᵏ • aₖ` of
-the polynomials with coefficients in `E` (`TauCeti.ContinuousMap.mem_polynomialFunctions`); for
-`E = R`, the functions of the polynomials in `R[X]`
-(`TauCeti.ContinuousMap.mem_polynomialFunctions_self_iff`). -/
+/-- The {lean}`E`-valued polynomial functions on a topological commutative semiring {lean}`R`: the
+{lean}`R`-span of the monomials $`x \mapsto x^k \cdot a` in $`C(R, E)`. Over a ring they are the
+functions $`x \mapsto \sum_k x^k \cdot a_k` of the polynomials with coefficients in {lean}`E`
+({forward}`TauCeti.ContinuousMap.mem_polynomialFunctions`); for $`E = R`, the functions of the
+polynomials in $`R[X]` ({forward}`TauCeti.ContinuousMap.mem_polynomialFunctions_self_iff`). -/
 noncomputable def polynomialFunctions : Submodule R C(R, E) :=
   Submodule.span R <| Set.range fun ka : ℕ × E ↦
     (ContinuousMap.id R) ^ ka.1 • ContinuousMap.const R ka.2
 
 variable {R E}
 
-/-- The monomial `x ↦ xᵏ • a` is a polynomial function. -/
+/-- The monomial $`x \mapsto x^k \cdot a` is a polynomial function. -/
 theorem pow_smul_const_mem_polynomialFunctions (k : ℕ) (a : E) :
     (ContinuousMap.id R) ^ k • ContinuousMap.const R a ∈ polynomialFunctions R E :=
   Submodule.subset_span ⟨(k, a), rfl⟩
 
 /-- Induction principle for polynomial functions: a property of the members of
-`polynomialFunctions R E` holds for all of them if it holds for the monomials `x ↦ xᵏ • a` and is
-preserved by `0`, addition and scalar multiplication by `R`. -/
+{lean}`polynomialFunctions R E` holds for all of them if it holds for the monomials
+$`x \mapsto x^k \cdot a` and is preserved by $`0`, addition and scalar multiplication by {lean}`R`.
+-/
 @[elab_as_elim]
 theorem polynomialFunctions.induction_on
     {motive : (f : C(R, E)) → f ∈ polynomialFunctions R E → Prop} {f : C(R, E)}
@@ -123,15 +132,16 @@ theorem polynomialFunctions.induction_on
   | add f g _ _ hf hg => exact add _ _ _ _ hf hg
   | smul c f _ hf => exact smul c _ _ hf
 
-/-- The polynomial functions lie in a submodule exactly when all the monomials `x ↦ xᵏ • a` do. -/
+/-- The polynomial functions lie in a submodule exactly when all the monomials
+$`x \mapsto x^k \cdot a` do. -/
 theorem polynomialFunctions_le_iff {N : Submodule R C(R, E)} :
     polynomialFunctions R E ≤ N ↔
       ∀ (k : ℕ) (a : E), (ContinuousMap.id R) ^ k • ContinuousMap.const R a ∈ N := by
   rw [polynomialFunctions, Submodule.span_le, Set.range_subset_iff]
   exact ⟨fun h k a ↦ h (k, a), fun h ka ↦ h ka.1 ka.2⟩
 
-/-- The function `x ↦ P(x) • a` of a polynomial `P ∈ R[X]` and a vector `a` is a polynomial
-function. -/
+/-- The function $`x \mapsto P(x) \cdot a` of a polynomial $`P \in R[X]` and a vector {lean}`a` is a
+polynomial function. -/
 theorem toContinuousMap_smul_const_mem_polynomialFunctions (P : R[X]) (a : E) :
     P.toContinuousMap • ContinuousMap.const R a ∈ polynomialFunctions R E := by
   have hP : P.toContinuousMap = ∑ k ∈ P.support, P.coeff k • (ContinuousMap.id R) ^ k := by
@@ -145,13 +155,14 @@ theorem toContinuousMap_smul_const_mem_polynomialFunctions (P : R[X]) (a : E) :
   rw [hk]
   exact Submodule.smul_mem _ _ (pow_smul_const_mem_polynomialFunctions k a)
 
-/-- The function of a polynomial in `R[X]` is a polynomial function. -/
+/-- The function of a polynomial in $`R[X]` is a polynomial function. -/
 theorem toContinuousMap_mem_polynomialFunctions (P : R[X]) :
     P.toContinuousMap ∈ polynomialFunctions R R := by
   simpa using toContinuousMap_smul_const_mem_polynomialFunctions P (1 : R)
 
-/-- The polynomial functions are stable under scalars acting continuously on `E` and commuting
-with `R`, for instance under `ℚ_p` when `R = ℤ_p` and `E` is a `ℚ_p`-Banach space. -/
+/-- The polynomial functions are stable under scalars acting continuously on {lean}`E` and commuting
+with {lean}`R`, for instance under $`\mathbb{Q}_p` when $`R = \mathbb{Z}_p` and {lean}`E` is a
+$`\mathbb{Q}_p`-Banach space. -/
 theorem smul_mem_polynomialFunctions {S : Type*} [DistribSMul S E] [ContinuousConstSMul S E]
     [SMulCommClass R S E] (s : S) {f : C(R, E)} (hf : f ∈ polynomialFunctions R E) :
     s • f ∈ polynomialFunctions R E := by
@@ -172,8 +183,8 @@ theorem smul_mem_polynomialFunctions {S : Type*} [DistribSMul S E] [ContinuousCo
 variable {A : Type*} [Semiring A] [TopologicalSpace A] [IsTopologicalSemiring A] [Algebra R A]
   [ContinuousSMul R A]
 
-/-- For a topological `R`-algebra `A`, the function `x ↦ P(x)` on `R` of a polynomial `P ∈ A[X]`
-is a polynomial function. -/
+/-- For a topological {lean}`R`-algebra {lean}`A`, the function $`x \mapsto P(x)` on {lean}`R` of a
+polynomial $`P \in A[X]` is a polynomial function. -/
 theorem toContinuousMap_comp_algebraMap_mem_polynomialFunctions (P : A[X]) :
     P.toContinuousMap.comp ⟨algebraMap R A, continuous_algebraMap R A⟩ ∈
       polynomialFunctions R A := by
@@ -187,8 +198,8 @@ theorem toContinuousMap_comp_algebraMap_mem_polynomialFunctions (P : A[X]) :
   rw [hP]
   exact Submodule.sum_mem _ fun k _ ↦ pow_smul_const_mem_polynomialFunctions k _
 
-/-- For a topological `R`-algebra `A`, the `A`-valued polynomial functions on `R` are exactly the
-functions `x ↦ P(x)` of the polynomials `P ∈ A[X]`. -/
+/-- For a topological {lean}`R`-algebra {lean}`A`, the {lean}`A`-valued polynomial functions on
+{lean}`R` are exactly the functions $`x \mapsto P(x)` of the polynomials $`P \in A[X]`. -/
 theorem mem_polynomialFunctions_iff_exists_polynomial {f : C(R, A)} :
     f ∈ polynomialFunctions R A ↔
       ∃ P : A[X], f = P.toContinuousMap.comp ⟨algebraMap R A, continuous_algebraMap R A⟩ := by
@@ -208,8 +219,8 @@ theorem mem_polynomialFunctions_iff_exists_polynomial {f : C(R, A)} :
   · rintro ⟨P, rfl⟩
     exact toContinuousMap_comp_algebraMap_mem_polynomialFunctions P
 
-/-- The `R`-valued polynomial functions on `R` are exactly the functions of the polynomials
-in `R[X]`. -/
+/-- The {lean}`R`-valued polynomial functions on {lean}`R` are exactly the functions of the
+polynomials in $`R[X]`. -/
 theorem mem_polynomialFunctions_self_iff {f : C(R, R)} :
     f ∈ polynomialFunctions R R ↔ ∃ P : R[X], f = P.toContinuousMap := by
   simp [mem_polynomialFunctions_iff_exists_polynomial, ContinuousMap.ext_iff]
@@ -221,8 +232,9 @@ section Ring
 variable {R E : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
   [AddCommGroup E] [TopologicalSpace E] [ContinuousAdd E] [Module R E] [ContinuousSMul R E]
 
-/-- A continuous function `f : R → E` is a polynomial function exactly when it is
-`x ↦ ∑ₖ xᵏ • aₖ` for a polynomial `∑ₖ aₖ Xᵏ` with coefficients in `E`. -/
+/-- A continuous function $`f : R \to E` is a polynomial function exactly when it is
+$`x \mapsto \sum_k x^k \cdot a_k` for a polynomial $`\sum_k a_k X^k` with coefficients in {lean}`E`.
+-/
 theorem mem_polynomialFunctions {f : C(R, E)} :
     f ∈ polynomialFunctions R E ↔
       ∃ P : PolynomialModule R E, ∀ x, f x = PolynomialModule.eval x P := by

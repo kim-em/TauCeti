@@ -12,54 +12,64 @@ public import TauCeti.Topology.ContinuousMap.Minimizers
 import Mathlib.Topology.Algebra.Order.Floor
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous Vervaat transform
 
-For a continuous path `g : C(I, ℝ)` on the unit interval, the drift-corrected path
-`ĝ = driftCorrected g`, `s ↦ g s - s (g 1 - g 0)`, takes the same value at `0` and `1`. Its cyclic
-shift by `u ∈ I` is the path `t ↦ ĝ({u + t}) - ĝ(u)`, where `{x}` is the fractional part, and the
-Vervaat transform `vervaat g` is the cyclic shift of `ĝ` to its first minimum time.
+For a continuous path $`g : C(I, \mathbb{R})` on the unit interval, the drift-corrected path
+{forward_lean (ns := ContinuousMap)}`ĝ = driftCorrected g`, $`s \mapsto g s - s (g 1 - g 0)`, takes
+the same value at $`0` and $`1`. Its cyclic shift by $`u \in I` is the path
+$`t \mapsto \hat{g}(\{u + t\}) - \hat{g}(u)`, where $`\{x\}` is the fractional part, and the Vervaat
+transform {forward_lean (ns := ContinuousMap)}`vervaat g` is the cyclic shift of {forward_lean}`ĝ`
+to its first minimum time.
 
 The operations on paths, and the lemmas whose first explicit argument is a path, are in the
-namespace `ContinuousMap`, so that they can be used with dot notation (`g.vervaat`,
-`g.cyclicShift u`); the other results are in `TauCeti`.
+namespace {name}`ContinuousMap`, so that they can be used with dot notation
+({forward}`ContinuousMap.vervaat` of $`g`, {forward}`ContinuousMap.cyclicShift` of $`g` by $`u`);
+the other results are in TauCeti.
 
 ## Main definitions
 
-* `ContinuousMap.driftCorrected g`: the path `g` with its linear drift removed.
-* `ContinuousMap.firstArgmin f`: the first time at which `f` attains its minimum.
-* `ContinuousMap.cyclicShift g u`: the cyclic shift by `u` of the drift-corrected path of `g`.
-* `ContinuousMap.vervaat g`: the Vervaat transform of `g`.
+* {forward_lean}`ContinuousMap.driftCorrected g`: the path $`g` with its linear drift removed.
+* {forward_lean}`ContinuousMap.firstArgmin f`: the first time at which $`f` attains its minimum.
+* {forward_lean}`ContinuousMap.cyclicShift g u`: the cyclic shift by $`u` of the drift-corrected
+  path of $`g`.
+* {forward_lean}`ContinuousMap.vervaat g`: the Vervaat transform of $`g`.
 
 ## Main results
 
-* `TauCeti.continuous_uncurry_cyclicShift`: the cyclic shift is jointly continuous in the path and
-  the shift.
-* `ContinuousMap.vervaat_nonneg`, `ContinuousMap.vervaat_apply_zero`,
-  `ContinuousMap.vervaat_apply_one`, `ContinuousMap.vervaat_nonneg_zero_one`: the Vervaat transform
-  is a nonnegative path vanishing at `0` and `1`.
-* `TauCeti.measurable_firstArgmin`, `TauCeti.measurable_vervaat`: the first minimum time and the
-  Vervaat transform are Borel measurable on all of `C(I, ℝ)`.
-* `TauCeti.tendsto_cyclicShift_vervaat`, `TauCeti.continuousAt_vervaat_of_unique_min`: the
-  Vervaat transform is continuous at every path `g` whose drift-corrected path attains its minimum
-  over `[0, 1)` at a single time; more precisely, cyclic shifts of paths `h → g` at approximate
-  minimum times of the drift-corrected paths converge to `vervaat g`.
-* `TauCeti.continuousAt_vervaat`: the case of a path `g` with `g 0 = g 1`, which is its own
-  drift-corrected path.
+* {forward}`TauCeti.continuous_uncurry_cyclicShift`: the cyclic shift is jointly continuous in the
+  path and the shift.
+* {forward}`ContinuousMap.vervaat_nonneg`, {forward}`ContinuousMap.vervaat_apply_zero`,
+  {forward}`ContinuousMap.vervaat_apply_one`, {forward}`ContinuousMap.vervaat_nonneg_zero_one`: the
+  Vervaat transform is a nonnegative path vanishing at $`0` and $`1`.
+* {forward}`TauCeti.measurable_firstArgmin`, {forward}`TauCeti.measurable_vervaat`: the first
+  minimum time and the Vervaat transform are Borel measurable on all of $`C(I, \mathbb{R})`.
+* {forward}`TauCeti.tendsto_cyclicShift_vervaat`,
+  {forward}`TauCeti.continuousAt_vervaat_of_unique_min`: the Vervaat transform is continuous at
+  every path $`g` whose drift-corrected path attains its minimum over $`[0, 1)` at a single time;
+  more precisely, cyclic shifts of paths $`h \to g` at approximate minimum times of the
+  drift-corrected paths converge to {forward_lean (ns := ContinuousMap)}`vervaat g`.
+* {forward}`TauCeti.continuousAt_vervaat`: the case of a path $`g` with $`g(0) = g(1)`, which is its
+  own drift-corrected path.
 
-The set of pairs `(f, s)` such that `s` is a minimum time of `f` is closed in `C(I, ℝ) × I`
-(`TauCeti.isClosed_setOf_forall_le`), and its projections to `C(I, ℝ)` along the compact
-factor `I` are closed. This gives the measurability of `firstArgmin`, since `firstArgmin f ≤ r`
-exactly when `f` has a minimum time in `[0, r]` (`TauCeti.firstArgmin_le_iff`). Approximate minimum
-times converge by `Filter.Tendsto.nhdsSet_setOf_forall_le`. The cyclic shift is jointly
-continuous because the drift-corrected path extends to a continuous `1`-periodic function. At a
-path with a minimum at `0 ≡ 1`, the first minimum times of nearby paths may lie near `0` or near
-`1`, but the cyclic shifts by `0` and by `1` agree.
+The set of pairs $`(f, s)` such that $`s` is a minimum time of $`f` is closed in
+$`C(I, \mathbb{R}) \times I` ({name}`TauCeti.isClosed_setOf_forall_le`), and its projections to
+$`C(I, \mathbb{R})` along the compact factor $`I` are closed. This gives the measurability of
+{forward (full := ContinuousMap.firstArgmin)}`firstArgmin`, since
+{forward_lean (ns := ContinuousMap)}`firstArgmin f ≤ r` exactly when $`f` has a minimum time in
+$`[0, r]` ({forward}`TauCeti.firstArgmin_le_iff`). Approximate minimum times converge by
+{name}`Filter.Tendsto.nhdsSet_setOf_forall_le`. The cyclic shift is jointly continuous because the
+drift-corrected path extends to a continuous $`1`-periodic function. At a path with a minimum at
+$`0 \equiv 1`, the first minimum times of nearby paths may lie near $`0` or near $`1`, but the
+cyclic shifts by $`0` and by $`1` agree.
 
 ## References
 
-* W. Vervaat, *A relation between Brownian bridge and Brownian excursion*, Ann. Probab. 7 (1979),
+* W. Vervaat, _A relation between Brownian bridge and Brownian excursion_, Ann. Probab. 7 (1979),
   143-149.
 -/
 
@@ -73,7 +83,8 @@ namespace ContinuousMap
 
 /-! ### The drift-corrected path -/
 
-/-- `g` with its linear drift removed: `s ↦ g s - s (g 1 - g 0)`, equal at `0` and `1`. -/
+/-- {lean}`g` with its linear drift removed: $`s \mapsto g s - s (g 1 - g 0)`, equal at $`0` and
+$`1`. -/
 def driftCorrected (g : C(I, ℝ)) : C(I, ℝ) :=
   ⟨fun s ↦ g s - (s : ℝ) * (g 1 - g 0), by fun_prop⟩
 
@@ -81,21 +92,21 @@ def driftCorrected (g : C(I, ℝ)) : C(I, ℝ) :=
 @[simp] theorem driftCorrected_apply (g : C(I, ℝ)) (s : I) :
     driftCorrected g s = g s - (s : ℝ) * (g 1 - g 0) := (rfl)
 
-/-- The drift-corrected path starts at `g 0`. -/
+/-- The drift-corrected path starts at {lean}`g 0`. -/
 theorem driftCorrected_apply_zero (g : C(I, ℝ)) : driftCorrected g 0 = g 0 := by
   simp
 
-/-- The drift-corrected path ends at `g 0`. -/
+/-- The drift-corrected path ends at {lean}`g 0`. -/
 theorem driftCorrected_apply_one (g : C(I, ℝ)) : driftCorrected g 1 = g 0 := by
   simp
 
-/-- The drift-corrected path takes the same value at `1` and at `0`. -/
+/-- The drift-corrected path takes the same value at $`1` and at $`0`. -/
 theorem driftCorrected_apply_one_eq_apply_zero (g : C(I, ℝ)) :
     driftCorrected g 1 = driftCorrected g 0 := by
   simp
 
-/-- On `I`, the drift-corrected path composed with the fractional part is the drift-corrected
-path. The point `x = s` is a separate argument, so that `s` can be found from the right side. -/
+/-- On $`I`, the drift-corrected path composed with the fractional part is the drift-corrected path.
+The point $`x = s` is a separate argument, so that {lean}`s` can be found from the right side. -/
 private theorem driftCorrected_projIcc_fract (g : C(I, ℝ)) (s : I) {x : ℝ} (hx : (s : ℝ) = x) :
     driftCorrected g (projIcc 0 1 zero_le_one (Int.fract x)) = driftCorrected g s := by
   subst hx
@@ -110,19 +121,19 @@ end ContinuousMap
 
 namespace TauCeti
 
-/-- A path taking the same value at `0` and `1` is its own drift-corrected path. -/
+/-- A path taking the same value at $`0` and $`1` is its own drift-corrected path. -/
 @[simp] theorem driftCorrected_eq_self_of_apply_zero_eq_apply_one {g : C(I, ℝ)} (hg : g 0 = g 1) :
     driftCorrected g = g := by
   ext s
   simp [hg]
 
-/-- Drift correction is continuous on `C(I, ℝ)`. -/
+/-- Drift correction is continuous on $`C(I, \mathbb{R})`. -/
 theorem continuous_driftCorrected : Continuous driftCorrected :=
   ContinuousMap.continuous_of_continuous_uncurry _ <| by
     simp only [Function.uncurry_def, driftCorrected_apply]
     fun_prop
 
-/-- The `1`-periodic extension of the drift-corrected path is jointly continuous in the path and
+/-- The $`1`-periodic extension of the drift-corrected path is jointly continuous in the path and
 the time. -/
 private theorem continuous_driftCorrected_projIcc_fract :
     Continuous fun p : C(I, ℝ) × ℝ ↦
@@ -141,7 +152,7 @@ end TauCeti
 
 namespace ContinuousMap
 
-/-- The first time at which `f` attains its minimum. -/
+/-- The first time at which {lean}`f` attains its minimum. -/
 def firstArgmin (f : C(I, ℝ)) : I :=
   sInf {s | ∀ t, f s ≤ f t}
 
@@ -159,14 +170,15 @@ namespace TauCeti
 theorem firstArgmin_le {f : C(I, ℝ)} {s : I} (hs : ∀ t, f s ≤ f t) : firstArgmin f ≤ s :=
   csInf_le (OrderBot.bddBelow _) hs
 
-/-- The first minimum time is at most `r` exactly when the path has a minimum time in `[0, r]`. -/
+/-- The first minimum time is at most {lean}`r` exactly when the path has a minimum time in
+$`[0, r]`. -/
 theorem firstArgmin_le_iff {f : C(I, ℝ)} {r : I} :
     firstArgmin f ≤ r ↔ ∃ s ≤ r, ∀ t, f s ≤ f t :=
   ⟨fun h ↦ ⟨firstArgmin f, h, apply_firstArgmin_le f⟩,
     fun ⟨_, hr, hs⟩ ↦ (firstArgmin_le hs).trans hr⟩
 
-/-- The first minimum time is a Borel function of the path: `firstArgmin f ≤ r` exactly when `f`
-has a minimum time in `[0, r]`, and the set of such paths is closed. -/
+/-- The first minimum time is a Borel function of the path: {forward_lean}`firstArgmin f ≤ r`
+exactly when $`f` has a minimum time in $`[0, r]`, and the set of such paths is closed. -/
 theorem measurable_firstArgmin : Measurable firstArgmin := by
   refine measurable_of_Iic fun r ↦ IsClosed.measurableSet ?_
   have : firstArgmin ⁻¹' Iic r =
@@ -185,11 +197,12 @@ end TauCeti
 
 namespace ContinuousMap
 
-/-- The values of the cyclic shift of `g` by `u`. -/
+/-- The values of the cyclic shift of {lean}`g` by {lean}`u`. -/
 def cyclicShiftFun (g : C(I, ℝ)) (u t : I) : ℝ :=
   driftCorrected g (projIcc 0 1 zero_le_one (Int.fract ((u : ℝ) + t))) - driftCorrected g u
 
-/-- The values of the cyclic shift of `g` by `u`, in terms of the drift-corrected path. -/
+/-- The values of the cyclic shift of {lean}`g` by {lean}`u`, in terms of the drift-corrected path.
+-/
 theorem cyclicShiftFun_apply (g : C(I, ℝ)) (u t : I) :
     cyclicShiftFun g u t =
       driftCorrected g (projIcc 0 1 zero_le_one (Int.fract ((u : ℝ) + t))) -
@@ -212,16 +225,17 @@ end TauCeti
 
 namespace ContinuousMap
 
-/-- The cyclic shift is continuous, because the drift-corrected path takes the same value at `0`
-and `1`. -/
+/-- The cyclic shift is continuous, because the drift-corrected path takes the same value at $`0`
+and $`1`. -/
 theorem continuous_cyclicShiftFun (g : C(I, ℝ)) (u : I) : Continuous (cyclicShiftFun g u) :=
   continuous_uncurry_cyclicShiftFun.comp (f := fun t : I ↦ ((g, u), t)) (by fun_prop)
 
-/-- The cyclic shift `t ↦ ĝ({u + t}) - ĝ(u)` of the drift-corrected path `ĝ`. -/
+/-- The cyclic shift $`t \mapsto \hat{g}(\{u + t\}) - \hat{g}(u)` of the drift-corrected path
+{forward_lean}`ĝ`. -/
 def cyclicShift (g : C(I, ℝ)) (u : I) : C(I, ℝ) :=
   ⟨cyclicShiftFun g u, continuous_cyclicShiftFun g u⟩
 
-/-- The cyclic shift, as a function, is `cyclicShiftFun`. -/
+/-- The cyclic shift, as a function, is {name}`cyclicShiftFun`. -/
 theorem coe_cyclicShift (g : C(I, ℝ)) (u : I) : ⇑(cyclicShift g u) = cyclicShiftFun g u := (rfl)
 
 /-- The values of the cyclic shift. -/
@@ -230,8 +244,8 @@ theorem cyclicShift_apply (g : C(I, ℝ)) (u t : I) :
       driftCorrected g (projIcc 0 1 zero_le_one (Int.fract ((u : ℝ) + t))) -
         driftCorrected g u := (rfl)
 
-/-- Up to the time `1 - u` of wrapping around, the shifted path samples the drift-corrected path
-at `u + t`. -/
+/-- Up to the time $`1 - u` of wrapping around, the shifted path samples the drift-corrected path
+at $`u + t`. -/
 theorem cyclicShift_apply_of_add_le_one (g : C(I, ℝ)) {u t : I} (h : (u : ℝ) + t ≤ 1) :
     cyclicShift g u t =
       driftCorrected g ⟨(u : ℝ) + t, add_nonneg (nonneg u) (nonneg t), h⟩ -
@@ -240,8 +254,8 @@ theorem cyclicShift_apply_of_add_le_one (g : C(I, ℝ)) {u t : I} (h : (u : ℝ)
   congr 1
   exact driftCorrected_projIcc_fract g _ rfl
 
-/-- From the time `1 - u` of wrapping around on, the shifted path samples the drift-corrected path
-at `u + t - 1`. -/
+/-- From the time $`1 - u` of wrapping around on, the shifted path samples the drift-corrected path
+at $`u + t - 1`. -/
 theorem cyclicShift_apply_of_one_le_add (g : C(I, ℝ)) {u t : I} (h : 1 ≤ (u : ℝ) + t) :
     cyclicShift g u t =
       driftCorrected g ⟨(u : ℝ) + t - 1, sub_nonneg.mpr h,
@@ -250,22 +264,22 @@ theorem cyclicShift_apply_of_one_le_add (g : C(I, ℝ)) {u t : I} (h : 1 ≤ (u 
   congr 1
   exact driftCorrected_projIcc_fract g _ rfl
 
-/-- The cyclic shifts by `0` and by `1` agree. -/
+/-- The cyclic shifts by $`0` and by $`1` agree. -/
 @[simp] theorem cyclicShift_one (g : C(I, ℝ)) : cyclicShift g 1 = cyclicShift g 0 := by
   ext t
   simp [cyclicShift_apply, Int.fract_one_add]
 
-/-- The cyclic shift starts at `0`. -/
+/-- The cyclic shift starts at $`0`. -/
 @[simp] theorem cyclicShift_apply_zero (g : C(I, ℝ)) (u : I) : cyclicShift g u 0 = 0 := by
   rw [cyclicShift_apply, Set.Icc.coe_zero, add_zero, driftCorrected_projIcc_fract g u rfl,
     sub_self]
 
-/-- The cyclic shift ends at `0`. -/
+/-- The cyclic shift ends at $`0`. -/
 @[simp] theorem cyclicShift_apply_one (g : C(I, ℝ)) (u : I) : cyclicShift g u 1 = 0 := by
   rw [cyclicShift_apply, Set.Icc.coe_one, Int.fract_add_one,
     driftCorrected_projIcc_fract g u rfl, sub_self]
 
-/-- **The continuous Vervaat transform**: the cyclic shift to the first minimum of the
+/-- *The continuous Vervaat transform*: the cyclic shift to the first minimum of the
 drift-corrected path. -/
 def vervaat (g : C(I, ℝ)) : C(I, ℝ) :=
   cyclicShift g (firstArgmin (driftCorrected g))
@@ -279,15 +293,15 @@ theorem vervaat_nonneg (g : C(I, ℝ)) (t : I) : 0 ≤ vervaat g t := by
   rw [vervaat_def, cyclicShift_apply]
   exact sub_nonneg.2 (apply_firstArgmin_le _ _)
 
-/-- The Vervaat transform starts at `0`. -/
+/-- The Vervaat transform starts at $`0`. -/
 @[simp] theorem vervaat_apply_zero (g : C(I, ℝ)) : vervaat g 0 = 0 := by
   rw [vervaat_def, cyclicShift_apply_zero]
 
-/-- The Vervaat transform ends at `0`. -/
+/-- The Vervaat transform ends at $`0`. -/
 @[simp] theorem vervaat_apply_one (g : C(I, ℝ)) : vervaat g 1 = 0 := by
   rw [vervaat_def, cyclicShift_apply_one]
 
-/-- The Vervaat transform is a nonnegative path vanishing at `0` and `1`. -/
+/-- The Vervaat transform is a nonnegative path vanishing at $`0` and $`1`. -/
 theorem vervaat_nonneg_zero_one (g : C(I, ℝ)) :
     (∀ t, 0 ≤ vervaat g t) ∧ vervaat g 0 = 0 ∧ vervaat g 1 = 0 :=
   ⟨vervaat_nonneg g, vervaat_apply_zero g, vervaat_apply_one g⟩
@@ -302,15 +316,15 @@ theorem continuous_uncurry_cyclicShift :
   ContinuousMap.continuous_of_continuous_uncurry _ <| by
     simpa only [Function.uncurry_def, coe_cyclicShift] using continuous_uncurry_cyclicShiftFun
 
-/-- The Vervaat transform is Borel measurable on all of `C(I, ℝ)`. -/
+/-- The Vervaat transform is Borel measurable on all of $`C(I, \mathbb{R})`. -/
 theorem measurable_vervaat : Measurable vervaat := by
   have hv : vervaat = fun g ↦ cyclicShift g (firstArgmin (driftCorrected g)) := funext vervaat_def
   rw [hv]
   exact continuous_uncurry_cyclicShift.measurable.comp
     (measurable_id.prodMk (measurable_firstArgmin.comp continuous_driftCorrected.measurable))
 
-/-- If the drift-corrected path of `g` has a single minimum time in `[0, 1)`, then the cyclic
-shifts of `g` by any two minimum times of the drift-corrected path agree. -/
+/-- If the drift-corrected path of {lean}`g` has a single minimum time in $`[0, 1)`, then the cyclic
+shifts of {lean}`g` by any two minimum times of the drift-corrected path agree. -/
 private theorem cyclicShift_eq_of_forall_le {g : C(I, ℝ)}
     (hmin : {s : I | (s : ℝ) < 1 ∧
       ∀ t, driftCorrected g s ≤ driftCorrected g t}.Subsingleton) {s s' : I}
@@ -330,10 +344,11 @@ private theorem cyclicShift_eq_of_forall_le {g : C(I, ℝ)}
   obtain ⟨r', hr', hsr'⟩ := key s' hs'
   rw [hsr, hsr', hmin hr hr']
 
-/-- **Continuity of the Vervaat transform, in the form of minimum times.** Let the drift-corrected
-path of `g` attain its minimum over `[0, 1)` at a single time. If paths `h a` converge to `g` and
-`u a` is an `ε a`-minimum time of the drift-corrected path of `h a`, with `ε a → 0`, then the
-cyclic shifts of `h a` by `u a` converge to the Vervaat transform of `g`. -/
+/-- *Continuity of the Vervaat transform, in the form of minimum times.* Let the drift-corrected
+path of {lean}`g` attain its minimum over $`[0, 1)` at a single time. If paths $`h(a)` converge to
+{lean}`g` and $`u(a)` is an $`\varepsilon a`-minimum time of the drift-corrected path of $`h(a)`,
+with $`\varepsilon a \to 0`, then the cyclic shifts of $`h(a)` by $`u(a)` converge to the
+Vervaat transform of {lean}`g`. -/
 theorem tendsto_cyclicShift_vervaat {g : C(I, ℝ)}
     (hmin : {s : I | (s : ℝ) < 1 ∧
       ∀ t, driftCorrected g s ≤ driftCorrected g t}.Subsingleton) {α : Type*} {l : Filter α}
@@ -354,8 +369,8 @@ theorem tendsto_cyclicShift_vervaat {g : C(I, ℝ)}
     nhdsSet_singleton] at hΨ
   exact hΨ.comp (hh.prodMk hu')
 
-/-- **Continuity of the Vervaat transform at paths whose drift-corrected path has a unique
-minimum**: at every path `g` whose drift-corrected path attains its minimum over `[0, 1)` at a
+/-- *Continuity of the Vervaat transform at paths whose drift-corrected path has a unique
+minimum*: at every path {lean}`g` whose drift-corrected path attains its minimum over $`[0, 1)` at a
 single time. -/
 theorem continuousAt_vervaat_of_unique_min {g : C(I, ℝ)}
     (hmin : {s : I | (s : ℝ) < 1 ∧
@@ -364,8 +379,8 @@ theorem continuousAt_vervaat_of_unique_min {g : C(I, ℝ)}
     (u := fun h ↦ firstArgmin (driftCorrected h)) fun h t ↦ by
       simpa using apply_firstArgmin_le (driftCorrected h) t).congr fun h ↦ (vervaat_def h).symm
 
-/-- **Continuity of the Vervaat transform at loops with a unique minimum** (Vervaat, p. 144): at
-every path `g` with `g 0 = g 1` that attains its minimum over `[0, 1)` at a single time. -/
+/-- *Continuity of the Vervaat transform at loops with a unique minimum* (Vervaat, p. 144): at every
+path {lean}`g` with {lean}`g 0 = g 1` that attains its minimum over $`[0, 1)` at a single time. -/
 theorem continuousAt_vervaat {g : C(I, ℝ)} (hg : g 0 = g 1)
     (hmin : {s : I | (s : ℝ) < 1 ∧ ∀ t, g s ≤ g t}.Subsingleton) : ContinuousAt vervaat g :=
   continuousAt_vervaat_of_unique_min <| by

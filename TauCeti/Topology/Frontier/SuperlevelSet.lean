@@ -6,24 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds above a level through closed superlevel sets
 
-A bound `f ≤ m` on a closed set `K`, known on `frontier K`, is often proved through the closed
-superlevel sets `K ∩ {f ≥ c}` with `c > m`: their interior points are interior points of `K` at
-which `f > m`, so hypotheses needed only where `f` exceeds `m` hold there, and `f ≤ c` on their
-frontier. This is the reduction behind the weak maximum principles above a level. It complements
-the open-set lemma `TauCeti.le_of_mem_frontier_inter_preimage_Ioi` of `TauCeti.Topology.Frontier`.
+A bound $`f \le m` on a closed set $`K`, known on $`\operatorname{frontier}(K)`, is often proved
+through the closed superlevel sets $`K \cap \{f \ge c\}` with $`c > m`: their interior points are
+interior points of $`K` at which $`f > m`, so hypotheses needed only where $`f` exceeds $`m` hold
+there, and $`f \le c` on their frontier. This is the reduction behind the weak maximum principles
+above a level. It complements the open-set lemma
+{name (scope := "TauCeti.Topology.Frontier")}`TauCeti.le_of_mem_frontier_inter_preimage_Ioi` of
+{module -checked}`TauCeti.Topology.Frontier`.
 
 ## Main results
 
-* `TauCeti.le_of_mem_frontier_inter_preimage_Ici`: a function continuous on a closed set `K` and
-  bounded by `m` on `frontier K` is bounded by every `c > m` on the frontier of its superlevel set
-  `K ∩ {f ≥ c}`.
-* `TauCeti.le_of_le_frontier_of_forall_inter_preimage_Ici`: a bound `f ≤ m` on `frontier K`
-  extends to `K` as soon as, for every `c > m`, the bound `f ≤ c` on the frontier of each closed
-  superlevel set `K ∩ {f ≥ c}` extends to that superlevel set.
+* {forward}`TauCeti.le_of_mem_frontier_inter_preimage_Ici`: a function continuous on a closed set
+  $`K` and bounded by $`m` on $`\operatorname{frontier}(K)` is bounded by every $`c > m` on the
+  frontier of its superlevel set $`K \cap \{f \ge c\}`.
+* {forward}`TauCeti.le_of_le_frontier_of_forall_inter_preimage_Ici`: a bound $`f \le m` on
+  $`\operatorname{frontier}(K)` extends to $`K` as soon as, for every $`c > m`, the bound $`f \le c`
+  on the frontier of each closed superlevel set $`K \cap \{f \ge c\}` extends to that superlevel
+  set.
 -/
 
 public section
@@ -34,8 +40,9 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] {K : Set X} {f : X → ℝ} {m : ℝ}
 
-/-- Let `K` be closed and `f` continuous on `K` and bounded by `m` on `frontier K`. For `c > m`,
-`f` is at most `c` on the frontier of the superlevel set `K ∩ {f ≥ c}`. -/
+/-- Let {lean}`K` be closed and {lean}`f` continuous on {lean}`K` and bounded by {lean}`m` on
+{lean}`frontier K`. For $`c > m`, {lean}`f` is at most {lean}`c` on the frontier of the superlevel
+set $`K \cap \{f \ge c\}`. -/
 theorem le_of_mem_frontier_inter_preimage_Ici (hK : IsClosed K) (hcont : ContinuousOn f K)
     {c : ℝ} (hmc : m < c) (hbdry : ∀ ⦃x⦄, x ∈ frontier K → f x ≤ m) {y : X}
     (hy : y ∈ frontier (K ∩ f ⁻¹' Ici c)) : f y ≤ c := by
@@ -54,13 +61,14 @@ theorem le_of_mem_frontier_inter_preimage_Ici (hK : IsClosed K) (hcont : Continu
   exact hy.2 (mem_interior_iff_mem_nhds.mpr (Filter.inter_mem hKy
     ((hcont.continuousAt hKy).preimage_mem_nhds (Ici_mem_nhds hlt))))
 
-/-- **Reduction of a bound above a level to the superlevel sets.** Let `K` be closed and `f`
-continuous on `K` with `f ≤ m` on `frontier K`. Suppose that for every `c > m` the bound `f ≤ c`
-on the frontier of the closed superlevel set `K' = K ∩ {f ≥ c}` extends to all of `K'`, knowing
-that the interior points of `K'` are interior points of `K` at which `f > m`. Then `f ≤ m` on `K`.
+/-- *Reduction of a bound above a level to the superlevel sets.* Let {lean}`K` be closed and
+{lean}`f` continuous on {lean}`K` with $`f \le m` on {lean}`frontier K`. Suppose that for every
+$`c > m` the bound $`f \le c` on the frontier of the closed superlevel set
+$`K' = K \cap \{f \ge c\}` extends to all of $`K'`, knowing that the interior points of $`K'` are
+interior points of {lean}`K` at which $`f > m`. Then $`f \le m` on {lean}`K`.
 
-A maximum principle whose hypotheses are needed only at the interior points where `f > m`
-supplies the extension on each `K'`. -/
+A maximum principle whose hypotheses are needed only at the interior points where $`f > m`
+supplies the extension on each $`K'`. -/
 theorem le_of_le_frontier_of_forall_inter_preimage_Ici (hK : IsClosed K)
     (hcont : ContinuousOn f K) (hbdry : ∀ ⦃x⦄, x ∈ frontier K → f x ≤ m)
     (H : ∀ c, m < c → IsClosed (K ∩ f ⁻¹' Ici c) →

@@ -14,97 +14,107 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 public import TauCeti.Topology.Homotopy.Lifting.Monodromy
 public import TauCeti.Topology.Homotopy.SerreFibration.RelativeCube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact homotopy sequence of a Serre fibration
 
-Let `p : E → B` be a Serre fibration (`TauCeti.TopCat.serreFibrations`), `b : B` a point and
-`e` a point of the fibre `F = p⁻¹(b)` (`TopCat.Hom.fiber`). This file constructs the boundary map
-`∂ : π_{n+1}(B, b) → π_n(F, e)` and proves that the sequence of pointed sets
+Let $`p : E \to B` be a Serre fibration ({name}`TauCeti.TopCat.serreFibrations`), $`b : B` a point
+and $`e` a point of the fibre $`F = p^{-1}(b)` ({name}`TopCat.Hom.fiber`). This file constructs the
+boundary map $`\partial : \pi_{n+1}(B, b) \to \pi_n(F, e)` and proves that the sequence of pointed
+sets
 
-`π_{n+1}(E, e) → π_{n+1}(B, b) → π_n(F, e) → π_n(E, e) → π_n(B, b)`
+$`\pi_{n+1}(E, e) \to \pi_{n+1}(B, b) \to \pi_n(F, e) \to \pi_n(E, e) \to \pi_n(B, b)`
 
-is exact at its three middle terms, where the maps other than `∂` are induced by the inclusion
-`F ↪ E` and by `p`. Here `n` is the cardinality of an arbitrary finite index type `N`; the group
-`π_{n+1}(B, b)` is modelled on the cube `I^(Option N)`, whose coordinate `none` is the
-distinguished direction. Since `N` may be empty, the three statements cover every term of the
-long exact sequence
+is exact at its three middle terms, where the maps other than $`\partial` are induced by the
+inclusion $`F \hookrightarrow E` and by $`p`. Here $`n` is the cardinality of an arbitrary finite
+index type $`N`; the group $`\pi_{n+1}(B, b)` is modelled on the cube
+$`I^{\operatorname{Option}(N)}`, whose coordinate {name}`none` is the distinguished direction. Since
+$`N` may be empty, the three statements cover every term of the long exact sequence
 
-`⋯ → π_{n+1}(B) → π_n(F) → π_n(E) → π_n(B) → ⋯ → π_1(B) → π_0(F) → π_0(E) → π_0(B)`,
+$`\cdots \to \pi_{n+1}(B) \to \pi_n(F) \to \pi_n(E) \to \pi_n(B) \to \cdots \to \pi_1(B) \to \pi_0(F) \to \pi_0(E) \to \pi_0(B)`,
 
-with exactness of pointed sets at the low end, where `π_0` is the set of path components.
+with exactness of pointed sets at the low end, where $`\pi_0` is the set of path components.
 
 ## The boundary map
 
-Read a generalized loop `γ : I^(Option N) → B` at `b` as a map `I × I^N → B`, a homotopy of maps
-`I^N → B`. A *boundary lift* of `γ` (`TauCeti.TopCat.IsBoundaryLift`) is a lift `G : I × I^N → E`
-of it along `p` that is constant at `e` on the face `{0} × I^N` and over the boundary of `I^N`.
-Such lifts exist by relative homotopy lifting for cubes
-(`TauCeti.TopCat.exists_lift_openBox_of_mem_serreFibrations`), and the end `G(1, ·)` of a boundary
-lift is a generalized loop in the fibre (`TauCeti.TopCat.IsBoundaryLift.endLoop`). The class of
-this end loop does not depend on the lift nor on the representative of the class of `γ`: two
-boundary lifts of homotopic loops are joined by a lift of the homotopy that stays at `e` at time
-`0` and over the boundary of `I^N` (`TauCeti.TopCat.exists_lift_homotopy_of_mem_serreFibrations`,
-applied with time reversed), and at time `1` this lift is a homotopy of the end loops
-(`TauCeti.TopCat.IsBoundaryLift.homotopic_endLoop`). This defines
-`TauCeti.TopCat.fibrationBoundary`, characterized by `TauCeti.TopCat.fibrationBoundary_mk` for
-every boundary lift.
+Read a generalized loop $`\gamma : I^{\operatorname{Option}(N)} \to B` at $`b` as a map
+$`I \times I^N \to B`, a homotopy of maps $`I^N \to B`. A _boundary lift_ of $`\gamma`
+({forward}`TauCeti.TopCat.IsBoundaryLift`) is a lift $`G : I \times I^N \to E` of it along $`p` that
+is constant at $`e` on the face $`\{0\} \times I^N` and over the boundary of $`I^N`. Such lifts
+exist by relative homotopy lifting for cubes
+({name}`TauCeti.TopCat.exists_lift_openBox_of_mem_serreFibrations`), and the end $`G(1, \cdot)` of a
+boundary lift is a generalized loop in the fibre ({forward}`TauCeti.TopCat.IsBoundaryLift.endLoop`).
+The class of this end loop does not depend on the lift nor on the representative of the class of
+$`\gamma`: two boundary lifts of homotopic loops are joined by a lift of the homotopy that stays at
+$`e` at time $`0` and over the boundary of $`I^N`
+({name}`TauCeti.TopCat.exists_lift_homotopy_of_mem_serreFibrations`, applied with time reversed),
+and at time $`1` this lift is a homotopy of the end loops
+({forward}`TauCeti.TopCat.IsBoundaryLift.homotopic_endLoop`). This defines
+{forward}`TauCeti.TopCat.fibrationBoundary`, characterized by
+{forward}`TauCeti.TopCat.fibrationBoundary_mk` for every boundary lift.
 
 The boundary map is natural for maps of Serre fibrations, that is, for commutative squares
-(`TauCeti.TopCat.fibrationBoundary_map`), also when the image of the base point is only
-propositionally the chosen point of the target (`TauCeti.TopCat.fibrationBoundary_map_of_eq`).
-For `n ≥ 1` it is a group homomorphism
-(`TauCeti.TopCat.fibrationBoundary_mul`, bundled as `TauCeti.TopCat.fibrationBoundaryHom`):
-concatenating two boundary lifts along a direction of `I^N` gives a boundary lift of the
-concatenated loops, in the order of Mathlib's `HomotopyGroup.mul_spec`.
+({forward}`TauCeti.TopCat.fibrationBoundary_map`), also when the image of the base point is only
+propositionally the chosen point of the target
+({forward}`TauCeti.TopCat.fibrationBoundary_map_of_eq`). For $`n \ge 1` it is a group homomorphism
+({forward}`TauCeti.TopCat.fibrationBoundary_mul`, bundled as
+{forward}`TauCeti.TopCat.fibrationBoundaryHom`): concatenating two boundary lifts along a direction
+of $`I^N` gives a boundary lift of the concatenated loops, in the order of Mathlib's
+{name}`HomotopyGroup.mul_spec`.
 
 ## Exactness
 
-* At `π_n(F, e)`: a boundary lift is a null-homotopy in `E` of its end loop; conversely a
-  null-homotopy in `E` of a loop in the fibre is a boundary lift of its projection
-  (`TauCeti.TopCat.mem_range_fibrationBoundary_iff`). At `π_0(F, e)` this says that a point of
-  the fibre is joined to `e` in `E` exactly when its class is a boundary
-  (`TauCeti.TopCat.joined_iff_mem_range_fibrationBoundary`). In degree one the boundary map is
-  the orbit map of the path component of `e` for the monodromy action of `π_1(B, b)` on the path
-  components of the fibre (`TauCeti.TopCat.fibrationBoundary_eq_fiberMonodromy`), whose orbits
-  and stabilisers refine this exactness, in `TauCeti.Topology.Homotopy.Lifting.Monodromy`.
-* At `π_n(E, e)`: a null-homotopy in `B` of the projection of a loop in `E` lifts, relative to the
-  boundary, to a homotopy in `E` from that loop to a loop in the fibre
-  (`TauCeti.TopCat.mem_range_homotopyGroupMap_fiberι_iff`).
-* At `π_{n+1}(B, b)`: a cube in `E` is a boundary lift of its projection, with constant end; and
+* At $`\pi_n(F, e)`: a boundary lift is a null-homotopy in $`E` of its end loop; conversely a
+  null-homotopy in $`E` of a loop in the fibre is a boundary lift of its projection
+  ({forward}`TauCeti.TopCat.mem_range_fibrationBoundary_iff`). At $`\pi_0(F, e)` this says that a
+  point of the fibre is joined to $`e` in $`E` exactly when its class is a boundary
+  ({forward}`TauCeti.TopCat.joined_iff_mem_range_fibrationBoundary`). In degree one the boundary map
+  is the orbit map of the path component of $`e` for the monodromy action of $`\pi_1(B, b)` on the
+  path components of the fibre ({forward}`TauCeti.TopCat.fibrationBoundary_eq_fiberMonodromy`),
+  whose orbits and stabilisers refine this exactness, in
+  {module}`TauCeti.Topology.Homotopy.Lifting.Monodromy`.
+* At $`\pi_n(E, e)`: a null-homotopy in $`B` of the projection of a loop in $`E` lifts, relative to
+  the boundary, to a homotopy in $`E` from that loop to a loop in the fibre
+  ({forward}`TauCeti.TopCat.mem_range_homotopyGroupMap_fiberι_iff`).
+* At $`\pi_{n+1}(B, b)`: a cube in $`E` is a boundary lift of its projection, with constant end; and
   if the end of a boundary lift is null-homotopic in the fibre, then the lift followed by that
-  null-homotopy is a cube in `E` whose projection is homotopic to the original cube
-  (`TauCeti.TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundary_eq`).
+  null-homotopy is a cube in $`E` whose projection is homotopic to the original cube
+  ({forward}`TauCeti.TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundary_eq`).
 
-In particular, if `π_n(F, e)` is trivial, then `p` induces a surjection
-`π_{n+1}(E, e) → π_{n+1}(B, b)` (`TauCeti.TopCat.surjective_homotopyGroupMap_of_subsingleton`),
-so `π_{n+1}(E, e)` is nontrivial whenever `π_{n+1}(B, b)` is
-(`TauCeti.TopCat.nontrivial_homotopyGroup_of_mem_serreFibrations`), and for `n ≥ 1` an injection
-`π_n(E, e) → π_n(B, b)` (`TauCeti.TopCat.injective_homotopyGroupMap_of_subsingleton`).
+In particular, if $`\pi_n(F, e)` is trivial, then $`p` induces a surjection
+$`\pi_{n+1}(E, e) \to \pi_{n+1}(B, b)`
+({forward}`TauCeti.TopCat.surjective_homotopyGroupMap_of_subsingleton`), so $`\pi_{n+1}(E, e)` is
+nontrivial whenever $`\pi_{n+1}(B, b)` is
+({forward}`TauCeti.TopCat.nontrivial_homotopyGroup_of_mem_serreFibrations`), and for $`n \ge 1` an
+injection $`\pi_n(E, e) \to \pi_n(B, b)`
+({forward}`TauCeti.TopCat.injective_homotopyGroupMap_of_subsingleton`).
 
 When the total space has trivial homotopy groups, as for a path fibration, exactness makes the
 boundary map surjective with trivial kernel
-(`TauCeti.TopCat.surjective_fibrationBoundary_of_subsingleton`,
-`TauCeti.TopCat.fibrationBoundary_eq_const_iff_of_subsingleton`).
+({forward}`TauCeti.TopCat.surjective_fibrationBoundary_of_subsingleton`,
+{forward}`TauCeti.TopCat.fibrationBoundary_eq_const_iff_of_subsingleton`).
 
 ## The sequence read in a model of the fibre
 
-In applications the fibre is identified with a known space `F` by a homeomorphism
-`φ : p⁻¹(b) ≃ₜ F` sending `e` to a point `f₀`, and the fibre inclusion becomes a map `i : F → E`
-with `i (φ x) = x` on the fibre. The boundary map read in `F`,
-`TauCeti.TopCat.fibrationBoundaryOfHomeomorph`, then gives the exact sequence
+In applications the fibre is identified with a known space $`F` by a homeomorphism $`\varphi` from
+$`p^{-1}(b)` to $`F` sending $`e` to a point $`f_0`, and the fibre inclusion becomes a map
+$`i : F \to E` with $`i(\varphi(x)) = x` on the fibre. The boundary map read in $`F`,
+{forward}`TauCeti.TopCat.fibrationBoundaryOfHomeomorph`, then gives the exact sequence
 
-`π_{n+1}(E, e) → π_{n+1}(B, b) → π_n(F, f₀) → π_n(E, e) → π_n(B, b)`,
+$`\pi_{n+1}(E, e) \to \pi_{n+1}(B, b) \to \pi_n(F, f_0) \to \pi_n(E, e) \to \pi_n(B, b)`,
 
 with exactness at its three middle terms
-(`TauCeti.TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundaryOfHomeomorph_eq`,
-`TauCeti.TopCat.mem_range_fibrationBoundaryOfHomeomorph_iff` and
-`TauCeti.TopCat.mem_range_homotopyGroupMap_of_homeomorph_iff`).
+({forward}`TauCeti.TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundaryOfHomeomorph_eq`,
+{forward}`TauCeti.TopCat.mem_range_fibrationBoundaryOfHomeomorph_iff` and
+{forward}`TauCeti.TopCat.mem_range_homotopyGroupMap_of_homeomorph_iff`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 4.41 and its proof.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter IV.8.
+* A. Hatcher, _Algebraic Topology_, Theorem 4.41 and its proof.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter IV.8.
 -/
 
 public section
@@ -124,8 +134,8 @@ variable {E B : TopCat.{u}} {p : E ⟶ B} {b : B} {e : p.fiber b} {N : Type*}
 
 -- Not `simp`: `GenLoop.map_apply` rewrites the left-hand side first, and the result is closed by
 -- `TopCat.Hom.fiberι_apply`. Use it as an explicit rewrite.
-/-- A generalized loop in the fibre, pushed into `E` along the fibre inclusion, takes the values
-of the loop. -/
+/-- A generalized loop in the fibre, pushed into {lean}`E` along the fibre inclusion, takes the
+values of the loop. -/
 theorem _root_.GenLoop.map_fiberι_apply {x : E} (hx : p.fiberι b e = x)
     (β : Ω^ N (p.fiber b) e) (t : I^N) : GenLoop.map (p.fiberι b).hom hx β t = (β t).val :=
   (GenLoop.map_apply _ _ β t).trans (TopCat.Hom.fiberι_apply p b _)
@@ -133,29 +143,29 @@ theorem _root_.GenLoop.map_fiberι_apply {x : E} (hx : p.fiberι b e = x)
 /-! ### Boundary lifts -/
 
 variable (p e) in
-/-- A **boundary lift** of a generalized loop `γ : I^(Option N) → B` at `b`, read as a map
-`I × I^N → B`, is a lift `G : I × I^N → E` of it along `p` which is constant at `e` on the face
-`{0} × I^N` and over the boundary of `I^N`. Its end `G(1, ·)` lies in the fibre over `b`
-(`TauCeti.TopCat.IsBoundaryLift.endLoop`). -/
+/-- A *boundary lift* of a generalized loop {lean}`γ : I^(Option N) → B` at {lean}`b`, read as a map
+$`I \times I^N \to B`, is a lift $`G : I \times I^N \to E` of it along {lean}`p` which is constant
+at {lean}`e` on the face $`\{0\} \times I^N` and over the boundary of $`I^N`. Its end $`G(1, \cdot)`
+lies in the fibre over {lean}`b` ({forward}`TauCeti.TopCat.IsBoundaryLift.endLoop`). -/
 structure IsBoundaryLift (γ : Ω^ (Option N) B b) (G : C(I × I^N, E)) : Prop where
-  /-- The lift lies over the loop `γ`. -/
+  /-- The lift lies over the loop {lean}`γ`. -/
   proj_apply (y : I × I^N) : p (G y) = γ ((piOptionEquivProdHomeomorph fun _ => I).symm y)
-  /-- The lift starts at `e`. -/
+  /-- The lift starts at {lean}`e`. -/
   apply_zero (t : I^N) : G (0, t) = e.val
-  /-- The lift is stationary at `e` over the boundary of `I^N`. -/
+  /-- The lift is stationary at {lean}`e` over the boundary of $`I^N`. -/
   apply_of_mem_boundary (s : I) {t : I^N} (ht : t ∈ Cube.boundary N) : G (s, t) = e.val
 
 namespace IsBoundaryLift
 
 variable {γ : Ω^ (Option N) B b} {G : C(I × I^N, E)}
 
-/-- The end of a boundary lift lies in the fibre over `b`. -/
+/-- The end of a boundary lift lies in the fibre over {lean}`b`. -/
 theorem proj_apply_one (hG : IsBoundaryLift p e γ G) (t : I^N) : p (G (1, t)) = b :=
   (hG.proj_apply _).trans
     (GenLoop.apply_symm_of_mem_prodBoundary γ (Cube.mk_mem_prodBoundary (.inl rfl)))
 
-/-- The end `G(1, ·)` of a boundary lift, a generalized loop at `e` in the fibre of `p` over
-`b`. -/
+/-- The end $`G(1, \cdot)` of a boundary lift, a generalized loop at {lean}`e` in the fibre of
+{lean}`p` over {lean}`b`. -/
 def endLoop (hG : IsBoundaryLift p e γ G) : Ω^ N (p.fiber b) e :=
   ⟨⟨fun t => ⟨G (1, t), hG.proj_apply_one t⟩, by fun_prop⟩, fun _ ht =>
     Subtype.ext (hG.apply_of_mem_boundary 1 ht)⟩
@@ -165,7 +175,7 @@ theorem endLoop_apply_coe (hG : IsBoundaryLift p e γ G) (t : I^N) :
     (hG.endLoop t).val = G (1, t) :=
   (rfl)
 
-/-- The end loop of a boundary lift is null-homotopic in `E`. -/
+/-- The end loop of a boundary lift is null-homotopic in {lean}`E`. -/
 theorem homotopic_map_endLoop_const (hG : IsBoundaryLift p e γ G) :
     GenLoop.Homotopic (GenLoop.map (p.fiberι b).hom (TopCat.Hom.fiberι_apply p b e) hG.endLoop)
       GenLoop.const :=
@@ -192,7 +202,7 @@ theorem exists_isBoundaryLift (hp : serreFibrations p) [Finite N] (e : p.fiber b
   exact ⟨G, ⟨fun y => congrFun hG y, fun t => hGf ⟨(0, t), zero_mem_cylinderExtensionDomain t⟩,
     fun s t ht => hGf ⟨(s, t), mem_cylinderExtensionDomain_iff.2 (Or.inr ht)⟩⟩⟩
 
-/-- **Independence of the boundary lift.** Boundary lifts of homotopic generalized loops have
+/-- *Independence of the boundary lift.* Boundary lifts of homotopic generalized loops have
 homotopic end loops in the fibre. -/
 theorem IsBoundaryLift.homotopic_endLoop (hp : serreFibrations p) [Finite N]
     {γ γ' : Ω^ (Option N) B b} (h : GenLoop.Homotopic γ γ') {G G' : C(I × I^N, E)}
@@ -228,16 +238,17 @@ theorem IsBoundaryLift.homotopic_endLoop (hp : serreFibrations p) [Finite N]
 
 /-! ### The boundary map -/
 
-/-- The **boundary map** `∂ : π_{n+1}(B, b) → π_n(F, e)` of a Serre fibration `p`, where `F` is
-the fibre of `p` over `b` and `n` is the cardinality of `N`: the class of a generalized loop `γ`
-goes to the class of the end loop of any boundary lift of `γ`
-(`TauCeti.TopCat.fibrationBoundary_mk`). -/
+/-- The *boundary map* $`\partial : \pi_{n+1}(B, b) \to \pi_n(F, e)` of a Serre fibration {lean}`p`,
+where $`F` is the fibre of {lean}`p` over {lean}`b` and $`n` is the cardinality of {lean}`N`: the
+class of a generalized loop $`\gamma` goes to the class of the end loop of any boundary lift of
+$`\gamma` ({forward}`TauCeti.TopCat.fibrationBoundary_mk`). -/
 def fibrationBoundary (hp : serreFibrations p) [Finite N] (e : p.fiber b) :
     HomotopyGroup (Option N) B b → HomotopyGroup N (p.fiber b) e :=
   Quotient.lift (fun γ => ⟦(exists_isBoundaryLift hp e γ).choose_spec.endLoop⟧) fun _ _ h =>
     Quotient.sound (IsBoundaryLift.homotopic_endLoop hp h _ _)
 
-/-- The boundary of the class of `γ` is the class of the end loop of any boundary lift of `γ`. -/
+/-- The boundary of the class of {lean}`γ` is the class of the end loop of any boundary lift of
+{lean}`γ`. -/
 theorem fibrationBoundary_mk (hp : serreFibrations p) [Finite N] {γ : Ω^ (Option N) B b}
     {G : C(I × I^N, E)} (hG : IsBoundaryLift p e γ G) :
     fibrationBoundary hp e ⟦γ⟧ = ⟦hG.endLoop⟧ :=
@@ -254,9 +265,9 @@ theorem fibrationBoundary_const (hp : serreFibrations p) [Finite N] :
   rw [fibrationBoundary_mk hp hG]
   exact congrArg _ (GenLoop.ext _ _ fun t => Subtype.ext (hG.endLoop_apply_coe t))
 
-/-- **Naturality of the boundary map.** A map of Serre fibrations, that is, a commutative square
-from `p` to `p'`, intertwines their boundary maps with the induced maps on the bases and on the
-fibres. -/
+/-- *Naturality of the boundary map.* A map of Serre fibrations, that is, a commutative square from
+{lean}`p` to {lean}`p'`, intertwines their boundary maps with the induced maps on the bases and on
+the fibres. -/
 theorem fibrationBoundary_map {E' B' : TopCat.{u}} {p' : E' ⟶ B'} {f : E ⟶ E'} {g : B ⟶ B'}
     (sq : CommSq f p p' g) (hp : serreFibrations p) (hp' : serreFibrations p') [Finite N]
     (a : HomotopyGroup (Option N) B b) :
@@ -279,10 +290,10 @@ theorem fibrationBoundary_map {E' B' : TopCat.{u}} {p' : E' ⟶ B'} {f : E ⟶ E
   rw [hfG.endLoop_apply_coe, ContinuousMap.comp_apply, GenLoop.map_apply]
   exact (CommSq.fiberMap_apply_coe sq b (hG.endLoop t)).symm
 
-/-- **Naturality of the boundary map, at a prescribed image point.** The form of
-`TauCeti.TopCat.fibrationBoundary_map` for a base point `b'` of `B'` that is only propositionally
-the image `g b`, and for any map of fibres `φ : p⁻¹(b) → p'⁻¹(b')` given on underlying points by
-the top of the square. -/
+/-- *Naturality of the boundary map, at a prescribed image point.* The form of
+{name}`TauCeti.TopCat.fibrationBoundary_map` for a base point {lean}`b'` of {lean}`B'` that is only
+propositionally the image {lean}`g b`, and for any map of fibres
+$`\varphi : p^{-1}(b) \to p'^{-1}(b')` given on underlying points by the top of the square. -/
 theorem fibrationBoundary_map_of_eq {E' B' : TopCat.{u}} {p' : E' ⟶ B'} {f : E ⟶ E'}
     {g : B ⟶ B'} (sq : CommSq f p p' g) (hp : serreFibrations p) (hp' : serreFibrations p')
     [Finite N] {b' : B'} (hb : g b = b') {e' : p'.fiber b'} (φ : C(p.fiber b, p'.fiber b'))
@@ -300,8 +311,8 @@ section Group
 
 variable [DecidableEq N]
 
-/-- **The boundary map is multiplicative.** For `n ≥ 1`, the boundary of a product in
-`π_{n+1}(B, b)` is the product of the boundaries in `π_n(F, e)`. -/
+/-- *The boundary map is multiplicative.* For $`n \ge 1`, the boundary of a product in
+$`\pi_{n+1}(B, b)` is the product of the boundaries in $`\pi_n(F, e)`. -/
 theorem fibrationBoundary_mul (hp : serreFibrations p) [Finite N] [Nonempty N]
     (a a' : HomotopyGroup (Option N) B b) :
     fibrationBoundary hp e (a * a') = fibrationBoundary hp e a * fibrationBoundary hp e a' := by
@@ -359,8 +370,8 @@ theorem fibrationBoundary_mul (hp : serreFibrations p) [Finite N] [Nonempty N]
   simp only [HomotopyGroup.mul_spec (i := some j), HomotopyGroup.mul_spec (i := j)]
   rw [fibrationBoundary_mk hp hGc, hend]
 
-/-- For `n ≥ 1`, the boundary map `π_{n+1}(B, b) → π_n(F, e)` of a Serre fibration as a group
-homomorphism. -/
+/-- For $`n \ge 1`, the boundary map $`\pi_{n+1}(B, b) \to \pi_n(F, e)` of a Serre fibration as a
+group homomorphism. -/
 def fibrationBoundaryHom (hp : serreFibrations p) [Finite N] [Nonempty N] (e : p.fiber b) :
     HomotopyGroup (Option N) B b →* HomotopyGroup N (p.fiber b) e :=
   MonoidHom.mk' (fibrationBoundary hp e) (fibrationBoundary_mul hp)
@@ -374,8 +385,8 @@ end Group
 
 /-! ### Exactness -/
 
-/-- **Exactness at `π_n(F, e)`.** A class of the fibre is a boundary exactly when it becomes
-trivial in `π_n(E, e)`. -/
+/-- *Exactness at $`\pi_n(F, e)`.* A class of the fibre is a boundary exactly when it becomes
+trivial in $`\pi_n(E, e)`. -/
 theorem mem_range_fibrationBoundary_iff (hp : serreFibrations p) [Finite N]
     {a : HomotopyGroup N (p.fiber b) e} :
     a ∈ range (fibrationBoundary hp e) ↔
@@ -416,8 +427,9 @@ theorem mem_range_fibrationBoundary_iff (hp : serreFibrations p) [Finite N]
     congr 1
     exact GenLoop.ext _ _ fun t => Subtype.ext (hG1 t)
 
-/-- **Exactness at `π_0(F, e)`, in terms of points.** A point `y` of the fibre is joined to `e`
-in `E` exactly when the class of the zero-dimensional generalized loop at `y` is a boundary. -/
+/-- *Exactness at $`\pi_0(F, e)`, in terms of points.* A point {lean}`y` of the fibre is joined to
+{lean}`e` in {lean}`E` exactly when the class of the zero-dimensional generalized loop at {lean}`y`
+is a boundary. -/
 theorem joined_iff_mem_range_fibrationBoundary (hp : serreFibrations p) (y : p.fiber b) :
     Joined e.val y.val ↔ (⟦(genLoopHomeoOfIsEmpty (Fin 0) e).symm y⟧ :
       HomotopyGroup (Fin 0) (p.fiber b) e) ∈ range (fibrationBoundary hp e) := by
@@ -429,10 +441,11 @@ theorem joined_iff_mem_range_fibrationBoundary (hp : serreFibrations p) (y : p.f
     GenLoop.const_apply]
   exact ⟨Joined.symm, Joined.symm⟩
 
-/-- **The boundary map `π_1(B, b) → π_0(F, e)` is the orbit map of the path component of `e`.**
-Read through the identifications of `π_1` with the fundamental group and of `π_0` with the path
-components, the boundary map sends a loop class `a` to the monodromy of `a` applied to the path
-component of `e` (`TauCeti.HasHomotopyLiftingProperty.fiberMonodromy`). -/
+/-- *The boundary map $`\pi_1(B, b) \to \pi_0(F, e)` is the orbit map of the path component of
+{lean}`e`.* Read through the identifications of $`\pi_1` with the fundamental group and of $`\pi_0`
+with the path components, the boundary map sends a loop class {lean}`a` to the monodromy of
+{lean}`a` applied to the path component of {lean}`e`
+({name}`TauCeti.HasHomotopyLiftingProperty.fiberMonodromy`). -/
 theorem fibrationBoundary_eq_fiberMonodromy (hp : serreFibrations p)
     (a : HomotopyGroup (Option (Fin 0)) B b) :
     HomotopyGroup.pi0EquivZerothHomotopy (fibrationBoundary hp e a) =
@@ -450,8 +463,8 @@ theorem fibrationBoundary_eq_fiberMonodromy (hp : serreFibrations p)
   | none => exact piOptionEquivProdHomeomorph_symm_apply_none _ _
   | some i => exact i.elim0
 
-/-- **Exactness at `π_n(E, e)`.** A class of the total space comes from the fibre exactly when it
-becomes trivial in `π_n(B, b)`. -/
+/-- *Exactness at $`\pi_n(E, e)`.* A class of the total space comes from the fibre exactly when it
+becomes trivial in $`\pi_n(B, b)`. -/
 theorem mem_range_homotopyGroupMap_fiberι_iff (hp : serreFibrations p) [Finite N]
     {a : HomotopyGroup N E e.val} :
     a ∈ range (HomotopyGroup.map (p.fiberι b).hom (TopCat.Hom.fiberι_apply p b e)) ↔
@@ -489,9 +502,9 @@ theorem mem_range_homotopyGroupMap_fiberι_iff (hp : serreFibrations p) [Finite 
       (fun t => (GenLoop.map_fiberι_apply _ β t).symm)
       fun s t ht => hLb s ht
 
-/-- Following a boundary lift `G` by a null-homotopy `K` of its end loop in the fibre gives a
-cube `D` in `E` (read as a map `I × I^N → E`, running `G` and then `K` at double speed) which is
-constant at `e` over the boundary of `I × I^N`. -/
+/-- Following a boundary lift {lean}`G` by a null-homotopy {lean}`K` of its end loop in the fibre
+gives a cube $`D` in {lean}`E` (read as a map $`I \times I^N \to E`, running {lean}`G` and then
+{lean}`K` at double speed) which is constant at {lean}`e` over the boundary of $`I \times I^N`. -/
 private theorem exists_loop_following_lift {γ : Ω^ (Option N) B b} {G : C(I × I^N, E)}
     (hG : IsBoundaryLift p e γ G)
     (K : ContinuousMap.HomotopyRel hG.endLoop.val (GenLoop.const : Ω^ N (p.fiber b) e).val
@@ -526,7 +539,7 @@ private theorem exists_loop_following_lift {γ : Ω^ (Option N) B b} {G : C(I ×
         exact congrArg Subtype.val (GenLoop.boundary hG.endLoop t ht)
   exact ⟨D, hD_apply, hD⟩
 
-/-- **Exactness at `π_{n+1}(B, b)`.** A class of the base comes from the total space exactly when
+/-- *Exactness at $`\pi_{n+1}(B, b)`.* A class of the base comes from the total space exactly when
 its boundary is trivial. -/
 theorem mem_range_homotopyGroupMap_iff_fibrationBoundary_eq (hp : serreFibrations p) [Finite N]
     {a : HomotopyGroup (Option N) B b} :
@@ -579,17 +592,18 @@ theorem mem_range_homotopyGroupMap_iff_fibrationBoundary_eq (hp : serreFibration
 
 /-! ### Fibres with a vanishing homotopy group -/
 
-/-- If `π_n(F, e)` is trivial, then every class of `π_{n+1}(B, b)` comes from the total space. -/
+/-- If $`\pi_n(F, e)` is trivial, then every class of $`\pi_{n+1}(B, b)` comes from the total space.
+-/
 theorem surjective_homotopyGroupMap_of_subsingleton (hp : serreFibrations p) [Finite N]
     [Subsingleton (HomotopyGroup N (p.fiber b) e)] :
     Function.Surjective
       (HomotopyGroup.map (N := Option N) p.hom (Set.mem_singleton_iff.1 e.property)) := fun _ ↦
   (mem_range_homotopyGroupMap_iff_fibrationBoundary_eq hp).2 (Subsingleton.elim _ _)
 
-/-- **A fibre with trivial `π_{n+1}` keeps `π_{n+2}` of the base.** If `π_{n+1}(F, e)` is trivial
-and `π_{n+2}(B, b)` is nontrivial, then so is `π_{n+2}(E, e)`: by exactness of
-`π_{n+2}(E) → π_{n+2}(B) → π_{n+1}(F)`, the projection maps `π_{n+2}(E, e)` onto
-`π_{n+2}(B, b)`. -/
+/-- *A fibre with trivial $`\pi_{n+1}` keeps $`\pi_{n+2}` of the base.* If $`\pi_{n+1}(F, e)` is
+trivial and $`\pi_{n+2}(B, b)` is nontrivial, then so is $`\pi_{n+2}(E, e)`: by exactness of
+$`\pi_{n+2}(E) \to \pi_{n+2}(B) \to \pi_{n+1}(F)`, the projection maps $`\pi_{n+2}(E, e)` onto
+$`\pi_{n+2}(B, b)`. -/
 theorem nontrivial_homotopyGroup_of_mem_serreFibrations {n : ℕ} (hp : serreFibrations p)
     [Subsingleton (π_ (n + 1) (p.fiber b) e)] [Nontrivial (π_ (n + 2) B b)] :
     Nontrivial (π_ (n + 2) E e.val) := by
@@ -600,8 +614,8 @@ theorem nontrivial_homotopyGroup_of_mem_serreFibrations {n : ℕ} (hp : serreFib
   have := (surjective_homotopyGroupMap_of_subsingleton (N := Fin (n + 1)) hp (e := e)).nontrivial
   exact (HomotopyGroup.congrEquiv c).nontrivial
 
-/-- For `n ≥ 1`, if `π_n(F, e)` is trivial, then `p` induces an injection
-`π_n(E, e) → π_n(B, b)`. -/
+/-- For $`n \ge 1`, if $`\pi_n(F, e)` is trivial, then {lean}`p` induces an injection
+$`\pi_n(E, e) \to \pi_n(B, b)`. -/
 theorem injective_homotopyGroupMap_of_subsingleton (hp : serreFibrations p) [Finite N]
     [Nonempty N] [Subsingleton (HomotopyGroup N (p.fiber b) e)] :
     Function.Injective (HomotopyGroup.map (N := N) p.hom (Set.mem_singleton_iff.1 e.property)) := by
@@ -620,10 +634,10 @@ section Model
 variable {F : Type*} [TopologicalSpace F] {f₀ : F}
 
 variable (N) in
-/-- The **boundary map** `π_{n+1}(B, b) → π_n(F, f₀)` of a Serre fibration `p`, read in a space
-`F` through a homeomorphism `φ` from the fibre of `p` over `b` to `F` sending `e` to `f₀`: the
-boundary map `TauCeti.TopCat.fibrationBoundary` followed by the identification of homotopy groups
-induced by `φ`. -/
+/-- The *boundary map* $`\pi_{n+1}(B, b) \to \pi_n(F, f_0)` of a Serre fibration {lean}`p`, read in
+a space {lean}`F` through a homeomorphism {lean}`φ` from the fibre of {lean}`p` over {lean}`b` to
+{lean}`F` sending {lean}`e` to {lean}`f₀`: the boundary map {name}`TauCeti.TopCat.fibrationBoundary`
+followed by the identification of homotopy groups induced by {lean}`φ`. -/
 def fibrationBoundaryOfHomeomorph (hp : serreFibrations p) (φ : p.fiber b ≃ₜ F) (hφ : φ e = f₀)
     [Finite N] : HomotopyGroup (Option N) B b → HomotopyGroup N F f₀ :=
   HomotopyGroup.homeomorphEquivOfEq φ hφ ∘ fibrationBoundary hp e
@@ -634,7 +648,7 @@ theorem fibrationBoundaryOfHomeomorph_apply (hp : serreFibrations p) (φ : p.fib
       HomotopyGroup.homeomorphEquivOfEq φ hφ (fibrationBoundary hp e a) :=
   (rfl)
 
-/-- The boundary map read in `F` sends the class of the constant loop to the class of the
+/-- The boundary map read in {lean}`F` sends the class of the constant loop to the class of the
 constant loop. -/
 @[simp]
 theorem fibrationBoundaryOfHomeomorph_const (hp : serreFibrations p) (φ : p.fiber b ≃ₜ F)
@@ -648,7 +662,7 @@ section Group
 
 variable [DecidableEq N]
 
-/-- For `n ≥ 1`, the boundary map read in `F` is multiplicative. -/
+/-- For $`n \ge 1`, the boundary map read in {lean}`F` is multiplicative. -/
 theorem fibrationBoundaryOfHomeomorph_mul (hp : serreFibrations p) (φ : p.fiber b ≃ₜ F)
     (hφ : φ e = f₀) [Finite N] [Nonempty N] (a a' : HomotopyGroup (Option N) B b) :
     fibrationBoundaryOfHomeomorph N hp φ hφ (a * a') =
@@ -658,8 +672,8 @@ theorem fibrationBoundaryOfHomeomorph_mul (hp : serreFibrations p) (φ : p.fiber
   exact HomotopyGroup.map_mul _ _ _ _
 
 variable (N) in
-/-- For `n ≥ 1`, the boundary map `π_{n+1}(B, b) → π_n(F, f₀)` read in `F`, as a group
-homomorphism. -/
+/-- For $`n \ge 1`, the boundary map $`\pi_{n+1}(B, b) \to \pi_n(F, f_0)` read in {lean}`F`, as a
+group homomorphism. -/
 def fibrationBoundaryOfHomeomorphHom (hp : serreFibrations p) (φ : p.fiber b ≃ₜ F)
     (hφ : φ e = f₀) [Finite N] [Nonempty N] :
     HomotopyGroup (Option N) B b →* HomotopyGroup N F f₀ :=
@@ -674,8 +688,8 @@ theorem coe_fibrationBoundaryOfHomeomorphHom (hp : serreFibrations p) (φ : p.fi
 
 end Group
 
-/-- The inverse of the identification induced by `φ`, followed by the fibre inclusion, is the map
-induced by `i`. -/
+/-- The inverse of the identification induced by {lean}`φ`, followed by the fibre inclusion, is the
+map induced by {lean}`i`. -/
 private theorem map_fiberι_homeomorphEquivOfEq_symm {φ : p.fiber b ≃ₜ F} (hφ : φ e = f₀)
     {i : C(F, E)} (hi : ∀ y, i y = (φ.symm y).val) (hi₀ : i f₀ = e.val)
     (c : HomotopyGroup N F f₀) :
@@ -685,8 +699,8 @@ private theorem map_fiberι_homeomorphEquivOfEq_symm {φ : p.fiber b ≃ₜ F} (
   exact HomotopyGroup.map_congr
     (ContinuousMap.ext fun y : F ↦ (TopCat.Hom.fiberι_apply p b (φ.symm y)).trans (hi y).symm) _ _ c
 
-/-- **Exactness at `π_{n+1}(B, b)`, read in `F`.** A class of the base comes from the total space
-exactly when its boundary in `π_n(F, f₀)` is trivial. -/
+/-- *Exactness at $`\pi_{n+1}(B, b)`, read in {lean}`F`.* A class of the base comes from the total
+space exactly when its boundary in $`\pi_n(F, f_0)` is trivial. -/
 theorem mem_range_homotopyGroupMap_iff_fibrationBoundaryOfHomeomorph_eq (hp : serreFibrations p)
     {φ : p.fiber b ≃ₜ F} (hφ : φ e = f₀) [Finite N] {a : HomotopyGroup (Option N) B b} :
     a ∈ range (HomotopyGroup.map p.hom (Set.mem_singleton_iff.1 e.property)) ↔
@@ -695,9 +709,9 @@ theorem mem_range_homotopyGroupMap_iff_fibrationBoundaryOfHomeomorph_eq (hp : se
     ((HomotopyGroup.homeomorphEquivOfEq φ hφ).injective.eq_iff'
       (HomotopyGroup.homeomorphEquivOfEq_mk_const φ hφ)).symm
 
-/-- **Exactness at `π_n(F, f₀)`.** A class of `π_n(F, f₀)` is a boundary exactly when it becomes
-trivial in `π_n(E, e)` under a map `i : F → E` that agrees with the fibre inclusion through
-`φ`. -/
+/-- *Exactness at $`\pi_n(F, f_0)`.* A class of $`\pi_n(F, f_0)` is a boundary exactly when it
+becomes trivial in $`\pi_n(E, e)` under a map $`i : F \to E` that agrees with the fibre inclusion
+through {lean}`φ`. -/
 theorem mem_range_fibrationBoundaryOfHomeomorph_iff (hp : serreFibrations p)
     {φ : p.fiber b ≃ₜ F} (hφ : φ e = f₀) [Finite N] {i : C(F, E)}
     (hi : ∀ y, i y = (φ.symm y).val) (hi₀ : i f₀ = e.val) {c : HomotopyGroup N F f₀} :
@@ -707,9 +721,9 @@ theorem mem_range_fibrationBoundaryOfHomeomorph_iff (hp : serreFibrations p)
     ← map_fiberι_homeomorphEquivOfEq_symm hφ hi hi₀]
   exact mem_range_fibrationBoundary_iff hp
 
-/-- **Exactness at `π_n(E, e)`, read in `F`.** A class of the total space comes from `F` under a map
-`i : F → E` that agrees with the fibre inclusion through `φ` exactly when it becomes trivial in
-`π_n(B, b)`. -/
+/-- *Exactness at $`\pi_n(E, e)`, read in {lean}`F`.* A class of the total space comes from
+{lean}`F` under a map $`i : F \to E` that agrees with the fibre inclusion through {lean}`φ` exactly
+when it becomes trivial in $`\pi_n(B, b)`. -/
 theorem mem_range_homotopyGroupMap_of_homeomorph_iff (hp : serreFibrations p)
     {φ : p.fiber b ≃ₜ F} (hφ : φ e = f₀) [Finite N] {i : C(F, E)}
     (hi : ∀ y, i y = (φ.symm y).val) (hi₀ : i f₀ = e.val) {d : HomotopyGroup N E e.val} :
@@ -727,8 +741,8 @@ end Model
 
 /-! ### Fibrations with a weakly contractible total space -/
 
-/-- If the homotopy group `π_{n+1}(E, e)` of the total space of a Serre fibration is trivial, then
-a class of `π_{n+1}(B, b)` has trivial boundary only if it is trivial itself. -/
+/-- If the homotopy group $`\pi_{n+1}(E, e)` of the total space of a Serre fibration is trivial,
+then a class of $`\pi_{n+1}(B, b)` has trivial boundary only if it is trivial itself. -/
 theorem fibrationBoundary_eq_const_iff_of_subsingleton (hp : serreFibrations p) [Finite N]
     [Subsingleton (HomotopyGroup (Option N) E e.val)] {a : HomotopyGroup (Option N) B b} :
     fibrationBoundary hp e a = ⟦GenLoop.const⟧ ↔ a = ⟦GenLoop.const⟧ := by
@@ -737,8 +751,8 @@ theorem fibrationBoundary_eq_const_iff_of_subsingleton (hp : serreFibrations p) 
   · rw [← hc, Subsingleton.elim c ⟦GenLoop.const⟧, HomotopyGroup.map_mk, GenLoop.map_const]
   · rw [h, HomotopyGroup.map_mk, GenLoop.map_const]
 
-/-- If the homotopy group `π_n(E, e)` of the total space of a Serre fibration is trivial, then the
-boundary map `π_{n+1}(B, b) → π_n(F, e)` is surjective. -/
+/-- If the homotopy group $`\pi_n(E, e)` of the total space of a Serre fibration is trivial, then
+the boundary map $`\pi_{n+1}(B, b) \to \pi_n(F, e)` is surjective. -/
 theorem surjective_fibrationBoundary_of_subsingleton (hp : serreFibrations p) [Finite N]
     [Subsingleton (HomotopyGroup N E e.val)] :
     Function.Surjective (fibrationBoundary hp e (N := N)) := fun _ ↦

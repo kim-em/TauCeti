@@ -8,23 +8,26 @@ module
 public import TauCeti.Topology.Homotopy.Isotopy.PunctureRealization
 public import TauCeti.Topology.Homotopy.Isotopy.Extend
 public import TauCeti.Geometry.Manifold.Boundary.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizing permutations of interior points of a manifold with corners
 
-Let `M` be a preconnected Hausdorff charted space modelled with corners on a finite-dimensional
+Let $`M` be a preconnected Hausdorff charted space modelled with corners on a finite-dimensional
 real space of dimension greater than one, for instance a compact connected surface with boundary.
 Its interior is a preconnected manifold without boundary
-(`ModelWithCorners.isPreconnected_interior_of_finiteDimensional`,
-`ModelWithCorners.instChartedSpaceInterior`), so every permutation of a finite set of interior
+({name}`ModelWithCorners.isPreconnected_interior_of_finiteDimensional`,
+{name}`ModelWithCorners.instChartedSpaceInterior`), so every permutation of a finite set of interior
 points is realized there by a compactly supported ambient isotopy
-(`TauCeti.exists_ambientIsotopy_final_eq_perm`), which extends by the identity to `M`
-(`Topology.IsOpenEmbedding.exists_ambientIsotopy_extend`).
+({name}`TauCeti.exists_ambientIsotopy_final_eq_perm`), which extends by the identity to $`M`
+({name}`Topology.IsOpenEmbedding.exists_ambientIsotopy_extend`).
 
 ## Main results
 
-* `TauCeti.exists_ambientIsotopy_final_eq_perm_of_subset_interior`: every permutation of a finite
-  set of interior points of a preconnected Hausdorff manifold with corners of finite real
+* {forward}`TauCeti.exists_ambientIsotopy_final_eq_perm_of_subset_interior`: every permutation of a
+  finite set of interior points of a preconnected Hausdorff manifold with corners of finite real
   dimension greater than one is the end of an ambient isotopy which is the identity outside a
   compact subset of the interior.
 -/
@@ -35,11 +38,10 @@ open Set
 
 namespace TauCeti
 
-/-- **Realizing a permutation of finitely many interior points.** In a preconnected Hausdorff
-charted space modelled with corners on a finite-dimensional real space of dimension greater than
-one, every permutation of a finite set `P` of interior points is the restriction to `P` of the
-final map of an ambient isotopy which is the identity outside a compact subset of the
-interior. -/
+/-- *Realizing a permutation of finitely many interior points.* In a preconnected Hausdorff charted
+space modelled with corners on a finite-dimensional real space of dimension greater than one, every
+permutation of a finite set {lean}`P` of interior points is the restriction to {lean}`P` of the
+final map of an ambient isotopy which is the identity outside a compact subset of the interior. -/
 theorem exists_ambientIsotopy_final_eq_perm_of_subset_interior {E H M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [T2Space M] [ChartedSpace H M]

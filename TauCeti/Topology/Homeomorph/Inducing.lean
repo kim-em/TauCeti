@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting inducing maps along homeomorphisms
@@ -17,9 +20,9 @@ the source and an inducing map of every factor.
 
 ## Main results
 
-* `Homeomorph.isInducing_iff_of_homeomorph`: maps intertwined by a homeomorphism of the source
-  and an inducing map of the target are inducing simultaneously.
-* `Homeomorph.isInducing_pi_iff_of_homeomorph`: the same for maps into a product, with one
+* {forward}`Homeomorph.isInducing_iff_of_homeomorph`: maps intertwined by a homeomorphism of the
+  source and an inducing map of the target are inducing simultaneously.
+* {forward}`Homeomorph.isInducing_pi_iff_of_homeomorph`: the same for maps into a product, with one
   inducing map for every factor.
 -/
 

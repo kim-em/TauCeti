@@ -10,51 +10,56 @@ public import TauCeti.Analysis.Normed.Module.NegativeSubspace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.Connected
 public import TauCeti.LinearAlgebra.QuadraticForm.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The space of maximal negative definite subspaces of the Morse form is contractible
 
-On `ℝ^{r+q}` consider the quadratic form `Q(v) = -Σ_{i<r} v_i² + Σ_{j<q} v_{r+j}²`, the weighted
-sum of squares with weights `-1` on the first `r` coordinates and `1` on the others. This is the
-form in which a normalized Morse chart writes a function near a nondegenerate critical point `p`
-of Morse index `r`, `f = f(p) - Σ_{i<r} y_i² + Σ_{i≥r} y_i²`
-(`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart`), so it is half of the
-Hessian of `f` at `p` in those coordinates. By Sylvester's law of inertia its negative index is `r`
-(`QuadraticForm.sigNeg_weightedSumSquares_ite_lt`): the subspaces on which `Q` is negative
-definite have dimension at most `r`, and the maximal ones are the negative definite `r`-planes,
-the points of the set `TauCeti.finiteGrassmannian.negativePlanes r q` of the Grassmannian of
-`r`-planes of `ℝ^{r+q}`.
+On $`\mathbb{R}^{r+q}` consider the quadratic form
+$`Q(v) = -\Sigma_{i<r} v_i^2 + \Sigma_{j<q} v_{r+j}^2`, the weighted sum of squares with weights
+$`-1` on the first $`r` coordinates and $`1` on the others. This is the form in which a normalized
+Morse chart writes a function near a nondegenerate critical point $`p` of Morse index $`r`,
+$`f = f(p) - \Sigma_{i<r} y_i^2 + \Sigma_{i\ge r} y_i^2`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.NormalizedChart")}`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart`),
+so it is half of the Hessian of $`f` at $`p` in those coordinates. By Sylvester's law of inertia its
+negative index is $`r` ({name}`QuadraticForm.sigNeg_weightedSumSquares_ite_lt`): the subspaces on
+which $`Q` is negative definite have dimension at most $`r`, and the maximal ones are the negative
+definite $`r`-planes, the points of the set
+{forward_lean}`TauCeti.finiteGrassmannian.negativePlanes r q` of the Grassmannian of $`r`-planes of
+$`\mathbb{R}^{r+q}`.
 
-In the graph coordinates of the Grassmannian (`TauCeti.finiteGrassmannian.graph`), the negative
-definite `r`-planes are exactly the graphs of `x ↦ x ᵥ* A` for the matrices `A` which strictly
-shorten every nonzero vector for the Euclidean norm, `Σ_j (x ᵥ* A)_j² < Σ_i x_i²` for `x ≠ 0`
-(`TauCeti.finiteGrassmannian.negativePlanes_eq_image_graph`). Both facts come from the normed
-graph-coordinate API: in the Euclidean block coordinates `ℝ^{r+q} ≃ ℝ^r × ℝ^q` the negative
-definite planes are the full-dimensional `Submodule.IsSplitNegative` subspaces, which are the
-graphs of the operators of norm less than one
-(`Submodule.IsSplitNegative.exists_eq_graph_of_finrank_eq`,
-`ContinuousLinearMap.opNorm_lt_one_iff_isSplitNegative_graph`). Since graph coordinates are a
-topological embedding, the space of maximal negative definite subspaces is homeomorphic to the
-open unit ball of `ℝ^r →L[ℝ] ℝ^q`, hence contractible
-(`TauCeti.finiteGrassmannian.contractibleSpace_negativePlanes`), and in particular path
-connected. This is the connectedness through which the orientations that two Morse charts induce
-on their negative subspaces are compared: along a path of negative frames, the orientation
-relative to the negative coordinate block is constant
-(`ContinuousLinearMap.det_fst_comp_pos_iff_of_norm_snd_lt`).
+In the graph coordinates of the Grassmannian ({name}`TauCeti.finiteGrassmannian.graph`), the
+negative definite $`r`-planes are exactly the graphs of $`x \mapsto x A` for the matrices $`A` which
+strictly shorten every nonzero vector for the Euclidean norm, $`\Sigma_j (x A)_j^2 < \Sigma_i x_i^2`
+for $`x \ne 0` ({forward}`TauCeti.finiteGrassmannian.negativePlanes_eq_image_graph`). Both facts
+come from the normed graph-coordinate API: in the Euclidean block coordinates
+$`\mathbb{R}^{r+q} \simeq \mathbb{R}^r \times \mathbb{R}^q` the negative definite planes are the
+full-dimensional {name}`Submodule.IsSplitNegative` subspaces, which are the graphs of the operators
+of norm less than one ({name}`Submodule.IsSplitNegative.exists_eq_graph_of_finrank_eq`,
+{name}`ContinuousLinearMap.opNorm_lt_one_iff_isSplitNegative_graph`). Since graph coordinates are a
+topological embedding, the space of maximal negative definite subspaces is homeomorphic to the open
+unit ball of the space of continuous linear maps $`\mathbb{R}^r \to \mathbb{R}^q`,
+hence contractible ({forward}`TauCeti.finiteGrassmannian.contractibleSpace_negativePlanes`), and in
+particular path connected. This is the connectedness through which the orientations that two Morse
+charts induce on their negative subspaces are compared: along a path of negative frames, the
+orientation relative to the negative coordinate block is constant
+({name}`ContinuousLinearMap.det_fst_comp_pos_iff_of_norm_snd_lt`).
 
 ## Main results
 
-* `TauCeti.finiteGrassmannian.negativePlanes`: the `r`-planes of `ℝ^{r+q}` on which `Q` is
-  negative definite.
-* `TauCeti.finiteGrassmannian.mem_negativePlanes`: membership, written out in coordinates.
-* `TauCeti.finiteGrassmannian.negativePlanes_eq_image_graph`: in graph coordinates, the negative
-  definite `r`-planes are the graphs of the strict contractions.
-* `TauCeti.finiteGrassmannian.contractibleSpace_negativePlanes`: the space of negative definite
-  `r`-planes is contractible.
+* {forward}`TauCeti.finiteGrassmannian.negativePlanes`: the $`r`-planes of $`\mathbb{R}^{r+q}` on
+  which $`Q` is negative definite.
+* {forward}`TauCeti.finiteGrassmannian.mem_negativePlanes`: membership, written out in coordinates.
+* {forward}`TauCeti.finiteGrassmannian.negativePlanes_eq_image_graph`: in graph coordinates, the
+  negative definite $`r`-planes are the graphs of the strict contractions.
+* {forward}`TauCeti.finiteGrassmannian.contractibleSpace_negativePlanes`: the space of negative
+  definite $`r`-planes is contractible.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §3 (change of negative spaces in
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §3 (change of negative spaces in
   the comparison of Morse coordinates).
 -/
 
@@ -68,16 +73,16 @@ namespace finiteGrassmannian
 variable {r q : ℕ}
 
 variable (r q) in
-/-- The **negative definite `r`-planes** of `ℝ^{r+q}`: the `r`-planes on which the Morse normal
-form `Q(v) = -Σ_{i<r} v_i² + Σ_{j<q} v_{r+j}²` is negative definite. Since `Q` has negative index
-`r` (`QuadraticForm.sigNeg_weightedSumSquares_ite_lt`), these are its maximal negative definite
-subspaces. -/
+/-- The *negative definite {lean}`r`-planes* of $`\mathbb{R}^{r+q}`: the {lean}`r`-planes on which
+the Morse normal form $`Q(v) = -\Sigma_{i<r} v_i^2 + \Sigma_{j<q} v_{r+j}^2` is negative definite.
+Since $`Q` has negative index {lean}`r` ({name}`QuadraticForm.sigNeg_weightedSumSquares_ite_lt`),
+these are its maximal negative definite subspaces. -/
 def negativePlanes : Set (finiteGrassmannian ℝ r (r + q)) :=
   {V | ((-weightedSumSquares ℝ fun i : Fin (r + q) ↦ if i.val < r then (-1 : ℝ) else 1).restrict
     V.val).PosDef}
 
-/-- An `r`-plane is negative definite for `-Σ_{i<r} v_i² + Σ_{j<q} v_{r+j}²` exactly when every
-nonzero vector of it has its last block shorter than its first block. -/
+/-- An {lean}`r`-plane is negative definite for $`-\Sigma_{i<r} v_i^2 + \Sigma_{j<q} v_{r+j}^2`
+exactly when every nonzero vector of it has its last block shorter than its first block. -/
 @[simp]
 theorem mem_negativePlanes {V : finiteGrassmannian ℝ r (r + q)} :
     V ∈ negativePlanes r q ↔
@@ -91,21 +96,22 @@ theorem mem_negativePlanes {V : finiteGrassmannian ℝ r (r + q)} :
   exact ⟨fun h v hv hv0 ↦ h ⟨v, hv⟩ (by simpa using hv0),
     fun h v hv0 ↦ h v v.property (by simpa using hv0)⟩
 
-/-- Euclidean block coordinates `ℝ^{r+q} ≃ ℝ^r × ℝ^q`, in which the Morse form becomes the split
-form `-‖u‖² + ‖v‖²` of `Submodule.IsSplitNegative`. -/
+/-- Euclidean block coordinates $`\mathbb{R}^{r+q} \simeq \mathbb{R}^r \times \mathbb{R}^q`, in
+which the Morse form becomes the split form $`-\|u\|^2 + \|v\|^2` of
+{name}`Submodule.IsSplitNegative`. -/
 private noncomputable def blockEquiv :
     (Fin (r + q) → ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin q) :=
   (LinearEquiv.piFinAppend ℝ ℝ r q).trans
     ((EuclideanSpace.equiv (Fin r) ℝ).symm.toLinearEquiv.prodCongr
       (EuclideanSpace.equiv (Fin q) ℝ).symm.toLinearEquiv)
 
-/-- A matrix `A` as the operator `x ↦ x ᵥ* A` between Euclidean spaces. -/
+/-- A matrix $`A` as the operator $`x \mapsto x A` between Euclidean spaces. -/
 private noncomputable def toEuclideanCLM :
     Matrix (Fin r) (Fin q) ℝ ≃L[ℝ] (EuclideanSpace ℝ (Fin r) →L[ℝ] EuclideanSpace ℝ (Fin q)) :=
   ((transposeLinearEquiv (Fin r) (Fin q) ℝ ℝ).trans
     (Matrix.toEuclideanLin.trans LinearMap.toContinuousLinearMap)).toContinuousLinearEquiv
 
-/-- `toEuclideanCLM A` multiplies a row vector by `A`. -/
+/-- {lean}`toEuclideanCLM A` multiplies a row vector by {lean}`A`. -/
 private theorem toEuclideanCLM_apply (A : Matrix (Fin r) (Fin q) ℝ)
     (x : EuclideanSpace ℝ (Fin r)) : toEuclideanCLM A x = WithLp.toLp 2 (x.ofLp ᵥ* A) := by
   simp [toEuclideanCLM, Matrix.toLpLin_apply, mulVec_transpose]
@@ -117,7 +123,7 @@ private theorem norm_lt_norm_iff {m n : Type*} [Fintype m] [Fintype n]
   rw [← EuclideanSpace.real_norm_sq_eq, ← EuclideanSpace.real_norm_sq_eq,
     sq_lt_sq₀ (norm_nonneg _) (norm_nonneg _)]
 
-/-- In Euclidean block coordinates, the negative definite `r`-planes are the split-negative
+/-- In Euclidean block coordinates, the negative definite {lean}`r`-planes are the split-negative
 ones. -/
 private theorem mem_negativePlanes_iff_isSplitNegative {V : finiteGrassmannian ℝ r (r + q)} :
     V ∈ negativePlanes r q ↔
@@ -146,9 +152,10 @@ private theorem forall_sum_sq_lt_iff (A : Matrix (Fin r) (Fin q) ℝ) :
   refine (WithLp.equiv 2 (Fin r → ℝ)).symm.forall_congr fun x ↦ ?_
   simp [toEuclideanCLM_apply, norm_lt_norm_iff]
 
-/-- **Graph coordinates of the negative planes.** An `r`-plane of `ℝ^{r+q}` is negative definite
-for `-Σ_{i<r} v_i² + Σ_{j<q} v_{r+j}²` exactly when it is the graph of `x ↦ x ᵥ* A` for a
-matrix `A` that strictly shortens every nonzero vector for the Euclidean norm. -/
+/-- *Graph coordinates of the negative planes.* An {lean}`r`-plane of $`\mathbb{R}^{r+q}` is
+negative definite for $`-\Sigma_{i<r} v_i^2 + \Sigma_{j<q} v_{r+j}^2` exactly when it is the graph
+of $`x \mapsto x A` for a matrix $`A` that strictly shortens every nonzero vector for the Euclidean
+norm. -/
 theorem negativePlanes_eq_image_graph :
     negativePlanes r q = graph '' {A : Matrix (Fin r) (Fin q) ℝ |
       ∀ x : Fin r → ℝ, x ≠ 0 → ∑ j, (x ᵥ* A) j ^ 2 < ∑ i, x i ^ 2} := by
@@ -167,8 +174,9 @@ theorem negativePlanes_eq_image_graph :
     rw [mem_negativePlanes_iff_isSplitNegative, map_graph]
     exact (toEuclideanCLM A).opNorm_lt_one_iff_isSplitNegative_graph.1 hA
 
-/-- **The space of maximal negative subspaces is contractible.** In graph coordinates it is the
-open unit ball of `ℝ^r →L[ℝ] ℝ^q` (`Metric.contractibleSpace_ball`). -/
+/-- *The space of maximal negative subspaces is contractible.* In graph coordinates it is the
+open unit ball of the space of continuous linear maps $`\mathbb{R}^r \to \mathbb{R}^q`
+({name}`Metric.contractibleSpace_ball`). -/
 instance contractibleSpace_negativePlanes : ContractibleSpace (negativePlanes r q) := by
   have := Metric.contractibleSpace_ball
     (x := (0 : EuclideanSpace ℝ (Fin r) →L[ℝ] EuclideanSpace ℝ (Fin q))) zero_lt_one

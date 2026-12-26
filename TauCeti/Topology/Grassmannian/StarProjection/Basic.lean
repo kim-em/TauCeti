@@ -13,88 +13,103 @@ public import TauCeti.Analysis.InnerProductSpace.Trace.OpNorm
 public import TauCeti.Topology.Grassmannian.Tautological
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Grassmannian of an inner product space in projection form
 
-For an inner product space `E` over `𝕜 = ℝ` or `ℂ` and `k : ℕ`, `Euclidean.grassmannian 𝕜 E k` is
-the set of continuous linear maps `P : E → E` that are self-adjoint idempotents
-(`IsStarProjection`) whose range has rank `k` (`Module.rank`, so the range is finite-dimensional),
-with the topology and the operator-norm metric of `E →L[𝕜] E`. Each `k`-plane of `E` is recorded
-by its orthogonal projection: when `E` is finite-dimensional, `S ↦ S.starProjection` is a
-bijection from the `k`-dimensional subspaces of `E` onto `Euclidean.grassmannian 𝕜 E k`, with
-inverse `P ↦ P.range` (`Euclidean.grassmannian.submoduleEquiv`), by Mathlib's
-`isStarProjection_iff_eq_starProjection_range`. Recording planes by their projections lets one
-state the tangential trace `tr (P ∘ A)` of an endomorphism `A` along a plane, and distances
-between planes, directly in terms of `P`.
+For an inner product space $`E` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` and
+$`k : \mathbb{N}`, {forward}`Euclidean.grassmannian` 𝕜 E k is the set of continuous linear maps
+$`P : E \to E` that are self-adjoint idempotents ({name}`IsStarProjection`) whose range has rank
+$`k` ({name}`Module.rank`, so the range is finite-dimensional), with the topology and the
+operator-norm metric of the space of continuous $`\mathbb{k}`-linear maps $`E \to E`
+({name}`ContinuousLinearMap`). Each $`k`-plane of $`E` is recorded by its orthogonal projection:
+when $`E` is finite-dimensional, the map sending $`S` to
+{name}`Submodule.starProjection` of $`S` is a bijection from the $`k`-dimensional subspaces of $`E`
+onto {forward}`Euclidean.grassmannian` 𝕜 E k, with inverse $`P \mapsto \operatorname{range} P`
+({forward}`Euclidean.grassmannian.submoduleEquiv`), by Mathlib's
+{name}`isStarProjection_iff_eq_starProjection_range`. Recording planes by their projections lets one
+state the tangential trace $`tr (P \circ A)` of an endomorphism $`A` along a plane, and distances
+between planes, directly in terms of $`P`.
 
-For a surjective linear isometry `e : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N)`, sending a point `S` of
-Tau Ceti's finite Grassmannian `TauCeti.finiteGrassmannian 𝕜 k N` to `e⁻¹ P_S e`, where `P_S` is
-the orthogonal projection onto `S.toEuclidean`, is a homeomorphism onto
-`Euclidean.grassmannian 𝕜 E k` (`Euclidean.grassmannian.finiteGrassmannianHomeomorph`). It is a
-continuous bijection (`TauCeti.finiteGrassmannian.continuous_starProjection_toEuclidean`) from a
-compact space to a Hausdorff space. In particular `Euclidean.grassmannian 𝕜 E k` is compact for
-finite-dimensional `E`. Every element has operator norm at most `1`
-(`Euclidean.grassmannian.norm_le_one`), equal to `1` when `k ≠ 0`.
+For a surjective linear isometry $`e` from $`E` onto {name}`EuclideanSpace` over $`\mathbb{k}`
+indexed by $`\operatorname{Fin}(N)`, sending a point $`S` of Tau Ceti's finite Grassmannian
+{name}`TauCeti.finiteGrassmannian` 𝕜 k N to $`e^{-1} P_S e`, where $`P_S` is the orthogonal
+projection onto {name}`TauCeti.finiteGrassmannian.toEuclidean` of $`S`, is a homeomorphism onto
+{forward}`Euclidean.grassmannian` 𝕜 E k
+({forward}`Euclidean.grassmannian.finiteGrassmannianHomeomorph`). It is a continuous bijection
+({name}`TauCeti.finiteGrassmannian.continuous_starProjection_toEuclidean`) from a compact space to a
+Hausdorff space. In particular {forward}`Euclidean.grassmannian` 𝕜 E k is compact for
+finite-dimensional $`E`. Every element has operator norm at most $`1`
+({forward}`Euclidean.grassmannian.norm_le_one`), equal to $`1` when $`k \ne 0`.
 
-This is the Grassmannian `G(E, k)` that carries the varifolds of a Euclidean space
-(L. Simon, *Lectures on Geometric Measure Theory*, §38).
+This is the Grassmannian $`G(E, k)` that carries the varifolds of a Euclidean space
+(L. Simon, _Lectures on Geometric Measure Theory_, §38).
 
 ## Main definitions
 
-* `Euclidean.grassmannian 𝕜 E k`: the orthogonal projections of `E` with range of rank `k`.
-* `Euclidean.grassmannian.submoduleEquiv`: the bijection with the `k`-dimensional subspaces.
-* `Euclidean.grassmannian.spanLine 𝕜 w`: the line `span {w}` as a point of `G(E, 1)`.
-* `Euclidean.grassmannian.finiteGrassmannianHomeomorph`: the homeomorphism from
-  `TauCeti.finiteGrassmannian 𝕜 k N` induced by a linear isometry
-  `E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N)`.
-* `Euclidean.grassmannianOrthogonalHomeomorph`: the passage `P ↦ 1 - P` to orthogonal
-  complements, a homeomorphism `G(E, k) ≃ₜ G(E, l)` when `k + l = dim E`.
-* `LinearIsometryEquiv.grassmannianCongr`: the homeomorphism `P ↦ U P U⁻¹` of `G(E, k)` onto
-  `G(F, k)` induced by a linear isometry equivalence `U : E ≃ₗᵢ[𝕜] F`.
+* {forward}`Euclidean.grassmannian` 𝕜 E k: the orthogonal projections of $`E` with range of rank
+  $`k`.
+* {forward}`Euclidean.grassmannian.submoduleEquiv`: the bijection with the $`k`-dimensional
+  subspaces.
+* {forward}`Euclidean.grassmannian.spanLine` 𝕜 w: the line $`\operatorname{span}\{w\}` as a point of
+  $`G(E, 1)`.
+* {forward}`Euclidean.grassmannian.finiteGrassmannianHomeomorph`: the homeomorphism from
+  {name}`TauCeti.finiteGrassmannian` 𝕜 k N induced by a linear isometry
+  from $`E` onto {name}`EuclideanSpace` over $`\mathbb{k}` indexed by $`\operatorname{Fin}(N)`.
+* {forward}`Euclidean.grassmannianOrthogonalHomeomorph`: the passage $`P \mapsto 1 - P` to
+  orthogonal complements, a homeomorphism from $`G(E, k)` onto $`G(E, l)` when $`k + l = \dim E`.
+* {forward}`LinearIsometryEquiv.grassmannianCongr`: the homeomorphism $`P \mapsto U P U^{-1}` of
+  $`G(E, k)` onto $`G(F, k)` induced by a linear isometry equivalence $`U` from $`E` onto $`F`.
 
 ## Main results
 
-* `Euclidean.mem_grassmannian_iff_exists_starProjection`: the points of `G(E, k)` are exactly the
-  orthogonal projections `U.starProjection` onto the `k`-dimensional subspaces `U`.
-* `Euclidean.mem_grassmannian_iff_trace`: among orthogonal projections, the points of `G(E, k)`
-  are those of trace `k`.
-* `Euclidean.isClosed_grassmannian`, `Euclidean.isCompact_grassmannian`: `G(E, k)` is closed and
-  compact.
-* `Euclidean.grassmannian.continuous_spanLine`: the line `span {w}` depends continuously on a
-  nonvanishing vector `w`.
-* `Euclidean.grassmannian.norm_trace_comp_le`: the tangential trace satisfies
-  `‖tr (P ∘ A)‖ ≤ k ‖A‖` for `P ∈ G(E, k)`, and `Euclidean.grassmannian.continuous_trace_comp`:
-  it is continuous in `P`.
-* `Euclidean.grassmannian.forall_range_le_iff_eq_top`: for `1 ≤ k ≤ rank E` (the rank may be
-  infinite), a subspace containing the plane of every point of `G(E, k)` is all of `E`. For a
-  linear map `f : E → F`, for instance a linear isometry, the planes of `G(F, k)` all lie in
-  `range f` exactly when `f` is surjective (`LinearMap.forall_range_le_range_iff_surjective`).
-  For `k = 0` this fails: `G(F, 0)` is `{0}`, whose plane lies in every subspace.
-* `Euclidean.grassmannian.finiteGrassmannianHomeomorph_trans_apply` and
-  `Euclidean.grassmannian.finiteGrassmannianHomeomorph_trans_symm_apply`: changing the
-  coordinates `e` to `O ∘ e` precomposes `finiteGrassmannianHomeomorph` with `S ↦ O⁻¹(S)` and
-  postcomposes its inverse with `S ↦ O(S)`, where `TauCeti.finiteGrassmannian.mapEuclidean`
-  moves a point of the finite Grassmannian by a linear automorphism of
-  `EuclideanSpace 𝕜 (Fin N)`.
-* `Euclidean.grassmannian_zero`, `Euclidean.grassmannian_finrank` and
-  `Euclidean.grassmannian_eq_empty`: `G(E, 0) = {0}`, `G(E, dim E) = {1}`, and `G(E, k)` is
-  empty for `k > dim E`.
+* {forward}`Euclidean.mem_grassmannian_iff_exists_starProjection`: the points of $`G(E, k)` are
+  exactly the orthogonal projections {name}`Submodule.starProjection` of $`U` onto the
+  $`k`-dimensional subspaces $`U`.
+* {forward}`Euclidean.mem_grassmannian_iff_trace`: among orthogonal projections, the points of
+  $`G(E, k)` are those of trace $`k`.
+* {forward}`Euclidean.isClosed_grassmannian`, {forward}`Euclidean.isCompact_grassmannian`:
+  $`G(E, k)` is closed and compact.
+* {forward}`Euclidean.grassmannian.continuous_spanLine`: the line $`\operatorname{span}\{w\}`
+  depends continuously on a nonvanishing vector $`w`.
+* {forward}`Euclidean.grassmannian.norm_trace_comp_le`: the tangential trace satisfies
+  $`\|tr (P \circ A)\| \le k \|A\|` for $`P \in G(E, k)`, and
+  {forward}`Euclidean.grassmannian.continuous_trace_comp`: it is continuous in $`P`.
+* {forward}`Euclidean.grassmannian.forall_range_le_iff_eq_top`: for
+  $`1 \le k \le \operatorname{rank} E` (the rank may be infinite), a subspace containing the plane
+  of every point of $`G(E, k)` is all of $`E`. For a linear map $`f : E \to F`, for instance a
+  linear isometry, the planes of $`G(F, k)` all lie in $`\operatorname{range} f` exactly when $`f`
+  is surjective ({forward}`LinearMap.forall_range_le_range_iff_surjective`). For $`k = 0` this
+  fails: $`G(F, 0)` is $`\{0\}`, whose plane lies in every subspace.
+* {forward}`Euclidean.grassmannian.finiteGrassmannianHomeomorph_trans_apply` and
+  {forward}`Euclidean.grassmannian.finiteGrassmannianHomeomorph_trans_symm_apply`: changing the
+  coordinates $`e` to $`O \circ e` precomposes
+  {forward (full := Euclidean.grassmannian.finiteGrassmannianHomeomorph)}`finiteGrassmannianHomeomorph`
+  with $`S \mapsto O^{-1}(S)` and postcomposes its inverse with $`S \mapsto O(S)`, where
+  {name}`TauCeti.finiteGrassmannian.mapEuclidean` moves a point of the finite Grassmannian by a
+  linear automorphism of {forward_lean}`EuclideanSpace 𝕜 (Fin N)`.
+* {forward}`Euclidean.grassmannian_zero`, {forward}`Euclidean.grassmannian_finrank` and
+  {forward}`Euclidean.grassmannian_eq_empty`: $`G(E, 0) = \{0\}`, $`G(E, \dim E) = \{1\}`, and
+  $`G(E, k)` is empty for $`k > \dim E`.
 
 ## Implementation notes
 
-The rank condition is stated with `Module.rank`, so that the definition is meaningful in every
-complete inner product space, and an infinite-rank projection of an infinite-dimensional `E` is
-not a point of `G(E, 0)`; in finite dimension it is equivalent to the condition on
-`Module.finrank` (`Euclidean.mem_grassmannian_iff_finrank`). Self-adjointness is
-`IsStarProjection` for the adjoint as the star operation on `E →L[𝕜] E`, which requires `E` to be
-complete. Requiring only `P ∘ P = P` would admit the non-self-adjoint idempotents of the plane,
-`[[1, t], [0, 0]]` for `t` real, which form an unbounded family.
+The rank condition is stated with {name}`Module.rank`, so that the definition is meaningful in every
+complete inner product space, and an infinite-rank projection of an infinite-dimensional $`E` is not
+a point of $`G(E, 0)`; in finite dimension it is equivalent to the condition on
+{name}`Module.finrank` ({forward}`Euclidean.mem_grassmannian_iff_finrank`). Self-adjointness is
+{name}`IsStarProjection` for the adjoint as the star operation on the space of continuous
+$`\mathbb{k}`-linear maps from $`E` to $`E`, which requires $`E` to be complete. Requiring only
+$`P \circ P = P` would admit the non-self-adjoint idempotents of the plane, $`[[1, t], [0, 0]]` for
+$`t` real, which form an unbounded family.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, Proc. Centre Math. Anal. Austral. Nat. Univ. 3
-  (1983), §38, where `k`-planes of `ℝⁿ` are identified with orthogonal projections.
+* L. Simon, _Lectures on Geometric Measure Theory_, Proc. Centre Math. Anal. Austral. Nat. Univ. 3
+  (1983), §38, where $`k`-planes of $`\mathbb{R}^n` are identified with orthogonal projections.
 -/
 
 public section
@@ -111,11 +126,11 @@ section CompleteSpace
 variable [CompleteSpace E]
 
 variable (𝕜 E) in
-/-- The **Grassmannian** `G(E, k)` of an inner product space in projection form: the
-self-adjoint idempotent continuous linear maps of `E` whose range has rank `k`, that is, the
-orthogonal projections onto the `k`-dimensional subspaces of `E` (L. Simon, *Lectures on
-Geometric Measure Theory*, §38). The rank is the cardinal `Module.rank`, so that an
-infinite-rank projection of an infinite-dimensional `E` is not a point of `G(E, 0)`. -/
+/-- The *Grassmannian* $`G(E, k)` of an inner product space in projection form: the self-adjoint
+idempotent continuous linear maps of {lean}`E` whose range has rank {lean}`k`, that is, the
+orthogonal projections onto the {lean}`k`-dimensional subspaces of {lean}`E` (L. Simon, *Lectures on
+Geometric Measure Theory*, §38). The rank is the cardinal {name}`Module.rank`, so that an
+infinite-rank projection of an infinite-dimensional {lean}`E` is not a point of $`G(E, 0)`. -/
 def grassmannian (k : ℕ) : Set (E →L[𝕜] E) :=
   {P | IsStarProjection P ∧ Module.rank 𝕜 P.range = k}
 
@@ -130,22 +145,22 @@ namespace grassmannian
 theorem isStarProjection {P : E →L[𝕜] E} (hP : P ∈ grassmannian 𝕜 E k) : IsStarProjection P :=
   hP.1
 
-/-- The range of a point of `G(E, k)` is finite-dimensional. -/
+/-- The range of a point of $`G(E, k)` is finite-dimensional. -/
 theorem finiteDimensional_range {P : E →L[𝕜] E} (hP : P ∈ grassmannian 𝕜 E k) :
     FiniteDimensional 𝕜 P.range :=
   Module.finite_of_rank_eq_nat hP.2
 
-/-- The range of a point of `G(E, k)` has dimension `k`. -/
+/-- The range of a point of $`G(E, k)` has dimension {lean}`k`. -/
 theorem finrank_range {P : E →L[𝕜] E} (hP : P ∈ grassmannian 𝕜 E k) :
     finrank 𝕜 P.range = k :=
   finrank_eq_of_rank_eq hP.2
 
-/-- A point of the Grassmannian has operator norm at most `1`. -/
+/-- A point of the Grassmannian has operator norm at most $`1`. -/
 theorem norm_le_one {P : E →L[𝕜] E} (hP : P ∈ grassmannian 𝕜 E k) :
     ‖P‖ ≤ 1 :=
   hP.1.norm_le
 
-/-- A point of `G(E, k)` with `k ≠ 0` has operator norm `1`. -/
+/-- A point of $`G(E, k)` with $`k \ne 0` has operator norm $`1`. -/
 theorem norm_eq_one {P : E →L[𝕜] E} (hP : P ∈ grassmannian 𝕜 E k) (hk : k ≠ 0) :
     ‖P‖ = 1 :=
   hP.1.norm_eq_one fun h ↦ hk <| by
@@ -153,7 +168,7 @@ theorem norm_eq_one {P : E →L[𝕜] E} (hP : P ∈ grassmannian 𝕜 E k) (hk 
     rwa [h, ContinuousLinearMap.toLinearMap_zero, LinearMap.range_zero, rank_bot, eq_comm,
       Nat.cast_eq_zero] at this
 
-/-- The orthogonal projection onto a `k`-dimensional subspace is a point of `G(E, k)`. -/
+/-- The orthogonal projection onto a {lean}`k`-dimensional subspace is a point of $`G(E, k)`. -/
 theorem starProjection_mem {S : Submodule 𝕜 E} [FiniteDimensional 𝕜 S]
     (hS : finrank 𝕜 S = k) : S.starProjection ∈ grassmannian 𝕜 E k :=
   ⟨isStarProjection_starProjection, by
@@ -176,35 +191,38 @@ theorem ext_range {P Q : grassmannian 𝕜 E k}
   simp_rw [h]
 
 variable (𝕜) in
-/-- The line `span {w}`, for `w ≠ 0`, as a point of `G(E, 1)`: the orthogonal projection onto
-it. -/
+/-- The line $`\operatorname{span}\{w\}`, for $`w \ne 0`, as a point of $`G(E, 1)`: the orthogonal
+projection onto it. -/
 noncomputable def spanLine (w : E) (hw : w ≠ 0) : grassmannian 𝕜 E 1 :=
   ⟨(𝕜 ∙ w).starProjection, starProjection_mem (finrank_span_singleton hw)⟩
 
-/-- The value of `spanLine 𝕜 w hw` is the orthogonal projection onto `span {w}`. -/
+/-- The value of {lean}`spanLine 𝕜 w hw` is the orthogonal projection onto
+$`\operatorname{span}\{w\}`. -/
 @[simp]
 theorem coe_spanLine (w : E) (hw : w ≠ 0) :
     (spanLine 𝕜 w hw : E →L[𝕜] E) = (𝕜 ∙ w).starProjection :=
   (rfl)
 
-/-- The value of `spanLine 𝕜 w hw` is the projection `v ↦ ‖w‖⁻² ⟪w, v⟫ w`. -/
+/-- The value of {lean}`spanLine 𝕜 w hw` is the projection
+$`v \mapsto \|w\|^{-2} \langle w, v \rangle w`. -/
 theorem coe_spanLine_eq_inv_norm_sq_smul (w : E) (hw : w ≠ 0) :
     (spanLine 𝕜 w hw : E →L[𝕜] E) = (‖w‖ ^ 2 : 𝕜)⁻¹ • InnerProductSpace.rankOne 𝕜 w w := by
   rw [coe_spanLine, Submodule.starProjection_span_singleton_eq_inv_norm_sq_smul_rankOne]
 
-/-- For a unit vector `w`, the value of `spanLine 𝕜 w hw` is the projection `v ↦ ⟪w, v⟫ w`. -/
+/-- For a unit vector {lean}`w`, the value of {lean}`spanLine 𝕜 w hw` is the projection
+$`v \mapsto \langle w, v \rangle w`. -/
 theorem coe_spanLine_of_norm_eq_one {w : E} (hw : w ≠ 0) (h : ‖w‖ = 1) :
     (spanLine 𝕜 w hw : E →L[𝕜] E) = InnerProductSpace.rankOne 𝕜 w w := by
   rw [coe_spanLine_eq_inv_norm_sq_smul, h]
   simp
 
-/-- The range of the projector `spanLine 𝕜 w hw` is the line `span {w}`. -/
+/-- The range of the projector {lean}`spanLine 𝕜 w hw` is the line $`\operatorname{span}\{w\}`. -/
 theorem range_coe_spanLine (w : E) (hw : w ≠ 0) :
     (spanLine 𝕜 w hw : E →L[𝕜] E).range = 𝕜 ∙ w := by
   rw [coe_spanLine, Submodule.range_starProjection]
 
-/-- **Every line is spanned by a unit vector**: each point of `G(E, 1)` is `spanLine 𝕜 w hw` for
-some `w` with `‖w‖ = 1`. -/
+/-- *Every line is spanned by a unit vector*: each point of $`G(E, 1)` is {name}`spanLine` 𝕜 w hw
+for some $`w` with $`\|w\| = 1`. -/
 theorem exists_norm_eq_one_eq_spanLine (P : grassmannian 𝕜 E 1) :
     ∃ (w : E) (hw : w ≠ 0), ‖w‖ = 1 ∧ P = spanLine 𝕜 w hw := by
   have hP := finrank_range P.property
@@ -218,7 +236,8 @@ theorem exists_norm_eq_one_eq_spanLine (P : grassmannian 𝕜 E 1) :
   · rw [range_coe_spanLine, Submodule.span_singleton_smul_eq (IsUnit.mk0 _ (inv_ne_zero hnx))]
     exact eq_span_singleton_of_mem_of_finrank_eq_one hP hx hx0
 
-/-- The line `span {w t}` depends continuously on `t` when `w` is continuous and nonvanishing. -/
+/-- The line $`\operatorname{span}\{w(t)\}` depends continuously on $`t` when {lean}`w` is
+continuous and nonvanishing. -/
 theorem continuous_spanLine {α : Type*} [TopologicalSpace α] {w : α → E} (hw : Continuous w)
     (hw0 : ∀ t, w t ≠ 0) : Continuous fun t ↦ spanLine 𝕜 (w t) (hw0 t) := by
   refine continuous_induced_rng.2 ?_
@@ -233,15 +252,16 @@ section FiniteGrassmannian
 
 variable {N : ℕ}
 
-/-- For `S` in the finite Grassmannian, `e⁻¹ P_S e` lies in `G(E, k)`, where `P_S` is the
-orthogonal projection onto `S.toEuclidean`. -/
+/-- For {lean}`S` in the finite Grassmannian, $`e^{-1} P_S e` lies in $`G(E, k)`, where $`P_S` is
+the orthogonal projection onto {lean}`S.toEuclidean`. -/
 private theorem conj_starProjection_toEuclidean_mem (e : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N))
     (S : finiteGrassmannian 𝕜 k N) :
     e.symm.conjStarAlgEquiv S.toEuclidean.starProjection ∈ grassmannian 𝕜 E k := by
   rw [LinearIsometryEquiv.conjStarAlgEquiv_starProjection]
   exact starProjection_mem <| (e.symm.toLinearEquiv.finrank_map_eq _).trans S.finrank_toEuclidean
 
-/-- The map `S ↦ e⁻¹ P_S e` is a bijection from the finite Grassmannian onto `G(E, k)`. -/
+/-- The map $`S \mapsto e^{-1} P_S e` is a bijection from the finite Grassmannian onto $`G(E, k)`.
+-/
 private theorem bijective_conj_starProjection_toEuclidean
     (e : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N)) :
     Function.Bijective fun S : finiteGrassmannian 𝕜 k N ↦
@@ -261,10 +281,12 @@ private theorem bijective_conj_starProjection_toEuclidean
       LinearIsometryEquiv.toLinearEquiv_symm, Submodule.map_symm_eq_iff]
 
 variable (k) in
-/-- A linear isometry `e : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N)` induces the homeomorphism
-`S ↦ e⁻¹ P_S e` from Tau Ceti's finite Grassmannian `TauCeti.finiteGrassmannian 𝕜 k N` onto
-`G(E, k)`, where `P_S` is the orthogonal projection onto `S.toEuclidean`. Its inverse sends `P` to
-the subspace `e(range P)` read in coordinates (`toEuclidean_finiteGrassmannianHomeomorph_symm`). -/
+/-- A linear isometry {lean}`e : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N)` induces the homeomorphism
+$`S \mapsto e^{-1} P_S e` from Tau Ceti's finite Grassmannian
+{lean}`TauCeti.finiteGrassmannian 𝕜 k N` onto $`G(E, k)`, where $`P_S` is the orthogonal projection
+onto {name}`TauCeti.finiteGrassmannian.toEuclidean` of $`S`. Its inverse sends $`P` to the subspace
+$`e(\operatorname{range} P)` read in coordinates
+({forward}`toEuclidean_finiteGrassmannianHomeomorph_symm`). -/
 noncomputable def finiteGrassmannianHomeomorph (e : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N)) :
     finiteGrassmannian 𝕜 k N ≃ₜ grassmannian 𝕜 E k :=
   Continuous.homeoOfEquivCompactToT2
@@ -273,7 +295,7 @@ noncomputable def finiteGrassmannianHomeomorph (e : E ≃ₗᵢ[𝕜] EuclideanS
     simp only [LinearIsometryEquiv.conjStarAlgEquiv_apply]
     fun_prop
 
-/-- `finiteGrassmannianHomeomorph k e` sends `S` to `e⁻¹ P_S e`. -/
+/-- {lean}`finiteGrassmannianHomeomorph k e` sends {lean}`S` to $`e^{-1} P_S e`. -/
 @[simp]
 theorem coe_finiteGrassmannianHomeomorph_apply (e : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N))
     (S : finiteGrassmannian 𝕜 k N) :
@@ -281,8 +303,8 @@ theorem coe_finiteGrassmannianHomeomorph_apply (e : E ≃ₗᵢ[𝕜] EuclideanS
       e.symm.conjStarAlgEquiv S.toEuclidean.starProjection :=
   (rfl)
 
-/-- The inverse of `finiteGrassmannianHomeomorph k e` sends `P` to the subspace `e(range P)`,
-read in the coordinates of `EuclideanSpace 𝕜 (Fin N)`. -/
+/-- The inverse of {lean}`finiteGrassmannianHomeomorph k e` sends {lean}`P` to the subspace
+$`e(\operatorname{range} P)`, read in the coordinates of {lean}`EuclideanSpace 𝕜 (Fin N)`. -/
 theorem toEuclidean_finiteGrassmannianHomeomorph_symm (e : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N))
     (P : grassmannian 𝕜 E k) :
     ((finiteGrassmannianHomeomorph k e).symm P).toEuclidean =
@@ -295,9 +317,9 @@ theorem toEuclidean_finiteGrassmannianHomeomorph_symm (e : E ≃ₗᵢ[𝕜] Euc
     Submodule.map_symm_eq_iff] at h
   exact h.symm
 
-/-- Changing the coordinates `e` to `O ∘ e`, for a linear isometry `O` of
-`EuclideanSpace 𝕜 (Fin N)`, postcomposes the inverse of `finiteGrassmannianHomeomorph k e` with
-`S ↦ O(S)`. -/
+/-- Changing the coordinates {lean}`e` to $`O \circ e`, for a linear isometry {lean}`O` of
+{lean}`EuclideanSpace 𝕜 (Fin N)`, postcomposes the inverse of
+{lean}`finiteGrassmannianHomeomorph k e` with $`S \mapsto O(S)`. -/
 theorem finiteGrassmannianHomeomorph_trans_symm_apply
     (e : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N))
     (O : EuclideanSpace 𝕜 (Fin N) ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N)) (P : grassmannian 𝕜 E k) :
@@ -306,8 +328,9 @@ theorem finiteGrassmannianHomeomorph_trans_symm_apply
   finiteGrassmannian.toEuclidean_injective <| by
     simp [toEuclidean_finiteGrassmannianHomeomorph_symm, ← Submodule.map_comp]
 
-/-- Changing the coordinates `e` to `O ∘ e`, for a linear isometry `O` of
-`EuclideanSpace 𝕜 (Fin N)`, precomposes `finiteGrassmannianHomeomorph k e` with `S ↦ O⁻¹(S)`. -/
+/-- Changing the coordinates {lean}`e` to $`O \circ e`, for a linear isometry {lean}`O` of
+{lean}`EuclideanSpace 𝕜 (Fin N)`, precomposes {lean}`finiteGrassmannianHomeomorph k e` with
+$`S \mapsto O^{-1}(S)`. -/
 theorem finiteGrassmannianHomeomorph_trans_apply (e : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N))
     (O : EuclideanSpace 𝕜 (Fin N) ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin N))
     (S : finiteGrassmannian 𝕜 k N) :
@@ -319,8 +342,9 @@ theorem finiteGrassmannianHomeomorph_trans_apply (e : E ≃ₗᵢ[𝕜] Euclidea
 
 end FiniteGrassmannian
 
-/-- For `1 ≤ k ≤ rank E`, a subspace `S` of `E` contains the plane of every point of `G(E, k)`
-only when `S` is all of `E`. The rank of `E` may be infinite. -/
+/-- For $`1 \le k \le \operatorname{rank} E`, a subspace {lean}`S` of {lean}`E` contains the plane
+of every point of $`G(E, k)` only when {lean}`S` is all of {lean}`E`. The rank of {lean}`E` may be
+infinite. -/
 theorem forall_range_le_iff_eq_top {S : Submodule 𝕜 E} (hk : k ≠ 0)
     (hkE : (k : Cardinal) ≤ Module.rank 𝕜 E) :
     (∀ Q : grassmannian 𝕜 E k, (Q : E →L[𝕜] E).range ≤ S) ↔ S = ⊤ := by
@@ -332,10 +356,10 @@ theorem forall_range_le_iff_eq_top {S : Submodule 𝕜 E} (hk : k ≠ 0)
   refine hvS <| h ⟨T.starProjection, starProjection_mem (finrank_eq_of_rank_eq hT)⟩ ?_
   rwa [Submodule.range_starProjection]
 
-/-- For an endomorphism `A` of `E`, the tangential trace `P ↦ tr (P ∘ A)` is continuous on
-`G(E, k)`; it is the restriction of a linear functional of `P`. When `E` is
-infinite-dimensional, `LinearMap.trace` is the zero map, so this expression is the tangential
-trace along `range P` only for finite-dimensional `E`. -/
+/-- For an endomorphism {lean}`A` of {lean}`E`, the tangential trace $`P \mapsto tr (P \circ A)` is
+continuous on $`G(E, k)`; it is the restriction of a linear functional of $`P`. When {lean}`E` is
+infinite-dimensional, {name}`LinearMap.trace` is the zero map, so this expression is the tangential
+trace along {forward_lean}`range P` only for finite-dimensional {lean}`E`. -/
 theorem continuous_trace_comp (A : E →L[𝕜] E) :
     Continuous fun P : grassmannian 𝕜 E k ↦
       LinearMap.trace 𝕜 E ((P : E →L[𝕜] E) ∘L A : E →L[𝕜] E) :=
@@ -343,14 +367,14 @@ theorem continuous_trace_comp (A : E →L[𝕜] E) :
 
 end grassmannian
 
-/-- The range of the complementary projection `1 - P` of a point `P` of `G(E, k)` is the orthogonal
-complement of the range of `P`. -/
+/-- The range of the complementary projection $`1 - P` of a point {lean}`P` of $`G(E, k)` is the
+orthogonal complement of the range of {lean}`P`. -/
 @[simp]
 theorem range_one_sub_coe_grassmannian (P : grassmannian 𝕜 E k) :
     LinearMap.range (1 - ((P : E →L[𝕜] E) : E →ₗ[𝕜] E)) = (P : E →L[𝕜] E).rangeᗮ :=
   P.property.1.range_one_sub
 
-/-- `G(E, 0) = {0}`: the only projection of rank zero is `0`. -/
+/-- $`G(E, 0) = \{0\}`: the only projection of rank zero is $`0`. -/
 @[simp]
 theorem grassmannian_zero : grassmannian 𝕜 E 0 = {0} := by
   ext P
@@ -359,8 +383,8 @@ theorem grassmannian_zero : grassmannian 𝕜 E 0 = {0} := by
     ContinuousLinearMap.coe_inj]
   exact ⟨And.right, fun h ↦ ⟨h ▸ IsStarProjection.zero _, h⟩⟩
 
-/-- The orthogonal projection onto a finite-dimensional subspace `U` lies in `G(E, k)` exactly
-when `U` has dimension `k`. -/
+/-- The orthogonal projection onto a finite-dimensional subspace {lean}`U` lies in $`G(E, k)`
+exactly when {lean}`U` has dimension {lean}`k`. -/
 @[simp]
 theorem starProjection_mem_grassmannian_iff {U : Submodule 𝕜 E} [FiniteDimensional 𝕜 U] :
     U.starProjection ∈ grassmannian 𝕜 E k ↔ finrank 𝕜 U = k := by
@@ -373,13 +397,14 @@ section FiniteDimensional
 
 variable [CompleteSpace E] [FiniteDimensional 𝕜 E] {P : E →L[𝕜] E}
 
-/-- In finite dimension, the rank condition defining `G(E, k)` is a condition on `finrank`. -/
+/-- In finite dimension, the rank condition defining $`G(E, k)` is a condition on {name}`finrank`.
+-/
 theorem mem_grassmannian_iff_finrank :
     P ∈ grassmannian 𝕜 E k ↔ IsStarProjection P ∧ finrank 𝕜 P.range = k := by
   rw [mem_grassmannian, ← Module.finrank_eq_rank, Nat.cast_inj]
 
-/-- The points of `G(E, k)` are exactly the orthogonal projections onto the `k`-dimensional
-subspaces of `E`. -/
+/-- The points of $`G(E, k)` are exactly the orthogonal projections onto the {lean}`k`-dimensional
+subspaces of {lean}`E`. -/
 theorem mem_grassmannian_iff_exists_starProjection :
     P ∈ grassmannian 𝕜 E k ↔ ∃ U : Submodule 𝕜 E, finrank 𝕜 U = k ∧ P = U.starProjection := by
   refine ⟨fun hP ↦ ⟨P.range, grassmannian.finrank_range hP,
@@ -387,7 +412,7 @@ theorem mem_grassmannian_iff_exists_starProjection :
   rintro ⟨U, rfl, rfl⟩
   exact grassmannian.starProjection_mem rfl
 
-/-- Among orthogonal projections, the points of `G(E, k)` are those of trace `k`. -/
+/-- Among orthogonal projections, the points of $`G(E, k)` are those of trace {lean}`k`. -/
 theorem mem_grassmannian_iff_trace :
     P ∈ grassmannian 𝕜 E k ↔ IsStarProjection P ∧ LinearMap.trace 𝕜 E P = k := by
   rw [mem_grassmannian_iff_finrank]
@@ -395,7 +420,7 @@ theorem mem_grassmannian_iff_trace :
   rw [(isStarProjection_iff_eq_starProjection_range.mp hP).2, Submodule.range_starProjection,
     Submodule.trace_starProjection, Nat.cast_inj]
 
-/-- The trace of a point of `G(E, k)` is `k`. -/
+/-- The trace of a point of $`G(E, k)` is {lean}`k`. -/
 theorem grassmannian.trace_eq (hP : P ∈ grassmannian 𝕜 E k) :
     LinearMap.trace 𝕜 E P = k :=
   (mem_grassmannian_iff_trace.mp hP).2
@@ -412,8 +437,8 @@ theorem isClosed_grassmannian : IsClosed (grassmannian 𝕜 E k) := by
     isClosed_setOfPred_isSelfAdjoint).inter
       (isClosed_eq (traceCLM 𝕜 E).continuous continuous_const)
 
-/-- The Grassmannian `G(E, k)` of a finite-dimensional inner product space is compact: it is the
-image of the compact finite Grassmannian under `grassmannian.finiteGrassmannianHomeomorph`. -/
+/-- The Grassmannian $`G(E, k)` of a finite-dimensional inner product space is compact: it is the
+image of the compact finite Grassmannian under {name}`grassmannian.finiteGrassmannianHomeomorph`. -/
 theorem isCompact_grassmannian : IsCompact (grassmannian 𝕜 E k) := by
   let h := grassmannian.finiteGrassmannianHomeomorph k (stdOrthonormalBasis 𝕜 E).repr
   simpa [Set.range_comp, h.surjective.range_eq] using
@@ -423,7 +448,8 @@ theorem isCompact_grassmannian : IsCompact (grassmannian 𝕜 E k) := by
 instance grassmannian.instCompactSpace : CompactSpace (grassmannian 𝕜 E k) :=
   isCompact_iff_compactSpace.1 isCompact_grassmannian
 
-/-- The tangential trace of an operator `A` along a plane `P ∈ G(E, k)` is bounded by `k ‖A‖`. -/
+/-- The tangential trace of an operator {lean}`A` along a plane $`P \in G(E, k)` is bounded by
+$`k \|A\|`. -/
 theorem grassmannian.norm_trace_comp_le (hP : P ∈ grassmannian 𝕜 E k) (A : E →L[𝕜] E) :
     ‖LinearMap.trace 𝕜 E (P ∘L A : E →L[𝕜] E)‖ ≤ k * ‖A‖ := by
   rw [← traceCLM_apply]
@@ -434,8 +460,8 @@ theorem grassmannian.norm_trace_comp_le (hP : P ∈ grassmannian 𝕜 E k) (A : 
   · exact (P.opNorm_comp_le A).trans
       (mul_le_of_le_one_left (norm_nonneg _) (grassmannian.norm_le_one hP))
 
-/-- The passage to the orthogonal complement: `P ∈ G(E, k)` gives `1 - P ∈ G(E, l)` when
-`k + l = dim E`. -/
+/-- The passage to the orthogonal complement: $`P \in G(E, k)` gives $`1 - P \in G(E, l)` when
+$`k + l = \dim E`. -/
 theorem grassmannian.one_sub_mem (hP : P ∈ grassmannian 𝕜 E k) (hkl : k + l = finrank 𝕜 E) :
     1 - P ∈ grassmannian 𝕜 E l := by
   rw [mem_grassmannian_iff_trace] at hP ⊢
@@ -449,9 +475,9 @@ theorem one_sub_mem_grassmannian_iff (hkl : k + l = finrank 𝕜 E) :
   ⟨fun h ↦ by simpa using grassmannian.one_sub_mem h (l := k) (by omega),
     fun h ↦ grassmannian.one_sub_mem h hkl⟩
 
-/-- The passage to orthogonal complements `P ↦ 1 - P`, a homeomorphism from `G(E, k)` onto
-`G(E, l)` when `k + l = dim E`: if `P` projects onto `S`, then `1 - P` projects onto `Sᗮ`
-(Mathlib's `Submodule.starProjection_orthogonal'`). -/
+/-- The passage to orthogonal complements $`P \mapsto 1 - P`, a homeomorphism from $`G(E, k)` onto
+$`G(E, l)` when $`k + l = \dim E`: if $`P` projects onto $`S`, then $`1 - P` projects onto
+$`S^{\perp}` (Mathlib's {name}`Submodule.starProjection_orthogonal'`). -/
 noncomputable def grassmannianOrthogonalHomeomorph (hkl : k + l = finrank 𝕜 E) :
     grassmannian 𝕜 E k ≃ₜ grassmannian 𝕜 E l where
   toFun P := ⟨1 - P, grassmannian.one_sub_mem P.property hkl⟩
@@ -466,8 +492,8 @@ theorem coe_grassmannianOrthogonalHomeomorph (hkl : k + l = finrank 𝕜 E)
     (P : grassmannian 𝕜 E k) : (grassmannianOrthogonalHomeomorph hkl P : E →L[𝕜] E) = 1 - P :=
   (rfl)
 
-/-- The plane of the orthogonal complement `1 - P` is the orthogonal complement of the plane of
-`P`. -/
+/-- The plane of the orthogonal complement $`1 - P` is the orthogonal complement of the plane of
+{lean}`P`. -/
 theorem range_coe_grassmannianOrthogonalHomeomorph (hkl : k + l = finrank 𝕜 E)
     (P : grassmannian 𝕜 E k) :
     (grassmannianOrthogonalHomeomorph hkl P : E →L[𝕜] E).range = (P : E →L[𝕜] E).rangeᗮ := by
@@ -479,14 +505,14 @@ theorem grassmannianOrthogonalHomeomorph_symm (hkl : k + l = finrank 𝕜 E) :
       grassmannianOrthogonalHomeomorph (𝕜 := 𝕜) (E := E) (by omega : l + k = finrank 𝕜 E) :=
   (rfl)
 
-/-- `G(E, dim E) = {1}`: the only projection of full rank is the identity. -/
+/-- $`G(E, \dim E) = \{1\}`: the only projection of full rank is the identity. -/
 @[simp]
 theorem grassmannian_finrank : grassmannian 𝕜 E (finrank 𝕜 E) = {1} := by
   ext P
   rw [mem_singleton_iff, ← one_sub_mem_grassmannian_iff (l := 0) (add_zero _), grassmannian_zero,
     mem_singleton_iff, sub_eq_zero, eq_comm]
 
-/-- `G(E, k)` is empty for `k > dim E`: no subspace has dimension larger than `E`. -/
+/-- $`G(E, k)` is empty for $`k > \dim E`: no subspace has dimension larger than {lean}`E`. -/
 theorem grassmannian_eq_empty (hk : finrank 𝕜 E < k) : grassmannian 𝕜 E k = ∅ :=
   eq_empty_of_forall_notMem fun _ hP ↦ (grassmannian.finrank_range hP ▸
     Submodule.finrank_le _).not_gt hk
@@ -494,8 +520,9 @@ theorem grassmannian_eq_empty (hk : finrank 𝕜 E < k) : grassmannian 𝕜 E k 
 namespace grassmannian
 
 variable (𝕜 E k) in
-/-- The bijection `S ↦ S.starProjection` from the `k`-dimensional subspaces of `E` onto the
-Grassmannian `G(E, k)`, with inverse `P ↦ P.range`. -/
+/-- The bijection the map sending $`S` to {name}`Submodule.starProjection` of $`S` from the
+{lean}`k`-dimensional subspaces of {lean}`E` onto the Grassmannian $`G(E, k)`, with inverse
+$`P \mapsto \operatorname{range} P`. -/
 noncomputable def submoduleEquiv :
     {S : Submodule 𝕜 E // finrank 𝕜 S = k} ≃ grassmannian 𝕜 E k where
   toFun S := ⟨S.val.starProjection, starProjection_mem S.property⟩
@@ -503,13 +530,13 @@ noncomputable def submoduleEquiv :
   left_inv S := Subtype.ext S.val.range_starProjection
   right_inv P := Subtype.ext (eq_starProjection_range P.property).2.symm
 
-/-- `submoduleEquiv` sends a subspace to its orthogonal projection. -/
+/-- {name}`submoduleEquiv` sends a subspace to its orthogonal projection. -/
 @[simp]
 theorem coe_submoduleEquiv_apply (S : {S : Submodule 𝕜 E // finrank 𝕜 S = k}) :
     (submoduleEquiv 𝕜 E k S : E →L[𝕜] E) = S.val.starProjection :=
   (rfl)
 
-/-- The inverse of `submoduleEquiv` sends a projection to its range. -/
+/-- The inverse of {name}`submoduleEquiv` sends a projection to its range. -/
 @[simp]
 theorem coe_submoduleEquiv_symm_apply (P : grassmannian 𝕜 E k) :
     ((submoduleEquiv 𝕜 E k).symm P : Submodule 𝕜 E) = P.val.range :=
@@ -531,8 +558,8 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]
   {k : ℕ} {P : E →L[𝕜] E}
 
-/-- Conjugating a point of `G(E, k)` by a linear isometry equivalence `U : E ≃ₗᵢ[𝕜] F` gives a
-point of `G(F, k)`. -/
+/-- Conjugating a point of $`G(E, k)` by a linear isometry equivalence {lean}`U : E ≃ₗᵢ[𝕜] F` gives
+a point of $`G(F, k)`. -/
 theorem conjStarAlgEquiv_mem_grassmannian (U : E ≃ₗᵢ[𝕜] F) (hP : P ∈ grassmannian 𝕜 E k) :
     U.conjStarAlgEquiv P ∈ grassmannian 𝕜 F k := by
   refine ⟨hP.1.map U.conjStarAlgEquiv, ?_⟩
@@ -548,8 +575,8 @@ theorem conjStarAlgEquiv_mem_grassmannian_iff (U : E ≃ₗᵢ[𝕜] F) :
     U.conjStarAlgEquiv_mem_grassmannian⟩
 
 variable (k) in
-/-- The homeomorphism `P ↦ U P U⁻¹` of `G(E, k)` onto `G(F, k)` induced by a linear isometry
-equivalence `U : E ≃ₗᵢ[𝕜] F`. -/
+/-- The homeomorphism $`P \mapsto U P U^{-1}` of $`G(E, k)` onto $`G(F, k)` induced by a linear
+isometry equivalence {lean}`U : E ≃ₗᵢ[𝕜] F`. -/
 noncomputable def grassmannianCongr (U : E ≃ₗᵢ[𝕜] F) :
     grassmannian 𝕜 E k ≃ₜ grassmannian 𝕜 F k where
   toFun P := ⟨U.conjStarAlgEquiv P, U.conjStarAlgEquiv_mem_grassmannian P.property⟩
@@ -564,7 +591,7 @@ theorem coe_grassmannianCongr_apply (U : E ≃ₗᵢ[𝕜] F) (P : grassmannian 
     (U.grassmannianCongr k P : F →L[𝕜] F) = U.conjStarAlgEquiv P :=
   (rfl)
 
-/-- The plane of `U P U⁻¹` is the image under `U` of the plane of `P`. -/
+/-- The plane of $`U P U^{-1}` is the image under {lean}`U` of the plane of {lean}`P`. -/
 theorem range_coe_grassmannianCongr_apply (U : E ≃ₗᵢ[𝕜] F) (P : grassmannian 𝕜 E k) :
     (U.grassmannianCongr k P : F →L[𝕜] F).range =
       (P : E →L[𝕜] E).range.map (U.toLinearEquiv : E →ₗ[𝕜] F) :=
@@ -596,9 +623,10 @@ open Euclidean
 variable {𝕜 : Type*} [RCLike 𝕜] {E F : Type*} [AddCommGroup E] [Module 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F] {k : ℕ}
 
-/-- For `1 ≤ k ≤ rank F` and a linear map `f : E → F`, the plane of every point of `G(F, k)` lies
-in `range f` exactly when `f` is surjective. The rank of `F` may be infinite. For a linear
-isometry `U`, apply it to `U.toLinearMap`. -/
+/-- For $`1 \le k \le \operatorname{rank} F` and a linear map $`f : E \to F`, the plane of every
+point of $`G(F, k)` lies in {lean}`range f` exactly when {lean}`f` is surjective. The rank of
+{lean}`F` may be infinite. For a linear isometry $`U`, apply it to
+{name}`LinearIsometry.toLinearMap` of $`U`. -/
 theorem forall_range_le_range_iff_surjective (f : E →ₗ[𝕜] F) (hk : k ≠ 0)
     (hkF : (k : Cardinal) ≤ Module.rank 𝕜 F) :
     (∀ Q : grassmannian 𝕜 F k, (Q : F →L[𝕜] F).range ≤ LinearMap.range f) ↔

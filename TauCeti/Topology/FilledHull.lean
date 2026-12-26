@@ -15,88 +15,97 @@ import Mathlib.Topology.Homeomorph.Lemmas
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filling in the bounded complementary components of a set
 
-The **filled hull** `TauCeti.filledHull K` of a subset `K` of a topological space with a bornology
-is `K` together with the bounded connected components of its complement: the points whose component
-in `Kᶜ` is bounded. Points of `K` qualify vacuously, their component in `Kᶜ` being empty. Filling a
-circle gives the closed disc it bounds; filling a segment, or any set whose complement is connected
-and unbounded, changes nothing.
+The *filled hull* {name}`TauCeti.filledHull` of a subset $`K` of a topological space with a
+bornology is $`K` together with the bounded connected components of its complement: the points
+whose component in $`K^c` is bounded. Points of $`K` qualify vacuously, their component in $`K^c`
+being empty. Filling a circle gives the closed disc it bounds; filling a segment, or any set whose
+complement is connected and unbounded, changes nothing.
 
 This file develops the definition and structural properties using only a topology and a bornology.
 In a real seminormed space, filling preserves boundedness and diameter; these bounds are proved in
-`TauCeti/Analysis/Normed/Module/FilledHull.lean`.
+{module -checked}`TauCeti.Analysis.Normed.Module.FilledHull`.
 
-The trapping property `IsPreconnected.subset_filledHull` says that a preconnected set disjoint from
-`K` lies inside the filled hull as soon as it meets it, since it then lies in a single bounded
-component. Together with the diameter bound, it gives `IsPreconnected.diam_le_diam_of_disjoint`:
-a preconnected set disjoint from a bounded `K` that meets its filled hull has diameter at most
-`diam K`, without regularity assumptions on `K`.
+The trapping property {forward}`IsPreconnected.subset_filledHull` says that a preconnected set
+disjoint from $`K` lies inside the filled hull as soon as it meets it, since it then lies in a
+single bounded component. Together with the diameter bound, it gives
+{name (scope := "TauCeti.Analysis.Normed.Module.FilledHull")}`IsPreconnected.diam_le_diam_of_disjoint`:
+a preconnected set disjoint from a bounded $`K` that meets its filled hull has diameter at most
+$`\operatorname{diam} K`, without regularity assumptions on $`K`.
 
-A point lies outside the filled hull exactly when its component in the complement of `K` is
+A point lies outside the filled hull exactly when its component in the complement of $`K` is
 unbounded. This is the hypothesis of
-`AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_unbounded_component` in
-`TauCeti/Analysis/Contour/Winding/AbsolutelyContinuous/UnboundedComponent.lean` and of its cycle
-form `TauCeti.Contour.Cycle.windingNumber_eq_zero_of_unbounded_component` in
-`TauCeti/Analysis/Contour/Cycle/Winding.lean`: for a closed absolutely continuous curve, or a
-contour cycle, the winding number vanishes outside the filled hull of its trace.
+{name (scope := "TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.UnboundedComponent")}`AbsolutelyContinuousOnInterval.windingNumber_eq_zero_of_unbounded_component`
+in {module -checked}`TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.UnboundedComponent` and
+of its cycle form
+{name (scope := "TauCeti.Analysis.Contour.Cycle.Winding")}`TauCeti.Contour.Cycle.windingNumber_eq_zero_of_unbounded_component`
+in {module -checked}`TauCeti.Analysis.Contour.Cycle.Winding`: for a closed absolutely continuous
+curve, or a contour cycle, the winding number vanishes outside the filled hull of its trace.
 
-Without additional hypotheses on `K`, the hull need not be closed or connected.
+Without additional hypotheses on $`K`, the hull need not be closed or connected.
 
 ## Compactness
 
-For the bornology of relatively compact sets in a locally compact Hausdorff, locally connected
-space with no compact connected component, the filled hull of a compact set `K` is compact
-(`IsCompact.isCompact_setOf_isCompact_closure_connectedComponentIn_compl`): every relatively
-compact component of `Kᶜ` either meets the frontier of a compact neighbourhood `L` of `K`, in which
-case it is one of the finitely many components covering that frontier, or it lies inside `L`; a
-component lying outside `L` would be clopen in the whole space, hence contain a compact component.
-This feeds the construction of locally finite proper rays in
-`TauCeti/Topology/Connected/ProperRay.lean`.
+For the bornology of relatively compact sets in a locally compact Hausdorff, locally connected space
+with no compact connected component, the filled hull of a compact set $`K` is compact
+({forward}`IsCompact.isCompact_setOf_isCompact_closure_connectedComponentIn_compl`): every
+relatively compact component of $`K^c` either meets the frontier of a compact neighbourhood $`L` of
+$`K`, in which case it is one of the finitely many components covering that frontier, or it lies
+inside $`L`; a component lying outside $`L` would be clopen in the whole space, hence contain a
+compact component. This feeds the construction of locally finite proper rays in
+{module -checked}`TauCeti.Topology.Connected.ProperRay`.
 
 ## Planar enclosure
 
-For a planar set `J`, `filledHull J \ J` consists of its bounded complementary components.
-The enclosure theorem
-`TauCeti.image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton`
-combines winding-number two-sidedness with preconnectedness of `K \ {f z₀}` to place the near-side
-image of a circular crosscut inside `filledHull K` when the far-side image has larger diameter
-than `K`. For a Jordan curve, `TauCeti.IsJordanCurve.isPathConnected_sdiff_singleton` supplies
-the required preconnectedness. These enclosure and diameter estimates are used in the
-Carathéodory boundary correspondence in `TauCeti/Analysis/Complex/Conformal/Caratheodory.lean`.
+For a planar set $`J`, $`\operatorname{filledHull}(J) \setminus J` consists of its bounded
+complementary components. The enclosure theorem
+{forward}`TauCeti.image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton`
+combines winding-number two-sidedness with preconnectedness of $`K \setminus \{f(z_0)\}` to place
+the near-side image of a circular crosscut inside $`\operatorname{filledHull}(K)` when the far-side
+image has larger diameter than $`K`. For a Jordan curve,
+{name (scope := "TauCeti.Topology.JordanCurve.Separation")}`TauCeti.IsJordanCurve.isPathConnected_sdiff_singleton`
+supplies the required preconnectedness. These enclosure and diameter estimates are used in the
+Carathéodory boundary correspondence in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Caratheodory`.
 
 ## Main results
 
-* `TauCeti.filledHull` — the filled hull, and `TauCeti.subset_filledHull`,
-  `TauCeti.filledHull_mono` its two structural properties.
-* `TauCeti.filledHull_eq_self` — filling a set whose complement is preconnected and unbounded
-  changes nothing.
-* `IsClosed.isOpen_filledHull_sdiff`, `IsClosed.isClosed_filledHull`, and
-  `IsClosed.frontier_filledHull_sdiff_subset` — for a closed set in a locally connected space,
-  the bounded complementary components form an open set whose frontier lies in that set;
-  `frontier_filledHull_subset_frontier` and `IsClosed.frontier_filledHull_subset` locate the
-  frontier of the filled hull inside the frontier (resp. the set itself) without assuming
-  closedness for the first statement;
-  `IsClosed.isOpen_filledHull_sdiff_biUnion` keeps openness after removing finitely many
+* {forward}`TauCeti.filledHull` — the filled hull, and {forward}`TauCeti.subset_filledHull`,
+  {forward}`TauCeti.filledHull_mono` its two structural properties.
+* {forward}`TauCeti.filledHull_eq_self` — filling a set whose complement is preconnected and
+  unbounded changes nothing.
+* {forward}`IsClosed.isOpen_filledHull_sdiff`, {forward}`IsClosed.isClosed_filledHull`, and
+  {forward}`IsClosed.frontier_filledHull_sdiff_subset` — for a closed set in a locally connected
+  space, the bounded complementary components form an open set whose frontier lies in that set;
+  {forward (full := TauCeti.frontier_filledHull_subset_frontier)}`frontier_filledHull_subset_frontier`
+  and {forward}`IsClosed.frontier_filledHull_subset` locate the frontier of the filled hull inside
+  the frontier (resp. the set itself) without assuming closedness for the first statement;
+  {forward}`IsClosed.isOpen_filledHull_sdiff_biUnion` keeps openness after removing finitely many
   closed filled hulls.
-* `TauCeti.filledHull_eq_self_of_isPreconnected_frontier` — an open set with preconnected frontier
-  and unbounded complement has no holes: filling it changes nothing.
-* `IsPreconnected.subset_filledHull` — a preconnected set disjoint from `K` that meets the
+* {forward}`TauCeti.filledHull_eq_self_of_isPreconnected_frontier` — an open set with preconnected
+  frontier and unbounded complement has no holes: filling it changes nothing.
+* {forward}`IsPreconnected.subset_filledHull` — a preconnected set disjoint from $`K` that meets the
   filled hull lies in it.
-* `TauCeti.subset_filledHull_of_frontier_subset` — a bounded set whose frontier `K` swallows
-  lies in the filled hull, with no connectivity asked of it.
-* `IsCompact.isCompact_setOf_isCompact_closure_connectedComponentIn_compl` — a compact set together
-  with the relatively compact components of its complement is compact.
-* `TauCeti.exists_mem_not_isCompact_closure_connectedComponentIn_compl` — a set with noncompact
-  closure meets a component of the complement of a compact set which again has noncompact closure.
-* `TauCeti.exists_isCompact_finite_connectedComponents_compl` — in a preconnected, locally
+* {forward}`TauCeti.subset_filledHull_of_frontier_subset` — a bounded set whose frontier $`K`
+  swallows lies in the filled hull, with no connectivity asked of it.
+* {forward}`IsCompact.isCompact_setOf_isCompact_closure_connectedComponentIn_compl` — a compact set
+  together with the relatively compact components of its complement is compact.
+* {forward}`TauCeti.exists_mem_not_isCompact_closure_connectedComponentIn_compl` — a set with
+  noncompact closure meets a component of the complement of a compact set which again has noncompact
+  closure.
+* {forward}`TauCeti.exists_isCompact_finite_connectedComponents_compl` — in a preconnected, locally
   connected, locally compact Hausdorff space, every compact set has a compact neighbourhood whose
   complement has finitely many components, none of them with compact closure.
-* `Homeomorph.image_filledHull`, `Homeomorph.image_filledHull_sdiff`, and
-  `Homeomorph.image_subset_filledHull_sdiff_iff`: a boundedness-preserving homeomorphism commutes
-  with `TauCeti.filledHull` and preserves nesting inside `filledHull K \ K`.
+* {forward}`Homeomorph.image_filledHull`, {forward}`Homeomorph.image_filledHull_sdiff`, and
+  {forward}`Homeomorph.image_subset_filledHull_sdiff_iff`: a boundedness-preserving homeomorphism
+  commutes with {forward}`TauCeti.filledHull` and preserves nesting inside
+  $`\operatorname{filledHull}(K) \setminus K`.
 -/
 
 public section
@@ -107,29 +116,29 @@ open Bornology Set
 
 variable {E : Type*} [TopologicalSpace E] [Bornology E] {K L S : Set E} {x : E}
 
-/-- The **filled hull** of a set `K`: the points whose connected component in the complement of `K`
-is bounded. Equivalently, `K` together with the bounded connected components of `Kᶜ`; a point of
-`K` belongs because its component in `Kᶜ` is empty. -/
+/-- The *filled hull* of a set {lean}`K`: the points whose connected component in the complement of
+{lean}`K` is bounded. Equivalently, {lean}`K` together with the bounded connected components of
+$`K^c`; a point of {lean}`K` belongs because its component in $`K^c` is empty. -/
 def filledHull (K : Set E) : Set E := {x | IsBounded (connectedComponentIn Kᶜ x)}
 
 @[simp]
 theorem mem_filledHull_iff
     : x ∈ filledHull K ↔ IsBounded (connectedComponentIn Kᶜ x) := Iff.rfl
 
-/-- Membership in the filled hull is the same at every point of a component of `Kᶜ`. -/
+/-- Membership in the filled hull is the same at every point of a component of $`K^c`. -/
 theorem mem_filledHull_iff_of_mem_connectedComponentIn {y : E}
     (hy : y ∈ connectedComponentIn Kᶜ x) : y ∈ filledHull K ↔ x ∈ filledHull K := by
   rw [mem_filledHull_iff, mem_filledHull_iff, connectedComponentIn_eq hy]
 
-/-- **A set lies in its filled hull.** For `x ∈ K` the component of `x` in `Kᶜ` is empty, and the
-empty set is bounded. -/
+/-- *A set lies in its filled hull.* For $`x \in K` the component of $`x` in $`K^c` is empty, and
+the empty set is bounded. -/
 theorem subset_filledHull : K ⊆ filledHull K := by
   intro x hx
   have hxc : x ∉ Kᶜ := by simpa using hx
   simp [mem_filledHull_iff, connectedComponentIn_eq_empty hxc]
 
-/-- **Filling is monotone.** Enlarging `K` shrinks the complement, hence shrinks each component of
-it, hence can only turn unbounded components into bounded ones. -/
+/-- *Filling is monotone.* Enlarging {lean}`K` shrinks the complement, hence shrinks each component
+of it, hence can only turn unbounded components into bounded ones. -/
 @[gcongr]
 theorem filledHull_mono (h : K ⊆ L) : filledHull K ⊆ filledHull L := fun _ hx =>
   mem_filledHull_iff.mpr <|
@@ -178,8 +187,8 @@ theorem _root_.IsClosed.frontier_filledHull_sdiff_subset
   by_contra hxK
   exact hx.2 ((IsClosed.isOpen_filledHull_sdiff hK).interior_eq.symm ▸ ⟨hxH, hxK⟩)
 
-/-- **Filling changes nothing when the complement is connected and unbounded.** The complement is
-then a single component and that component is unbounded, so no point outside `K` is filled in. This
+/-- *Filling changes nothing when the complement is connected and unbounded.* The complement is then
+a single component and that component is unbounded, so no point outside {lean}`K` is filled in. This
 is the case of a segment in the plane, and of any set that does not separate the space. -/
 theorem filledHull_eq_self
     (h : IsPreconnected Kᶜ) (hu : ¬ IsBounded Kᶜ) : filledHull K = K := by
@@ -188,18 +197,19 @@ theorem filledHull_eq_self
   exact hu ((mem_filledHull_iff.mp hx).subset
     (h.subset_connectedComponentIn (mem_compl hxK) subset_rfl))
 
-/-- **An open set with preconnected frontier has no holes**, in a preconnected space: if the
-complement of `K` is unbounded, filling `K` changes nothing. The complement is then preconnected
-(`TauCeti.isPreconnected_compl_of_isPreconnected_frontier`), so this is
-`TauCeti.filledHull_eq_self`. A bounded open set of the plane whose frontier is a Jordan curve is
-the basic example. -/
+/-- *An open set with preconnected frontier has no holes*, in a preconnected space: if the
+complement of {lean}`K` is unbounded, filling {lean}`K` changes nothing. The complement is then
+preconnected ({name}`TauCeti.isPreconnected_compl_of_isPreconnected_frontier`), so this is
+{name}`TauCeti.filledHull_eq_self`. A bounded open set of the plane whose frontier is a Jordan curve
+is the basic example. -/
 theorem filledHull_eq_self_of_isPreconnected_frontier [PreconnectedSpace E] (hK : IsOpen K)
     (hf : IsPreconnected (frontier K)) (hu : ¬ IsBounded Kᶜ) : filledHull K = K :=
   filledHull_eq_self (isPreconnected_compl_of_isPreconnected_frontier hK hf) hu
 
-/-- **A preconnected set that a set cuts off from infinity lies in its filled hull.** If `S` is
-preconnected and disjoint from `K`, then `S` lies in a single connected component of `Kᶜ`; meeting
-the filled hull says that component is bounded, so all of `S` is in the hull. -/
+/-- *A preconnected set that a set cuts off from infinity lies in its filled hull.* If {lean}`S` is
+preconnected and disjoint from {lean}`K`, then {lean}`S` lies in a single connected component of
+$`K^c`; meeting the filled hull says that component is bounded, so all of {lean}`S` is in the hull.
+-/
 theorem _root_.IsPreconnected.subset_filledHull (hS : IsPreconnected S) (hSK : Disjoint S K)
     (hne : (S ∩ filledHull K).Nonempty) : S ⊆ filledHull K := by
   obtain ⟨x, hxS, hxH⟩ := hne
@@ -239,17 +249,21 @@ theorem _root_.IsClosed.frontier_filledHull_subset [LocallyConnectedSpace E]
     (hK : IsClosed K) : frontier (filledHull K) ⊆ K :=
   (frontier_filledHull_subset_frontier (K := K)).trans hK.frontier_subset
 
-/-- **A bounded set whose frontier lies in `K` is cut off from infinity by `K`.** A point of
-`S \ K` lies in `interior S`, since every non-interior point of `S` lies on `frontier S ⊆ K`. Its
-connected component in `Kᶜ` cannot leave `interior S`: were it to, it would meet
-`frontier (interior S) ⊆ frontier S ⊆ K` by `IsPreconnected.inter_frontier_nonempty`,
-while lying in `Kᶜ`. So that component is bounded because `S` is. Points of `S ∩ K` lie in the
-filled hull directly.
+/-- *A bounded set whose frontier lies in {lean}`K` is cut off from infinity by {lean}`K`.* A point
+of {lean}`S \ K` lies in {lean}`interior S`, since every non-interior point of {lean}`S` lies on
+{lean}`frontier S ⊆ K`. Its connected component in $`K^c` cannot leave {lean}`interior S`: were it
+to, it would meet
+$`\operatorname{frontier}(\operatorname{interior}(S)) \subseteq \operatorname{frontier}(S) \subseteq K`
+by {name}`IsPreconnected.inter_frontier_nonempty`, while lying in $`K^c`. So that component is
+bounded because {lean}`S` is. Points of $`S \cap K` lie in the filled hull directly.
 
-Unlike `IsPreconnected.subset_filledHull` this asks nothing of the connectivity of `S` and
-nothing about the hull being met, at the price of asking `K` to swallow the whole frontier — the
-same trade as between `TauCeti.diam_le_diam_of_frontier_subset` and
-`IsPreconnected.diam_le_diam_of_disjoint`. -/
+Unlike {name}`IsPreconnected.subset_filledHull` this asks nothing of the connectivity of {lean}`S`
+and nothing about the hull being met, at the price of asking {lean}`K` to swallow the whole frontier
+— the same trade as between
+{name (scope := "TauCeti.Analysis.Normed.Module.DiamFrontier")}`TauCeti.diam_le_diam_of_frontier_subset`
+and
+{name (scope := "TauCeti.Analysis.Normed.Module.FilledHull")}`IsPreconnected.diam_le_diam_of_disjoint`.
+-/
 theorem subset_filledHull_of_frontier_subset (hSb : IsBounded S) (hfr : frontier S ⊆ K) :
     S ⊆ filledHull K := by
   intro x hx
@@ -280,13 +294,14 @@ theorem _root_.Homeomorph.image_filledHull {F : Type*} [TopologicalSpace F] [Bor
     rw [← e.image_compl, ← e.image_connectedComponentIn hxc, he]
 
 /-- A homeomorphism preserving boundedness commutes with taking the bounded complementary
-components `filledHull K \ K`. -/
+components {lean}`filledHull K \ K`. -/
 theorem _root_.Homeomorph.image_filledHull_sdiff {F : Type*} [TopologicalSpace F] [Bornology F]
     (e : E ≃ₜ F) (he : ∀ s : Set E, IsBounded (e '' s) ↔ IsBounded s) (K : Set E) :
     e '' (filledHull K \ K) = filledHull (e '' K) \ e '' K := by
   rw [Set.image_sdiff e.injective, e.image_filledHull he]
 
-/-- Nesting inside `filledHull K \ K` is invariant under a boundedness-preserving homeomorphism. -/
+/-- Nesting inside {lean}`filledHull K \ K` is invariant under a boundedness-preserving
+homeomorphism. -/
 theorem _root_.Homeomorph.image_subset_filledHull_sdiff_iff {F : Type*} [TopologicalSpace F]
     [Bornology F] (e : E ≃ₜ F) (he : ∀ s : Set E, IsBounded (e '' s) ↔ IsBounded s)
     (S K : Set E) :
@@ -301,11 +316,11 @@ open Set
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X]
 
-/-- **The filled hull of a compact set is compact.** In a locally compact Hausdorff, locally
-connected space with no compact connected component, a compact set `K` together with the
-connected components of `Kᶜ` having compact closure is compact. This set is the filled hull of `K`
-for the bornology of relatively compact sets; points of `K` belong to it because their component in
-`Kᶜ` is empty. -/
+/-- *The filled hull of a compact set is compact.* In a locally compact Hausdorff, locally connected
+space with no compact connected component, a compact set {lean}`K` together with the connected
+components of $`K^c` having compact closure is compact. This set is the filled hull of {lean}`K` for
+the bornology of relatively compact sets; points of {lean}`K` belong to it because their component
+in $`K^c` is empty. -/
 theorem IsCompact.isCompact_setOf_isCompact_closure_connectedComponentIn_compl
     [LocallyConnectedSpace X] {K : Set X} (hK : IsCompact K)
     (hX : ∀ x : X, ¬IsCompact (connectedComponent x)) :
@@ -345,7 +360,7 @@ namespace TauCeti
 
 /-- In a locally compact Hausdorff, locally connected space with no compact connected component,
 a set with noncompact closure contains a point whose component in the complement of a given
-compact set `L` again has noncompact closure. -/
+compact set {lean}`L` again has noncompact closure. -/
 theorem exists_mem_not_isCompact_closure_connectedComponentIn_compl [LocallyConnectedSpace X]
     (hX : ∀ x : X, ¬IsCompact (connectedComponent x)) {S L : Set X}
     (hS : ¬IsCompact (closure S)) (hL : IsCompact L) :
@@ -354,10 +369,11 @@ theorem exists_mem_not_isCompact_closure_connectedComponentIn_compl [LocallyConn
   have hB := hL.isCompact_setOf_isCompact_closure_connectedComponentIn_compl hX
   exact hS (hB.of_isClosed_subset isClosed_closure (closure_minimal h hB.isClosed))
 
-/-- **Nested escaping points.** In a locally compact Hausdorff, locally connected space with no
-compact connected component, let `K n` be compact sets and let the component of `y` in `X \ K 0`
-have noncompact closure. Then there are points `z n` starting at `y` such that the component of
-`z n` in `X \ K n` has noncompact closure and contains `z (n + 1)`. -/
+/-- *Nested escaping points.* In a locally compact Hausdorff, locally connected space with no
+compact connected component, let $`K(n)` be compact sets and let the component of {lean}`y` in
+$`X \setminus K(0)` have noncompact closure. Then there are points $`z(n)` starting at {lean}`y`
+such that the component of $`z(n)` in $`X \setminus K(n)` has noncompact closure and contains
+$`z(n + 1)`. -/
 theorem exists_seq_not_isCompact_closure_connectedComponentIn_compl [LocallyConnectedSpace X]
     (hX : ∀ x : X, ¬IsCompact (connectedComponent x)) {K : ℕ → Set X} (hK : ∀ n, IsCompact (K n))
     {y : X} (hy : ¬IsCompact (closure (connectedComponentIn (K 0)ᶜ y))) :
@@ -374,10 +390,10 @@ theorem exists_seq_not_isCompact_closure_connectedComponentIn_compl [LocallyConn
     | succ n ih => exact hnext n (z n) ih
   exact ⟨z, rfl, fun n ↦ ⟨hz n, hnext_mem n (z n) (hz n)⟩⟩
 
-/-- **Compact neighbourhoods with finitely many unbounded complementary components.** In a
-preconnected, locally connected, locally compact Hausdorff space, every compact set `K` lies in the
-interior of a compact set `L` such that `X \ L` has only finitely many connected components, none
-of which has compact closure. -/
+/-- *Compact neighbourhoods with finitely many unbounded complementary components.* In a
+preconnected, locally connected, locally compact Hausdorff space, every compact set {lean}`K` lies
+in the interior of a compact set $`L` such that $`X \setminus L` has only finitely many connected
+components, none of which has compact closure. -/
 theorem exists_isCompact_finite_connectedComponents_compl [LocallyConnectedSpace X]
     [PreconnectedSpace X] {K : Set X} (hK : IsCompact K) :
     ∃ L : Set X, IsCompact L ∧ K ⊆ interior L ∧ Finite (ConnectedComponents ↥Lᶜ) ∧

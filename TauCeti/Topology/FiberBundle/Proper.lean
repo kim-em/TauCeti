@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Topology.Maps.Proper.Basic
 public import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper projections of bundles with compact fibre
 
-A map `p : Z → B` that is locally trivial with compact fibre `F`, in the sense that every point of
-`B` lies in the base set of some trivialization of `p` with fibre `F`, is a proper map. In
+A map $`p : Z \to B` that is locally trivial with compact fibre $`F`, in the sense that every point
+of $`B` lies in the base set of some trivialization of $`p` with fibre $`F`, is a proper map. In
 particular the projection of a fibre bundle with compact fibre is proper, so preimages of compact
 sets of the base are compact. No separation axiom and no compactness of the base are assumed.
 
 ## Main results
 
-* `TauCeti.isProperMap_of_forall_exists_trivialization`: a locally trivial map with compact fibre is
+* {forward}`TauCeti.isProperMap_of_forall_exists_trivialization`: a locally trivial map with compact
+  fibre is proper.
+* {forward}`FiberBundle.isProperMap_proj`: the projection of a fibre bundle with compact fibre is
   proper.
-* `FiberBundle.isProperMap_proj`: the projection of a fibre bundle with compact fibre is proper.
-* `FiberBundle.compactSpace_totalSpace`: a fibre bundle with compact fibre over a compact base has
-  compact total space.
+* {forward}`FiberBundle.compactSpace_totalSpace`: a fibre bundle with compact fibre over a compact
+  base has compact total space.
 -/
 
 public section

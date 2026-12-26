@@ -7,23 +7,26 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 
+set_option doc.verso true
+
 /-!
 # Replacing an annulus by a retraction track
 
-Let `R` deform `X` onto a subset `B`, fixing `B` pointwise. An annulus
-`γ : C(I × S, X)` whose outer boundary lies in `B` can be deformed to the track
-`(r, θ) ↦ R (β r, γ (0, θ))`, where `β` is any continuous function from `I` to itself
-with endpoints `0` and `1`. The deformation fixes the inner boundary and keeps the outer
-boundary in `B`. Thus it can be glued to a deformation of the disc bounded by the inner circle.
+Let $`R` deform $`X` onto a subset $`B`, fixing $`B` pointwise. An annulus
+$`\gamma : C(I \times S, X)` whose outer boundary lies in $`B` can be deformed to the track
+$`(r, \theta) \mapsto R (\beta r, \gamma (0, \theta))`, where $`\beta` is any continuous function
+from $`I` to itself with endpoints $`0` and $`1`. The deformation fixes the inner boundary and keeps
+the outer boundary in $`B`. Thus it can be glued to a deformation of the disc bounded by the inner
+circle.
 
-There are two stages: first apply `R (t * β r, γ (r, θ))`, then apply
-`R (β r, γ ((1-t) * r, θ))`. At their common endpoint these formulas agree. In the
-second stage the outer boundary lies in `B` because the retraction has run to time `1`;
+There are two stages: first apply $`R(t \cdot \beta(r), \gamma(r, \theta))`, then apply
+$`R(\beta(r), \gamma((1-t) \cdot r, \theta))`. At their common endpoint these formulas agree. In the
+second stage the outer boundary lies in $`B` because the retraction has run to time $`1`;
 it need not be fixed pointwise. Tracks also extend homotopies of the inner circle.
 
 This is the annulus construction used in comparing the characteristic discs of Morse charts.
-See J. Milnor, *Morse Theory*, Princeton University Press, 1963, §3, Remark 3.3.
-The concatenation is Mathlib's `ContinuousMap.HomotopyWith.trans`.
+See J. Milnor, _Morse Theory_, Princeton University Press, 1963, §3, Remark 3.3.
+The concatenation is Mathlib's {name}`ContinuousMap.HomotopyWith.trans`.
 -/
 
 public section
@@ -35,7 +38,7 @@ namespace ContinuousMap.Homotopy
 variable {X Y S : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace S]
   {f₀ f₁ : C(X, Y)}
 
-/-- The track swept out by a map under a deformation, with radial time prescribed by `β`. -/
+/-- The track swept out by a map under a deformation, with radial time prescribed by {lean}`β`. -/
 def retractionTrack (R : f₀.Homotopy f₁) (β : C(I, I)) (a : C(S, X)) :
     C(I × S, Y) where
   toFun p := R (β p.1, a p.2)
@@ -76,9 +79,9 @@ variable {X S : Type*} [TopologicalSpace X] [TopologicalSpace S]
   {r : C(X, X)} {B : Set X}
 
 /-- Replace an annulus by the retraction track of its inner boundary. The inner seam is fixed
-pointwise and the outer boundary stays in `B` throughout. The first half runs the retraction
-with time `t * β r`; the second half collapses the radial argument of the original annulus.
-Only endpoint conditions on `β` are needed. -/
+pointwise and the outer boundary stays in {lean}`B` throughout. The first half runs the retraction
+with time $`t \cdot \beta(r)`; the second half collapses the radial argument of the original
+annulus. Only endpoint conditions on {lean}`β` are needed. -/
 noncomputable def annulusToTrack (R : (ContinuousMap.id X).HomotopyRel r B) (hr : ∀ x, r x ∈ B)
     (γ : C(I × S, X)) (hγ : ∀ s, γ (1, s) ∈ B) (β : C(I, I))
     (hβ₀ : β 0 = 0) (hβ₁ : β 1 = 1) :
@@ -118,8 +121,8 @@ noncomputable def annulusToTrack (R : (ContinuousMap.id X).HomotopyRel r B) (hr 
         simpa [hβ₁] using hr (γ (unitInterval.symm t * 1, s))⟩ }
   exact F.trans G
 
-/-- Explicit formulas for both stages of the annulus deformation. At time `1/2` both
-formulas give `R (β r, γ (r, θ))`, so the two stages glue continuously. -/
+/-- Explicit formulas for both stages of the annulus deformation. At time $`1/2` both
+formulas give $`R (\beta r, \gamma (r, \theta))`, so the two stages glue continuously. -/
 theorem annulusToTrack_apply (R : (ContinuousMap.id X).HomotopyRel r B)
     (hr : ∀ x, r x ∈ B) (γ : C(I × S, X)) (hγ : ∀ s, γ (1, s) ∈ B)
     (β : C(I, I)) (hβ₀ : β 0 = 0) (hβ₁ : β 1 = 1) (p : I × (I × S)) :
@@ -133,11 +136,12 @@ theorem annulusToTrack_apply (R : (ContinuousMap.id X).HomotopyRel r B)
             ⟨(not_le.1 h).le, p.1.property.2⟩⟩ * p.2.1, p.2.2)) := by
   exact HomotopyWith.trans_apply _ _ _
 
-/-- **Annuli with homotopic inner circles are homotopic rel their outer boundary condition.**
-Two annuli `γ₀, γ₁ : C(I × S, X)` whose outer boundaries lie in `B` and whose inner circles are
-homotopic by `K` are homotopic through annuli whose outer boundaries lie in `B`: deform `γ₀` to
-the retraction track of its inner circle, move that track along `K`, and undo the deformation
-for `γ₁`. On the inner circle the homotopy is `K` run at time `4t - 2`, clamped to `[0, 1]`. -/
+/-- *Annuli with homotopic inner circles are homotopic rel their outer boundary condition.* Two
+annuli $`\gamma_0, \gamma_1 : C(I \times S, X)` whose outer boundaries lie in {lean}`B` and whose
+inner circles are homotopic by {lean}`K` are homotopic through annuli whose outer boundaries lie in
+{lean}`B`: deform {lean}`γ₀` to the retraction track of its inner circle, move that track along
+{lean}`K`, and undo the deformation for {lean}`γ₁`. On the inner circle the homotopy is {lean}`K`
+run at time $`4t - 2`, clamped to $`[0, 1]`. -/
 theorem exists_annulus_homotopy (R : (ContinuousMap.id X).HomotopyRel r B) (hr : ∀ x, r x ∈ B)
     {γ₀ γ₁ : C(I × S, X)}
     (h₀ : ∀ s, γ₀ (1, s) ∈ B) (h₁ : ∀ s, γ₁ (1, s) ∈ B)

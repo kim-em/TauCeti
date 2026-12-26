@@ -10,75 +10,80 @@ public import TauCeti.Topology.Category.TopCat.ClosedEmbedding
 public import TauCeti.Topology.Category.TopCat.Limits.Homotopy
 public import TauCeti.Topology.Coherent
 public import TauCeti.Topology.Homotopy.Extension.HomotopyEquivRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy equivalences of towers of cofibrations
 
-A tower of cofibrations is an increasing sequence of spaces `X 0 → X 1 → X 2 → ⋯`, each of which
-has the homotopy extension property in the next. This file shows that a map of towers which is a
-homotopy equivalence at every stage induces a homotopy equivalence of the unions, in two forms,
-and compares the two forms.
-In both, the map commutes strictly with the inclusions, and no homotopy inverse of the stages is
-part of the data.
+A tower of cofibrations is an increasing sequence of spaces $`X 0 \to X 1 \to X 2 \to \cdots`, each
+of which has the homotopy extension property in the next. This file shows that a map of towers which
+is a homotopy equivalence at every stage induces a homotopy equivalence of the unions, in two forms,
+and compares the two forms. In both, the map commutes strictly with the inclusions, and no homotopy
+inverse of the stages is part of the data.
 
-* **Unions of subsets.** Let `X` be the union of subsets `A 0 ⊆ A 1 ⊆ ⋯`, carrying the topology
-  coherent with the `A n`, and let `Y` be such a union of `B 0 ⊆ B 1 ⊆ ⋯`. The union of the
-  skeleta of a CW complex is of this kind, and so is a manifold exhausted by the regular sublevels
-  of a proper function, whose inclusions are closed cofibrations thanks to collars of the regular
-  levels. If `f : X → Y` restricts, for every `n`, to a homotopy equivalence `A n ≃ₕ B n`, then
-  `f` is a homotopy equivalence, with a homotopy inverse mapping each `B n` into `A n`
-  (`TauCeti.exists_homotopyEquiv_of_isCoherentWith`).
-* **Colimits of sequences.** Let `X, Y : ℕ ⥤ TopCat` be sequences whose bonding maps
-  `X n → X (n + 1)` are embeddings with images having the homotopy extension property. If
-  `f : X ⟶ Y` is a homotopy equivalence at every stage, then the induced map between any colimit
-  cocones of `X` and `Y` is a homotopy equivalence (`TauCeti.cofibrationTowerHomotopyEquiv`).
-* **Colimits against unions.** Let `F : ℕ ⥤ TopCat` be a sequence whose bonding maps are
-  embeddings with images having the homotopy extension property, and let `Y` be a union of subsets
-  as above. Homotopy equivalences `h n : F n ≃ₕ A n` commuting strictly with the inclusions glue
-  to a homotopy equivalence from any colimit of `F` to `Y`
-  (`TauCeti.exists_homotopyEquiv_of_isColimit`). As `Y` carries the topology coherent with the
-  `A n`, it is the colimit of the sequence of the `A n`
-  (`TauCeti.TopCat.isColimitOfIsCoherentWith`), so the second form applies. If the bonding maps
-  are closed embeddings, the stages are also a tower of closed cofibrations inside the colimit
-  (`TauCeti.hasHomotopyExtensionProperty_preimage_range_ι_of_isColimit`).
+* *Unions of subsets.* Let $`X` be the union of subsets $`A 0 \subseteq A 1 \subseteq \cdots`,
+  carrying the topology coherent with the $`A(n)`, and let $`Y` be such a union of
+  $`B 0 \subseteq B 1 \subseteq \cdots`. The union of the skeleta of a CW complex is of this kind,
+  and so is a manifold exhausted by the regular sublevels of a proper function, whose inclusions are
+  closed cofibrations thanks to collars of the regular levels. If $`f : X \to Y` restricts, for
+  every $`n`, to a homotopy equivalence $`A(n) \simeq_h B(n)`, then $`f` is a homotopy equivalence,
+  with a homotopy inverse mapping each $`B(n)` into $`A(n)`
+  ({forward}`TauCeti.exists_homotopyEquiv_of_isCoherentWith`).
+* *Colimits of sequences.* Let $`X, Y`, functors from $`\mathbb{N}` to {name}`TopCat`, be sequences
+  whose bonding maps $`X n \to X (n + 1)` are embeddings with images having the homotopy extension
+  property. If $`f : X \longrightarrow Y` is a homotopy equivalence at every stage, then the induced
+  map between any colimit cocones of $`X` and $`Y` is a homotopy equivalence
+  ({forward}`TauCeti.cofibrationTowerHomotopyEquiv`).
+* *Colimits against unions.* Let $`F`, a functor from $`\mathbb{N}` to {name}`TopCat`, be a sequence
+  whose bonding maps are embeddings with images having the homotopy extension property, and let $`Y`
+  be a union of subsets as above. Homotopy equivalences $`h(n) : F(n) \simeq_h A(n)` commuting
+  strictly with the inclusions glue to a homotopy equivalence from any colimit of $`F` to $`Y`
+  ({forward}`TauCeti.exists_homotopyEquiv_of_isColimit`). As $`Y` carries the topology coherent with
+  the $`A(n)`, it is the colimit of the sequence of the $`A(n)`
+  ({name}`TauCeti.TopCat.isColimitOfIsCoherentWith`), so the second form applies. If the bonding
+  maps are closed embeddings, the stages are also a tower of closed cofibrations inside the colimit
+  ({forward}`TauCeti.hasHomotopyExtensionProperty_preimage_range_ι_of_isColimit`).
 
 The proofs have three steps.
 
-* **Compatible left inverses.** A homotopy inverse of a stage, together with a homotopy
-  `g ∘ f ≃ id`, extends to the next stage without changing either on the earlier one
-  (`TauCeti.HasHomotopyExtensionProperty.exists_inverse_extending_homotopy_of_isEmbedding`).
+* *Compatible left inverses.* A homotopy inverse of a stage, together with a homotopy
+  $`g \circ f \simeq id`, extends to the next stage without changing either on the earlier one
+  ({name}`TauCeti.HasHomotopyExtensionProperty.exists_inverse_extending_homotopy_of_isEmbedding`).
   Inductively this gives inverses and homotopies at all stages which are compatible with the
-  inclusions (`TauCeti.exists_natTrans_homotopy_comp_id` for sequences).
-* **Gluing.** The compatible maps and homotopies glue to a left homotopy inverse `g` of `f` on
-  the union. For unions of subsets they glue by `ContinuousMap.liftCoherent`
-  (`TauCeti.exists_leftInverse_homotopy_of_isCoherentWith`): the homotopy is glued over the
-  products `I × A n`, which carry the topology of `I × X` as the unit interval is locally compact
-  (`Topology.IsCoherentWith.univ_prod`). For colimits they glue by
-  `CategoryTheory.Limits.IsColimit.map_comp_map_homotopic_id`, for colimits of any shape.
-* **Two-sided inverse.** The stages of `g` are homotopy equivalences, so `g` in turn has a left
-  homotopy inverse `k`. A map with a left homotopy inverse `k` and a right homotopy inverse `f` is
-  a homotopy equivalence, as `f ≃ k ∘ g ∘ f ≃ k`, so `f ∘ g ≃ id`
-  (`ContinuousMap.Homotopic.comp_homotopic_id_of_comp_homotopic_id`).
+  inclusions ({forward}`TauCeti.exists_natTrans_homotopy_comp_id` for sequences).
+* *Gluing.* The compatible maps and homotopies glue to a left homotopy inverse $`g` of $`f` on the
+  union. For unions of subsets they glue by {name}`ContinuousMap.liftCoherent`
+  ({forward}`TauCeti.exists_leftInverse_homotopy_of_isCoherentWith`): the homotopy is glued over the
+  products $`I \times A n`, which carry the topology of $`I \times X` as the unit interval is
+  locally compact ({name}`Topology.IsCoherentWith.univ_prod`). For colimits they glue by
+  {name}`CategoryTheory.Limits.IsColimit.map_comp_map_homotopic_id`, for colimits of any shape.
+* *Two-sided inverse.* The stages of $`g` are homotopy equivalences, so $`g` in turn has a left
+  homotopy inverse $`k`. A map with a left homotopy inverse $`k` and a right homotopy inverse $`f`
+  is a homotopy equivalence, as $`f \simeq k \circ g \circ f \simeq k`, so $`f \circ g \simeq id`
+  ({name}`ContinuousMap.Homotopic.comp_homotopic_id_of_comp_homotopic_id`).
 
 ## Main results
 
-* `TauCeti.exists_leftInverse_homotopy_of_isCoherentWith`: a left homotopy inverse `g` of `f`,
-  together with a homotopy `g ∘ f ≃ id`, both preserving the stages.
-* `TauCeti.exists_homotopyEquiv_of_isCoherentWith`: `f` is a homotopy equivalence, with a homotopy
-  inverse preserving the stages.
-* `TauCeti.exists_natTrans_homotopy_comp_id`: a levelwise homotopy equivalence of sequences of
-  cofibrations has a left homotopy inverse which is a map of sequences, with compatible homotopies.
-* `TauCeti.cofibrationTowerHomotopyEquiv`: **a levelwise homotopy equivalence of sequences of
-  cofibrations induces a homotopy equivalence of colimits**, whose underlying map is the induced
-  map (`TauCeti.cofibrationTowerHomotopyEquiv_toFun`).
-* `TauCeti.exists_homotopyEquiv_of_isColimit`: a colimit of a sequence of cofibrations is
+* {forward}`TauCeti.exists_leftInverse_homotopy_of_isCoherentWith`: a left homotopy inverse $`g` of
+  $`f`, together with a homotopy $`g \circ f \simeq id`, both preserving the stages.
+* {forward}`TauCeti.exists_homotopyEquiv_of_isCoherentWith`: $`f` is a homotopy equivalence, with a
+  homotopy inverse preserving the stages.
+* {forward}`TauCeti.exists_natTrans_homotopy_comp_id`: a levelwise homotopy equivalence of sequences
+  of cofibrations has a left homotopy inverse which is a map of sequences, with compatible
+  homotopies.
+* {forward}`TauCeti.cofibrationTowerHomotopyEquiv`: *a levelwise homotopy equivalence of sequences
+  of cofibrations induces a homotopy equivalence of colimits*, whose underlying map is the induced
+  map ({forward}`TauCeti.cofibrationTowerHomotopyEquiv_toFun`).
+* {forward}`TauCeti.exists_homotopyEquiv_of_isColimit`: a colimit of a sequence of cofibrations is
   homotopy equivalent to a union of a tower of cofibrations with compatible equivalent stages.
 
 ## References
 
-* T. tom Dieck, *Algebraic Topology*, EMS Textbooks in Mathematics, 2008, Chapter 5, for
+* T. tom Dieck, _Algebraic Topology_, EMS Textbooks in Mathematics, 2008, Chapter 5, for
   cofibrations, homotopy equivalences of pairs and the homotopy invariance of their colimits.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Proposition 0.19 and its proof, for the extension of inverses over a cofibration.
 -/
 
@@ -96,10 +101,10 @@ section Coherent
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- One stage of the induction: a homotopy inverse `g : T → S` of a homotopy equivalence
-`e : S ≃ₕ T`, with a homotopy `g ∘ e ≃ id`, extends to a homotopy inverse of a homotopy
-equivalence `e' : S' ≃ₕ T'` of larger subsets agreeing with `e` on `S`, with a homotopy which is
-the given one on `S`. -/
+/-- One stage of the induction: a homotopy inverse $`g : T \to S` of a homotopy equivalence
+{lean}`e : S ≃ₕ T`, with a homotopy $`g \circ e \simeq id`, extends to a homotopy inverse of a
+homotopy equivalence {lean}`e' : S' ≃ₕ T'` of larger subsets agreeing with {lean}`e` on {lean}`S`,
+with a homotopy which is the given one on {lean}`S`. -/
 private theorem exists_stage_extension {S S' : Set X} {T T' : Set Y} (hS : S ⊆ S') (hT : T ⊆ T')
     (hSH : HasHomotopyExtensionProperty ((↑) ⁻¹' S : Set S'))
     (hTH : HasHomotopyExtensionProperty ((↑) ⁻¹' T : Set T')) {f : X → Y}
@@ -120,11 +125,11 @@ private theorem exists_stage_extension {S S' : Set X} {T T' : Set Y} (hS : S ⊆
 
 variable {A : ℕ → Set X} {B : ℕ → Set Y}
 
-/-- **Left homotopy inverses of maps of towers.** Let `X` be the union of an increasing sequence
-`A n`, each with the homotopy extension property in the next, carrying the topology coherent with
-it, and likewise `Y` with `B n`. If `f : X → Y` restricts to homotopy equivalences
-`e n : A n ≃ₕ B n`, then there are a map `g : Y → X` carrying each `B n` into `A n` and a
-homotopy `g ∘ f ≃ id` keeping each `A n` in itself. -/
+/-- *Left homotopy inverses of maps of towers.* Let {lean}`X` be the union of an increasing sequence
+$`A(n)`, each with the homotopy extension property in the next, carrying the topology coherent with
+it, and likewise {lean}`Y` with $`B(n)`. If $`f : X \to Y` restricts to homotopy equivalences
+$`e(n) : A(n) \simeq_h B(n)`, then there are a map $`g : Y \to X` carrying each $`B(n)` into $`A(n)`
+and a homotopy $`g \circ f \simeq id` keeping each $`A(n)` in itself. -/
 theorem exists_leftInverse_homotopy_of_isCoherentWith (hA : Monotone A) (hB : Monotone B)
     (hAX : ⋃ n, A n = univ) (hBY : ⋃ n, B n = univ) (hAc : IsCoherentWith (range A))
     (hBc : IsCoherentWith (range B))
@@ -180,11 +185,11 @@ theorem exists_leftInverse_homotopy_of_isCoherentWith (hA : Monotone A) (hB : Mo
     rw [← hHX n t ⟨x, hx⟩] at hH
     exact hH
 
-/-- **Maps of towers of cofibrations which are homotopy equivalences on every stage are homotopy
-equivalences.** Let `X` be the union of an increasing sequence `A n`, each with the homotopy
-extension property in the next, carrying the topology coherent with it, and likewise `Y` with
-`B n`. If `f : X → Y` restricts to homotopy equivalences `e n : A n ≃ₕ B n`, then `f` is a
-homotopy equivalence, with a homotopy inverse carrying each `B n` into `A n`. -/
+/-- *Maps of towers of cofibrations which are homotopy equivalences on every stage are homotopy
+equivalences.* Let {lean}`X` be the union of an increasing sequence $`A(n)`, each with the homotopy
+extension property in the next, carrying the topology coherent with it, and likewise {lean}`Y` with
+$`B(n)`. If $`f : X \to Y` restricts to homotopy equivalences $`e(n) : A(n) \simeq_h B(n)`, then
+{lean}`f` is a homotopy equivalence, with a homotopy inverse carrying each $`B(n)` into $`A(n)`. -/
 theorem exists_homotopyEquiv_of_isCoherentWith (hA : Monotone A) (hB : Monotone B)
     (hAX : ⋃ n, A n = univ) (hBY : ⋃ n, B n = univ) (hAc : IsCoherentWith (range A))
     (hBc : IsCoherentWith (range B))
@@ -220,11 +225,12 @@ open CategoryTheory Limits
 
 variable {X Y : ℕ ⥤ TopCat.{u}}
 
-/-- **Compatible left homotopy inverses of a map of towers.** Let `X` and `Y` be sequences of
-spaces whose bonding maps are embeddings with images having the homotopy extension property, and
-let `f : X ⟶ Y` be a homotopy equivalence at every stage. Then there is a map of sequences
-`g : Y ⟶ X` with homotopies `H n : g.app n ∘ f.app n ≃ id` which are compatible with all maps
-`X.map u` of the sequence. -/
+/-- *Compatible left homotopy inverses of a map of towers.* Let {lean}`X` and {lean}`Y` be sequences
+of spaces whose bonding maps are embeddings with images having the homotopy extension property, and
+let $`f : X \longrightarrow Y` be a homotopy equivalence at every stage. Then there is a map of
+sequences $`g : Y \longrightarrow X` with homotopies
+$`H(n) : g_n \circ f_n \simeq \operatorname{id}` which are compatible with all maps $`X(u)` of the
+sequence. -/
 theorem exists_natTrans_homotopy_comp_id
     (hX : ∀ n : ℕ, IsEmbedding (X.map (homOfLE n.le_succ)))
     (hXh : ∀ n : ℕ, HasHomotopyExtensionProperty (range (X.map (homOfLE n.le_succ))))
@@ -277,11 +283,12 @@ theorem exists_natTrans_homotopy_comp_id
     rw [Functor.map_comp, ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
     exact ((hnext (i + k) (s (i + k))).2 t _).trans (congrArg _ (ih x _))
 
-/-- **Homotopy invariance of colimits of towers of cofibrations.** Let `X` and `Y` be sequences of
-spaces whose bonding maps are embeddings with images having the homotopy extension property, and
-let `f : X ⟶ Y` be a homotopy equivalence at every stage. Then the map induced by `f` from a
-colimit of `X` to a colimit of `Y` is a homotopy equivalence. Its homotopy inverse is induced by
-a left homotopy inverse `g : Y ⟶ X` of `f` chosen by `TauCeti.exists_natTrans_homotopy_comp_id`. -/
+/-- *Homotopy invariance of colimits of towers of cofibrations.* Let {lean}`X` and {lean}`Y` be
+sequences of spaces whose bonding maps are embeddings with images having the homotopy extension
+property, and let $`f : X \longrightarrow Y` be a homotopy equivalence at every stage. Then the map
+induced by {lean}`f` from a colimit of {lean}`X` to a colimit of {lean}`Y` is a homotopy
+equivalence. Its homotopy inverse is induced by a left homotopy inverse $`g : Y \longrightarrow X`
+of {lean}`f` chosen by {name}`TauCeti.exists_natTrans_homotopy_comp_id`. -/
 def cofibrationTowerHomotopyEquiv
     (hX : ∀ n : ℕ, IsEmbedding (X.map (homOfLE n.le_succ)))
     (hXh : ∀ n : ℕ, HasHomotopyExtensionProperty (range (X.map (homOfLE n.le_succ))))
@@ -309,8 +316,8 @@ def cofibrationTowerHomotopyEquiv
       exact (hcX.map_comp_map_homotopic_id hcY H hH).comp_homotopic_id_of_comp_homotopic_id
         (hcY.map_comp_map_homotopic_id hcX K hK) }
 
-/-- The homotopy equivalence of colimits of towers of cofibrations induced by `f` is the map
-induced by `f`. -/
+/-- The homotopy equivalence of colimits of towers of cofibrations induced by {lean}`f` is the map
+induced by {lean}`f`. -/
 @[simp]
 theorem cofibrationTowerHomotopyEquiv_toFun
     (hX : ∀ n : ℕ, IsEmbedding (X.map (homOfLE n.le_succ)))
@@ -322,8 +329,8 @@ theorem cofibrationTowerHomotopyEquiv_toFun
     (cofibrationTowerHomotopyEquiv hX hXh hY hYh f hf hcX hcY).toFun = (hcX.map cY f).hom :=
   (rfl)
 
-/-- The homotopy inverse of `cofibrationTowerHomotopyEquiv` maps the image of each stage `Y k` into
-the image of the corresponding stage `X k`. -/
+/-- The homotopy inverse of {name}`cofibrationTowerHomotopyEquiv` maps the image of each stage
+$`Y(k)` into the image of the corresponding stage $`X(k)`. -/
 theorem mapsTo_cofibrationTowerHomotopyEquiv_symm
     (hX : ∀ n : ℕ, IsEmbedding (X.map (homOfLE n.le_succ)))
     (hXh : ∀ n : ℕ, HasHomotopyExtensionProperty (range (X.map (homOfLE n.le_succ))))
@@ -347,10 +354,10 @@ open scoped ContinuousMap
 variable {F : ℕ ⥤ TopCat.{u}} {c : Cocone F} (hc : IsColimit c)
 
 include hc in
-/-- **The stages of a sequential colimit of closed cofibrations are closed cofibrations.** If the
-bonding maps of a sequence are closed embeddings, and the range of the `k`-th one has the homotopy
-extension property, then inside the colimit the range of `F k` has the homotopy extension
-property in the range of `F (k + 1)`. -/
+/-- *The stages of a sequential colimit of closed cofibrations are closed cofibrations.* If the
+bonding maps of a sequence are closed embeddings, and the range of the {lean}`k`-th one has the
+homotopy extension property, then inside the colimit the range of $`F(k)` has the homotopy extension
+property in the range of $`F(k + 1)`. -/
 theorem hasHomotopyExtensionProperty_preimage_range_ι_of_isColimit
     (hF : ∀ k : ℕ, IsClosedEmbedding (F.map (homOfLE k.le_succ))) (k : ℕ)
     (hFh : HasHomotopyExtensionProperty (range (F.map (homOfLE k.le_succ)))) :
@@ -374,13 +381,14 @@ theorem hasHomotopyExtensionProperty_preimage_range_ι_of_isColimit
     exact ⟨x, (hw x).symm.trans hx⟩
 
 include hc in
-/-- **A colimit of a tower of cofibrations against a union of a tower of cofibrations.** Let `F` be
-a sequence whose bonding maps are embeddings with images having the homotopy extension property.
-Let `Y` be the union of an increasing sequence of subsets `A k`, each with the homotopy extension
-property in the next, carrying the topology coherent with them, and let `h k : F k ≃ₕ A k` be
-homotopy equivalences commuting with the inclusions. Then the colimit of `F` is homotopy equivalent
-to `Y` by a homotopy equivalence restricting to `h k` on every stage and whose homotopy inverse maps
-each `A k` into the range of `c.ι.app k`. -/
+/-- *A colimit of a tower of cofibrations against a union of a tower of cofibrations.* Let {lean}`F`
+be a sequence whose bonding maps are embeddings with images having the homotopy extension property.
+Let {lean}`Y` be the union of an increasing sequence of subsets $`A(k)`, each with the homotopy
+extension property in the next, carrying the topology coherent with them, and let
+$`h(k) : F(k) \simeq_h A(k)` be homotopy equivalences commuting with the inclusions. Then the
+colimit of {lean}`F` is homotopy equivalent to {lean}`Y` by a homotopy equivalence restricting to
+$`h(k)` on every stage and whose homotopy inverse maps each $`A(k)` into the range of
+{lean}`c.ι.app` at $`k`. -/
 theorem exists_homotopyEquiv_of_isColimit
     (hF : ∀ k : ℕ, IsEmbedding (F.map (homOfLE k.le_succ)))
     (hFh : ∀ k : ℕ, HasHomotopyExtensionProperty (range (F.map (homOfLE k.le_succ))))

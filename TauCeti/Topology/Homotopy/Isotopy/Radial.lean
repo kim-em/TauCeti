@@ -9,48 +9,53 @@ public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import Mathlib.Topology.Order.ProjIcc
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absorbing an isotopy of the boundary into a radial collar
 
-Let `E` be a real normed space, `S ⊆ E` its unit sphere and `D` its closed unit ball, and let `Z`
-be any topological space. An ambient isotopy `Φ` of the boundary `S × Z` of `D × Z` extends to a
-homeomorphism of `D × Z` which is the identity on the inner ball `‖x‖ ≤ 1 / 2` and is the final
-homeomorphism `Φ₁` of the isotopy on the boundary. The radial coordinate `‖x‖ ∈ [1 / 2, 1]` serves
-as the time of the isotopy: in polar coordinates `x = r • u`,
+Let $`E` be a real normed space, $`S \subseteq E` its unit sphere and $`D` its closed unit ball, and
+let $`Z` be any topological space. An ambient isotopy $`\Phi` of the boundary $`S \times Z` of
+$`D \times Z` extends to a homeomorphism of $`D \times Z` which is the identity on the inner ball
+$`\|x\| \le 1 / 2` and is the final homeomorphism $`\Phi_1` of the isotopy on the boundary. The
+radial coordinate $`\|x\| \in [1 / 2, 1]` serves as the time of the isotopy: in polar coordinates
+$`x = r \cdot u`,
 
-`(r • u, z) ↦ (r • Φ_t (u, z).1, Φ_t (u, z).2)` with `t = 2 r - 1` clamped to `[0, 1]`.
+$`(r \cdot u, z) \mapsto (r \cdot \Phi_t(u, z)_1, \Phi_t(u, z)_2)` with $`t = 2 r - 1` clamped to
+$`[0, 1]`.
 
-So the boundary homeomorphisms of `D × Z` that extend over `D × Z` are closed under composition
-with homeomorphisms isotopic to the identity. This is the step of the classical proof that a
-gluing along the boundary depends only on the isotopy class of the gluing map, in which the
-isotopy is absorbed into a collar of the boundary (Rolfsen, *Knots and Links*, Section 9F, for
-Dehn fillings, where `D × Z = D² × S¹` is the filling solid torus; with `Z = S^(q-1)` it is the
-handle `D^(k+1) × S^(q-1)` of surgery on a framed sphere).
+So the boundary homeomorphisms of $`D \times Z` that extend over $`D \times Z` are closed under
+composition with homeomorphisms isotopic to the identity. This is the step of the classical proof
+that a gluing along the boundary depends only on the isotopy class of the gluing map, in which the
+isotopy is absorbed into a collar of the boundary (Rolfsen, _Knots and Links_, Section 9F, for Dehn
+fillings, where $`D \times Z = D^2 \times S^1` is the filling solid torus; with $`Z = S^{q-1}` it is
+the handle $`D^{k+1} \times S^{q-1}` of surgery on a framed sphere).
 
-The homeomorphism is first built on all of `E × Z`, where it preserves the norm of the first
-coordinate, and then restricted to `D × Z`.
+The homeomorphism is first built on all of $`E \times Z`, where it preserves the norm of the first
+coordinate, and then restricted to $`D \times Z`.
 
 ## Main definitions
 
-* `TauCeti.AmbientIsotopy.radialHomeomorph`: the homeomorphism of `E × Z` running the ambient
-  isotopy `Φ` of `S × Z` along the radial coordinate.
-* `TauCeti.AmbientIsotopy.closedBallProdHomeomorph`: its restriction to `D × Z`.
+* {forward}`TauCeti.AmbientIsotopy.radialHomeomorph`: the homeomorphism of $`E \times Z` running the
+  ambient isotopy $`\Phi` of $`S \times Z` along the radial coordinate.
+* {forward}`TauCeti.AmbientIsotopy.closedBallProdHomeomorph`: its restriction to $`D \times Z`.
 
 ## Main results
 
-* `TauCeti.AmbientIsotopy.radialHomeomorph_smul`: the formula in polar coordinates.
-* `TauCeti.AmbientIsotopy.norm_fst_radialHomeomorph`: the norm of the first coordinate is
+* {forward}`TauCeti.AmbientIsotopy.radialHomeomorph_smul`: the formula in polar coordinates.
+* {forward}`TauCeti.AmbientIsotopy.norm_fst_radialHomeomorph`: the norm of the first coordinate is
   preserved.
-* `TauCeti.AmbientIsotopy.radialHomeomorph_of_norm_le`: the identity on `‖x‖ ≤ 1 / 2`.
-* `TauCeti.AmbientIsotopy.radialHomeomorph_smul_of_one_le`: the final homeomorphism of `Φ`,
-  rescaled, on `‖x‖ ≥ 1`.
-* `TauCeti.AmbientIsotopy.closedBallProdHomeomorph_inclusion`: on the boundary `S × Z`, the
-  restriction to `D × Z` is the final homeomorphism of `Φ`.
+* {forward}`TauCeti.AmbientIsotopy.radialHomeomorph_of_norm_le`: the identity on $`\|x\| \le 1 / 2`.
+* {forward}`TauCeti.AmbientIsotopy.radialHomeomorph_smul_of_one_le`: the final homeomorphism of
+  $`\Phi`, rescaled, on $`\|x\| \ge 1`.
+* {forward}`TauCeti.AmbientIsotopy.closedBallProdHomeomorph_inclusion`: on the boundary
+  $`S \times Z`, the restriction to $`D \times Z` is the final homeomorphism of $`\Phi`.
 
 ## References
 
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Section 9F (the result of a Dehn
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Section 9F (the result of a Dehn
   filling depends only on the isotopy class of the gluing).
 -/
 
@@ -66,13 +71,13 @@ namespace AmbientIsotopy
 
 variable {E Z : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace Z]
 
-/-- The direction `‖x‖⁻¹ • x` of a nonzero vector, as a point of the unit sphere: the angular
-part of the polar coordinates `homeomorphUnitSphereProd`. -/
+/-- The direction {lean}`‖x‖⁻¹ • x` of a nonzero vector, as a point of the unit sphere: the angular
+part of the polar coordinates {name}`homeomorphUnitSphereProd`. -/
 private def direction (x : E) (hx : x ≠ 0) : sphere (0 : E) 1 :=
   (homeomorphUnitSphereProd E ⟨x, hx⟩).1
 
-/-- The time at which the isotopy runs on the sphere of radius `r`: `0` up to `r = 1 / 2`, then
-linear, reaching `1` at `r = 1`. -/
+/-- The time at which the isotopy runs on the sphere of radius {lean}`r`: $`0` up to $`r = 1 / 2`,
+then linear, reaching $`1` at $`r = 1`. -/
 private def collarTime (r : ℝ) : I := projIcc 0 1 zero_le_one (2 * r - 1)
 
 private theorem collarTime_of_le {r : ℝ} (hr : r ≤ 1 / 2) : collarTime r = 0 :=
@@ -90,7 +95,7 @@ private theorem norm_smul_direction (x : E) (hx : x ≠ 0) : ‖x‖ • (direct
   simp [direction, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx)]
 
 open scoped Classical in
-/-- The map underlying `radialHomeomorph`, for an arbitrary ambient isotopy `Ψ`. -/
+/-- The map underlying {forward}`radialHomeomorph`, for an arbitrary ambient isotopy {lean}`Ψ`. -/
 private def radialMap (Ψ : AmbientIsotopy (sphere (0 : E) 1 × Z)) (p : E × Z) : E × Z :=
   if hp : p.1 = 0 then p else
     (‖p.1‖ • ((Ψ.toContinuousMap (collarTime ‖p.1‖, (direction p.1 hp, p.2))).1 : E),
@@ -120,7 +125,8 @@ private theorem norm_fst_radialMap (Ψ : AmbientIsotopy (sphere (0 : E) 1 × Z))
   · rw [radialMap_of_ne_zero Ψ hp, norm_smul, norm_norm,
       mem_sphere_zero_iff_norm.mp (Subtype.prop _), mul_one]
 
-/-- `radialMap Ψ'` undoes `radialMap Ψ` when every time slice of `Ψ'` undoes that of `Ψ`. -/
+/-- {lean}`radialMap Ψ'` undoes {lean}`radialMap Ψ` when every time slice of {lean}`Ψ'` undoes that
+of {lean}`Ψ`. -/
 private theorem radialMap_radialMap (Ψ Ψ' : AmbientIsotopy (sphere (0 : E) 1 × Z))
     (h : ∀ t y, Ψ'.toContinuousMap (t, Ψ.toContinuousMap (t, y)) = y) (p : E × Z) :
     radialMap Ψ' (radialMap Ψ p) = p := by
@@ -129,7 +135,7 @@ private theorem radialMap_radialMap (Ψ Ψ' : AmbientIsotopy (sphere (0 : E) 1 �
   · have hr : 0 < ‖p.1‖ := norm_pos_iff.mpr hp
     rw [radialMap_of_ne_zero Ψ hp, radialMap_smul Ψ' _ hr, h, norm_smul_direction]
 
-/-- On the inner ball `‖x‖ ≤ 1 / 2` the radial map is the identity. -/
+/-- On the inner ball $`\|x\| \le 1 / 2` the radial map is the identity. -/
 private theorem radialMap_of_norm_le (Ψ : AmbientIsotopy (sphere (0 : E) 1 × Z)) {p : E × Z}
     (hp : ‖p.1‖ ≤ 1 / 2) : radialMap Ψ p = p := by
   by_cases h0 : p.1 = 0
@@ -170,12 +176,13 @@ private theorem continuous_radialMap (Ψ : AmbientIsotopy (sphere (0 : E) 1 × Z
     have := he.continuousAt_iff (g := radialMap Ψ) (x := (⟨p.1, hp⟩, p.2))
     exact this.mp hcont.continuousAt
 
-/-- The **radial extension** of an ambient isotopy `Φ` of `S × Z`, `S` the unit sphere of `E`:
-the homeomorphism `(r • u, z) ↦ (r • Φ_t (u, z).1, Φ_t (u, z).2)` of `E × Z`, for `u ∈ S` and
-`r > 0`, where the time `t = 2 r - 1` is clamped to `[0, 1]`. It fixes `{0} × Z`, is the identity
-on `‖x‖ ≤ 1 / 2` (`radialHomeomorph_of_norm_le`), preserves `‖x‖`
-(`norm_fst_radialHomeomorph`) and on `‖x‖ ≥ 1` is the final homeomorphism of `Φ`, rescaled
-(`radialHomeomorph_smul_of_one_le`). -/
+/-- The *radial extension* of an ambient isotopy {lean}`Φ` of $`S \times Z`, $`S` the unit sphere of
+{lean}`E`: the homeomorphism $`(r \cdot u, z) \mapsto (r \cdot \Phi_t(u, z)_1, \Phi_t(u, z)_2)` of
+$`E \times Z`, for $`u \in S` and $`r > 0`, where the time $`t = 2 r - 1` is clamped to $`[0, 1]`.
+It fixes $`\{0\} \times Z`, is the identity on $`\|x\| \le 1 / 2`
+({forward}`radialHomeomorph_of_norm_le`), preserves $`\|x\|` ({forward}`norm_fst_radialHomeomorph`)
+and on $`\|x\| \ge 1` is the final homeomorphism of {lean}`Φ`, rescaled
+({forward}`radialHomeomorph_smul_of_one_le`). -/
 def radialHomeomorph (Φ : AmbientIsotopy (sphere (0 : E) 1 × Z)) : E × Z ≃ₜ E × Z where
   toFun := radialMap Φ
   invFun := radialMap Φ.symm
@@ -186,15 +193,17 @@ def radialHomeomorph (Φ : AmbientIsotopy (sphere (0 : E) 1 × Z)) : E × Z ≃�
 
 variable (Φ : AmbientIsotopy (sphere (0 : E) 1 × Z))
 
-/-- The radial extension in polar coordinates `x = r • u`, `u` in the unit sphere and `r > 0`:
-the isotopy is run on the sphere of radius `r` at the time `2 r - 1`, clamped to `[0, 1]`. -/
+/-- The radial extension in polar coordinates $`x = r \cdot u`, {lean}`u` in the unit sphere and
+$`r > 0`: the isotopy is run on the sphere of radius {lean}`r` at the time $`2 r - 1`, clamped to
+$`[0, 1]`. -/
 theorem radialHomeomorph_smul (u : sphere (0 : E) 1) {r : ℝ} (hr : 0 < r) (z : Z) :
     Φ.radialHomeomorph (r • (u : E), z) =
       (r • ((Φ.toContinuousMap (projIcc 0 1 zero_le_one (2 * r - 1), (u, z))).1 : E),
         (Φ.toContinuousMap (projIcc 0 1 zero_le_one (2 * r - 1), (u, z))).2) :=
   radialMap_smul Φ u hr z
 
-/-- The inverse of the radial extension of `Φ` is the radial extension of the inverse isotopy. -/
+/-- The inverse of the radial extension of {lean}`Φ` is the radial extension of the inverse isotopy.
+-/
 theorem symm_radialHomeomorph : Φ.radialHomeomorph.symm = Φ.symm.radialHomeomorph :=
   Homeomorph.ext fun p => Φ.radialHomeomorph.symm_apply_eq.mpr
     (radialMap_radialMap Φ.symm Φ Φ.apply_symm_apply_slice p).symm
@@ -204,28 +213,29 @@ theorem symm_radialHomeomorph : Φ.radialHomeomorph.symm = Φ.symm.radialHomeomo
 theorem norm_fst_radialHomeomorph (p : E × Z) : ‖(Φ.radialHomeomorph p).1‖ = ‖p.1‖ :=
   norm_fst_radialMap Φ p
 
-/-- The radial extension is the identity on the inner ball `‖x‖ ≤ 1 / 2`. -/
+/-- The radial extension is the identity on the inner ball $`\|x\| \le 1 / 2`. -/
 theorem radialHomeomorph_of_norm_le {p : E × Z} (hp : ‖p.1‖ ≤ 1 / 2) :
     Φ.radialHomeomorph p = p :=
   radialMap_of_norm_le Φ hp
 
-/-- Outside the open unit ball the radial extension is the final homeomorphism of `Φ`, rescaled:
-`(r • u, z) ↦ (r • Φ₁ (u, z).1, Φ₁ (u, z).2)` for `r ≥ 1`. -/
+/-- Outside the open unit ball the radial extension is the final homeomorphism of {lean}`Φ`,
+rescaled: $`(r \cdot u, z) \mapsto (r \cdot \Phi_1(u, z)_1, \Phi_1(u, z)_2)` for $`r \ge 1`. -/
 theorem radialHomeomorph_smul_of_one_le (u : sphere (0 : E) 1) {r : ℝ} (hr : 1 ≤ r) (z : Z) :
     Φ.radialHomeomorph (r • (u : E), z) =
       (r • ((Φ.final (u, z)).1 : E), (Φ.final (u, z)).2) := by
   rw [radialHomeomorph_smul Φ u (zero_lt_one.trans_le hr), ← collarTime,
     collarTime_of_one_le hr, final_apply]
 
-/-- On the unit sphere the radial extension is the final homeomorphism of `Φ`. -/
+/-- On the unit sphere the radial extension is the final homeomorphism of {lean}`Φ`. -/
 theorem radialHomeomorph_coe_sphere (q : sphere (0 : E) 1 × Z) :
     Φ.radialHomeomorph ((q.1 : E), q.2) = (((Φ.final q).1 : E), (Φ.final q).2) := by
   simpa using Φ.radialHomeomorph_smul_of_one_le q.1 le_rfl q.2
 
-/-- The **extension of an ambient isotopy of `S × Z` over `D × Z`**, `S` and `D` the unit sphere
-and closed unit ball of `E`: the restriction of `radialHomeomorph` to `D × Z`. It is the identity
-on `‖x‖ ≤ 1 / 2` (`closedBallProdHomeomorph_of_norm_le`) and the final homeomorphism of `Φ` on the
-boundary `S × Z` (`closedBallProdHomeomorph_inclusion`). -/
+/-- The *extension of an ambient isotopy of $`S \times Z` over $`D \times Z`*, $`S` and $`D` the
+unit sphere and closed unit ball of {lean}`E`: the restriction of {name}`radialHomeomorph` to
+$`D \times Z`. It is the identity on $`\|x\| \le 1 / 2`
+({forward}`closedBallProdHomeomorph_of_norm_le`) and the final homeomorphism of {lean}`Φ` on the
+boundary $`S \times Z` ({forward}`closedBallProdHomeomorph_inclusion`). -/
 def closedBallProdHomeomorph : closedBall (0 : E) 1 × Z ≃ₜ closedBall (0 : E) 1 × Z where
   toFun p := (⟨(Φ.radialHomeomorph ((p.1 : E), p.2)).1, by
       simpa only [mem_closedBall_zero_iff, norm_fst_radialHomeomorph] using p.1.property⟩,
@@ -249,13 +259,13 @@ theorem closedBallProdHomeomorph_snd (p : closedBall (0 : E) 1 × Z) :
     (Φ.closedBallProdHomeomorph p).2 = (Φ.radialHomeomorph ((p.1 : E), p.2)).2 :=
   (rfl)
 
-/-- The inverse of the extension of `Φ` is the extension of the inverse isotopy. -/
+/-- The inverse of the extension of {lean}`Φ` is the extension of the inverse isotopy. -/
 theorem symm_closedBallProdHomeomorph :
     Φ.closedBallProdHomeomorph.symm = Φ.symm.closedBallProdHomeomorph :=
   Homeomorph.ext fun p => Φ.closedBallProdHomeomorph.symm_apply_eq.mpr <| by
     ext <;> simp [← symm_radialHomeomorph]
 
-/-- The extension of `Φ` over the closed unit ball is the identity on `‖x‖ ≤ 1 / 2`. -/
+/-- The extension of {lean}`Φ` over the closed unit ball is the identity on $`\|x\| \le 1 / 2`. -/
 theorem closedBallProdHomeomorph_of_norm_le {p : closedBall (0 : E) 1 × Z}
     (hp : ‖(p.1 : E)‖ ≤ 1 / 2) : Φ.closedBallProdHomeomorph p = p := by
   have h := Φ.radialHomeomorph_of_norm_le (p := ((p.1 : E), p.2)) hp
@@ -263,7 +273,8 @@ theorem closedBallProdHomeomorph_of_norm_le {p : closedBall (0 : E) 1 × Z}
   · simp [h]
   · simp [h]
 
-/-- On the boundary `S × Z` of `D × Z` the extension of `Φ` is the final homeomorphism of `Φ`. -/
+/-- On the boundary $`S \times Z` of $`D \times Z` the extension of {lean}`Φ` is the final
+homeomorphism of {lean}`Φ`. -/
 @[simp]
 theorem closedBallProdHomeomorph_inclusion (q : sphere (0 : E) 1 × Z) :
     Φ.closedBallProdHomeomorph (inclusion sphere_subset_closedBall q.1, q.2) =

@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.FiberBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hausdorffness of the total space of a fiber bundle
 
-Mathlib records that each fiber of a fiber bundle inherits the separation axioms of the model
-fiber (`FiberBundle.t2Space`). This file proves the corresponding statement for the total space:
-if the base and the model fiber are Hausdorff, so is the total space.
+Mathlib records that each fiber of a fiber bundle inherits the separation axioms of the model fiber
+({name}`FiberBundle.t2Space`). This file proves the corresponding statement for the total space: if
+the base and the model fiber are Hausdorff, so is the total space.
 
 Two points of the total space over distinct base points are separated by preimages under the
 projection. Two points over the same base point lie in the source of one local trivialization,
-which is a homeomorphism onto an open subset of the Hausdorff space `B × F`.
+which is a homeomorphism onto an open subset of the Hausdorff space $`B \times F`.
 
 The main application is to tangent bundles: the tangent bundle of a Hausdorff manifold is
 Hausdorff, which is what uniqueness of integral curves of vector fields on the tangent bundle,
 such as the geodesic spray, requires.
 
 Uniqueness of limits in the Hausdorff model fiber also separates sections at a point: two sections
-whose bundled maps are continuous at a non-isolated point `z` and which agree on a punctured
-neighbourhood of `z` agree at `z` (`Bundle.apply_eq_of_eventually_nhdsNE`).
+whose bundled maps are continuous at a non-isolated point $`z` and which agree on a punctured
+neighbourhood of $`z` agree at $`z` ({forward}`Bundle.apply_eq_of_eventually_nhdsNE`).
 -/
 
 public section
@@ -54,9 +57,10 @@ instance t2Space_totalSpace [T2Space B] [T2Space F] : T2Space (TotalSpace F E) :
 
 end TauCeti.FiberBundle
 
-/-- Two sections of a fiber bundle whose bundled maps are continuous at a non-isolated point `z`
-and which agree on a punctured neighbourhood of `z` agree at `z`: read both in the trivialization
-at `z`, where they are continuous functions with the same limit along `𝓝[≠] z`. -/
+/-- Two sections of a fiber bundle whose bundled maps are continuous at a non-isolated point
+{lean}`z` and which agree on a punctured neighbourhood of {lean}`z` agree at {lean}`z`: read both in
+the trivialization at {lean}`z`, where they are continuous functions with the same limit along
+$`\mathcal{N}[\ne] z`. -/
 theorem Bundle.apply_eq_of_eventually_nhdsNE {B F : Type*} [TopologicalSpace B]
     [TopologicalSpace F] [T2Space F] {V : B → Type*} [TopologicalSpace (TotalSpace F V)]
     [∀ x, TopologicalSpace (V x)] [FiberBundle F V] {s t : Π x, V x} {z : B}

@@ -8,33 +8,37 @@ module
 public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
 public import TauCeti.Topology.Homotopy.IteratedLoopSpace.Homeomorph
 public import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of iterated loop spaces
 
-The shift of homotopy groups along the `k`-fold iterated loop space
-`TauCeti.BasedTopologicalSpace.iteratedLoopSpace` of a based space,
-`π_(m + 1)(Ω^[k] X) ≃* π_(m + 1 + k)(X)`, by iterating
-`HomotopyGroup.pathLoopSpaceMulEquiv`, and its degree-zero form
-`π₀(Ω^[k] X) ≃ π_k(X)`, which identifies the path components of the `k`-fold loop space with the
-`k`-th homotopy group. In degree zero there is no group structure on the left, so the latter is a
-bijection of pointed sets: the component of the constant iterated loop goes to the class of the
-constant cube loop, the identity when `k` is positive. It is obtained by reading an iterated loop
-as a cube loop through `TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph`, and a path
-component of the space of cube loops as a homotopy class through
-`HomotopyGroup.zerothHomotopyEquiv`.
+The shift of homotopy groups along the $`k`-fold iterated loop space
+{name}`TauCeti.BasedTopologicalSpace.iteratedLoopSpace` of a based space,
+$`\pi_{m+1}(\Omega^k X) \simeq_{*} \pi_{m+1+k}(X)`, by iterating
+{name}`HomotopyGroup.pathLoopSpaceMulEquiv`, and its degree-zero form
+$`\pi_0(\Omega^k X) \simeq \pi_k(X)`, which identifies the path components of the $`k`-fold loop
+space with the $`k`-th homotopy group. In degree zero there is no group structure on the left, so
+the latter is a bijection of pointed sets: the component of the constant iterated loop goes to the
+class of the constant cube loop, the identity when $`k` is positive. It is obtained by reading an
+iterated loop as a cube loop through
+{name}`TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph`, and a path component of the space
+of cube loops as a homotopy class through {name}`HomotopyGroup.zerothHomotopyEquiv`.
 
 ## Main declarations
 
-* `TauCeti.BasedTopologicalSpace.piIteratedLoopSpaceMulEquiv`:
-  `π_(m + 1)(Ω^[k] X) ≃* π_(m + 1 + k)(X)`, natural in `X` by
-  `TauCeti.BasedTopologicalSpace.piIteratedLoopSpaceMulEquiv_map`.
-* `TauCeti.BasedTopologicalSpace.zerothHomotopyIteratedLoopSpaceEquiv`:
-  `π₀(Ω^[k] X) ≃ π_k(X)`, based by
-  `TauCeti.BasedTopologicalSpace.zerothHomotopyIteratedLoopSpaceEquiv_mk_basepoint` and natural in
-  `X` by `TauCeti.BasedTopologicalSpace.zerothHomotopyIteratedLoopSpaceEquiv_map`; for `k = 2` it
-  is `TauCeti.zerothHomotopyDoubleLoopSpaceEquiv`
-  (`TauCeti.BasedTopologicalSpace.zerothHomotopyIteratedLoopSpaceEquiv_two`).
+* {forward}`TauCeti.BasedTopologicalSpace.piIteratedLoopSpaceMulEquiv`:
+  $`\pi_{m+1}(\Omega^k X) \simeq_{*} \pi_{m+1+k}(X)`, natural in $`X` by
+  {forward}`TauCeti.BasedTopologicalSpace.piIteratedLoopSpaceMulEquiv_map`.
+* {forward}`TauCeti.BasedTopologicalSpace.zerothHomotopyIteratedLoopSpaceEquiv`:
+  $`\pi_0(\Omega^k X) \simeq \pi_k(X)`, based by
+  {forward}`TauCeti.BasedTopologicalSpace.zerothHomotopyIteratedLoopSpaceEquiv_mk_basepoint` and
+  natural in $`X` by
+  {forward}`TauCeti.BasedTopologicalSpace.zerothHomotopyIteratedLoopSpaceEquiv_map`; for $`k = 2` it
+  is {name}`TauCeti.zerothHomotopyDoubleLoopSpaceEquiv`
+  ({forward}`TauCeti.BasedTopologicalSpace.zerothHomotopyIteratedLoopSpaceEquiv_two`).
 -/
 
 public section
@@ -48,8 +52,8 @@ open scoped Topology Topology.Homotopy
 
 namespace BasedTopologicalSpace
 
-/-- **The homotopy groups of the `k`-fold loop space are the homotopy groups of the space,
-shifted by `k`**: `π_(m + 1)(Ω^[k] X) ≃* π_(m + 1 + k)(X)`. -/
+/-- *The homotopy groups of the {lean}`k`-fold loop space are the homotopy groups of the space,
+shifted by {lean}`k`*: $`\pi_{m+1}(\Omega^k X) \simeq_{*} \pi_{m+1+k}(X)`. -/
 -- Both cases typecheck by definitional unfolding of the exposed `iteratedLoopSpace` and
 -- `loopSpace`: `Ω^[0] X` is `X`, and `Ω^[k + 1] X` is `Ω^[k] (Ω X)` (the iterate recurses on the
 -- argument), where `Ω X` has carrier `Path _ _` (Mathlib's `Ω`) based at `Path.refl _`, which is
@@ -66,14 +70,15 @@ noncomputable def piIteratedLoopSpaceMulEquiv :
         ((pathLoopSpaceMulEquiv (X := X.carrier) (x := X.basepoint) (m + k)).trans
           (congrMulEquiv (finCongr (by omega : m + k + 2 = m + 1 + (k + 1))))))
 
-/-- In degree `k = 0` the shift is the identity. -/
+/-- In degree $`k = 0` the shift is the identity. -/
 @[simp]
 theorem piIteratedLoopSpaceMulEquiv_zero (X : BasedTopologicalSpace.{u}) (m : ℕ) :
     X.piIteratedLoopSpaceMulEquiv 0 m = MulEquiv.refl _ := by
   rw [piIteratedLoopSpaceMulEquiv.eq_1]
 
-/-- The shift along `k + 1` loops is the shift along `k` loops for the loop space `Ω X`,
-followed by the one-loop shift `pathLoopSpaceMulEquiv`, with the degrees reindexed. -/
+/-- The shift along $`k + 1` loops is the shift along {lean}`k` loops for the loop space
+$`\Omega X`, followed by the one-loop shift {name}`pathLoopSpaceMulEquiv`, with the degrees
+reindexed. -/
 @[simp]
 theorem piIteratedLoopSpaceMulEquiv_succ (X : BasedTopologicalSpace.{u}) (k m : ℕ) :
     X.piIteratedLoopSpaceMulEquiv (k + 1) m =
@@ -83,8 +88,8 @@ theorem piIteratedLoopSpaceMulEquiv_succ (X : BasedTopologicalSpace.{u}) (k m : 
             (congrMulEquiv (finCongr (by omega : m + k + 2 = m + 1 + (k + 1))))))) := by
   rw [piIteratedLoopSpaceMulEquiv.eq_2]
 
-/-- **The shift `π_(m + 1)(Ω^[k] X) ≃* π_(m + 1 + k)(X)` is natural in `X`**: it commutes with the
-maps induced on homotopy groups by a based map `f` and by `Ω^[k] f`. -/
+/-- *The shift $`\pi_{m+1}(\Omega^k X) \simeq_{*} \pi_{m+1+k}(X)` is natural in {lean}`X`*: it
+commutes with the maps induced on homotopy groups by a based map {lean}`f` and by $`\Omega^k f`. -/
 @[simp]
 theorem piIteratedLoopSpaceMulEquiv_map :
     (k : ℕ) → {X Y : BasedTopologicalSpace.{u}} → (f : Hom X Y) → (m : ℕ) →
@@ -118,14 +123,14 @@ theorem piIteratedLoopSpaceMulEquiv_map :
 
 /-! ### Path components of iterated loop spaces -/
 
-/-- **The path components of the `k`-fold loop space are the `k`-th homotopy group**:
-`π₀(Ω^[k] X) ≃ π_k(X)`. The component of an iterated loop goes to the homotopy class of the cube
-loop it defines under `iteratedLoopSpaceHomeomorph`. -/
+/-- *The path components of the {lean}`k`-fold loop space are the {lean}`k`-th homotopy group*:
+$`\pi_0(\Omega^k X) \simeq \pi_k(X)`. The component of an iterated loop goes to the homotopy class
+of the cube loop it defines under {name}`iteratedLoopSpaceHomeomorph`. -/
 noncomputable def zerothHomotopyIteratedLoopSpaceEquiv (X : BasedTopologicalSpace.{u}) (k : ℕ) :
     ZerothHomotopy (X.iteratedLoopSpace k).carrier ≃ π_ k X.carrier X.basepoint :=
   (iteratedLoopSpaceHomeomorph k X).zerothHomotopyCongr.trans zerothHomotopyEquiv
 
-/-- The component of an iterated loop `γ` goes to the class of the cube loop of `γ`. -/
+/-- The component of an iterated loop {lean}`γ` goes to the class of the cube loop of {lean}`γ`. -/
 @[simp]
 theorem zerothHomotopyIteratedLoopSpaceEquiv_mk (X : BasedTopologicalSpace.{u}) (k : ℕ)
     (γ : (X.iteratedLoopSpace k).carrier) :
@@ -135,7 +140,7 @@ theorem zerothHomotopyIteratedLoopSpaceEquiv_mk (X : BasedTopologicalSpace.{u}) 
     Homeomorph.zerothHomotopyCongr_mk]
   exact zerothHomotopyEquiv_mk _
 
-/-- The class of a cube loop `p` comes from the component of the iterated loop that `p`
+/-- The class of a cube loop {lean}`p` comes from the component of the iterated loop that {lean}`p`
 defines. -/
 @[simp]
 theorem zerothHomotopyIteratedLoopSpaceEquiv_symm_mk (X : BasedTopologicalSpace.{u}) (k : ℕ)
@@ -145,8 +150,8 @@ theorem zerothHomotopyIteratedLoopSpaceEquiv_symm_mk (X : BasedTopologicalSpace.
   (Equiv.symm_apply_eq _).2 <| by
     rw [zerothHomotopyIteratedLoopSpaceEquiv_mk, Homeomorph.apply_symm_apply]
 
-/-- **The bijection `π₀(Ω^[k] X) ≃ π_k(X)` is based**: the component of the constant iterated
-loop goes to the class of the constant cube loop. -/
+/-- *The bijection $`\pi_0(\Omega^k X) \simeq \pi_k(X)` is based*: the component of the constant
+iterated loop goes to the class of the constant cube loop. -/
 theorem zerothHomotopyIteratedLoopSpaceEquiv_mk_basepoint (X : BasedTopologicalSpace.{u})
     (k : ℕ) :
     X.zerothHomotopyIteratedLoopSpaceEquiv k (.mk (X.iteratedLoopSpace k).basepoint) =
@@ -154,15 +159,16 @@ theorem zerothHomotopyIteratedLoopSpaceEquiv_mk_basepoint (X : BasedTopologicalS
   rw [zerothHomotopyIteratedLoopSpaceEquiv_mk, iteratedLoopSpaceHomeomorph_basepoint]
 
 /-- In positive degree, the component of the constant iterated loop goes to the identity of
-`π_(k + 1)(X)`. -/
+$`\pi_{k + 1}(X)`. -/
 theorem zerothHomotopyIteratedLoopSpaceEquiv_succ_mk_basepoint (X : BasedTopologicalSpace.{u})
     (k : ℕ) :
     X.zerothHomotopyIteratedLoopSpaceEquiv (k + 1)
         (.mk (X.iteratedLoopSpace (k + 1)).basepoint) = 1 := by
   rw [zerothHomotopyIteratedLoopSpaceEquiv_mk_basepoint, HomotopyGroup.one_def]
 
-/-- **The bijection `π₀(Ω^[k] X) ≃ π_k(X)` is natural in `X`**: it carries the component of
-`Ω^[k] f` applied to an iterated loop `γ` to the image under `f` of the class of `γ`. -/
+/-- *The bijection $`\pi_0(\Omega^k X) \simeq \pi_k(X)` is natural in {lean}`X`*: it carries the
+component of $`\Omega^k f` applied to an iterated loop {lean}`γ` to the image under {lean}`f` of the
+class of {lean}`γ`. -/
 theorem zerothHomotopyIteratedLoopSpaceEquiv_map {X Y : BasedTopologicalSpace.{u}} (f : Hom X Y)
     (k : ℕ) (γ : (X.iteratedLoopSpace k).carrier) :
     Y.zerothHomotopyIteratedLoopSpaceEquiv k (.mk (f.iteratedLoopSpace k γ)) =
@@ -173,8 +179,9 @@ theorem zerothHomotopyIteratedLoopSpaceEquiv_map {X Y : BasedTopologicalSpace.{u
 
 -- `Ω^[2] X` is `Ω (Ω X)` by definitional unfolding of the exposed `iteratedLoopSpace`, so both
 -- bijections have the same type.
-/-- For `k = 2` the bijection is `TauCeti.zerothHomotopyDoubleLoopSpaceEquiv`: both send the
-component of a double loop `β` to the class of the square `(t₀, t₁) ↦ β t₀ t₁`. -/
+/-- For $`k = 2` the bijection is {name}`TauCeti.zerothHomotopyDoubleLoopSpaceEquiv`: both send the
+component of a double loop $`\beta` to the class of the square $`(t_0, t_1) \mapsto \beta t_0 t_1`.
+-/
 theorem zerothHomotopyIteratedLoopSpaceEquiv_two (X : BasedTopologicalSpace.{u}) :
     X.zerothHomotopyIteratedLoopSpaceEquiv 2 = zerothHomotopyDoubleLoopSpaceEquiv X.basepoint := by
   ext c

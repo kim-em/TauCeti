@@ -9,61 +9,66 @@ public import Mathlib.Topology.Maps.Proper.Basic
 public import TauCeti.Topology.Homotopy.Extension.Basic
 import TauCeti.Topology.Homeomorph.IsEmbedding
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The proper homotopy extension property
 
-A subset `A` of a topological space `X` has the *proper homotopy extension property*
-(`TauCeti.HasProperHomotopyExtensionProperty`) when every proper homotopy `H : I × A → Y` whose
-initial slice extends to a proper map `f : X → Y` extends to a homotopy `K : I × X → Y` that is
-proper on the whole cylinder `I × X`.
+A subset $`A` of a topological space $`X` has the _proper homotopy extension property_
+({forward}`TauCeti.HasProperHomotopyExtensionProperty`) when every proper homotopy
+$`H : I \times A \to Y` whose initial slice extends to a proper map $`f : X \to Y` extends to a
+homotopy $`K : I \times X \to Y` that is proper on the whole cylinder $`I \times X`.
 
-For a closed subset `A ⊆ X` (equivalently, when the subspace inclusion `A → X` is proper,
-`TauCeti.isProperMap_subtypeVal_iff`), the property has the same geometric characterization as in
-the unproper theory, with properness added to the retraction: `A` has the proper homotopy extension
-property if and only if `{0} × X ∪ I × A` (`TauCeti.cylinderExtensionDomain A`) is a *proper*
-retract of `I × X` (`TauCeti.hasProperHomotopyExtensionProperty_iff_exists_proper_retraction`).
-This universal retraction characterization makes the property universe-polymorphic in the target `Y`
-(`TauCeti.HasProperHomotopyExtensionProperty.exists_extension_of_isClosed`), shows that closed
-proper cofibrations are in particular ordinary cofibrations
-(`TauCeti.HasProperHomotopyExtensionProperty.hasHomotopyExtensionProperty`), and shows that on a
-compact Hausdorff ambient space `X` the proper and ordinary homotopy extension properties coincide
-for closed subsets
-(`TauCeti.hasProperHomotopyExtensionProperty_iff_hasHomotopyExtensionProperty`).
+For a closed subset $`A \subseteq X` (equivalently, when the subspace inclusion $`A \to X` is
+proper, {name}`TauCeti.isProperMap_subtypeVal_iff`), the property has the same geometric
+characterization as in the unproper theory, with properness added to the retraction: $`A` has the
+proper homotopy extension property if and only if $`\{0\} \times X \cup I \times A`
+({forward_lean}`TauCeti.cylinderExtensionDomain A`) is a _proper_ retract of $`I \times X`
+({forward}`TauCeti.hasProperHomotopyExtensionProperty_iff_exists_proper_retraction`). This universal
+retraction characterization makes the property universe-polymorphic in the target $`Y`
+({forward}`TauCeti.HasProperHomotopyExtensionProperty.exists_extension_of_isClosed`), shows that
+closed proper cofibrations are in particular ordinary cofibrations
+({forward}`TauCeti.HasProperHomotopyExtensionProperty.hasHomotopyExtensionProperty`), and shows that
+on a compact Hausdorff ambient space $`X` the proper and ordinary homotopy extension properties
+coincide for closed subsets
+({forward}`TauCeti.hasProperHomotopyExtensionProperty_iff_hasHomotopyExtensionProperty`).
 
-Closedness of `A` is genuinely needed in the retraction characterization: if `X` is compact and
-`A ⊆ X` is noncompact (for instance `(0, 1] ⊆ I`), then no pair of proper maps `f : X → Y` and
-`H : I × A → Y` can agree on `{0} × A` (since `H ⁻¹' (range f)` would be compact and contain the
-closed copy `{0} × A` of `A`), making `HasProperHomotopyExtensionProperty A` hold vacuously even
-when `{0} × X ∪ I × A` is not a retract of `I × X`.
+Closedness of $`A` is genuinely needed in the retraction characterization: if $`X` is compact and
+$`A \subseteq X` is noncompact (for instance $`(0, 1] \subseteq I`), then no pair of proper maps
+$`f : X \to Y` and $`H : I \times A \to Y` can agree on $`\{0\} \times A` (since
+$`H^{-1}(\operatorname{range}(f))` would be compact and contain the closed copy $`\{0\} \times A` of
+$`A`), making {forward}`TauCeti.HasProperHomotopyExtensionProperty` $`A` hold vacuously even when
+$`\{0\} \times X \cup I \times A` is not a retract of $`I \times X`.
 
 ## Main declarations
 
-* `TauCeti.HasProperHomotopyExtensionProperty`: the proper homotopy extension property of `A ⊆ X`,
-  with `TauCeti.hasProperHomotopyExtensionProperty_iff` and
-  `TauCeti.HasProperHomotopyExtensionProperty.exists_extension`.
-* `TauCeti.hasProperHomotopyExtensionProperty_iff_exists_proper_retraction`: **a closed subset has
-  the proper homotopy extension property if and only if `{0} × X ∪ I × A` is a proper retract of
-  `I × X`.**
-* `TauCeti.HasProperHomotopyExtensionProperty.exists_extension_of_isClosed` and
-  `TauCeti.HasProperHomotopyExtensionProperty.exists_homotopy_of_restrict`: cross-universe proper
-  homotopy extension for closed subsets.
-* `IsClopen.hasProperHomotopyExtensionProperty`,
-  `TauCeti.hasProperHomotopyExtensionProperty_empty`,
-  `TauCeti.hasProperHomotopyExtensionProperty_univ`: clopen subsets (in particular `∅` and `univ`)
-  have the proper homotopy extension property.
-* `TauCeti.hasProperHomotopyExtensionProperty_iff_hasHomotopyExtensionProperty`: on a compact
-  Hausdorff space, proper and ordinary homotopy extension agree for closed subsets.
-* `TauCeti.HasProperHomotopyExtensionProperty.image`,
-  `TauCeti.HasProperHomotopyExtensionProperty.image_of_isClosed`, and
-  `TauCeti.HasProperHomotopyExtensionProperty.image_of_isClosedEmbedding`: transport along
+* {forward}`TauCeti.HasProperHomotopyExtensionProperty`: the proper homotopy extension property of
+  $`A \subseteq X`, with {forward}`TauCeti.hasProperHomotopyExtensionProperty_iff` and
+  {forward}`TauCeti.HasProperHomotopyExtensionProperty.exists_extension`.
+* {forward}`TauCeti.hasProperHomotopyExtensionProperty_iff_exists_proper_retraction`: *a closed
+  subset has the proper homotopy extension property if and only if $`\{0\} \times X \cup I \times A`
+  is a proper retract of $`I \times X`.*
+* {forward}`TauCeti.HasProperHomotopyExtensionProperty.exists_extension_of_isClosed` and
+  {forward}`TauCeti.HasProperHomotopyExtensionProperty.exists_homotopy_of_restrict`: cross-universe
+  proper homotopy extension for closed subsets.
+* {forward}`IsClopen.hasProperHomotopyExtensionProperty`,
+  {forward}`TauCeti.hasProperHomotopyExtensionProperty_empty`,
+  {forward}`TauCeti.hasProperHomotopyExtensionProperty_univ`: clopen subsets (in particular
+  $`\emptyset` and {name}`Set.univ`) have the proper homotopy extension property.
+* {forward}`TauCeti.hasProperHomotopyExtensionProperty_iff_hasHomotopyExtensionProperty`: on a
+  compact Hausdorff space, proper and ordinary homotopy extension agree for closed subsets.
+* {forward}`TauCeti.HasProperHomotopyExtensionProperty.image`,
+  {forward}`TauCeti.HasProperHomotopyExtensionProperty.image_of_isClosed`, and
+  {forward}`TauCeti.HasProperHomotopyExtensionProperty.image_of_isClosedEmbedding`: transport along
   homeomorphisms and composition of proper cofibrations along closed embeddings.
 
 ## References
 
-* F. T. Farrell, L. R. Taylor, J. B. Wagoner, *The Whitehead theorem in the proper category*,
+* F. T. Farrell, L. R. Taylor, J. B. Wagoner, _The Whitehead theorem in the proper category_,
   Compositio Math. 27 (1973), 1–23, §1 (Theorem 1.6).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0 ("The Homotopy
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0 ("The Homotopy
   Extension Property").
 -/
 
@@ -77,20 +82,20 @@ universe u u' v
 
 variable {X : Type u} [TopologicalSpace X] {A : Set X}
 
-/-- A subset `A` of `X` has the *proper homotopy extension property* when every proper map
-`f : C(X, Y)` and proper homotopy `H : C(I × A, Y)` agreeing on `{0} × A` admit a proper
-extension `K : C(I × X, Y)`.
+/-- A subset {lean}`A` of {lean}`X` has the _proper homotopy extension property_ when every proper
+map $`f : C(X, Y)` and proper homotopy $`H : C(I \times A, Y)` agreeing on $`\{0\} \times A` admit a
+proper extension $`K : C(I \times X, Y)`.
 
-Only targets `Y` in the universe of `X` are quantified over in the definition; for closed `A`,
-`TauCeti.HasProperHomotopyExtensionProperty.exists_extension_of_isClosed` upgrades this to targets
-in any universe. -/
+Only targets $`Y` in the universe of {lean}`X` are quantified over in the definition; for closed
+{lean}`A`, {forward}`TauCeti.HasProperHomotopyExtensionProperty.exists_extension_of_isClosed`
+upgrades this to targets in any universe. -/
 def HasProperHomotopyExtensionProperty (A : Set X) : Prop :=
   ∀ {Y : Type u} [TopologicalSpace Y] (f : C(X, Y)), IsProperMap f →
     ∀ (H : C(I × A, Y)), IsProperMap H → (∀ a : A, H (0, a) = f a) →
       ∃ K : C(I × X, Y), IsProperMap K ∧ (∀ x, K (0, x) = f x) ∧
         ∀ (t : I) (a : A), K (t, a) = H (t, a)
 
-/-- Unfolding of `TauCeti.HasProperHomotopyExtensionProperty`. -/
+/-- Unfolding of {name}`TauCeti.HasProperHomotopyExtensionProperty`. -/
 theorem hasProperHomotopyExtensionProperty_iff :
     HasProperHomotopyExtensionProperty A ↔
       ∀ {Y : Type u} [TopologicalSpace Y] (f : C(X, Y)), IsProperMap f →
@@ -99,7 +104,7 @@ theorem hasProperHomotopyExtensionProperty_iff :
             ∀ (t : I) (a : A), K (t, a) = H (t, a) :=
   (Iff.rfl)
 
-/-- Applying the proper homotopy extension property to proper initial data `(f, H)`. -/
+/-- Applying the proper homotopy extension property to proper initial data $`(f, H)`. -/
 theorem HasProperHomotopyExtensionProperty.exists_extension
     (h : HasProperHomotopyExtensionProperty A) {Y : Type u} [TopologicalSpace Y]
     (f : C(X, Y)) (hf : IsProperMap f) (H : C(I × A, Y)) (hH : IsProperMap H)
@@ -108,9 +113,9 @@ theorem HasProperHomotopyExtensionProperty.exists_extension
       ∀ (t : I) (a : A), K (t, a) = H (t, a) :=
   h f hf H hH h0
 
-/-- A proper retraction of `I × X` onto `{0} × X ∪ I × A` solves every proper homotopy extension
-problem for `A ⊆ X`, with values in a space in any universe. Closedness of `A` follows
-automatically from properness of `r`. -/
+/-- A proper retraction of $`I \times X` onto $`\{0\} \times X \cup I \times A` solves every proper
+homotopy extension problem for $`A \subseteq X`, with values in a space in any universe. Closedness
+of {lean}`A` follows automatically from properness of {lean}`r`. -/
 theorem exists_proper_homotopy_extension_of_retraction {Y : Type v} [TopologicalSpace Y]
     {r : C(I × X, I × X)} (hrp : IsProperMap r)
     (hr : ∀ p, r p ∈ cylinderExtensionDomain A)
@@ -225,8 +230,8 @@ theorem hasProperHomotopyExtensionProperty_univ :
     HasProperHomotopyExtensionProperty (univ : Set X) :=
   isClopen_univ.hasProperHomotopyExtensionProperty
 
-/-- If a closed subset `A ⊆ X` has the proper homotopy extension property, then `I × X` admits a
-proper retraction onto `{0} × X ∪ I × A`. -/
+/-- If a closed subset $`A \subseteq X` has the proper homotopy extension property, then
+$`I \times X` admits a proper retraction onto $`\{0\} \times X \cup I \times A`. -/
 theorem HasProperHomotopyExtensionProperty.exists_proper_retraction
     (h : HasProperHomotopyExtensionProperty A) (hA : IsClosed A) :
     ∃ r : C(I × X, I × X), IsProperMap r ∧ (∀ p, r p ∈ cylinderExtensionDomain A) ∧
@@ -259,8 +264,8 @@ theorem HasProperHomotopyExtensionProperty.exists_proper_retraction
   · exact congrArg Subtype.val (hK₀ x)
   · exact congrArg Subtype.val (hK₁ t ⟨x, hx⟩)
 
-/-- **A closed subset has the proper homotopy extension property if and only if `{0} × X ∪ I × A`
-is a proper retract of `I × X`.** -/
+/-- *A closed subset has the proper homotopy extension property if and only if
+$`\{0\} \times X \cup I \times A` is a proper retract of $`I \times X`.* -/
 theorem hasProperHomotopyExtensionProperty_iff_exists_proper_retraction (hA : IsClosed A) :
     HasProperHomotopyExtensionProperty A ↔
       ∃ r : C(I × X, I × X), IsProperMap r ∧ (∀ p, r p ∈ cylinderExtensionDomain A) ∧
@@ -279,8 +284,9 @@ theorem HasProperHomotopyExtensionProperty.exists_extension_of_isClosed (hA : Is
   let ⟨_, hrp, hr, hr'⟩ := h.exists_proper_retraction hA
   exists_proper_homotopy_extension_of_retraction hrp hr hr' f hf H hH h0
 
-/-- Bundled proper homotopy extension for a closed subset `A ⊆ X`: a proper homotopy starting at
-`f.restrict A` extends to a proper homotopy starting at `f`, with target in any universe. -/
+/-- Bundled proper homotopy extension for a closed subset $`A \subseteq X`: a proper homotopy
+starting at {lean}`f.restrict A` extends to a proper homotopy starting at {lean}`f`, with target in
+any universe. -/
 theorem HasProperHomotopyExtensionProperty.exists_homotopy_of_restrict (hA : IsClosed A)
     (h : HasProperHomotopyExtensionProperty A) {Y : Type v} [TopologicalSpace Y]
     (f : C(X, Y)) (hf : IsProperMap f) {g : C(A, Y)}
@@ -316,9 +322,10 @@ theorem hasProperHomotopyExtensionProperty_iff_hasHomotopyExtensionProperty
     HasProperHomotopyExtensionProperty A ↔ HasHomotopyExtensionProperty A :=
   ⟨fun h ↦ h.hasHomotopyExtensionProperty hA, fun h ↦ h.hasProperHomotopyExtensionProperty⟩
 
-/-- **Proper cofibrations compose along closed embeddings.** If `j : X → X'` is a closed embedding
-whose range has the proper homotopy extension property in `X'`, and `A` has the proper homotopy
-extension property in `X`, then `j '' A` has the proper homotopy extension property in `X'`. -/
+/-- *Proper cofibrations compose along closed embeddings.* If $`j : X \to X'` is a closed embedding
+whose range has the proper homotopy extension property in {lean}`X'`, and {lean}`A` has the proper
+homotopy extension property in {lean}`X`, then $`j '' A` has the proper homotopy extension property
+in {lean}`X'`. -/
 theorem HasProperHomotopyExtensionProperty.image_of_isClosedEmbedding
     {X' : Type u} [TopologicalSpace X'] (h : HasProperHomotopyExtensionProperty A) {j : X → X'}
     (hj : IsClosedEmbedding j) (hj' : HasProperHomotopyExtensionProperty (range j)) :
@@ -349,7 +356,7 @@ theorem HasProperHomotopyExtensionProperty.image_of_isClosedEmbedding
   exact congrArg (fun z ↦ H (t, z)) (Subtype.ext (heA ⟨a, ha⟩))
 
 /-- The proper homotopy extension property transports along a homeomorphism within the same
-universe, with no closedness assumption on `A`. -/
+universe, with no closedness assumption on {lean}`A`. -/
 theorem HasProperHomotopyExtensionProperty.image {X' : Type u} [TopologicalSpace X']
     (h : HasProperHomotopyExtensionProperty A) (e : X ≃ₜ X') :
     HasProperHomotopyExtensionProperty (e '' A) :=

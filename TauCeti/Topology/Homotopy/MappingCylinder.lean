@@ -8,52 +8,58 @@ module
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Homotopy.Path
 public import Mathlib.Topology.Homotopy.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mapping cylinder of a continuous map
 
-The mapping cylinder of `f : C(X, Y)` is the cylinder `I × X` glued to `Y` by identifying the
-top face `{1} × X` with its image under `f`.  It contains `X` as the bottom face `{0} × X` and
-`Y` as the glued base, it retracts onto `Y` by collapsing the cylinder along `f`, and the
-composite `X → Mf → Y` of the two structure maps is `f` itself.
+The mapping cylinder of $`f : C(X, Y)` is the cylinder $`I \times X` glued to $`Y` by identifying
+the top face $`\{1\} \times X` with its image under $`f`. It contains $`X` as the bottom face
+$`\{0\} \times X` and $`Y` as the glued base, it retracts onto $`Y` by collapsing the cylinder along
+$`f`, and the composite $`X \to \mathit{Mf} \to Y` of the two structure maps is $`f` itself.
 
 Sliding every point of the cylinder to the top face deforms the mapping cylinder onto its base
 without moving the base, so the base inclusion is a homotopy equivalence.  Together with the
 factorization this replaces an arbitrary continuous map, up to homotopy equivalence of its
 target, by the inclusion of a closed subspace; that inclusion is moreover a cofibration, which
-is proved in `TauCeti.Topology.Homotopy.Extension.MappingCylinder`.
+is proved in {module -checked}`TauCeti.Topology.Homotopy.Extension.MappingCylinder`.
 
-The quotient is presented here as the quotient by the kernel of the normalization which replaces
-a point `(1, x)` of the top face by `f x`.  That makes two points of `I × X ⊕ Y` identified
-exactly when the gluing forces it, which is what `TauCeti.MappingCylinder.mkCyl_eq_mkCyl_iff`
-and its companions record.
+The quotient is presented here as the quotient by the kernel of the normalization which replaces a
+point $`(1, x)` of the top face by $`f(x)`. That makes two points of $`I \times X \oplus Y`
+identified exactly when the gluing forces it, which is what
+{forward}`TauCeti.MappingCylinder.mkCyl_eq_mkCyl_iff` and its companions record.
 
 ## Main declarations
 
-* `TauCeti.MappingCylinder`: the mapping cylinder, with its two structure maps
-  `TauCeti.MappingCylinder.mkCyl` and `TauCeti.MappingCylinder.mkBase` and the presentation
-  `TauCeti.MappingCylinder.isQuotientMap_sumElim_mkCyl_mkBase` of the underlying set as a quotient.
-* `TauCeti.MappingCylinder.lift`: the universal property, together with
-  `TauCeti.MappingCylinder.ind` and `TauCeti.MappingCylinder.continuous_prod_iff`, the
-  continuity criterion for homotopies out of the mapping cylinder.
-* `TauCeti.MappingCylinder.incl` and `TauCeti.MappingCylinder.proj`: the inclusion of the source
-  and the projection onto the target, with `TauCeti.MappingCylinder.proj_comp_incl` the
-  factorization of `f` and `TauCeti.MappingCylinder.isClosedEmbedding_incl`,
-  `TauCeti.MappingCylinder.isClosedEmbedding_mkBase` the closedness of the two subspaces, and
-  `TauCeti.MappingCylinder.inclHomeomorph` the homeomorphism of the source with the bottom face,
-  through which `TauCeti.MappingCylinder.proj_comp_subtypeVal_comp_inclHomeomorph` factors `f`.
-* `TauCeti.MappingCylinder.deformation`: **the mapping cylinder deformation retracts onto its
-  base**, with `TauCeti.MappingCylinder.homotopyEquiv` the resulting homotopy equivalence with
-  the target, and `TauCeti.MappingCylinder.incl_homotopic_mkBase_comp` the resulting homotopy
-  from the bottom face inclusion to `f` followed by the base inclusion.
-* `TauCeti.MappingCylinder.exists_mem_range_incl_joined`: when `f` is surjective on path
+* {forward}`TauCeti.MappingCylinder`: the mapping cylinder, with its two structure maps
+  {forward}`TauCeti.MappingCylinder.mkCyl` and {forward}`TauCeti.MappingCylinder.mkBase` and the
+  presentation {forward}`TauCeti.MappingCylinder.isQuotientMap_sumElim_mkCyl_mkBase` of the
+  underlying set as a quotient.
+* {forward}`TauCeti.MappingCylinder.lift`: the universal property, together with
+  {forward}`TauCeti.MappingCylinder.ind` and {forward}`TauCeti.MappingCylinder.continuous_prod_iff`,
+  the continuity criterion for homotopies out of the mapping cylinder.
+* {forward}`TauCeti.MappingCylinder.incl` and {forward}`TauCeti.MappingCylinder.proj`: the inclusion
+  of the source and the projection onto the target, with
+  {forward}`TauCeti.MappingCylinder.proj_comp_incl` the factorization of $`f` and
+  {forward}`TauCeti.MappingCylinder.isClosedEmbedding_incl`,
+  {forward}`TauCeti.MappingCylinder.isClosedEmbedding_mkBase` the closedness of the two subspaces,
+  and {forward}`TauCeti.MappingCylinder.inclHomeomorph` the homeomorphism of the source with the
+  bottom face, through which
+  {forward}`TauCeti.MappingCylinder.proj_comp_subtypeVal_comp_inclHomeomorph` factors $`f`.
+* {forward}`TauCeti.MappingCylinder.deformation`: *the mapping cylinder deformation retracts onto
+  its base*, with {forward}`TauCeti.MappingCylinder.homotopyEquiv` the resulting homotopy
+  equivalence with the target, and {forward}`TauCeti.MappingCylinder.incl_homotopic_mkBase_comp` the
+  resulting homotopy from the bottom face inclusion to $`f` followed by the base inclusion.
+* {forward}`TauCeti.MappingCylinder.exists_mem_range_incl_joined`: when $`f` is surjective on path
   components, every point of the mapping cylinder is joined by a path to the bottom face.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, the section "Mapping cylinders".
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.
 -/
 
 public section
@@ -68,22 +74,24 @@ universe u v w
 
 variable {X : Type u} [TopologicalSpace X] {Y : Type v} [TopologicalSpace Y]
 
-/-- The normal form of a point of `I × X ⊕ Y` for the mapping cylinder of `f`: a point of the
-top face `{1} × X` of the cylinder is replaced by its image in `Y`, and every other point is
-left alone.  Two points of `I × X ⊕ Y` have the same normal form exactly when the gluing of the
-mapping cylinder identifies them, which is how the mapping cylinder is defined below. -/
+/-- The normal form of a point of $`I \times X \oplus Y` for the mapping cylinder of {lean}`f`: a
+point of the top face $`\{1\} \times X` of the cylinder is replaced by its image in {lean}`Y`, and
+every other point is left alone. Two points of $`I \times X \oplus Y` have the same normal form
+exactly when the gluing of the mapping cylinder identifies them, which is how the mapping cylinder
+is defined below. -/
 private def cylinderNormalize (f : C(X, Y)) (a : I × X ⊕ Y) : I × X ⊕ Y :=
   a.elim (fun p => if p.1 = 1 then .inr (f p.2) else .inl p) .inr
 
-/-- The **mapping cylinder** of `f : C(X, Y)`: the cylinder `I × X` glued to `Y` along the map
-sending `(1, x)` to `f x`.
+/-- The *mapping cylinder* of $`f : C(X, Y)`: the cylinder $`I \times X` glued to {lean}`Y` along
+the map sending $`(1, x)` to $`f(x)`.
 
 The presentation as a quotient is private to this file and is not part of the public interface:
-points of the mapping cylinder come from `TauCeti.MappingCylinder.mkCyl` and
-`TauCeti.MappingCylinder.mkBase`, which points they identify from
-`TauCeti.MappingCylinder.mkCyl_eq_mkCyl_iff` and its companions, maps out of it from
-`TauCeti.MappingCylinder.lift`, equalities of such maps from `TauCeti.MappingCylinder.hom_ext`,
-and statements about all of its points from `TauCeti.MappingCylinder.ind`. -/
+points of the mapping cylinder come from {forward}`TauCeti.MappingCylinder.mkCyl` and
+{forward}`TauCeti.MappingCylinder.mkBase`, which points they identify from
+{forward}`TauCeti.MappingCylinder.mkCyl_eq_mkCyl_iff` and its companions, maps out of it from
+{forward}`TauCeti.MappingCylinder.lift`, equalities of such maps from
+{forward}`TauCeti.MappingCylinder.hom_ext`, and statements about all of its points from
+{forward}`TauCeti.MappingCylinder.ind`. -/
 def MappingCylinder (f : C(X, Y)) : Type max u v :=
   Quotient (Setoid.ker (cylinderNormalize f))
 
@@ -91,17 +99,19 @@ namespace MappingCylinder
 
 variable {f : C(X, Y)}
 
-/-! The topology is transported from the private quotient; the instance is `@[no_expose]`, which
-is what lets its body name the private constant. -/
+/-! The topology is transported from the private quotient; the instance is {attr}`@[no_expose]`,
+which is what lets its body name the private constant. -/
 
 @[no_expose] instance : TopologicalSpace (MappingCylinder f) :=
   inferInstanceAs (TopologicalSpace (Quotient (Setoid.ker (cylinderNormalize f))))
 
-/-- The point of the mapping cylinder of `f` represented by a point of the cylinder `I × X`. -/
+/-- The point of the mapping cylinder of {lean}`f` represented by a point of the cylinder
+$`I \times X`. -/
 def mkCyl (f : C(X, Y)) : C(I × X, MappingCylinder f) :=
   ⟨fun p => Quotient.mk _ (.inl p), continuous_quot_mk.comp continuous_inl⟩
 
-/-- The point of the mapping cylinder of `f` represented by a point of the target `Y`. -/
+/-- The point of the mapping cylinder of {lean}`f` represented by a point of the target {lean}`Y`.
+-/
 def mkBase (f : C(X, Y)) : C(Y, MappingCylinder f) :=
   ⟨fun y => Quotient.mk _ (.inr y), continuous_quot_mk.comp continuous_inr⟩
 
@@ -117,13 +127,13 @@ private lemma mkBase_eq_mkBase_iff' {y z : Y} :
     mkBase f y = mkBase f z ↔ cylinderNormalize f (.inr y) = cylinderNormalize f (.inr z) :=
   Quotient.eq (r := Setoid.ker (cylinderNormalize f))
 
-/-- The top face of the cylinder is glued to the base along `f`. -/
+/-- The top face of the cylinder is glued to the base along {lean}`f`. -/
 @[simp]
 lemma mkCyl_one (x : X) : mkCyl f (1, x) = mkBase f (f x) :=
   mkCyl_eq_mkBase_iff'.2 (by simp [cylinderNormalize])
 
 /-- Two points of the cylinder have the same image in the mapping cylinder exactly when they are
-equal, or both lie in the top face and have the same image under `f`. -/
+equal, or both lie in the top face and have the same image under {lean}`f`. -/
 @[simp]
 lemma mkCyl_eq_mkCyl_iff {s t : I} {x y : X} :
     mkCyl f (s, x) = mkCyl f (t, y) ↔ (s = t ∧ x = y) ∨ (s = 1 ∧ t = 1 ∧ f x = f y) := by
@@ -156,7 +166,7 @@ lemma ind {p : MappingCylinder f → Prop} (cyl : ∀ q : I × X, p (mkCyl f q))
     | inl q => exact cyl q
     | inr y => exact base y
 
-/-- **The mapping cylinder is a quotient of `I × X ⊕ Y`.** -/
+/-- *The mapping cylinder is a quotient of $`I \times X \oplus Y`.* -/
 theorem isQuotientMap_sumElim_mkCyl_mkBase :
     IsQuotientMap (Sum.elim (⇑(mkCyl f)) (⇑(mkBase f))) := by
   have h : (Sum.elim (⇑(mkCyl f)) (⇑(mkBase f))) =
@@ -187,7 +197,7 @@ private lemma sumElim_cylinderNormalize (hgh : ∀ x, g (1, x) = h (f x)) (a : I
     · rfl
   | inr y => rfl
 
-/-- **The universal property of the mapping cylinder.**  A map on the cylinder and a map on the
+/-- *The universal property of the mapping cylinder.*  A map on the cylinder and a map on the
 base which agree on the glued top face assemble into a map out of the mapping cylinder. -/
 def lift (g : C(I × X, W)) (h : C(Y, W)) (hgh : ∀ x, g (1, x) = h (f x)) :
     C(MappingCylinder f, W) :=
@@ -203,7 +213,7 @@ lemma lift_mkCyl (hgh : ∀ x, g (1, x) = h (f x)) (p : I × X) :
 lemma lift_mkBase (hgh : ∀ x, g (1, x) = h (f x)) (y : Y) :
     lift g h hgh (mkBase f y) = h y := (rfl)
 
-/-- **Extensionality for maps out of the mapping cylinder.**  Two continuous maps out of the
+/-- *Extensionality for maps out of the mapping cylinder.*  Two continuous maps out of the
 mapping cylinder which agree on the cylinder and on the base are equal. -/
 @[ext]
 theorem hom_ext {F G : C(MappingCylinder f, W)} (cyl : ∀ p : I × X, F (mkCyl f p) = G (mkCyl f p))
@@ -213,7 +223,7 @@ theorem hom_ext {F G : C(MappingCylinder f, W)} (cyl : ∀ p : I × X, F (mkCyl 
   | cyl q => exact cyl q
   | base y => exact base y
 
-/-- **Uniqueness in the universal property of the mapping cylinder.**  A map out of the mapping
+/-- *Uniqueness in the universal property of the mapping cylinder.*  A map out of the mapping
 cylinder is determined by its restrictions to the cylinder and to the base. -/
 theorem lift_unique (hgh : ∀ x, g (1, x) = h (f x)) {F : C(MappingCylinder f, W)}
     (hcyl : ∀ p : I × X, F (mkCyl f p) = g p) (hbase : ∀ y : Y, F (mkBase f y) = h y) :
@@ -222,10 +232,10 @@ theorem lift_unique (hgh : ∀ x, g (1, x) = h (f x)) {F : C(MappingCylinder f, 
 
 end Lift
 
-/-- **Continuity criterion for maps out of `Z × Mf`.**  For a locally compact space `Z`, a map
-out of the product of `Z` with the mapping cylinder is continuous exactly when it is continuous
-on `Z × (I × X)` and on `Z × Y`.  For `Z = I` this builds homotopies out of the mapping
-cylinder. -/
+/-- *Continuity criterion for maps out of $`Z \times \mathit{Mf}`.* For a locally compact space
+{lean}`Z`, a map out of the product of {lean}`Z` with the mapping cylinder is continuous exactly
+when it is continuous on $`Z \times (I \times X)` and on $`Z \times Y`. For $`Z = I` this builds
+homotopies out of the mapping cylinder. -/
 theorem continuous_prod_iff {Z W : Type*} [TopologicalSpace Z] [LocallyCompactSpace Z]
     [TopologicalSpace W] {g : Z × MappingCylinder f → W} :
     Continuous g ↔ (Continuous fun q : Z × (I × X) => g (q.1, mkCyl f q.2)) ∧
@@ -236,12 +246,12 @@ theorem continuous_prod_iff {Z W : Type*} [TopologicalSpace Z] [LocallyCompactSp
   rw [← Homeomorph.prodSumDistrib.symm.comp_continuous_iff', continuous_sum_dom]
   exact ⟨hcyl, hbase⟩
 
-/-- The inclusion of the source of `f` into its mapping cylinder as the bottom face of the
+/-- The inclusion of the source of {lean}`f` into its mapping cylinder as the bottom face of the
 cylinder. -/
 def incl (f : C(X, Y)) : C(X, MappingCylinder f) := (mkCyl f).comp ⟨fun x => (0, x), by fun_prop⟩
 
-/-- The projection of the mapping cylinder of `f` onto its target: the cylinder is collapsed
-along `f`. -/
+/-- The projection of the mapping cylinder of {lean}`f` onto its target: the cylinder is collapsed
+along {lean}`f`. -/
 def proj (f : C(X, Y)) : C(MappingCylinder f, Y) :=
   lift (f.comp (⟨Prod.snd, continuous_snd⟩ : C(I × X, X))) (ContinuousMap.id Y) fun _ => rfl
 
@@ -259,7 +269,7 @@ lemma proj_comp_mkBase : (proj f).comp (mkBase f) = ContinuousMap.id Y := by
   ext y
   rw [ContinuousMap.comp_apply, proj_mkBase, ContinuousMap.id_apply]
 
-/-- **The mapping cylinder factors `f`** as its inclusion into the cylinder followed by the
+/-- *The mapping cylinder factors {lean}`f`* as its inclusion into the cylinder followed by the
 projection onto the target. -/
 @[simp]
 lemma proj_comp_incl : (proj f).comp (incl f) = f := by
@@ -276,7 +286,7 @@ lemma mkCyl_mem_range_incl_iff {s : I} {x : X} :
 lemma mkBase_notMem_range_incl (y : Y) : mkBase f y ∉ Set.range (incl f) := by
   simp
 
-/-- **The source of `f` is a closed subspace of its mapping cylinder.** -/
+/-- *The source of {lean}`f` is a closed subspace of its mapping cylinder.* -/
 theorem isClosedEmbedding_incl : IsClosedEmbedding (incl f) := by
   refine .of_continuous_injective_isClosedMap (incl f).continuous
     (fun x x' hx => by simpa using hx) fun K hK => isClosed_of_preimages ?_ ?_
@@ -292,11 +302,11 @@ theorem isClosedEmbedding_incl : IsClosedEmbedding (incl f) := by
     ext y
     simp
 
-/-- The image of the source of `f` in the mapping cylinder is closed. -/
+/-- The image of the source of {lean}`f` in the mapping cylinder is closed. -/
 theorem isClosed_range_incl : IsClosed (Set.range (incl f)) :=
   isClosedEmbedding_incl.isClosed_range
 
-/-- The source of `f` is homeomorphic to the bottom face `range (incl f)` of its mapping
+/-- The source of {lean}`f` is homeomorphic to the bottom face {lean}`range (incl f)` of its mapping
 cylinder. -/
 def inclHomeomorph (f : C(X, Y)) : X ≃ₜ Set.range (incl f) :=
   (isClosedEmbedding_incl (f := f)).isEmbedding.toHomeomorph
@@ -305,8 +315,8 @@ def inclHomeomorph (f : C(X, Y)) : X ≃ₜ Set.range (incl f) :=
 lemma inclHomeomorph_apply_coe (x : X) : (inclHomeomorph f x : MappingCylinder f) = incl f x :=
   (rfl)
 
-/-- `f` factors as the homeomorphism of its source with the bottom face of the mapping cylinder,
-followed by the inclusion of the bottom face and the projection onto the target. -/
+/-- {lean}`f` factors as the homeomorphism of its source with the bottom face of the mapping
+cylinder, followed by the inclusion of the bottom face and the projection onto the target. -/
 @[simp]
 lemma proj_comp_subtypeVal_comp_inclHomeomorph :
     (proj f).comp ((ContinuousMap.subtypeVal (Set.range (incl f))).comp
@@ -314,7 +324,7 @@ lemma proj_comp_subtypeVal_comp_inclHomeomorph :
   ext x
   simp
 
-/-- **The target of `f` is a closed subspace of its mapping cylinder.** -/
+/-- *The target of {lean}`f` is a closed subspace of its mapping cylinder.* -/
 theorem isClosedEmbedding_mkBase : IsClosedEmbedding (mkBase f) := by
   refine .of_continuous_injective_isClosedMap (mkBase f).continuous mkBase_injective
     fun K hK => isClosed_of_preimages ?_ ?_
@@ -329,7 +339,7 @@ theorem isClosedEmbedding_mkBase : IsClosedEmbedding (mkBase f) := by
 
 section Deformation
 
-/-- The map deforming the mapping cylinder at time `t`: a point of the cylinder slides towards
+/-- The map deforming the mapping cylinder at time {lean}`t`: a point of the cylinder slides towards
 the top face, and the base stays where it is. -/
 private def deformationMap (f : C(X, Y)) (t : I) :
     C(MappingCylinder f, MappingCylinder f) :=
@@ -357,7 +367,7 @@ private lemma continuous_deformationMap :
   · simp only [deformationMap_mkBase]
     exact (mkBase f).continuous.comp continuous_snd
 
-/-- **The mapping cylinder deformation retracts onto its base.**  Sliding every point of the
+/-- *The mapping cylinder deformation retracts onto its base.*  Sliding every point of the
 cylinder to the top face is a homotopy from the identity of the mapping cylinder to the
 projection followed by the base inclusion, and it does not move the base. -/
 def deformation (f : C(X, Y)) :
@@ -379,7 +389,7 @@ def deformation (f : C(X, Y)) :
     rintro m ⟨y, rfl⟩
     rw [ContinuousMap.coe_mk, deformationMap_mkBase, ContinuousMap.id_apply]
 
-/-- **The mapping cylinder of `f` is homotopy equivalent to the target of `f`**, by the
+/-- *The mapping cylinder of {lean}`f` is homotopy equivalent to the target of {lean}`f`*, by the
 projection and the base inclusion. -/
 def homotopyEquiv (f : C(X, Y)) : ContinuousMap.HomotopyEquiv (MappingCylinder f) Y where
   toFun := proj f
@@ -398,8 +408,8 @@ lemma homotopyEquiv_toFun : (homotopyEquiv f).toFun = proj f := (rfl)
 @[simp]
 lemma homotopyEquiv_symm_apply (y : Y) : (homotopyEquiv f).symm y = mkBase f y := (rfl)
 
-/-- The inclusion of the bottom face is homotopic to `f` followed by the base inclusion: follow the
-deformation onto the base. -/
+/-- The inclusion of the bottom face is homotopic to {lean}`f` followed by the base inclusion:
+follow the deformation onto the base. -/
 theorem incl_homotopic_mkBase_comp : (incl f).Homotopic ((mkBase f).comp f) := by
   have h : (ContinuousMap.id (MappingCylinder f)).Homotopic ((mkBase f).comp (proj f)) :=
     ⟨(deformation f).toHomotopy⟩
@@ -411,8 +421,8 @@ follow the deformation onto the base. -/
 theorem joined_mkBase_proj (m : MappingCylinder f) : Joined m (mkBase f (proj f m)) :=
   ⟨(deformation f).toHomotopy.evalAt m⟩
 
-/-- If every point of `Y` is joined by a path to a point of the image of `f`, then every point of
-the mapping cylinder is joined by a path to a point of the bottom face. -/
+/-- If every point of {lean}`Y` is joined by a path to a point of the image of {lean}`f`, then every
+point of the mapping cylinder is joined by a path to a point of the bottom face. -/
 theorem exists_mem_range_incl_joined (h : ∀ y, ∃ x, Joined (f x) y) (m : MappingCylinder f) :
     ∃ b ∈ Set.range (incl f), Joined m b := by
   obtain ⟨x, hx⟩ := h (proj f m)

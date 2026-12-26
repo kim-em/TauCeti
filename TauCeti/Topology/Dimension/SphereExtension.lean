@@ -10,44 +10,48 @@ public import TauCeti.Topology.Dimension.Covering
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.ShrinkingLemma
 public import Mathlib.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering dimension from extension of maps into spheres
 
-This file proves the half of the sphere-extension characterization of covering dimension that
-bounds the dimension: if `X` is a compact space and every continuous map from a closed subset of
-`X` to the unit sphere `Sᵈ` of a real normed space of dimension `d + 1` extends to `X`, then `X`
-has covering dimension at most `d`. The obstruction to extending such maps is how lower bounds on
-the stable range of rings of continuous functions turn into upper bounds on the covering dimension
+This file proves the half of the sphere-extension characterization of covering dimension that bounds
+the dimension: if $`X` is a compact space and every continuous map from a closed subset of $`X` to
+the unit sphere $`S^d` of a real normed space of dimension $`d + 1` extends to $`X`, then $`X` has
+covering dimension at most $`d`. The obstruction to extending such maps is how lower bounds on the
+stable range of rings of continuous functions turn into upper bounds on the covering dimension
 (Vaserstein).
 
 The route goes through Hemmingsen's characterization
-(`TauCeti.hasCoveringDimensionLE_iff_forall_exists_shrinking_iInter_eq_empty`): a compact space has
-covering dimension at most `d` exactly when every open cover by `d + 2` sets has an open shrinking
-with empty intersection.
+({name}`TauCeti.hasCoveringDimensionLE_iff_forall_exists_shrinking_iInter_eq_empty`): a compact
+space has covering dimension at most $`d` exactly when every open cover by $`d + 2` sets has an open
+shrinking with empty intersection.
 
-To obtain such shrinkings from the extension property, take a closed shrinking `F` of a cover
-`U₀, …, U_{d+1}` and Urysohn functions separating `Fᵢ` from the complement of `Uᵢ` for `i ≤ d`.
-They define a map into `ℝᵈ⁺¹`, nonvanishing on the closed set where one of them is `0` or `1`.
-Normalized and extended to a map `g : X → Sᵈ`, its coordinates `gᵢ` are negative on `Fᵢ` and
-positive off `Uᵢ`, and they have no common zero. The sets `{gᵢ < 0}` for `i ≤ d`, together with
-the part of `U_{d+1}` where some `gᵢ` is positive, form the required shrinking. The extension
-property also makes `X` normal, which the closed shrinking and the Urysohn functions use.
+To obtain such shrinkings from the extension property, take a closed shrinking $`F` of a cover
+$`U_0, \ldots, U_{d+1}` and Urysohn functions separating $`F_i` from the complement of $`U_i` for
+$`i \le d`. They define a map into $`\mathbb{R}^{d+1}`, nonvanishing on the closed set where one of
+them is $`0` or $`1`. Normalized and extended to a map $`g : X \to S^d`, its coordinates $`g_i` are
+negative on $`F_i` and positive off $`U_i`, and they have no common zero. The sets $`\{g_i < 0\}`
+for $`i \le d`, together with the part of $`U_{d+1}` where some $`g_i` is positive, form the
+required shrinking. The extension property also makes $`X` normal, which the closed shrinking and
+the Urysohn functions use.
 
 ## Main results
 
-* `TauCeti.normalSpace_of_forall_exists_extension_sphere`: if every map from a closed subset to
-  the unit sphere of a real normed space extends, then the space is normal.
-* `TauCeti.hasCoveringDimensionLE_of_forall_exists_extension_sphere`: if every map from a closed
-  subset to the unit sphere of a real normed space of dimension `d + 1` extends, then the
-  covering dimension is at most `d`.
+* {forward}`TauCeti.normalSpace_of_forall_exists_extension_sphere`: if every map from a closed
+  subset to the unit sphere of a real normed space extends, then the space is normal.
+* {forward}`TauCeti.hasCoveringDimensionLE_of_forall_exists_extension_sphere`: if every map from a
+  closed subset to the unit sphere of a real normed space of dimension $`d + 1` extends, then the
+  covering dimension is at most $`d`.
 
 ## References
 
-* R. Engelking, *Dimension Theory*, North-Holland, 1978, §3.2 (Hemmingsen's characterization by
-  covers with `n + 2` members, the theorem on partitions, and Theorem 3.2.10 on extension of
-  maps into `Sⁿ`).
-* L. N. Vaserstein, *Stable rank of rings and dimensionality of topological spaces*, Funct. Anal.
+* R. Engelking, _Dimension Theory_, North-Holland, 1978, §3.2 (Hemmingsen's characterization by
+  covers with $`n + 2` members, the theorem on partitions, and Theorem 3.2.10 on extension of
+  maps into $`S^n`).
+* L. N. Vaserstein, _Stable rank of rings and dimensionality of topological spaces_, Funct. Anal.
   Appl. 5 (1971), 102–110.
 -/
 
@@ -63,10 +67,10 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-! ### Extension of maps into spheres -/
 
-/-- A space in which every map from a closed subset to the unit sphere of a real normed space `E`
-extends is normal: an extension of a map sending two disjoint closed sets to two distinct points
-pulls back disjoint neighbourhoods of these points to neighbourhoods of the two sets. For `E = 0`
-the sphere is empty, and extending the empty map forces the space to be empty. -/
+/-- A space in which every map from a closed subset to the unit sphere of a real normed space
+{lean}`E` extends is normal: an extension of a map sending two disjoint closed sets to two distinct
+points pulls back disjoint neighbourhoods of these points to neighbourhoods of the two sets. For
+$`E = 0` the sphere is empty, and extending the empty map forces the space to be empty. -/
 theorem normalSpace_of_forall_exists_extension_sphere
     (h : ∀ A : Set X, IsClosed A → ∀ f : C(A, sphere (0 : E) 1),
       ∃ F : C(X, sphere (0 : E) 1), F.restrict A = f) :
@@ -116,10 +120,10 @@ theorem normalSpace_of_forall_exists_extension_sphere
     · simpa [mem_preimage, hFs x (Or.inr hx), hst.notMem_of_mem_right hx] using hqw
 
 /-- The theorem on partitions, in functional form: if every map from a closed subset of a normal
-space `X` to the unit sphere of a real normed space `E` of dimension `d + 1` extends to `X`, then
-for `d + 1` pairs of disjoint closed sets `(A i, B i)` there are continuous functions `g i`,
-negative on `A i` and positive on `B i`, without common zero. The zero set of `g i` is a partition
-between `A i` and `B i`, and these partitions have empty intersection. -/
+space {lean}`X` to the unit sphere of a real normed space {lean}`E` of dimension $`d + 1` extends to
+{lean}`X`, then for $`d + 1` pairs of disjoint closed sets $`(A(i), B(i))` there are continuous
+functions $`g(i)`, negative on $`A(i)` and positive on $`B(i)`, without common zero. The zero set of
+$`g(i)` is a partition between $`A(i)` and $`B(i)`, and these partitions have empty intersection. -/
 private theorem exists_neg_pos_forall_exists_ne_zero_of_forall_exists_extension_sphere
     [NormalSpace X] {d : ℕ} (hE : finrank ℝ E = d + 1)
     (h : ∀ A : Set X, IsClosed A → ∀ f : C(A, sphere (0 : E) 1),
@@ -167,9 +171,9 @@ private theorem exists_neg_pos_forall_exists_ne_zero_of_forall_exists_extension_
     have : (G x : E) = 0 := L.injective (by ext i; simpa using h0 i)
     simpa [this] using (G x).property
 
-/-- If every map from a closed subset of a normal space `X` to the unit sphere of a real normed
-space `E` of dimension `d + 1` extends to `X`, then every open cover of `X` by `d + 2` sets has an
-open shrinking with empty intersection. -/
+/-- If every map from a closed subset of a normal space {lean}`X` to the unit sphere of a real
+normed space {lean}`E` of dimension $`d + 1` extends to {lean}`X`, then every open cover of
+{lean}`X` by $`d + 2` sets has an open shrinking with empty intersection. -/
 private theorem exists_shrinking_iInter_eq_empty_of_forall_exists_extension_sphere
     [NormalSpace X] {d : ℕ} (hE : finrank ℝ E = d + 1)
     (h : ∀ A : Set X, IsClosed A → ∀ f : C(A, sphere (0 : E) 1),
@@ -214,13 +218,13 @@ private theorem exists_shrinking_iInter_eq_empty_of_forall_exists_extension_sphe
     obtain ⟨hneg, -, i, hi⟩ := hx
     exact (hneg i).not_gt hi
 
-/-- **Covering dimension from extension of maps into spheres.** If `X` is a compact space and every
-continuous map from a closed subset of `X` to the unit sphere of a real normed space of dimension
-`d + 1`, a sphere `Sᵈ`, extends to `X`, then `X` has covering dimension at most `d`. Such an `X`
-is automatically normal.
+/-- *Covering dimension from extension of maps into spheres.* If {lean}`X` is a compact space and
+every continuous map from a closed subset of {lean}`X` to the unit sphere of a real normed space of
+dimension $`d + 1`, a sphere $`S^d`, extends to {lean}`X`, then {lean}`X` has covering dimension at
+most {lean}`d`. Such an {lean}`X` is automatically normal.
 
 This is the sufficiency half of the characterization of covering dimension by extension of maps
-into `Sᵈ` (Engelking, Theorem 3.2.10). -/
+into $`S^d` (Engelking, Theorem 3.2.10). -/
 theorem hasCoveringDimensionLE_of_forall_exists_extension_sphere [CompactSpace X] {d : ℕ}
     (hE : finrank ℝ E = d + 1)
     (h : ∀ A : Set X, IsClosed A → ∀ f : C(A, sphere (0 : E) 1),

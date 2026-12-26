@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Topology.FiberBundle.Associated.Basic
 
+set_option doc.verso true
+
 /-!
 # Pullback of an associated bundle
 
 The bundle associated with a pullback principal bundle is canonically homeomorphic to the
-pullback of its associated bundle. The comparison sends `[p,v]` over `x` to the same class
-`[p,v]` over `f x`, regarded as a point of the pullback fibre. It preserves the base point
+pullback of its associated bundle. The comparison sends $`[p,v]` over $`x` to the same class
+$`[p,v]` over $`f(x)`, regarded as a point of the pullback fibre. It preserves the base point
 and agrees with the pullback trivializations. No linear structure on the model fibre is needed.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_,
   §§10.7 and 10.11.
 -/
 
@@ -38,7 +40,7 @@ variable {G B B' F : Type*} [TopologicalSpace B] [TopologicalSpace B']
   {K : Type*} [FunLike K B' B] [ContinuousMapClass K B' B] (f : K)
 
 /-- The fibrewise comparison between associating after pullback and pulling back after
-associating. On classes it sends `[p,v]` to `[p,v]`. -/
+associating. On classes it sends $`[p,v]` to $`[p,v]`. -/
 def pullbackEquiv (x : B') :
     AssociatedBundle G ((f : B' → B) *ᵖ P) F x ≃
       ((f : B' → B) *ᵖ (AssociatedBundle G P F)) x :=

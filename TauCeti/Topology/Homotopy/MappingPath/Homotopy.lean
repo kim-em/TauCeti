@@ -8,25 +8,28 @@ module
 public import Mathlib.Topology.Subpath
 public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 public import TauCeti.Topology.Homotopy.MappingPath.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of mapping-path fibres
 
-A homotopy `H : f.Homotopy g` gives a map from the mapping-path fibre of `f` over `k` to
-that of `g`: prepend the reversed track of `H` to the supplied path. Reversing `H` gives
+A homotopy $`H` from $`f` to $`g` gives a map from the mapping-path fibre of $`f` over $`k` to
+that of $`g`: prepend the reversed track of $`H` to the supplied path. Reversing $`H` gives
 a fibre homotopy inverse over the common source. Both inverse homotopies are continuous in
 the whole mapping-path fibre, including its source point, and preserve that point strictly.
 Thus the comparison also restricts to the path spaces over each source point.
 
-The inverse homotopies shrink a track followed by its reverse, then remove the constant-path
-delays. A homotopy-commuting square `H : (p.comp α).Homotopy (h.comp p')` similarly induces a map
-on mapping-path fibres (`ContinuousMap.Homotopy.mappingPathFiberSqMap`), homotopic to
-`MappingPathFiber.map` when `H` is a constant homotopy. No connectedness, nonemptiness, separation
-or fibration hypothesis is needed.
+The inverse homotopies shrink a track followed by its reverse, then remove the constant-path delays.
+A homotopy-commuting square $`H` from $`p \circ \alpha` to $`h \circ p'` similarly induces a map on
+mapping-path fibres ({forward}`ContinuousMap.Homotopy.mappingPathFiberSqMap`), homotopic to
+{name (full := TauCeti.MappingPathFiber.map)}`MappingPathFiber.map` when $`H` is a constant
+homotopy. No connectedness, nonemptiness, separation or fibration hypothesis is needed.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.7.
 -/
 
 public noncomputable section
@@ -227,9 +230,11 @@ variable {E B' E' K' : Type*} [TopologicalSpace E] [TopologicalSpace B']
   [TopologicalSpace E'] [TopologicalSpace K']
   {α : C(E', E)} {p : C(E, K')} {p' : C(E', B')} {h : C(B', K')}
 
-/-- The map on mapping-path fibres over `b' : B'` induced by a homotopy-commutative square
-`H : (p.comp α).Homotopy (h.comp p')`, sending `(e', γ')` (`γ' : p' e' ⇝ b'`) to
-`(α e', (H.evalAt e').trans (γ'.map h))`. -/
+/-- The map on mapping-path fibres over $`b' : B'` induced by a homotopy-commutative square
+{lean}`H : (p.comp α).Homotopy (h.comp p')`, sending $`(e', \gamma')`
+($`\gamma' : p'(e') \rightsquigarrow b'`) to
+$`(\alpha(e'), \operatorname{trans}(\operatorname{evalAt}(H, e'), \operatorname{map}(\gamma', h)))`.
+-/
 def mappingPathFiberSqMap (H : (p.comp α).Homotopy (h.comp p')) (b' : B') :
     C(MappingPathFiber p' b', MappingPathFiber p (h b')) :=
   (map α (.id K') (ContinuousMap.id_comp _) (ContinuousMap.id_apply (h b'))).comp
@@ -254,9 +259,9 @@ theorem proj_comp_mappingPathFiberSqMap (H : (p.comp α).Homotopy (h.comp p')) (
     (proj p (h b')).comp (H.mappingPathFiberSqMap b') = α.comp (proj p' b') := by
   ext : 1; simp [ContinuousMap.comp_apply]
 
-/-- For a strictly commuting square `hcomm : p.comp α = h.comp p'`, `mappingPathFiberSqMap` differs
-from `MappingPathFiber.map α h hcomm.symm rfl` only by prepending a constant path, so the two maps
-are homotopic. -/
+/-- For a strictly commuting square {lean}`hcomm : p.comp α = h.comp p'`,
+{name}`mappingPathFiberSqMap` differs from {lean}`MappingPathFiber.map α h hcomm.symm rfl` only by
+prepending a constant path, so the two maps are homotopic. -/
 theorem mappingPathFiberSqMap_refl_homotopic_map (hcomm : p.comp α = h.comp p') (b' : B') :
     (((ContinuousMap.Homotopy.refl (p.comp α)).cast rfl hcomm).mappingPathFiberSqMap b').Homotopic
       (MappingPathFiber.map α h hcomm.symm rfl) := by

@@ -6,54 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.ImplicitAtlas.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of implicit atlases
 
-Two implicit atlases `𝒜` and `𝒜'` on the same space `X`, indexed by the same set `A`, are
-*isomorphic* when their data correspond under identifications of all the pieces
-(`TauCeti.ImplicitAtlas.Core.Iso`):
+Two implicit atlases $`\mathcal{A}` and $`\mathcal{A}'` on the same space $`X`, indexed by the same
+set $`A`, are _isomorphic_ when their data correspond under identifications of all the pieces
+({forward}`TauCeti.ImplicitAtlas.Core.Iso`):
 
-* group isomorphisms `σ_α : Γ_α ≃* Γ'_α` and linear isomorphisms `L_α : E_α ≃ E'_α` intertwining
-  the obstruction representations, `L_α (ρ_α(g) v) = ρ'_α(σ_α g) (L_α v)`;
-* homeomorphisms `Φ_I : X_I ≃ₜ X'_I` of the thickenings, equivariant along the products
-  `Γ_I ≃* Γ'_I` of the `σ_α`, over the identity of `X` at `I = ∅`;
-* carrying the Kuranishi maps to the Kuranishi maps, `s'_α ∘ Φ_I = L_α ∘ s_α`, the regular loci to
-  the regular loci, and the footprint maps to the footprint maps, `ψ'_IJ ∘ Φ_J = Φ_I ∘ ψ_IJ` on the
-  zero sets `Z_IJ`, which `Φ_J` carries onto `Z'_IJ`
-  (`TauCeti.ImplicitAtlas.Core.Iso.thickeningHomeomorph_mem_kuranishiZeroSet_iff`).
+* group isomorphisms $`\sigma_{\alpha} : \Gamma_{\alpha} \simeq_{*} \Gamma'_{\alpha}` and linear
+  isomorphisms $`L_{\alpha} : E_{\alpha} \simeq E'_{\alpha}` intertwining the obstruction
+  representations,
+  $`L_{\alpha} (\rho_{\alpha}(g) v) = \rho'_{\alpha}(\sigma_{\alpha} g) (L_{\alpha} v)`;
+* homeomorphisms $`\Phi_I : X_I \simeq_{t} X'_I` of the thickenings, equivariant along the products
+  $`\Gamma_I \simeq_{*} \Gamma'_I` of the $`\sigma_{\alpha}`, over the identity of $`X` at
+  $`I = \emptyset`;
+* carrying the Kuranishi maps to the Kuranishi maps,
+  $`s'_{\alpha} \circ \Phi_I = L_{\alpha} \circ s_{\alpha}`, the regular loci to the regular loci,
+  and the footprint maps to the footprint maps, $`\psi'_{IJ} \circ \Phi_J = \Phi_I \circ \psi_{IJ}`
+  on the zero sets $`Z_{IJ}`, which $`\Phi_J` carries onto $`Z'_{IJ}`
+  ({forward}`TauCeti.ImplicitAtlas.Core.Iso.thickeningHomeomorph_mem_kuranishiZeroSet_iff`).
 
 Isomorphisms are among the refinements of Pardon, Section 5.2, under which the virtual fundamental
 class is to be compared; that comparison is not treated here. The local product model of an implicit
 atlas over its regular locus is not part of the data compared: isomorphisms are defined for
-`TauCeti.ImplicitAtlas.Core`, so the same notion applies to implicit atlases
-(through `TauCeti.ImplicitAtlas.toCore`) and to implicit atlases with boundary.
+{name}`TauCeti.ImplicitAtlas.Core`, so the same notion applies to implicit atlases
+(through {name}`TauCeti.ImplicitAtlas.toCore`) and to implicit atlases with boundary.
 
-Isomorphisms form a groupoid: they have identities (`TauCeti.ImplicitAtlas.Core.Iso.refl`),
-inverses (`TauCeti.ImplicitAtlas.Core.Iso.symm`) and composites
-(`TauCeti.ImplicitAtlas.Core.Iso.trans`), subject to the unit, associativity and inverse laws
-(`TauCeti.ImplicitAtlas.Core.Iso.refl_trans`, `TauCeti.ImplicitAtlas.Core.Iso.trans_refl`,
-`TauCeti.ImplicitAtlas.Core.Iso.trans_assoc`,
-`TauCeti.ImplicitAtlas.Core.Iso.self_trans_symm`,
-`TauCeti.ImplicitAtlas.Core.Iso.symm_trans_self`). Isomorphic atlases have the same regular
-footprints `V_I ⊆ X` (`TauCeti.ImplicitAtlas.Core.Iso.footprint_eq`). The relabellings of
-`TauCeti.Topology.ImplicitAtlas.Subatlas` are functorial in isomorphisms and compose up to
-isomorphism.
+Isomorphisms form a groupoid: they have identities ({forward}`TauCeti.ImplicitAtlas.Core.Iso.refl`),
+inverses ({forward}`TauCeti.ImplicitAtlas.Core.Iso.symm`) and composites
+({forward}`TauCeti.ImplicitAtlas.Core.Iso.trans`), subject to the unit, associativity and inverse
+laws ({forward}`TauCeti.ImplicitAtlas.Core.Iso.refl_trans`,
+{forward}`TauCeti.ImplicitAtlas.Core.Iso.trans_refl`,
+{forward}`TauCeti.ImplicitAtlas.Core.Iso.trans_assoc`,
+{forward}`TauCeti.ImplicitAtlas.Core.Iso.self_trans_symm`,
+{forward}`TauCeti.ImplicitAtlas.Core.Iso.symm_trans_self`). Isomorphic atlases have the same regular
+footprints $`V_I \subseteq X` ({forward}`TauCeti.ImplicitAtlas.Core.Iso.footprint_eq`). The
+relabellings of {module -checked}`TauCeti.Topology.ImplicitAtlas.Subatlas` are functorial in
+isomorphisms and compose up to isomorphism.
 
 ## Main definitions
 
-* `TauCeti.ImplicitAtlas.Core.Iso`: an isomorphism of implicit atlases on `X` indexed by `A`.
-* `TauCeti.ImplicitAtlas.Core.Iso.refl`, `TauCeti.ImplicitAtlas.Core.Iso.symm`,
-  `TauCeti.ImplicitAtlas.Core.Iso.trans`: the identity, inverse and composite isomorphisms.
+* {forward}`TauCeti.ImplicitAtlas.Core.Iso`: an isomorphism of implicit atlases on $`X` indexed by
+  $`A`.
+* {forward}`TauCeti.ImplicitAtlas.Core.Iso.refl`, {forward}`TauCeti.ImplicitAtlas.Core.Iso.symm`,
+  {forward}`TauCeti.ImplicitAtlas.Core.Iso.trans`: the identity, inverse and composite isomorphisms.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.Core.Iso.thickeningHomeomorph_mem_kuranishiZeroSet_iff`: an isomorphism
-  carries the zero sets `Z_IJ` onto the zero sets `Z'_IJ`.
-* `TauCeti.ImplicitAtlas.Core.Iso.footprint_eq`: isomorphic atlases have the same regular
+* {forward}`TauCeti.ImplicitAtlas.Core.Iso.thickeningHomeomorph_mem_kuranishiZeroSet_iff`: an
+  isomorphism carries the zero sets $`Z_{IJ}` onto the zero sets $`Z'_{IJ}`.
+* {forward}`TauCeti.ImplicitAtlas.Core.Iso.footprint_eq`: isomorphic atlases have the same regular
   footprints.
-* `TauCeti.ImplicitAtlas.Core.Iso.trans_assoc`, `TauCeti.ImplicitAtlas.Core.Iso.self_trans_symm`
-  and the other groupoid laws.
+* {forward}`TauCeti.ImplicitAtlas.Core.Iso.trans_assoc`,
+  {forward}`TauCeti.ImplicitAtlas.Core.Iso.self_trans_symm` and the other groupoid laws.
 
 ## References
 
@@ -89,37 +98,42 @@ variable {A : Type*} [DecidableEq A] {X : Type*} [TopologicalSpace X]
   {T''' : Finset A → Type*} [∀ I, TopologicalSpace (T''' I)] [∀ I, T2Space (T''' I)]
   {act''' : ∀ I : Finset A, ((α : I) → Γ''' α) →* (T''' I ≃ₜ T''' I)}
 
-/-- An **isomorphism of implicit atlases** `𝒜 ≅ 𝒜'` on the same space `X`, indexed by the same
-set `A`: group isomorphisms `σ_α : Γ_α ≃* Γ'_α` and linear isomorphisms `L_α : E_α ≃ E'_α`
-intertwining the obstruction representations, and homeomorphisms `Φ_I : X_I ≃ₜ X'_I` of the
-thickenings, equivariant along the `σ_α` and over the identity of `X` at `I = ∅`, which carry the
-Kuranishi maps, the regular loci and the footprint maps of `𝒜` to those of `𝒜'`. -/
+/-- An *isomorphism of implicit atlases* $`\mathcal{A} \cong \mathcal{A}'` on the same space
+{lean}`X`, indexed by the same set {lean}`A`: group isomorphisms
+$`\sigma_{\alpha} : \Gamma_{\alpha} \simeq_{*} \Gamma'_{\alpha}` and linear isomorphisms
+$`L_{\alpha} : E_{\alpha} \simeq E'_{\alpha}` intertwining the obstruction representations, and
+homeomorphisms $`\Phi_I : X_I \simeq_{t} X'_I` of the thickenings, equivariant along the
+$`\sigma_{\alpha}` and over the identity of {lean}`X` at $`I = \emptyset`, which carry the Kuranishi
+maps, the regular loci and the footprint maps of {lean}`𝒜` to those of {lean}`𝒜'`. -/
 @[ext]
 structure Iso (𝒜 : ImplicitAtlas.Core Γ E ρ T act X)
     (𝒜' : ImplicitAtlas.Core Γ' E' ρ' T' act' X) where
-  /-- The isomorphism `σ_α : Γ_α ≃* Γ'_α` of the isotropy groups. -/
+  /-- The isomorphism $`\sigma_{\alpha} : \Gamma_{\alpha} \simeq_{*} \Gamma'_{\alpha}` of the
+  isotropy groups. -/
   groupEquiv (α : A) : Γ α ≃* Γ' α
-  /-- The isomorphism `L_α : E_α ≃ E'_α` of the obstruction spaces. -/
+  /-- The isomorphism $`L_{\alpha} : E_{\alpha} \simeq E'_{\alpha}` of the obstruction spaces. -/
   obstructionEquiv (α : A) : E α ≃ₗ[ℝ] E' α
-  /-- `L_α` intertwines the obstruction representations along `σ_α`. -/
+  /-- $`L_{\alpha}` intertwines the obstruction representations along $`\sigma_{\alpha}`. -/
   obstructionEquiv_rep (α : A) (g : Γ α) (v : E α) :
     obstructionEquiv α (ρ α g v) = ρ' α (groupEquiv α g) (obstructionEquiv α v)
-  /-- The homeomorphism `Φ_I : X_I ≃ₜ X'_I` of the thickenings. -/
+  /-- The homeomorphism $`\Phi_I : X_I \simeq_{t} X'_I` of the thickenings. -/
   thickeningHomeomorph (I : Finset A) : T I ≃ₜ T' I
-  /-- `Φ_I` is equivariant along the isomorphism `Γ_I ≃* Γ'_I` given by the `σ_α`. -/
+  /-- $`\Phi_I` is equivariant along the isomorphism $`\Gamma_I \simeq_{*} \Gamma'_I` given by the
+  $`\sigma_{\alpha}`.
+-/
   thickeningHomeomorph_act (I : Finset A) (g : (α : I) → Γ α) (x : T I) :
     thickeningHomeomorph I (act I g x) =
       act' I (fun α ↦ groupEquiv α (g α)) (thickeningHomeomorph I x)
-  /-- `Φ_∅` lies over the identity of `X`. -/
+  /-- $`\Phi_{\emptyset}` lies over the identity of {lean}`X`. -/
   baseHomeomorph_thickeningHomeomorph (x : T ∅) :
     𝒜'.baseHomeomorph (thickeningHomeomorph ∅ x) = 𝒜.baseHomeomorph x
-  /-- `s'_α ∘ Φ_I = L_α ∘ s_α`. -/
+  /-- $`s'_{\alpha} \circ \Phi_I = L_{\alpha} \circ s_{\alpha}`. -/
   kuranishi_thickeningHomeomorph (I : Finset A) (α : I) (x : T I) :
     𝒜'.kuranishi I α (thickeningHomeomorph I x) = obstructionEquiv α (𝒜.kuranishi I α x)
-  /-- `Φ_I` carries the regular locus `X_I^reg` onto `X'_I^reg`. -/
+  /-- $`\Phi_I` carries the regular locus $`X_I^{\mathrm{reg}}` onto $`X'^{\mathrm{reg}}_I`. -/
   thickeningHomeomorph_mem_regLocus_iff (I : Finset A) (x : T I) :
     thickeningHomeomorph I x ∈ 𝒜'.regLocus I ↔ x ∈ 𝒜.regLocus I
-  /-- `ψ'_IJ ∘ Φ_J = Φ_I ∘ ψ_IJ` on the zero set `Z_IJ`. -/
+  /-- $`\psi'_{IJ} \circ \Phi_J = \Phi_I \circ \psi_{IJ}` on the zero set $`Z_{IJ}`. -/
   footprintMap_thickeningHomeomorph ⦃I J : Finset A⦄ (h : I ⊆ J)
     (x : kuranishiZeroSet 𝒜.kuranishi I J)
     (hx : thickeningHomeomorph J x ∈ kuranishiZeroSet 𝒜'.kuranishi I J) :
@@ -135,7 +149,9 @@ variable {𝒜 : ImplicitAtlas.Core Γ E ρ T act X} {𝒜' : ImplicitAtlas.Core
   {𝒜'' : ImplicitAtlas.Core Γ'' E'' ρ'' T'' act'' X}
   {𝒜''' : ImplicitAtlas.Core Γ''' E''' ρ''' T''' act''' X}
 
-/-- An isomorphism carries the zero set `Z_IJ` of `𝒜` onto the zero set `Z'_IJ` of `𝒜'`. -/
+/-- An isomorphism carries the zero set $`Z_{IJ}` of {lean}`𝒜` onto the zero set $`Z'_{IJ}` of
+{lean}`𝒜'`.
+-/
 theorem thickeningHomeomorph_mem_kuranishiZeroSet_iff (Φ : 𝒜.Iso 𝒜') {I J : Finset A}
     {x : T J} :
     Φ.thickeningHomeomorph J x ∈ kuranishiZeroSet 𝒜'.kuranishi I J ↔
@@ -143,8 +159,8 @@ theorem thickeningHomeomorph_mem_kuranishiZeroSet_iff (Φ : 𝒜.Iso 𝒜') {I J
   simp only [mem_kuranishiZeroSet, Φ.kuranishi_thickeningHomeomorph,
     LinearEquiv.map_eq_zero_iff]
 
-/-- `ψ'_IJ ∘ Φ_J = Φ_I ∘ ψ_IJ`, with the domain of `ψ'_IJ` supplied by
-`TauCeti.ImplicitAtlas.Core.Iso.thickeningHomeomorph_mem_kuranishiZeroSet_iff`. -/
+/-- $`\psi'_{IJ} \circ \Phi_J = \Phi_I \circ \psi_{IJ}`, with the domain of $`\psi'_{IJ}` supplied
+by {name}`TauCeti.ImplicitAtlas.Core.Iso.thickeningHomeomorph_mem_kuranishiZeroSet_iff`. -/
 @[simp]
 theorem footprintMap_thickeningHomeomorph_mk (Φ : 𝒜.Iso 𝒜') {I J : Finset A} (h : I ⊆ J)
     (x : kuranishiZeroSet 𝒜.kuranishi I J) :
@@ -290,7 +306,7 @@ theorem self_trans_symm (Φ : 𝒜.Iso 𝒜') : Φ.trans Φ.symm = refl 𝒜 := 
 theorem symm_trans_self (Φ : 𝒜.Iso 𝒜') : Φ.symm.trans Φ = refl 𝒜' := by
   ext <;> simp
 
-/-- The regular footprint `V_I` of `𝒜` lies in that of an isomorphic atlas. -/
+/-- The regular footprint $`V_I` of {lean}`𝒜` lies in that of an isomorphic atlas. -/
 theorem footprint_subset (Φ : 𝒜.Iso 𝒜') (I : Finset A) : 𝒜.footprint I ⊆ 𝒜'.footprint I := by
   intro y hy
   obtain ⟨x, hx, rfl⟩ := 𝒜.mem_footprint.1 hy
@@ -299,11 +315,12 @@ theorem footprint_subset (Φ : 𝒜.Iso 𝒜') (I : Finset A) : 𝒜.footprint I
     (Φ.thickeningHomeomorph_mem_regLocus_iff I x).2 hx, ?_⟩
   rw [Φ.footprintMap_thickeningHomeomorph_mk, Φ.baseHomeomorph_thickeningHomeomorph]
 
-/-- **Isomorphic atlases have the same regular footprints**: `V'_I = V_I ⊆ X`. -/
+/-- *Isomorphic atlases have the same regular footprints*: $`V'_I = V_I \subseteq X`. -/
 theorem footprint_eq (Φ : 𝒜.Iso 𝒜') (I : Finset A) : 𝒜'.footprint I = 𝒜.footprint I :=
   (Φ.symm.footprint_subset I).antisymm (Φ.footprint_subset I)
 
-/-- Footprints `V_(s i)` that cover `X` for `𝒜` cover `X` for an isomorphic atlas. -/
+/-- Footprints $`V_{s i}` that cover {lean}`X` for {lean}`𝒜` cover {lean}`X` for an isomorphic
+atlas. -/
 theorem iUnion_footprint_eq_univ (Φ : 𝒜.Iso 𝒜') {ι : Type*} {s : ι → Finset A}
     (h : ⋃ i, 𝒜.footprint (s i) = univ) : ⋃ i, 𝒜'.footprint (s i) = univ := by
   simpa only [Φ.footprint_eq] using h

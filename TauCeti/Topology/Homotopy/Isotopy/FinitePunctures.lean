@@ -11,6 +11,8 @@ public import Mathlib.GroupTheory.Index
 import TauCeti.Topology.Homotopy.Isotopy.Restrict
 import TauCeti.GroupTheory.Index.Ker
 
+set_option doc.verso true
+
 /-!
 # Ambient isotopy across finite punctures
 
@@ -18,7 +20,7 @@ An ambient isotopy of the complement extends to an ambient isotopy fixing each p
 Restriction identifies ambient isotopy classes relative to the punctures with ambient isotopy
 classes on the complement. Their action on the punctures defines a permutation homomorphism.
 Its kernel consists of the classes with a compact representative fixing every marked point.
-Since the punctures form a finite set, this kernel has finite index, dividing `(#P)!`.
+Since the punctures form a finite set, this kernel has finite index, dividing $`(\#P)!`.
 -/
 
 public section

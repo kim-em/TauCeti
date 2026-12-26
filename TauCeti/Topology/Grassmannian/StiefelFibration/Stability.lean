@@ -8,34 +8,40 @@ module
 public import TauCeti.Topology.Algebra.OrthogonalGroup
 public import TauCeti.Topology.Grassmannian.StiefelFibration.Basic
 public import TauCeti.Topology.Grassmannian.StiefelFibration.ForgetLast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable range of the special orthogonal groups
 
-The block embedding `SO(n + 1) → SO(r + n + 1)`, `B ↦ diag(1_r, B)`, is the inclusion of the fibre
-of the Stiefel fibration `SO(r + n + 1) → V_r(ℝ^(r + n + 1))` over the standard frame
-(`TauCeti.specialOrthogonalFrameFiberHomeomorph`). The base is `n`-connected
-(`TauCeti.finiteOrthonormalFrame.subsingleton_homotopyGroup`), so the inclusion of the fibre is an
-`n`-connected map (`TauCeti.TopCat.isNConnected_fiberι_of_mem_serreFibrations`). Hence the block
-embedding induces isomorphisms `π_k(SO(n + 1)) → π_k(SO(r + n + 1))` for `k < n` and surjections
-for `k = n`: the homotopy groups of `SO(m)` stabilize, `π_k(SO(m))` being independent of `m` once
-`m ≥ k + 2`.
+The block embedding $`\operatorname{SO}(n + 1) \to \operatorname{SO}(r + n + 1)`,
+$`B \mapsto \operatorname{diag}(1_r, B)`, is the inclusion of the fibre of the Stiefel fibration
+$`\operatorname{SO}(r + n + 1) \to V_r(\mathbb{R}^{r + n + 1})` over the standard frame
+({name}`TauCeti.specialOrthogonalFrameFiberHomeomorph`). The base is $`n`-connected
+({name}`TauCeti.finiteOrthonormalFrame.subsingleton_homotopyGroup`), so the inclusion of the fibre
+is an $`n`-connected map ({name}`TauCeti.TopCat.isNConnected_fiberι_of_mem_serreFibrations`). Hence
+the block embedding induces isomorphisms
+$`\pi_k(\operatorname{SO}(n + 1)) \to \pi_k(\operatorname{SO}(r + n + 1))` for $`k < n` and
+surjections for $`k = n`: the homotopy groups of $`\operatorname{SO}(m)` stabilize,
+$`\pi_k(\operatorname{SO}(m))` being independent of $`m` once $`m \ge k + 2`.
 
 ## Main results
 
-* `TauCeti.Matrix.SpecialOrthogonalGroup.isNConnected_fromBlocksOne`: the block embedding
-  `SO(m) → SO(r + m)` is `(m - 1)`-connected, so it is bijective on `π_k` for `k < m - 1` and
-  surjective for `k = m - 1`
-  (`ContinuousMap.IsNConnected.map_injective`, `ContinuousMap.IsNConnected.map_surjective`).
+* {forward}`TauCeti.Matrix.SpecialOrthogonalGroup.isNConnected_fromBlocksOne`: the block embedding
+  $`\operatorname{SO}(m) \to \operatorname{SO}(r + m)` is $`(m - 1)`-connected, so it is bijective
+  on $`\pi_k` for $`k < m - 1` and surjective for $`k = m - 1`
+  ({name}`ContinuousMap.IsNConnected.map_injective`,
+  {name}`ContinuousMap.IsNConnected.map_surjective`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §4.2, the stable range of
-  `SO(n)` following Example 4.53.
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §25.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §4.2, the stable range of
+  $`\operatorname{SO}(n)` following Example 4.53.
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §25.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Lemma 6.35, which compares
-  `π_(n-1)(SO(n))` with the stable groups.
+  $`\pi_{n-1}(\operatorname{SO}(n))` with the stable groups.
 -/
 
 public section
@@ -50,9 +56,10 @@ open finiteOrthonormalFrame
 
 variable (r m : ℕ)
 
-/-- **Stability of the special orthogonal groups.** The block embedding `SO(m) → SO(r + m)`,
-`B ↦ diag(1_r, B)`, is an `(m - 1)`-connected map: it induces isomorphisms on `π_k` for
-`k < m - 1` and surjections for `k = m - 1`. -/
+/-- *Stability of the special orthogonal groups.* The block embedding
+$`\operatorname{SO}(m) \to \operatorname{SO}(r + m)`, $`B \mapsto \operatorname{diag}(1_r, B)`, is
+an $`(m - 1)`-connected map: it induces isomorphisms on $`\pi_k` for $`k < m - 1` and surjections
+for $`k = m - 1`. -/
 theorem isNConnected_fromBlocksOne :
     (⟨fromBlocksOne ℝ r m, continuous_fromBlocksOne m⟩ :
       C(specialOrthogonalGroup (Fin m) ℝ, specialOrthogonalGroup (Fin (r + m)) ℝ)).IsNConnected

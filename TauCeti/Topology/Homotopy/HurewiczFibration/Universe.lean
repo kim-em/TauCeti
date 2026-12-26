@@ -7,22 +7,24 @@ module
 
 public import TauCeti.Topology.Homotopy.HurewiczFibration.Basic
 
+set_option doc.verso true
+
 /-!
 # Universe transport for Hurewicz fibrations
 
-Lifting the source and target of a map with `ULift` preserves and reflects the
+Lifting the source and target of a map with {name}`ULift` preserves and reflects the
 Hurewicz fibration property, without changing the universe of test spaces.
 The two lifts may be chosen independently. In particular, a Hurewicz fibration
 between spaces in different universes gives a native Serre fibration after
 lifting both spaces into their common maximum universe.
 
-Transport uses the native homeomorphisms `Homeomorph.ulift` and closure of
+Transport uses the native homeomorphisms {name}`Homeomorph.ulift` and closure of
 Hurewicz fibrations under composition. No size bound or separation assumption
 on either space is needed.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.7.
 -/
 
 public section
@@ -53,7 +55,7 @@ theorem isHurewiczFibration_ulift_iff :
       (h.comp_homeomorph (Homeomorph.ulift : ULift.{u'} E ≃ₜ E))
 
 /-- A Hurewicz fibration between spaces in possibly different universes is a native
-Serre fibration after lifting both spaces into `Type (max u v)`. -/
+Serre fibration after lifting both spaces into {lean}`Type (max u v)`. -/
 theorem IsHurewiczFibration.mem_serreFibrations_ulift (h : IsHurewiczFibration.{w} p) :
     TopCat.serreFibrations
       (X := _root_.TopCat.of (ULift.{v} E)) (Y := _root_.TopCat.of (ULift.{u} B))

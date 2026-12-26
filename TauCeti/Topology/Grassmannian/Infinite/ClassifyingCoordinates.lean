@@ -11,26 +11,37 @@ public import TauCeti.Topology.VectorBundle.WeightedCoordinates
 public import Mathlib.Topology.Homotopy.Basic
 import TauCeti.Topology.FiberBundle.Pullback
 import TauCeti.Topology.VectorBundle.TrivialEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classifying coordinates for finite-rank vector bundles
 
-A family of fibrewise linear injections `j : ∀ x, E x →ₗ[𝕜] (ℕ →₀ 𝕜)` forms **classifying
-coordinates** (`TauCeti.IsClassifyingCoordinates`) when every ambient coordinate is continuous on
-`TotalSpace F E` and, locally on the base, coordinates are uniformly supported in `Finset.range N`.
-Unlike mere pointwise finite support in `ℕ →₀ 𝕜`, uniform local containment in `Finset.range N`
-makes `x ↦ LinearMap.range (j x)` factor locally through `finiteGrassmannian 𝕜 k N`, ensuring
-continuity into the direct-limit topology of `infiniteGrassmannian 𝕜 k` (`classifyContinuousMap`,
-`classifyTautologicalHomeomorph`) and feeding `Classification.lean`. Over a complete nontrivially
-normed `ℝ`-algebra field, every finite-rank vector bundle over a paracompact normal base admits
-classifying coordinates (`exists_isClassifyingCoordinates`), while over `RCLike 𝕜`, given
-`PartitionOfUnity`-weighted orthonormal frame coordinates flatten directly into
-`IsClassifyingCoordinates` (`PartitionOfUnity.isClassifyingCoordinates_weightedFrameCoordinates`)
-via `IsClassifyingCoordinates.of_flattenFinsupp`.
+A family of fibrewise linear injections $`j` assigning to each $`x` a $`\mathbb{k}`-linear map
+$`j(x)` from $`E(x)` to $`\mathbb{N} \to_0 \mathbb{k}` forms *classifying coordinates*
+({forward}`TauCeti.IsClassifyingCoordinates`) when every ambient coordinate is continuous on
+{name}`Bundle.TotalSpace` $`F` $`E` and, locally on the base, coordinates are uniformly supported in
+{forward_lean}`Finset.range N`. Unlike mere pointwise finite support in
+$`\mathbb{N} \to_0 \mathbb{k}`, uniform local containment in {forward_lean}`Finset.range N` makes
+{name}`LinearMap.range` of $`j(x)`, as a function of $`x` factor locally through
+$`\operatorname{finiteGrassmannian}(\mathbb{k}, k, N)`, ensuring continuity into the direct-limit
+topology of $`\operatorname{infiniteGrassmannian}(\mathbb{k}, k)`
+({forward (full := TauCeti.IsClassifyingCoordinates.classifyContinuousMap)}`classifyContinuousMap`,
+{forward (full := TauCeti.IsClassifyingCoordinates.classifyTautologicalHomeomorph)}`classifyTautologicalHomeomorph`)
+and feeding {module -checked}`TauCeti.Topology.Grassmannian.Infinite.Classification`. Over a
+complete nontrivially normed $`\mathbb{R}`-algebra field, every finite-rank vector bundle over a
+paracompact normal base admits classifying coordinates
+({forward (full := TauCeti.exists_isClassifyingCoordinates)}`exists_isClassifyingCoordinates`),
+while over {forward_lean}`RCLike 𝕜`, given {name}`PartitionOfUnity`-weighted orthonormal frame
+coordinates flatten directly into
+{forward (full := TauCeti.IsClassifyingCoordinates)}`IsClassifyingCoordinates`
+({forward}`PartitionOfUnity.isClassifyingCoordinates_weightedFrameCoordinates`) via
+{forward (full := TauCeti.IsClassifyingCoordinates.of_flattenFinsupp)}`IsClassifyingCoordinates.of_flattenFinsupp`.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §5; A. Hatcher, *Vector Bundles*, §1.2.
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §5; A. Hatcher, _Vector Bundles_, §1.2.
 -/
 
 public noncomputable section
@@ -39,15 +50,16 @@ open Bundle Set Function Filter _root_.Finsupp
 open scoped Topology unitInterval
 
 namespace TauCeti
-/-- Fibrewise linear injections `j : ∀ x, E x →ₗ[𝕜] (ℕ →₀ 𝕜)` with continuous coordinates on
-`TotalSpace F E` and locally uniform initial-segment support bounds. -/
+/-- Fibrewise linear injections {lean}`j : ∀ x, E x →ₗ[𝕜] (ℕ →₀ 𝕜)` with continuous coordinates on
+{lean}`TotalSpace F E` and locally uniform initial-segment support bounds. -/
 structure IsClassifyingCoordinates (𝕜 : Type*) [Semiring 𝕜] [TopologicalSpace 𝕜]
     {X : Type*} [TopologicalSpace X] (F : Type*) (E : X → Type*) [∀ x, AddCommMonoid (E x)]
     [∀ x, Module 𝕜 (E x)] [TopologicalSpace (TotalSpace F E)]
     (j : ∀ x, E x →ₗ[𝕜] (ℕ →₀ 𝕜)) : Prop where
   /-- Every ambient coordinate is continuous on the total space. -/
   continuous_coord : ∀ m : ℕ, Continuous fun p : TotalSpace F E ↦ j p.proj p.snd m
-  /-- Locally on the base, all fibre vectors have coordinates supported in a fixed `range N`. -/
+  /-- Locally on the base, all fibre vectors have coordinates supported in a fixed
+  {forward_lean}`range N`. -/
   locally_supported : ∀ x : X, ∃ N : ℕ, ∀ᶠ y in 𝓝 x, ∀ v : E y, (j y v).support ⊆ Finset.range N
   /-- On every fibre, the coordinate map is injective. -/
   injective : ∀ x : X, Injective (j x)
@@ -59,7 +71,7 @@ variable {𝕜 : Type*} [Semiring 𝕜] [TopologicalSpace 𝕜] {X Y : Type*} [T
   [∀ x, Module 𝕜 (E x)] [TopologicalSpace (TotalSpace F E)] {E' : X → Type*}
   [∀ x, AddCommMonoid (E' x)] [∀ x, Module 𝕜 (E' x)] [TopologicalSpace (TotalSpace G E')]
   {j : ∀ x, E x →ₗ[𝕜] (ℕ →₀ 𝕜)}
-/-- Pulling back classifying coordinates along `f : C(Y, X)`. -/
+/-- Pulling back classifying coordinates along $`f : C(Y, X)`. -/
 theorem pullback (hj : IsClassifyingCoordinates 𝕜 F E j) (f : C(Y, X)) :
     IsClassifyingCoordinates 𝕜 F ((f : Y → X) *ᵖ E) (fun y ↦ j (f y)) where
   continuous_coord m := (hj.continuous_coord m).comp (Pullback.continuous_lift F E (f : Y → X))
@@ -77,7 +89,8 @@ theorem compLinearMap (hj : IsClassifyingCoordinates 𝕜 F E j) (Φ : ∀ x, E'
     let ⟨N, hN⟩ := hj.locally_supported x; ⟨N, hN.mono fun y hy v ↦ hy (Φ y v)⟩
   injective x := (hj.injective x).comp (hΦ_inj x)
 
-/-- Postcomposing classifying coordinates with an injective linear endomorphism of `ℕ →₀ 𝕜`. -/
+/-- Postcomposing classifying coordinates with an injective linear endomorphism of {lean}`ℕ →₀ 𝕜`.
+-/
 theorem postcomp [IsTopologicalSemiring 𝕜] (hj : IsClassifyingCoordinates 𝕜 F E j)
     (hπ : Continuous (π F E)) (φ : (ℕ →₀ 𝕜) →ₗ[𝕜] (ℕ →₀ 𝕜)) (hφ : Injective φ) :
     IsClassifyingCoordinates 𝕜 F E (fun x ↦ φ.comp (j x)) where
@@ -97,9 +110,9 @@ theorem postcomp [IsTopologicalSemiring 𝕜] (hj : IsClassifyingCoordinates �
     ⟨M, hN.mono fun y hy v ↦ hM (j y v) (hy v)⟩
   injective x := hφ.comp (hj.injective x)
 
-/-- Flattening fibrewise injective block coordinates `E x →ₗ[𝕜] (ℕ →₀ (Fin r → 𝕜))` with
-continuous coordinate entries and local `Finset.range` block support yields
-`IsClassifyingCoordinates`. -/
+/-- Flattening fibrewise injective block coordinates
+{lean}`fun x : X => E x →ₗ[𝕜] (ℕ →₀ (Fin r → 𝕜))` with continuous coordinate entries and local
+{name}`Finset.range` block support yields {name}`IsClassifyingCoordinates`. -/
 theorem of_flattenFinsupp {r : ℕ} {j₀ : ∀ x, E x →ₗ[𝕜] (ℕ →₀ (Fin r → 𝕜))}
     (hcont : ∀ (n : ℕ) (i : Fin r), Continuous fun p : TotalSpace F E ↦ j₀ p.proj p.snd n i)
     (hsupp : ∀ x : X, ∃ N : ℕ, ∀ᶠ y in 𝓝 x, ∀ v : E y, (j₀ y v).support ⊆ Finset.range N)
@@ -128,14 +141,16 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {X : Type*} [TopologicalS
 section Basic
 variable (hj : IsClassifyingCoordinates 𝕜 F E j) (hk : Module.finrank 𝕜 F = k)
 include hj hk
-/-- The image `LinearMap.range (j x)` of classifying coordinates has cardinal rank `k`. -/
+/-- The image {lean}`LinearMap.range (j x)` of classifying coordinates has cardinal rank {lean}`k`.
+-/
 theorem rank_range_eq (x : X) : Module.rank 𝕜 (LinearMap.range (j x)) = k := by
   let e := (VectorBundle.continuousLinearEquivAt 𝕜 F E x).symm.toLinearEquiv.trans
     (LinearEquiv.ofInjective (j x) (hj.injective x))
   have : Module.Finite 𝕜 (LinearMap.range (j x)) := Module.Finite.equiv e
   exact (Module.finrank_eq_rank 𝕜 _).symm.trans (congrArg Nat.cast (e.symm.finrank_eq.trans hk))
 
-/-- Classifying coordinates send `x` to `LinearMap.range (j x)` in `infiniteGrassmannian 𝕜 k`. -/
+/-- Classifying coordinates send {lean}`x` to {lean}`LinearMap.range (j x)` in
+{lean}`infiniteGrassmannian 𝕜 k`. -/
 def classify (x : X) : infiniteGrassmannian 𝕜 k := ⟨LinearMap.range (j x), hj.rank_range_eq hk x⟩
 @[simp] theorem coe_classify (x : X) : (hj.classify hk x).val = LinearMap.range (j x) := (rfl)
 
@@ -161,7 +176,7 @@ private theorem frameSpan_localFrame_eq (e : Trivialization F (π F E)) [e.IsLin
   rw [coe_toInfinite, coe_frameSpan, hj.coe_classify hk y]
   exact hspan.trans (LinearMap.range_comp_of_range_eq_top (j y) (LinearEquiv.range _))
 
-/-- The classifying map of `IsClassifyingCoordinates` is continuous. -/
+/-- The classifying map of {name}`IsClassifyingCoordinates` is continuous. -/
 @[fun_prop] theorem continuous_classify : Continuous (hj.classify hk) := by
   refine continuous_iff_continuousAt.2 fun x₀ ↦ ?_
   let e := trivializationAt F E x₀; let b := Module.finBasisOfFinrankEq 𝕜 F hk
@@ -184,7 +199,7 @@ private theorem frameSpan_localFrame_eq (e : Trivialization F (π F E)) [e.IsLin
         simpa using (hspec z).2).continuousAt (hU_open.mem_nhds hx₀U)
 
 -- Exposed so pullback fibres along `classifyContinuousMap` reduce to `Tautological 𝕜 k (classify)`.
-/-- The classifying map bundled as `C(X, infiniteGrassmannian 𝕜 k)`. -/
+/-- The classifying map bundled as {lean}`C(X, infiniteGrassmannian 𝕜 k)`. -/
 @[expose] def classifyContinuousMap : C(X, infiniteGrassmannian 𝕜 k) :=
   ⟨hj.classify hk, hj.continuous_classify hk⟩
 @[simp] theorem classifyContinuousMap_apply (x : X) :
@@ -210,13 +225,13 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] [FiniteDimensio
   (Φ : ∀ x, E' x ≃ₗ[𝕜] E x) (hΦ_cont : Continuous fun p : TotalSpace G E' ↦
     TotalSpace.mk' F (E := E) p.proj (Φ p.proj p.snd))
   (hk : Module.finrank 𝕜 F = k) (hk' : Module.finrank 𝕜 G = k)
-/-- Precomposing with fibrewise linear equivalences preserves `classify` pointwise. -/
+/-- Precomposing with fibrewise linear equivalences preserves {name}`classify` pointwise. -/
 theorem classify_compLinearEquiv (x : X) :
     (hj.compLinearMap (E' := E') (fun x ↦ (Φ x).toLinearMap) (fun x ↦ (Φ x).injective)
       hΦ_cont).classify hk' x = hj.classify hk x :=
   Subtype.ext <| by
     rw [coe_classify, coe_classify, LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _)]
-/-- Precomposing with fibrewise linear equivalences preserves `classifyContinuousMap`. -/
+/-- Precomposing with fibrewise linear equivalences preserves {name}`classifyContinuousMap`. -/
 theorem classifyContinuousMap_compLinearEquiv :
     (hj.compLinearMap (E' := E') (fun x ↦ (Φ x).toLinearMap) (fun x ↦ (Φ x).injective)
       hΦ_cont).classifyContinuousMap hk' = hj.classifyContinuousMap hk :=
@@ -238,7 +253,8 @@ end Postcomp
 
 section Equiv
 variable [CompleteSpace 𝕜] (hj : IsClassifyingCoordinates 𝕜 F E j) (hk : Module.finrank 𝕜 F = k)
-/-- Over a complete scalar field, `j x` identifies `E x` with `Tautological 𝕜 k (classify hk x)`. -/
+/-- Over a complete scalar field, {lean}`j x` identifies {lean}`E x` with
+{lean}`Tautological 𝕜 k (classify hj hk x)`. -/
 def classifyTautologicalEquiv (x : X) : E x ≃L[𝕜] Tautological 𝕜 k (hj.classify hk x) :=
   let e₁ := VectorBundle.continuousLinearEquivAt 𝕜 F E x
   e₁.trans (e₁.symm.toLinearEquiv.trans ((LinearEquiv.ofInjective (j x) (hj.injective x)).trans
@@ -259,8 +275,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {X :
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle 𝕜 F E]
   {j : ∀ x, E x →ₗ[𝕜] (ℕ →₀ 𝕜)} {k : ℕ}
   (hj : IsClassifyingCoordinates 𝕜 F E j) (hk : Module.finrank 𝕜 F = k)
-/-- Bundle homeomorphism from `TotalSpace F E` to the pullback of `Tautological 𝕜 k` along
-`hj.classifyContinuousMap hk`. -/
+/-- Bundle homeomorphism from {lean}`TotalSpace F E` to the pullback of {lean}`Tautological 𝕜 k`
+along {lean}`hj.classifyContinuousMap hk`. -/
 def classifyTautologicalHomeomorph : TotalSpace F E ≃ₜ TotalSpace (Fin k → 𝕜)
     ((hj.classifyContinuousMap hk : _ → _) *ᵖ (Tautological 𝕜 k)) :=
   bundleHomeomorph (hj.classifyTautologicalEquiv hk) <| Bundle.Pullback.continuous_iff.2
@@ -284,7 +300,8 @@ section Algebraic
 variable {𝕜 : Type*} [CommRing 𝕜] [Algebra ℝ 𝕜] {X : Type*} [TopologicalSpace X]
   {E : X → Type*} [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜 (E x)]
   (j₀ j₁ : ∀ x, E x →ₗ[𝕜] (ℕ →₀ 𝕜))
-/-- Linearly interpolated coordinates `(1 - t) • j₀ x + t • j₁ x` on the cylinder bundle. -/
+/-- Linearly interpolated coordinates $`(1 - t) \cdot j_0 x + t \cdot j_1 x` on the cylinder bundle.
+-/
 def cylinderLinearMap (p : I × X) :
     (((ContinuousMap.snd : C(I × X, X)) : I × X → X) *ᵖ E) p →ₗ[𝕜] (ℕ →₀ 𝕜) :=
   (1 - algebraMap ℝ 𝕜 p.1.val) • j₀ p.2 + (algebraMap ℝ 𝕜 p.1.val) • j₁ p.2
@@ -301,8 +318,8 @@ theorem cylinderLinearMap_def (p : I × X) : cylinderLinearMap j₀ j₁ p =
     zero_add]
 end Algebraic
 
-/-- Linearly interpolating classifying coordinates `j₀, j₁` yields classifying coordinates on
-`I × X` whenever `(1 - t) • j₀ x + t • j₁ x` is fibrewise injective. -/
+/-- Linearly interpolating classifying coordinates $`j_0, j_1` yields classifying coordinates on
+$`I \times X` whenever $`(1 - t) \cdot j_0 x + t \cdot j_1 x` is fibrewise injective. -/
 theorem cylinderInterp {𝕜 : Type*} [CommRing 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
     [Algebra ℝ 𝕜] [ContinuousSMul ℝ 𝕜] {X : Type*} [TopologicalSpace X] {F : Type*}
     {E : X → Type*} [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜 (E x)]
@@ -343,8 +360,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] 
     Injective ((1 - algebraMap ℝ 𝕜 t.val) • j₀ x + (algebraMap ℝ 𝕜 t.val) • j₁ x))
   (hk : Module.finrank 𝕜 F = k)
 include hinj
-/-- Homotopy between `hj₀.classifyContinuousMap hk` and `hj₁.classifyContinuousMap hk` from
-fibrewise injective linear combinations `(1 - t) • j₀ + t • j₁`. -/
+/-- Homotopy between {lean}`hj₀.classifyContinuousMap hk` and {lean}`hj₁.classifyContinuousMap hk`
+from fibrewise injective linear combinations $`(1 - t) \cdot j_0 + t \cdot j_1`. -/
 def homotopyOfLinearCombinationInjective :
     (hj₀.classifyContinuousMap hk).Homotopy (hj₁.classifyContinuousMap hk) where
   toContinuousMap := (hj₀.cylinderInterp hj₁ hinj).classifyContinuousMap hk
@@ -358,8 +375,8 @@ def homotopyOfLinearCombinationInjective :
 @[simp] theorem homotopyOfLinearCombinationInjective_apply (p : I × X) :
     hj₀.homotopyOfLinearCombinationInjective hj₁ hinj hk p =
       (hj₀.cylinderInterp hj₁ hinj).classify hk p := (rfl)
-/-- The underlying submodule of `homotopyOfLinearCombinationInjective` at `(t, x)` is the range of
-the interpolated linear map `(1 - t) • j₀ x + t • j₁ x`. -/
+/-- The underlying submodule of {name}`homotopyOfLinearCombinationInjective` at $`(t, x)` is the
+range of the interpolated linear map $`(1 - t) \cdot j_0 x + t \cdot j_1 x`. -/
 theorem coe_homotopyOfLinearCombinationInjective (t : I) (x : X) :
     (hj₀.homotopyOfLinearCombinationInjective hj₁ hinj hk (t, x)).val =
       LinearMap.range ((1 - algebraMap ℝ 𝕜 t.val) • j₀ x + (algebraMap ℝ 𝕜 t.val) • j₁ x) :=
@@ -400,7 +417,7 @@ private theorem continuous_partitionBlockCoordinates_apply [CompleteSpace 𝕜] 
 end Helpers
 
 /-- Every finite-rank vector bundle over a paracompact normal base over a complete nontrivially
-normed `ℝ`-algebra field admits `IsClassifyingCoordinates`. -/
+normed $`\mathbb{R}`-algebra field admits {name}`IsClassifyingCoordinates`. -/
 theorem exists_isClassifyingCoordinates [CompleteSpace 𝕜] [ParacompactSpace X] [NormalSpace X]
     [FiniteDimensional 𝕜 F] [VectorBundle 𝕜 F E] :
     ∃ j : ∀ x, E x →ₗ[𝕜] (ℕ →₀ 𝕜), IsClassifyingCoordinates 𝕜 F E j := by
@@ -422,8 +439,9 @@ theorem exists_isClassifyingCoordinates [CompleteSpace 𝕜] [ParacompactSpace X
       hwn (funext fun m ↦ b.equivFun.injective (congrArg (· m) h))
 end PartitionBlock
 
-/-- Square-root-weighted orthonormal block coordinates (`PartitionOfUnity.weightedFrameCoordinates`)
-flatten directly to `IsClassifyingCoordinates`. -/
+/-- Square-root-weighted orthonormal block coordinates
+({name}`PartitionOfUnity.weightedFrameCoordinates`) flatten directly to
+{name}`IsClassifyingCoordinates`. -/
 theorem _root_.PartitionOfUnity.isClassifyingCoordinates_weightedFrameCoordinates
     {𝕜 X F V : Type*} [RCLike 𝕜] [TopologicalSpace X] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] {E : X → Type*}

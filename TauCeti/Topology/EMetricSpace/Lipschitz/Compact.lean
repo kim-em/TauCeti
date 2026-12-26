@@ -10,6 +10,8 @@ public import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import TauCeti.Topology.Connected.EMetricSpace
 
+set_option doc.verso true
+
 /-!
 # Lipschitz bounds on compact preconnected sets
 

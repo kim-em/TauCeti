@@ -16,41 +16,45 @@ import Mathlib.Topology.UnitInterval
 import TauCeti.Analysis.Convex.Topology
 import TauCeti.Topology.Homotopy.Extension.NDRPair
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Segments in a chart have the homotopy extension property
 
-Let `e` be an open partial homeomorphism from a Hausdorff space `X` to a proper real normed space
-`E`, such as a chart of a manifold modelled on a finite-dimensional space. If the segment
-`[x, y]` lies in the target of `e`, its image `e.symm '' [x, y]` in `X` has the homotopy
-extension property
-(`OpenPartialHomeomorph.hasHomotopyExtensionProperty_symm_image_segment`). Such an image is an
-arc in `X`, or a point when `x = y`; the homotopy extension property is what makes collapsing it
-to a point a homotopy equivalence (`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv`).
+Let $`e` be an open partial homeomorphism from a Hausdorff space $`X` to a proper real normed space
+$`E`, such as a chart of a manifold modelled on a finite-dimensional space. If the segment $`[x, y]`
+lies in the target of $`e`, its image $`e^{-1}([x, y])` in $`X` has the homotopy extension property
+({forward}`OpenPartialHomeomorph.hasHomotopyExtensionProperty_symm_image_segment`). Such an image is
+an arc in $`X`, or a point when $`x = y`; the homotopy extension property is what makes collapsing
+it to a point a homotopy equivalence
+({name (scope := "TauCeti.Topology.Homotopy.Extension.Collapse")}`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv`).
 
-The proof produces NDR data through `TauCeti.NDRPair.ofHomotopyRel`.
+The proof produces NDR data through {name}`TauCeti.NDRPair.ofHomotopyRel`.
 
-* **The retraction.** A continuous linear form `ℓ` with `ℓ (y - x) = 1`
-  (`SeparatingDual.exists_eq_one`) gives the projection
-  `z ↦ x + projIcc 0 1 (ℓ (z - x)) • (y - x)` of `E` onto the segment, along the kernel of `ℓ`.
-  It fixes the segment and is continuous, unlike the nearest-point projection of a normed space
-  which need not be strictly convex.
-* **The deformation.** The segment has a thickening `thickening δ [x, y]` inside the target. It is
-  convex, so the straight-line homotopy from a point to its projection stays in it; read through
-  `e`, this deforms the preimage of the thickening onto the arc, relative to the arc.
-* **The control function.** The distance `‖z - p z‖` from a point to its projection vanishes
-  exactly on the segment. Rescaled by `2 / δ`, cut off at `1`, and extended by `1` outside the
-  source of `e`, it is continuous on `X`: the points of the source where it is below `1` form a
-  set whose closure is a compact subset of the source, and `X` is Hausdorff.
+* *The retraction.* A continuous linear form $`\mathcal{l}` with $`\mathcal{l} (y - x) = 1`
+  ({name}`SeparatingDual.exists_eq_one`) gives the projection
+  $`z \mapsto x + \operatorname{projIcc}(0, 1, \ell(z - x)) \cdot (y - x)` of $`E` onto the segment,
+  along the kernel of $`\mathcal{l}`. It fixes the segment and is continuous, unlike the
+  nearest-point projection of a normed space which need not be strictly convex.
+* *The deformation.* The segment has a thickening $`\operatorname{thickening}(\delta, [x, y])`
+  inside the target. It is convex, so the straight-line homotopy from a point to its projection
+  stays in it; read through $`e`, this deforms the preimage of the thickening onto the arc, relative
+  to the arc.
+* *The control function.* The distance $`\|z - p z\|` from a point to its projection vanishes
+  exactly on the segment. Rescaled by $`2 / \delta`, cut off at $`1`, and extended by $`1` outside
+  the source of $`e`, it is continuous on $`X`: the points of the source where it is below $`1` form
+  a set whose closure is a compact subset of the source, and $`X` is Hausdorff.
 
 ## Main results
 
-* `OpenPartialHomeomorph.hasHomotopyExtensionProperty_symm_image_segment`: the image of a segment
-  in the target of `e` has the homotopy extension property.
+* {forward}`OpenPartialHomeomorph.hasHomotopyExtensionProperty_symm_image_segment`: the image of a
+  segment in the target of $`e` has the homotopy extension property.
 
 ## References
 
-* N. E. Steenrod, *A convenient category of topological spaces*, Michigan Math. J. 14 (1967),
+* N. E. Steenrod, _A convenient category of topological spaces_, Michigan Math. J. 14 (1967),
   133–152, Section 6, for NDR pairs.
 -/
 
@@ -62,8 +66,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The projection of `E` onto the segment `[x, y]` along the kernel of the linear form `ℓ`. When
-`ℓ (y - x) = 1` it fixes the segment. -/
+/-- The projection of {lean}`E` onto the segment $`[x, y]` along the kernel of the linear form
+{lean}`ℓ`. When {lean}`ℓ (y - x) = 1` it fixes the segment. -/
 private noncomputable def segmentProj (ℓ : StrongDual ℝ E) (x y z : E) : E :=
   x + (projIcc (0 : ℝ) 1 zero_le_one (ℓ (z - x)) : ℝ) • (y - x)
 
@@ -85,7 +89,7 @@ private theorem segmentProj_eq_self (ℓ : StrongDual ℝ E) {x y z : E}
   · simp [segmentProj, hxy]
   · simp [segmentProj, hℓ hxy, projIcc_of_mem _ hs]
 
-/-- Every point is within `‖z - p z‖ + ‖y - x‖` of `x`, where `p` is the projection. -/
+/-- Every point is within $`\|z - p z\| + \|y - x\|` of {lean}`x`, where $`p` is the projection. -/
 private theorem norm_sub_le_segmentProj (ℓ : StrongDual ℝ E) (x y z : E) :
     ‖z - x‖ ≤ ‖z - segmentProj ℓ x y z‖ + ‖y - x‖ := by
   have hθ := (projIcc (0 : ℝ) 1 zero_le_one (ℓ (z - x))).property
@@ -106,15 +110,15 @@ open TauCeti
 variable {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
   (e : OpenPartialHomeomorph X E) {x y : E} {ℓ : StrongDual ℝ E} {δ : ℝ}
 
-/-- The image under `e.symm` of a segment in the target lies in the preimage of every thickening
-of the segment inside the target. -/
+/-- The image under {lean}`e.symm` of a segment in the target lies in the preimage of every
+thickening of the segment inside the target. -/
 private theorem symm_image_segment_subset (hδ : 0 < δ) (h : segment ℝ x y ⊆ e.target) :
     e.symm '' segment ℝ x y ⊆ e.source ∩ e ⁻¹' thickening δ (segment ℝ x y) := by
   rintro _ ⟨w, hw, rfl⟩
   exact ⟨e.map_target (h hw), by
     rw [mem_preimage, e.right_inv (h hw)]; exact self_subset_thickening hδ _ hw⟩
 
-/-- **The deformation onto the arc.** Read through `e`, the straight-line homotopy from a point
+/-- *The deformation onto the arc.* Read through {lean}`e`, the straight-line homotopy from a point
 to its projection onto the segment deforms the preimage of a convex thickening of the segment
 inside the target onto the image of the segment, relative to that image. -/
 private theorem exists_homotopyRel_segment (hℓ : y - x ≠ 0 → ℓ (y - x) = 1) (hδ : 0 < δ)
@@ -154,10 +158,10 @@ private theorem exists_homotopyRel_segment (hℓ : y - x ≠ 0 → ℓ (y - x) =
     have hpw : p w = w := segmentProj_eq_self ℓ hℓ hw
     simp [hez, hpw, hwz]
 
-/-- **The control function.** The distance `‖z - p z‖` from a point to its projection onto the
-segment, rescaled by `2 / δ`, cut off at `1` and read through `e`, extends by `1` to a continuous
-function on `X`. It vanishes exactly on the image of the segment and is less than `1` only on the
-preimage of the thickening. -/
+/-- *The control function.* The distance $`\|z - p z\|` from a point to its projection onto the
+segment, rescaled by $`2 / \delta`, cut off at $`1` and read through {lean}`e`, extends by $`1` to a
+continuous function on {lean}`X`. It vanishes exactly on the image of the segment and is less than
+$`1` only on the preimage of the thickening. -/
 private theorem exists_control_segment [T2Space X] [ProperSpace E]
     (hℓ : y - x ≠ 0 → ℓ (y - x) = 1) (hδ : 0 < δ) (h : segment ℝ x y ⊆ e.target)
     (hδt : thickening δ (segment ℝ x y) ⊆ e.target) :
@@ -206,10 +210,10 @@ private theorem exists_control_segment [T2Space X] [ProperSpace E]
       exact hz.ne (projIcc_eq_one.2 (by linarith [not_lt.1 hge]))
     · simp [hzs] at hz
 
-/-- **A segment in the target of an open partial homeomorphism has the homotopy extension
-property.** If `e` is an open partial homeomorphism from a Hausdorff space `X` to a proper real
-normed space `E`, and the segment `[x, y]` lies in the target of `e`, then its image
-`e.symm '' [x, y]` in `X` has the homotopy extension property. -/
+/-- *A segment in the target of an open partial homeomorphism has the homotopy extension property.*
+If {lean}`e` is an open partial homeomorphism from a Hausdorff space {lean}`X` to a proper real
+normed space {lean}`E`, and the segment $`[x, y]` lies in the target of {lean}`e`, then its image
+$`e^{-1}([x, y])` in {lean}`X` has the homotopy extension property. -/
 theorem hasHomotopyExtensionProperty_symm_image_segment [T2Space X] [ProperSpace E]
     (h : segment ℝ x y ⊆ e.target) :
     HasHomotopyExtensionProperty (e.symm '' segment ℝ x y) := by

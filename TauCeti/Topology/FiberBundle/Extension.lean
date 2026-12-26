@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Topology.FiberBundle.Basic
 public import Mathlib.Topology.TietzeExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending the coordinates of a section in a trivialization
 
-If the model fibre `F` of a fibre bundle over a normal base `B` has the Tietze extension
-property, the coordinates in a trivialization `e` of a section which is continuous on a closed set
-`s` extend, from `s ∩ u` for any closed `u` inside the base set of `e`, to a continuous map
-`B → F` (`TauCeti.exists_continuousMap_eq_trivialization_of_continuousOn`).
+If the model fibre $`F` of a fibre bundle over a normal base $`B` has the Tietze extension
+property, the coordinates in a trivialization $`e` of a section which is continuous on a closed set
+$`s` extend, from $`s \cap u` for any closed $`u` inside the base set of $`e`, to a continuous map
+$`B \to F` ({forward}`TauCeti.exists_continuousMap_eq_trivialization_of_continuousOn`).
 -/
 
 public section
@@ -28,9 +31,9 @@ universe u w
 variable {B : Type u} [TopologicalSpace B] [NormalSpace B] {F : Type w} [TopologicalSpace F]
   [TietzeExtension.{u, w} F] {E : B → Type*} [TopologicalSpace (TotalSpace F E)]
 
-/-- A section which is continuous on a closed set `s` has, in a trivialization `e`, coordinates
-extending to a continuous map `B → F` on `s ∩ u`, for `u` closed and contained in the base set
-of `e`. -/
+/-- A section which is continuous on a closed set {lean}`s` has, in a trivialization {lean}`e`,
+coordinates extending to a continuous map $`B \to F` on $`s \cap u`, for {lean}`u` closed and
+contained in the base set of {lean}`e`. -/
 theorem exists_continuousMap_eq_trivialization_of_continuousOn {s u : Set B}
     (hs : IsClosed s) {σ : ∀ x, E x}
     (hσ : ContinuousOn (fun x ↦ TotalSpace.mk' F x (σ x)) s) (e : Trivialization F (π F E))

@@ -7,28 +7,40 @@ module
 
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
 import Mathlib.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Currying continuous functions vanishing at infinity
 
-For topological spaces `X` and `Y` and a seminormed group `B`, a function `F : C₀(X, C₀(Y, B))`
-uncurries to `(x, y) ↦ F x y`, a continuous function on `X × Y` vanishing at infinity, with the same
-supremum norm (`ZeroAtInftyContinuousMap.uncurry`, `norm_uncurry`). Vanishing at infinity in the
-`Y`-direction uses that `F` maps a compact set of `X` onto a compact, hence totally bounded, set
-of `C₀(Y, B)`. Conversely every `G : C₀(X × Y, B)` curries (`ZeroAtInftyContinuousMap.curry`):
-`x ↦ G (x, ·)` is continuous for the supremum norm by the uniform continuity of `G` along the
-compact fibres (`IsCompact.mem_uniformity_of_prod`). Together they form the linear isometric
-equivalence `C₀(X × Y, B) ≃ₗᵢ[R] C₀(X, C₀(Y, B))` (`ZeroAtInftyContinuousMap.curryEquiv`). For
-normed star rings, the star isomorphism `ZeroAtInftyContinuousMap.uncurryStarAlgEquiv` is in
-`TauCeti.Topology.ContinuousMap.ZeroAtInfty.Star`, with the other `⋆`-algebra maps on `C₀`.
+For topological spaces $`X` and $`Y` and a seminormed group $`B`, a function
+$`F : C_0(X, C_0(Y, B))` uncurries to $`(x, y) \mapsto F x y`, a continuous function on
+$`X \times Y` vanishing at infinity, with the same supremum norm
+({forward}`ZeroAtInftyContinuousMap.uncurry`,
+{forward (full := ZeroAtInftyContinuousMap.norm_uncurry)}`norm_uncurry`). Vanishing at infinity in
+the $`Y`-direction uses that $`F` maps a compact set of $`X` onto a compact, hence totally bounded,
+set of $`C_0(Y, B)`. Conversely every $`G : C_0(X \times Y, B)` curries
+({forward}`ZeroAtInftyContinuousMap.curry`): $`x \mapsto G (x, \cdot)` is continuous for the
+supremum norm by the uniform continuity of $`G` along the compact fibres
+({name}`IsCompact.mem_uniformity_of_prod`). Together they form the linear isometric equivalence
+$`C_0(X \times Y, B) \simeq_{\ell i}[R] C_0(X, C_0(Y, B))`
+({forward}`ZeroAtInftyContinuousMap.curryEquiv`). For normed star rings, the star isomorphism
+{name (scope := "TauCeti.Topology.ContinuousMap.ZeroAtInfty.Star")}`ZeroAtInftyContinuousMap.uncurryStarAlgEquiv`
+is in {module -checked}`TauCeti.Topology.ContinuousMap.ZeroAtInfty.Star`, with the other
+$`\star`-algebra maps on $`C_0`.
 
 ## Main declarations
 
-* `ZeroAtInftyContinuousMap.uncurry`, `norm_uncurry`.
-* `ZeroAtInftyContinuousMap.exists_isCompact_norm_lt`: `G : C₀(X × Y, B)` is small outside a
-  product of compact sets.
-* `ZeroAtInftyContinuousMap.curry`, `uncurry_curry`, `curry_uncurry`.
-* `ZeroAtInftyContinuousMap.curryEquiv`, `curryEquiv_compLeft`.
+* {forward}`ZeroAtInftyContinuousMap.uncurry`,
+  {forward (full := ZeroAtInftyContinuousMap.norm_uncurry)}`norm_uncurry`.
+* {forward}`ZeroAtInftyContinuousMap.exists_isCompact_norm_lt`: $`G : C_0(X \times Y, B)` is small
+  outside a product of compact sets.
+* {forward}`ZeroAtInftyContinuousMap.curry`,
+  {forward (full := ZeroAtInftyContinuousMap.uncurry_curry)}`uncurry_curry`,
+  {forward (full := ZeroAtInftyContinuousMap.curry_uncurry)}`curry_uncurry`.
+* {forward}`ZeroAtInftyContinuousMap.curryEquiv`,
+  {forward (full := ZeroAtInftyContinuousMap.curryEquiv_compLeft)}`curryEquiv_compLeft`.
 -/
 
 public section
@@ -79,7 +91,7 @@ theorem tendsto_uncurry_apply_cocompact (F : C₀(X, C₀(Y, B))) :
     · have h : ‖F p.1‖ < ε / 2 := by simpa using hKF hx
       exact (norm_coe_le_norm _ _).trans_lt (h.trans (half_lt_self hε))
 
-/-- The uncurried function `(x, y) ↦ F x y` of `F : C₀(X, C₀(Y, B))`. -/
+/-- The uncurried function $`(x, y) \mapsto F x y` of $`F : C_0(X, C_0(Y, B))`. -/
 def uncurry (F : C₀(X, C₀(Y, B))) : C₀(X × Y, B) where
   toFun p := F p.1 p.2
   continuous_toFun := continuous_uncurry_apply F
@@ -98,8 +110,9 @@ end Uncurry
 
 section Curry
 
-/-- A function `G : C₀(X × Y, B)` is small outside a product of compact sets: for `ε > 0` there are
-compact `K₁ ⊆ X` and `K₂ ⊆ Y` with `‖G (x, y)‖ < ε` whenever `x ∉ K₁` or `y ∉ K₂`. -/
+/-- A function $`G : C_0(X \times Y, B)` is small outside a product of compact sets: for
+$`\varepsilon > 0` there are compact $`K_1 \subseteq X` and $`K_2 \subseteq Y` with
+$`\|G (x, y)\| < \varepsilon` whenever $`x \notin K_1` or $`y \notin K_2`. -/
 theorem exists_isCompact_norm_lt (G : C₀(X × Y, B)) {ε : ℝ} (hε : 0 < ε) :
     ∃ K₁ : Set X, ∃ K₂ : Set Y, IsCompact K₁ ∧ IsCompact K₂ ∧
       ∀ x y, x ∉ K₁ ∨ y ∉ K₂ → ‖G (x, y)‖ < ε := by
@@ -109,8 +122,8 @@ theorem exists_isCompact_norm_lt (G : C₀(X × Y, B)) {ε : ℝ} (hε : 0 < ε)
   have h : (x, y) ∉ K := fun h => hxy.elim (· ⟨_, h, rfl⟩) (· ⟨_, h, rfl⟩)
   simpa using hKG h
 
-/-- The section `y ↦ G (x, y)` of `G : C₀(X × Y, B)`. It vanishes at infinity because `G` is small
-outside a product of compact sets (`exists_isCompact_norm_lt`). -/
+/-- The section $`y \mapsto G (x, y)` of $`G : C_0(X \times Y, B)`. It vanishes at infinity because
+{lean}`G` is small outside a product of compact sets ({name}`exists_isCompact_norm_lt`). -/
 private def curryAt (G : C₀(X × Y, B)) (x : X) : C₀(Y, B) where
   toFun y := G (x, y)
   continuous_toFun := (map_continuous G).comp (Continuous.prodMk_right x)
@@ -150,7 +163,7 @@ private theorem tendsto_curryAt_cocompact (G : C₀(X × Y, B)) :
   refine lt_of_le_of_lt ((norm_le (half_pos hε).le).2 fun y => ?_) (half_lt_self hε)
   simpa using (hKG x y (.inl hx)).le
 
-/-- The curried function `x ↦ (y ↦ G (x, y))` of `G : C₀(X × Y, B)`. -/
+/-- The curried function $`x \mapsto (y \mapsto G (x, y))` of $`G : C_0(X \times Y, B)`. -/
 def curry (G : C₀(X × Y, B)) : C₀(X, C₀(Y, B)) where
   toFun := curryAt G
   continuous_toFun := continuous_curryAt G
@@ -172,8 +185,9 @@ section CurryEquiv
 variable [Semiring R] [Module R B] [ContinuousConstSMul R B]
 
 variable (R B) in
-/-- **Currying.** `C₀(X × Y, B)` is isometric to `C₀(X, C₀(Y, B))` by
-`G ↦ (x ↦ (y ↦ G (x, y)))`, with inverse `ZeroAtInftyContinuousMap.uncurry`. -/
+/-- *Currying.* $`C_0(X \times Y, B)` is isometric to $`C_0(X, C_0(Y, B))` by
+$`G \mapsto (x \mapsto (y \mapsto G (x, y)))`, with inverse
+{name}`ZeroAtInftyContinuousMap.uncurry`. -/
 def curryEquiv : C₀(X × Y, B) ≃ₗᵢ[R] C₀(X, C₀(Y, B)) where
   toFun := curry
   invFun := uncurry
@@ -183,12 +197,12 @@ def curryEquiv : C₀(X × Y, B) ≃ₗᵢ[R] C₀(X, C₀(Y, B)) where
   map_smul' _ _ := by ext; simp
   norm_map' G := (norm_uncurry (curry G)).symm.trans (congrArg norm (uncurry_curry G))
 
-/-- `curryEquiv R B G x y = G (x, y)`. -/
+/-- {lean}`curryEquiv R B G x y = G (x, y)`. -/
 @[simp]
 theorem curryEquiv_apply_apply (G : C₀(X × Y, B)) (x : X) (y : Y) :
     curryEquiv R B G x y = G (x, y) := (rfl)
 
-/-- The inverse of `curryEquiv` uncurries. -/
+/-- The inverse of {name}`curryEquiv` uncurries. -/
 @[simp]
 theorem curryEquiv_symm_apply (F : C₀(X, C₀(Y, B))) (p : X × Y) :
     (curryEquiv R B).symm F p = F p.1 p.2 := (rfl)

@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stopping a continuous path
 
-`TauCeti.stopAt a` holds a path constant after time `a`. For fixed `a`, this operation is
-continuous in the compact-open topology by `TauCeti.continuous_stopAt`.
+{forward}`TauCeti.stopAt` $`a` holds a path constant after time $`a`. For fixed $`a`, this operation
+is continuous in the compact-open topology by {forward}`TauCeti.continuous_stopAt`.
 -/
 
 public section
@@ -21,7 +24,7 @@ open unitInterval
 
 namespace TauCeti
 
-/-- The path `f` **stopped at time `a`**: `t ↦ f (min t a)`. -/
+/-- The path {lean}`f` *stopped at time {lean}`a`*: {lean}`fun t ↦ f (min t a)`. -/
 noncomputable def stopAt {α : Type*} [TopologicalSpace α] (a : I) (f : C(I, α)) : C(I, α) :=
   f.comp ⟨fun t ↦ min t a, continuous_id.min continuous_const⟩
 

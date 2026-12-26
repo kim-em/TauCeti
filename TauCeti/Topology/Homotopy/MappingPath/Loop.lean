@@ -7,44 +7,52 @@ module
 
 public import TauCeti.Topology.Homotopy.MappingPath.Fiber
 import TauCeti.Topology.Path.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenating loops onto the mapping-path fibre
 
-A point of the mapping-path fibre `MappingPathFiber f k` is a pair `(x, γ)` of a source point `x`
-and a path `γ` on the unit interval from `f x` to `k`. A loop `ℓ` at `k` can be concatenated onto
-the path, `(x, γ) ↦ (x, γ.trans ℓ)` (`TauCeti.MappingPathFiber.transLoop`), continuously in the
-pair and the loop. This is the fixed-interval form of the action of the loops at `k` on the fibre.
+A point of the mapping-path fibre $`\operatorname{MappingPathFiber}(f, k)` is a pair $`(x, \gamma)`
+of a source point $`x` and a path $`\gamma` on the unit interval from $`f(x)` to $`k`. A loop
+$`\mathcal{l}` at $`k` can be concatenated onto the path,
+$`(x, \gamma) \mapsto (x, \gamma \cdot \ell)` (concatenation by {name}`Path.trans`)
+({forward}`TauCeti.MappingPathFiber.transLoop`), continuously in the pair and the loop. This is the
+fixed-interval form of the action of the loops at $`k` on the fibre.
 
 It is not an action in general: concatenation of paths on the unit interval is associative and
-unital only up to reparametrization (`Path.forall_trans_trans_eq_iff`,
-`Path.forall_trans_trans_refl_eq_iff`). Concatenating the constant loop fixes a point `(x, γ)`
-exactly when `γ` is constant at `k` away from time `0`
-(`TauCeti.MappingPathFiber.transLoop_refl_eq_iff`). On a nonempty fibre, concatenation is
-unital, and it is associative, exactly when `k` is the only point of its path component
-(`TauCeti.MappingPathFiber.forall_transLoop_refl_eq_iff`,
-`TauCeti.MappingPathFiber.forall_transLoop_transLoop_eq_iff`); then every path ending at `k` is
-constant, so a point of the fibre is determined by its source point
-(`TauCeti.MappingPathFiber.proj_injective`). For the path fibration of the circle, the
-mapping-path fibre of the identity over a point, neither law holds. The Moore-path model of the
-same fibre, `TauCeti.MooreReplacement.Fiber`, carries a strict action, and the two are compared in
-`TauCeti.Topology.PathSpace.Moore.Replacement.MappingPathFiber`.
+unital only up to reparametrization ({name}`Path.forall_trans_trans_eq_iff`,
+{name}`Path.forall_trans_trans_refl_eq_iff`). Concatenating the constant loop fixes a point
+$`(x, \gamma)` exactly when $`\gamma` is constant at $`k` away from time $`0`
+({forward}`TauCeti.MappingPathFiber.transLoop_refl_eq_iff`). On a nonempty fibre, concatenation is
+unital, and it is associative, exactly when $`k` is the only point of its path component
+({forward}`TauCeti.MappingPathFiber.forall_transLoop_refl_eq_iff`,
+{forward}`TauCeti.MappingPathFiber.forall_transLoop_transLoop_eq_iff`); then every path ending at
+$`k` is constant, so a point of the fibre is determined by its source point
+({name}`TauCeti.MappingPathFiber.proj_injective`). For the path fibration of the circle, the
+mapping-path fibre of the identity over a point, neither law holds. The Moore-path model of the same
+fibre,
+{name (scope := "TauCeti.Topology.PathSpace.Moore.Replacement.Basic")}`TauCeti.MooreReplacement.Fiber`,
+carries a strict action, and the two are compared in
+{module -checked}`TauCeti.Topology.PathSpace.Moore.Replacement.MappingPathFiber`.
 
 ## Main definitions
 
-* `TauCeti.MappingPathFiber.transLoop`: `((x, γ), ℓ) ↦ (x, γ.trans ℓ)`.
+* {forward}`TauCeti.MappingPathFiber.transLoop`:
+  $`((x, \gamma), \ell) \mapsto (x, \gamma \cdot \ell)` (concatenation by {name}`Path.trans`).
 
 ## Main results
 
-* `TauCeti.MappingPathFiber.transLoop_refl_eq_iff`: the constant loop fixes `(x, γ)` exactly when
-  `γ` is constant away from `0`.
-* `TauCeti.MappingPathFiber.forall_transLoop_refl_eq_iff`,
-  `TauCeti.MappingPathFiber.forall_transLoop_transLoop_eq_iff`: concatenation is unital, or
-  associative, exactly when the fibre is empty or `k` is alone in its path component.
+* {forward}`TauCeti.MappingPathFiber.transLoop_refl_eq_iff`: the constant loop fixes $`(x, \gamma)`
+  exactly when $`\gamma` is constant away from $`0`.
+* {forward}`TauCeti.MappingPathFiber.forall_transLoop_refl_eq_iff`,
+  {forward}`TauCeti.MappingPathFiber.forall_transLoop_transLoop_eq_iff`: concatenation is unital, or
+  associative, exactly when the fibre is empty or $`k` is alone in its path component.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter I.7.
 -/
 
 public noncomputable section
@@ -57,8 +65,9 @@ namespace TauCeti.MappingPathFiber
 
 variable {B : Type u} {K : Type v} [TopologicalSpace B] [TopologicalSpace K] (f : C(B, K)) (k : K)
 
-/-- **Concatenation of loops onto the mapping-path fibre**: the path of `(x, γ)` followed by a loop
-`ℓ` at `k`, `((x, γ), ℓ) ↦ (x, γ.trans ℓ)`, continuous in the pair and the loop. -/
+/-- *Concatenation of loops onto the mapping-path fibre*: the path of $`(x, \gamma)` followed by a
+loop $`\mathcal{l}` at {lean}`k`, $`((x, \gamma), \ell) \mapsto (x, \gamma \cdot \ell)`
+(concatenation by {name}`Path.trans`), continuous in the pair and the loop. -/
 def transLoop : C(MappingPathFiber f k × Path k k, MappingPathFiber f k) where
   toFun q := ⟨(q.1.val.1, ((toPath f k q.1).trans q.2).toContinuousMap), Path.source _,
     Path.target _⟩
@@ -78,22 +87,22 @@ theorem transLoop_val_fst (q : MappingPathFiber f k) (ℓ : Path k k) :
     (transLoop f k (q, ℓ)).val.1 = q.val.1 :=
   (rfl)
 
-/-- The path of the concatenation is the path of `q` followed by the loop. -/
+/-- The path of the concatenation is the path of {lean}`q` followed by the loop. -/
 @[simp]
 theorem transLoop_val_snd (q : MappingPathFiber f k) (ℓ : Path k k) :
     (transLoop f k (q, ℓ)).val.2 = ((toPath f k q).trans ℓ).toContinuousMap :=
   (rfl)
 
-/-- The path of the concatenation, as a path from `f x` to `k`, is the path of `q` followed by
-the loop. -/
+/-- The path of the concatenation, as a path from $`f(x)` to {lean}`k`, is the path of {lean}`q`
+followed by the loop. -/
 @[simp]
 theorem toPath_transLoop (q : MappingPathFiber f k) (ℓ : Path k k) :
     toPath f k (transLoop f k (q, ℓ)) =
       ((toPath f k q).trans ℓ).cast (congrArg f (transLoop_val_fst f k q ℓ)) rfl :=
   Path.ext <| by rw [coe_toPath, transLoop_val_snd, Path.cast_coe, Path.coe_toContinuousMap]
 
-/-- **Concatenating the constant loop fixes `(x, γ)` exactly when `γ` is constant at `k` away from
-time `0`.** -/
+/-- *Concatenating the constant loop fixes $`(x, \gamma)` exactly when $`\gamma` is constant at
+{lean}`k` away from time $`0`.* -/
 theorem transLoop_refl_eq_iff (q : MappingPathFiber f k) :
     transLoop f k (q, Path.refl k) = q ↔ ∀ t : I, 0 < t → toPath f k q t = k := by
   rw [← Path.trans_refl_eq_self_iff]
@@ -102,9 +111,10 @@ theorem transLoop_refl_eq_iff (q : MappingPathFiber f k) :
   · rw [coe_toPath, coe_toPath]
     simpa using congrArg (· t) h
 
-/-- **Concatenation of loops onto the mapping-path fibre is unital exactly when the fibre is empty
-or `k` is alone in its path component.** If `z ≠ k` is joined to `k`, concatenating a loop that
-goes from `k` to `z` and back gives a point whose path is not constant away from `0`. -/
+/-- *Concatenation of loops onto the mapping-path fibre is unital exactly when the fibre is empty or
+{lean}`k` is alone in its path component.* If $`z \ne k` is joined to {lean}`k`, concatenating a
+loop that goes from {lean}`k` to $`z` and back gives a point whose path is not constant away from
+$`0`. -/
 theorem forall_transLoop_refl_eq_iff :
     (∀ q : MappingPathFiber f k, transLoop f k (q, Path.refl k) = q) ↔
       IsEmpty (MappingPathFiber f k) ∨ pathComponent k = {k} := by
@@ -116,10 +126,11 @@ theorem forall_transLoop_refl_eq_iff :
     · exact isEmptyElim q
     · exact proj_injective f k h (by simp)
 
-/-- **Concatenation of loops onto the mapping-path fibre is associative exactly when the fibre is
-empty or `k` is alone in its path component.** If `z ≠ k` is joined to `k`, take `ℓ` a loop from
-`k` to `z` and back and `δ` the constant loop: the two bracketings of `(x, γ) · ℓ · δ` are at `k`
-and at `z` at time `5/8`. -/
+/-- *Concatenation of loops onto the mapping-path fibre is associative exactly when the fibre is
+empty or {lean}`k` is alone in its path component.* If $`z \ne k` is joined to {lean}`k`, take
+$`\mathcal{l}` a loop from {lean}`k` to $`z` and back and $`\delta` the constant loop: the two
+bracketings of $`(x, \gamma) \cdot \mathcal{l} \cdot \delta` are at {lean}`k` and at $`z` at time
+$`5/8`. -/
 theorem forall_transLoop_transLoop_eq_iff :
     (∀ (q : MappingPathFiber f k) (ℓ δ : Path k k),
       transLoop f k (transLoop f k (q, ℓ), δ) = transLoop f k (q, ℓ.trans δ)) ↔

@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.ContinuousMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a map on an open set with a map on the whole space
 
-A map on `Y × X` that is given by a map `g` on `Y × O`, for an open set `O ⊆ X`, and by a map `h`
-on `Y × X` away from `O` is continuous as soon as `g` and `h` agree on `O` off a set `S` whose
-closure lies in `O`. In a homotopy lifting argument `Y` is the time parameter and `O` a
-neighbourhood of the region where an old lift is modified.
+A map on $`Y \times X` that is given by a map $`g` on $`Y \times O`, for an open set
+$`O \subseteq X`, and by a map $`h` on $`Y \times X` away from $`O` is continuous as soon as $`g`
+and $`h` agree on $`O` off a set $`S` whose closure lies in $`O`. In a homotopy lifting argument
+$`Y` is the time parameter and $`O` a neighbourhood of the region where an old lift is modified.
 
 ## Main results
 
-* `TauCeti.continuous_prod_dite_of_closure_subset`: the continuity of such a glued map.
+* {forward}`TauCeti.continuous_prod_dite_of_closure_subset`: the continuity of such a glued map.
 -/
 
 public section
@@ -26,8 +29,9 @@ namespace TauCeti
 
 open Set
 
-/-- A map on `Y × X` that equals `g` on `Y × O` and `h` away from `O` is continuous when `O` is
-open, `g` and `h` agree on `Y × (O ∖ S)`, and `closure S ⊆ O`. -/
+/-- A map on $`Y \times X` that equals {lean}`g` on $`Y \times O` and {lean}`h` away from {lean}`O`
+is continuous when {lean}`O` is open, {lean}`g` and {lean}`h` agree on $`Y \times (O \setminus S)`,
+and {lean}`closure S ⊆ O`. -/
 theorem continuous_prod_dite_of_closure_subset {X Y Z : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace Z] {S O : Set X} [DecidablePred (· ∈ O)]
     (hO : IsOpen O) (hclos : closure S ⊆ O) (g : C(Y × O, Z)) (h : C(Y × X, Z))

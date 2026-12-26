@@ -6,55 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.Cube.OpenBox
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting a generalized loop along a path
 
-Let `γ : Path x y` and let `f : Ω^ N X x` be a generalized loop based at `x`. This file
-constructs the generalized loop `TauCeti.GenLoop.transport γ f : Ω^ N X y` obtained by shrinking
-`f` into the half-size cube and running `γ` outwards along the resulting collar, together with
-the homotopy realising the deformation, and proves that this construction is *canonical*: any
-homotopy whose boundary traces `γ` ends, up to homotopy relative to the cube boundary, at
-`transport γ f`.
+Let $`\gamma : \operatorname{Path}(x, y)` and let $`f : \Omega^N X x` be a generalized loop based at
+$`x`. This file constructs the generalized loop {forward}`TauCeti.GenLoop.transport` of
+$`\gamma` and $`f`, an element of $`\Omega^N X y`, obtained by shrinking $`f` into the half-size
+cube and running $`\gamma` outwards along the resulting collar, together with the homotopy
+realising the deformation, and proves that this construction is _canonical_:
+any homotopy whose boundary traces $`\gamma` ends, up to homotopy relative to the cube boundary,
+at $`\operatorname{transport}(\gamma, f)`.
 
-Everything is written in terms of the radial coordinate `TauCeti.cubeRadius` of
-`TauCeti/Topology/Homotopy/Cube/Radius.lean`, which is `1` exactly on `Cube.boundary N`. The
-basic gadget is `TauCeti.collar`: given a radius function `r ≥ 1/2`, an inner family `F` of maps
-on the cube and an outer family `G` of paths, it returns the map sending a point of radius at
-most `r` to `F` at the point rescaled by `1 / r`, and a point of radius `u > r` to `G` at the
-reparametrised time `2 - 2 * r / u`. The two branches agree where `u = r`, because rescaling by
-`1 / r` lands on the cube boundary, where `F` is required to equal `G` at time `0`.
+Everything is written in terms of the radial coordinate {name}`TauCeti.cubeRadius` of
+{module}`TauCeti.Topology.Homotopy.Cube.Radius`, which is $`1` exactly on
+{forward_lean}`Cube.boundary N`. The basic gadget is {forward}`TauCeti.collar`: given a radius
+function $`r \ge 1/2`, an inner family $`F` of maps on the cube and an outer family $`G` of paths,
+it returns the map sending a point of radius at most $`r` to $`F` at the point rescaled by $`1 / r`,
+and a point of radius $`u > r` to $`G` at the reparametrised time $`2 - 2 \cdot r / u`. The two
+branches agree where $`u = r`, because rescaling by $`1 / r` lands on the cube boundary, where $`F`
+is required to equal $`G` at time $`0`.
 
-With the shrinking radius `r t = (2 - t) / 2` this is the collar homotopy
-`TauCeti.GenLoop.collarHomotopy γ f`, which starts at `f`, traces `γ` on the cube boundary, and
-ends at the transported loop, which is *defined* as its value at time `1`.
+With the shrinking radius $`r(t) = (2 - t) / 2` this is the collar homotopy
+{forward}`TauCeti.GenLoop.collarHomotopy` of $`\gamma` and $`f`, which starts at $`f`, traces
+$`\gamma` on the cube boundary, and ends at the transported loop, which is _defined_ as its
+value at time $`1`.
 
-`TauCeti.GenLoop.HomotopyAlong γ f g` packages the data of a homotopy from `f` to `g` whose
-restriction to the cube boundary is `γ`. Canonicity, `HomotopyAlong.homotopic_transport`, is the
-homotopy extension property of the pair `(I^N, Cube.boundary N)` in the only form needed here.
-It is proved using `cubeLiftDeform 0 (1, z)`: the restriction to
-the top face `{1} × I^N` of the radial projection of the cylinder `I × I^N` away from the point
-at height `2` above the centre of the cube. That projection lands in the union of the bottom
-face `{0} × I^N` and the sides `I × Cube.boundary N`, and is the identity there, so its
-restriction to the top face fixes the cube boundary. Composing a homotopy along `γ` with it
-reproduces `transport γ f` on the nose, and the straight-line homotopy in the convex cylinder
-from the inclusion of the top face to it is stationary on the cube boundary, so it descends to a
-homotopy relative to the boundary.
+{forward}`TauCeti.GenLoop.HomotopyAlong` of $`\gamma`, $`f` and $`g` packages the data of a
+homotopy from $`f` to $`g` whose restriction to the cube boundary is $`\gamma`. Canonicity,
+{forward (full := TauCeti.GenLoop.HomotopyAlong.homotopic_transport)}`HomotopyAlong.homotopic_transport`,
+is the homotopy extension property of the pair consisting of $`I^N` and
+{forward_lean}`Cube.boundary N`, in the only form needed here. It is proved using
+$`\operatorname{cubeLiftDeform}(0, (1, z))`: the restriction to the top face $`\{1\} \times I^N`
+of the radial projection of the cylinder $`I \times I^N` away from the point at height $`2` above
+the centre of the cube. That projection lands in the union of the bottom face
+$`\{0\} \times I^N` and the sides {forward_lean}`I × Cube.boundary N`, and is the identity
+there, so its restriction to the top face fixes the cube boundary. Composing a homotopy along
+$`\gamma` with it reproduces $`\operatorname{transport}(\gamma, f)` on the nose, and the
+straight-line homotopy in the convex cylinder from the inclusion of the top face to it is stationary
+on the cube boundary, so it descends to a homotopy relative to the boundary.
 
 ## Main declarations
 
-* `TauCeti.collar`: the collar construction on a parametrised family.
-* `TauCeti.GenLoop.collarHomotopy`: the collar homotopy attached to `γ` and `f`.
-* `TauCeti.GenLoop.transport`: **the generalized loop `f` transported along `γ`.**
-* `TauCeti.GenLoop.HomotopyAlong`: a homotopy of generalized loops whose boundary traces `γ`.
-* `TauCeti.GenLoop.collarHomotopyAlong`: the collar homotopy, as such a homotopy.
-* `TauCeti.GenLoop.HomotopyAlong.homotopic_transport`: **any homotopy along `γ` starting at `f`
-  ends at a loop homotopic to `transport γ f`.**
+* {forward}`TauCeti.collar`: the collar construction on a parametrised family.
+* {forward}`TauCeti.GenLoop.collarHomotopy`: the collar homotopy attached to $`\gamma` and $`f`.
+* {forward}`TauCeti.GenLoop.transport`: *the generalized loop $`f` transported along $`\gamma`.*
+* {forward}`TauCeti.GenLoop.HomotopyAlong`: a homotopy of generalized loops whose boundary traces
+  $`\gamma`.
+* {forward}`TauCeti.GenLoop.collarHomotopyAlong`: the collar homotopy, as such a homotopy.
+* {forward}`TauCeti.GenLoop.HomotopyAlong.homotopic_transport`: *any homotopy along $`\gamma`
+  starting at $`f` ends at a loop homotopic to $`\operatorname{transport}(\gamma, f)`.*
 
 ## References
 
 This is the analytic core of the base-point-change isomorphisms of higher homotopy groups. The
-construction is the classical one; see Hatcher, *Algebraic Topology*, Section 4.1.
+construction is the classical one; see Hatcher, _Algebraic Topology_, Section 4.1.
 -/
 
 public section
@@ -69,10 +78,10 @@ variable {N : Type*} [Fintype N] {X : Type*} [TopologicalSpace X] {x y : X}
 
 /-! ### The collar construction -/
 
-/-- The collar construction. Given a radius function `r ≥ 1/2`, a family `F` of maps on the cube
-and a family `G` of paths agreeing with `F` on the cube boundary at time `0`, this sends a cube
-point of radius at most `r` to `F` at the point rescaled by `1 / r`, and a cube point of larger
-radius `u` to `G` at the time `2 - 2 * r / u`. -/
+/-- The collar construction. Given a radius function $`r \ge 1/2`, a family {lean}`F` of maps on the
+cube and a family {lean}`G` of paths agreeing with {lean}`F` on the cube boundary at time $`0`, this
+sends a cube point of radius at most {lean}`r` to {lean}`F` at the point rescaled by $`1 / r`, and a
+cube point of larger radius $`u` to {lean}`G` at the time $`2 - 2 \cdot r / u`. -/
 def collar {P : Type*} [TopologicalSpace P] (r : C(P, ℝ))
     (F : C(P × (I^N), X)) (G : C(P × I, X)) (hr : ∀ p, 1 / 2 ≤ r p)
     (hFG : ∀ p, ∀ z ∈ Cube.boundary N, F (p, z) = G (p, 0)) :
@@ -125,9 +134,9 @@ namespace GenLoop
 
 /-! ### The collar homotopy and the transported loop -/
 
-/-- The collar homotopy of a generalized loop `f` along a path `γ`: at time `t` it is `f`
-shrunk into the cube of radius `(2 - t) / 2`, with `γ` restricted to `[0, t]` filling the
-collar outside. -/
+/-- The collar homotopy of a generalized loop {lean}`f` along a path {lean}`γ`: at time $`t` it is
+{lean}`f` shrunk into the cube of radius $`(2 - t) / 2`, with {lean}`γ` restricted to $`[0, t]`
+filling the collar outside. -/
 def collarHomotopy (γ : Path x y) (f : Ω^ N X x) : C(I × (I^N), X) :=
   collar ⟨fun t : I => (2 - (t : ℝ)) / 2, by fun_prop⟩
     ((f : C(I^N, X)).comp ContinuousMap.snd) (γ.toContinuousMap.comp ContinuousMap.snd)
@@ -153,7 +162,7 @@ theorem collarHomotopy_zero (γ : Path x y) (f : Ω^ N X x) (z : I^N) :
   rw [collarHomotopy_apply, ite_eq_left_of_eq_true _ _ (eq_true h_radius)]
   norm_num
 
-/-- On the cube boundary the collar homotopy traces the path `γ`. -/
+/-- On the cube boundary the collar homotopy traces the path {lean}`γ`. -/
 theorem collarHomotopy_boundary (γ : Path x y) (f : Ω^ N X x) (t : I) {z : I^N}
     (hz : z ∈ Cube.boundary N) : collarHomotopy γ f (t, z) = γ t := by
   have hu : cubeRadius z = 1 := (cubeRadius_eq_one_iff z).2 hz
@@ -176,8 +185,8 @@ theorem collarHomotopy_boundary (γ : Path x y) (f : Ω^ N X x) (t : I) {z : I^N
     rw [h_time]
     exact Set.projIcc_val _ _
 
-/-- **The generalized loop `f` transported along the path `γ`**: the value at time `1` of the
-collar homotopy, a generalized loop based at the far endpoint of `γ`. -/
+/-- *The generalized loop {lean}`f` transported along the path {lean}`γ`*: the value at time $`1` of
+the collar homotopy, a generalized loop based at the far endpoint of {lean}`γ`. -/
 def transport (γ : Path x y) (f : Ω^ N X x) : Ω^ N X y :=
   ⟨(collarHomotopy γ f).curry 1, fun _z hz =>
     (collarHomotopy_boundary γ f 1 hz).trans γ.target⟩
@@ -197,11 +206,12 @@ theorem transport_apply_eq (γ : Path x y) (f : Ω^ N X x) (z : I^N) :
 
 /-! ### Homotopies along a path, and canonicity of the transported loop -/
 
-/-- A homotopy from a generalized loop `f` based at `x` to a generalized loop `g` based at `y`
-whose restriction to the cube boundary traces the path `γ` from `x` to `y`. -/
+/-- A homotopy from a generalized loop {lean}`f` based at {lean}`x` to a generalized loop {lean}`g`
+based at {lean}`y` whose restriction to the cube boundary traces the path {lean}`γ` from {lean}`x`
+to {lean}`y`. -/
 structure HomotopyAlong (γ : Path x y) (f : Ω^ N X x) (g : Ω^ N X y)
     extends ContinuousMap.Homotopy (f : C(I^N, X)) (g : C(I^N, X)) where
-  /-- on the cube boundary the homotopy traces `γ` -/
+  /-- on the cube boundary the homotopy traces {lean}`γ` -/
   map_boundary : ∀ t : I, ∀ z ∈ Cube.boundary N, toHomotopy (t, z) = γ t
 
 namespace HomotopyAlong
@@ -233,7 +243,7 @@ def HomotopyAlong.ofHomotopyRel {f g : Ω^ N X x}
   toHomotopy := K.toHomotopy
   map_boundary t z hz := (K.eq_fst t hz).trans (f.property z hz)
 
-/-- The collar homotopy is a homotopy along `γ` from `f` to the transported loop. -/
+/-- The collar homotopy is a homotopy along {lean}`γ` from {lean}`f` to the transported loop. -/
 def collarHomotopyAlong (γ : Path x y) (f : Ω^ N X x) :
     HomotopyAlong γ f (transport γ f) where
   toContinuousMap := collarHomotopy γ f
@@ -241,7 +251,7 @@ def collarHomotopyAlong (γ : Path x y) (f : Ω^ N X x) :
   map_one_left z := (transport_apply γ f z).symm
   map_boundary t _ hz := collarHomotopy_boundary γ f t hz
 
-/-- Composing a homotopy along `γ` with the radial retraction of the cylinder reproduces the
+/-- Composing a homotopy along {lean}`γ` with the radial retraction of the cylinder reproduces the
 transported loop exactly. -/
 private theorem HomotopyAlong.map_cubeLiftDeform {γ : Path x y} {f : Ω^ N X x} {g : Ω^ N X y}
     (h : HomotopyAlong γ f g) (z : I^N) :
@@ -255,8 +265,8 @@ private theorem HomotopyAlong.map_cubeLiftDeform {γ : Path x y} {f : Ω^ N X x}
     rw [ite_eq_right hz, max_eq_left (le_of_not_ge hz)]
     exact h.map_boundary _ _ hb
 
-/-- **Canonicity of the transported loop.** A homotopy along `γ` starting at `f` ends at a
-generalized loop homotopic, relative to the cube boundary, to `transport γ f`. -/
+/-- *Canonicity of the transported loop.* A homotopy along {lean}`γ` starting at {lean}`f` ends at a
+generalized loop homotopic, relative to the cube boundary, to {lean}`transport γ f`. -/
 theorem HomotopyAlong.homotopic_transport {γ : Path x y} {f : Ω^ N X x} {g : Ω^ N X y}
     (h : HomotopyAlong γ f g) : GenLoop.Homotopic g (transport γ f) := by
   have hr : Continuous fun sz : I × (I^N) => cubeLiftDeform 0 ((1 : I), sz.2) :=

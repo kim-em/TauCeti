@@ -7,64 +7,68 @@ module
 
 public import TauCeti.Topology.Homotopy.HomotopyGroup.ConnectedMap.Basic
 public import TauCeti.Topology.Homotopy.SerreFibration.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectivity of a Serre fibration and of its fibres
 
-Let `p : E → B` be a Serre fibration (`TauCeti.TopCat.serreFibrations`). Then `p` is an
-`n`-connected map (`ContinuousMap.IsNConnected`) exactly when every fibre `p⁻¹(b)` is nonempty
-and `(n - 1)`-connected, that is, when `π_k(p⁻¹(b), e)` is trivial for every `k < n` and every
-point `e` of the fibre (`TauCeti.TopCat.isNConnected_iff_of_mem_serreFibrations`). In particular
-`p` is a weak homotopy equivalence exactly when every fibre is nonempty and weakly contractible
-(`TauCeti.TopCat.isWeakHomotopyEquivalence_iff_of_mem_serreFibrations`).
+Let $`p : E \to B` be a Serre fibration ({name}`TauCeti.TopCat.serreFibrations`). Then $`p` is an
+$`n`-connected map ({name}`ContinuousMap.IsNConnected`) exactly when every fibre $`p^{-1}(b)` is
+nonempty and $`(n - 1)`-connected, that is, when $`\pi_k(p^{-1}(b), e)` is trivial for every
+$`k < n` and every point $`e` of the fibre
+({forward}`TauCeti.TopCat.isNConnected_iff_of_mem_serreFibrations`). In particular $`p` is a weak
+homotopy equivalence exactly when every fibre is nonempty and weakly contractible
+({forward}`TauCeti.TopCat.isWeakHomotopyEquivalence_iff_of_mem_serreFibrations`).
 
 The hypothesis is on every fibre. A condition on a single fibre says nothing about the path
-components of `B` that do not contain its base point, and nonemptiness of the fibres is part of
+components of $`B` that do not contain its base point, and nonemptiness of the fibres is part of
 the hypothesis: the empty map to a nonempty space is a Serre fibration, and its fibres have no
 points at which to evaluate homotopy groups.
 
-Dually, over an `n`-connected base the fibre is `n`-connected in the total space: if `π_k(B, b)` is
-trivial for every `k ≤ n` (for `k = 0` this says that `B` is path-connected), then the inclusion
-of the fibre `p⁻¹(b) → E` is an `n`-connected map
-(`TauCeti.TopCat.isNConnected_fiberι_of_mem_serreFibrations`). In the opposite range, where the
-base has no homotopy, the fibre inclusion is bijective: if `π_{k+1}(B, b)` and `π_{k+2}(B, b)` are
-trivial, it induces a bijection `π_{k+1}(p⁻¹(b)) → π_{k+1}(E)`
-(`TauCeti.TopCat.bijective_homotopyGroupMap_fiberι_of_mem_serreFibrations`). In particular, over a
-simply connected base, a nonempty fibre of a Serre fibration with path-connected total space is
-path-connected (`TauCeti.TopCat.pathConnectedSpace_fiber_of_mem_serreFibrations`).
+Dually, over an $`n`-connected base the fibre is $`n`-connected in the total space: if
+$`\pi_k(B, b)` is trivial for every $`k \le n` (for $`k = 0` this says that $`B` is path-connected),
+then the inclusion of the fibre $`p^{-1}(b) \to E` is an $`n`-connected map
+({forward}`TauCeti.TopCat.isNConnected_fiberι_of_mem_serreFibrations`). In the opposite range, where
+the base has no homotopy, the fibre inclusion is bijective: if $`\pi_{k+1}(B, b)` and
+$`\pi_{k+2}(B, b)` are trivial, it induces a bijection $`\pi_{k+1}(p^{-1}(b)) \to \pi_{k+1}(E)`
+({forward}`TauCeti.TopCat.bijective_homotopyGroupMap_fiberι_of_mem_serreFibrations`). In particular,
+over a simply connected base, a nonempty fibre of a Serre fibration with path-connected total space
+is path-connected ({forward}`TauCeti.TopCat.pathConnectedSpace_fiber_of_mem_serreFibrations`).
 
 ## Implementation notes
 
 Both directions read the long exact homotopy sequence of the fibration
-(`TauCeti.TopCat.mem_range_fibrationBoundary_iff`,
-`TauCeti.TopCat.mem_range_homotopyGroupMap_fiberι_iff`,
-`TauCeti.TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundary_eq`). At its low end, where
-`π_0` is only a pointed set, the comparisons go through path components
-(`HomotopyGroup.map_injective_of_isEmpty_of_joined`,
-`HomotopyGroup.map_surjective_of_isEmpty_of_exists_joined`), and path lifting supplies them: a
-path in `B` between the projections of two points of `E` lifts to a path from the first point into
-the fibre of the second (`TauCeti.TopCat.joined_of_mem_serreFibrations`), and a path from the image
-of `p` to a point `b` lifts to a point of the fibre over `b`
-(`TauCeti.TopCat.nonempty_fiber_of_mem_serreFibrations`).
+({name}`TauCeti.TopCat.mem_range_fibrationBoundary_iff`,
+{name}`TauCeti.TopCat.mem_range_homotopyGroupMap_fiberι_iff`,
+{name}`TauCeti.TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundary_eq`). At its low end, where
+$`\pi_0` is only a pointed set, the comparisons go through path components
+({name}`HomotopyGroup.map_injective_of_isEmpty_of_joined`,
+{name}`HomotopyGroup.map_surjective_of_isEmpty_of_exists_joined`), and path lifting supplies them: a
+path in $`B` between the projections of two points of $`E` lifts to a path from the first point into
+the fibre of the second ({name}`TauCeti.TopCat.joined_of_mem_serreFibrations`), and a path from the
+image of $`p` to a point $`b` lifts to a point of the fibre over $`b`
+({name}`TauCeti.TopCat.nonempty_fiber_of_mem_serreFibrations`).
 
 ## Main results
 
-* `TauCeti.TopCat.isNConnected_iff_of_mem_serreFibrations`: a Serre fibration is `n`-connected
-  exactly when its fibres are nonempty and `(n - 1)`-connected.
-* `TauCeti.TopCat.isWeakHomotopyEquivalence_iff_of_mem_serreFibrations`: a Serre fibration is a
-  weak homotopy equivalence exactly when its fibres are nonempty and weakly contractible.
-* `TauCeti.TopCat.isNConnected_fiberι_of_mem_serreFibrations`: over an `n`-connected base, the
-  inclusion of a fibre is `n`-connected.
-* `TauCeti.TopCat.bijective_homotopyGroupMap_fiberι_of_mem_serreFibrations`: where the homotopy
-  groups of the base vanish, the inclusion of a fibre is bijective on homotopy groups.
-* `TauCeti.TopCat.pathConnectedSpace_fiber_of_mem_serreFibrations`: over a simply connected base,
-  the nonempty fibres of a Serre fibration with path-connected total space are path-connected.
+* {forward}`TauCeti.TopCat.isNConnected_iff_of_mem_serreFibrations`: a Serre fibration is
+  $`n`-connected exactly when its fibres are nonempty and $`(n - 1)`-connected.
+* {forward}`TauCeti.TopCat.isWeakHomotopyEquivalence_iff_of_mem_serreFibrations`: a Serre fibration
+  is a weak homotopy equivalence exactly when its fibres are nonempty and weakly contractible.
+* {forward}`TauCeti.TopCat.isNConnected_fiberι_of_mem_serreFibrations`: over an $`n`-connected base,
+  the inclusion of a fibre is $`n`-connected.
+* {forward}`TauCeti.TopCat.bijective_homotopyGroupMap_fiberι_of_mem_serreFibrations`: where the
+  homotopy groups of the base vanish, the inclusion of a fibre is bijective on homotopy groups.
+* {forward}`TauCeti.TopCat.pathConnectedSpace_fiber_of_mem_serreFibrations`: over a simply connected
+  base, the nonempty fibres of a Serre fibration with path-connected total space are path-connected.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4.41.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter IV.8.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter IV.8.
 -/
 
 public section
@@ -78,7 +82,7 @@ namespace TauCeti.TopCat
 
 variable {E B : TopCat.{u}} {p : E ⟶ B} {n : ℕ}
 
-/-- A Serre fibration whose fibres are nonempty and `(n - 1)`-connected is `n`-connected. -/
+/-- A Serre fibration whose fibres are nonempty and $`(n - 1)`-connected is {lean}`n`-connected. -/
 private theorem isNConnected_of_forall_fiber (hp : serreFibrations p)
     (hF : ∀ b, Nonempty (p.fiber b) ∧
       ∀ (e : p.fiber b) k, k < n → Subsingleton (π_ k (p.fiber b) e)) :
@@ -118,7 +122,7 @@ private theorem isNConnected_of_forall_fiber (hp : serreFibrations p)
       exact ⟨HomotopyGroup.congrEquiv φ a,
         (HomotopyGroup.map_congrEquiv _ _ φ a).trans ((Equiv.eq_symm_apply _).1 ha)⟩
 
-/-- The fibres of an `n`-connected Serre fibration are `(n - 1)`-connected. -/
+/-- The fibres of an {lean}`n`-connected Serre fibration are $`(n - 1)`-connected. -/
 private theorem subsingleton_homotopyGroup_fiber (hp : serreFibrations p)
     (hf : p.hom.IsNConnected n) {b : B} (e : p.fiber b) {k : ℕ} (hk : k < n) :
     Subsingleton (π_ k (p.fiber b) e) := by
@@ -139,11 +143,12 @@ private theorem subsingleton_homotopyGroup_fiber (hp : serreFibrations p)
   obtain ⟨d, rfl⟩ := hf.map_surjective (Option (Fin k)) (by simpa using hk) x c
   exact (mem_range_homotopyGroupMap_iff_fibrationBoundary_eq hp).1 ⟨d, rfl⟩
 
-/-- **A Serre fibration is `n`-connected exactly when its fibres are nonempty and
-`(n - 1)`-connected.** For a Serre fibration `p : E → B`, the map `p` is `n`-connected exactly
-when, for every `b : B`, the fibre `p⁻¹(b)` is nonempty and `π_k(p⁻¹(b), e)` is trivial for every
-`k < n` and every point `e` of the fibre. For `k = 0` this says that the fibre is path-connected,
-and for `n = 0` the condition is that every fibre is nonempty. -/
+/-- *A Serre fibration is {lean}`n`-connected exactly when its fibres are nonempty and
+$`(n - 1)`-connected.* For a Serre fibration $`p : E \to B`, the map {lean}`p` is
+{lean}`n`-connected exactly when, for every $`b : B`, the fibre $`p^{-1}(b)` is nonempty and
+$`\pi_k(p^{-1}(b), e)` is trivial for every $`k < n` and every point $`e` of the fibre. For $`k = 0`
+this says that the fibre is path-connected, and for $`n = 0` the condition is that every fibre is
+nonempty. -/
 theorem isNConnected_iff_of_mem_serreFibrations (hp : serreFibrations p) (n : ℕ) :
     p.hom.IsNConnected n ↔ ∀ b, Nonempty (p.fiber b) ∧
       ∀ (e : p.fiber b) k, k < n → Subsingleton (π_ k (p.fiber b) e) :=
@@ -151,10 +156,10 @@ theorem isNConnected_iff_of_mem_serreFibrations (hp : serreFibrations p) (n : �
       fun e _ hk ↦ subsingleton_homotopyGroup_fiber hp hf e hk⟩,
     isNConnected_of_forall_fiber hp⟩
 
-/-- **A Serre fibration is a weak homotopy equivalence exactly when its fibres are nonempty and
-weakly contractible.** For a Serre fibration `p : E → B`, the map `p` is a weak homotopy
-equivalence exactly when, for every `b : B`, the fibre `p⁻¹(b)` is nonempty and every homotopy
-group `π_k(p⁻¹(b), e)`, including the set `π_0` of path components, is trivial. -/
+/-- *A Serre fibration is a weak homotopy equivalence exactly when its fibres are nonempty and
+weakly contractible.* For a Serre fibration $`p : E \to B`, the map {lean}`p` is a weak homotopy
+equivalence exactly when, for every $`b : B`, the fibre $`p^{-1}(b)` is nonempty and every homotopy
+group $`\pi_k(p^{-1}(b), e)`, including the set $`\pi_0` of path components, is trivial. -/
 theorem isWeakHomotopyEquivalence_iff_of_mem_serreFibrations (hp : serreFibrations p) :
     p.hom.IsWeakHomotopyEquivalence ↔ ∀ b, Nonempty (p.fiber b) ∧
       ∀ (e : p.fiber b) k, Subsingleton (π_ k (p.fiber b) e) := by
@@ -169,26 +174,27 @@ section FiberInclusion
 
 variable {b : B}
 
-/-- The fibre inclusion `p⁻¹(b) → E` as the inclusion of a subspace. Unlike
-`ContinuousMap.subtypeVal (p ⁻¹' {b})`, whose domain is `Set.Elem` with the subtype topology, its
-domain is the `TopCat` fibre `p.fiber b`, so it matches `p.fiberι b` and the homotopy groups of
-`p.fiber b` under `rw`, and its value at `e` reduces to `e.1`. -/
+/-- The fibre inclusion $`p^{-1}(b) \to E` as the inclusion of a subspace. Unlike
+{lean}`ContinuousMap.subtypeVal (p ⁻¹' {b})`, whose domain is {name}`Set.Elem` with the subtype
+topology, its domain is the {name}`TopCat` fibre {lean}`p.fiber b`, so it matches {lean}`p.fiberι b`
+and the homotopy groups of {lean}`p.fiber b` under {tactic}`rw`, and its value at $`e` reduces to
+{lean}`fun (e : p.fiber b) => e.1`, evaluated at $`e`. -/
 private abbrev fiberVal (p : E ⟶ B) (b : B) : C(p.fiber b, E) :=
   ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem fiberι_hom_eq_fiberVal : (p.fiberι b).hom = fiberVal p b :=
   ContinuousMap.ext (TopCat.Hom.fiberι_apply p b)
 
-/-- The map induced by the fibre inclusion on homotopy groups, read through `fiberVal`, whose
-value at a point of the fibre is the underlying point of `E`. -/
+/-- The map induced by the fibre inclusion on homotopy groups, read through {name}`fiberVal`, whose
+value at a point of the fibre is the underlying point of {lean}`E`. -/
 private theorem homotopyGroupMap_fiberι_eq {N : Type*} {e : p.fiber b}
     (a : HomotopyGroup N (p.fiber b) e) :
     HomotopyGroup.map (p.fiberι b).hom (TopCat.Hom.fiberι_apply p b e) a =
       HomotopyGroup.map (fiberVal p b) rfl a :=
   HomotopyGroup.map_congr fiberι_hom_eq_fiberVal _ _ a
 
-/-- **Injectivity on path components of the fibre inclusion.** If `π_1(B, b)` is trivial, two
-points of the fibre over `b` that are joined in `E` are joined in the fibre. -/
+/-- *Injectivity on path components of the fibre inclusion.* If $`\pi_1(B, b)` is trivial, two
+points of the fibre over {lean}`b` that are joined in {lean}`E` are joined in the fibre. -/
 private theorem joined_of_joined_fiberι (hp : serreFibrations p) (hB : Subsingleton (π_ 1 B b))
     {e y : p.fiber b} (h : Joined e.val y.val) : Joined e y := by
   -- The point `y` is joined to `e` in `E`, so its class is a boundary.
@@ -201,19 +207,20 @@ private theorem joined_of_joined_fiberι (hp : serreFibrations p) (hB : Subsingl
   rw [GenLoop.const_apply, genLoopHomeoOfIsEmpty_symm_apply] at h1
   exact h1
 
-/-- **The fibre over a simply connected base is path-connected.** If `p : E → B` is a Serre
-fibration with path-connected total space and `π_1(B, b)` is trivial, then the fibre `p⁻¹(b)` is
-path-connected as soon as it is nonempty. -/
+/-- *The fibre over a simply connected base is path-connected.* If $`p : E \to B` is a Serre
+fibration with path-connected total space and $`\pi_1(B, b)` is trivial, then the fibre $`p^{-1}(b)`
+is path-connected as soon as it is nonempty. -/
 theorem pathConnectedSpace_fiber_of_mem_serreFibrations (hp : serreFibrations p)
     [PathConnectedSpace E] (hB : Subsingleton (π_ 1 B b)) [Nonempty (p.fiber b)] :
     PathConnectedSpace (p.fiber b) :=
   ⟨inferInstance, fun e y ↦ joined_of_joined_fiberι hp hB (PathConnectedSpace.joined e.val y.val)⟩
 
-/-- **The fibre of a Serre fibration over an `n`-connected base is `n`-connected in the total
-space.** Let `p : E → B` be a Serre fibration and `b : B` a point such that `π_k(B, b)` is trivial
-for every `k ≤ n`; for `k = 0` this says that `B` is path-connected. Then the inclusion of the
-fibre `p⁻¹(b) → E` is an `n`-connected map: it induces isomorphisms `π_k(p⁻¹(b)) → π_k(E)` for
-`k < n` and surjections for `k = n`, and every point of `E` is joined to the fibre. -/
+/-- *The fibre of a Serre fibration over an {lean}`n`-connected base is {lean}`n`-connected in the
+total space.* Let $`p : E \to B` be a Serre fibration and $`b : B` a point such that $`\pi_k(B, b)`
+is trivial for every $`k \le n`; for $`k = 0` this says that {lean}`B` is path-connected. Then the
+inclusion of the fibre $`p^{-1}(b) \to E` is an {lean}`n`-connected map: it induces isomorphisms
+$`\pi_k(p^{-1}(b)) \to \pi_k(E)` for $`k < n` and surjections for $`k = n`, and every point of
+{lean}`E` is joined to the fibre. -/
 theorem isNConnected_fiberι_of_mem_serreFibrations (hp : serreFibrations p) {n : ℕ}
     (hB : ∀ k ≤ n, Subsingleton (π_ k B b)) : (p.fiberι b).hom.IsNConnected n := by
   classical
@@ -254,10 +261,10 @@ theorem isNConnected_fiberι_of_mem_serreFibrations (hp : serreFibrations p) {n 
         (Subsingleton.elim _ _)
       exact ⟨a, (homotopyGroupMap_fiberι_eq a).symm.trans ha⟩
 
-/-- **The fibre inclusion is bijective where the base has no homotopy.** Let `p : E → B` be a
-Serre fibration and `b : B` a point such that `π_{k+1}(B, b)` and `π_{k+2}(B, b)` are trivial.
-Then the inclusion of the fibre `p⁻¹(b) → E` induces a bijection
-`π_{k+1}(p⁻¹(b), e) → π_{k+1}(E, e)` at every point `e` of the fibre. -/
+/-- *The fibre inclusion is bijective where the base has no homotopy.* Let $`p : E \to B` be a Serre
+fibration and $`b : B` a point such that $`\pi_{k+1}(B, b)` and $`\pi_{k+2}(B, b)` are trivial. Then
+the inclusion of the fibre $`p^{-1}(b) \to E` induces a bijection
+$`\pi_{k+1}(p^{-1}(b), e) \to \pi_{k+1}(E, e)` at every point {lean}`e` of the fibre. -/
 theorem bijective_homotopyGroupMap_fiberι_of_mem_serreFibrations (hp : serreFibrations p) {k : ℕ}
     (hB₁ : Subsingleton (π_ (k + 1) B b)) (hB₂ : Subsingleton (π_ (k + 2) B b)) (e : p.fiber b) :
     Function.Bijective (HomotopyGroup.map (N := Fin (k + 1)) (p.fiberι b).hom

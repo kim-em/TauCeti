@@ -7,20 +7,25 @@ module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphisms of products
 
-For `t : Set Y`, the subspace `Prod.snd ⁻¹' t` of `X × Y` is homeomorphic to the product `X × t`
-(`Homeomorph.Set.preimageSnd`). Mathlib's `Homeomorph.Set.prod` treats the product set `s ×ˢ t`,
-which is not syntactically a preimage.
+For {forward_lean}`(t : Set Y)`, the subspace {forward_lean}`Prod.snd ⁻¹' t` of $`X \times Y` is
+homeomorphic to the product $`X \times t` ({forward}`Homeomorph.Set.preimageSnd`). Mathlib's
+{name}`Homeomorph.Set.prod` treats the product set {forward_lean}`s ×ˢ t`, which is not
+syntactically a preimage.
 
-The file also records the first coordinate of the inverse of Mathlib's `Homeomorph.prodUnique`
-(`Homeomorph.prodUnique_symm_apply_fst`), for which Mathlib generates only the second coordinate.
+The file also records the first coordinate of the inverse of Mathlib's {name}`Homeomorph.prodUnique`
+({forward}`Homeomorph.prodUnique_symm_apply_fst`), for which Mathlib generates only the second
+coordinate.
 
-Finally, a family of equivalences `e₂ x : Y ≃ Z` whose evaluation and inverse evaluation are jointly
-continuous in `(x, y)` gives the shear homeomorphism `(x, y) ↦ (e₁ x, e₂ x y)`
-(`Homeomorph.prodShear`), the topological form of Mathlib's `Equiv.prodShear`.
+Finally, a family of equivalences $`e_2 x : Y \simeq Z` whose evaluation and inverse evaluation are
+jointly continuous in $`(x, y)` gives the shear homeomorphism $`(x, y) \mapsto (e_1 x, e_2 x y)`
+({forward}`Homeomorph.prodShear`), the topological form of Mathlib's {name}`Equiv.prodShear`.
 -/
 
 @[expose] public section
@@ -29,7 +34,7 @@ namespace Homeomorph
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The subspace `Prod.snd ⁻¹' t` of `X × Y` is homeomorphic to `X × t`. -/
+/-- The subspace {lean}`Prod.snd ⁻¹' t` of $`X \times Y` is homeomorphic to $`X \times t`. -/
 @[simps]
 def Set.preimageSnd (t : Set Y) : ↥(Prod.snd ⁻¹' t : Set (X × Y)) ≃ₜ X × t where
   toFun z := (z.val.1, ⟨z.val.2, z.property⟩)
@@ -39,8 +44,8 @@ def Set.preimageSnd (t : Set Y) : ↥(Prod.snd ⁻¹' t : Set (X × Y)) ≃ₜ X
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- Forgetting the preimage condition after `Set.preimageSnd` in reverse just forgets
-membership of the second coordinate in `t`. -/
+/-- Forgetting the preimage condition after {name}`Set.preimageSnd` in reverse just forgets
+membership of the second coordinate in {lean}`t`. -/
 @[simp]
 theorem Set.subtypeVal_comp_preimageSnd_symm {t : Set Y} :
     Subtype.val ∘ (Set.preimageSnd (X := X) t).symm = fun x : X × t ↦ (x.1, x.2.val) := (rfl)
@@ -55,9 +60,9 @@ section prodShear
 
 variable {X' Z : Type*} [TopologicalSpace X'] [TopologicalSpace Z]
 
-/-- The shear homeomorphism `(x, y) ↦ (e₁ x, e₂ x y)` of products, for a family of equivalences
-`e₂ x : Y ≃ Z` whose evaluation and inverse evaluation are jointly continuous. It is the
-topological form of `Equiv.prodShear`. -/
+/-- The shear homeomorphism $`(x, y) \mapsto (e_1 x, e_2 x y)` of products, for a family of
+equivalences $`e_2 x : Y \simeq Z` whose evaluation and inverse evaluation are jointly continuous.
+It is the topological form of {name}`Equiv.prodShear`. -/
 def prodShear (e₁ : X ≃ₜ X') (e₂ : X → Y ≃ Z) (he₂ : Continuous fun p : X × Y ↦ e₂ p.1 p.2)
     (he₂' : Continuous fun p : X × Z ↦ (e₂ p.1).symm p.2) : X × Y ≃ₜ X' × Z where
   toEquiv := e₁.toEquiv.prodShear e₂
@@ -68,13 +73,13 @@ def prodShear (e₁ : X ≃ₜ X') (e₂ : X → Y ≃ Z) (he₂ : Continuous fu
 variable (e₁ : X ≃ₜ X') (e₂ : X → Y ≃ Z) (he₂ : Continuous fun p : X × Y ↦ e₂ p.1 p.2)
   (he₂' : Continuous fun p : X × Z ↦ (e₂ p.1).symm p.2)
 
-/-- The shear homeomorphism sends `(x, y)` to `(e₁ x, e₂ x y)`. -/
+/-- The shear homeomorphism sends $`(x, y)` to $`(e_1 x, e_2 x y)`. -/
 @[simp]
 theorem prodShear_apply (p : X × Y) : prodShear e₁ e₂ he₂ he₂' p = (e₁ p.1, e₂ p.1 p.2) :=
   rfl
 
-/-- The inverse of the shear homeomorphism sends `(x', z)` to `(x, (e₂ x).symm z)`, where
-`x = e₁.symm x'`. -/
+/-- The inverse of the shear homeomorphism sends $`(x', z)` to $`(x, (e_2(x))^{-1}(z))`, where
+$`x = e_1^{-1}(x')`. -/
 @[simp]
 theorem prodShear_symm_apply (q : X' × Z) :
     (prodShear e₁ e₂ he₂ he₂').symm q = (e₁.symm q.1, (e₂ (e₁.symm q.1)).symm q.2) :=

@@ -11,20 +11,23 @@ public import Mathlib.Topology.IsLocalHomeomorph
 import Mathlib.Topology.Covering.Basic
 import TauCeti.Topology.Covering.Clopen
 import TauCeti.Topology.Homotopy.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homeomorphisms out of compact spaces
 
-A local homeomorphism `f : M → N` from a compact path-connected Hausdorff space to a simply
-connected Hausdorff space is bijective. By Mathlib's
-`isLocalHomeomorph_iff_isCoveringMap`, a local homeomorphism from a compact Hausdorff space to a
-Hausdorff space is a covering map. A covering map from a nonempty space onto a connected space is
-surjective (`IsCoveringMap.surjective`), and a covering map from a path-connected space onto a
-simply connected space is injective (`IsCoveringMap.injective`).
+A local homeomorphism $`f : M \to N` from a compact path-connected Hausdorff space to a simply
+connected Hausdorff space is bijective. By Mathlib's {name}`isLocalHomeomorph_iff_isCoveringMap`, a
+local homeomorphism from a compact Hausdorff space to a Hausdorff space is a covering map. A
+covering map from a nonempty space onto a connected space is surjective
+({name}`IsCoveringMap.surjective`), and a covering map from a path-connected space onto a simply
+connected space is injective ({name}`IsCoveringMap.injective`).
 
 ## Main declarations
 
-* `IsLocalHomeomorph.bijective_of_compactSpace`: a local homeomorphism from a compact
+* {forward}`IsLocalHomeomorph.bijective_of_compactSpace`: a local homeomorphism from a compact
   path-connected Hausdorff space to a simply connected Hausdorff space is bijective.
 -/
 
@@ -34,8 +37,8 @@ open Function
 
 namespace IsLocalHomeomorph
 
-/-- **A local homeomorphism from a compact path-connected space to a simply connected space is
-bijective.** Both spaces are Hausdorff. -/
+/-- *A local homeomorphism from a compact path-connected space to a simply connected space is
+bijective.* Both spaces are Hausdorff. -/
 theorem bijective_of_compactSpace {M N : Type*} [TopologicalSpace M]
     [TopologicalSpace N] [CompactSpace M] [PathConnectedSpace M] [T2Space M] [T2Space N]
     [SimplyConnectedSpace N] {f : M → N} (hf : IsLocalHomeomorph f) : Bijective f := by

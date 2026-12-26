@@ -7,42 +7,51 @@ module
 
 public import TauCeti.Topology.Covering.Category
 public import TauCeti.Topology.Homotopy.Monodromy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite covering spaces
 
-A covering space is *finite* when all of its fibres are finite. This file records that condition
-as a property of an object of `TopCat / X` and names the resulting full subcategory
-`TauCeti.FiniteCoveringSpace X`, as an instance of `TauCeti.CoveringSpace.FullSubcategory`.
+A covering space is _finite_ when all of its fibres are finite. This file records that condition as
+a property of an object of $`\mathrm{TopCat} / X` and names the resulting full subcategory
+{forward_lean}`TauCeti.FiniteCoveringSpace X`, as an instance of
+{name}`TauCeti.CoveringSpace.FullSubcategory`.
 
 That general type carries the shared API, which is used here rather than restated; its docstring
-says how to name its members from a subcategory. What this file
-adds is the finiteness property, the constructor family and the inclusion functor — which are
-given again because they pin `P` down to finiteness — and
-`TauCeti.FiniteCoveringSpace.finite_fiber`, recording finiteness of every fibre as an instance.
+says how to name its members from a subcategory. What this file adds is the finiteness property, the
+constructor family and the inclusion functor — which are given again because they pin $`P` down to
+finiteness — and {forward}`TauCeti.FiniteCoveringSpace.finite_fiber`, recording finiteness of every
+fibre as an instance.
 
 Finiteness of all fibres is one condition rather than infinitely many as soon as the base is path
 connected: monodromy along a path is a bijection between the fibres over its endpoints, so the
 fibres over any two points of a path component are in bijection. That is
-`TauCeti.coveringFiberEquiv`, from `TauCeti.Topology.Homotopy.Monodromy.Basic`, and
-`TauCeti.hasFiniteFibers_of_finite_fiber` is the resulting one-point criterion.
+{name}`TauCeti.coveringFiberEquiv`, from {module}`TauCeti.Topology.Homotopy.Monodromy.Basic`, and
+{forward}`TauCeti.hasFiniteFibers_of_finite_fiber` is the resulting one-point criterion.
 
-Finite covers are the covering-space side of the Galois-category picture: the fibre over a
-basepoint is a finite set with an action of `π₁`, and it is only for finite covers that the fibre
-functor lands in `FintypeCat`.
+Finite covers are the covering-space side of the Galois-category picture: the fibre over a basepoint
+is a finite set with an action of $`\pi_1`, and it is only for finite covers that the fibre functor
+lands in {name (scope := "Mathlib.CategoryTheory.FintypeCat")}`FintypeCat`.
 
 ## Main declarations
 
-* `TauCeti.Over.hasFiniteFibers` and `TauCeti.Over.hasFiniteFibers_iff`: the property of an
-  object of `TopCat / X` that all fibres of its structure morphism are finite, and its
-  membership lemma.
-* `TauCeti.FiniteCoveringSpace`: finite covering spaces over `X`.
-* `TauCeti.FiniteCoveringSpace.mk`, `mk_coe`, `mk_proj`, `forget_obj_mk` and `forget`: the
-  constructor, its computation lemmas and the inclusion into all covering spaces. The rest of the
-  API is `TauCeti.CoveringSpace.FullSubcategory`'s.
-* `TauCeti.FiniteCoveringSpace.finite_fiber`: every fibre of a finite covering space is finite.
-* `TauCeti.hasFiniteFibers_of_finite_fiber`: over a path-connected base, one finite fibre makes
-  all fibres finite.
+* {forward}`TauCeti.Over.hasFiniteFibers` and {forward}`TauCeti.Over.hasFiniteFibers_iff`: the
+  property of an object of $`\mathrm{TopCat} / X` that all fibres of its structure morphism are
+  finite, and its membership lemma.
+* {forward}`TauCeti.FiniteCoveringSpace`: finite covering spaces over $`X`.
+* {forward}`TauCeti.FiniteCoveringSpace.mk`,
+  {forward (full := TauCeti.FiniteCoveringSpace.mk_coe)}`mk_coe`,
+  {forward (full := TauCeti.FiniteCoveringSpace.mk_proj)}`mk_proj`,
+  {forward (full := TauCeti.FiniteCoveringSpace.forget_obj_mk)}`forget_obj_mk` and
+  {forward (full := TauCeti.FiniteCoveringSpace.forget)}`forget`: the constructor, its computation
+  lemmas and the inclusion into all covering spaces. The rest of the API is
+  {name}`TauCeti.CoveringSpace.FullSubcategory`'s.
+* {forward}`TauCeti.FiniteCoveringSpace.finite_fiber`: every fibre of a finite covering space is
+  finite.
+* {forward}`TauCeti.hasFiniteFibers_of_finite_fiber`: over a path-connected base, one finite fibre
+  makes all fibres finite.
 -/
 
 public section
@@ -68,12 +77,12 @@ end Fibers
 
 namespace Over
 
-/-- The property of an object of `TopCat / X` that all fibres of its structure morphism are
-finite. -/
+/-- The property of an object of $`\mathrm{TopCat} / X` that all fibres of its structure morphism
+are finite. -/
 def hasFiniteFibers (X : TopCat.{u}) : ObjectProperty (CategoryTheory.Over X) :=
   fun p => ∀ x : X, Finite ↥(⇑p.hom ⁻¹' {x})
 
-/-- Membership in the finite-fibre property of objects of `TopCat / X`. -/
+/-- Membership in the finite-fibre property of objects of $`\mathrm{TopCat} / X`. -/
 @[simp]
 theorem hasFiniteFibers_iff {X : TopCat.{u}} {p : CategoryTheory.Over X} :
     hasFiniteFibers X p ↔ ∀ x : X, Finite ↥(⇑p.hom ⁻¹' {x}) :=
@@ -81,8 +90,8 @@ theorem hasFiniteFibers_iff {X : TopCat.{u}} {p : CategoryTheory.Over X} :
 
 end Over
 
-/-- The category of finite covering spaces over `X`: covering maps to `X` all of whose fibres are
-finite, and continuous maps commuting with the projections to `X`. -/
+/-- The category of finite covering spaces over {lean}`X`: covering maps to {lean}`X` all of whose
+fibres are finite, and continuous maps commuting with the projections to {lean}`X`. -/
 abbrev FiniteCoveringSpace (X : TopCat.{u}) : Type _ :=
   CoveringSpace.FullSubcategory X (Over.hasFiniteFibers X)
 
@@ -122,7 +131,7 @@ instance finite_fiber (p : FiniteCoveringSpace X) (x : X) : Finite ↥(⇑p.proj
 
 end FiniteCoveringSpace
 
-/-- **Over a path-connected base one finite fibre makes a covering space finite.** -/
+/-- *Over a path-connected base one finite fibre makes a covering space finite.* -/
 theorem hasFiniteFibers_of_finite_fiber {X : TopCat.{u}} [PathConnectedSpace X]
     (p : CoveringSpace X) (x₀ : X) (h : Finite ↥(⇑p.proj ⁻¹' {x₀})) :
     Over.hasFiniteFibers X p.obj :=

@@ -8,16 +8,19 @@ module
 public import Mathlib.Topology.UnitInterval
 import TauCeti.Topology.MetricSpace.Lebesgue
 import TauCeti.Topology.UnitInterval.Mesh
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdividing a continuous-map square under a cover
 
-`ContinuousMap.exists_grid_subdivision_avoiding` subdivides a continuous square under a cover
-by neighbourhoods. Its mesh includes finitely many prescribed times and avoids a countable
-set of forbidden times.
+{forward}`ContinuousMap.exists_grid_subdivision_avoiding` subdivides a continuous square under a
+cover by neighbourhoods. Its mesh includes finitely many prescribed times and avoids a countable set
+of forbidden times.
 
-For a pseudometric target, `ContinuousMap.exists_grid_subdivision_ball` also gives a uniform
-ball margin for every cell. That margin lets an admissible filling perturb interior vertices
+For a pseudometric target, {forward}`ContinuousMap.exists_grid_subdivision_ball` also gives a
+uniform ball margin for every cell. That margin lets an admissible filling perturb interior vertices
 while fixing the boundary and keeping each cell within its cover member.
 -/
 
@@ -28,15 +31,18 @@ open scoped Topology unitInterval
 
 namespace ContinuousMap
 
-/-! ### Square grids with prescribed and forbidden times
+/-! ## Square grids with prescribed and forbidden times
 
-Adapted from `Mei/Topology/ContinuousMap/Subdivision.lean` in
+Adapted from [Mei/Topology/ContinuousMap/Subdivision.lean][Subdivision] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2020 Patrick Massot and 2026 Mei contributors.
 The mesh-size argument follows Mathlib's
-`exists_monotone_Icc_subset_open_cover_unitInterval_prod_self`
+{name}`exists_monotone_Icc_subset_open_cover_unitInterval_prod_self`
 (Patrick Massot and Kim Morrison, Apache 2.0).
+
+[Subdivision]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Topology/ContinuousMap/Subdivision.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 /-- Subdivide a continuous square under a cover by neighbourhoods, choosing every mesh time
@@ -80,9 +86,10 @@ theorem exists_grid_subdivision_avoiding {X : Type*} {ι : Sort*} [TopologicalSp
     obtain ⟨j, hj⟩ := huniform c d
     exact ⟨j, hj.mono_left (prod_mono (Icc_subset_Icc hc₁ hc₂) (Icc_subset_Icc hd₁ hd₂))⟩
 
-/-- A square admits a grid with a positive margin for perturbing its vertices. The mesh contains
-the prescribed times and avoids the countable forbidden set. Each patch is sent into a ball of
-radius `ε`, and the concentric ball of radius `2 * ε` lies in one member of the cover. -/
+/-- A square admits a grid with a positive margin for perturbing its vertices. The mesh contains the
+prescribed times and avoids the countable forbidden set. Each patch is sent into a ball of radius
+$`\varepsilon`, and the concentric ball of radius $`2 \cdot \varepsilon` lies in one member of the
+cover. -/
 theorem exists_grid_subdivision_ball {V : Type*} {ι : Sort*} [PseudoMetricSpace V]
     (f : C(I × I, V)) (U : ι → Set V) (hU : ∀ x, ∃ j, U j ∈ 𝓝 (f x))
     (S : Set ℝ) (hS : S.Countable) (h0 : 0 ∉ S) (h1 : 1 ∉ S)

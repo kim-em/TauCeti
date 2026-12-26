@@ -9,42 +9,46 @@ public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 public import TauCeti.Topology.Homotopy.HurewiczFibration.PathPullback
 public import TauCeti.Topology.Homotopy.MappingPath.LiftingFunction
 public import TauCeti.Topology.Homotopy.OpenBoxLifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport in the fibers of a Hurewicz fibration
 
-Let `p : E → B` be a Hurewicz fibration with a lifting function `Λ`.  Lifting a path `γ` from
-`b₀` to `b₁` starting at each point of the fiber over `b₀` and taking the end point gives the
-**transport** `Λ.transport γ : p⁻¹ b₀ → p⁻¹ b₁`, a continuous map between the fibers.  The
-transport depends on the path only up to homotopy, and is compatible with the identity and with
-concatenation, up to homotopy of maps between the fibers.  The homology of the fibers is
-therefore a local coefficient system
-(`TauCeti.AlgebraicTopology.Singular.Fibration.LocalSystem`).
+Let $`p : E \to B` be a Hurewicz fibration with a lifting function $`\Lambda`. Lifting a path
+$`\gamma` from $`b_0` to $`b_1` starting at each point of the fiber over $`b_0` and taking the end
+point gives the *transport*
+$`\operatorname{transport}_\Lambda(\gamma) : p^{-1}(b_0) \to p^{-1}(b_1)`, a continuous map between
+the fibers. The transport depends on the path only up to homotopy, and is compatible with the
+identity and with concatenation, up to homotopy of maps between the fibers. The homology of the
+fibers is therefore a local coefficient system
+({module -checked}`TauCeti.AlgebraicTopology.Singular.Fibration.LocalSystem`).
 
 ## Main definitions
 
-* `TauCeti.LiftingFunction.transport Λ γ`: the transport of the fibers along a path `γ`.
+* $`\operatorname{transport}(\Lambda, \gamma)`: the transport of the fibers along a path $`\gamma`.
 
 ## Main results
 
-* `TauCeti.LiftingFunction.exists_lift_trans`: the lift of a concatenation of paths, from each
-  point of the fiber, ends at the iterated transport.
-* `TauCeti.LiftingFunction.transport_homotopic`: homotopic paths have homotopic transports.
-* `TauCeti.LiftingFunction.transport_refl_homotopic`,
-  `TauCeti.LiftingFunction.transport_trans_homotopic`: transport along the constant path is
+* {forward}`TauCeti.LiftingFunction.exists_lift_trans`: the lift of a concatenation of paths, from
+  each point of the fiber, ends at the iterated transport.
+* {forward}`TauCeti.LiftingFunction.transport_homotopic`: homotopic paths have homotopic transports.
+* {forward}`TauCeti.LiftingFunction.transport_refl_homotopic`,
+  {forward}`TauCeti.LiftingFunction.transport_trans_homotopic`: transport along the constant path is
   homotopic to the identity, and transport along a concatenation is homotopic to the composite.
-* `TauCeti.LiftingFunction.transport_homotopic_fiberHomotopyEquiv`: transport along a path is
-  homotopic to the comparison `TauCeti.PathPullback.fiberHomotopyEquiv` of its endpoint fibres
-  through the pullback over the interval, so it is a homotopy equivalence.
-* `TauCeti.LiftingFunction.transport_comp_homotopic`: transport commutes up to homotopy with the
-  fiber maps of any commutative square of fibrations.
-* `TauCeti.LiftingFunction.transport_homotopic_of_liftingFunction`: two lifting functions for the
-  same fibration induce homotopic transports along every path.
+* {forward}`TauCeti.LiftingFunction.transport_homotopic_fiberHomotopyEquiv`: transport along a path
+  is homotopic to the comparison {name}`TauCeti.PathPullback.fiberHomotopyEquiv` of its endpoint
+  fibres through the pullback over the interval, so it is a homotopy equivalence.
+* {forward}`TauCeti.LiftingFunction.transport_comp_homotopic`: transport commutes up to homotopy
+  with the fiber maps of any commutative square of fibrations.
+* {forward}`TauCeti.LiftingFunction.transport_homotopic_of_liftingFunction`: two lifting functions
+  for the same fibration induce homotopic transports along every path.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.2, and Proposition 4.61.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I.7.
+* A. Hatcher, _Algebraic Topology_, Section 4.2, and Proposition 4.61.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter I.7.
 -/
 
 public section
@@ -64,9 +68,9 @@ section Transport
 
 variable {b₀ b₁ b₂ : B}
 
-/-- **Transport** in the fibers of a Hurewicz fibration with lifting function `Λ`: the continuous
-map from the fiber over `b₀` to the fiber over `b₁` sending a point to the end point of the lift of
-the path `γ` starting at it. -/
+/-- *Transport* in the fibers of a Hurewicz fibration with lifting function {lean}`Λ`: the
+continuous map from the fiber over {lean}`b₀` to the fiber over {lean}`b₁` sending a point to the
+end point of the lift of the path {lean}`γ` starting at it. -/
 def transport (γ : Path b₀ b₁) : C(p ⁻¹' {b₀}, p ⁻¹' {b₁}) :=
   ⟨fun x ↦ ⟨Λ.lift x.val γ.toContinuousMap (γ.source.trans (x.property : p x.val = b₀).symm) 1,
       (Λ.apply_lift _ _ _ 1).trans γ.target⟩,
@@ -74,14 +78,16 @@ def transport (γ : Path b₀ b₁) : C(p ⁻¹' {b₀}, p ⁻¹' {b₁}) :=
       ((continuous_eval_const (1 : I)).comp
         (Λ.continuous_lift continuous_subtypeVal continuous_const _)) _⟩
 
-/-- The end point of the lift of `γ` from `x` is the image of `x` under the transport. -/
+/-- The end point of the lift of {lean}`γ` from {lean}`x` is the image of {lean}`x` under the
+transport. -/
 theorem transport_apply_coe (γ : Path b₀ b₁) (x : p ⁻¹' {b₀}) :
     (Λ.transport γ x).val = Λ.lift x.val γ.toContinuousMap (γ.source.trans
         (x.property : p x.val = b₀).symm) 1 :=
   (rfl)
 
-/-- The end point of the lift of the family `γ ∘ snd`, constant in `Y`, from the points `f y` is
-the transport of any point `x` with `f y = x`. -/
+/-- The end point of the lift of the family {lean}`γ ∘ (Prod.snd : Y × I → I)`, constant in
+{lean}`Y`, from the points {lean}`f y` is the transport of any point {lean}`x` with {lean}`f y = x`.
+-/
 private theorem liftFamily_comp_snd_one {Y : Type*} [TopologicalSpace Y] (f : C(Y, E))
     (γ : Path b₀ b₁) (h : ∀ y, (γ.toContinuousMap.comp ContinuousMap.snd) (y, 0) = p (f y))
     (y : Y) (x : p ⁻¹' {b₀}) (hx : f y = x.val) :
@@ -129,9 +135,9 @@ theorem transport_homotopic {γ γ' : Path b₀ b₁} (h : γ.Homotopic γ') :
   · rw [K_apply]
     exact (Λ.apply_liftFamily f G hG (y, s) 1).trans ((G_apply _).trans (F.target s))
 
-/-- **Lifting a concatenation of paths.**  For paths `γ` and `δ`, there is a family of lifts of
-`γ.trans δ`, starting at each point `y` of the fiber over `b₀`, that ends at the transport of `y`
-along `γ` followed by the transport along `δ`. -/
+/-- *Lifting a concatenation of paths.* For paths {lean}`γ` and {lean}`δ`, there is a family of
+lifts of {lean}`γ.trans δ`, starting at each point $`y` of the fiber over {lean}`b₀`, that ends at
+the transport of $`y` along {lean}`γ` followed by the transport along {lean}`δ`. -/
 theorem exists_lift_trans (γ : Path b₀ b₁) (δ : Path b₁ b₂) :
     ∃ C : C(p ⁻¹' {b₀} × I, E), (∀ y, C (y, 0) = y.val) ∧
       (∀ y, C (y, 1) = (Λ.transport δ (Λ.transport γ y)).val) ∧
@@ -204,11 +210,11 @@ theorem transport_trans_homotopic (γ : Path b₀ b₁) (δ : Path b₁ b₂) :
     (fun y ↦ (hK₀ y).trans (Λ.liftFamily_comp_snd_one f _ hz y y rfl))
     (fun y ↦ (hK₁ y).trans (hC₁ y)) fun y s ↦ (hK y s).trans (γ.trans δ).target
 
-/-- **Transport is the fibre comparison through the path pullback.** For a lifting function `Λ`
-of `p` and a path `α`, the transport along `α` is homotopic to the forward map of
-`TauCeti.PathPullback.fiberHomotopyEquiv`, which includes the fibre over `α 0` into the pullback
-of `p` along `α` and contracts it to the fibre over `α 1`. In particular the transport is a
-homotopy equivalence. -/
+/-- *Transport is the fibre comparison through the path pullback.* For a lifting function {lean}`Λ`
+of {lean}`p` and a path {lean}`α`, the transport along {lean}`α` is homotopic to the forward map of
+{name}`TauCeti.PathPullback.fiberHomotopyEquiv`, which includes the fibre over {lean}`α 0` into the
+pullback of {lean}`p` along {lean}`α` and contracts it to the fibre over {lean}`α 1`. In particular
+the transport is a homotopy equivalence. -/
 theorem transport_homotopic_fiberHomotopyEquiv (α : C(I, B)) :
     (Λ.transport { toContinuousMap := α, source' := rfl, target' := rfl }).Homotopic
       (PathPullback.fiberHomotopyEquiv (α := α) Λ.isHurewiczFibration.{u} 0 1).toFun := by
@@ -237,7 +243,7 @@ theorem transport_homotopic_fiberHomotopyEquiv (α : C(I, B)) :
   exact (hG₁ _).symm.trans
     (congrArg Subtype.val (PathPullback.fiberHomotopyEquiv_apply _ 0 1 y)).symm
 
-/-- Transport for the first projection `B × F → B` keeps the second coordinate fixed. -/
+/-- Transport for the first projection $`B \times F \to B` keeps the second coordinate fixed. -/
 @[simp]
 theorem fst_transport_apply_coe {F : Type u'} [TopologicalSpace F] (γ : Path b₀ b₁)
     (x : (ContinuousMap.fst : C(B × F, B)) ⁻¹' {b₀}) :
@@ -245,8 +251,8 @@ theorem fst_transport_apply_coe {F : Type u'} [TopologicalSpace F] (γ : Path b�
   (transport_apply_coe _ γ x).trans
     ((LiftingFunction.fst_lift_apply x.val γ.toContinuousMap _ 1).trans (Prod.ext γ.target rfl))
 
-/-- Transport for a lifting function transferred along `e : E' ≃ₜ E` applies `e`, transports in
-`E`, and applies `e.symm`. -/
+/-- Transport for a lifting function transferred along {lean}`e : E' ≃ₜ E` applies {lean}`e`,
+transports in {lean}`E`, and applies {lean}`e.symm`. -/
 @[simp]
 theorem ofHomeomorphOver_transport_apply_coe {E' : Type u'} [TopologicalSpace E'] {p' : C(E', B)}
     (e : E' ≃ₜ E) (h : ∀ x, p (e x) = p' x) (γ : Path b₀ b₁) (x : p' ⁻¹' {b₀}) :
@@ -256,10 +262,11 @@ theorem ofHomeomorphOver_transport_apply_coe {E' : Type u'} [TopologicalSpace E'
     ((Λ.ofHomeomorphOver_lift_apply e h x.val γ.toContinuousMap _ 1).trans
       (congrArg e.symm (Λ.transport_apply_coe γ ⟨e x.val, (h x.val).trans x.property⟩).symm))
 
-/-- **Naturality of transport in commutative squares.** Let `p' : E' → B'` and `p : E → B` carry
-lifting functions `Λ'` and `Λ`, and let `g : E' → E` and `f : B' → B` commute with the projections.
-For any path `γ : Path b₀ b₁` in `B'`, transporting along `γ` and mapping the fiber over `b₁` by
-`g` is homotopic to mapping the fiber over `b₀` by `g` and transporting along `γ.map f`. -/
+/-- *Naturality of transport in commutative squares.* Let $`p' : E' \to B'` and $`p : E \to B` carry
+lifting functions {lean}`Λ'` and {lean}`Λ`, and let $`g : E' \to E` and $`f : B' \to B` commute with
+the projections. For any path $`\gamma`, a {name}`Path` from $`b_0` to $`b_1`, in {lean}`B'`,
+transporting along {lean}`γ` and mapping the fiber over $`b_1` by {lean}`g` is homotopic to mapping
+the fiber over $`b_0` by {lean}`g` and transporting along {lean}`γ.map f.continuous`. -/
 theorem transport_comp_homotopic {E' : Type u'} {B' : Type v'} [TopologicalSpace E']
     [TopologicalSpace B'] {p' : C(E', B')} (Λ' : LiftingFunction p')
     {g : C(E', E)} {f : C(B', B)} (h : ∀ x, p (g x) = f (p' x))
@@ -287,7 +294,7 @@ theorem transport_comp_homotopic {E' : Type u'} {B' : Type v'} [TopologicalSpace
   · exact (hK₁ x).trans ((congrArg g (Λ'.liftFamily_comp_snd_one s₀' γ hΓ' x x rfl)).trans
       (hg₁ (Λ'.transport γ x)).symm)
 
-/-- **Independence of the lifting function.** Any two lifting functions for `p` induce homotopic
+/-- *Independence of the lifting function.* Any two lifting functions for {lean}`p` induce homotopic
 transports along every path. -/
 theorem transport_homotopic_of_liftingFunction (Λ' : LiftingFunction p) (γ : Path b₀ b₁) :
     (Λ.transport γ).Homotopic (Λ'.transport γ) := by

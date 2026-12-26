@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of isotopy under composition with embeddings
 
-An isotopy is a homotopy through topological embeddings. This file records that the isotopy
-relation is *natural*: composing on either side with a
-topological embedding carries an isotopy to an isotopy, and so an isotopy relation to an
-isotopy relation. These closure properties mirror, for `TauCeti.Isotopy`, the composition
-lemmas Mathlib provides for `IsEmbedding` (`Topology.IsEmbedding.comp`) and for homotopy
-(`ContinuousMap.Homotopy.comp`, `ContinuousMap.Homotopy.compContinuousMap`), which this file
-reuses for the underlying homotopies.
+An isotopy is a homotopy through topological embeddings. This file records that the isotopy relation
+is _natural_: composing on either side with a topological embedding carries an isotopy to an
+isotopy, and so an isotopy relation to an isotopy relation. These closure properties mirror, for
+{name}`TauCeti.Isotopy`, the composition lemmas Mathlib provides for
+{name (full := Topology.IsEmbedding)}`IsEmbedding` ({name}`Topology.IsEmbedding.comp`) and for
+homotopy ({name}`ContinuousMap.Homotopy.comp`, {name}`ContinuousMap.Homotopy.compContinuousMap`),
+which this file reuses for the underlying homotopies.
 
 The composing maps are arbitrary embeddings on either side, not merely homeomorphisms: for
 example, an isotopy survives postcomposition with a submanifold inclusion and precomposition
@@ -24,20 +27,20 @@ with a chart or open embedding.
 
 ## Main definitions
 
-* `TauCeti.Isotopy.postcomp`: postcomposing an isotopy `f₀ ≈ f₁` with an embedding `g`
-  yields an isotopy `g ∘ f₀ ≈ g ∘ f₁`.
-* `TauCeti.Isotopy.precomp`: precomposing an isotopy `f₀ ≈ f₁` with an embedding `e` yields
-  an isotopy `f₀ ∘ e ≈ f₁ ∘ e`.
+* {forward}`TauCeti.Isotopy.postcomp`: postcomposing an isotopy $`f_0 \approx f_1` with an embedding
+  $`g` yields an isotopy $`g \circ f_0 \approx g \circ f_1`.
+* {forward}`TauCeti.Isotopy.precomp`: precomposing an isotopy $`f_0 \approx f_1` with an embedding
+  $`e` yields an isotopy $`f_0 \circ e \approx f_1 \circ e`.
 
 ## Main results
 
-* `TauCeti.Isotopic.postcomp` / `TauCeti.Isotopic.precomp`: the same closure on the isotopy
-  *relation*.
-* `TauCeti.Isotopic.postcomp_precomp`: the two-sided form, composing with an embedding on
+* {forward}`TauCeti.Isotopic.postcomp` / {forward}`TauCeti.Isotopic.precomp`: the same closure on
+  the isotopy _relation_.
+* {forward}`TauCeti.Isotopic.postcomp_precomp`: the two-sided form, composing with an embedding on
   each side.
-* `TauCeti.Isotopic.postcomp_homeomorph` / `TauCeti.Isotopic.precomp_homeomorph`: the common
-  special case where the composing map is a homeomorphism (an ambient homeomorphism on the
-  codomain, or a change of source coordinates).
+* {forward}`TauCeti.Isotopic.postcomp_homeomorph` / {forward}`TauCeti.Isotopic.precomp_homeomorph`:
+  the common special case where the composing map is a homeomorphism (an ambient homeomorphism on
+  the codomain, or a change of source coordinates).
 -/
 
 public section
@@ -53,8 +56,8 @@ namespace Isotopy
 
 variable {f₀ f₁ : C(X, Y)}
 
-/-- Postcompose an isotopy `f₀ ≈ f₁` with a topological embedding `g : Y ↪ Z` to get an
-isotopy `g ∘ f₀ ≈ g ∘ f₁`. -/
+/-- Postcompose an isotopy $`f_0 \approx f_1` with a topological embedding
+$`g : Y \hookrightarrow Z` to get an isotopy $`g \circ f_0 \approx g \circ f_1`. -/
 def postcomp (F : Isotopy f₀ f₁) (g : C(Y, Z)) (hg : IsEmbedding g) :
     Isotopy (g.comp f₀) (g.comp f₁) where
   toHomotopy := (Homotopy.refl g).comp F.toHomotopy
@@ -64,8 +67,8 @@ def postcomp (F : Isotopy f₀ f₁) (g : C(Y, Z)) (hg : IsEmbedding g) :
 theorem postcomp_apply (F : Isotopy f₀ f₁) (g : C(Y, Z)) (hg : IsEmbedding g) (p : I × X) :
     F.postcomp g hg p = g (F p) := (rfl)
 
-/-- Precompose an isotopy `f₀ ≈ f₁` with a topological embedding `e : W ↪ X` to get an
-isotopy `f₀ ∘ e ≈ f₁ ∘ e`. -/
+/-- Precompose an isotopy $`f_0 \approx f_1` with a topological embedding $`e : W \hookrightarrow X`
+to get an isotopy $`f_0 \circ e \approx f_1 \circ e`. -/
 def precomp (F : Isotopy f₀ f₁) (e : C(W, X)) (he : IsEmbedding e) :
     Isotopy (f₀.comp e) (f₁.comp e) where
   toHomotopy := F.toHomotopy.compContinuousMap e
@@ -81,14 +84,14 @@ namespace Isotopic
 
 variable {f₀ f₁ : C(X, Y)}
 
-/-- Postcompose an isotopy relation with a topological embedding: if `f₀ ≈ f₁` and `g` is an
-embedding, then `g ∘ f₀ ≈ g ∘ f₁`. -/
+/-- Postcompose an isotopy relation with a topological embedding: if $`f_0 \approx f_1` and
+{lean}`g` is an embedding, then $`g \circ f_0 \approx g \circ f_1`. -/
 theorem postcomp (h : Isotopic f₀ f₁) (g : C(Y, Z)) (hg : IsEmbedding g) :
     Isotopic (g.comp f₀) (g.comp f₁) :=
   of_isotopy ((isotopic_def.mp h).some.postcomp g hg)
 
-/-- Precompose an isotopy relation with a topological embedding: if `f₀ ≈ f₁` and `e` is an
-embedding, then `f₀ ∘ e ≈ f₁ ∘ e`. -/
+/-- Precompose an isotopy relation with a topological embedding: if $`f_0 \approx f_1` and {lean}`e`
+is an embedding, then $`f_0 \circ e \approx f_1 \circ e`. -/
 theorem precomp (h : Isotopic f₀ f₁) (e : C(W, X)) (he : IsEmbedding e) :
     Isotopic (f₀.comp e) (f₁.comp e) :=
   of_isotopy ((isotopic_def.mp h).some.precomp e he)

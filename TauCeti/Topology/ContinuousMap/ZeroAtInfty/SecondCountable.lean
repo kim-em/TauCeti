@@ -9,13 +9,15 @@ public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.OnePoint
 public import TauCeti.Topology.Compactification.OnePoint.SecondCountable
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
+set_option doc.verso true
+
 /-!
 # Second countability of functions vanishing at infinity
 
-The supremum-norm topology on `C₀(X, Y)` is second countable when `X` is locally compact
-and second countable and `Y` is a second-countable pseudometric space with a distinguished zero.
+The supremum-norm topology on $`C_0(X, Y)` is second countable when $`X` is locally compact
+and second countable and $`Y` is a second-countable pseudometric space with a distinguished zero.
 Extension by zero maps this space isometrically into the continuous maps on the compact
-one-point compactification. In particular its scalar dual has sequential weak-* compact balls.
+one-point compactification. In particular its scalar dual has sequential weak-\* compact balls.
 -/
 
 public section

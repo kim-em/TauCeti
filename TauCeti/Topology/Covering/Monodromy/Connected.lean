@@ -8,16 +8,19 @@ module
 public import TauCeti.Topology.Covering.Monodromy.Full
 public import TauCeti.Topology.Homotopy.Monodromy.Basic
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monodromy of connected covering spaces
 
-For a locally path-connected base `X`, the monodromy functor of a connected covering space is
+For a locally path-connected base $`X`, the monodromy functor of a connected covering space is
 pretransitive on every fibre: any two points over the same basepoint differ by transport along a
 loop. This file packages that condition as a full subcategory of fundamental-groupoid actions and
 lifts covering-space monodromy to it.
 
-The word *pretransitive* follows Mathlib's convention: the condition allows an empty fibre. This
+The word _pretransitive_ follows Mathlib's convention: the condition allows an empty fibre. This
 matters over a disconnected base, since a connected cover can have image in only one component.
 On every nonempty fibre the condition is ordinary transitivity. Keeping the fibrewise formulation,
 rather than evaluating at one chosen basepoint, also retains the full information of a cover when
@@ -25,16 +28,17 @@ the base is disconnected.
 
 ## Main declarations
 
-* `TauCeti.FundamentalGroupoidAction.isFiberwisePretransitive`: the property that the loop
+* {forward}`TauCeti.FundamentalGroupoidAction.isFiberwisePretransitive`: the property that the loop
   morphisms at each object act pretransitively on that object's value.
-* `TauCeti.PretransitiveFundamentalGroupoidAction`: the full subcategory of functors satisfying
-  that property.
-* `TauCeti.ConnectedCoveringSpace.isPretransitive_fiberAction`: pretransitivity of Mathlib's
-  `IsCoveringMap.fundamentalGroupMulAction` on the fibre over a basepoint.
-* `TauCeti.ConnectedCoveringSpace.monodromyFunctor`: monodromy of connected covers, valued in
-  fibrewise pretransitive fundamental-groupoid actions.
-* `TauCeti.ConnectedCoveringSpace.monodromyFunctor_faithful` and
-  `monodromyFunctor_full`: the lifted functor remains fully faithful.
+* {forward}`TauCeti.PretransitiveFundamentalGroupoidAction`: the full subcategory of functors
+  satisfying that property.
+* {forward}`TauCeti.ConnectedCoveringSpace.isPretransitive_fiberAction`: pretransitivity of
+  Mathlib's {name}`IsCoveringMap.fundamentalGroupMulAction` on the fibre over a basepoint.
+* {forward}`TauCeti.ConnectedCoveringSpace.monodromyFunctor`: monodromy of connected covers, valued
+  in fibrewise pretransitive fundamental-groupoid actions.
+* {forward}`TauCeti.ConnectedCoveringSpace.monodromyFunctor_faithful` and
+  {forward (full := TauCeti.ConnectedCoveringSpace.monodromyFunctor_full)}`monodromyFunctor_full`:
+  the lifted functor remains fully faithful.
 
 ## References
 
@@ -138,10 +142,10 @@ theorem monodromy_isFiberwisePretransitive [LocallyPathConnectedSpace X]
   obtain ⟨γ, hγ⟩ := IsCoveringMap.exists_monodromy_eq p.isCoveringMap_proj e e'
   exact ⟨γ.asHom, hγ⟩
 
-/-- The fundamental group at `x₀` acts pretransitively on the fibre of a connected covering space
-over `x₀`; the fibre may be empty, when the base is disconnected.
+/-- The fundamental group at {lean}`x₀` acts pretransitively on the fibre of a connected covering
+space over {lean}`x₀`; the fibre may be empty, when the base is disconnected.
 
-This is `IsCoveringMap.monodromy_isPretransitive` applied to the total space, which is
+This is {name}`IsCoveringMap.monodromy_isPretransitive` applied to the total space, which is
 path connected because a connected cover of a locally path-connected base is connected and
 locally path connected. -/
 theorem isPretransitive_fiberAction [LocallyPathConnectedSpace X] (p : ConnectedCoveringSpace X)
@@ -153,7 +157,7 @@ theorem isPretransitive_fiberAction [LocallyPathConnectedSpace X] (p : Connected
   let _ : PathConnectedSpace (p : TopCat) := PathConnectedSpace.of_locallyPathConnectedSpace
   exact IsCoveringMap.monodromy_isPretransitive p.isCoveringMap_proj x₀
 
-/-- Monodromy as a functor from connected covering spaces over `X` to fibrewise pretransitive
+/-- Monodromy as a functor from connected covering spaces over {lean}`X` to fibrewise pretransitive
 fundamental-groupoid actions.
 
 The underlying action is the ordinary covering-space monodromy functor, and the underlying map

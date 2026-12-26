@@ -8,36 +8,40 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Topology.Maps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps out of and onto the summands of a disjoint union
 
-For a point `z` of the summand `Z i` of a disjoint union `Σ j, Z j`, the continuous map
-`ContinuousMap.sigmaRetraction i z` is the identity on `Z i` and sends every other summand to
-`z`. It is a retraction of the inclusion `ContinuousMap.sigmaMk i`
-(`ContinuousMap.sigmaRetraction_comp_sigmaMk`).
+For a point $`z` of the summand $`Z(i)` of a disjoint union $`\Sigma j, Z j`, the continuous map
+{forward}`ContinuousMap.sigmaRetraction` applied to $`i` and $`z` is the identity on $`Z(i)` and
+sends every other summand to $`z`. It is a retraction of the inclusion {name}`ContinuousMap.sigmaMk`
+at $`i` ({forward}`ContinuousMap.sigmaRetraction_comp_sigmaMk`).
 
-Closed embeddings `f i : Z i → A` with pairwise disjoint, locally finite ranges glue to a closed
-embedding `ContinuousMap.sigma f` of the disjoint union (`ContinuousMap.isClosedEmbedding_sigma`):
-a closed subset of `Σ j, Z j` is sent to a locally finite union of closed subsets of `A`. Without
-local finiteness this fails: the points `1 / (n + 1)` of `ℝ`, one in each summand of
-`Σ n : ℕ, Unit`, have a closed union whose image is not closed.
+Closed embeddings $`f i : Z i \to A` with pairwise disjoint, locally finite ranges glue to a closed
+embedding $`\operatorname{sigma}(f)` of the disjoint union
+({forward}`ContinuousMap.isClosedEmbedding_sigma`): a closed subset of $`\Sigma j, Z j` is sent to a
+locally finite union of closed subsets of $`A`. Without local finiteness this fails: the points
+$`1 / (n + 1)` of $`\mathbb{R}`, one in each summand of {lean}`Σ n : ℕ, Unit`, have a closed union
+whose image is not closed.
 
-A map of disjoint unions `Sigma.map f₁ f₂`, injective on the indices, is a closed embedding exactly
-when every `f₂ i` is one (`Topology.isClosedEmbedding_sigmaMap`), as Mathlib's
-`Topology.isEmbedding_sigmaMap` says for embeddings.
+A map of disjoint unions {forward_lean}`Sigma.map f₁ f₂`, injective on the indices, is a closed
+embedding exactly when every $`f_2 i` is one ({forward}`Topology.isClosedEmbedding_sigmaMap`), as
+Mathlib's {name}`Topology.isEmbedding_sigmaMap` says for embeddings.
 
 ## Main definitions
 
-* `ContinuousMap.sigmaRetraction i z`: the retraction of `Σ j, Z j` onto `Z i` collapsing the
-  other summands to `z`.
+* {forward}`ContinuousMap.sigmaRetraction` applied to $`i` and $`z`: the retraction of
+  $`\Sigma j, Z j` onto $`Z(i)` collapsing the other summands to $`z`.
 
 ## Main results
 
-* `ContinuousMap.isClosedEmbedding_sigma`: closed embeddings with pairwise disjoint, locally
-  finite ranges glue to a closed embedding of the disjoint union.
-* `Topology.isClosedEmbedding_sigmaMap`: a map of disjoint unions, injective on the indices, is a
-  closed embedding exactly when it is one on every summand.
+* {forward}`ContinuousMap.isClosedEmbedding_sigma`: closed embeddings with pairwise disjoint,
+  locally finite ranges glue to a closed embedding of the disjoint union.
+* {forward}`Topology.isClosedEmbedding_sigmaMap`: a map of disjoint unions, injective on the
+  indices, is a closed embedding exactly when it is one on every summand.
 -/
 
 public section
@@ -47,8 +51,8 @@ namespace ContinuousMap
 variable {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
 
 open scoped Classical in
-/-- The retraction of a disjoint union onto its summand `Z i`, sending every other summand to the
-point `z`. -/
+/-- The retraction of a disjoint union onto its summand {lean}`Z i`, sending every other summand to
+the point {lean}`z`. -/
 noncomputable def sigmaRetraction (i : ι) (z : Z i) : C((Σ j, Z j), Z i) where
   toFun p := if h : p.1 = i then h ▸ p.2 else z
   continuous_toFun := continuous_sigma fun j ↦ by
@@ -73,8 +77,8 @@ theorem sigmaRetraction_comp_sigmaMk (i : ι) (z : Z i) :
   exact sigmaRetraction_sigmaMk i z w
 
 open Function Set Topology in
-/-- **Closed embeddings with pairwise disjoint, locally finite ranges glue to a closed embedding
-of the disjoint union.** -/
+/-- *Closed embeddings with pairwise disjoint, locally finite ranges glue to a closed embedding
+of the disjoint union.* -/
 theorem isClosedEmbedding_sigma {A : Type*} [TopologicalSpace A] {f : ∀ i, C(Z i, A)}
     (hf : ∀ i, IsClosedEmbedding (f i)) (hd : Pairwise (Disjoint on fun i ↦ range (f i)))
     (hlf : LocallyFinite fun i ↦ range (f i)) :
@@ -94,9 +98,9 @@ theorem isClosedEmbedding_sigma {A : Type*} [TopologicalSpace A] {f : ∀ i, C(Z
 end ContinuousMap
 
 open Function Set in
-/-- **A map of disjoint unions is a closed embedding when it is one on every summand.** For an
-injective map `f₁` of index sets, `Sigma.map f₁ f₂` is a closed embedding exactly when every `f₂ i`
-is a closed embedding. -/
+/-- *A map of disjoint unions is a closed embedding when it is one on every summand.* For an
+injective map {lean}`f₁` of index sets, {lean}`Sigma.map f₁ f₂` is a closed embedding exactly when
+every $`f_2 i` is a closed embedding. -/
 theorem Topology.isClosedEmbedding_sigmaMap {ι κ : Type*} {σ : ι → Type*} {τ : κ → Type*}
     [∀ i, TopologicalSpace (σ i)] [∀ k, TopologicalSpace (τ k)] {f₁ : ι → κ}
     {f₂ : ∀ i, σ i → τ (f₁ i)} (h : Injective f₁) :

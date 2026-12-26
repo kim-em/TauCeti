@@ -8,26 +8,29 @@ module
 public import TauCeti.Topology.GTopology.ContinuousMap
 public import TauCeti.Topology.GTopology.Points
 
+set_option doc.verso true
+
 /-!
 # Stalk maps for continuous maps of G-topologies
 
-For a continuous map `f : G.ContinuousMap G'` and a presheaf `P` on `G`,
-`f.stalkPushforward P x` maps the stalk of the direct image at `f x` to the stalk of
-`P` at `x`. It sends the germ of a section on `V` to its germ on `f⁻¹(V)`.
-The construction uses the native site-point fibers, and works for presheaves valued
-in any category with the relevant colimits.
+For a continuous map $`f : G \to G'` and a presheaf $`P` on $`G`,
+{forward}`GTopology.ContinuousMap.stalkPushforward` applied to $`f`, $`P` and $`x` maps the stalk of
+the direct image at $`f(x)` to the stalk of $`P` at $`x`. It sends the germ of a section on $`V` to
+its germ on $`f^{-1}(V)`. The construction uses the native site-point fibers, and works for
+presheaves valued in any category with the relevant colimits.
 
-The maps are natural in the presheaf and compatible with identities and composition.
-Together with a presheaf morphism `Q → f_* P` they give `f.stalkMap`, the map on
-stalks needed to express locality of morphisms of ringed G-spaces. For ordinary
-open covers the construction agrees with Mathlib's `TopCat.Presheaf.stalkPushforward`
-under the canonical stalk comparisons.
+The maps are natural in the presheaf and compatible with identities and composition. Together with a
+presheaf morphism $`Q \to f_* P` they give {forward}`GTopology.ContinuousMap.stalkMap` of $`f`, the
+map on stalks needed to express locality of morphisms of ringed G-spaces. For ordinary open covers
+the construction agrees with Mathlib's {name}`TopCat.Presheaf.stalkPushforward` under the canonical
+stalk comparisons.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §9.1.
-* The construction follows Mathlib's `TopCat.Presheaf.stalkPushforward`, using
-  `GrothendieckTopology.Point.presheafFiberDesc` instead of a neighbourhood colimit.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §9.1.
+* The construction follows Mathlib's {name}`TopCat.Presheaf.stalkPushforward`, using
+  {name (full := CategoryTheory.GrothendieckTopology.Point.presheafFiberDesc)}`GrothendieckTopology.Point.presheafFiberDesc`
+  instead of a neighbourhood colimit.
 -/
 
 public section
@@ -50,7 +53,7 @@ variable {Y : Type u'} {B' : Type v'} [SemilatticeInf B'] [OrderTop B']
   {A : Type w} [Category.{t} A]
   [HasColimitsOfSize.{v, v} A] [HasColimitsOfSize.{v', v'} A]
 
-/-- The map from the stalk of the direct image at `f x` to the stalk at `x`.
+/-- The map from the stalk of the direct image at {lean}`f x` to the stalk at {lean}`x`.
 No sheaf condition is required. -/
 noncomputable def stalkPushforward (f : G.ContinuousMap G') (P : Bᵒᵖ ⥤ A) (x : X) :
     (G'.point (f x)).presheafFiber.obj (f.comapFunctor.op ⋙ P) ⟶
@@ -60,7 +63,7 @@ noncomputable def stalkPushforward (f : G.ContinuousMap G') (P : Bᵒᵖ ⥤ A) 
       (G.pointElement x (by simpa using h.down.down)) P)
     (by intros; simp)
 
-/-- The direct-image stalk map sends a germ on `V` to the germ on its preimage. -/
+/-- The direct-image stalk map sends a germ on {lean}`V` to the germ on its preimage. -/
 @[simp, reassoc (attr := simp)]
 theorem toPresheafFiber_stalkPushforward (f : G.ContinuousMap G') (P : Bᵒᵖ ⥤ A)
     (x : X) (V : B') (h : (G'.point (f x)).fiber.obj V) :

@@ -7,52 +7,57 @@ module
 
 public import TauCeti.GroupTheory.GroupAction.BisetProduct
 public import TauCeti.Topology.Covering.BalancedProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced products with bisets
 
-The balanced product `E ×_G A` (`TauCeti.BalancedProduct`) of two left `G`-sets is the quotient of
-`E × A` by the diagonal action, so that `⟦g • e, a⟧ = ⟦e, g⁻¹ • a⟧`. Reading the left action on `E`
-as the right action `e · g = g⁻¹ • e`, this is the composition of a right `G`-set with a left
-`G`-set, written with left actions only. This is the convention of the type `A` module gradings of
-bordered Floer homology (`TauCeti.LowDimTopology.Bordered.Grading.Basic`), whose grading sets carry
-the right action of the grading group through inverses. The composition of bisets written with
-both actions explicit, a right action as a left action of the opposite group, is
-`TauCeti.BisetProduct`. This file relates the two.
+The balanced product $`E \times_G A` ({name}`TauCeti.BalancedProduct`) of two left $`G`-sets is the
+quotient of $`E \times A` by the diagonal action, so that $`[g \cdot e, a] = [e, g^{-1} \cdot a]`.
+Reading the left action on $`E` as the right action $`e \cdot g = g^{-1} \cdot e`, this is the
+composition of a right $`G`-set with a left $`G`-set, written with left actions only. This is the
+convention of the type $`A` module gradings of bordered Floer homology
+({module -checked}`TauCeti.LowDimTopology.Bordered.Grading.Basic`), whose grading sets carry the
+right action of the grading group through inverses. The composition of bisets written with both
+actions explicit, a right action as a left action of the opposite group, is
+{name}`TauCeti.BisetProduct`. This file relates the two.
 
-* **The residual right action.** If `A` carries in addition a right action of a group `H`, written
-  as a left action of `Hᵐᵒᵖ` and commuting with that of `G`, then `H` acts on `E ×_G A` through
-  `A`, again in the inverse convention: `h • ⟦e, a⟧ = ⟦e, a · h⁻¹⟧`
-  (`TauCeti.BalancedProduct.smul_mk`). So `E ×_G A` is a right `H`-set written through inverses,
-  like `E`; for the regular biset `A = G`, the identification `E ×_G G ≃ E` is equivariant
-  (`TauCeti.BalancedProduct.equivSelf_smul`).
-* **The associator.** For a `(G, K)`-biset `U` and a left `K`-set `W`, the two ways of composing
-  `E`, `U` and `W` agree: `(E ×_G U) ×_K W ≃ E ×_G (U ×_K W)`
-  (`TauCeti.BalancedProduct.bisetProductAssoc`), where the inner product on the right is the biset
-  composition. It is equivariant for a residual right action on `W`
-  (`TauCeti.BalancedProduct.bisetProductAssoc_smul`), and it matches the actions of central
-  elements `c` of `K` and `c'` of `G` acting alike on `U`
-  (`TauCeti.BalancedProduct.bisetProductAssoc_center_smul`).
+* *The residual right action.* If $`A` carries in addition a right action of a group $`H`, written
+  as a left action of $`H^{mop}` and commuting with that of $`G`, then $`H` acts on $`E \times_G A`
+  through $`A`, again in the inverse convention: $`h \cdot [e, a] = [e, a \cdot h^{-1}]`
+  ({forward}`TauCeti.BalancedProduct.smul_mk`). So $`E \times_G A` is a right $`H`-set written
+  through inverses, like $`E`; for the regular biset $`A = G`, the identification
+  $`E \times_G G \simeq E` is equivariant ({forward}`TauCeti.BalancedProduct.equivSelf_smul`).
+* *The associator.* For a $`(G, K)`-biset $`U` and a left $`K`-set $`W`, the two ways of composing
+  $`E`, $`U` and $`W` agree: $`(E \times_G U) \times_K W \simeq E \times_G (U \times_K W)`
+  ({forward}`TauCeti.BalancedProduct.bisetProductAssoc`), where the inner product on the right is
+  the biset composition. It is equivariant for a residual right action on $`W`
+  ({forward}`TauCeti.BalancedProduct.bisetProductAssoc_smul`), and it matches the actions of central
+  elements $`c` of $`K` and $`c'` of $`G` acting alike on $`U`
+  ({forward}`TauCeti.BalancedProduct.bisetProductAssoc_center_smul`).
 
-In bordered Floer homology, `E` is the grading set of a type `A` module over an algebra graded by
-`G`, `U` that of a type `DA` bimodule and `W` that of a type `D` structure or of a further type `DA`
-bimodule. The residual right action grades the type `A` module `M ⊠ P`, and the associator
-matches the gradings of the two sides of `(M ⊠ P) ⊠ N = M ⊠ (P ⊠ N)`
-(`TauCeti.LowDimTopology.Bordered.Grading.BoxTypeDA`).
+In bordered Floer homology, $`E` is the grading set of a type $`A` module over an algebra graded by
+$`G`, $`U` that of a type $`DA` bimodule and $`W` that of a type $`D` structure or of a further type
+$`DA` bimodule. The residual right action grades the type $`A` module $`M \boxtimes P`, and the
+associator matches the gradings of the two sides of
+$`(M \boxtimes P) \boxtimes N = M \boxtimes (P \boxtimes N)`
+({module -checked}`TauCeti.LowDimTopology.Bordered.Grading.BoxTypeDA`).
 
 ## Main definitions
 
-* The action `h • ⟦e, a⟧ = ⟦e, a · h⁻¹⟧` of a group acting on the right of `A`.
-* `TauCeti.BalancedProduct.bisetProductAssoc`: the associator
-  `(E ×_G U) ×_K W ≃ E ×_G (U ×_K W)`.
+* The action $`h \cdot [e, a] = [e, a \cdot h^{-1}]` of a group acting on the right of $`A`.
+* {forward}`TauCeti.BalancedProduct.bisetProductAssoc`: the associator
+  $`(E \times_G U) \times_K W \simeq E \times_G (U \times_K W)`.
 
 ## References
 
-* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, *Bimodules in bordered Heegaard Floer homology*,
-  Geom. Topol. **19** (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), Section 2
+* R. Lipshitz, P. S. Ozsváth and D. P. Thurston, _Bimodules in bordered Heegaard Floer homology_,
+  Geom. Topol. *19* (2015), [arXiv:1003.0598](https://arxiv.org/abs/1003.0598), Section 2
   (gradings by sets with commuting left and right actions, and the balanced products grading box
   tensor products).
-* S. Bouc, *Biset functors for finite groups*, Lecture Notes in Math. **1990**, Springer, 2010,
+* S. Bouc, _Biset functors for finite groups_, Lecture Notes in Math. *1990*, Springer, 2010,
   Chapter 2 (the composition of bisets and its associativity).
 -/
 
@@ -72,9 +77,9 @@ section RightAction
 
 variable {H : Type*} [Group H] [MulAction Hᵐᵒᵖ A] [SMulCommClass G Hᵐᵒᵖ A]
 
-/-- A right action of `H` on `A`, written as a left action of `Hᵐᵒᵖ` and commuting with the action
-of `G`, acts on the balanced product through `A`, in the inverse convention
-`h • ⟦e, a⟧ = ⟦e, a · h⁻¹⟧`. -/
+/-- A right action of {lean}`H` on {lean}`A`, written as a left action of $`H^{mop}` and commuting
+with the action of {lean}`G`, acts on the balanced product through {lean}`A`, in the inverse
+convention $`h \cdot [e, a] = [e, a \cdot h^{-1}]`. -/
 instance : SMul H (BalancedProduct G E A) where
   smul h := mapRight (op h⁻¹ • ·) fun g a ↦ (smul_comm g (op h⁻¹) a).symm
 
@@ -83,12 +88,12 @@ instance : SMul H (BalancedProduct G E A) where
 theorem smul_mk (h : H) (e : E) (a : A) : h • mk G e a = mk G e (op h⁻¹ • a) :=
   mapRight_mk _ _ e a
 
-/-- Acting on the label from the right by `h` acts on the class by `h⁻¹`. -/
+/-- Acting on the label from the right by {lean}`h` acts on the class by $`h^{-1}`. -/
 theorem mk_op_smul (h : H) (e : E) (a : A) : mk G e (op h • a) = h⁻¹ • mk G e a := by
   rw [smul_mk, inv_inv]
 
-/-- The residual action of `H` on the balanced product, written through inverses: `E ×_G A` is a
-right `H`-set in the convention of `E`. -/
+/-- The residual action of {lean}`H` on the balanced product, written through inverses:
+$`E \times_G A` is a right {lean}`H`-set in the convention of {lean}`E`. -/
 instance : MulAction H (BalancedProduct G E A) where
   one_smul z := by
     induction z using ind with
@@ -97,8 +102,9 @@ instance : MulAction H (BalancedProduct G E A) where
     induction z using ind with
     | h e a => rw [smul_mk, smul_mk, smul_mk, mul_inv_rev, op_mul, mul_smul]
 
-/-- For the regular biset `A = G`, the identification `E ×_G G ≃ E`, `⟦e, g⟧ ↦ g⁻¹ • e`, carries
-the residual action of `G` by right multiplication to the action on `E`. -/
+/-- For the regular biset $`A = G`, the identification $`E \times_G G \simeq E`,
+$`[e, g] \mapsto g^{-1} \cdot e`, carries the residual action of {lean}`G` by right multiplication
+to the action on {lean}`E`. -/
 theorem equivSelf_smul (g : G) (z : BalancedProduct G E G) :
     equivSelf (g • z) = g • equivSelf z := by
   induction z using ind with
@@ -115,10 +121,12 @@ variable {K : Type*} [Group K] {U W : Type*} [MulAction G U] [MulAction Kᵐᵒ�
   [SMulCommClass G Kᵐᵒᵖ U] [MulAction K W]
 
 variable (G E K U W) in
-/-- **The associator of balanced products with a biset**: for a left `G`-set `E`, a `(G, K)`-biset
-`U` and a left `K`-set `W`, `(E ×_G U) ×_K W ≃ E ×_G (U ×_K W)`, sending `⟦⟦e, u⟧, w⟧` to
-`⟦e, ⟦u, w⟧⟧`. On the left `K` acts on `E ×_G U` through the right action on `U`, written through
-inverses; on the right `U ×_K W` is the biset composition, with `G` acting through `U`. -/
+/-- *The associator of balanced products with a biset*: for a left {lean}`G`-set {lean}`E`, a
+$`(G, K)`-biset {lean}`U` and a left {lean}`K`-set {lean}`W`,
+$`(E \times_G U) \times_K W \simeq E \times_G (U \times_K W)`, sending $`[[e, u], w]` to
+$`[e, [u, w]]`. On the left {lean}`K` acts on $`E \times_G U` through the right action on {lean}`U`,
+written through inverses; on the right $`U \times_K W` is the biset composition, with {lean}`G`
+acting through {lean}`U`. -/
 def bisetProductAssoc :
     BalancedProduct K (BalancedProduct G E U) W ≃ BalancedProduct G E (BisetProduct K U W) where
   toFun :=
@@ -158,7 +166,7 @@ theorem bisetProductAssoc_symm_mk_mk (e : E) (u : U) (w : W) :
     (bisetProductAssoc G E K U W).symm (mk G e (BisetProduct.mk K u w)) = mk K (mk G e u) w := by
   simp only [bisetProductAssoc, Equiv.coe_fn_symm_mk, Quotient.lift_mk, BisetProduct.lift_mk]
 
-/-- The associator is equivariant for residual right actions through `W`, written through
+/-- The associator is equivariant for residual right actions through {lean}`W`, written through
 inverses on both sides. -/
 theorem bisetProductAssoc_smul {L : Type*} [Group L] [MulAction Lᵐᵒᵖ W] [SMulCommClass K Lᵐᵒᵖ W]
     (l : L) (z : BalancedProduct K (BalancedProduct G E U) W) :
@@ -169,10 +177,11 @@ theorem bisetProductAssoc_smul {L : Type*} [Group L] [MulAction Lᵐᵒᵖ W] [S
     | h e u => rw [smul_mk, bisetProductAssoc_mk_mk, bisetProductAssoc_mk_mk, smul_mk,
         BisetProduct.op_smul_mk]
 
-/-- The associator matches the actions of central elements: if a central `c` of `K` acts on the
-right of `U` as a central `c'` of `G` acts on the left, `u · c = c' • u`, then the associator
-carries the action of `c` through `W` to the action of `c'` through `U ×_K W`. In bordered Floer
-homology these are the degree shifts of the differentials of `(M ⊠ P) ⊠ N` and `M ⊠ (P ⊠ N)`. -/
+/-- The associator matches the actions of central elements: if a central {lean}`c` of {lean}`K` acts
+on the right of {lean}`U` as a central {lean}`c'` of {lean}`G` acts on the left,
+$`u \cdot c = c' \cdot u`, then the associator carries the action of {lean}`c` through {lean}`W` to
+the action of {lean}`c'` through $`U \times_K W`. In bordered Floer homology these are the degree
+shifts of the differentials of $`(M \boxtimes P) \boxtimes N` and $`M \boxtimes (P \boxtimes N)`. -/
 theorem bisetProductAssoc_center_smul {c : Subgroup.center K} {c' : Subgroup.center G}
     (h : ∀ u : U, op (c : K) • u = (c' : G) • u)
     (z : BalancedProduct K (BalancedProduct G E U) W) :

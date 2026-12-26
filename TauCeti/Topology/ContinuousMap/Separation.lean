@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.ContinuousMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point-separating families of continuous functions make the source Hausdorff
 
-If a set of continuous functions from `X` into a Hausdorff space `F` separates the points of `X`,
-then `X` is itself Hausdorff, because `X` embeds injectively and continuously into a product of
-copies of `F`.
+If a set of continuous functions from $`X` into a Hausdorff space $`F` separates the points of $`X`,
+then $`X` is itself Hausdorff, because $`X` embeds injectively and continuously into a product of
+copies of $`F`.
 
 ## Main declaration
 
-* `Set.SeparatesPoints.t2Space`: a point-separating set of continuous functions into a Hausdorff
-  space makes the source a Hausdorff space.
+* {forward}`Set.SeparatesPoints.t2Space`: a point-separating set of continuous functions into a
+  Hausdorff space makes the source a Hausdorff space.
 -/
 
 public section

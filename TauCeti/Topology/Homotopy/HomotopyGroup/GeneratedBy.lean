@@ -9,6 +9,8 @@ public import TauCeti.Topology.Category.CompactlyGenerated.Coreflection
 public import TauCeti.Topology.Convenient.Category
 public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
 
+set_option doc.verso true
+
 /-!
 # Homotopy groups and generated topologies
 
@@ -18,18 +20,19 @@ relative homotopies lift through the same underlying bijection; no inverse conti
 on the whole target is needed. The comparison is the map induced by the counit, not an
 independent choice of isomorphism.
 
-In particular, compact generation preserves all based homotopy groups and path components
-of an arbitrary space, both for the `GeneratedByTopCat` counit and for
-`CompactlyGenerated.adjCounit`. This applies to raw compact-open mapping spaces and stopped Moore
-path spaces without separation or compact-generation assumptions on those spaces. It does
-not assert that the counit is a homeomorphism or a Hurewicz fibration.
+In particular, compact generation preserves all based homotopy groups and path components of an
+arbitrary space, both for the {name}`GeneratedByTopCat` counit and for
+{name}`CompactlyGenerated.adjCounit`. This applies to raw compact-open mapping spaces and stopped
+Moore path spaces without separation or compact-generation assumptions on those spaces. It does not
+assert that the counit is a homeomorphism or a Hurewicz fibration.
 
 ## References
 
-* R. M. Vogt, *Convenient categories of topological spaces for homotopy theory* (1971).
+* R. M. Vogt, _Convenient categories of topological spaces for homotopy theory_ (1971).
 
-The generated refinement and its counit are Mathlib's `WithGeneratedByTopology` and
-`GeneratedByTopCat.adjCounit`.
+The generated refinement and its counit are Mathlib's
+{name (full := Topology.WithGeneratedByTopology)}`WithGeneratedByTopology` and
+{name}`GeneratedByTopCat.adjCounit`.
 -/
 
 public section

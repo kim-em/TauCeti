@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.ContinuousMap.CodRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous maps into inverse limits
 
-`TauCeti.continuousMapInverseLimitEquiv` identifies continuous maps into the
+{forward}`TauCeti.continuousMapInverseLimitEquiv` identifies continuous maps into the
 subspace of compatible points with compatible families of continuous maps. It
-restricts the inverse of `ContinuousMap.piEquiv` to compatible points and families,
-using `ContinuousMap.codRestrict` for the subtype topology.
+restricts the inverse of {name}`ContinuousMap.piEquiv` to compatible points and families,
+using {name}`ContinuousMap.codRestrict` for the subtype topology.
 -/
 
 public section
@@ -23,9 +26,9 @@ namespace TauCeti
 variable {ι X : Type*} [LE ι] [TopologicalSpace X]
   {T : ι → Type*} [∀ i, TopologicalSpace (T i)]
 
-/-- Continuous maps into the compatible-point subspace for `transition` are
+/-- Continuous maps into the compatible-point subspace for {lean}`transition` are
 equivalent to families of continuous maps that are pointwise compatible with
-`transition`. The transition functions need not be continuous or satisfy the
+{lean}`transition`. The transition functions need not be continuous or satisfy the
 identity or composition laws. -/
 def continuousMapInverseLimitEquiv (transition : ∀ ⦃i j : ι⦄, i ≤ j → T j → T i) :
     C(X, {a : (i : ι) → T i // ∀ ⦃i j⦄ (h : i ≤ j), transition h (a j) = a i}) ≃
@@ -47,7 +50,8 @@ def continuousMapInverseLimitEquiv (transition : ∀ ⦃i j : ι⦄, i ≤ j →
     simp only [s, Set.mem_ofPred_eq, ContinuousMap.piEquiv_symm_apply,
       ContinuousMap.comp_apply, ContinuousMap.eval_apply, forall_comm (α := X)]
 
-/-- The `i`th map of the family associated to `f` is the `i`th coordinate of `f`. -/
+/-- The {lean}`i`th map of the family associated to {lean}`f` is the {lean}`i`th coordinate of
+{lean}`f`. -/
 @[simp]
 theorem continuousMapInverseLimitEquiv_apply (transition : ∀ ⦃i j : ι⦄, i ≤ j → T j → T i)
     (f : C(X, {a : (i : ι) → T i // ∀ ⦃i j⦄ (h : i ≤ j), transition h (a j) = a i}))
@@ -58,7 +62,7 @@ theorem continuousMapInverseLimitEquiv_apply (transition : ∀ ⦃i j : ι⦄, i
     ContinuousMap.piEquiv_symm_apply, ContinuousMap.comp_apply]
   rw [ContinuousMap.eval_apply, Function.eval_apply, ContinuousMap.subtypeVal_apply]
 
-/-- The map assembled from a compatible family `f` evaluates coordinatewise. -/
+/-- The map assembled from a compatible family {lean}`f` evaluates coordinatewise. -/
 @[simp]
 theorem continuousMapInverseLimitEquiv_symm_apply (transition : ∀ ⦃i j : ι⦄, i ≤ j → T j → T i)
     (f : {f : (i : ι) → C(X, T i) // ∀ ⦃i j⦄ (h : i ≤ j) x, transition h (f j x) = f i x})

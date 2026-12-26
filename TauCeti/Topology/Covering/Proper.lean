@@ -11,46 +11,50 @@ import Mathlib.Topology.LocalAtTarget
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import TauCeti.Topology.IsLocalHomeomorph.Basic
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper maps and covering maps
 
 A covering map is proper exactly when its fibres are finite
-(`IsCoveringMap.isProperMap_iff_finite_fiber`): over an evenly covered open set `U` the map is
-the projection `U × F → U` with `F` the discrete fibre, which is closed when `F` is finite, and
-being a closed map is local on the target. Thus the preimage of a compact set under a
+({forward}`IsCoveringMap.isProperMap_iff_finite_fiber`): over an evenly covered open set $`U` the
+map is the projection $`U \times F \to U` with $`F` the discrete fibre, which is closed when $`F` is
+finite, and being a closed map is local on the target. Thus the preimage of a compact set under a
 finite-sheeted cover is compact; in particular, a finite-sheeted covering space of a compact space
-is compact (`IsCoveringMap.compactSpace`). This is also what makes a finite cover of a punctured
-compact surface compact away from small neighbourhoods of the punctures.
+is compact ({forward}`IsCoveringMap.compactSpace`). This is also what makes a finite cover of a
+punctured compact surface compact away from small neighbourhoods of the punctures.
 
 Conversely, a local homeomorphism is a covering map over the part of the base where it is proper.
 
-A local homeomorphism `f : E → X` need not be a covering map: an open inclusion is a local
+A local homeomorphism $`f : E \to X` need not be a covering map: an open inclusion is a local
 homeomorphism, and it is not evenly covered at the boundary of its image.  What fails there is
-properness, and the classical remedy is that a *proper* local homeomorphism between Hausdorff
+properness, and the classical remedy is that a _proper_ local homeomorphism between Hausdorff
 spaces is a covering map.  Mathlib records the special case of a compact total space
-(`isLocalHomeomorph_iff_isCoveringMap`) and the closed-map form
-`IsClosedMap.isCoveringMapOn_of_isLocalHomeomorphOn`.
+({name}`isLocalHomeomorph_iff_isCoveringMap`) and the closed-map form
+{name}`IsClosedMap.isCoveringMapOn_of_isLocalHomeomorphOn`.
 
-This file gives the version *over an open subset* `s` of a locally compact base: if every compact
-subset of `s` has compact preimage, then `f` is a covering map over `s`, whatever happens outside
-`s`.  This is the form a holomorphic map of a domain supplies when it is known to send points
-near the boundary of the domain close to a closed set `C`: over the complement `s = Cᶜ` the map
+This file gives the version _over an open subset_ $`s` of a locally compact base: if every compact
+subset of $`s` has compact preimage, then $`f` is a covering map over $`s`, whatever happens outside
+$`s`.  This is the form a holomorphic map of a domain supplies when it is known to send points
+near the boundary of the domain close to a closed set $`C`: over the complement $`s = C^c` the map
 is proper, hence a covering.
 
 ## Main results
 
-* `IsCoveringMap.isProperMap`, `IsCoveringMap.isProperMap_iff_finite_fiber`: a covering map is
-  proper exactly when its fibres are finite.
-* `IsCoveringMap.compactSpace`: a covering space with finite fibres over a compact base is compact.
-* `IsLocalHomeomorph.isCoveringMap_of_isProperMap`: a proper local homeomorphism with Hausdorff
-  domain is a covering map.
-* `IsCoveringMapOn.of_isLocalHomeomorph_of_isCompact_preimage`: a local homeomorphism is a
+* {forward}`IsCoveringMap.isProperMap`, {forward}`IsCoveringMap.isProperMap_iff_finite_fiber`: a
+  covering map is proper exactly when its fibres are finite.
+* {forward}`IsCoveringMap.compactSpace`: a covering space with finite fibres over a compact base is
+  compact.
+* {forward}`IsLocalHomeomorph.isCoveringMap_of_isProperMap`: a proper local homeomorphism with
+  Hausdorff domain is a covering map.
+* {forward}`IsCoveringMapOn.of_isLocalHomeomorph_of_isCompact_preimage`: a local homeomorphism is a
   covering map over an open set on whose compact subsets it is proper.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Section 4.
+* O. Forster, _Lectures on Riemann Surfaces_, Section 4.
 -/
 
 public section
@@ -59,7 +63,7 @@ open Set Topology
 
 variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] {f : E → X} {s : Set X}
 
-/-- **A covering map with finite fibres is proper.** Over an evenly covered open set the map is
+/-- *A covering map with finite fibres is proper.* Over an evenly covered open set the map is
 the projection onto the base of a product with a finite discrete fibre. -/
 theorem IsCoveringMap.isProperMap (hf : IsCoveringMap f) (hfin : ∀ x, Finite (f ⁻¹' {x})) :
     IsProperMap f := by
@@ -77,7 +81,7 @@ theorem IsCoveringMap.isProperMap (hf : IsCoveringMap f) (hfin : ∀ x, Finite (
   rw [hfst]
   exact isClosedMap_fst_of_compactSpace.comp (H x).isClosedMap
 
-/-- **A covering map is proper exactly when its fibres are finite**: a fibre of a covering map is
+/-- *A covering map is proper exactly when its fibres are finite*: a fibre of a covering map is
 discrete, so it is compact exactly when it is finite. -/
 theorem IsCoveringMap.isProperMap_iff_finite_fiber (hf : IsCoveringMap f) :
     IsProperMap f ↔ ∀ x, Finite (f ⁻¹' {x}) :=
@@ -99,10 +103,10 @@ theorem IsLocalHomeomorph.isCoveringMap_of_isProperMap [T2Space E]
     hf.isLocalHomeomorphOn.isDiscrete_of_image
       (subsingleton_singleton.anti (image_preimage_subset _ _)).isDiscrete
 
-/-- **A map locally homeomorphic above an open set is a covering there if it is proper there.**
-If `f : E → X` is a local homeomorphism on `f ⁻¹' s`, where the spaces are Hausdorff and `X`
-is locally compact, and every compact subset of `s` has compact preimage, then `f` is a covering
-map over `s`. -/
+/-- *A map locally homeomorphic above an open set is a covering there if it is proper there.* If
+$`f : E \to X` is a local homeomorphism on {lean}`f ⁻¹' s`, where the spaces are Hausdorff and
+{lean}`X` is locally compact, and every compact subset of {lean}`s` has compact preimage, then
+{lean}`f` is a covering map over {lean}`s`. -/
 theorem IsCoveringMapOn.of_isLocalHomeomorph_of_isCompact_preimage [T2Space E] [T2Space X]
     [LocallyCompactSpace X] (hs : IsOpen s) (hf : IsLocalHomeomorphOn f (f ⁻¹' s))
     (hK : ∀ K ⊆ s, IsCompact K → IsCompact (f ⁻¹' K)) : IsCoveringMapOn f s := by

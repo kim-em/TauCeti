@@ -13,38 +13,42 @@ import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Topology.MetricSpace.Ultra.ContinuousMaps
 import TauCeti.RingTheory.Huber.ModuleTopology.Submodule
 import TauCeti.RingTheory.Noetherian.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite coordinates and closedness of finite submodules of `C₀`
+# Finite coordinates and closedness of finite submodules of $`C_0`
 
-A complete finitely generated submodule of `C₀(I, R)` over a complete ultrametric Tate normed
+A complete finitely generated submodule of $`C_0(I, R)` over a complete ultrametric Tate normed
 ring admits uniform relative approximation by finite coordinate projections. A sufficiently
 accurate projection preserves the norm, giving finite-coordinate norm detection with constant one.
 No freeness or Noetherian hypothesis is needed once the submodule is complete.
 
-Over a commutative ring `R`, any finitely generated submodule of `C₀(X, M)` with values in a
-Noetherian `R`-module `M` is already separated by finitely many point evaluations
-(`Submodule.exists_finset_eq_zero_of_coe_eq_zero`). When `R` is moreover a complete ultrametric
-Tate normed commutative ring and `M` is a complete normed `R`-module with bounded scalar action,
-`Submodule.isClosed_of_forall_apply_eq_zero` shows that every finitely generated submodule of
-`C₀(X, M)` is closed, complete, and carries the canonical `R`-module topology
-(`Submodule.isClosed_zeroAtInfty_of_isNoetherian`,
-`Submodule.completeSpace_zeroAtInfty_of_isNoetherian`,
-`Submodule.isModuleTopology_zeroAtInfty_of_isNoetherian`). Completeness is exposed as an explicit
-theorem rather than a global `CompleteSpace` instance on `↥P`, whose `Subtype` head would fire on
-unrelated subtype goals.
+Over a commutative ring $`R`, any finitely generated submodule of $`C_0(X, M)` with values in a
+Noetherian $`R`-module $`M` is already separated by finitely many point evaluations
+({forward}`Submodule.exists_finset_eq_zero_of_coe_eq_zero`). When $`R` is moreover a complete
+ultrametric Tate normed commutative ring and $`M` is a complete normed $`R`-module with bounded
+scalar action, {name}`Submodule.isClosed_of_forall_apply_eq_zero` shows that every finitely
+generated submodule of $`C_0(X, M)` is closed, complete, and carries the canonical $`R`-module
+topology ({forward}`Submodule.isClosed_zeroAtInfty_of_isNoetherian`,
+{forward}`Submodule.completeSpace_zeroAtInfty_of_isNoetherian`,
+{forward}`Submodule.isModuleTopology_zeroAtInfty_of_isNoetherian`). Completeness is exposed as an
+explicit theorem rather than a global {name}`CompleteSpace` instance on $`\uparrow P`, whose
+{name}`Subtype` head would fire on unrelated subtype goals.
 
-Specialising to `[IsNoetherianRing R]` on `C₀(I, R)` removes the completeness hypothesis from
-relative coordinate approximation and finite-coordinate norm bounds on arbitrary finite submodules
-(`Submodule.exists_finset_norm_indicatorCLM_sub_le_of_isNoetherianRing`,
-`Submodule.exists_finset_norm_eq_of_isNoetherianRing`,
-`Submodule.exists_finset_norm_le_of_isNoetherianRing`), with no freeness assumption on `P`.
+Specialising to {name}`IsNoetherianRing` $`R` on $`C_0(I, R)` removes the completeness hypothesis
+from relative coordinate approximation and finite-coordinate norm bounds on arbitrary finite
+submodules ({forward}`Submodule.exists_finset_norm_indicatorCLM_sub_le_of_isNoetherianRing`,
+{forward}`Submodule.exists_finset_norm_eq_of_isNoetherianRing`,
+{forward}`Submodule.exists_finset_norm_le_of_isNoetherianRing`), with no freeness assumption on
+$`P`.
 
-The argument uses `TauCeti.exists_linearCombination_eq_and_norm_le` to choose bounded coefficients
-for a finite generating family and `Submodule.isClosed_of_forall_apply_eq_zero` to establish
-closedness over Noetherian Banach–Tate rings, following K. Buzzard, *Eigenvarieties*, Lemmas
-2.2–2.3, and C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
-§2.1.
+The argument uses {name}`TauCeti.exists_linearCombination_eq_and_norm_le` to choose bounded
+coefficients for a finite generating family and {name}`Submodule.isClosed_of_forall_apply_eq_zero`
+to establish closedness over Noetherian Banach–Tate rings, following K. Buzzard, _Eigenvarieties_,
+Lemmas 2.2–2.3, and C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent
+cohomology_, §2.1.
 -/
 
 public section
@@ -61,8 +65,9 @@ variable {I R : Type*} [TopologicalSpace I] [DiscreteTopology I]
   [NormedRing R] [IsUltrametricDist R] [CompleteSpace R] [TauCeti.NormedRing.IsTate R]
 
 /-- Finite coordinate projections approximate the identity uniformly relative to the norm on a
-complete finite submodule of `C₀(I, R)`. In particular this applies to closed finite submodules,
-using the completeness instance `hP.completeSpace_coe`. -/
+complete finite submodule of $`C_0(I, R)`. In particular this applies to closed finite submodules,
+using the completeness instance {name}`IsClosed.completeSpace_coe` applied to a closedness
+hypothesis $`hP`. -/
 theorem exists_finset_norm_indicatorCLM_sub_le (P : Submodule R C₀(I, R))
     [Module.Finite R P] [CompleteSpace P] {ε : ℝ} (hε : 0 < ε) :
     ∃ S : Finset I, ∀ f ∈ P, ‖indicatorCLM R (S : Set I) f - f‖ ≤ ε * ‖f‖ := by
@@ -94,7 +99,7 @@ theorem exists_finset_norm_indicatorCLM_sub_le (P : Submodule R C₀(I, R))
     simpa [Set.indicator_apply, hj] using hbound
 
 /-- On a complete finite submodule, the norm is the maximum of the norms at a fixed finite set
-of coordinates. The supremum in `ℝ≥0` is zero when the set of coordinates is empty. -/
+of coordinates. The supremum in $`\mathbb{R}\ge0` is zero when the set of coordinates is empty. -/
 theorem exists_finset_norm_eq (P : Submodule R C₀(I, R))
     [Module.Finite R P] [CompleteSpace P] :
     ∃ S : Finset I, ∀ f ∈ P, ‖f‖ = (S.sup fun i ↦ ‖f i‖₊ : ℝ≥0) := by
@@ -110,8 +115,8 @@ theorem exists_finset_norm_eq (P : Submodule R C₀(I, R))
       (by simpa only [norm_sub_rev] using hlt)).symm
   rw [← heq, indicatorCLM_finset_apply, ← coe_nnNorm, nnnorm_sum_single]
 
-/-- A complete finite submodule has a finite-coordinate bound with a positive constant.
-The stronger theorem `exists_finset_norm_eq` shows that the constant can be taken to be one. -/
+/-- A complete finite submodule has a finite-coordinate bound with a positive constant. The stronger
+theorem {name}`exists_finset_norm_eq` shows that the constant can be taken to be one. -/
 theorem exists_finset_norm_le (P : Submodule R C₀(I, R))
     [Module.Finite R P] [CompleteSpace P] :
     ∃ S : Finset I, ∃ C > 0, ∀ f ∈ P,
@@ -123,8 +128,8 @@ end CompleteSubmodule
 
 section CoordinateDetection
 
-/-- **Finite-coordinate detection on `C₀(X, M)`** (Buzzard, *Eigenvarieties*, Lemma 2.2): on a
-finitely generated submodule of `C₀(X, M)` with values in a Noetherian module over a commutative
+/-- *Finite-coordinate detection on $`C_0(X, M)`* (Buzzard, _Eigenvarieties_, Lemma 2.2): on a
+finitely generated submodule of $`C_0(X, M)` with values in a Noetherian module over a commutative
 ring, vanishing at a fixed finite set of points forces vanishing everywhere. -/
 theorem exists_finset_eq_zero_of_coe_eq_zero {X R M : Type*} [TopologicalSpace X]
     [CommRing R] [TopologicalSpace M] [AddCommGroup M] [IsTopologicalAddGroup M] [Module R M]
@@ -147,24 +152,25 @@ variable {X R M : Type*} [TopologicalSpace X]
   [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R] [TauCeti.NormedRing.IsTate R]
   [NormedAddCommGroup M] [CompleteSpace M] [Module R M] [IsBoundedSMul R M] [IsNoetherian R M]
 
-/-- **Closedness of finite submodules of `C₀(X, M)`** (Buzzard, *Eigenvarieties*, Lemma 2.3;
-Johansson–Newton, §2.1): over a complete ultrametric Tate normed commutative ring `R`, every
-finitely generated submodule of `C₀(X, M)` with values in a complete Noetherian normed `R`-module
-is closed. -/
+/-- *Closedness of finite submodules of $`C_0(X, M)`* (Buzzard, _Eigenvarieties_, Lemma 2.3;
+Johansson–Newton, §2.1): over a complete ultrametric Tate normed commutative ring {lean}`R`, every
+finitely generated submodule of $`C_0(X, M)` with values in a complete Noetherian normed
+{lean}`R`-module is closed. -/
 theorem isClosed_zeroAtInfty_of_isNoetherian (P : Submodule R C₀(X, M))
     [Module.Finite R P] : IsClosed (P : Set C₀(X, M)) :=
   P.isClosed_of_forall_apply_eq_zero (evalCLM R)
     fun _ _ hf ↦ ZeroAtInftyContinuousMap.ext fun x ↦ by simpa using hf x
 
-/-- Over a complete ultrametric Tate normed commutative ring `R`, every finitely generated
-submodule of `C₀(X, M)` with values in a complete Noetherian normed `R`-module is complete. -/
+/-- Over a complete ultrametric Tate normed commutative ring {lean}`R`, every finitely generated
+submodule of $`C_0(X, M)` with values in a complete Noetherian normed {lean}`R`-module is complete.
+-/
 theorem completeSpace_zeroAtInfty_of_isNoetherian (P : Submodule R C₀(X, M))
     [Module.Finite R P] : CompleteSpace P :=
   P.isClosed_zeroAtInfty_of_isNoetherian.completeSpace_coe
 
-/-- Over a complete ultrametric Tate normed commutative ring `R`, every finitely generated
-submodule of `C₀(X, M)` with values in a complete Noetherian normed `R`-module carries the
-canonical `R`-module topology. -/
+/-- Over a complete ultrametric Tate normed commutative ring {lean}`R`, every finitely generated
+submodule of $`C_0(X, M)` with values in a complete Noetherian normed {lean}`R`-module carries the
+canonical {lean}`R`-module topology. -/
 theorem isModuleTopology_zeroAtInfty_of_isNoetherian (P : Submodule R C₀(X, M))
     [Module.Finite R P] : IsModuleTopology R P :=
   P.isModuleTopology_of_forall_apply_eq_zero (evalCLM R)
@@ -180,7 +186,7 @@ variable {I R : Type*} [TopologicalSpace I] [DiscreteTopology I]
 
 /-- Over a complete ultrametric Noetherian Tate normed commutative ring, finite coordinate
 projections approximate the identity uniformly relative to the norm on any finite submodule of
-`C₀(I, R)`, with no closedness or freeness assumption. -/
+$`C_0(I, R)`, with no closedness or freeness assumption. -/
 theorem exists_finset_norm_indicatorCLM_sub_le_of_isNoetherianRing
     (P : Submodule R C₀(I, R)) [Module.Finite R P] {ε : ℝ} (hε : 0 < ε) :
     ∃ S : Finset I, ∀ f ∈ P, ‖indicatorCLM R (S : Set I) f - f‖ ≤ ε * ‖f‖ :=
@@ -188,7 +194,7 @@ theorem exists_finset_norm_indicatorCLM_sub_le_of_isNoetherianRing
   P.exists_finset_norm_indicatorCLM_sub_le hε
 
 /-- Over a complete ultrametric Noetherian Tate normed commutative ring, the norm on any finite
-submodule of `C₀(I, R)` equals the maximum of the norms at a fixed finite set of coordinates, with
+submodule of $`C_0(I, R)` equals the maximum of the norms at a fixed finite set of coordinates, with
 no closedness or freeness assumption. -/
 theorem exists_finset_norm_eq_of_isNoetherianRing (P : Submodule R C₀(I, R))
     [Module.Finite R P] :
@@ -197,8 +203,8 @@ theorem exists_finset_norm_eq_of_isNoetherianRing (P : Submodule R C₀(I, R))
   P.exists_finset_norm_eq
 
 /-- Over a complete ultrametric Noetherian Tate normed commutative ring, every finite submodule of
-`C₀(I, R)` satisfies a finite-coordinate norm bound with a positive constant, with no closedness
-or freeness assumption (Buzzard, *Eigenvarieties*, Lemma 2.3; Johansson–Newton, §2.1). -/
+$`C_0(I, R)` satisfies a finite-coordinate norm bound with a positive constant, with no closedness
+or freeness assumption (Buzzard, _Eigenvarieties_, Lemma 2.3; Johansson–Newton, §2.1). -/
 theorem exists_finset_norm_le_of_isNoetherianRing (P : Submodule R C₀(I, R))
     [Module.Finite R P] :
     ∃ S : Finset I, ∃ C > 0, ∀ f ∈ P,

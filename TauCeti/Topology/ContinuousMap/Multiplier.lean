@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Topology.ContinuousMap.Compact
 public import TauCeti.Analysis.Normed.Operator.RingOpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by continuous scalar functions
 
-Let `X` be a compact space, `R` a seminormed commutative ring and `E` a seminormed `R`-module
-with bounded scalar action. A continuous scalar function `g : C(X, R)` acts on `C(X, E)` by
-pointwise scalar multiplication, with `‖g • f‖ ≤ ‖g‖ * ‖f‖` for the sup norms
-(`TauCeti.instIsBoundedSMulContinuousMap`), so for fixed `g` this action is `‖g‖`-Lipschitz.
-The operator `ContinuousMap.smulCLM` bundles it as a continuous `R`-linear map, including when
-`R` is not a field or a Tate ring.
+Let $`X` be a compact space, $`R` a seminormed commutative ring and $`E` a seminormed $`R`-module
+with bounded scalar action. A continuous scalar function $`g : C(X, R)` acts on $`C(X, E)` by
+pointwise scalar multiplication, with $`\|g \cdot f\| \le \|g\| \cdot \|f\|` for the sup norms
+({name}`TauCeti.instIsBoundedSMulContinuousMap`), so for fixed $`g` this action is
+$`\|g\|`-Lipschitz. The operator {forward}`ContinuousMap.smulCLM` bundles it as a continuous
+$`R`-linear map, including when $`R` is not a field or a Tate ring.
 
-Its ring-scalar operator norm is exactly `‖g‖` whenever some vector `e` of positive norm has
-`‖g‖ * ‖e‖ ≤ ‖g • const X e‖` (`ContinuousMap.ringOpNorm_smulCLM_of_le_norm_smul_const`): the
-lower bound comes from Tau Ceti's least-bound criterion
-`ContinuousLinearMap.ringOpNorm_eq_of_bounds`, tested on the constant function `e`. This applies
-in two situations:
+Its ring-scalar operator norm is exactly $`\|g\|` whenever some vector $`e` of positive norm has
+$`\|g\| \cdot \|e\| \le \|g \cdot \operatorname{const}(X, e)\|`
+({forward}`ContinuousMap.ringOpNorm_smulCLM_of_le_norm_smul_const`): the lower bound comes from Tau
+Ceti's least-bound criterion {name}`ContinuousLinearMap.ringOpNorm_eq_of_bounds`, tested on the
+constant function $`e`. This applies in two situations:
 
-* the norm on `E` is multiplicative for the action, `‖r • e‖ = ‖r‖ * ‖e‖` (`NormSMulClass`), and
-  `E` has a vector of nonzero norm. Mathlib's `ContinuousMap.norm_smul_const` then computes
-  `‖g • const X e‖ = ‖g‖ * ‖e‖`, and every constant function of positive norm attains the
-  operator norm (`ContinuousMap.norm_smulCLM_apply_const_div_norm_const`);
-* `E = R` and `‖1‖ = 1` (`NormOneClass`), with the witness `e = 1`. The image of the constant
-  function `1` has norm equal to the operator norm (`ContinuousMap.norm_smulCLM_apply_one`), and
-  on a nonempty domain `1` has norm one, so it attains the operator norm.
-  Multiplicativity of the norm of `R` is not required.
+* the norm on $`E` is multiplicative for the action, $`\|r \cdot e\| = \|r\| \cdot \|e\|`
+  ({name}`NormSMulClass`), and $`E` has a vector of nonzero norm. Mathlib's
+  {name}`ContinuousMap.norm_smul_const` then computes
+  $`\|g \cdot \operatorname{const}(X, e)\| = \|g\| \cdot \|e\|`, and every constant function of
+  positive norm attains the operator norm
+  ({forward}`ContinuousMap.norm_smulCLM_apply_const_div_norm_const`);
+* $`E = R` and $`\|1\| = 1` ({name}`NormOneClass`), with the witness $`e = 1`. The image of the
+  constant function $`1` has norm equal to the operator norm
+  ({forward}`ContinuousMap.norm_smulCLM_apply_one`), and on a nonempty domain $`1` has norm one, so
+  it attains the operator norm. Multiplicativity of the norm of $`R` is not required.
 
-Through `ContinuousLinearMap.ringOpNorm_le_iff_lipschitzWith`, these give exact criteria for the
-multiplier to be `K`-Lipschitz. The zero module is allowed in the bound, and the domain may be
+Through {name}`ContinuousLinearMap.ringOpNorm_le_iff_lipschitzWith`, these give exact criteria for
+the multiplier to be $`K`-Lipschitz. The zero module is allowed in the bound, and the domain may be
 empty throughout; a constant function of positive norm forces it to be nonempty.
 -/
 
@@ -62,7 +67,7 @@ noncomputable def smulCLM (g : C(X, R)) : C(X, E) →L[R] C(X, E) :=
 @[simp]
 theorem smulCLM_apply (g : C(X, R)) (f : C(X, E)) : g.smulCLM f = g • f := (rfl)
 
-/-- The multiplier by `g` is bounded by the sup norm of `g`. -/
+/-- The multiplier by {lean}`g` is bounded by the sup norm of {lean}`g`. -/
 theorem norm_smulCLM_apply_le (g : C(X, R)) (f : C(X, E)) : ‖g.smulCLM f‖ ≤ ‖g‖ * ‖f‖ := by
   rw [smulCLM_apply]
   exact norm_smul_le g f
@@ -92,8 +97,8 @@ theorem lipschitzWith_smulCLM_of_norm_le (g : C(X, R)) {K : NNReal} (h : ‖g‖
     LipschitzWith K (g.smulCLM (E := E)) :=
   (lipschitzWith_smul g).weaken h
 
-/-- The multiplier by `g` has operator norm exactly `‖g‖` as soon as some vector `e` of positive
-norm satisfies `‖g‖ * ‖e‖ ≤ ‖g • const X e‖`. -/
+/-- The multiplier by {lean}`g` has operator norm exactly $`\|g\|` as soon as some vector {lean}`e`
+of positive norm satisfies {lean}`‖g‖ * ‖e‖ ≤ ‖g • const X e‖`. -/
 theorem ringOpNorm_smulCLM_of_le_norm_smul_const (g : C(X, R)) {e : E} (he : 0 < ‖e‖)
     (h : ‖g‖ * ‖e‖ ≤ ‖g • const X e‖) : (g.smulCLM (E := E)).ringOpNorm = ‖g‖ := by
   refine ContinuousLinearMap.ringOpNorm_eq_of_bounds (norm_nonneg g)
@@ -111,8 +116,9 @@ section NormSMulClass
 
 variable [NormSMulClass R E]
 
-/-- If the norm of `E` is multiplicative for the action, `‖r • e‖ = ‖r‖ * ‖e‖`, and some vector
-has nonzero norm, then the multiplier has norm exactly the sup norm of its scalar function. -/
+/-- If the norm of {lean}`E` is multiplicative for the action, $`\|r \cdot e\| = \|r\| \cdot \|e\|`,
+and some vector has nonzero norm, then the multiplier has norm exactly the sup norm of its scalar
+function. -/
 @[simp↓]
 theorem ringOpNorm_smulCLM [NontrivialTopology E] (g : C(X, R)) :
     (g.smulCLM (E := E)).ringOpNorm = ‖g‖ := by
@@ -120,7 +126,7 @@ theorem ringOpNorm_smulCLM [NontrivialTopology E] (g : C(X, R)) :
   exact ringOpNorm_smulCLM_of_le_norm_smul_const g ((norm_nonneg e).lt_of_ne' he)
     (norm_smul_const g e).ge
 
-/-- If the norm of `E` is multiplicative for the action, every constant function of positive
+/-- If the norm of {lean}`E` is multiplicative for the action, every constant function of positive
 norm attains the operator norm of a multiplier. -/
 theorem norm_smulCLM_apply_const_div_norm_const (g : C(X, R)) {e : E} (he : 0 < ‖const X e‖) :
     ‖g.smulCLM (const X e)‖ / ‖const X e‖ = (g.smulCLM (E := E)).ringOpNorm := by
@@ -135,8 +141,9 @@ theorem norm_smulCLM_apply_const_div_norm_const (g : C(X, R)) {e : E} (he : 0 < 
   rw [smulCLM_apply, norm_smul_const, mul_div_cancel_right₀ _ he.ne',
     ringOpNorm_smulCLM_of_le_norm_smul_const g he (norm_smul_const g e).ge]
 
-/-- If the norm of `E` is multiplicative for the action and some vector has nonzero norm, the
-multiplier is `K`-Lipschitz exactly when the scalar function has sup norm at most `K`. -/
+/-- If the norm of {lean}`E` is multiplicative for the action and some vector has nonzero norm, the
+multiplier is {lean}`K`-Lipschitz exactly when the scalar function has sup norm at most {lean}`K`.
+-/
 theorem lipschitzWith_smulCLM_iff [NontrivialTopology E] (g : C(X, R)) {K : NNReal} :
     LipschitzWith K (g.smulCLM (E := E)) ↔ ‖g‖ ≤ K := by
   rw [← ringOpNorm_smulCLM (E := E) g]
@@ -157,15 +164,15 @@ theorem ringOpNorm_smulCLM_self (g : C(X, R)) : (g.smulCLM (E := R)).ringOpNorm 
   have hg : g • const X (1 : R) = g := by ext x; simp
   rw [hg, norm_one, mul_one]
 
-/-- On a scalar ring with norm-one identity, the image of the constant function `1` under a
-multiplier has norm equal to the operator norm. On a nonempty domain `‖1‖ = 1` (`norm_one`), so
-the constant `1` attains the operator norm. -/
+/-- On a scalar ring with norm-one identity, the image of the constant function $`1` under a
+multiplier has norm equal to the operator norm. On a nonempty domain $`\|1\| = 1`
+({name}`norm_one`), so the constant $`1` attains the operator norm. -/
 theorem norm_smulCLM_apply_one (g : C(X, R)) :
     ‖g.smulCLM (1 : C(X, R))‖ = (g.smulCLM (E := R)).ringOpNorm := by
   rw [ringOpNorm_smulCLM_self, smulCLM_apply, smul_eq_mul, mul_one]
 
-/-- On a scalar ring with norm-one identity, the multiplier is `K`-Lipschitz exactly when its
-function has sup norm at most `K`. -/
+/-- On a scalar ring with norm-one identity, the multiplier is {lean}`K`-Lipschitz exactly when its
+function has sup norm at most {lean}`K`. -/
 theorem lipschitzWith_smulCLM_self_iff (g : C(X, R)) {K : NNReal} :
     LipschitzWith K (g.smulCLM (E := R)) ↔ ‖g‖ ≤ K := by
   rw [← ringOpNorm_smulCLM_self g]

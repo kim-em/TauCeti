@@ -10,47 +10,54 @@ public import TauCeti.Topology.Homotopy.LoopSpaceFibration
 public import TauCeti.Topology.Homotopy.Path
 public import TauCeti.Topology.PathComponent
 public import TauCeti.Topology.PathSpace.Moore.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractible loops of a covering space
 
-Let `p : E → B` be a covering map and `e : E`. The loop map `γ ↦ p ∘ γ` sends the space `Ω₀E` of
-contractible loops at `e`, the path component of the constant loop in `Ω E e`, homeomorphically
-onto the space `Ω₀B` of contractible loops at `p e`
-(`IsCoveringMap.pathComponentLoopSpaceHomeomorph`). It is injective by unique path lifting. Its
-inverse lifts a contractible loop `δ` from `e`: the lifts, taken all at once by homotopy lifting
-over the path-connected space `Ω₀B`, depend continuously on `δ`, and their end points lie in the
-discrete fibre over `p e`, so they all end where the lift of the constant loop does, at `e`.
+Let $`p : E \to B` be a covering map and $`e : E`. The loop map $`\gamma \mapsto p \circ \gamma`
+sends the space $`\Omega_0E` of contractible loops at $`e`, the path component of the constant loop
+in $`\Omega E e`, homeomorphically onto the space $`\Omega_0B` of contractible loops at $`p(e)`
+({forward}`IsCoveringMap.pathComponentLoopSpaceHomeomorph`). It is injective by unique path lifting.
+Its inverse lifts a contractible loop $`\delta` from $`e`: the lifts, taken all at once by homotopy
+lifting over the path-connected space $`\Omega_0B`, depend continuously on $`\delta`, and their end
+points lie in the discrete fibre over $`p(e)`, so they all end where the lift of the constant loop
+does, at $`e`.
 
-When `Ω E e` is path connected, for instance when `E` is simply connected, every loop at `e` is
-contractible, so `Ω E e = Ω₀E` and the loop map identifies `Ω E e` with `Ω₀B`
-(`IsCoveringMap.loopSpaceHomeomorph`). So `Ω₀B` is contractible when `Ω E e` is
-(`IsCoveringMap.contractibleSpace_pathComponent_refl`), for instance when `E` is a real vector
-space and `B` a torus. For the universal cover `Sⁿ → ℝPⁿ`, `n ≥ 2`, this says
-that the contractible loops of `ℝPⁿ` are the loop space of `Sⁿ`; the mod-two vanishing theorem
-applied to `Ω₀ℝPⁿ` in the proof of Theorem C of Barraud–Damian–Humilière–Oancea sees the homology
-of `ΩSⁿ`. The loop map is not onto all of `Ω B (p e)` in general: a loop whose lift from `e` does
-not close up has no preimage.
+When $`\Omega E e` is path connected, for instance when $`E` is simply connected, every loop at $`e`
+is contractible, so $`\Omega E e = \Omega_0E` and the loop map identifies $`\Omega E e` with
+$`\Omega_0B` ({forward}`IsCoveringMap.loopSpaceHomeomorph`). So $`\Omega_0B` is contractible when
+$`\Omega E e` is ({forward}`IsCoveringMap.contractibleSpace_pathComponent_refl`), for instance when
+$`E` is a real vector space and $`B` a torus. For the universal cover $`S^n \to \mathbb{R}P^n`,
+$`n \ge 2`, this says that the contractible loops of $`\mathbb{R}P^n` are the loop space of $`S^n`;
+the mod-two vanishing theorem applied to $`\Omega_0\mathbb{R}P^n` in the proof of Theorem C of
+Barraud–Damian–Humilière–Oancea sees the homology of $`\Omega S^n`. The loop map is not onto all of
+$`\Omega B (p(e))` in general: a loop whose lift from $`e` does not close up has no preimage.
 
-The same holds for the Moore loops: the Moore loop map is a homeomorphism from the path component
-of the unit of `MooreLoopSpace E e` onto that of `MooreLoopSpace B (p e)`
-(`IsCoveringMap.pathComponentMooreLoopSpaceHomeomorph`), its inverse lifting a Moore loop through
-the lifting function `IsCoveringMap.mooreLiftingFunction`, and when `MooreLoopSpace E e` is path
-connected it identifies all of it with that component (`IsCoveringMap.mooreLoopSpaceHomeomorph`).
+The same holds for the Moore loops: the Moore loop map is a homeomorphism from the path component of
+the unit of the Moore loop space {name}`TauCeti.MooreLoopSpace` of $`E` at $`e` onto that of the
+Moore loop space of $`B` at $`p(e)`
+({forward}`IsCoveringMap.pathComponentMooreLoopSpaceHomeomorph`), its inverse lifting a Moore loop
+through the lifting function {name}`IsCoveringMap.mooreLiftingFunction`, and when the Moore loop
+space of $`E` at $`e` is path connected it identifies all of it with that component
+({forward}`IsCoveringMap.mooreLoopSpaceHomeomorph`).
 
 ## Main results
 
-* `IsCoveringMap.pathComponentLoopSpaceHomeomorph`: the loop map of a covering map is a
-  homeomorphism `Ω₀E ≃ₜ Ω₀B` of contractible loops.
-* `IsCoveringMap.loopSpaceHomeomorph`: if `Ω E e` is path connected, the loop map is a
-  homeomorphism `Ω E e ≃ₜ Ω₀B`.
-* `IsCoveringMap.contractibleSpace_pathComponent_refl`: if `Ω E e` is contractible, so is `Ω₀B`.
-* `IsCoveringMap.pathComponentMooreLoopSpaceHomeomorph`,
-  `IsCoveringMap.mooreLoopSpaceHomeomorph`: the same for the Moore loops.
+* {forward}`IsCoveringMap.pathComponentLoopSpaceHomeomorph`: the loop map of a covering map is a
+  homeomorphism $`\Omega_0E \simeq_t \Omega_0B` of contractible loops.
+* {forward}`IsCoveringMap.loopSpaceHomeomorph`: if $`\Omega E e` is path connected, the loop map is
+  a homeomorphism $`\Omega E e \simeq_t \Omega_0B`.
+* {forward}`IsCoveringMap.contractibleSpace_pathComponent_refl`: if $`\Omega E e` is contractible,
+  so is $`\Omega_0B`.
+* {forward}`IsCoveringMap.pathComponentMooreLoopSpaceHomeomorph`,
+  {forward}`IsCoveringMap.mooreLoopSpaceHomeomorph`: the same for the Moore loops.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.30 and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.30 and
   Proposition 4.1.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, proof of Theorem 5.15.
@@ -75,11 +82,11 @@ variable {p : E → B} (hp : IsCoveringMap p) (e : E)
 
 include hp
 
-/-- The contractible loops at `p e` as a homotopy of paths, parametrized by the loop. -/
+/-- The contractible loops at {lean}`p e` as a homotopy of paths, parametrized by the loop. -/
 private def evalHomotopy : C(I × pathComponent (Path.refl (p e)), B) :=
   ⟨fun q ↦ (q.2 : Ω B (p e)) q.1, by fun_prop⟩
 
-/-- The lifts from `e` of all contractible loops at `p e`. -/
+/-- The lifts from {lean}`e` of all contractible loops at {lean}`p e`. -/
 private def liftFamily : C(I × pathComponent (Path.refl (p e)), E) :=
   hp.liftHomotopy (evalHomotopy e) (.const _ e) fun δ ↦ by simp [evalHomotopy]
 
@@ -92,8 +99,8 @@ private theorem liftFamily_zero (δ : pathComponent (Path.refl (p e))) :
   hp.liftHomotopy_zero _ _ _ δ
 
 /-- The lift of a contractible loop closes up: the end points of the lifts lie in the fibre over
-`p e` and vary continuously over the path-connected space of contractible loops, so they agree
-with the end point `e` of the lift of the constant loop. -/
+{lean}`p e` and vary continuously over the path-connected space of contractible loops, so they agree
+with the end point {lean}`e` of the lift of the constant loop. -/
 private theorem liftFamily_one (δ : pathComponent (Path.refl (p e))) :
     liftFamily hp e (1, δ) = e := by
   rw [hp.const_of_comp (g := fun δ ↦ liftFamily hp e (1, δ)) (by fun_prop)
@@ -103,7 +110,7 @@ private theorem liftFamily_one (δ : pathComponent (Path.refl (p e))) :
     mem_pathComponent_self _⟩)) (by fun_prop) (fun t t' ↦ by simp [apply_liftFamily]) 1 0,
     liftFamily_zero]
 
-/-- The lift from `e` of a contractible loop at `p e`, as a loop at `e`. -/
+/-- The lift from {lean}`e` of a contractible loop at {lean}`p e`, as a loop at {lean}`e`. -/
 private def liftLoop (δ : pathComponent (Path.refl (p e))) : Ω E e where
   toFun t := liftFamily hp e (t, δ)
   continuous_toFun := by fun_prop
@@ -117,7 +124,8 @@ private theorem map_liftLoop (δ : pathComponent (Path.refl (p e))) :
     (liftLoop hp e δ).map hp.continuous = δ :=
   Path.ext <| funext fun t ↦ apply_liftFamily hp e (t, δ)
 
-/-- A loop at `e` is the lift of its image: both lie over the same loop and start at `e`. -/
+/-- A loop at {lean}`e` is the lift of its image: both lie over the same loop and start at
+{lean}`e`. -/
 private theorem liftLoop_map (γ : Ω E e)
     (hγ : γ.map hp.continuous ∈ pathComponent (Path.refl (p e))) :
     liftLoop hp e ⟨γ.map hp.continuous, hγ⟩ = γ :=
@@ -137,9 +145,10 @@ private theorem liftLoop_mem_pathComponent (δ : pathComponent (Path.refl (p e))
   simp only [Path.map_refl] at hrefl
   rwa [hrefl] at h
 
-/-- **The contractible loops of a covering space**: for a covering map `p : E → B`, the loop map
-`γ ↦ p ∘ γ` is a homeomorphism from the path component of the constant loop in `Ω E e` onto the
-path component of the constant loop in `Ω B (p e)`. Its inverse lifts a loop from `e`. -/
+/-- *The contractible loops of a covering space*: for a covering map $`p : E \to B`, the loop map
+$`\gamma \mapsto p \circ \gamma` is a homeomorphism from the path component of the constant loop in
+{lean}`Ω E e` onto the path component of the constant loop in {lean}`Ω B (p e)`. Its inverse lifts a
+loop from {lean}`e`. -/
 def pathComponentLoopSpaceHomeomorph :
     pathComponent (Path.refl e) ≃ₜ pathComponent (Path.refl (p e)) where
   toFun γ := ⟨(γ : Ω E e).map hp.continuous,
@@ -158,16 +167,16 @@ theorem coe_pathComponentLoopSpaceHomeomorph_apply (γ : pathComponent (Path.ref
     (hp.pathComponentLoopSpaceHomeomorph e γ : Ω B (p e)) = (γ : Ω E e).map hp.continuous :=
   (rfl)
 
-/-- The inverse of `pathComponentLoopSpaceHomeomorph` lifts a loop: the lift lies over it. -/
+/-- The inverse of {name}`pathComponentLoopSpaceHomeomorph` lifts a loop: the lift lies over it. -/
 @[simp]
 theorem map_coe_pathComponentLoopSpaceHomeomorph_symm_apply
     (δ : pathComponent (Path.refl (p e))) :
     ((hp.pathComponentLoopSpaceHomeomorph e).symm δ : Ω E e).map hp.continuous = δ :=
   map_liftLoop hp e δ
 
-/-- **The loop space of a covering space with path-connected loop space**: if `Ω E e` is path
-connected, as when `E` is simply connected, the loop map of a covering map `p : E → B` is a
-homeomorphism from `Ω E e` onto the space of contractible loops at `p e`. -/
+/-- *The loop space of a covering space with path-connected loop space*: if {lean}`Ω E e` is path
+connected, as when {lean}`E` is simply connected, the loop map of a covering map $`p : E \to B` is a
+homeomorphism from {lean}`Ω E e` onto the space of contractible loops at {lean}`p e`. -/
 def loopSpaceHomeomorph [PathConnectedSpace (Ω E e)] :
     Ω E e ≃ₜ pathComponent (Path.refl (p e)) :=
   (Homeomorph.pathComponentOfPathConnectedSpace (Path.refl e)).trans <|
@@ -178,16 +187,16 @@ theorem coe_loopSpaceHomeomorph_apply [PathConnectedSpace (Ω E e)] (γ : Ω E e
     (hp.loopSpaceHomeomorph e γ : Ω B (p e)) = γ.map hp.continuous := by
   simp [loopSpaceHomeomorph]
 
-/-- The inverse of `loopSpaceHomeomorph` lifts a loop: the lift lies over it. -/
+/-- The inverse of {name}`loopSpaceHomeomorph` lifts a loop: the lift lies over it. -/
 @[simp]
 theorem map_loopSpaceHomeomorph_symm_apply [PathConnectedSpace (Ω E e)]
     (δ : pathComponent (Path.refl (p e))) :
     ((hp.loopSpaceHomeomorph e).symm δ).map hp.continuous = δ := by
   simp [loopSpaceHomeomorph]
 
-/-- **The contractible loops of a space covered by a space with contractible loops are
-contractible.** If `Ω E e` is contractible, as for a real topological vector space `E`, then so is
-the space `Ω₀B` of contractible loops at `p e`, the path component of the constant loop. -/
+/-- *The contractible loops of a space covered by a space with contractible loops are contractible.*
+If {lean}`Ω E e` is contractible, as for a real topological vector space {lean}`E`, then so is the
+space $`\Omega_0B` of contractible loops at {lean}`p e`, the path component of the constant loop. -/
 theorem contractibleSpace_pathComponent_refl [ContractibleSpace (Ω E e)] :
     ContractibleSpace (pathComponent (Path.refl (p e))) :=
   (hp.loopSpaceHomeomorph e).symm.contractibleSpace
@@ -202,7 +211,7 @@ variable {p : C(E, B)} (hp : IsCoveringMap p) (e : E)
 
 include hp
 
-/-- The lifts from `e` of the contractible Moore loops at `p e`, as Moore paths. -/
+/-- The lifts from {lean}`e` of the contractible Moore loops at {lean}`p e`, as Moore paths. -/
 private def mooreLiftPath (δ : pathComponent (1 : MooreLoopSpace B (p e))) : MoorePath E :=
   hp.mooreLiftingFunction.lift e (δ : MooreLoopSpace B (p e)).toMoorePath (by simp)
 
@@ -210,7 +219,7 @@ private theorem continuous_mooreLiftPath : Continuous (mooreLiftPath hp e) :=
   hp.mooreLiftingFunction.continuous_lift continuous_const
     (MooreLoopSpace.continuous_toMoorePath.comp continuous_subtypeVal) fun _ ↦ by simp
 
-/-- The lift of a contractible Moore loop closes up, by the argument of `liftFamily_one`. -/
+/-- The lift of a contractible Moore loop closes up, by the argument of {name}`liftFamily_one`. -/
 private theorem target_mooreLiftPath (δ : pathComponent (1 : MooreLoopSpace B (p e))) :
     (mooreLiftPath hp e δ).target = e := by
   rw [hp.const_of_comp (g := fun δ ↦ (mooreLiftPath hp e δ).target)
@@ -218,7 +227,8 @@ private theorem target_mooreLiftPath (δ : pathComponent (1 : MooreLoopSpace B (
     (fun δ δ' ↦ by simp [mooreLiftPath]) δ ⟨1, mem_pathComponent_self _⟩]
   simp [mooreLiftPath]
 
-/-- The lift from `e` of a contractible Moore loop at `p e`, as a Moore loop at `e`. -/
+/-- The lift from {lean}`e` of a contractible Moore loop at {lean}`p e`, as a Moore loop at
+{lean}`e`. -/
 private def mooreLiftLoop (δ : pathComponent (1 : MooreLoopSpace B (p e))) :
     MooreLoopSpace E e :=
   ⟨mooreLiftPath hp e δ, by simp [mooreLiftPath], target_mooreLiftPath hp e δ⟩
@@ -246,10 +256,10 @@ private theorem mooreLiftLoop_mem_pathComponent (δ : pathComponent (1 : MooreLo
   simp only [map_one] at hone
   rwa [hone] at h
 
-/-- **The contractible Moore loops of a covering space**: for a covering map `p : E → B`, the
-Moore loop map is a homeomorphism from the path component of the unit in `MooreLoopSpace E e` onto
-the path component of the unit in `MooreLoopSpace B (p e)`. Its inverse lifts a Moore loop from
-`e`. -/
+/-- *The contractible Moore loops of a covering space*: for a covering map $`p : E \to B`, the Moore
+loop map is a homeomorphism from the path component of the unit in {lean}`MooreLoopSpace E e` onto
+the path component of the unit in {lean}`MooreLoopSpace B (p e)`. Its inverse lifts a Moore loop
+from {lean}`e`. -/
 def pathComponentMooreLoopSpaceHomeomorph :
     pathComponent (1 : MooreLoopSpace E e) ≃ₜ pathComponent (1 : MooreLoopSpace B (p e)) where
   toFun γ := ⟨MooreLoopSpace.map p rfl γ,
@@ -270,8 +280,8 @@ theorem coe_pathComponentMooreLoopSpaceHomeomorph_apply
       MooreLoopSpace.map p rfl γ :=
   (rfl)
 
-/-- The inverse of `pathComponentMooreLoopSpaceHomeomorph` lifts a Moore loop: the lift lies over
-it. -/
+/-- The inverse of {name}`pathComponentMooreLoopSpaceHomeomorph` lifts a Moore loop: the lift lies
+over it. -/
 @[simp]
 theorem map_coe_pathComponentMooreLoopSpaceHomeomorph_symm_apply
     (δ : pathComponent (1 : MooreLoopSpace B (p e))) :
@@ -279,10 +289,10 @@ theorem map_coe_pathComponentMooreLoopSpaceHomeomorph_symm_apply
       MooreLoopSpace E e) = δ :=
   map_mooreLiftLoop hp e δ
 
-/-- **The Moore loop space of a covering space with path-connected Moore loop space**: if
-`MooreLoopSpace E e` is path connected, as when `E` is simply connected, the Moore loop map of a
-covering map `p : E → B` is a homeomorphism from `MooreLoopSpace E e` onto the space of contractible
-Moore loops at `p e`. -/
+/-- *The Moore loop space of a covering space with path-connected Moore loop space*: if
+{lean}`MooreLoopSpace E e` is path connected, as when {lean}`E` is simply connected, the Moore loop
+map of a covering map $`p : E \to B` is a homeomorphism from {lean}`MooreLoopSpace E e` onto the
+space of contractible Moore loops at {lean}`p e`. -/
 def mooreLoopSpaceHomeomorph [PathConnectedSpace (MooreLoopSpace E e)] :
     MooreLoopSpace E e ≃ₜ pathComponent (1 : MooreLoopSpace B (p e)) :=
   (Homeomorph.pathComponentOfPathConnectedSpace (1 : MooreLoopSpace E e)).trans <|
@@ -295,7 +305,7 @@ theorem coe_mooreLoopSpaceHomeomorph_apply [PathConnectedSpace (MooreLoopSpace E
       MooreLoopSpace.map p rfl γ := by
   simp [mooreLoopSpaceHomeomorph]
 
-/-- The inverse of `mooreLoopSpaceHomeomorph` lifts a Moore loop: the lift lies over it. -/
+/-- The inverse of {name}`mooreLoopSpaceHomeomorph` lifts a Moore loop: the lift lies over it. -/
 @[simp]
 theorem map_mooreLoopSpaceHomeomorph_symm_apply [PathConnectedSpace (MooreLoopSpace E e)]
     (δ : pathComponent (1 : MooreLoopSpace B (p e))) :

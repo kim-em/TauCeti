@@ -9,35 +9,50 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Action
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Topology.Homotopy.Path
 import TauCeti.Topology.Algebra.InfiniteSum.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong-coordinate Milnor join of a topological space or group
 
-Following Milnor (*Construction of universal bundles, II*, §2) and tom Dieck (*Algebraic Topology*,
-§14.4.3), `TauCeti.MilnorTotalSpace G` is a distinct type copy of `universalGSpace G` carrying the
-*strong coordinate topology*: the coarsest topology making every weight `t_i : EG → ℝ` continuous
-and every vertex label `g_i : U_i → G` continuous on `U_i = {p | 0 < t_i p}`, avoiding diamonds
-with the weak simplicial topology and left group action on `universalGSpace G`.
+Following Milnor (_Construction of universal bundles, II_, §2) and tom Dieck (_Algebraic Topology_,
+§14.4.3), {forward_lean}`TauCeti.MilnorTotalSpace G` is a distinct type copy of
+{forward_lean (ns := TauCeti.MilnorTotalSpace)}`universalGSpace G` carrying the _strong coordinate
+topology_: the coarsest topology making every weight $`t_i : EG \to \mathbb{R}` continuous and every
+vertex label $`g_i : U_i \to G` continuous on $`U_i = \{p \mid 0 < t_i(p)\}`, avoiding diamonds with
+the weak simplicial topology and left group action on
+{forward_lean (ns := TauCeti.MilnorTotalSpace)}`universalGSpace G`.
 
 ## Main definitions and results
 
-* `TauCeti.MilnorTotalSpace`, `weight`, `coordSet`, `label`, `ofFinsetCoord`, `map`,
-  `continuous_iff`, `coneAtFreshIndexHomotopy`, `weight_coneAtFreshIndexHomotopy`,
-  `label_coneAtFreshIndexHomotopy_self`, `label_coneAtFreshIndexHomotopy_of_ne`,
-  `instT2Space`: strong-topology join,
-  coordinates `(t_i, g_i)`, finite-support coordinate constructor, universal continuity criterion,
+* {forward}`TauCeti.MilnorTotalSpace`, {forward (full := TauCeti.MilnorTotalSpace.weight)}`weight`,
+  {forward (full := TauCeti.MilnorTotalSpace.coordSet)}`coordSet`,
+  {forward (full := TauCeti.MilnorTotalSpace.label)}`label`,
+  {forward (full := TauCeti.MilnorTotalSpace.ofFinsetCoord)}`ofFinsetCoord`,
+  {forward (full := TauCeti.MilnorTotalSpace.map)}`map`,
+  {forward (full := TauCeti.MilnorTotalSpace.continuous_iff)}`continuous_iff`,
+  {forward (full := TauCeti.MilnorTotalSpace.coneAtFreshIndexHomotopy)}`coneAtFreshIndexHomotopy`,
+  {forward (full := TauCeti.MilnorTotalSpace.weight_coneAtFreshIndexHomotopy)}`weight_coneAtFreshIndexHomotopy`,
+  {forward (full := TauCeti.MilnorTotalSpace.label_coneAtFreshIndexHomotopy_self)}`label_coneAtFreshIndexHomotopy_self`,
+  {forward (full := TauCeti.MilnorTotalSpace.label_coneAtFreshIndexHomotopy_of_ne)}`label_coneAtFreshIndexHomotopy_of_ne`,
+  {forward (full := TauCeti.MilnorTotalSpace.instT2Space)}`instT2Space`: strong-topology join,
+  coordinates $`(t_i, g_i)`, finite-support coordinate constructor, universal continuity criterion,
   fresh-index cone homotopy, and Hausdorffness.
-* `TauCeti.MilnorTotalSpace.instContinuousSMul`, `instIsCancelSMulOp`,
-  `TauCeti.weakToMilnorTotalSpace`, `MilnorTotalSpace.map_basepoint`,
-  `MilnorTotalSpace.map_op_smul`,
-  `ContinuousMonoidHom.milnorTotalSpaceMap_comp_weakToMilnorTotalSpace`: joint continuity and
-  freeness of the right `Gᵐᵒᵖ`-action, label-inversion dictionary
-  (`g⁻¹ • x ↦ weakToMilnorTotalSpace G x · g`), and homomorphism naturality.
+* {forward}`TauCeti.MilnorTotalSpace.instContinuousSMul`,
+  {forward (full := TauCeti.MilnorTotalSpace.instIsCancelSMulOp)}`instIsCancelSMulOp`,
+  {forward}`TauCeti.weakToMilnorTotalSpace`,
+  {forward (full := TauCeti.MilnorTotalSpace.map_basepoint)}`MilnorTotalSpace.map_basepoint`,
+  {forward (full := TauCeti.MilnorTotalSpace.map_op_smul)}`MilnorTotalSpace.map_op_smul`,
+  {forward}`ContinuousMonoidHom.milnorTotalSpaceMap_comp_weakToMilnorTotalSpace`: joint continuity
+  and freeness of the right $`G^{mop}`-action, label-inversion dictionary
+  ($`g^{-1} \bullet x \mapsto \operatorname{weakToMilnorTotalSpace}(G, x) \cdot g`), and
+  homomorphism naturality.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. (2) 63 (1956), 430–436, §§2–3.
-* T. tom Dieck, *Algebraic Topology*, EMS Textbooks in Mathematics, 2008, §14.4.3.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. (2) 63 (1956), 430–436, §§2–3.
+* T. tom Dieck, _Algebraic Topology_, EMS Textbooks in Mathematics, 2008, §14.4.3.
 -/
 
 public section
@@ -50,12 +65,12 @@ universe u v w
 
 namespace TauCeti
 
-/-- Milnor's countable join of copies of `G`, realized as a distinct type copy of
-`universalGSpace G` carrying the strong coordinate topology and right label action. -/
+/-- Milnor's countable join of copies of {lean}`G`, realized as a distinct type copy of
+{lean}`universalGSpace G` carrying the strong coordinate topology and right label action. -/
 @[ext] structure MilnorTotalSpace (G : Type u) where
-  /-- View a point of the simplicial countable join as a point of `MilnorTotalSpace G`. -/
+  /-- View a point of the simplicial countable join as a point of {lean}`MilnorTotalSpace G`. -/
   ofRealization ::
-  /-- The underlying point of the simplicial countable join `universalGSpace G`. -/
+  /-- The underlying point of the simplicial countable join {lean}`universalGSpace G`. -/
   toRealization : universalGSpace G
 
 namespace MilnorTotalSpace
@@ -64,7 +79,7 @@ section Coordinates
 
 variable {G : Type u}
 
-/-- The carrier equivalence between `MilnorTotalSpace G` and `universalGSpace G`. -/
+/-- The carrier equivalence between {lean}`MilnorTotalSpace G` and {lean}`universalGSpace G`. -/
 def equivRealization (G : Type u) : MilnorTotalSpace G ≃ universalGSpace G :=
   ⟨toRealization, ofRealization, fun _ ↦ rfl, fun _ ↦ rfl⟩
 
@@ -73,7 +88,7 @@ def equivRealization (G : Type u) : MilnorTotalSpace G ≃ universalGSpace G :=
 @[simp] theorem equivRealization_symm_apply (x : universalGSpace G) :
     (equivRealization G).symm x = ofRealization x := (rfl)
 
-/-- Underlying finitely supported barycentric coordinate vector on `Σ _ : ℕ, G`. -/
+/-- Underlying finitely supported barycentric coordinate vector on {lean}`Σ _ : ℕ, G`. -/
 def val (p : MilnorTotalSpace G) : (Σ _ : ℕ, G) →₀ ℝ := p.toRealization.val
 
 @[simp] theorem val_ofRealization (x : universalGSpace G) : (ofRealization x).val = x.val := (rfl)
@@ -89,7 +104,8 @@ theorem support_val_injOn_fst (p : MilnorTotalSpace G) :
     InjOn Sigma.fst (p.val.support : Set (Σ _ : ℕ, G)) :=
   realization_support_injOn_fst p.toRealization
 
-/-- The vertex of `MilnorTotalSpace G` concentrated at index `i` with label `a`. -/
+/-- The vertex of {lean}`MilnorTotalSpace G` concentrated at index {lean}`i` with label {lean}`a`.
+-/
 def vertex (i : ℕ) (a : G) : MilnorTotalSpace G :=
   ofRealization ((indexedJoin fun _ : ℕ ↦ G).vertex ⟨i, a⟩)
 
@@ -99,7 +115,7 @@ def vertex (i : ℕ) (a : G) : MilnorTotalSpace G :=
   let _ : DecidableEq (Σ _ : ℕ, G) := Classical.decEq _
   exact AbstractSimplicialComplex.vertex_val (indexedJoin fun _ : ℕ ↦ G) (⟨i, a⟩ : Σ _ : ℕ, G)
 
-/-- The distinguished base point of `MilnorTotalSpace G` at index `0` and label `1`. -/
+/-- The distinguished base point of {lean}`MilnorTotalSpace G` at index $`0` and label $`1`. -/
 def basepoint (G : Type u) [One G] : MilnorTotalSpace G := vertex 0 1
 
 @[simp] theorem val_basepoint (G : Type u) [One G] : (basepoint G).val = Finsupp.single ⟨0, 1⟩ 1 :=
@@ -123,7 +139,7 @@ theorem nonempty_of_milnorTotalSpace (p : MilnorTotalSpace G) : Nonempty G := by
 
 private def weightFinsupp (p : MilnorTotalSpace G) : ℕ →₀ ℝ := Finsupp.mapDomain Sigma.fst p.val
 
-/-- The `i`-th barycentric weight `t_i(p)` of a point in `MilnorTotalSpace G`. -/
+/-- The {lean}`i`-th barycentric weight $`t_i(p)` of a point in {lean}`MilnorTotalSpace G`. -/
 def weight (i : ℕ) (p : MilnorTotalSpace G) : ℝ := p.weightFinsupp i
 
 theorem weight_def (i : ℕ) (p : MilnorTotalSpace G) :
@@ -156,7 +172,7 @@ theorem weight_pos_iff {i : ℕ} {p : MilnorTotalSpace G} :
     ⟨a, lt_of_le_of_ne (p.val_nonneg ⟨i, a⟩) ha.symm⟩,
    fun ⟨_, ha⟩ ↦ (weight_eq_val_of_ne_zero ha.ne').symm ▸ ha⟩
 
-/-- The open star `U_i = {p | 0 < t_i(p)}` of points with positive `i`-th weight. -/
+/-- The open star $`U_i = \{p \mid 0 < t_i(p)\}` of points with positive {lean}`i`-th weight. -/
 def coordSet (G : Type u) (i : ℕ) : Set (MilnorTotalSpace G) := {p | 0 < weight i p}
 
 @[simp] theorem mem_coordSet_iff {i : ℕ} {p : MilnorTotalSpace G} :
@@ -190,8 +206,8 @@ theorem exists_weight_pos (p : MilnorTotalSpace G) : ∃ i, 0 < weight i p :=
 @[simp] theorem iUnion_coordSet (G : Type u) : ⋃ i, coordSet G i = univ :=
   eq_univ_of_forall fun p ↦ mem_iUnion.mpr (exists_weight_pos p)
 
-/-- The `i`-th vertex label `g_i(p)` of `p : MilnorTotalSpace G`; uniquely determined when
-`0 < weight i p`, and an arbitrary choice when `weight i p = 0`. -/
+/-- The {lean}`i`-th vertex label $`g_i(p)` of {lean}`p : MilnorTotalSpace G`; uniquely determined
+when {lean}`0 < weight i p`, and an arbitrary choice when {lean}`weight i p = 0`. -/
 def label (i : ℕ) (p : MilnorTotalSpace G) : G := by
   classical
   exact if h : ∃ a : G, p.val ⟨i, a⟩ ≠ 0 then h.choose else (nonempty_of_milnorTotalSpace p).some
@@ -248,7 +264,7 @@ private def relabelSimplicialMap {X : Type u} {Y : Type v} (f : X → Y) :=
   indexedJoinMap (A := fun _ : ℕ ↦ X) (B := fun _ : ℕ ↦ Y)
     _root_.id Function.injective_id (fun _ ↦ f)
 
-/-- Vertex relabelling `MilnorTotalSpace X → MilnorTotalSpace Y` induced by `f : X → Y`. -/
+/-- Vertex relabelling {lean}`MilnorTotalSpace X → MilnorTotalSpace Y` induced by $`f : X \to Y`. -/
 def relabel {X : Type u} {Y : Type v} (f : X → Y) (p : MilnorTotalSpace X) : MilnorTotalSpace Y :=
   letI := Classical.decEq ℕ; letI := Classical.decEq X; letI := Classical.decEq Y
   ofRealization ((relabelSimplicialMap f).realizationMap p.toRealization)
@@ -300,8 +316,8 @@ private theorem ofFinsetCoordVal_apply_self (S : Finset ℕ) (w : ℕ → ℝ) (
     ofFinsetCoordVal S w ℓ ⟨i, ℓ i⟩ = if i ∈ S then w i else 0 := by
   simp [ofFinsetCoordVal, ← labelEmbedding_apply ℓ i, Finsupp.indicator_apply]
 
-/-- Construct a point of `MilnorTotalSpace G` from a finite index set `S : Finset ℕ`, nonnegative
-weights `w` summing to `1` over `S`, and vertex labels `ℓ`. -/
+/-- Construct a point of {lean}`MilnorTotalSpace G` from a finite index set {lean}`S : Finset ℕ`,
+nonnegative weights {lean}`w` summing to $`1` over {lean}`S`, and vertex labels {lean}`ℓ`. -/
 def ofFinsetCoord (S : Finset ℕ) (w : ℕ → ℝ) (ℓ : ℕ → G)
     (hw_nonneg : ∀ i ∈ S, 0 ≤ w i) (hw_sum : ∑ i ∈ S, w i = 1) : MilnorTotalSpace G :=
   ofRealization ⟨ofFinsetCoordVal S w ℓ, mem_indexedJoin_realization_iff.mpr <| by
@@ -326,8 +342,8 @@ def ofFinsetCoord (S : Finset ℕ) (w : ℕ → ℝ) (ℓ : ℕ → G)
       obtain rfl : j₁ = j₂ := h12
       rfl⟩
 
-/-- The `i`-th barycentric weight of `ofFinsetCoord S w ℓ` is `w i` when `i ∈ S` and `0`
-otherwise. -/
+/-- The {lean}`i`-th barycentric weight of {lean}`ofFinsetCoord S w ℓ` is {lean}`w i` when
+$`i \in S` and $`0` otherwise. -/
 @[simp] theorem weight_ofFinsetCoord (S : Finset ℕ) (w : ℕ → ℝ) (ℓ : ℕ → G)
     (hw_nonneg : ∀ i ∈ S, 0 ≤ w i) (hw_sum : ∑ i ∈ S, w i = 1) (i : ℕ) :
     weight i (ofFinsetCoord S w ℓ hw_nonneg hw_sum) = if i ∈ S then w i else 0 := by
@@ -338,7 +354,8 @@ otherwise. -/
   simp only [weight_def, hval, Finsupp.embDomain_eq_mapDomain, ← Finsupp.mapDomain_comp,
     fst_comp_labelEmbedding, Finsupp.mapDomain_id, Finsupp.indicator_apply, dite_eq_ite]
 
-/-- When `i ∈ S` and `0 < w i`, the `i`-th label of `ofFinsetCoord S w ℓ` is `ℓ i`. -/
+/-- When $`i \in S` and {lean}`0 < w i`, the {lean}`i`-th label of {lean}`ofFinsetCoord S w ℓ` is
+{lean}`ℓ i`. -/
 @[simp] theorem label_ofFinsetCoord (S : Finset ℕ) (w : ℕ → ℝ) (ℓ : ℕ → G)
     (hw_nonneg : ∀ i ∈ S, 0 ≤ w i) (hw_sum : ∑ i ∈ S, w i = 1) {i : ℕ}
     (hi : i ∈ S) (hwi : 0 < w i) :
@@ -347,12 +364,12 @@ otherwise. -/
   rw [ofFinsetCoord, val_ofRealization, ofFinsetCoordVal_apply_self]
   simpa [hi] using hwi
 
-/-- Any index outside the finite weight support of `p` has weight `0`. -/
+/-- Any index outside the finite weight support of {lean}`p` has weight $`0`. -/
 theorem weight_eq_zero_of_notMem {p : MilnorTotalSpace G} {i : ℕ}
     (hi : i ∉ (finite_support_weight p).toFinset) : weight i p = 0 :=
   not_not.mp fun hne ↦ hi ((finite_support_weight p).mem_toFinset.mpr hne)
 
-/-- Every point of `MilnorTotalSpace G` has all barycentric weights `0` from some index
+/-- Every point of {lean}`MilnorTotalSpace G` has all barycentric weights $`0` from some index
 onwards. -/
 theorem exists_forall_le_weight_eq_zero (p : MilnorTotalSpace G) :
     ∃ N : ℕ, ∀ i, N ≤ i → weight i p = 0 := by
@@ -362,8 +379,8 @@ theorem exists_forall_le_weight_eq_zero (p : MilnorTotalSpace G) :
   exact Nat.not_succ_le_self _
     (hi.trans ((finite_support_weight p).toFinset.le_sup (f := _root_.id) hm))
 
-/-- The barycentric weights of `p` sum to `1` over any finite set `S` outside which all weights
-vanish. -/
+/-- The barycentric weights of {lean}`p` sum to $`1` over any finite set {lean}`S` outside which all
+weights vanish. -/
 theorem sum_weight_of_support_subset {p : MilnorTotalSpace G} {S : Finset ℕ}
     (hS : ∀ i, i ∉ S → weight i p = 0) : ∑ i ∈ S, weight i p = 1 :=
   (tsum_eq_sum hS).symm.trans (tsum_weight p)
@@ -376,14 +393,14 @@ section Topology
 
 variable {G : Type u} [TopologicalSpace G]
 
-/-- The strong coordinate topology on `MilnorTotalSpace G`, generated by `weight i` and `label i`
-on `coordSet G i`. -/
+/-- The strong coordinate topology on {lean}`MilnorTotalSpace G`, generated by
+{forward_lean}`weight i` and {forward_lean}`label i` on {forward_lean}`coordSet G i`. -/
 instance instTopologicalSpace : TopologicalSpace (MilnorTotalSpace G) :=
   TopologicalSpace.generateFrom
     ({s | ∃ (i : ℕ) (W : Set ℝ), IsOpen W ∧ s = weight i ⁻¹' W} ∪
       {s | ∃ (i : ℕ) (V : Set G), IsOpen V ∧ s = coordSet G i ∩ label i ⁻¹' V})
 
-/-- **Universal continuity criterion for the strong coordinate topology.** -/
+/-- *Universal continuity criterion for the strong coordinate topology.* -/
 theorem continuous_iff {Z : Type*} [TopologicalSpace Z] {f : Z → MilnorTotalSpace G} :
     Continuous f ↔ (∀ i, Continuous fun z ↦ weight i (f z)) ∧
       ∀ i, ContinuousOn (fun z ↦ label i (f z)) {z | 0 < weight i (f z)} := by
@@ -404,7 +421,7 @@ theorem continuous_iff {Z : Type*} [TopologicalSpace Z] {f : Z → MilnorTotalSp
       simp only [mem_preimage, mem_inter_iff, mem_coordSet_iff, mem_ofPred_eq] at hz ⊢
       exact ⟨fun h ↦ ⟨(hz.mp ⟨h.2, h.1⟩).1, h.1⟩, fun h ↦ ⟨h.2, (hz.mpr h).1⟩⟩
 
-/-- Each coordinate weight `weight i : MilnorTotalSpace G → ℝ` is continuous in the strong
+/-- Each coordinate weight {lean}`weight i : MilnorTotalSpace G → ℝ` is continuous in the strong
 coordinate topology. -/
 @[fun_prop, continuity]
 theorem continuous_weight (i : ℕ) : Continuous (weight i : MilnorTotalSpace G → ℝ) :=
@@ -413,14 +430,14 @@ theorem continuous_weight (i : ℕ) : Continuous (weight i : MilnorTotalSpace G 
 theorem isOpen_coordSet (i : ℕ) : IsOpen (coordSet G i) :=
   isOpen_lt continuous_const (continuous_weight i)
 
-/-- The `i`-th vertex label `label i` is continuous on the positive-weight domain
-`coordSet G i = {p | 0 < weight i p}`. -/
+/-- The {lean}`i`-th vertex label {lean}`label i` is continuous on the positive-weight domain
+{lean}`coordSet G i = {p | 0 < weight i p}`. -/
 theorem continuousOn_label (i : ℕ) :
     ContinuousOn (label i : MilnorTotalSpace G → G) (coordSet G i) :=
   (continuous_iff.mp continuous_id).2 i
 
-/-- Vertex inclusion `vertex i : G → MilnorTotalSpace G` into the `i`-th coordinate copy is
-continuous. -/
+/-- Vertex inclusion {lean}`vertex i : G → MilnorTotalSpace G` into the {lean}`i`-th coordinate copy
+is continuous. -/
 @[fun_prop, continuity]
 theorem continuous_vertex (i : ℕ) : Continuous (vertex i : G → MilnorTotalSpace G) := by
   rw [continuous_iff]
@@ -491,7 +508,7 @@ private theorem label_conePt_of_ne (N : ℕ) (a : G) (g : C(X, MilnorTotalSpace 
       (weight_pos_of_coneWeight_pos hiN hz).ne')) hz]
   exact ite_eq_right hiN
 
-/-- **Cone homotopy at an unused index** to the constant map at `vertex N a`. -/
+/-- *Cone homotopy at an unused index* to the constant map at {lean}`vertex N a`. -/
 def coneAtFreshIndexHomotopy (N : ℕ) (a : G) (g : C(X, MilnorTotalSpace G))
     (hg : ∀ x, weight N (g x) = 0) : g.Homotopy (ContinuousMap.const X (vertex N a)) where
   toFun := conePt N a g hg
@@ -529,23 +546,24 @@ def coneAtFreshIndexHomotopy (N : ℕ) (a : G) (g : C(X, MilnorTotalSpace G))
         · subst hiN; exact (label_conePt_self i a g hg zero_lt_one).trans (label_vertex i a).symm
         · simp [coneWeight, hiN] at hi')
 
-/-- The `i`-th barycentric weight along `coneAtFreshIndexHomotopy N a g hg` at `(s, x)`. -/
+/-- The {lean}`i`-th barycentric weight along {lean}`coneAtFreshIndexHomotopy N a g hg` at
+$`(s, x)`. -/
 @[simp] theorem weight_coneAtFreshIndexHomotopy (N : ℕ) (a : G)
     (g : C(X, MilnorTotalSpace G)) (hg : ∀ x, weight N (g x) = 0) (s : I) (x : X) (i : ℕ) :
     weight i (coneAtFreshIndexHomotopy N a g hg (s, x)) =
       if i = N then (s : ℝ) else (1 - (s : ℝ)) * weight i (g x) :=
   weight_conePt N a g hg (s, x) i
 
-/-- When `0 < (s : ℝ)`, the label at the fresh index `N` along `coneAtFreshIndexHomotopy` is
-`a`. -/
+/-- When $`0 < (s : \mathbb{R})`, the label at the fresh index {lean}`N` along
+{name}`coneAtFreshIndexHomotopy` is {lean}`a`. -/
 @[simp] theorem label_coneAtFreshIndexHomotopy_self (N : ℕ) (a : G)
     (g : C(X, MilnorTotalSpace G)) (hg : ∀ x, weight N (g x) = 0) {s : I} (hs : 0 < (s : ℝ))
     (x : X) :
     label N (coneAtFreshIndexHomotopy N a g hg (s, x)) = a :=
   label_conePt_self N a g hg (z := (s, x)) hs
 
-/-- For `i ≠ N`, every positive-weight coordinate along `coneAtFreshIndexHomotopy N a g hg`
-retains the original vertex label `label i (g x)`. -/
+/-- For $`i \ne N`, every positive-weight coordinate along {lean}`coneAtFreshIndexHomotopy N a g hg`
+retains the original vertex label {lean}`label i (g x)`. -/
 @[simp] theorem label_coneAtFreshIndexHomotopy_of_ne (N : ℕ) (a : G)
     (g : C(X, MilnorTotalSpace G)) (hg : ∀ x, weight N (g x) = 0) {s : I} {x : X} {i : ℕ}
     (hiN : i ≠ N) (h : coneAtFreshIndexHomotopy N a g hg (s, x) ∈ coordSet G i) :
@@ -569,8 +587,8 @@ instance instT2Space [T2Space G] : T2Space (MilnorTotalSpace G) :=
       exact (continuous_weight i).continuousAt.tendsto.disjoint (disjoint_nhds_nhds.mpr hi)
         (continuous_weight i).continuousAt.tendsto
 
-/-- The carrier identification from `universalGSpace G` (weak simplicial realization topology)
-to `MilnorTotalSpace G` (strong coordinate topology) is continuous. -/
+/-- The carrier identification from {lean}`universalGSpace G` (weak simplicial realization topology)
+to {lean}`MilnorTotalSpace G` (strong coordinate topology) is continuous. -/
 theorem continuous_ofRealization :
     Continuous (ofRealization : universalGSpace G → MilnorTotalSpace G) := by
   rw [continuous_iff_faceInclusion]; intro σ; rw [continuous_iff]
@@ -608,7 +626,7 @@ theorem continuous_ofRealization :
       obtain ⟨a, ha⟩ := weight_pos_iff.mp hx
       exact hex a (hmem (by rw [← hval x]; exact ha.ne'))
 
-/-- Functorial map `MilnorTotalSpace X → MilnorTotalSpace Y` induced by `f : C(X, Y)`. -/
+/-- Functorial map {lean}`MilnorTotalSpace X → MilnorTotalSpace Y` induced by $`f : C(X, Y)`. -/
 def map {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y)) :
     C(MilnorTotalSpace X, MilnorTotalSpace Y) where
   toFun := relabel f
@@ -653,8 +671,8 @@ section Monoid
 
 variable [Monoid G]
 
-/-- Right scalar multiplication by `Gᵐᵒᵖ` on `MilnorTotalSpace G` multiplies every vertex label
-on the right: `(op g • p)` relabels `a ↦ a * g`. -/
+/-- Right scalar multiplication by $`G^{mop}` on {lean}`MilnorTotalSpace G` multiplies every vertex
+label on the right: $`(op g \cdot p)` relabels $`a \mapsto a \cdot g`. -/
 instance instSMulOp : SMul Gᵐᵒᵖ (MilnorTotalSpace G) := ⟨fun g p ↦ relabel (· * g.unop) p⟩
 
 private theorem smul_def (g : Gᵐᵒᵖ) (p : MilnorTotalSpace G) :
@@ -665,8 +683,8 @@ theorem val_op_smul (g : G) (p : MilnorTotalSpace G) :
       Finsupp.mapDomain (fun v : Σ _ : ℕ, G ↦ (⟨v.1, v.2 * g⟩ : Σ _ : ℕ, G)) p.val :=
   val_relabel (· * g) p
 
-/-- Right multiplication on vertex labels defines a `MulAction` of the opposite monoid `Gᵐᵒᵖ` on
-`MilnorTotalSpace G`. -/
+/-- Right multiplication on vertex labels defines a {name}`MulAction` of the opposite monoid
+$`G^{mop}` on {lean}`MilnorTotalSpace G`. -/
 instance instMulActionOp : MulAction Gᵐᵒᵖ (MilnorTotalSpace G) where
   one_smul p := by
     have hid : (· * (1 : G)) = _root_.id := funext mul_one
@@ -686,7 +704,8 @@ theorem smul_mem_coordSet_iff (g : Gᵐᵒᵖ) {i : ℕ} {p : MilnorTotalSpace G
 @[simp] theorem op_smul_basepoint (g : G) : op g • basepoint G = vertex 0 g := by
   rw [basepoint, op_smul_vertex, one_mul]
 
-/-- **Joint continuity of the right action on `MilnorTotalSpace G`** from `ContinuousMul G`. -/
+/-- *Joint continuity of the right action on {lean}`MilnorTotalSpace G`* from
+{lean}`ContinuousMul G`. -/
 instance instContinuousSMul [TopologicalSpace G] [ContinuousMul G] :
     ContinuousSMul Gᵐᵒᵖ (MilnorTotalSpace G) where
   continuous_smul := continuous_iff.mpr
@@ -705,8 +724,9 @@ section Group
 
 variable [Group G]
 
-/-- The right `Gᵐᵒᵖ`-action on `MilnorTotalSpace G` is free (`IsCancelSMul`): any point has a
-positive-weight coordinate whose vertex label determines the acting group element uniquely. -/
+/-- The right $`G^{mop}`-action on {lean}`MilnorTotalSpace G` is free ({name}`IsCancelSMul`): any
+point has a positive-weight coordinate whose vertex label determines the acting group element
+uniquely. -/
 instance instIsCancelSMulOp : IsCancelSMul Gᵐᵒᵖ (MilnorTotalSpace G) :=
   (isCancelSMul_iff_eq_one_of_smul_eq (α := Gᵐᵒᵖ) (β := MilnorTotalSpace G)).mpr fun g p hgp ↦ by
     obtain ⟨i, hi⟩ := exists_weight_pos p
@@ -742,13 +762,13 @@ section Homomorphism
 
 variable {G : Type u} {H : Type v} [Monoid G] [Monoid H] [TopologicalSpace G] [TopologicalSpace H]
 
-/-- A continuous monoid homomorphism preserves the base point of `MilnorTotalSpace`. -/
+/-- A continuous monoid homomorphism preserves the base point of {name}`MilnorTotalSpace`. -/
 @[simp] theorem map_basepoint (φ : G →ₜ* H) :
     map φ.toContinuousMap (basepoint G) = basepoint H := by
   simp [basepoint]
 
-/-- A continuous monoid homomorphism is equivariant with respect to the right `G`-action on
-`MilnorTotalSpace`. -/
+/-- A continuous monoid homomorphism is equivariant with respect to the right {lean}`G`-action on
+{name}`MilnorTotalSpace`. -/
 @[simp] theorem map_op_smul (φ : G →ₜ* H) (g : G) (p : MilnorTotalSpace G) :
     map φ.toContinuousMap (op g • p) = op (φ g) • map φ.toContinuousMap p := by
   apply ext_val
@@ -759,21 +779,22 @@ end Homomorphism
 
 end MilnorTotalSpace
 
-/-- Continuous equivariant comparison from `universalGSpace G` to `MilnorTotalSpace G`. -/
+/-- Continuous equivariant comparison from {lean}`universalGSpace G` to {lean}`MilnorTotalSpace G`.
+-/
 def weakToMilnorTotalSpace (G : Type u) [Group G] [TopologicalSpace G] :
     C(universalGSpace G, MilnorTotalSpace G) :=
   ContinuousMap.comp
     ⟨MilnorTotalSpace.ofRealization, MilnorTotalSpace.continuous_ofRealization⟩
     (MilnorTotalSpace.invRealizationHomeomorph G).toContinuousMap
 
-/-- Pointwise formula for the comparison map `weakToMilnorTotalSpace G`. -/
+/-- Pointwise formula for the comparison map {lean}`weakToMilnorTotalSpace G`. -/
 theorem weakToMilnorTotalSpace_apply (G : Type u) [Group G] [TopologicalSpace G]
     (x : universalGSpace G) :
     weakToMilnorTotalSpace G x =
       MilnorTotalSpace.relabel Inv.inv (MilnorTotalSpace.ofRealization x) :=
   MilnorTotalSpace.ofRealization_invRealizationHomeomorph x
 
-/-- Coordinate vector of `weakToMilnorTotalSpace G x`, obtained by inverting every vertex
+/-- Coordinate vector of {lean}`weakToMilnorTotalSpace G x`, obtained by inverting every vertex
 label. -/
 theorem val_weakToMilnorTotalSpace (G : Type u) [Group G] [TopologicalSpace G]
     (x : universalGSpace G) :
@@ -782,14 +803,15 @@ theorem val_weakToMilnorTotalSpace (G : Type u) [Group G] [TopologicalSpace G]
   rw [weakToMilnorTotalSpace_apply]
   exact MilnorTotalSpace.val_relabel Inv.inv (MilnorTotalSpace.ofRealization x)
 
-/-- `weakToMilnorTotalSpace G` preserves the distinguished base point. -/
+/-- {lean}`weakToMilnorTotalSpace G` preserves the distinguished base point. -/
 @[simp] theorem weakToMilnorTotalSpace_basepoint (G : Type u) [Group G] [TopologicalSpace G] :
     weakToMilnorTotalSpace G (universalGSpaceBasepoint G) = MilnorTotalSpace.basepoint G :=
   MilnorTotalSpace.ext_val (by
     rw [val_weakToMilnorTotalSpace, universalGSpaceBasepoint_val, MilnorTotalSpace.val_basepoint,
       Finsupp.mapDomain_single, inv_one])
 
-/-- Label inversion carries left multiplication by `g` to right multiplication by `g⁻¹`. -/
+/-- Label inversion carries left multiplication by {lean}`g` to right multiplication by $`g^{-1}`.
+-/
 @[simp] theorem weakToMilnorTotalSpace_smul {G : Type u} [Group G] [TopologicalSpace G]
     (g : G) (x : universalGSpace G) :
     weakToMilnorTotalSpace G (g • x) = op g⁻¹ • weakToMilnorTotalSpace G x := by
@@ -806,7 +828,8 @@ open TauCeti
 
 variable {G : Type u} {H : Type v} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace H]
 
-/-- **Naturality of `weakToMilnorTotalSpace`** with respect to continuous group homomorphisms. -/
+/-- *Naturality of {name}`weakToMilnorTotalSpace`* with respect to continuous group homomorphisms.
+-/
 theorem milnorTotalSpaceMap_comp_weakToMilnorTotalSpace (φ : G →ₜ* H) :
     (MilnorTotalSpace.map φ.toContinuousMap).comp (weakToMilnorTotalSpace G) =
       (weakToMilnorTotalSpace H).comp φ.toMonoidHom.universalGSpaceMap := by

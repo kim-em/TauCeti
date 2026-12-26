@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.ContinuousMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous maps on products
 
-The bundled product `ContinuousMap.piMap f` of a family of continuous maps acts as the product
-map `Pi.map` of their underlying functions (`ContinuousMap.coe_piMap`). Precomposition with a cast
-between equal tuple lengths preserves a continuous map up to heterogeneous equality.
+The bundled product {name}`ContinuousMap.piMap` $`f` of a family of continuous maps acts as the
+product map {name}`Pi.map` of their underlying functions ({forward}`ContinuousMap.coe_piMap`).
+Precomposition with a cast between equal tuple lengths preserves a continuous map up to
+heterogeneous equality.
 -/
 
 public section
 
 namespace ContinuousMap
 
-/-- The bundled product `piMap f` of a family of continuous maps is the product map of their
+/-- The bundled product {lean}`piMap f` of a family of continuous maps is the product map of their
 underlying functions. -/
 @[simp]
 theorem coe_piMap {I : Type*} {X Y : I → Type*} [∀ i, TopologicalSpace (X i)]

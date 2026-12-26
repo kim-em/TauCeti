@@ -8,15 +8,18 @@ module
 public import Mathlib.Dynamics.FixedPoints.Defs
 public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.ContinuousMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-point property is invariant under homeomorphisms
 
 A topological space has the fixed-point property when every continuous self-map has a fixed point.
-Conjugating a self-map by a homeomorphism `h : X ≃ₜ Y` matches the fixed points of the two maps,
-so `X` has the fixed-point property exactly when `Y` does
-(`Homeomorph.forall_exists_isFixedPt_iff`). This transports Brouwer's fixed-point theorem from
-the disk to every space homeomorphic to it.
+Conjugating a self-map by a homeomorphism $`h : X \simeq_{t} Y` matches the fixed points of the two
+maps, so $`X` has the fixed-point property exactly when $`Y` does
+({forward}`Homeomorph.forall_exists_isFixedPt_iff`). This transports Brouwer's fixed-point theorem
+from the disk to every space homeomorphic to it.
 -/
 
 public section
@@ -27,8 +30,8 @@ namespace Homeomorph
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Homeomorphic spaces have the fixed-point property together: every continuous self-map of `X`
-has a fixed point exactly when every continuous self-map of `Y` does. -/
+/-- Homeomorphic spaces have the fixed-point property together: every continuous self-map of
+{lean}`X` has a fixed point exactly when every continuous self-map of {lean}`Y` does. -/
 theorem forall_exists_isFixedPt_iff (h : X ≃ₜ Y) :
     (∀ f : C(X, X), ∃ x, IsFixedPt f x) ↔ ∀ g : C(Y, Y), ∃ y, IsFixedPt g y := by
   constructor

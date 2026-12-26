@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Homotopy.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractible spaces
 
-The lift `ULift X` of a contractible space `X` to a higher universe is contractible, since
-`Homeomorph.ulift` identifies it with `X`.
+The lift {forward_lean}`ULift X` of a contractible space $`X` to a higher universe is contractible,
+since {name}`Homeomorph.ulift` identifies it with $`X`.
 
 Any two continuous maps into a contractible space are homotopic
-(`ContinuousMap.homotopic_of_contractibleSpace`): both are homotopic to the constant map at the
-point the identity contracts onto.
+({forward}`ContinuousMap.homotopic_of_contractibleSpace`): both are homotopic to the constant map at
+the point the identity contracts onto.
 -/
 
 public section

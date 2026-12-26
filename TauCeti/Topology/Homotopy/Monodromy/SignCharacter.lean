@@ -8,60 +8,66 @@ module
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
 public import TauCeti.AlgebraicTopology.FundamentalGroup.FreeLoop
 public import TauCeti.Topology.Homotopy.Monodromy.BasepointChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign character of a covering with finite fibres
 
-Let `p : E → X` be a covering map whose fibre over `x` is finite. Path lifting along a loop at `x`
-permutes the fibre over `x`, and the sign of this permutation is a homomorphism
-`π₁(X, x) →* ℤˣ`, the **sign character** of the covering (`IsCoveringMap.signCharacter`).
-Changing the basepoint along a path conjugates the monodromy permutations by path lifting, so it
-does not change the character (`IsCoveringMap.signCharacter_fundamentalGroupMulEquivOfPath`).
+Let $`p : E \to X` be a covering map whose fibre over $`x` is finite. Path lifting along a loop at
+$`x` permutes the fibre over $`x`, and the sign of this permutation is a homomorphism from
+$`\pi_1(X, x)` to $`\mathbb{Z}^\times`, the *sign character* of the covering
+({forward}`IsCoveringMap.signCharacter`). Changing the basepoint along a path conjugates the
+monodromy permutations by path lifting, so it does not change the character
+({forward}`IsCoveringMap.signCharacter_fundamentalGroupMulEquivOfPath`).
 
-For a double cover, whose fibres are the pairs `{e, σ e}` for a map `σ : E → E` with `σ e ≠ e`,
-the character is `1` on a loop exactly when its lift starting at a point `e` of the fibre is
-closed, and `-1` exactly when that lift ends at `σ e`
-(`IsCoveringMap.signCharacter_eq_one_iff_monodromy_eq`,
-`IsCoveringMap.signCharacter_eq_neg_one_iff`). This character classifies the double cover; for
-the orientation double cover of a real vector bundle it is the orientation character `w₁`.
+For a double cover, whose fibres are the pairs $`\{e, \sigma e\}` for a map $`\sigma : E \to E` with
+$`\sigma e \ne e`, the character is $`1` on a loop exactly when its lift starting at a point $`e` of
+the fibre is closed, and $`-1` exactly when that lift ends at $`\sigma e`
+({forward}`IsCoveringMap.signCharacter_eq_one_iff_monodromy_eq`,
+{forward}`IsCoveringMap.signCharacter_eq_neg_one_iff`). This character classifies the double cover;
+for the orientation double cover of a real vector bundle it is the orientation character $`w_1`.
 
-The character is a homomorphism to the commutative group `ℤˣ`, so it is constant on conjugacy
-classes. Free loops `f : S¹ → X` in one path component of the free loop space `C(S¹, X)` give
-conjugate classes after a change of basepoint (`Path.joined_toCircle_iff_isConj`), so the
-character of the loop `t ↦ f(e^{2πit})` at `f 1` is an invariant of the path component of `f`
-(`IsCoveringMap.freeLoopSignCharacter`, `IsCoveringMap.freeLoopSignCharacter_eq_of_joined`). For
-a double cover it is `1` exactly when `f` lifts to the cover
-(`IsCoveringMap.freeLoopSignCharacter_eq_one_iff`). On the Moore free loop space, the
-**sign exponent** of a free loop is `0` when its sign is `1` and `-1` otherwise
-(`IsCoveringMap.freeLoopSignExponent`), the exponent `TauCeti.MooreFreeLoopSpace.signExponent` of
-the family of sign characters; it is constant on path components
-(`IsCoveringMap.freeLoopSignExponent_eq_of_joined`).
+The character is a homomorphism to the commutative group $`\mathbb{Z}^x`, so it is constant on
+conjugacy classes. Free loops $`f : S^1 \to X` in one path component of the free loop space
+$`C(S^1, X)` give conjugate classes after a change of basepoint
+({name}`Path.joined_toCircle_iff_isConj`), so the character of the loop $`t \mapsto f(e^{2\pi i t})`
+at $`f(1)` is an invariant of the path component of $`f`
+({forward}`IsCoveringMap.freeLoopSignCharacter`,
+{forward}`IsCoveringMap.freeLoopSignCharacter_eq_of_joined`). For a double cover it is $`1` exactly
+when $`f` lifts to the cover ({forward}`IsCoveringMap.freeLoopSignCharacter_eq_one_iff`). On the
+Moore free loop space, the *sign exponent* of a free loop is $`0` when its sign is $`1` and $`-1`
+otherwise ({forward}`IsCoveringMap.freeLoopSignExponent`), the exponent
+{name}`TauCeti.MooreFreeLoopSpace.signExponent` of the family of sign characters; it is constant on
+path components ({forward}`IsCoveringMap.freeLoopSignExponent_eq_of_joined`).
 
 ## Main definitions
 
-* `IsCoveringMap.signCharacter`: the sign of the monodromy permutation of a finite fibre, as a
-  homomorphism `π₁(X, x) →* ℤˣ`.
-* `IsCoveringMap.freeLoopSignCharacter`: the sign character of a free loop `S¹ → X`.
-* `IsCoveringMap.freeLoopSignExponent`: the exponent `w`, `0` or `-1`, of a Moore free loop.
+* {forward}`IsCoveringMap.signCharacter`: the sign of the monodromy permutation of a finite fibre,
+  as a homomorphism from $`\pi_1(X, x)` to $`\mathbb{Z}^\times`.
+* {forward}`IsCoveringMap.freeLoopSignCharacter`: the sign character of a free loop $`S^1 \to X`.
+* {forward}`IsCoveringMap.freeLoopSignExponent`: the exponent $`w`, $`0` or $`-1`, of a Moore free
+  loop.
 
 ## Main results
 
-* `IsCoveringMap.signCharacter_eq_one_iff_monodromy_eq`,
-  `IsCoveringMap.signCharacter_eq_neg_one_iff`: for a double cover, the character is `1` where
-  the lift of a loop is closed and `-1` where it ends at the other point of the fibre.
-* `IsCoveringMap.signCharacter_fundamentalGroupMulEquivOfPath`: invariance under change of
+* {forward}`IsCoveringMap.signCharacter_eq_one_iff_monodromy_eq`,
+  {forward}`IsCoveringMap.signCharacter_eq_neg_one_iff`: for a double cover, the character is $`1`
+  where the lift of a loop is closed and $`-1` where it ends at the other point of the fibre.
+* {forward}`IsCoveringMap.signCharacter_fundamentalGroupMulEquivOfPath`: invariance under change of
   basepoint.
-* `IsCoveringMap.freeLoopSignCharacter_eq_of_joined`: the character of a free loop only depends on
-  its path component in `C(S¹, X)`.
-* `IsCoveringMap.freeLoopSignCharacter_eq_one_iff`: for a double cover, the character of a free
-  loop is `1` exactly when the loop lifts to the cover.
+* {forward}`IsCoveringMap.freeLoopSignCharacter_eq_of_joined`: the character of a free loop only
+  depends on its path component in $`C(S^1, X)`.
+* {forward}`IsCoveringMap.freeLoopSignCharacter_eq_one_iff`: for a double cover, the character of a
+  free loop is $`1` exactly when the loop lifts to the cover.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.3 (the action of
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.3 (the action of
   the fundamental group on a fibre by path lifting) and Section 3.3 (the orientation double cover).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
-  Princeton (1974), §12 (`w₁` as the character of the orientation double cover).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
+  Princeton (1974), §12 ($`w_1` as the character of the orientation double cover).
 -/
 
 public section
@@ -76,8 +82,8 @@ variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] {p : E → X}
   (hp : IsCoveringMap p)
 
 open Classical in
-/-- The **sign character** of a covering `p` with finite fibre over `x`: the sign of the
-permutation of the fibre over `x` given by path lifting along a loop at `x`. -/
+/-- The *sign character* of a covering {lean}`p` with finite fibre over {lean}`x`: the sign of the
+permutation of the fibre over {lean}`x` given by path lifting along a loop at {lean}`x`. -/
 def signCharacter {x : X} (hx : (p ⁻¹' {x}).Finite) : FundamentalGroup X x →* ℤˣ :=
   letI := hx.fintype
   Equiv.Perm.sign.comp (hp.monodromyPerm x)
@@ -110,8 +116,8 @@ variable {σ : E → E} (hfix : ∀ e, σ e ≠ e) (hfib : ∀ e e', p e' = p e 
 
 omit [TopologicalSpace E] [TopologicalSpace X] in
 include hfib in
-/-- A fibre of a double cover containing a point `e` is contained in `{e, σ e}`, so it has at
-most two points. -/
+/-- A fibre of a double cover containing a point {lean}`e` is contained in $`\{e, \sigma e\}`, so it
+has at most two points. -/
 private theorem natCard_fiber_le_two {x : X} (e : p ⁻¹' {x}) : Nat.card (p ⁻¹' {x}) ≤ 2 := by
   rw [Nat.card_coe_set_eq]
   refine (Set.ncard_le_ncard (t := {(e : E), σ e}) fun e' he' ↦ ?_).trans
@@ -121,8 +127,8 @@ private theorem natCard_fiber_le_two {x : X} (e : p ⁻¹' {x}) : Nat.card (p �
   · exact .inr h
 
 include hfib in
-/-- **The sign character of a double cover detects closed lifts.** It is `1` on a loop exactly
-when the lift of the loop starting at a given point `e` of the fibre is closed. -/
+/-- *The sign character of a double cover detects closed lifts.* It is $`1` on a loop exactly
+when the lift of the loop starting at a given point {lean}`e` of the fibre is closed. -/
 theorem signCharacter_eq_one_iff_monodromy_eq {x : X} (hx : (p ⁻¹' {x}).Finite)
     (g : FundamentalGroup X x) (e : p ⁻¹' {x}) :
     hp.signCharacter hx g = 1 ↔ hp.monodromy g.toPath e = e := by
@@ -137,8 +143,9 @@ theorem signCharacter_eq_one_iff_monodromy_eq {x : X} (hx : (p ⁻¹' {x}).Finit
   · exact Subtype.ext (hm.trans he'.symm)
 
 include hfix hfib in
-/-- **The sign character of a double cover detects lifts exchanging the sheets.** It is `-1` on a
-loop exactly when the lift of the loop starting at a given point `e` of the fibre ends at `σ e`. -/
+/-- *The sign character of a double cover detects lifts exchanging the sheets.* It is $`-1` on a
+loop exactly when the lift of the loop starting at a given point {lean}`e` of the fibre ends at
+{lean}`σ e`. -/
 theorem signCharacter_eq_neg_one_iff {x : X} (hx : (p ⁻¹' {x}).Finite)
     (g : FundamentalGroup X x) (e : p ⁻¹' {x}) :
     hp.signCharacter hx g = -1 ↔ (hp.monodromy g.toPath e : E) = σ e := by
@@ -151,9 +158,9 @@ end DoubleCover
 
 /-! ### Change of basepoint -/
 
-/-- **Invariance under change of basepoint.** Transporting a loop class back along a path `γ`
+/-- *Invariance under change of basepoint.* Transporting a loop class back along a path {lean}`γ`
 does not change its sign character: the two monodromy permutations are conjugate by path lifting
-along `γ`. -/
+along {lean}`γ`. -/
 theorem signCharacter_fundamentalGroupMulEquivOfPath_symm {x₀ x₁ : X}
     (hx₀ : (p ⁻¹' {x₀}).Finite) (hx₁ : (p ⁻¹' {x₁}).Finite) (γ : Path x₀ x₁)
     (g : FundamentalGroup X x₁) :
@@ -165,8 +172,8 @@ theorem signCharacter_fundamentalGroupMulEquivOfPath_symm {x₀ x₁ : X}
   rw [signCharacter_apply, signCharacter_apply, monodromyPerm_fundamentalGroupMulEquivOfPath_symm,
     Equiv.Perm.sign_permCongr]
 
-/-- **Invariance under change of basepoint.** Transporting a loop class along a path `γ` does not
-change its sign character. -/
+/-- *Invariance under change of basepoint.* Transporting a loop class along a path {lean}`γ` does
+not change its sign character. -/
 theorem signCharacter_fundamentalGroupMulEquivOfPath {x₀ x₁ : X}
     (hx₀ : (p ⁻¹' {x₀}).Finite) (hx₁ : (p ⁻¹' {x₁}).Finite) (γ : Path x₀ x₁)
     (g : FundamentalGroup X x₀) :
@@ -185,23 +192,24 @@ private theorem signCharacter_fromPath_cast {x x' : X} (hx : (p ⁻¹' {x}).Fini
 
 /-! ### Free loops -/
 
-/-- The **sign character of a free loop** `f : S¹ → X` in a covering with finite fibres: the sign
-character of the loop `t ↦ f(e^{2πit})` at `f 1`. It is constant on the path components of the
-free loop space (`IsCoveringMap.freeLoopSignCharacter_eq_of_joined`), and for a double cover it is
-`1` exactly when `f` lifts to the cover (`IsCoveringMap.freeLoopSignCharacter_eq_one_iff`). -/
+/-- The *sign character of a free loop* $`f : S^1 \to X` in a covering with finite fibres: the sign
+character of the loop $`t \mapsto f(e^{2\pi i t})` at {lean}`f 1`. It is constant on the path
+components of the free loop space ({forward}`IsCoveringMap.freeLoopSignCharacter_eq_of_joined`), and
+for a double cover it is $`1` exactly when {lean}`f` lifts to the cover
+({forward}`IsCoveringMap.freeLoopSignCharacter_eq_one_iff`). -/
 def freeLoopSignCharacter (hfin : ∀ x, (p ⁻¹' {x}).Finite) (f : C(Circle, X)) : ℤˣ :=
   hp.signCharacter (hfin (f 1)) (FundamentalGroup.fromPath (.mk f.toBasedLoop))
 
 variable (hfin : ∀ x, (p ⁻¹' {x}).Finite)
 
-/-- The sign character of a free loop is the sign character of its based loop at `f 1`. -/
+/-- The sign character of a free loop is the sign character of its based loop at {lean}`f 1`. -/
 theorem freeLoopSignCharacter_def (f : C(Circle, X)) :
     hp.freeLoopSignCharacter hfin f =
       hp.signCharacter (hfin (f 1)) (FundamentalGroup.fromPath (.mk f.toBasedLoop)) :=
   (rfl)
 
-/-- The sign character of the free loop `γ.toCircle` of a loop `γ` at `x` is the sign character
-of `γ`. -/
+/-- The sign character of the free loop {lean}`γ.toCircle` of a loop {lean}`γ` at {lean}`x` is the
+sign character of {lean}`γ`. -/
 @[simp]
 theorem freeLoopSignCharacter_toCircle {x : X} (γ : Path x x) :
     hp.freeLoopSignCharacter hfin γ.toCircle =
@@ -211,8 +219,8 @@ theorem freeLoopSignCharacter_toCircle {x : X} (γ : Path x x) :
     rw [ContinuousMap.toBasedLoop_apply, Path.cast_coe, Path.toCircle_unitToCircle]
   rw [freeLoopSignCharacter_def, hγ, signCharacter_fromPath_cast]
 
-/-- **The sign character of a free loop is an invariant of its path component** in the free loop
-space `C(S¹, X)`. Joined free loops are, after transport of the basepoint along the track of the
+/-- *The sign character of a free loop is an invariant of its path component* in the free loop
+space $`C(S^1, X)`. Joined free loops are, after transport of the basepoint along the track of the
 basepoint, conjugate loops, and the character is invariant under both operations. -/
 theorem freeLoopSignCharacter_eq_of_joined {f g : C(Circle, X)} (h : Joined f g) :
     hp.freeLoopSignCharacter hfin f = hp.freeLoopSignCharacter hfin g := by
@@ -221,7 +229,7 @@ theorem freeLoopSignCharacter_eq_of_joined {f g : C(Circle, X)} (h : Joined f g)
   exact TauCeti.apply_fromPath_eq_of_joined_toCircle (fun x ↦ hp.signCharacter (hfin x))
     (signCharacter_fundamentalGroupMulEquivOfPath hp (hfin _) (hfin _)) h
 
-/-- The sign character of a constant loop is `1`. -/
+/-- The sign character of a constant loop is $`1`. -/
 @[simp]
 theorem freeLoopSignCharacter_const (x : X) :
     hp.freeLoopSignCharacter hfin (ContinuousMap.const Circle x) = 1 := by
@@ -232,8 +240,8 @@ theorem freeLoopSignCharacter_const (x : X) :
   rw [freeLoopSignCharacter_def, h]
   exact map_one _
 
-/-- **Lifting a free loop to a double cover.** The sign character of a free loop `f` is `1`
-exactly when `f` lifts to the cover, provided the fibre over `f 1` is nonempty. -/
+/-- *Lifting a free loop to a double cover.* The sign character of a free loop {lean}`f` is $`1`
+exactly when {lean}`f` lifts to the cover, provided the fibre over {lean}`f 1` is nonempty. -/
 theorem freeLoopSignCharacter_eq_one_iff {σ : E → E}
     (hfib : ∀ e e', p e' = p e → e' = e ∨ e' = σ e) (f : C(Circle, X))
     (hf : f 1 ∈ Set.range p) :
@@ -278,10 +286,10 @@ theorem freeLoopSignCharacter_toCircleMap (γ : MooreFreeLoopSpace X) :
   rw [MooreFreeLoopSpace.toCircleMap_eq_toCircle, freeLoopSignCharacter_toCircle,
     MooreLoopSpace.fundamentalGroupHom_apply, map_inv, Int.units_inv_eq_self]
 
-/-- **The sign exponent** `w` of a Moore free loop: `0` when the loop has sign `1`, so that
-for the orientation cover of a vector bundle the bundle pulled back along the loop is orientable,
-and `-1` otherwise. It is the exponent `TauCeti.MooreFreeLoopSpace.signExponent` of the family of
-sign characters of the cover. -/
+/-- *The sign exponent* $`w` of a Moore free loop: $`0` when the loop has sign $`1`, so that for the
+orientation cover of a vector bundle the bundle pulled back along the loop is orientable, and $`-1`
+otherwise. It is the exponent {name}`TauCeti.MooreFreeLoopSpace.signExponent` of the family of sign
+characters of the cover. -/
 def freeLoopSignExponent (γ : MooreFreeLoopSpace X) : ℤ :=
   MooreFreeLoopSpace.signExponent (fun x ↦ hp.signCharacter (hfin x)) γ
 
@@ -290,7 +298,7 @@ theorem freeLoopSignExponent_def (γ : MooreFreeLoopSpace X) :
       MooreFreeLoopSpace.signExponent (fun x ↦ hp.signCharacter (hfin x)) γ :=
   (rfl)
 
-/-- The sign exponent of a free loop is `0` exactly when its sign in `ℤˣ` is `1`. -/
+/-- The sign exponent of a free loop is $`0` exactly when its sign in $`\mathbb{Z}^x` is $`1`. -/
 @[simp]
 theorem freeLoopSignExponent_eq_zero_iff (γ : MooreFreeLoopSpace X) :
     hp.freeLoopSignExponent hfin γ = 0 ↔
@@ -298,7 +306,7 @@ theorem freeLoopSignExponent_eq_zero_iff (γ : MooreFreeLoopSpace X) :
   rw [freeLoopSignExponent_def, MooreFreeLoopSpace.signExponent_eq_zero_iff,
     freeLoopSignCharacter_toCircleMap]
 
-/-- The sign exponent of a free loop is `-1` exactly when its sign in `ℤˣ` is `-1`. -/
+/-- The sign exponent of a free loop is $`-1` exactly when its sign in $`\mathbb{Z}^x` is $`-1`. -/
 @[simp]
 theorem freeLoopSignExponent_eq_neg_one_iff (γ : MooreFreeLoopSpace X) :
     hp.freeLoopSignExponent hfin γ = -1 ↔

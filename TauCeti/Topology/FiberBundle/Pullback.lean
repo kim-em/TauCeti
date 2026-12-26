@@ -9,46 +9,56 @@ public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.Topology.FiberBundle.Constructions
 public import TauCeti.Topology.Constructions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks of fibre bundles
 
-Seven facts about Mathlib's pullback bundle `f *ᵖ E`, whose fibre over `x` is the fibre of `E` over
-`f x`, needed to pull back bundles with extra structure on their fibres or on their atlas.
+Seven facts about Mathlib's pullback bundle {forward_lean}`f *ᵖ E`, whose fibre over $`x` is the
+fibre of $`E` over $`f(x)`, needed to pull back bundles with extra structure on their fibres or on
+their atlas.
 
-* The fibres of `f *ᵖ E` carry the scalar operations and monoid actions on the fibres of `E`
-  (`Bundle.Pullback.instSMul`, `Bundle.Pullback.instMulAction`), as Mathlib already does for
-  module structures. This is what
-  makes the pullback of a principal bundle again carry a right action on its fibres.
-* The coordinate change between the pullbacks `e.pullback f` and `e'.pullback f` of two
-  trivializations, over a point `x` with `f x` in the base set of `e`, is the coordinate change
-  between `e` and `e'` over `f x` (`Bundle.Trivialization.coordChange_pullback`). This transfers
-  regularity of the coordinate changes of `E` to those of `f *ᵖ E`.
-* The canonical lift `Bundle.Pullback.lift f : TotalSpace F (f *ᵖ E) → TotalSpace F E` has range
-  `(π F E) ⁻¹' Set.range f` and inherits injectivity, inducingness, and topological (or open /
-  closed) embedding properties from `f` (`Bundle.Pullback.isEmbedding_lift`). A point of the
-  total space of `f *ᵖ E` is determined by its projection and its lift
-  (`Bundle.Pullback.totalSpace_ext`).
-* A map into the total space of `f *ᵖ E` is continuous exactly when its projection and its lift to
-  the total space of `E` are (`Bundle.Pullback.continuous_iff`); in particular continuous
-  fibrewise maps pull back to continuous fibrewise maps (`Bundle.Pullback.continuous_fiberwise`),
-  and continuous sections to continuous sections (`Bundle.Pullback.continuous_section_comp`).
-* The total space of `f *ᵖ E` is homeomorphic to the fibre product of the projection of `E` with
-  `f`, by sending a point to its lift and its projection (`Bundle.Pullback.totalSpaceHomeomorph`).
-* The canonical lift is the base change of `f` along the projection of `E`, so it inherits
-  openness from `f` (`Bundle.Pullback.isOpenMap_lift`). If `f` is the quotient map of a covering
-  action of a group `G` and `G` acts on the total space of `f *ᵖ E` over its action on the base,
-  fixing the lifts of points, then the lift is the quotient map of this action
-  (`Bundle.Pullback.isQuotientCoveringMap_lift`). For the orientation double cover this makes the
-  total space of the bundle pulled back to the cover a double cover of the original total space.
-* If a monoid `G` acts on `B'` and `f` is invariant, `f (g • x) = f x`, then `G` acts on the total
-  space of `f *ᵖ E` by moving base points and keeping vectors
-  (`Bundle.Pullback.totalSpaceMulAction`). This action covers the action on `B'`, fixes the lifts
-  of points, and is continuous when the action on `B'` is; for a quotient covering map `f` it
-  presents the total space of `E` as the quotient of the total space of `f *ᵖ E`
-  (`Bundle.Pullback.totalSpaceMulAction_isQuotientCoveringMap_lift`). For the universal cover of
-  the base, this is the deck action of the fundamental group on the bundle pulled back to the
-  universal cover.
+* The fibres of {forward_lean}`f *ᵖ E` carry the scalar operations and monoid actions on the fibres
+  of $`E` ({forward}`Bundle.Pullback.instSMul`, {forward}`Bundle.Pullback.instMulAction`), as
+  Mathlib already does for module structures. This is what makes the pullback of a principal bundle
+  again carry a right action on its fibres.
+* The coordinate change between the pullbacks {name}`Bundle.Trivialization.pullback` of $`e` along
+  $`f` and $`e'` pulled back along $`f` of two trivializations, over a point $`x` with $`f(x)` in
+  the base set of $`e`, is the coordinate change between $`e` and $`e'` over $`f(x)`
+  ({forward}`Bundle.Trivialization.coordChange_pullback`). This transfers regularity of the
+  coordinate changes of $`E` to those of {forward_lean}`f *ᵖ E`.
+* The canonical lift
+  {forward_lean (ns := Bundle)}`(Pullback.lift f : TotalSpace F (f *ᵖ E) → TotalSpace F E)` has
+  range $`\pi^{-1}(\operatorname{range}(f))` and inherits injectivity, inducingness, and topological
+  (or open / closed) embedding properties from $`f` ({forward}`Bundle.Pullback.isEmbedding_lift`). A
+  point of the total space of {forward_lean}`f *ᵖ E` is determined by its projection and its lift
+  ({forward}`Bundle.Pullback.totalSpace_ext`).
+* A map into the total space of {forward_lean}`f *ᵖ E` is continuous exactly when its projection and
+  its lift to the total space of $`E` are ({forward}`Bundle.Pullback.continuous_iff`); in particular
+  continuous fibrewise maps pull back to continuous fibrewise maps
+  ({forward}`Bundle.Pullback.continuous_fiberwise`), and continuous sections to continuous sections
+  ({forward}`Bundle.Pullback.continuous_section_comp`).
+* The total space of {forward_lean}`f *ᵖ E` is homeomorphic to the fibre product of the projection
+  of $`E` with $`f`, by sending a point to its lift and its projection
+  ({forward}`Bundle.Pullback.totalSpaceHomeomorph`).
+* The canonical lift is the base change of $`f` along the projection of $`E`, so it inherits
+  openness from $`f` ({forward}`Bundle.Pullback.isOpenMap_lift`). If $`f` is the quotient map of a
+  covering action of a group $`G` and $`G` acts on the total space of {forward_lean}`f *ᵖ E` over
+  its action on the base, fixing the lifts of points, then the lift is the quotient map of this
+  action ({forward}`Bundle.Pullback.isQuotientCoveringMap_lift`). For the orientation double cover
+  this makes the total space of the bundle pulled back to the cover a double cover of the original
+  total space.
+* If a monoid $`G` acts on $`B'` and $`f` is invariant, $`f (g \cdot x) = f x`, then $`G` acts on
+  the total space of {forward_lean}`f *ᵖ E` by moving base points and keeping vectors
+  ({forward}`Bundle.Pullback.totalSpaceMulAction`). This action covers the action on $`B'`, fixes
+  the lifts of points, and is continuous when the action on $`B'` is; for a quotient covering map
+  $`f` it presents the total space of $`E` as the quotient of the total space of
+  {forward_lean}`f *ᵖ E`
+  ({forward}`Bundle.Pullback.totalSpaceMulAction_isQuotientCoveringMap_lift`). For the universal
+  cover of the base, this is the deck action of the fundamental group on the bundle pulled back to
+  the universal cover.
 -/
 
 public section
@@ -62,14 +72,14 @@ instance Bundle.Pullback.instSMul {M : Type*} {E : B → Type*}
     [i : ∀ b, SMul M (E b)] (f : B' → B) (x : B') : SMul M ((f *ᵖ E) x) :=
   i (f x)
 
-/-- The fibres of a pullback bundle `f *ᵖ E` carry the actions on the fibres of `E`: the fibre over
-`x` is the fibre of `E` over `f x`. -/
+/-- The fibres of a pullback bundle {lean}`f *ᵖ E` carry the actions on the fibres of {lean}`E`: the
+fibre over {lean}`x` is the fibre of {lean}`E` over {lean}`f x`. -/
 instance Bundle.Pullback.instMulAction {M : Type*} [Monoid M] {E : B → Type*}
     [i : ∀ b, MulAction M (E b)] (f : B' → B) (x : B') : MulAction M ((f *ᵖ E) x) :=
   i (f x)
 
-/-- Scalar multiplication on a fibre of a pullback bundle `f *ᵖ E` agrees with the scalar
-multiplication on the corresponding fibre of `E`. -/
+/-- Scalar multiplication on a fibre of a pullback bundle {lean}`f *ᵖ E` agrees with the scalar
+multiplication on the corresponding fibre of {lean}`E`. -/
 theorem Bundle.Pullback.smul_eq {M : Type*} {E : B → Type*} [∀ b, SMul M (E b)] (f : B' → B)
     (x : B') (m : M) (v : (f *ᵖ E) x) :
     m • v = @HSMul.hSMul M (E (f x)) (E (f x)) _ m v :=
@@ -79,8 +89,8 @@ section Lift
 
 variable {F : Type*} {E : B → Type*}
 
-/-- The canonical lift from the pullback total space `f *ᵖ E` to `E` has image equal to the
-part of `E` lying over the range of `f`. -/
+/-- The canonical lift from the pullback total space {lean}`f *ᵖ E` to {lean}`E` has image equal to
+the part of {lean}`E` lying over the range of {lean}`f`. -/
 @[simp]
 theorem Bundle.Pullback.range_lift (f : B' → B) :
     range (Pullback.lift (F := F) (E := E) f) = π F E ⁻¹' range f := by
@@ -93,7 +103,8 @@ theorem Bundle.Pullback.range_lift (f : B' → B) :
     · exact cast (congrArg E hx.symm) w.snd
     · cases w with | mk b v => cases hx; rfl
 
-/-- If `f` is injective, the canonical lift `Pullback.lift f` on total spaces is injective. -/
+/-- If {lean}`f` is injective, the canonical lift {lean}`Pullback.lift f` on total spaces is
+injective. -/
 theorem Bundle.Pullback.lift_injective {f : B' → B} (hf : Function.Injective f) :
     Function.Injective (Pullback.lift (F := F) (E := E) f) := by
   rintro ⟨x₁, v₁⟩ ⟨x₂, v₂⟩ h
@@ -113,15 +124,17 @@ section TotalSpaceMulAction
 
 variable {G : Type*} [Monoid G] [MulAction G B'] {f : B' → B}
 
-/-- **The action on a pullback bundle over an action on its base.** Let a monoid `G` act on `B'`,
-and let `f : B' → B` be invariant, `f (g • x) = f x`. Then `G` acts on the total space of
-`f *ᵖ E` by moving the base point and keeping the vector: the fibre over `g • x` is the fibre of
-`E` over `f (g • x) = f x`, which is the fibre over `x`. This action covers the action on `B'`
-(`Bundle.Pullback.totalSpaceMulAction_proj_smul`) and fixes the lift of each point to the total
-space of `E` (`Bundle.Pullback.totalSpaceMulAction_lift_smul`).
+/-- *The action on a pullback bundle over an action on its base.* Let a monoid {lean}`G` act on
+{lean}`B'`, and let $`f : B' \to B` be invariant, $`f (g \cdot x) = f x`. Then {lean}`G` acts on the
+total space of {lean}`f *ᵖ E` by moving the base point and keeping the vector: the fibre over
+$`g \cdot x` is the fibre of {lean}`E` over $`f (g \cdot x) = f x`, which is the fibre over $`x`.
+This action covers the action on {lean}`B'`
+({forward}`Bundle.Pullback.totalSpaceMulAction_proj_smul`) and fixes the lift of each point to the
+total space of {lean}`E` ({forward}`Bundle.Pullback.totalSpaceMulAction_lift_smul`).
 
-This is not an instance, since it depends on the invariance of `f`; when the fibres are additive
-groups, the total space also carries the fibrewise action `Bundle.TotalSpace.instMulAction` of
+This is not an instance, since it depends on the invariance of {lean}`f`; when the fibres are
+additive groups, the total space also carries the fibrewise action
+{name (scope := "TauCeti.Algebra.Group.Action.TotalSpace")}`Bundle.TotalSpace.instMulAction` of
 groups acting on the fibres, which keeps the base point instead. -/
 abbrev Bundle.Pullback.totalSpaceMulAction (hf : ∀ (g : G) (x : B'), f (g • x) = f x) :
     MulAction G (TotalSpace F (f *ᵖ E)) :=
@@ -133,8 +146,8 @@ abbrev Bundle.Pullback.totalSpaceMulAction (hf : ∀ (g : G) (x : B'), f (g • 
     mul_smul g g' z := totalSpace_ext (mul_smul g g' z.proj)
       ((hlift _ z).trans ((hlift g _).trans (hlift g' z)).symm) }
 
-/-- The action `Bundle.Pullback.totalSpaceMulAction` on the total space of a pullback bundle covers
-the action on the base. -/
+/-- The action {name}`Bundle.Pullback.totalSpaceMulAction` on the total space of a pullback bundle
+covers the action on the base. -/
 @[simp]
 theorem Bundle.Pullback.totalSpaceMulAction_proj_smul (hf : ∀ (g : G) (x : B'), f (g • x) = f x)
     (g : G) (z : TotalSpace F (f *ᵖ E)) :
@@ -142,8 +155,8 @@ theorem Bundle.Pullback.totalSpaceMulAction_proj_smul (hf : ∀ (g : G) (x : B')
     (g • z).proj = g • z.proj :=
   (rfl)
 
-/-- The action `Bundle.Pullback.totalSpaceMulAction` on the total space of a pullback bundle fixes
-the lift of each point to the total space of the original bundle. -/
+/-- The action {name}`Bundle.Pullback.totalSpaceMulAction` on the total space of a pullback bundle
+fixes the lift of each point to the total space of the original bundle. -/
 @[simp]
 theorem Bundle.Pullback.totalSpaceMulAction_lift_smul (hf : ∀ (g : G) (x : B'), f (g • x) = f x)
     (g : G) (z : TotalSpace F (f *ᵖ E)) :
@@ -156,16 +169,17 @@ end TotalSpaceMulAction
 variable [TopologicalSpace B] [TopologicalSpace B'] [TopologicalSpace (TotalSpace F E)]
 
 omit [TopologicalSpace B] in
-/-- A map into the total space of a pullback bundle `f *ᵖ E` is continuous exactly when its
-projection to the new base and its lift to the total space of `E` are continuous. -/
+/-- A map into the total space of a pullback bundle {lean}`f *ᵖ E` is continuous exactly when its
+projection to the new base and its lift to the total space of {lean}`E` are continuous. -/
 theorem Bundle.Pullback.continuous_iff {Z : Type*} [TopologicalSpace Z] {f : B' → B}
     {g : Z → TotalSpace F (f *ᵖ E)} :
     Continuous g ↔ Continuous (fun z ↦ (g z).proj) ∧ Continuous (fun z ↦ Pullback.lift f (g z)) :=
   (inducing_pullbackTotalSpaceEmbedding F E f).continuous_iff.trans continuous_prodMk
 
 omit [TopologicalSpace B] in
-/-- Pulling back a continuous fibrewise map `Φ b : E b → E' b` of total spaces along any map
-`f : B' → B` gives a continuous fibrewise map of the total spaces of `f *ᵖ E` and `f *ᵖ E'`. -/
+/-- Pulling back a continuous fibrewise map $`\Phi b : E b \to E' b` of total spaces along any map
+$`f : B' \to B` gives a continuous fibrewise map of the total spaces of {lean}`f *ᵖ E` and
+{lean}`f *ᵖ E'`. -/
 theorem Bundle.Pullback.continuous_fiberwise {F' : Type*} {E' : B → Type*}
     [TopologicalSpace (TotalSpace F' E')] {Φ : ∀ b, E b → E' b}
     (hΦ : Continuous fun v : TotalSpace F E ↦ (⟨v.proj, Φ v.proj v.snd⟩ : TotalSpace F' E'))
@@ -174,17 +188,17 @@ theorem Bundle.Pullback.continuous_fiberwise {F' : Type*} {E' : B → Type*}
       (⟨v.proj, Φ (f v.proj) v.snd⟩ : TotalSpace F' (f *ᵖ E')) :=
   continuous_iff.2 ⟨Pullback.continuous_proj F E f, hΦ.comp (Pullback.continuous_lift F E f)⟩
 
-/-- Pulling back a continuous section `σ` of `E` along a continuous map `f : B' → B` gives a
-continuous section `y ↦ σ (f y)` of `f *ᵖ E`. -/
+/-- Pulling back a continuous section {lean}`σ` of {lean}`E` along a continuous map $`f : B' \to B`
+gives a continuous section {lean}`fun y ↦ σ (f y)` of {lean}`f *ᵖ E`. -/
 theorem Bundle.Pullback.continuous_section_comp {σ : ∀ b, E b}
     (hσ : Continuous fun b ↦ (⟨b, σ b⟩ : TotalSpace F E)) {f : B' → B} (hf : Continuous f) :
     Continuous fun y ↦ (⟨y, σ (f y)⟩ : TotalSpace F (f *ᵖ E)) :=
   continuous_iff.2 ⟨continuous_id, hσ.comp hf⟩
 
 omit [TopologicalSpace B] in
-/-- The total space of a pullback bundle `f *ᵖ E` is homeomorphic to the fibre product of the
-projection of `E` with `f`: a point goes to its lift to the total space of `E` and its projection
-to the new base. -/
+/-- The total space of a pullback bundle {lean}`f *ᵖ E` is homeomorphic to the fibre product of the
+projection of {lean}`E` with {lean}`f`: a point goes to its lift to the total space of {lean}`E` and
+its projection to the new base. -/
 def Bundle.Pullback.totalSpaceHomeomorph (f : B' → B) :
     TotalSpace F (f *ᵖ E) ≃ₜ Function.Pullback (π F E) f where
   toFun z := ⟨(Pullback.lift f z, z.proj), rfl⟩
@@ -197,36 +211,36 @@ def Bundle.Pullback.totalSpaceHomeomorph (f : B' → B) :
     Function.Pullback.continuous_fst.congr fun w ↦ (TotalSpace.mk_cast w.property w.fst.snd).symm⟩
 
 omit [TopologicalSpace B] in
-/-- The first component of `Bundle.Pullback.totalSpaceHomeomorph` is the canonical lift. -/
+/-- The first component of {name}`Bundle.Pullback.totalSpaceHomeomorph` is the canonical lift. -/
 @[simp]
 theorem Bundle.Pullback.totalSpaceHomeomorph_apply_fst (f : B' → B) (z : TotalSpace F (f *ᵖ E)) :
     (totalSpaceHomeomorph f z).fst = Pullback.lift f z :=
   (rfl)
 
 omit [TopologicalSpace B] in
-/-- The second component of `Bundle.Pullback.totalSpaceHomeomorph` is the projection. -/
+/-- The second component of {name}`Bundle.Pullback.totalSpaceHomeomorph` is the projection. -/
 @[simp]
 theorem Bundle.Pullback.totalSpaceHomeomorph_apply_snd (f : B' → B) (z : TotalSpace F (f *ᵖ E)) :
     (totalSpaceHomeomorph f z).snd = z.proj :=
   (rfl)
 
 omit [TopologicalSpace B] in
-/-- The inverse of `Bundle.Pullback.totalSpaceHomeomorph` lies over the second component. -/
+/-- The inverse of {name}`Bundle.Pullback.totalSpaceHomeomorph` lies over the second component. -/
 @[simp]
 theorem Bundle.Pullback.proj_totalSpaceHomeomorph_symm_apply (f : B' → B)
     (w : Function.Pullback (π F E) f) : ((totalSpaceHomeomorph f).symm w).proj = w.snd :=
   (rfl)
 
 omit [TopologicalSpace B] in
-/-- The inverse of `Bundle.Pullback.totalSpaceHomeomorph` lifts to the first component. -/
+/-- The inverse of {name}`Bundle.Pullback.totalSpaceHomeomorph` lifts to the first component. -/
 @[simp]
 theorem Bundle.Pullback.lift_totalSpaceHomeomorph_symm_apply (f : B' → B)
     (w : Function.Pullback (π F E) f) : Pullback.lift f ((totalSpaceHomeomorph f).symm w) = w.fst :=
   TotalSpace.mk_cast (F := F) w.property w.fst.snd
 
 omit [TopologicalSpace B] [TopologicalSpace B'] [TopologicalSpace (TotalSpace F E)] in
-/-- The canonical lift sends the points of the total space of `f *ᵖ E` over `U` whose lift lies in
-`V` onto the points of `V` over `f '' U`. -/
+/-- The canonical lift sends the points of the total space of {lean}`f *ᵖ E` over {lean}`U` whose
+lift lies in {lean}`V` onto the points of {lean}`V` over $`f '' U`. -/
 theorem Bundle.Pullback.image_lift_inter (f : B' → B) (U : Set B') (V : Set (TotalSpace F E)) :
     Pullback.lift f '' (π F (f *ᵖ E) ⁻¹' U ∩ Pullback.lift f ⁻¹' V) =
       V ∩ π F E ⁻¹' (f '' U) := by
@@ -238,8 +252,8 @@ theorem Bundle.Pullback.image_lift_inter (f : B' → B) (U : Set B') (V : Set (T
     rintro ⟨hwV, x, hxU, rfl⟩
     exact ⟨⟨x, v⟩, ⟨hxU, hwV⟩, rfl⟩
 
-/-- If `f` is an open map and the projection `π F E` is continuous, the canonical lift
-`Pullback.lift f` is an open map: it is the base change of `f` along the projection. -/
+/-- If {lean}`f` is an open map and the projection {lean}`π F E` is continuous, the canonical lift
+{lean}`Pullback.lift f` is an open map: it is the base change of {lean}`f` along the projection. -/
 theorem Bundle.Pullback.isOpenMap_lift {f : B' → B} (hf : IsOpenMap f) (hπ : Continuous (π F E)) :
     IsOpenMap (Pullback.lift (F := F) (E := E) f) := by
   refine fun O hO ↦ isOpen_iff_mem_nhds.2 ?_
@@ -256,11 +270,12 @@ theorem Bundle.Pullback.isOpenMap_lift {f : B' → B} (hf : IsOpenMap f) (hπ : 
   rw [← image_lift_inter]
   exact image_mono fun y hy ↦ htO (hUV ⟨hU'U hy.1, hV'V hy.2⟩)
 
-/-- **The pullback of a quotient covering map.** Let `f : B' → B` present `B` as the quotient of
-`B'` by a group `G`, in the sense of Mathlib's `IsQuotientCoveringMap`, and let `G` act on the
-total space of the pullback `f *ᵖ E` over its action on `B'`, fixing the lift of each point to the
-total space of `E`. Then the canonical lift `Pullback.lift f` presents the total space of `E` as the
-quotient of the total space of `f *ᵖ E` by `G`. -/
+/-- *The pullback of a quotient covering map.* Let $`f : B' \to B` present {lean}`B` as the quotient
+of {lean}`B'` by a group {lean}`G`, in the sense of Mathlib's {name}`IsQuotientCoveringMap`, and let
+{lean}`G` act on the total space of the pullback {lean}`f *ᵖ E` over its action on {lean}`B'`,
+fixing the lift of each point to the total space of {lean}`E`. Then the canonical lift
+{lean}`Pullback.lift f` presents the total space of {lean}`E` as the quotient of the total space of
+{lean}`f *ᵖ E` by {lean}`G`. -/
 theorem Bundle.Pullback.isQuotientCoveringMap_lift {G : Type*} [Group G] [MulAction G B']
     {f : B' → B} [MulAction G (TotalSpace F (f *ᵖ E))] (hf : IsQuotientCoveringMap f G)
     (hπ : Continuous (π F E))
@@ -297,8 +312,8 @@ section TotalSpaceMulAction
 variable {G : Type*} [Monoid G] [MulAction G B'] {f : B' → B}
 
 omit [TopologicalSpace B] in
-/-- The action `Bundle.Pullback.totalSpaceMulAction` on the total space of a pullback bundle is
-continuous when the action on the base is: it acts on base points and fixes lifts. -/
+/-- The action {name}`Bundle.Pullback.totalSpaceMulAction` on the total space of a pullback bundle
+is continuous when the action on the base is: it acts on base points and fixes lifts. -/
 theorem Bundle.Pullback.totalSpaceMulAction_continuousConstSMul [ContinuousConstSMul G B']
     (hf : ∀ (g : G) (x : B'), f (g • x) = f x) :
     letI := totalSpaceMulAction (F := F) (E := E) hf
@@ -312,11 +327,11 @@ theorem Bundle.Pullback.totalSpaceMulAction_continuousConstSMul [ContinuousConst
 
 end TotalSpaceMulAction
 
-/-- **The pullback along a quotient covering map is a quotient covering map.** If `f : B' → B` is
-the quotient covering map of an action of a group `G`, the canonical lift
-`Bundle.Pullback.lift f` presents the total space of `E` as the quotient of the total space of
-`f *ᵖ E` by the action `Bundle.Pullback.totalSpaceMulAction`, which moves base points and keeps
-vectors. -/
+/-- *The pullback along a quotient covering map is a quotient covering map.* If $`f : B' \to B` is
+the quotient covering map of an action of a group {lean}`G`, the canonical lift
+{lean}`Bundle.Pullback.lift f` presents the total space of {lean}`E` as the quotient of the total
+space of {lean}`f *ᵖ E` by the action {name}`Bundle.Pullback.totalSpaceMulAction`, which moves base
+points and keeps vectors. -/
 theorem Bundle.Pullback.totalSpaceMulAction_isQuotientCoveringMap_lift {G : Type*} [Group G]
     [MulAction G B'] {f : B' → B} (hf : IsQuotientCoveringMap f G) (hπ : Continuous (π F E)) :
     letI := totalSpaceMulAction (F := F) (E := E) fun g _ ↦ hf.map_smul g
@@ -325,8 +340,8 @@ theorem Bundle.Pullback.totalSpaceMulAction_isQuotientCoveringMap_lift {G : Type
   isQuotientCoveringMap_lift hf hπ (totalSpaceMulAction_proj_smul _)
     (totalSpaceMulAction_lift_smul _)
 
-/-- If `f` is a topological inducing map and the projection `π F E` is continuous, then
-`Pullback.lift f` is a topological inducing map. -/
+/-- If {lean}`f` is a topological inducing map and the projection {lean}`π F E` is continuous, then
+{lean}`Pullback.lift f` is a topological inducing map. -/
 theorem Bundle.Pullback.isInducing_lift_of_continuous_proj {f : B' → B} (hf : IsInducing f)
     (hπ : Continuous (π F E)) :
     IsInducing (Pullback.lift (F := F) (E := E) f) :=
@@ -335,28 +350,28 @@ theorem Bundle.Pullback.isInducing_lift_of_continuous_proj {f : B' → B} (hf : 
 
 variable [TopologicalSpace F] [∀ b, TopologicalSpace (E b)] [FiberBundle F E]
 
-/-- Along a topological inducing map `f`, the canonical lift `Pullback.lift f` of a fibre bundle
-is a topological inducing map. -/
+/-- Along a topological inducing map {lean}`f`, the canonical lift {lean}`Pullback.lift f` of a
+fibre bundle is a topological inducing map. -/
 theorem Bundle.Pullback.isInducing_lift {f : B' → B} (hf : IsInducing f) :
     IsInducing (Pullback.lift (F := F) (E := E) f) :=
   isInducing_lift_of_continuous_proj hf (FiberBundle.continuous_proj F E)
 
-/-- Along a topological embedding `f`, the canonical lift `Pullback.lift f` of a fibre bundle is a
-topological embedding. -/
+/-- Along a topological embedding {lean}`f`, the canonical lift {lean}`Pullback.lift f` of a fibre
+bundle is a topological embedding. -/
 theorem Bundle.Pullback.isEmbedding_lift {f : B' → B} (hf : IsEmbedding f) :
     IsEmbedding (Pullback.lift (F := F) (E := E) f) :=
   ⟨isInducing_lift hf.isInducing, lift_injective hf.injective⟩
 
-/-- Along a closed embedding `f`, the canonical lift `Pullback.lift f` of a fibre bundle is a
-closed embedding. -/
+/-- Along a closed embedding {lean}`f`, the canonical lift {lean}`Pullback.lift f` of a fibre bundle
+is a closed embedding. -/
 theorem Bundle.Pullback.isClosedEmbedding_lift {f : B' → B} (hf : IsClosedEmbedding f) :
     IsClosedEmbedding (Pullback.lift (F := F) (E := E) f) :=
   ⟨isEmbedding_lift hf.isEmbedding,
     (range_lift (F := F) (E := E) f).symm ▸
       hf.isClosed_range.preimage (FiberBundle.continuous_proj F E)⟩
 
-/-- Along an open embedding `f`, the canonical lift `Pullback.lift f` of a fibre bundle is an open
-embedding. -/
+/-- Along an open embedding {lean}`f`, the canonical lift {lean}`Pullback.lift f` of a fibre bundle
+is an open embedding. -/
 theorem Bundle.Pullback.isOpenEmbedding_lift {f : B' → B} (hf : IsOpenEmbedding f) :
     IsOpenEmbedding (Pullback.lift (F := F) (E := E) f) :=
   ⟨isEmbedding_lift hf.isEmbedding,
@@ -378,9 +393,9 @@ theorem Bundle.Pullback.trivializationAt_snd [∀ b, TopologicalSpace (E b)] [Fi
   simp only [trivializationAt, FiberBundle.pullback_trivializationAt',
     Trivialization.pullback_apply]
 
-/-- The coordinate change between the pullbacks of two trivializations, over a point `x` whose
-image `f x` lies in the base set of the first, is the coordinate change between the
-trivializations over `f x`. -/
+/-- The coordinate change between the pullbacks of two trivializations, over a point {lean}`x` whose
+image {lean}`f x` lies in the base set of the first, is the coordinate change between the
+trivializations over {lean}`f x`. -/
 theorem Bundle.Trivialization.coordChange_pullback (e e' : Trivialization F (π F E)) (f : K)
     {x : B'} (hx : f x ∈ e.baseSet) (v : F) :
     (e.pullback f).coordChange (e'.pullback f) x v = e.coordChange e' (f x) v := by

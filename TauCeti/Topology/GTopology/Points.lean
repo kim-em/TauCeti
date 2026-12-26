@@ -8,6 +8,9 @@ module
 public import TauCeti.Topology.GTopology.Basic
 public import Mathlib.CategoryTheory.Sites.Point.Basic
 public import Mathlib.Topology.Sheaves.Stalks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical points and neighbourhood stalks of a G-site
@@ -21,14 +24,15 @@ For coefficients in a concrete category whose forgetful functor preserves filter
 every element of a classical stalk is a germ, and two sections have the same germ exactly
 when they agree on a common smaller admissible neighbourhood.
 
-The construction of `point` adapts `Opens.pointGrothendieckTopology` in Mathlib
-(by Joël Riou), replacing ordinary open covers by admissible covers. Classical points
-need not form a conservative family for an arbitrary G-topology: a set-theoretic cover
-need not be admissible.
+The construction of {forward (full := TauCeti.GTopology.point)}`point` adapts
+{name (scope := "Mathlib.Topology.Sheaves.Points")}`TopologicalSpace.Opens.pointGrothendieckTopology`
+in Mathlib (by Joël Riou), replacing ordinary open covers by admissible covers. Classical points
+need not form a conservative family for an arbitrary G-topology: a set-theoretic cover need not be
+admissible.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §9.1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §9.1.
 -/
 
 public section
@@ -42,8 +46,8 @@ namespace TauCeti.GTopology
 variable {X : Type u} {B : Type v} [SemilatticeInf B] [OrderTop B]
   {ι : B ↪o Set X} (G : GTopology ι)
 
-/-- The site point associated to `x`: its fiber on an admissible open is a singleton
-if the open contains `x`, and is empty otherwise. -/
+/-- The site point associated to {lean}`x`: its fiber on an admissible open is a singleton
+if the open contains {lean}`x`, and is empty otherwise. -/
 @[expose, simps! fiber_obj]
 def point (x : X) : GrothendieckTopology.Point.{v} G.grothendieckTopology where
   fiber.obj U := ULift.{v} (PLift (x ∈ ι U))
@@ -87,8 +91,8 @@ theorem nonempty_point_fiber_obj_iff (x : X) (U : B) :
     Nonempty ((G.point x).fiber.obj U) ↔ x ∈ ι U :=
   ⟨fun ⟨h⟩ ↦ h.down.down, fun h ↦ ⟨G.pointElement x h⟩⟩
 
-/-- The fiber of any point of the G-site over an admissible open has at most one element:
-the open maps monomorphically to the terminal admissible open `⊤`, since the site is a poset. -/
+/-- The fiber of any point of the G-site over an admissible open has at most one element: the open
+maps monomorphically to the terminal admissible open {lean}`(⊤ : B)`, since the site is a poset. -/
 instance (U : B) (Φ : GrothendieckTopology.Point.{v} G.grothendieckTopology) :
     Subsingleton (Φ.fiber.obj U) :=
   Φ.subsingleton_fiber_obj (homOfLE le_top) isTerminalTop
@@ -179,8 +183,8 @@ theorem exists_toPresheafFiber_pointElement_eq (p : ToType ((G.point x).presheaf
   obtain ⟨U, h, s, rfl⟩ := (G.point x).toPresheafFiber_jointly_surjective p
   exact ⟨U, h.down.down, s, rfl⟩
 
-/-- Two sections over the same admissible neighbourhood of `x` have the same germ at `x` if and
-only if they agree on a smaller admissible neighbourhood of `x`. -/
+/-- Two sections over the same admissible neighbourhood of {lean}`x` have the same germ at {lean}`x`
+if and only if they agree on a smaller admissible neighbourhood of {lean}`x`. -/
 theorem toPresheafFiber_pointElement_eq_iff' {U : B} (hx : x ∈ ι U)
     (s t : ToType (P.obj (op U))) :
     (G.point x).toPresheafFiber U (G.pointElement x hx) P s =
@@ -192,8 +196,8 @@ theorem toPresheafFiber_pointElement_eq_iff' {U : B} (hx : x ∈ ι U)
   · rintro ⟨V, h, hV, hst⟩
     exact ⟨V, homOfLE h, G.pointElement x hV, Subsingleton.elim _ _, hst⟩
 
-/-- Two sections over admissible neighbourhoods of `x` have the same germ at `x` if and only if
-they agree on a common smaller admissible neighbourhood of `x`. -/
+/-- Two sections over admissible neighbourhoods of {lean}`x` have the same germ at {lean}`x` if and
+only if they agree on a common smaller admissible neighbourhood of {lean}`x`. -/
 theorem toPresheafFiber_pointElement_eq_iff {U V : B} (hU : x ∈ ι U) (hV : x ∈ ι V)
     (s : ToType (P.obj (op U))) (t : ToType (P.obj (op V))) :
     (G.point x).toPresheafFiber U (G.pointElement x hU) P s =

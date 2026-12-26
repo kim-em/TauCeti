@@ -8,16 +8,22 @@ module
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The truncated distance from a point is `1`-Lipschitz
+# The truncated distance from a point is $`1`-Lipschitz
 
-In an extended pseudometric space the distance from a point `a` may be infinite. Truncating it at
-a finite height `r` gives a real function `x ↦ (min (edist a x) r).toReal` which is `1`-Lipschitz
-(`TauCeti.lipschitzWith_toReal_min_edist`) and, unlike `x ↦ (edist a x).toReal`
-(`TauCeti.lipschitzWith_toReal_edist`), monotone in the distance: it takes the value `r` at the
-points at infinite distance from `a`. A `1`-Lipschitz real function `f` bounds distances below by
-`f y - f x`, so these functions recover `edist a y` as the supremum over `r` of `f y - f a`.
+In an extended pseudometric space the distance from a point $`a` may be infinite. Truncating it at a
+finite height $`r` gives a real function
+$`x \mapsto \operatorname{toReal}(\min(\operatorname{edist}(a, x), r))` which is $`1`-Lipschitz
+({forward}`TauCeti.lipschitzWith_toReal_min_edist`) and, unlike
+$`x \mapsto \operatorname{toReal}(\operatorname{edist}(a, x))`
+({name (scope := "TauCeti.Topology.EMetricSpace.Lipschitz")}`TauCeti.lipschitzWith_toReal_edist`),
+monotone in the distance: it takes the value $`r` at the points at infinite distance from $`a`. A
+$`1`-Lipschitz real function $`f` bounds distances below by $`f(y) - f(x)`, so these functions
+recover $`\operatorname{edist}(a, y)` as the supremum over $`r` of $`f(y) - f(a)`.
 -/
 
 public section
@@ -26,8 +32,8 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- Distance from a fixed point, truncated at a finite height `r` and converted to a real number,
-is `1`-Lipschitz. -/
+/-- Distance from a fixed point, truncated at a finite height {lean}`r` and converted to a real
+number, is $`1`-Lipschitz. -/
 theorem lipschitzWith_toReal_min_edist {X : Type*} [PseudoEMetricSpace X] (a : X) (r : ℝ≥0) :
     LipschitzWith 1 (fun x ↦ (min (edist a x) (r : ℝ≥0∞)).toReal) := by
   have hle (x y : X) : ENNReal.ofReal ((min (edist a x) (r : ℝ≥0∞)).toReal -

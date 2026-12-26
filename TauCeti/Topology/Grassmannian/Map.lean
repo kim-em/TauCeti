@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Grassmannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of finite Grassmannians
@@ -16,10 +19,11 @@ the original linear map is continuous. They provide the maps between finite ambi
 without choosing bases of the planes. On frames the construction simply applies the linear
 map to every vector.
 
-Reindexing the coordinates along a bijection `e : Fin M ≃ Fin N`, `v ↦ v ∘ e.symm`, is a
-homeomorphism of finite Grassmannians (`TauCeti.finiteGrassmannian.reindex`). It moves any `r`
-chosen coordinates to the first `r` places, which is how the coordinate graph chart of the first
-coordinate plane is moved to the other coordinate planes.
+Reindexing the coordinates along a bijection {forward_lean (ns := TauCeti)}`(e : Fin M ≃ Fin N)`,
+$`v \mapsto v \circ e^{-1}`, is a homeomorphism of finite Grassmannians
+({forward}`TauCeti.finiteGrassmannian.reindex`). It moves any $`r` chosen coordinates to the first
+$`r` places, which is how the coordinate graph chart of the first coordinate plane is moved to the
+other coordinate planes.
 -/
 
 public section
@@ -48,8 +52,8 @@ theorem continuous_map [TopologicalSpace 𝕜]
     (hfc : Continuous f) : Continuous (map (r := r) f hf) :=
   (continuous_pi fun i ↦ hfc.comp ((continuous_apply i).comp continuous_subtypeVal)).subtype_mk _
 
-/-- The blocks of a frame with coordinates reindexed along `e : Fin M ≃ Fin N` are the blocks of
-the original frame in the reindexed columns. -/
+/-- The blocks of a frame with coordinates reindexed along {lean}`e : Fin M ≃ Fin N` are the blocks
+of the original frame in the reindexed columns. -/
 theorem submatrix_map_funCongrLeft {s : ℕ} (e : Fin M ≃ Fin N) (f : finiteFullRankFrame 𝕜 r N)
     (g : Fin s → Fin M) :
     Matrix.submatrix (map (LinearEquiv.funCongrLeft 𝕜 𝕜 e).toLinearMap
@@ -117,9 +121,9 @@ theorem map_symm_map (f : (Fin N → 𝕜) ≃ₗ[𝕜] (Fin M → 𝕜)) (V : f
   ext v
   simp
 
-/-- Reindexing the coordinates along `e : Fin M ≃ Fin N`, `v ↦ v ∘ e.symm`, as a homeomorphism
-of finite Grassmannians, in the direction of `Matrix.reindex`; its inverse reindexes along
-`e.symm`. -/
+/-- Reindexing the coordinates along {lean}`e : Fin M ≃ Fin N`, $`v \mapsto v \circ e^{-1}`, as a
+homeomorphism of finite Grassmannians, in the direction of {name}`Matrix.reindex`; its inverse
+reindexes along {lean}`e.symm`. -/
 noncomputable def reindex [TopologicalSpace 𝕜] (e : Fin M ≃ Fin N) :
     finiteGrassmannian 𝕜 r M ≃ₜ finiteGrassmannian 𝕜 r N where
   toFun := map (LinearEquiv.funCongrLeft 𝕜 𝕜 e.symm).toLinearMap (LinearEquiv.injective _)

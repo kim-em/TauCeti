@@ -7,72 +7,76 @@ module
 
 public import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
 public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak homotopy equivalences
 
-A continuous map `f : X → Y` is a *weak homotopy equivalence* if it induces a bijection on path
-components and a bijection `π_n(X, x) → π_n(Y, f x)` for every `n ≥ 1` and every point `x : X`
-(Hatcher, *Algebraic Topology*, Section 4.1). This file defines the predicate
-`ContinuousMap.IsWeakHomotopyEquivalence` on Mathlib's cubical homotopy groups and proves its
-closure properties: homotopy equivalences are weak homotopy equivalences, the predicate depends
+A continuous map $`f : X \to Y` is a _weak homotopy equivalence_ if it induces a bijection on path
+components and a bijection $`\pi_n(X, x) \to \pi_n(Y, f x)` for every $`n \ge 1` and every point
+$`x : X` (Hatcher, _Algebraic Topology_, Section 4.1). This file defines the predicate
+{forward}`ContinuousMap.IsWeakHomotopyEquivalence` on Mathlib's cubical homotopy groups and proves
+its closure properties: homotopy equivalences are weak homotopy equivalences, the predicate depends
 only on the homotopy class of the map, and it is closed under composition, under left and right
 cancellation, and under retracts. In a commuting square whose two parallel maps are weak homotopy
 equivalences, the other two maps have the same connectivity.
 
 Whitehead's theorem, that a weak homotopy equivalence between spaces of CW type is a homotopy
-equivalence, is `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv` in
-`TauCeti.AlgebraicTopology.Homotopy.Whitehead`.
+equivalence, is
+{name (scope := "TauCeti.AlgebraicTopology.Homotopy.Whitehead")}`ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`
+in {module -checked}`TauCeti.AlgebraicTopology.Homotopy.Whitehead`.
 
 ## Main declarations
 
-* `ContinuousMap.IsWeakHomotopyEquivalence`: the predicate.
-* `ContinuousMap.IsWeakHomotopyEquivalence.map_bijective`: the induced map on the homotopy group
-  indexed by any finite type of cube directions is bijective.
-* `ContinuousMap.joined_iff_of_injective_homotopyGroupMap`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.joined_iff`: injectivity on `π_0` (and in particular a
-  weak homotopy equivalence) means injectivity on path components.
-* `ContinuousMap.IsWeakHomotopyEquivalence.pathConnectedSpace_iff`: a weak homotopy equivalence
-  preserves and reflects path-connectedness.
-* `ContinuousMap.IsWeakHomotopyEquivalence.mapOfEq_bijective`: a weak homotopy
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence`: the predicate.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.map_bijective`: the induced map on the homotopy
+  group indexed by any finite type of cube directions is bijective.
+* {forward}`ContinuousMap.joined_iff_of_injective_homotopyGroupMap`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.joined_iff`: injectivity on $`\pi_0` (and in
+  particular a weak homotopy equivalence) means injectivity on path components.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.pathConnectedSpace_iff`: a weak homotopy
+  equivalence preserves and reflects path-connectedness.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.mapOfEq_bijective`: a weak homotopy
   equivalence induces bijections of fundamental groups.
-* `ContinuousMap.isWeakHomotopyEquivalence_iff_forall_bijective`: on a path-connected space it
-  suffices to check bijectivity on homotopy groups at a single base point.
-* `ContinuousMap.isWeakHomotopyEquivalence_of_forall_bijective_succ`: between path-connected
-  spaces it suffices to check bijectivity on positive-dimensional homotopy groups at a single base
-  point.
-* `HomotopyGroup.map_injective_of_isEmpty_of_joined`,
-  `HomotopyGroup.map_surjective_of_isEmpty_of_exists_joined`: in degree zero, the induced map is
-  injective or surjective as soon as the map is on path components.
-* `ContinuousMap.isWeakHomotopyEquivalence_iff_joined`: a weak homotopy equivalence is a bijection
-  on path components inducing bijections on the positive-dimensional homotopy groups.
-* `ContinuousMap.HomotopyEquiv.isWeakHomotopyEquivalence`: a homotopy equivalence is a weak
+* {forward}`ContinuousMap.isWeakHomotopyEquivalence_iff_forall_bijective`: on a path-connected space
+  it suffices to check bijectivity on homotopy groups at a single base point.
+* {forward}`ContinuousMap.isWeakHomotopyEquivalence_of_forall_bijective_succ`: between
+  path-connected spaces it suffices to check bijectivity on positive-dimensional homotopy groups at
+  a single base point.
+* {forward}`HomotopyGroup.map_injective_of_isEmpty_of_joined`,
+  {forward}`HomotopyGroup.map_surjective_of_isEmpty_of_exists_joined`: in degree zero, the induced
+  map is injective or surjective as soon as the map is on path components.
+* {forward}`ContinuousMap.isWeakHomotopyEquivalence_iff_joined`: a weak homotopy equivalence is a
+  bijection on path components inducing bijections on the positive-dimensional homotopy groups.
+* {forward}`ContinuousMap.HomotopyEquiv.isWeakHomotopyEquivalence`: a homotopy equivalence is a weak
   homotopy equivalence.
-* `ContinuousMap.isWeakHomotopyEquivalence_inclusion_preimage_val_iff`: an inclusion of subsets
-  of a subspace `W` is a weak homotopy equivalence exactly when the inclusion of their preimages
-  in `W` is.
-* `ContinuousMap.IsWeakHomotopyEquivalence.of_homotopic`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.comp`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.of_postcomp`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.of_precomp`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.postcomp_iff`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.precomp_iff`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.comp_comp_iff`: invariance under homotopy, composition,
-  and left, right, and two-sided cancellation (two out of three).
-* `ContinuousMap.IsWeakHomotopyEquivalence.of_retract`: a retract of a weak homotopy equivalence is
-  a weak homotopy equivalence.
-* `ContinuousMap.isWeakHomotopyEquivalence_of_subsingleton_homotopyGroup`,
-  `ContinuousMap.isWeakHomotopyEquivalence_of_contractibleSpace`: every map between path-connected
-  spaces with trivial positive-dimensional homotopy groups (in particular, between contractible
-  spaces) is a weak homotopy equivalence.
-* `ContinuousMap.IsWeakHomotopyEquivalence.forall_surjective_map_iff_of_comp_eq`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.forall_injective_map_iff_of_comp_eq`: in a square
-  `g ∘ i = j ∘ f` with `f` and `g` weak homotopy equivalences, `j` induces surjections
-  (injections) on a homotopy group at every base point exactly when `i` does.
+* {forward}`ContinuousMap.isWeakHomotopyEquivalence_inclusion_preimage_val_iff`: an inclusion of
+  subsets of a subspace $`W` is a weak homotopy equivalence exactly when the inclusion of their
+  preimages in $`W` is.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.of_homotopic`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.comp`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.of_postcomp`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.of_precomp`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.postcomp_iff`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.precomp_iff`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.comp_comp_iff`: invariance under homotopy,
+  composition, and left, right, and two-sided cancellation (two out of three).
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.of_retract`: a retract of a weak homotopy
+  equivalence is a weak homotopy equivalence.
+* {forward}`ContinuousMap.isWeakHomotopyEquivalence_of_subsingleton_homotopyGroup`,
+  {forward}`ContinuousMap.isWeakHomotopyEquivalence_of_contractibleSpace`: every map between
+  path-connected spaces with trivial positive-dimensional homotopy groups (in particular, between
+  contractible spaces) is a weak homotopy equivalence.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.forall_surjective_map_iff_of_comp_eq`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.forall_injective_map_iff_of_comp_eq`: in a
+  square $`g \circ i = j \circ f` with $`f` and $`g` weak homotopy equivalences, $`j` induces
+  surjections (injections) on a homotopy group at every base point exactly when $`i` does.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, the definition of weak homotopy equivalence preceding Theorem 4.5.
 -/
 
@@ -85,9 +89,9 @@ namespace HomotopyGroup
 
 variable {N X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [IsEmpty N] {x : X} {y : Y}
 
-/-- **Injectivity in degree zero through path components.** For an empty type `N` of cube
-directions, `π_N(X, x)` is the set of path components of `X`, so the map induced by `f` is
-injective when two points of `X` are joined whenever their images are. -/
+/-- *Injectivity in degree zero through path components.* For an empty type {lean}`N` of cube
+directions, $`\pi_N(X, x)` is the set of path components of {lean}`X`, so the map induced by
+{lean}`f` is injective when two points of {lean}`X` are joined whenever their images are. -/
 theorem map_injective_of_isEmpty_of_joined (f : C(X, Y)) (hf : f x = y)
     (h : ∀ a b, Joined (f a) (f b) → Joined a b) : Function.Injective (map (N := N) f hf) := by
   intro c d hcd
@@ -100,9 +104,10 @@ theorem map_injective_of_isEmpty_of_joined (f : C(X, Y)) (hf : f x = y)
   rw [homotopyGroupEquivZerothHomotopyOfIsEmpty_mk, homotopyGroupEquivZerothHomotopyOfIsEmpty_mk]
   exact ZerothHomotopy.sound (h _ _ (Quotient.exact this)).somePath
 
-/-- **Surjectivity in degree zero through path components.** For an empty type `N` of cube
-directions, `π_N(Y, y)` is the set of path components of `Y`, so the map induced by `f` is
-surjective when every point of `Y` is joined to a point of the image of `f`. -/
+/-- *Surjectivity in degree zero through path components.* For an empty type {lean}`N` of cube
+directions, $`\pi_N(Y, y)` is the set of path components of {lean}`Y`, so the map induced by
+{lean}`f` is surjective when every point of {lean}`Y` is joined to a point of the image of
+{lean}`f`. -/
 theorem map_surjective_of_isEmpty_of_exists_joined (f : C(X, Y)) (hf : f x = y)
     (h : ∀ b, ∃ a, Joined (f a) b) : Function.Surjective (map (N := N) f hf) := by
   intro c
@@ -121,9 +126,10 @@ namespace ContinuousMap
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   {f : C(X, Y)} {g : C(Y, Z)}
 
-/-- If `f : C(X, Y)` induces an injection on the zeroth homotopy set `π_N(X, a)` (for an empty
-cube-direction type `N` such as `Fin 0`), then `f a` and `f b` lie in the same path component of `Y`
-if and only if `a` and `b` lie in the same path component of `X`. -/
+/-- If $`f : C(X, Y)` induces an injection on the zeroth homotopy set $`\pi_N(X, a)` (for an empty
+cube-direction type {lean}`N` such as {lean}`Fin 0`), then {lean}`f a` and {lean}`f b` lie in the
+same path component of {lean}`Y` if and only if {lean}`a` and {lean}`b` lie in the same path
+component of {lean}`X`. -/
 theorem joined_iff_of_injective_homotopyGroupMap {N : Type*} [IsEmpty N] (f : C(X, Y)) {a b : X}
     (h : Function.Injective (HomotopyGroup.map (N := N) f (rfl : f a = f a))) :
     Joined (f a) (f b) ↔ Joined a b := by
@@ -145,37 +151,40 @@ theorem joined_iff_of_injective_homotopyGroupMap {N : Type*} [IsEmpty N] (f : C(
   rw [hφX, hφX] at this
   exact Quotient.exact this
 
-/-- A continuous map `f : X → Y` is a **weak homotopy equivalence** if every point of `Y` is
-joined by a path to a point of the image of `f`, and `f` induces a bijection
-`π_n(X, x) → π_n(Y, f x)` for every `n` and every `x : X`.
+/-- A continuous map $`f : X \to Y` is a *weak homotopy equivalence* if every point of {lean}`Y` is
+joined by a path to a point of the image of {lean}`f`, and {lean}`f` induces a bijection
+$`\pi_n(X, x) \to \pi_n(Y, f x)` for every $`n` and every $`x : X`.
 
-Since `π_0(X, x)` is the set of path components of `X`, the condition in degree `0` says that `f`
-is injective on path components, and also surjective on them as soon as `X` is nonempty. The
-field `exists_joined`, surjectivity on path components, adds to this only when `X` is empty: it
-then forces `Y` to be empty as well. -/
+Since $`\pi_0(X, x)` is the set of path components of {lean}`X`, the condition in degree $`0` says
+that {lean}`f` is injective on path components, and also surjective on them as soon as {lean}`X` is
+nonempty. The field
+{forward (full := ContinuousMap.IsWeakHomotopyEquivalence.exists_joined)}`exists_joined`,
+surjectivity on path components, adds to this only when {lean}`X` is empty: it then forces {lean}`Y`
+to be empty as well. -/
 structure IsWeakHomotopyEquivalence (f : C(X, Y)) : Prop where
   /-- Every point of the target is joined by a path to a point of the image. -/
   exists_joined (y : Y) : ∃ x, Joined (f x) y
-  /-- The induced map `π_n(X, x) → π_n(Y, f x)` is bijective for every `n` and every `x`. -/
+  /-- The induced map $`\pi_n(X, x) \to \pi_n(Y, f x)` is bijective for every {lean}`n` and every
+  {lean}`x`. -/
   bijective (n : ℕ) (x : X) :
     Function.Bijective (HomotopyGroup.map (N := Fin n) f (rfl : f x = f x))
 
 namespace IsWeakHomotopyEquivalence
 
 /-- A weak homotopy equivalence induces a bijection on the homotopy groups indexed by any finite
-type of cube directions, not only on the groups `π_n` indexed by `Fin n`. -/
+type of cube directions, not only on the groups $`\pi_n` indexed by {forward_lean}`Fin n`. -/
 theorem map_bijective (hf : f.IsWeakHomotopyEquivalence) (N : Type*) [Finite N] (x : X) :
     Function.Bijective (HomotopyGroup.map (N := N) f (rfl : f x = f x)) :=
   (HomotopyGroup.bijective_map_iff_of_equiv f rfl (Finite.equivFin N)).2 (hf.bijective _ x)
 
-/-- A weak homotopy equivalence is injective on path components: two points of `X` are joined by
-a path exactly when their images are. -/
+/-- A weak homotopy equivalence is injective on path components: two points of {lean}`X` are joined
+by a path exactly when their images are. -/
 @[simp]
 theorem joined_iff (hf : f.IsWeakHomotopyEquivalence) {a b : X} :
     Joined (f a) (f b) ↔ Joined a b :=
   f.joined_iff_of_injective_homotopyGroupMap (hf.bijective 0 a).injective
 
-/-- **A weak homotopy equivalence preserves and reflects path-connectedness.** -/
+/-- *A weak homotopy equivalence preserves and reflects path-connectedness.* -/
 theorem pathConnectedSpace_iff (hf : f.IsWeakHomotopyEquivalence) :
     PathConnectedSpace X ↔ PathConnectedSpace Y := by
   refine ⟨fun _ ↦ ⟨⟨f (Classical.arbitrary X)⟩, fun y y' ↦ ?_⟩, fun _ ↦ ?_⟩
@@ -213,8 +222,8 @@ theorem comp (hg : g.IsWeakHomotopyEquivalence) (hf : f.IsWeakHomotopyEquivalenc
   bijective n x :=
     HomotopyGroup.map_comp_map g rfl f rfl ▸ (hg.bijective n (f x)).comp (hf.bijective n x)
 
-/-- **Two out of three, left cancellation.** If `g` and `g ∘ f` are weak homotopy equivalences,
-then so is `f`. -/
+/-- *Two out of three, left cancellation.* If {lean}`g` and $`g \circ f` are weak homotopy
+equivalences, then so is {lean}`f`. -/
 theorem of_postcomp (hg : g.IsWeakHomotopyEquivalence)
     (hgf : (g.comp f).IsWeakHomotopyEquivalence) : f.IsWeakHomotopyEquivalence where
   exists_joined y := by
@@ -223,10 +232,11 @@ theorem of_postcomp (hg : g.IsWeakHomotopyEquivalence)
   bijective n x := (Function.Bijective.of_comp_iff' (hg.bijective n (f x)) _).1
     (HomotopyGroup.map_comp_map g rfl f rfl ▸ hgf.bijective n x)
 
-/-- **Two out of three, right cancellation.** If `f` and `g ∘ f` are weak homotopy equivalences,
-then so is `g`. At a point `y` of `Y`, the induced map on homotopy groups is compared, by
-base-point change along a path from a point `f x` to `y` and along its image under `g`, with the
-induced map at `f x`, which is bijective by cancellation on the right. -/
+/-- *Two out of three, right cancellation.* If {lean}`f` and $`g \circ f` are weak homotopy
+equivalences, then so is {lean}`g`. At a point $`y` of {lean}`Y`, the induced map on homotopy groups
+is compared, by base-point change along a path from a point $`f(x)` to $`y` and along its image
+under {lean}`g`, with the induced map at $`f(x)`, which is bijective by cancellation on the right.
+-/
 theorem of_precomp (hf : f.IsWeakHomotopyEquivalence)
     (hgf : (g.comp f).IsWeakHomotopyEquivalence) : g.IsWeakHomotopyEquivalence where
   exists_joined z := by
@@ -238,30 +248,31 @@ theorem of_precomp (hf : f.IsWeakHomotopyEquivalence)
       ((Function.Bijective.of_comp_iff _ (hf.bijective n x)).1
         (HomotopyGroup.map_comp_map g rfl f rfl ▸ hgf.bijective n x))
 
-/-- **Two out of three, left cancellation (`iff` form).** If `g` is a weak homotopy equivalence,
-then `g ∘ f` is a weak homotopy equivalence if and only if `f` is. -/
+/-- *Two out of three, left cancellation (iff form).* If {lean}`g` is a weak homotopy equivalence,
+then $`g \circ f` is a weak homotopy equivalence if and only if {lean}`f` is. -/
 theorem postcomp_iff (hg : g.IsWeakHomotopyEquivalence) :
     (g.comp f).IsWeakHomotopyEquivalence ↔ f.IsWeakHomotopyEquivalence :=
   ⟨hg.of_postcomp, hg.comp⟩
 
-/-- **Two out of three, right cancellation (`iff` form).** If `f` is a weak homotopy equivalence,
-then `g ∘ f` is a weak homotopy equivalence if and only if `g` is. -/
+/-- *Two out of three, right cancellation (iff form).* If {lean}`f` is a weak homotopy
+equivalence, then $`g \circ f` is a weak homotopy equivalence if and only if {lean}`g` is. -/
 theorem precomp_iff (hf : f.IsWeakHomotopyEquivalence) :
     (g.comp f).IsWeakHomotopyEquivalence ↔ g.IsWeakHomotopyEquivalence :=
   ⟨hf.of_precomp, fun hg ↦ hg.comp hf⟩
 
-/-- **Two out of three, two-sided cancellation.** Composing a map on both sides with weak
+/-- *Two out of three, two-sided cancellation.* Composing a map on both sides with weak
 homotopy equivalences preserves and reflects weak homotopy equivalences. -/
 theorem comp_comp_iff {W : Type*} [TopologicalSpace W] {h : C(W, X)}
     (hh : h.IsWeakHomotopyEquivalence) (hg : g.IsWeakHomotopyEquivalence) :
     (g.comp (f.comp h)).IsWeakHomotopyEquivalence ↔ f.IsWeakHomotopyEquivalence :=
   hg.postcomp_iff.trans hh.precomp_iff
 
-/-- **Retracts.** A retract of a weak homotopy equivalence is a weak homotopy equivalence: if
-`f : X → Y` is a retract of `g : X' → Y'`, through `i : X → X'` and `j : Y → Y'` with retractions
-`r` and `s` such that `g ∘ i = j ∘ f` and `f ∘ r = s ∘ g`, and `g` is a weak homotopy equivalence,
-then so is `f`. On every homotopy group the map induced by `f` is a retract of the map induced by
-`g`, and a retract of a bijection is a bijection. -/
+/-- *Retracts.* A retract of a weak homotopy equivalence is a weak homotopy equivalence: if
+$`f : X \to Y` is a retract of $`g : X' \to Y'`, through $`i : X \to X'` and $`j : Y \to Y'` with
+retractions {lean}`r` and {lean}`s` such that $`g \circ i = j \circ f` and $`f \circ r = s \circ g`,
+and {lean}`g` is a weak homotopy equivalence, then so is {lean}`f`. On every homotopy group the map
+induced by {lean}`f` is a retract of the map induced by {lean}`g`, and a retract of a bijection is a
+bijection. -/
 theorem of_retract {X' Y' : Type*} [TopologicalSpace X'] [TopologicalSpace Y'] {g : C(X', Y')}
     (i : C(X, X')) (r : C(X', X)) (j : C(Y, Y')) (s : C(Y', Y))
     (hri : r.comp i = ContinuousMap.id X) (hsj : s.comp j = ContinuousMap.id Y)
@@ -307,10 +318,10 @@ theorem mapOfEq_bijective (hf : f.IsWeakHomotopyEquivalence) {x : X} {y : Y}
 
 /-! ### Squares of weak homotopy equivalences
 
-Let `g ∘ i = j ∘ f` for maps `i : X → X'` and `j : Y → Y'`, where `f : X → Y` and `g : X' → Y'`
-are weak homotopy equivalences. Then `i` and `j` have the same connectivity: each of the
-following properties holds for `i` exactly when it holds for `j`. Every point of the target is
-joined by a path to a point of the image, and the induced map on a given homotopy group is
+Let $`g \circ i = j \circ f` for maps $`i : X \to X'` and $`j : Y \to Y'`, where $`f : X \to Y` and
+$`g : X' \to Y'` are weak homotopy equivalences. Then $`i` and $`j` have the same connectivity: each
+of the following properties holds for $`i` exactly when it holds for $`j`. Every point of the target
+is joined by a path to a point of the image, and the induced map on a given homotopy group is
 surjective, or injective, at every base point. -/
 
 section Square
@@ -318,9 +329,9 @@ section Square
 variable {X' Y' : Type*} [TopologicalSpace X'] [TopologicalSpace Y'] {g : C(X', Y')}
   {i : C(X, X')} {j : C(Y, Y')}
 
-/-- In a square `g ∘ i = j ∘ f` whose maps `f` and `g` are weak homotopy equivalences, every point
-of `Y'` is joined to a point of the image of `j` exactly when every point of `X'` is joined to a
-point of the image of `i`. -/
+/-- In a square $`g \circ i = j \circ f` whose maps {lean}`f` and {lean}`g` are weak homotopy
+equivalences, every point of {lean}`Y'` is joined to a point of the image of {lean}`j` exactly when
+every point of {lean}`X'` is joined to a point of the image of {lean}`i`. -/
 theorem forall_exists_joined_iff_of_comp_eq (hf : f.IsWeakHomotopyEquivalence)
     (hg : g.IsWeakHomotopyEquivalence) (hi : g.comp i = j.comp f) :
     (∀ y', ∃ y, Joined (j y) y') ↔ ∀ x', ∃ x, Joined (i x) x' := by
@@ -337,9 +348,9 @@ theorem forall_exists_joined_iff_of_comp_eq (hf : f.IsWeakHomotopyEquivalence)
     rw [← hgi]
     exact (hx.map g.continuous).trans hx'
 
-/-- In a square `g ∘ i = j ∘ f` whose maps `f` and `g` are weak homotopy equivalences, the map
-`π_N(Y, f x) → π_N(Y', j (f x))` induced by `j` is surjective exactly when the map
-`π_N(X, x) → π_N(X', i x)` induced by `i` is. -/
+/-- In a square $`g \circ i = j \circ f` whose maps {lean}`f` and {lean}`g` are weak homotopy
+equivalences, the map $`\pi_N(Y, f(x)) \to \pi_N(Y', j(f(x)))` induced by {lean}`j` is surjective
+exactly when the map $`\pi_N(X, x) \to \pi_N(X', i x)` induced by {lean}`i` is. -/
 theorem surjective_map_iff_of_comp_eq (hf : f.IsWeakHomotopyEquivalence)
     (hg : g.IsWeakHomotopyEquivalence) (hi : g.comp i = j.comp f) (N : Type*) [Finite N]
     (x : X) :
@@ -355,9 +366,9 @@ theorem surjective_map_iff_of_comp_eq (hf : f.IsWeakHomotopyEquivalence)
     ← Function.Surjective.of_comp_iff _ (hf.map_bijective N x).surjective, ← hsq,
     Function.Surjective.of_comp_iff' (hg.map_bijective N (i x))]
 
-/-- In a square `g ∘ i = j ∘ f` whose maps `f` and `g` are weak homotopy equivalences, the map
-`π_N(Y, f x) → π_N(Y', j (f x))` induced by `j` is injective exactly when the map
-`π_N(X, x) → π_N(X', i x)` induced by `i` is. -/
+/-- In a square $`g \circ i = j \circ f` whose maps {lean}`f` and {lean}`g` are weak homotopy
+equivalences, the map $`\pi_N(Y, f(x)) \to \pi_N(Y', j(f(x)))` induced by {lean}`j` is injective
+exactly when the map $`\pi_N(X, x) \to \pi_N(X', i x)` induced by {lean}`i` is. -/
 theorem injective_map_iff_of_comp_eq (hf : f.IsWeakHomotopyEquivalence)
     (hg : g.IsWeakHomotopyEquivalence) (hi : g.comp i = j.comp f) (N : Type*) [Finite N]
     (x : X) :
@@ -373,9 +384,9 @@ theorem injective_map_iff_of_comp_eq (hf : f.IsWeakHomotopyEquivalence)
     ← Function.Injective.of_comp_iff' _ (hf.map_bijective N x), ← hsq,
     Function.Injective.of_comp_iff (hg.map_bijective N (i x)).injective]
 
-/-- In a square `g ∘ i = j ∘ f` whose maps `f` and `g` are weak homotopy equivalences, `j` induces
-surjections `π_N(Y, y) → π_N(Y', j y)` at every point `y` exactly when `i` induces surjections
-`π_N(X, x) → π_N(X', i x)` at every point `x`. -/
+/-- In a square $`g \circ i = j \circ f` whose maps {lean}`f` and {lean}`g` are weak homotopy
+equivalences, {lean}`j` induces surjections $`\pi_N(Y, y) \to \pi_N(Y', j y)` at every point $`y`
+exactly when {lean}`i` induces surjections $`\pi_N(X, x) \to \pi_N(X', i x)` at every point $`x`. -/
 theorem forall_surjective_map_iff_of_comp_eq (hf : f.IsWeakHomotopyEquivalence)
     (hg : g.IsWeakHomotopyEquivalence) (hi : g.comp i = j.comp f) (N : Type*) [Finite N] :
     (∀ y, Function.Surjective (HomotopyGroup.map (N := N) j (rfl : j y = j y))) ↔
@@ -386,9 +397,9 @@ theorem forall_surjective_map_iff_of_comp_eq (hf : f.IsWeakHomotopyEquivalence)
   exact (j.surjective_map_iff_of_path γ).1
     ((hf.surjective_map_iff_of_comp_eq hg hi N x).2 (h x))
 
-/-- In a square `g ∘ i = j ∘ f` whose maps `f` and `g` are weak homotopy equivalences, `j` induces
-injections `π_N(Y, y) → π_N(Y', j y)` at every point `y` exactly when `i` induces injections
-`π_N(X, x) → π_N(X', i x)` at every point `x`. -/
+/-- In a square $`g \circ i = j \circ f` whose maps {lean}`f` and {lean}`g` are weak homotopy
+equivalences, {lean}`j` induces injections $`\pi_N(Y, y) \to \pi_N(Y', j y)` at every point $`y`
+exactly when {lean}`i` induces injections $`\pi_N(X, x) \to \pi_N(X', i x)` at every point $`x`. -/
 theorem forall_injective_map_iff_of_comp_eq (hf : f.IsWeakHomotopyEquivalence)
     (hg : g.IsWeakHomotopyEquivalence) (hi : g.comp i = j.comp f) (N : Type*) [Finite N] :
     (∀ y, Function.Injective (HomotopyGroup.map (N := N) j (rfl : j y = j y))) ↔
@@ -403,10 +414,10 @@ end Square
 
 end IsWeakHomotopyEquivalence
 
-/-- **On a path-connected space, weak homotopy equivalences can be detected at one point.** A
-map out of a path-connected space is a weak homotopy equivalence exactly when it induces a
-bijection `π_n(X, x) → π_n(Y, f x)` for every `n` at a single base point `x`. In degree `0` this
-says that `Y` is path-connected as well. -/
+/-- *On a path-connected space, weak homotopy equivalences can be detected at one point.* A map out
+of a path-connected space is a weak homotopy equivalence exactly when it induces a bijection
+$`\pi_n(X, x) \to \pi_n(Y, f x)` for every $`n` at a single base point {lean}`x`. In degree $`0`
+this says that {lean}`Y` is path-connected as well. -/
 theorem isWeakHomotopyEquivalence_iff_forall_bijective [PathConnectedSpace X] (x : X) :
     f.IsWeakHomotopyEquivalence ↔
       ∀ n, Function.Bijective (HomotopyGroup.map (N := Fin n) f (rfl : f x = f x)) := by
@@ -422,9 +433,10 @@ theorem isWeakHomotopyEquivalence_iff_forall_bijective [PathConnectedSpace X] (x
       homotopyGroupEquivZerothHomotopyOfIsEmpty_map_mk]
   · exact (f.bijective_map_iff_of_path (PathConnectedSpace.somePath x x')).1 (h n)
 
-/-- **Between path-connected spaces, weak homotopy equivalences can be detected in positive
-degrees at one point.** A map between path-connected spaces sending `x` to `y` is a weak homotopy
-equivalence as soon as it induces a bijection `π_(n+1)(X, x) → π_(n+1)(Y, y)` for every `n`. -/
+/-- *Between path-connected spaces, weak homotopy equivalences can be detected in positive degrees
+at one point.* A map between path-connected spaces sending {lean}`x` to {lean}`y` is a weak homotopy
+equivalence as soon as it induces a bijection $`\pi_{n+1}(X, x) \to \pi_{n+1}(Y, y)` for every $`n`.
+-/
 theorem isWeakHomotopyEquivalence_of_forall_bijective_succ [PathConnectedSpace X]
     [PathConnectedSpace Y] {x : X} {y : Y} (hf : f x = y)
     (h : ∀ n, Function.Bijective (HomotopyGroup.map (N := Fin (n + 1)) f hf)) :
@@ -440,10 +452,10 @@ theorem isWeakHomotopyEquivalence_of_forall_bijective_succ [PathConnectedSpace X
     exact Function.bijective_of_subsingleton' _
   · exact h n
 
-/-- **Weak homotopy equivalences through path components.** A map is a weak homotopy equivalence
-exactly when it induces a bijection on path components, that is, every point of `Y` is joined to a
-point of the image and two points of `X` are joined when their images are, and a bijection
-`π_(n+1)(X, x) → π_(n+1)(Y, f x)` for every `n` and every point `x`. -/
+/-- *Weak homotopy equivalences through path components.* A map is a weak homotopy equivalence
+exactly when it induces a bijection on path components, that is, every point of {lean}`Y` is joined
+to a point of the image and two points of {lean}`X` are joined when their images are, and a
+bijection $`\pi_{n+1}(X, x) \to \pi_{n+1}(Y, f x)` for every $`n` and every point $`x`. -/
 theorem isWeakHomotopyEquivalence_iff_joined :
     f.IsWeakHomotopyEquivalence ↔ (∀ y, ∃ x, Joined (f x) y) ∧
       (∀ a b, Joined (f a) (f b) → Joined a b) ∧
@@ -456,16 +468,16 @@ theorem isWeakHomotopyEquivalence_iff_joined :
     exact ⟨HomotopyGroup.map_injective_of_isEmpty_of_joined f rfl hinj,
       HomotopyGroup.map_surjective_of_isEmpty_of_exists_joined f rfl hsurj⟩
 
-/-- **A homotopy equivalence is a weak homotopy equivalence.** -/
+/-- *A homotopy equivalence is a weak homotopy equivalence.* -/
 theorem HomotopyEquiv.isWeakHomotopyEquivalence (e : X ≃ₕ Y) :
     e.toFun.IsWeakHomotopyEquivalence where
   exists_joined y := ⟨e.invFun y, ⟨e.right_inv.some.evalAt y⟩⟩
   bijective _ x := HomotopyGroup.map_bijective_of_homotopyEquiv e x
 
-/-- **Inclusions read in a subspace.** Let `S ⊆ T` be subsets of `X` lying in a subspace `W`. The
-inclusion `S ⊆ T` is a weak homotopy equivalence exactly when the inclusion of their preimages in
-`W` is: the two inclusions are identified by the homeomorphisms between the preimages in `W` and
-the subsets themselves. -/
+/-- *Inclusions read in a subspace.* Let $`S \subseteq T` be subsets of {lean}`X` lying in a
+subspace {lean}`W`. The inclusion $`S \subseteq T` is a weak homotopy equivalence exactly when the
+inclusion of their preimages in {lean}`W` is: the two inclusions are identified by the
+homeomorphisms between the preimages in {lean}`W` and the subsets themselves. -/
 theorem isWeakHomotopyEquivalence_inclusion_preimage_val_iff {W S T : Set X} (hT : T ⊆ W)
     (hST : S ⊆ T) :
     (inclusion (Set.preimage_mono hST :
@@ -485,8 +497,8 @@ theorem isWeakHomotopyEquivalence_inclusion_preimage_val_iff {W S T : Set X} (hT
   · exact IsWeakHomotopyEquivalence.of_postcomp eT.toHomotopyEquiv.isWeakHomotopyEquivalence
       (heq ▸ h.comp eS.toHomotopyEquiv.isWeakHomotopyEquivalence)
 
-/-- **Every map between path-connected spaces with trivial positive-dimensional homotopy groups is a
-weak homotopy equivalence.** -/
+/-- *Every map between path-connected spaces with trivial positive-dimensional homotopy groups is a
+weak homotopy equivalence.* -/
 theorem isWeakHomotopyEquivalence_of_subsingleton_homotopyGroup [PathConnectedSpace X]
     [PathConnectedSpace Y] [∀ n x, Subsingleton (HomotopyGroup (Fin (n + 1)) X x)]
     [∀ n y, Subsingleton (HomotopyGroup (Fin (n + 1)) Y y)] (f : C(X, Y)) :
@@ -496,14 +508,14 @@ theorem isWeakHomotopyEquivalence_of_subsingleton_homotopyGroup [PathConnectedSp
       fun a b _ ↦ PathConnectedSpace.joined a b,
       fun _ _ ↦ Function.bijective_of_subsingleton' _⟩
 
-/-- **A map between contractible spaces is a weak homotopy equivalence.** -/
+/-- *A map between contractible spaces is a weak homotopy equivalence.* -/
 theorem isWeakHomotopyEquivalence_of_contractibleSpace [ContractibleSpace X] [ContractibleSpace Y]
     (f : C(X, Y)) : f.IsWeakHomotopyEquivalence :=
   f.isWeakHomotopyEquivalence_of_subsingleton_homotopyGroup
 
 end ContinuousMap
 
-/-- **A homeomorphism is a weak homotopy equivalence.** -/
+/-- *A homeomorphism is a weak homotopy equivalence.* -/
 theorem Homeomorph.isWeakHomotopyEquivalence {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] (e : X ≃ₜ Y) :
     e.toContinuousMap.IsWeakHomotopyEquivalence := by

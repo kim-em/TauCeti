@@ -8,47 +8,50 @@ module
 public import TauCeti.Topology.FiberBundle.Trivialization
 public import TauCeti.Topology.Homotopy.SerreFibration.Basic
 import TauCeti.Order.Interval.Set.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre bundles are Serre fibrations
 
-A map `p : E → B` that is locally trivial, in the sense that every point of `B` lies in the base
-set of some `Bundle.Trivialization F p`, has the homotopy lifting property with respect to every
-cube `κ → I` with `κ` finite
-(`TauCeti.hasHomotopyLiftingProperty_cube_of_exists_trivialization`).  In particular the
-projection of a fibre bundle in Mathlib's sense (`FiberBundle F E`) has it
-(`FiberBundle.hasHomotopyLiftingProperty_proj_cube`), and is a Serre fibration
-(`TauCeti.TopCat.mem_serreFibrations_proj`).  No assumption is made on the base: in particular it
-need not be paracompact.
+A map $`p : E \to B` that is locally trivial, in the sense that every point of $`B` lies in the base
+set of some {name}`Bundle.Trivialization` with fibre $`F` and projection $`p`, has the homotopy
+lifting property with respect to every cube $`\kappa \to I` with $`\kappa` finite
+({forward}`TauCeti.hasHomotopyLiftingProperty_cube_of_exists_trivialization`). In particular the
+projection of a fibre bundle in Mathlib's sense ({name}`FiberBundle` with fibre $`F` and total space
+$`E`) has it ({forward}`FiberBundle.hasHomotopyLiftingProperty_proj_cube`), and is a Serre fibration
+({forward}`TauCeti.TopCat.mem_serreFibrations_proj`). No assumption is made on the base: in
+particular it need not be paracompact.
 
 ## Main results
 
-* `TauCeti.hasHomotopyLiftingProperty_cube_of_exists_trivialization`: a locally trivial map has the
-  homotopy lifting property with respect to every cube.
-* `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`: a locally trivial morphism of
-  `TopCat` is a Serre fibration.
-* `FiberBundle.hasHomotopyLiftingProperty_proj_cube` and `TauCeti.TopCat.mem_serreFibrations_proj`:
-  the projection of a fibre bundle has the homotopy lifting property with respect to every cube,
-  and is a Serre fibration.
+* {forward}`TauCeti.hasHomotopyLiftingProperty_cube_of_exists_trivialization`: a locally trivial map
+  has the homotopy lifting property with respect to every cube.
+* {forward}`TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`: a locally trivial morphism
+  of {name}`TopCat` is a Serre fibration.
+* {forward}`FiberBundle.hasHomotopyLiftingProperty_proj_cube` and
+  {forward}`TauCeti.TopCat.mem_serreFibrations_proj`: the projection of a fibre bundle has the
+  homotopy lifting property with respect to every cube, and is a Serre fibration.
 
 ## Implementation notes
 
-The proof subdivides the cube.  A homotopy `H : I × (κ → I) → B` is first read as a map on the
-cube `Option κ → ℝ`, where the coordinate `none` is time.  By compactness (the Lebesgue number
-lemma), every sufficiently small box of the cube is sent by `H` into the base set of a single
-trivialization.  Over such a box the lifting problem is solved by hand: its lower faces are a
-retract of the box (push a point down along the diagonal until it meets one of them), and in the
-trivialization `e` the lift sends `x` to `e.lift (g (r x)) (H x)`, that is,
-`e.symm (H x, (e (g (r x))).2)`, where `g` is the given lift on the lower faces and `r` is the
-retraction.  Cutting a box in two along one coordinate, a lifting problem relative to some lower
-faces of the box is solved first on the lower half, then on the upper half relative to one more
-lower face (the cut), and the two solutions glue.  Induction on the number of cuts needed to make
-the boxes small solves the lifting problem on the whole cube relative to its bottom face, which is
-the homotopy lifting property.
+The proof subdivides the cube. A homotopy $`H : I \times (\kappa \to I) \to B` is first read as a
+map on the cube {forward_lean}`Option κ → ℝ`, where the coordinate {name}`none` is time. By
+compactness (the Lebesgue number lemma), every sufficiently small box of the cube is sent by $`H`
+into the base set of a single trivialization. Over such a box the lifting problem is solved by hand:
+its lower faces are a retract of the box (push a point down along the diagonal until it meets one of
+them), and in the trivialization $`e` the lift sends $`x` to
+$`\operatorname{lift}_e(g(r(x)), H(x))`, that is, $`e^{-1}(H(x), (e(g(r(x))))_2)`, where $`g` is the
+given lift on the lower faces and $`r` is the retraction. Cutting a box in two along one coordinate,
+a lifting problem relative to some lower faces of the box is solved first on the lower half, then on
+the upper half relative to one more lower face (the cut), and the two solutions glue. Induction on
+the number of cuts needed to make the boxes small solves the lifting problem on the whole cube
+relative to its bottom face, which is the homotopy lifting property.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Proposition 4.48, whose subdivision argument this file adapts.
 -/
 
@@ -64,7 +67,8 @@ namespace TauCeti
 
 variable {ι : Type*} {E B F : Type*} [TopologicalSpace E] {p : E → B}
 
-/-- The union of the lower faces of the box `Icc a b` in the coordinate directions in `T`. -/
+/-- The union of the lower faces of the box {lean}`Icc a b` in the coordinate directions in
+{lean}`T`. -/
 private def lowerFaces (a b : ι → ℝ) (T : Finset ι) : Set (ι → ℝ) :=
   Icc a b ∩ ⋃ i ∈ T, {x | x i = a i}
 
@@ -76,17 +80,18 @@ private lemma mem_lowerFaces {a b x : ι → ℝ} {T : Finset ι} :
     x ∈ lowerFaces a b T ↔ x ∈ Icc a b ∧ ∃ i ∈ T, x i = a i := by
   simp [lowerFaces]
 
-/-- `p` lifts the map `H` on the box `Icc a b` relative to the lower faces of the box in the
-directions in `T`: every lift of `H` on those faces extends to a lift of `H` on the box. -/
+/-- {lean}`p` lifts the map {lean}`H` on the box {lean}`Icc a b` relative to the lower faces of the
+box in the directions in {lean}`T`: every lift of {lean}`H` on those faces extends to a lift of
+{lean}`H` on the box. -/
 private def BoxLifts (p : E → B) (H : (ι → ℝ) → B) (a b : ι → ℝ) (T : Finset ι) : Prop :=
   ∀ g : (ι → ℝ) → E, ContinuousOn g (lowerFaces a b T) →
     (∀ x ∈ lowerFaces a b T, p (g x) = H x) →
     ∃ G : (ι → ℝ) → E, ContinuousOn G (Icc a b) ∧ (∀ x ∈ Icc a b, p (G x) = H x) ∧
       ∀ x ∈ lowerFaces a b T, G x = g x
 
-/-- The retraction of the box `Icc a b` onto its lower faces in the directions in `T`: it moves a
-point down along the diagonal of the coordinates in `T` until one of them reaches its lower
-bound. -/
+/-- The retraction of the box $`\operatorname{Icc}(a, b)` onto its lower faces in the directions in
+{lean}`T`: it moves a point down along the diagonal of the coordinates in {lean}`T` until one of
+them reaches its lower bound. -/
 private def lowerRetract [DecidableEq ι] (a : ι → ℝ) {T : Finset ι} (hT : T.Nonempty)
     (x : ι → ℝ) : ι → ℝ :=
   fun i ↦ if i ∈ T then x i - T.inf' hT (fun j ↦ x j - a j) else x i
@@ -128,9 +133,9 @@ private lemma lowerRetract_eq_self [DecidableEq ι] {a b x : ι → ℝ} {T : Fi
   funext i
   simp [lowerRetract, h0]
 
-/-- Over a box sent into the base set of a trivialization `e`, a lift on some lower faces extends
-to the box: lift `H` through `e` to the leaf of the given lift at the image of the point under the
-retraction onto those faces. -/
+/-- Over a box sent into the base set of a trivialization {lean}`e`, a lift on some lower faces
+extends to the box: lift {lean}`H` through {lean}`e` to the leaf of the given lift at the image of
+the point under the retraction onto those faces. -/
 private lemma boxLifts_of_mapsTo [TopologicalSpace B] [TopologicalSpace F]
     (e : Trivialization F p) {H : (ι → ℝ) → B} (hH : Continuous H)
     {a b : ι → ℝ} {T : Finset ι} (hT : T.Nonempty) (hab : MapsTo H (Icc a b) e.baseSet) :
@@ -161,9 +166,10 @@ private lemma lowerFaces_insert [DecidableEq ι] (a b : ι → ℝ) (T : Finset 
     Finset.mem_erase]
   grind
 
-/-- The upper half of a cut box: given a lift `G₁` of `H` on the lower half that agrees with `g` on
-the lower faces, and assuming the lifting property of the upper box `h₂`, there is a lift `G₂` of
-`H` on the upper half that agrees with `G₁` on the cut and with `g` on the other lower faces. -/
+/-- The upper half of a cut box: given a lift {lean}`G₁` of {lean}`H` on the lower half that agrees
+with {lean}`g` on the lower faces, and assuming the lifting property of the upper box {lean}`h₂`,
+there is a lift $`G_2` of {lean}`H` on the upper half that agrees with {lean}`G₁` on the cut and
+with {lean}`g` on the other lower faces. -/
 private lemma exists_lift_upper_of_cut [DecidableEq ι] {H : (ι → ℝ) → B} {a b : ι → ℝ}
     {T : Finset ι} {i : ι} {s : ℝ} (has : a i ≤ s) {g G₁ : (ι → ℝ) → E}
     (hg : ContinuousOn g (lowerFaces a b T)) (hgH : ∀ x ∈ lowerFaces a b T, p (g x) = H x)
@@ -214,9 +220,9 @@ private lemma exists_lift_upper_of_cut [DecidableEq ι] {H : (ι → ℝ) → B}
     rw [hG₂φ x (lowerFaces_insert a₂ b T i ▸ Or.inr hx), hφR hx]
   exact ⟨G₂, hG₂, hpG₂, hG₂P, hG₂R⟩
 
-/-- Cutting a box along the coordinate `i` at `s`: a lifting problem relative to the lower faces
-in the directions `T` is solved on the lower half, then on the upper half relative to the lower
-faces in the directions `T` and `i`, and the two solutions glue. -/
+/-- Cutting a box along the coordinate {lean}`i` at {lean}`s`: a lifting problem relative to the
+lower faces in the directions {lean}`T` is solved on the lower half, then on the upper half relative
+to the lower faces in the directions {lean}`T` and {lean}`i`, and the two solutions glue. -/
 private lemma boxLifts_of_cut [DecidableEq ι] {H : (ι → ℝ) → B} {a b : ι → ℝ} {T : Finset ι}
     {i : ι} {s : ℝ} (has : a i ≤ s) (hsb : s ≤ b i)
     (h₁ : BoxLifts p H a (Function.update b i s) T)
@@ -260,8 +266,9 @@ private lemma boxLifts_of_cut [DecidableEq ι] {H : (ι → ℝ) → B} {a b : �
         Finset.mem_erase.2 ⟨hji, hj⟩, by simpa [a₂, hji] using hxj⟩
       simpa [hxs] using hG₂R x hxR
 
-/-- If `p` lifts `H` on every box of side at most `ε` inside `Icc a₀ b₀`, relative to any nonempty
-set of its lower faces, then it lifts `H` on `Icc a₀ b₀`: cut the box into such small boxes. -/
+/-- If {lean}`p` lifts {lean}`H` on every box of side at most {lean}`ε` inside {lean}`Icc a₀ b₀`,
+relative to any nonempty set of its lower faces, then it lifts {lean}`H` on {lean}`Icc a₀ b₀`: cut
+the box into such small boxes. -/
 private lemma boxLifts_of_forall_small [Finite ι] {H : (ι → ℝ) → B} {ε : ℝ}
     (hε : 0 < ε) {a₀ b₀ : ι → ℝ}
     (hsmall : ∀ (a b : ι → ℝ) (T : Finset ι), T.Nonempty → a₀ ≤ a → a ≤ b → b ≤ b₀ →
@@ -338,7 +345,8 @@ private lemma boxLifts_of_exists_trivialization [Finite ι] [TopologicalSpace B]
   linarith [hx.2 j, hsmall j, half_lt_self hδ]
 
 /-- A locally trivial map, one for which every point of the base lies in the base set of a
-trivialization with fibre `F`, has the homotopy lifting property with respect to every cube. -/
+trivialization with fibre {lean}`F`, has the homotopy lifting property with respect to every cube.
+-/
 theorem hasHomotopyLiftingProperty_cube_of_exists_trivialization [TopologicalSpace B]
     [TopologicalSpace F] (h : ∀ b, ∃ e : Trivialization F p, b ∈ e.baseSet) (κ : Type*) [Finite κ] :
     HasHomotopyLiftingProperty p (κ → I) := by
@@ -377,8 +385,8 @@ theorem hasHomotopyLiftingProperty_cube_of_exists_trivialization [TopologicalSpa
       mem_lowerFaces.2 ⟨hembI _, none, Finset.mem_singleton_self _, by simp [emb]⟩
     simpa [g, emb, hclamp_val] using hGg _ hy
 
-/-- A locally trivial morphism of `TopCat`, one for which every point of the base lies in the base
-set of a trivialization with fibre `F`, is a Serre fibration. -/
+/-- A locally trivial morphism of {name}`TopCat`, one for which every point of the base lies in the
+base set of a trivialization with fibre {lean}`F`, is a Serre fibration. -/
 theorem TopCat.mem_serreFibrations_of_exists_trivialization [TopologicalSpace F]
     {E B : _root_.TopCat.{u}} {p : E ⟶ B} (h : ∀ b, ∃ e : Trivialization F p, b ∈ e.baseSet) :
     TopCat.serreFibrations p :=

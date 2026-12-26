@@ -14,57 +14,66 @@ import Mathlib.RingTheory.Ideal.Maximal
 -- `ContinuousMap.isUltrametricDist`: the supremum norm on `C(X, k)` is ultrametric.
 import Mathlib.Topology.MetricSpace.Ultra.ContinuousMaps
 import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric Stone–Weierstrass theorem for modules and subalgebras
 
-Let `X` be a compact topological space and `k` a normed field whose metric is ultrametric
-(`IsUltrametricDist k`). Neither completeness of `k`, nontriviality of the norm on `k`,
-Hausdorffness of `X`, nor nonemptiness of `X` is required.
+Let $`X` be a compact topological space and $`k` a normed field whose metric is ultrametric
+({name}`IsUltrametricDist` for $`k`). Neither completeness of $`k`, nontriviality of the norm on
+$`k`, Hausdorffness of $`X`, nor nonemptiness of $`X` is required.
 
-For a `k`-submodule `N` of `C(X, k)`, its **multiplier subalgebra** `N.leftOrder` consists of
-all `u : C(X, k)` such that `u * d ∈ N` for every `d ∈ N`. The localization form of the ultrametric
-Stone–Weierstrass theorem (Kaplansky–Prolla) states that a continuous map `φ : C(X, k)` lies in the
-uniform closure `N.topologicalClosure` whenever, for every `a : X`, there exists `d ∈ N` agreeing
-with `φ` on the fiber
-`{x : X | ∀ u ∈ N.leftOrder, u x = u a}`
-(`ContinuousMap.mem_topologicalClosure_of_eq_on_multiplier_fibers`).
+For a $`k`-submodule $`N` of $`C(X, k)`, its *multiplier subalgebra* {name}`Submodule.leftOrder` of
+$`N` consists of all $`u : C(X, k)` such that $`u \cdot d \in N` for every $`d \in N`. The
+localization form of the ultrametric Stone–Weierstrass theorem (Kaplansky–Prolla) states that a
+continuous map $`\varphi : C(X, k)` lies in the uniform closure {name}`Submodule.topologicalClosure`
+of $`N` whenever, for every $`a : X`, there exists $`d \in N` agreeing with $`\varphi` on the fiber
+$`\{x \in X \mid \forall u \in \operatorname{leftOrder}(N),\ u(x) = u(a)\}`
+({forward}`ContinuousMap.mem_topologicalClosure_of_eq_on_multiplier_fibers`).
 
-When the multipliers determine a matrix-valued map `z` with entries in a subfield `L` through an
-`L`-linearly independent family, the fibers of `z` may replace the multiplier fibers
-(`ContinuousMap.mem_topologicalClosure_of_linearIndependent_multipliers`).
+When the multipliers determine a matrix-valued map $`z` with entries in a subfield $`L` through an
+$`L`-linearly independent family, the fibers of $`z` may replace the multiplier fibers
+({forward}`ContinuousMap.mem_topologicalClosure_of_linearIndependent_multipliers`).
 
 As immediate corollaries we obtain:
-* the submodule density theorem when `N.leftOrder` separates points and `N` vanishes
-  nowhere
-  (`ContinuousMap.submodule_topologicalClosure_eq_top_of_separatesPoints_ultrametric`), and
+* the submodule density theorem when {name}`Submodule.leftOrder` of $`N` separates points and $`N`
+  vanishes nowhere
+  ({forward}`ContinuousMap.submodule_topologicalClosure_eq_top_of_separatesPoints_ultrametric`), and
 * Kaplansky's ultrametric Stone–Weierstrass theorem for subalgebras: every point-separating
-  subalgebra `A : Subalgebra k C(X, k)` is dense in `C(X, k)`
-  (`ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints_ultrametric`).
+  subalgebra $`A`, a {name}`Subalgebra` of $`C(X, k)` over $`k` is dense in $`C(X, k)`
+  ({forward}`ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints_ultrametric`).
 
 ## Proof overview
 
-Assuming `φ` stays at distance strictly greater than `ε > 0` from `N`, let `B` be the subring of
-multipliers of norm at most `1`. The multipliers `w ∈ B` for which `w * φ` lies within `ε` of `N`
-form a proper ideal of `B`, hence are contained in a maximal ideal `m`. On the closed set
-`Z = {x : X | ∀ f ∈ mᶜ, 1 ≤ ‖f x‖}`, compactness shows that any bound `‖g x‖ ≤ r` on `Z` yields
-`f ∈ mᶜ` with `‖f * g‖ ≤ r` everywhere. Using this, every multiplier is constant on `Z`; thus some
-`d ∈ N` agrees with `φ` on `Z`, and multiplying `φ - d` by a suitable `f ∈ mᶜ` puts `f * φ` within
-`ε` of `N`, contradicting `f ∉ m`.
+Assuming $`\varphi` stays at distance strictly greater than $`\varepsilon > 0` from $`N`, let $`B`
+be the subring of multipliers of norm at most $`1`. The multipliers $`w \in B` for which
+$`w \cdot \varphi` lies within $`\varepsilon` of $`N` form a proper ideal of $`B`, hence are
+contained in a maximal ideal $`m`. On the closed set
+$`Z = \{x \in X \mid \forall f \in m^c,\ 1 \le \|f(x)\|\}`, compactness shows that any bound
+$`\|g x\| \le r` on $`Z` yields $`f \in m^c` with $`\|f \cdot g\| \le r` everywhere. Using this,
+every multiplier is constant on $`Z`; thus some $`d \in N` agrees with $`\varphi` on $`Z`, and
+multiplying $`\varphi - d` by a suitable $`f \in m^c` puts $`f \cdot \varphi` within $`\varepsilon`
+of $`N`, contradicting $`f \notin m`.
 
 ## References
 
-* I. Kaplansky, *The Weierstrass theorem in fields with valuations*, Proc. Amer. Math. Soc. 1
+* I. Kaplansky, _The Weierstrass theorem in fields with valuations_, Proc. Amer. Math. Soc. 1
   (1950), 356–357.
-* J. B. Prolla, *Approximation of Vector Valued Functions*, North-Holland (1977).
-* Adapted from the formalization by L. Alpöge and L. Sernau of `New.stoneWeierstrass_ultrametric`
-  in `src/Lib/GaloisRep/WeightCongruence.lean` of the `riemann-hypothesis` repository,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7>.
-* `ContinuousMap.mem_topologicalClosure_of_linearIndependent_multipliers` packages the fiber
-  comparison `z_eq` in the proof of `New.mem_uniformClosure_weylRep_coeff` in
-  `src/Lib/GaloisRep/WeightCongruence.lean` of `grh-lean`
-  (<https://github.com/lsernau/grh-lean>, commit `72fead1`, Apache 2.0, Copyright 2026
-  Anthropic, PBC).
+* J. B. Prolla, _Approximation of Vector Valued Functions_, North-Holland (1977).
+* Adapted from the formalization by L. Alpöge and L. Sernau of the source's ultrametric
+  Stone–Weierstrass theorem in the file src/Lib/GaloisRep/WeightCongruence.lean of the
+  [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+  repository, {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7`.
+* {forward}`ContinuousMap.mem_topologicalClosure_of_linearIndependent_multipliers` packages the
+  fiber comparison step in the proof of
+  [New.mem\_uniformClosure\_weylRep\_coeff][WeightCongruence-334] in the file
+  src/Lib/GaloisRep/WeightCongruence.lean of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+  ({url}`https://github.com/lsernau/grh-lean`, commit 72fead1, Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[WeightCongruence-334]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/WeightCongruence.lean#L334
 -/
 
 public section
@@ -77,7 +86,7 @@ section UltrametricStoneWeierstrass
 
 variable {X k : Type*} [TopologicalSpace X] [CompactSpace X] [NormedField k] [IsUltrametricDist k]
 
-/-- The subring of multipliers of `N` with supremum norm at most `1`. -/
+/-- The subring of multipliers of {lean}`N` with supremum norm at most $`1`. -/
 private def boundedMultipliers (N : Submodule k C(X, k)) : Subring C(X, k) :=
   N.leftOrder.toSubring ⊓
     ⨅ x : X, (Subring.unitClosedBall k).comap (ContinuousMap.evalAlgHom k k x).toRingHom
@@ -122,8 +131,8 @@ private lemma exists_maximal_ideal_of_far (N : Submodule k C(X, k)) (φ : C(X, k
   exact ⟨g, hg, (w : C(X, k)) * φ - g, (hball _).2 hle,
     add_sub_cancel g ((w : C(X, k)) * φ)⟩
 
-/-- The closed set of points where every multiplier outside the prime ideal `m` has norm at
-least `1`. -/
+/-- The closed set of points where every multiplier outside the prime ideal {lean}`m` has norm at
+least $`1`. -/
 private def zeroSet {N : Submodule k C(X, k)} (m : Ideal (boundedMultipliers N)) [m.IsPrime] :
     Set X :=
   {x | ∀ f : m.primeCompl, 1 ≤ ‖(f : C(X, k)) x‖}
@@ -213,11 +222,11 @@ private lemma eq_on_zeroSet_of_mem_multiplier {N : Submodule k C(X, k)}
     rw [mul_comm ((f : C(X, k)) y), ← mul_assoc, inv_mul_cancel₀ hvne, one_mul, sub_self])
   exact f.property ((m.sub_mem_iff_left hw_mem).mp hdiff_mem)
 
-/-- **Ultrametric Stone–Weierstrass theorem for modules (epsilon form).** Let `X` be a compact
-space, `k` an ultrametric normed field, `N` a `k`-submodule of `C(X, k)`, and `φ : C(X, k)`. If
-for every `a : X` there exists `d ∈ N` agreeing with `φ` on the fiber where all multipliers of `N`
-take the same value as at `a`, then `φ` can be approximated arbitrarily closely in supremum norm by
-elements of `N`. -/
+/-- *Ultrametric Stone–Weierstrass theorem for modules (epsilon form).* Let {lean}`X` be a compact
+space, {lean}`k` an ultrametric normed field, {lean}`N` a {lean}`k`-submodule of $`C(X, k)`, and
+$`\varphi : C(X, k)`. If for every $`a : X` there exists $`d \in N` agreeing with {lean}`φ` on the
+fiber where all multipliers of {lean}`N` take the same value as at $`a`, then {lean}`φ` can be
+approximated arbitrarily closely in supremum norm by elements of {lean}`N`. -/
 theorem exists_mem_norm_sub_le_of_eq_on_multiplier_fibers (N : Submodule k C(X, k)) (φ : C(X, k))
     (h_fiber : ∀ a : X, ∃ d ∈ N, ∀ x : X, (∀ u ∈ N.leftOrder, u x = u a) → φ x = d x)
     {ε : ℝ} (hε : 0 < ε) :
@@ -241,8 +250,9 @@ theorem exists_mem_norm_sub_le_of_eq_on_multiplier_fibers (N : Submodule k C(X, 
   exact f.property (h_near f.val ((f : C(X, k)) * d)
     (Submodule.mem_leftOrder_iff.1 (mem_boundedMultipliers.1 f.val.property).1 d hd) h_near_f)
 
-/-- **Ultrametric Stone–Weierstrass theorem for modules (closure form).** If `φ : C(X, k)` agrees
-with some element of `N` on every multiplier fiber of `N`, then `φ ∈ N.topologicalClosure`. -/
+/-- *Ultrametric Stone–Weierstrass theorem for modules (closure form).* If $`\varphi : C(X, k)`
+agrees with some element of {lean}`N` on every multiplier fiber of {lean}`N`, then
+{lean}`φ ∈ N.topologicalClosure`. -/
 theorem mem_topologicalClosure_of_eq_on_multiplier_fibers (N : Submodule k C(X, k)) (φ : C(X, k))
     (h_fiber : ∀ a : X, ∃ d ∈ N, ∀ x : X, (∀ u ∈ N.leftOrder, u x = u a) → φ x = d x) :
     φ ∈ N.topologicalClosure := by
@@ -254,11 +264,12 @@ theorem mem_topologicalClosure_of_eq_on_multiplier_fibers (N : Submodule k C(X, 
   rw [dist_eq_norm]
   exact hle.trans_lt (half_lt_self hε)
 
-/-- **Multipliers with linearly independent coefficients.** Let `L` be a subfield of `k`,
-`v : n → k` linearly independent over `L`, and `z : X → Matrix m n L`. Suppose that for each row
-`i` some multiplier `u ∈ N.leftOrder` takes the value `∑ b, z x i b * v b` at every `x`. Then the
-multiplier fibers of `N` lie in the fibers of `z`, so `φ : C(X, k)` lies in `N.topologicalClosure`
-as soon as it agrees with an element of `N` on every fiber of `z`. -/
+/-- *Multipliers with linearly independent coefficients.* Let {lean}`L` be a subfield of {lean}`k`,
+$`v : n \to k` linearly independent over {lean}`L`, and {lean}`z : X → Matrix m n L`. Suppose that
+for each row $`i` some multiplier $`u` in {lean}`N.leftOrder` takes the value
+$`\sum_b z(x, i, b) \cdot v(b)` at every $`x`. Then the multiplier fibers of {lean}`N` lie in the
+fibers of {lean}`z`, so $`\varphi : C(X, k)` lies in {lean}`N.topologicalClosure` as soon as it
+agrees with an element of {lean}`N` on every fiber of {lean}`z`. -/
 theorem mem_topologicalClosure_of_linearIndependent_multipliers {L : Subfield k} {m n : Type*}
     [Fintype n] (N : Submodule k C(X, k)) (z : X → Matrix m n L) {v : n → k}
     (hv : LinearIndependent L v)
@@ -273,9 +284,9 @@ theorem mem_topologicalClosure_of_linearIndependent_multipliers {L : Subfield k}
     simpa [hux, Subfield.smul_def] using hx u hu
   exact Fintype.linearIndependent_iffₛ.mp hv _ _ hsum b
 
-/-- **Ultrametric Stone–Weierstrass theorem for modules with a subalgebra of multipliers.** If a
-subalgebra `A : Subalgebra k C(X, k)` stabilizes `N` and `φ` agrees with some element of `N` on
-every fiber of `A`, then `φ ∈ N.topologicalClosure`. -/
+/-- *Ultrametric Stone–Weierstrass theorem for modules with a subalgebra of multipliers.* If a
+subalgebra {lean}`A : Subalgebra k C(X, k)` stabilizes {lean}`N` and {lean}`φ` agrees with some
+element of {lean}`N` on every fiber of {lean}`A`, then {lean}`φ ∈ N.topologicalClosure`. -/
 theorem mem_topologicalClosure_of_eq_on_subalgebra_fibers (N : Submodule k C(X, k))
     (A : Subalgebra k C(X, k)) (hAN : A ≤ N.leftOrder) (φ : C(X, k))
     (h_fiber : ∀ a : X, ∃ d ∈ N, ∀ x : X, (∀ u ∈ A, u x = u a) → φ x = d x) :
@@ -284,8 +295,9 @@ theorem mem_topologicalClosure_of_eq_on_subalgebra_fibers (N : Submodule k C(X, 
     let ⟨d, hd, hφd⟩ := h_fiber a
     ⟨d, hd, fun x hx ↦ hφd x fun u hu ↦ hx u (hAN hu)⟩
 
-/-- **Density of a submodule whose multipliers separate points.** If `N.leftOrder`
-separates points of `X` and `N` vanishes nowhere on `X`, then `N` is dense in `C(X, k)`. -/
+/-- *Density of a submodule whose multipliers separate points.* If {lean}`N.leftOrder` separates
+points of {lean}`X` and {lean}`N` vanishes nowhere on {lean}`X`, then {lean}`N` is dense in
+$`C(X, k)`. -/
 theorem submodule_topologicalClosure_eq_top_of_separatesPoints_ultrametric (N : Submodule k C(X, k))
     (hsep : N.leftOrder.SeparatesPoints) (hvan : ∀ a : X, ∃ d ∈ N, d a ≠ 0) :
     N.topologicalClosure = ⊤ := by
@@ -301,8 +313,9 @@ theorem submodule_topologicalClosure_eq_top_of_separatesPoints_ultrametric (N : 
   subst hxa
   rw [smul_apply, smul_eq_mul, mul_assoc, inv_mul_cancel₀ hda, mul_one]
 
-/-- **Kaplansky's ultrametric Stone–Weierstrass theorem for subalgebras.** Every point-separating
-`k`-subalgebra `A` of `C(X, k)` over an ultrametric normed field `k` is dense in `C(X, k)`. -/
+/-- *Kaplansky's ultrametric Stone–Weierstrass theorem for subalgebras.* Every point-separating
+{lean}`k`-subalgebra {lean}`A` of $`C(X, k)` over an ultrametric normed field {lean}`k` is dense in
+$`C(X, k)`. -/
 theorem subalgebra_topologicalClosure_eq_top_of_separatesPoints_ultrametric
     (A : Subalgebra k C(X, k)) (hsep : A.SeparatesPoints) :
     A.topologicalClosure = ⊤ := by
@@ -312,9 +325,10 @@ theorem subalgebra_topologicalClosure_eq_top_of_separatesPoints_ultrametric
   rw [← SetLike.coe_set_eq, Subalgebra.topologicalClosure_coe, Algebra.coe_top]
   simpa [← SetLike.coe_set_eq, Submodule.topologicalClosure_coe] using h
 
-/-- **Kaplansky's ultrametric Stone–Weierstrass theorem (epsilon form).** For a point-separating
-subalgebra `A` of `C(X, k)` over an ultrametric normed field `k`, every `φ : C(X, k)` can be
-approximated within any `ε > 0` by an element of `A`. -/
+/-- *Kaplansky's ultrametric Stone–Weierstrass theorem (epsilon form).* For a point-separating
+subalgebra {lean}`A` of $`C(X, k)` over an ultrametric normed field {lean}`k`, every
+$`\varphi : C(X, k)` can be approximated within any $`\varepsilon > 0` by an element of {lean}`A`.
+-/
 theorem exists_mem_subalgebra_norm_sub_lt_of_separatesPoints_ultrametric
     (A : Subalgebra k C(X, k)) (hsep : A.SeparatesPoints) (φ : C(X, k)) {ε : ℝ} (hε : 0 < ε) :
     ∃ g ∈ A, ‖φ - g‖ < ε := by

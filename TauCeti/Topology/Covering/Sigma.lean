@@ -8,30 +8,35 @@ module
 public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.Homotopy.Lifting
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering maps of a disjoint union
 
-A family of covering maps `f i : E i → X i` assembles into a single map
-`Sigma.map id f : (Σ i, E i) → Σ i, X i`, and this file proves that the assembled map is again a
-covering map, identifies its fibres, and computes its monodromy.
+A family of covering maps $`f i : E i \to X i` assembles into a single map
+{forward_lean}`Sigma.map id f` from $`\Sigma i, E i` to $`\Sigma i, X i`, and this file proves
+that the assembled map is again a covering map, identifies its fibres, and computes its monodromy.
 
-Everything is local: the summand `Set.range (Sigma.mk i)` is open in `Σ i, X i`, the assembled
-map restricts over it to `f i` up to the two open embeddings, and `IsCoveringMap` is a pointwise
-condition, so the summandwise statements glue with no compatibility to check.
+Everything is local: the summand {forward_lean}`Set.range (Sigma.mk i)` is open in $`\Sigma i, X i`,
+the assembled map restricts over it to $`f(i)` up to the two open embeddings, and
+{name}`IsCoveringMap` is a pointwise condition, so the summandwise statements glue with no
+compatibility to check.
 
 The classification of covering spaces by functors out of the fundamental groupoid,
-`TauCeti.CoveringSpace.monodromyEquivalence`, is available only over a path-connected base, which
-a disjoint union need not be; the statements here are proved summandwise instead and assume no
-connectivity.
+{name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Classification.Monodromy.Equivalence")}`TauCeti.CoveringSpace.monodromyEquivalence`,
+is available only over a path-connected base, which a disjoint union need not be; the statements
+here are proved summandwise instead and assume no connectivity.
 
 ## Main declarations
 
-* `TauCeti.isCoveringMap_sigmaMap`: **a disjoint union of covering maps is a covering map.**
-* `TauCeti.sigmaMapFiberEquiv`: the fibre of `Sigma.map id f` over `⟨i, x⟩` is the fibre of
-  `f i` over `x`.
-* `TauCeti.monodromy_sigmaMap`: that identification intertwines the monodromy of `f i` along a
-  path with the monodromy of `Sigma.map id f` along its image in `Σ i, X i`.
+* {forward}`TauCeti.isCoveringMap_sigmaMap`: *a disjoint union of covering maps is a covering map.*
+* {forward}`TauCeti.sigmaMapFiberEquiv`: the fibre of {forward_lean}`Sigma.map id f` over
+  $`\langle i, x\rangle` is the fibre of $`f(i)` over $`x`.
+* {forward}`TauCeti.monodromy_sigmaMap`: that identification intertwines the monodromy of $`f(i)`
+  along a path with the monodromy of {forward_lean}`Sigma.map id f` along its image in
+  $`\Sigma i, X i`.
 
 -/
 
@@ -44,7 +49,7 @@ open Topology
 variable {ι : Type*} {E X : ι → Type*} [∀ i, TopologicalSpace (E i)]
   [∀ i, TopologicalSpace (X i)] (f : ∀ i, E i → X i)
 
-/-- **A disjoint union of covering maps is a covering map.** -/
+/-- *A disjoint union of covering maps is a covering map.* -/
 theorem isCoveringMap_sigmaMap (hf : ∀ i, IsCoveringMap (f i)) :
     IsCoveringMap (Sigma.map id f) := by
   rintro ⟨i, x⟩
@@ -75,8 +80,8 @@ theorem isCoveringMap_sigmaMap (hf : ∀ i, IsCoveringMap (f i)) :
   rw [heq]
   exact ((hf i).comp_homeomorph hE).homeomorph_comp hX
 
-/-- **The fibre of a disjoint union of maps over `⟨i, x⟩` is the fibre of the `i`-th map over
-`x`**, through the inclusion of the `i`-th summand. -/
+/-- *The fibre of a disjoint union of maps over $`\langle i, x\rangle` is the fibre of the
+{lean}`i`-th map over {lean}`x`*, through the inclusion of the {lean}`i`-th summand. -/
 noncomputable def sigmaMapFiberEquiv (i : ι) (x : X i) :
     (f i ⁻¹' {x} : Set (E i)) ≃ (Sigma.map id f ⁻¹' {(⟨i, x⟩ : Σ i, X i)} : Set (Σ i, E i)) :=
   (Equiv.Set.image _ _ sigma_mk_injective).trans <| Set.equivOfEq <| by
@@ -89,7 +94,8 @@ theorem sigmaMapFiberEquiv_apply_coe (i : ι) (x : X i) (e : (f i ⁻¹' {x} : S
   (rfl)
 
 omit [(i : ι) → TopologicalSpace (E i)] [(i : ι) → TopologicalSpace (X i)] in
-/-- The inverse fibre equivalence sends an element in the `i`-th summand back to that element. -/
+/-- The inverse fibre equivalence sends an element in the {lean}`i`-th summand back to that element.
+-/
 @[simp]
 theorem sigmaMapFiberEquiv_symm_apply_mk (i : ι) (x : X i) (e : E i)
     (he : e ∈ f i ⁻¹' {x}) :
@@ -100,8 +106,8 @@ theorem sigmaMapFiberEquiv_symm_apply_mk (i : ι) (x : X i) (e : E i)
   apply Subtype.ext
   exact (sigmaMapFiberEquiv_apply_coe f i x ⟨e, he⟩).symm
 
-/-- The raw form of `monodromy_sigmaMap`, with the two fibre elements written as explicit pairs
-rather than through `sigmaMapFiberEquiv`, so that the lifted path can be rewritten. -/
+/-- The raw form of {forward}`monodromy_sigmaMap`, with the two fibre elements written as explicit
+pairs rather than through {name}`sigmaMapFiberEquiv`, so that the lifted path can be rewritten. -/
 private theorem monodromy_sigmaMap_aux (hf : ∀ i, IsCoveringMap (f i)) {i : ι} {x y : X i}
     (γ : Path.Homotopic.Quotient x y) (e : (f i ⁻¹' {x} : Set (E i)))
     (he : (⟨i, (e : E i)⟩ : Σ j, E j) ∈ Sigma.map id f ⁻¹' {(⟨i, x⟩ : Σ j, X j)})
@@ -119,9 +125,9 @@ private theorem monodromy_sigmaMap_aux (hf : ∀ i, IsCoveringMap (f i)) {i : ι
   rw [Path.Homotopic.Quotient.map_comp, (hf i).map_liftPathQuotient]
   exact Path.Homotopic.Quotient.map_cast γ
 
-/-- **Monodromy commutes with the inclusion of a summand.** Transporting a point of the fibre of
-`f i` over `x` into the disjoint union and letting the assembled cover transport it along the
-image of `γ` gives the same result as transporting along `γ` first. -/
+/-- *Monodromy commutes with the inclusion of a summand.* Transporting a point of the fibre of
+{lean}`f i` over {lean}`x` into the disjoint union and letting the assembled cover transport it
+along the image of {lean}`γ` gives the same result as transporting along {lean}`γ` first. -/
 @[simp]
 theorem monodromy_sigmaMap (hf : ∀ i, IsCoveringMap (f i)) {i : ι} {x y : X i}
     (γ : Path.Homotopic.Quotient x y) (e : (f i ⁻¹' {x} : Set (E i))) :

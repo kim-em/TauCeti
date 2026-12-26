@@ -15,9 +15,9 @@ set_option doc.verso true
 # Bounded functions on an infinite discrete space are not separable
 
 For an infinite discrete space $`X` and a metric space $`E` with two distinct points $`a \ne b`, the
-space `X →ᵇ E` is not separable: the functions equal to $`a` on $`s` and to $`b` off $`s`, for
-$`s \subseteq X`, are uncountably many elements at mutual distance at least
-$`\operatorname{dist}(a, b)`. For $`X = \mathbb{N}` and $`E = \mathbb{C}` this is the
+space {name}`BoundedContinuousFunction` $`X \to E` is not separable: the functions equal to $`a` on
+$`s` and to $`b` off $`s`, for $`s \subseteq X`, are uncountably many elements at mutual distance
+at least $`\operatorname{dist}(a, b)`. For $`X = \mathbb{N}` and $`E = \mathbb{C}` this is the
 non-separability of $`\ell^\infty`.
 
 ## Main statements

@@ -12,38 +12,45 @@ import TauCeti.Analysis.Convex.PartitionOfUnity
 import TauCeti.Analysis.InnerProductSpace.BilinearSum
 import TauCeti.Analysis.Matrix.Grothendieck
 import TauCeti.LinearAlgebra.BilinearMap.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grothendieck's inequality for bilinear forms on spaces of continuous functions
 
-Let `K` and `L` be compact spaces and let `B` be a
-bilinear form on `C(K, 𝕜) × C(L, 𝕜)` with `‖B f g‖ ≤ C * ‖f‖ * ‖g‖` for the uniform norms; a
-continuous bilinear form satisfies this with `C = ‖B‖` (`ContinuousLinearMap.le_opNorm₂`, applied
-to `ContinuousLinearMap.toLinearMap₁₂`). For finite families `f i` in `C(K, 𝕜)` and `g i` in
-`C(L, 𝕜)` whose square functions `∑ i, ‖f i x‖ ^ 2` and `∑ i, ‖g i y‖ ^ 2` are bounded by one,
-Grothendieck's inequality bounds `‖∑ i, B (f i) (g i)‖` by the universal constant `κ_𝕜` times
-`C`, with `κ_ℝ = 8` and `κ_𝕜 = 16` for a general `RCLike` field. The constants are those of the
-matrix inequality and are not optimal.
+Let $`K` and $`L` be compact spaces and let $`B` be a bilinear form on
+$`C(K, \mathbb{k}) \times C(L, \mathbb{k})` with $`\|B(f, g)\| \le C \cdot \|f\| \cdot \|g\|` for
+the uniform norms; a continuous bilinear form satisfies this with $`C = \|B\|`
+({name}`ContinuousLinearMap.le_opNorm₂`, applied to {name}`ContinuousLinearMap.toLinearMap₁₂`). For
+finite families $`f(i)` in $`C(K, \mathbb{k})` and $`g(i)` in $`C(L, \mathbb{k})` whose square
+functions $`\sum_i \|f(i)(x)\|^2` and $`\sum_i \|g(i)(y)\|^2` are bounded by one, Grothendieck's
+inequality bounds $`\left\|\sum_i B(f(i), g(i))\right\|` by the universal constant
+$`\kappa_{\mathbb{k}}` times $`C`, with $`\kappa_{\mathbb{R}} = 8` and $`\kappa_{\mathbb{k}} = 16`
+for a general {name}`RCLike` field. The constants are those of the matrix inequality and are not
+optimal.
 
 The proof reduces to Grothendieck's inequality for matrices. Choose finite partitions of unity
-`ρ k` on `K` and `σ l` on `L`, indexed by finitely many points, along which the families `f` and
-`g` are uniformly approximated by their values at these points
-(`ContinuousMap.exists_partitionOfUnity_norm_sum_smul_sub_le`). The matrix
-`a k l = B (ρ k) (σ l)` has scalar bound `C`, because `∑ k, s k * ρ k` has uniform norm at most
-one whenever every `‖s k‖ ≤ 1` (`PartitionOfUnity.norm_sum_smul_le_one`), and the approximating
-sum is `∑ k, ∑ l, a k l * ⟪u k, v l⟫` for the vectors `u k = (conj (f i k))ᵢ` and
-`v l = (g i l)ᵢ` of Euclidean norm at most one. Letting the approximation error tend to zero
-gives the result.
+$`\rho k` on $`K` and $`\sigma l` on $`L`, indexed by finitely many points, along which the families
+$`f` and $`g` are uniformly approximated by their values at these points
+({name}`ContinuousMap.exists_partitionOfUnity_norm_sum_smul_sub_le`). The matrix
+$`a(k, l) = B(\rho(k), \sigma(l))` has scalar bound $`C`, because $`\sum_k s(k) \cdot \rho(k)` has
+uniform norm at most one whenever every $`\|s k\| \le 1`
+({name}`PartitionOfUnity.norm_sum_smul_le_one`), and the approximating sum is
+$`\sum_k \sum_l a(k, l) \cdot \langle u(k), v(l) \rangle` for the vectors
+$`u(k) = (\overline{f(i)(k)})_i` and $`v l = (g i l)_i` of Euclidean norm at most one. Letting the
+approximation error tend to zero gives the result.
 
 ## Main declarations
 
-* `LinearMap.norm_sum_apply_apply_le_sixteen_mul`: Grothendieck's inequality for bounded
-  bilinear forms on `C(K, 𝕜) × C(L, 𝕜)` over an `RCLike` field, with constant `16`.
-* `LinearMap.abs_sum_apply_apply_le_eight_mul`: the real version, with constant `8`.
+* {forward}`LinearMap.norm_sum_apply_apply_le_sixteen_mul`: Grothendieck's inequality for bounded
+  bilinear forms on $`C(K, \mathbb{k}) \times C(L, \mathbb{k})` over an {name}`RCLike` field, with
+  constant $`16`.
+* {forward}`LinearMap.abs_sum_apply_apply_le_eight_mul`: the real version, with constant $`8`.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §8.1.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §8.1.
 -/
 
 public section
@@ -57,9 +64,10 @@ variable {K L 𝕜 ι : Type*} [TopologicalSpace K] [CompactSpace K] [Topologica
 
 variable [Fintype ι]
 
-/-- The matrix reduction: `∑ i, B (f i) (g i)` is within `2 * |ι| * C * δ` of a sum
-`∑ k, ∑ l, a k l * ⟪u k, v l⟫` for a finite matrix `a` with scalar bound `C` and Euclidean
-vectors of norm at most one. -/
+/-- The matrix reduction: {lean}`∑ i, B (f i) (g i)` is within
+$`2 \cdot |\iota| \cdot C \cdot \delta` of a sum
+$`\sum_k \sum_l a(k, l) \cdot \langle u(k), v(l) \rangle` for a finite matrix $`a` with scalar bound
+{lean}`C` and Euclidean vectors of norm at most one. -/
 private theorem exists_matrix_norm_sub_le
     (B : C(K, 𝕜) →ₗ[𝕜] C(L, 𝕜) →ₗ[𝕜] 𝕜) {C : ℝ} (hC : 0 ≤ C)
     (hB : ∀ f g, ‖B f g‖ ≤ C * ‖f‖ * ‖g‖) {f : ι → C(K, 𝕜)} {g : ι → C(L, 𝕜)}
@@ -118,7 +126,7 @@ private theorem exists_matrix_norm_sub_le
   ring
 
 /-- Grothendieck's inequality for bilinear forms follows from any matrix inequality with a
-constant `c`, by letting the error of the matrix reduction tend to zero. -/
+constant {lean}`c`, by letting the error of the matrix reduction tend to zero. -/
 private theorem norm_sum_apply_apply_le_of_matrix
     (B : C(K, 𝕜) →ₗ[𝕜] C(L, 𝕜) →ₗ[𝕜] 𝕜) {C : ℝ} (hC : 0 ≤ C)
     (hB : ∀ f g, ‖B f g‖ ≤ C * ‖f‖ * ‖g‖) {f : ι → C(K, 𝕜)} {g : ι → C(L, 𝕜)}
@@ -139,12 +147,13 @@ private theorem norm_sum_apply_apply_le_of_matrix
   have := norm_le_norm_sub_add (∑ i, B (f i) (g i)) (∑ k, ∑ l, a k l * ⟪u k, v l⟫_𝕜)
   linarith [hc s t a u v ha hu hv]
 
-/-- **Grothendieck's inequality** for bounded bilinear forms on spaces of continuous functions,
-over an `RCLike` field with constant `κ_𝕜 = 16`. Let `K` and `L` be compact spaces and
-`B` a bilinear form on `C(K, 𝕜) × C(L, 𝕜)` with `‖B f g‖ ≤ C * ‖f‖ * ‖g‖`, such as a continuous
-bilinear form with `C = ‖B‖`. If the families `f i` in `C(K, 𝕜)` and `g i` in `C(L, 𝕜)` have
-square functions bounded by one, then `‖∑ i, B (f i) (g i)‖ ≤ 16 * C`. Over `ℝ`,
-`LinearMap.abs_sum_apply_apply_le_eight_mul` gives the constant `8`. -/
+/-- *Grothendieck's inequality* for bounded bilinear forms on spaces of continuous functions, over
+an {name}`RCLike` field with constant $`\kappa_{\mathbb{k}} = 16`. Let {lean}`K` and {lean}`L` be
+compact spaces and {lean}`B` a bilinear form on $`C(K, \mathbb{k}) \times C(L, \mathbb{k})` with
+$`\|B(f, g)\| \le C \cdot \|f\| \cdot \|g\|`, such as a continuous bilinear form with $`C = \|B\|`.
+If the families $`f(i)` in $`C(K, \mathbb{k})` and $`g(i)` in $`C(L, \mathbb{k})` have square
+functions bounded by one, then {lean}`‖∑ i, B (f i) (g i)‖ ≤ 16 * C`. Over $`\mathbb{R}`,
+{forward}`LinearMap.abs_sum_apply_apply_le_eight_mul` gives the constant $`8`. -/
 theorem norm_sum_apply_apply_le_sixteen_mul
     (B : C(K, 𝕜) →ₗ[𝕜] C(L, 𝕜) →ₗ[𝕜] 𝕜) {C : ℝ} (hC : 0 ≤ C)
     (hB : ∀ f g, ‖B f g‖ ≤ C * ‖f‖ * ‖g‖) {f : ι → C(K, 𝕜)} {g : ι → C(L, 𝕜)}
@@ -153,10 +162,11 @@ theorem norm_sum_apply_apply_le_sixteen_mul
   norm_sum_apply_apply_le_of_matrix B hC hB hf hg fun _ _ a _ _ ha hu hv ↦
     a.norm_sum_sum_mul_inner_le_sixteen_mul ha hu hv
 
-/-- **Grothendieck's inequality** for bounded real bilinear forms on spaces of continuous
-functions, with constant `κ_ℝ = 8`. Let `K` and `L` be compact spaces and `B` a bilinear
-form on `C(K, ℝ) × C(L, ℝ)` with `|B f g| ≤ C * ‖f‖ * ‖g‖`. If `∑ i, f i x ^ 2 ≤ 1` and
-`∑ i, g i y ^ 2 ≤ 1` everywhere, then `|∑ i, B (f i) (g i)| ≤ 8 * C`. -/
+/-- *Grothendieck's inequality* for bounded real bilinear forms on spaces of continuous functions,
+with constant $`\kappa_{\mathbb{R}} = 8`. Let {lean}`K` and {lean}`L` be compact spaces and
+{lean}`B` a bilinear form on $`C(K, \mathbb{R}) \times C(L, \mathbb{R})` with
+{lean}`∀ f g, |B f g| ≤ C * ‖f‖ * ‖g‖`. If {lean}`∀ x, ∑ i, f i x ^ 2 ≤ 1` and
+{lean}`∀ y, ∑ i, g i y ^ 2 ≤ 1` everywhere, then {lean}`|∑ i, B (f i) (g i)| ≤ 8 * C`. -/
 theorem abs_sum_apply_apply_le_eight_mul
     (B : C(K, ℝ) →ₗ[ℝ] C(L, ℝ) →ₗ[ℝ] ℝ) {C : ℝ} (hC : 0 ≤ C)
     (hB : ∀ f g, |B f g| ≤ C * ‖f‖ * ‖g‖) {f : ι → C(K, ℝ)} {g : ι → C(L, ℝ)}

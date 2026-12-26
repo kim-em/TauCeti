@@ -10,32 +10,36 @@ public import TauCeti.Topology.Homotopy.Extension.Basic
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 import TauCeti.Topology.Homotopy.Extension.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving the image of a cofibrant point
 
-Let `x` be a closed point of `X` with the homotopy extension property, such as any point of a
-Hausdorff CW complex (`TauCeti.hasHomotopyExtensionProperty_singleton_of_cwComplex`). Two
-constructions move the value of a map `X → Y` at `x` without losing control of what the map does
-on fundamental groups.
+Let $`x` be a closed point of $`X` with the homotopy extension property, such as any point of a
+Hausdorff CW complex
+({name (scope := "TauCeti.Topology.Homotopy.Extension.CWComplex")}`TauCeti.hasHomotopyExtensionProperty_singleton_of_cwComplex`).
+Two constructions move the value of a map $`X \to Y` at $`x` without losing control of what the map
+does on fundamental groups.
 
-* A map `f₀` is homotopic to a map `f` sending `x` to any point `y` joined to `f₀ x` by a path
-  `γ`, by a homotopy whose trace at `x` is `γ`, and `f` induces on `π₁(X, x)` the map induced by
-  `f₀` followed by the change of base point along `γ`
-  (`TauCeti.HasHomotopyExtensionProperty.exists_mapOfEq_eq_fundamentalGroupMulEquivOfPath_map`).
-* A homotopy between two maps sending `x` to `y` whose trace at `x` is a null-homotopic loop can be
-  replaced by a homotopy relative to `x`
-  (`TauCeti.HasHomotopyExtensionProperty.homotopicRel_singleton_of_homotopic_refl`).
+* A map $`f_0` is homotopic to a map $`f` sending $`x` to any point $`y` joined to $`f_0 x` by a
+  path $`\gamma`, by a homotopy whose trace at $`x` is $`\gamma`, and $`f` induces on $`\pi_1(X, x)`
+  the map induced by $`f_0` followed by the change of base point along $`\gamma`
+  ({forward}`TauCeti.HasHomotopyExtensionProperty.exists_mapOfEq_eq_fundamentalGroupMulEquivOfPath_map`).
+* A homotopy between two maps sending $`x` to $`y` whose trace at $`x` is a null-homotopic loop can
+  be replaced by a homotopy relative to $`x`
+  ({forward}`TauCeti.HasHomotopyExtensionProperty.homotopicRel_singleton_of_homotopic_refl`).
 
 These are the two steps that reduce statements about pointed maps out of a CW complex with an
-arbitrary base point to the case where the base point is a `0`-cell, the case treated by Hatcher.
-The target `Y` may lie in any universe, since `{x}` is closed.
+arbitrary base point to the case where the base point is a $`0`-cell, the case treated by Hatcher.
+The target $`Y` may lie in any universe, since $`\{x\}` is closed.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, the section on the homotopy extension property, and Section 1.B, Proposition 1B.9,
-  whose proof takes the base point to be a `0`-cell.
+  whose proof takes the base point to be a $`0`-cell.
 -/
 
 public section
@@ -48,10 +52,11 @@ namespace TauCeti
 
 variable {X : Type u} [TopologicalSpace X] {x : X} {Y : Type v} [TopologicalSpace Y]
 
-/-- **Moving the image of a cofibrant point along a path.** Let `x` be a closed point of `X` with
-the homotopy extension property, `f₀ : X → Y` a map and `γ` a path from `f₀ x` to `y`. Then `f₀` is
-homotopic to a map `f` with `f x = y`, by a homotopy whose trace at `x` is `γ`, and `f` induces on
-`π₁(X, x)` the map induced by `f₀` followed by the change of base point along `γ`. -/
+/-- *Moving the image of a cofibrant point along a path.* Let {lean}`x` be a closed point of
+{lean}`X` with the homotopy extension property, $`f_0 : X \to Y` a map and {lean}`γ` a path from
+{lean}`f₀ x` to {lean}`y`. Then {lean}`f₀` is homotopic to a map $`f` with $`f(x) = y`, by a
+homotopy whose trace at {lean}`x` is {lean}`γ`, and $`f` induces on $`\pi_1(X, x)` the map induced
+by {lean}`f₀` followed by the change of base point along {lean}`γ`. -/
 theorem HasHomotopyExtensionProperty.exists_mapOfEq_eq_fundamentalGroupMulEquivOfPath_map
     (h : HasHomotopyExtensionProperty ({x} : Set X)) (hx : IsClosed ({x} : Set X))
     (f₀ : C(X, Y)) {y : Y} (γ : Path (f₀ x) y) :
@@ -79,13 +84,14 @@ theorem HasHomotopyExtensionProperty.exists_mapOfEq_eq_fundamentalGroupMulEquivO
 section NullHomotopicTrace
 
 variable (x) in
-/-- The bottom, top and the segment over `x` of the cylinder `I × X`, where a homotopy relative to
-`{x}` is prescribed. -/
+/-- The bottom, top and the segment over {lean}`x` of the cylinder $`I \times X`, where a homotopy
+relative to $`\{x\}` is prescribed. -/
 private abbrev endsUnionTrace : Set (I × X) := ({0, 1} : Set I) ×ˢ univ ∪ univ ×ˢ {x}
 
 open scoped Classical in
-/-- On `{0, 1} × X ∪ I × {x}`, the map which follows `N` over `I × {x}` and `F` elsewhere is
-continuous, provided `N` is constant at the ends `F (0, x)` and `F (1, x)` along each side. -/
+/-- On $`\{0, 1\} \times X \cup I \times \{x\}`, the map which follows {lean}`N` over
+$`I \times \{x\}` and {lean}`F` elsewhere is continuous, provided {lean}`N` is constant at the ends
+{lean}`F (0, x)` and {lean}`F (1, x)` along each side. -/
 private theorem continuous_ite_endsUnionTrace (hx : IsClosed ({x} : Set X)) {F : C(I × X, Y)}
     {N : C(I × I, Y)} (h₀ : ∀ u, N (u, 0) = F (0, x)) (h₁ : ∀ u, N (u, 1) = F (1, x)) :
     Continuous fun p : I × endsUnionTrace x ↦
@@ -110,10 +116,11 @@ private theorem continuous_ite_endsUnionTrace (hx : IsClosed ({x} : Set X)) {F :
       (by fun_prop)).continuousOn.congr fun p (hp : p.2.val.2 = x) ↦ ?_
     simp only [hp, ↓reduceIte, Function.comp_apply]
 
-/-- **A homotopy with a null-homotopic trace at a cofibrant point can be made stationary there.**
-Let `x` be a closed point of `X` with the homotopy extension property, and `F` a homotopy between
-maps `f g : X → Y` sending `x` to `y`. If the trace of `F` at `x` is a loop at `y` homotopic to the
-constant loop, then `f` and `g` are homotopic relative to `{x}`. -/
+/-- *A homotopy with a null-homotopic trace at a cofibrant point can be made stationary there.* Let
+{lean}`x` be a closed point of {lean}`X` with the homotopy extension property, and {lean}`F` a
+homotopy between maps $`f g : X \to Y` sending {lean}`x` to {lean}`y`. If the trace of {lean}`F` at
+{lean}`x` is a loop at {lean}`y` homotopic to the constant loop, then {lean}`f` and {lean}`g` are
+homotopic relative to $`\{x\}`. -/
 theorem HasHomotopyExtensionProperty.homotopicRel_singleton_of_homotopic_refl
     (h : HasHomotopyExtensionProperty ({x} : Set X)) (hx : IsClosed ({x} : Set X))
     {f g : C(X, Y)} (F : f.Homotopy g) {y : Y} (hf : f x = y) (hg : g x = y)

@@ -10,52 +10,57 @@ public import TauCeti.Topology.CWComplex.Classical.Subcomplex
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Induction
 public import TauCeti.Topology.Homotopy.Extension.Ball
 import TauCeti.Topology.Homotopy.Extension.Segment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative CW inclusions are closed cofibrations
 
-The base `D` of a relative CW complex `C` has the homotopy extension property inside `C`, and so
-do every skeleton and every subcomplex of `C`.  As `X` is Hausdorff, these subsets are closed
-(`TauCeti.HasHomotopyExtensionProperty.isClosed`), so their inclusions are closed cofibrations.
-This is what makes skeletal induction and homotopy-invariance arguments for CW pairs work: maps
-and homotopies can be modified on the base or on a skeleton and extended over the whole complex.
+The base $`D` of a relative CW complex $`C` has the homotopy extension property inside $`C`, and so
+do every skeleton and every subcomplex of $`C`. As $`X` is Hausdorff, these subsets are closed
+({name}`TauCeti.HasHomotopyExtensionProperty.isClosed`), so their inclusions are closed
+cofibrations. This is what makes skeletal induction and homotopy-invariance arguments for CW pairs
+work: maps and homotopies can be modified on the base or on a skeleton and extended over the whole
+complex.
 
 ## Main results
 
-* `TauCeti.hasHomotopyExtensionProperty_skeletonLT_succ`: `skeletonLT C n` has the homotopy
-  extension property inside `skeletonLT C (n + 1)`.
-* `TauCeti.hasHomotopyExtensionProperty_skeletonLT`: every skeleton has the homotopy extension
-  property inside the complex.
-* `TauCeti.hasHomotopyExtensionProperty_base`: **the base of a relative CW complex has the
-  homotopy extension property inside the complex.**
-* `Topology.RelCWComplex.Subcomplex.hasHomotopyExtensionProperty`: a subcomplex has the homotopy
-  extension property inside the complex, since the complex is a CW complex relative to it.
-* `TauCeti.hasHomotopyExtensionProperty_range_of_coe_map_eq`: the range of a map between CW
+* {forward}`TauCeti.hasHomotopyExtensionProperty_skeletonLT_succ`:
+  $`\operatorname{skeletonLT}(C, n)` has the homotopy extension property inside
+  $`\operatorname{skeletonLT}(C, n + 1)`.
+* {forward}`TauCeti.hasHomotopyExtensionProperty_skeletonLT`: every skeleton has the homotopy
+  extension property inside the complex.
+* {forward}`TauCeti.hasHomotopyExtensionProperty_base`: *the base of a relative CW complex has the
+  homotopy extension property inside the complex.*
+* {forward}`Topology.RelCWComplex.Subcomplex.hasHomotopyExtensionProperty`: a subcomplex has the
+  homotopy extension property inside the complex, since the complex is a CW complex relative to it.
+* {forward}`TauCeti.hasHomotopyExtensionProperty_range_of_coe_map_eq`: the range of a map between CW
   complexes carrying every cell onto a cell, characteristic maps included, has the homotopy
   extension property, being a subcomplex.
-* `TauCeti.hasHomotopyExtensionProperty_singleton`: **every point of a relative CW complex outside
-  its base has the homotopy extension property inside the complex**, and
-  `TauCeti.hasHomotopyExtensionProperty_singleton_of_cwComplex` states this for a CW structure on
-  the whole space.
+* {forward}`TauCeti.hasHomotopyExtensionProperty_singleton`: *every point of a relative CW complex
+  outside its base has the homotopy extension property inside the complex*, and
+  {forward}`TauCeti.hasHomotopyExtensionProperty_singleton_of_cwComplex` states this for a CW
+  structure on the whole space.
 
 A point of an open cell of positive dimension is not a subcomplex, so the last result does not
 follow from the subcomplex case. Its proof works in the skeleton containing the cell, where the
 open cell is open and the inverse characteristic map is a chart onto the open unit ball: a point
 of a chart has the homotopy extension property
-(`OpenPartialHomeomorph.hasHomotopyExtensionProperty_symm_image_segment`, for a degenerate
+({name}`OpenPartialHomeomorph.hasHomotopyExtensionProperty_symm_image_segment`, for a degenerate
 segment), and the skeleton has it inside the complex. The detour through the skeleton is needed,
 since cells of higher dimension attached along the cell make it fail to be open in the complex.
 
 ## Related results
 
-`TauCeti.hasHomotopyExtensionProperty_sphere_closedBall` gives the homotopy extension property
+{name}`TauCeti.hasHomotopyExtensionProperty_sphere_closedBall` gives the homotopy extension property
 for the boundary of a closed cell.  The homotopies are extended over the closed cells and glued
-over the skeleta by `TauCeti.exists_continuousMap_prod_skeletonLT_succ` and
-`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`.
+over the skeleta by {name}`TauCeti.exists_continuousMap_prod_skeletonLT_succ` and
+{name}`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Proposition 0.16: a CW pair has the homotopy extension property; and the Appendix,
   Proposition A.4, on the local contractibility of CW complexes.
 -/
@@ -72,7 +77,8 @@ namespace TauCeti
 
 variable {X : Type u} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWComplex C D]
 
-/-- **`skeletonLT C n` has the homotopy extension property inside `skeletonLT C (n + 1)`.** -/
+/-- *{lean}`skeletonLT C n` has the homotopy extension property inside
+{lean}`skeletonLT C (n + 1)`.* -/
 theorem hasHomotopyExtensionProperty_skeletonLT_succ (n : ℕ) :
     HasHomotopyExtensionProperty (Subtype.val ⁻¹' (skeletonLT C n : Set X) :
       Set (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X)) := by
@@ -121,9 +127,9 @@ variable {Y : Type u} [TopologicalSpace Y] {k : ℕ} {f : C(C, Y)}
   {H : C(I × (Subtype.val ⁻¹' (skeletonLT C k : Set X) : Set C), Y)}
 
 variable (k f H) in
-/-- The solutions of the homotopy extension problem `(f, H)` on the successive skeleta
-`skeletonLT C (k + j)`, each obtained from the previous one by
-`TauCeti.hasHomotopyExtensionProperty_skeletonLT_succ`. -/
+/-- The solutions of the homotopy extension problem $`(f, H)` on the successive skeleta
+{lean}`skeletonLT C (k + j)`, each obtained from the previous one by
+{name}`TauCeti.hasHomotopyExtensionProperty_skeletonLT_succ`. -/
 private def extensionSeq (hH : ∀ a, H (0, a) = f a) : (j : ℕ) →
     {G : C(I × (skeletonLT C ((k + j : ℕ) : ℕ∞) : Set X), Y) //
       ∀ x, G (0, x) = f ⟨x, (skeletonLT C _).subset_complex x.property⟩}
@@ -148,8 +154,8 @@ private lemma extensionSeq_succ_apply {hH : ∀ a, H (0, a) = f a} (j : ℕ) (t 
 
 end Glue
 
-/-- **Every skeleton of a relative CW complex has the homotopy extension property inside the
-complex.** -/
+/-- *Every skeleton of a relative CW complex has the homotopy extension property inside the
+complex.* -/
 theorem hasHomotopyExtensionProperty_skeletonLT (k : ℕ) :
     HasHomotopyExtensionProperty (Subtype.val ⁻¹' (skeletonLT C k : Set X) : Set C) := by
   rw [hasHomotopyExtensionProperty_iff]
@@ -161,26 +167,29 @@ theorem hasHomotopyExtensionProperty_skeletonLT (k : ℕ) :
   obtain ⟨j, hj⟩ := exists_mem_skeletonLT_add k x.property
   exact (hG j 0 x hj).trans ((extensionSeq k f H hH j).property _)
 
-/-- **Relative CW inclusions are cofibrations: the base of a relative CW complex has the homotopy
-extension property inside the complex.**  The base is also closed
-(`TauCeti.HasHomotopyExtensionProperty.isClosed`), so the inclusion is a closed cofibration. -/
+/-- *Relative CW inclusions are cofibrations: the base of a relative CW complex has the homotopy
+extension property inside the complex.* The base is also closed
+({name}`TauCeti.HasHomotopyExtensionProperty.isClosed`), so the inclusion is a closed cofibration.
+-/
 theorem hasHomotopyExtensionProperty_base :
     HasHomotopyExtensionProperty (Subtype.val ⁻¹' D : Set C) := by
   simpa only [Nat.cast_zero, skeletonLT_zero_eq_base] using
     hasHomotopyExtensionProperty_skeletonLT (C := C) 0
 
-/-- **CW pairs are cofibrations: a subcomplex has the homotopy extension property inside the
-complex.** The complex is a CW complex relative to the subcomplex
-(`Topology.RelCWComplex.Subcomplex.relCWComplex`), whose base has the homotopy extension property.
+/-- *CW pairs are cofibrations: a subcomplex has the homotopy extension property inside the
+complex.* The complex is a CW complex relative to the subcomplex
+({name}`Topology.RelCWComplex.Subcomplex.relCWComplex`), whose base has the homotopy extension
+property.
 -/
 theorem _root_.Topology.RelCWComplex.Subcomplex.hasHomotopyExtensionProperty
     (E : Subcomplex C) : HasHomotopyExtensionProperty (Subtype.val ⁻¹' (E : Set X) : Set C) :=
   @hasHomotopyExtensionProperty_base X _ _ C E E.relCWComplex
 
-/-- **The range of a map carrying cells onto cells has the homotopy extension property.** Let `W`
-and `Y` carry CW structures on `univ`, and let `g : W → Y` carry every `n`-cell `i` of `W` onto an
-`n`-cell `ι n i` of `Y`, in the sense that `map n (ι n i) = g ∘ map n i`. Then the range of `g`
-is the subcomplex of `Y` made of these cells, so it has the homotopy extension property. -/
+/-- *The range of a map carrying cells onto cells has the homotopy extension property.* Let
+{lean}`W` and {lean}`Y` carry CW structures on {name}`univ`, and let $`g : W \to Y` carry every
+$`n`-cell $`i` of {lean}`W` onto an $`n`-cell $`\iota n i` of {lean}`Y`, in the sense that
+{lean}`∀ n i, ⇑(map n (ι n i)) = g ∘ map n i`. Then the range of {lean}`g` is the subcomplex of
+{lean}`Y` made of these cells, so it has the homotopy extension property. -/
 theorem hasHomotopyExtensionProperty_range_of_coe_map_eq {W Y : Type*} [TopologicalSpace W]
     [CWComplex (univ : Set W)] [TopologicalSpace Y] [T2Space Y] [CWComplex (univ : Set Y)]
     {g : W → Y} (ι : ∀ n, cell (univ : Set W) n → cell (univ : Set Y) n)
@@ -211,8 +220,8 @@ theorem hasHomotopyExtensionProperty_range_of_coe_map_eq {W Y : Type*} [Topologi
   rwa [Homeomorph.Set.univ_apply, image_preimage_eq_range_inter, Subtype.range_coe, univ_inter]
     at h
 
-/-- **A point of a relative CW complex outside its base has the homotopy extension property
-inside the complex.** -/
+/-- *A point of a relative CW complex outside its base has the homotopy extension property
+inside the complex.* -/
 theorem hasHomotopyExtensionProperty_singleton {x : C} (hx : (x : X) ∉ D) :
     HasHomotopyExtensionProperty ({x} : Set C) := by
   obtain ⟨n, i, hxi⟩ : ∃ n, ∃ i : cell C n, (x : X) ∈ openCell n i := by
@@ -234,7 +243,7 @@ theorem hasHomotopyExtensionProperty_singleton {x : C} (hx : (x : X) ∉ D) :
     (by rw [range_inclusion]; exact hasHomotopyExtensionProperty_skeletonLT (n + 1))
   rwa [image_singleton] at h'
 
-/-- **A point of a Hausdorff CW complex has the homotopy extension property**, for a CW structure
+/-- *A point of a Hausdorff CW complex has the homotopy extension property*, for a CW structure
 on the whole space. -/
 theorem hasHomotopyExtensionProperty_singleton_of_cwComplex {Y : Type*} [TopologicalSpace Y]
     [T2Space Y] [CWComplex (univ : Set Y)] (y : Y) :

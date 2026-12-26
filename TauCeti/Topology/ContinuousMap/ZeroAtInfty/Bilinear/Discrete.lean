@@ -8,26 +8,34 @@ module
 public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Bilinear
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Outer products and two-variable functionals on discrete model spaces
 
-For discrete indices `I` and `J`, the outer product `ZeroAtInftyContinuousMap.prodMul` sends
-coordinate vectors to coordinate vectors (`prodMul_single`), so the product functional
-`ZeroAtInftyContinuousMap.prodFunctional` is determined by its values on unit coordinate vectors
-(`prodFunctional_single`). Because coordinate vectors span a dense submodule of `C₀(I × J, R)`,
-two-variable functionals satisfy Fubini symmetry under `Homeomorph.prodComm`
-(`prodFunctional_comp_congrLeft_prodComm`) over any Hausdorff seminormed commutative ring, with no
-completeness or ultrametric hypothesis.
+For discrete indices $`I` and $`J`, the outer product {name}`ZeroAtInftyContinuousMap.prodMul` sends
+coordinate vectors to coordinate vectors
+({forward (full := ZeroAtInftyContinuousMap.prodMul_single)}`prodMul_single`), so the product
+functional {name}`ZeroAtInftyContinuousMap.prodFunctional` is determined by its values on unit
+coordinate vectors
+({forward (full := ZeroAtInftyContinuousMap.prodFunctional_single)}`prodFunctional_single`). Because
+coordinate vectors span a dense submodule of $`C_0(I \times J, R)`, two-variable functionals satisfy
+Fubini symmetry under {name}`Homeomorph.prodComm`
+({forward (full := ZeroAtInftyContinuousMap.prodFunctional_comp_congrLeft_prodComm)}`prodFunctional_comp_congrLeft_prodComm`)
+over any Hausdorff seminormed commutative ring, with no completeness or ultrametric hypothesis.
 
-For finitely many discrete index types `X i`, the outer product of scalar null families
-`ZeroAtInftyContinuousMap.piProdMul`, `c ↦ (x ↦ ∏ i, c i (x i))`, is a continuous multilinear map
-`(Π i, C₀(X i, 𝕜)) → C₀(Π i, X i, 𝕜)` with `‖piProdMul 𝕜 X c‖ ≤ ∏ i, ‖c i‖`, and it again sends
-coordinate vectors to coordinate vectors (`piProdMul_single`).
+For finitely many discrete index types $`X i`, the outer product of scalar null families
+{forward}`ZeroAtInftyContinuousMap.piProdMul`, $`c \mapsto (x \mapsto \prod_i c(i)(x(i)))`, is a
+continuous multilinear map $`(\Pi i, C_0(X i, \mathbb{k})) \to C_0(\Pi i, X i, \mathbb{k})` with
+$`\|\operatorname{piProdMul}(\mathbb{k}, X, c)\| \le \prod_i \|c(i)\|`, and it again sends
+coordinate vectors to coordinate vectors
+({forward (full := ZeroAtInftyContinuousMap.piProdMul_single)}`piProdMul_single`).
 
 ## References
 
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §§10 and 17.
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §§10 and 17.
 -/
 
 public section
@@ -57,8 +65,8 @@ section SeminormedCommRing
 
 variable [SeminormedCommRing R]
 
-/-- On a coordinate vector, `prodFunctional u v hv` multiplies the values on the unit coordinate
-vectors. -/
+/-- On a coordinate vector, {lean}`prodFunctional u v hv` multiplies the values on the unit
+coordinate vectors. -/
 @[simp]
 theorem prodFunctional_single [DiscreteTopology I] [DiscreteTopology J]
     [DecidableEq I] [DecidableEq J]
@@ -69,8 +77,8 @@ theorem prodFunctional_single [DiscreteTopology I] [DiscreteTopology J]
     rw [prodMul_single, mul_one]
   rw [hsingle, prodFunctional_prodMul, ← smul_single_one i r, map_smul, smul_eq_mul, mul_assoc]
 
-/-- **Fubini symmetry for bounded model-space functionals.** Swapping the two indices exchanges
-the two factors of `prodFunctional`. -/
+/-- *Fubini symmetry for bounded model-space functionals.* Swapping the two indices exchanges
+the two factors of {name}`prodFunctional`. -/
 theorem prodFunctional_comp_congrLeft_prodComm [DiscreteTopology I] [DiscreteTopology J] [T2Space R]
     (u : C₀(I, R) →L[R] R) (hu : ∃ C, ∀ x, ‖u x‖ ≤ C * ‖x‖)
     (v : C₀(J, R) →L[R] R) (hv : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) :
@@ -89,8 +97,8 @@ section PiProdMul
 variable {ι 𝕜 : Type*} [Fintype ι] {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
   [∀ i, DiscreteTopology (X i)] [NontriviallyNormedField 𝕜]
 
-/-- The value `∏ i, c i (x i)` of an outer product at `x`, as a multilinear function of the
-factors. -/
+/-- The value $`\prod_i c(i)(x(i))` of an outer product at {lean}`x`, as a multilinear function of
+the factors. -/
 private noncomputable def piProdMulCoeff (x : Π i, X i) : (Π i, C₀(X i, 𝕜)) →ₘₗ[𝕜] 𝕜 :=
   (MultilinearMap.mkPiAlgebra 𝕜 ι 𝕜).compLinearMap fun i ↦ (evalCLM 𝕜 (x i)).toLinearMap
 
@@ -99,8 +107,8 @@ private theorem piProdMulCoeff_apply (x : Π i, X i) (c : Π i, C₀(X i, 𝕜))
     piProdMulCoeff x c = ∏ i, c i (x i) := by
   simp [piProdMulCoeff]
 
-/-- The values `∏ i, c i (x i)` tend to zero: along the tuples whose `i`-th entry leaves every
-finite set, the factor `c i (x i)` tends to zero and the others are bounded. -/
+/-- The values $`\prod_i c(i)(x(i))` tend to zero: along the tuples whose $`i`-th entry leaves every
+finite set, the factor $`c(i)(x(i))` tends to zero and the others are bounded. -/
 private theorem tendsto_piProdMulCoeff (c : Π i, C₀(X i, 𝕜)) :
     Tendsto (fun x : Π i, X i ↦ piProdMulCoeff x c) cofinite (𝓝 0) := by
   classical
@@ -135,13 +143,15 @@ private theorem norm_piProdMulAux_le (c : Π i, C₀(X i, 𝕜)) :
   exact (c i).norm_coe_le_norm _
 
 variable (𝕜 X) in
-/-- **Outer product of finitely many scalar null families.** For discrete index types `X i`, the
-family `x ↦ ∏ i, c i (x i)` vanishes at infinity on `Π i, X i`, and it is continuous and
-multilinear in the factors `c i ∈ C₀(X i, 𝕜)`, with `‖piProdMul 𝕜 X c‖ ≤ ∏ i, ‖c i‖`. -/
+/-- *Outer product of finitely many scalar null families.* For discrete index types $`X i`, the
+family $`x \mapsto \prod_i c(i)(x(i))` vanishes at infinity on {lean}`Π i, X i`, and it is
+continuous and multilinear in the factors $`c i \in C_0(X i, \mathbb{k})`, with
+$`\|\operatorname{piProdMul}(\mathbb{k}, X, c)\| \le \prod_i \|c(i)\|`.
+-/
 noncomputable def piProdMul : ContinuousMultilinearMap 𝕜 (fun i ↦ C₀(X i, 𝕜)) C₀(Π i, X i, 𝕜) :=
   piProdMulAux.mkContinuous 1 norm_piProdMulAux_le
 
-/-- `piProdMul 𝕜 X c` evaluates at `x` to `∏ i, c i (x i)`. -/
+/-- {lean}`piProdMul 𝕜 X c` evaluates at {lean}`x` to {lean}`∏ i, c i (x i)`. -/
 @[simp]
 theorem piProdMul_apply (c : Π i, C₀(X i, 𝕜)) (x : Π i, X i) :
     piProdMul 𝕜 X c x = ∏ i, c i (x i) := by

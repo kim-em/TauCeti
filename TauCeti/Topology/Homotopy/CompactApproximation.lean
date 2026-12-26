@@ -14,85 +14,93 @@ public import TauCeti.Topology.Category.TopCat.Compact
 public import TauCeti.Topology.Category.TopCat.Fiber
 public import TauCeti.Topology.Homotopy.Homotopic.PathComponent
 public import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy classes of maps into a space approximated on compact sets
 
-Let `F` be a diagram of spaces with a cocone `gⱼ : Fⱼ → X`, for instance the spaces `𝓛ʳQ` of
-closed broken geodesics with `r` breaks in a closed Riemannian manifold `Q`, mapped into the free
-loop space `X = 𝓛Q` by the broken-geodesic maps `geoʳ`. Suppose that the diagram approximates `X`
-on compact sets, up to homotopy, in the two senses of
-`TauCeti.isColimitMapCoconeSingularHomologyOfCompactApprox`:
+Let $`F` be a diagram of spaces with a cocone $`g_j : F_j \to X`, for instance the spaces
+$`\mathcal{L}^rQ` of closed broken geodesics with $`r` breaks in a closed Riemannian manifold $`Q`,
+mapped into the free loop space $`X = \mathcal{L}Q` by the broken-geodesic maps
+$`\operatorname{geo}^r`. Suppose that the diagram approximates $`X` on compact sets, up to homotopy,
+in the two senses of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.CompactApproximation")}`TauCeti.isColimitMapCoconeSingularHomologyOfCompactApprox`:
 
-* every compact subset `K` of `X` maps to some `Fⱼ` by a map `e : K → Fⱼ` with `gⱼ ∘ e` homotopic
-  to the inclusion of `K`;
-* for every compact subset `K` of some `Fⱼ` and every compact subset `L` of `X` containing
-  `gⱼ(K)`, there are `f : j ⟶ k` and a map `e : L → Fₖ` with `e ∘ gⱼ` homotopic on `K` to the map
-  `F.map f` of the diagram.
+* every compact subset $`K` of $`X` maps to some $`F_j` by a map $`e : K \to F_j` with
+  $`g_j \circ e` homotopic to the inclusion of $`K`;
+* for every compact subset $`K` of some $`F_j` and every compact subset $`L` of $`X` containing
+  $`g_j(K)`, there are $`f : j \longrightarrow k` and a map $`e : L \to F_k` with $`e \circ g_j`
+  homotopic on $`K` to the map $`F(f)` of the diagram.
 
-Then, for every compact space `T`, the free homotopy classes `[T, X]` of maps `T → X` and the
-classes `[T, Fⱼ]` are related in the following two ways. When the index category is filtered, as
-for the sequences indexed by `ℕ` of the applications, these are the two halves that make `[T, X]`
-the colimit of the sets `[T, Fⱼ]`:
+Then, for every compact space $`T`, the free homotopy classes $`[T, X]` of maps $`T \to X` and the
+classes $`[T, F_j]` are related in the following two ways. When the index category is filtered, as
+for the sequences indexed by $`\mathbb{N}` of the applications, these are the two halves that make
+$`[T, X]` the colimit of the sets $`[T, F_j]`:
 
-* every map `φ : T → X` is homotopic to `gⱼ ∘ ψ` for some `j` and some `ψ : T → Fⱼ`
-  (`TauCeti.exists_ι_app_comp_homotopic`), since the image of `φ` is a compact subset of `X`;
-* if `gⱼ ∘ ψ₀` and `gⱼ ∘ ψ₁` are homotopic, then so are `F.map f ∘ ψ₀` and `F.map f ∘ ψ₁` for some
-  `f : j ⟶ k` (`TauCeti.exists_map_comp_homotopic_map_comp`): the images of `ψ₀` and `ψ₁` form a
-  compact subset `K` of `Fⱼ`, the image of a homotopy between `gⱼ ∘ ψ₀` and `gⱼ ∘ ψ₁` is a
-  compact subset `L` of `X` containing `gⱼ(K)`, and `e` carries that homotopy into `Fₖ`.
+* every map $`\varphi : T \to X` is homotopic to $`g_j \circ \psi` for some $`j` and some
+  $`\psi : T \to F_j` ({forward}`TauCeti.exists_ι_app_comp_homotopic`), since the image of
+  $`\varphi` is a compact subset of $`X`;
+* if $`g_j \circ \psi_0` and $`g_j \circ \psi_1` are homotopic, then so are $`F(f) \circ \psi_0` and
+  $`F(f) \circ \psi_1` for some $`f : j \longrightarrow k`
+  ({forward}`TauCeti.exists_map_comp_homotopic_map_comp`): the images of $`\psi_0` and $`\psi_1`
+  form a compact subset $`K` of $`F_j`, the image of a homotopy between $`g_j \circ \psi_0` and
+  $`g_j \circ \psi_1` is a compact subset $`L` of $`X` containing $`g_j(K)`, and $`e` carries that
+  homotopy into $`F_k`.
 
 This is the homotopical form of the compact-family approximation argument, of which
-`TauCeti.isColimitMapCoconeSingularHomologyOfCompactApprox` is the homological form. Taking for
-`T` the spheres, it says that the approximations see every free homotopy class of spheres in `X`,
-and that two spheres in some `Fⱼ` which become freely homotopic in `X` are already freely homotopic
-in some `Fₖ`. The homotopies of the two conditions are free, so nothing is said about homotopy
-groups at a chosen basepoint, and no topology is put on a colimit of spaces.
+{name (scope := "TauCeti.AlgebraicTopology.Singular.CompactApproximation")}`TauCeti.isColimitMapCoconeSingularHomologyOfCompactApprox`
+is the homological form. Taking for $`T` the spheres, it says that the approximations see every free
+homotopy class of spheres in $`X`, and that two spheres in some $`F_j` which become freely homotopic
+in $`X` are already freely homotopic in some $`F_k`. The homotopies of the two conditions are free,
+so nothing is said about homotopy groups at a chosen basepoint, and no topology is put on a colimit
+of spaces.
 
-Base points are controlled by a stronger form of the two conditions, a single map `e` with both
+Base points are controlled by a stronger form of the two conditions, a single map $`e` with both
 homotopies whose traces at each point agree up to homotopy
-(`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox`). Its consequences for homotopy groups are
-in `TauCeti.Topology.Homotopy.HomotopyGroup.CompactApproximation`.
+({forward}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox`). Its consequences for homotopy
+groups are in {module -checked}`TauCeti.Topology.Homotopy.HomotopyGroup.CompactApproximation`.
 
 The simplest coherent approximation is a colimit approximating itself. In a sequential colimit of
-`T1` spaces in `TopCat` whose maps from the stages are embeddings, every compact subset lies in a
-single stage (`TauCeti.TopCat.exists_subset_range_ι_of_isCompact`), and reading it back there gives
-both homotopies as constant ones (`TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`). This
-is what compares such a colimit, with its final topology, with another coherently approximated
-space.
+$`T_1` spaces in {name}`TopCat` whose maps from the stages are embeddings, every compact subset lies
+in a single stage ({name}`TauCeti.TopCat.exists_subset_range_ι_of_isCompact`), and reading it back
+there gives both homotopies as constant ones
+({forward}`TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`). This is what compares such a
+colimit, with its final topology, with another coherently approximated space.
 
-A coherent approximation restricts to every union `S` of path components of the apex, with the
-parts of the diagram over `S` (`CategoryTheory.Limits.Cocone.restrictPreimage`)
-(`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.restrictPreimage`). Homotopies do not
-leave path components, so the map `e` and its two homotopies restrict to the parts over `S`
-(`CategoryTheory.Limits.Cocone.exists_restrictPreimage_homotopy`), and two paths in `S` that are
-homotopic in the apex are homotopic in `S`. For the free loop space this gives the approximation
-of the contractible loops, and of the loops in one free homotopy class.
+A coherent approximation restricts to every union $`S` of path components of the apex, with the
+parts of the diagram over $`S` ({name}`CategoryTheory.Limits.Cocone.restrictPreimage`)
+({forward}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.restrictPreimage`). Homotopies do
+not leave path components, so the map $`e` and its two homotopies restrict to the parts over $`S`
+({forward}`CategoryTheory.Limits.Cocone.exists_restrictPreimage_homotopy`), and two paths in $`S`
+that are homotopic in the apex are homotopic in $`S`. For the free loop space this gives the
+approximation of the contractible loops, and of the loops in one free homotopy class.
 
 ## Main results
 
-* `TauCeti.exists_ι_app_comp_homotopic`: every map of a compact space into the apex factors
+* {forward}`TauCeti.exists_ι_app_comp_homotopic`: every map of a compact space into the apex factors
   through the diagram up to homotopy.
-* `TauCeti.exists_map_comp_homotopic_map_comp`: two maps of a compact space into the diagram that
-  become homotopic in the apex become homotopic further along the diagram.
-* `TauCeti.exists_map_homOfLE_comp_homotopic_map_homOfLE_comp`: the same for a diagram indexed by
-  a preorder, with the later index given by an inequality.
-* `CategoryTheory.Limits.Cocone.IsCoherentCompactApprox`: approximation on compact sets by
+* {forward}`TauCeti.exists_map_comp_homotopic_map_comp`: two maps of a compact space into the
+  diagram that become homotopic in the apex become homotopic further along the diagram.
+* {forward}`TauCeti.exists_map_homOfLE_comp_homotopic_map_homOfLE_comp`: the same for a diagram
+  indexed by a preorder, with the later index given by an inequality.
+* {forward}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox`: approximation on compact sets by
   homotopies whose traces agree, which controls base points.
-* `TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`: a sequential colimit of `T1` spaces whose
-  maps from the stages to the colimit are embeddings approximates itself coherently.
-* `TauCeti.TopCat.map_homOfLE_apply_eq_of_succ`: points carried to one another by the one-step
-  maps of a sequence are carried to one another by all its maps.
-* `CategoryTheory.Limits.Cocone.exists_restrictPreimage_homotopy`: a map `e` with the two
+* {forward}`TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`: a sequential colimit of $`T_1`
+  spaces whose maps from the stages to the colimit are embeddings approximates itself coherently.
+* {forward}`TauCeti.TopCat.map_homOfLE_apply_eq_of_succ`: points carried to one another by the
+  one-step maps of a sequence are carried to one another by all its maps.
+* {forward}`CategoryTheory.Limits.Cocone.exists_restrictPreimage_homotopy`: a map $`e` with the two
   homotopies of the approximation restricts to a union of path components of the apex.
-* `CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.restrictPreimage`: a coherent
+* {forward}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.restrictPreimage`: a coherent
   approximation restricts to a coherent approximation of a union of path components of the apex.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry
   and topology*, IRMA Lect. Math. Theor. Phys. 24 (2015), §11.2, Proposition 11.2.4.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §16.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §16.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
 -/
@@ -111,11 +119,12 @@ section Category
 
 variable {J : Type*} [Category J] {F : J ⥤ TopCat.{w}} {c : Cocone F}
 
-/-- **Maps of a compact space into an approximated space factor through the approximations up
-to homotopy.** Let `c` be a cocone over a diagram of spaces such that every compact subset `K` of
-its apex maps to some space `F j` of the diagram by a map `e` whose composite with the leg
-`c.ι.app j` is homotopic to the inclusion of `K`. Then every map `φ` of a compact space into the
-apex is homotopic to the composite of the leg `c.ι.app j` with a map `ψ` into some `F j`. -/
+/-- *Maps of a compact space into an approximated space factor through the approximations up to
+homotopy.* Let {lean}`c` be a cocone over a diagram of spaces such that every compact subset $`K` of
+its apex maps to some space $`F(j)` of the diagram by a map $`e` whose composite with the leg
+{lean}`c.ι.app` at $`j` is homotopic to the inclusion of $`K`. Then every map {lean}`φ` of a compact
+space into the apex is homotopic to the composite of the leg {lean}`c.ι.app` at $`j` with a map
+$`\psi` into some $`F(j)`. -/
 theorem exists_ι_app_comp_homotopic
     (happrox : ∀ K : Set c.pt, IsCompact K → ∃ (j : J) (e : C(K, F.obj j)),
       ((c.ι.app j).hom.comp e).Homotopic (ContinuousMap.subtypeVal K))
@@ -129,13 +138,15 @@ theorem exists_ι_app_comp_homotopic
   rw [hφ] at h
   exact ⟨j, e.comp φ', h⟩
 
-/-- **Maps of a compact space into the approximations which become homotopic in the approximated
-space are already homotopic in a later approximation.** Let `c` be a cocone over a diagram of
-spaces such that, for every compact subset `K` of a space `F j` of the diagram and every compact
-subset `L` of the apex containing the image of `K` under the leg `c.ι.app j`, there are a morphism
-`f : j ⟶ k` and a map `e : L → F k` with `e ∘ c.ι.app j` homotopic on `K` to `F.map f`. If two maps
-`ψ₀` and `ψ₁` of a compact space into `F j` become homotopic after composing with the leg
-`c.ι.app j`, then they become homotopic after composing with `F.map f` for some `f : j ⟶ k`. -/
+/-- *Maps of a compact space into the approximations which become homotopic in the approximated
+space are already homotopic in a later approximation.* Let {lean}`c` be a cocone over a diagram of
+spaces such that, for every compact subset $`K` of a space $`F(j)` of the diagram and every compact
+subset $`L` of the apex containing the image of $`K` under the leg {lean}`c.ι.app j`, there are a
+morphism $`f : j \longrightarrow k` and a map $`e : L \to F k` such that $`e` composed with
+{lean}`c.ι.app j` is homotopic on $`K` to {name}`CategoryTheory.Functor.map` of $`F` at $`f`. If
+two maps {lean}`ψ₀` and {lean}`ψ₁` of a compact space into $`F(j)` become homotopic after composing
+with the leg {lean}`c.ι.app j`, then they become homotopic after composing with
+{name}`CategoryTheory.Functor.map` of $`F` at $`f` for some $`f : j \longrightarrow k`. -/
 theorem exists_map_comp_homotopic_map_comp
     (hcompat : ∀ (j : J) (K : Set (F.obj j)) (L : Set c.pt), IsCompact K → IsCompact L →
       ∀ hKL : MapsTo (c.ι.app j) K L, ∃ (k : J) (f : j ⟶ k) (e : C(L, F.obj k)),
@@ -182,10 +193,11 @@ section Preorder
 
 variable {J : Type*} [Preorder J] {F : J ⥤ TopCat.{w}} {c : Cocone F}
 
-/-- **Maps of a compact space into a diagram indexed by a preorder which become homotopic in the
-approximated space are already homotopic at a later index.** This is
-`TauCeti.exists_map_comp_homotopic_map_comp` for a diagram indexed by a preorder, such as `ℕ`, with
-the morphism `j ⟶ k` of its conclusion given by an inequality `j ≤ k`. -/
+/-- *Maps of a compact space into a diagram indexed by a preorder which become homotopic in the
+approximated space are already homotopic at a later index.* This is
+{name}`TauCeti.exists_map_comp_homotopic_map_comp` for a diagram indexed by a preorder, such as
+$`\mathbb{N}`, with the morphism $`j \longrightarrow k` of its conclusion given by an inequality
+$`j \le k`. -/
 theorem exists_map_homOfLE_comp_homotopic_map_homOfLE_comp
     (hcompat : ∀ (j : J) (K : Set (F.obj j)) (L : Set c.pt), IsCompact K → IsCompact L →
       ∀ hKL : MapsTo (c.ι.app j) K L, ∃ (k : J) (f : j ⟶ k) (e : C(L, F.obj k)),
@@ -208,26 +220,30 @@ namespace CategoryTheory.Limits.Cocone
 
 variable {J : Type*} [Category J] {F : J ⥤ TopCat.{w}}
 
-/-- A cocone `c` over a diagram of spaces **approximates its apex coherently on compact sets** if,
-for every compact subset `K` of a space `F j` of the diagram and every compact subset `K'` of the
-apex containing the image of `K` under the leg `c.ι.app j`, there are a morphism `f : j ⟶ i`, a map
-`e : K' → F i`, a homotopy `G` from `c.ι.app i ∘ e` to the inclusion of `K'` and a homotopy `H` on
-`K` from `e ∘ c.ι.app j` to `F.map f`, which agree over the apex: at every point `x` of `K` the
-image under `c.ι.app i` of the path traced by `H` is homotopic, with fixed end points, to the path
-traced by `G` at `c.ι.app j x`.
+/-- A cocone {lean}`c` over a diagram of spaces *approximates its apex coherently on compact sets*
+if, for every compact subset $`K` of a space $`F(j)` of the diagram and every compact subset $`K'`
+of the apex containing the image of $`K` under the leg {lean}`c.ι.app` at $`j`, there are a morphism
+$`f : j \longrightarrow i`, a map $`e : K' \to F i`, a homotopy $`G` from {lean}`c.ι.app` at $`i`
+composed with $`e` to the inclusion of $`K'` and a homotopy $`H` on $`K` from $`e` composed with
+{lean}`c.ι.app` at $`j` to {name}`CategoryTheory.Functor.map` of $`F` at $`f`, which agree over the
+apex: at every point $`x` of $`K` the image under {lean}`c.ι.app` at $`i` of the path traced by $`H`
+is homotopic, with fixed end points, to the path traced by $`G` at the image of $`x` under
+{lean}`c.ι.app` at $`j`.
 
-The homotopy `H` alone is the hypothesis of `TauCeti.exists_map_comp_homotopic_map_comp`
-(`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_comp_ι_app_homotopic_map`), and
-`G` alone, for `K` empty, is the hypothesis of `TauCeti.exists_ι_app_comp_homotopic`
-(`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_ι_app_comp_homotopic`). The
-agreement of the traces is what controls base points, so that the approximation sees homotopy
-groups and not only free homotopy classes. For the broken-geodesic approximation of the free loop
-space, `e` samples loops at equally spaced times, `G` straightens their arcs into geodesic segments
-and `H` slides the vertices of a broken geodesic along it. -/
+The homotopy $`H` alone is the hypothesis of {name}`TauCeti.exists_map_comp_homotopic_map_comp`
+({forward}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_comp_ι_app_homotopic_map`),
+and $`G` alone, for $`K` empty, is the hypothesis of {name}`TauCeti.exists_ι_app_comp_homotopic`
+({forward}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_ι_app_comp_homotopic`). The
+agreement of the traces is what controls base points, so that the approximation sees homotopy groups
+and not only free homotopy classes. For the broken-geodesic approximation of the free loop space,
+$`e` samples loops at equally spaced times, $`G` straightens their arcs into geodesic segments and
+$`H` slides the vertices of a broken geodesic along it. -/
 structure IsCoherentCompactApprox (c : Cocone F) : Prop where
-  /-- Every compact `K ⊆ F j` and compact `K' ⊆ c.pt` containing its image have a map
-  `e : K' → F i` with homotopies `G : c.ι.app i ∘ e ≃ incl` and `H : e ∘ c.ι.app j ≃ F.map f` on
-  `K` whose traces agree over the apex up to homotopy with fixed end points. -/
+  /-- Every compact $`K \subseteq F j` and compact $`K'` contained in the apex containing its image
+  have a map $`e : K' \to F i` with homotopies $`G` from {lean}`c.ι.app` at $`i` composed with $`e`
+  to the inclusion and $`H` from $`e` composed with {lean}`c.ι.app` at $`j` to
+  {name}`CategoryTheory.Functor.map` of $`F` at $`f` on {lean}`K` whose traces agree over the apex
+  up to homotopy with fixed end points. -/
   exists_homotopies (j : J) (K : Set (F.obj j)) (K' : Set c.pt) (hK : IsCompact K)
     (hK' : IsCompact K') (hKK' : MapsTo (c.ι.app j) K K') :
     ∃ (i : J) (f : j ⟶ i) (e : C(K', F.obj i))
@@ -243,7 +259,7 @@ namespace IsCoherentCompactApprox
 variable {c : Cocone F}
 
 /-- A coherent approximation satisfies the approximation hypothesis of
-`TauCeti.exists_map_comp_homotopic_map_comp`: the homotopy `H` alone. -/
+{name}`TauCeti.exists_map_comp_homotopic_map_comp`: the homotopy $`H` alone. -/
 theorem exists_comp_ι_app_homotopic_map (hc : c.IsCoherentCompactApprox) (j : J)
     (K : Set (F.obj j)) (L : Set c.pt) (hK : IsCompact K) (hL : IsCompact L)
     (hKL : MapsTo (c.ι.app j) K L) :
@@ -254,7 +270,7 @@ theorem exists_comp_ι_app_homotopic_map (hc : c.IsCoherentCompactApprox) (j : J
   ⟨k, f, e, ⟨H⟩⟩
 
 /-- A coherent approximation over a nonempty index category satisfies the approximation hypothesis
-of `TauCeti.exists_ι_app_comp_homotopic`: the homotopy `G` alone, for `K` empty. -/
+of {name}`TauCeti.exists_ι_app_comp_homotopic`: the homotopy $`G` alone, for {lean}`K` empty. -/
 theorem exists_ι_app_comp_homotopic [Nonempty J] (hc : c.IsCoherentCompactApprox) (K : Set c.pt)
     (hK : IsCompact K) :
     ∃ (j : J) (e : C(K, F.obj j)),
@@ -273,9 +289,9 @@ open Topology
 
 variable {F : ℕ ⥤ TopCat.{w}} {c : Cocone F}
 
-/-- **Points carried along the one-step maps of a sequence are carried along all its maps.** If
-the one-step maps `F i → F (i + 1)` carry `b i` to `b (i + 1)`, then the maps `F i → F j` for
-`i ≤ j` carry `b i` to `b j`. -/
+/-- *Points carried along the one-step maps of a sequence are carried along all its maps.* If the
+one-step maps $`F i \to F (i + 1)` carry {lean}`b i` to {lean}`b (i + 1)`, then the maps
+$`F i \to F j` for $`i \le j` carry {lean}`b i` to {lean}`b j`. -/
 theorem map_homOfLE_apply_eq_of_succ {b : ∀ i, F.obj i}
     (hb : ∀ i, F.map (homOfLE (i.le_add_right 1)) (b i) = b (i + 1)) {i j : ℕ} (hij : i ≤ j) :
     F.map (homOfLE hij) (b i) = b j := by
@@ -286,8 +302,8 @@ theorem map_homOfLE_apply_eq_of_succ {b : ∀ i, F.obj i}
     rw [Subsingleton.elim (homOfLE _ : i ⟶ j + 1) (homOfLE hij ≫ homOfLE (j.le_add_right 1)),
       F.map_comp, TopCat.comp_app, ih, hb]
 
-/-- **A sequential colimit of `T1` spaces whose maps from the stages to the colimit are
-embeddings approximates itself coherently on compact sets**, with constant homotopies: every
+/-- *A sequential colimit of $`T_1` spaces whose maps from the stages to the colimit are
+embeddings approximates itself coherently on compact sets*, with constant homotopies: every
 compact subset of the colimit lies in the image of a single stage, and is read back there through
 the embedding from that stage. -/
 theorem isCoherentCompactApprox_of_isColimit [∀ n, T1Space (F.obj n)] (hc : IsColimit c)
@@ -318,14 +334,16 @@ namespace CategoryTheory.Limits.Cocone
 
 variable {J : Type*} [Category J] {F : J ⥤ TopCat.{w}} (c : Cocone F) {S : Set c.pt}
 
-/-- **Restricting a map into the diagram and its two homotopies to a union of path components.**
-Let `S` be a union of path components of the apex of a cocone `c`, `K` a family of points of the
-part over `S` of the space `F j` and `L` a family of points of `S` containing their images. A map
-`e₀` from `L` to a space `F i`, a homotopy `G₀` from `c.ι.app i ∘ e₀` to the inclusion of `L` and a
-homotopy `H₀` on `K` from `e₀ ∘ c.ι.app j` to the map `F.map f` of the diagram, all read in the
-unrestricted diagram, restrict to the parts over `S`: `G₀` ends in `S`, so it runs in `S`, hence
-`e₀` lands in the part over `S`, where `H₀` then stays. The restrictions agree with `e₀`, `G₀` and
-`H₀` on points. -/
+/-- *Restricting a map into the diagram and its two homotopies to a union of path components.* Let
+{lean}`S` be a union of path components of the apex of a cocone {lean}`c`, {lean}`K` a family of
+points of the part over {lean}`S` of the space $`F(j)` and {lean}`L` a family of points of {lean}`S`
+containing their images. A map {lean}`e₀` from {lean}`L` to a space {lean}`F.obj i`, a homotopy
+{lean}`G₀` from {lean}`c.ι.app i ∘ e₀` to the inclusion of {lean}`L` and a homotopy {lean}`H₀` on
+{lean}`K` from {lean}`e₀` composed with {lean}`c.ι.app j` to the map {lean}`F.map f` of the diagram,
+all read in the unrestricted diagram, restrict to the parts over {lean}`S`: {lean}`G₀` ends in
+{lean}`S`, so it runs in {lean}`S`, hence {lean}`e₀` lands in the part over {lean}`S`, where
+{lean}`H₀` then stays. The restrictions agree with {lean}`e₀`, {lean}`G₀` and {lean}`H₀` on points.
+-/
 theorem exists_restrictPreimage_homotopy (hS : ∀ y ∈ S, pathComponent y ⊆ S) {j i : J}
     (f : j ⟶ i) {K : Set ((c.preimageFunctor S).obj j)} {L : Set S}
     (hKL : MapsTo ((c.restrictPreimage S).ι.app j) K L)
@@ -369,10 +387,11 @@ theorem exists_restrictPreimage_homotopy (hS : ∀ y ∈ S, pathComponent y ⊆ 
 
 variable {c}
 
-/-- **A coherent approximation restricts to unions of path components.** If a cocone `c`
-approximates its apex coherently on compact sets, then for every union `S` of path components of
-the apex the restriction of `c` to the parts of the diagram over `S`
-(`CategoryTheory.Limits.Cocone.restrictPreimage`) approximates `S` coherently on compact sets. -/
+/-- *A coherent approximation restricts to unions of path components.* If a cocone {lean}`c`
+approximates its apex coherently on compact sets, then for every union {lean}`S` of path components
+of the apex the restriction of {lean}`c` to the parts of the diagram over {lean}`S`
+({name}`CategoryTheory.Limits.Cocone.restrictPreimage`) approximates {lean}`S` coherently on compact
+sets. -/
 theorem IsCoherentCompactApprox.restrictPreimage (hc : c.IsCoherentCompactApprox)
     (hS : ∀ y ∈ S, pathComponent y ⊆ S) : (c.restrictPreimage S).IsCoherentCompactApprox := by
   refine ⟨fun j K K' hK hK' hKK' ↦ ?_⟩

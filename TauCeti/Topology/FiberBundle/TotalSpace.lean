@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Data.Bundle
 public import Mathlib.Topology.Homeomorph.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of fibrewise maps conjugated by continuous maps of total spaces
 
-A fibrewise map `g` from the total space of `E₂` to that of `F₂` over a base `B` is often obtained
-from a continuous fibrewise map `f` from the total space of `E₁` to that of `F₁` by reading it
-through maps of total spaces, for instance through chosen charts or a change of fibre universe.
-When those maps are continuous, lie over `B` and act fibrewise,
-`TauCeti.continuous_totalSpace_conj` shows that `g` is continuous. The total spaces carry
+A fibrewise map $`g` from the total space of $`E_2` to that of $`F_2` over a base $`B` is often
+obtained from a continuous fibrewise map $`f` from the total space of $`E_1` to that of $`F_1` by
+reading it through maps of total spaces, for instance through chosen charts or a change of fibre
+universe. When those maps are continuous, lie over $`B` and act fibrewise,
+{forward}`TauCeti.continuous_totalSpace_conj` shows that $`g` is continuous. The total spaces carry
 arbitrary topologies: no fibre bundle structure is assumed.
-`Homeomorph.continuous_totalSpaceMap_of_apply` transfers continuity to the fibrewise
+{forward}`Homeomorph.continuous_totalSpaceMap_of_apply` transfers continuity to the fibrewise
 formulas of a total-space homeomorphism and its inverse.
 -/
 
@@ -31,9 +34,9 @@ variable {B M₁ M₂ N₁ N₂ : Type*} {E₁ E₂ : B → Type*} {F₁ F₂ : 
   [TopologicalSpace (TotalSpace M₁ E₁)] [TopologicalSpace (TotalSpace M₂ E₂)]
   [TopologicalSpace (TotalSpace N₁ F₁)] [TopologicalSpace (TotalSpace N₂ F₂)]
 
-/-- A fibrewise map `g` of total spaces is continuous when it is a continuous fibrewise map `f`
-composed on either side with continuous maps `e` and `e'` of total spaces over the base that act
-fibrewise, by `a` and by `b`. -/
+/-- A fibrewise map {lean}`g` of total spaces is continuous when it is a continuous fibrewise map
+{lean}`f` composed on either side with continuous maps {lean}`e` and {lean}`e'` of total spaces over
+the base that act fibrewise, by {lean}`a` and by {lean}`b`. -/
 theorem continuous_totalSpace_conj
     {e : TotalSpace M₂ E₂ → TotalSpace M₁ E₁} {e' : TotalSpace N₁ F₁ → TotalSpace N₂ F₂}
     (hec : Continuous e) (he'c : Continuous e')
@@ -48,7 +51,7 @@ theorem continuous_totalSpace_conj
 
 end TauCeti
 
-/-- If a total-space homeomorphism acts by the fibrewise equivalences `e`, their
+/-- If a total-space homeomorphism acts by the fibrewise equivalences {lean}`e`, their
 forward and inverse formulas both give continuous maps of total spaces. -/
 theorem Homeomorph.continuous_totalSpaceMap_of_apply {B F₁ F₂ : Type*} {E₁ E₂ : B → Type*}
     [TopologicalSpace (TotalSpace F₁ E₁)] [TopologicalSpace (TotalSpace F₂ E₂)]

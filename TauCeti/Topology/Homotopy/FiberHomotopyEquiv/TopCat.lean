@@ -7,17 +7,22 @@ module
 
 public import TauCeti.Topology.Category.TopCat.Pullback
 public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Base change of fibre homotopy equivalences in `TopCat`
+# Base change of fibre homotopy equivalences in {name}`TopCat`
 
-A fibre homotopy equivalence `Φ` over `B` between `p : E ⟶ B` and `p' : E' ⟶ B` in `TopCat`
-base-changes along any map `g : B' ⟶ B` to a fibre homotopy equivalence over `B'` between the
-pullbacks `TopCat.pullbackFst g p` and `TopCat.pullbackFst g p'`
-(`TauCeti.FiberHomotopyEquiv.pullbackTopCat`). Its forward map is the map
-`TopCat.pullbackMapOfCompEq` of the pullbacks induced by `Φ`
-(`TauCeti.FiberHomotopyEquiv.ofHom_pullbackTopCat_toFun`), and its inverse map is the one
-induced by the inverse of `Φ` (`TauCeti.FiberHomotopyEquiv.ofHom_pullbackTopCat_invFun`).
+A fibre homotopy equivalence $`\Phi` over $`B` between $`p : E \longrightarrow B` and
+$`p' : E' \longrightarrow B` in {name}`TopCat` base-changes along any map
+$`g : B' \longrightarrow B` to a fibre homotopy equivalence over $`B'` between the pullbacks
+{forward_lean}`TopCat.pullbackFst g p` and {forward_lean}`TopCat.pullbackFst g p'`
+({forward}`TauCeti.FiberHomotopyEquiv.pullbackTopCat`). Its forward map is the map
+{name}`TopCat.pullbackMapOfCompEq` of the pullbacks induced by $`\Phi`
+({forward}`TauCeti.FiberHomotopyEquiv.ofHom_pullbackTopCat_toFun`), and its inverse map is the one
+induced by the inverse of $`\Phi`
+({forward}`TauCeti.FiberHomotopyEquiv.ofHom_pullbackTopCat_invFun`).
 -/
 
 public noncomputable section
@@ -30,11 +35,12 @@ universe u
 
 variable {E E' B B' : TopCat.{u}} {p : E ⟶ B} {p' : E' ⟶ B}
 
-/-- **The base change of a fibre homotopy equivalence in `TopCat`.** For a fibre homotopy
-equivalence `Φ` over `B` between `p` and `p'` and a map `g : B' ⟶ B`, the fibre homotopy
-equivalence over `B'` between the pullbacks `TopCat.pullbackFst g p` and
-`TopCat.pullbackFst g p'`: the base change `TauCeti.FiberHomotopyEquiv.pullback`, read on the
-pullbacks in `TopCat`, which have the same points. -/
+/-- *The base change of a fibre homotopy equivalence in {name}`TopCat`.* For a fibre homotopy
+equivalence {lean}`Φ` over {lean}`B` between {lean}`p` and {lean}`p'` and a map
+$`g : B' \longrightarrow B`, the fibre homotopy equivalence over {lean}`B'` between the pullbacks
+{lean}`TopCat.pullbackFst g p` and {lean}`TopCat.pullbackFst g p'`: the base change
+{name}`TauCeti.FiberHomotopyEquiv.pullback`, read on the pullbacks in {name}`TopCat`, which have the
+same points. -/
 def pullbackTopCat (Φ : FiberHomotopyEquiv p.hom p'.hom) (g : B' ⟶ B) :
     FiberHomotopyEquiv (TopCat.pullbackFst g p).hom (TopCat.pullbackFst g p').hom :=
   -- The carrier `{x : B' × E // g x.1 = p x.2}` of the pullback `TopCat.pullbackFst g p` is by
@@ -44,9 +50,10 @@ def pullbackTopCat (Φ : FiberHomotopyEquiv p.hom p'.hom) (g : B' ⟶ B) :
     ((Φ.pullback g).trans (ofHomeomorph (Homeomorph.refl _)
       (by ext; simp [Function.Pullback.fst])))
 
-/-- The forward map of the base change `TauCeti.FiberHomotopyEquiv.pullbackTopCat` of a fibre
-homotopy equivalence `Φ` along `g` is the map `B' ×_B E ⟶ B' ×_B E'` of the pullbacks in
-`TopCat` induced by `Φ`. -/
+/-- The forward map of the base change {name}`TauCeti.FiberHomotopyEquiv.pullbackTopCat` of a fibre
+homotopy equivalence {lean}`Φ` along {lean}`g` is the map
+$`B' \times_B E \longrightarrow B' \times_B E'` of the pullbacks in {name}`TopCat` induced by
+{lean}`Φ`. -/
 @[simp]
 theorem ofHom_pullbackTopCat_toFun (Φ : FiberHomotopyEquiv p.hom p'.hom) (g : B' ⟶ B) :
     TopCat.ofHom (Φ.pullbackTopCat g).toFun =
@@ -60,9 +67,10 @@ theorem ofHom_pullbackTopCat_toFun (Φ : FiberHomotopyEquiv p.hom p'.hom) (g : B
   · simpa [pullbackTopCat] using (congrArg Prod.snd (TopCat.coe_pullbackMapOfCompEq_apply
       (f := TopCat.ofHom Φ.toFun) g _ x)).symm
 
-/-- The inverse map of the base change `TauCeti.FiberHomotopyEquiv.pullbackTopCat` of a fibre
-homotopy equivalence `Φ` along `g` is the map `B' ×_B E' ⟶ B' ×_B E` of the pullbacks in
-`TopCat` induced by the inverse of `Φ`. -/
+/-- The inverse map of the base change {name}`TauCeti.FiberHomotopyEquiv.pullbackTopCat` of a fibre
+homotopy equivalence {lean}`Φ` along {lean}`g` is the map
+$`B' \times_B E' \longrightarrow B' \times_B E` of the pullbacks in {name}`TopCat` induced by the
+inverse of {lean}`Φ`. -/
 @[simp]
 theorem ofHom_pullbackTopCat_invFun (Φ : FiberHomotopyEquiv p.hom p'.hom) (g : B' ⟶ B) :
     TopCat.ofHom (Φ.pullbackTopCat g).invFun =

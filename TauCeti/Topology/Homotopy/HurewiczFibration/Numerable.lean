@@ -14,56 +14,63 @@ import TauCeti.Topology.Order.Lattice
 import TauCeti.Topology.PartitionOfUnity.Gap
 import TauCeti.Topology.PartitionOfUnity.Shrink
 import TauCeti.Topology.Semicontinuity.CompactInfimum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local-to-global homotopy lifting over numerable covers
 
-Dold's local-to-global theorem for fibrations: let `p : E → B` be a map and
-`(U i)_{i ∈ ι}` a numerable cover of `B`, meaning there exists a locally finite partition of unity
-`ρ : PartitionOfUnity ι B` with `support (ρ i) ⊆ U i` for all `i`. If for a space `A` each
-restriction `p ⁻¹' U i → U i` has the homotopy lifting property with respect to every open subset
-of `A`, then `p` has the homotopy lifting property globally with respect to `A`
-(`TauCeti.HasHomotopyLiftingProperty.of_partitionOfUnity`).
+Dold's local-to-global theorem for fibrations: let $`p : E \to B` be a map and
+$`(U i)_{i \in \iota}` a numerable cover of $`B`, meaning there exists a locally finite partition of
+unity $`\rho`, a {name}`PartitionOfUnity` indexed by $`\iota` on $`B` with
+$`\operatorname{support}(\rho(i)) \subseteq U(i)` for all $`i`. If for a space $`A` each restriction
+$`p^{-1}(U(i)) \to U(i)` has the homotopy lifting property with respect to every open subset of
+$`A`, then $`p` has the homotopy lifting property globally with respect to $`A`
+({forward}`TauCeti.HasHomotopyLiftingProperty.of_partitionOfUnity`).
 
-In particular, if each restriction `p ⁻¹' U i → U i` is a Hurewicz fibration, then `p` is a
-Hurewicz fibration (`TauCeti.isHurewiczFibration_of_partitionOfUnity`), with no separation,
-countability or paracompactness assumption on the test spaces. Over a normal paracompact base
-(which includes every paracompact Hausdorff base via Mathlib's `NormalSpace` instance), any open
+In particular, if each restriction $`p^{-1}(U(i)) \to U(i)` is a Hurewicz fibration, then $`p` is a
+Hurewicz fibration ({forward}`TauCeti.isHurewiczFibration_of_partitionOfUnity`), with no separation,
+countability or paracompactness assumption on the test spaces. Over a normal paracompact base (which
+includes every paracompact Hausdorff base via Mathlib's {name}`NormalSpace` instance), any open
 cover is numerable, so a map that is locally a Hurewicz fibration over an open cover is globally a
-Hurewicz fibration (`TauCeti.isHurewiczFibration_of_isOpenCover`).
+Hurewicz fibration ({forward}`TauCeti.isHurewiczFibration_of_isOpenCover`).
 
 ## Implementation notes
 
-Given a homotopy `H : C(I × A, B)` starting at `p ∘ f` on a space `A`:
+Given a homotopy $`H : C(I \times A, B)` starting at $`p \circ f` on a space $`A`:
 
-1. For each subdivision number `m + 1` and tuple `α : Fin (m + 1) → ι`, define the tube weight
-   `η m α a = ⨅ k, ⨅ t ∈ [k/(m+1), (k+1)/(m+1)], ρ (α k) (H (t, a))`. Compactness of the segments
-   makes `η m α` continuous, and the Lebesgue number lemma on `I` supplies a positive weight at each
-   `a : A`.
-2. Truncating `η m α a` by `(m : ℝ) * ∑_{j < m} sup_β η j β a` produces a single locally finite
-   nonnegative family positive at every point of `A`, normalized via `PartitionOfUnity.ofExistsPos`
-   to a partition of unity `ν` on `A`.
-3. Applying `PartitionOfUnity.gapPartition` and `PartitionOfUnity.shrink` yields a countable
-   partition of unity `μ : PartitionOfUnity ℕ A` whose `n`-th closed support lies inside the union
-   of the pairwise disjoint open gap strata `{a | 0 < ν.gap E a}` with `#E = n`.
-4. Stepping along the cumulative sums `τ n a = ∑_{j < n} μ j a` lifts `H` up to time `τ n` by
-   finitely many local lifts on each gap stratum; local finiteness of `μ` makes the sequence of
-   partial lifts locally stationary near every point of `A`.
+1. For each subdivision number $`m + 1` and tuple $`\alpha : \operatorname{Fin}(m + 1) \to \iota`,
+   define the tube weight
+   $`\eta(m, \alpha, a) = \inf_{k} \inf_{t \in [k/(m+1), (k+1)/(m+1)]} \rho(\alpha(k))(H(t, a))`.
+   Compactness of the segments makes $`\eta m \alpha` continuous, and the Lebesgue number lemma on
+   $`I` supplies a positive weight at each $`a : A`.
+2. Truncating $`\eta m \alpha a` by $`m \cdot \sum_{j < m} \sup_\beta \eta(j, \beta, a)` produces a
+   single locally finite nonnegative family positive at every point of $`A`, normalized via
+   {name}`PartitionOfUnity.ofExistsPos` to a partition of unity $`\nu` on $`A`.
+3. Applying {name}`PartitionOfUnity.gapPartition` and {name}`PartitionOfUnity.shrink` yields a
+   countable partition of unity $`\mu`, a {name}`PartitionOfUnity` indexed by $`\mathbb{N}` on $`A`
+   whose $`n`-th closed support lies inside the union of the pairwise disjoint open gap strata
+   $`\{a \mid 0 < \operatorname{gap}_\nu(E, a)\}` (see {name}`PartitionOfUnity.gap`) with
+   $`\#E = n`.
+4. Stepping along the cumulative sums $`\tau n a = \sum_{j < n} \mu j a` lifts $`H` up to time
+   $`\tau n` by finitely many local lifts on each gap stratum; local finiteness of $`\mu` makes the
+   sequence of partial lifts locally stationary near every point of $`A`.
 
 ## Main results
 
-* `TauCeti.HasHomotopyLiftingProperty.of_partitionOfUnity`: Dold's local-to-global homotopy lifting
-  theorem over a numerable cover.
-* `TauCeti.HasHomotopyLiftingProperty.of_isOpenCover`: local-to-global homotopy lifting over an open
-  cover of a normal paracompact base.
-* `TauCeti.isHurewiczFibration_of_partitionOfUnity`: a continuous map locally a Hurewicz fibration
-  over a numerable cover is a Hurewicz fibration.
-* `TauCeti.isHurewiczFibration_of_isOpenCover`: a continuous map locally a Hurewicz fibration over
-  an open cover of a normal paracompact base is a Hurewicz fibration.
+* {forward}`TauCeti.HasHomotopyLiftingProperty.of_partitionOfUnity`: Dold's local-to-global homotopy
+  lifting theorem over a numerable cover.
+* {forward}`TauCeti.HasHomotopyLiftingProperty.of_isOpenCover`: local-to-global homotopy lifting
+  over an open cover of a normal paracompact base.
+* {forward}`TauCeti.isHurewiczFibration_of_partitionOfUnity`: a continuous map locally a Hurewicz
+  fibration over a numerable cover is a Hurewicz fibration.
+* {forward}`TauCeti.isHurewiczFibration_of_isOpenCover`: a continuous map locally a Hurewicz
+  fibration over an open cover of a normal paracompact base is a Hurewicz fibration.
 
 ## References
 
-* A. Dold, *Partitions of unity in the theory of fibrations*, Ann. of Math. (2) 78 (1963),
+* A. Dold, _Partitions of unity in the theory of fibrations_, Ann. of Math. (2) 78 (1963),
   223–255, Theorem 4.8.
 -/
 
@@ -277,9 +284,10 @@ private theorem exists_truncTubeWeight_pos (ρ : PartitionOfUnity ι B)
     max_eq_right (tubeWeight_nonneg ρ H m₀ α₀ a)]
   exact hα₀
 
-/-- A positive truncated tube weight at level `m` forces `m` below the explicit bound
-`max (m₀ + 1) (⌈1 / c⌉₊ + 1)` when `c` is at most the level maximum `levelMax ρ H m₀ a`: at and
-above the bound, the truncation penalty `m * ∑ j < m, levelMax ρ H j a` is at least one. -/
+/-- A positive truncated tube weight at level {lean}`m` forces {lean}`m` below the explicit bound
+{lean}`max (m₀ + 1) (⌈1 / c⌉₊ + 1)` when {lean}`c` is at most the level maximum
+{lean}`levelMax ρ H m₀ a`: at and above the bound, the truncation penalty
+{lean}`m * ∑ j < m, levelMax ρ H j a` is at least one. -/
 private theorem lt_max_of_truncTubeWeight_pos (ρ : PartitionOfUnity ι B)
     (H : C(I × A, B)) {m₀ m : ℕ} {α : Fin (m + 1) → ι} {a : A} {c : ℝ} (hc : 0 < c)
     (hc_le : c ≤ levelMax ρ H m₀ a) (hpos : 0 < truncTubeWeight ρ H ⟨m, α⟩ a) :
@@ -337,8 +345,8 @@ section PartialLift
 
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B]
 
-/-- A partial homotopy lift of `H` along `p` starting at `f`, valid up to the continuous stopping
-time `τ` and constant in time after `τ`. -/
+/-- A partial homotopy lift of {lean}`H` along {lean}`p` starting at {lean}`f`, valid up to the
+continuous stopping time {lean}`τ` and constant in time after {lean}`τ`. -/
 private structure PartialLift {X : Type*} [TopologicalSpace X]
     (p : E → B) (f : C(X, E)) (H : C(I × X, B)) (τ : C(X, I)) where
   map : C(I × X, E)
@@ -383,8 +391,8 @@ private def PartialLift.restrict {X : Type*} [TopologicalSpace X] {p : E → B}
   const_of_ge t x h := L.const_of_ge t x.val h
 
 open scoped Classical in
-/-- Extend a `PartialLift` defined on an open neighbourhood `O` of `closure {x | τ₁ x < τ₂ x}`
-to `X` by keeping `L` outside `O`. -/
+/-- Extend a {name}`PartialLift` defined on an open neighbourhood {lean}`O` of
+{lean}`closure {x | τ₁ x < τ₂ x}` to {lean}`X` by keeping {lean}`L` outside {lean}`O`. -/
 private theorem PartialLift.extendFromOpen {X : Type*} [TopologicalSpace X] {p : E → B}
     {f : C(X, E)} {H : C(I × X, B)} {τ₁ τ₂ : C(X, I)} (hτ : ∀ x, τ₁ x ≤ τ₂ x)
     (L : PartialLift p f H τ₁) {O : Set X} (hO : IsOpen O)
@@ -485,8 +493,8 @@ private theorem stepTime_stepOffset_of_ge {X : Type*} [TopologicalSpace X] {τ�
   rw [coe_stepTime, coe_stepOffset, hmax, add_sub_cancel, ← min_assoc, min_self, min_comm]
   rfl
 
-/-- Advance a `PartialLift` from stopping time `τ₁` to `τ₂` using a local Hurewicz lift over an
-open neighbourhood `O` of `closure {x | τ₁ x < τ₂ x}`. -/
+/-- Advance a {name}`PartialLift` from stopping time {lean}`τ₁` to {lean}`τ₂` using a local Hurewicz
+lift over an open neighbourhood {lean}`O` of {lean}`closure {x | τ₁ x < τ₂ x}`. -/
 private theorem PartialLift.advanceOpen {X : Type*} [TopologicalSpace X] {p : E → B}
     {f : C(X, E)} {H : C(I × X, B)} {τ₁ τ₂ : C(X, I)} (hτ : ∀ x, τ₁ x ≤ τ₂ x)
     (L : PartialLift p f H τ₁) {O : Set X} (hO : IsOpen O)
@@ -603,9 +611,9 @@ private theorem Icc_clipSegTime_subset {X : Type*} [TopologicalSpace X] {τ₁ �
   exact ⟨((min_eq_right hx.1).symm.trans_le (le_max_right _ _)).trans ht.1,
     ht.2.trans (max_le hx.2 (min_le_right _ _))⟩
 
-/-- One step of `advanceTube`: advance a `PartialLift` from the clipped time of segment endpoint
-`k` to that of endpoint `k + 1`, on an open stratum `S ⊆ A` whose `k`-th segment maps into
-`{b | 0 < ρ (α k) b}`. -/
+/-- One step of {forward}`TauCeti.PartialLift.advanceTube`: advance a {name}`PartialLift` from the
+clipped time of segment endpoint {lean}`k` to that of endpoint $`k + 1`, on an open stratum
+$`S \subseteq A` whose {lean}`k`-th segment maps into {lean}`{b | 0 < ρ (α k) b}`. -/
 private theorem PartialLift.advanceSegment {ι : Type*} {A : Type w} [TopologicalSpace A]
     {p : E → B} {U : ι → Set B} (ρ : PartitionOfUnity ι B) (hρ : ∀ i, support (ρ i) ⊆ U i)
     (hlift : ∀ i (W : Set A), IsOpen W →
@@ -645,8 +653,9 @@ private theorem PartialLift.advanceSegment {ι : Type*} {A : Type w} [Topologica
       (hS.isOpenEmbedding_subtypeVal.comp hO.isOpenEmbedding_subtypeVal)) hHU
   exact ⟨Lk', fun t x heq ↦ hLk' t x (clipSegTime_eq_of_eq m k heq)⟩
 
-/-- Advance a `PartialLift` across `m + 1` uniform segments on an open stratum `S ⊆ A` where each
-segment `[k/(m+1), (k+1)/(m+1)]` maps into `{b | 0 < ρ (α k) b} ⊆ U (α k)`. -/
+/-- Advance a {name}`PartialLift` across $`m + 1` uniform segments on an open stratum
+$`S \subseteq A` where each segment $`[k/(m+1), (k+1)/(m+1)]` maps into
+$`\{b \mid 0 < \rho(\alpha(k))(b)\} \subseteq U(\alpha(k))`. -/
 private theorem PartialLift.advanceTube {ι : Type*} {A : Type w} [TopologicalSpace A]
     {p : E → B} {U : ι → Set B} (ρ : PartitionOfUnity ι B) (hρ : ∀ i, support (ρ i) ⊆ U i)
     (hlift : ∀ i (W : Set A), IsOpen W →
@@ -668,8 +677,8 @@ private theorem PartialLift.advanceTube {ι : Type*} {A : Type w} [TopologicalSp
   obtain ⟨Llast, hLlast⟩ := step (Fin.last (m + 1))
   exact ⟨Llast.congrTime (fun x ↦ clipSegTime_last (hτ x) m), hLlast⟩
 
-/-- Glue partial lifts defined on pairwise disjoint open sets `S i` into a partial lift on their
-union, which agrees with `LF i` on `S i`. -/
+/-- Glue partial lifts defined on pairwise disjoint open sets $`S(i)` into a partial lift on their
+union, which agrees with $`\mathrm{LF}(i)` on $`S(i)`. -/
 private theorem PartialLift.exists_of_pairwise_disjoint_isOpen {X : Type*} [TopologicalSpace X]
     {p : E → B} {f : C(X, E)} {H : C(I × X, B)} {τ : C(X, I)} {κ : Type*} {S : κ → Set X}
     (hS : ∀ i, IsOpen (S i)) (hdisj : ∀ i j x, x ∈ S i → x ∈ S j → i = j)
@@ -735,9 +744,9 @@ private theorem cumTime_eq_one_of_finsupport_subset {A : Type w} [TopologicalSpa
     cumTime μ n a = 1 :=
   Subtype.ext (μ.sum_finsupport' (mem_univ a) h)
 
-/-- The closure of the set where the cumulative times of the shrunk gap partition of `ν` differ
-between `n` and `n + 1` lies in the union of the gap strata of the finite index sets of cardinality
-`n`. -/
+/-- The closure of the set where the cumulative times of the shrunk gap partition of {lean}`ν`
+differ between {lean}`n` and $`n + 1` lies in the union of the gap strata of the finite index sets
+of cardinality {lean}`n`. -/
 private theorem closure_cumTime_lt_subset_iUnion_gap {κ : Type*} {A : Type w} [TopologicalSpace A]
     (ν : PartitionOfUnity κ A) (n : ℕ) :
     closure {a : A | cumTime ν.gapPartition.shrink n a < cumTime ν.gapPartition.shrink (n + 1) a} ⊆
@@ -751,8 +760,10 @@ private theorem closure_cumTime_lt_subset_iUnion_gap {κ : Type*} {A : Type w} [
     obtain ⟨F, hcard, hgap⟩ := ν.exists_gap_pos_of_gapPartition_pos hpos_gap
     exact mem_iUnion.2 ⟨⟨F, hcard, (ν.gap_pos_iff.1 hgap).1⟩, hgap⟩
 
-/-- Advance a global `PartialLift` on `A` from `cumTime μ n` to `cumTime μ (n + 1)` by lifting
-independently on the pairwise disjoint open gap strata `{a | 0 < ν.gap E a}` of cardinality `n`. -/
+/-- Advance a global {name}`PartialLift` on {lean}`A` from $`\operatorname{cumTime}(\mu, n)` to
+$`\operatorname{cumTime}(\mu, n + 1)` by lifting independently on the pairwise disjoint open gap
+strata $`\{a \mid 0 < \operatorname{gap}_\nu(E, a)\}` (see {name}`PartitionOfUnity.gap`) of
+cardinality {lean}`n`. -/
 private theorem PartialLift.advanceGapStep {ι : Type*} {E : Type u} {B : Type v} {A : Type w}
     [TopologicalSpace E] [TopologicalSpace B] [TopologicalSpace A]
     {p : E → B} {U : ι → Set B} (ρ : PartitionOfUnity ι B) (hρ : ∀ i, support (ρ i) ⊆ U i)
@@ -804,11 +815,12 @@ section PublicAPI
 variable {ι : Type*} {E : Type u} {B : Type v} {A : Type w}
   [TopologicalSpace E] [TopologicalSpace B] [TopologicalSpace A]
 
-/-- **Dold's local-to-global homotopy lifting theorem.** Let `p : E → B` be a map and
-`(U i)_{i ∈ ι}` a numerable cover of `B`, witnessed by a partition of unity
-`ρ : PartitionOfUnity ι B` with `support (ρ i) ⊆ U i` for every `i`. If each restriction
-`p ⁻¹' U i → U i` has the homotopy lifting property with respect to every open subset of `A`, then
-`p` has the homotopy lifting property with respect to `A`. -/
+/-- *Dold's local-to-global homotopy lifting theorem.* Let $`p : E \to B` be a map and
+$`(U i)_{i \in \iota}` a numerable cover of {lean}`B`, witnessed by a partition of unity
+{lean}`ρ : PartitionOfUnity ι B` with $`\operatorname{support}(\rho(i)) \subseteq U(i)` for every
+$`i`. If each restriction $`p^{-1}(U(i)) \to U(i)` has the homotopy lifting property with respect to
+every open subset of {lean}`A`, then {lean}`p` has the homotopy lifting property with respect to
+{lean}`A`. -/
 theorem HasHomotopyLiftingProperty.of_partitionOfUnity {p : E → B}
     {U : ι → Set B} (ρ : PartitionOfUnity ι B) (hρ : ∀ i, support (ρ i) ⊆ U i)
     (hlift : ∀ i (W : Set A), IsOpen W →
@@ -863,8 +875,8 @@ theorem HasHomotopyLiftingProperty.of_partitionOfUnity {p : E → B}
     cumTime_eq_one_of_finsupport_subset μ (hstop_sub a), min_eq_left unitInterval.le_one']
 
 /-- Over a normal paracompact base, a map whose restrictions to the members of an open cover have
-the homotopy lifting property with respect to every open subset of `A` has the homotopy lifting
-property globally with respect to `A`. -/
+the homotopy lifting property with respect to every open subset of {lean}`A` has the homotopy
+lifting property globally with respect to {lean}`A`. -/
 theorem HasHomotopyLiftingProperty.of_isOpenCover [NormalSpace B] [ParacompactSpace B]
     {p : E → B} {U : ι → Set B} (hU : ∀ i, IsOpen (U i)) (hcov : ∀ b, ∃ i, b ∈ U i)
     (hlift : ∀ i (W : Set A), IsOpen W →
@@ -876,10 +888,10 @@ theorem HasHomotopyLiftingProperty.of_isOpenCover [NormalSpace B] [ParacompactSp
   exact HasHomotopyLiftingProperty.of_partitionOfUnity ρ
     (fun i ↦ (subset_tsupport _).trans (hρ i)) hlift
 
-/-- **Dold's local-to-global theorem for Hurewicz fibrations.** A continuous map `p : E → B` whose
-restrictions `p ⁻¹' U i → U i` over a numerable cover `(U i)_{i ∈ ι}` of `B` (witnessed by a
-partition of unity `ρ` with `support (ρ i) ⊆ U i`) are Hurewicz fibrations is itself a Hurewicz
-fibration. -/
+/-- *Dold's local-to-global theorem for Hurewicz fibrations.* A continuous map $`p : E \to B` whose
+restrictions $`p^{-1}(U(i)) \to U(i)` over a numerable cover $`(U i)_{i \in \iota}` of {lean}`B`
+(witnessed by a partition of unity {lean}`ρ` with $`\operatorname{support}(\rho(i)) \subseteq U(i)`)
+are Hurewicz fibrations is itself a Hurewicz fibration. -/
 theorem isHurewiczFibration_of_partitionOfUnity {p : E → B} (hp : Continuous p)
     {U : ι → Set B} (ρ : PartitionOfUnity ι B) (hρ : ∀ i, support (ρ i) ⊆ U i)
     (hpU : ∀ i, IsHurewiczFibration.{w}

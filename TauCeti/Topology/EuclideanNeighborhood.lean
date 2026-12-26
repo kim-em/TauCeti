@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 public import TauCeti.Topology.WedgeSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points with no Euclidean neighbourhood
@@ -16,61 +19,63 @@ A topological manifold without boundary is a space in which every point has an o
 neighbourhood homeomorphic to a Euclidean space. This file shows that two basic compact spaces
 built from manifolds fail this at particular points, whatever the dimension of the Euclidean space:
 
-* a point on the boundary sphere of a closed ball `closedBall c r`, `r ≠ 0`, in a
-  finite-dimensional real normed space has no open neighbourhood in the ball homeomorphic to a
-  finite-dimensional real normed space (`TauCeti.isEmpty_homeomorph_of_mem_sphere`);
-* the wedge point of a wedge sum (`TauCeti.WedgeSum`) of at least two manifolds, all modelled on a
-  real normed space of positive finite dimension, has no open neighbourhood homeomorphic to a
-  finite-dimensional real normed space (`TauCeti.WedgeSum.isEmpty_homeomorph_of_base_mem`).
+* a point on the boundary sphere of a closed ball $`\operatorname{closedBall}(c, r)`, $`r \ne 0`, in
+  a finite-dimensional real normed space has no open neighbourhood in the ball homeomorphic to a
+  finite-dimensional real normed space ({forward}`TauCeti.isEmpty_homeomorph_of_mem_sphere`);
+* the wedge point of a wedge sum ({name}`TauCeti.WedgeSum`) of at least two manifolds, all modelled
+  on a real normed space of positive finite dimension, has no open neighbourhood homeomorphic to a
+  finite-dimensional real normed space ({forward}`TauCeti.WedgeSum.isEmpty_homeomorph_of_base_mem`).
 
-Hence neither space is the union of two open sets homeomorphic to `ℝᵐ`
-(`TauCeti.not_exists_two_euclidean_opens_closedBall`,
-`TauCeti.WedgeSum.not_exists_two_euclidean_opens`). A compact Hausdorff space with such a cover,
-`m > 0`, is homeomorphic to the sphere `Sᵐ`
-(`TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`). The closed ball `Dᵐ` and the wedge
-`Sᵐ ∨ Sᵐ` of two spheres (`TauCeti.WedgeSum.not_exists_two_euclidean_opens_sphere`), for `m > 0`,
-are compact Hausdorff spaces which are not spheres, and what they lack is exactly such a cover.
-The example at the end of the file records this for `Sᵐ ∨ Sᵐ`, whose compactness is that of a
-finite wedge sum of compact spaces.
+Hence neither space is the union of two open sets homeomorphic to $`\mathbb{R}^m`
+({forward}`TauCeti.not_exists_two_euclidean_opens_closedBall`,
+{forward}`TauCeti.WedgeSum.not_exists_two_euclidean_opens`). A compact Hausdorff space with such a
+cover, $`m > 0`, is homeomorphic to the sphere $`S^m`
+({name (scope := "TauCeti.Topology.CellularSet.Sphere")}`TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`).
+The closed ball $`D^m` and the wedge $`S^m \lor S^m` of two spheres
+({forward}`TauCeti.WedgeSum.not_exists_two_euclidean_opens_sphere`), for $`m > 0`, are compact
+Hausdorff spaces which are not spheres, and what they lack is exactly such a cover. The example at
+the end of the file records this for $`S^m \lor S^m`, whose compactness is that of a finite wedge
+sum of compact spaces.
 
 Both proofs rest on invariance of domain.
 
-* If a boundary point `x` of the closed ball had a neighbourhood `U` homeomorphic to `ℝᵐ`, then
-  `U`, as the image of `ℝᵐ` in `E`, would be open in `E` by the global form of invariance of domain
-  (`Continuous.isOpenEmbedding_of_injective`), so `x` would lie in the interior of the ball, which
-  is the open ball.
-* The wedge argument uses a form for maps into a space which is only known to be Euclidean near
-  the image (`IsOpen.image_of_continuousOn_of_injOn_of_mapsTo`): if an open subset `U` of a space
-  `X` is homeomorphic to a manifold of dimension `m`, then a continuous injection of an open subset
-  of another manifold of dimension `m` into `U` has open image in `X`. If the wedge point had a
-  neighbourhood `U` homeomorphic to `ℝᵐ`, then the charts of two distinct summands at their base
-  points would carry open subsets of `ℝᵐ` onto two neighbourhoods of the wedge point. These meet
-  only in the wedge point, which would be isolated, while no point of `ℝᵐ` is isolated for `m > 0`.
+* If a boundary point $`x` of the closed ball had a neighbourhood $`U` homeomorphic to
+  $`\mathbb{R}^m`, then $`U`, as the image of $`\mathbb{R}^m` in $`E`, would be open in $`E` by the
+  global form of invariance of domain ({name}`Continuous.isOpenEmbedding_of_injective`), so $`x`
+  would lie in the interior of the ball, which is the open ball.
+* The wedge argument uses a form for maps into a space which is only known to be Euclidean near the
+  image ({name}`IsOpen.image_of_continuousOn_of_injOn_of_mapsTo`): if an open subset $`U` of a space
+  $`X` is homeomorphic to a manifold of dimension $`m`, then a continuous injection of an open
+  subset of another manifold of dimension $`m` into $`U` has open image in $`X`. If the wedge point
+  had a neighbourhood $`U` homeomorphic to $`\mathbb{R}^m`, then the charts of two distinct summands
+  at their base points would carry open subsets of $`\mathbb{R}^m` onto two neighbourhoods of the
+  wedge point. These meet only in the wedge point, which would be isolated, while no point of
+  $`\mathbb{R}^m` is isolated for $`m > 0`.
 
 When the dimension of the neighbourhood might differ from that of the ball or of the summands,
-invariance of dimension (`Topology.IsOpenEmbedding.finrank_eq`), applied to an open set away
+invariance of dimension ({name}`Topology.IsOpenEmbedding.finrank_eq`), applied to an open set away
 from the special point, shows that the two dimensions agree.
 
 ## Main results
 
-* `TauCeti.isEmpty_homeomorph_of_mem_sphere`: a boundary point of a closed ball has no open
+* {forward}`TauCeti.isEmpty_homeomorph_of_mem_sphere`: a boundary point of a closed ball has no open
   neighbourhood in the ball homeomorphic to a finite-dimensional real normed space.
-* `TauCeti.not_exists_two_euclidean_opens_closedBall`: a closed ball of positive radius in a space
-  of positive dimension is not the union of two open sets homeomorphic to a finite-dimensional real
-  normed space.
-* `TauCeti.WedgeSum.isEmpty_homeomorph_of_base_mem`: the wedge point of a wedge of at least two
-  manifolds of positive dimension has no open neighbourhood homeomorphic to a finite-dimensional
+* {forward}`TauCeti.not_exists_two_euclidean_opens_closedBall`: a closed ball of positive radius in
+  a space of positive dimension is not the union of two open sets homeomorphic to a
+  finite-dimensional real normed space.
+* {forward}`TauCeti.WedgeSum.isEmpty_homeomorph_of_base_mem`: the wedge point of a wedge of at least
+  two manifolds of positive dimension has no open neighbourhood homeomorphic to a finite-dimensional
   real normed space.
-* `TauCeti.WedgeSum.not_exists_two_euclidean_opens`,
-  `TauCeti.WedgeSum.not_exists_two_euclidean_opens_sphere`: such a wedge, for instance `Sᵐ ∨ Sᵐ`
-  with `m > 0`, is not the union of two open sets homeomorphic to a finite-dimensional real normed
-  space.
+* {forward}`TauCeti.WedgeSum.not_exists_two_euclidean_opens`,
+  {forward}`TauCeti.WedgeSum.not_exists_two_euclidean_opens_sphere`: such a wedge, for instance
+  $`S^m \lor S^m` with $`m > 0`, is not the union of two open sets homeomorphic to a
+  finite-dimensional real normed space.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 2B.3 (invariance
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 2B.3 (invariance
   of domain).
-* J. Milnor, *Sommes de variétés différentiables et structures différentiables des sphères*,
+* J. Milnor, _Sommes de variétés différentiables et structures différentiables des sphères_,
   Bull. Soc. Math. France 87 (1959), 439–444, Theorem 1 and Corollary 1, for the recognition of
   spheres by covers with two Euclidean open sets.
 -/
@@ -84,8 +89,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace TauCeti
 
-/-- A space has no cover by two open sets homeomorphic to `F` when some point `p` has no open
-neighbourhood homeomorphic to `F`: `p` lies in one of the two sets. -/
+/-- A space has no cover by two open sets homeomorphic to $`F` when some point {lean}`p` has no open
+neighbourhood homeomorphic to $`F`: {lean}`p` lies in one of the two sets. -/
 private theorem not_exists_two_opens_of_isEmpty_homeomorph {X G : Type*} [TopologicalSpace X]
     [TopologicalSpace G] (p : X) (h : ∀ U : Set X, IsOpen U → p ∈ U → IsEmpty (U ≃ₜ G)) :
     ¬∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ U ∪ V = univ ∧ Nonempty (U ≃ₜ G) ∧
@@ -97,10 +102,10 @@ private theorem not_exists_two_opens_of_isEmpty_homeomorph {X G : Type*} [Topolo
 
 /-! ### The closed ball -/
 
-/-- **A boundary point of a closed ball has no Euclidean neighbourhood.** Let `x` be a point at
-distance `r ≠ 0` from `c` in a finite-dimensional real normed space `E`. Then no open
-neighbourhood of `x` in the closed ball `closedBall c r` is homeomorphic to a finite-dimensional
-real normed space `F`, of any dimension. -/
+/-- *A boundary point of a closed ball has no Euclidean neighbourhood.* Let {lean}`x` be a point at
+distance $`r \ne 0` from {lean}`c` in a finite-dimensional real normed space {lean}`E`. Then no open
+neighbourhood of {lean}`x` in the closed ball {lean}`closedBall c r` is homeomorphic to a
+finite-dimensional real normed space {lean}`F`, of any dimension. -/
 theorem isEmpty_homeomorph_of_mem_sphere {c : E} {r : ℝ} (hr : r ≠ 0) {U : Set (closedBall c r)}
     (hU : IsOpen U) {x : closedBall c r} (hxU : x ∈ U) (hx : (x : E) ∈ sphere c r) :
     IsEmpty (U ≃ₜ F) := by
@@ -144,10 +149,10 @@ theorem isEmpty_homeomorph_of_mem_sphere {c : E} {r : ℝ} (hr : r ≠ 0) {U : S
   exact (mem_ball.1 hxB).ne (mem_sphere.1 hx)
 
 omit [FiniteDimensional ℝ E] in
-/-- **A closed ball is not covered by two Euclidean open sets.** A closed ball of positive radius
-in a real normed space `E` of positive finite dimension is not the union of two open sets
-homeomorphic to a finite-dimensional real normed space `F`: a point of its boundary sphere lies in
-one of them. -/
+/-- *A closed ball is not covered by two Euclidean open sets.* A closed ball of positive radius in a
+real normed space {lean}`E` of positive finite dimension is not the union of two open sets
+homeomorphic to a finite-dimensional real normed space {lean}`F`: a point of its boundary sphere
+lies in one of them. -/
 theorem not_exists_two_euclidean_opens_closedBall (hE : 0 < finrank ℝ E) (c : E) {r : ℝ}
     (hr : 0 < r) :
     ¬∃ U V : Set (closedBall c r), IsOpen U ∧ IsOpen V ∧ U ∪ V = univ ∧ Nonempty (U ≃ₜ F) ∧
@@ -166,10 +171,10 @@ variable {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i,
   {x : ∀ i, X i} {U : Set (WedgeSum x)}
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- The chart of the summand `k` at its base point, read in the wedge sum. On the open set of
-points of its target which it carries into an open neighbourhood `U` of the wedge point, the map
-`y ↦ incl x k (chart⁻¹ y)` is continuous and injective with values in `U`, and the centre of the
-chart lies in this set. -/
+/-- The chart of the summand {lean}`k` at its base point, read in the wedge sum. On the open set of
+points of its target which it carries into an open neighbourhood {lean}`U` of the wedge point, the
+map $`y \mapsto \operatorname{incl}(x, k, \operatorname{chart}^{-1}(y))` is continuous and injective
+with values in {lean}`U`, and the centre of the chart lies in this set. -/
 private theorem exists_chart (k : ι) (hU : IsOpen U) (hb : base x ∈ U) :
     ∃ W : Set E, IsOpen W ∧ W ⊆ (chartAt E (x k)).target ∧ chartAt E (x k) (x k) ∈ W ∧
       ContinuousOn (fun y ↦ incl x k ((chartAt E (x k)).symm y)) W ∧
@@ -187,9 +192,9 @@ private theorem exists_chart (k : ι) (hU : IsOpen U) (hb : base x ∈ U) :
   exact hb
 
 /-- Away from its base point, a summand is an open part of the wedge sum which is a manifold
-modelled on `E`. So if an open neighbourhood `U` of the wedge point is homeomorphic to a
-finite-dimensional real normed space `F`, then `F` has the dimension of a nontrivial `E`, by
-invariance of dimension. -/
+modelled on {lean}`E`. So if an open neighbourhood {lean}`U` of the wedge point is homeomorphic to a
+finite-dimensional real normed space {lean}`F`, then {lean}`F` has the dimension of a nontrivial
+{lean}`E`, by invariance of dimension. -/
 private theorem finrank_eq_of_base_mem [Nontrivial E] (i : ι) (hU : IsOpen U)
     (hb : base x ∈ U) (e : U ≃ₜ F) : finrank ℝ E = finrank ℝ F := by
   obtain ⟨W, hW, hWt, hpW, hφc, hφinj, hmaps⟩ := exists_chart (E := E) i hU hb
@@ -229,11 +234,11 @@ private theorem finrank_eq_of_base_mem [Nontrivial E] (i : ι) (hU : IsOpen U)
   exact IsOpenEmbedding.finrank_eq hV.isOpenEmbedding_subtypeVal (e.isOpenEmbedding.comp hg)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The wedge point of manifolds has no Euclidean neighbourhood.** Let `X i` be topological
-manifolds without boundary, all charted on a real normed space `E` of positive finite dimension,
-with base points `x i`, and let `i ≠ j` be two of the indices. Then no open neighbourhood of the
-wedge point in the wedge sum of the `X i` is homeomorphic to a finite-dimensional real normed
-space `F`, of any dimension. -/
+/-- *The wedge point of manifolds has no Euclidean neighbourhood.* Let {lean}`X i` be topological
+manifolds without boundary, all charted on a real normed space {lean}`E` of positive finite
+dimension, with base points {lean}`x i`, and let $`i \ne j` be two of the indices. Then no open
+neighbourhood of the wedge point in the wedge sum of the {lean}`X i` is homeomorphic to a
+finite-dimensional real normed space {lean}`F`, of any dimension. -/
 theorem isEmpty_homeomorph_of_base_mem (hE : 0 < finrank ℝ E) {i j : ι} (hij : i ≠ j)
     (hU : IsOpen U) (hb : base x ∈ U) : IsEmpty (U ≃ₜ F) := by
   refine ⟨fun e ↦ ?_⟩
@@ -271,11 +276,11 @@ theorem isEmpty_homeomorph_of_base_mem (hE : 0 < finrank ℝ E) {i j : ι} (hij 
   exact e.isOpenMap _ (hbase.preimage continuous_subtypeVal)
 
 omit [FiniteDimensional ℝ E] in
-/-- **A wedge of manifolds is not covered by two Euclidean open sets.** Let `X i` be topological
-manifolds without boundary, all charted on a real normed space `E` of positive finite dimension,
-with base points `x i`, and let `i ≠ j` be two of the indices. Then the wedge sum of the `X i` is
-not the union of two open sets homeomorphic to a finite-dimensional real normed space `F`: the
-wedge point lies in one of them. -/
+/-- *A wedge of manifolds is not covered by two Euclidean open sets.* Let {lean}`X i` be topological
+manifolds without boundary, all charted on a real normed space {lean}`E` of positive finite
+dimension, with base points {lean}`x i`, and let $`i \ne j` be two of the indices. Then the wedge
+sum of the {lean}`X i` is not the union of two open sets homeomorphic to a finite-dimensional real
+normed space {lean}`F`: the wedge point lies in one of them. -/
 theorem not_exists_two_euclidean_opens (hE : 0 < finrank ℝ E) {i j : ι} (hij : i ≠ j) :
     ¬∃ U V : Set (WedgeSum x), IsOpen U ∧ IsOpen V ∧ U ∪ V = univ ∧ Nonempty (U ≃ₜ F) ∧
       Nonempty (V ≃ₜ F) :=
@@ -283,9 +288,10 @@ theorem not_exists_two_euclidean_opens (hE : 0 < finrank ℝ E) {i j : ι} (hij 
     isEmpty_homeomorph_of_base_mem hE hij hU hb
 
 omit [FiniteDimensional ℝ E] in
-/-- **The wedge `Sᵐ ∨ Sᵐ` of two spheres is not covered by two Euclidean open sets**, for `m > 0`.
-Here the spheres are the unit sphere of an inner product space `G` of dimension `m + 1`, with base
-points `v 0` and `v 1`, and `F` is any finite-dimensional real normed space. -/
+/-- *The wedge $`S^m \lor S^m` of two spheres is not covered by two Euclidean open sets*, for
+$`m > 0`. Here the spheres are the unit sphere of an inner product space {lean}`G` of dimension
+$`m + 1`, with base points {lean}`v 0` and {lean}`v 1`, and {lean}`F` is any finite-dimensional real
+normed space. -/
 theorem not_exists_two_euclidean_opens_sphere {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℝ G] {m : ℕ} [Fact (finrank ℝ G = m + 1)] (hm : 0 < m)
     (v : Fin 2 → sphere (0 : G) 1) :

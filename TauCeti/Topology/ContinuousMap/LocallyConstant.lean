@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Topology.ContinuousMap.LocallyConstant
 import Mathlib.Topology.Separation.DisjointCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of locally constant functions
 
-On a profinite space `X`, the locally constant functions are dense in `C(X, V)` for every
-topological space `V`, with the compact-open topology:
-`LocallyConstant.denseRange_toContinuousMap`. In particular, every continuous function to a
+On a profinite space $`X`, the locally constant functions are dense in $`C(X, V)` for every
+topological space $`V`, with the compact-open topology:
+{forward}`LocallyConstant.denseRange_toContinuousMap`. In particular, every continuous function to a
 uniform space is a uniform limit of locally constant functions. This is the density
 statement used to extend functionals from locally constant test functions to all continuous
 ones, for instance to extend the coefficients of measures on profinite spaces.
 
-`ContinuousMap.intCastLocallyConstant` casts integer-valued continuous functions to locally
+{forward}`ContinuousMap.intCastLocallyConstant` casts integer-valued continuous functions to locally
 constant functions with values in any type with an integer cast.
 -/
 
@@ -32,7 +35,7 @@ variable {X V : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
   [TotallyDisconnectedSpace X] [TopologicalSpace V]
 
 /-- On a profinite space, locally constant functions are dense in the continuous functions to any
-topological space, for the compact-open topology. When `V` is a uniform space, this is the
+topological space, for the compact-open topology. When {lean}`V` is a uniform space, this is the
 topology of uniform convergence. -/
 theorem denseRange_toContinuousMap :
     DenseRange (fun f : LocallyConstant X V ↦ (f : C(X, V))) := by

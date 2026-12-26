@@ -8,18 +8,21 @@ module
 public import TauCeti.Topology.FiberBundle.Principal.MilnorJoin.Basic
 public import Mathlib.Topology.Homotopy.Contractible
 import TauCeti.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractibility of the strong-coordinate Milnor join
 
-`TauCeti.MilnorTotalSpace.contractionToVertex` contracts the strong-coordinate join to the
+{forward}`TauCeti.MilnorTotalSpace.contractionToVertex` contracts the strong-coordinate join to the
 zeroth vertex at any chosen label. Thus for any nonempty label space, the join is contractible.
 For group labels this supplies contractibility of the total space of Milnor's universal bundle
-(*Construction of universal bundles, II*, §§2–3).
+(_Construction of universal bundles, II_, §§2–3).
 
-The construction uses `unitInterval.dyadicArcParam`, the join's coordinate continuity criterion
-`TauCeti.MilnorTotalSpace.continuous_iff`, and
-`TauCeti.MilnorTotalSpace.coneAtFreshIndexHomotopy`.
+The construction uses {name}`unitInterval.dyadicArcParam`, the join's coordinate continuity
+criterion {name}`TauCeti.MilnorTotalSpace.continuous_iff`, and
+{name}`TauCeti.MilnorTotalSpace.coneAtFreshIndexHomotopy`.
 -/
 
 public section
@@ -149,8 +152,8 @@ private theorem continuous_shiftPoint : Continuous (shiftPoint : I × MilnorTota
     exact Set.mem_union_right _ hm
 
 /-- The strong-coordinate Milnor join contracts to the zeroth vertex labelled by any
-specified point `a`. Use `ContinuousMap.Homotopy.apply_zero` and
-`ContinuousMap.Homotopy.apply_one` for its endpoint equations. -/
+specified point {lean}`a`. Use {name}`ContinuousMap.Homotopy.apply_zero` and
+{name}`ContinuousMap.Homotopy.apply_one` for its endpoint equations. -/
 def contractionToVertex (a : G) :
     (ContinuousMap.id (MilnorTotalSpace G)).Homotopy
       (ContinuousMap.const _ (vertex 0 a)) :=

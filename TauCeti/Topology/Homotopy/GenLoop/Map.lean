@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import TauCeti.Topology.ContinuousMap.CodRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of generalized loops
 
-Mathlib defines the generalized loop space `Ω^ N X x`, the maps `I^N → X` sending the cube boundary
-to `x`. This file supplies the map induced by a based continuous map: postcomposition sends
-generalized loops based at `x` to generalized loops based at `y`; it respects identity and
+Mathlib defines the generalized loop space $`\Omega^N X x`, the maps $`I^N \to X` sending the cube
+boundary to $`x`. This file supplies the map induced by a based continuous map: postcomposition
+sends generalized loops based at $`x` to generalized loops based at $`y`; it respects identity and
 composition, constant maps, homotopies relative to the cube boundary, and concatenation and
-inversion in a cube direction. A generalized loop with values in a set is also a generalized loop
-in that set (`GenLoop.codRestrict`), and so are homotopies relative to the boundary with values in
-it (`GenLoop.homotopic_codRestrict`).
+inversion in a cube direction. A generalized loop with values in a set is also a generalized loop in
+that set ({forward}`GenLoop.codRestrict`), and so are homotopies relative to the boundary with
+values in it ({forward}`GenLoop.homotopic_codRestrict`).
 -/
 
 public section
@@ -39,12 +42,12 @@ theorem map_apply (f : C(X, Y)) (hf : f x = y) (p : Ω^ N X x) (t : I^N) :
     map f hf p t = f (p t) := by
   rw [map]; rfl
 
-/-- The underlying continuous map of `GenLoop.map f hf p` is the composite `f ∘ p`. -/
+/-- The underlying continuous map of {lean}`GenLoop.map f hf p` is the composite $`f \circ p`. -/
 theorem coe_map (f : C(X, Y)) (hf : f x = y) (p : Ω^ N X x) :
     ((map f hf p : Ω^ N Y y) : C(I^N, Y)) = f.comp (p : C(I^N, X)) := by
   rw [map]
 
-/-- Postcomposition `GenLoop.map f` is continuous for the compact-open topologies on spaces of
+/-- Postcomposition {lean}`GenLoop.map f` is continuous for the compact-open topologies on spaces of
 generalized loops. -/
 theorem continuous_map (f : C(X, Y)) (hf : f x = y) :
     Continuous (map (N := N) f hf) := by
@@ -87,7 +90,7 @@ theorem map_homotopic {f g : Ω^ N X x} (h : _root_.GenLoop.Homotopic f g)
     _root_.GenLoop.Homotopic (map F hF f) (map F hF g) :=
   ContinuousMap.HomotopicRel.comp_continuousMap h F
 
-/-- A generalized loop with values in a set `s`, read as a generalized loop in `s`. -/
+/-- A generalized loop with values in a set {lean}`s`, read as a generalized loop in {lean}`s`. -/
 def codRestrict {s : Set X} (hx : x ∈ s) (p : Ω^ N X x) (hp : ∀ t, p t ∈ s) :
     Ω^ N s ⟨x, hx⟩ :=
   ⟨p.val.codRestrict s hp,
@@ -98,14 +101,14 @@ theorem coe_codRestrict_apply {s : Set X} (hx : x ∈ s) (p : Ω^ N X x) (hp : �
     (t : I^N) : (codRestrict hx p hp t : X) = p t :=
   ContinuousMap.coe_codRestrict_apply _ _ _ t
 
-/-- Reading a generalized loop in `s` back in the ambient space gives the loop itself. -/
+/-- Reading a generalized loop in {lean}`s` back in the ambient space gives the loop itself. -/
 @[simp]
 theorem map_subtypeVal_codRestrict {s : Set X} (hx : x ∈ s) (p : Ω^ N X x) (hp : ∀ t, p t ∈ s) :
     map (ContinuousMap.subtypeVal s) rfl (codRestrict hx p hp) = p :=
   _root_.GenLoop.ext _ _ fun t ↦ (map_apply _ _ _ t).trans (coe_codRestrict_apply hx p hp t)
 
-/-- Reading a generalized loop in `s` through a map `r : s → t` over `g` is reading its image under
-`g` in `t`. -/
+/-- Reading a generalized loop in {lean}`s` through a map $`r : s \to t` over {lean}`g` is reading
+its image under {lean}`g` in {lean}`t`. -/
 theorem map_codRestrict {s : Set X} {t : Set Y} (g : C(X, Y)) (r : C(s, t))
     (hr : ∀ w, (r w : Y) = g w) (hx : x ∈ s) (p : Ω^ N X x) (hp : ∀ u, p u ∈ s) :
     map r rfl (codRestrict hx p hp) =
@@ -115,7 +118,7 @@ theorem map_codRestrict {s : Set X} {t : Set Y} (g : C(X, Y)) (r : C(s, t))
     rw [map_apply, hr, coe_codRestrict_apply, coe_codRestrict_apply, map_apply])
 
 /-- Generalized loops homotopic relative to the cube boundary through a homotopy with values in a
-set `s` are homotopic in `s`. -/
+set {lean}`s` are homotopic in {lean}`s`. -/
 theorem homotopic_codRestrict {s : Set X} (hx : x ∈ s) {p p' : Ω^ N X x}
     (Φ : p.val.HomotopyRel p'.val (Cube.boundary N)) (hΦ : ∀ w, Φ w ∈ s) (hp : ∀ t, p t ∈ s)
     (hp' : ∀ t, p' t ∈ s) :

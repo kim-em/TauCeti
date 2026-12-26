@@ -10,59 +10,68 @@ public import TauCeti.Topology.Grassmannian.StiefelFibration.Exact
 public import TauCeti.Topology.Grassmannian.StiefelFibration.ForgetLast
 import Mathlib.Data.ZMod.QuotientGroup
 import TauCeti.Analysis.InnerProductSpace.Sphere.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-frame Stiefel manifolds of odd-dimensional spaces
 
-For `N` odd the sphere `S^(N-1)` has even dimension, and the Stiefel manifold `V₂(ℝ^N)` of
-orthonormal two-frames is its unit tangent bundle: forgetting the second vector,
-`V₂(ℝ^N) → V₁(ℝ^N) ≅ S^(N-1)`, is a sphere bundle with fibre `S^(N-2)`, and the second vector of a
-frame is a unit vector orthogonal to its first. So the projection is homotopic to its antipode,
-through half great circles, and is therefore trivial on `π_(N-1)`
-(`TauCeti.finiteOrthonormalFrame.homotopyGroupMap_forgetLast_eq_const`). This is the homotopical
-form of the hairy ball theorem.
+For $`N` odd the sphere $`S^{N-1}` has even dimension, and the Stiefel manifold $`V_2(\mathbb{R}^N)`
+of orthonormal two-frames is its unit tangent bundle: forgetting the second vector,
+$`V_2(\mathbb{R}^N) \to V_1(\mathbb{R}^N) \cong S^{N-1}`, is a sphere bundle with fibre $`S^{N-2}`,
+and the second vector of a frame is a unit vector orthogonal to its first. So the projection is
+homotopic to its antipode, through half great circles, and is therefore trivial on $`\pi_{N-1}`
+({forward}`TauCeti.finiteOrthonormalFrame.homotopyGroupMap_forgetLast_eq_const`). This is the
+homotopical form of the hairy ball theorem.
 
 In the exact homotopy sequence
 
-`π_(N-1)(V₂) → π_(N-1)(S^(N-1)) → π_(N-2)(S^(N-2)) → π_(N-2)(V₂) → π_(N-2)(S^(N-1)) = 0`
+$`\pi_{N-1}(V_2) \to \pi_{N-1}(S^{N-1}) \to \pi_{N-2}(S^{N-2}) \to \pi_{N-2}(V_2) \to \pi_{N-2}(S^{N-1}) = 0`
 
-of the sphere bundle, the boundary map is therefore injective on `π_(N-1)(S^(N-1)) ≅ ℤ`, so its
-image is a nonzero subgroup of `π_(N-2)(S^(N-2)) ≅ ℤ`. For `N ≥ 5` this makes `π_(N-2)(V₂(ℝ^N))`,
-the quotient of `ℤ` by that subgroup, a finite group
-(`TauCeti.finiteOrthonormalFrame.finite_homotopyGroup_twoFrame`). (The boundary map is in fact
-multiplication by the Euler characteristic `2` of `S^(N-1)`, so the group is `ℤ/2`; only its
-finiteness is proved here.)
+of the sphere bundle, the boundary map is therefore injective on
+$`\pi_{N-1}(S^{N-1}) \cong \mathbb{Z}`, so its image is a nonzero subgroup of
+$`\pi_{N-2}(S^{N-2}) \cong \mathbb{Z}`. For $`N \ge 5` this makes $`\pi_{N-2}(V_2(\mathbb{R}^N))`,
+the quotient of $`\mathbb{Z}` by that subgroup, a finite group
+({forward}`TauCeti.finiteOrthonormalFrame.finite_homotopyGroup_twoFrame`). (The boundary map is in
+fact multiplication by the Euler characteristic $`2` of $`S^{N-1}`, so the group is $`\mathbb{Z}/2`;
+only its finiteness is proved here.)
 
-For odd `m = n + 1` this is the Stiefel term `π_m(V₂(ℝ^(m+2)))` in the exact sequence
+For odd $`m = n + 1` this is the Stiefel term $`\pi_m(V_2(\mathbb{R}^{m+2}))` in the exact sequence
 
-`π_m(V₂(ℝ^(m+2))) → π_(m-1)(SO(m)) → π_(m-1)(SO(m + 2))`
+$`\pi_m(V_2(\mathbb{R}^{m+2})) \to \pi_{m-1}(\operatorname{SO}(m)) \to \pi_{m-1}(\operatorname{SO}(m + 2))`
 
-of the fibration `SO(m) → SO(m + 2) → V₂(ℝ^(m+2))`. So the stabilization map
-`π_(m-1)(SO(m)) → π_(m-1)(SO(m + 2))`, whose target is already the stable group `π_(m-1)(SO)`, has
-a kernel all of whose elements have finite order
-(`TauCeti.isOfFinOrder_of_homotopyGroupMap_fromBlocksOne_eq_one`), and `π_(m-1)(SO(m))` is a torsion
-group as soon as the stable group is
-(`TauCeti.isMulTorsion_homotopyGroup_specialOrthogonalGroup_of_isMulTorsion`). By real Bott
-periodicity the stable groups `π_(m-1)(SO)` for odd `m` are `0` or `ℤ/2`, which gives the torsion
-of `π_(m-1)(SO(m))` used for odd spheres in the first proof of Barraud–Damian–Humilière–Oancea's
-Proposition 6.34, and stated as their Lemma 6.35.
+of the fibration $`\operatorname{SO}(m) \to \operatorname{SO}(m + 2) \to V_2(\mathbb{R}^{m+2})`. So
+the stabilization map $`\pi_{m-1}(\operatorname{SO}(m)) \to \pi_{m-1}(\operatorname{SO}(m + 2))`,
+whose target is already the stable group $`\pi_{m-1}(\operatorname{SO})`, has a kernel all of whose
+elements have finite order
+({forward}`TauCeti.isOfFinOrder_of_homotopyGroupMap_fromBlocksOne_eq_one`), and
+$`\pi_{m-1}(\operatorname{SO}(m))` is a torsion group as soon as the stable group is
+({forward}`TauCeti.isMulTorsion_homotopyGroup_specialOrthogonalGroup_of_isMulTorsion`). By real Bott
+periodicity the stable groups $`\pi_{m-1}(\operatorname{SO})` for odd $`m` are $`0` or
+$`\mathbb{Z}/2`, which gives the torsion of $`\pi_{m-1}(\operatorname{SO}(m))` used for odd spheres
+in the first proof of Barraud–Damian–Humilière–Oancea's Proposition 6.34, and stated as their Lemma
+6.35.
 
 ## Main results
 
-* `TauCeti.finiteOrthonormalFrame.homotopyGroupMap_forgetLast_eq_const`: for `N` odd, forgetting
-  the second vector `V₂(ℝ^N) → V₁(ℝ^N)` is trivial on `π_(N-1)`.
-* `TauCeti.finiteOrthonormalFrame.finite_homotopyGroup_twoFrame`: for `N ≥ 5` odd,
-  `π_(N-2)(V₂(ℝ^N))` is finite.
-* `TauCeti.isOfFinOrder_of_homotopyGroupMap_fromBlocksOne_eq_one`: for `n ≥ 2` even, every class of
-  `π_n(SO(n + 1))` that dies in `π_n(SO(n + 3))` has finite order.
-* `TauCeti.isMulTorsion_homotopyGroup_specialOrthogonalGroup_of_isMulTorsion`: for `n ≥ 2` even,
-  if `π_n(SO(n + 3))` is a torsion group then so is `π_n(SO(n + 1))`.
+* {forward}`TauCeti.finiteOrthonormalFrame.homotopyGroupMap_forgetLast_eq_const`: for $`N` odd,
+  forgetting the second vector $`V_2(\mathbb{R}^N) \to V_1(\mathbb{R}^N)` is trivial on
+  $`\pi_{N-1}`.
+* {forward}`TauCeti.finiteOrthonormalFrame.finite_homotopyGroup_twoFrame`: for $`N \ge 5` odd,
+  $`\pi_{N-2}(V_2(\mathbb{R}^N))` is finite.
+* {forward}`TauCeti.isOfFinOrder_of_homotopyGroupMap_fromBlocksOne_eq_one`: for $`n \ge 2` even,
+  every class of $`\pi_n(\operatorname{SO}(n + 1))` that dies in $`\pi_n(\operatorname{SO}(n + 3))`
+  has finite order.
+* {forward}`TauCeti.isMulTorsion_homotopyGroup_specialOrthogonalGroup_of_isMulTorsion`: for
+  $`n \ge 2` even, if $`\pi_n(\operatorname{SO}(n + 3))` is a torsion group then so is
+  $`\pi_n(\operatorname{SO}(n + 1))`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §4.2, Example 4.55 and the
-  exact sequences of the fibrations `S^(n-k-1) → V_(k+1)(ℝⁿ) → V_k(ℝⁿ)`.
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §25.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §4.2, Example 4.55 and the
+  exact sequences of the fibrations $`S^{n-k-1} \to V_{k+1}(\mathbb{R}^n) \to V_k(\mathbb{R}^n)`.
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §25.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 6.34 and Lemma 6.35.
 -/
@@ -100,10 +109,11 @@ private theorem inner_firstVector_secondVector {N : ℕ} (g : finiteOrthonormalF
     inner ℝ (firstVector N g : EuclideanSpace ℝ (Fin N)) (secondVector N g) = 0 := by
   simpa [secondVector] using g.property.2 (show (0 : Fin 2) ≠ 1 by decide)
 
-/-- **The unit tangent bundle of an even-dimensional sphere is trivial on its top homotopy
-group.** For `N` odd, forgetting the second vector `V₂(ℝ^N) → V₁(ℝ^N)`, the projection of the
-unit tangent bundle of the even-dimensional sphere `V₁(ℝ^N) ≅ S^(N-1)`, induces the trivial map on
-`π_(N-1)`, modelled on any finite index type `M` of `N - 1` cube directions. -/
+/-- *The unit tangent bundle of an even-dimensional sphere is trivial on its top homotopy group.*
+For {lean}`N` odd, forgetting the second vector $`V_2(\mathbb{R}^N) \to V_1(\mathbb{R}^N)`, the
+projection of the unit tangent bundle of the even-dimensional sphere
+$`V_1(\mathbb{R}^N) \cong S^{N-1}`, induces the trivial map on $`\pi_{N-1}`, modelled on any finite
+index type {lean}`M` of $`N - 1` cube directions. -/
 theorem homotopyGroupMap_forgetLast_eq_const {N : ℕ} (hN : Odd N) {M : Type*} [Finite M]
     (hM : Nat.card M + 1 = N) (f : finiteOrthonormalFrame ℝ 2 N)
     (a : HomotopyGroup M (finiteOrthonormalFrame ℝ 2 N) f) :
@@ -133,12 +143,13 @@ theorem homotopyGroupMap_forgetLast_eq_const {N : ℕ} (hN : Odd N) {M : Type*} 
   -- `firstVector` is by definition `sphereHomeomorph` composed with `forgetSecond`.
   exact hu'
 
-/-- **The Stiefel manifold `V₂(ℝ^N)` has finite `π_(N-2)` for `N ≥ 5` odd.** In the exact homotopy
-sequence of the sphere bundle `S^(N-2) → V₂(ℝ^N) → V₁(ℝ^N) ≅ S^(N-1)`, the projection is trivial on
-`π_(N-1)` (`TauCeti.finiteOrthonormalFrame.homotopyGroupMap_forgetLast_eq_const`), so the boundary
-map `π_(N-1)(S^(N-1)) → π_(N-2)(S^(N-2)) ≅ ℤ` has nonzero image, and `π_(N-2)(V₂(ℝ^N))` is the
-quotient of `ℤ` by it. The group is modelled on any finite index type `M` of `N - 2` cube
-directions. -/
+/-- *The Stiefel manifold $`V_2(\mathbb{R}^N)` has finite $`\pi_{N-2}` for $`N \ge 5` odd.* In the
+exact homotopy sequence of the sphere bundle
+$`S^{N-2} \to V_2(\mathbb{R}^N) \to V_1(\mathbb{R}^N) \cong S^{N-1}`, the projection is trivial on
+$`\pi_{N-1}` ({name}`TauCeti.finiteOrthonormalFrame.homotopyGroupMap_forgetLast_eq_const`), so the
+boundary map $`\pi_{N-1}(S^{N-1}) \to \pi_{N-2}(S^{N-2}) \cong \mathbb{Z}` has nonzero image, and
+$`\pi_{N-2}(V_2(\mathbb{R}^N))` is the quotient of $`\mathbb{Z}` by it. The group is modelled on any
+finite index type {lean}`M` of $`N - 2` cube directions. -/
 theorem finite_homotopyGroup_twoFrame {N : ℕ} (hN : Odd N) (h5 : 5 ≤ N) {M : Type*} [Finite M]
     (hM : Nat.card M + 2 = N) (f : finiteOrthonormalFrame ℝ 2 N) :
     Finite (HomotopyGroup M (finiteOrthonormalFrame ℝ 2 N) f) := by
@@ -195,17 +206,20 @@ theorem finite_homotopyGroup_twoFrame {N : ℕ} (hN : Odd N) (h5 : 5 ≤ N) {M :
 
 end finiteOrthonormalFrame
 
-/-- The block embedding `SO(n + 1) → SO(2 + (n + 1))`, `B ↦ diag(1₂, B)`, as a continuous map. -/
+/-- The block embedding $`\operatorname{SO}(n + 1) \to \operatorname{SO}(2 + (n + 1))`,
+$`B \mapsto \operatorname{diag}(1_2, B)`, as a continuous map. -/
 private abbrev blockEmbedding (n : ℕ) :
     C(specialOrthogonalGroup (Fin (n + 1)) ℝ, specialOrthogonalGroup (Fin (2 + (n + 1))) ℝ) :=
   ⟨SpecialOrthogonalGroup.fromBlocksOne ℝ 2 (n + 1),
     finiteOrthonormalFrame.continuous_fromBlocksOne (n + 1)⟩
 
-/-- **The kernel of the stabilization `π_n(SO(n + 1)) → π_n(SO(n + 3))` is a torsion group.** For
-`n ≥ 2` even, a class of `π_n(SO(n + 1))` that becomes trivial in `π_n(SO(n + 3))` under the
-block embedding `B ↦ diag(1₂, B)` has finite order: by exactness of the homotopy sequence of
-`SO(n + 1) → SO(n + 3) → V₂(ℝ^(n+3))` it is the boundary of a class of the finite group
-`π_(n+1)(V₂(ℝ^(n+3)))`. -/
+/-- *The kernel of the stabilization
+$`\pi_n(\operatorname{SO}(n + 1)) \to \pi_n(\operatorname{SO}(n + 3))` is a torsion group.* For
+$`n \ge 2` even, a class of $`\pi_n(\operatorname{SO}(n + 1))` that becomes trivial in
+$`\pi_n(\operatorname{SO}(n + 3))` under the block embedding
+$`B \mapsto \operatorname{diag}(1_2, B)` has finite order: by exactness of the homotopy sequence of
+$`\operatorname{SO}(n + 1) \to \operatorname{SO}(n + 3) \to V_2(\mathbb{R}^{n+3})` it is the
+boundary of a class of the finite group $`\pi_{n+1}(V_2(\mathbb{R}^{n+3}))`. -/
 theorem isOfFinOrder_of_homotopyGroupMap_fromBlocksOne_eq_one {n : ℕ} [NeZero n] (hn : Even n)
     {c : HomotopyGroup (Fin n) (specialOrthogonalGroup (Fin (n + 1)) ℝ) 1}
     (hc : HomotopyGroup.map ⟨SpecialOrthogonalGroup.fromBlocksOne ℝ 2 (n + 1),
@@ -225,11 +239,12 @@ theorem isOfFinOrder_of_homotopyGroupMap_fromBlocksOne_eq_one {n : ℕ} [NeZero 
   have := (specialOrthogonalFrameBoundaryHom 2 (n + 1) (Fin n)).isOfFinOrder ha
   rwa [coe_specialOrthogonalFrameBoundaryHom] at this
 
-/-- **Reduction of the torsion of `π_n(SO(n + 1))` to the stable range.** For `n ≥ 2` even, if
-`π_n(SO(n + 3))` is a torsion group, then so is `π_n(SO(n + 1))`: the kernel of the stabilization
-`π_n(SO(n + 1)) → π_n(SO(n + 3))` is torsion
-(`TauCeti.isOfFinOrder_of_homotopyGroupMap_fromBlocksOne_eq_one`). The group `π_n(SO(n + 3))` is
-already the stable group `π_n(SO)`. -/
+/-- *Reduction of the torsion of $`\pi_n(\operatorname{SO}(n + 1))` to the stable range.* For
+$`n \ge 2` even, if $`\pi_n(\operatorname{SO}(n + 3))` is a torsion group, then so is
+$`\pi_n(\operatorname{SO}(n + 1))`: the kernel of the stabilization
+$`\pi_n(\operatorname{SO}(n + 1)) \to \pi_n(\operatorname{SO}(n + 3))` is torsion
+({name}`TauCeti.isOfFinOrder_of_homotopyGroupMap_fromBlocksOne_eq_one`). The group
+$`\pi_n(\operatorname{SO}(n + 3))` is already the stable group $`\pi_n(\operatorname{SO})`. -/
 theorem isMulTorsion_homotopyGroup_specialOrthogonalGroup_of_isMulTorsion {n : ℕ} [NeZero n]
     (hn : Even n)
     (h : IsMulTorsion (HomotopyGroup (Fin n) (specialOrthogonalGroup (Fin (2 + (n + 1))) ℝ) 1)) :

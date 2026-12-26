@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.ContinuousMap.LocallyConstant
 public import Mathlib.Topology.UniformSpace.ProdApproximation
 
+set_option doc.verso true
+
 /-!
 # Continuous fibre indicators
 
@@ -40,7 +42,7 @@ theorem fiberIndicator_apply [DiscreteTopology A] [DecidableEq A]
   classical
   simp [fiberIndicator, Pi.single_apply]
 
-/-- The fibre indicators of `q` pull back to the fibre indicators of `q ∘ φ`. -/
+/-- The fibre indicators of {lean}`q` pull back to the fibre indicators of $`q \circ \varphi`. -/
 @[simp]
 theorem fiberIndicator_comp [DiscreteTopology A] (q : C(X, A)) (φ : C(B, X)) (a : A) :
     (q.fiberIndicator (R := R) a).comp φ = (q.comp φ).fiberIndicator a := by

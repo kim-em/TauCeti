@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Snoc
 public import TauCeti.Topology.Grassmannian.Orthonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting the last vector of an orthonormal frame
 
-The map `finiteOrthonormalFrame.forgetLast` deletes the last vector of an ordered
-orthonormal frame. Its fibre over `f` is homeomorphic to the unit sphere in the
-orthogonal complement of the span of `f`, by reading the last vector. The inverse
-appends that vector, retaining the order of all the original vectors.
+The map
+{forward (full := TauCeti.finiteOrthonormalFrame.forgetLast)}`finiteOrthonormalFrame.forgetLast`
+deletes the last vector of an ordered orthonormal frame. Its fibre over $`f` is homeomorphic to the
+unit sphere in the orthogonal complement of the span of $`f`, by reading the last vector. The
+inverse appends that vector, retaining the order of all the original vectors.
 
-`forgetLastFiberSphere` identifies this fibre with the unit sphere in a coordinate
-space of dimension `N - r`. In particular, over the reals the fibre of
-`V_(r+1)(ℝ^N) → V_r(ℝ^N)` is `S^(N-r-1)` when `r < N`. The complement-sphere
-description also applies in rank zero and when there is no room for another vector;
-in the latter case the sphere and the fibre are empty. This is the fibre comparison
-used in the sphere-fibration tower of Stiefel spaces. Local triviality and the resulting
-connectivity of Stiefel manifolds, over `ℝ` and `ℂ`, are in
-`TauCeti.Topology.Grassmannian.StiefelFibration.ForgetLast`.
+{forward (full := TauCeti.finiteOrthonormalFrame.forgetLastFiberSphere)}`forgetLastFiberSphere`
+identifies this fibre with the unit sphere in a coordinate space of dimension $`N - r`. In
+particular, over the reals the fibre of $`V_{r+1}(\mathbb{R}^N) \to V_r(\mathbb{R}^N)` is
+$`S^{N-r-1}` when $`r < N`. The complement-sphere description also applies in rank zero and when
+there is no room for another vector; in the latter case the sphere and the fibre are empty. This is
+the fibre comparison used in the sphere-fibration tower of Stiefel spaces. Local triviality and the
+resulting connectivity of Stiefel manifolds, over $`\mathbb{R}` and $`\mathbb{C}`, are in
+{module -checked}`TauCeti.Topology.Grassmannian.StiefelFibration.ForgetLast`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §4.2 (Stiefel manifolds and their sphere fibres).
+* A. Hatcher, _Algebraic Topology_, §4.2 (Stiefel manifolds and their sphere fibres).
 -/
 
 public noncomputable section
@@ -38,7 +42,7 @@ namespace TauCeti.finiteOrthonormalFrame
 
 variable {𝕜 : Type*} [RCLike 𝕜] {r N : ℕ}
 
-/-- Delete the last vector, keeping the first `r` vectors in their given order. -/
+/-- Delete the last vector, keeping the first {lean}`r` vectors in their given order. -/
 def forgetLast (f : finiteOrthonormalFrame 𝕜 (r + 1) N) :
     finiteOrthonormalFrame 𝕜 r N :=
   ⟨fun i ↦ f.val i.castSucc, f.property.comp _ (Fin.castSucc_injective r)⟩
@@ -173,8 +177,8 @@ def forgetLastFiberHomeomorph (f : finiteOrthonormalFrame 𝕜 r N) :
     (v : Metric.sphere (0 : f.complement) 1) :
     f.forgetLastFiberHomeomorph.symm v = ⟨f.snoc v, forgetLast_snoc f v⟩ := (rfl)
 
-/-- The fibre of the last-vector forgetful map is the unit sphere in a coordinate space
-of dimension `N - r` over `𝕜`. The orthonormal coordinates on the complement are noncanonical. -/
+/-- The fibre of the last-vector forgetful map is the unit sphere in a coordinate space of dimension
+$`N - r` over {lean}`𝕜`. The orthonormal coordinates on the complement are noncanonical. -/
 def forgetLastFiberSphere (f : finiteOrthonormalFrame 𝕜 r N) :
     {g : finiteOrthonormalFrame 𝕜 (r + 1) N // forgetLast g = f} ≃ₜ
       Metric.sphere (0 : EuclideanSpace 𝕜 (Fin (N - r))) 1 :=

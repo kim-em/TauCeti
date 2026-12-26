@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Topology.Homotopy.AmbientIsotopic.Basic
 public import TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of ambient isotopy under coordinate changes
 
-`TauCeti.AmbientIsotopic` is the general point-set ambient-isotopy relation on continuous maps,
-and `TauCeti.AmbientIsotopy.transport` transports a witnessing ambient isotopy across a
+{name}`TauCeti.AmbientIsotopic` is the general point-set ambient-isotopy relation on continuous
+maps, and {name}`TauCeti.AmbientIsotopy.transport` transports a witnessing ambient isotopy across a
 homeomorphism of ambient spaces. This file records the corresponding relation-level API.
 
 Precomposition is available for any continuous map of source spaces, because an ambient isotopy
@@ -21,10 +24,12 @@ witness is the transported ambient isotopy.
 
 ## Main results
 
-* `TauCeti.AmbientIsotopic.precomp`: ambient isotopy survives precomposition by a continuous map.
-* `TauCeti.AmbientIsotopic.postcomp_homeomorph`: ambient isotopy survives postcomposition by a
-  homeomorphism of ambient spaces.
-* `TauCeti.AmbientIsotopic.postcomp_homeomorph_precomp`: the combined change-of-coordinates form.
+* {forward}`TauCeti.AmbientIsotopic.precomp`: ambient isotopy survives precomposition by a
+  continuous map.
+* {forward}`TauCeti.AmbientIsotopic.postcomp_homeomorph`: ambient isotopy survives postcomposition
+  by a homeomorphism of ambient spaces.
+* {forward}`TauCeti.AmbientIsotopic.postcomp_homeomorph_precomp`: the combined change-of-coordinates
+  form.
 -/
 
 public section
@@ -40,8 +45,9 @@ namespace AmbientIsotopic
 
 variable {f g : C(X, Y)}
 
-/-- Ambient isotopy survives precomposition by any continuous source map. If an ambient isotopy
-of `Y` carries `f` to `g`, the same ambient isotopy carries `f ∘ e` to `g ∘ e`. -/
+/-- Ambient isotopy survives precomposition by any continuous source map. If an ambient isotopy of
+{lean}`Y` carries {lean}`f` to {lean}`g`, the same ambient isotopy carries $`f \circ e` to
+$`g \circ e`. -/
 theorem precomp (hfg : AmbientIsotopic f g) (e : C(W, X)) :
     AmbientIsotopic (f.comp e) (g.comp e) := by
   obtain ⟨Φ, hΦ⟩ := ambientIsotopic_def.mp hfg

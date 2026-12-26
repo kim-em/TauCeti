@@ -6,52 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.FiberBundle.Associated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associated bundles over the quotient of a principal space
 
-Let `P` be a principal `G`-bundle over `B`, let `G` act continuously on the left on a space `F`,
-and let `q : F → B'` be a continuous map invariant under `G`. The total space of the associated
-bundle `P ×_G F` then maps to `B'` by `[p, v] ↦ q v` (`TauCeti.AssociatedBundle.totalSpaceLift`).
+Let $`P` be a principal $`G`-bundle over $`B`, let $`G` act continuously on the left on a space
+$`F`, and let $`q : F \to B'` be a continuous map invariant under $`G`. The total space of the
+associated bundle $`P \times_G F` then maps to $`B'` by $`[p, v] \mapsto q v`
+({forward}`TauCeti.AssociatedBundle.totalSpaceLift`).
 
-Now let `q` be a principal `G`-bundle given by its total space: suppose that `e` is a
-trivialization of `q` over an open set `U ⊆ B'` which intertwines the action on `F` with left
-multiplication on `G`, `(e (g • v)).2 = g * (e v).2` over `U`. Then every `v` over `U` is the image
-of the point `e⁻¹(q v, 1)` under its coordinate `(e v).2`
-(`Bundle.Trivialization.snd_smul_symm_one`), and the map `[p, v] ↦ q v` is trivial over `U`
-with fibre the total space of `P`: the map
+Now let $`q` be a principal $`G`-bundle given by its total space: suppose that $`e` is a
+trivialization of $`q` over an open set $`U \subseteq B'` which intertwines the action on $`F` with
+left multiplication on $`G`, $`e(g \cdot v)_2 = g \cdot e(v)_2` over $`U`. Then every $`v` over $`U`
+is the image of the point $`e^{-1}(q v, 1)` under its coordinate $`e(v)_2`
+({name}`Bundle.Trivialization.snd_smul_symm_one`), and the map $`[p, v] \mapsto q v` is trivial over
+$`U` with fibre the total space of $`P`: the map
 
-`[p, v] ↦ (q v, p · (e v).2)`
+$`[p, v] \mapsto (q(v), p \cdot e(v)_2)`
 
-is a well-defined trivialization over `U` (`TauCeti.AssociatedBundle.totalSpaceLiftTrivialization`),
-with inverse `(b', p) ↦ [p, e⁻¹(b', 1)]`. It is well defined because `[p · g, v] = [p, g • v]` and
-`(e (g • v)).2 = g * (e v).2`. So `P ×_G F → B'` is locally trivial with fibre `P` as soon as `B'`
-is covered by the base sets of such trivializations
-(`TauCeti.AssociatedBundle.exists_trivialization_totalSpaceLift`). A typical use is a Borel
-construction `EG ×_G M` of a space `M` on which `G` acts freely with quotient `B'`.
+is a well-defined trivialization over $`U`
+({forward}`TauCeti.AssociatedBundle.totalSpaceLiftTrivialization`), with inverse
+$`(b', p) \mapsto [p, e^{-1}(b', 1)]`. It is well defined because $`[p \cdot g, v] = [p, g \cdot v]`
+and $`e(g \cdot v)_2 = g \cdot e(v)_2`. So $`P \times_G F \to B'` is locally trivial with fibre $`P`
+as soon as $`B'` is covered by the base sets of such trivializations
+({forward}`TauCeti.AssociatedBundle.exists_trivialization_totalSpaceLift`). A typical use is a Borel
+construction $`EG \times_G M` of a space $`M` on which $`G` acts freely with quotient $`B'`.
 
 ## Main definitions
 
-* `TauCeti.AssociatedBundle.totalSpaceLift G P q hq`: the map `[p, v] ↦ q v` from `P ×_G F` to
-  `B'`.
-* `TauCeti.AssociatedBundle.totalSpaceLiftTrivialization P hq e he`: its trivialization with fibre
-  the total space of `P` over the base set of an equivariant trivialization `e` of `q`.
+* {forward}`TauCeti.AssociatedBundle.totalSpaceLift` applied to $`G`, $`P`, $`q` and $`hq`: the map
+  $`[p, v] \mapsto q v` from $`P \times_G F` to $`B'`.
+* {forward}`TauCeti.AssociatedBundle.totalSpaceLiftTrivialization` applied to $`P`, $`hq`, $`e`
+  and $`he`: its trivialization with fibre the total space of $`P` over the base set of an
+  equivariant trivialization $`e` of $`q`.
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.totalSpaceLift_mk`: the map sends `[p, v]` to `q v`.
-* `TauCeti.AssociatedBundle.totalSpaceLiftTrivialization_mk`,
-  `TauCeti.AssociatedBundle.totalSpaceLiftTrivialization_symm_apply`: the trivialization sends
-  `[p, v]` to `(q v, p · (e v).2)`, and its inverse sends `(b', p)` to `[p, e⁻¹(b', 1)]`.
-* `TauCeti.AssociatedBundle.exists_trivialization_totalSpaceLift`: if every point of `B'` lies in
-  the base set of an equivariant trivialization of `q`, then so it does for `[p, v] ↦ q v`.
+* {forward}`TauCeti.AssociatedBundle.totalSpaceLift_mk`: the map sends $`[p, v]` to $`q(v)`.
+* {forward}`TauCeti.AssociatedBundle.totalSpaceLiftTrivialization_mk`,
+  {forward}`TauCeti.AssociatedBundle.totalSpaceLiftTrivialization_symm_apply`: the trivialization
+  sends $`[p, v]` to $`(q(v), p \cdot e(v)_2)`, and its inverse sends $`(b', p)` to
+  $`[p, e^{-1}(b', 1)]`.
+* {forward}`TauCeti.AssociatedBundle.exists_trivialization_totalSpaceLift`: if every point of $`B'`
+  lies in the base set of an equivariant trivialization of $`q`, then so it does for
+  $`[p, v] \mapsto q v`.
 
 ## References
 
-* A. Borel, *Seminar on Transformation Groups*, Annals of Mathematics Studies 46, Princeton
+* A. Borel, _Seminar on Transformation Groups_, Annals of Mathematics Studies 46, Princeton
   University Press, 1960, Chapter IV.
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
-  Chapter 4, §5 (the bundle `P ×_G F` associated with a principal bundle).
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
+  Chapter 4, §5 (the bundle $`P \times_G F` associated with a principal bundle).
 -/
 
 public section
@@ -70,7 +78,7 @@ variable {G B : Type*} [TopologicalSpace B] [Group G] [TopologicalSpace G]
 
 /-! ### The map induced by an invariant map -/
 
-/-- A map `q` invariant under `G` is constant on the classes `[p, v]`. -/
+/-- A map {lean}`q` invariant under {lean}`G` is constant on the classes $`[p, v]`. -/
 private theorem factorsThrough_totalSpaceMk_mk (hq : ∀ (g : G) (v : F), q (g • v) = q v) :
     Function.FactorsThrough (q.comp ContinuousMap.snd) fun x : TotalSpace G P × F ↦
       (⟨x.1.proj, mk G x.1.snd x.2⟩ : TotalSpace F (AssociatedBundle G P F)) := fun _ _ h ↦ by
@@ -78,15 +86,15 @@ private theorem factorsThrough_totalSpaceMk_mk (hq : ∀ (g : G) (v : F), q (g �
   simp [hq]
 
 variable (G P) in
-/-- The map `P ×_G F → B'`, `[p, v] ↦ q v`, induced by a continuous map `q : F → B'` invariant
-under `G`. -/
+/-- The map $`P \times_G F \to B'`, $`[p, v] \mapsto q v`, induced by a continuous map
+$`q : F \to B'` invariant under {lean}`G`. -/
 def totalSpaceLift (q : C(F, B')) (hq : ∀ (g : G) (v : F), q (g • v) = q v) :
     C(TotalSpace F (AssociatedBundle G P F), B') :=
   Topology.IsQuotientMap.lift (f := ⟨_, continuous_totalSpaceMk_mk G P F⟩)
     (isOpenQuotientMap_totalSpaceMk_mk G P F).isQuotientMap (q.comp ContinuousMap.snd)
     (factorsThrough_totalSpaceMk_mk hq)
 
-/-- The map induced by an invariant map `q` sends the class `[p, v]` to `q v`. -/
+/-- The map induced by an invariant map {lean}`q` sends the class $`[p, v]` to {lean}`q v`. -/
 @[simp]
 theorem totalSpaceLift_mk (hq : ∀ (g : G) (v : F), q (g • v) = q v) {b : B} (p : P b) (v : F) :
     totalSpaceLift G P q hq ⟨b, mk G p v⟩ = q v :=
@@ -101,20 +109,20 @@ section Trivialization
 variable (hq : ∀ (g : G) (v : F), q (g • v) = q v) (e : Trivialization G q)
   (he : ∀ (g : G) (v : F), q v ∈ e.baseSet → (e (g • v)).2 = g * (e v).2)
 
-/-- Every point of the total space of the associated bundle is a class `[p, v]`. -/
+/-- Every point of the total space of the associated bundle is a class $`[p, v]`. -/
 private theorem exists_totalSpaceMk_mk (z : TotalSpace F (AssociatedBundle G P F)) :
     ∃ x : TotalSpace G P × F, (⟨x.1.proj, mk G x.1.snd x.2⟩ : TotalSpace F _) = z :=
   (isOpenQuotientMap_totalSpaceMk_mk G P F).surjective z
 
-/-- The fibre coordinate of `totalSpaceLiftTrivialization`: the class `[p, v]` goes to
-`p · (e v).2`, computed on a chosen representative. It is independent of the representative over
-the base set of `e` (`TauCeti.AssociatedBundle.liftCoord_mk`). -/
+/-- The fibre coordinate of {forward}`totalSpaceLiftTrivialization`: the class $`[p, v]` goes to
+$`p \cdot e(v)_2`, computed on a chosen representative. It is independent of the representative over
+the base set of {lean}`e` ({forward}`TauCeti.AssociatedBundle.liftCoord_mk`). -/
 private def liftCoord (z : TotalSpace F (AssociatedBundle G P F)) : TotalSpace G P :=
   op (e (exists_totalSpaceMk_mk z).choose.2).2 • (exists_totalSpaceMk_mk z).choose.1
 
 include he in
-/-- Two representatives `x` and `y` of one class over the base set of `e` have the same fibre
-coordinate `x.1 · (e x.2).2 = y.1 · (e y.2).2`. -/
+/-- Two representatives {lean}`x` and {lean}`y` of one class over the base set of {lean}`e` have the
+same fibre coordinate $`x_1 \cdot e(x_2)_2 = y_1 \cdot e(y_2)_2`. -/
 private theorem op_smul_eq_of_totalSpaceMk_mk_eq {x y : TotalSpace G P × F}
     (h : (⟨x.1.proj, mk G x.1.snd x.2⟩ : TotalSpace F (AssociatedBundle G P F)) =
       ⟨y.1.proj, mk G y.1.snd y.2⟩) (hx : q x.2 ∈ e.baseSet) :
@@ -131,7 +139,8 @@ private theorem liftCoord_mk {b : B} (p : P b) {v : F} (hv : q v ∈ e.baseSet) 
 variable [ContinuousMul G]
 
 include hq he in
-/-- Over the base set of `e`, the fibre coordinate is continuous, as read on representatives. -/
+/-- Over the base set of {lean}`e`, the fibre coordinate is continuous, as read on representatives.
+-/
 private theorem continuousOn_liftCoord :
     ContinuousOn (liftCoord (P := P) e) (totalSpaceLift G P q hq ⁻¹' e.baseSet) := by
   refine continuousOn_of_forall_continuousAt fun z hz ↦ ?_
@@ -152,11 +161,11 @@ private theorem continuousOn_liftCoord :
   exact (liftCoord_mk e he x.1.snd hx).symm
 
 variable (P) in
-/-- **An associated bundle is locally trivial over the quotient of a principal space.** Over the
-base set of a trivialization `e` of `q` intertwining the action on `F` with left multiplication on
-`G`, the map `P ×_G F → B'`, `[p, v] ↦ q v`, is trivial with fibre the total space of `P`: the
-trivialization sends `[p, v]` to `(q v, p · (e v).2)`, and its inverse sends `(b', p)` to
-`[p, e⁻¹(b', 1)]`. -/
+/-- *An associated bundle is locally trivial over the quotient of a principal space.* Over the base
+set of a trivialization {lean}`e` of {lean}`q` intertwining the action on {lean}`F` with left
+multiplication on {lean}`G`, the map $`P \times_G F \to B'`, $`[p, v] \mapsto q v`, is trivial with
+fibre the total space of {lean}`P`: the trivialization sends $`[p, v]` to $`(q(v), p \cdot e(v)_2)`,
+and its inverse sends $`(b', p)` to $`[p, e^{-1}(b', 1)]`. -/
 def totalSpaceLiftTrivialization : Trivialization (TotalSpace G P) (totalSpaceLift G P q hq) where
   toFun z := (totalSpaceLift G P q hq z, liftCoord e z)
   invFun y := ⟨y.2.proj, mk G y.2.snd (e.toOpenPartialHomeomorph.symm (y.1, 1))⟩
@@ -191,19 +200,20 @@ def totalSpaceLiftTrivialization : Trivialization (TotalSpace G P) (totalSpaceLi
   target_eq := rfl
   proj_toFun _ _ := rfl
 
-/-- The base set of `totalSpaceLiftTrivialization` is that of `e`. -/
+/-- The base set of {name}`totalSpaceLiftTrivialization` is that of {lean}`e`. -/
 @[simp]
 theorem totalSpaceLiftTrivialization_baseSet :
     (totalSpaceLiftTrivialization P hq e he).baseSet = e.baseSet :=
   (rfl)
 
-/-- Over the base set of `e`, the trivialization sends `[p, v]` to `(q v, p · (e v).2)`. -/
+/-- Over the base set of {lean}`e`, the trivialization sends $`[p, v]` to $`(q(v), p \cdot e(v)_2)`.
+-/
 @[simp]
 theorem totalSpaceLiftTrivialization_mk {b : B} (p : P b) {v : F} (hv : q v ∈ e.baseSet) :
     totalSpaceLiftTrivialization P hq e he ⟨b, mk G p v⟩ = (q v, op (e v).2 • ⟨b, p⟩) :=
   Prod.ext (totalSpaceLift_mk hq p v) (liftCoord_mk e he p hv)
 
-/-- The inverse of the trivialization sends `(b', p)` to `[p, e⁻¹(b', 1)]`. -/
+/-- The inverse of the trivialization sends $`(b', p)` to $`[p, e^{-1}(b', 1)]`. -/
 @[simp]
 theorem totalSpaceLiftTrivialization_symm_apply (y : B' × TotalSpace G P) :
     (totalSpaceLiftTrivialization P hq e he).toOpenPartialHomeomorph.symm y =
@@ -213,10 +223,11 @@ theorem totalSpaceLiftTrivialization_symm_apply (y : B' × TotalSpace G P) :
 end Trivialization
 
 variable (P) in
-/-- **An associated bundle is locally trivial over the quotient of a principal space.** If every
-point of `B'` lies in the base set of a trivialization of `q` intertwining the action on `F` with
-left multiplication on `G`, then every point of `B'` lies in the base set of a trivialization of
-`P ×_G F → B'`, `[p, v] ↦ q v`, with fibre the total space of `P`. -/
+/-- *An associated bundle is locally trivial over the quotient of a principal space.* If every point
+of {lean}`B'` lies in the base set of a trivialization of {lean}`q` intertwining the action on
+{lean}`F` with left multiplication on {lean}`G`, then every point of {lean}`B'` lies in the base set
+of a trivialization of $`P \times_G F \to B'`, $`[p, v] \mapsto q v`, with fibre the total space of
+{lean}`P`. -/
 theorem exists_trivialization_totalSpaceLift [ContinuousMul G]
     (hq : ∀ (g : G) (v : F), q (g • v) = q v)
     (htriv : ∀ b', ∃ e : Trivialization G q, b' ∈ e.baseSet ∧

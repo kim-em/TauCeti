@@ -13,36 +13,43 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import Mathlib.Topology.Algebra.GroupWithZero
 import TauCeti.GroupTheory.Perm.Fin
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate graph charts on finite Grassmannians
 
-A matrix `A : Matrix (Fin r) (Fin q) 𝕜` describes the graph of the map `x ↦ x ᵥ* A`
-in `𝕜^(r+q)`. The graph map is an open embedding for a Hausdorff topological field, with the
-existing frame-quotient topology on the finite Grassmannian. Its inverse is the coordinate graph
-chart. A frame belongs to this chart exactly when its first square block is invertible;
-its chart coordinate is the inverse of that block times the remaining block.
+A matrix $`A : \operatorname{Matrix}(\operatorname{Fin}(r), \operatorname{Fin}(q), \mathbb{k})`
+describes the graph of the map $`x \mapsto x \cdot A` in $`\mathbb{k}^{r+q}`. The graph map is an
+open embedding for a Hausdorff topological field, with the existing frame-quotient topology on the
+finite Grassmannian. Its inverse is the coordinate graph chart. A frame belongs to this chart
+exactly when its first square block is invertible; its chart coordinate is the inverse of that block
+times the remaining block.
 
 This gives the usual affine coordinate neighbourhood of the first coordinate plane,
 including zero-dimensional blocks. The construction uses Mathlib's matrix inverse and
 Tau Ceti's frame-span open quotient, without changing the Grassmannian carrier or topology.
 
-Reindexing the coordinates (`TauCeti.finiteGrassmannian.reindex`) moves this chart to the other
-coordinate planes. For an ordering `e : Fin (r + q) ≃ Fin N` of the coordinates of `𝕜ᴺ`,
-`TauCeti.finiteGrassmannian.orderedGraph e A` is the plane spanned by the rows of `(1 | A)` read in
-the ordering `e`, and `TauCeti.finiteGrassmannian.orderedGraphChart e` is its inverse chart, valued
+Reindexing the coordinates ({name}`TauCeti.finiteGrassmannian.reindex`) moves this chart to the
+other coordinate planes. For an ordering
+$`e : \operatorname{Fin}(r + q) \simeq \operatorname{Fin}(N)` of the coordinates of $`\mathbb{k}^N`,
+{forward}`TauCeti.finiteGrassmannian.orderedGraph` applied to $`e` and $`A` is the plane spanned by
+the rows of $`(1 \mid A)` read in the ordering $`e`, and
+{forward}`TauCeti.finiteGrassmannian.orderedGraphChart` applied to $`e` is its inverse chart, valued
 in arrays of entries. A frame lies in it exactly when its block in the pivot columns
-`e (Fin.castAdd q i)` is invertible, with coordinates that block's inverse times the block in the
-remaining columns (`TauCeti.finiteGrassmannian.orderedGraphChart_frameSpan`). The pivot
+$`e(i)` for $`i < r` is invertible, with coordinates that block's inverse times the block in the
+remaining columns ({forward}`TauCeti.finiteGrassmannian.orderedGraphChart_frameSpan`). The pivot
 coordinates of a vector of the plane determine the others, so a nonzero vector of it has a nonzero
 pivot coordinate
-(`TauCeti.finiteGrassmannian.exists_apply_castAdd_ne_zero_of_mem_orderedGraph`). Every plane lies in
-the chart of some ordering (`TauCeti.finiteGrassmannian.exists_mem_orderedGraphChart_source`), and
-the transition maps between these charts send `A` to `B(A)⁻¹ C(A)` for blocks `B(A)`, `C(A)` of the
-frame `(1 | A)` (`TauCeti.finiteGrassmannian.orderedGraphChart_symm_trans_apply`).
+({forward}`TauCeti.finiteGrassmannian.exists_apply_castAdd_ne_zero_of_mem_orderedGraph`). Every
+plane lies in the chart of some ordering
+({forward}`TauCeti.finiteGrassmannian.exists_mem_orderedGraphChart_source`), and the transition maps
+between these charts send $`A` to $`B(A)^{-1} C(A)` for blocks $`B(A)`, $`C(A)` of the frame
+$`(1 \mid A)` ({forward}`TauCeti.finiteGrassmannian.orderedGraphChart_symm_trans_apply`).
 
 The graph description of Grassmannian charts is classical; see Milnor–Stasheff,
-*Characteristic Classes*, §5.
+_Characteristic Classes_, §5.
 -/
 
 public section
@@ -55,7 +62,7 @@ namespace finiteGrassmannian
 variable {𝕜 : Type*} [Field 𝕜] {r q : ℕ}
 
 /-- The normalized frame of a graph: its first block is the identity and its second block is
-`A`. Rows, like all finite Grassmannian frames, are indexed starting at zero. -/
+{lean}`A`. Rows, like all finite Grassmannian frames, are indexed starting at zero. -/
 def graphFrame (A : Matrix (Fin r) (Fin q) 𝕜) : finiteFullRankFrame 𝕜 r (r + q) :=
   ⟨fun i ↦ Fin.append (Pi.single i 1) (A i), by
     have h : LinearIndependent 𝕜 (fun i : Fin r ↦ Pi.single i (1 : 𝕜)) :=
@@ -78,7 +85,8 @@ theorem graphFrame_natAdd (A : Matrix (Fin r) (Fin q) 𝕜) (i : Fin r) (j : Fin
     (graphFrame A).val i (Fin.natAdd r j) = A i j := by
   simp [graphFrame]
 
-/-- The graph of `x ↦ x ᵥ* A`, as an `r`-plane in the existing finite Grassmannian. -/
+/-- The graph of $`x \mapsto x \cdot A`, as an {lean}`r`-plane in the existing finite Grassmannian.
+-/
 noncomputable def graph (A : Matrix (Fin r) (Fin q) 𝕜) : finiteGrassmannian 𝕜 r (r + q) :=
   frameSpan (graphFrame A)
 
@@ -311,7 +319,7 @@ theorem graphChart_frameSpan (f : finiteFullRankFrame 𝕜 r (r + q))
 
 end finiteGrassmannian
 
-/-! ### Graph charts of the other coordinate planes -/
+/-! ## Graph charts of the other coordinate planes -/
 
 namespace finiteGrassmannian
 
@@ -319,19 +327,23 @@ section Ordered
 
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] {r q N : ℕ}
 
-/-- The plane spanned by the rows of `(1 | A)`, read in the ordering `e : Fin (r + q) ≃ Fin N` of
-the coordinates of `𝕜ᴺ`: the graph of `A` with its coordinates reindexed along `e`. -/
+/-- The plane spanned by the rows of $`(1 \mid A)`, read in the ordering
+{lean}`e : Fin (r + q) ≃ Fin N` of the coordinates of $`\mathbb{k}^N`: the graph of {lean}`A` with
+its coordinates reindexed along {lean}`e`.
+-/
 noncomputable def orderedGraph (e : Fin (r + q) ≃ Fin N) (A : Matrix (Fin r) (Fin q) 𝕜) :
     finiteGrassmannian 𝕜 r N :=
   reindex e (graph A)
 
-/-- The plane of `A` in the ordering `e` is the graph of `A` reindexed along `e`, so
-results about `graph` and `graphChart` transfer to the ordered charts through `reindex`. -/
+/-- The plane of {lean}`A` in the ordering {lean}`e` is the graph of {lean}`A` reindexed along
+{lean}`e`, so results about {name}`graph` and {name}`graphChart` transfer to the ordered charts
+through {name}`reindex`. -/
 theorem orderedGraph_def (e : Fin (r + q) ≃ Fin N) (A : Matrix (Fin r) (Fin q) 𝕜) :
     orderedGraph e A = reindex e (graph A) := (rfl)
 
-/-- Membership in the plane of `A` in the ordering `e` is the equation relating the coordinate
-blocks `v (e (Fin.castAdd q i))` and `v (e (Fin.natAdd r j))`, as in `mem_graph_iff`. -/
+/-- Membership in the plane of {lean}`A` in the ordering {lean}`e` is the equation relating the
+coordinate blocks {lean}`fun i ↦ v (e (Fin.castAdd q i))` and
+{lean}`fun j ↦ v (e (Fin.natAdd r j))`, as in {name}`mem_graph_iff`. -/
 @[simp]
 theorem mem_orderedGraph_iff (e : Fin (r + q) ≃ Fin N) (A : Matrix (Fin r) (Fin q) 𝕜)
     (v : Fin N → 𝕜) :
@@ -341,9 +353,9 @@ theorem mem_orderedGraph_iff (e : Fin (r + q) ≃ Fin N) (A : Matrix (Fin r) (Fi
     Equiv.symm_symm, mem_graph_iff]
   simp only [LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply]
 
-/-- A nonzero vector of the plane of `A` in the ordering `e` has a nonzero pivot coordinate
-`v (e (Fin.castAdd q i))`, since its remaining coordinates are determined by its pivot
-coordinates. -/
+/-- A nonzero vector of the plane of {lean}`A` in the ordering {lean}`e` has a nonzero pivot
+coordinate, an entry of {lean}`fun i ↦ v (e (Fin.castAdd q i))`, since its remaining coordinates
+are determined by its pivot coordinates. -/
 theorem exists_apply_castAdd_ne_zero_of_mem_orderedGraph (e : Fin (r + q) ≃ Fin N)
     {A : Matrix (Fin r) (Fin q) 𝕜} {v : Fin N → 𝕜} (hv : v ∈ (orderedGraph e A).val)
     (hv₀ : v ≠ 0) : ∃ i, v (e (Fin.castAdd q i)) ≠ 0 := by
@@ -359,9 +371,9 @@ theorem orderedGraph_injective (e : Fin (r + q) ≃ Fin N) :
     Function.Injective (orderedGraph (𝕜 := 𝕜) e) :=
   (reindex e).injective.comp graph_injective
 
-/-- The span of a frame is the plane of `A` in the ordering `e` exactly when the block of the
-frame in the pivot columns `e (Fin.castAdd q i)` is invertible and normalizing it to the identity
-leaves `A` in the remaining columns `e (Fin.natAdd r j)`. -/
+/-- The span of a frame is the plane of {lean}`A` in the ordering {lean}`e` exactly when the block
+of the frame in the pivot columns {lean}`e ∘ Fin.castAdd q` is invertible and normalizing it to
+the identity leaves {lean}`A` in the remaining columns {lean}`e ∘ Fin.natAdd r`. -/
 theorem frameSpan_eq_orderedGraph_iff (e : Fin (r + q) ≃ Fin N) (f : finiteFullRankFrame 𝕜 r N)
     (A : Matrix (Fin r) (Fin q) 𝕜) :
     frameSpan f = orderedGraph e A ↔
@@ -372,8 +384,8 @@ theorem frameSpan_eq_orderedGraph_iff (e : Fin (r + q) ≃ Fin N) (f : finiteFul
     Equiv.symm_symm, frameSpan_eq_graph_iff, finiteFullRankFrame.submatrix_map_funCongrLeft,
     finiteFullRankFrame.submatrix_map_funCongrLeft]
 
-/-- The plane of `A` in the ordering `e` is spanned by the frame `(1 | A)` with its coordinates
-reindexed along `e`, that is, with each vector precomposed with `e.symm`. -/
+/-- The plane of {lean}`A` in the ordering {lean}`e` is spanned by the frame $`(1 \mid A)` with its
+coordinates reindexed along {lean}`e`, that is, with each vector precomposed with {lean}`e.symm`. -/
 theorem orderedGraph_eq_frameSpan (e : Fin (r + q) ≃ Fin N) (A : Matrix (Fin r) (Fin q) 𝕜) :
     orderedGraph e A = frameSpan (finiteFullRankFrame.map
       (LinearEquiv.funCongrLeft 𝕜 𝕜 e.symm).toLinearMap (LinearEquiv.injective _)
@@ -388,10 +400,10 @@ theorem isOpenEmbedding_orderedGraph (e : Fin (r + q) ≃ Fin N) :
     IsOpenEmbedding (orderedGraph (𝕜 := 𝕜) e) :=
   (reindex e).isOpenEmbedding.comp isOpenEmbedding_graph
 
-/-- The graph chart of an ordering `e : Fin (r + q) ≃ Fin N` of the coordinates of `𝕜ᴺ`: a plane
-spanned by the rows of `(1 | A)`, read in the ordering `e`, has as its coordinates the entries of
-`A`. It is the coordinate graph chart of the first coordinate plane after reindexing the
-coordinates along `e`. -/
+/-- The graph chart of an ordering {lean}`e : Fin (r + q) ≃ Fin N` of the coordinates of
+$`\mathbb{k}^N`: a plane spanned by the rows of $`(1 \mid A)`, read in the ordering {lean}`e`, has
+as its coordinates the entries of $`A`. It is the coordinate graph chart of the first coordinate
+plane after reindexing the coordinates along {lean}`e`. -/
 noncomputable def orderedGraphChart (e : Fin (r + q) ≃ Fin N) :
     OpenPartialHomeomorph (finiteGrassmannian 𝕜 r N) (Fin r → Fin q → 𝕜) :=
   -- `Matrix.of` is the identity on the underlying arrays of entries, so
@@ -423,8 +435,8 @@ theorem orderedGraphChart_orderedGraph (e : Fin (r + q) ≃ Fin N) (A : Matrix (
     (show IsOpenEmbedding (orderedGraph (𝕜 := 𝕜) e ∘ of) from isOpenEmbedding_orderedGraph e)
     (x := A.row)
 
-/-- The span of a frame lies in the graph chart of `e` exactly when the block of the frame in the
-pivot columns `e (Fin.castAdd q i)` is invertible. -/
+/-- The span of a frame lies in the graph chart of {lean}`e` exactly when the block of the frame in
+the pivot columns {lean}`e ∘ Fin.castAdd q` is invertible. -/
 theorem frameSpan_mem_orderedGraphChart_source_iff (e : Fin (r + q) ≃ Fin N)
     (f : finiteFullRankFrame 𝕜 r N) :
     frameSpan f ∈ (orderedGraphChart e).source ↔
@@ -433,9 +445,9 @@ theorem frameSpan_mem_orderedGraphChart_source_iff (e : Fin (r + q) ≃ Fin N)
   exact ⟨fun ⟨A, hA⟩ ↦ ((frameSpan_eq_orderedGraph_iff e f A).1 hA.symm).1,
     fun hf ↦ ⟨_, ((frameSpan_eq_orderedGraph_iff e f _).2 ⟨hf, rfl⟩).symm⟩⟩
 
-/-- In the graph chart of `e`, the span of a frame has as its coordinates the entries of the block
-of the frame in the remaining columns `e (Fin.natAdd r j)`, multiplied on the left by the inverse
-of its block in the pivot columns. -/
+/-- In the graph chart of {lean}`e`, the span of a frame has as its coordinates the entries of the
+block of the frame in the remaining columns {lean}`e ∘ Fin.natAdd r`, multiplied on the left by the
+inverse of its block in the pivot columns. -/
 theorem orderedGraphChart_frameSpan (e : Fin (r + q) ≃ Fin N) (f : finiteFullRankFrame 𝕜 r N)
     (hf : IsUnit (Matrix.submatrix f.val id (e ∘ Fin.castAdd q))) :
     orderedGraphChart e (frameSpan f) =
@@ -450,8 +462,8 @@ section Atlas
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalDivisionRing 𝕜] [T1Space 𝕜]
   {r N : ℕ}
 
-/-- **The graph charts cover the Grassmannian.** Every plane lies in the graph chart of some
-ordering `Fin (r + (N - r)) ≃ Fin N` of the coordinates. -/
+/-- *The graph charts cover the Grassmannian.* Every plane lies in the graph chart of some
+ordering {lean}`Fin (r + (N - r)) ≃ Fin N` of the coordinates. -/
 theorem exists_mem_orderedGraphChart_source (W : finiteGrassmannian 𝕜 r N) :
     ∃ e : Fin (r + (N - r)) ≃ Fin N, W ∈ (orderedGraphChart e).source := by
   obtain ⟨f, rfl⟩ := frameSpan_surjective W
@@ -470,9 +482,9 @@ section Transition
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalDivisionRing 𝕜] [T1Space 𝕜]
   {r q N : ℕ}
 
-/-- The transition map from the graph chart of `e` to that of `e'` has as its source the arrays
-`A` for which the frame `(1 | A)`, read in the ordering `e`, has an invertible block in the pivot
-columns of `e'`. -/
+/-- The transition map from the graph chart of {lean}`e` to that of {lean}`e'` has as its source the
+arrays $`A` for which the frame $`(1 \mid A)`, read in the ordering {lean}`e`, has an invertible
+block in the pivot columns of {lean}`e'`. -/
 theorem orderedGraphChart_symm_trans_source (e e' : Fin (r + q) ≃ Fin N) :
     ((orderedGraphChart (𝕜 := 𝕜) e).symm.trans (orderedGraphChart e')).source =
       {A | IsUnit (Matrix.submatrix (graphFrame (Matrix.of A)).val id
@@ -484,9 +496,9 @@ theorem orderedGraphChart_symm_trans_source (e e' : Fin (r + q) ≃ Fin N) :
   rw [orderedGraph_eq_frameSpan, frameSpan_mem_orderedGraphChart_source_iff,
     finiteFullRankFrame.submatrix_map_funCongrLeft]
 
-/-- The transition map from the graph chart of `e` to that of `e'` sends `A` to the entries of
-`B⁻¹ C`, where `B` and `C` are the blocks of the frame `(1 | A)`, read in the ordering `e`, in the
-pivot and the remaining columns of `e'`. -/
+/-- The transition map from the graph chart of {lean}`e` to that of {lean}`e'` sends {lean}`A` to
+the entries of $`B^{-1} C`, where $`B` and $`C` are the blocks of the frame $`(1 \mid A)`, read in
+the ordering {lean}`e`, in the pivot and the remaining columns of {lean}`e'`. -/
 theorem orderedGraphChart_symm_trans_apply (e e' : Fin (r + q) ≃ Fin N) (A : Fin r → Fin q → 𝕜)
     (hA : IsUnit (Matrix.submatrix (graphFrame (Matrix.of A)).val id
       (e.symm ∘ e' ∘ Fin.castAdd q))) :

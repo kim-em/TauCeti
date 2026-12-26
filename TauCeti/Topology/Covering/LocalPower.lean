@@ -13,49 +13,55 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maps that are locally the power map `w ↦ w ^ e`
+# Maps that are locally the power map $`w \mapsto w^e`
 
-A map `f : X → Y` is *locally the `e`-th power map at `x`* (`TauCeti.IsLocalPowerAt f x e`) if, in
-some chart `φ : X → ℂ` centred at `x` and some chart `ψ : Y → ℂ` centred at `f x`, it reads as
-`w ↦ w ^ e`. This is the local model of a topological branched covering of surfaces at a point of
-local degree `e`: unbranched points are those with `e = 1`, and a branch point of a branched
-covering of the sphere has some `e > 1` there.
+A map $`f : X \to Y` is _locally the $`e`-th power map at $`x`_ ({forward}`TauCeti.IsLocalPowerAt`
+of $`f`, $`x` and $`e`) if, in some chart $`\varphi : X \to \mathbb{C}` centred at $`x` and some
+chart $`\psi : Y \to \mathbb{C}` centred at $`f(x)`, it reads as $`w \mapsto w^e`. This is the local
+model of a topological branched covering of surfaces at a point of local degree $`e`: unbranched
+points are those with $`e = 1`, and a branch point of a branched covering of the sphere has some
+$`e > 1` there.
 
-The charts are only homeomorphisms onto open subsets of `ℂ`, with no compatibility between them,
-so the exponent cannot be read off as an order of vanishing. It is nevertheless a topological
-invariant of `f` at `x`, because it counts preimages: on every small enough neighbourhood `V` of
-`x`, every point `y ≠ f x` close enough to `f x` has exactly `e` preimages in `V`
-(`TauCeti.IsLocalPowerAt.exists_ncard_inter_preimage_eq`). Two pairs of charts exhibiting `f` as a
-power map at `x` therefore exhibit the same power (`TauCeti.IsLocalPowerAt.unique`). The same count
-is what adds up the local degrees over a fibre of a finite branched covering.
+The charts are only homeomorphisms onto open subsets of $`\mathbb{C}`, with no compatibility between
+them, so the exponent cannot be read off as an order of vanishing. It is nevertheless a topological
+invariant of $`f` at $`x`, because it counts preimages: on every small enough neighbourhood $`V` of
+$`x`, every point $`y \ne f x` close enough to $`f(x)` has exactly $`e` preimages in $`V`
+({forward}`TauCeti.IsLocalPowerAt.exists_ncard_inter_preimage_eq`). Two pairs of charts exhibiting
+$`f` as a power map at $`x` therefore exhibit the same power
+({forward}`TauCeti.IsLocalPowerAt.unique`). The same count is what adds up the local degrees over a
+fibre of a finite branched covering.
 
 ## Main definitions
 
-* `TauCeti.IsLocalPowerAt f x e`: `f` is `w ↦ w ^ e` near `x`, in charts centred at `x` and
-  `f x`.
+* {forward}`TauCeti.IsLocalPowerAt` of $`f`, $`x` and $`e`: $`f` is $`w \mapsto w^e` near $`x`, in
+  charts centred at $`x` and $`f(x)`.
 
 ## Main results
 
-* `TauCeti.IsLocalPowerAt.ne_zero`: the exponent is positive.
-* `TauCeti.IsLocalPowerAt.continuousAt`: a local power map is continuous at the modelled point.
-* `TauCeti.IsLocalPowerAt.eventually_ne`: `x` is isolated in its fibre.
-* `TauCeti.IsLocalPowerAt.exists_ncard_inter_preimage_eq`: the exponent counts the preimages near
-  `x` of the points near `f x`.
-* `TauCeti.IsLocalPowerAt.unique`: the exponent is determined by `f` and `x`.
-* `TauCeti.IsLocalPowerAt.eq_one_iff_exists_injOn`: the exponent is `1` exactly when `f` is
-  injective near `x`, so the branch points are the points of exponent `> 1`.
-* `TauCeti.IsLocalPowerAt.comp_homeomorph`: invariance under a homeomorphism of the source.
-* `IsLocalHomeomorphOn.isLocalPowerAt_one`: a local homeomorphism is locally the first power map
-  wherever the target has a chart.
-* `TauCeti.isLocalPowerAt_id`: the identity is locally the first power map wherever there is a
-  chart.
+* {forward}`TauCeti.IsLocalPowerAt.ne_zero`: the exponent is positive.
+* {forward}`TauCeti.IsLocalPowerAt.continuousAt`: a local power map is continuous at the modelled
+  point.
+* {forward}`TauCeti.IsLocalPowerAt.eventually_ne`: $`x` is isolated in its fibre.
+* {forward}`TauCeti.IsLocalPowerAt.exists_ncard_inter_preimage_eq`: the exponent counts the
+  preimages near $`x` of the points near $`f(x)`.
+* {forward}`TauCeti.IsLocalPowerAt.unique`: the exponent is determined by $`f` and $`x`.
+* {forward}`TauCeti.IsLocalPowerAt.eq_one_iff_exists_injOn`: the exponent is $`1` exactly when $`f`
+  is injective near $`x`, so the branch points are the points of exponent $`> 1`.
+* {forward}`TauCeti.IsLocalPowerAt.comp_homeomorph`: invariance under a homeomorphism of the source.
+* {forward}`IsLocalHomeomorphOn.isLocalPowerAt_one`: a local homeomorphism is locally the first
+  power map wherever the target has a chart.
+* {forward}`TauCeti.isLocalPowerAt_id`: the identity is locally the first power map wherever there
+  is a chart.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  Theorem 2.1 (the local model `z ↦ z ^ k`) and §4 (its exponent as a local preimage count).
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  Theorem 2.1 (the local model $`z \mapsto z^k`) and §4 (its exponent as a local preimage count).
 -/
 
 public section
@@ -66,17 +72,19 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} {x : X} {e : ℕ}
 
-/-- The map `f` is **locally the `e`-th power map at `x`**: there are a chart `φ` of `X` centred at
-`x` and a chart `ψ` of `Y` centred at `f x` such that `f` maps the source of `φ` into the source of
-`ψ` and `ψ (f (φ.symm w)) = w ^ e` for every `w` in the image of `φ`. The exponent is positive
-(`TauCeti.IsLocalPowerAt.ne_zero`) and unique
-(`TauCeti.IsLocalPowerAt.unique`). -/
+/-- The map {lean}`f` is *locally the {lean}`e`-th power map at {lean}`x`*: there are a chart
+$`\varphi` of {lean}`X` centred at {lean}`x` and a chart $`\psi` of {lean}`Y` centred at {lean}`f x`
+such that {lean}`f` maps the source of $`\varphi` into the source of $`\psi` and
+$`\psi(f(\varphi^{-1}(w))) = w^e` for every $`w` in the image of $`\varphi`. The exponent is
+positive ({forward}`TauCeti.IsLocalPowerAt.ne_zero`) and unique
+({forward}`TauCeti.IsLocalPowerAt.unique`).
+-/
 def IsLocalPowerAt (f : X → Y) (x : X) (e : ℕ) : Prop :=
   ∃ (φ : OpenPartialHomeomorph X ℂ) (ψ : OpenPartialHomeomorph Y ℂ),
     x ∈ φ.source ∧ MapsTo f φ.source ψ.source ∧ φ x = 0 ∧ ψ (f x) = 0 ∧
       ∀ w ∈ φ.target, ψ (f (φ.symm w)) = w ^ e
 
-/-- Unfolding `TauCeti.IsLocalPowerAt`. -/
+/-- Unfolding {name}`TauCeti.IsLocalPowerAt`. -/
 theorem isLocalPowerAt_iff :
     IsLocalPowerAt f x e ↔ ∃ (φ : OpenPartialHomeomorph X ℂ) (ψ : OpenPartialHomeomorph Y ℂ),
       x ∈ φ.source ∧ MapsTo f φ.source ψ.source ∧ φ x = 0 ∧ ψ (f x) = 0 ∧
@@ -85,7 +93,7 @@ theorem isLocalPowerAt_iff :
 
 namespace IsLocalPowerAt
 
-/-- A map that is locally a power map at `x` is continuous at `x`. -/
+/-- A map that is locally a power map at {lean}`x` is continuous at {lean}`x`. -/
 theorem continuousAt (h : IsLocalPowerAt f x e) : ContinuousAt f x := by
   obtain ⟨φ, ψ, hx, hmaps, -, -, hpow⟩ := h
   have hψx : f x ∈ ψ.source := hmaps hx
@@ -101,7 +109,7 @@ theorem continuousAt (h : IsLocalPowerAt f x e) : ContinuousAt f x := by
   exact ((ψ.continuousAt_symm (ψ.map_source hψx)).comp_of_eq
     ((φ.continuousAt hx).pow e) hpowx).congr_of_eventuallyEq hmodel
 
-/-- The exponent of a local power map is positive: `w ↦ w ^ 0` does not vanish at `0`. -/
+/-- The exponent of a local power map is positive: $`w \mapsto w^0` does not vanish at $`0`. -/
 theorem ne_zero (h : IsLocalPowerAt f x e) : e ≠ 0 := by
   obtain ⟨φ, ψ, hx, -, hφx, hψx, hpow⟩ := h
   rintro rfl
@@ -109,12 +117,12 @@ theorem ne_zero (h : IsLocalPowerAt f x e) : e ≠ 0 := by
   rw [← hφx, φ.left_inv hx, hψx, pow_zero] at h0
   exact zero_ne_one h0
 
-/-- The value `f x` is not isolated in the target of a local power map. -/
+/-- The value {lean}`f x` is not isolated in the target of a local power map. -/
 theorem nhdsNE_neBot (h : IsLocalPowerAt f x e) : (𝓝[≠] f x).NeBot := by
   obtain ⟨φ, ψ, hx, hmaps, -⟩ := h
   exact ψ.nhdsNE_neBot (hmaps hx)
 
-/-- A point at which `f` is locally a power map is isolated in its fibre. -/
+/-- A point at which {lean}`f` is locally a power map is isolated in its fibre. -/
 theorem eventually_ne (h : IsLocalPowerAt f x e) : ∀ᶠ x' in 𝓝[≠] x, f x' ≠ f x := by
   have he := h.ne_zero
   obtain ⟨φ, ψ, hx, -, hφx, hψx, hpow⟩ := h
@@ -123,9 +131,10 @@ theorem eventually_ne (h : IsLocalPowerAt f x e) : ∀ᶠ x' in 𝓝[≠] x, f x
   refine hne (φ.injOn hx' hx ?_)
   rw [hφx, ← pow_eq_zero_iff he, ← hpow _ (φ.map_source hx'), φ.left_inv hx', heq, hψx]
 
-/-- **The exponent counts preimages.** If `f` is locally the `e`-th power map at `x`, then inside
-any neighbourhood `N` of `x` there is an open neighbourhood `V` of `x` such that
-every point `y ≠ f x` close enough to `f x` has exactly `e` preimages in `V`. -/
+/-- *The exponent counts preimages.* If {lean}`f` is locally the {lean}`e`-th power map at
+{lean}`x`, then inside any neighbourhood {lean}`N` of {lean}`x` there is an open neighbourhood $`V`
+of {lean}`x` such that every point $`y \ne f x` close enough to {lean}`f x` has exactly {lean}`e`
+preimages in $`V`. -/
 theorem exists_ncard_inter_preimage_eq (h : IsLocalPowerAt f x e) {N : Set X} (hN : N ∈ 𝓝 x) :
     ∃ V ⊆ N, IsOpen V ∧ x ∈ V ∧ ∀ᶠ y in 𝓝[≠] f x, (V ∩ f ⁻¹' {y}).ncard = e := by
   classical
@@ -175,8 +184,8 @@ theorem exists_ncard_inter_preimage_eq (h : IsLocalPowerAt f x e) {N : Set X} (h
   rw [← hinj.ncard_image, himage, Set.ncard_coe_finset,
     (Complex.isPrimitiveRoot_exp e he).card_nthRootsFinset_of_pow_eq hα hψy]
 
-/-- **The exponent of a local power map is unique**: two pairs of charts exhibiting `f` near `x` as
-`w ↦ w ^ e` and as `w ↦ w ^ e'` have `e = e'`. -/
+/-- *The exponent of a local power map is unique*: two pairs of charts exhibiting {lean}`f` near
+{lean}`x` as $`w \mapsto w^e` and as {lean}`fun (w : ℂ) ↦ w ^ e'` have $`e = e'`. -/
 theorem unique {e' : ℕ} (h : IsLocalPowerAt f x e) (h' : IsLocalPowerAt f x e') : e = e' := by
   suffices key : ∀ {e e' : ℕ}, IsLocalPowerAt f x e → IsLocalPowerAt f x e' → e ≤ e' from
     (key h h').antisymm (key h' h)
@@ -189,9 +198,10 @@ theorem unique {e' : ℕ} (h : IsLocalPowerAt f x e) (h' : IsLocalPowerAt f x e'
   exact Set.ncard_le_ncard (inter_subset_inter_left _ hVV')
     (Set.finite_of_ncard_ne_zero (hy' ▸ h'.ne_zero))
 
-/-- **A local power map is unbranched exactly where it is locally injective**: the exponent is `1`
-exactly when `f` is injective on some neighbourhood of `x`. So the points with exponent `> 1` are
-the branch points in the classical sense, those near which `f` is injective on no neighbourhood. -/
+/-- *A local power map is unbranched exactly where it is locally injective*: the exponent is $`1`
+exactly when {lean}`f` is injective on some neighbourhood of {lean}`x`. So the points with exponent
+$`> 1` are the branch points in the classical sense, those near which {lean}`f` is injective on no
+neighbourhood. -/
 theorem eq_one_iff_exists_injOn (h : IsLocalPowerAt f x e) : e = 1 ↔ ∃ U ∈ 𝓝 x, InjOn f U := by
   constructor
   · rintro rfl
@@ -226,8 +236,8 @@ end TauCeti
 
 open TauCeti
 
-/-- **A local homeomorphism is locally the first power map** at every point of `s` whose image
-lies in the source of some chart `ψ` of the target. -/
+/-- *A local homeomorphism is locally the first power map* at every point of {lean}`s` whose image
+lies in the source of some chart {lean}`ψ` of the target. -/
 theorem IsLocalHomeomorphOn.isLocalPowerAt_one {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} {s : Set X} {x : X} (hf : IsLocalHomeomorphOn f s)
     (hx : x ∈ s) {ψ : OpenPartialHomeomorph Y ℂ} (hψ : f x ∈ ψ.source) :
@@ -242,7 +252,7 @@ theorem IsLocalHomeomorphOn.isLocalPowerAt_one {X Y : Type*} [TopologicalSpace X
   rw [OpenPartialHomeomorph.coe_trans_symm, Function.comp_apply, φ.right_inv hw.2,
     τ.right_inv hw.1, pow_one]
 
-/-- **The identity is locally the first power map** at every point in the source of some chart. -/
+/-- *The identity is locally the first power map* at every point in the source of some chart. -/
 theorem TauCeti.isLocalPowerAt_id {X : Type*} [TopologicalSpace X] {x : X}
     {ψ : OpenPartialHomeomorph X ℂ} (hx : x ∈ ψ.source) : IsLocalPowerAt (id : X → X) x 1 :=
   (Homeomorph.refl X).isLocalHomeomorph.isLocalHomeomorphOn.isLocalPowerAt_one (s := univ)

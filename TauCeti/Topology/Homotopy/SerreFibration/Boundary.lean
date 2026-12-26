@@ -10,81 +10,89 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 public import TauCeti.Topology.Homotopy.SerreFibration.RelativeCube
 public import TauCeti.Topology.Homotopy.SerreFibration.Exact
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-face boundary map of a Serre fibration
 
-Let `p : E ⟶ B` be a Serre fibration, `b` a point of `B` and `e` a point of the fibre
-`F = p⁻¹(b)`. This file constructs the boundary map
+Let $`p : E \longrightarrow B` be a Serre fibration, $`b` a point of $`B` and $`e` a point of the
+fibre $`F = p^{-1}(b)`. This file constructs the boundary map
 
-`∂ : π_{n+1}(B, b) → π_n(F, e)`
+$`\partial : \pi_{n+1}(B, b) \to \pi_n(F, e)`
 
-of the long exact homotopy sequence of `p`, directly by cube lifting.
+of the long exact homotopy sequence of $`p`, directly by cube lifting.
 
-The group `π_{n+1}(B, b)` is Mathlib's `HomotopyGroup (Option N) B b`, where `n` is the cardinality
-of the finite index type `N`; its cube `I^(Option N)` is the cube `I × I^N` with the coordinate
-`none` as the distinguished first direction (`TauCeti.piOptionEquivProdHomeomorph`). A
-generalized loop `γ` of `B` at `b` is thus a map `I × I^N → B` sending the whole boundary to `b`.
-A **cube lift** of `γ` (`TopCat.Hom.IsCubeLift`) is a map `G : I × I^N → E` over `γ` that is
-constantly `e` on the face `{1} × I^N` and on the sides `I × ∂I^N`. Its remaining face
-`{0} × I^N` lies over `b`, so it is a generalized loop of the fibre at `e`
-(`TopCat.Hom.IsCubeLift.face`). This is the convention of relative homotopy groups
-(`TauCeti.RelGenLoop`), where the face `{0} × I^N` is the free one: a cube lift is a relative cube
-of the pair `(E, F)` lying over `γ`, and its face is the image of that relative cube under the
-boundary map of the pair. The name `fibrationBoundaryAtZero` records this convention;
-`fibrationBoundary` in `SerreFibration.Exact` instead uses the face at time one.
+The group $`\pi_{n+1}(B, b)` is Mathlib's {name}`HomotopyGroup` indexed by
+$`\operatorname{Option}(N)` of $`B` at $`b`, where $`n` is the cardinality of the finite index type
+$`N`; its cube $`I^{\operatorname{Option}(N)}` is the cube $`I \times I^N` with the coordinate
+{name}`none` as the distinguished first direction ({name}`TauCeti.piOptionEquivProdHomeomorph`). A
+generalized loop $`\gamma` of $`B` at $`b` is thus a map $`I \times I^N \to B` sending the whole
+boundary to $`b`. A *cube lift* of $`\gamma` ({forward}`TopCat.Hom.IsCubeLift`) is a map
+$`G : I \times I^N \to E` over $`\gamma` that is constantly $`e` on the face $`\{1\} \times I^N` and
+on the sides $`I \times \partial I^N`. Its remaining face $`\{0\} \times I^N` lies over $`b`, so it
+is a generalized loop of the fibre at $`e` ({forward}`TopCat.Hom.IsCubeLift.face`). This is the
+convention of relative homotopy groups ({name}`TauCeti.RelGenLoop`), where the face
+$`\{0\} \times I^N` is the free one: a cube lift is a relative cube of the pair $`(E, F)` lying over
+$`\gamma`, and its face is the image of that relative cube under the boundary map of the pair. The
+name {forward (full := TauCeti.TopCat.fibrationBoundaryAtZero)}`fibrationBoundaryAtZero` records
+this convention; {forward_lean (ns := TauCeti.TopCat)}`fibrationBoundary` in
+{module}`TauCeti.Topology.Homotopy.SerreFibration.Exact` instead uses the face at time one.
 
 Cube lifts exist by the relative cube lifting property of Serre fibrations
-(`TauCeti.TopCat.exists_isCubeLift`), and the homotopy class of the face is independent of the
-chosen lift and of the representative `γ` of its homotopy class: given lifts `G₀`, `G₁` of
-homotopic loops `γ₀`, `γ₁`, a further relative cube lift of the homotopy, prescribed to be `G₀`
-and `G₁` on the two ends (`TauCeti.TopCat.exists_lift_homotopy_of_mem_serreFibrations`), restricts
-on its free face to a homotopy between the faces of `G₀` and `G₁`
-(`TopCat.Hom.IsCubeLift.homotopic_face`). This defines the boundary map
-`TauCeti.TopCat.fibrationBoundaryAtZero`, characterized by `∂[γ] = [face of G]` for every cube lift
-`G`
-of `γ` (`TauCeti.TopCat.fibrationBoundaryAtZero_mk`).
+({forward}`TauCeti.TopCat.exists_isCubeLift`), and the homotopy class of the face is independent of
+the chosen lift and of the representative $`\gamma` of its homotopy class: given lifts $`G_0`,
+$`G_1` of homotopic loops $`\gamma_0`, $`\gamma_1`, a further relative cube lift of the homotopy,
+prescribed to be $`G_0` and $`G_1` on the two ends
+({name}`TauCeti.TopCat.exists_lift_homotopy_of_mem_serreFibrations`), restricts on its free face to
+a homotopy between the faces of $`G_0` and $`G_1` ({forward}`TopCat.Hom.IsCubeLift.homotopic_face`).
+This defines the boundary map {forward}`TauCeti.TopCat.fibrationBoundaryAtZero`, characterized by
+$`\partial[\gamma] = [\operatorname{face}(of, G)]` for every cube lift $`G` of $`\gamma`
+({forward}`TauCeti.TopCat.fibrationBoundaryAtZero_mk`).
 
-Concatenating two cube lifts along a direction of `I^N` gives a cube lift of the concatenated
-loop whose face is the concatenation of the faces (`TopCat.Hom.IsCubeLift.exists_transAt`): as
-relative cubes of the pair `(E, F)`, this is `TauCeti.RelGenLoop.boundary_transAt`. Hence
-in positive dimensions `∂` is a group homomorphism (`TauCeti.TopCat.fibrationBoundaryAtZeroHom`),
-for
-Mathlib's group structures `HomotopyGroup.mul_spec`. The boundary map is natural for maps of
-fibrations, that is, for commutative squares (`TauCeti.TopCat.fibrationBoundaryAtZero_map`), and the
-two composites `π_{n+1}(E, e) → π_{n+1}(B, b) → π_n(F, e)` and
-`π_{n+1}(B, b) → π_n(F, e) → π_n(E, e)` are trivial
-(`TauCeti.TopCat.fibrationBoundaryAtZero_map_hom`,
-`TauCeti.TopCat.map_fiberι_fibrationBoundaryAtZero`).
+Concatenating two cube lifts along a direction of $`I^N` gives a cube lift of the concatenated loop
+whose face is the concatenation of the faces ({forward}`TopCat.Hom.IsCubeLift.exists_transAt`): as
+relative cubes of the pair $`(E, F)`, this is {name}`TauCeti.RelGenLoop.boundary_transAt`. Hence in
+positive dimensions $`\partial` is a group homomorphism
+({forward}`TauCeti.TopCat.fibrationBoundaryAtZeroHom`), for Mathlib's group structures
+{name}`HomotopyGroup.mul_spec`. The boundary map is natural for maps of fibrations, that is, for
+commutative squares ({forward}`TauCeti.TopCat.fibrationBoundaryAtZero_map`), and the two composites
+$`\pi_{n+1}(E, e) \to \pi_{n+1}(B, b) \to \pi_n(F, e)` and
+$`\pi_{n+1}(B, b) \to \pi_n(F, e) \to \pi_n(E, e)` are trivial
+({forward}`TauCeti.TopCat.fibrationBoundaryAtZero_map_hom`,
+{forward}`TauCeti.TopCat.map_fiberι_fibrationBoundaryAtZero`).
 
-No group structure or exactness is needed for the construction, so `N` may be empty: then `∂`
-maps `π_1(B, b)` to the set `π_0(F, e)` of path components of the fibre.
+No group structure or exactness is needed for the construction, so $`N` may be empty: then
+$`\partial` maps $`\pi_1(B, b)` to the set $`\pi_0(F, e)` of path components of the fibre.
 
 ## Main definitions
 
-* `TopCat.Hom.IsCubeLift`: a lift of a generalized loop of the base that is constant on the face
-  `{1} × I^N` and on the sides of the cube.
-* `TopCat.Hom.IsCubeLift.face`: its free face, a generalized loop of the fibre.
-* `TopCat.Hom.IsCubeLift.toRelGenLoop`: a cube lift as a relative cube of the pair `(E, F)`.
-* `TauCeti.TopCat.fibrationBoundaryAtZero`: the boundary map `π_{n+1}(B, b) → π_n(F, e)`.
-* `TauCeti.TopCat.fibrationBoundaryAtZeroHom`: the boundary map as a group homomorphism, in positive
-  dimensions.
+* {forward}`TopCat.Hom.IsCubeLift`: a lift of a generalized loop of the base that is constant on the
+  face $`\{1\} \times I^N` and on the sides of the cube.
+* {forward}`TopCat.Hom.IsCubeLift.face`: its free face, a generalized loop of the fibre.
+* {forward}`TopCat.Hom.IsCubeLift.toRelGenLoop`: a cube lift as a relative cube of the pair
+  $`(E, F)`.
+* {forward}`TauCeti.TopCat.fibrationBoundaryAtZero`: the boundary map
+  $`\pi_{n+1}(B, b) \to \pi_n(F, e)`.
+* {forward}`TauCeti.TopCat.fibrationBoundaryAtZeroHom`: the boundary map as a group homomorphism, in
+  positive dimensions.
 
 ## Main results
 
-* `TauCeti.TopCat.exists_isCubeLift`: every generalized loop of the base has a cube lift.
-* `TopCat.Hom.IsCubeLift.homotopic_face`: lifts of homotopic loops have homotopic faces.
-* `TauCeti.TopCat.fibrationBoundaryAtZero_mk`: `∂[γ]` is the class of the face of any cube lift of
-  `γ`.
-* `TauCeti.TopCat.fibrationBoundaryAtZero_mul`: `∂` is multiplicative.
-* `TauCeti.TopCat.fibrationBoundaryAtZero_map`: naturality for maps of fibrations.
-* `TauCeti.TopCat.fibrationBoundaryAtZero_map_hom`,
-`TauCeti.TopCat.map_fiberι_fibrationBoundaryAtZero`:
-  the composites with the maps induced by `p` and by the fibre inclusion are trivial.
+* {forward}`TauCeti.TopCat.exists_isCubeLift`: every generalized loop of the base has a cube lift.
+* {forward}`TopCat.Hom.IsCubeLift.homotopic_face`: lifts of homotopic loops have homotopic faces.
+* {forward}`TauCeti.TopCat.fibrationBoundaryAtZero_mk`: $`\partial[\gamma]` is the class of the face
+  of any cube lift of $`\gamma`.
+* {forward}`TauCeti.TopCat.fibrationBoundaryAtZero_mul`: $`\partial` is multiplicative.
+* {forward}`TauCeti.TopCat.fibrationBoundaryAtZero_map`: naturality for maps of fibrations.
+* {forward}`TauCeti.TopCat.fibrationBoundaryAtZero_map_hom`,
+{forward}`TauCeti.TopCat.map_fiberι_fibrationBoundaryAtZero`:
+  the composites with the maps induced by $`p` and by the fibre inclusion are trivial.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.2, Theorem 4.41 and the long exact sequence of a
+* A. Hatcher, _Algebraic Topology_, Section 4.2, Theorem 4.41 and the long exact sequence of a
   fibration following it.
 -/
 
@@ -99,16 +107,18 @@ namespace TopCat.Hom
 
 variable {E B : TopCat.{u}} (p : E ⟶ B) {b : B} (e : p.fiber b) {N : Type v}
 
-/-- A **cube lift** of a generalized loop `γ` of `B` at `b`, along `p` and at the point `e` of
-the fibre over `b`: a map `G : I × I^N → E` lying over `γ`, read on `I × I^N` through
-`TauCeti.piOptionEquivProdHomeomorph`, that is constantly `e` on the face `{1} × I^N` and on the
-sides `I × ∂I^N`. The remaining face `{0} × I^N` then lies in the fibre
-(`TopCat.Hom.IsCubeLift.face`). -/
+/-- A *cube lift* of a generalized loop {lean}`γ` of {lean}`B` at {lean}`b`, along {lean}`p` and at
+the point {lean}`e` of the fibre over {lean}`b`: a map $`G : I \times I^N \to E` lying over
+{lean}`γ`, read on $`I \times I^N` through {name}`TauCeti.piOptionEquivProdHomeomorph`, that is
+constantly {lean}`e` on the face $`\{1\} \times I^N` and on the sides $`I \times \partial I^N`. The
+remaining face $`\{0\} \times I^N` then lies in the fibre ({forward}`TopCat.Hom.IsCubeLift.face`).
+-/
 structure IsCubeLift (γ : Ω^ (Option N) B b) (G : C(I × (I^N), E)) : Prop where
   /-- A cube lift lies over the generalized loop. -/
   map_apply (y : I × (I^N)) :
     p (G y) = γ ((TauCeti.piOptionEquivProdHomeomorph fun _ : Option N ↦ I).symm y)
-  /-- A cube lift is constantly `e` on the face `{1} × I^N` and on the sides `I × ∂I^N`. -/
+  /-- A cube lift is constantly {lean}`e` on the face $`\{1\} \times I^N` and on the sides
+  $`I \times \partial I^N`. -/
   apply_eq (s : I) (t : I^N) (h : s = 1 ∨ t ∈ Cube.boundary N) : G (s, t) = e.val
 
 variable {p e}
@@ -117,13 +127,14 @@ namespace IsCubeLift
 
 variable {γ : Ω^ (Option N) B b} {G : C(I × (I^N), E)}
 
-/-- The face `{0} × I^N` of a cube lift lies in the fibre. -/
+/-- The face $`\{0\} \times I^N` of a cube lift lies in the fibre. -/
 theorem apply_zero_mem (hG : p.IsCubeLift e γ G) (t : I^N) : G (0, t) ∈ p ⁻¹' {b} := by
   rw [mem_preimage, mem_singleton_iff, hG.map_apply]
   exact γ.property _ (TauCeti.piOptionEquivProdHomeomorph_symm_mem_boundary
     (TauCeti.Cube.mk_zero_mem_prodBoundary t))
 
-/-- The free face `{0} × I^N` of a cube lift, a generalized loop of the fibre at `e`. -/
+/-- The free face $`\{0\} \times I^N` of a cube lift, a generalized loop of the fibre at {lean}`e`.
+-/
 def face (hG : p.IsCubeLift e γ G) : Ω^ N (p.fiber b) e :=
   ⟨⟨fun t ↦ ⟨G (0, t), hG.apply_zero_mem t⟩,
       (G.continuous.comp (Continuous.prodMk_right 0)).subtype_mk _⟩,
@@ -133,7 +144,8 @@ def face (hG : p.IsCubeLift e γ G) : Ω^ N (p.fiber b) e :=
 theorem coe_face_apply (hG : p.IsCubeLift e γ G) (t : I^N) : (hG.face t : E) = G (0, t) :=
   (rfl)
 
-/-- A cube lift, as a relative cube (`TauCeti.RelGenLoop`) of the based pair `(E, p⁻¹(b), e)`. -/
+/-- A cube lift, as a relative cube ({name}`TauCeti.RelGenLoop`) of the based pair
+$`(E, p^{-1}(b), e)`. -/
 def toRelGenLoop (hG : p.IsCubeLift e γ G) :
     TauCeti.RelGenLoop N ⟨TopPair.ofSubset (p ⁻¹' {b}), e⟩ :=
   ⟨G, TauCeti.RelGenLoop.mem_iff.2 ⟨fun t ↦ ⟨⟨_, hG.apply_zero_mem t⟩, rfl⟩, hG.apply_eq⟩⟩
@@ -147,7 +159,7 @@ theorem boundary_toRelGenLoop (hG : p.IsCubeLift e γ G) :
 end IsCubeLift
 
 variable (p e) in
-/-- The constant map at `e` is a cube lift of the constant generalized loop. -/
+/-- The constant map at {lean}`e` is a cube lift of the constant generalized loop. -/
 theorem isCubeLift_const :
     p.IsCubeLift e (GenLoop.const : Ω^ (Option N) B b) (ContinuousMap.const _ e.val) where
   map_apply _ := p.apply_coe_fiber b e
@@ -159,8 +171,8 @@ theorem face_isCubeLift_const :
     (isCubeLift_const p e (N := N)).face = GenLoop.const :=
   GenLoop.ext _ _ fun _ ↦ rfl
 
-/-- A generalized loop of the total space at `e`, read on `I × I^N`, is a cube lift of its image
-under `p`, and its face is constant. -/
+/-- A generalized loop of the total space at {lean}`e`, read on $`I \times I^N`, is a cube lift of
+its image under {lean}`p`, and its face is constant. -/
 theorem isCubeLift_genLoopMap (δ : Ω^ (Option N) E e.val) :
     p.IsCubeLift e (GenLoop.map p.hom (p.apply_coe_fiber b e) δ)
       ((δ : C(I^(Option N), E)).comp
@@ -211,7 +223,7 @@ namespace TauCeti.TopCat
 
 variable {E B : TopCat.{u}} {p : E ⟶ B} {b : B} {e : p.fiber b} {N : Type v}
 
-/-- **Cube lifts exist.** Every generalized loop of the base of a Serre fibration has a cube lift
+/-- *Cube lifts exist.* Every generalized loop of the base of a Serre fibration has a cube lift
 at every point of the fibre. -/
 theorem exists_isCubeLift [Finite N] (hp : serreFibrations p) (e : p.fiber b)
     (γ : Ω^ (Option N) B b) : ∃ G, p.IsCubeLift e γ G := by
@@ -239,9 +251,10 @@ variable {E B : TopCat.{u}} {p : E ⟶ B} {b : B} {e : p.fiber b} {N : Type v}
 
 variable {γ₀ γ₁ : Ω^ (Option N) B b} {G₀ G₁ : C(I × (I^N), E)}
 
-/-- **Lifts of homotopic loops have homotopic faces.** If `γ₀` and `γ₁` are homotopic
-generalized loops of the base of a Serre fibration, the faces of any cube lifts `G₀` of `γ₀` and
-`G₁` of `γ₁` at the same point of the fibre are homotopic generalized loops of the fibre. -/
+/-- *Lifts of homotopic loops have homotopic faces.* If {lean}`γ₀` and {lean}`γ₁` are homotopic
+generalized loops of the base of a Serre fibration, the faces of any cube lifts {lean}`G₀` of
+{lean}`γ₀` and {lean}`G₁` of {lean}`γ₁` at the same point of the fibre are homotopic generalized
+loops of the fibre. -/
 theorem homotopic_face [Finite N] (hp : TauCeti.TopCat.serreFibrations p)
     (hG₀ : p.IsCubeLift e γ₀ G₀) (hG₁ : p.IsCubeLift e γ₁ G₁) (h : GenLoop.Homotopic γ₀ γ₁) :
     GenLoop.Homotopic hG₀.face hG₁.face := by
@@ -267,9 +280,9 @@ theorem homotopic_face [Finite N] (hp : TauCeti.TopCat.serreFibrations p)
            prop' := fun r t ht ↦ Subtype.ext ((hLe r 0 t (.inr ht)).trans
              ((coe_face_apply hG₀ t).trans (hG₀.apply_eq 0 t (.inr ht))).symm) }⟩
 
-/-- **Concatenation of cube lifts.** Two cube lifts of `γ₁` and `γ₂`, run one after the other in
-the `j`-th direction of `I^N`, form a cube lift of the concatenation of `γ₁` and `γ₂` in that
-direction, whose face is the concatenation of the faces. -/
+/-- *Concatenation of cube lifts.* Two cube lifts of {lean}`γ₁` and {lean}`γ₂`, run one after the
+other in the {lean}`j`-th direction of $`I^N`, form a cube lift of the concatenation of {lean}`γ₁`
+and {lean}`γ₂` in that direction, whose face is the concatenation of the faces. -/
 theorem exists_transAt [DecidableEq N] (j : N) {γ₁ γ₂ : Ω^ (Option N) B b}
     {G₁ G₂ : C(I × (I^N), E)} (hG₁ : p.IsCubeLift e γ₁ G₁) (hG₂ : p.IsCubeLift e γ₂ G₂) :
     ∃ (G : C(I × (I^N), E)) (hG : p.IsCubeLift e (GenLoop.transAt (some j) γ₁ γ₂) G),
@@ -304,9 +317,10 @@ namespace TauCeti.TopCat
 
 variable {E B : TopCat.{u}} {p : E ⟶ B} {b : B} {N : Type v} [Finite N]
 
-/-- **The boundary map of a Serre fibration** `∂ : π_{n+1}(B, b) → π_n(F, e)`, for the fibre
-`F = p⁻¹(b)` and a point `e` of it: the class of a generalized loop `γ` of `B` at `b` goes to the
-class of the face of a cube lift of `γ` at `e` (`TauCeti.TopCat.fibrationBoundaryAtZero_mk`). -/
+/-- *The boundary map of a Serre fibration* $`\partial : \pi_{n+1}(B, b) \to \pi_n(F, e)`, for the
+fibre $`F = p^{-1}(b)` and a point {lean}`e` of it: the class of a generalized loop $`\gamma` of
+{lean}`B` at {lean}`b` goes to the class of the face of a cube lift of $`\gamma` at {lean}`e`
+({forward}`TauCeti.TopCat.fibrationBoundaryAtZero_mk`). -/
 def fibrationBoundaryAtZero (hp : serreFibrations p) (e : p.fiber b) :
     HomotopyGroup (Option N) B b → HomotopyGroup N (p.fiber b) e :=
   Quotient.lift (fun γ ↦ ⟦(exists_isCubeLift hp e γ).choose_spec.face⟧) fun _ _ h ↦
@@ -327,8 +341,8 @@ theorem fibrationBoundaryAtZero_mk_const (hp : serreFibrations p) (e : p.fiber b
     fibrationBoundaryAtZero hp e ⟦(GenLoop.const : Ω^ (Option N) B b)⟧ = ⟦GenLoop.const⟧ := by
   rw [fibrationBoundaryAtZero_mk hp (p.isCubeLift_const e), _root_.TopCat.Hom.face_isCubeLift_const]
 
-/-- The composite `π_{n+1}(E, e) → π_{n+1}(B, b) → π_n(F, e)` of the map induced by `p` and the
-boundary map is trivial. -/
+/-- The composite $`\pi_{n+1}(E, e) \to \pi_{n+1}(B, b) \to \pi_n(F, e)` of the map induced by
+{lean}`p` and the boundary map is trivial. -/
 @[simp]
 theorem fibrationBoundaryAtZero_map_hom (hp : serreFibrations p) (e : p.fiber b)
     (a : HomotopyGroup (Option N) E e.val) :
@@ -340,8 +354,8 @@ theorem fibrationBoundaryAtZero_map_hom (hp : serreFibrations p) (e : p.fiber b)
       fibrationBoundaryAtZero_mk hp (_root_.TopCat.Hom.isCubeLift_genLoopMap δ),
       _root_.TopCat.Hom.face_isCubeLift_genLoopMap]
 
-/-- The composite `π_{n+1}(B, b) → π_n(F, e) → π_n(E, e)` of the boundary map and the map induced
-by the inclusion of the fibre is trivial. -/
+/-- The composite $`\pi_{n+1}(B, b) \to \pi_n(F, e) \to \pi_n(E, e)` of the boundary map and the map
+induced by the inclusion of the fibre is trivial. -/
 @[simp]
 theorem map_fiberι_fibrationBoundaryAtZero (hp : serreFibrations p) (e : p.fiber b)
     (a : HomotopyGroup (Option N) B b) :
@@ -360,8 +374,8 @@ theorem map_fiberι_fibrationBoundaryAtZero (hp : serreFibrations p) (e : p.fibe
     rw [fibrationBoundaryAtZero_mk hp hG, HomotopyGroup.map_mk, ← hG.boundary_toRelGenLoop, hι]
     exact Quotient.sound (RelGenLoop.homotopic_map_boundary_const R)
 
-/-- **Naturality of the boundary map** for a map of Serre fibrations, that is, a commutative
-square from `p` to `p'`. -/
+/-- *Naturality of the boundary map* for a map of Serre fibrations, that is, a commutative
+square from {lean}`p` to {lean}`p'`. -/
 theorem fibrationBoundaryAtZero_map {E' B' : TopCat.{u}} {p' : E' ⟶ B'} {f : E ⟶ E'} {g : B ⟶ B'}
     (hp : serreFibrations p) (hp' : serreFibrations p') (sq : CommSq f p p' g) (e : p.fiber b)
     (a : HomotopyGroup (Option N) B b) :
@@ -374,7 +388,7 @@ theorem fibrationBoundaryAtZero_map {E' B' : TopCat.{u}} {p' : E' ⟶ B'} {f : E
     fibrationBoundaryAtZero_mk hp hG,
       HomotopyGroup.map_mk, hG.face_comp sq]
 
-/-- **The boundary map is multiplicative** in positive dimensions. -/
+/-- *The boundary map is multiplicative* in positive dimensions. -/
 theorem fibrationBoundaryAtZero_mul [DecidableEq N] [Nonempty N] (hp : serreFibrations p)
     (e : p.fiber b) (a₁ a₂ : HomotopyGroup (Option N) B b) :
     fibrationBoundaryAtZero hp e (a₁ * a₂) =
@@ -396,7 +410,7 @@ theorem fibrationBoundaryAtZero_one [DecidableEq N] [Nonempty N] (hp : serreFibr
   rw [_root_.HomotopyGroup.one_def, fibrationBoundaryAtZero_mk_const,
     ← _root_.HomotopyGroup.one_def]
 
-/-- **The boundary map of a Serre fibration** `π_{n+1}(B, b) →* π_n(F, e)` as a group
+/-- *The boundary map of a Serre fibration* $`\pi_{n+1}(B, b) \to \pi_n(F, e)` as a group
 homomorphism, in positive dimensions. -/
 def fibrationBoundaryAtZeroHom [DecidableEq N] [Nonempty N]
     (hp : serreFibrations p) (e : p.fiber b) :

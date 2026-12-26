@@ -8,48 +8,56 @@ module
 public import TauCeti.Topology.Homotopy.Extension.Proper.Prod
 public import TauCeti.Topology.Homotopy.Proper
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A proper cofibration which is a proper homotopy equivalence is a proper strong deformation retract
 
-Let `A ⊆ X` have the proper homotopy extension property. If the subspace inclusion `A → X` is a
-proper homotopy equivalence (`ContinuousMap.HasProperHomotopyInverse`), then `A` is closed and is a
-*proper strong deformation retract* of `X`: there is a proper retraction `r : C(X, A)` together
-with a proper homotopy
-`H : (ContinuousMap.id X).HomotopyRel ((ContinuousMap.subtypeVal A).comp r) A` from the identity of
-`X` to `r` followed by the inclusion, fixing every point of `A` at all times and jointly proper on
-`I × X` (`TauCeti.properStrongDeformationRetract_of_inverse`). Conversely, any closed subset
-admitting such a proper strong deformation retraction includes as a proper homotopy equivalence
-(`TauCeti.HasProperHomotopyExtensionProperty.hasProperHomotopyInverse_subtypeVal_iff`).
+Let $`A \subseteq X` have the proper homotopy extension property. If the subspace inclusion
+$`A \to X` is a proper homotopy equivalence ({name}`ContinuousMap.HasProperHomotopyInverse`), then
+$`A` is closed and is a _proper strong deformation retract_ of $`X`: there is a proper retraction
+$`r : C(X, A)` together with a proper homotopy
+$`H : \operatorname{id}_X \simeq \operatorname{subtypeVal}_A \circ r \ \operatorname{rel} A` from
+the identity of $`X` to $`r` followed by the inclusion, fixing every point of $`A` at all times and
+jointly proper on $`I \times X` ({forward}`TauCeti.properStrongDeformationRetract_of_inverse`).
+Conversely, any closed subset admitting such a proper strong deformation retraction includes as a
+proper homotopy equivalence
+({forward}`TauCeti.HasProperHomotopyExtensionProperty.hasProperHomotopyInverse_subtypeVal_iff`).
 
 This is the form in which proper cofibrations upgrade proper homotopy equivalences to proper
 deformations, paralleling
-`TauCeti.HasHomotopyExtensionProperty.exists_strong_deformation_retraction` in the ordinary homotopy
-category: when `f : X → Y` is a proper homotopy equivalence, the inclusion of `X` into the mapping
-cylinder of `f` has the proper homotopy extension property and has a proper homotopy inverse, so `X`
-is a proper strong deformation retract of the mapping cylinder.
+{name (scope := "TauCeti.Topology.Homotopy.Extension.DeformationRetract")}`TauCeti.HasHomotopyExtensionProperty.exists_strong_deformation_retraction`
+in the ordinary homotopy category: when $`f : X \to Y` is a proper homotopy equivalence, the
+inclusion of $`X` into the mapping cylinder of $`f` has the proper homotopy extension property and
+has a proper homotopy inverse, so $`X` is a proper strong deformation retract of the mapping
+cylinder.
 
-No Hausdorff or local compactness assumption on `X` is needed: properness of `Subtype.val : A → X`
-is equivalent to `IsClosed A` (`TauCeti.isProperMap_subtypeVal_iff`).
+No Hausdorff or local compactness assumption on $`X` is needed: properness of the inclusion
+{name}`Subtype.val` $`: A \to X` is equivalent to $`A` being closed
+({name}`TauCeti.isProperMap_subtypeVal_iff`).
 
 ## Main declarations
 
-* `TauCeti.HasProperHomotopyExtensionProperty.exists_proper_retraction_homotopic`: a proper
-  homotopy left inverse of `A ↪ X` is properly homotopic to a proper retraction `r : C(X, A)`.
-* `TauCeti.HasProperHomotopyExtensionProperty.exists_homotopyRel_isProperMap_of_retraction`: a
-  retraction onto a proper cofibration `A` whose composite with the inclusion is properly homotopic
-  to `id_X` admits a proper homotopy relative to `A` from `id_X`.
-* `TauCeti.properStrongDeformationRetract_of_inverse`: **rectification of a proper homotopy inverse
-  of `A ↪ X` to a proper strong deformation retraction.**
-* `TauCeti.HasProperHomotopyExtensionProperty.hasProperHomotopyInverse_subtypeVal_iff`: for a
-  subset with the proper homotopy extension property, the inclusion `A ↪ X` is a proper homotopy
-  equivalence if and only if `A` is closed and is a proper strong deformation retract of `X`.
+* {forward}`TauCeti.HasProperHomotopyExtensionProperty.exists_proper_retraction_homotopic`: a proper
+  homotopy left inverse of $`A \hookrightarrow X` is properly homotopic to a proper retraction
+  $`r : C(X, A)`.
+* {forward}`TauCeti.HasProperHomotopyExtensionProperty.exists_homotopyRel_isProperMap_of_retraction`:
+  a retraction onto a proper cofibration $`A` whose composite with the inclusion is properly
+  homotopic to $`id_X` admits a proper homotopy relative to $`A` from $`id_X`.
+* {forward}`TauCeti.properStrongDeformationRetract_of_inverse`: *rectification of a proper homotopy
+  inverse of $`A \hookrightarrow X` to a proper strong deformation retraction.*
+* {forward}`TauCeti.HasProperHomotopyExtensionProperty.hasProperHomotopyInverse_subtypeVal_iff`: for
+  a subset with the proper homotopy extension property, the inclusion $`A \hookrightarrow X` is a
+  proper homotopy equivalence if and only if $`A` is closed and is a proper strong deformation
+  retract of $`X`.
 
 ## References
 
-* F. T. Farrell, L. R. Taylor, J. B. Wagoner, *The Whitehead theorem in the proper category*,
+* F. T. Farrell, L. R. Taylor, J. B. Wagoner, _The Whitehead theorem in the proper category_,
   Compositio Math. 27 (1973), 1–23, §1 (Theorem 1.6).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0, Proposition 0.19.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0, Proposition 0.19.
 -/
 
 public section
@@ -62,9 +70,10 @@ namespace TauCeti
 
 variable {X : Type u} [TopologicalSpace X] {A : Set X}
 
-/-- A proper map `g : C(X, A)` whose restriction to `A` is properly homotopic to the identity of `A`
-is properly homotopic to a proper retraction `r : C(X, A)` onto `A`, provided `A` has the proper
-homotopy extension property. No closedness assumption on `A` is required here. -/
+/-- A proper map $`g : C(X, A)` whose restriction to {lean}`A` is properly homotopic to the identity
+of {lean}`A` is properly homotopic to a proper retraction $`r : C(X, A)` onto {lean}`A`, provided
+{lean}`A` has the proper homotopy extension property. No closedness assumption on {lean}`A` is
+required here. -/
 theorem HasProperHomotopyExtensionProperty.exists_proper_retraction_homotopic
     (hA : HasProperHomotopyExtensionProperty A) (g : C(X, A)) (hg : IsProperMap g)
     (H : (g.comp (subtypeVal A)).Homotopy (ContinuousMap.id A)) (hH : IsProperMap H) :
@@ -78,10 +87,11 @@ theorem HasProperHomotopyExtensionProperty.exists_proper_retraction_homotopic
     G'.symm, G'.isProperMap_symm hG₀p⟩
   simpa using hG₀_mem 1 a
 
-/-- A retraction `r : C(X, A)` onto a subset `A` with the proper homotopy extension property whose
-composite with the inclusion is properly homotopic to the identity of `X` admits a proper homotopy
-relative to `A` from the identity of `X` to `(subtypeVal A).comp r`. Both closedness of `A` and
-properness of `r` follow automatically from properness of `K`. -/
+/-- A retraction $`r : C(X, A)` onto a subset {lean}`A` with the proper homotopy extension property
+whose composite with the inclusion is properly homotopic to the identity of {lean}`X` admits a
+proper homotopy relative to {lean}`A` from the identity of {lean}`X` to
+{lean}`(subtypeVal A).comp r`. Both closedness of {lean}`A` and properness of {lean}`r` follow
+automatically from properness of {lean}`K`. -/
 theorem HasProperHomotopyExtensionProperty.exists_homotopyRel_isProperMap_of_retraction
     (hA : HasProperHomotopyExtensionProperty A) {r : C(X, A)} (hr : ∀ a : A, r a = a)
     (K : ((subtypeVal A).comp r).Homotopy (ContinuousMap.id X)) (hK : IsProperMap K) :
@@ -106,12 +116,14 @@ theorem HasProperHomotopyExtensionProperty.exists_homotopyRel_isProperMap_of_ret
   have hrx : ir x = x := by simp [ir, hr ⟨x, hx⟩]
   simp [G, F, hrx]
 
-/-- **A proper cofibration whose inclusion has a proper homotopy inverse is a proper strong
-deformation retract.** Given `A ⊆ X` with the proper homotopy extension property such that the
-subspace inclusion `A → X` is proper and admits a homotopy inverse `g : C(X, A)` with jointly
-proper homotopies `H : g ∘ incl ≃ id_A` on `I × A` and `K : incl ∘ g ≃ id_X` on `I × X`, there is
-a proper retraction `r : C(X, A)` together with a proper homotopy relative to `A` from `id_X` to
-`incl ∘ r`. Properness of `g` follows automatically from properness of `K`. -/
+/-- *A proper cofibration whose inclusion has a proper homotopy inverse is a proper strong
+deformation retract.* Given $`A \subseteq X` with the proper homotopy extension property such that
+the subspace inclusion $`A \to X` is proper and admits a homotopy inverse $`g : C(X, A)` with
+jointly proper homotopies $`H : g \circ \operatorname{incl} \simeq \operatorname{id}_A` on
+$`I \times A` and $`K : \operatorname{incl} \circ g \simeq \operatorname{id}_X` on $`I \times X`,
+there is a proper retraction $`r : C(X, A)` together with a proper homotopy relative to {lean}`A`
+from $`id_X` to $`\operatorname{incl} \circ r`. Properness of {lean}`g` follows automatically from
+properness of {lean}`K`. -/
 theorem properStrongDeformationRetract_of_inverse
     {X : Type u} [TopologicalSpace X]
     (A : Set X) (hA : HasProperHomotopyExtensionProperty A)
@@ -140,9 +152,9 @@ theorem properStrongDeformationRetract_of_inverse
   exact ⟨r, hrp, hr, hA.exists_homotopyRel_isProperMap_of_retraction hr
     (K₁.trans K) (K₁.isProperMap_trans hK₁ hK)⟩
 
-/-- **Characterization of proper strong deformation retracts among subsets with the proper homotopy
-extension property**: the inclusion `A ↪ X` has a proper homotopy inverse if and only if `A` is
-closed and admits a proper strong deformation retraction. -/
+/-- *Characterization of proper strong deformation retracts among subsets with the proper homotopy
+extension property*: the inclusion $`A \hookrightarrow X` has a proper homotopy inverse if and only
+if {lean}`A` is closed and admits a proper strong deformation retraction. -/
 theorem HasProperHomotopyExtensionProperty.hasProperHomotopyInverse_subtypeVal_iff
     (hA : HasProperHomotopyExtensionProperty A) :
     (subtypeVal A).HasProperHomotopyInverse ↔

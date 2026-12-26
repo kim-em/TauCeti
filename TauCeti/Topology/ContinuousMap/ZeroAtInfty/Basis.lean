@@ -8,21 +8,23 @@ module
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
 public import Mathlib.Analysis.Normed.Module.Bases
 
+set_option doc.verso true
+
 /-!
-# The coordinate basis of `c₀`
+# The coordinate basis of $`c_0`
 
-On a discrete index type `ι`, the unit coordinate vectors form an unconditional Schauder
-basis of `C₀(ι, 𝕜)`. The coordinates are evaluations, and each finite projection retains
-the selected coordinates and has norm at most one. These projections give finite-rank
-contractive approximations of the identity.
+On a discrete index type $`\iota`, the unit coordinate vectors form an unconditional Schauder basis
+of $`C_0(\iota, \mathbb{k})`. The coordinates are evaluations, and each finite projection retains
+the selected coordinates and has norm at most one. These projections give finite-rank contractive
+approximations of the identity.
 
-The construction uses `ZeroAtInftyContinuousMap.hasSum_smul_single_one`, the coordinate
+The construction uses {name}`ZeroAtInftyContinuousMap.hasSum_smul_single_one`, the coordinate
 expansion in the native space of continuous functions vanishing at infinity. No completeness
 or countability hypothesis is needed.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1.
 -/
 
 public section
@@ -34,7 +36,7 @@ namespace ZeroAtInftyContinuousMap
 variable {ι 𝕜 : Type*} [DecidableEq ι] [TopologicalSpace ι] [DiscreteTopology ι]
   [NontriviallyNormedField 𝕜]
 
-/-- The unit coordinate vectors are an unconditional Schauder basis of `c₀` on a discrete
+/-- The unit coordinate vectors are an unconditional Schauder basis of $`c_0` on a discrete
 index type. -/
 noncomputable def unconditionalBasis : UnconditionalSchauderBasis ι 𝕜 C₀(ι, 𝕜) where
   basis i := single i 1
@@ -60,7 +62,7 @@ theorem unconditionalBasis_proj_apply (s : Finset ι) (x : C₀(ι, 𝕜)) (i : 
   simpa only [unconditionalBasis_coord, evalCLM_apply, unconditionalBasis_apply,
     smul_single_one] using sum_single_apply x s i
 
-/-- All finite coordinate projections of `c₀` are contractions. -/
+/-- All finite coordinate projections of $`c_0` are contractions. -/
 theorem norm_unconditionalBasis_proj_le (s : Finset ι) :
     ‖(unconditionalBasis (𝕜 := 𝕜)).proj s‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ ?_

@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Topology.Bases
 public import TauCeti.Topology.Covering.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected coverings of second-countable spaces are second countable
 
-Let `p : E → X` be a covering map with `E` connected and `X` second countable. Then `E` is
+Let $`p : E \to X` be a covering map with $`E` connected and $`X` second countable. Then $`E` is
 second countable. No local connectedness, Hausdorff property or countability of the fibres is
-assumed: the countability of the fibres is a consequence (`IsCoveringMap.countable_fiber`).
+assumed: the countability of the fibres is a consequence ({forward}`IsCoveringMap.countable_fiber`).
 
-The proof is a chain argument. Countably many evenly covered open sets `U` cover `X`, and the
-sheets over them are open subsets of `E`, each homeomorphic to its base `U` and hence second
-countable. Two sheets over the same `U` are disjoint, so a given sheet meets only countably many
-sheets over each `U`: they cut out pairwise disjoint nonempty open subsets of a separable space.
+The proof is a chain argument. Countably many evenly covered open sets $`U` cover $`X`, and the
+sheets over them are open subsets of $`E`, each homeomorphic to its base $`U` and hence second
+countable. Two sheets over the same $`U` are disjoint, so a given sheet meets only countably many
+sheets over each $`U`: they cut out pairwise disjoint nonempty open subsets of a separable space.
 Thus every sheet has countably many neighbouring sheets, the sheets reachable from a fixed one by
-finite chains of overlapping sheets are countably many, and their union is open and closed in `E`.
-By connectedness it is all of `E`, a countable union of open second-countable subspaces
-(`TauCeti.secondCountableTopology_of_isOpen_cover`).
+finite chains of overlapping sheets are countably many, and their union is open and closed in $`E`.
+By connectedness it is all of $`E`, a countable union of open second-countable subspaces
+({name}`TauCeti.secondCountableTopology_of_isOpen_cover`).
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Proposition 4.40.
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.3.
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.3.
 -/
 
 public section
@@ -41,7 +44,7 @@ variable {E : Type*} [TopologicalSpace E]
 
 variable {X : Type*} [TopologicalSpace X] {p : E → X}
 
-/-- **Connected coverings of second-countable spaces are second countable.** The total space of
+/-- *Connected coverings of second-countable spaces are second countable.* The total space of
 a covering map with connected total space over a second-countable space is second countable. -/
 theorem _root_.IsCoveringMap.secondCountableTopology [SecondCountableTopology X]
     [PreconnectedSpace E] (hp : IsCoveringMap p) : SecondCountableTopology E := by

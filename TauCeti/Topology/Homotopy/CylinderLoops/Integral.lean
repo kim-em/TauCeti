@@ -8,16 +8,19 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.Topology.Homotopy.CylinderLoops
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.JointConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals along the converging loops of a cylinder
 
-If the loops `t ↦ u(s, t)` of a cylinder (`TauCeti.cylinderLoops`) converge in `C(I, M)` to a loop
-`γ'`, then for a continuous time-dependent function `H` on `M` the integrals
-`∫₀¹ H(t, u(s, t)) dt` converge to `∫₀¹ H(t, γ'(t)) dt`
-(`TauCeti.tendsto_intervalIntegral_of_tendsto_cylinderLoops`). Convergence in `C(I, M)` gives
-joint convergence of `u(s, t)` in `(s, t)`, to which
-`TauCeti.tendsto_intervalIntegral_comp_of_tendsto_prod` applies.
+If the loops $`t \mapsto u(s, t)` of a cylinder ({name}`TauCeti.cylinderLoops`) converge in
+$`C(I, M)` to a loop $`\gamma'`, then for a continuous time-dependent function $`H` on $`M` the
+integrals $`\int_0^1 H(t, u(s, t))\, dt` converge to $`\int_0^1 H(t, \gamma'(t))\, dt`
+({forward}`TauCeti.tendsto_intervalIntegral_of_tendsto_cylinderLoops`). Convergence in $`C(I, M)`
+gives joint convergence of $`u(s, t)` in $`(s, t)`, to which
+{name}`TauCeti.tendsto_intervalIntegral_comp_of_tendsto_prod` applies.
 -/
 
 public section
@@ -29,9 +32,10 @@ namespace TauCeti
 
 variable {M : Type*} [TopologicalSpace M] {u : ℝ × ℝ → M}
 
-/-- **The integrals along converging loops of a cylinder.** If the loops `t ↦ u(s, t)` of a
-cylinder converge in `C(I, M)` to a loop `γ'`, then for a continuous time-dependent Hamiltonian
-`H` the terms `∫₀¹ H(t, u(s, t)) dt` converge to `∫₀¹ H(t, γ'(t)) dt`. -/
+/-- *The integrals along converging loops of a cylinder.* If the loops $`t \mapsto u(s, t)` of a
+cylinder converge in $`C(I, M)` to a loop {lean}`γ'`, then for a continuous time-dependent
+Hamiltonian {lean}`H` the terms $`\int_0^1 H(t, u(s, t))\, dt` converge to
+$`\int_0^1 H(t, \gamma'(t))\, dt`. -/
 theorem tendsto_intervalIntegral_of_tendsto_cylinderLoops {H : ℝ → M → ℝ}
     (hH : Continuous (uncurry H)) (hu : Continuous u) {l : Filter ℝ} [l.IsCountablyGenerated]
     {x : M} {γ' : Path x x} (h : Tendsto (cylinderLoops u hu) l (𝓝 γ'.toContinuousMap)) :

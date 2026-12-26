@@ -10,29 +10,33 @@ public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Instances.AddCircle.Defs
 public import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed lifts of loops through coverings
 
 This file gives two criteria for the lift of a loop through a covering map to be closed.
 
-* **Ordered fibres.** A lift of a loop is closed if the initial fiber is finite and a continuous
-  height in a linearly ordered space with closed order separates points in each fiber along the
-  loop (`IsCoveringMap.apply_one_eq_apply_zero_of_injOn_fiber`). Distinct lifts never meet, so
+* *Ordered fibres.* A lift of a loop is closed if the initial fiber is finite and a continuous
+  height in a linearly ordered space with closed order separates points in each fiber along the loop
+  ({forward}`IsCoveringMap.apply_one_eq_apply_zero_of_injOn_fiber`). Distinct lifts never meet, so
   their heights keep their order. A strictly monotone self-map of a finite linear order fixes each
   point.
-* **Null-homotopic loops.** If a `T`-periodic map `ℝ → B` is a null-homotopic loop
-  `ℝ / Tℤ → B`, then every continuous lift of it through a covering map is `T`-periodic
-  (`IsCoveringMap.periodic_of_nullhomotopic`). Lift the null-homotopy, read on `ℝ`, starting at the
-  given lift: at its end it lifts a constant map, so it is constant, and for each `t` the lifted
-  paths through `t` and `t + T` lift the same path and agree at their ends, hence at their starts.
+* *Null-homotopic loops.* If a $`T`-periodic map $`\mathbb{R} \to B` is a null-homotopic loop
+  $`\mathbb{R} / T\mathbb{Z} \to B`, then every continuous lift of it through a covering map is
+  $`T`-periodic ({forward}`IsCoveringMap.periodic_of_nullhomotopic`). Lift the null-homotopy, read
+  on $`\mathbb{R}`, starting at the given lift: at its end it lifts a constant map, so it is
+  constant, and for each $`t` the lifted paths through $`t` and $`t + T` lift the same path and
+  agree at their ends, hence at their starts.
 
 Adapted from Giada Franz's formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/b30e86b2c963e206ab7ee1435ab5665fe7db0cce/ForTauCeti/Topology/Covering/ClosedLift.lean).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.30 (the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.30 (the
   homotopy lifting property of covering spaces).
 * T. H. Colding and W. P. Minicozzi II, *The space of embedded minimal surfaces of fixed genus
   in a 3-manifold II; Multi-valued graphs in disks*, Ann. of Math. 160 (2004), 69–92,
@@ -81,9 +85,10 @@ theorem apply_one_eq_apply_zero_of_injOn_fiber {E B : Type*} [TopologicalSpace E
   exact (congrArg (fun f : C(I, E) ↦ f 1) hΓL).trans
     (congrArg Subtype.val (hmono.apply_eq (x := y₀)))
 
-/-- **Lifts of null-homotopic loops are closed.** Let `p` be a covering map and `Γ : ℝ → E` a
-continuous lift through `p` of a loop `g : ℝ / Tℤ → B`, read on `ℝ`. If `g` is null-homotopic, then
-`Γ` is `T`-periodic. -/
+/-- *Lifts of null-homotopic loops are closed.* Let {lean}`p` be a covering map and
+$`\Gamma : \mathbb{R} \to E` a continuous lift through {lean}`p` of a loop
+$`g : \mathbb{R} / T\mathbb{Z} \to B`, read on $`\mathbb{R}`. If {lean}`g` is null-homotopic, then
+{lean}`Γ` is {lean}`T`-periodic. -/
 theorem periodic_of_nullhomotopic {E B : Type*} [TopologicalSpace E] [TopologicalSpace B]
     {p : E → B} (hp : IsCoveringMap p) {T : ℝ} {g : C(AddCircle T, B)} (hg : g.Nullhomotopic)
     {Γ : ℝ → E} (hΓ : Continuous Γ) (hlift : ∀ t : ℝ, p (Γ t) = g t) :

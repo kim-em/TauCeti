@@ -11,32 +11,38 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Normed.Affine.AddTorsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine homotopy into a convex subset
 
-This file lifts Mathlib's `ContinuousMap.Homotopy.affine` to continuous maps taking values in a
-convex subset `s` of a real topological vector space (`ContinuousMap.Homotopy.affineOfConvex`).
-Every straight-line segment between points of `s` remains in `s`, so the affine homotopy takes
-values in `s` and fixes every point where the two maps agree.
+This file lifts Mathlib's {name}`ContinuousMap.Homotopy.affine` to continuous maps taking values in
+a convex subset $`s` of a real topological vector space
+({forward}`ContinuousMap.Homotopy.affineOfConvex`). Every straight-line segment between points of
+$`s` remains in $`s`, so the affine homotopy takes values in $`s` and fixes every point where the
+two maps agree.
 
-Into a normed space, the straight-line homotopy from `f` to `g` stays within `‖f x - g x‖` of
-`g x` (`ContinuousMap.Homotopy.dist_affine_apply_right_le`). So it never takes the value `0` at a
-point `x` where `f x` is closer to `g x` than `0` is
-(`ContinuousMap.Homotopy.affine_apply_ne_zero_of_norm_sub_lt`): this is the homotopy behind
+Into a normed space, the straight-line homotopy from $`f` to $`g` stays within $`\|f x - g x\|` of
+$`g(x)` ({forward}`ContinuousMap.Homotopy.dist_affine_apply_right_le`). So it never takes the value
+$`0` at a point $`x` where $`f(x)` is closer to $`g(x)` than $`0` is
+({forward}`ContinuousMap.Homotopy.affine_apply_ne_zero_of_norm_sub_lt`): this is the homotopy behind
 Rouché's principle.
 
 ## Main declarations
 
-* `ContinuousMap.Homotopy.affineOfConvex`: straight-line homotopy between two continuous maps into
-  a convex set.
-* `ContinuousMap.Homotopy.coe_affineOfConvex`: ambient formula for `affineOfConvex`.
-* `ContinuousMap.Homotopy.affineOfConvex_eq_of_eq`: `affineOfConvex` is stationary where the two
-  maps agree.
-* `ContinuousMap.Homotopy.locallyLipschitz_affineOfConvex`: the convex straight-line homotopy
-  of locally Lipschitz maps is locally Lipschitz into a normed space.
-* `ContinuousMap.Homotopy.affine_apply_ne_zero_of_norm_sub_lt`: the straight-line homotopy avoids
-  `0` where `‖f x - g x‖ < ‖g x‖`.
+* {forward}`ContinuousMap.Homotopy.affineOfConvex`: straight-line homotopy between two continuous
+  maps into a convex set.
+* {forward}`ContinuousMap.Homotopy.coe_affineOfConvex`: ambient formula for
+  {forward (full := ContinuousMap.Homotopy.affineOfConvex)}`affineOfConvex`.
+* {forward}`ContinuousMap.Homotopy.affineOfConvex_eq_of_eq`:
+  {forward (full := ContinuousMap.Homotopy.affineOfConvex)}`affineOfConvex` is stationary where the
+  two maps agree.
+* {forward}`ContinuousMap.Homotopy.locallyLipschitz_affineOfConvex`: the convex straight-line
+  homotopy of locally Lipschitz maps is locally Lipschitz into a normed space.
+* {forward}`ContinuousMap.Homotopy.affine_apply_ne_zero_of_norm_sub_lt`: the straight-line homotopy
+  avoids $`0` where $`\|f x - g x\| < \|g x\|`.
 -/
 
 public section
@@ -57,7 +63,7 @@ private theorem affine_mem_of_convex {s : Set E} (hs : Convex ℝ s) (f g : C(X,
   exact hs.segment_subset (f p.2).property (g p.2).property
     (Path.range_segment (f p.2 : E) (g p.2 : E) ▸ Set.mem_range_self p.1)
 
-/-- The straight-line homotopy between two continuous maps into a convex subset `s` of a real
+/-- The straight-line homotopy between two continuous maps into a convex subset {lean}`s` of a real
 topological vector space. -/
 def affineOfConvex {s : Set E} (hs : Convex ℝ s) (f g : C(X, s)) : f.Homotopy g where
   toFun p := ⟨affine ((ContinuousMap.subtypeVal s).comp f)
@@ -73,14 +79,14 @@ def affineOfConvex {s : Set E} (hs : Convex ℝ s) (f g : C(X, s)) : f.Homotopy 
     ((affine ((ContinuousMap.subtypeVal s).comp f)
       ((ContinuousMap.subtypeVal s).comp g)).apply_one x)
 
-/-- Pointwise ambient value of `ContinuousMap.Homotopy.affineOfConvex`. -/
+/-- Pointwise ambient value of {name}`ContinuousMap.Homotopy.affineOfConvex`. -/
 @[simp]
 theorem coe_affineOfConvex {s : Set E} (hs : Convex ℝ s) (f g : C(X, s)) (p : I × X) :
     (affineOfConvex hs f g p : E) = AffineMap.lineMap (f p.2 : E) (g p.2 : E) (p.1 : ℝ) :=
   affine_apply _ _ p
 
-/-- If two maps into a convex set agree at `x`, their straight-line homotopy fixes `f x` at all
-times. -/
+/-- If two maps into a convex set agree at {lean}`x`, their straight-line homotopy fixes {lean}`f x`
+at all times. -/
 theorem affineOfConvex_eq_of_eq {s : Set E} (hs : Convex ℝ s) {f g : C(X, s)}
     (t : I) {x : X} (hx : f x = g x) :
     affineOfConvex hs f g (t, x) = f x := by
@@ -91,7 +97,8 @@ section NormedSpace
 
 variable {Z F : Type*} [PseudoEMetricSpace Z] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The straight-line homotopy from `f` to `g` stays within `dist (f x) (g x)` of `g x`. -/
+/-- The straight-line homotopy from {lean}`f` to {lean}`g` stays within
+$`\operatorname{dist}(f(x), g(x))` of $`g(x)`. -/
 theorem dist_affine_apply_right_le (f g : C(X, F)) (p : I × X) :
     dist (affine f g p) (g p.2) ≤ dist (f p.2) (g p.2) := by
   rw [affine_apply, dist_lineMap_right]
@@ -99,9 +106,9 @@ theorem dist_affine_apply_right_le (f g : C(X, F)) (p : I × X) :
   rw [Real.norm_of_nonneg (sub_nonneg.2 p.1.property.2)]
   linarith [p.1.property.1]
 
-/-- **The straight-line homotopy avoids the origin where `f` is close to `g`.** If
-`‖f x - g x‖ < ‖g x‖`, the straight-line homotopy from `f` to `g` does not vanish at `x` at any
-time. -/
+/-- *The straight-line homotopy avoids the origin where {lean}`f` is close to {lean}`g`.* If
+$`\|f x - g x\| < \|g x\|`, the straight-line homotopy from {lean}`f` to {lean}`g` does not vanish
+at $`x` at any time. -/
 theorem affine_apply_ne_zero_of_norm_sub_lt {f g : C(X, F)} {p : I × X}
     (h : ‖f p.2 - g p.2‖ < ‖g p.2‖) : affine f g p ≠ 0 := by
   intro h0

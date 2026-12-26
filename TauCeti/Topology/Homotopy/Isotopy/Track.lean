@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
 
+set_option doc.verso true
+
 /-!
 # Tracks of isotopies with compact source
 
@@ -15,7 +17,7 @@ and Hausdorff target it is a closed embedding, so points of the moving image hav
 continuous source coordinates. Compactness matters here: slice-wise embeddings alone
 do not guarantee that the track of a noncompact isotopy is an embedding.
 
-Reference: M. Hirsch, *Differential Topology*, Chapter 8, §1, the track construction
+Reference: M. Hirsch, _Differential Topology_, Chapter 8, §1, the track construction
 in the proof of the isotopy extension theorem.
 -/
 
@@ -49,7 +51,7 @@ theorem isClosedEmbedding_track [CompactSpace X] [T2Space Y] (F : Isotopy f₀ f
 
 /-- A space-time point lies on the track exactly when its spatial coordinate lies on
 the image of the corresponding time slice. This is an explicit rewrite lemma, since
-`Set.mem_range` already expands its left-hand side in the simplifier. -/
+{name}`Set.mem_range` already expands its left-hand side in the simplifier. -/
 theorem mem_range_track (F : Isotopy f₀ f₁) (q : unitInterval × Y) :
     q ∈ range F.track ↔ q.2 ∈ range (fun x => F (q.1, x)) := by
   constructor

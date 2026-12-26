@@ -7,24 +7,31 @@ module
 
 public import TauCeti.Topology.Compactification.OnePoint.UnitBall
 public import TauCeti.Topology.Homotopy.Cube.Radius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsing the boundary of the cube
 
-For a nonempty finite `N`, the cube `I^N` with its boundary `Cube.boundary N` collapsed to a point
-is the one-point compactification of `N → ℝ`: the cube is the closed unit ball of the sup norm
-(`TauCeti.cubeHomeomorphClosedBall`), and the closed unit ball with its boundary sphere collapsed
-is `OnePoint (N → ℝ)` (`TauCeti.unitBallToOnePoint`). Together with the homeomorphism of
-`OnePoint (N → ℝ)` with a sphere, this realizes the sphere `S^n` as the quotient `I^n / ∂I^n` for
-`n ≥ 1`. The collapse map itself is defined for every `N`; for empty `N` the cube is a point and
-the collapse is not surjective.
+For a nonempty finite $`N`, the cube $`I^N` with its boundary {forward_lean}`Cube.boundary N`
+collapsed to a point is the one-point compactification of $`N \to \mathbb{R}`: the cube is the
+closed unit ball of the sup norm ({name}`TauCeti.cubeHomeomorphClosedBall`), and the closed unit
+ball with its boundary sphere collapsed is $`\operatorname{OnePoint}(N \to \mathbb{R})`
+({name}`TauCeti.unitBallToOnePoint`). Together with the homeomorphism of
+$`\operatorname{OnePoint}(N \to \mathbb{R})` with a sphere, this realizes the sphere $`S^n` as the
+quotient $`I^n / \partial I^n` for $`n \ge 1`. The collapse map itself is defined for every $`N`;
+for empty $`N` the cube is a point and the collapse is not surjective.
 
 ## Main declarations
 
-* `TauCeti.cubeToOnePoint`: the continuous collapse `I^N → OnePoint (N → ℝ)`.
-* `TauCeti.cubeToOnePoint_eq_infty_iff`: it sends exactly the boundary of the cube to `∞`.
-* `TauCeti.cubeToOnePoint_surjective`: it is surjective when `N` is nonempty.
-* `TauCeti.eq_or_mem_boundary_of_cubeToOnePoint_eq`: its fibres off `∞` are single points.
+* {forward}`TauCeti.cubeToOnePoint`: the continuous collapse from $`I^N` to
+  {forward_lean (ns := TauCeti)}`OnePoint (N → ℝ)`.
+* {forward}`TauCeti.cubeToOnePoint_eq_infty_iff`: it sends exactly the boundary of the cube to
+  $`\infty`.
+* {forward}`TauCeti.cubeToOnePoint_surjective`: it is surjective when $`N` is nonempty.
+* {forward}`TauCeti.eq_or_mem_boundary_of_cubeToOnePoint_eq`: its fibres off $`\infty` are single
+  points.
 -/
 
 public section
@@ -38,8 +45,9 @@ namespace TauCeti
 
 variable (N : Type*) [Fintype N]
 
-/-- The map from the cube `I^N` collapsing its boundary to `∞` in `OnePoint (N → ℝ)`: the cube is
-the closed unit ball of the sup norm on `N → ℝ`, collapsed by `TauCeti.unitBallToOnePoint`. -/
+/-- The map from the cube $`I^N` collapsing its boundary to $`\infty` in {lean}`OnePoint (N → ℝ)`:
+the cube is the closed unit ball of the sup norm on $`N \to \mathbb{R}`, collapsed by
+{name}`TauCeti.unitBallToOnePoint`. -/
 def cubeToOnePoint : C((N → I), OnePoint (N → ℝ)) where
   toFun z := unitBallToOnePoint (cubeHomeomorphClosedBall N z : N → ℝ)
   continuous_toFun :=
@@ -48,15 +56,15 @@ def cubeToOnePoint : C((N → I), OnePoint (N → ℝ)) where
 
 variable {N}
 
-/-- The collapse of the cube is the collapse `unitBallToOnePoint` of the closed unit ball, applied
-to the image of the cube point in the ball. -/
+/-- The collapse of the cube is the collapse {name}`unitBallToOnePoint` of the closed unit ball,
+applied to the image of the cube point in the ball. -/
 theorem cubeToOnePoint_apply (z : N → I) :
     cubeToOnePoint N z = unitBallToOnePoint (cubeHomeomorphClosedBall N z : N → ℝ) := by
   rw [cubeToOnePoint]
   -- unfolding the bundled map leaves exactly the displayed composite
   rfl
 
-/-- The collapse of the cube sends a point to `∞` exactly when it lies on the boundary. -/
+/-- The collapse of the cube sends a point to $`\infty` exactly when it lies on the boundary. -/
 @[simp]
 theorem cubeToOnePoint_eq_infty_iff (z : N → I) :
     cubeToOnePoint N z = ∞ ↔ z ∈ Cube.boundary N := by

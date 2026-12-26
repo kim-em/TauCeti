@@ -8,19 +8,23 @@ module
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.UnitInterval
 public import TauCeti.Analysis.SpecialFunctions.Hat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear interpolation on the unit interval
 
-For `n : ℕ` and `f : ℕ → ℝ`, `TauCeti.interpolate n f` is the continuous path on `[0, 1]` that
-is affine on each interval `[k / n, (k + 1) / n]` and takes the value `f k` at `k / n`, for
-`k ≤ n`. It is the sum of the values `f k` weighted by the hat functions `max 0 (1 - |n s - k|)`.
+For $`n : \mathbb{N}` and $`f : \mathbb{N} \to \mathbb{R}`, {forward_lean}`TauCeti.interpolate n f`
+is the continuous path on $`[0, 1]` that is affine on each interval $`[k / n, (k + 1) / n]` and
+takes the value $`f(k)` at $`k / n`, for $`k \le n`. It is the sum of the values $`f(k)` weighted by
+the hat functions $`\max(0, 1 - |n s - k|)`.
 
 ## Main results
 
-* `TauCeti.interpolate_apply_of_mem_Icc`: the affine formula on each grid interval.
-* `TauCeti.interpolate_apply_of_mul_eq`: the interpolation takes the value `f k` at the grid
-  point `k / n`.
+* {forward}`TauCeti.interpolate_apply_of_mem_Icc`: the affine formula on each grid interval.
+* {forward}`TauCeti.interpolate_apply_of_mul_eq`: the interpolation takes the value $`f(k)` at the
+  grid point $`k / n`.
 -/
 
 public section
@@ -31,7 +35,7 @@ open unitInterval
 
 namespace TauCeti
 
-/-- The linear interpolation on `[0, 1]` of `f 0, …, f n`, run at speed `n`. -/
+/-- The linear interpolation on $`[0, 1]` of $`f 0, \ldots, f n`, run at speed {lean}`n`. -/
 def interpolate (n : ℕ) (f : ℕ → ℝ) : C(I, ℝ) where
   toFun s := ∑ k ∈ Finset.range (n + 1), f k * max 0 (1 - |(n : ℝ) * s - k|)
   continuous_toFun := continuous_finsetSum _ fun _ _ ↦ by fun_prop
@@ -42,8 +46,8 @@ theorem interpolate_apply (n : ℕ) (f : ℕ → ℝ) (s : I) :
   simp only [hatFunction_def]
   rfl
 
-/-- The interpolation takes the value `f k` at the grid point `s = k / n`, stated as
-`n * s = k` (for `n = 0`, at every `s`, with `k = 0`). -/
+/-- The interpolation takes the value {lean}`f k` at the grid point $`s = k / n`, stated as
+$`n \cdot s = k` (for $`n = 0`, at every {lean}`s`, with $`k = 0`). -/
 theorem interpolate_apply_of_mul_eq {n k : ℕ} (f : ℕ → ℝ) {s : I} (hs : (n : ℝ) * s = k) :
     interpolate n f s = f k := by
   have hk : k ≤ n := by
@@ -62,8 +66,9 @@ theorem interpolate_apply_of_mul_eq {n k : ℕ} (f : ℕ → ℝ) {s : I} (hs : 
     exact absurd (Finset.mem_range.2 (Nat.lt_succ_of_le hk)) h
 
 /-- On each grid interval the interpolation is affine between its endpoint values: if
-`k ≤ n s ≤ k + 1`, its value at `s` is `f k + (n s - k) (f (k + 1) - f k)`. The case `k = n`, where
-`n s = n`, is the value `f n` at the last grid point. -/
+$`k \le n s \le k + 1`, its value at {lean}`s` is
+{lean}`f k + ((n : ℝ) * s - k) * (f (k + 1) - f k)`. The case $`k = n`, where
+{lean}`(n : ℝ) * s = n`, is the value {lean}`f n` at the last grid point. -/
 theorem interpolate_apply_of_mem_Icc {n k : ℕ} (f : ℕ → ℝ) {s : I}
     (hs : (n : ℝ) * s ∈ Set.Icc (k : ℝ) (k + 1)) :
     interpolate n f s = f k + ((n : ℝ) * s - k) * (f (k + 1) - f k) := by

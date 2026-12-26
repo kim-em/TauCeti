@@ -8,6 +8,9 @@ module
 public import TauCeti.Topology.ImplicitAtlas.Prod
 public import TauCeti.Topology.ImplicitAtlas.Shrinking
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse cuts and fiber products of implicit atlases
@@ -17,62 +20,73 @@ products: a pair of curves whose evaluation maps agree, or a curve whose evaluat
 cycle. This file builds the implicit atlas of such a fiber product from implicit atlases of the
 factors, in two steps.
 
-**Transverse cuts.** Let `𝒜` be the data and axioms of an implicit atlas on `X`, other than its
-local product model (`TauCeti.ImplicitAtlas.Core`). Let `C_I ⊆ X_I` be a subthickening
-(`TauCeti.ImplicitAtlas.Core.IsSubthickening`) over a subset `Y ⊆ X`, and let `R_I ⊆ C_I` be open
-invariant subsets that may serve as regular loci of the restriction of `𝒜` to the `C_I`
-(`TauCeti.ImplicitAtlas.Core.IsRegLocusShrinking`). The restriction and shrinking of `𝒜`
-(`TauCeti.ImplicitAtlas.Core.restrictThickening`, `TauCeti.ImplicitAtlas.Core.restrictRegLocus`)
-carry every datum and axiom of an implicit atlas on `Y` except the local product model. That
-model comes from *joint charts* (`TauCeti.ImplicitAtlas.Core.HasJointCharts`): at every point
-`x ∈ Z_IJ ∩ C_J` over `R_I`, a chart `e` of the ambient thickening `X_J` around `x`, with values
-in `V × ℝ^n × E_(J \ I)` for `(n : ℤ) = d + m_I`, whose last coordinate is the extra obstruction
-`s_(J \ I)` and which cuts out `C_J` on its source as the zero set of its first, *normal*,
-coordinate. Imposing the normal coordinate `0` gives a chart of `C_J` with values in
-`ℝ^n × E_(J \ I)` whose second coordinate is `s_(J \ I)` (`OpenPartialHomeomorph.subtypeFst`), so
-the restriction is an implicit atlas of virtual dimension `d` on `Y`
-(`TauCeti.ImplicitAtlas.Core.transverseCut`). The ambient thickenings need not be manifolds
-anywhere, and the product model of `𝒜` itself is not used.
+*Transverse cuts.* Let $`\mathcal{A}` be the data and axioms of an implicit atlas on $`X`, other
+than its local product model ({name}`TauCeti.ImplicitAtlas.Core`). Let $`C_I \subseteq X_I` be a
+subthickening ({name}`TauCeti.ImplicitAtlas.Core.IsSubthickening`) over a subset $`Y \subseteq X`,
+and let $`R_I \subseteq C_I` be open invariant subsets that may serve as regular loci of the
+restriction of $`\mathcal{A}` to the $`C_I`
+({name}`TauCeti.ImplicitAtlas.Core.IsRegLocusShrinking`). The restriction and shrinking of
+$`\mathcal{A}` ({name}`TauCeti.ImplicitAtlas.Core.restrictThickening`,
+{name}`TauCeti.ImplicitAtlas.Core.restrictRegLocus`) carry every datum and axiom of an implicit
+atlas on $`Y` except the local product model. That model comes from _joint charts_
+({forward}`TauCeti.ImplicitAtlas.Core.HasJointCharts`): at every point $`x \in Z_{IJ} \cap C_J` over
+$`R_I`, a chart $`e` of the ambient thickening $`X_J` around $`x`, with values in
+$`V \times \mathbb{R}^n \times E_{J \setminus I}` for $`(n : \mathbb{Z}) = d + m_I`, whose last
+coordinate is the extra obstruction $`s_{J \setminus I}` and which cuts out $`C_J` on its source as
+the zero set of its first, _normal_, coordinate. Imposing the normal coordinate $`0` gives a chart
+of $`C_J` with values in $`\mathbb{R}^n \times E_{J \setminus I}` whose second coordinate is
+$`s_{J \setminus I}` ({name}`OpenPartialHomeomorph.subtypeFst`), so the restriction is an implicit
+atlas of virtual dimension $`d` on $`Y` ({forward}`TauCeti.ImplicitAtlas.Core.transverseCut`). The
+ambient thickenings need not be manifolds anywhere, and the product model of $`\mathcal{A}` itself
+is not used.
 
-**Fiber products.** Let `𝒜₁` and `𝒜₂` be implicit atlases on `X₁` and `X₂`, of virtual dimensions
-`d₁` and `d₂`, and let `M` be a space. Compatible maps to `M`
-(`TauCeti.ImplicitAtlas.Core.IsCompatibleMap`) are continuous `Γ_I`-invariant maps
-`f_I : X₁_I → M` with `f_I ∘ ψ_IJ = f_J` on `Z_IJ`; they induce a map `f : X₁ → M` of the base
-(`TauCeti.ImplicitAtlas.Core.baseMap`). For compatible maps
-`f` of `𝒜₁` and `g` of `𝒜₂`, the matching fiber products
-`X₁_(I₁) ×_M X₂_(I₂) = {(x, y) | f_(I₁) x = g_(I₂) y}` (`TauCeti.ImplicitAtlas.fiberThickening`)
-form a subthickening of the product atlas `𝒜₁.prod 𝒜₂`
-(`TauCeti.ImplicitAtlas.isSubthickening_fiberThickening`) over the fiber product
-`Z = X₁ ×_M X₂` of the bases (`TauCeti.ImplicitAtlas.fiberBase`), with the groups `Γ_(I₁) × Γ_(I₂)`
-and obstruction spaces `E_(I₁) ⊕ E_(I₂)` of the product. When `M` is Hausdorff `Z` is closed
-(`TauCeti.ImplicitAtlas.isClosed_fiberBase`), hence compact when `X₁` and `X₂` are
-(`TauCeti.ImplicitAtlas.compactSpace_fiberBase`). Given open invariant regular parts
-`W_I ⊆ X₁_(I₁)^reg ×_M X₂_(I₂)^reg` whose regular zeros cover `Z`, and joint charts with `n`
-normal coordinates, for instance `ν_Δ ∘ (f × g)` for normal coordinates `ν_Δ` of the diagonal of
-an `n`-manifold `M`, the transverse cut is an implicit atlas of virtual dimension `d₁ + d₂ - n` on
-`Z` (`TauCeti.ImplicitAtlas.fiberProd`). The regular charts then have the dimension
-`d₁ + d₂ - n + m_I`, and the vanishing of the regular locus where this integer is negative
-(`TauCeti.ImplicitAtlas.regLocus_eq_empty_of_neg`) applies to it, not to `d₁ + d₂ - n` alone.
+*Fiber products.* Let $`\mathcal{A}_1` and $`\mathcal{A}_2` be implicit atlases on $`X_1` and
+$`X_2`, of virtual dimensions $`d_1` and $`d_2`, and let $`M` be a space. Compatible maps to $`M`
+({forward}`TauCeti.ImplicitAtlas.Core.IsCompatibleMap`) are continuous $`\Gamma_I`-invariant maps
+$`f_I : {X_1}_I \to M` with $`f_I \circ \psi_{IJ} = f_J` on $`Z_{IJ}`; they induce a map
+$`f : X_1 \to M` of the base ({forward}`TauCeti.ImplicitAtlas.Core.baseMap`). For compatible maps
+$`f` of $`\mathcal{A}_1` and $`g` of $`\mathcal{A}_2`, the matching fiber products
+$`{X_1}_{I_1} \times_M {X_2}_{I_2} = \{(x, y) \mid f_{I_1}(x) = g_{I_2}(y)\}`
+({forward}`TauCeti.ImplicitAtlas.fiberThickening`) form a subthickening of the product atlas
+$`\mathcal{A}_1 \times \mathcal{A}_2` ({name}`TauCeti.ImplicitAtlas.Core.prod`)
+({forward}`TauCeti.ImplicitAtlas.isSubthickening_fiberThickening`) over the fiber product
+$`Z = X_1 \times_M X_2` of the bases ({forward}`TauCeti.ImplicitAtlas.fiberBase`), with the groups
+$`\Gamma_{I_1} \times \Gamma_{I_2}` and obstruction spaces $`E_{I_1} \oplus E_{I_2}` of the product.
+When $`M` is Hausdorff $`Z` is closed ({forward}`TauCeti.ImplicitAtlas.isClosed_fiberBase`), hence
+compact when $`X_1` and $`X_2` are ({forward}`TauCeti.ImplicitAtlas.compactSpace_fiberBase`). Given
+open invariant regular parts
+$`W_I \subseteq {X_1}_{I_1}^{\mathrm{reg}} \times_M {X_2}_{I_2}^{\mathrm{reg}}` whose regular zeros
+cover $`Z`, and joint charts with $`n` normal coordinates, for instance
+$`\nu_{\Delta} \circ (f \times g)` for normal coordinates $`\nu_{\Delta}` of the diagonal of an
+$`n`-manifold $`M`, the transverse cut is an implicit atlas of virtual dimension $`d_1 + d_2 - n` on
+$`Z` ({forward}`TauCeti.ImplicitAtlas.fiberProd`). The regular charts then have the dimension
+$`d_1 + d_2 - n + m_I`, and the vanishing of the regular locus where this integer is negative
+({name}`TauCeti.ImplicitAtlas.regLocus_eq_empty_of_neg`) applies to it, not to $`d_1 + d_2 - n`
+alone.
 
-Over a point, such as `M = PUnit`, the matching condition is empty and every product chart of
-`𝒜₁.prod 𝒜₂` is a joint chart with no normal coordinates
-(`TauCeti.ImplicitAtlas.hasJointCharts_fiberThickening_of_subsingleton`). So the fiber product
-over a point exists for every choice of regular loci, with the thickenings, groups, obstruction
-spaces and virtual dimension `d₁ + d₂` of the product atlas: it is cut down by no equation.
+Over a point, such as {forward_lean}`M = PUnit`, the matching condition is empty and every product
+chart of $`\mathcal{A}_1 \times \mathcal{A}_2` ({name}`TauCeti.ImplicitAtlas.Core.prod`) is a joint
+chart with no normal coordinates
+({forward}`TauCeti.ImplicitAtlas.hasJointCharts_fiberThickening_of_subsingleton`). So the fiber
+product over a point exists for every choice of regular loci, with the thickenings, groups,
+obstruction spaces and virtual dimension $`d_1 + d_2` of the product atlas: it is cut down by no
+equation.
 
-The fiber product of locally orientable atlases is locally orientable when, at each regular
-zero, a joint chart has normal coordinate `ν_Δ ∘ (f_(I₁) × g_(I₂))` for a local normal
-coordinate `ν_Δ` of the diagonal (`TauCeti.ImplicitAtlas.IsLocallyOrientable.fiberProd`, in
-`TauCeti.Topology.ImplicitAtlas.LocallyOrientable.FiberProduct`). The inclusion of the
-deformation pairs, partial virtual complexes and virtual cochain complexes of a restriction such
-as the fiber product into those of the ambient atlas, here the product, is in
-`TauCeti.Topology.ImplicitAtlas.DeformationSpace.Restrict`,
-`TauCeti.Topology.ImplicitAtlas.PartialComplex.Restrict`,
-`TauCeti.Topology.ImplicitAtlas.VirtualComplex.Restrict` and
-`TauCeti.Topology.ImplicitAtlas.Trace.Restrict`, and its comparison with the virtual complex of the
-product in its own virtual dimension in `TauCeti.Topology.ImplicitAtlas.VirtualComplex.Codimension`
-and `TauCeti.Topology.ImplicitAtlas.Trace.Codimension`. The supported Gysin map relating the two
-virtual classes is not treated here.
+The fiber product of locally orientable atlases is locally orientable when, at each regular zero, a
+joint chart has normal coordinate $`\nu_{\Delta} \circ (f_{I_1} \times g_{I_2})` for a local normal
+coordinate $`\nu_{\Delta}` of the diagonal
+({name (scope := "TauCeti.Topology.ImplicitAtlas.LocallyOrientable.FiberProduct")}`TauCeti.ImplicitAtlas.IsLocallyOrientable.fiberProd`,
+in {module -checked}`TauCeti.Topology.ImplicitAtlas.LocallyOrientable.FiberProduct`). The inclusion
+of the deformation pairs, partial virtual complexes and virtual cochain complexes of a restriction
+such as the fiber product into those of the ambient atlas, here the product, is in
+{module -checked}`TauCeti.Topology.ImplicitAtlas.DeformationSpace.Restrict`,
+{module -checked}`TauCeti.Topology.ImplicitAtlas.PartialComplex.Restrict`,
+{module -checked}`TauCeti.Topology.ImplicitAtlas.VirtualComplex.Restrict` and
+{module -checked}`TauCeti.Topology.ImplicitAtlas.Trace.Restrict`, and its comparison with the
+virtual complex of the product in its own virtual dimension in
+{module -checked}`TauCeti.Topology.ImplicitAtlas.VirtualComplex.Codimension` and
+{module -checked}`TauCeti.Topology.ImplicitAtlas.Trace.Codimension`. The supported Gysin map
+relating the two virtual classes is not treated here.
 
 ## References
 
@@ -103,26 +117,28 @@ namespace Core
 
 variable (𝒜 : ImplicitAtlas.Core Γ E ρ T act X) {M : Type*} [TopologicalSpace M]
 
-/-- A **compatible map** of an implicit atlas to a space `M`: continuous maps `f_I : X_I → M` on
-the thickenings, invariant under `Γ_I` and compatible with the footprint maps,
-`f_I ∘ ψ_IJ = f_J` on `Z_IJ`. They induce a map of the base
-(`TauCeti.ImplicitAtlas.Core.baseMap`); evaluation maps of moduli spaces of curves are of this
-kind. -/
+/-- A *compatible map* of an implicit atlas to a space {lean}`M`: continuous maps $`f_I : X_I \to M`
+on the thickenings, invariant under $`\Gamma_I` and compatible with the footprint maps,
+$`f_I \circ \psi_{IJ} = f_J` on $`Z_{IJ}`. They induce a map of the base
+({forward}`TauCeti.ImplicitAtlas.Core.baseMap`); evaluation maps of moduli spaces of curves are of
+this kind. -/
 structure IsCompatibleMap (f : ∀ I : Finset A, T I → M) : Prop where
-  /-- Each `f_I` is continuous. -/
+  /-- Each $`f_I` is continuous. -/
   continuous : ∀ I : Finset A, Continuous (f I)
-  /-- Each `f_I` is invariant under `Γ_I`. -/
+  /-- Each $`f_I` is invariant under $`\Gamma_I`. -/
   apply_act : ∀ (I : Finset A) (g : (α : I) → Γ α) (x : T I), f I (act I g x) = f I x
-  /-- `f_I ∘ ψ_IJ = f_J` on the zero set `Z_IJ`. -/
+  /-- $`f_I \circ \psi_{IJ} = f_J` on the zero set $`Z_{IJ}`. -/
   apply_footprintMap : ∀ ⦃I J : Finset A⦄ (h : I ⊆ J) (x : kuranishiZeroSet 𝒜.kuranishi I J),
     f I (𝒜.footprintMap h x) = f J x
 
-/-- The map of the base `X ≃ₜ X_∅ → M` induced by maps `f_I : X_I → M` of the thickenings. -/
+/-- The map of the base $`X \simeq_{t} X_{\emptyset} \to M` induced by maps $`f_I : X_I \to M` of
+the thickenings. -/
 def baseMap (f : ∀ I : Finset A, T I → M) (y : X) : M :=
   f ∅ (𝒜.baseHomeomorph.symm y)
 
 omit [TopologicalSpace M] in
-/-- The base map at a point `y` of the base is `f_∅` at the corresponding point of `X_∅`. -/
+/-- The base map at a point {lean}`y` of the base is $`f_{\emptyset}` at the corresponding point of
+$`X_{\emptyset}`. -/
 theorem baseMap_apply (f : ∀ I : Finset A, T I → M) (y : X) :
     𝒜.baseMap f y = f ∅ (𝒜.baseHomeomorph.symm y) :=
   (rfl)
@@ -135,8 +151,8 @@ theorem baseMap_baseHomeomorph (f : ∀ I : Finset A, T I → M) (x : T ∅) :
 
 variable {𝒜}
 
-/-- The base map of a compatible map reads the value of `f_J` at a point `x ∈ Z_∅J` at its image
-`ψ_∅J(x)` in the base. -/
+/-- The base map of a compatible map reads the value of $`f_J` at a point $`x \in Z_{\emptyset J}`
+at its image $`\psi_{\emptyset J}(x)` in the base. -/
 theorem IsCompatibleMap.baseMap_footprintMap {f : ∀ I : Finset A, T I → M}
     (hf : 𝒜.IsCompatibleMap f) {J : Finset A} (x : kuranishiZeroSet 𝒜.kuranishi ∅ J) :
     𝒜.baseMap f (𝒜.baseHomeomorph (𝒜.footprintMap (Finset.empty_subset J) x)) = f J x := by
@@ -159,15 +175,16 @@ variable (𝒜) {C : ∀ I : Finset A, Set (T I)} (hC : 𝒜.IsSubthickening C) 
   (hR : (𝒜.restrictThickening hC Y hY).IsRegLocusShrinking R) (V : Type*) [TopologicalSpace V]
   [Zero V] (d : ℤ)
 
-/-- **Joint charts** cutting a subthickening `C_I ⊆ X_I` out of an implicit atlas transversally,
-for regular loci `R_I ⊆ C_I` and virtual dimension `d`: at every point `x ∈ Z_IJ ∩ C_J` lying over
-`R_I`, a chart `e` of the ambient thickening `X_J` around `x`, with values in
-`V × ℝ^n × E_(J \ I)` for `(n : ℤ) = d + m_I`, such that on the source of `e` a point lies in
-`C_J` exactly when its first coordinate is `0`, and the last coordinate is the extra obstruction
-`s_(J \ I)`. The first coordinate is the normal coordinate of `C_J`; for a fiber product it is a
-normal coordinate of the diagonal composed with the matching maps. The transverse cut
-(`TauCeti.ImplicitAtlas.Core.transverseCut`) turns joint charts into the local product model of
-the restriction of the atlas to the `C_I`. -/
+/-- *Joint charts* cutting a subthickening $`C_I \subseteq X_I` out of an implicit atlas
+transversally, for regular loci $`R_I \subseteq C_I` and virtual dimension {lean}`d`: at every point
+$`x \in Z_{IJ} \cap C_J` lying over $`R_I`, a chart $`e` of the ambient thickening $`X_J` around
+$`x`, with values in $`V \times \mathbb{R}^n \times E_{J \setminus I}` for
+$`(n : \mathbb{Z}) = d + m_I`, such that on the source of $`e` a point lies in $`C_J` exactly when
+its first coordinate is $`0`, and the last coordinate is the extra obstruction $`s_{J \setminus I}`.
+The first coordinate is the normal coordinate of $`C_J`; for a fiber product it is a normal
+coordinate of the diagonal composed with the matching maps. The transverse cut
+({forward}`TauCeti.ImplicitAtlas.Core.transverseCut`) turns joint charts into the local product
+model of the restriction of the atlas to the $`C_I`. -/
 def HasJointCharts : Prop :=
   ∀ ⦃I J : Finset A⦄ (h : I ⊆ J)
     (x : kuranishiZeroSet ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).kuranishi I J),
@@ -179,8 +196,8 @@ def HasJointCharts : Prop :=
             ∀ y ∈ e.source, (y ∈ C J ↔ (e y).1 = 0) ∧
               (e y).2.2 = kuranishiSdiff 𝒜.kuranishi I J y
 
-/-- Unfolding `TauCeti.ImplicitAtlas.Core.HasJointCharts`, so that joint charts can be built and
-used outside this file. -/
+/-- Unfolding {name}`TauCeti.ImplicitAtlas.Core.HasJointCharts`, so that joint charts can be built
+and used outside this file. -/
 theorem hasJointCharts_iff : 𝒜.HasJointCharts hC hY hR V d ↔
     ∀ ⦃I J : Finset A⦄ (h : I ⊆ J)
       (x : kuranishiZeroSet ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).kuranishi I J),
@@ -195,12 +212,13 @@ theorem hasJointCharts_iff : 𝒜.HasJointCharts hC hY hR V d ↔
 
 variable {𝒜 hC hY hR V d}
 
-/-- **The transverse cut of an implicit atlas** along a subthickening `C_I ⊆ X_I` with regular
-loci `R_I ⊆ C_I` and joint charts: the restriction of the data and axioms of `𝒜` to the `C_I`
-(`TauCeti.ImplicitAtlas.Core.restrictThickening`), with the regular loci replaced by the `R_I`
-(`TauCeti.ImplicitAtlas.Core.restrictRegLocus`), is an implicit atlas of virtual dimension `d` on
-the subset `Y` of the base corresponding to `C_∅`. Its product model at a point is the joint
-chart there with the normal coordinate set to `0`. -/
+/-- *The transverse cut of an implicit atlas* along a subthickening $`C_I \subseteq X_I` with
+regular loci $`R_I \subseteq C_I` and joint charts: the restriction of the data and axioms of
+{lean}`𝒜` to the $`C_I` ({name}`TauCeti.ImplicitAtlas.Core.restrictThickening`), with the regular
+loci replaced by the $`R_I` ({name}`TauCeti.ImplicitAtlas.Core.restrictRegLocus`), is an implicit
+atlas of virtual dimension {lean}`d` on the subset {lean}`Y` of the base corresponding to
+$`C_{\emptyset}`. Its product model at a point is the joint chart there with the normal coordinate
+set to $`0`. -/
 noncomputable def transverseCut (hJ : 𝒜.HasJointCharts hC hY hR V d) :
     ImplicitAtlas Γ E ρ (fun I ↦ C I) (restrictAct act C hC.act_mem) Y d where
   toCore := (𝒜.restrictThickening hC Y hY).restrictRegLocus hR
@@ -219,13 +237,14 @@ noncomputable def transverseCut (hJ : 𝒜.HasJointCharts hC hY hR V d) :
       kuranishi_restrictRegLocus, kuranishiSdiff_restrictThickening]
 
 /-- The data of the transverse cut other than its product charts are the restriction of those of
-`𝒜` to the subthickening, with the regular loci `R_I`. -/
+{lean}`𝒜` to the subthickening, with the regular loci $`R_I`. -/
 @[simp]
 theorem toCore_transverseCut (hJ : 𝒜.HasJointCharts hC hY hR V d) :
     (transverseCut hJ).toCore = (𝒜.restrictThickening hC Y hY).restrictRegLocus hR :=
   (rfl)
 
-/-- The regular footprints of the transverse cut lie in the traces on `Y` of those of `𝒜`. -/
+/-- The regular footprints of the transverse cut lie in the traces on {lean}`Y` of those of
+{lean}`𝒜`. -/
 theorem footprint_transverseCut_subset (hJ : 𝒜.HasJointCharts hC hY hR V d) (I : Finset A) :
     (transverseCut hJ).footprint I ⊆ Subtype.val ⁻¹' 𝒜.footprint I := by
   rw [← footprint_restrictThickening hC hY, toCore_transverseCut]
@@ -241,9 +260,12 @@ section FiberThickening
 
 variable {A₁ A₂ : Type*} {T₁ : Finset A₁ → Type*} {T₂ : Finset A₂ → Type*} {M : Type*}
 
-/-- The **matching fiber product** `X₁_(I.toLeft) ×_M X₂_(I.toRight)` of the thickenings of two
-implicit atlases over maps `f_I` and `g_I` to `M`: the pairs on which the two maps agree. These
-are the thickenings of the fiber-product atlas (`TauCeti.ImplicitAtlas.fiberProd`). -/
+/-- The *matching fiber product*
+$`{X_1}_{\operatorname{toLeft}(I)} \times_M {X_2}_{\operatorname{toRight}(I)}` of the thickenings of
+two implicit atlases over maps $`f_I` and $`g_I` to {lean}`M`: the pairs on which the two maps
+agree. These are the thickenings of the fiber-product atlas
+({forward}`TauCeti.ImplicitAtlas.fiberProd`).
+-/
 def fiberThickening (f : ∀ I : Finset A₁, T₁ I → M) (g : ∀ I : Finset A₂, T₂ I → M)
     (I : Finset (A₁ ⊕ A₂)) : Set (T₁ I.toLeft × T₂ I.toRight) :=
   {p | f I.toLeft p.1 = g I.toRight p.2}
@@ -279,10 +301,10 @@ section Core
 
 variable (𝒜₁ : ImplicitAtlas.Core Γ₁ E₁ ρ₁ T₁ act₁ X₁) (𝒜₂ : ImplicitAtlas.Core Γ₂ E₂ ρ₂ T₂ act₂ X₂)
 
-/-- The **fiber product** `X₁ ×_M X₂` of the bases of two implicit atlases over the maps
-`X₁ → M` and `X₂ → M` induced by maps `f_I` and `g_I` of their thickenings
-(`TauCeti.ImplicitAtlas.Core.baseMap`). It is the base of the fiber-product atlas
-(`TauCeti.ImplicitAtlas.fiberProd`). -/
+/-- The *fiber product* $`X_1 \times_M X_2` of the bases of two implicit atlases over the maps
+$`X_1 \to M` and $`X_2 \to M` induced by maps $`f_I` and $`g_I` of their thickenings
+({name}`TauCeti.ImplicitAtlas.Core.baseMap`). It is the base of the fiber-product atlas
+({forward}`TauCeti.ImplicitAtlas.fiberProd`). -/
 def fiberBase (f : ∀ I : Finset A₁, T₁ I → M) (g : ∀ I : Finset A₂, T₂ I → M) : Set (X₁ × X₂) :=
   {p | 𝒜₁.baseMap f p.1 = 𝒜₂.baseMap g p.2}
 
@@ -306,9 +328,10 @@ theorem compactSpace_fiberBase [T2Space M] [CompactSpace X₁] [CompactSpace X�
     CompactSpace (fiberBase 𝒜₁ 𝒜₂ f g) :=
   isCompact_iff_compactSpace.1 (isClosed_fiberBase hf hg).isCompact
 
-/-- The matching fiber products of the thickenings form a subthickening of the product atlas:
-they are invariant, since the maps are, and `ψ_IJ⁻¹(X₁_(I₁) ×_M X₂_(I₂)) = Z_IJ ∩
-(X₁_(J₁) ×_M X₂_(J₂))`, since the maps are compatible with the footprint maps. -/
+/-- The matching fiber products of the thickenings form a subthickening of the product atlas: they
+are invariant, since the maps are, and
+$`\psi_{IJ}^{-1}({X_1}_{I_1} \times_M {X_2}_{I_2}) = Z_{IJ} \cap ({X_1}_{J_1} \times_M {X_2}_{J_2})`,
+since the maps are compatible with the footprint maps. -/
 theorem isSubthickening_fiberThickening (hf : 𝒜₁.IsCompatibleMap f)
     (hg : 𝒜₂.IsCompatibleMap g) : (𝒜₁.prod 𝒜₂).IsSubthickening (fiberThickening f g) where
   act_mem I γ p hp := by
@@ -319,7 +342,7 @@ theorem isSubthickening_fiberThickening (hf : 𝒜₁.IsCompatibleMap f)
       hg.apply_footprintMap]
 
 omit [TopologicalSpace M] in
-/-- The matching fiber product at `I = ∅` corresponds to the fiber product of the bases. -/
+/-- The matching fiber product at $`I = \emptyset` corresponds to the fiber product of the bases. -/
 theorem fiberThickening_empty :
     fiberThickening f g ∅ = (𝒜₁.prod 𝒜₂).baseHomeomorph ⁻¹' fiberBase 𝒜₁ 𝒜₂ f g := by
   ext p
@@ -336,18 +359,19 @@ end Core
 variable {f : ∀ I : Finset A₁, T₁ I → M} {g : ∀ I : Finset A₂, T₂ I → M}
   {W : ∀ I : Finset (A₁ ⊕ A₂), Set (fiberThickening f g I)} {d₁ d₂ : ℤ}
 
-/-- **The fiber product of two implicit atlases.** Let `𝒜₁` and `𝒜₂` be
-implicit atlases of virtual dimensions `d₁` and `d₂` on `X₁` and `X₂`, with compatible maps `f`
-and `g` to `M`. Over the fiber product `X₁ ×_M X₂` of the bases, the matching fiber products
-`X₁_(I₁) ×_M X₂_(I₂)` of the thickenings, with the groups `Γ_(I₁) × Γ_(I₂)`, the obstruction spaces
-`E_(I₁) ⊕ E_(I₂)` and the Kuranishi and footprint maps of the product atlas `𝒜₁.prod 𝒜₂`, form an
-implicit atlas of virtual dimension `d₁ + d₂ - n`. Its regular loci are open invariant subsets
-`W_I` of the regular loci of the product (with `ψ_IJ⁻¹(W_I) ⊆ W_J` and covering regular
-footprints), and its product model comes from joint charts of the product thickenings with `n`
-normal coordinates of the matching condition, as for a transverse intersection with the diagonal
-of an `n`-manifold `M`. The factors are implicit atlases, not only their data
-(`TauCeti.ImplicitAtlas.Core`), so that `d₁ + d₂` is the virtual dimension of the product atlas
-`𝒜₁.prod 𝒜₂`, whose thickenings the joint charts chart. -/
+/-- *The fiber product of two implicit atlases.* Let {lean}`𝒜₁` and {lean}`𝒜₂` be implicit atlases
+of virtual dimensions {lean}`d₁` and {lean}`d₂` on {lean}`X₁` and {lean}`X₂`, with compatible maps
+{lean}`f` and {lean}`g` to {lean}`M`. Over the fiber product $`X_1 \times_M X_2` of the bases, the
+matching fiber products $`{X_1}_{I_1} \times_M {X_2}_{I_2}` of the thickenings, with the groups
+$`\Gamma_{I_1} \times \Gamma_{I_2}`, the obstruction spaces $`E_{I_1} \oplus E_{I_2}` and the
+Kuranishi and footprint maps of the product atlas {lean}`𝒜₁.prod 𝒜₂`, form an implicit atlas of
+virtual dimension $`d_1 + d_2 - n`. Its regular loci are open invariant subsets $`W_I` of the
+regular loci of the product (with $`\psi_{IJ}^{-1}(W_I) \subseteq W_J` and covering regular
+footprints), and its product model comes from joint charts of the product thickenings with {lean}`n`
+normal coordinates of the matching condition, as for a transverse intersection with the diagonal of
+an {lean}`n`-manifold {lean}`M`. The factors are implicit atlases, not only their data
+({name}`TauCeti.ImplicitAtlas.Core`), so that $`d_1 + d_2` is the virtual dimension of the product
+atlas {lean}`𝒜₁.prod 𝒜₂`, whose thickenings the joint charts chart. -/
 noncomputable def fiberProd (𝒜₁ : ImplicitAtlas Γ₁ E₁ ρ₁ T₁ act₁ X₁ d₁)
     (𝒜₂ : ImplicitAtlas Γ₂ E₂ ρ₂ T₂ act₂ X₂ d₂) (hf : 𝒜₁.toCore.IsCompatibleMap f)
     (hg : 𝒜₂.toCore.IsCompatibleMap g)
@@ -364,7 +388,7 @@ noncomputable def fiberProd (𝒜₁ : ImplicitAtlas Γ₁ E₁ ρ₁ T₁ act�
   Core.transverseCut hJ
 
 /-- The data of the fiber-product atlas other than its product charts are the restriction of those
-of the product atlas to the matching fiber products, with the regular loci `W_I`. -/
+of the product atlas to the matching fiber products, with the regular loci $`W_I`. -/
 @[simp]
 theorem toCore_fiberProd (𝒜₁ : ImplicitAtlas Γ₁ E₁ ρ₁ T₁ act₁ X₁ d₁)
     (𝒜₂ : ImplicitAtlas Γ₂ E₂ ρ₂ T₂ act₂ X₂ d₂) (hf : 𝒜₁.toCore.IsCompatibleMap f)
@@ -379,10 +403,11 @@ theorem toCore_fiberProd (𝒜₁ : ImplicitAtlas Γ₁ E₁ ρ₁ T₁ act₁ X
         (fiberBase 𝒜₁.toCore 𝒜₂.toCore f g) fiberThickening_empty).restrictRegLocus hW :=
   (rfl)
 
-/-- **Fiber products over a point.** When `M` has at most one point, the matching condition is
-empty, and the product charts of `𝒜₁.prod 𝒜₂` at the points over any regular loci `W_I` of the
-fiber product are joint charts with no normal coordinates. So the fiber product over a point
-(`TauCeti.ImplicitAtlas.fiberProd` with `n = 0`) exists, of virtual dimension `d₁ + d₂ - 0`. -/
+/-- *Fiber products over a point.* When {lean}`M` has at most one point, the matching condition is
+empty, and the product charts of {lean}`𝒜₁.prod 𝒜₂` at the points over any regular loci $`W_I` of
+the fiber product are joint charts with no normal coordinates. So the fiber product over a point
+({name}`TauCeti.ImplicitAtlas.fiberProd` with $`n = 0`) exists, of virtual dimension
+$`d_1 + d_2 - 0`. -/
 theorem hasJointCharts_fiberThickening_of_subsingleton [Subsingleton M]
     (𝒜₁ : ImplicitAtlas Γ₁ E₁ ρ₁ T₁ act₁ X₁ d₁) (𝒜₂ : ImplicitAtlas Γ₂ E₂ ρ₂ T₂ act₂ X₂ d₂)
     (hf : 𝒜₁.toCore.IsCompatibleMap f) (hg : 𝒜₂.toCore.IsCompatibleMap g)

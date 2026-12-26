@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.CompactOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimizers of continuous maps
 
-If every `Iic a` is closed in `α`, the minimizers `{s | ∀ t, f s ≤ f t}` of a continuous map
-`f : X → α` form a closed set. For order-closed `α`, when evaluation is continuous, the pairs
-`(f, s)` of a map and a minimizer form a closed subset of `C(X, α) × X`. On a compact space `X`,
-approximate minimizers of maps converging to `f` converge to the set of minimizers of `f`.
+If every {name}`Set.Iic` $`a` is closed in $`\alpha`, the minimizers
+$`\{s \mid \forall t, f(s) \le f(t)\}` of a continuous map $`f : X \to \alpha` form a closed set.
+For order-closed $`\alpha`, when evaluation is continuous, the pairs $`(f, s)` of a map and a
+minimizer form a closed subset of $`C(X, \alpha) \times X`. On a compact space $`X`, approximate
+minimizers of maps converging to $`f` converge to the set of minimizers of $`f`.
 
 ## Main results
 
-* `Continuous.isClosed_setOf_forall_apply_le`: the minimizers of a continuous map form a closed
-  set.
-* `TauCeti.isClosed_setOf_forall_le`: the minimizer relation is closed.
-* `Filter.Tendsto.nhdsSet_setOf_forall_le`: approximate minimizers of maps converging to `f`
-  converge to the set of minimizers of `f`.
+* {forward}`Continuous.isClosed_setOf_forall_apply_le`: the minimizers of a continuous map form a
+  closed set.
+* {forward}`TauCeti.isClosed_setOf_forall_le`: the minimizer relation is closed.
+* {forward}`Filter.Tendsto.nhdsSet_setOf_forall_le`: approximate minimizers of maps converging to
+  $`f` converge to the set of minimizers of $`f`.
 -/
 
 public section
@@ -31,7 +35,8 @@ open Filter Set Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- If every `Iic a` is closed, the minimizers of a continuous map form a closed set. -/
+/-- If every {name}`Set.Iic` $`a` is closed, the minimizers of a continuous map form a closed set.
+-/
 theorem Continuous.isClosed_setOf_forall_apply_le {α : Type*} [TopologicalSpace α] [Preorder α]
     [ClosedIicTopology α] {f : X → α} (hf : Continuous f) :
     IsClosed {s | ∀ t, f s ≤ f t} := by
@@ -51,9 +56,9 @@ theorem isClosed_setOf_forall_le {α : Type*} [TopologicalSpace α] [Preorder α
 
 end TauCeti
 
-/-- **Approximate minimizers converge to the minimizers.** On a compact space, if continuous maps
-`h a` converge to `f` and `u a` is an `ε a`-minimizer of `h a`, with `ε a → 0`, then `u a`
-converges to the set of minimizers of `f`. -/
+/-- *Approximate minimizers converge to the minimizers.* On a compact space, if continuous maps
+$`h(a)` converge to {lean}`f` and $`u(a)` is an $`\varepsilon a`-minimizer of $`h(a)`, with
+$`\varepsilon a \to 0`, then $`u(a)` converges to the set of minimizers of {lean}`f`. -/
 theorem Filter.Tendsto.nhdsSet_setOf_forall_le {α : Type*} [TopologicalSpace α] [Preorder α]
     [OrderClosedTopology α] [AddZeroClass α] [ContinuousAdd α] [CompactSpace X] {β : Type*}
     {l : Filter β} {h : β → C(X, α)} {f : C(X, α)} (hh : Tendsto h l (𝓝 f)) {ε : β → α}

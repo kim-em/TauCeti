@@ -13,44 +13,52 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
 
 import TauCeti.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a power substitution through a finite covering of a punctured disc
 
-Let `U` be a simply connected, locally path connected space, for instance a polydisc, which is
-open and convex. Let `D* = ball 0 R \ {0}` be a punctured disc in `ℂ`, and let `p : E → U × D*` be
-a covering map whose fibre over a point has `d` points. Going around the puncture permutes that
-fibre, and the permutation has order dividing `d !`. The substitution `t = s ^ n` with `d ! ∣ n`
-unwinds it. If `D'* = ball 0 R' \ {0}` with `R' ^ n ≤ R`, the map `(w, s) ↦ (w, s ^ n)` from
-`U × D'*` to `U × D*` lifts through `p`, uniquely once the value at one point is fixed. The `d`
-points of the fibre therefore extend to `d` lifts that are distinct at every point.
+Let $`U` be a simply connected, locally path connected space, for instance a polydisc, which is open
+and convex. Let $`D^* = \operatorname{ball}(0, R) \setminus \{0\}` be a punctured disc in
+$`\mathbb{C}`, and let $`p : E \to U \times D^*` be a covering map whose fibre over a point has $`d`
+points. Going around the puncture permutes that fibre, and the permutation has order dividing $`d!`.
+The substitution $`t = s^n` with $`d! \mid n` unwinds it. If
+$`D'^* = \operatorname{ball}(0, R') \setminus \{0\}` with $`R'^n \le R`, the map
+$`(w, s) \mapsto (w, s^n)` from $`U \times D'^*` to $`U \times D^*` lifts through $`p`, uniquely
+once the value at one point is fixed. The $`d` points of the fibre therefore extend to $`d` lifts
+that are distinct at every point.
 
 The proof applies the lifting criterion
-`IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le`. A loop class of `U × D*` is
-determined by the degree of the direction of its second coordinate
-(`TauCeti.fundamentalGroupMulEquiv_comp_map_directionFrom_comp_snd_bijective`). The substitution
-multiplies that degree by `n` (`Circle.fundamentalGroupMulEquiv_map_pow`), so it sends every loop
-class of `U × D'*` to an `n`-th power. Over a fibre with `d` points, the `n`-th power of every loop
-class has trivial monodromy (`IsCoveringMap.monodromyPerm_pow_eq_one`), so it lifts to a loop.
+{name}`IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le`. A loop class of $`U \times D^*`
+is determined by the degree of the direction of its second coordinate
+({name}`TauCeti.fundamentalGroupMulEquiv_comp_map_directionFrom_comp_snd_bijective`). The
+substitution multiplies that degree by $`n` ({name}`Circle.fundamentalGroupMulEquiv_map_pow`), so it
+sends every loop class of $`U \times D'^*` to an $`n`-th power. Over a fibre with $`d` points, the
+$`n`-th power of every loop class has trivial monodromy
+({name}`IsCoveringMap.monodromyPerm_pow_eq_one`), so it lifts to a loop.
 
-This is the topological step of the Puiseux theorem with parameters. Let a monic polynomial in `z`
-have analytic coefficients on `U × D` and a discriminant that vanishes only on `U × {0}`. Over
-`U × D*` its roots form a covering with `d` sheets, `d` the degree. After the substitution
-`t = s ^ n` with `n = d !`, the lifts of the base point are `d` single-valued root functions.
+This is the topological step of the Puiseux theorem with parameters. Let a monic polynomial in $`z`
+have analytic coefficients on $`U \times D` and a discriminant that vanishes only on
+$`U \times \{0\}`. Over $`U \times D^*` its roots form a covering with $`d` sheets, $`d` the degree.
+After the substitution $`t = s^n` with $`n = d!`, the lifts of the base point are $`d` single-valued
+root functions.
 
 ## Main definitions and results
 
-* `TauCeti.powerSubstitution`: the map `(w, s) ↦ (w, s ^ n)` from `U × (ball 0 R' \ {0})` to
-  `U × (ball 0 R \ {0})`.
-* `IsCoveringMap.existsUnique_continuousMap_lifts_powerSubstitution`: if the fibre over the image
-  of `a` has `d` points and `d !` divides `n`, the power substitution has a unique lift through
-  the covering map taking a prescribed value at `a`.
-* `IsCoveringMap.exists_continuousMap_lifts_powerSubstitution`: the points of that fibre extend to
-  lifts of the power substitution which are pairwise distinct at every point.
+* {forward}`TauCeti.powerSubstitution`: the map $`(w, s) \mapsto (w, s^n)` from
+  $`U \times (\operatorname{ball}(0, R') \setminus \{0\})` to
+  $`U \times (\operatorname{ball}(0, R) \setminus \{0\})`.
+* {forward}`IsCoveringMap.existsUnique_continuousMap_lifts_powerSubstitution`: if the fibre over the
+  image of $`a` has $`d` points and $`d!` divides $`n`, the power substitution has a unique lift
+  through the covering map taking a prescribed value at $`a`.
+* {forward}`IsCoveringMap.exists_continuousMap_lifts_powerSubstitution`: the points of that fibre
+  extend to lifts of the power substitution which are pairwise distinct at every point.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.33 (the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.33 (the
   lifting criterion) and Proposition 1.34 (uniqueness of lifts).
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), 52–69, Section 4 (the Puiseux
@@ -67,30 +75,31 @@ namespace TauCeti
 
 variable (U : Type*) [TopologicalSpace U] {E : Type*} [TopologicalSpace E] {n : ℕ} {R R' : ℝ}
 
-/-- The `n`-th power maps the ball of radius `R'` into that of radius `R` when
-`n ≠ 0` and `R' ^ n ≤ R`. -/
+/-- The {lean}`n`-th power maps the ball of radius {lean}`R'` into that of radius {lean}`R` when
+$`n \ne 0` and $`R'^n \le R`. -/
 theorem mapsTo_pow_ball_zero (hn : n ≠ 0) (hR : R' ^ n ≤ R) :
     MapsTo (fun t : ℂ => t ^ n) (ball 0 R') (ball 0 R) := by
   intro t ht
   rw [mem_ball_zero_iff, norm_pow]
   exact (pow_lt_pow_left₀ (mem_ball_zero_iff.mp ht) (norm_nonneg _) hn).trans_le hR
 
-/-- The `n`-th power maps the punctured ball of radius `R'` into that of radius `R` when
-`n ≠ 0` and `R' ^ n ≤ R`. -/
+/-- The {lean}`n`-th power maps the punctured ball of radius {lean}`R'` into that of radius
+{lean}`R` when $`n \ne 0` and $`R'^n \le R`. -/
 theorem mapsTo_pow_ball_zero_diff_singleton (hn : n ≠ 0) (hR : R' ^ n ≤ R) :
     MapsTo (fun t : ℂ => t ^ n) (ball 0 R' \ {0}) (ball 0 R \ {0}) :=
   fun _ ht => ⟨mapsTo_pow_ball_zero hn hR ht.1, pow_ne_zero n ht.2⟩
 
-/-- The substitution `t ↦ c + t ^ n` maps the ball of radius `R'` about `0` into the ball of
-radius `R` about `c` when `n ≠ 0` and `R' ^ n ≤ R`. -/
+/-- The substitution $`t \mapsto c + t^n` maps the ball of radius {lean}`R'` about $`0` into the
+ball of radius {lean}`R` about {lean}`c` when $`n \ne 0` and $`R'^n \le R`. -/
 theorem mapsTo_add_pow_ball {c : ℂ} (hn : n ≠ 0) (hR : R' ^ n ≤ R) :
     MapsTo (fun t : ℂ => c + t ^ n) (ball 0 R') (ball c R) := fun _ ht => by
   simpa [mem_ball_iff_norm] using mapsTo_pow_ball_zero hn hR ht
 
-/-- A power-times-factor form `G b = b.2 ^ m * w b` for `G` off the hyperplane `t = 0`, on
-`V × (ball 0 R \ {0})`, pulls back along `(w, t) ↦ (w, t ^ n)` to the form
-`G (b.1, b.2 ^ n) = b.2 ^ (n * m) * w (b.1, b.2 ^ n)`, with the factor `w` pulled back along the
-same map and exponent `n * m`, in a neighbourhood of every point `(x, 0)` with `x ∈ V`. -/
+/-- A power-times-factor form $`G(b) = b_2^m \cdot w(b)` for {lean}`G` off the hyperplane $`t = 0`,
+on {lean}`V ×ˢ (ball (0 : ℂ) R \ {0})`, pulls back along $`(w, t) \mapsto (w, t^n)` to the form
+$`G(b_1, b_2^n) = b_2^{n \cdot m} \cdot w(b_1, b_2^n)`, with the factor {lean}`w` pulled back along
+the same map and exponent $`n \cdot m`, in a neighbourhood of every point $`(x, 0)` with $`x \in V`.
+-/
 theorem eventually_comp_pow_eq_pow_mul {V : Set E} {G w : E × ℂ → ℂ} {m : ℕ} (hV : IsOpen V)
     (hR : 0 < R) (hn : n ≠ 0)
     (h : ∀ b ∈ V ×ˢ (ball 0 R \ {0}), G b = b.2 ^ m * w b) {x : E} (hx : x ∈ V) :
@@ -104,8 +113,9 @@ theorem eventually_comp_pow_eq_pow_mul {V : Set E} {G w : E × ℂ → ℂ} {m :
     ((hV.prod isOpen_ball).mem_nhds hx')] with b hb hb0
   simpa only [← pow_mul] using h _ ⟨hb.1, hb.2, pow_ne_zero n hb0⟩
 
-/-- The **power substitution** `(w, s) ↦ (w, s ^ n)` from `U × (ball 0 R' \ {0})` to
-`U × (ball 0 R \ {0})`, for `n ≠ 0` and `R' ^ n ≤ R`. -/
+/-- The *power substitution* $`(w, s) \mapsto (w, s^n)` from
+$`U \times (\operatorname{ball}(0, R') \setminus \{0\})` to
+$`U \times (\operatorname{ball}(0, R) \setminus \{0\})`, for $`n \ne 0` and $`R'^n \le R`. -/
 def powerSubstitution (hn : n ≠ 0) (hR : R' ^ n ≤ R) :
     C(U × ↥(ball (0 : ℂ) R' \ {0}), U × ↥(ball (0 : ℂ) R \ {0})) :=
   (ContinuousMap.id U).prodMap
@@ -125,8 +135,8 @@ theorem coe_powerSubstitution_apply_snd (hn : n ≠ 0) (hR : R' ^ n ≤ R)
 
 variable {U}
 
-/-- The direction of the second coordinate of the power substitution is the `n`-th power of the
-direction of the second coordinate. -/
+/-- The direction of the second coordinate of the power substitution is the {lean}`n`-th power of
+the direction of the second coordinate. -/
 private theorem directionFrom_comp_snd_comp_powerSubstitution (hn : n ≠ 0) (hR : R' ^ n ≤ R) :
     (((0 : ℂ).directionFrom (ball 0 R)).comp ContinuousMap.snd).comp
         (powerSubstitution U hn hR) =
@@ -135,11 +145,11 @@ private theorem directionFrom_comp_snd_comp_powerSubstitution (hn : n ≠ 0) (hR
   ext a
   simp [div_pow]
 
-/-- **Lifting the power substitution.** Let `p : E → U × (ball 0 R \ {0})` be a covering map, with
-`U` simply connected and locally path connected. If the fibre over the image of `a` under the power
-substitution `(w, s) ↦ (w, s ^ n)` is finite with `d` points, and `d !` divides `n`, then the power
-substitution has a unique continuous lift through `p` taking any prescribed value `e` of that fibre
-at `a`. -/
+/-- *Lifting the power substitution.* Let {lean}`(p : E → U × ↥(ball (0 : ℂ) R \ {0}))` be a
+covering map, with {lean}`U` simply connected and locally path connected. If the fibre over the
+image of {lean}`a` under the power substitution $`(w, s) \mapsto (w, s^n)` is finite with $`d`
+points, and $`d!` divides {lean}`n`, then the power substitution has a unique continuous lift
+through {lean}`p` taking any prescribed value {lean}`e` of that fibre at {lean}`a`. -/
 theorem _root_.IsCoveringMap.existsUnique_continuousMap_lifts_powerSubstitution
     [SimplyConnectedSpace U] [LocallyPathConnectedSpace U]
     {p : E → U × ↥(ball (0 : ℂ) R \ {0})} (hp : IsCoveringMap p) (hn : n ≠ 0) (hR : R' ^ n ≤ R)
@@ -189,10 +199,10 @@ theorem _root_.IsCoveringMap.existsUnique_continuousMap_lifts_powerSubstitution
   rw [← IsCoveringMap.coe_monodromyPerm, hp.monodromyPerm_pow_eq_one hdvd h]
   exact Equiv.Perm.one_apply _
 
-/-- **The points of a fibre extend to pointwise distinct lifts of the power substitution.** Under
-the hypotheses of `IsCoveringMap.existsUnique_continuousMap_lifts_powerSubstitution`, each point
-`e` of the fibre over the image of `a` is the value at `a` of a lift `F e` of the power
-substitution, and at every point `b` the values `F e b` are pairwise distinct. -/
+/-- *The points of a fibre extend to pointwise distinct lifts of the power substitution.* Under the
+hypotheses of {name}`IsCoveringMap.existsUnique_continuousMap_lifts_powerSubstitution`, each point
+$`e` of the fibre over the image of {lean}`a` is the value at {lean}`a` of a lift $`F(e)` of the
+power substitution, and at every point $`b` the values $`F(e)(b)` are pairwise distinct. -/
 theorem _root_.IsCoveringMap.exists_continuousMap_lifts_powerSubstitution
     [SimplyConnectedSpace U] [LocallyPathConnectedSpace U]
     {p : E → U × ↥(ball (0 : ℂ) R \ {0})} (hp : IsCoveringMap p) (hn : n ≠ 0) (hR : R' ^ n ≤ R)

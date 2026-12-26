@@ -10,20 +10,25 @@ import TauCeti.Data.Set.Function
 import TauCeti.Data.Set.InjOnUnion
 import TauCeti.Topology.Homeomorph.CompactQuotient
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing four paths along the boundary of the unit square
 
-Four injective paths `top : Path a b`, `bot : Path c d`, `left : Path a c`, and
-`right : Path b d` in a Hausdorff topological space `X` whose opposite edges are disjoint and whose
-adjacent edges meet only at their shared corners glue continuously along `TauCeti.squareBoundary`
-to define a homeomorphism from `TauCeti.squareBoundary` onto the union of their ranges
-(`TauCeti.exists_homeomorph_squareBoundary`).
+Four injective paths $`\mathrm{top}`, a {name}`Path` from $`a` to $`b`, $`\mathrm{bot}`, a
+{name}`Path` from $`c` to $`d`, $`\mathrm{left}`, a {name}`Path` from $`a` to $`c`, and
+$`\mathrm{right}`, a {name}`Path` from $`b` to $`d` in a Hausdorff topological space $`X` whose
+opposite edges are disjoint and whose adjacent edges meet only at their shared corners glue
+continuously along {name}`TauCeti.squareBoundary` to define a homeomorphism from
+{name}`TauCeti.squareBoundary` onto the union of their ranges
+({forward}`TauCeti.exists_homeomorph_squareBoundary`).
 
 ## Main declarations
 
-* `TauCeti.exists_homeomorph_squareBoundary`: gluing four injective paths along
-  `TauCeti.squareBoundary` into a homeomorphism onto their combined range.
+* {forward}`TauCeti.exists_homeomorph_squareBoundary`: gluing four injective paths along
+  {name}`TauCeti.squareBoundary` into a homeomorphism onto their combined range.
 -/
 
 public section
@@ -34,10 +39,11 @@ open Function Set Topology unitInterval
 
 namespace TauCeti
 
-/-- Gluing four injective paths `top : Path a b`, `bot : Path c d`, `left : Path a c`, and
-`right : Path b d` in a Hausdorff space `X` whose opposite edges are disjoint and whose adjacent
-edges meet only at their shared corners defines a homeomorphism from `TauCeti.squareBoundary` onto
-the union of their ranges, restricting to the four paths along the four sides. -/
+/-- Gluing four injective paths {lean}`top : Path a b`, {lean}`bot : Path c d`,
+{lean}`left : Path a c`, and {lean}`right : Path b d` in a Hausdorff space {lean}`X` whose opposite
+edges are disjoint and whose adjacent edges meet only at their shared corners defines a
+homeomorphism from {name}`TauCeti.squareBoundary` onto the union of their ranges, restricting to the
+four paths along the four sides. -/
 theorem exists_homeomorph_squareBoundary {X : Type*} [TopologicalSpace X] [T2Space X]
     {a b c d : X} {top : Path a b} {bot : Path c d} {left : Path a c} {right : Path b d}
     (htop : Injective top) (hbot : Injective bot)

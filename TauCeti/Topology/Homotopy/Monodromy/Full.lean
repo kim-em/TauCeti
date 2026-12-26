@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.Monodromy.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fullness for monodromy natural transformations
@@ -14,22 +17,22 @@ When the base is locally path-connected, every natural transformation between th
 functors of two covering maps is induced by a continuous map between their total spaces over the
 base.
 
-The map on total spaces is forced pointwise: at `e`, apply the component of the natural
-transformation over `p e` to `e` viewed as an element of that fibre. Its continuity is the
-topological content. Around `e`, choose a path-connected open set contained in the images of
+The map on total spaces is forced pointwise: at $`e`, apply the component of the natural
+transformation over $`p(e)` to $`e` viewed as an element of that fibre. Its continuity is the
+topological content. Around $`e`, choose a path-connected open set contained in the images of
 chosen sheets for both covers. Naturality along paths in that set shows that the forced map agrees
 there with the inverse of the target sheet composed with the source projection.
 
 ## Main declaration
 
-* `IsCoveringMap.exists_map_of_monodromyNatTrans`: a natural transformation between
+* {forward}`IsCoveringMap.exists_map_of_monodromyNatTrans`: a natural transformation between
   monodromy functors of covering maps is induced by a continuous map over the base.
 
 ## References
 
 The mathematical argument is the standard local-sheet proof of fullness for the monodromy
-functor; see A. Hatcher, *Algebraic Topology*, Section 1.3. It uses Junyan Xu's path-lifting
-and monodromy API in `Mathlib/Topology/Homotopy/Lifting.lean`.
+functor; see A. Hatcher, _Algebraic Topology_, Section 1.3. It uses Junyan Xu's path-lifting
+and monodromy API in {module}`Mathlib.Topology.Homotopy.Lifting`.
 -/
 
 public section

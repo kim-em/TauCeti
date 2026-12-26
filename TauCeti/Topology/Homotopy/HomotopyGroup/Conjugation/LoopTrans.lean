@@ -10,53 +10,62 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.Conjugation.Basic
 import TauCeti.Topology.Homotopy.Path
 import TauCeti.Topology.Path.Map
 import TauCeti.Topology.PathSpace.Loop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating a concatenation of loops
 
-Conjugation by a path `p` from `x` to `y`, `Path.conjLoop p ℓ = p⁻¹ ⬝ (ℓ ⬝ p)`, does not commute
-with concatenation of loops on the nose: `p.conjLoop (ℓ₁ ⬝ ℓ₂)` runs along `p⁻¹`, `ℓ₁`, `ℓ₂` and
-`p`, while `p.conjLoop ℓ₁ ⬝ p.conjLoop ℓ₂` runs back and forth along `p` between `ℓ₁` and `ℓ₂`.
-Cancelling `p ⬝ p⁻¹` along the initial segments of `p`, after reassociating and inserting
-constant paths, is a homotopy between the two maps `Ω X x × Ω X x → Ω X y`, and its trace is a
-path class
+Conjugation by a path $`p` from $`x` to $`y`,
+$`\operatorname{conjLoop}(p, \mathcal{l}) = p^{-1} \cdot (\mathcal{l} \cdot p)`, does not commute
+with concatenation of loops on the nose:
+$`\operatorname{conjLoop}(p, \mathcal{l}_1 \cdot \mathcal{l}_2)` runs along $`p^{-1}`,
+$`\mathcal{l}_1`, $`\mathcal{l}_2` and $`p`, while
+$`\operatorname{conjLoop}(p, \mathcal{l}_1) \cdot \operatorname{conjLoop}(p, \mathcal{l}_2)` runs
+back and forth along $`p` between $`\mathcal{l}_1` and $`\mathcal{l}_2`. Cancelling
+$`p \cdot p^{-1}` along the initial segments of $`p`, after reassociating and inserting constant
+paths, is a homotopy between the two maps $`\Omega X x \times \Omega X x \to \Omega X y`, and its
+trace is a path class
 
-`Path.conjLoopTransHom p ℓ₁ ℓ₂ : p.conjLoop (ℓ₁ ⬝ ℓ₂) ⟶ p.conjLoop ℓ₁ ⬝ p.conjLoop ℓ₂`
+$`\operatorname{conjLoopTransHom}(p, \mathcal{l}_1, \mathcal{l}_2) : \operatorname{conjLoop}(p, \mathcal{l}_1 \cdot \mathcal{l}_2) \longrightarrow \operatorname{conjLoop}(p, \mathcal{l}_1) \cdot \operatorname{conjLoop}(p, \mathcal{l}_2)`
 
-in the fundamental groupoid of `Ω X y`. Like the associator `Path.loopTransAssoc` of the loop
-space, it is natural for products of path classes `u₁ ⋀ u₂` (`HSpace.pathHmul`)
-(`Path.map_pathHmul_comp_conjLoopTransHom`): conjugation is a map of H-spaces up to this
+in the fundamental groupoid of $`\Omega X y`. Like the associator {name}`Path.loopTransAssoc` of the
+loop space, it is natural for products of path classes $`u_1 \wedge u_2` ({name}`HSpace.pathHmul`)
+({forward}`Path.map_pathHmul_comp_conjLoopTransHom`): conjugation is a map of H-spaces up to this
 comparison.
 
-At the constant loop, conjugation sends `refl x` to `p⁻¹ ⬝ (refl ⬝ p)`, which is only contractible,
-through the contraction `Path.conjLoopContraction p`. The comparison is coherent with these
-contractions (`Path.conjLoopTransHom_refl_comp_pathHmul_comp_eqToHom`): comparing at the constant
-loops and then contracting both conjugated constant loops side by side is contracting the conjugate
-of `refl ⬝ refl`. This is a genuinely two-dimensional statement, since two paths of loops with the
-same ends can differ by an element of `π₂(X, y)`. The proof observes that every loop involved runs
-along `p` only: each path of loops is the image under `p : [0, 1] → X` of the same construction for
-the identity path of `[0, 1]`, and there any two paths of loops with the same ends are homotopic,
-through the straight line between them (`Path.homotopic_of_unitInterval`).
+At the constant loop, conjugation sends {attr}`refl x` to
+$`p^{-1} \cdot (\operatorname{refl} \cdot p)`, which is only contractible, through the contraction
+{name}`Path.conjLoopContraction` of $`p`. The comparison is coherent with these contractions
+({forward}`Path.conjLoopTransHom_refl_comp_pathHmul_comp_eqToHom`): comparing at the constant loops
+and then contracting both conjugated constant loops side by side is contracting the conjugate of
+$`\operatorname{refl} \cdot \operatorname{refl}`. This is a genuinely two-dimensional statement,
+since two paths of loops with the same ends can differ by an element of $`\pi_2(X, y)`. The proof
+observes that every loop involved runs along $`p` only: each path of loops is the image under
+$`p : [0, 1] \to X` of the same construction for the identity path of $`[0, 1]`, and there any two
+paths of loops with the same ends are homotopic, through the straight line between them
+({name}`Path.homotopic_of_unitInterval`).
 
-For caps of loops, which are path classes from a loop to the constant loop, these two facts say
-that transporting caps along a path commutes with gluing them along a pair of pants
-(`TauCeti.Floer.RawCap.transport_pantsGlue`).
+For caps of loops, which are path classes from a loop to the constant loop, these two facts say that
+transporting caps along a path commutes with gluing them along a pair of pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Transport")}`TauCeti.Floer.RawCap.transport_pantsGlue`).
 
 ## Main definitions
 
-* `Path.conjLoopTransHom p ℓ₁ ℓ₂`: the comparison of the conjugate of `ℓ₁ ⬝ ℓ₂` with the
-  concatenation of the conjugates.
+* $`\operatorname{conjLoopTransHom}(p, \mathcal{l}_1, \mathcal{l}_2)`: the comparison of the
+  conjugate of $`\mathcal{l}_1 \cdot \mathcal{l}_2` with the concatenation of the conjugates.
 
 ## Main results
 
-* `Path.map_pathHmul_comp_conjLoopTransHom`: the comparison is natural for products of path
+* {forward}`Path.map_pathHmul_comp_conjLoopTransHom`: the comparison is natural for products of path
   classes in the loop space.
-* `Path.conjLoopTransHom_refl_comp_pathHmul_comp_eqToHom`: the comparison is coherent with the
-  contractions of the conjugated constant loops.
+* {forward}`Path.conjLoopTransHom_refl_comp_pathHmul_comp_eqToHom`: the comparison is coherent with
+  the contractions of the conjugated constant loops.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.1, on the action of paths on higher homotopy groups,
+* A. Hatcher, _Algebraic Topology_, Section 4.1, on the action of paths on higher homotopy groups,
   and Section 3.C, on H-spaces.
 -/
 
@@ -73,34 +82,37 @@ variable {X : Type*} [TopologicalSpace X] {x y : X}
 
 /-! ### The comparison homotopy -/
 
-/-- Concatenating two loops at `x` and then conjugating by `p`. -/
+/-- Concatenating two loops at {lean}`x` and then conjugating by {lean}`p`. -/
 private def conjLoopHmul (p : Path x y) : C(Ω X x × Ω X x, Ω X y) :=
   p.conjLoop.comp HSpace.hmul
 
-/-- Conjugating two loops at `x` by `p` and then concatenating them. -/
+/-- Conjugating two loops at {lean}`x` by {lean}`p` and then concatenating them. -/
 private def hmulConjLoop (p : Path x y) : C(Ω X x × Ω X x, Ω X y) :=
   HSpace.hmul.comp (p.conjLoop.prodMap p.conjLoop)
 
-/-- The loop `p⁻¹ ⬝ (ℓ₁ ⬝ (ℓ₂ ⬝ p))`. -/
+/-- The loop $`p^{-1} \cdot (\mathcal{l}_1 \cdot (\mathcal{l}_2 \cdot p))`. -/
 private def conjLoopStep₁ (p : Path x y) : C(Ω X x × Ω X x, Ω X y) where
   toFun ℓ := p.symm.trans (ℓ.1.trans (ℓ.2.trans p))
   continuous_toFun := continuous_const.path_trans
     (continuous_fst.path_trans (continuous_snd.path_trans continuous_const))
 
-/-- The loop `(p⁻¹ ⬝ ℓ₁) ⬝ (ℓ₂ ⬝ p)`. -/
+/-- The loop $`(p^{-1} \cdot \mathcal{l}_1) \cdot (\mathcal{l}_2 \cdot p)`. -/
 private def conjLoopStep₂ (p : Path x y) : C(Ω X x × Ω X x, Ω X y) where
   toFun ℓ := (p.symm.trans ℓ.1).trans (ℓ.2.trans p)
   continuous_toFun := (continuous_const.path_trans continuous_fst).path_trans
     (continuous_snd.path_trans continuous_const)
 
-/-- The loop `(p⁻¹ ⬝ (ℓ₁ ⬝ refl)) ⬝ (refl ⬝ (ℓ₂ ⬝ p))`. -/
+/-- The loop
+$`(p^{-1} \cdot (\mathcal{l}_1 \cdot \operatorname{refl})) \cdot (\operatorname{refl} \cdot (\mathcal{l}_2 \cdot p))`.
+-/
 private def conjLoopStep₃ (p : Path x y) : C(Ω X x × Ω X x, Ω X y) where
   toFun ℓ := (p.symm.trans (ℓ.1.trans (refl x))).trans ((refl x).trans (ℓ.2.trans p))
   continuous_toFun :=
     (continuous_const.path_trans (continuous_fst.path_trans continuous_const)).path_trans
       (continuous_const.path_trans (continuous_snd.path_trans continuous_const))
 
-/-- Reassociating `(ℓ₁ ⬝ ℓ₂) ⬝ p` into `ℓ₁ ⬝ (ℓ₂ ⬝ p)` after `p⁻¹`. -/
+/-- Reassociating $`(\mathcal{l}_1 \cdot \mathcal{l}_2) \cdot p` into
+$`\mathcal{l}_1 \cdot (\mathcal{l}_2 \cdot p)` after $`p^{-1}`. -/
 private def conjLoopHomotopy₁ (p : Path x y) : (conjLoopHmul p).Homotopy (conjLoopStep₁ p) where
   toFun w := p.symm.trans ((transAssocHomotopy x x x y).symm (w.1, (w.2.1, w.2.2, p)))
   continuous_toFun := continuous_const.path_trans <|
@@ -110,7 +122,8 @@ private def conjLoopHomotopy₁ (p : Path x y) : (conjLoopHmul p).Homotopy (conj
   map_zero_left ℓ := by simp [conjLoopHmul, HSpace.hmul]
   map_one_left ℓ := by simp [conjLoopStep₁]
 
-/-- Reassociating `p⁻¹ ⬝ (ℓ₁ ⬝ (ℓ₂ ⬝ p))` into `(p⁻¹ ⬝ ℓ₁) ⬝ (ℓ₂ ⬝ p)`. -/
+/-- Reassociating $`p^{-1} \cdot (\mathcal{l}_1 \cdot (\mathcal{l}_2 \cdot p))` into
+$`(p^{-1} \cdot \mathcal{l}_1) \cdot (\mathcal{l}_2 \cdot p)`. -/
 private def conjLoopHomotopy₂ (p : Path x y) : (conjLoopStep₁ p).Homotopy (conjLoopStep₂ p) where
   toFun w := transAssocHomotopy y x x y (w.1, (p.symm, w.2.1, w.2.2.trans p))
   continuous_toFun := (transAssocHomotopy y x x y).continuous.comp
@@ -119,7 +132,7 @@ private def conjLoopHomotopy₂ (p : Path x y) : (conjLoopStep₁ p).Homotopy (c
   map_zero_left ℓ := by simp [conjLoopStep₁]
   map_one_left ℓ := by simp [conjLoopStep₂]
 
-/-- Inserting constant paths after `ℓ₁` and before `ℓ₂ ⬝ p`. -/
+/-- Inserting constant paths after $`\mathcal{l}_1` and before $`\mathcal{l}_2 \cdot p`. -/
 private def conjLoopHomotopy₃ (p : Path x y) : (conjLoopStep₂ p).Homotopy (conjLoopStep₃ p) where
   toFun w := (p.symm.trans (delayReflRight (σ w.1) w.2.1)).trans
     (delayReflLeft (σ w.1) (w.2.2.trans p))
@@ -130,7 +143,9 @@ private def conjLoopHomotopy₃ (p : Path x y) : (conjLoopStep₂ p).Homotopy (c
   map_zero_left ℓ := by simp [conjLoopStep₂, delayReflRight_one, delayReflLeft_one]
   map_one_left ℓ := by simp [conjLoopStep₃, delayReflRight_zero, delayReflLeft_zero]
 
-/-- The family `(p⁻¹ ⬝ (ℓ₁ ⬝ r)) ⬝ (r⁻¹ ⬝ (ℓ₂ ⬝ p))` along the initial segments `r` of `p`. -/
+/-- The family
+$`(p^{-1} \cdot (\mathcal{l}_1 \cdot r)) \cdot (r^{-1} \cdot (\mathcal{l}_2 \cdot p))` along the
+initial segments $`r` of {lean}`p`. -/
 private def hmulInitSegFamily (p : Path x y) (a : I) (ℓ : Ω X x × Ω X x) : Ω X y :=
   (p.symm.trans (ℓ.1.trans (p.initialSegmentFamily a))).trans
     ((p.initialSegmentFamily a).symm.trans (ℓ.2.trans p))
@@ -151,7 +166,8 @@ private theorem continuous_hmulInitSegFamily (p : Path x y) :
     (trans_continuous_family _ hℓ₁ _ hr)) _ (trans_continuous_family _
       (symm_continuous_family _ hr) _ (trans_continuous_family _ hℓ₂ _ hp))
 
-/-- Inserting the initial segments `r` of `p` and their reverses in place of the constant paths. -/
+/-- Inserting the initial segments $`r` of {lean}`p` and their reverses in place of the constant
+paths. -/
 private def conjLoopHomotopy₄ (p : Path x y) : (conjLoopStep₃ p).Homotopy (hmulConjLoop p) where
   toFun w := hmulInitSegFamily p w.1 w.2
   continuous_toFun := continuous_hmulInitSegFamily p
@@ -162,23 +178,28 @@ private def conjLoopHomotopy₄ (p : Path x y) : (conjLoopStep₃ p).Homotopy (h
     ext t
     simp [hmulInitSegFamily, hmulConjLoop, HSpace.hmul, trans_apply]
 
-/-- The homotopy from `(ℓ₁, ℓ₂) ↦ p⁻¹ ⬝ ((ℓ₁ ⬝ ℓ₂) ⬝ p)` to
-`(ℓ₁, ℓ₂) ↦ (p⁻¹ ⬝ (ℓ₁ ⬝ p)) ⬝ (p⁻¹ ⬝ (ℓ₂ ⬝ p))`. -/
+/-- The homotopy from
+$`(\mathcal{l}_1, \mathcal{l}_2) \mapsto p^{-1} \cdot ((\mathcal{l}_1 \cdot \mathcal{l}_2) \cdot p)`
+to
+$`(\mathcal{l}_1, \mathcal{l}_2) \mapsto (p^{-1} \cdot (\mathcal{l}_1 \cdot p)) \cdot (p^{-1} \cdot (\mathcal{l}_2 \cdot p))`.
+-/
 private def conjLoopHmulHomotopy (p : Path x y) : (conjLoopHmul p).Homotopy (hmulConjLoop p) :=
   (conjLoopHomotopy₁ p).trans
     ((conjLoopHomotopy₂ p).trans ((conjLoopHomotopy₃ p).trans (conjLoopHomotopy₄ p)))
 
-/-- **Conjugation of a concatenation of loops**: the path class in `Ω X y` from
-`p.conjLoop (ℓ₁ ⬝ ℓ₂)` to `p.conjLoop ℓ₁ ⬝ p.conjLoop ℓ₂`, the trace of a homotopy, continuous in
-the two loops, which cancels `p ⬝ p⁻¹` between the two conjugated loops. -/
+/-- *Conjugation of a concatenation of loops*: the path class in {lean}`Ω X y` from
+$`\operatorname{conjLoop}(p, \mathcal{l}_1 \cdot \mathcal{l}_2)` to
+$`\operatorname{conjLoop}(p, \mathcal{l}_1) \cdot \operatorname{conjLoop}(p, \mathcal{l}_2)`, the
+trace of a homotopy, continuous in the two loops, which cancels $`p \cdot p^{-1}` between the two
+conjugated loops. -/
 def conjLoopTransHom (p : Path x y) (ℓ₁ ℓ₂ : Ω X x) :
     (⟨p.conjLoop (ℓ₁.trans ℓ₂)⟩ : FundamentalGroupoid (Ω X y)) ⟶
       ⟨(p.conjLoop ℓ₁).trans (p.conjLoop ℓ₂)⟩ :=
   ⟦(conjLoopHmulHomotopy p).evalAt (ℓ₁, ℓ₂)⟧
 
-/-- **Naturality of the comparison**: for path classes `u₁` and `u₂` in the loop space, conjugating
-their product `u₁ ⋀ u₂` and then comparing is comparing and then taking the product of their
-conjugates. -/
+/-- *Naturality of the comparison*: for path classes {lean}`u₁` and {lean}`u₂` in the loop space,
+conjugating their product $`u_1 \wedge u_2` and then comparing is comparing and then taking the
+product of their conjugates. -/
 theorem map_pathHmul_comp_conjLoopTransHom (p : Path x y) {ℓ₁ ℓ₂ m₁ m₂ : Ω X x}
     (u₁ : (⟨ℓ₁⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨m₁⟩)
     (u₂ : (⟨ℓ₂⟩ : FundamentalGroupoid (Ω X x)) ⟶ ⟨m₂⟩) :
@@ -206,10 +227,10 @@ theorem map_pathHmul_comp_conjLoopTransHom (p : Path x y) {ℓ₁ ℓ₂ m₁ m�
 
 section Transfer
 
-/-! Each construction above only depends on the points of the paths it is built from, so it
-commutes with composing all of them with one map `f`. Mathlib has no evaluation lemma for
-`Path.extend` outside `[0, 1]`: the transfer through it unfolds the definition, which evaluates
-the given path at one point. -/
+/-! Each construction above only depends on the points of the paths it is built from, so it commutes
+with composing all of them with one map $`f`. Mathlib has no evaluation lemma for
+{name}`Path.extend` outside $`[0, 1]`: the transfer through it unfolds the definition, which
+evaluates the given path at one point. -/
 
 variable {Z : Type*} [TopologicalSpace Z] (f : Z → X)
 
@@ -299,14 +320,14 @@ private theorem conjLoopHmulHomotopy_refl_apply (p : Path x y) (w t : I) :
   exacts [conjLoopHomotopy₁_refl_apply p _ t, conjLoopHomotopy₂_refl_apply p _ t,
     conjLoopHomotopy₃_refl_apply p _ t, conjLoopHomotopy₄_refl_apply p _ t]
 
-/-- Two paths between the same two loops at `y` are homotopic once they are the images under `p`
-of two paths between the same two loops in `[0, 1]`. -/
+/-- Two paths between the same two loops at {lean}`y` are homotopic once they are the images under
+{lean}`p` of two paths between the same two loops in $`[0, 1]`. -/
 private theorem homotopic_of_apply_eq_apply (p : Path x y) {ℓ₀ ℓ₁ : Ω X y} (A B : Path ℓ₀ ℓ₁)
     {m₀ m₁ : Ω I 1} (A' B' : Path m₀ m₁) (hA : ∀ a, A a = p.toContinuousMap.loopMap p.target (A' a))
     (hB : ∀ a, B a = p.toContinuousMap.loopMap p.target (B' a)) : A.Homotopic B :=
   Homotopic.of_coe_eq (funext hA) (funext hB) ((homotopic_of_unitInterval A' B').map _)
 
-/-- The constant path at `ℓ`, ending at a loop `ℓ'` equal to `ℓ`. -/
+/-- The constant path at {lean}`ℓ`, ending at a loop {lean}`ℓ'` equal to {lean}`ℓ`. -/
 private def constPath {Y : Type*} [TopologicalSpace Y] {ℓ ℓ' : Y} (h : ℓ = ℓ') : Path ℓ ℓ' :=
   (Path.refl ℓ).cast rfl h.symm
 
@@ -319,10 +340,11 @@ private theorem mk_constPath {Y : Type*} [TopologicalSpace Y] {ℓ ℓ' : Y} (h 
       eqToHom (congrArg FundamentalGroupoid.mk h) :=
   Homotopic.Quotient.mk_eq_eqToHom_of_forall_apply_eq _ fun _ => rfl
 
-/-- **Coherence of the comparison with the contractions of the conjugated constant loops.**
-Comparing the conjugate of `refl ⬝ refl` with the concatenation of two conjugated constant loops,
-then contracting both of them along `Path.conjLoopContraction p` side by side, is the same path
-class as identifying `refl ⬝ refl` with `refl` and contracting its conjugate. -/
+/-- *Coherence of the comparison with the contractions of the conjugated constant loops.* Comparing
+the conjugate of $`\operatorname{refl} \cdot \operatorname{refl}` with the concatenation of two
+conjugated constant loops, then contracting both of them along {lean}`Path.conjLoopContraction p`
+side by side, is the same path class as identifying $`\operatorname{refl} \cdot \operatorname{refl}`
+with {name}`refl` and contracting its conjugate. -/
 theorem conjLoopTransHom_refl_comp_pathHmul_comp_eqToHom (p : Path x y) :
     p.conjLoopTransHom (refl x) (refl x) ≫
         HSpace.pathHmul (Homotopic.Quotient.mk p.conjLoopContraction)

@@ -8,6 +8,9 @@ module
 public import TauCeti.Topology.EMetricSpace.BoundedVariation
 public import TauCeti.Data.Finset.Sort
 public import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions recovering total variation
@@ -17,19 +20,19 @@ vanishing mesh whose variation sums converge to its extended total variation. No
 bounded-variation assumption is needed. The partitions are chosen for the function: convergence
 along every vanishing-mesh sequence is not asserted.
 
-Building on `eVariationOn.exists_monotone_finset_tendsto` from
-`TauCeti.Topology.EMetricSpace.BoundedVariation`, we adjoin finite metric nets on a compact real
-interval to make the mesh small without decreasing variation. These partitions allow finite
+Building on {name}`eVariationOn.exists_monotone_finset_tendsto` from
+{module}`TauCeti.Topology.EMetricSpace.BoundedVariation`, we adjoin finite metric nets on a compact
+real interval to make the mesh small without decreasing variation. These partitions allow finite
 variation sums to approximate both finite and infinite variation. The finite-set formulation uses
-native `eVariationOn`; its interpretation as a consecutive increment sum is given by
-`eVariationOn.image_range_of_monotone`.
+native {name}`eVariationOn`; its interpretation as a consecutive increment sum is given by
+{name}`eVariationOn.image_range_of_monotone`.
 
 ## Main results
 
-* `TauCeti.exists_nested_partitions_tendsto_eVariationOn`: nested finite partitions recovering
-  extended variation with prescribed positive mesh bounds.
-* `TauCeti.exists_nested_grids_tendsto_sum_edist`: the same construction as ordered grids with
-  consecutive-increment sums.
+* {forward}`TauCeti.exists_nested_partitions_tendsto_eVariationOn`: nested finite partitions
+  recovering extended variation with prescribed positive mesh bounds.
+* {forward}`TauCeti.exists_nested_grids_tendsto_sum_edist`: the same construction as ordered grids
+  with consecutive-increment sums.
 -/
 
 public section
@@ -42,7 +45,7 @@ namespace TauCeti
 /-- On a closed real interval there are nested finite partitions containing both endpoints,
 with every adjacent gap at most a prescribed positive bound, whose variations increase to total
 variation. This includes the zero-length interval and infinite total variation. Taking
-`δ n = 1 / (n + 1)` gives vanishing mesh. -/
+$`\delta n = 1 / (n + 1)` gives vanishing mesh. -/
 theorem exists_nested_partitions_tendsto_eVariationOn
     {E : Type*} [TopologicalSpace E] [WeakPseudoEMetricSpace E]
     (f : ℝ → E) {a b : ℝ} (hab : a ≤ b) (δ : ℕ → ℝ) (hδ : ∀ n, 0 < δ n) :
@@ -85,7 +88,7 @@ theorem exists_nested_partitions_tendsto_eVariationOn
 
 /-- The partition theorem in consecutive-increment form. The grids include both endpoints,
 refine their predecessors, and obey the prescribed positive mesh bounds. Their sums tend to the
-full extended variation, not merely a bound for it. For `a = b`, the sums are empty. -/
+full extended variation, not merely a bound for it. For $`a = b`, the sums are empty. -/
 theorem exists_nested_grids_tendsto_sum_edist
     {E : Type*} [TopologicalSpace E] [WeakPseudoEMetricSpace E]
     (f : ℝ → E) {a b : ℝ} (hab : a ≤ b) (δ : ℕ → ℝ) (hδ : ∀ n, 0 < δ n) :

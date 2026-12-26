@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.FiberBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre bundles and trivializations in the empty case
 
 Two degenerate empty cases arise for fibre bundles:
-* A map `p : Z → B` whose domain `Z` is empty is globally trivial with any empty model fibre `F`,
-  with base set the whole of `B` (`Bundle.Trivialization.ofIsEmpty`). This handles bundle
-  projections whose fibres become empty above a dimension threshold, such as Stiefel bundles of
-  `k`-frames when `k` exceeds the rank of the vector bundle.
-* Any family of topological spaces `E : B → Type*` over an empty base `B` (`[IsEmpty B]`) carries a
-  canonical vacuous `FiberBundle F E` structure (`FiberBundle.ofIsEmpty`) with empty trivialization
-  atlas (`FiberBundle.trivializationAtlas_ofIsEmpty`). This handles empty rank strata when
+* A map $`p : Z \to B` whose domain $`Z` is empty is globally trivial with any empty model fibre
+  $`F`, with base set the whole of $`B` ({forward}`Bundle.Trivialization.ofIsEmpty`). This handles
+  bundle projections whose fibres become empty above a dimension threshold, such as Stiefel bundles
+  of $`k`-frames when $`k` exceeds the rank of the vector bundle.
+* Any family of topological spaces $`E : B \to \operatorname{Type}^*` over an empty base $`B`
+  ({forward_lean}`[IsEmpty B]`) carries a canonical vacuous {name}`FiberBundle` structure with
+  model fibre $`F` ({forward}`FiberBundle.ofIsEmpty`) with empty trivialization atlas
+  ({forward}`FiberBundle.trivializationAtlas_ofIsEmpty`). This handles empty rank strata when
   assembling bundles across locally constant strata.
 
 ## Main declarations
 
-* `Bundle.Trivialization.ofIsEmpty`: the global trivialization of `p : Z → B` with empty fibre `F`
-  when `Z` and `F` are empty.
-* `FiberBundle.ofIsEmpty`: the vacuous `FiberBundle F E` instance over an empty base `B`.
-* `FiberBundle.trivializationAtlas_ofIsEmpty`: the trivialization atlas of `FiberBundle.ofIsEmpty`
-  is empty.
+* {forward}`Bundle.Trivialization.ofIsEmpty`: the global trivialization of $`p : Z \to B` with empty
+  fibre $`F` when $`Z` and $`F` are empty.
+* {forward}`FiberBundle.ofIsEmpty`: the vacuous {name}`FiberBundle` structure with model fibre $`F`
+  on $`E` instance over an empty base $`B`.
+* {forward}`FiberBundle.trivializationAtlas_ofIsEmpty`: the trivialization atlas of
+  {forward}`FiberBundle.ofIsEmpty` is empty.
 -/
 
 public section
@@ -68,7 +73,7 @@ namespace FiberBundle
 
 open Bundle
 
-/-- Any family of topological spaces over an empty base is vacuously a `FiberBundle`. -/
+/-- Any family of topological spaces over an empty base is vacuously a {name}`FiberBundle`. -/
 @[instance_reducible]
 def ofIsEmpty {B : Type*} [TopologicalSpace B] [IsEmpty B] (F : Type*)
     [TopologicalSpace F] (E : B → Type*) [∀ b, TopologicalSpace (E b)]
@@ -79,7 +84,7 @@ def ofIsEmpty {B : Type*} [TopologicalSpace B] [IsEmpty B] (F : Type*)
   mem_baseSet_trivializationAt' := isEmptyElim
   trivialization_mem_atlas' := isEmptyElim
 
-/-- The trivialization atlas of `FiberBundle.ofIsEmpty` is empty. -/
+/-- The trivialization atlas of {name}`FiberBundle.ofIsEmpty` is empty. -/
 @[simp] theorem trivializationAtlas_ofIsEmpty {B : Type*} [TopologicalSpace B]
     [IsEmpty B] (F : Type*) [TopologicalSpace F] (E : B → Type*) [∀ b, TopologicalSpace (E b)]
     [TopologicalSpace (TotalSpace F E)] :

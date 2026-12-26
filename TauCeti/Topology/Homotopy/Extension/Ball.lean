@@ -10,22 +10,26 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Topology.Homotopy.Affine
 import TauCeti.Analysis.Convex.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit sphere is a closed cofibration in the closed unit ball
 
 The unit sphere of a real seminormed space has the homotopy extension property inside the closed
-unit ball.  Concretely, the cylinder `I × D` over the closed unit ball `D` retracts onto
-`{0} × D ∪ I × S`, where `S` is the unit sphere, by radial projection away from the point of the
-cylinder axis at height `2`: the ray from that point through `(t, x)` leaves the cylinder either
-through its bottom face or through its side, and the retraction sends `(t, x)` to that exit
-point.
+unit ball. Concretely, the cylinder $`I \times D` over the closed unit ball $`D` retracts onto
+$`\{0\} \times D \cup I \times S`, where $`S` is the unit sphere, by radial projection away from the
+point of the cylinder axis at height $`2`: the ray from that point through $`(t, x)` leaves the
+cylinder either through its bottom face or through its side, and the retraction sends $`(t, x)` to
+that exit point.
 
-The same radial projection, read on the values of a gauge, works fibre by fibre: if `ρ` is
-continuous on a set `D` with `0 ≤ ρ ≤ 1` there, and `D` carries scalings `φ c` with
-`ρ (φ c x) = c * ρ x`, then the level `{ρ = 1}` has the homotopy extension property in `D`. For a
-vector bundle, with a fibre gauge and fibrewise scalar multiplication, this says that a sphere
-bundle is a closed cofibration in its disc bundle; the unit ball is the case of a single fibre.
+The same radial projection, read on the values of a gauge, works fibre by fibre: if $`\rho` is
+continuous on a set $`D` with $`0 \le \rho \le 1` there, and $`D` carries scalings $`\varphi c` with
+$`\rho(\varphi(c, x)) = c \cdot \rho(x)`, then the level $`\{\rho = 1\}` has the homotopy extension
+property in $`D`. For a vector bundle, with a fibre gauge and fibrewise scalar multiplication, this
+says that a sphere bundle is a closed cofibration in its disc bundle; the unit ball is the case of a
+single fibre.
 
 This is the basic example of a closed cofibration.  It is the geometric input for the homotopy
 extension property of the inclusion of a skeleton of a CW complex into the next one, whose cells
@@ -36,37 +40,39 @@ closed unit ball: a null-homotopy is extended from the sphere to the ball, start
 map, and conversely the closed ball is contractible.  This is the criterion for extending a map
 over a cell attached along a sphere.
 
-The retraction also compresses maps of pairs.  If a map `g` of the closed unit ball sending the
-sphere into `B` is homotopic, through such maps, to a map into `B`, then `g` is homotopic relative
-to the sphere to a map into `B`.  This is how vanishing relative homotopy groups give the
+The retraction also compresses maps of pairs. If a map $`g` of the closed unit ball sending the
+sphere into $`B` is homotopic, through such maps, to a map into $`B`, then $`g` is homotopic
+relative to the sphere to a map into $`B`. This is how vanishing relative homotopy groups give the
 hypothesis of the compression lemma for CW complexes.
 
 ## Main declarations
 
-* `TauCeti.ballRadialDen`, `TauCeti.ballRadialProjection`: the shared radial denominator and
-  projection in ambient coordinates, also used for the bottom-and-sides deformation of cubes.
-* `TauCeti.ballRadialDen_pos`, `TauCeti.continuous_ballRadialDen`: the denominator is positive
-  and continuous.
-* `TauCeti.ballRadialProjection_spec`, `TauCeti.ballRadialProjection_eq_self`,
-  `TauCeti.ballRadialProjection_fst_le`: the projection lands on the bottom and sides, fixes that
-  subspace and does not raise heights.
-* `TauCeti.hasHomotopyExtensionProperty_setOf_eq_one`: **the unit level of a scaling gauge has the
-  homotopy extension property in its unit disc**, for instance a sphere bundle in its disc bundle.
-* `TauCeti.hasHomotopyExtensionProperty_sphere_closedBall`: **the unit sphere has the homotopy
-  extension property inside the closed unit ball.**
-* `ContinuousMap.nullhomotopic_iff_exists_extension_closedBall`,
-  `ContinuousMap.homotopicRel_const_singleton_sphere_iff_exists_extension_closedBall`,
-  `ContinuousMap.homotopicRel_const_singleton_sphere_iff_nullhomotopic`: free and pointed
+* {forward}`TauCeti.ballRadialDen`, {forward}`TauCeti.ballRadialProjection`: the shared radial
+  denominator and projection in ambient coordinates, also used for the bottom-and-sides deformation
+  of cubes.
+* {forward}`TauCeti.ballRadialDen_pos`, {forward}`TauCeti.continuous_ballRadialDen`: the denominator
+  is positive and continuous.
+* {forward}`TauCeti.ballRadialProjection_spec`, {forward}`TauCeti.ballRadialProjection_eq_self`,
+  {forward}`TauCeti.ballRadialProjection_fst_le`: the projection lands on the bottom and sides,
+  fixes that subspace and does not raise heights.
+* {forward}`TauCeti.hasHomotopyExtensionProperty_setOf_eq_one`: *the unit level of a scaling gauge
+  has the homotopy extension property in its unit disc*, for instance a sphere bundle in its disc
+  bundle.
+* {forward}`TauCeti.hasHomotopyExtensionProperty_sphere_closedBall`: *the unit sphere has the
+  homotopy extension property inside the closed unit ball.*
+* {forward}`ContinuousMap.nullhomotopic_iff_exists_extension_closedBall`,
+  {forward}`ContinuousMap.homotopicRel_const_singleton_sphere_iff_exists_extension_closedBall`,
+  {forward}`ContinuousMap.homotopicRel_const_singleton_sphere_iff_nullhomotopic`: free and pointed
   null-homotopy of a map out of the unit sphere agree with extension over the closed unit ball.
-* `ContinuousMap.HomotopicWith.exists_homotopicRel_range_subset`: a map of pairs homotopic through
-  maps of pairs to a map into `B` is homotopic relative to the sphere to a map into `B`.
+* {forward}`ContinuousMap.HomotopicWith.exists_homotopicRel_range_subset`: a map of pairs homotopic
+  through maps of pairs to a map into $`B` is homotopic relative to the sphere to a map into $`B`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0, proof of Proposition 0.16, which retracts `Dⁿ × I` onto `Dⁿ × {0} ∪ ∂Dⁿ × I` by
-  radial projection from the point `(0, 2)`; Section 4.1, the compression criterion preceding
-  Theorem 4.3, for compressing maps of pairs.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Chapter 0,
+  proof of Proposition 0.16, which retracts $`D^n \times I` onto
+  $`D^n \times \{0\} \cup \partial D^n \times I` by radial projection from the point $`(0, 2)`;
+  Section 4.1, the compression criterion preceding Theorem 4.3, for compressing maps of pairs.
 -/
 
 public section
@@ -102,10 +108,10 @@ theorem continuous_ballRadialDen : Continuous (ballRadialDen (E := E)) :=
   (by fun_prop : Continuous fun p : I × closedBall (0 : E) 1 ↦
     max (2 - (p.1 : ℝ)) (2 * ‖(p.2 : E)‖)).congr fun p ↦ (ballRadialDen_def p).symm
 
-/-- Radial projection of the cylinder over the closed unit ball away from the point at height `2`
-on its axis, written in the ambient coordinates `ℝ × E`. The scale factor is the smaller of the
-factors needed to reach the bottom face and the side of the cylinder. Taking the maximum in the
-denominator gives a single continuous formula, including at the cylinder axis. -/
+/-- Radial projection of the cylinder over the closed unit ball away from the point at height $`2`
+on its axis, written in the ambient coordinates $`\mathbb{R} \times E`. The scale factor is the
+smaller of the factors needed to reach the bottom face and the side of the cylinder. Taking the
+maximum in the denominator gives a single continuous formula, including at the cylinder axis. -/
 def ballRadialProjection (p : I × closedBall (0 : E) 1) : ℝ × E :=
   (2 - 2 * (2 - (p.1 : ℝ)) / ballRadialDen p, (2 / ballRadialDen p) • (p.2 : E))
 
@@ -156,7 +162,7 @@ theorem ballRadialProjection_spec (p : I × closedBall (0 : E) 1) :
       rw [mem_sphere_zero_iff_norm, hnorm, max_eq_right h, div_self]
       simpa [max_eq_right h] using hd.ne'
 
-/-- The radial projection away from height `2` does not raise the height of a point of the
+/-- The radial projection away from height $`2` does not raise the height of a point of the
 cylinder. -/
 theorem ballRadialProjection_fst_le (p : I × closedBall (0 : E) 1) :
     (ballRadialProjection p).1 ≤ p.1 := by
@@ -172,7 +178,7 @@ theorem ballRadialProjection_fst_le (p : I × closedBall (0 : E) 1) :
 
 omit [NormedSpace ℝ E] in
 /-- On the bottom face of the cylinder and on the part lying over the sphere, the radial
-denominator is `2`. -/
+denominator is $`2`. -/
 private lemma ballRadialDen_eq_two (p : I × closedBall (0 : E) 1)
     (hp : p ∈ cylinderExtensionDomain (Subtype.val ⁻¹' sphere (0 : E) 1)) :
     ballRadialDen p = 2 := by
@@ -197,8 +203,8 @@ theorem ballRadialProjection_eq_self (p : I × closedBall (0 : E) 1)
 
 section Gauge
 
-/-- A point `(t, s)`, `s ≥ 0`, of the cylinder over the unit interval of `ℝ` lies on the bottom
-face or over the sphere exactly when `t = 0` or `s = 1`. -/
+/-- A point $`(t, s)`, $`s \ge 0`, of the cylinder over the unit interval of $`\mathbb{R}` lies on
+the bottom face or over the sphere exactly when $`t = 0` or $`s = 1`. -/
 private lemma mem_cylinderExtensionDomain_sphere_iff {t : I} {s : closedBall (0 : ℝ) 1}
     (hs : 0 ≤ (s : ℝ)) :
     (t, s) ∈ cylinderExtensionDomain (Subtype.val ⁻¹' sphere (0 : ℝ) 1) ↔ t = 0 ∨ (s : ℝ) = 1 := by
@@ -207,16 +213,17 @@ private lemma mem_cylinderExtensionDomain_sphere_iff {t : I} {s : closedBall (0 
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- **The unit sphere of a scaling gauge has the homotopy extension property in its unit disc.**
-Let `ρ` be a function on `X`, continuous on a subset `D` on which `0 ≤ ρ ≤ 1`, and let `φ c` be
-scalings, jointly continuous in `c ≥ 0` and the point of `D`, such that for `c ≥ 0` with
-`c * ρ x ≤ 1` the point `φ c x` lies in `D` with `ρ (φ c x) = c * ρ x`, and `φ 1` is the identity
-on `D`. Then the level `{ρ = 1}` has the homotopy extension property in `D`.
+/-- *The unit sphere of a scaling gauge has the homotopy extension property in its unit disc.* Let
+{lean}`ρ` be a function on {lean}`X`, continuous on a subset {lean}`D` on which $`0 \le \rho \le 1`,
+and let $`\varphi c` be scalings, jointly continuous in $`c \ge 0` and the point of {lean}`D`, such
+that for $`c \ge 0` with $`c \cdot \rho(x) \le 1` the point $`\varphi c x` lies in {lean}`D` with
+$`\rho(\varphi(c, x)) = c \cdot \rho(x)`, and {lean}`φ 1` is the identity on {lean}`D`. Then the
+level $`\{\rho = 1\}` has the homotopy extension property in {lean}`D`.
 
-For a vector bundle with a fibre gauge `ρ` and the fibrewise scalar multiplication `φ`, this is the
-homotopy extension property of the sphere bundle `{ρ = 1}` in the disc bundle `{ρ ≤ 1}`; the closed
-unit ball of a normed space, with its norm, is the case of a single fibre
-(`TauCeti.hasHomotopyExtensionProperty_sphere_closedBall`). -/
+For a vector bundle with a fibre gauge {lean}`ρ` and the fibrewise scalar multiplication {lean}`φ`,
+this is the homotopy extension property of the sphere bundle $`\{\rho = 1\}` in the disc bundle
+$`\{\rho \le 1\}`; the closed unit ball of a normed space, with its norm, is the case of a single
+fibre ({forward}`TauCeti.hasHomotopyExtensionProperty_sphere_closedBall`). -/
 theorem hasHomotopyExtensionProperty_setOf_eq_one {D : Set X} {ρ : X → ℝ}
     (hρ : ContinuousOn ρ D) (hρD : ∀ x ∈ D, 0 ≤ ρ x ∧ ρ x ≤ 1) {φ : ℝ → X → X}
     (hφ : ContinuousOn (fun p : ℝ × X ↦ φ p.1 p.2) (Ici 0 ×ˢ D))
@@ -277,8 +284,8 @@ theorem hasHomotopyExtensionProperty_setOf_eq_one {D : Set X} {ρ : X → ℝ}
 
 end Gauge
 
-/-- **The unit sphere of a real seminormed space has the homotopy extension property inside the
-closed unit ball**: the inclusion of the unit sphere is a closed cofibration. -/
+/-- *The unit sphere of a real seminormed space has the homotopy extension property inside the
+closed unit ball*: the inclusion of the unit sphere is a closed cofibration. -/
 theorem hasHomotopyExtensionProperty_sphere_closedBall :
     HasHomotopyExtensionProperty
       (Subtype.val ⁻¹' sphere (0 : E) 1 : Set (closedBall (0 : E) 1)) := by
@@ -302,8 +309,8 @@ open Metric Set unitInterval
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {Y : Type*} [TopologicalSpace Y]
 
-/-- **A map out of the unit sphere is null-homotopic exactly when it extends over the closed unit
-ball.** -/
+/-- *A map out of the unit sphere is null-homotopic exactly when it extends over the closed unit
+ball.* -/
 theorem nullhomotopic_iff_exists_extension_closedBall (g : C(sphere (0 : E) 1, Y)) :
     g.Nullhomotopic ↔ ∃ G : C(closedBall (0 : E) 1, Y),
       ∀ y : sphere (0 : E) 1, G ⟨y, sphere_subset_closedBall y.property⟩ = g y := by
@@ -331,8 +338,8 @@ theorem nullhomotopic_iff_exists_extension_closedBall (g : C(sphere (0 : E) 1, Y
     rw [hg]
     exact ((id_nullhomotopic _).comp_right G).comp_left ι
 
-/-- **A map out of the unit sphere is homotopic relative to a base point to a constant map
-exactly when it extends over the closed unit ball.** -/
+/-- *A map out of the unit sphere is homotopic relative to a base point to a constant map
+exactly when it extends over the closed unit ball.* -/
 theorem homotopicRel_const_singleton_sphere_iff_exists_extension_closedBall
     (g : C(sphere (0 : E) 1, Y)) (s₀ : sphere (0 : E) 1) :
     g.HomotopicRel (ContinuousMap.const _ (g s₀)) {s₀} ↔
@@ -356,7 +363,7 @@ theorem homotopicRel_const_singleton_sphere_iff_exists_extension_closedBall
           Homotopy.affineOfConvex_eq_of_eq (convex_closedBall (0 : E) 1) t rfl
         exact (congrArg G ht).trans (hG s₀) }⟩
 
-/-- **Pointed and free null-homotopy agree on the unit sphere** of a real seminormed space. -/
+/-- *Pointed and free null-homotopy agree on the unit sphere* of a real seminormed space. -/
 theorem homotopicRel_const_singleton_sphere_iff_nullhomotopic
     (g : C(sphere (0 : E) 1, Y)) (s₀ : sphere (0 : E) 1) :
     g.HomotopicRel (ContinuousMap.const _ (g s₀)) {s₀} ↔ g.Nullhomotopic :=
@@ -365,10 +372,10 @@ theorem homotopicRel_const_singleton_sphere_iff_nullhomotopic
 
 namespace HomotopicWith
 
-/-- **Compressing a map of pairs relative to the sphere.** Let `g` map the closed unit ball of a
-real seminormed space into `Y`, and let `B ⊆ Y`. If `g` is homotopic, through maps sending the unit
-sphere into `B`, to a map with values in `B`, then `g` is homotopic relative to the unit sphere to
-a map with values in `B`. -/
+/-- *Compressing a map of pairs relative to the sphere.* Let {lean}`g` map the closed unit ball of a
+real seminormed space into {lean}`Y`, and let $`B \subseteq Y`. If {lean}`g` is homotopic, through
+maps sending the unit sphere into {lean}`B`, to a map with values in {lean}`B`, then {lean}`g` is
+homotopic relative to the unit sphere to a map with values in {lean}`B`. -/
 theorem exists_homotopicRel_range_subset {B : Set Y} {g g₁ : C(closedBall (0 : E) 1, Y)}
     (h : g.HomotopicWith g₁ fun f ↦ MapsTo f {x | (x : E) ∈ sphere 0 1} B)
     (h₁ : range g₁ ⊆ B) :

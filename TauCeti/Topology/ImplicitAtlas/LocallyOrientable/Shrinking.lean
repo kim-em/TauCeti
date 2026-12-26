@@ -8,25 +8,29 @@ module
 public import TauCeti.Topology.ImplicitAtlas.LocallyOrientable.Basic
 public import TauCeti.Topology.ImplicitAtlas.Shrinking
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local orientability of shrinkings
 
-Local orientability of an implicit atlas (`TauCeti.ImplicitAtlas.IsLocallyOrientable`) is a
-condition at each regular zero `x` of each thickening `X_I`: every element of `Γ_I` fixing `x` acts
-on the local orientation line `Hₙ(X_I, X_I ∖ {x}; ℤ)` by the sign of its determinant on `E_I`.
-Both kinds of shrinking (`TauCeti.Topology.ImplicitAtlas.Shrinking`) preserve it. A shrinking of
-the regular loci only removes regular zeros. For a shrinking of the thickenings to open
-subthickenings `O_I`, the inclusion `O_I → X_I` is an open embedding, so it identifies the local
-homology of `O_I` at `x` with that of `X_I` (`TauCeti.localHomologyIsoOfIsOpenEmbedding`),
-compatibly with the action of the stabilizer.
+Local orientability of an implicit atlas ({name}`TauCeti.ImplicitAtlas.IsLocallyOrientable`) is a
+condition at each regular zero $`x` of each thickening $`X_I`: every element of $`\Gamma_I` fixing
+$`x` acts on the local orientation line $`H_n(X_I, X_I \setminus \{x\}; \mathbb{Z})` by the sign of
+its determinant on $`E_I`. Both kinds of shrinking
+({module}`TauCeti.Topology.ImplicitAtlas.Shrinking`) preserve it. A shrinking of the regular loci
+only removes regular zeros. For a shrinking of the thickenings to open subthickenings $`O_I`, the
+inclusion $`O_I \to X_I` is an open embedding, so it identifies the local homology of $`O_I` at $`x`
+with that of $`X_I` ({name}`TauCeti.localHomologyIsoOfIsOpenEmbedding`), compatibly with the action
+of the stabilizer.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.IsLocallyOrientable.restrictRegLocus`: shrinking the regular loci of a
-  locally orientable atlas keeps it locally orientable.
-* `TauCeti.ImplicitAtlas.IsLocallyOrientable.restrictThickening`: shrinking the thickenings of a
-  locally orientable atlas to open subthickenings keeps it locally orientable.
+* {forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.restrictRegLocus`: shrinking the regular loci
+  of a locally orientable atlas keeps it locally orientable.
+* {forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.restrictThickening`: shrinking the thickenings
+  of a locally orientable atlas to open subthickenings keeps it locally orientable.
 
 ## References
 
@@ -50,7 +54,7 @@ variable {A : Type*} [DecidableEq A] {Γ : A → Type*} [∀ α, Group (Γ α)] 
   {act : ∀ I : Finset A, ((α : I) → Γ α) →* (T I ≃ₜ T I)}
   {X : Type*} [TopologicalSpace X] {d : ℤ} {𝒜 : ImplicitAtlas Γ E ρ T act X d}
 
-/-- **Local orientability of shrinkings of the regular loci.** Shrinking the regular loci of a
+/-- *Local orientability of shrinkings of the regular loci.* Shrinking the regular loci of a
 locally orientable implicit atlas keeps it locally orientable (Pardon, Lemma 5.2.3): it only
 removes regular zeros. -/
 theorem IsLocallyOrientable.restrictRegLocus (h : 𝒜.IsLocallyOrientable)
@@ -61,10 +65,10 @@ theorem IsLocallyOrientable.restrictRegLocus (h : 𝒜.IsLocallyOrientable)
     rw [toCore_restrictRegLocus, Core.mem_kuranishiZeroSet_restrictRegLocus] at hx₀
     exact h.localHomologyMap_eq (hR.subset_regLocus I hx) hx₀ hg hn
 
-/-- **Local orientability of shrinkings of the thickenings.** Shrinking the thickenings of a
+/-- *Local orientability of shrinkings of the thickenings.* Shrinking the thickenings of a
 locally orientable implicit atlas to open subthickenings keeps it locally orientable (Pardon,
-Lemma 5.2.3): the inclusion `O_I → X_I` is an open embedding, which identifies the local homology
-of `O_I` at a point with that of `X_I`, compatibly with the action of the stabilizer. -/
+Lemma 5.2.3): the inclusion $`O_I \to X_I` is an open embedding, which identifies the local homology
+of $`O_I` at a point with that of $`X_I`, compatibly with the action of the stabilizer. -/
 theorem IsLocallyOrientable.restrictThickening (h : 𝒜.IsLocallyOrientable)
     {O : ∀ I : Finset A, Set (T I)} (hO : 𝒜.toCore.IsSubthickening O) (hO' : ∀ I, IsOpen (O I))
     (Y : Set X) (hY : O ∅ = 𝒜.baseHomeomorph ⁻¹' Y) :

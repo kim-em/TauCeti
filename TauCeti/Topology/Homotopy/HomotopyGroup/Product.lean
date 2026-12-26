@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Homotopy.Product
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of products
@@ -18,27 +21,27 @@ API, and the resulting equivalences of homotopy groups. In positive dimensions t
 are multiplicative.
 
 The relative-homotopy product constructions are due to Praneeth Kolichala and come from
-`Mathlib.Topology.Homotopy.Product`.
+{module}`Mathlib.Topology.Homotopy.Product`.
 
 Combining the indexed-product equivalence with the vanishing of the higher homotopy groups of a
 circle computes the higher homotopy groups of a torus.
 
 ## Main declarations
 
-* `HomotopyGroup.prodEquiv`: the homotopy group of a binary product is the product
+* {forward}`HomotopyGroup.prodEquiv`: the homotopy group of a binary product is the product
   of the homotopy groups.
-* `HomotopyGroup.piEquiv`: the homotopy group of an indexed product is the indexed
+* {forward}`HomotopyGroup.piEquiv`: the homotopy group of an indexed product is the indexed
   product of the homotopy groups.
-* `HomotopyGroup.prodMulEquiv`, `HomotopyGroup.piMulEquiv`: the
+* {forward}`HomotopyGroup.prodMulEquiv`, {forward}`HomotopyGroup.piMulEquiv`: the
   positive-dimensional multiplicative forms.
-* `HomotopyGroup.map_prodMk`: the map induced by a pair of continuous maps into a product is the
-  product of the induced maps.
-* `HomotopyGroup.map_piMap`: the map induced by a product of continuous maps is the product of the
-  induced maps.
-* `HomotopyGroup.map_piMap_pi`: the map induced by a product of continuous maps sends an indexed
-  product of homotopy classes to the product of their images.
-* `HomotopyGroup.map_prodMk_const_map_fst`: if the homotopy group of `Y` is trivial, every
-  homotopy class of `X × Y` comes from a slice `X × {y}`.
+* {forward}`HomotopyGroup.map_prodMk`: the map induced by a pair of continuous maps into a product
+  is the product of the induced maps.
+* {forward}`HomotopyGroup.map_piMap`: the map induced by a product of continuous maps is the product
+  of the induced maps.
+* {forward}`HomotopyGroup.map_piMap_pi`: the map induced by a product of continuous maps sends an
+  indexed product of homotopy classes to the product of their images.
+* {forward}`HomotopyGroup.map_prodMk_const_map_fst`: if the homotopy group of $`Y` is trivial, every
+  homotopy class of $`X \times Y` comes from a slice $`X \times \{y\}`.
 -/
 
 public section
@@ -180,8 +183,8 @@ theorem prod_map_fst_map_snd (a : HomotopyGroup N (X × Y) (x, y)) :
   rw [map_mk, map_mk, prod_mk, GenLoop.prod_map_fst_map_snd]
   rfl
 
-/-- The map induced by a pair `(f, g)` of continuous maps into a product sends a homotopy class to
-the product of its images under `f` and `g`. -/
+/-- The map induced by a pair $`(f, g)` of continuous maps into a product sends a homotopy class to
+the product of its images under {lean}`f` and {lean}`g`. -/
 @[simp low]
 theorem map_prodMk {W : Type*} [TopologicalSpace W] {w : W} (f : C(W, X)) (g : C(W, Y))
     (hf : f w = x) (hg : g w = y) (a : HomotopyGroup N W w) :
@@ -200,8 +203,8 @@ theorem map_prodMk {W : Type*} [TopologicalSpace W] {w : W} (f : C(W, X)) (g : C
   rw [GenLoop.map_apply, GenLoop.map_apply, GenLoop.map_apply]
   rfl
 
-/-- The slice inclusion `x' ↦ (x', y)` sends a homotopy class `a` of `X` to the product of `a`
-with the class of the constant generalized loop at `y`. -/
+/-- The slice inclusion $`x' \mapsto (x', y)` sends a homotopy class {lean}`a` of {lean}`X` to the
+product of {lean}`a` with the class of the constant generalized loop at {lean}`y`. -/
 @[simp]
 theorem map_prodMk_const (a : HomotopyGroup N X x) :
     map (y := (x, y)) ((ContinuousMap.id X).prodMk (ContinuousMap.const X y)) rfl a =
@@ -209,9 +212,9 @@ theorem map_prodMk_const (a : HomotopyGroup N X x) :
   (map_prodMk _ _ rfl rfl a).trans
     (congrArg₂ prod (map_id_apply a) (map_continuousMap_const_apply y rfl a))
 
-/-- **Homotopy classes of a product with a factor of trivial homotopy group.** If the homotopy
-group of `Y` at `y` is trivial, every homotopy class of `X × Y` at `(x, y)` is the image of its
-first coordinate under the slice inclusion `x' ↦ (x', y)`. -/
+/-- *Homotopy classes of a product with a factor of trivial homotopy group.* If the homotopy group
+of {lean}`Y` at {lean}`y` is trivial, every homotopy class of $`X \times Y` at $`(x, y)` is the
+image of its first coordinate under the slice inclusion $`x' \mapsto (x', y)`. -/
 @[simp high]
 theorem map_prodMk_const_map_fst [Subsingleton (HomotopyGroup N Y y)]
     (a : HomotopyGroup N (X × Y) (x, y)) :
@@ -337,8 +340,8 @@ section PiMap
 
 variable {X' Y' : ι → Type*} [∀ i, TopologicalSpace (X' i)] [∀ i, TopologicalSpace (Y' i)]
 
-/-- **Naturality of the product decomposition of homotopy groups.** The map induced on homotopy
-groups by a product of maps `∏ᵢ fᵢ` is, coordinatewise, the map induced by `fᵢ`. -/
+/-- *Naturality of the product decomposition of homotopy groups.* The map induced on homotopy
+groups by a product of maps $`\prod_i f_i` is, coordinatewise, the map induced by $`f_i`. -/
 theorem piEquiv_map_piMap (f : ∀ i, C(X' i, Y' i)) (x : ∀ i, X' i)
     (a : HomotopyGroup N (∀ i, X' i) x) :
     piEquiv (ContinuousMap.piMap f x) (map (ContinuousMap.piMap f) rfl a) =
@@ -352,8 +355,8 @@ theorem piEquiv_map_piMap (f : ∀ i, C(X' i, Y' i)) (x : ∀ i, X' i)
     rfl rfl rfl rfl
   exact (congrFun h₁ a).trans (congrFun h₂ a).symm
 
-/-- The map induced on homotopy groups by a product of maps `∏ᵢ fᵢ` is the product of the maps
-induced by the `fᵢ`, read through the product decompositions of the homotopy groups. -/
+/-- The map induced on homotopy groups by a product of maps $`\prod_i f_i` is the product of the
+maps induced by the $`f_i`, read through the product decompositions of the homotopy groups. -/
 theorem map_piMap (f : ∀ i, C(X' i, Y' i)) (x : ∀ i, X' i) :
     map (N := N) (ContinuousMap.piMap f) (rfl : ContinuousMap.piMap f x = _) =
       (piEquiv (ContinuousMap.piMap f x)).symm ∘
@@ -362,8 +365,8 @@ theorem map_piMap (f : ∀ i, C(X' i, Y' i)) (x : ∀ i, X' i) :
   rw [Function.comp_apply, Function.comp_apply, Equiv.eq_symm_apply, piEquiv_map_piMap]
   rfl
 
-/-- The map induced by a product of maps `∏ᵢ fᵢ` sends an indexed product of homotopy classes to
-the indexed product of their images under the `fᵢ`. -/
+/-- The map induced by a product of maps $`\prod_i f_i` sends an indexed product of homotopy classes
+to the indexed product of their images under the $`f_i`. -/
 @[simp]
 theorem map_piMap_pi (f : ∀ i, C(X' i, Y' i)) {x : ∀ i, X' i}
     (a : ∀ i, HomotopyGroup N (X' i) (x i)) :

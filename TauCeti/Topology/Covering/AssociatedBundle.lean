@@ -7,67 +7,83 @@ module
 
 public import TauCeti.Topology.Covering.AutomorphyBundle
 public import TauCeti.Topology.VectorBundle.FiniteRank.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector bundles associated with representations of a deck group
 
-Let `p : E → X` present `X` as the quotient of `E` by a group `G` in the sense of Mathlib's
-`IsQuotientCoveringMap p G`, and let `ρ : G →* (F →L[𝕜] F)ˣ` be a representation of `G` on a
-normed space `F`. The associated vector bundle `E ×_G F` over `X` is the quotient of `E × F` by
-`g • (y, v) = (g • y, ρ g v)`. Rather than forming that quotient, this file builds the bundle
-from its transition functions, as a Mathlib `VectorBundleCore`,
-`IsQuotientCoveringMap.associatedCore`, and then identifies its total space with the quotient.
+Let $`p : E \to X` present $`X` as the quotient of $`E` by a group $`G` in the sense of Mathlib's
+$`\operatorname{IsQuotientCoveringMap}(p, G)`, and let $`\rho`, a monoid homomorphism from $`G` to
+the group of units of continuous $`\Bbbk`-linear endomorphisms of $`F`, be a representation of $`G`
+on a normed space $`F`. The associated vector bundle $`E \times_G F` over $`X` is the quotient of
+$`E \times F` by $`g \cdot (y, v) = (g \cdot y, \rho g v)`. Rather than forming that quotient, this
+file builds the bundle from its transition functions, as a Mathlib {name}`VectorBundleCore`,
+{forward}`IsQuotientCoveringMap.associatedCore`, and then identifies its total space with the
+quotient.
 
-The charts are indexed by the points of `E`. The chart through `e : E` lives over the domain of
-the local section `IsLocalHomeomorph.localInverseAt` of `p` through `e`. Over a point `x` where
-the local sections through `e` and `e'` are both defined, they differ by a unique deck
-transformation `IsQuotientCoveringMap.deckChange e e' x` from
-`TauCeti.Topology.Covering.DeckChange`. As `x` varies this group element is
-locally constant (`IsQuotientCoveringMap.eventually_deckChange_eq`), and it satisfies the cocycle
-identity `deckChange e' e'' x * deckChange e e' x = deckChange e e'' x`. The transition from the
-chart through `e` to the chart through `e'` is `ρ (deckChange e e' x)`. Being locally constant,
-these transitions are smooth, even analytic, for any manifold structure on `X`; the manifold
-consequences are in `TauCeti.Geometry.Manifold.Quotient.AssociatedBundle`.
+The charts are indexed by the points of $`E`. The chart through $`e : E` lives over the domain of
+the local section {name}`IsLocalHomeomorph.localInverseAt` of $`p` through $`e`. Over a point $`x`
+where the local sections through $`e` and $`e'` are both defined, they differ by a unique deck
+transformation {name}`IsQuotientCoveringMap.deckChange` applied to $`e`, $`e'`, $`x` from
+{module}`TauCeti.Topology.Covering.DeckChange`. As $`x` varies this group element is locally
+constant ({name}`IsQuotientCoveringMap.eventually_deckChange_eq`), and it satisfies the cocycle
+identity
+$`\operatorname{deckChange}(e', e'', x) \cdot \operatorname{deckChange}(e, e', x) = \operatorname{deckChange}(e, e'', x)`.
+The transition from the chart through $`e` to the chart through $`e'` is
+$`\rho(\operatorname{deckChange}(e, e', x))`. Being locally constant, these transitions are smooth,
+even analytic, for any manifold structure on $`X`; the manifold consequences are in
+{module -checked}`TauCeti.Geometry.Manifold.Quotient.AssociatedBundle`.
 
-Sections of the associated bundle are the same as `ρ`-equivariant functions `f : E → F`, those
-with `f (g • y) = ρ g (f y)` (`IsQuotientCoveringMap.associatedSectionEquiv`). The value of `f`
-at `y` is the coordinate of the section at `p y` in the chart through `y`, and over the domain of
-the chart through `y` the section reads `x ↦ f (localInverseAt y x)`
-(`IsQuotientCoveringMap.localTriv_associatedCore_apply_snd`).
+Sections of the associated bundle are the same as $`\rho`-equivariant functions $`f : E \to F`,
+those with $`f(g \cdot y) = \rho(g)(f(y))`
+({forward}`IsQuotientCoveringMap.associatedSectionEquiv`). The value of $`f` at $`y` is the
+coordinate of the section at $`p(y)` in the chart through $`y`, and over the domain of the chart
+through $`y` the section reads $`x \mapsto f(\operatorname{localInverseAt}(y, x))`
+({forward}`IsQuotientCoveringMap.localTriv_associatedCore_apply_snd`).
 
 Choosing a preimage over each base point presents the associated bundle for a finite-rank
-representation `ρ : G →* ((Fin r → 𝕜) →L[𝕜] (Fin r → 𝕜))ˣ` as a point-indexed core
-`IsQuotientCoveringMap.associatedFiniteRankCore ρ` in `TauCeti.FiniteRankBundleCore`. For a
-character `χ : G →* 𝕜ˣ` the associated bundle is the line bundle
-`IsQuotientCoveringMap.characterCore χ`, whose transitions multiply by `χ (deckChange e e' x)`,
-and its point-indexed rank-one specialization `IsQuotientCoveringMap.characterFiniteRankCore χ` is
-homeomorphic on total spaces via `IsQuotientCoveringMap.characterFiniteRankCoreHomeomorph` and
-compatible with the monoidal tensor product and `TauCeti.tensorPow`:
-* `IsQuotientCoveringMap.characterFiniteRankCoreOneIso`: `L_1 ≅ 𝟙_`;
-* `IsQuotientCoveringMap.characterFiniteRankCoreMulIso`: `L_χ ⊗ L_ψ ≅ L_{χ * ψ}`;
-* `IsQuotientCoveringMap.characterFiniteRankCoreTensorPowerIso`: `L_χ^{\otimes m} ≅ L_{χ ^ m}`.
+representation $`\rho`, a monoid homomorphism from $`G` to the units of the continuous
+$`\Bbbk`-linear endomorphisms of $`\operatorname{Fin}(r) \to \Bbbk`, as a point-indexed core
+{forward}`IsQuotientCoveringMap.associatedFiniteRankCore` applied to ρ in
+{name}`TauCeti.FiniteRankBundleCore`. For a character $`\chi`, a monoid homomorphism from $`G` to
+$`\Bbbk^\times`, the associated bundle is the line bundle
+{forward}`IsQuotientCoveringMap.characterCore` of χ, whose transitions multiply by
+$`\chi(\operatorname{deckChange}(e, e', x))`, and its point-indexed rank-one specialization
+{forward}`IsQuotientCoveringMap.characterFiniteRankCore` of χ is homeomorphic on total spaces via
+{forward}`IsQuotientCoveringMap.characterFiniteRankCoreHomeomorph` and compatible with the monoidal
+tensor product and {name}`TauCeti.tensorPow`:
+* {forward}`IsQuotientCoveringMap.characterFiniteRankCoreOneIso`: $`L_1 \cong \mathbb{1}`;
+* {forward}`IsQuotientCoveringMap.characterFiniteRankCoreMulIso`:
+  $`L_{\chi} \otimes L_{\psi} \cong L_{\chi \cdot \psi}`;
+* {forward}`IsQuotientCoveringMap.characterFiniteRankCoreTensorPowerIso`:
+  $`L_{\chi}^{\otimes m} \cong L_{\chi^m}`.
 
-For the total space as a quotient of `E × F`, specialize
-`IsQuotientCoveringMap.automorphyMk` and `IsQuotientCoveringMap.automorphyQuotientHomeomorph`
-to `AutomorphyFactor.ofMonoidHom ρ` and continuity of the constant factor.
-The corresponding orbit relation is the diagonal action `g • (y, v) = (g • y, ρ g v)`.
+For the total space as a quotient of $`E \times F`, specialize
+{name}`IsQuotientCoveringMap.automorphyMk` and
+{name}`IsQuotientCoveringMap.automorphyQuotientHomeomorph` to
+{name}`TauCeti.AutomorphicBundles.AutomorphyFactor.ofMonoidHom` of $`\rho` and continuity of the
+constant factor. The corresponding orbit relation is the diagonal action
+$`g \cdot (y, v) = (g \cdot y, \rho g v)`.
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.associatedCore`: the vector bundle associated with a representation.
-* `IsQuotientCoveringMap.characterCore`: the line bundle associated with a character.
-* `IsQuotientCoveringMap.associatedSectionEquiv`: sections of the associated bundle are
+* {forward}`IsQuotientCoveringMap.associatedCore`: the vector bundle associated with a
+  representation.
+* {forward}`IsQuotientCoveringMap.characterCore`: the line bundle associated with a character.
+* {forward}`IsQuotientCoveringMap.associatedSectionEquiv`: sections of the associated bundle are
   equivariant functions upstairs.
-* `IsQuotientCoveringMap.associatedFiniteRankCore`: point-indexed finite-rank core of a
-  representation on `Fin r → 𝕜`.
-* `IsQuotientCoveringMap.characterFiniteRankCore`: point-indexed rank-one core of a character,
-  together with its monoidal multiplicativity and tensor-power isomorphisms.
+* {forward}`IsQuotientCoveringMap.associatedFiniteRankCore`: point-indexed finite-rank core of a
+  representation on {forward_lean}`Fin r → 𝕜`.
+* {forward}`IsQuotientCoveringMap.characterFiniteRankCore`: point-indexed rank-one core of a
+  character, together with its monoidal multiplicativity and tensor-power isomorphisms.
 
 ## References
 
-* Norman Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, Part I,
+* Norman Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, Part I,
   §§2–3 and §8 (bundles from coordinate transformations, associated bundles).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2
   (holomorphic line bundles from cocycles).
 -/
 
@@ -96,30 +112,32 @@ theorem associatedCore_eq_automorphyCore :
     hp.associatedCore ρ = hp.automorphyCore (AutomorphyFactor.ofMonoidHom ρ)
       (fun _ ↦ by simp [continuous_const]) := (rfl)
 
-/-- The chart through `e` lives over the domain of the local section of `p` through `e`. -/
+/-- The chart through {lean}`e` lives over the domain of the local section of {lean}`p` through
+{lean}`e`. -/
 theorem associatedCore_baseSet (e : E) :
     (hp.associatedCore ρ).baseSet e = (hp.isLocalHomeomorph.localInverseAt e).source := by
   rw [associatedCore_eq_automorphyCore, automorphyCore_baseSet]
 
-/-- The chart through `e` lives over the domain of the local section of `p` through `e`. -/
+/-- The chart through {lean}`e` lives over the domain of the local section of {lean}`p` through
+{lean}`e`. -/
 @[simp]
 theorem associatedCore_localTriv_baseSet (e : E) :
     ((hp.associatedCore ρ).localTriv e).baseSet =
       (hp.isLocalHomeomorph.localInverseAt e).source := by
   rw [associatedCore_eq_automorphyCore, automorphyCore_localTriv_baseSet]
 
-/-- The chart through `y` is defined at `p y`. -/
+/-- The chart through {lean}`y` is defined at {lean}`p y`. -/
 theorem mem_associatedCore_baseSet_self (y : E) : p y ∈ (hp.associatedCore ρ).baseSet y := by
   rw [associatedCore_baseSet]
   exact hp.isLocalHomeomorph.apply_self_mem_localInverseAt_source
 
-/-- The preferred chart at `x` is the chart through a chosen point over `x`. -/
+/-- The preferred chart at {lean}`x` is the chart through a chosen point over {lean}`x`. -/
 theorem associatedCore_indexAt (x : X) :
     (hp.associatedCore ρ).indexAt x = Function.surjInv hp.surjective x := by
   rw [associatedCore_eq_automorphyCore, automorphyCore_indexAt]
 
-/-- The transitions of the associated bundle apply `ρ` to the deck transformations between local
-sections. -/
+/-- The transitions of the associated bundle apply {lean}`ρ` to the deck transformations between
+local sections. -/
 @[simp]
 theorem associatedCore_coordChange (e e' : E) (x : X) :
     (hp.associatedCore ρ).coordChange e e' x = ρ (hp.deckChange e e' x) := by
@@ -137,19 +155,20 @@ theorem eventually_associatedCore_coordChange_eq {e e' : E} {x : X}
 
 /-! ### The line bundle of a character -/
 
-/-- The line bundle over `X` associated with a character `χ` of the deck group: the transition
-from the chart through `e` to the chart through `e'` multiplies by `χ (deckChange e e' x)`. -/
+/-- The line bundle over {lean}`X` associated with a character {lean}`χ` of the deck group: the
+transition from the chart through $`e` to the chart through $`e'` multiplies by
+$`\chi(\operatorname{deckChange}(e, e', x))`. -/
 noncomputable def characterCore (χ : G →* 𝕜ˣ) : VectorBundleCore 𝕜 X 𝕜 E :=
   hp.associatedCore ((Units.map (algebraMap 𝕜 (𝕜 →L[𝕜] 𝕜)).toMonoidHom).comp χ)
 
-/-- The line bundle of a character is the bundle associated with the character, acting on `𝕜` by
-multiplication. -/
+/-- The line bundle of a character is the bundle associated with the character, acting on {lean}`𝕜`
+by multiplication. -/
 theorem characterCore_def (χ : G →* 𝕜ˣ) :
     hp.characterCore χ =
       hp.associatedCore ((Units.map (algebraMap 𝕜 (𝕜 →L[𝕜] 𝕜)).toMonoidHom).comp χ) :=
   (rfl)
 
-/-- The transitions of the line bundle of `χ` multiply by the values of `χ`. -/
+/-- The transitions of the line bundle of {lean}`χ` multiply by the values of {lean}`χ`. -/
 @[simp]
 theorem characterCore_coordChange_apply (χ : G →* 𝕜ˣ) (e e' : E) (x : X) (v : 𝕜) :
     (hp.characterCore χ).coordChange e e' x v = χ (hp.deckChange e e' x) * v := by
@@ -164,9 +183,9 @@ theorem characterCore_one_coordChange (e e' : E) (x : X) :
 
 /-! ### Sections as equivariant functions -/
 
-/-- Sections of the bundle associated with `ρ` are the same as `ρ`-equivariant functions on `E`.
-The function attached to a section `σ` sends `y` to the coordinate of `σ (p y)` in the chart
-through `y`. -/
+/-- Sections of the bundle associated with {lean}`ρ` are the same as {lean}`ρ`-equivariant functions
+on {lean}`E`. The function attached to a section $`\sigma` sends $`y` to the coordinate of
+$`\sigma(p(y))` in the chart through $`y`. -/
 noncomputable def associatedSectionEquiv :
     (∀ x, (hp.associatedCore ρ).Fiber x) ≃
       {f : E → F // ∀ (g : G) (y : E), f (g • y) = (ρ g : F →L[𝕜] F) (f y)} :=
@@ -183,8 +202,8 @@ theorem associatedSectionEquiv_coe (σ : ∀ x, (hp.associatedCore ρ).Fiber x) 
       (hp.automorphySectionEquiv (AutomorphyFactor.ofMonoidHom ρ)
         (fun _ ↦ by simp [continuous_const]) σ : E → F) := (rfl)
 
-/-- The equivariant function attached to a section sends `y` to the coordinate of the section at
-`p y` in the chart through `y`. -/
+/-- The equivariant function attached to a section sends {lean}`y` to the coordinate of the section
+at {lean}`p y` in the chart through {lean}`y`. -/
 @[simp]
 theorem associatedSectionEquiv_apply_coe (σ : ∀ x, (hp.associatedCore ρ).Fiber x) (y : E) :
     (hp.associatedSectionEquiv ρ σ : E → F) y =
@@ -193,8 +212,8 @@ theorem associatedSectionEquiv_apply_coe (σ : ∀ x, (hp.associatedCore ρ).Fib
   exact hp.automorphySectionEquiv_apply_coe (AutomorphyFactor.ofMonoidHom ρ)
       (fun _ ↦ by simp [continuous_const]) σ y
 
-/-- The section attached to an equivariant function `f` takes at `x` the value of `f` at the
-point chosen over `x`, read in the preferred chart at `x`. -/
+/-- The section attached to an equivariant function {lean}`f` takes at {lean}`x` the value of
+{lean}`f` at the point chosen over {lean}`x`, read in the preferred chart at {lean}`x`. -/
 @[simp]
 theorem associatedSectionEquiv_symm_apply
     (f : {f : E → F // ∀ (g : G) (y : E), f (g • y) = (ρ g : F →L[𝕜] F) (f y)}) (x : X) :
@@ -205,8 +224,9 @@ theorem associatedSectionEquiv_symm_apply
       simp only [AutomorphyFactor.ofMonoidHom_apply]
       exact f.property⟩ x
 
-/-- Over the domain of the chart through `y`, a section reads, in that chart, as the
-corresponding equivariant function composed with the local section of `p` through `y`. -/
+/-- Over the domain of the chart through {lean}`y`, a section reads, in that chart, as the
+corresponding equivariant function composed with the local section of {lean}`p` through {lean}`y`.
+-/
 theorem localTriv_associatedCore_apply_snd (σ : ∀ x, (hp.associatedCore ρ).Fiber x) {y : E}
     {x : X} (hx : x ∈ (hp.isLocalHomeomorph.localInverseAt y).source) :
     ((hp.associatedCore ρ).localTriv y ⟨x, σ x⟩).2 =
@@ -215,8 +235,8 @@ theorem localTriv_associatedCore_apply_snd (σ : ∀ x, (hp.associatedCore ρ).F
   exact hp.localTriv_automorphyCore_apply_snd (AutomorphyFactor.ofMonoidHom ρ)
     (fun _ ↦ by simp [continuous_const]) σ hx
 
-/-- Near `y`, the coordinates in the chart through `y`, pulled back along `p`, agree with
-the equivariant function of the section. -/
+/-- Near {lean}`y`, the coordinates in the chart through {lean}`y`, pulled back along {lean}`p`,
+agree with the equivariant function of the section. -/
 theorem eventuallyEq_localTriv_associatedSectionEquiv
     (σ : ∀ x, (hp.associatedCore ρ).Fiber x) (y : E) :
     ((fun x ↦ ((hp.associatedCore ρ).localTriv y ⟨x, σ x⟩).2) ∘ p) =ᶠ[𝓝 y]
@@ -225,8 +245,8 @@ theorem eventuallyEq_localTriv_associatedSectionEquiv
   exact hp.eventuallyEq_localTriv_automorphySectionEquiv (AutomorphyFactor.ofMonoidHom ρ)
     (fun _ ↦ by simp [continuous_const]) σ y
 
-/-- The equivariant function attached to a section vanishes at `y` exactly when the section
-vanishes at `p y`. -/
+/-- The equivariant function attached to a section vanishes at {lean}`y` exactly when the section
+vanishes at {lean}`p y`. -/
 theorem associatedSectionEquiv_apply_eq_zero_iff (σ : ∀ x, (hp.associatedCore ρ).Fiber x)
     (y : E) : (hp.associatedSectionEquiv ρ σ : E → F) y = 0 ↔ σ (p y) = 0 := by
   rw [hp.associatedSectionEquiv_coe ρ σ]
@@ -243,9 +263,10 @@ open CategoryTheory MonoidalCategory TauCeti
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- The point-indexed finite-rank vector-bundle core over `X` associated with a representation
-`ρ : G →* ((Fin r → 𝕜) →L[𝕜] (Fin r → 𝕜))ˣ` of the deck group. Its chart at `x : X` is the chart
-of `hp.associatedCore ρ` through `Function.surjInv hp.surjective x`. -/
+/-- The point-indexed finite-rank vector-bundle core over {lean}`X` associated with a representation
+{lean}`ρ : G →* ((Fin r → 𝕜) →L[𝕜] (Fin r → 𝕜))ˣ` of the deck group. Its chart at $`x : X` is the
+chart of {lean}`hp.associatedCore ρ` through {lean}`Function.surjInv hp.surjective` applied to $`x`.
+-/
 -- Exposed so the rank `r` and coordinate model fibre `Fin r → 𝕜` reduce definitionally in
 -- dependent fibre statements.
 @[expose]
@@ -287,7 +308,7 @@ theorem associatedFiniteRankCore_baseSet {r : ℕ}
   rw [AutomorphyFactor.ofMonoidHom_apply] at h
   exact h
 
-/-- The transition functions of `hp.associatedFiniteRankCore ρ` are locally constant on chart
+/-- The transition functions of {lean}`hp.associatedFiniteRankCore ρ` are locally constant on chart
 overlaps. -/
 theorem eventually_associatedFiniteRankCore_coordChange_eq {r : ℕ}
     (ρ : G →* ((Fin r → 𝕜) →L[𝕜] (Fin r → 𝕜))ˣ) {i j x : X}
@@ -299,9 +320,10 @@ theorem eventually_associatedFiniteRankCore_coordChange_eq {r : ℕ}
   filter_upwards [hp.eventually_deckChange_eq hx] with x' hx'
   rw [associatedFiniteRankCore_coordChange, associatedFiniteRankCore_coordChange, hx']
 
-/-- The point-indexed rank-one vector-bundle core over `X` associated with a character
-`χ : G →* 𝕜ˣ` of the deck group. Its chart at `x : X` is the chart of `hp.characterCore χ`
-through `Function.surjInv hp.surjective x`, with model fibre `Fin 1 → 𝕜`. -/
+/-- The point-indexed rank-one vector-bundle core over {lean}`X` associated with a character
+{lean}`χ : G →* 𝕜ˣ` of the deck group. Its chart at $`x : X` is the chart of
+{lean}`hp.characterCore χ` through {lean}`Function.surjInv hp.surjective` applied to $`x`, with
+model fibre {lean}`Fin 1 → 𝕜`. -/
 -- Exposed so the rank `1` and coordinate model fibre `Fin 1 → 𝕜` reduce definitionally in
 -- dependent fibre statements.
 @[expose]
@@ -310,7 +332,7 @@ noncomputable def characterFiniteRankCore (χ : G →* 𝕜ˣ) : FiniteRankBundl
     ((Units.map (algebraMap 𝕜 ((Fin 1 → 𝕜) →L[𝕜] (Fin 1 → 𝕜))).toMonoidHom).comp χ)
 
 /-- The point-indexed core of a character is the point-indexed associated core for scalar
-multiplication on `Fin 1 → 𝕜`. -/
+multiplication on {lean}`Fin 1 → 𝕜`. -/
 theorem characterFiniteRankCore_def (χ : G →* 𝕜ˣ) :
     hp.characterFiniteRankCore χ =
       hp.associatedFiniteRankCore
@@ -340,7 +362,7 @@ theorem characterFiniteRankCore_baseSet (χ : G →* 𝕜ˣ) (x : X) :
     MonoidHom.coe_ofClass, Algebra.algebraMap_eq_smul_one, ContinuousLinearMap.one_def]
   rfl
 
-/-- The transition functions of `hp.characterFiniteRankCore χ` are locally constant on chart
+/-- The transition functions of {lean}`hp.characterFiniteRankCore χ` are locally constant on chart
 overlaps. -/
 theorem eventually_characterFiniteRankCore_coordChange_eq (χ : G →* 𝕜ˣ) {i j x : X}
     (hx : x ∈ (hp.characterFiniteRankCore χ).core.baseSet i ∩
@@ -349,8 +371,9 @@ theorem eventually_characterFiniteRankCore_coordChange_eq (χ : G →* 𝕜ˣ) {
       (hp.characterFiniteRankCore χ).core.coordChange i j x :=
   hp.eventually_associatedFiniteRankCore_coordChange_eq _ hx
 
-/-- In preferred charts at `b : X`, evaluating a fibre vector of `hp.characterFiniteRankCore χ` at
-its unique coordinate gives the fibre coordinate in `hp.characterCore χ`. -/
+/-- In preferred charts at $`b : X`, evaluating a fibre vector of
+{lean}`hp.characterFiniteRankCore χ` at its unique coordinate gives the fibre coordinate in
+{lean}`hp.characterCore χ`. -/
 theorem trivializationAt_characterCore_snd (χ : G →* 𝕜ˣ) (b : X)
     (p₀ : (hp.characterFiniteRankCore χ).core.TotalSpace) :
     (trivializationAt 𝕜 (hp.characterCore χ).Fiber b
@@ -365,8 +388,9 @@ theorem trivializationAt_characterCore_snd (χ : G →* 𝕜ˣ) (b : X)
   -- Reconcile `Fiber p₀.1` with the model fibre `Fin 1 → 𝕜` under scalar multiplication.
   rfl
 
-/-- In preferred charts at `b : X`, the constant coordinate vector of `q.2` in
-`hp.characterFiniteRankCore χ` agrees in every coordinate with `q` in `hp.characterCore χ`. -/
+/-- In preferred charts at $`b : X`, the constant coordinate vector of {lean}`q.2` in
+{lean}`hp.characterFiniteRankCore χ` agrees in every coordinate with {lean}`q` in
+{lean}`hp.characterCore χ`. -/
 theorem trivializationAt_characterFiniteRankCore_snd (χ : G →* 𝕜ˣ) (b : X)
     (q : (hp.characterCore χ).TotalSpace) (k : Fin (hp.characterFiniteRankCore χ).rank) :
     (trivializationAt (Fin (hp.characterFiniteRankCore χ).rank → 𝕜)
@@ -377,8 +401,9 @@ theorem trivializationAt_characterFiniteRankCore_snd (χ : G →* 𝕜ˣ) (b : X
   obtain rfl : k = ⟨0, by simp⟩ := Fin.ext (Nat.lt_one_iff.mp k.isLt)
   exact (hp.trivializationAt_characterCore_snd χ b ⟨x, fun _ ↦ (c : 𝕜)⟩).symm
 
-/-- Total-space homeomorphism identifying `hp.characterFiniteRankCore χ` with
-`hp.characterCore χ` over `X` by evaluating `Fin 1 → 𝕜` at its unique coordinate. -/
+/-- Total-space homeomorphism identifying {lean}`hp.characterFiniteRankCore χ` with
+{lean}`hp.characterCore χ` over {lean}`X` by evaluating {lean}`Fin 1 → 𝕜` at its unique coordinate.
+-/
 noncomputable def characterFiniteRankCoreHomeomorph (χ : G →* 𝕜ˣ) :
     (hp.characterFiniteRankCore χ).core.TotalSpace ≃ₜ (hp.characterCore χ).TotalSpace where
   toFun p₀ := ⟨p₀.proj, (p₀.snd : Fin (hp.characterFiniteRankCore χ).rank → 𝕜) ⟨0, by simp⟩⟩
@@ -425,8 +450,8 @@ theorem characterFiniteRankCoreCongr_def {χ ψ : G →* 𝕜ˣ} (h : χ = ψ) :
 @[simp] theorem characterFiniteRankCoreCongr_refl (χ : G →* 𝕜ˣ) :
     hp.characterFiniteRankCoreCongr (rfl : χ = χ) = Iso.refl _ := (rfl)
 
-/-- The point-indexed core of the trivial character `1 : G →* 𝕜ˣ` is canonically isomorphic in
-`FiniteRankBundleCore 𝕜 X` to the monoidal unit. -/
+/-- The point-indexed core of the trivial character {lean}`1 : G →* 𝕜ˣ` is canonically isomorphic in
+{lean}`FiniteRankBundleCore 𝕜 X` to the monoidal unit. -/
 noncomputable def characterFiniteRankCoreOneIso :
     hp.characterFiniteRankCore (1 : G →* 𝕜ˣ) ≅ 𝟙_ (FiniteRankBundleCore 𝕜 X) :=
   FiniteRankBundleCore.isoTrivialOfCoordChangeEqId (hp.characterFiniteRankCore 1)
@@ -443,16 +468,16 @@ noncomputable def characterFiniteRankCoreOneIso :
       ContinuousLinearMap.id 𝕜 (Fin (𝟙_ (FiniteRankBundleCore 𝕜 X)).rank → 𝕜) :=
   FiniteRankBundleCore.fiberMap_isoTrivialOfCoordChangeEqId_inv _ _ _ x
 
-/-- Coordinate identification between the tensor-product fibre of `L_χ ⊗ L_ψ` and that of
-`L_{χ * ψ}`. -/
+/-- Coordinate identification between the tensor-product fibre of $`L_{\chi} \otimes L_{\psi}` and
+that of $`L_{\chi \cdot \psi}`. -/
 noncomputable abbrev characterMulFiberEquiv (χ ψ : G →* 𝕜ˣ) :
     (Fin ((hp.characterFiniteRankCore χ).rank * (hp.characterFiniteRankCore ψ).rank) → 𝕜) ≃L[𝕜]
       (Fin (hp.characterFiniteRankCore (χ * ψ)).rank → 𝕜) :=
   ContinuousLinearEquiv.piCongrLeft 𝕜
     (fun _ : Fin (hp.characterFiniteRankCore (χ * ψ)).rank ↦ 𝕜) (finCongr rfl)
 
-/-- Coordinate reindexing intertwines the Kronecker product of transitions of `L_χ` and `L_ψ`
-with the transitions of `L_{χ * ψ}`. -/
+/-- Coordinate reindexing intertwines the Kronecker product of transitions of $`L_{\chi}` and
+$`L_{\psi}` with the transitions of $`L_{\chi \cdot \psi}`. -/
 theorem characterFiniteRankCore_mul_intertwine (χ ψ : G →* 𝕜ˣ) (i j x : X) :
     (hp.characterMulFiberEquiv χ ψ).toContinuousLinearMap.comp
       (((hp.characterFiniteRankCore χ).core.coordChange i j x).kronecker
@@ -473,8 +498,9 @@ private theorem characterMul_baseSet (χ ψ : G →* 𝕜ˣ) (x : X) :
   rw [VectorBundleCore.baseSet_at, FiniteRankBundleCore.localTriv_baseSet_tensorObj]
   simp only [characterFiniteRankCore_baseSet, Set.inter_self, Set.Subset.rfl]
 
-/-- **Tensor multiplicativity of character line bundles.** For characters `χ, ψ : G →* 𝕜ˣ` of the
-deck group, `L_χ ⊗ L_ψ` is canonically isomorphic in `FiniteRankBundleCore 𝕜 X` to `L_{χ * ψ}`. -/
+/-- *Tensor multiplicativity of character line bundles.* For characters {lean}`χ : G →* 𝕜ˣ` and
+{lean}`ψ : G →* 𝕜ˣ` of the deck group, $`L_{\chi} \otimes L_{\psi}` is canonically isomorphic in
+{lean}`FiniteRankBundleCore 𝕜 X` to $`L_{\chi \cdot \psi}`. -/
 noncomputable def characterFiniteRankCoreMulIso (χ ψ : G →* 𝕜ˣ) :
     hp.characterFiniteRankCore χ ⊗ hp.characterFiniteRankCore ψ ≅
       hp.characterFiniteRankCore (χ * ψ) :=
@@ -496,8 +522,9 @@ noncomputable def characterFiniteRankCoreMulIso (χ ψ : G →* 𝕜ˣ) :
     (hp.characterMulFiberEquiv χ ψ) (fun i j z _ _ ↦
       hp.characterFiniteRankCore_mul_intertwine χ ψ i j z) x
 
-/-- **Tensor powers of a character line bundle.** For every `m : ℕ`, the `m`-th tensor power of
-`hp.characterFiniteRankCore χ` is canonically isomorphic to `hp.characterFiniteRankCore (χ ^ m)`. -/
+/-- *Tensor powers of a character line bundle.* For every $`m : \mathbb{N}`, the {lean}`m`-th tensor
+power of {lean}`hp.characterFiniteRankCore χ` is canonically isomorphic to
+{lean}`hp.characterFiniteRankCore (χ ^ m)`. -/
 noncomputable def characterFiniteRankCoreTensorPowerIso (χ : G →* 𝕜ˣ) :
     ∀ m : ℕ, tensorPow (hp.characterFiniteRankCore χ) m ≅
       hp.characterFiniteRankCore (χ ^ m)

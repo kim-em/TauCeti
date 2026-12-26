@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform domination by a nonnegative continuous weight
@@ -19,11 +22,12 @@ zeros is assumed. This supplies uniform coefficient bounds for local comparison 
 
 ## Main results
 
-* `IsCompact.exists_pos_forall_lt_mul`: uniform domination by a continuous nonnegative weight.
+* {forward}`IsCompact.exists_pos_forall_lt_mul`: uniform domination by a continuous nonnegative
+  weight.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 4.14.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 4.14.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

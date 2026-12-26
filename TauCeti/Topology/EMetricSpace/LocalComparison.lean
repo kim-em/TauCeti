@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.EMetricSpace.Basic
 public import TauCeti.Topology.UniformSpace.Complete
 
+set_option doc.verso true
+
 /-!
 # Completeness from local comparison of extended metrics
 

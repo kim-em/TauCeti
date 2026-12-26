@@ -7,33 +7,39 @@ module
 
 public import TauCeti.Topology.Homotopy.SerreFibration.WeakHomotopyEquivalence
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict fibres and Moore-path fibres of Serre fibrations
 
-Every map `p : E → B` factors through its Moore-path replacement as the inclusion
-`E → E'` (`TauCeti.MooreReplacement.incl`), a map over `B` and a homotopy equivalence, followed by
-the end point map `E' → B` (`TauCeti.MooreReplacement.endpoint`), a Hurewicz fibration and so a
-Serre fibration (`TauCeti.MooreReplacement.mem_serreFibrations_endpoint`). The inclusion is a
-fibre homotopy equivalence when `p` is a Hurewicz fibration
-(`TauCeti.MooreReplacement.fiberHomotopyEquiv`), but not in general. When `p` is a Serre fibration
-in `TopCat`, the factorization is still a commutative square of Serre fibrations over the identity
-of `B` whose map of total spaces is a weak homotopy equivalence, so by
-`TauCeti.TopCat.isWeakHomotopyEquivalence_fiberMap` the inclusion restricts to a weak homotopy
-equivalence from the fibre `p⁻¹(b)` to the fibre of the end point map over `b`, for every point `b`
-(`TauCeti.TopCat.isWeakHomotopyEquivalence_preimageMap_mooreReplacementIncl`). This is the Moore
-form of `TauCeti.TopCat.isWeakHomotopyEquivalence_ofFiber` for the mapping-path replacement.
+Every map $`p : E \to B` factors through its Moore-path replacement as the inclusion $`E \to E'`
+({name}`TauCeti.MooreReplacement.incl`), a map over $`B` and a homotopy equivalence, followed by the
+end point map $`E' \to B` ({name}`TauCeti.MooreReplacement.endpoint`), a Hurewicz fibration and so a
+Serre fibration ({forward}`TauCeti.MooreReplacement.mem_serreFibrations_endpoint`). The inclusion is
+a fibre homotopy equivalence when $`p` is a Hurewicz fibration
+({name (scope := "TauCeti.Topology.PathSpace.Moore.Replacement.Equiv")}`TauCeti.MooreReplacement.fiberHomotopyEquiv`),
+but not in general. When $`p` is a Serre fibration in {name}`TopCat`, the factorization is still a
+commutative square of Serre fibrations over the identity of $`B` whose map of total spaces is a weak
+homotopy equivalence, so by {name}`TauCeti.TopCat.isWeakHomotopyEquivalence_fiberMap` the inclusion
+restricts to a weak homotopy equivalence from the fibre $`p^{-1}(b)` to the fibre of the end point
+map over $`b`, for every point $`b`
+({forward}`TauCeti.TopCat.isWeakHomotopyEquivalence_preimageMap_mooreReplacementIncl`). This is the
+Moore form of
+{name (scope := "TauCeti.Topology.Homotopy.SerreFibration.MappingPath")}`TauCeti.TopCat.isWeakHomotopyEquivalence_ofFiber`
+for the mapping-path replacement.
 
 ## Main results
 
-* `TauCeti.MooreReplacement.mem_serreFibrations_endpoint`: the end point map of the Moore-path
-  replacement is a Serre fibration.
-* `TauCeti.TopCat.isWeakHomotopyEquivalence_preimageMap_mooreReplacementIncl`: for a Serre
+* {forward}`TauCeti.MooreReplacement.mem_serreFibrations_endpoint`: the end point map of the
+  Moore-path replacement is a Serre fibration.
+* {forward}`TauCeti.TopCat.isWeakHomotopyEquivalence_preimageMap_mooreReplacementIncl`: for a Serre
   fibration, the fibre is weakly equivalent to the fibre of its Moore-path replacement.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Proposition 4.65.
+* A. Hatcher, _Algebraic Topology_, Proposition 4.65.
 -/
 
 public section
@@ -44,9 +50,9 @@ universe u
 
 namespace TauCeti.MooreReplacement
 
-/-- The end point map `E' → B` of the Moore-path replacement of any map `p : E → B` is a Serre
+/-- The end point map $`E' \to B` of the Moore-path replacement of any map $`p : E \to B` is a Serre
 fibration, since it is a Hurewicz fibration
-(`TauCeti.MooreReplacement.isHurewiczFibration_endpoint`). -/
+({name}`TauCeti.MooreReplacement.isHurewiczFibration_endpoint`). -/
 theorem mem_serreFibrations_endpoint {E B : Type u} [TopologicalSpace E] [TopologicalSpace B]
     (p : C(E, B)) : TopCat.serreFibrations (_root_.TopCat.ofHom (endpoint p)) :=
   (isHurewiczFibration_endpoint.{0} p).mem_serreFibrations
@@ -59,10 +65,11 @@ open MooreReplacement
 
 variable {E B : _root_.TopCat.{u}} {p : E ⟶ B}
 
-/-- **The fibre of a Serre fibration is weakly equivalent to that of its Moore-path
-replacement.** For a Serre fibration `p : E ⟶ B` and a point `b` of `B`, the inclusion `E → E'` of
-`p` into its Moore-path replacement restricts to a weak homotopy equivalence from the fibre
-`p⁻¹(b)` to the fibre over `b` of the end point map `E' → B`, including when `p⁻¹(b)` is empty. -/
+/-- *The fibre of a Serre fibration is weakly equivalent to that of its Moore-path replacement.* For
+a Serre fibration $`p : E \longrightarrow B` and a point {lean}`b` of {lean}`B`, the inclusion
+$`E \to E'` of {lean}`p` into its Moore-path replacement restricts to a weak homotopy equivalence
+from the fibre $`p^{-1}(b)` to the fibre over {lean}`b` of the end point map $`E' \to B`, including
+when $`p^{-1}(b)` is empty. -/
 theorem isWeakHomotopyEquivalence_preimageMap_mooreReplacementIncl (hp : serreFibrations p)
     (b : B) :
     ((_root_.TopCat.ofHom (incl p.hom)).preimageMap

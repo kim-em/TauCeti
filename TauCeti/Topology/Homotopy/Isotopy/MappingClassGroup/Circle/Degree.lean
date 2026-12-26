@@ -13,38 +13,46 @@ public import TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup.Circle.Basic
 public import TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup.CompactManifold
 
 import TauCeti.Topology.Instances.AddCircle.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ambient mapping class group of the circle
 
-A homeomorphism `f` of the unit circle of degree `1` lifts through `Circle.exp` to a strictly
-increasing `F : ℝ → ℝ` with `F (θ + 2π) = F θ + 2π` (`Circle.strictMono_lift`). The straight-line
-homotopy `(1 - t) θ + t F θ` of lifts descends to the circle as `z ↦ z · exp (t · u z)`, where
-`u (exp θ) = F θ - θ`, and each of its slices is injective. So it is an isotopy from the identity
-to `f`, which is ambient because the circle is a compact connected manifold
-(`TauCeti.isotopic_iff_ambientIsotopic`). Together with the converse, that elements of
-`Homeo₀(S¹)` have degree `1`, this identifies `Homeo₀(S¹)` with the homeomorphisms of degree `1`
-(`Circle.mem_ambientIsotopicToIdSubgroup_iff`).
+A homeomorphism $`f` of the unit circle of degree $`1` lifts through {name}`Circle.exp` to a
+strictly increasing $`F : \mathbb{R} \to \mathbb{R}` with $`F (\theta + 2\pi) = F \theta + 2\pi`
+({name}`Circle.strictMono_lift`). The straight-line homotopy $`(1 - t) \theta + t F \theta` of lifts
+descends to the circle as $`z \mapsto z \cdot \exp(t \cdot u(z))`, where
+$`u(\exp(\theta)) = F(\theta) - \theta`, and each of its slices is injective. So it is an isotopy
+from the identity to $`f`, which is ambient because the circle is a compact connected manifold
+({name}`TauCeti.isotopic_iff_ambientIsotopic`). Together with the converse, that elements of
+$`\operatorname{Homeo}_0(S^1)` have degree $`1`, this identifies $`\operatorname{Homeo}_0(S^1)` with
+the homeomorphisms of degree $`1` ({forward}`Circle.mem_ambientIsotopicToIdSubgroup_iff`).
 
-The degree homomorphism `Circle.homeomorphDegree : (S¹ ≃ₜ S¹) →* ℤˣ` is onto, because the
-reflection `z ↦ z⁻¹` has degree `-1`. Its kernel is `Homeo₀(S¹)`, so `Mod^±(S¹) ≃* ℤˣ`
-(`Circle.ambientMappingClassGroupMulEquivUnits`) and `Mod^±(S¹)` has two elements, the classes of
-the identity and of the reflection.
+The degree homomorphism {name}`Circle.homeomorphDegree`, a group homomorphism from the
+homeomorphisms $`S^1 \simeq_t S^1` to $`\mathbb{Z}^\times`, is onto, because the reflection
+$`z \mapsto z^{-1}` has degree $`-1`. Its kernel is $`\operatorname{Homeo}_0(S^1)`, so
+$`\operatorname{Mod}^{\pm}(S^1) \simeq_{*} \mathbb{Z}^\times`
+({forward}`Circle.ambientMappingClassGroupMulEquivUnits`) and $`\operatorname{Mod}^{\pm}(S^1)` has
+two elements, the classes of the identity and of the reflection.
 
 ## Main results
 
-* `Circle.mem_ambientIsotopicToIdSubgroup_of_circleDegree_eq_one`: a homeomorphism of degree `1`
-  is ambient isotopic to the identity.
-* `Circle.mem_ambientIsotopicToIdSubgroup_iff`: `Homeo₀(S¹)` consists of the homeomorphisms of
-  degree `1`.
-* `Circle.ker_homeomorphDegree`: the degree homomorphism `(S¹ ≃ₜ S¹) →* ℤˣ` has kernel
-  `Homeo₀(S¹)`.
-* `Circle.ambientMappingClassGroupMulEquivUnits`: `Mod^±(S¹) ≃* ℤˣ`.
-* `Circle.natCard_ambientMappingClassGroup`: `Mod^±(S¹)` has two elements.
-* `Circle.natCard_mappingClassGroupFull`: the full mapping class group of the circle has two
+* {forward}`Circle.mem_ambientIsotopicToIdSubgroup_of_circleDegree_eq_one`: a homeomorphism of
+  degree $`1` is ambient isotopic to the identity.
+* {forward}`Circle.mem_ambientIsotopicToIdSubgroup_iff`: $`\operatorname{Homeo}_0(S^1)` consists of
+  the homeomorphisms of degree $`1`.
+* {forward}`Circle.ker_homeomorphDegree`: the degree homomorphism from the homeomorphism group
+  $`\operatorname{Homeo}(S^1)` to $`\mathbb{Z}^\times` has kernel $`\operatorname{Homeo}_0(S^1)`.
+* {forward}`Circle.ambientMappingClassGroupMulEquivUnits`:
+  $`\operatorname{Mod}^{\pm}(S^1) \simeq_{*} \mathbb{Z}^\times`.
+* {forward}`Circle.natCard_ambientMappingClassGroup`: $`\operatorname{Mod}^{\pm}(S^1)` has two
   elements.
-* `Circle.eq_one_or_eq_mk_inv`: every ambient mapping class of the circle is the identity or the
-  class of the reflection.
+* {forward}`Circle.natCard_mappingClassGroupFull`: the full mapping class group of the circle has
+  two elements.
+* {forward}`Circle.eq_one_or_eq_mk_inv`: every ambient mapping class of the circle is the identity
+  or the class of the reflection.
 -/
 
 public section
@@ -55,9 +63,9 @@ open Function Real TauCeti unitInterval
 
 namespace Circle
 
-/-- **Homeomorphisms of degree `1` are ambient isotopic to the identity.** The straight-line
-homotopy between the identity of `ℝ` and a lift of `f` descends to an isotopy of the circle, which
-is ambient by compactness and invariance of domain. -/
+/-- *Homeomorphisms of degree $`1` are ambient isotopic to the identity.* The straight-line homotopy
+between the identity of $`\mathbb{R}` and a lift of {lean}`f` descends to an isotopy of the circle,
+which is ambient by compactness and invariance of domain. -/
 theorem mem_ambientIsotopicToIdSubgroup_of_circleDegree_eq_one (f : Circle ≃ₜ Circle)
     (hd : f.toContinuousMap.circleDegree = 1) : f ∈ ambientIsotopicToIdSubgroup Circle := by
   obtain ⟨F, hF, hFf⟩ := exists_lift_continuousMap f.toContinuousMap
@@ -98,30 +106,30 @@ theorem mem_ambientIsotopicToIdSubgroup_of_circleDegree_eq_one (f : Circle ≃�
   exact mem_ambientIsotopicToIdSubgroup.2 ⟨Ψ, Homeomorph.ext fun z ↦ by
     simpa [AmbientIsotopy.finalHomeomorph_apply] using DFunLike.congr_fun hΨ z⟩
 
-/-- **`Homeo₀(S¹)` is the group of homeomorphisms of degree `1`.** -/
+/-- *$`\operatorname{Homeo}_0(S^1)` is the group of homeomorphisms of degree $`1`.* -/
 theorem mem_ambientIsotopicToIdSubgroup_iff (f : Circle ≃ₜ Circle) :
     f ∈ ambientIsotopicToIdSubgroup Circle ↔ f.toContinuousMap.circleDegree = 1 :=
   ⟨circleDegree_eq_one_of_mem_ambientIsotopicToIdSubgroup,
     mem_ambientIsotopicToIdSubgroup_of_circleDegree_eq_one f⟩
 
-/-- The kernel of the degree is `Homeo₀(S¹)`. -/
+/-- The kernel of the degree is $`\operatorname{Homeo}_0(S^1)`. -/
 theorem ker_homeomorphDegree : homeomorphDegree.ker = ambientIsotopicToIdSubgroup Circle := by
   ext f
   rw [MonoidHom.mem_ker, mem_ambientIsotopicToIdSubgroup_iff, ← coe_homeomorphDegree,
     Units.val_eq_one]
 
-/-- The reflection `z ↦ z⁻¹` has degree `-1`. -/
+/-- The reflection $`z \mapsto z^{-1}` has degree $`-1`. -/
 @[simp]
 theorem homeomorphDegree_homeomorphInv : homeomorphDegree (Homeomorph.inv Circle) = -1 :=
   Units.ext <| (coe_homeomorphDegree _).trans ContinuousMap.circleDegree_inv
 
-/-- Every unit of `ℤ` is the degree of a homeomorphism of the circle. -/
+/-- Every unit of $`\mathbb{Z}` is the degree of a homeomorphism of the circle. -/
 theorem homeomorphDegree_surjective : Surjective homeomorphDegree := fun u ↦ by
   obtain rfl | rfl := Int.units_eq_one_or u
   exacts [⟨1, map_one _⟩, ⟨_, homeomorphDegree_homeomorphInv⟩]
 
-/-- **`Mod^±(S¹) ≃* ℤˣ`**: the degree identifies the ambient mapping class group of the circle
-with the units of `ℤ`. -/
+/-- *$`\operatorname{Mod}^{\pm}(S^1) \simeq_{*} \mathbb{Z}^\times`*: the degree identifies the
+ambient mapping class group of the circle with the units of $`\mathbb{Z}`. -/
 def ambientMappingClassGroupMulEquivUnits : AmbientMappingClassGroup Circle ≃* ℤˣ :=
   (QuotientGroup.quotientMulEquivOfEq ker_homeomorphDegree.symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ homeomorphDegree_surjective)
@@ -133,12 +141,12 @@ theorem ambientMappingClassGroupMulEquivUnits_mk (f : Circle ≃ₜ Circle) :
     QuotientGroup.quotientMulEquivOfEq_mk, QuotientGroup.quotientKerEquivOfSurjective,
     QuotientGroup.quotientKerEquivOfRightInverse_apply, QuotientGroup.kerLift_mk]
 
-/-- **`Mod^±(S¹)` has two elements.** -/
+/-- *$`\operatorname{Mod}^{\pm}(S^1)` has two elements.* -/
 theorem natCard_ambientMappingClassGroup : Nat.card (AmbientMappingClassGroup Circle) = 2 := by
   rw [Nat.card_congr ambientMappingClassGroupMulEquivUnits.toEquiv, Nat.card_eq_fintype_card,
     Fintype.card_units_int]
 
-/-- **The full mapping class group of the circle has two elements**: isotopy classes of
+/-- *The full mapping class group of the circle has two elements*: isotopy classes of
 homeomorphisms of the circle are its ambient mapping classes. -/
 theorem natCard_mappingClassGroupFull : Nat.card (MappingClassGroupFull Circle) = 2 := by
   rw [← Nat.card_congr (ambientMappingClassGroupEquivMappingClassGroupFull Circle

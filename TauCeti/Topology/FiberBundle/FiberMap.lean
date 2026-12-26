@@ -6,34 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivializations of bundle maps from trivializations of the model fibre map
 
-Let `p₁ : Z₁ → B` and `p₂ : Z₂ → B` be maps over a base `B`, trivialized by charts
-`e₁ : Trivialization F₁ p₁` and `e₂ : Trivialization F₂ p₂`, and let `q : Z₁ → Z₂` be a continuous
-map over `B` (`p₂ ∘ q = p₁`) that reads in `(e₁, e₂)` over `e₁.baseSet ∩ e₂.baseSet` as a fixed map
-`g : F₁ → F₂` of the model fibres. Then any chart `t : Trivialization F g` of `g` lifts to a chart
-`Bundle.Trivialization.ofFiberMap` of `q : Z₁ → Z₂` with fibre `F`, over the open subset of `Z₂`
-lying over `e₁.baseSet ∩ e₂.baseSet` whose fibre coordinate in `e₂` belongs to `t.baseSet`.
+Let $`p_1 : Z_1 \to B` and $`p_2 : Z_2 \to B` be maps over a base $`B`, trivialized by charts
+$`e_1 : \operatorname{Trivialization}(F_1, p_1)` and
+$`e_2 : \operatorname{Trivialization}(F_2, p_2)`, and let $`q : Z_1 \to Z_2` be a continuous map
+over $`B` ($`p_2 \circ q = p_1`) that reads in $`(e_1, e_2)` over the intersection of the base sets
+({name}`Bundle.Trivialization.baseSet`) of $`e_1` and $`e_2` as a fixed map $`g : F_1 \to F_2` of
+the model fibres. Then any chart $`t : \operatorname{Trivialization}(F, g)` of $`g` lifts to a chart
+{forward}`Bundle.Trivialization.ofFiberMap` of $`q : Z_1 \to Z_2` with fibre $`F`, over the open
+subset of $`Z_2` lying over the intersection of the base sets
+({name}`Bundle.Trivialization.baseSet`) of $`e_1` and $`e_2` whose fibre coordinate in $`e_2`
+belongs to the base set ({name}`Bundle.Trivialization.baseSet`) of $`t`.
 
-Consequently, when `p₁` and `p₂` admit compatible local trivializations around every point of `B`
-and the model map `g : F₁ → F₂` is locally trivial with fibre `F`, the map `q : Z₁ → Z₂` is locally
-trivial with fibre `F` (`TauCeti.exists_trivialization_of_fiberMap`). For instance, projecting an
-orthonormal `(k + 1)`-frame of a Riemannian vector bundle to its first vector in the unit sphere
-bundle is locally modelled on the Stiefel projection `V_{k+1}(ℝ^{n+1}) → Sⁿ`, so local triviality
+Consequently, when $`p_1` and $`p_2` admit compatible local trivializations around every point of
+$`B` and the model map $`g : F_1 \to F_2` is locally trivial with fibre $`F`, the map
+$`q : Z_1 \to Z_2` is locally trivial with fibre $`F`
+({forward}`TauCeti.exists_trivialization_of_fiberMap`). For instance, projecting an orthonormal
+$`(k + 1)`-frame of a Riemannian vector bundle to its first vector in the unit sphere bundle is
+locally modelled on the Stiefel projection $`V_{k+1}(\mathbb{R}^{n+1}) \to S^n`, so local triviality
 of the latter yields local triviality of the vertical frame fibration over the sphere bundle.
 
 ## Main declarations
 
-* `Bundle.Trivialization.ofFiberMap`: lifts a chart of the model fibre map `g : F₁ → F₂` through
-  compatible charts of `p₁ : Z₁ → B` and `p₂ : Z₂ → B` to a chart of `q : Z₁ → Z₂`.
-* `TauCeti.exists_trivialization_of_fiberMap`: local triviality of `q : Z₁ → Z₂` from compatible
-  charts over `B` and local triviality of the model fibre map `g : F₁ → F₂`.
+* {forward}`Bundle.Trivialization.ofFiberMap`: lifts a chart of the model fibre map
+  $`g : F_1 \to F_2` through compatible charts of $`p_1 : Z_1 \to B` and $`p_2 : Z_2 \to B` to a
+  chart of $`q : Z_1 \to Z_2`.
+* {forward}`TauCeti.exists_trivialization_of_fiberMap`: local triviality of $`q : Z_1 \to Z_2` from
+  compatible charts over $`B` and local triviality of the model fibre map $`g : F_1 \to F_2`.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §9 (factorings of
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §9 (factorings of
   bundle projections).
 -/
 
@@ -50,8 +59,9 @@ variable {B F₁ F₂ F Z₁ Z₂ : Type*} [TopologicalSpace B] [TopologicalSpac
   {g : F₁ → F₂} (heq : ∀ z, p₁ z ∈ e₁.baseSet → p₁ z ∈ e₂.baseSet → (e₂ (q z)).2 = g (e₁ z).2)
   (t : Trivialization F g)
 
-/-- The base set of `Bundle.Trivialization.ofFiberMap`: points of `e₂.source` lying over
-`e₁.baseSet ∩ e₂.baseSet` whose fibre coordinate in `e₂` lies in `t.baseSet`. -/
+/-- The base set of {forward}`Bundle.Trivialization.ofFiberMap`: points of {lean}`e₂.source` lying
+over {lean}`e₁.baseSet ∩ e₂.baseSet` whose fibre coordinate in {lean}`e₂` lies in {lean}`t.baseSet`.
+-/
 private def fiberMapBaseSet : Set Z₂ :=
   e₂.source ∩ e₂ ⁻¹' ((e₁.baseSet ∩ e₂.baseSet) ×ˢ t.baseSet)
 
@@ -69,7 +79,8 @@ private theorem mem_fiberMapBaseSet_iff {y : Z₂} :
     exact ⟨hys, by rw [mem_preimage, mem_prod, e₂.coe_fst hys]; exact ⟨⟨h₁, h₂⟩, ht⟩⟩
 
 include hpq heq in
-/-- Applying `q` to the candidate inverse of `ofFiberMap` recovers the point of `Z₂`. -/
+/-- Applying {lean}`q` to the candidate inverse of {forward}`ofFiberMap` recovers the point of
+{lean}`Z₂`. -/
 private theorem fiberMap_proj_symm {y : Z₂} (hy : y ∈ fiberMapBaseSet e₁ e₂ t) (v : F) :
     q (e₁.toOpenPartialHomeomorph.symm
       ((e₂ y).1, t.toOpenPartialHomeomorph.symm ((e₂ y).2, v))) = y := by
@@ -90,11 +101,13 @@ private theorem fiberMap_proj_symm {y : Z₂} (hy : y ∈ fiberMapBaseSet e₁ e
   · simp only [coe_coe]
     rw [heq z (hp₁z ▸ hb₁) (hp₁z ▸ hb₂), he₁z, hgw]
 
-/-- **Chart of a bundle map from a chart of the model fibre map.** Given charts `e₁` of
-`p₁ : Z₁ → B` and `e₂` of `p₂ : Z₂ → B`, a continuous map `q : Z₁ → Z₂` over `B` whose fibre
-action in `(e₁, e₂)` over `e₁.baseSet ∩ e₂.baseSet` is `g : F₁ → F₂`, and a chart `t` of `g` with
-fibre `F`, this is the induced chart of `q` with fibre `F`. Over its source it sends `z` to
-`(q z, (t (e₁ z).2).2)`, with inverse `(y, v) ↦ e₁⁻¹ (p₂ y, t⁻¹ ((e₂ y).2, v))`. -/
+/-- *Chart of a bundle map from a chart of the model fibre map.* Given charts {lean}`e₁` of
+$`p_1 : Z_1 \to B` and {lean}`e₂` of $`p_2 : Z_2 \to B`, a continuous map $`q : Z_1 \to Z_2` over
+{lean}`B` whose fibre action in $`(e_1, e_2)` over {lean}`e₁.baseSet ∩ e₂.baseSet` is
+$`g : F_1 \to F_2`, and a chart {lean}`t` of {lean}`g` with fibre {lean}`F`, this is the induced
+chart of {lean}`q` with fibre {lean}`F`. Over its source it sends $`z` to
+$`(q(z), (t((e_1(z))_2))_2)`, with inverse
+$`(y, v) \mapsto e_1^{-1}(p_2(y), t^{-1}((e_2(y))_2, v))`. -/
 noncomputable def ofFiberMap : Trivialization F q where
   toFun z := (q z, (t (e₁ z).2).2)
   invFun p := e₁.toOpenPartialHomeomorph.symm
@@ -157,14 +170,14 @@ noncomputable def ofFiberMap : Trivialization F q where
   target_eq := rfl
   proj_toFun _ _ := rfl
 
-/-- Membership in the base set of `Bundle.Trivialization.ofFiberMap`. -/
+/-- Membership in the base set of {name}`Bundle.Trivialization.ofFiberMap`. -/
 @[simp]
 theorem mem_ofFiberMap_baseSet {y : Z₂} :
     y ∈ (ofFiberMap e₁ e₂ hq hpq heq t).baseSet ↔
       p₂ y ∈ e₁.baseSet ∧ p₂ y ∈ e₂.baseSet ∧ (e₂ y).2 ∈ t.baseSet :=
   mem_fiberMapBaseSet_iff e₁ e₂ t
 
-/-- Forward map of `Bundle.Trivialization.ofFiberMap`. -/
+/-- Forward map of {name}`Bundle.Trivialization.ofFiberMap`. -/
 @[simp]
 theorem ofFiberMap_apply (z : Z₁) :
     ofFiberMap e₁ e₂ hq hpq heq t z = (q z, (t (e₁ z).2).2) := by
@@ -172,7 +185,7 @@ theorem ofFiberMap_apply (z : Z₁) :
   -- After unfolding `ofFiberMap`, `toFun z` is `(q z, (t (e₁ z).2).2)`.
   rfl
 
-/-- Inverse map of `Bundle.Trivialization.ofFiberMap`. -/
+/-- Inverse map of {name}`Bundle.Trivialization.ofFiberMap`. -/
 @[simp]
 theorem ofFiberMap_symm_apply (p : Z₂ × F) :
     (ofFiberMap e₁ e₂ hq hpq heq t).toOpenPartialHomeomorph.symm p =
@@ -186,10 +199,11 @@ end Bundle.Trivialization
 
 namespace TauCeti
 
-/-- **Local triviality of a bundle map from local triviality of its model fibre map.** Let
-`q : Z₁ → Z₂` be a continuous map over `B` (`p₂ ∘ q = p₁`). If around every point of `B` there are
-charts `e₁` of `p₁` and `e₂` of `p₂` in which `q` reads on fibres as a locally trivial map
-`g : F₁ → F₂` with fibre `F`, then `q` is locally trivial with fibre `F`. -/
+/-- *Local triviality of a bundle map from local triviality of its model fibre map.* Let
+$`q : Z_1 \to Z_2` be a continuous map over {lean}`B` ($`p_2 \circ q = p_1`). If around every point
+of {lean}`B` there are charts $`e_1` of {lean}`p₁` and $`e_2` of {lean}`p₂` in which {lean}`q` reads
+on fibres as a locally trivial map $`g : F_1 \to F_2` with fibre {lean}`F`, then {lean}`q` is
+locally trivial with fibre {lean}`F`. -/
 theorem exists_trivialization_of_fiberMap {B F₁ F₂ F Z₁ Z₂ : Type*} [TopologicalSpace B]
     [TopologicalSpace F₁] [TopologicalSpace F₂] [TopologicalSpace F]
     [TopologicalSpace Z₁] [TopologicalSpace Z₂] {p₁ : Z₁ → B} {p₂ : Z₂ → B}

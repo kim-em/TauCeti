@@ -6,32 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.FiberBundle.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibrewise product of finitely many fibre bundles
 
-For a family of fibre bundles `E i → B` with model fibres `F i`, indexed by a type `ι`, the
-fibrewise product is the bundle `fun b ↦ ∀ i, E i b` over `B` with model fibre `∀ i, F i`. For
-two factors it is Mathlib's `E₁ ×ᵇ E₂` (`FiberBundle.prod`); the construction here follows that
-one, with the intersection of finitely many base sets in place of the intersection of two.
+For a family of fibre bundles $`E i \to B` with model fibres $`F(i)`, indexed by a type $`\iota`,
+the fibrewise product is the bundle $`b \mapsto \forall i, E(i, b)` over $`B` with model fibre
+$`\forall i, F(i)`. For two factors it is Mathlib's $`E_1 \times^b E_2` ({name}`FiberBundle.prod`);
+the construction here follows that one, with the intersection of finitely many base sets in place of
+the intersection of two.
 
-* **Topology.** The total space carries the topology induced by the map
-  `p ↦ (p.proj, fun i ↦ ⟨p.proj, p.snd i⟩)` into `B × ∀ i, TotalSpace (F i) (E i)`
-  (`FiberBundle.Pi.topologicalSpace`). The base point is part of the map so that the projection is
-  continuous also when `ι` is empty. A map into the total space is continuous exactly when its base
-  point and all its components, read in the total spaces of the factors, are
-  (`FiberBundle.Pi.continuous_iff`).
-* **Trivializations.** Trivializations `e i` of the factors give a trivialization
-  `Bundle.Trivialization.pi e` of the product, over the intersection of their base sets, which is
-  open when `ι` is finite.
-* **Fibre bundle.** For finite `ι`, the fibrewise product of fibre bundles is a fibre bundle
-  (`FiberBundle.pi`), whose atlas consists of the products of trivializations of the atlases of the
-  factors.
+* *Topology.* The total space carries the topology induced by the map
+  $`p \mapsto (\operatorname{proj}(p), i \mapsto (\operatorname{proj}(p), \operatorname{snd}(p)(i)))`
+  into $`B \times \forall i, \operatorname{TotalSpace}(F(i), E(i))`
+  ({forward}`FiberBundle.Pi.topologicalSpace`). The base point is part of the map so that the
+  projection is continuous also when $`\iota` is empty. A map into the total space is continuous
+  exactly when its base point and all its components, read in the total spaces of the factors, are
+  ({forward}`FiberBundle.Pi.continuous_iff`).
+* *Trivializations.* Trivializations $`e(i)` of the factors give a trivialization
+  {forward}`Bundle.Trivialization.pi` applied to $`e` of the product, over the intersection of their
+  base sets, which is open when $`\iota` is finite.
+* *Fibre bundle.* For finite $`\iota`, the fibrewise product of fibre bundles is a fibre bundle
+  ({forward}`FiberBundle.pi`), whose atlas consists of the products of trivializations of the
+  atlases of the factors.
 
-The fibrewise product of vector bundles is a vector bundle (`VectorBundle.pi`, in
-`TauCeti.Topology.VectorBundle.Pi`). Its first use is the direct sum of the restrictions of a
-universal line over `X × Y` to the slices `{xⱼ} × Y` through finitely many points `xⱼ`, whose
-Euler class is the class of the point constraints on the parameter space `Y`.
+The fibrewise product of vector bundles is a vector bundle
+({name (scope := "TauCeti.Topology.VectorBundle.Pi")}`VectorBundle.pi`, in
+{module -checked}`TauCeti.Topology.VectorBundle.Pi`). Its first use is the direct sum of the
+restrictions of a universal line over $`X \times Y` to the slices $`\{x_j\} \times Y` through
+finitely many points $`x_j`, whose Euler class is the class of the point constraints on the
+parameter space $`Y`.
 -/
 
 public section
@@ -46,15 +53,17 @@ namespace FiberBundle.Pi
 
 variable [TopologicalSpace B] [∀ i, TopologicalSpace (TotalSpace (F i) (E i))]
 
-/-- The topology on the total space of the fibrewise product `fun b ↦ ∀ i, E i b` of a family of
-bundles: the topology induced by the map `p ↦ (p.proj, fun i ↦ ⟨p.proj, p.snd i⟩)` into
-`B × ∀ i, TotalSpace (F i) (E i)`. -/
+/-- The topology on the total space of the fibrewise product {lean}`fun b ↦ ∀ i, E i b` of a family
+of bundles: the topology induced by the map
+$`p \mapsto (\operatorname{proj}(p), i \mapsto (\operatorname{proj}(p), \operatorname{snd}(p)(i)))`
+into {lean}`B × ∀ i, TotalSpace (F i) (E i)`. -/
 instance topologicalSpace : TopologicalSpace (TotalSpace (∀ i, F i) (fun b ↦ ∀ i, E i b)) :=
   TopologicalSpace.induced
     (fun p ↦ (p.proj, fun i ↦ (⟨p.proj, p.snd i⟩ : TotalSpace (F i) (E i)))) inferInstance
 
-/-- The map from the total space of the fibrewise product into `B × ∀ i, TotalSpace (F i) (E i)`,
-recording the base point and the components, is inducing. -/
+/-- The map from the total space of the fibrewise product into
+{lean}`B × ∀ i, TotalSpace (F i) (E i)`, recording the base point and the components, is inducing.
+-/
 theorem isInducing_diag :
     IsInducing (fun p : TotalSpace (∀ i, F i) (fun b ↦ ∀ i, E i b) ↦
       (p.proj, fun i ↦ (⟨p.proj, p.snd i⟩ : TotalSpace (F i) (E i)))) :=
@@ -62,9 +71,9 @@ theorem isInducing_diag :
 
 variable {F E}
 
-/-- **Continuity into a fibrewise product**: a map into the total space of `fun b ↦ ∀ i, E i b` is
-continuous exactly when its base point is and each of its components, read in the total space of
-`E i`, is. -/
+/-- *Continuity into a fibrewise product*: a map into the total space of {lean}`fun b ↦ ∀ i, E i b`
+is continuous exactly when its base point is and each of its components, read in the total space of
+$`E(i)`, is. -/
 theorem continuous_iff {Z : Type*} [TopologicalSpace Z]
     {f : Z → TotalSpace (∀ i, F i) (fun b ↦ ∀ i, E i b)} :
     Continuous f ↔ Continuous (fun z ↦ (f z).proj) ∧
@@ -122,9 +131,9 @@ theorem Pi.continuousOn_invFun :
 
 variable [Finite ι]
 
-/-- **The trivialization of a fibrewise product.** Trivializations `e i` of finitely many bundles
-`E i` give a trivialization of `fun b ↦ ∀ i, E i b`, over the intersection of their base sets,
-which reads each component in the trivialization of its factor. -/
+/-- *The trivialization of a fibrewise product.* Trivializations $`e(i)` of finitely many bundles
+$`E(i)` give a trivialization of {lean}`fun b ↦ ∀ i, E i b`, over the intersection of their base
+sets, which reads each component in the trivialization of its factor. -/
 @[expose, simps!]
 def pi : Trivialization (∀ i, F i) (π (∀ i, F i) (fun b ↦ ∀ i, E i b)) where
   toFun p := (p.proj, fun i ↦ (e i ⟨p.proj, p.snd i⟩).2)
@@ -170,7 +179,7 @@ variable [TopologicalSpace B] [∀ i, TopologicalSpace (F i)]
   [∀ i, TopologicalSpace (TotalSpace (F i) (E i))] [∀ i b, Zero (E i b)]
   [∀ i b, TopologicalSpace (E i b)] [∀ i, FiberBundle (F i) (E i)] [Finite ι]
 
-/-- **The fibrewise product of finitely many fibre bundles is a fibre bundle**, with the products
+/-- *The fibrewise product of finitely many fibre bundles is a fibre bundle*, with the products
 of trivializations of the atlases of the factors as its atlas. -/
 @[simps]
 instance FiberBundle.pi : FiberBundle (∀ i, F i) (fun b ↦ ∀ i, E i b) where

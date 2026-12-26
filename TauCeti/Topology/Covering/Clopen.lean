@@ -11,45 +11,48 @@ public import Mathlib.Topology.Connected.LocallyConnected
 
 import TauCeti.Topology.Covering.Comp
 import TauCeti.Topology.Covering.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering maps and clopen sets
 
-A covering map `p : E → ↥s` onto a subspace of `X` is also a covering map `E → X` as soon as `s`
-is clopen: over a point of `s` an evenly covered neighbourhood in `↥s` is one in `X` because `s`
-is open, and over a point outside `s` the open set `sᶜ` has empty preimage, which
-`IsEvenlyCovered.of_preimage_eq_empty` accepts as an evenly covered neighbourhood with empty
-fibre.
+A covering map $`p : E \to {\uparrow} s` onto a subspace of $`X` is also a covering map $`E \to X`
+as soon as $`s` is clopen: over a point of $`s` an evenly covered neighbourhood in $`{\uparrow} s`
+is one in $`X` because $`s` is open, and over a point outside $`s` the open set $`s^c` has empty
+preimage, which {name}`IsEvenlyCovered.of_preimage_eq_empty` accepts as an evenly covered
+neighbourhood with empty fibre.
 
-Openness alone is not enough: for `s` open but not closed, a point of `frontier s` has every
-neighbourhood meeting `s`, so no neighbourhood of it is evenly covered by a surjection onto `s`.
-Mathlib's `IsCoveringMap` allows empty fibres, which is exactly what makes the clopen statement
-work without assuming `p` surjective or `s = X`. In particular the inclusion of a clopen subset is
-a covering map, so a covering map with finite fibres restricts to a covering map on every clopen
-subset of its domain. Over a locally connected base the finite-fibre assumption is unnecessary.
-This applies to connected components of a locally connected total space. Likewise a
+Openness alone is not enough: for $`s` open but not closed, a point of $`\operatorname{frontier}(s)`
+has every neighbourhood meeting $`s`, so no neighbourhood of it is evenly covered by a surjection
+onto $`s`. Mathlib's {name}`IsCoveringMap` allows empty fibres, which is exactly what makes the
+clopen statement work without assuming $`p` surjective or $`s = X`. In particular the inclusion of a
+clopen subset is a covering map, so a covering map with finite fibres restricts to a covering map on
+every clopen subset of its domain. Over a locally connected base the finite-fibre assumption is
+unnecessary. This applies to connected components of a locally connected total space. Likewise a
 covering map into one summand of a disjoint union is a covering map into the union, with empty
 fibres over the other summand.
 
 The number of points in a fibre of a covering map is locally constant: an evenly covered
-neighbourhood identifies the fibres over all of its points. So for any type `α`, the set of points
-whose fibre is in bijection with `α` is clopen.
+neighbourhood identifies the fibres over all of its points. So for any type $`\alpha`, the set of
+points whose fibre is in bijection with $`\alpha` is clopen.
 
 ## Main declarations
 
-* `IsCoveringMap.subtypeVal_comp`: the composite of a covering map onto a clopen
+* {forward}`IsCoveringMap.subtypeVal_comp`: the composite of a covering map onto a clopen
   subspace with the subspace inclusion is a covering map.
-* `IsCoveringMap.domRestrict_of_isClopen`: the restriction of a covering map with finite fibres to a
-  clopen subset of its domain is a covering map.
-* `IsCoveringMap.domRestrict_of_isClopen_of_locallyConnectedSpace`: over a locally connected
-  base a covering map restricts to every clopen subset, with no finiteness assumption.
-* `IsCoveringMap.sumInl_comp`, `IsCoveringMap.sumInr_comp`: a covering map into one summand of a
-  disjoint union is a covering map into the union.
-* `IsCoveringMap.isClopen_setOf_nonempty_fiber_equiv`: the points whose fibre is in bijection
-  with a given type form a clopen set.
-* `IsCoveringMap.nonempty_fiber_equiv`: over a preconnected base all fibres are in bijection, and
-  `IsCoveringMap.surjective`: a covering map from a nonempty space onto a preconnected space is
-  surjective.
+* {forward}`IsCoveringMap.domRestrict_of_isClopen`: the restriction of a covering map with finite
+  fibres to a clopen subset of its domain is a covering map.
+* {forward}`IsCoveringMap.domRestrict_of_isClopen_of_locallyConnectedSpace`: over a locally
+  connected base a covering map restricts to every clopen subset, with no finiteness assumption.
+* {forward}`IsCoveringMap.sumInl_comp`, {forward}`IsCoveringMap.sumInr_comp`: a covering map into
+  one summand of a disjoint union is a covering map into the union.
+* {forward}`IsCoveringMap.isClopen_setOf_nonempty_fiber_equiv`: the points whose fibre is in
+  bijection with a given type form a clopen set.
+* {forward}`IsCoveringMap.nonempty_fiber_equiv`: over a preconnected base all fibres are in
+  bijection, and {forward}`IsCoveringMap.surjective`: a covering map from a nonempty space onto a
+  preconnected space is surjective.
 -/
 
 public section
@@ -60,9 +63,9 @@ namespace IsCoveringMap
 
 variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] {s : Set X}
 
-/-- **A covering map onto a clopen subspace is a covering map into the ambient space.** Points of
-`s` inherit their evenly covered neighbourhoods through the open inclusion, and points outside
-`s` are evenly covered by `sᶜ` with empty fibre. -/
+/-- *A covering map onto a clopen subspace is a covering map into the ambient space.* Points of
+{lean}`s` inherit their evenly covered neighbourhoods through the open inclusion, and points outside
+{lean}`s` are evenly covered by $`s^c` with empty fibre. -/
 theorem subtypeVal_comp {p : E → s} (hp : IsCoveringMap p) (hs : IsClopen s) :
     IsCoveringMap (Subtype.val ∘ p) := by
   intro x
@@ -72,9 +75,9 @@ theorem subtypeVal_comp {p : E → s} (hp : IsCoveringMap p) (hs : IsClopen s) :
       (IsEvenlyCovered.of_preimage_eq_empty Empty (hs.isClosed.isOpen_compl.mem_nhds hx) ?_)
     exact Set.eq_empty_of_forall_notMem fun e he => he (p e).property
 
-/-- **A covering map with finite fibres restricts to a covering map on a clopen set.** For a
-clopen subset `t ⊆ E`, the inclusion `t ↪ E` followed by `p : E → X` is a covering map
-`t → X`. -/
+/-- *A covering map with finite fibres restricts to a covering map on a clopen set.* For a clopen
+subset $`t \subseteq E`, the inclusion $`t \hookrightarrow E` followed by $`p : E \to X` is a
+covering map $`t \to X`. -/
 theorem domRestrict_of_isClopen {p : E → X} (hp : IsCoveringMap p)
     (hfin : ∀ x, (p ⁻¹' {x}).Finite) {t : Set E} (ht : IsClopen t) :
     IsCoveringMap (t.domRestrict p) :=
@@ -130,21 +133,21 @@ theorem domRestrict_of_isClopen_of_locallyConnectedSpace [LocallyConnectedSpace 
     ⟨inferInstance, V, hxV, hV, hV.preimage (hp.continuous.comp continuous_subtypeVal), K,
       fun _ ↦ rfl⟩
 
-/-- **A covering map into the left summand of a disjoint union is a covering map into the union.**
+/-- *A covering map into the left summand of a disjoint union is a covering map into the union.*
 The summand is clopen, and it is homeomorphic to its image. -/
 theorem sumInl_comp {Y : Type*} [TopologicalSpace Y] {p : E → X} (hp : IsCoveringMap p) :
     IsCoveringMap (Sum.inl ∘ p : E → X ⊕ Y) :=
   (hp.homeomorph_comp Topology.IsEmbedding.inl.toHomeomorph).subtypeVal_comp isClopen_range_inl
 
-/-- **A covering map into the right summand of a disjoint union is a covering map into the
-union.** The summand is clopen, and it is homeomorphic to its image. -/
+/-- *A covering map into the right summand of a disjoint union is a covering map into the
+union.* The summand is clopen, and it is homeomorphic to its image. -/
 theorem sumInr_comp {Y : Type*} [TopologicalSpace Y] {p : E → Y} (hp : IsCoveringMap p) :
     IsCoveringMap (Sum.inr ∘ p : E → X ⊕ Y) :=
   (hp.homeomorph_comp Topology.IsEmbedding.inr.toHomeomorph).subtypeVal_comp isClopen_range_inr
 
-/-- **The number of points in a fibre of a covering map is locally constant.** Over an evenly
+/-- *The number of points in a fibre of a covering map is locally constant.* Over an evenly
 covered neighbourhood all fibres are in bijection, so both the points whose fibre is in bijection
-with `α` and the points whose fibre is not are open. -/
+with {lean}`α` and the points whose fibre is not are open. -/
 theorem isClopen_setOf_nonempty_fiber_equiv {p : E → X} (hp : IsCoveringMap p)
     (α : Type*) : IsClopen {x : X | Nonempty (p ⁻¹' {x} ≃ α)} := by
   have key : ∀ y : X, ∃ U : Set X, y ∈ U ∧ IsOpen U ∧
@@ -160,15 +163,16 @@ theorem isClopen_setOf_nonempty_fiber_equiv {p : E → X} (hp : IsCoveringMap p)
   · obtain ⟨U, hyU, hU, hUy⟩ := key y
     exact ⟨U, fun z hz => ⟨(hUy z hz).some.trans ν⟩, hU, hyU⟩
 
-/-- **Over a preconnected base, all fibres of a covering map are in bijection.** The points whose
-fibre is in bijection with the fibre over `y` form a clopen set containing `y`, hence everything. -/
+/-- *Over a preconnected base, all fibres of a covering map are in bijection.* The points whose
+fibre is in bijection with the fibre over {lean}`y` form a clopen set containing {lean}`y`, hence
+everything. -/
 theorem nonempty_fiber_equiv [PreconnectedSpace X] {p : E → X}
     (hp : IsCoveringMap p) (x y : X) : Nonempty (p ⁻¹' {x} ≃ p ⁻¹' {y}) :=
   (hp.isClopen_setOf_nonempty_fiber_equiv (p ⁻¹' {y})).connectedComponent_subset
     (x := y) ⟨Equiv.refl _⟩
     (by simp only [PreconnectedSpace.connectedComponent_eq_univ, Set.mem_univ])
 
-/-- **A covering map from a nonempty space onto a preconnected space is surjective:** every fibre
+/-- *A covering map from a nonempty space onto a preconnected space is surjective:* every fibre
 is in bijection with the fibre through a given point. -/
 theorem surjective [PreconnectedSpace X] [Nonempty E] {p : E → X}
     (hp : IsCoveringMap p) : Function.Surjective p := fun x => by

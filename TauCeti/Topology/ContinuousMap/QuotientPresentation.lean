@@ -7,27 +7,31 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Basic
 public import TauCeti.Logic.Function.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of continuous equivariant maps along a quotient presentation
 
-A quotient map `q : X → Y` together with maps `d₀ d₁ : R → X` whose pair `(d₀, d₁)` has range the
-fibre product `X ×_Y X` is a presentation of `Y` as a coequalizer of `d₀` and `d₁`. This file shows
-that pullback along `q` identifies continuous maps out of `Y` with continuous maps out of `X` that
-agree after composing with `d₀` and `d₁`, and that this identification restricts to an
-identification of equivariant maps. The case of a right action of a group `G` on `X` and `Y`, with
-`G` acting on the target through the inverse, is the case `M = Gᵐᵒᵖ`.
+A quotient map $`q : X \to Y` together with maps $`d_0 d_1 : R \to X` whose pair $`(d_0, d_1)` has
+range the fibre product $`X \times_Y X` is a presentation of $`Y` as a coequalizer of $`d_0` and
+$`d_1`. This file shows that pullback along $`q` identifies continuous maps out of $`Y` with
+continuous maps out of $`X` that agree after composing with $`d_0` and $`d_1`, and that this
+identification restricts to an identification of equivariant maps. The case of a right action of a
+group $`G` on $`X` and $`Y`, with $`G` acting on the target through the inverse, is the case
+$`M = G^{mop}`.
 
 ## Main results
 
-* `Topology.IsQuotientMap.continuousMapEquivOfRangeEq`: continuous maps `Y → Z` are the same as
-  continuous maps `X → Z` that agree on `d₀` and `d₁`.
-* `Topology.IsQuotientMap.equivariantContinuousMapEquivOfRangeEq`: the same identification for
-  continuous maps that commute with the actions of a type `M` acting through `SMul`.
+* {forward}`Topology.IsQuotientMap.continuousMapEquivOfRangeEq`: continuous maps $`Y \to Z` are the
+  same as continuous maps $`X \to Z` that agree on $`d_0` and $`d_1`.
+* {forward}`Topology.IsQuotientMap.equivariantContinuousMapEquivOfRangeEq`: the same identification
+  for continuous maps that commute with the actions of a type $`M` acting through {name}`SMul`.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459 (2021), Section V.1.
 -/
 
@@ -38,23 +42,24 @@ namespace Topology.IsQuotientMap
 variable {X Y R Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   {q : C(X, Y)} {d₀ d₁ : R → X}
 
-/-- **Descent along a quotient presentation.** If `q` is a quotient map and the range of
-`(d₀, d₁)` is the fibre product of `q` with itself, then pullback along `q` is a bijection from
-continuous maps `Y → Z` onto continuous maps `X → Z` that agree on `d₀` and `d₁`. -/
+/-- *Descent along a quotient presentation.* If {lean}`q` is a quotient map and the range of
+$`(d_0, d_1)` is the fibre product of {lean}`q` with itself, then pullback along {lean}`q` is a
+bijection from continuous maps $`Y \to Z` onto continuous maps $`X \to Z` that agree on {lean}`d₀`
+and {lean}`d₁`. -/
 noncomputable def continuousMapEquivOfRangeEq (hq : IsQuotientMap q)
     (hd : Set.range (fun r ↦ (d₀ r, d₁ r)) = {p : X × X | q p.1 = q p.2}) :
     C(Y, Z) ≃ {g : C(X, Z) // ⇑g ∘ d₀ = ⇑g ∘ d₁} :=
   hq.liftEquiv.symm.trans
     (Equiv.subtypeEquivRight fun _ ↦ Function.factorsThrough_iff_comp_eq_comp hd)
 
-/-- The pullback bijection sends `f` to `f.comp q`. -/
+/-- The pullback bijection sends {lean}`f` to {lean}`f.comp q`. -/
 @[simp]
 theorem coe_continuousMapEquivOfRangeEq_apply (hq : IsQuotientMap q)
     (hd : Set.range (fun r ↦ (d₀ r, d₁ r)) = {p : X × X | q p.1 = q p.2}) (f : C(Y, Z)) :
     (hq.continuousMapEquivOfRangeEq hd f : C(X, Z)) = f.comp q :=
   (rfl)
 
-/-- Pulling back the descended map along `q` gives the original map. -/
+/-- Pulling back the descended map along {lean}`q` gives the original map. -/
 @[simp]
 theorem continuousMapEquivOfRangeEq_symm_comp (hq : IsQuotientMap q)
     (hd : Set.range (fun r ↦ (d₀ r, d₁ r)) = {p : X × X | q p.1 = q p.2})
@@ -62,7 +67,7 @@ theorem continuousMapEquivOfRangeEq_symm_comp (hq : IsQuotientMap q)
     ((hq.continuousMapEquivOfRangeEq hd).symm g).comp q = g := by
   rw [← coe_continuousMapEquivOfRangeEq_apply hq hd, Equiv.apply_symm_apply]
 
-/-- The value of the descended map at `q x` is the value of the original map at `x`. -/
+/-- The value of the descended map at {lean}`q x` is the value of the original map at {lean}`x`. -/
 @[simp]
 theorem continuousMapEquivOfRangeEq_symm_apply (hq : IsQuotientMap q)
     (hd : Set.range (fun r ↦ (d₀ r, d₁ r)) = {p : X × X | q p.1 = q p.2})
@@ -70,10 +75,11 @@ theorem continuousMapEquivOfRangeEq_symm_apply (hq : IsQuotientMap q)
     (hq.continuousMapEquivOfRangeEq hd).symm g (q x) = g.val x :=
   DFunLike.congr_fun (hq.continuousMapEquivOfRangeEq_symm_comp hd g) x
 
-/-- **Descent of equivariant maps along a quotient presentation.** If `q` is a quotient map that
-commutes with the actions of `M`, and the range of `(d₀, d₁)` is the fibre product of `q` with
-itself, then pullback along `q` is a bijection from continuous `M`-equivariant maps `Y → Z` onto
-continuous `M`-equivariant maps `X → Z` that agree on `d₀` and `d₁`. -/
+/-- *Descent of equivariant maps along a quotient presentation.* If {lean}`q` is a quotient map that
+commutes with the actions of {lean}`M`, and the range of $`(d_0, d_1)` is the fibre product of
+{lean}`q` with itself, then pullback along {lean}`q` is a bijection from continuous
+{lean}`M`-equivariant maps $`Y \to Z` onto continuous {lean}`M`-equivariant maps $`X \to Z` that
+agree on {lean}`d₀` and {lean}`d₁`. -/
 noncomputable def equivariantContinuousMapEquivOfRangeEq {M : Type*} [SMul M X] [SMul M Y]
     [SMul M Z] (hq : IsQuotientMap q)
     (hd : Set.range (fun r ↦ (d₀ r, d₁ r)) = {p : X × X | q p.1 = q p.2})
@@ -97,7 +103,7 @@ section Equivariant
 
 variable {M : Type*} [SMul M X] [SMul M Y] [SMul M Z]
 
-/-- The equivariant pullback bijection sends `f` to `f.comp q`. -/
+/-- The equivariant pullback bijection sends {lean}`f` to {lean}`(f : C(Y, Z)).comp q`. -/
 @[simp]
 theorem coe_equivariantContinuousMapEquivOfRangeEq_apply (hq : IsQuotientMap q)
     (hd : Set.range (fun r ↦ (d₀ r, d₁ r)) = {p : X × X | q p.1 = q p.2})
@@ -106,7 +112,7 @@ theorem coe_equivariantContinuousMapEquivOfRangeEq_apply (hq : IsQuotientMap q)
     (hq.equivariantContinuousMapEquivOfRangeEq hd hqm f : C(X, Z)) = f.val.comp q :=
   (rfl)
 
-/-- Pulling back the descended equivariant map along `q` gives the original map. -/
+/-- Pulling back the descended equivariant map along {lean}`q` gives the original map. -/
 @[simp]
 theorem equivariantContinuousMapEquivOfRangeEq_symm_comp (hq : IsQuotientMap q)
     (hd : Set.range (fun r ↦ (d₀ r, d₁ r)) = {p : X × X | q p.1 = q p.2})
@@ -115,7 +121,8 @@ theorem equivariantContinuousMapEquivOfRangeEq_symm_comp (hq : IsQuotientMap q)
     ((hq.equivariantContinuousMapEquivOfRangeEq hd hqm).symm g).val.comp q = g := by
   rw [← coe_equivariantContinuousMapEquivOfRangeEq_apply hq hd hqm, Equiv.apply_symm_apply]
 
-/-- The value of the descended equivariant map at `q x` is the value of the original map at `x`. -/
+/-- The value of the descended equivariant map at {lean}`q x` is the value of the original map at
+{lean}`x`. -/
 @[simp]
 theorem equivariantContinuousMapEquivOfRangeEq_symm_apply (hq : IsQuotientMap q)
     (hd : Set.range (fun r ↦ (d₀ r, d₁ r)) = {p : X × X | q p.1 = q p.2})

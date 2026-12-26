@@ -7,41 +7,47 @@ module
 
 public import Mathlib.Topology.CompactOpen
 public import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tube neighborhoods in path space
 
-A *tube* in the space of paths in `X` is determined by a partition `0 = t₀ ≤ ⋯ ≤ tₙ = 1` of the
-unit interval, open sets `Uᵢ` for the segments `[tᵢ, tᵢ₊₁]`, and open path-connected sets `Vⱼ` for
-the vertices `tⱼ`, each contained in the adjacent segment sets. A path lies in the tube if it
-maps each segment into `Uᵢ` and each vertex into `Vⱼ`. Tubes are open in the compact-open
-topology. When each `Uᵢ` is path-homotopy-trivial (`IsPathHomotopyTrivial`), two paths with the
-same endpoints in a common tube are homotopic: connect corresponding vertices by paths in `Vⱼ`, use
-homotopy triviality of `Uᵢ` on each rectangle, and paste
-(`Path.Homotopic.trans_of_subpath_trans`).
+A _tube_ in the space of paths in $`X` is determined by a partition
+$`0 = t_0 \le \cdots \le t_n = 1` of the unit interval, open sets $`U_i` for the segments
+$`[t_i, t_{i+1}]`, and open path-connected sets $`V_j` for the vertices $`t_j`, each contained in
+the adjacent segment sets. A path lies in the tube if it maps each segment into $`U_i` and each
+vertex into $`V_j`. Tubes are open in the compact-open topology. When each $`U_i` is
+path-homotopy-trivial ({name}`IsPathHomotopyTrivial`), two paths with the same endpoints in a common
+tube are homotopic: connect corresponding vertices by paths in $`V_j`, use homotopy triviality of
+$`U_i` on each rectangle, and paste ({name}`Path.Homotopic.trans_of_subpath_trans`).
 
 ## Main definitions
 
-* `Path.Tube X n`: the segment sets `Uᵢ` and vertex sets `Vⱼ` of a tube, with their properties.
-* `Path.IsInTube f part T`: the predicate that `f : I → X` lies in the tube.
+* {forward}`Path.Tube` $`X` $`n`: the segment sets $`U_i` and vertex sets $`V_j` of a tube, with
+  their properties.
+* {forward}`Path.IsInTube` $`f` $`\mathit{part}` $`T`: the predicate that $`f : I \to X` lies in the
+  tube.
 
 ## Main statements
 
-* `Path.exists_isInTube`: in a locally path-connected space, a path lies in a tube if each
+* {forward}`Path.exists_isInTube`: in a locally path-connected space, a path lies in a tube if each
   point on it has an open, path-homotopy-trivial neighborhood.
-* `unitInterval.Partition.isOpen_setOf_mapsTo_Icc_and_mem`: the maps sending the segments and
-  vertices of a partition into given open sets form an open set in the compact-open topology.
-* `Path.Tube.isOpen_setOf_isInTube`: hence tubes are open.
-* `Path.IsInTube.exists_trans_homotopic`: two paths with the same source in a common tube become
-  homotopic after appending to the first a path in the last vertex set.
-* `Path.IsInTube.homotopic`: two paths with the same endpoints in a common tube are homotopic.
-* `Path.IsInTube.trans_homotopic_trans`: two paths in a common tube are conjugate by any paths
-  between their sources inside the first vertex set and between their targets inside the last one;
-  in particular two loops in a common tube are conjugate.
+* {forward}`unitInterval.Partition.isOpen_setOf_mapsTo_Icc_and_mem`: the maps sending the segments
+  and vertices of a partition into given open sets form an open set in the compact-open topology.
+* {forward}`Path.Tube.isOpen_setOf_isInTube`: hence tubes are open.
+* {forward}`Path.IsInTube.exists_trans_homotopic`: two paths with the same source in a common tube
+  become homotopic after appending to the first a path in the last vertex set.
+* {forward}`Path.IsInTube.homotopic`: two paths with the same endpoints in a common tube are
+  homotopic.
+* {forward}`Path.IsInTube.trans_homotopic_trans`: two paths in a common tube are conjugate by any
+  paths between their sources inside the first vertex set and between their targets inside the last
+  one; in particular two loops in a common tube are conjugate.
 
 The application to semilocally simply connected spaces (path-homotopy classes are open, so
-`Path.Homotopic.Quotient` is discrete) is in
-`TauCeti/AlgebraicTopology/SemilocallySimplyConnected/On.lean`.
+{name}`Path.Homotopic.Quotient` is discrete) is in
+{module -checked}`TauCeti.AlgebraicTopology.SemilocallySimplyConnected.On`.
 -/
 
 -- Ported from https://github.com/leanprover-community/mathlib4/pull/44183.
@@ -52,9 +58,9 @@ open Set Topology unitInterval
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The data of a tube with `n` segments: open path-homotopy-trivial sets `U i` for the segments,
-and open path-connected sets `V j` for the vertices, with `V j` contained in the `U i` of the
-adjacent segments. -/
+/-- The data of a tube with {lean}`n` segments: open path-homotopy-trivial sets $`U(i)` for the
+segments, and open path-connected sets $`V(j)` for the vertices, with $`V(j)` contained in the
+$`U(i)` of the adjacent segments. -/
 public structure Path.Tube (X : Type*) [TopologicalSpace X] (n : ℕ) where
   /-- The segment sets. -/
   U : Fin n → Set X
@@ -73,8 +79,8 @@ public structure Path.Tube (X : Type*) [TopologicalSpace X] (n : ℕ) where
   /-- The vertex set at the end of a segment lies in that segment's set. -/
   V_succ_subset : ∀ i : Fin n, V i.succ ⊆ U i
 
-/-- `f : I → X` lies in the tube determined by `part` and `T` if it maps each segment
-`[tᵢ, tᵢ₊₁]` into `U i` and each vertex `tⱼ` into `V j`. -/
+/-- $`f : I \to X` lies in the tube determined by {lean}`part` and {lean}`T` if it maps each segment
+$`[t_i, t_{i+1}]` into $`U(i)` and each vertex $`t_j` into $`V(j)`. -/
 public structure Path.IsInTube {n : ℕ} (f : I → X) (part : unitInterval.Partition n)
     (T : Path.Tube X n) : Prop where
   /-- Each segment is mapped into its segment set. -/
@@ -84,7 +90,7 @@ public structure Path.IsInTube {n : ℕ} (f : I → X) (part : unitInterval.Part
 
 variable {n : ℕ} {part : unitInterval.Partition n} {T : Path.Tube X n}
 
-/-- Unbundled form of `Path.IsInTube`. -/
+/-- Unbundled form of {name}`Path.IsInTube`. -/
 @[simp] public theorem Path.isInTube_iff {f : I → X} :
     Path.IsInTube f part T ↔
       (∀ i : Fin n, MapsTo f (Icc (part.t i.castSucc) (part.t i.succ)) (T.U i)) ∧
@@ -102,8 +108,10 @@ public theorem Path.IsInTube.range_subpath_subset {x y : X} {γ : Path x y}
 
 /-! ### Openness of tubes -/
 
-/-- The maps `f : C(I, X)` sending each segment `[tᵢ, tᵢ₊₁]` of a partition into an open set `U i`
-and each vertex `tⱼ` into an open set `V j` form an open set in the compact-open topology. -/
+/-- The maps $`f : C(I, X)` sending each segment $`[t_i, t_{i+1}]` of a partition into an open set
+$`U(i)` and each vertex $`t_j` into an open set $`V(j)` form an open set in the compact-open
+topology.
+-/
 public theorem unitInterval.Partition.isOpen_setOf_mapsTo_Icc_and_mem
     (part : unitInterval.Partition n) {U : Fin n → Set X} {V : Fin (n + 1) → Set X}
     (hU : ∀ i, IsOpen (U i)) (hV : ∀ j, IsOpen (V j)) :
@@ -114,13 +122,13 @@ public theorem unitInterval.Partition.isOpen_setOf_mapsTo_Icc_and_mem
   · exact ContinuousMap.isOpen_setOfPred_mapsTo isCompact_Icc (hU i)
   · exact (hV j).preimage (continuous_eval_const _)
 
-/-- A tube is open in the compact-open topology on `C(I, X)`. -/
+/-- A tube is open in the compact-open topology on $`C(I, X)`. -/
 public theorem Path.Tube.isOpen_setOf_isInTube (part : unitInterval.Partition n)
     (T : Path.Tube X n) :
     IsOpen {f : C(I, X) | Path.IsInTube f part T} := by
   simpa only [Path.isInTube_iff] using part.isOpen_setOf_mapsTo_Icc_and_mem T.isOpen_U T.isOpen_V
 
-/-- A tube is open in the path space `Path x y`. -/
+/-- A tube is open in the path space {lean}`Path x y`. -/
 public theorem Path.Tube.isOpen_setOf_isInTube_path (part : unitInterval.Partition n)
     (T : Path.Tube X n) (x y : X) : IsOpen {γ : Path x y | Path.IsInTube γ part T} := by
   -- The topology on `Path x y` is induced by `Path.toContinuousMap`; rewrite the preimage of the
@@ -185,10 +193,12 @@ public theorem Path.IsInTube.exists_trans_homotopic {x y y' : X} {γ : Path x y}
   exact ⟨(α (Fin.last _)).cast (by simp) (by simp), by simpa using hα _,
     h.trans (Path.Homotopic.trans_left_of_nullhomotopic h_α₀)⟩
 
-/-- **Paths in a common tube are conjugate.** If a path `γ` from `x` to `y` and a path `γ'` from
-`x'` to `y'` lie in a common tube, `ρ₀` is a path from `x` to `x'` inside the first vertex set of
-the tube and `ρ₁` a path from `y` to `y'` inside its last vertex set, then `γ · ρ₁` is homotopic
-to `ρ₀ · γ'`. For loops and `ρ₀ = ρ₁` this says that loops in a common tube are conjugate. -/
+/-- *Paths in a common tube are conjugate.* If a path {lean}`γ` from {lean}`x` to {lean}`y` and a
+path {lean}`γ'` from {lean}`x'` to {lean}`y'` lie in a common tube, {lean}`ρ₀` is a path from
+{lean}`x` to {lean}`x'` inside the first vertex set of the tube and {lean}`ρ₁` a path from {lean}`y`
+to {lean}`y'` inside its last vertex set, then $`\gamma \cdot \rho_1` is homotopic to
+$`\rho_0 \cdot \gamma'`. For loops and $`\rho_0 = \rho_1` this says that loops in a common tube are
+conjugate. -/
 public theorem Path.IsInTube.trans_homotopic_trans {x y x' y' : X} {γ : Path x y}
     {γ' : Path x' y'} (hγ : Path.IsInTube γ part T) (hγ' : Path.IsInTube γ' part T)
     {ρ₀ : Path x x'} {ρ₁ : Path y y'} (hρ₀ : range ρ₀ ⊆ T.V 0)

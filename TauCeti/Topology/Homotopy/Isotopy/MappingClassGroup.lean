@@ -8,55 +8,60 @@ module
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TauCeti.Topology.Homeomorph.Congr
 public import TauCeti.Topology.Homotopy.Isotopy.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological mapping class group
 
-For a topological space `M`, the self-homeomorphisms of `M` isotopic to the identity, in the sense
-of `TauCeti.Isotopic` (homotopies through topological embeddings), form a normal subgroup
-`TauCeti.isotopicToIdSubgroup M` of the homeomorphism group `M ≃ₜ M`. The **topological mapping
-class group** `TauCeti.MappingClassGroupFull M` is the quotient: the group of isotopy classes of
-self-homeomorphisms of `M`, no condition being imposed on the boundary or on orientations.
+For a topological space $`M`, the self-homeomorphisms of $`M` isotopic to the identity, in the sense
+of {name}`TauCeti.Isotopic` (homotopies through topological embeddings), form a normal subgroup
+`TauCeti.isotopicToIdSubgroup M` of the homeomorphism group `{forward_lean (ns := TauCeti)}`M ≃ₜ M``. The *topological mapping
+class group* `TauCeti.MappingClassGroupFull M` is the quotient: the group of isotopy classes of
+self-homeomorphisms of $`M`, no condition being imposed on the boundary or on orientations.
 
 The subgroup laws are the closure of isotopy under composition with homeomorphisms
-(`TauCeti.Isotopic.precomp_homeomorph`, `TauCeti.Isotopic.postcomp_homeomorph`). If `F` joins `f`
-to the identity and `G` joins `g` to the identity, then `F ∘ g` followed by `G` joins `f ∘ g` to
-the identity; `f⁻¹ ∘ F` joins the identity to `f⁻¹`; and `h ∘ F ∘ h⁻¹` joins `h ∘ f ∘ h⁻¹` to the
-identity. Every slice stays an embedding, and no continuity of `(t, x) ↦ F_t⁻¹ x` is needed, which
-can fail off compact spaces.
+({name}`TauCeti.Isotopic.precomp_homeomorph`, {name}`TauCeti.Isotopic.postcomp_homeomorph`). If $`F`
+joins $`f` to the identity and $`G` joins $`g` to the identity, then $`F \circ g` followed by $`G`
+joins $`f \circ g` to the identity; $`f^{-1} \circ F` joins the identity to $`f^{-1}`; and
+$`h \circ F \circ h^{-1}` joins $`h \circ f \circ h^{-1}` to the identity. Every slice stays an
+embedding, and no continuity of $`(t, x) \mapsto F_t^{-1} x` is needed, which can fail off compact
+spaces.
 
 The boundary of a manifold is allowed to move, unlike in the smooth mapping class group
-`TauCeti.MappingClassGroup`, whose diffeomorphisms and isotopies fix it pointwise. The forgetful
+`{name (scope := "TauCeti.Geometry.Diffeomorphism.MappingClassGroup")}`TauCeti.MappingClassGroup``, whose diffeomorphisms and isotopies fix it pointwise. The forgetful
 homomorphism from the smooth group is `TauCeti.MappingClassGroup.toMappingClassGroupFull`.
 
 ## Main definitions
 
-* `TauCeti.isotopicToIdSubgroup M`: the normal subgroup of homeomorphisms isotopic to the
+* `{forward}`TauCeti.isotopicToIdSubgroup` $`M``: the normal subgroup of homeomorphisms isotopic to the
   identity.
-* `TauCeti.MappingClassGroupFull M`: the topological mapping class group, the quotient of
-  `M ≃ₜ M` by `isotopicToIdSubgroup M`.
-* `TauCeti.MappingClassGroupFull.mk M`: the quotient homomorphism
+* `{forward}`TauCeti.MappingClassGroupFull` $`M``: the topological mapping class group, the quotient of
+  `$`M \simeq_t M`` by `{forward}`TauCeti.isotopicToIdSubgroup` $`M``.
+* `{forward}`TauCeti.MappingClassGroupFull.mk` $`M``: the quotient homomorphism
   `(M ≃ₜ M) →* MappingClassGroupFull M`.
-* `TauCeti.MappingClassGroupFull.lift`: a homomorphism out of `M ≃ₜ M` trivial on every
-  homeomorphism isotopic to the identity descends to `MappingClassGroupFull M`.
+* {forward}`TauCeti.MappingClassGroupFull.lift`: a homomorphism out of `$`M \simeq_t M`` trivial on every
+  homeomorphism isotopic to the identity descends to `{forward}`TauCeti.MappingClassGroupFull` $`M``.
 * `TauCeti.MappingClassGroupFull.congr e`: the isomorphism of mapping class groups induced by a
-  homeomorphism `e : M ≃ₜ N`, conjugating representatives by `e`.
+  homeomorphism `{forward_lean (ns := TauCeti)}`(e : M ≃ₜ N)``, conjugating representatives by $`e`.
 
 ## Main results
 
-* `TauCeti.mem_isotopicToIdSubgroup`: membership is isotopy to the identity.
-* `TauCeti.homeoCongr_mem_isotopicToIdSubgroup_iff`: conjugation by a homeomorphism preserves
-  isotopy to the identity.
-* `TauCeti.MappingClassGroupFull.mk_eq_mk_iff`: two homeomorphisms have the same class exactly
-  when they are isotopic.
-* `TauCeti.MappingClassGroupFull.mk_finalHomeomorph_eq_one`: the final homeomorphism of an
+* {forward}`TauCeti.mem_isotopicToIdSubgroup`: membership is isotopy to the identity.
+* {forward}`TauCeti.homeoCongr_mem_isotopicToIdSubgroup_iff`: conjugation by a homeomorphism
+  preserves isotopy to the identity.
+* {forward}`TauCeti.MappingClassGroupFull.mk_eq_mk_iff`: two homeomorphisms have the same class
+  exactly when they are isotopic.
+* {forward}`TauCeti.MappingClassGroupFull.mk_finalHomeomorph_eq_one`: the final homeomorphism of an
   ambient isotopy represents the trivial class.
-* `TauCeti.MappingClassGroupFull.lift_mk`, `TauCeti.MappingClassGroupFull.hom_ext`: the universal
-  property of `mk`.
+* {forward}`TauCeti.MappingClassGroupFull.lift_mk`,
+  {forward}`TauCeti.MappingClassGroupFull.hom_ext`: the universal property of
+  {forward (full := TauCeti.MappingClassGroupFull.mk)}`mk`.
 
 ## References
 
-* B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press (2012),
+* B. Farb and D. Margalit, _A Primer on Mapping Class Groups_, Princeton University Press (2012),
   Section 2.1.
 -/
 
@@ -69,8 +74,9 @@ namespace TauCeti
 variable {M N P : Type*} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace P]
 
 variable (M) in
-/-- The homeomorphisms of `M` isotopic to the identity, in the sense of `TauCeti.Isotopic`, form a
-subgroup of `M ≃ₜ M`. It is normal (`TauCeti.isotopicToIdSubgroup.normal`). -/
+/-- The homeomorphisms of {lean}`M` isotopic to the identity, in the sense of
+{name}`TauCeti.Isotopic`, form a subgroup of {lean}`M ≃ₜ M`. It is normal
+({forward}`TauCeti.isotopicToIdSubgroup.normal`). -/
 def isotopicToIdSubgroup : Subgroup (M ≃ₜ M) where
   carrier := {f | Isotopic f.toContinuousMap (ContinuousMap.id M)}
   one_mem' := Isotopic.refl _ IsEmbedding.id
@@ -81,28 +87,29 @@ def isotopicToIdSubgroup : Subgroup (M ≃ₜ M) where
     -- `f⁻¹ ∘ F_t` joins the identity to `f⁻¹`.
     simpa using ((hf : Isotopic f.toContinuousMap _).postcomp_homeomorph f.symm).symm
 
-/-- A homeomorphism lies in `isotopicToIdSubgroup M` exactly when it is isotopic to the
+/-- A homeomorphism lies in {lean}`isotopicToIdSubgroup M` exactly when it is isotopic to the
 identity. -/
 @[simp]
 theorem mem_isotopicToIdSubgroup {f : M ≃ₜ M} :
     f ∈ isotopicToIdSubgroup M ↔ Isotopic f.toContinuousMap (ContinuousMap.id M) :=
   Iff.rfl
 
-/-- Conjugating a homeomorphism isotopic to the identity by a homeomorphism `e : M ≃ₜ N` gives a
-homeomorphism isotopic to the identity: `e ∘ F_t ∘ e⁻¹` joins `e ∘ f ∘ e⁻¹` to the identity. -/
+/-- Conjugating a homeomorphism isotopic to the identity by a homeomorphism {lean}`e : M ≃ₜ N` gives
+a homeomorphism isotopic to the identity: $`e \circ F_t \circ e^{-1}` joins
+$`e \circ f \circ e^{-1}` to the identity. -/
 theorem homeoCongr_mem_isotopicToIdSubgroup (e : M ≃ₜ N) {f : M ≃ₜ M}
     (hf : f ∈ isotopicToIdSubgroup M) : Homeomorph.homeoCongr e f ∈ isotopicToIdSubgroup N := by
   rw [mem_isotopicToIdSubgroup] at hf ⊢
   simpa using (hf.precomp_homeomorph e.symm).postcomp_homeomorph e
 
-/-- Conjugation by a homeomorphism `e : M ≃ₜ N` preserves isotopy to the identity. -/
+/-- Conjugation by a homeomorphism {lean}`e : M ≃ₜ N` preserves isotopy to the identity. -/
 theorem homeoCongr_mem_isotopicToIdSubgroup_iff (e : M ≃ₜ N) {f : M ≃ₜ M} :
     Homeomorph.homeoCongr e f ∈ isotopicToIdSubgroup N ↔ f ∈ isotopicToIdSubgroup M := by
   refine ⟨fun h => ?_, homeoCongr_mem_isotopicToIdSubgroup e⟩
   simpa [← Homeomorph.homeoCongr_symm] using homeoCongr_mem_isotopicToIdSubgroup e.symm h
 
-/-- Conjugation by a homeomorphism `e : M ≃ₜ N` carries the homeomorphisms of `M` isotopic to the
-identity onto those of `N`. -/
+/-- Conjugation by a homeomorphism {lean}`e : M ≃ₜ N` carries the homeomorphisms of {lean}`M`
+isotopic to the identity onto those of {lean}`N`. -/
 theorem map_homeoCongr_isotopicToIdSubgroup (e : M ≃ₜ N) :
     (isotopicToIdSubgroup M).map (Homeomorph.homeoCongr e : (M ≃ₜ M) →* (N ≃ₜ N)) =
       isotopicToIdSubgroup N := by
@@ -110,8 +117,8 @@ theorem map_homeoCongr_isotopicToIdSubgroup (e : M ≃ₜ N) :
   rw [Subgroup.map_equiv_eq_comap_symm, Subgroup.mem_comap, Homeomorph.homeoCongr_symm]
   exact homeoCongr_mem_isotopicToIdSubgroup_iff e.symm
 
-/-- The homeomorphisms isotopic to the identity form a normal subgroup: `h ∘ F_t ∘ h⁻¹` joins
-`h ∘ f ∘ h⁻¹` to the identity. -/
+/-- The homeomorphisms isotopic to the identity form a normal subgroup: $`h \circ F_t \circ h^{-1}`
+joins $`h \circ f \circ h^{-1}` to the identity. -/
 instance isotopicToIdSubgroup.normal : (isotopicToIdSubgroup M).Normal where
   conj_mem f hf h := by
     have hconj : h * f * h⁻¹ = Homeomorph.homeoCongr h f := by ext; simp
@@ -124,9 +131,9 @@ theorem finalHomeomorph_mem_isotopicToIdSubgroup (Φ : AmbientIsotopy M) :
   simpa using (Φ.isotopic (f := ContinuousMap.id M) IsEmbedding.id).symm
 
 variable (M) in
-/-- The **topological mapping class group** of `M`: the group of isotopy classes of
-self-homeomorphisms of `M`, the quotient of `M ≃ₜ M` by the normal subgroup of homeomorphisms
-isotopic to the identity. Neither the boundary nor an orientation is fixed. -/
+/-- The *topological mapping class group* of {lean}`M`: the group of isotopy classes of
+self-homeomorphisms of {lean}`M`, the quotient of {lean}`M ≃ₜ M` by the normal subgroup of
+homeomorphisms isotopic to the identity. Neither the boundary nor an orientation is fixed. -/
 def MappingClassGroupFull : Type _ :=
   (M ≃ₜ M) ⧸ isotopicToIdSubgroup M
 
@@ -175,21 +182,21 @@ section Lift
 
 variable {G : Type*} [Group G]
 
-/-- A homomorphism out of `M ≃ₜ M` that is trivial on every homeomorphism isotopic to the
+/-- A homomorphism out of {lean}`M ≃ₜ M` that is trivial on every homeomorphism isotopic to the
 identity descends to the mapping class group. -/
 def lift (φ : (M ≃ₜ M) →* G)
     (hφ : ∀ f : M ≃ₜ M, Isotopic f.toContinuousMap (ContinuousMap.id M) → φ f = 1) :
     MappingClassGroupFull M →* G :=
   QuotientGroup.lift _ φ hφ
 
-/-- The descended homomorphism sends the class of `f` to `φ f`. -/
+/-- The descended homomorphism sends the class of {lean}`f` to {lean}`φ f`. -/
 @[simp]
 theorem lift_mk (φ : (M ≃ₜ M) →* G)
     (hφ : ∀ f : M ≃ₜ M, Isotopic f.toContinuousMap (ContinuousMap.id M) → φ f = 1) (f : M ≃ₜ M) :
     lift φ hφ (mk M f) = φ f :=
   QuotientGroup.lift_mk' _ _ f
 
-/-- The descended homomorphism composed with `mk` is `φ`. -/
+/-- The descended homomorphism composed with {name}`mk` is {lean}`φ`. -/
 @[simp]
 theorem lift_comp_mk (φ : (M ≃ₜ M) →* G)
     (hφ : ∀ f : M ≃ₜ M, Isotopic f.toContinuousMap (ContinuousMap.id M) → φ f = 1) :
@@ -203,7 +210,7 @@ theorem hom_ext {ψ ψ' : MappingClassGroupFull M →* G} (h : ψ.comp (mk M) = 
     ψ = ψ' :=
   QuotientGroup.monoidHom_ext _ h
 
-/-- The descended homomorphism is the only one whose composite with `mk` is `φ`. -/
+/-- The descended homomorphism is the only one whose composite with {name}`mk` is {lean}`φ`. -/
 theorem eq_lift_iff {φ : (M ≃ₜ M) →* G}
     {hφ : ∀ f : M ≃ₜ M, Isotopic f.toContinuousMap (ContinuousMap.id M) → φ f = 1}
     {ψ : MappingClassGroupFull M →* G} : ψ = lift φ hφ ↔ ψ.comp (mk M) = φ :=
@@ -213,12 +220,13 @@ end Lift
 
 section Congr
 
-/-- A homeomorphism `e : M ≃ₜ N` induces an isomorphism of mapping class groups, sending the class
-of `f` to the class of `e ∘ f ∘ e⁻¹`. -/
+/-- A homeomorphism {lean}`e : M ≃ₜ N` induces an isomorphism of mapping class groups, sending the
+class of $`f` to the class of $`e \circ f \circ e^{-1}`. -/
 def congr (e : M ≃ₜ N) : MappingClassGroupFull M ≃* MappingClassGroupFull N :=
   QuotientGroup.congr _ _ (Homeomorph.homeoCongr e) (map_homeoCongr_isotopicToIdSubgroup e)
 
-/-- The induced isomorphism sends the class of `f` to the class of `e ∘ f ∘ e⁻¹`. -/
+/-- The induced isomorphism sends the class of {lean}`f` to the class of $`e \circ f \circ e^{-1}`.
+-/
 @[simp]
 theorem congr_mk (e : M ≃ₜ N) (f : M ≃ₜ M) :
     congr e (mk M f) = mk N (Homeomorph.homeoCongr e f) :=
@@ -240,7 +248,7 @@ theorem congr_trans (e : M ≃ₜ N) (e' : N ≃ₜ P) :
   obtain ⟨f, rfl⟩ := mk_surjective φ
   simp
 
-/-- The isomorphism induced by `e.symm` is the inverse of the one induced by `e`. -/
+/-- The isomorphism induced by {lean}`e.symm` is the inverse of the one induced by {lean}`e`. -/
 @[simp]
 theorem congr_symm (e : M ≃ₜ N) : (congr e).symm = congr e.symm := by
   ext φ

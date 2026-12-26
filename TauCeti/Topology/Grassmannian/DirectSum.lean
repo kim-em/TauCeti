@@ -6,29 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Grassmannian.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct-sum maps of finite Grassmannians
 
-An injective linear map `f : 𝕜^N × 𝕜^M → 𝕜^P` sends an `a`-plane `V ⊆ 𝕜^N` and a `b`-plane
-`W ⊆ 𝕜^M` to the `(a + b)`-plane `f(V × W) ⊆ 𝕜^P`. This is
-`TauCeti.finiteGrassmannian.directSum`. On frames it lists the images of the vectors of a
-frame of `V`, followed by the images of the vectors of a frame of `W`. Over a topological
-field and for continuous `f`, the resulting map of Grassmannians is jointly continuous for the
-frame-quotient topologies, because a product of the open frame-span quotient maps is again a
-quotient map. The two summands are recovered as inverse images under `f ∘ inl` and `f ∘ inr`,
-so the map is injective; over the real or complex numbers it is a closed embedding.
+An injective linear map $`f : \mathbb{k}^N \times \mathbb{k}^M \to \mathbb{k}^P` sends an $`a`-plane
+$`V \subseteq \mathbb{k}^N` and a $`b`-plane $`W \subseteq \mathbb{k}^M` to the $`(a + b)`-plane
+$`f(V \times W) \subseteq \mathbb{k}^P`. This is {forward}`TauCeti.finiteGrassmannian.directSum`. On
+frames it lists the images of the vectors of a frame of $`V`, followed by the images of the vectors
+of a frame of $`W`. Over a topological field and for continuous $`f`, the resulting map of
+Grassmannians is jointly continuous for the frame-quotient topologies, because a product of the open
+frame-span quotient maps is again a quotient map. The two summands are recovered as inverse images
+under $`f \circ \operatorname{inl}` and $`f \circ \operatorname{inr}`, so the map is injective; over
+the real or complex numbers it is a closed embedding.
 
-Direct-sum maps commute with the image maps of `TauCeti.Topology.Grassmannian.Map`, both in the
-target and in each summand. The standard coordinate block sum
-`TauCeti.finiteGrassmannian.blockSum : Gr_a(𝕜^N) × Gr_b(𝕜^M) → Gr_(a+b)(𝕜^(N+M))` uses the
-concatenation of coordinate vectors, with the first summand in the coordinates `Fin.castAdd`
-and the second in the coordinates `Fin.natAdd`. Appending a zero last coordinate to its second
-summand is the same as appending it to the block sum. Other coordinate conventions for the sum
-of two planes, such as interleaving coordinates, are direct-sum maps for other injective `f`.
+Direct-sum maps commute with the image maps of {module}`TauCeti.Topology.Grassmannian.Map`, both in
+the target and in each summand. The standard coordinate block sum
+{forward}`TauCeti.finiteGrassmannian.blockSum`, a map from
+$`\operatorname{Gr}_a(\mathbb{k}^N) \times \operatorname{Gr}_b(\mathbb{k}^M)` to
+$`\operatorname{Gr}_{a+b}(\mathbb{k}^{N+M})`, uses the concatenation of coordinate vectors, with
+the first summand in the coordinates {name}`Fin.castAdd` and the second in the coordinates
+{name}`Fin.natAdd`. Appending a zero last coordinate to its second summand is the same as appending
+it to the block sum. Other coordinate conventions for the sum of two planes, such as interleaving
+coordinates, are direct-sum maps for other injective $`f`.
 
 The construction of Grassmannians as quotients of frame spaces follows
-J. Milnor and J. Stasheff, *Characteristic Classes*, §5.
+J. Milnor and J. Stasheff, _Characteristic Classes_, §5.
 -/
 
 public section
@@ -41,7 +47,7 @@ variable {𝕜 : Type*} [Field 𝕜] {a b N M P L N' M' : ℕ}
 
 namespace finiteFullRankFrame
 
-/-- The frame of a direct sum: the images under `f` of the vectors of the first frame,
+/-- The frame of a direct sum: the images under {lean}`f` of the vectors of the first frame,
 followed by the images of the vectors of the second frame. -/
 def directSum (f : (Fin N → 𝕜) × (Fin M → 𝕜) →ₗ[𝕜] (Fin P → 𝕜)) (hf : Function.Injective f)
     (v : finiteFullRankFrame 𝕜 a N) (w : finiteFullRankFrame 𝕜 b M) :
@@ -77,8 +83,9 @@ end finiteFullRankFrame
 
 namespace finiteGrassmannian
 
-/-- The direct sum of an `a`-plane `V` and a `b`-plane `W` along an injective linear map
-`f` on the product of their ambient spaces: the `(a + b)`-plane `f(V × W)`. -/
+/-- The direct sum of an {lean}`a`-plane {lean}`V` and a {lean}`b`-plane {lean}`W` along an
+injective linear map {lean}`f` on the product of their ambient spaces: the $`(a + b)`-plane
+$`f(V \times W)`. -/
 noncomputable def directSum (f : (Fin N → 𝕜) × (Fin M → 𝕜) →ₗ[𝕜] (Fin P → 𝕜))
     (hf : Function.Injective f) (V : finiteGrassmannian 𝕜 a N) (W : finiteGrassmannian 𝕜 b M) :
     finiteGrassmannian 𝕜 (a + b) P :=
@@ -87,7 +94,7 @@ noncomputable def directSum (f : (Fin N → 𝕜) × (Fin M → 𝕜) →ₗ[�
       (Submodule.prodEquiv V.val W.val).finrank_eq, Module.finrank_prod, V.property, W.property]⟩
 
 /-- The direct sum is the image of the product plane.
-Use `mem_directSum` for membership simplification. -/
+Use {forward}`mem_directSum` for membership simplification. -/
 theorem coe_directSum (f : (Fin N → 𝕜) × (Fin M → 𝕜) →ₗ[𝕜] (Fin P → 𝕜))
     (hf : Function.Injective f) (V : finiteGrassmannian 𝕜 a N) (W : finiteGrassmannian 𝕜 b M) :
     (directSum f hf V W).val = (V.val.prod W.val).map f := (rfl)
@@ -155,7 +162,7 @@ theorem directSum_map_map (f : (Fin N → 𝕜) × (Fin M → 𝕜) →ₗ[𝕜]
   apply Subtype.ext
   simp only [coe_directSum, coe_map, ← LinearMap.prodMap_map_prod, Submodule.map_comp]
 
-/-- The first summand is the inverse image of a direct sum under `f ∘ inl`. -/
+/-- The first summand is the inverse image of a direct sum under $`f \circ \operatorname{inl}`. -/
 @[simp]
 theorem comap_inl_directSum (f : (Fin N → 𝕜) × (Fin M → 𝕜) →ₗ[𝕜] (Fin P → 𝕜))
     (hf : Function.Injective f) (V : finiteGrassmannian 𝕜 a N) (W : finiteGrassmannian 𝕜 b M) :
@@ -163,7 +170,7 @@ theorem comap_inl_directSum (f : (Fin N → 𝕜) × (Fin M → 𝕜) →ₗ[�
   rw [Submodule.comap_comp, coe_directSum, Submodule.comap_map_eq_of_injective hf,
     Submodule.prod_comap_inl]
 
-/-- The second summand is the inverse image of a direct sum under `f ∘ inr`. -/
+/-- The second summand is the inverse image of a direct sum under $`f \circ \operatorname{inr}`. -/
 @[simp]
 theorem comap_inr_directSum (f : (Fin N → 𝕜) × (Fin M → 𝕜) →ₗ[𝕜] (Fin P → 𝕜))
     (hf : Function.Injective f) (V : finiteGrassmannian 𝕜 a N) (W : finiteGrassmannian 𝕜 b M) :
@@ -182,9 +189,9 @@ theorem directSum_injective (f : (Fin N → 𝕜) × (Fin M → 𝕜) →ₗ[�
   · rw [← comap_inl_directSum f hf V W, h', comap_inl_directSum]
   · rw [← comap_inr_directSum f hf V W, h', comap_inr_directSum]
 
-/-- The standard coordinate block sum of an `a`-plane in `𝕜^N` and a `b`-plane in `𝕜^M`:
-the first plane occupies the coordinates `Fin.castAdd M` and the second the coordinates
-`Fin.natAdd N` of `𝕜^(N + M)`. -/
+/-- The standard coordinate block sum of an {lean}`a`-plane in $`\mathbb{k}^N` and a {lean}`b`-plane
+in $`\mathbb{k}^M`: the first plane occupies the coordinates {lean}`Fin.castAdd M` and the second
+the coordinates {lean}`Fin.natAdd N` of $`\mathbb{k}^{N + M}`. -/
 noncomputable def blockSum (V : finiteGrassmannian 𝕜 a N) (W : finiteGrassmannian 𝕜 b M) :
     finiteGrassmannian 𝕜 (a + b) (N + M) :=
   directSum ((LinearEquiv.funCongrLeft 𝕜 𝕜 finSumFinEquiv).trans

@@ -7,23 +7,29 @@ module
 
 public import TauCeti.Topology.Homotopy.Isotopy.FinitePunctures
 public import TauCeti.Topology.Homotopy.Isotopy.Homogeneity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every permutation of the punctures is realized
 
-Let `X` be a compact connected Hausdorff topological manifold of real dimension greater than one
-and `P ⊆ X` a finite set of punctures with a connected puncture basis. Every permutation of `P`
-is induced by a homeomorphism of `X` which is ambient isotopic to the identity and preserves `P`
-(`TauCeti.exists_ambientIsotopy_final_eq_perm`): the ambient isotopy moving the configuration of
-punctures to its permutation (`TauCeti.AmbientIsotopy.exists_final_comp_eq_of_isPreconnected`).
-Hence the permutation homomorphism `TauCeti.punctureMappingClassPerm` from the ambient mapping
-classes of `Pᶜ` to `Perm P` is onto, and the pure mapping classes have index exactly `(#P)!`.
+Let $`X` be a compact connected Hausdorff topological manifold of real dimension greater than one
+and $`P \subseteq X` a finite set of punctures with a connected puncture basis. Every permutation of
+$`P` is induced by a homeomorphism of $`X` which is ambient isotopic to the identity and preserves
+$`P` ({forward}`TauCeti.exists_ambientIsotopy_final_eq_perm`): the ambient isotopy moving the
+configuration of punctures to its permutation
+({name}`TauCeti.AmbientIsotopy.exists_final_comp_eq_of_isPreconnected`). Hence the permutation
+homomorphism {name}`TauCeti.punctureMappingClassPerm` from the ambient mapping classes of $`P^c` to
+{forward_lean (ns := TauCeti)}`Equiv.Perm P` is onto, and the pure mapping classes have index
+exactly $`(\#P)!`.
 
 ## Main results
 
-* `TauCeti.punctureMappingClassPerm_surjective`: every permutation of the punctures comes from an
-  ambient mapping class of the punctured complement.
-* `TauCeti.index_punctureMappingClassPerm_ker`: the pure mapping classes have index `(#P)!`.
+* {forward}`TauCeti.punctureMappingClassPerm_surjective`: every permutation of the punctures comes
+  from an ambient mapping class of the punctured complement.
+* {forward}`TauCeti.index_punctureMappingClassPerm_ker`: the pure mapping classes have index
+  $`(\#P)!`.
 -/
 
 public section
@@ -35,9 +41,9 @@ namespace TauCeti
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace X] [T2Space X] [ChartedSpace E X] [PreconnectedSpace X] {P : Set X}
 
-/-- **Realizing a permutation of finitely many points.** In a connected finite-dimensional
-Hausdorff topological manifold of real dimension greater than one, every permutation of a finite
-set `P` is the restriction to `P` of the final map of a compactly supported ambient isotopy. -/
+/-- *Realizing a permutation of finitely many points.* In a connected finite-dimensional Hausdorff
+topological manifold of real dimension greater than one, every permutation of a finite set {lean}`P`
+is the restriction to {lean}`P` of the final map of a compactly supported ambient isotopy. -/
 theorem exists_ambientIsotopy_final_eq_perm (hdim : 1 < Module.rank ℝ E) (hP : P.Finite)
     (σ : Equiv.Perm P) :
     ∃ Φ : AmbientIsotopy X, ∃ K : Set X, IsCompact K ∧ (∀ p : P, Φ.final p = σ p) ∧
@@ -51,7 +57,7 @@ theorem exists_ambientIsotopy_final_eq_perm (hdim : 1 < Module.rank ℝ E) (hP :
 
 variable [CompactSpace X]
 
-/-- **Every permutation of the punctures is realized.** For a compact connected Hausdorff
+/-- *Every permutation of the punctures is realized.* For a compact connected Hausdorff
 topological manifold of real dimension greater than one, the permutation homomorphism from the
 ambient mapping classes of the punctured complement to the permutations of the punctures is
 onto. -/
@@ -67,9 +73,9 @@ theorem punctureMappingClassPerm_surjective (hdim : 1 < Module.rank ℝ E) (hP :
   rw [punctureMappingClassPerm_mk, puncturePerm_restrictComplHomeomorph]
   exact markedSetPerm_eq_of_apply_eq hf
 
-/-- **The pure mapping classes have index `(#P)!`.** For a compact connected Hausdorff topological
+/-- *The pure mapping classes have index $`(\#P)!`.* For a compact connected Hausdorff topological
 manifold of real dimension greater than one, the kernel of the permutation action of the ambient
-mapping classes of `Pᶜ` on the punctures has index the factorial of the number of punctures. -/
+mapping classes of $`P^c` on the punctures has index the factorial of the number of punctures. -/
 theorem index_punctureMappingClassPerm_ker (hdim : 1 < Module.rank ℝ E) (hP : P.Finite)
     (hloc : HasConnectedPunctureBasis P) :
     (punctureMappingClassPerm hP hloc).ker.index = (Nat.card P).factorial := by

@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
 public import Mathlib.Topology.Order.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotopies of linearly ordered spaces
 
 A homotopy between maps of linearly ordered spaces with the order topology whose slices are
 strictly increasing and onto is an isotopy: a strictly increasing map with order-connected range
-is an embedding (`StrictMono.isEmbedding_of_ordConnected`).
+is an embedding ({name}`StrictMono.isEmbedding_of_ordConnected`).
 
 ## Main definitions
 
-* `TauCeti.Isotopy.ofStrictMono`: a homotopy of linearly ordered spaces with strictly increasing,
-  onto slices, as an isotopy.
+* {forward}`TauCeti.Isotopy.ofStrictMono`: a homotopy of linearly ordered spaces with strictly
+  increasing, onto slices, as an isotopy.
 -/
 
 public section

@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Topology.Homotopy.GenLoop.Homeomorph
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher homotopy groups are homeomorphism invariants
 
-The functoriality API in `TauCeti.Topology.Homotopy.HomotopyGroup.Map` records the map
-`HomotopyGroup.map` on homotopy classes induced by a based continuous map (a monoid
-homomorphism `HomotopyGroup.mapHom` in positive dimensions), but it stops short of packaging a
-homeomorphism as an *isomorphism* of homotopy groups. This file supplies that: a homeomorphism
-`e : X ≃ₜ Y` induces an equivalence `π_N(X, x) ≃ π_N(Y, e x)` in every dimension, and a group
-isomorphism `π_N(X, x) ≃* π_N(Y, e x)` in positive dimensions, and more generally the versions
-sending `x` to any `y` with `e x = y`.
+The functoriality API in {module}`TauCeti.Topology.Homotopy.HomotopyGroup.Map` records the map
+{name}`HomotopyGroup.map` on homotopy classes induced by a based continuous map (a monoid
+homomorphism {name}`HomotopyGroup.mapHom` in positive dimensions), but it stops short of packaging a
+homeomorphism as an _isomorphism_ of homotopy groups. This file supplies that: a homeomorphism
+$`e : X \simeq_{t} Y` induces an equivalence $`\pi_N(X, x) \simeq \pi_N(Y, e x)` in every dimension,
+and a group isomorphism $`\pi_N(X, x) \simeq_{*} \pi_N(Y, e(x))` in positive dimensions, and more
+generally the versions sending $`x` to any $`y` with $`e(x) = y`.
 
 The forward and inverse application lemmas characterize these equivalences as
-`HomotopyGroup.map` for `e` and `e.symm`, respectively.
+{name}`HomotopyGroup.map` for $`e` and {name}`Homeomorph.symm` of $`e`, respectively.
 
-Transporting a homotopy-group computation across a homeomorphism is the dimension-`N` analogue of
-`FundamentalGroup.homeomorphMulEquiv`.
+Transporting a homotopy-group computation across a homeomorphism is the dimension-$`N` analogue of
+{name (scope := "TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic")}`FundamentalGroup.homeomorphMulEquiv`.
 
 ## Main declarations
 
-* `HomotopyGroup.homeomorphEquivOfEq`: `π_N(X, x) ≃ π_N(Y, y)` from `e : X ≃ₜ Y` with
-  `e x = y`.
-* `HomotopyGroup.homeomorphEquiv`: `π_N(X, x) ≃ π_N(Y, e x)`.
-* `HomotopyGroup.homeomorphMulEquivOfEq`: the positive-dimensional group isomorphism
-  `π_N(X, x) ≃* π_N(Y, y)`.
-* `HomotopyGroup.homeomorphMulEquiv`: `π_N(X, x) ≃* π_N(Y, e x)`.
-* `HomotopyGroup.map_eq_comp_of_isEmbedding`: the map induced by an embedding factors through
-  the homeomorphism of its source with its range.
+* {forward}`HomotopyGroup.homeomorphEquivOfEq`: $`\pi_N(X, x) \simeq \pi_N(Y, y)` from
+  $`e : X \simeq_{t} Y` with $`e(x) = y`.
+* {forward}`HomotopyGroup.homeomorphEquiv`: $`\pi_N(X, x) \simeq \pi_N(Y, e x)`.
+* {forward}`HomotopyGroup.homeomorphMulEquivOfEq`: the positive-dimensional group isomorphism
+  $`\pi_N(X, x) \simeq_{*} \pi_N(Y, y)`.
+* {forward}`HomotopyGroup.homeomorphMulEquiv`: $`\pi_N(X, x) \simeq_{*} \pi_N(Y, e(x))`.
+* {forward}`HomotopyGroup.map_eq_comp_of_isEmbedding`: the map induced by an embedding factors
+  through the homeomorphism of its source with its range.
 -/
 
 public section
@@ -46,9 +49,10 @@ namespace HomotopyGroup
 variable {N X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 variable {x : X} {y : Y}
 
-/-- A homeomorphism `e : X ≃ₜ Y` carrying `x` to `y` induces an equivalence of homotopy groups
-`π_N(X, x) ≃ π_N(Y, y)`. The forward map is `HomotopyGroup.map` of `e`; the inverse is
-`HomotopyGroup.map` of `e.symm`. This holds in every dimension `N`. -/
+/-- A homeomorphism {lean}`e : X ≃ₜ Y` carrying {lean}`x` to {lean}`y` induces an equivalence of
+homotopy groups $`\pi_N(X, x) \simeq \pi_N(Y, y)`. The forward map is {name}`HomotopyGroup.map` of
+{lean}`e`; the inverse is {name}`HomotopyGroup.map` of {lean}`e.symm`. This holds in every dimension
+{lean}`N`. -/
 @[expose] noncomputable def homeomorphEquivOfEq (e : X ≃ₜ Y) (h : e x = y) :
     HomotopyGroup N X x ≃ HomotopyGroup N Y y where
   toFun := map ⟨e, e.continuous⟩ h
@@ -81,8 +85,8 @@ theorem homeomorphEquivOfEq_mk_const (e : X ≃ₜ Y) (h : e x = y) :
       (⟦(_root_.GenLoop.const : Ω^ N Y y)⟧ : HomotopyGroup N Y y) :=
   congrArg _ (GenLoop.map_const _ _)
 
-/-- A homeomorphism `e : X ≃ₜ Y` induces an equivalence of homotopy groups
-`π_N(X, x) ≃ π_N(Y, e x)`, in every dimension `N`. -/
+/-- A homeomorphism {lean}`e : X ≃ₜ Y` induces an equivalence of homotopy groups
+$`\pi_N(X, x) \simeq \pi_N(Y, e x)`, in every dimension {lean}`N`. -/
 @[expose] noncomputable def homeomorphEquiv (e : X ≃ₜ Y) (x : X) :
     HomotopyGroup N X x ≃ HomotopyGroup N Y (e x) :=
   homeomorphEquivOfEq e rfl
@@ -98,8 +102,8 @@ theorem homeomorphEquiv_symm_apply (e : X ≃ₜ Y) (x : X) (b : HomotopyGroup N
       map ⟨e.symm, e.symm.continuous⟩ (e.symm_apply_apply x) b :=
   rfl
 
-/-- A homeomorphism `e : X ≃ₜ Y` carrying `x` to `y` induces an isomorphism of homotopy groups
-`π_N(X, x) ≃* π_N(Y, y)` in positive dimensions. -/
+/-- A homeomorphism {lean}`e : X ≃ₜ Y` carrying {lean}`x` to {lean}`y` induces an isomorphism of
+homotopy groups $`\pi_N(X, x) \simeq_{*} \pi_N(Y, y)` in positive dimensions. -/
 @[expose] noncomputable def homeomorphMulEquivOfEq [DecidableEq N] [Nonempty N]
     (e : X ≃ₜ Y) (h : e x = y) :
     HomotopyGroup N X x ≃* HomotopyGroup N Y y :=
@@ -118,8 +122,8 @@ theorem homeomorphMulEquivOfEq_symm_apply [DecidableEq N] [Nonempty N] (e : X �
       map ⟨e.symm, e.symm.continuous⟩ (e.symm_apply_eq.mpr h.symm) b :=
   rfl
 
-/-- A homeomorphism `e : X ≃ₜ Y` induces an isomorphism of homotopy groups
-`π_N(X, x) ≃* π_N(Y, e x)` in positive dimensions. -/
+/-- A homeomorphism {lean}`e : X ≃ₜ Y` induces an isomorphism of homotopy groups
+$`\pi_N(X, x) \simeq_{*} \pi_N(Y, e(x))` in positive dimensions. -/
 @[expose] noncomputable def homeomorphMulEquiv [DecidableEq N] [Nonempty N] (e : X ≃ₜ Y) (x : X) :
     HomotopyGroup N X x ≃* HomotopyGroup N Y (e x) :=
   homeomorphMulEquivOfEq e rfl
@@ -136,10 +140,11 @@ theorem homeomorphMulEquiv_symm_apply [DecidableEq N] [Nonempty N] (e : X ≃ₜ
       map ⟨e.symm, e.symm.continuous⟩ (e.symm_apply_apply x) b :=
   rfl
 
-/-- The map induced on homotopy groups by an embedding `f : X → Y` is the map induced by the
-inclusion of its range into `Y`, read through the homeomorphism of `X` with the range of `f`.
-The inclusion is stated as that of `range f` into `univ`, followed by `Homeomorph.Set.univ Y`,
-the form in which homotopy groups of subspaces of a space are compared. -/
+/-- The map induced on homotopy groups by an embedding $`f : X \to Y` is the map induced by the
+inclusion of its range into {lean}`Y`, read through the homeomorphism of {lean}`X` with the range of
+{lean}`f`. The inclusion is stated as that of {lean}`Set.range f` into {lean}`(Set.univ : Set Y)`,
+followed by {lean}`Homeomorph.Set.univ Y`, the form in which homotopy groups of subspaces of a space
+are compared. -/
 theorem map_eq_comp_of_isEmbedding {f : C(X, Y)} (hf : Topology.IsEmbedding f) (x : X) :
     map (N := N) (x := x) f rfl =
       homeomorphEquivOfEq (Homeomorph.Set.univ Y) rfl ∘

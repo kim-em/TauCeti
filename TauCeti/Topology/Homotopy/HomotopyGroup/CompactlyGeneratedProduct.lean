@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Topology.Homotopy.HomotopyGroup.GeneratedBy
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of Kelley products
 
-The Kelley product equips the ordinary product with its compactly generated topology.
-Its based homotopy classes are determined by their two projections, even in degree zero.
-The comparison `HomotopyGroup.compactlyGeneratedProdEquiv` composes the map induced by
-`CompactlyGenerated.adjCounit` with `HomotopyGroup.prodEquiv`, using
-`TopCat.isWeakHomotopyEquivalence_compactlyGeneratedAdjCounit`. In positive degrees,
-`HomotopyGroup.compactlyGeneratedProdMulEquiv` uses `HomotopyGroup.prodMulEquiv` to give a group
-isomorphism. The comparison is natural in both factors, and the inverse sends a pair of
+The Kelley product equips the ordinary product with its compactly generated topology. Its based
+homotopy classes are determined by their two projections, even in degree zero. The comparison
+{forward}`HomotopyGroup.compactlyGeneratedProdEquiv` composes the map induced by
+{name}`CompactlyGenerated.adjCounit` with {name}`HomotopyGroup.prodEquiv`, using
+{name}`TopCat.isWeakHomotopyEquivalence_compactlyGeneratedAdjCounit`. In positive degrees,
+{forward}`HomotopyGroup.compactlyGeneratedProdMulEquiv` uses {name}`HomotopyGroup.prodMulEquiv` to
+give a group isomorphism. The comparison is natural in both factors, and the inverse sends a pair of
 classes induced from the same compactly generated source to the class induced by the pairing.
 
 ## References
 
-* R. M. Vogt, *Convenient categories of topological spaces for homotopy theory* (1971),
+* R. M. Vogt, _Convenient categories of topological spaces for homotopy theory_ (1971),
   for the compactly generated product.
 -/
 

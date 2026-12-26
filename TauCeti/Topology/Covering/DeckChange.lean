@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Deck transformations between local sections of a quotient covering
 
@@ -29,8 +31,9 @@ section DeckChange
 variable {e e' e'' : E} {x : X}
 
 open scoped Classical in
-/-- The deck transformation carrying the local section of `p` through `e` to the local section
-through `e'` over the point `x`. It is `1` when `x` lies outside the domain of either section. -/
+/-- The deck transformation carrying the local section of {lean}`p` through {lean}`e` to the local
+section through {lean}`e'` over the point {lean}`x`. It is $`1` when {lean}`x` lies outside the
+domain of either section. -/
 noncomputable def deckChange (e e' : E) (x : X) : G :=
   if h : x ∈ (hp.isLocalHomeomorph.localInverseAt e).source ∩
       (hp.isLocalHomeomorph.localInverseAt e').source then
@@ -44,8 +47,8 @@ theorem deckChange_eq_one_of_notMem
       (hp.isLocalHomeomorph.localInverseAt e').source) : hp.deckChange e e' x = 1 :=
   dite_eq_right h
 
-/-- Over a common point of their domains, `deckChange e e' x` is the unique group element
-carrying the local section through `e` to the local section through `e'`. -/
+/-- Over a common point of their domains, {lean}`hp.deckChange e e' x` is the unique group element
+carrying the local section through {lean}`e` to the local section through {lean}`e'`. -/
 theorem deckChange_eq_iff (h : x ∈ (hp.isLocalHomeomorph.localInverseAt e).source ∩
       (hp.isLocalHomeomorph.localInverseAt e').source) {g : G} :
     hp.deckChange e e' x = g ↔
@@ -53,8 +56,8 @@ theorem deckChange_eq_iff (h : x ∈ (hp.isLocalHomeomorph.localInverseAt e).sou
   simp only [deckChange, h, ↓reduceDIte, fiberEquivGroup_eq_iff]
   exact eq_comm
 
-/-- The deck transformation `deckChange e e' x` carries the local section through `e` to the
-local section through `e'` over `x`. -/
+/-- The deck transformation {lean}`hp.deckChange e e' x` carries the local section through {lean}`e`
+to the local section through {lean}`e'` over {lean}`x`. -/
 theorem deckChange_smul_localInverseAt (h : x ∈ (hp.isLocalHomeomorph.localInverseAt e).source ∩
       (hp.isLocalHomeomorph.localInverseAt e').source) :
     hp.deckChange e e' x • hp.isLocalHomeomorph.localInverseAt e x =
@@ -77,7 +80,8 @@ theorem deckChange_mul_deckChange (h : x ∈ (hp.isLocalHomeomorph.localInverseA
     rw [mul_smul, hp.deckChange_smul_localInverseAt h.1,
       hp.deckChange_smul_localInverseAt ⟨h.1.2, h.2⟩]).symm
 
-/-- The local section through `y` passes through `g • y` after the deck transformation `g`. -/
+/-- The local section through {lean}`y` passes through $`g \cdot y` after the deck transformation
+{lean}`g`. -/
 @[simp]
 theorem deckChange_self_smul (y : E) (g : G) : hp.deckChange y (g • y) (p y) = g := by
   have h := hp.isLocalHomeomorph.localInverseAt_apply_self (x := g • y)
@@ -87,8 +91,8 @@ theorem deckChange_self_smul (y : E) (g : G) : hp.deckChange y (g • y) (p y) =
     ⟨hp.isLocalHomeomorph.apply_self_mem_localInverseAt_source (x := y), hmem⟩).2 ?_
   rw [h, hp.isLocalHomeomorph.localInverseAt_apply_self]
 
-/-- Over a point `x` of its domain, the local section through `e` and the local section through
-its own value at `x` differ by the identity. -/
+/-- Over a point {lean}`x` of its domain, the local section through {lean}`e` and the local section
+through its own value at {lean}`x` differ by the identity. -/
 @[simp]
 theorem deckChange_localInverseAt (h : x ∈ (hp.isLocalHomeomorph.localInverseAt e).source) :
     hp.deckChange e (hp.isLocalHomeomorph.localInverseAt e x) x = 1 := by
@@ -133,13 +137,14 @@ theorem deckChange_symm (e e' : E) (x : X) :
         (hp.isLocalHomeomorph.localInverseAt e).source := fun hx ↦ h ⟨hx.2, hx.1⟩
     rw [hp.deckChange_eq_one_of_notMem h', hp.deckChange_eq_one_of_notMem h, inv_one]
 
-/-- The local section through `g • y` passes through `y` after the deck transformation `g⁻¹`. -/
+/-- The local section through $`g \cdot y` passes through {lean}`y` after the deck transformation
+$`g^{-1}`. -/
 @[simp]
 theorem deckChange_smul_self (y : E) (g : G) : hp.deckChange (g • y) y (p y) = g⁻¹ := by
   rw [hp.deckChange_symm, hp.deckChange_self_smul]
 
-/-- A point `y` in the image of the local section through `e` defines the same local section as
-`e` over `p y`. -/
+/-- A point {lean}`y` in the image of the local section through {lean}`e` defines the same local
+section as {lean}`e` over {lean}`p y`. -/
 theorem deckChange_eq_one_of_mem_target {y : E}
     (h : y ∈ (hp.isLocalHomeomorph.localInverseAt e).target) :
     hp.deckChange y e (p y) = 1 := by
@@ -169,7 +174,8 @@ theorem deckChange_surjInv_left_smul_surjInv (y : E) :
   rwa [IsLocalHomeomorph.localInverseAt_apply_self,
     hp.isLocalHomeomorph.localInverseAt_surjInv_apply_self hp.surjective] at h
 
-/-- The deck change to a section equals the deck change to the point of that section over `x`. -/
+/-- The deck change to a section equals the deck change to the point of that section over {lean}`x`.
+-/
 theorem deckChange_localInverseAt_right
     (he' : x ∈ (hp.isLocalHomeomorph.localInverseAt e').source) :
     hp.deckChange e (hp.isLocalHomeomorph.localInverseAt e' x) x = hp.deckChange e e' x := by
@@ -180,7 +186,7 @@ theorem deckChange_localInverseAt_right
   · rw [hp.deckChange_eq_one_of_notMem fun h ↦ he h.1,
       hp.deckChange_eq_one_of_notMem fun h ↦ he h.1]
 
-/-- The deck change from a section equals the deck change from its value over `x`. -/
+/-- The deck change from a section equals the deck change from its value over {lean}`x`. -/
 theorem deckChange_localInverseAt_left
     (he : x ∈ (hp.isLocalHomeomorph.localInverseAt e).source) :
     hp.deckChange (hp.isLocalHomeomorph.localInverseAt e x) e' x = hp.deckChange e e' x := by

@@ -8,25 +8,31 @@ module
 public import TauCeti.Topology.ImplicitAtlas.Examples
 public import TauCeti.Topology.ImplicitAtlas.LocallyOrientable.Basic
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local orientability of the example implicit atlases
 
-We decide which of the example implicit atlases of `TauCeti.Topology.ImplicitAtlas.Examples` are
-locally orientable (`TauCeti.ImplicitAtlas.IsLocallyOrientable`, Pardon, Definition 4.1.2).
+We decide which of the example implicit atlases of {module}`TauCeti.Topology.ImplicitAtlas.Examples`
+are locally orientable ({name}`TauCeti.ImplicitAtlas.IsLocallyOrientable`, Pardon, Definition
+4.1.2).
 
 * Atlases with trivial isotropy groups are locally orientable, such as the manifold atlas
-  (`TauCeti.ImplicitAtlas.isLocallyOrientable_ofChartedSpace`) and Pardon's atlas `s(x) = xᵐ` on a
-  point (`TauCeti.ImplicitAtlas.isLocallyOrientable_powAtlas`).
-* In the atlases on a point with thickening `X_α = ℝ` on which `ℤˣ = {±1}` acts by `x ↦ ±x`,
-  `u ∈ ℤˣ` acts on `o_0 = H₁(ℝ, ℝ ∖ {0}; ℤ)` by `u`
-  (`TauCeti.ImplicitAtlas.localHomologyMap_pointAct_unitsIntAction`). So the reflection atlas
-  `s(x) = xᵐ`, `m` even, with `ℤˣ` acting trivially on `E_α = ℝ`, is not locally orientable
-  (`TauCeti.ImplicitAtlas.not_isLocallyOrientable_reflectionAtlas`): at `0` the reflection acts on
-  `o_0 ⊗ o_(E_α)^∨` by `(-1)(+1) = -1`. The odd reflection atlas `s(x) = xᵐ`, `m` odd, with `ℤˣ`
-  reflecting `E_α` as well, is locally orientable
-  (`TauCeti.ImplicitAtlas.isLocallyOrientable_oddReflectionAtlas`): the reflection acts by
-  `(-1)(-1) = +1`, although it acts nontrivially on each factor.
+  ({forward}`TauCeti.ImplicitAtlas.isLocallyOrientable_ofChartedSpace`) and Pardon's atlas
+  $`s(x) = x^m` on a point ({forward}`TauCeti.ImplicitAtlas.isLocallyOrientable_powAtlas`).
+* In the atlases on a point with thickening $`X_{\alpha} = \mathbb{R}` on which
+  $`\mathbb{Z}^\times = \{\pm 1\}` acts by $`x \mapsto \pm x`, $`u \in \mathbb{Z}^x` acts on
+  $`o_0 = H_1(\mathbb{R}, \mathbb{R} \setminus \{0\}; \mathbb{Z})` by $`u`
+  ({forward}`TauCeti.ImplicitAtlas.localHomologyMap_pointAct_unitsIntAction`). So the reflection
+  atlas $`s(x) = x^m`, $`m` even, with $`\mathbb{Z}^x` acting trivially on
+  $`E_{\alpha} = \mathbb{R}`, is not locally orientable
+  ({forward}`TauCeti.ImplicitAtlas.not_isLocallyOrientable_reflectionAtlas`): at $`0` the reflection
+  acts on $`o_0 \otimes o_{E_{\alpha}}^\vee` by $`(-1)(+1) = -1`. The odd reflection atlas
+  $`s(x) = x^m`, $`m` odd, with $`\mathbb{Z}^x` reflecting $`E_{\alpha}` as well, is locally
+  orientable ({forward}`TauCeti.ImplicitAtlas.isLocallyOrientable_oddReflectionAtlas`): the
+  reflection acts by $`(-1)(-1) = +1`, although it acts nontrivially on each factor.
 
 ## References
 
@@ -63,10 +69,12 @@ end ChartedSpace
 
 section Reflection
 
-/-- In a single-chart atlas on the point `0` with thickening `X_α = ℝ` on which `ℤˣ = {±1}` acts
-by `x ↦ ±x`, the element `u` of `Γ_α = ℤˣ` acts on the local orientation line
-`H_k(ℝ, ℝ ∖ {0}; ℤ)` of `X_α` at `0` by `u`, as the linear map `x ↦ u x` of determinant `u` does
-(`TauCeti.localHomologyMap_continuousLinearMap_eq_sign_det_smul`). -/
+/-- In a single-chart atlas on the point $`0` with thickening $`X_{\alpha} = \mathbb{R}` on which
+$`\mathbb{Z}^\times = \{\pm 1\}` acts by $`x \mapsto \pm x`, the element $`u` of
+$`\Gamma_{\alpha} = \mathbb{Z}^x` acts on the local orientation line
+$`H_k(\mathbb{R}, \mathbb{R} \setminus \{0\}; \mathbb{Z})` of $`X_{\alpha}` at $`0` by $`u`, as the
+linear map $`x \mapsto u x` of determinant $`u` does
+({name}`TauCeti.localHomologyMap_continuousLinearMap_eq_sign_det_smul`). -/
 theorem localHomologyMap_pointAct_unitsIntAction (hσ : ∀ u, unitsIntAction u 0 = 0)
     (g : (α : ({()} : Finset Unit)) → ℤˣ) {x : PointThickening ℝ 0 {()}} (hx : (x : ℝ) = 0)
     (h : ⇑(pointAct unitsIntAction hσ {()} g).toContinuousMap ⁻¹' {x} ⊆ {x}) (k : ℕ) :
@@ -110,8 +118,9 @@ theorem localHomologyMap_pointAct_unitsIntAction (hσ : ∀ u, unitsIntAction u 
           localHomologyMap_comp]
         rw [localHomologyMap_eq_id _ hid _ k]
 
-/-- At a point of `X_α = ℝ`, the integral local orientation line `H₁(ℝ, ℝ ∖ {x}; ℤ) ≅ ℤ` is not
-`2`-torsion, so `-1` does not act on it as the identity. -/
+/-- At a point of $`X_{\alpha} = \mathbb{R}`, the integral local orientation line
+$`H_1(\mathbb{R}, \mathbb{R} \setminus \{x\}; \mathbb{Z}) \cong \mathbb{Z}` is not $`2`-torsion, so
+$`-1` does not act on it as the identity. -/
 private theorem neg_one_zsmul_id_ne_id (x : PointThickening ℝ 0 {()}) :
     (-1 : ℤ) • 𝟙 (localHomology (ModuleCat.of ℤ (ULift.{0} ℤ)) {x} 1) ≠ 𝟙 _ := by
   intro h
@@ -126,9 +135,9 @@ private theorem neg_one_zsmul_id_ne_id (x : PointThickening ℝ 0 {()}) :
   have := congrArg ULift.down h''
   simp at this
 
-/-- **The reflection atlas is not locally orientable.** At the regular zero `0` of `X_α = ℝ` the
-reflection `x ↦ -x` acts on the local orientation line by `-1`, and on that of `E_α = ℝ`, where it
-acts trivially, by `+1`. -/
+/-- *The reflection atlas is not locally orientable.* At the regular zero $`0` of
+$`X_{\alpha} = \mathbb{R}` the reflection $`x \mapsto -x` acts on the local orientation line by
+$`-1`, and on that of $`E_{\alpha} = \mathbb{R}`, where it acts trivially, by $`+1`. -/
 theorem not_isLocallyOrientable_reflectionAtlas {m : ℕ} (hm : Even m) (hm₀ : m ≠ 0) :
     ¬ (reflectionAtlas hm hm₀).IsLocallyOrientable := by
   intro h
@@ -142,9 +151,10 @@ theorem not_isLocallyOrientable_reflectionAtlas {m : ℕ} (hm : Even m) (hm₀ :
   simp only [htriv, map_one, Finset.prod_const_one, sign_one, SignType.coe_one, one_smul] at this
   exact neg_one_zsmul_id_ne_id x this
 
-/-- **The odd reflection atlas is locally orientable.** At the regular zero `0` of `X_α = ℝ` the
-reflection `x ↦ -x` acts by `-1` both on the local orientation line and on the orientation line of
-`E_α = ℝ`, so it acts trivially on their tensor product. -/
+/-- *The odd reflection atlas is locally orientable.* At the regular zero $`0` of
+$`X_{\alpha} = \mathbb{R}` the reflection $`x \mapsto -x` acts by $`-1` both on the local
+orientation line and on the orientation line of $`E_{\alpha} = \mathbb{R}`, so it acts trivially on
+their tensor product. -/
 theorem isLocallyOrientable_oddReflectionAtlas {m : ℕ} (hm : Odd m) :
     (oddReflectionAtlas hm).IsLocallyOrientable := by
   refine isLocallyOrientable_iff.2 fun I x hx hx₀ g hg n _ ↦ ?_
@@ -161,7 +171,7 @@ theorem isLocallyOrientable_oddReflectionAtlas {m : ℕ} (hm : Odd m) :
 
 end Reflection
 
-/-- **Pardon's atlas `s(x) = xᵐ` on a point is locally orientable**: its isotropy groups are
+/-- *Pardon's atlas $`s(x) = x^m` on a point is locally orientable*: its isotropy groups are
 trivial. -/
 theorem isLocallyOrientable_powAtlas {m : ℕ} (hm : m ≠ 0) : (powAtlas hm).IsLocallyOrientable :=
   isLocallyOrientable_of_subsingleton _

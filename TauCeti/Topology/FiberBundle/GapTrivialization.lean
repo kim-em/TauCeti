@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Topology.FiberBundle.Trivialization
 public import TauCeti.Topology.PartitionOfUnity.Gap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countably many trivializations from partition-of-unity gaps
@@ -14,14 +17,14 @@ public import TauCeti.Topology.PartitionOfUnity.Gap
 The positive gap strata of a partition of unity are disjoint for each fixed cardinality.
 For every nonempty finite set of indices, restrict the chart of a chosen index to the
 corresponding stratum. Gluing these restrictions by cardinality gives a locally finite family
-of charts `PartitionOfUnity.gapTrivialization`.
+of charts {forward}`PartitionOfUnity.gapTrivialization`.
 
-Suppose each chart is defined wherever its weight is positive. The domain of the `n`-th
-glued chart is then exactly the positive set of `PartitionOfUnity.gapPartition` at `n`.
+Suppose each chart is defined wherever its weight is positive. The domain of the $`n`-th
+glued chart is then exactly the positive set of {name}`PartitionOfUnity.gapPartition` at $`n`.
 These domains cover the set on which the partition sums to one. The hypothesis holds
 for subordinate partitions and also allows charts that exclude zero-weight boundary points.
 
-This is the countabilization argument of Milnor and Stasheff, *Characteristic Classes*,
+This is the countabilization argument of Milnor and Stasheff, _Characteristic Classes_,
 Lemma 5.9. It needs no metric, rank or countability assumption on the original family.
 -/
 
@@ -56,13 +59,13 @@ private theorem pairwise_disjoint_gapChart (n : ℕ) :
 -- Only gluing needs arbitrary values outside the source and target.
 variable [Nonempty F] [∀ b, Nonempty (E b)]
 
-/-- Glue charts on the positive gap strata of cardinality `n`. Over each such stratum we use
+/-- Glue charts on the positive gap strata of cardinality {lean}`n`. Over each such stratum we use
 the chart of a chosen index wherever that chart is defined. -/
 def gapTrivialization (n : ℕ) : Trivialization F (π F E) :=
   Trivialization.iUnion (gapChart ρ e n) (pairwise_disjoint_gapChart ρ e n)
 
-/-- A glued chart is defined at `b` exactly when a stratum of the right size has positive gap
-there and its chosen chart is defined at `b`. -/
+/-- A glued chart is defined at {lean}`b` exactly when a stratum of the right size has positive gap
+there and its chosen chart is defined at {lean}`b`. -/
 theorem mem_gapTrivialization_baseSet {n : ℕ} {b : B} :
     b ∈ (ρ.gapTrivialization e n).baseSet ↔
       ∃ S : Finset ι, S.card = n ∧
@@ -120,8 +123,8 @@ variable (he : ∀ i, {b | 0 < ρ i b} ⊆ (e i).baseSet)
 
 include he
 
-/-- If each chart contains the positive set of its weight, the `n`-th glued chart has domain
-exactly the positive set of the `n`-th gap weight. -/
+/-- If each chart contains the positive set of its weight, the {lean}`n`-th glued chart has domain
+exactly the positive set of the {lean}`n`-th gap weight. -/
 @[simp]
 theorem gapTrivialization_baseSet (n : ℕ) :
     (ρ.gapTrivialization e n).baseSet = {b | 0 < ρ.gapPartition n b} := by

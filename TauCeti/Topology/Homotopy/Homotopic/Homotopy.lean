@@ -6,47 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies between homotopies
 
-Two homotopies `F G : ContinuousMap.Homotopy f₀ f₁` are *homotopic*
-(`ContinuousMap.Homotopy.Homotopic`) when they are homotopic relative to their ends
-`{0, 1} × X`. At each point `x` this is a homotopy of the paths `F.evalAt x` and `G.evalAt x`
-traced by `x`, depending continuously on `x`. Up to this relation the homotopies between maps
-`X → Y` behave like the paths of a groupoid, with a parameter in `X`: concatenation and reversal
-respect the relation (`Homotopic.hcomp`, `Homotopic.symm₂`), concatenation is associative and
-unital, and reversal is inverse to concatenation. The proofs follow the reparametrization
-arguments for paths in `Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic`, carried out
-uniformly in the parameter.
+Two homotopies $`F, G` of type {forward_lean}`ContinuousMap.Homotopy f₀ f₁` are _homotopic_
+({forward}`ContinuousMap.Homotopy.Homotopic`) when they are homotopic relative to their ends
+$`\{0, 1\} \times X`. At each point $`x` this is a homotopy of the paths
+{name}`ContinuousMap.Homotopy.evalAt` of $`F` at $`x` and {name}`ContinuousMap.Homotopy.evalAt` of
+$`G` at $`x` traced by $`x`, depending continuously on $`x`. Up to this relation the homotopies
+between maps $`X \to Y` behave like the paths of a groupoid, with a parameter in $`X`: concatenation
+and reversal respect the relation
+({forward (full := ContinuousMap.Homotopy.Homotopic.hcomp)}`Homotopic.hcomp`,
+{forward (full := ContinuousMap.Homotopy.Homotopic.symm₂)}`Homotopic.symm₂`), concatenation is
+associative and unital, and reversal is inverse to concatenation. The proofs follow the
+reparametrization arguments for paths in
+{module}`Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic`, carried out uniformly in the
+parameter.
 
-Consequently, for a fixed homotopy `F₀` from `f₀` to `f₁`, appending self-homotopies of `f₁`
-to `F₀` and taking differences `F₀.symm.trans F` are mutually inverse up to homotopy relative to
-the ends (`Homotopic.trans_symm_trans`, `Homotopic.symm_trans_trans`), and differences satisfy
-the cocycle law (`Homotopic.symm_trans_trans_symm_trans`). For a constant map `f₁ = const X y`,
-the self-homotopies of `f₁` are the continuous families of loops at `y`
-(`ContinuousMap.Homotopy.evalAtEquiv`, in `TauCeti.Topology.Homotopy.Path`), and the relation
-above becomes ordinary homotopy of maps into the loop space
-(`ContinuousMap.Homotopy.homotopic_iff_evalAtEquiv`). Together these identify the classes of
-nullhomotopies of a map, once one of them is chosen, with the homotopy classes of maps
-`X → Ω Y y`.
+Consequently, for a fixed homotopy $`F_0` from $`f_0` to $`f_1`, appending self-homotopies of $`f_1`
+to $`F_0` and taking differences (the reverse of $`F_0` followed by $`F`, via
+{name}`ContinuousMap.Homotopy.symm` and {name}`ContinuousMap.Homotopy.trans`) are mutually inverse
+up to homotopy relative to the ends
+({forward (full := ContinuousMap.Homotopy.Homotopic.trans_symm_trans)}`Homotopic.trans_symm_trans`,
+{forward (full := ContinuousMap.Homotopy.Homotopic.symm_trans_trans)}`Homotopic.symm_trans_trans`),
+and differences satisfy the cocycle law
+({forward (full := ContinuousMap.Homotopy.Homotopic.symm_trans_trans_symm_trans)}`Homotopic.symm_trans_trans_symm_trans`).
+For a constant map $`f_1 = \operatorname{const}(X, y)`, the self-homotopies of $`f_1` are the
+continuous families of loops at $`y` ({name}`ContinuousMap.Homotopy.evalAtEquiv`, in
+{module}`TauCeti.Topology.Homotopy.Path`), and the relation above becomes ordinary homotopy of maps
+into the loop space ({forward}`ContinuousMap.Homotopy.homotopic_iff_evalAtEquiv`). Together these
+identify the classes of nullhomotopies of a map, once one of them is chosen, with the homotopy
+classes of maps $`X \to \Omega Y y`.
 
 ## Main declarations
 
-* `ContinuousMap.Homotopy.Homotopic`: homotopy of homotopies relative to their ends.
-* `ContinuousMap.Homotopy.homotopic_iff_exists`: the same relation as a homotopy on `I × X`.
-* `ContinuousMap.Homotopy.Homotopic.of_reparam`: a homotopy is homotopic to its
+* {forward}`ContinuousMap.Homotopy.Homotopic`: homotopy of homotopies relative to their ends.
+* {forward}`ContinuousMap.Homotopy.homotopic_iff_exists`: the same relation as a homotopy on
+  $`I \times X`.
+* {forward}`ContinuousMap.Homotopy.Homotopic.of_reparam`: a homotopy is homotopic to its
   reparametrizations.
-* `ContinuousMap.Homotopy.Homotopic.trans_assoc`, `trans_refl`, `refl_trans`, `trans_symm`,
-  `symm_trans`: the groupoid laws.
-* `ContinuousMap.Homotopy.Homotopic.trans_symm_trans`, `symm_trans_trans`: appending and taking
-  differences are inverse up to homotopy.
-* `ContinuousMap.Homotopy.homotopic_iff_evalAtEquiv`: for homotopies between constant maps, the
-  relation is homotopy of the corresponding families of paths.
+* {forward}`ContinuousMap.Homotopy.Homotopic.trans_assoc`,
+  {forward (full := ContinuousMap.Homotopy.Homotopic.trans_refl)}`trans_refl`,
+  {forward (full := ContinuousMap.Homotopy.Homotopic.refl_trans)}`refl_trans`,
+  {forward (full := ContinuousMap.Homotopy.Homotopic.trans_symm)}`trans_symm`,
+  {forward (full := ContinuousMap.Homotopy.Homotopic.symm_trans)}`symm_trans`: the groupoid laws.
+* {forward}`ContinuousMap.Homotopy.Homotopic.trans_symm_trans`,
+  {forward (full := ContinuousMap.Homotopy.Homotopic.symm_trans_trans)}`symm_trans_trans`: appending
+  and taking differences are inverse up to homotopy.
+* {forward}`ContinuousMap.Homotopy.homotopic_iff_evalAtEquiv`: for homotopies between constant maps,
+  the relation is homotopy of the corresponding families of paths.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter III.
 -/
 
 public section
@@ -59,9 +75,9 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f₀ f₁ f₂
 
 /-! ### Homotopy relative to the ends -/
 
-/-- Two homotopies from `f₀` to `f₁` are homotopic when they are homotopic relative to their ends
-`{0, 1} × X`: at every point `x`, the paths traced by `x` are homotopic as paths, continuously
-in `x`. -/
+/-- Two homotopies from {lean}`f₀` to {lean}`f₁` are homotopic when they are homotopic relative to
+their ends $`\{0, 1\} \times X`: at every point $`x`, the paths traced by $`x` are homotopic as
+paths, continuously in $`x`. -/
 def Homotopic (F G : Homotopy f₀ f₁) : Prop :=
   F.toContinuousMap.HomotopicRel G.toContinuousMap ({0, 1} ×ˢ univ)
 
@@ -69,8 +85,9 @@ theorem homotopic_def {F G : Homotopy f₀ f₁} :
     F.Homotopic G ↔ F.toContinuousMap.HomotopicRel G.toContinuousMap ({0, 1} ×ˢ univ) :=
   Iff.rfl
 
-/-- A continuous map `H : I × I × X → Y` with `H (0, s, x) = f₀ x` and `H (1, s, x) = f₁ x` is a
-homotopy, relative to the ends, from the homotopy `H (·, 0, ·)` to the homotopy `H (·, 1, ·)`. -/
+/-- A continuous map $`H : I \times I \times X \to Y` with $`H (0, s, x) = f_0 x` and
+$`H (1, s, x) = f_1 x` is a homotopy, relative to the ends, from the homotopy $`H (\cdot, 0, \cdot)`
+to the homotopy $`H (\cdot, 1, \cdot)`. -/
 theorem Homotopic.of_continuous {F G : Homotopy f₀ f₁} (H : I × I × X → Y) (hH : Continuous H)
     (hH₀ : ∀ s x, H (0, s, x) = f₀ x) (hH₁ : ∀ s x, H (1, s, x) = f₁ x)
     (hF : ∀ t x, H (t, 0, x) = F (t, x)) (hG : ∀ t x, H (t, 1, x) = G (t, x)) :
@@ -82,8 +99,10 @@ theorem Homotopic.of_continuous {F G : Homotopy f₀ f₁} (H : I × I × X → 
   rintro ⟨t, x⟩ ⟨ht, -⟩
   rcases ht with rfl | rfl <;> simp [hH₀, hH₁]
 
-/-- Homotopies `F G` from `f₀` to `f₁` are homotopic exactly when some homotopy from `f₀ ∘ snd`
-to `f₁ ∘ snd` on `I × X` restricts to `F` on `{0} × X` and to `G` on `{1} × X`. -/
+/-- Homotopies {lean}`F` and {lean}`G` from {lean}`f₀` to {lean}`f₁` are homotopic exactly when some
+homotopy from {lean}`f₀.comp (ContinuousMap.snd : C(I × X, X))` to
+{lean}`f₁.comp (ContinuousMap.snd : C(I × X, X))` on $`I \times X` restricts to {lean}`F` on
+$`\{0\} \times X` and to {lean}`G` on $`\{1\} \times X`. -/
 theorem homotopic_iff_exists {F G : Homotopy f₀ f₁} :
     F.Homotopic G ↔ ∃ H : Homotopy (f₀.comp .snd) (f₁.comp (.snd : C(I × X, X))),
       (∀ t x, H (t, 0, x) = F (t, x)) ∧ ∀ t x, H (t, 1, x) = G (t, x) := by
@@ -139,7 +158,8 @@ theorem symm₂ {F F' : Homotopy f₀ f₁} (h : F.Homotopic F') : F.symm.Homoto
   obtain ⟨A, hA₀, hA₁⟩ := homotopic_iff_exists.1 h
   exact homotopic_iff_exists.2 ⟨A.symm, fun t x ↦ by simp [hA₀], fun t x ↦ by simp [hA₁]⟩
 
-/-- A homotopy is homotopic to its reparametrization by an endpoint-preserving map `φ : I → I`. -/
+/-- A homotopy is homotopic to its reparametrization by an endpoint-preserving map
+$`\varphi : I \to I`. -/
 theorem of_reparam {F G : Homotopy f₀ f₁} (φ : I → I) (hφ : Continuous φ) (h₀ : φ 0 = 0)
     (h₁ : φ 1 = 1) (h : ∀ t x, G (t, x) = F (φ t, x)) : F.Homotopic G := by
   refine of_continuous (fun p ↦ F (Icc.convexComb p.1 (φ p.1) p.2.1, p.2.2)) (by fun_prop)
@@ -189,20 +209,21 @@ constant homotopy. -/
 theorem symm_trans (F : Homotopy f₀ f₁) : (F.symm.trans F).Homotopic (Homotopy.refl f₁) := by
   simpa using trans_symm F.symm
 
-/-- Cancellation: following `F₀` by the difference from `F₀` to `G` is homotopic, relative to
-the ends, to `G`. -/
+/-- Cancellation: following {lean}`F₀` by the difference from {lean}`F₀` to {lean}`G` is homotopic,
+relative to the ends, to {lean}`G`. -/
 theorem trans_symm_trans (F₀ : Homotopy f₀ f₁) (G : Homotopy f₀ f₂) :
     (F₀.trans (F₀.symm.trans G)).Homotopic G :=
   (trans_assoc _ _ _).symm.trans <| (hcomp (trans_symm F₀) (refl G)).trans (refl_trans G)
 
-/-- Cancellation: the difference from `F₀` to `F₀.trans G` is homotopic, relative to the ends,
-to `G`. -/
+/-- Cancellation: the difference from {lean}`F₀` to {lean}`F₀.trans G` is homotopic, relative to the
+ends, to {lean}`G`. -/
 theorem symm_trans_trans (F₀ : Homotopy f₀ f₁) (G : Homotopy f₁ f₂) :
     (F₀.symm.trans (F₀.trans G)).Homotopic G :=
   (trans_assoc _ _ _).symm.trans <| (hcomp (symm_trans F₀) (refl G)).trans (refl_trans G)
 
-/-- The cocycle law for differences: the difference from `F` to `G` followed by the difference
-from `G` to `H` is homotopic, relative to the ends, to the difference from `F` to `H`. -/
+/-- The cocycle law for differences: the difference from {lean}`F` to {lean}`G` followed by the
+difference from {lean}`G` to {lean}`H` is homotopic, relative to the ends, to the difference from
+{lean}`F` to {lean}`H`. -/
 theorem symm_trans_trans_symm_trans (F : Homotopy f₀ f₁) (G : Homotopy f₀ f₂)
     (H : Homotopy f₀ f₃) :
     ((F.symm.trans G).trans (G.symm.trans H)).Homotopic (F.symm.trans H) :=

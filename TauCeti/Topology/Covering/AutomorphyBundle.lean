@@ -14,6 +14,9 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Basic
 import TauCeti.Topology.VectorBundle.Core.Basic
 import TauCeti.Topology.VectorBundle.Core.Congr
 import TauCeti.Algebra.Module.ZLattice.Family.LinearAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological vector bundles attached to automorphy factors
@@ -23,22 +26,28 @@ continuous automorphy factor. The transition from one chart to another evaluates
 on the deck transformation and the source lift. This construction generalizes the
 associated bundle of a deck-group representation, whose factor is constant in the base variable.
 
-The bundle is the quotient of the product of the covering space and the model fibre by the
-twisted deck action. Its set-theoretic sections are linearly equivalent to equivariant
-functions on the cover. The quotient construction follows the API for `P ×_G F` in
-`TauCeti.Topology.FiberBundle.Associated.Basic`: `TauCeti.AssociatedBundle.orbitRel`,
-`isOpenQuotientMap_totalSpaceMk_mk`, and `quotientHomeomorph` via
-`Topology.IsQuotientMap.homeomorph`.
+The bundle is the quotient of the product of the covering space and the model fibre by the twisted
+deck action. Its set-theoretic sections are linearly equivalent to equivariant functions on the
+cover. The quotient construction follows the API for $`P \times_G F` in
+{module -checked}`TauCeti.Topology.FiberBundle.Associated.Basic`:
+{name (scope := "TauCeti.Topology.FiberBundle.Associated.Basic")}`TauCeti.AssociatedBundle.orbitRel`,
+{name (scope := "TauCeti.Topology.FiberBundle.Associated.Basic")}`TauCeti.AssociatedBundle.isOpenQuotientMap_totalSpaceMk_mk`,
+and
+{name (scope := "TauCeti.Topology.FiberBundle.Associated.Basic")}`TauCeti.AssociatedBundle.quotientHomeomorph`
+via {name}`Topology.IsQuotientMap.homeomorph`.
 
-In finite rank, `automorphyPointIndexedCore` uses chosen lifts as chart indices.
-The comparison `automorphyFiniteRankCoreHomeomorph` identifies this presentation with
-the original total space. The equivalence `automorphyHomEquiv` describes bundle morphisms
-by continuous families of linear maps on the cover intertwining the two factors.
-It preserves identities and composition.
+In finite rank,
+{forward (full := IsQuotientCoveringMap.automorphyPointIndexedCore)}`automorphyPointIndexedCore`
+uses chosen lifts as chart indices. The comparison
+{forward (full := IsQuotientCoveringMap.automorphyFiniteRankCoreHomeomorph)}`automorphyFiniteRankCoreHomeomorph`
+identifies this presentation with the original total space. The equivalence
+{forward (full := IsQuotientCoveringMap.automorphyHomEquiv)}`automorphyHomEquiv` describes bundle
+morphisms by continuous families of linear maps on the cover intertwining the two factors. It
+preserves identities and composition.
 
-The construction uses bundle cores as in Huybrechts, *Complex Geometry*, §2.2. For the
+The construction uses bundle cores as in Huybrechts, _Complex Geometry_, §2.2. For the
 automorphy bundle of a q-difference equation and its sections, see Sauloy,
-*Galois theory of fuchsian q-difference equations* (2003), §§2.3.1–2.3.2.
+_Galois theory of fuchsian q-difference equations_ (2003), §§2.3.1–2.3.2.
 -/
 
 public section
@@ -65,9 +74,9 @@ variable {𝕜 F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] 
   (J : AutomorphyFactor G E (F →L[𝕜] F)ˣ) (hJ : ∀ g, Continuous fun y ↦ (J g y).val)
   {y : E}
 
-/-- The vector bundle attached to a continuous automorphy factor `J` on a normed fibre `F`.
-The transition from the chart through `e` to the chart through `e'` over `x` evaluates `J`
-at the deck transformation and the point of the section through `e` over `x`. -/
+/-- The vector bundle attached to a continuous automorphy factor {lean}`J` on a normed fibre
+{lean}`F`. The transition from the chart through $`e` to the chart through $`e'` over $`x` evaluates
+{lean}`J` at the deck transformation and the point of the section through $`e` over $`x`. -/
 noncomputable def automorphyCore : VectorBundleCore 𝕜 X F E where
   baseSet e := (hp.isLocalHomeomorph.localInverseAt e).source
   isOpen_baseSet e := (hp.isLocalHomeomorph.localInverseAt e).open_source
@@ -88,29 +97,31 @@ noncomputable def automorphyCore : VectorBundleCore 𝕜 X F E where
     rw [← hp.deckChange_smul_localInverseAt hx.1, ← hp.deckChange_mul_deckChange hx,
       ← ContinuousLinearMap.comp_apply, factor_val_comp]
 
-/-- The chart through `e` lives over the domain of the local section of `p` through `e`. -/
+/-- The chart through {lean}`e` lives over the domain of the local section of {lean}`p` through
+{lean}`e`. -/
 theorem automorphyCore_baseSet (e : E) :
     (hp.automorphyCore J hJ).baseSet e = (hp.isLocalHomeomorph.localInverseAt e).source :=
   (rfl)
 
-/-- The chart through `e` lives over the domain of the local section of `p` through `e`. -/
+/-- The chart through {lean}`e` lives over the domain of the local section of {lean}`p` through
+{lean}`e`. -/
 @[simp]
 theorem automorphyCore_localTriv_baseSet (e : E) :
     ((hp.automorphyCore J hJ).localTriv e).baseSet =
       (hp.isLocalHomeomorph.localInverseAt e).source :=
   (rfl)
 
-/-- The chart through `y` is defined at `p y`. -/
+/-- The chart through {lean}`y` is defined at {lean}`p y`. -/
 theorem mem_automorphyCore_baseSet_self (y : E) : p y ∈ (hp.automorphyCore J hJ).baseSet y := by
   rw [automorphyCore_baseSet]
   exact hp.isLocalHomeomorph.apply_self_mem_localInverseAt_source
 
-/-- The preferred chart at `x` is the chart through a chosen point over `x`. -/
+/-- The preferred chart at {lean}`x` is the chart through a chosen point over {lean}`x`. -/
 theorem automorphyCore_indexAt (x : X) :
     (hp.automorphyCore J hJ).indexAt x = Function.surjInv hp.surjective x :=
   (rfl)
 
-/-- The transitions of the automorphy bundle evaluate `J` on the deck transformations and
+/-- The transitions of the automorphy bundle evaluate {lean}`J` on the deck transformations and
 the source local sections. -/
 @[simp]
 theorem automorphyCore_coordChange (e e' : E) (x : X) :
@@ -118,9 +129,10 @@ theorem automorphyCore_coordChange (e e' : E) (x : X) :
       (J (hp.deckChange e e' x) (hp.isLocalHomeomorph.localInverseAt e x)).val :=
   (rfl)
 
-/-! ### Sections as equivariant functions -/
+/-! ## Sections as equivariant functions -/
 
-/-- Passing from the chart through `y` to the chart through `g • y` at `p y` applies `J g`. -/
+/-- Passing from the chart through {lean}`y` to the chart through $`g \cdot y` at {lean}`p y`
+applies {lean}`J g`. -/
 private theorem automorphyCore_coordChange_smul {e : E}
     (he : p y ∈ (hp.automorphyCore J hJ).baseSet e) (g : G) (v : F) :
     (hp.automorphyCore J hJ).coordChange e (g • y) (p y) v =
@@ -132,7 +144,8 @@ private theorem automorphyCore_coordChange_smul {e : E}
     automorphyCore_coordChange, deckChange_self_smul,
     IsLocalHomeomorph.localInverseAt_apply_self]
 
-/-- The equivariance of the coordinates of a section in the charts through the points of `E`. -/
+/-- The equivariance of the coordinates of a section in the charts through the points of {lean}`E`.
+-/
 private theorem localTriv_automorphyCore_smul (σ : ∀ x, (hp.automorphyCore J hJ).Fiber x) (g : G)
     (y : E) :
     ((hp.automorphyCore J hJ).localTriv (g • y) ⟨p (g • y), σ (p (g • y))⟩).2 =
@@ -141,9 +154,9 @@ private theorem localTriv_automorphyCore_smul (σ : ∀ x, (hp.automorphyCore J 
   exact hp.automorphyCore_coordChange_smul J hJ
     ((hp.automorphyCore J hJ).mem_baseSet_at _) g (σ (p y))
 
-/-- Set-theoretic sections of the bundle attached to `J` are the same as `J`-equivariant
-functions on `E`. The function attached to `σ` sends `y` to the coordinate of `σ (p y)` in
-the chart through `y`. -/
+/-- Set-theoretic sections of the bundle attached to {lean}`J` are the same as {lean}`J`-equivariant
+functions on {lean}`E`. The function attached to $`\sigma` sends $`y` to the coordinate of
+$`\sigma(p(y))` in the chart through $`y`. -/
 noncomputable def automorphySectionEquiv :
     (∀ x, (hp.automorphyCore J hJ).Fiber x) ≃ₗ[𝕜]
       J.sections 𝕜 F where
@@ -177,24 +190,25 @@ noncomputable def automorphySectionEquiv :
     simp only [VectorBundleCore.localTriv_apply, Pi.smul_apply]
     exact map_smul _ _ _
 
-/-- The equivariant function attached to a section sends `y` to the coordinate of the section at
-`p y` in the chart through `y`. -/
+/-- The equivariant function attached to a section sends {lean}`y` to the coordinate of the section
+at {lean}`p y` in the chart through {lean}`y`. -/
 @[simp]
 theorem automorphySectionEquiv_apply_coe (σ : ∀ x, (hp.automorphyCore J hJ).Fiber x) (y : E) :
     (hp.automorphySectionEquiv J hJ σ : E → F) y =
       ((hp.automorphyCore J hJ).localTriv y ⟨p y, σ (p y)⟩).2 :=
   (rfl)
 
-/-- The section attached to an equivariant function `f` takes at `x` the value of `f` at the
-point chosen over `x`, read in the preferred chart at `x`. -/
+/-- The section attached to an equivariant function {lean}`f` takes at {lean}`x` the value of
+{lean}`f` at the point chosen over {lean}`x`, read in the preferred chart at {lean}`x`. -/
 @[simp]
 theorem automorphySectionEquiv_symm_apply
     (f : J.sections 𝕜 F) (x : X) :
     (hp.automorphySectionEquiv J hJ).symm f x = (f : E → F) ((hp.automorphyCore J hJ).indexAt x) :=
   (rfl)
 
-/-- Over the domain of the chart through `y`, a section reads, in that chart, as the
-corresponding equivariant function composed with the local section of `p` through `y`. -/
+/-- Over the domain of the chart through {lean}`y`, a section reads, in that chart, as the
+corresponding equivariant function composed with the local section of {lean}`p` through {lean}`y`.
+-/
 theorem localTriv_automorphyCore_apply_snd (σ : ∀ x, (hp.automorphyCore J hJ).Fiber x) {y : E}
     {x : X} (hx : x ∈ (hp.isLocalHomeomorph.localInverseAt y).source) :
     ((hp.automorphyCore J hJ).localTriv y ⟨x, σ x⟩).2 =
@@ -205,8 +219,8 @@ theorem localTriv_automorphyCore_apply_snd (σ : ∀ x, (hp.automorphyCore J hJ)
   rw [automorphyCore_coordChange, automorphyCore_coordChange,
     hp.deckChange_localInverseAt_right hx]
 
-/-- Near `y`, the coordinates in the chart through `y`, pulled back along `p`, agree with
-the equivariant function of the section. -/
+/-- Near {lean}`y`, the coordinates in the chart through {lean}`y`, pulled back along {lean}`p`,
+agree with the equivariant function of the section. -/
 theorem eventuallyEq_localTriv_automorphySectionEquiv
     (σ : ∀ x, (hp.automorphyCore J hJ).Fiber x) (y : E) :
     ((fun x ↦ ((hp.automorphyCore J hJ).localTriv y ⟨x, σ x⟩).2) ∘ p) =ᶠ[𝓝 y]
@@ -219,8 +233,9 @@ theorem eventuallyEq_localTriv_automorphySectionEquiv
   rw [hp.isLocalHomeomorph.localInverseAt_symm] at hsource hinv
   rw [Function.comp_apply, hp.localTriv_automorphyCore_apply_snd J hJ σ hsource, hinv]
 
-/-- The section attached to an equivariant function `f` reads as `x ↦ f (localInverseAt y x)` in
-the chart through `y`. -/
+/-- The section attached to an equivariant function {lean}`f` reads as
+{lean}`fun x => (f : E → F) (hp.isLocalHomeomorph.localInverseAt y x)` in the chart through
+{lean}`y`. -/
 theorem localTriv_automorphySectionEquiv_symm_apply_snd
     (f : J.sections 𝕜 F) {y : E} {x : X}
     (hx : x ∈ (hp.isLocalHomeomorph.localInverseAt y).source) :
@@ -229,8 +244,8 @@ theorem localTriv_automorphySectionEquiv_symm_apply_snd
   rw [hp.localTriv_automorphyCore_apply_snd J hJ ((hp.automorphySectionEquiv J hJ).symm f) hx,
     LinearEquiv.apply_symm_apply]
 
-/-- The equivariant function attached to a section vanishes at `y` exactly when the section
-vanishes at `p y`. -/
+/-- The equivariant function attached to a section vanishes at {lean}`y` exactly when the section
+vanishes at {lean}`p y`. -/
 theorem automorphySectionEquiv_apply_eq_zero_iff (σ : ∀ x, (hp.automorphyCore J hJ).Fiber x)
     (y : E) : (hp.automorphySectionEquiv J hJ σ : E → F) y = 0 ↔ σ (p y) = 0 := by
   have hy : p y ∈ ((hp.automorphyCore J hJ).localTriv y).baseSet := by
@@ -240,20 +255,20 @@ theorem automorphySectionEquiv_apply_eq_zero_iff (σ : ∀ x, (hp.automorphyCore
     Trivialization.apply_eq_prod_continuousLinearEquivAt 𝕜 _ _ hy]
   exact (((hp.automorphyCore J hJ).localTriv y).continuousLinearEquivAt 𝕜 (p y) hy).map_eq_zero_iff
 
-/-! ### The total space as a quotient of `E × F` -/
+/-! ### The total space as a quotient of $`E \times F` -/
 
-/-- The point of the automorphy bundle `E ×_G F` represented by `(y, v) ∈ E × F`: the point over
-`p y` whose coordinate in the chart through `y` is `v`
-(`IsQuotientCoveringMap.localTriv_automorphyMk_self`). Two pairs represent the same point exactly
-when they lie in one orbit of `g • (y, v) = (g • y, J g y v)`
-(`IsQuotientCoveringMap.automorphyMk_eq_automorphyMk_iff`), and this map is an open quotient map
-(`IsQuotientCoveringMap.isOpenQuotientMap_automorphyMk`), so the total space is the quotient of
-`E × F` by that action. -/
+/-- The point of the automorphy bundle $`E \times_G F` represented by $`(y, v) \in E \times F`: the
+point over $`p(y)` whose coordinate in the chart through $`y` is $`v`
+({forward}`IsQuotientCoveringMap.localTriv_automorphyMk_self`). Two pairs represent the same point
+exactly when they lie in one orbit of $`g \cdot (y, v) = (g \cdot y, J g y v)`
+({forward}`IsQuotientCoveringMap.automorphyMk_eq_automorphyMk_iff`), and this map is an open
+quotient map ({forward}`IsQuotientCoveringMap.isOpenQuotientMap_automorphyMk`), so the total space
+is the quotient of $`E \times F` by that action. -/
 noncomputable def automorphyMk (q : E × F) : (hp.automorphyCore J hJ).TotalSpace :=
   let Z := hp.automorphyCore J hJ
   ⟨p q.1, Z.coordChange q.1 (Z.indexAt (p q.1)) (p q.1) q.2⟩
 
-/-- The point represented by `(y, v)` lies over `p y`. -/
+/-- The point represented by $`(y, v)` lies over $`p(y)`. -/
 @[simp]
 theorem automorphyMk_proj (q : E × F) : (hp.automorphyMk J hJ q).proj = p q.1 :=
   (rfl)
@@ -265,16 +280,16 @@ theorem automorphyMk_mk (y : E) (v : F) :
   simp only [automorphyMk, automorphyCore_coordChange, automorphyCore_indexAt,
     IsLocalHomeomorph.localInverseAt_apply_self]
 
-/-- The point represented by `(y, v)` is the point with coordinates `(p y, v)` in the chart
-through `y`. -/
+/-- The point represented by $`(y, v)` is the point with coordinates {lean}`(p y, v)` in the chart
+through {lean}`y`. -/
 theorem automorphyMk_eq_localTriv_symm (y : E) (v : F) :
     hp.automorphyMk J hJ (y, v) =
       ((hp.automorphyCore J hJ).localTriv y).toOpenPartialHomeomorph.symm (p y, v) := by
   rw [VectorBundleCore.localTriv_symm_fst]
   rfl
 
-/-- In the chart through `e`, the point represented by `(y, v)` has coordinate
-`coordChange y e (p y) v`. -/
+/-- In the chart through {lean}`e`, the point represented by $`(y, v)` has coordinate
+$`\operatorname{coordChange}(y, e, p(y), v)`. -/
 theorem localTriv_automorphyMk {e y : E} (he : p y ∈ (hp.automorphyCore J hJ).baseSet e) (v : F) :
     (hp.automorphyCore J hJ).localTriv e (hp.automorphyMk J hJ (y, v)) =
       (p y, (hp.automorphyCore J hJ).coordChange y e (p y) v) := by
@@ -282,14 +297,14 @@ theorem localTriv_automorphyMk {e y : E} (he : p y ∈ (hp.automorphyCore J hJ).
   exact Prod.ext rfl ((hp.automorphyCore J hJ).coordChange_comp _ _ _ (p y)
     ⟨⟨hp.mem_automorphyCore_baseSet_self J hJ y, (hp.automorphyCore J hJ).mem_baseSet_at _⟩, he⟩ v)
 
-/-- In the chart through `y`, the point represented by `(y, v)` has coordinate `v`. -/
+/-- In the chart through {lean}`y`, the point represented by $`(y, v)` has coordinate {lean}`v`. -/
 theorem localTriv_automorphyMk_self (y : E) (v : F) :
     (hp.automorphyCore J hJ).localTriv y (hp.automorphyMk J hJ (y, v)) = (p y, v) := by
   rw [hp.localTriv_automorphyMk J hJ (hp.mem_automorphyCore_baseSet_self J hJ y),
     (hp.automorphyCore J hJ).coordChange_self _ _ (hp.mem_automorphyCore_baseSet_self J hJ y)]
 
-/-- Near `e`, along the local section of `p` through `e`, the chart through `e` reads the point
-represented by `(y, v)` as `(p y, v)`. -/
+/-- Near {lean}`e`, along the local section of {lean}`p` through {lean}`e`, the chart through
+{lean}`e` reads the point represented by $`(y, v)` as {lean}`(p y, v)`. -/
 theorem localTriv_automorphyMk_of_mem_target {e y : E}
     (hy : y ∈ (hp.isLocalHomeomorph.localInverseAt e).target) (v : F) :
     (hp.automorphyCore J hJ).localTriv e (hp.automorphyMk J hJ (y, v)) = (p y, v) := by
@@ -307,7 +322,7 @@ theorem automorphyMk_right_inj {y : E} {v v' : F} :
   simpa only [localTriv_automorphyMk_self] using
     congrArg (fun z ↦ ((hp.automorphyCore J hJ).localTriv y z).2) h
 
-/-- The pairs `(y, v)` and `g • (y, v) = (g • y, J g y v)` represent the same point. -/
+/-- The pairs $`(y, v)` and $`g \cdot (y, v) = (g \cdot y, J g y v)` represent the same point. -/
 @[simp]
 theorem automorphyMk_smul (g : G) (y : E) (v : F) :
     hp.automorphyMk J hJ (g • y, (J g y).val v) = hp.automorphyMk J hJ (y, v) := by
@@ -320,7 +335,8 @@ theorem automorphyMk_smul (g : G) (y : E) (v : F) :
     hp.automorphyCore_coordChange_smul J hJ hy, (hp.automorphyCore J hJ).coordChange_self _ _ hy,
     hp.map_smul]
 
-/-- **The fibres of `E × F → E ×_G F` are the orbits** of `g • (y, v) = (g • y, J g y v)`. -/
+/-- *The fibres of $`E \times F \to E \times_G F` are the orbits* of
+$`g \cdot (y, v) = (g \cdot y, J g y v)`. -/
 theorem automorphyMk_eq_automorphyMk_iff {y y' : E} {v v' : F} :
     hp.automorphyMk J hJ (y, v) = hp.automorphyMk J hJ (y', v') ↔
       ∃ g : G, g • y = y' ∧ (J g y).val v = v' := by
@@ -331,7 +347,7 @@ theorem automorphyMk_eq_automorphyMk_iff {y y' : E} {v v' : F} :
   · rintro ⟨g, rfl, rfl⟩
     exact (hp.automorphyMk_smul J hJ g y v).symm
 
-/-- Every point of the automorphy bundle is represented by a pair in `E × F`. -/
+/-- Every point of the automorphy bundle is represented by a pair in $`E \times F`. -/
 theorem automorphyMk_surjective : Function.Surjective (hp.automorphyMk J hJ) := by
   rintro ⟨x, (w : F)⟩
   have hx : p ((hp.automorphyCore J hJ).indexAt x) = x := by
@@ -343,8 +359,8 @@ theorem automorphyMk_surjective : Function.Surjective (hp.automorphyMk J hJ) := 
   rw [localTriv_automorphyMk_self, VectorBundleCore.localTriv_apply, hx]
   exact Prod.ext rfl ((hp.automorphyCore J hJ).coordChange_self _ x hmem w).symm
 
-/-- The pair `(y, f y)`, for the equivariant function `f` attached to a section `σ`, represents
-the value of `σ` at `p y`. -/
+/-- The pair $`(y, f(y))`, for the equivariant function $`f` attached to a section {lean}`σ`,
+represents the value of {lean}`σ` at {lean}`p y`. -/
 theorem automorphyMk_automorphySectionEquiv (σ : ∀ x, (hp.automorphyCore J hJ).Fiber x) (y : E) :
     hp.automorphyMk J hJ (y, (hp.automorphySectionEquiv J hJ σ : E → F) y) = ⟨p y, σ (p y)⟩ := by
   have hy := hp.mem_automorphyCore_baseSet_self J hJ y
@@ -352,9 +368,9 @@ theorem automorphyMk_automorphySectionEquiv (σ : ∀ x, (hp.automorphyCore J hJ
   rw [localTriv_automorphyMk_self, automorphySectionEquiv_apply_coe]
   exact ((hp.automorphyCore J hJ).localTriv y).mk_proj_snd' (x := ⟨p y, σ (p y)⟩) hy
 
-/-- **The map `E × F → E ×_G F` is a local homeomorphism.** Near `(e, v)`, it is the inverse of
-the chart through `e` composed with `p × id`, restricted to the image of the local section of `p`
-through `e`. -/
+/-- *The map $`E \times F \to E \times_G F` is a local homeomorphism.* Near $`(e, v)`, it is the
+inverse of the chart through $`e` composed with $`p \times id`, restricted to the image of the local
+section of {lean}`p` through $`e`. -/
 theorem isLocalHomeomorph_automorphyMk : IsLocalHomeomorph (hp.automorphyMk J hJ) := by
   refine IsLocalHomeomorph.mk _ fun q ↦ ?_
   set s := hp.isLocalHomeomorph.localInverseAt q.1
@@ -379,9 +395,10 @@ theorem isLocalHomeomorph_automorphyMk : IsLocalHomeomorph (hp.automorphyMk J hJ
     rw [← hp.localTriv_automorphyMk_of_mem_target J hJ hy' v]
     exact (T.toOpenPartialHomeomorph.left_inv hsrc).symm
 
-/-- **The total space of `E ×_G F` is the quotient of `E × F`** by `g • (y, v) = (g • y, J g y v)`:
-the map `E × F → E ×_G F` is an open quotient map, whose fibres are the orbits by
-`IsQuotientCoveringMap.automorphyMk_eq_automorphyMk_iff`. -/
+/-- *The total space of $`E \times_G F` is the quotient of $`E \times F`* by
+$`g \cdot (y, v) = (g \cdot y, J g y v)`: the map $`E \times F \to E \times_G F` is an open quotient
+map, whose fibres are the orbits by {name}`IsQuotientCoveringMap.automorphyMk_eq_automorphyMk_iff`.
+-/
 theorem isOpenQuotientMap_automorphyMk : IsOpenQuotientMap (hp.automorphyMk J hJ) :=
   ⟨hp.automorphyMk_surjective J hJ, (hp.isLocalHomeomorph_automorphyMk J hJ).continuous,
     (hp.isLocalHomeomorph_automorphyMk J hJ).isOpenMap⟩
@@ -405,17 +422,17 @@ private theorem automorphyMulAction_mul {𝕜 F : Type*} [NontriviallyNormedFiel
 
 omit [TopologicalSpace E] in
 variable (E) in
-/-- The relation on `E × F` identifying `(y, v)` with `(g • y, J g y v)` for every `g : G`. For a
-quotient covering `p : E → X`, its quotient is the total space of the automorphy bundle
-(`IsQuotientCoveringMap.automorphyQuotientHomeomorph`). -/
+/-- The relation on $`E \times F` identifying $`(y, v)` with $`(g \cdot y, J g y v)` for every
+$`g : G`. For a quotient covering $`p : E \to X`, its quotient is the total space of the automorphy
+bundle ({forward}`IsQuotientCoveringMap.automorphyQuotientHomeomorph`). -/
 def _root_.TauCeti.automorphyOrbitRel : Setoid (E × F) :=
   @MulAction.orbitRel G (E × F) _
     (TauCeti.linearCocycleMulAction (fun g y ↦ (J g y).val.toLinearMap.toAddMonoidHom)
       (automorphyMulAction_one J) (automorphyMulAction_mul J))
 
 omit [TopologicalSpace E] in
-/-- Two pairs are related by `TauCeti.automorphyOrbitRel` when they differ by the action of an
-element of `G`. -/
+/-- Two pairs are related by {name}`TauCeti.automorphyOrbitRel` when they differ by the action of an
+element of {lean}`G`. -/
 theorem _root_.TauCeti.automorphyOrbitRel_iff {q q' : E × F} :
     TauCeti.automorphyOrbitRel E J q q' ↔
       ∃ g : G, g • q.1 = q'.1 ∧ (J g q.1).val q.2 = q'.2 := by
@@ -426,15 +443,15 @@ theorem _root_.TauCeti.automorphyOrbitRel_iff {q q' : E × F} :
   rw [TauCeti.linearCocycleMulAction_smul, Prod.ext_iff]
   simp only [LinearMap.toAddMonoidHom_coe, ContinuousLinearMap.coe_coe]
 
-/-- The orbit relation is the kernel of `E × F → E ×_G F`. -/
+/-- The orbit relation is the kernel of $`E \times F \to E \times_G F`. -/
 theorem automorphyOrbitRel_eq_ker :
     TauCeti.automorphyOrbitRel E J = Setoid.ker (hp.automorphyMk J hJ) :=
   Setoid.ext fun _ _ ↦
     (TauCeti.automorphyOrbitRel_iff J).trans (hp.automorphyMk_eq_automorphyMk_iff J hJ).symm
 
-/-- The total space of the automorphy bundle is homeomorphic to the quotient of `E × F` by the
-orbit relation `(y, v) ∼ (g • y, J g y v)`; the homeomorphism sends the class of `(y, v)` to the
-point it represents (`IsQuotientCoveringMap.automorphyQuotientHomeomorph_mk`). -/
+/-- The total space of the automorphy bundle is homeomorphic to the quotient of $`E \times F` by the
+orbit relation $`(y, v) \sim (g \cdot y, J g y v)`; the homeomorphism sends the class of $`(y, v)`
+to the point it represents ({forward}`IsQuotientCoveringMap.automorphyQuotientHomeomorph_mk`). -/
 noncomputable def automorphyQuotientHomeomorph :
     Quotient (TauCeti.automorphyOrbitRel E J) ≃ₜ (hp.automorphyCore J hJ).TotalSpace :=
   (Homeomorph.Quotient.congrRight (Setoid.ext_iff.1 (hp.automorphyOrbitRel_eq_ker J hJ))).trans
@@ -442,8 +459,8 @@ noncomputable def automorphyQuotientHomeomorph :
       (f := ⟨_, (hp.isLocalHomeomorph_automorphyMk J hJ).continuous⟩)
       (hp.isOpenQuotientMap_automorphyMk J hJ).isQuotientMap)
 
-/-- The homeomorphism `automorphyQuotientHomeomorph` sends the class of `(y, v)` to the point it
-represents. -/
+/-- The homeomorphism {name}`automorphyQuotientHomeomorph` sends the class of $`(y, v)` to the point
+it represents. -/
 @[simp]
 theorem automorphyQuotientHomeomorph_mk (q : E × F) :
     hp.automorphyQuotientHomeomorph J hJ (Quotient.mk _ q) = hp.automorphyMk J hJ q := by
@@ -599,9 +616,9 @@ private theorem homToEquivariant_smul
     rw [← hdcK, ← factor_val_comp, hp.deckChange_surjInv_left_smul_surjInv y]
   simp only [ContinuousLinearMap.comp_assoc, hJeq, hKeq]
 
-/-- Near `y`, the upstairs operator at `z` equals the chart expression at `p z` composed
-on the right with `J g z` and on the left with `K g⁻¹ (g • z)`, where `g` takes `y` to
-the chosen lift of `p y`. -/
+/-- Near {lean}`y`, the upstairs operator at $`z` equals the chart expression at $`p(z)` composed on
+the right with $`J(g, z)` and on the left with $`K g^{-1} (g \cdot z)`, where $`g` takes {lean}`y`
+to the chosen lift of {lean}`p y`. -/
 private theorem eventuallyEq_homToEquivariant
     (a : hp.automorphyFiniteRankCore J hJ ⟶ hp.automorphyFiniteRankCore K hK) (y : E) :
     (fun z ↦ (K (hp.deckChange y (Function.surjInv hp.surjective (p y)) (p y))⁻¹
@@ -703,8 +720,9 @@ private theorem equivariantToHom_fiberMap
       H (Function.surjInv hp.surjective x) :=
   CoordinateHom.fiberMap_ofContinuousTotalSpacePi _ _ _ _ x
 
-/-- Bundle morphisms `V_J ⟶ V_K` correspond bijectively to continuous equivariant operator
-families `H : E → (Fin r → 𝕜) →L[𝕜] Fin s → 𝕜` with `H (g • y) ∘ J g y = K g y ∘ H y`. -/
+/-- Bundle morphisms $`V_J \longrightarrow V_K` correspond bijectively to continuous equivariant
+operator families $`H` of type {lean}`E → (Fin r → 𝕜) →L[𝕜] Fin s → 𝕜` with
+$`H (g \cdot y) \circ J g y = K g y \circ H y`. -/
 noncomputable def automorphyHomEquiv :
     (hp.automorphyFiniteRankCore J hJ ⟶ hp.automorphyFiniteRankCore K hK) ≃
       {H : E → (Fin r → 𝕜) →L[𝕜] Fin s → 𝕜 // Continuous H ∧ ∀ (g : G) (y : E),
@@ -738,9 +756,9 @@ theorem automorphyHomEquiv_apply
         ((a.fiberMap (p y)).comp
           (J (hp.deckChange y (Function.surjInv hp.surjective (p y)) (p y)) y).val) := (rfl)
 
-/-- Near `y`, the upstairs operator at `z` equals the chart expression at `p z` composed
-on the right with `J g z` and on the left with `K g⁻¹ (g • z)`, where `g` takes `y` to
-the chosen lift of `p y`. -/
+/-- Near {lean}`y`, the upstairs operator at $`z` equals the chart expression at $`p(z)` composed on
+the right with $`J(g, z)` and on the left with $`K g^{-1} (g \cdot z)`, where $`g` takes {lean}`y`
+to the chosen lift of {lean}`p y`. -/
 theorem eventuallyEq_automorphyHomEquiv
     (a : hp.automorphyFiniteRankCore J hJ ⟶ hp.automorphyFiniteRankCore K hK) (y : E) :
     (fun z ↦ (K (hp.deckChange y (Function.surjInv hp.surjective (p y)) (p y))⁻¹
@@ -812,8 +830,9 @@ theorem automorphyHomEquiv_totalSpaceMap_mk
   rw [← ContinuousLinearMap.comp_assoc (K _ y).val (K _ _).val,
     hp.automorphy_comp_surjInv K y, ContinuousLinearMap.id_comp]
 
-/-- In charts `i` and `j`, the chart operator of a bundle morphism `a` is the target transition
-from `i` to `j` composed with the equivariant family evaluated along the `i`-section. -/
+/-- In charts {lean}`i` and {lean}`j`, the chart operator of a bundle morphism {lean}`a` is the
+target transition from {lean}`i` to {lean}`j` composed with the equivariant family evaluated along
+the {lean}`i`-section. -/
 theorem inChartCoordinates_automorphyHomEquiv
     (a : hp.automorphyFiniteRankCore J hJ ⟶ hp.automorphyFiniteRankCore K hK)
     {i j x : X} (hi : x ∈ (hp.automorphyFiniteRankCore J hJ).core.baseSet i)

@@ -7,29 +7,33 @@ module
 
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import TauCeti.Topology.Homotopy.OpenBoxLifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loop spaces of Hurewicz fibrations
 
-For a Hurewicz fibration `p : E → B` and a point `e : E`, the induced map
-`Ω E e → Ω B (p e)`, `γ ↦ p ∘ γ`, on the fixed-interval loop spaces `Ω X x = Path x x` (with the
-compact-open topology) is again a Hurewicz fibration (`TauCeti.IsHurewiczFibration.loopMap`), and
-so is the induced map on double loop spaces (`TauCeti.IsHurewiczFibration.loopMap_loopMap`).  It
-is the case of loops of the relative lifting property for the open box
-(`TauCeti.IsHurewiczFibration.exists_lift_openBox`).
+For a Hurewicz fibration $`p : E \to B` and a point $`e : E`, the induced map
+$`\Omega(E, e) \to \Omega(B, p(e))`, $`\gamma \mapsto p \circ \gamma`, on the fixed-interval loop
+spaces $`\Omega(X, x) = \operatorname{Path}(x, x)` (with the compact-open topology) is again a
+Hurewicz fibration ({forward}`TauCeti.IsHurewiczFibration.loopMap`), and so is the induced map on
+double loop spaces ({forward}`TauCeti.IsHurewiczFibration.loopMap_loopMap`). It is the case of loops
+of the relative lifting property for the open box
+({name}`TauCeti.IsHurewiczFibration.exists_lift_openBox`).
 
 The statement is for the fixed-interval loop space.  The analogous statement for Moore loops
 fails at the loops of length zero, and holds over the Moore loops of positive length; both are in
-`TauCeti.Topology.PathSpace.Moore.LoopFibration`.
+{module -checked}`TauCeti.Topology.PathSpace.Moore.LoopFibration`.
 
 ## Main results
 
-* `TauCeti.IsHurewiczFibration.loopMap`: `Ω p` is a Hurewicz fibration.
-* `TauCeti.IsHurewiczFibration.loopMap_loopMap`: `Ω² p` is a Hurewicz fibration.
+* {forward}`TauCeti.IsHurewiczFibration.loopMap`: $`\Omega p` is a Hurewicz fibration.
+* {forward}`TauCeti.IsHurewiczFibration.loopMap_loopMap`: $`\Omega^2 p` is a Hurewicz fibration.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter I.7.
 -/
 
 public section
@@ -42,15 +46,15 @@ namespace TauCeti
 
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
 
-/-- The map `Ω E e → Ω B (p e)` induced by a continuous map `p` is continuous. -/
+/-- The map {lean}`Ω E e → Ω B (p e)` induced by a continuous map {lean}`p` is continuous. -/
 theorem continuous_loopMap (hp : Continuous p) (e : E) :
     Continuous fun γ : Ω E e ↦ (γ.map hp : Ω B (p e)) :=
   continuous_induced_rng.2 <| (ContinuousMap.continuous_postcomp ⟨p, hp⟩).comp
     continuous_induced_dom
 
-/-- **The loop map of a Hurewicz fibration is a Hurewicz fibration**: for a Hurewicz fibration
-`p : E → B` and `e : E`, the induced map `Ω E e → Ω B (p e)` on fixed-interval loop spaces is a
-Hurewicz fibration. -/
+/-- *The loop map of a Hurewicz fibration is a Hurewicz fibration*: for a Hurewicz fibration
+$`p : E \to B` and $`e : E`, the induced map {lean}`Ω E e → Ω B (p e)` on fixed-interval loop spaces
+is a Hurewicz fibration. -/
 theorem IsHurewiczFibration.loopMap (hp : IsHurewiczFibration.{w} p) (e : E) :
     IsHurewiczFibration.{w} fun γ : Ω E e ↦ (γ.map hp.continuous : Ω B (p e)) := by
   refine isHurewiczFibration_iff.2 ⟨continuous_loopMap hp.continuous e, fun A _ f H hH ↦ ?_⟩
@@ -87,7 +91,7 @@ theorem IsHurewiczFibration.loopMap (hp : IsHurewiczFibration.{w} p) (e : E) :
     simpa [L, H'] using this
   · simpa [L, g] using hGg a (u, 0) (Or.inl rfl)
 
-/-- **The double loop map of a Hurewicz fibration is a Hurewicz fibration.** -/
+/-- *The double loop map of a Hurewicz fibration is a Hurewicz fibration.* -/
 theorem IsHurewiczFibration.loopMap_loopMap (hp : IsHurewiczFibration.{w} p) (e : E) :
     IsHurewiczFibration.{w} fun Γ : Ω (Ω E e) (Path.refl e) ↦
       (Γ.map (hp.loopMap e).continuous : Ω (Ω B (p e)) ((Path.refl e).map hp.continuous)) :=

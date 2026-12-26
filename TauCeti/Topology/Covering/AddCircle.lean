@@ -9,35 +9,41 @@ public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Topology.Covering.FundamentalGroupCircle
 public import TauCeti.Algebra.AddCircle
 import TauCeti.Topology.Circle.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double cover of the circle
 
-The doubling map `x ↦ 2 • x` of the circle `ℝ ⧸ ℤ` (`TauCeti.addCircleDoubleCover`) is a covering
-map (`TauCeti.isCoveringMap_addCircleDoubleCover`). Its fibre over `0` has the two points `0` and
-`1 / 2` (`TauCeti.addCircleDoubleCover_eq_zero_iff`, `TauCeti.natCard_fiber_addCircleDoubleCover`),
-and the generator `t ↦ t` of the fundamental group of the circle exchanges them under monodromy
-(`TauCeti.coe_monodromyPerm_addCircleDoubleCover_zero`,
-`TauCeti.coe_monodromyPerm_addCircleDoubleCover_half`): its lift from a point `x` of the fibre is
-the path `t ↦ x + t / 2` (`TauCeti.coe_monodromyPerm_addCircleDoubleCover`).
+The doubling map $`x \mapsto 2 \cdot x` of the circle $`\mathbb{R} / \mathbb{Z}`
+({forward}`TauCeti.addCircleDoubleCover`) is a covering map
+({forward}`TauCeti.isCoveringMap_addCircleDoubleCover`). Its fibre over $`0` has the two points $`0`
+and $`1 / 2` ({forward}`TauCeti.addCircleDoubleCover_eq_zero_iff`,
+{forward}`TauCeti.natCard_fiber_addCircleDoubleCover`), and the generator $`t \mapsto t` of the
+fundamental group of the circle exchanges them under monodromy
+({forward}`TauCeti.coe_monodromyPerm_addCircleDoubleCover_zero`,
+{forward}`TauCeti.coe_monodromyPerm_addCircleDoubleCover_half`): its lift from a point $`x` of the
+fibre is the path $`t \mapsto x + t / 2`
+({forward}`TauCeti.coe_monodromyPerm_addCircleDoubleCover`).
 
 ## Main definitions
 
-* `TauCeti.addCircleDoubleCover`: the double cover of the circle.
+* {forward}`TauCeti.addCircleDoubleCover`: the double cover of the circle.
 
 ## Main results
 
-* `TauCeti.isCoveringMap_addCircleDoubleCover`: the doubling map is a covering map.
-* `TauCeti.natCard_fiber_addCircleDoubleCover`: its fibre over `0` has two points.
-* `TauCeti.coe_monodromyPerm_addCircleDoubleCover`: the generator of the fundamental group
-  moves each point of the fibre by `1 / 2`.
-* `TauCeti.coe_monodromyPerm_addCircleDoubleCover_zero`,
-  `TauCeti.coe_monodromyPerm_addCircleDoubleCover_half`: the generator of the fundamental group
-  exchanges the two points of the fibre.
+* {forward}`TauCeti.isCoveringMap_addCircleDoubleCover`: the doubling map is a covering map.
+* {forward}`TauCeti.natCard_fiber_addCircleDoubleCover`: its fibre over $`0` has two points.
+* {forward}`TauCeti.coe_monodromyPerm_addCircleDoubleCover`: the generator of the fundamental group
+  moves each point of the fibre by $`1 / 2`.
+* {forward}`TauCeti.coe_monodromyPerm_addCircleDoubleCover_zero`,
+  {forward}`TauCeti.coe_monodromyPerm_addCircleDoubleCover_half`: the generator of the fundamental
+  group exchanges the two points of the fibre.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (the monodromy action
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (the monodromy action
   on the fibre of a covering).
 -/
 
@@ -47,7 +53,7 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The **double cover of the circle** `x ↦ 2 • x` of `ℝ ⧸ ℤ`. -/
+/-- The *double cover of the circle* $`x \mapsto 2 \cdot x` of $`\mathbb{R} / \mathbb{Z}`. -/
 def addCircleDoubleCover : C(AddCircle (1 : ℝ), AddCircle (1 : ℝ)) :=
   ⟨fun x ↦ 2 • x, continuous_id.nsmul 2⟩
 
@@ -59,7 +65,7 @@ theorem addCircleDoubleCover_apply (x : AddCircle (1 : ℝ)) : addCircleDoubleCo
 theorem isCoveringMap_addCircleDoubleCover : IsCoveringMap addCircleDoubleCover :=
   (AddCircle.isAddQuotientCoveringMap_nsmul_of_ne_zero (1 : ℝ) 2).isCoveringMap
 
-/-- **The fibre of the double cover over `0` has the two points `0` and `1 / 2`.** -/
+/-- *The fibre of the double cover over $`0` has the two points $`0` and $`1 / 2`.* -/
 theorem addCircleDoubleCover_eq_zero_iff (x : AddCircle (1 : ℝ)) :
     addCircleDoubleCover x = ((0 : ℝ) : AddCircle (1 : ℝ)) ↔
       x = ((0 : ℝ) : AddCircle (1 : ℝ)) ∨ x = ((1 / 2 : ℝ) : AddCircle (1 : ℝ)) := by
@@ -72,39 +78,40 @@ theorem addCircleDoubleCover_eq_zero_iff (x : AddCircle (1 : ℝ)) :
     · rw [← AddCircle.coe_nsmul]
       norm_num [AddCircle.coe_period]
 
-/-- **The fibre of the double cover over `0` has two points**: it is the `2`-torsion of the
-circle (`AddCircle.natCard_torsionBy`). -/
+/-- *The fibre of the double cover over $`0` has two points*: it is the $`2`-torsion of the
+circle ({name}`AddCircle.natCard_torsionBy`). -/
 theorem natCard_fiber_addCircleDoubleCover :
     Nat.card {x // addCircleDoubleCover x = ((0 : ℝ) : AddCircle (1 : ℝ))} = 2 := by
   rw [← AddCircle.natCard_torsionBy (1 : ℝ) (n := 2)]
   refine Nat.card_congr (Equiv.subtypeEquivRight fun x ↦ ?_)
   rw [addCircleDoubleCover_apply, AddCircle.coe_zero, AddSubgroup.torsionBy.nsmul_iff]
 
-/-- `0` lies in the fibre of the double cover over `0`. -/
+/-- $`0` lies in the fibre of the double cover over $`0`. -/
 theorem addCircleDoubleCover_zero :
     addCircleDoubleCover ((0 : ℝ) : AddCircle (1 : ℝ)) = ((0 : ℝ) : AddCircle (1 : ℝ)) :=
   (addCircleDoubleCover_eq_zero_iff _).2 (Or.inl rfl)
 
-/-- `1 / 2` lies in the fibre of the double cover over `0`. -/
+/-- $`1 / 2` lies in the fibre of the double cover over $`0`. -/
 theorem addCircleDoubleCover_half :
     addCircleDoubleCover ((1 / 2 : ℝ) : AddCircle (1 : ℝ)) = ((0 : ℝ) : AddCircle (1 : ℝ)) :=
   (addCircleDoubleCover_eq_zero_iff _).2 (Or.inr rfl)
 
-/-- The two points `0` and `1 / 2` of the fibre of the double cover over `0` are distinct. -/
+/-- The two points $`0` and $`1 / 2` of the fibre of the double cover over $`0` are distinct. -/
 theorem addCircleDoubleCover_zero_ne_half :
     (⟨_, addCircleDoubleCover_zero⟩ :
         {x // addCircleDoubleCover x = ((0 : ℝ) : AddCircle (1 : ℝ))}) ≠
       ⟨_, addCircleDoubleCover_half⟩ := fun h ↦
   AddCircle.coe_half_period_ne_zero one_ne_zero (congrArg Subtype.val h).symm
 
-/-- **Every point of the fibre of the double cover over `0` is `0` or `1 / 2`.** -/
+/-- *Every point of the fibre of the double cover over $`0` is $`0` or $`1 / 2`.* -/
 theorem addCircleDoubleCover_fiber_eq_zero_or_eq_half
     (q : {x // addCircleDoubleCover x = ((0 : ℝ) : AddCircle (1 : ℝ))}) :
     q = ⟨_, addCircleDoubleCover_zero⟩ ∨ q = ⟨_, addCircleDoubleCover_half⟩ :=
   ((addCircleDoubleCover_eq_zero_iff q.val).1 q.property).imp Subtype.ext Subtype.ext
 
-/-- **The generator of the fundamental group moves each point of the fibre by `1 / 2`**: the loop
-`t ↦ t` of the circle lifts along the double cover from `x` to the path `t ↦ x + t / 2`. -/
+/-- *The generator of the fundamental group moves each point of the fibre by $`1 / 2`*: the loop
+$`t \mapsto t` of the circle lifts along the double cover from {lean}`x` to the path
+$`t \mapsto x + t / 2`. -/
 theorem coe_monodromyPerm_addCircleDoubleCover
     (x : addCircleDoubleCover ⁻¹' {((0 : ℝ) : AddCircle (1 : ℝ))}) :
     (isCoveringMap_addCircleDoubleCover.monodromyPerm _
@@ -122,7 +129,7 @@ theorem coe_monodromyPerm_addCircleDoubleCover
     simp [smul_add, hx, ← AddCircle.coe_nsmul, mul_div_cancel₀]
   · simp
 
-/-- **The generator of the fundamental group moves `0` to `1 / 2`**. -/
+/-- *The generator of the fundamental group moves $`0` to $`1 / 2`*. -/
 theorem coe_monodromyPerm_addCircleDoubleCover_zero :
     (isCoveringMap_addCircleDoubleCover.monodromyPerm _
         (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (AddCircle.zsmulLoop 1 0 1)))
@@ -131,7 +138,7 @@ theorem coe_monodromyPerm_addCircleDoubleCover_zero :
   rw [coe_monodromyPerm_addCircleDoubleCover]
   simp
 
-/-- **The generator of the fundamental group moves `1 / 2` back to `0`**. -/
+/-- *The generator of the fundamental group moves $`1 / 2` back to $`0`*. -/
 theorem coe_monodromyPerm_addCircleDoubleCover_half :
     (isCoveringMap_addCircleDoubleCover.monodromyPerm _
         (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (AddCircle.zsmulLoop 1 0 1)))

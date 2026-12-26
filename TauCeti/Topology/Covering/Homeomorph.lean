@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Covering.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphisms are covering maps
@@ -15,9 +18,9 @@ particular the identity of a space is a covering map, the trivial one-sheeted co
 
 ## Main results
 
-* `IsCoveringMap.id`: the identity of a space is a covering map.
-* `IsHomeomorph.isCoveringMap`: a homeomorphism is a covering map.
-* `Homeomorph.isCoveringMap`: the bundled form of the previous result.
+* {forward}`IsCoveringMap.id`: the identity of a space is a covering map.
+* {forward}`IsHomeomorph.isCoveringMap`: a homeomorphism is a covering map.
+* {forward}`Homeomorph.isCoveringMap`: the bundled form of the previous result.
 -/
 
 public section
@@ -37,6 +40,6 @@ theorem IsHomeomorph.isCoveringMap {f : X → Y} (hf : IsHomeomorph f) : IsCover
   ext
   simp
 
-/-- A bundled homeomorphism is a covering map; see `IsHomeomorph.isCoveringMap`. -/
+/-- A bundled homeomorphism is a covering map; see {name}`IsHomeomorph.isCoveringMap`. -/
 theorem Homeomorph.isCoveringMap (e : X ≃ₜ Y) : IsCoveringMap e := by
   simpa only [Function.comp_id] using IsCoveringMap.id.homeomorph_comp e

@@ -6,39 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.Extension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A cofibration which is a homotopy equivalence is a strong deformation retract
 
-Let `A ⊆ X` have the homotopy extension property.  If the inclusion `A → X` is a homotopy
-equivalence, then `A` is a strong deformation retract of `X`: there is a retraction
-`r : X → A` together with a homotopy from the identity of `X` to `r` followed by the inclusion
-which fixes every point of `A` throughout.  Conversely a strong deformation retract always
-includes as a homotopy equivalence, so for such subsets the two notions agree.
+Let $`A \subseteq X` have the homotopy extension property. If the inclusion $`A \to X` is a homotopy
+equivalence, then $`A` is a strong deformation retract of $`X`: there is a retraction $`r : X \to A`
+together with a homotopy from the identity of $`X` to $`r` followed by the inclusion which fixes
+every point of $`A` throughout. Conversely a strong deformation retract always includes as a
+homotopy equivalence, so for such subsets the two notions agree.
 
 This is the form in which cofibrations upgrade homotopy equivalences to deformations: for
-instance, when `f : X → Y` is a homotopy equivalence, the inclusion of `X` into the mapping
-cylinder of `f` has the homotopy extension property and is a homotopy equivalence, so `X` is a
+instance, when $`f : X \to Y` is a homotopy equivalence, the inclusion of $`X` into the mapping
+cylinder of $`f` has the homotopy extension property and is a homotopy equivalence, so $`X` is a
 strong deformation retract of the cylinder.
 
-No closedness assumption on `A` is needed.
+No closedness assumption on $`A` is needed.
 
 ## Main declarations
 
-* `TauCeti.HasHomotopyExtensionProperty.exists_retraction_homotopic`: a homotopy left inverse of
-  the inclusion of a subset with the homotopy extension property is homotopic to a retraction.
-* `TauCeti.HasHomotopyExtensionProperty.homotopicRel_of_retraction`: a retraction onto a subset
-  with the homotopy extension property whose composite with the inclusion is homotopic to the
+* {forward}`TauCeti.HasHomotopyExtensionProperty.exists_retraction_homotopic`: a homotopy left
+  inverse of the inclusion of a subset with the homotopy extension property is homotopic to a
+  retraction.
+* {forward}`TauCeti.HasHomotopyExtensionProperty.homotopicRel_of_retraction`: a retraction onto a
+  subset with the homotopy extension property whose composite with the inclusion is homotopic to the
   identity is homotopic to the identity relative to the subset.
-* `TauCeti.HasHomotopyExtensionProperty.exists_strong_deformation_retraction`: **if a subset with
-  the homotopy extension property includes as a homotopy equivalence, it is a strong deformation
-  retract.**
-* `TauCeti.HasHomotopyExtensionProperty.exists_strong_deformation_retraction_iff`: the
+* {forward}`TauCeti.HasHomotopyExtensionProperty.exists_strong_deformation_retraction`: *if a subset
+  with the homotopy extension property includes as a homotopy equivalence, it is a strong
+  deformation retract.*
+* {forward}`TauCeti.HasHomotopyExtensionProperty.exists_strong_deformation_retraction_iff`: the
   characterisation of strong deformation retracts among such subsets.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Proposition 0.19; Hatcher's "deformation retraction" is stationary on the subspace,
   which is the strong notion used here.
 -/
@@ -55,8 +59,8 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X] {A : Set X}
 
-/-- A homotopy left inverse `g : X → A` of the inclusion of a subset with the homotopy extension
-property is homotopic to a retraction of `X` onto `A`. -/
+/-- A homotopy left inverse $`g : X \to A` of the inclusion of a subset with the homotopy extension
+property is homotopic to a retraction of {lean}`X` onto {lean}`A`. -/
 theorem HasHomotopyExtensionProperty.exists_retraction_homotopic
     (hA : HasHomotopyExtensionProperty A) (g : C(X, A))
     (hg : (g.comp (subtypeVal A)).Homotopic (ContinuousMap.id A)) :
@@ -67,9 +71,9 @@ theorem HasHomotopyExtensionProperty.exists_retraction_homotopic
   · simpa using hG₁ 1 a
   · exact { toContinuousMap := G, map_zero_left := hG₀, map_one_left := fun _ => rfl }
 
-/-- A retraction `r` of `X` onto a subset `A` with the homotopy extension property whose
-composite with the inclusion is homotopic to the identity of `X` is homotopic to the identity
-relative to `A`. -/
+/-- A retraction {lean}`r` of {lean}`X` onto a subset {lean}`A` with the homotopy extension property
+whose composite with the inclusion is homotopic to the identity of {lean}`X` is homotopic to the
+identity relative to {lean}`A`. -/
 theorem HasHomotopyExtensionProperty.homotopicRel_of_retraction
     (hA : HasHomotopyExtensionProperty A) {r : C(X, A)} (hr : ∀ a : A, r a = a)
     (hr' : ((subtypeVal A).comp r).Homotopic (ContinuousMap.id X)) :
@@ -82,10 +86,10 @@ theorem HasHomotopyExtensionProperty.homotopicRel_of_retraction
   have hrx : (r x : X) = x := congrArg Subtype.val (hr ⟨x, hx⟩)
   simp [hrx]
 
-/-- **A cofibration which is a homotopy equivalence is a strong deformation retract.**  If the
-inclusion of a subset `A` with the homotopy extension property is a homotopy equivalence, with
-homotopy inverse `g`, then there is a retraction `r : X → A` such that the identity of `X` is
-homotopic, relative to `A`, to `r` followed by the inclusion. -/
+/-- *A cofibration which is a homotopy equivalence is a strong deformation retract.* If the
+inclusion of a subset {lean}`A` with the homotopy extension property is a homotopy equivalence, with
+homotopy inverse {lean}`g`, then there is a retraction $`r : X \to A` such that the identity of
+{lean}`X` is homotopic, relative to {lean}`A`, to $`r` followed by the inclusion. -/
 theorem HasHomotopyExtensionProperty.exists_strong_deformation_retraction
     (hA : HasHomotopyExtensionProperty A) (g : C(X, A))
     (hg₁ : (g.comp (subtypeVal A)).Homotopic (ContinuousMap.id A))

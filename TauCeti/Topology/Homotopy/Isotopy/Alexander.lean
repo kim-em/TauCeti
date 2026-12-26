@@ -8,22 +8,25 @@ module
 public import TauCeti.Topology.Homeomorph.ClosedBall.Basic
 public import TauCeti.Topology.Homotopy.Isotopy.Restrict
 
+set_option doc.verso true
+
 /-!
 # Alexander's trick
 
-A homeomorphism `f` of a real normed space with uniformly bounded displacement is joined to
-the identity by the ambient isotopy `x ↦ t • f (t⁻¹ • x)` for `t > 0`, starting at the identity
-at `t = 0`. The displacement at time `t` is at most `t` times the original bound, giving joint
-continuity at time zero. The inverse is the same construction applied to `f.symm`.
+A homeomorphism $`f` of a real normed space with uniformly bounded displacement is joined to the
+identity by the ambient isotopy $`x \mapsto t \cdot f (t^{-1} \cdot x)` for $`t > 0`, starting at
+the identity at $`t = 0`. The displacement at time $`t` is at most $`t` times the original bound,
+giving joint continuity at time zero. The inverse is the same construction applied to
+{name}`Homeomorph.symm` of $`f`.
 
 In particular a homeomorphism of the closed unit ball fixing its boundary is isotopic to the
 identity relative to the boundary. Its identity extension has an isotopy supported in the ball
-of radius `t` at time `t`. This is the disc step in the Alexander method for classifying
+of radius $`t` at time $`t`. This is the disc step in the Alexander method for classifying
 homeomorphisms of surfaces after fixing a system of cutting curves.
 
 ## References
 
-* B. Farb, D. Margalit, *A Primer on Mapping Class Groups*, Section 2.2.1, Lemma 2.1
+* B. Farb, D. Margalit, _A Primer on Mapping Class Groups_, Section 2.2.1, Lemma 2.1
   (the Alexander lemma); Section 2.3 (the Alexander method).
 -/
 
@@ -79,7 +82,7 @@ private theorem continuous_shrinkMap (f : E ≃ₜ E) {C : ℝ}
     have hq' : q.1 ≠ 0 := hq
     simp [shrinkMap, hq']
 
-/-- **Alexander's trick for bounded displacement.** Conjugating a homeomorphism by dilations
+/-- *Alexander's trick for bounded displacement.* Conjugating a homeomorphism by dilations
 joins it to the identity, provided its displacement is uniformly bounded. -/
 def alexanderIsotopy (f : E ≃ₜ E) (C : ℝ) (hC : ∀ x, ‖f x - x‖ ≤ C) :
     TauCeti.AmbientIsotopy E where
@@ -112,8 +115,8 @@ theorem alexanderIsotopy_final (f : E ≃ₜ E) (C : ℝ)
     (f.alexanderIsotopy C hC).final x = f x := by
   simp [TauCeti.AmbientIsotopy.final_apply, alexanderIsotopy, shrinkMap]
 
-/-- If `f` fixes the complement of the open unit ball, its Alexander isotopy at time `t`
-fixes the complement of the open ball of radius `t`. -/
+/-- If {lean}`f` fixes the complement of the open unit ball, its Alexander isotopy at time {lean}`t`
+fixes the complement of the open ball of radius {lean}`t`. -/
 theorem alexanderIsotopy_apply_of_le_norm (f : E ≃ₜ E) (C : ℝ)
     (hC : ∀ x, ‖f x - x‖ ≤ C) (hf : ∀ x, 1 ≤ ‖x‖ → f x = x)
     (t : I) {x : E} (hx : (t : ℝ) ≤ ‖x‖) :
@@ -127,7 +130,7 @@ theorem alexanderIsotopy_apply_of_le_norm (f : E ≃ₜ E) (C : ℝ)
     le_div_iff₀ (lt_of_le_of_ne t.property.1 (Ne.symm ht')), one_mul]
   exact hx
 
-/-- **Alexander's lemma.** A homeomorphism of the closed unit ball fixing the unit sphere is
+/-- *Alexander's lemma.* A homeomorphism of the closed unit ball fixing the unit sphere is
 joined to the identity through homeomorphisms of the ball fixing the sphere. -/
 def alexanderIsotopyClosedBall (f : closedBall (0 : E) 1 ≃ₜ closedBall (0 : E) 1)
     (hf : ∀ x : closedBall (0 : E) 1, ‖(x : E)‖ = 1 → f x = x) :
@@ -169,8 +172,8 @@ theorem alexanderIsotopyClosedBall_final
   rw [TauCeti.AmbientIsotopy.final_apply, coe_alexanderIsotopyClosedBall_apply,
     ← TauCeti.AmbientIsotopy.final_apply, alexanderIsotopy_final, extendClosedBall_coe]
 
-/-- Alexander's ball isotopy at time `t` fixes every point of norm at least `t`. In particular
-it fixes the unit sphere throughout. -/
+/-- Alexander's ball isotopy at time {lean}`t` fixes every point of norm at least {lean}`t`. In
+particular it fixes the unit sphere throughout. -/
 theorem alexanderIsotopyClosedBall_apply_of_le_norm
     (f : closedBall (0 : E) 1 ≃ₜ closedBall (0 : E) 1)
     (hf : ∀ x : closedBall (0 : E) 1, ‖(x : E)‖ = 1 → f x = x)

@@ -8,16 +8,19 @@ module
 public import Mathlib.Topology.Covering.Basic
 public import TauCeti.Topology.Homeomorph.Pi
 public import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products of covering maps
 
-A finite product of evenly covered points is evenly covered by the product map, with the product
-of the sheet spaces as sheets. Consequently a finite product `Pi.map f` of covering maps
-`f i : E i → X i` is a covering map. Finiteness is needed: the product of the evenly covered
+A finite product of evenly covered points is evenly covered by the product map, with the product of
+the sheet spaces as sheets. Consequently a finite product {forward_lean}`Pi.map f` of covering maps
+$`f i : E i \to X i` is a covering map. Finiteness is needed: the product of the evenly covered
 neighbourhoods is open, and the product of the discrete sheet spaces is discrete, only for finitely
 many factors. Surjectivity of the factors is not required. This is the finite-product counterpart of
-`IsCoveringMap.prodMap`.
+{name (scope := "TauCeti.Topology.Covering.Prod")}`IsCoveringMap.prodMap`.
 -/
 
 public section

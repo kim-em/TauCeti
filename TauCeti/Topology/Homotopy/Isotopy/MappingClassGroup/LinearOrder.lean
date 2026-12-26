@@ -13,45 +13,48 @@ import Mathlib.LinearAlgebra.AffineSpace.Ordered
 import TauCeti.Topology.Homotopy.Affine
 import TauCeti.Topology.Homotopy.Isotopy.LinearOrder
 import TauCeti.Topology.Homotopy.Isotopy.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient mapping classes of linearly ordered spaces
 
 The final homeomorphism of an ambient isotopy of a linearly ordered space is strictly increasing:
-two points `a < b` cannot change order along the isotopy, since by the intermediate value theorem
-their tracks would meet, while every slice is injective. Hence a strictly decreasing
-homeomorphism, such as `x ↦ -x` on `ℝ` or the flip `t ↦ 1 - t` of the unit interval, is not
+two points $`a < b` cannot change order along the isotopy, since by the intermediate value theorem
+their tracks would meet, while every slice is injective. Hence a strictly decreasing homeomorphism,
+such as $`x \mapsto -x` on $`\mathbb{R}` or the flip $`t \mapsto 1 - t` of the unit interval, is not
 ambient isotopic to the identity. A nontrivial, densely and conditionally completely ordered space
 with the order topology, whose strictly increasing homeomorphisms are all ambient isotopic to the
-identity and which has a strictly decreasing homeomorphism, has exactly two ambient mapping
-classes.
+identity and which has a strictly decreasing homeomorphism, has exactly two ambient mapping classes.
 
-On `ℝ` and on the unit interval this applies: a strictly increasing homeomorphism `f` is
-joined to the identity by the straight-line isotopy `(1 - t) x + t f(x)`
-(`ContinuousMap.Homotopy.affine` on `ℝ`, `ContinuousMap.Homotopy.affineOfConvex` on the unit
-interval), whose slices are increasing homeomorphisms. So the homeomorphisms ambient isotopic to
-the identity are exactly the increasing ones, and `ℝ` and the unit interval have two ambient
-mapping classes each.
+On $`\mathbb{R}` and on the unit interval this applies: a strictly increasing homeomorphism $`f` is
+joined to the identity by the straight-line isotopy $`(1 - t) x + t f(x)`
+({name}`ContinuousMap.Homotopy.affine` on $`\mathbb{R}`,
+{name}`ContinuousMap.Homotopy.affineOfConvex` on the unit interval), whose slices are increasing
+homeomorphisms. So the homeomorphisms ambient isotopic to the identity are exactly the increasing
+ones, and $`\mathbb{R}` and the unit interval have two ambient mapping classes each.
 
 ## Main results
 
-* `TauCeti.AmbientIsotopy.final_strictMono`: the final map of an ambient isotopy of a linearly
-  ordered space is strictly increasing.
-* `TauCeti.strictMono_of_mem_ambientIsotopicToIdSubgroup`: a homeomorphism of a linearly ordered
-  space that is ambient isotopic to the identity is strictly increasing.
-* `TauCeti.notMem_ambientIsotopicToIdSubgroup_of_strictAnti`: a strictly decreasing
+* {forward}`TauCeti.AmbientIsotopy.final_strictMono`: the final map of an ambient isotopy of a
+  linearly ordered space is strictly increasing.
+* {forward}`TauCeti.strictMono_of_mem_ambientIsotopicToIdSubgroup`: a homeomorphism of a linearly
+  ordered space that is ambient isotopic to the identity is strictly increasing.
+* {forward}`TauCeti.notMem_ambientIsotopicToIdSubgroup_of_strictAnti`: a strictly decreasing
   homeomorphism of a nontrivial linearly ordered space is not ambient isotopic to the identity.
-* `TauCeti.natCard_ambientMappingClassGroup_eq_two`: a nontrivial, densely and conditionally
-  completely ordered space with the order topology, whose strictly increasing homeomorphisms are
-  ambient isotopic to the identity, and which has a strictly decreasing homeomorphism, has two
+* {forward}`TauCeti.natCard_ambientMappingClassGroup_eq_two`: a nontrivial, densely and
+  conditionally completely ordered space with the order topology, whose strictly increasing
+  homeomorphisms are ambient isotopic to the identity, and which has a strictly decreasing
+  homeomorphism, has two ambient mapping classes.
+* {forward}`TauCeti.mem_ambientIsotopicToIdSubgroup_real_iff`: a homeomorphism of $`\mathbb{R}` is
+  ambient isotopic to the identity exactly when it is strictly increasing.
+* {forward}`TauCeti.natCard_ambientMappingClassGroup_real`: $`\mathbb{R}` has two ambient mapping
+  classes.
+* {forward}`TauCeti.symmHomeomorph_notMem_ambientIsotopicToIdSubgroup`: the flip of the unit
+  interval is not ambient isotopic to the identity.
+* {forward}`TauCeti.natCard_ambientMappingClassGroup_unitInterval`: the unit interval has two
   ambient mapping classes.
-* `TauCeti.mem_ambientIsotopicToIdSubgroup_real_iff`: a homeomorphism of `ℝ` is ambient isotopic
-  to the identity exactly when it is strictly increasing.
-* `TauCeti.natCard_ambientMappingClassGroup_real`: `ℝ` has two ambient mapping classes.
-* `TauCeti.symmHomeomorph_notMem_ambientIsotopicToIdSubgroup`: the flip of the unit interval is
-  not ambient isotopic to the identity.
-* `TauCeti.natCard_ambientMappingClassGroup_unitInterval`: the unit interval has two ambient
-  mapping classes.
 -/
 
 public section
@@ -64,8 +67,8 @@ section LinearOrder
 
 variable {Y : Type*} [TopologicalSpace Y] [LinearOrder Y] [OrderClosedTopology Y]
 
-/-- **Ambient isotopies preserve the order.** The final map of an ambient isotopy of a linearly
-ordered space is strictly increasing: the tracks of two points `a < b` would otherwise meet by the
+/-- *Ambient isotopies preserve the order.* The final map of an ambient isotopy of a linearly
+ordered space is strictly increasing: the tracks of two points $`a < b` would otherwise meet by the
 intermediate value theorem, while every slice is injective. -/
 theorem AmbientIsotopy.final_strictMono (Φ : AmbientIsotopy Y) : StrictMono Φ.final := by
   intro a b hab
@@ -99,11 +102,11 @@ section ConditionallyCompleteLinearOrder
 variable {Y : Type*} [TopologicalSpace Y] [ConditionallyCompleteLinearOrder Y] [DenselyOrdered Y]
   [OrderTopology Y]
 
-/-- **Two ambient mapping classes.** If every strictly increasing homeomorphism of a nontrivial,
+/-- *Two ambient mapping classes.* If every strictly increasing homeomorphism of a nontrivial,
 densely and conditionally completely ordered space is ambient isotopic to the identity, and some
-homeomorphism `g` is strictly decreasing, then there are two ambient mapping classes: those of the
-identity and of `g`. Every homeomorphism is strictly increasing or strictly decreasing, and the
-strictly increasing ones are exactly those ambient isotopic to the identity. -/
+homeomorphism {lean}`g` is strictly decreasing, then there are two ambient mapping classes: those of
+the identity and of {lean}`g`. Every homeomorphism is strictly increasing or strictly decreasing,
+and the strictly increasing ones are exactly those ambient isotopic to the identity. -/
 theorem natCard_ambientMappingClassGroup_eq_two [Nontrivial Y]
     (hmono : ∀ f : Y ≃ₜ Y, StrictMono f → f ∈ ambientIsotopicToIdSubgroup Y)
     {g : Y ≃ₜ Y} (hg : StrictAnti g) : Nat.card (AmbientMappingClassGroup Y) = 2 := by
@@ -125,8 +128,8 @@ end ConditionallyCompleteLinearOrder
 
 section Real
 
-/-- **The ambient isotopy class of a homeomorphism of `ℝ`.** A homeomorphism of `ℝ` is ambient
-isotopic to the identity exactly when it is strictly increasing. -/
+/-- *The ambient isotopy class of a homeomorphism of $`\mathbb{R}`.* A homeomorphism of
+$`\mathbb{R}` is ambient isotopic to the identity exactly when it is strictly increasing. -/
 theorem mem_ambientIsotopicToIdSubgroup_real_iff {f : ℝ ≃ₜ ℝ} :
     f ∈ ambientIsotopicToIdSubgroup ℝ ↔ StrictMono f := by
   refine ⟨strictMono_of_mem_ambientIsotopicToIdSubgroup, fun hf ↦ ?_⟩
@@ -158,7 +161,8 @@ theorem mem_ambientIsotopicToIdSubgroup_real_iff {f : ℝ ≃ₜ ℝ} :
   refine mem_ambientIsotopicToIdSubgroup.2 ⟨Φ, Homeomorph.ext fun x ↦ ?_⟩
   simpa using congrArg (fun g : C(ℝ, ℝ) ↦ g x) hΦ
 
-/-- **`ℝ` has two ambient mapping classes**, the classes of the identity and of `x ↦ -x`. -/
+/-- *$`\mathbb{R}` has two ambient mapping classes*, the classes of the identity and of
+$`x \mapsto -x`. -/
 theorem natCard_ambientMappingClassGroup_real : Nat.card (AmbientMappingClassGroup ℝ) = 2 :=
   natCard_ambientMappingClassGroup_eq_two (fun _ ↦ mem_ambientIsotopicToIdSubgroup_real_iff.2)
     (g := Homeomorph.neg ℝ) fun _ _ h ↦ neg_lt_neg h
@@ -167,14 +171,14 @@ end Real
 
 section UnitInterval
 
-/-- **The flip of the unit interval is not ambient isotopic to the identity**: an ambient isotopy
+/-- *The flip of the unit interval is not ambient isotopic to the identity*: an ambient isotopy
 preserves the order. So the flip represents a nontrivial ambient mapping class of the
-contractible space `I`. -/
+contractible space $`I`. -/
 theorem symmHomeomorph_notMem_ambientIsotopicToIdSubgroup :
     symmHomeomorph ∉ ambientIsotopicToIdSubgroup I :=
   notMem_ambientIsotopicToIdSubgroup_of_strictAnti fun _ _ h ↦ symm_lt_symm.2 h
 
-/-- **The ambient isotopy class of a homeomorphism of the unit interval.** A homeomorphism of
+/-- *The ambient isotopy class of a homeomorphism of the unit interval.* A homeomorphism of
 the unit interval is ambient isotopic to the identity exactly when it is strictly increasing. -/
 theorem mem_ambientIsotopicToIdSubgroup_unitInterval_iff {f : I ≃ₜ I} :
     f ∈ ambientIsotopicToIdSubgroup I ↔ StrictMono f := by
@@ -204,7 +208,7 @@ theorem mem_ambientIsotopicToIdSubgroup_unitInterval_iff {f : I ≃ₜ I} :
     ⟨AmbientIsotopy.ofIsotopy (Homeomorph.refl I) F htotal, Homeomorph.ext fun x ↦ ?_⟩
   simpa using AmbientIsotopy.final_ofIsotopy_apply (Homeomorph.refl I) F htotal x
 
-/-- **The unit interval has two ambient mapping classes**, the classes of the identity and of
+/-- *The unit interval has two ambient mapping classes*, the classes of the identity and of
 the flip. -/
 theorem natCard_ambientMappingClassGroup_unitInterval :
     Nat.card (AmbientMappingClassGroup I) = 2 :=

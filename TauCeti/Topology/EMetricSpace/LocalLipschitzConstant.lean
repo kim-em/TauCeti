@@ -11,48 +11,54 @@ public import Mathlib.Order.Filter.ENNReal
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Lipschitz constant
 
-For a map `f : X → Y` between extended pseudometric spaces, the *local Lipschitz constant* (or
-*slope*) of `f` at `x` is
+For a map $`f : X \to Y` between extended pseudometric spaces, the _local Lipschitz constant_ (or
+_slope_) of $`f` at $`x` is
 
-`|Df|(x) = limsup_{y → x, y ≠ x} d(f y, f x) / d(y, x)`,
+$`|Df|(x) = \limsup_{y \to x,\, y \ne x} d(f(y), f(x)) / d(y, x)`,
 
-the largest rate at which `f` can move away from `f x` near `x`; at an isolated point it is `0`.
-It is the metric replacement for the norm of the gradient that enters the Cheeger energy
-`½ ∫ |Df|² dm` of a function on a metric-measure space. Unlike the descending slope
-`TauCeti.descendingSlope` of an energy, it measures the variation of `f` in both directions.
+the largest rate at which $`f` can move away from $`f(x)` near $`x`; at an isolated point it is
+$`0`. It is the metric replacement for the norm of the gradient that enters the Cheeger energy
+$`\frac{1}{2} \int |Df|^2 \, dm` of a function on a metric-measure space. Unlike the descending
+slope {name (scope := "TauCeti.Analysis.GradientFlow.Slope")}`TauCeti.descendingSlope` of an energy,
+it measures the variation of $`f` in both directions.
 
-A `K`-Lipschitz map has local Lipschitz constant at most `K` everywhere, constants have local
-Lipschitz constant `0`, and for maps into a normed group the local Lipschitz constant is subadditive
-and positively homogeneous. For a map that does not separate points at distance `0` (for instance a
-continuous map), the local Lipschitz constant is the infimum over `n` of the suprema of the
-difference quotients over the balls of radius `1 / (n + 1)`, and for a continuous map each of
-these suprema is a lower semicontinuous function of the point. This is what makes the local
-Lipschitz constant of a continuous map a Borel function, so that it can be integrated.
+A $`K`-Lipschitz map has local Lipschitz constant at most $`K` everywhere, constants have local
+Lipschitz constant $`0`, and for maps into a normed group the local Lipschitz constant is
+subadditive and positively homogeneous. For a map that does not separate points at distance $`0`
+(for instance a continuous map), the local Lipschitz constant is the infimum over $`n` of the
+suprema of the difference quotients over the balls of radius $`1 / (n + 1)`, and for a continuous
+map each of these suprema is a lower semicontinuous function of the point. This is what makes the
+local Lipschitz constant of a continuous map a Borel function, so that it can be integrated.
 
 ## Main definitions
 
-* `TauCeti.localLipschitzConstant f x`: the local Lipschitz constant of `f` at `x`.
+* {forward}`TauCeti.localLipschitzConstant` $`f` $`x`: the local Lipschitz constant of $`f` at $`x`.
 
 ## Main results
 
-* `LipschitzOnWith.localLipschitzConstant_le` and `LipschitzWith.localLipschitzConstant_le`: the
-  local Lipschitz constant of a `K`-Lipschitz map is at most `K`.
-* `TauCeti.localLipschitzConstant_add_le` and `TauCeti.localLipschitzConstant_const_smul`:
-  subadditivity and homogeneity for maps into a normed space.
-* `TauCeti.localLipschitzConstant_eq_iInf_iSup` and
-  `Continuous.lowerSemicontinuous_iSup_edist_div`: the local Lipschitz constant of a continuous map
-  is a countable infimum of lower semicontinuous functions.
+* {forward}`LipschitzOnWith.localLipschitzConstant_le` and
+  {forward}`LipschitzWith.localLipschitzConstant_le`: the local Lipschitz constant of a
+  $`K`-Lipschitz map is at most $`K`.
+* {forward}`TauCeti.localLipschitzConstant_add_le` and
+  {forward}`TauCeti.localLipschitzConstant_const_smul`: subadditivity and homogeneity for maps into
+  a normed space.
+* {forward}`TauCeti.localLipschitzConstant_eq_iInf_iSup` and
+  {forward}`Continuous.lowerSemicontinuous_iSup_edist_div`: the local Lipschitz constant of a
+  continuous map is a countable infimum of lower semicontinuous functions.
 
 ## References
 
 * L. Ambrosio, N. Gigli, G. Savaré, *Calculus and heat flow in metric measure spaces and
   applications to spaces with Ricci bounds from below*, Invent. Math. 195 (2014), 289--391,
   Section 2.2.
-* J. Cheeger, *Differentiability of Lipschitz functions on metric measure spaces*, Geom. Funct.
+* J. Cheeger, _Differentiability of Lipschitz functions on metric measure spaces_, Geom. Funct.
   Anal. 9 (1999), 428--517.
 -/
 
@@ -71,8 +77,9 @@ section PseudoEMetricSpace
 
 variable [PseudoEMetricSpace Y] {f : X → Y} {x : X}
 
-/-- The *local Lipschitz constant* (or *slope*) of `f` at `x`: the upper limit, as `y → x` with
-`y ≠ x`, of the difference quotient `d(f y, f x) / d(y, x)`. At an isolated point it is `0`. -/
+/-- The _local Lipschitz constant_ (or _slope_) of {lean}`f` at {lean}`x`: the upper limit, as
+$`y \to x` with $`y \ne x`, of the difference quotient $`d(f(y), f(x)) / d(y, x)`. At an isolated
+point it is $`0`. -/
 def localLipschitzConstant (f : X → Y) (x : X) : ℝ≥0∞ :=
   limsup (fun y ↦ edist (f y) (f x) / edist y x) (𝓝[≠] x)
 
@@ -82,34 +89,35 @@ theorem localLipschitzConstant_def (f : X → Y) (x : X) :
     localLipschitzConstant f x = limsup (fun y ↦ edist (f y) (f x) / edist y x) (𝓝[≠] x) :=
   (rfl)
 
-/-- If near `x` the map `f` moves at most like `C * d(y, x)`, then its local Lipschitz constant at
-`x` is at most `C`. -/
+/-- If near {lean}`x` the map {lean}`f` moves at most like $`C \cdot d(y, x)`, then its local
+Lipschitz constant at {lean}`x` is at most {lean}`C`. -/
 theorem localLipschitzConstant_le_of_eventually_le {C : ℝ≥0∞}
     (h : ∀ᶠ y in 𝓝[≠] x, edist (f y) (f x) ≤ C * edist y x) : localLipschitzConstant f x ≤ C :=
   limsup_le_of_le (h := h.mono fun _ hy ↦ ENNReal.div_le_of_le_mul hy)
 
-/-- The local Lipschitz constant at `x` of a map that is `K`-Lipschitz on a neighbourhood of `x` is
-at most `K`. -/
+/-- The local Lipschitz constant at {lean}`x` of a map that is {lean}`K`-Lipschitz on a
+neighbourhood of {lean}`x` is at most {lean}`K`. -/
 theorem _root_.LipschitzOnWith.localLipschitzConstant_le {K : ℝ≥0} {s : Set X}
     (hf : LipschitzOnWith K f s) (hs : s ∈ 𝓝 x) : localLipschitzConstant f x ≤ K :=
   localLipschitzConstant_le_of_eventually_le <| by
     filter_upwards [nhdsWithin_le_nhds hs] with y hy using hf hy (mem_of_mem_nhds hs)
 
-/-- The local Lipschitz constant of a `K`-Lipschitz map is at most `K` everywhere. -/
+/-- The local Lipschitz constant of a {lean}`K`-Lipschitz map is at most {lean}`K` everywhere. -/
 theorem _root_.LipschitzWith.localLipschitzConstant_le {K : ℝ≥0} (hf : LipschitzWith K f)
     (x : X) : localLipschitzConstant f x ≤ K :=
   hf.lipschitzOnWith.localLipschitzConstant_le univ_mem
 
-/-- A constant map has local Lipschitz constant `0`. -/
+/-- A constant map has local Lipschitz constant $`0`. -/
 @[simp]
 theorem localLipschitzConstant_const (c : Y) (x : X) :
     localLipschitzConstant (fun _ : X ↦ c) x = 0 :=
   nonpos_iff_eq_zero.1 <| localLipschitzConstant_le_of_eventually_le <| by simp
 
-/-- If `f` does not separate from `x` the points at distance `0` from `x` (for instance, if `f`
-is continuous), the local Lipschitz constant of `f` at `x` is the infimum over `n` of the suprema of
-the difference quotients over the balls of radius `1 / (n + 1)`. The centre of the ball, and the
-points at distance `0` from it, contribute the value `0 / 0 = 0`. -/
+/-- If {lean}`f` does not separate from {lean}`x` the points at distance $`0` from {lean}`x` (for
+instance, if {lean}`f` is continuous), the local Lipschitz constant of {lean}`f` at {lean}`x` is the
+infimum over $`n` of the suprema of the difference quotients over the balls of radius
+$`1 / (n + 1)`. The centre of the ball, and the points at distance $`0` from it, contribute the
+value $`0 / 0 = 0`. -/
 theorem localLipschitzConstant_eq_iInf_iSup
     (hf : ∀ y, edist y x = 0 → edist (f y) (f x) = 0) :
     localLipschitzConstant f x =
@@ -133,9 +141,9 @@ theorem localLipschitzConstant_eq_iInf_iSup
       rintro rfl
       exact hyx (edist_self y)
 
-/-- For a continuous map `f` and a radius `r`, the supremum of the difference quotients
-`d(f y, f x) / d(y, x)` over the ball of radius `r` about `x` is a lower semicontinuous function of
-`x`. -/
+/-- For a continuous map {lean}`f` and a radius {lean}`r`, the supremum of the difference quotients
+$`d(f(y), f(x)) / d(y, x)` over the ball of radius {lean}`r` about {lean}`x` is a lower
+semicontinuous function of {lean}`x`. -/
 theorem _root_.Continuous.lowerSemicontinuous_iSup_edist_div (hf : Continuous f) (r : ℝ≥0∞) :
     LowerSemicontinuous fun x ↦ ⨆ (y : X) (_ : edist y x < r), edist (f y) (f x) / edist y x := by
   refine lowerSemicontinuous_iSup fun y x c hc ↦ ?_
@@ -170,8 +178,8 @@ theorem localLipschitzConstant_add_le (f g : X → E) (x : X) :
   simp only [Pi.add_apply, ← ENNReal.add_div]
   exact ENNReal.div_le_div_right (edist_add_add_le _ _ _ _) _
 
-/-- The local Lipschitz constant is positively homogeneous: scaling a map by `c` scales its local
-Lipschitz constant by `‖c‖ₑ`. -/
+/-- The local Lipschitz constant is positively homogeneous: scaling a map by {lean}`c` scales its
+local Lipschitz constant by {lean}`‖c‖ₑ`. -/
 @[simp]
 theorem localLipschitzConstant_const_smul {𝕜 : Type*} [SeminormedRing 𝕜] [Module 𝕜 E]
     [NormSMulClass 𝕜 E] (c : 𝕜) (f : X → E) (x : X) :

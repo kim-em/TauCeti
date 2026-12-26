@@ -8,16 +8,18 @@ module
 public import TauCeti.Topology.EMetricSpace.RVariation.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 
+set_option doc.verso true
+
 /-!
 # Interpolation of variation
 
-The interpolation estimate bounds the `q`-variation by the geometric mean of the
-`p`-variation and the oscillation, for `0 < p ≤ q`. Consequently, uniform convergence
-with uniformly bounded `p`-variation implies convergence in `q`-variation for `1 ≤ p < q`.
+The interpolation estimate bounds the $`q`-variation by the geometric mean of the
+$`p`-variation and the oscillation, for $`0 < p \le q`. Consequently, uniform convergence
+with uniformly bounded $`p`-variation implies convergence in $`q`-variation for $`1 \le p < q`.
 This permits approximating irregular paths in a slightly weaker variation topology.
 
 The estimate follows the finite-increment argument in Lyons–Caruana–Lévy,
-*Differential Equations Driven by Rough Paths*, Lemma 1.13, p. 9.
+_Differential Equations Driven by Rough Paths_, Lemma 1.13, p. 9.
 -/
 
 public section
@@ -91,8 +93,8 @@ theorem tendsto_rEVariationOn_top_sub (hlim : TendstoUniformlyOn f g l s) :
       · simpa [edist_dist, dist_eq_norm, norm_sub_rev] using (hi j.2 j.2.property).le
     _ = ε := ENNReal.add_halves ε
 
-/-- Uniform convergence with a uniform finite bound on the `p`-variation of the errors
-implies convergence in `q`-variation for every `q > p > 0`. -/
+/-- Uniform convergence with a uniform finite bound on the {lean}`p`-variation of the errors
+implies convergence in {lean}`q`-variation for every $`q > p > 0`. -/
 theorem tendsto_rEVariationOn_sub_of_bounded {p q : ℝ≥0} (hp : 0 < p) (hpq : p < q)
     {C : ℝ≥0∞} (hC : C ≠ ⊤)
     (hbound : ∀ᶠ i in l, rEVariationOn (p : ℝ≥0∞) (fun x ↦ f i x - g x) s ≤ C)
@@ -106,8 +108,8 @@ theorem tendsto_rEVariationOn_sub_of_bounded {p q : ℝ≥0} (hp : 0 < p) (hpq :
     fun _ ↦ mul_comm _ _) (.of_forall fun _ ↦ bot_le)
     (.of_forall fun _ ↦ rEVariationOn_le_interpolate hp hpq.le _ s)
 
-/-- A uniformly convergent family with uniformly bounded `p`-variation converges in
-every strictly higher `q`-variation. The limit automatically has the same `p`-variation
+/-- A uniformly convergent family with uniformly bounded {lean}`p`-variation converges in
+every strictly higher {lean}`q`-variation. The limit automatically has the same {lean}`p`-variation
 bound, so it need not be assumed separately. -/
 theorem tendsto_rEVariationOn_sub_of_tendstoUniformlyOn {p q : ℝ≥0} (hp : 1 ≤ p)
     (hpq : p < q) {C : ℝ≥0∞} (hC : C ≠ ⊤)

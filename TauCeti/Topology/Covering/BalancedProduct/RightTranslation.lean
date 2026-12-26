@@ -11,110 +11,119 @@ public import TauCeti.Topology.Covering.BalancedProduct.Basic
 import TauCeti.GroupTheory.GroupAction.Hom
 import TauCeti.Order.Filter.Ultrafilter
 import TauCeti.Topology.Algebra.ProperAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The balanced product `G ×_K Z` of a group with a space acted on by a subgroup
+# The balanced product $`G \times_K Z` of a group with a space acted on by a subgroup
 
-Let `K` be a subgroup of a group `G` and let `K` act on a space `Z`. Regard `G` as a `K`-space
-under right translation, `h • g = g h⁻¹` (`Subgroup.RightTranslation K`). The balanced product
-`G ×_K Z` is then `TauCeti.BalancedProduct K (Subgroup.RightTranslation K) Z`, the quotient of
-`G × Z` by the diagonal action
+Let $`K` be a subgroup of a group $`G` and let $`K` act on a space $`Z`. Regard $`G` as a $`K`-space
+under right translation, $`h \cdot g = g h^{-1}` ({forward}`Subgroup.RightTranslation` of $`K`). The
+balanced product $`G \times_K Z` is then {name}`TauCeti.BalancedProduct` of $`K`,
+{forward}`Subgroup.RightTranslation` of $`K` and $`Z`, the quotient of $`G \times Z` by the diagonal
+action
 
-`h • (g, z) = (g h⁻¹, h • z)`,
+$`h \cdot (g, z) = (g h^{-1}, h \cdot z)`,
 
-that is, by the relation `(g, z) ∼ (g h, h⁻¹ • z)`. Write `[g, z]` for the class of `(g, z)`, so
-that `[g h, z] = [g, h • z]` (`TauCeti.BalancedProduct.mk_toRightTranslation_mul`). The group `G`
-acts on `G ×_K Z` by `k • [g, z] = [k g, z]`, freely when `K` acts freely on `Z`, and three maps
-leave it:
+that is, by the relation $`(g, z) \sim (g h, h^{-1} \cdot z)`. Write $`[g, z]` for the class of
+$`(g, z)`, so that $`[g h, z] = [g, h \cdot z]`
+({forward}`TauCeti.BalancedProduct.mk_toRightTranslation_mul`). The group $`G` acts on
+$`G \times_K Z` by $`k \cdot [g, z] = [k g, z]`, freely when $`K` acts freely on $`Z`, and three
+maps leave it:
 
-* the projection `[g, z] ↦ g K` onto the homogeneous space `G ⧸ K`, the projection
-  `TauCeti.BalancedProduct.proj` induced by the invariant map `g ↦ g K`
-  (`Subgroup.RightTranslation.quotientMk_smul`); it is `G`-equivariant;
-* for a `K`-equivariant map `ι : Z → M` into a `G`-space, the map `[g, z] ↦ g • ι z`
-  (`TauCeti.BalancedProduct.liftRightTranslation`), the unique `G`-equivariant map sending
-  `[1, z]` to `ι z`;
-* the projection `[g, z] ↦ [z]` onto the orbit space `Z ⧸ K`, the case of the projection
-  `TauCeti.BalancedProduct.orbitProj` of any balanced product onto the orbit space of its second
-  factor. It is `G`-invariant and its fibres are exactly the `G`-orbits, so that the orbit space
-  of `G` on `G ×_K Z` is `Z ⧸ K`
-  (`TauCeti.BalancedProduct.orbitRelQuotientEquivRightTranslation`), homeomorphically for the
-  quotient topologies (`TauCeti.BalancedProduct.orbitRelQuotientHomeomorphRightTranslation`).
+* the projection $`[g, z] \mapsto g K` onto the homogeneous space $`G / K`, the projection
+  {name}`TauCeti.BalancedProduct.proj` induced by the invariant map $`g \mapsto g K`
+  ({forward}`Subgroup.RightTranslation.quotientMk_smul`); it is $`G`-equivariant;
+* for a $`K`-equivariant map $`\iota : Z \to M` into a $`G`-space, the map
+  $`[g, z] \mapsto g \cdot \iota z` ({forward}`TauCeti.BalancedProduct.liftRightTranslation`), the
+  unique $`G`-equivariant map sending $`[1, z]` to $`\iota z`;
+* the projection $`[g, z] \mapsto [z]` onto the orbit space $`Z / K`, the case of the projection
+  {name}`TauCeti.BalancedProduct.orbitProj` of any balanced product onto the orbit space of its
+  second factor. It is $`G`-invariant and its fibres are exactly the $`G`-orbits, so that the orbit
+  space of $`G` on $`G \times_K Z` is $`Z / K`
+  ({forward}`TauCeti.BalancedProduct.orbitRelQuotientEquivRightTranslation`), homeomorphically for
+  the quotient topologies
+  ({forward}`TauCeti.BalancedProduct.orbitRelQuotientHomeomorphRightTranslation`).
 
-For a point `z₀` of `Z` fixed by `K`, the zero section `g K ↦ [g, z₀]`
-(`TauCeti.BalancedProduct.zeroSectionRightTranslation`) is a `G`-equivariant section of the
-projection onto `G ⧸ K`, whose image is the `G`-orbit of `[1, z₀]`.
+For a point $`z_0` of $`Z` fixed by $`K`, the zero section $`g K \mapsto [g, z_0]`
+({forward}`TauCeti.BalancedProduct.zeroSectionRightTranslation`) is a $`G`-equivariant section of
+the projection onto $`G / K`, whose image is the $`G`-orbit of $`[1, z_0]`.
 
-For a topological group `G`, right translation by `K` is continuous, and it is proper when `K` is
-closed: it is the restriction of Mathlib's proper action of `Gᵐᵒᵖ` on `G` along the closed
-embedding `h ↦ op h⁻¹`. The action of `G` on `G ×_K Z` is continuous when `K` acts on `Z` by
-homeomorphisms, and **proper when `K` acts properly on `Z`**, with no closedness assumption on
-`K`. Together with freeness this is what the quotient manifold theorem needs to make
-`(G ×_K Z) ⧸ G` a manifold, diffeomorphic to `Z ⧸ K`. The smooth structure of `G ×_K Z` for a
-Lie group `G` is in `TauCeti.Geometry.Lie.Subgroup.BalancedProduct`.
+For a topological group $`G`, right translation by $`K` is continuous, and it is proper when $`K` is
+closed: it is the restriction of Mathlib's proper action of $`G^{mop}` on $`G` along the closed
+embedding $`h \mapsto op h^{-1}`. The action of $`G` on $`G \times_K Z` is continuous when $`K` acts
+on $`Z` by homeomorphisms, and *proper when $`K` acts properly on $`Z`*, with no closedness
+assumption on $`K`. Together with freeness this is what the quotient manifold theorem needs to make
+$`(G \times_K Z) / G` a manifold, diffeomorphic to $`Z / K`. The smooth structure of $`G \times_K Z`
+for a Lie group $`G` is in {module -checked}`TauCeti.Geometry.Lie.Subgroup.BalancedProduct`.
 
 ## Main definitions
 
-* `Subgroup.RightTranslation K`: the group `G` as a `K`-space under `h • g = g h⁻¹`.
-* `TauCeti.BalancedProduct.liftRightTranslation`: the map `[g, z] ↦ g • ι z`.
-* `TauCeti.BalancedProduct.zeroSectionRightTranslation`: the zero section `g K ↦ [g, z₀]` at a
-  `K`-fixed point `z₀`.
-* `TauCeti.BalancedProduct.liftProjRightTranslation`: the map `[g, z] ↦ (g • ι z, g K)` to
-  `M × G ⧸ K`.
+* {forward}`Subgroup.RightTranslation` of $`K`: the group $`G` as a $`K`-space under
+  $`h \cdot g = g h^{-1}`.
+* {forward}`TauCeti.BalancedProduct.liftRightTranslation`: the map
+  $`[g, z] \mapsto g \cdot \iota z`.
+* {forward}`TauCeti.BalancedProduct.zeroSectionRightTranslation`: the zero section
+  $`g K \mapsto [g, z_0]` at a $`K`-fixed point $`z_0`.
+* {forward}`TauCeti.BalancedProduct.liftProjRightTranslation`: the map
+  $`[g, z] \mapsto (g \cdot \iota z, g K)` to $`M \times G / K`.
 
 ## Main results
 
-* `TauCeti.BalancedProduct.mk_toRightTranslation_eq_mk_toRightTranslation_iff`: when two classes
-  agree.
-* `TauCeti.BalancedProduct.stabilizer_mk_toRightTranslation`: the stabilizer of `[g, z]` in `G`
-  is `g K_z g⁻¹`, which is `K_z` when `G` is commutative
-  (`TauCeti.BalancedProduct.stabilizer_mk_toRightTranslation_of_isMulCommutative`).
-* `TauCeti.BalancedProduct.orbitProj_eq_orbitProj_iff`,
-  `TauCeti.BalancedProduct.orbitRelQuotientEquivRightTranslation`: the fibres of the projection
-  onto `Z ⧸ K` are the `G`-orbits.
-* `TauCeti.BalancedProduct.orbitRelQuotientHomeomorphRightTranslation`: for topological `G` and
-  `Z`, the orbit space of `G` on `G ×_K Z` is homeomorphic to `Z ⧸ K`.
-* `TauCeti.BalancedProduct.proj_zeroSectionRightTranslation`,
-  `TauCeti.BalancedProduct.range_zeroSectionRightTranslation`: the zero section is a section of
-  the projection onto `G ⧸ K`, with image the `G`-orbit of `[1, z₀]`.
-* `TauCeti.BalancedProduct.eq_liftRightTranslation`,
-  `TauCeti.BalancedProduct.liftEquivRightTranslation`: `G`-equivariant maps out of `G ×_K Z`
-  correspond to `K`-equivariant maps out of `Z`.
-* `TauCeti.BalancedProduct.liftProjRightTranslation_injective`,
-  `TauCeti.BalancedProduct.mem_range_liftProjRightTranslation_iff`: for injective `ι`, the map
-  `[g, z] ↦ (g • ι z, g K)` is a bijection onto the pairs `(m, g K)` with `g⁻¹ • m` in the image of
-  `ι`.
-* `TauCeti.BalancedProduct.stabilizer_eq_map_subtype_stabilizer`: if `[g, z] ↦ g • ι z` is
-  injective on the classes `[g, z]` with `z ∈ W`, the stabilizer of `ι z` in `G` is that of `z` in
-  `K` for `z ∈ W`.
-* `TauCeti.BalancedProduct.isOpenQuotientMap_mk_toRightTranslation`: `(g, z) ↦ [g, z]` is an open
-  quotient map, so `G ×_K V` is open for every open `V ⊆ Z`
-  (`TauCeti.BalancedProduct.isOpen_setOf_exists_mk_toRightTranslation`).
-* `TauCeti.BalancedProduct.instContinuousSMulRightTranslation`,
-  `TauCeti.BalancedProduct.instProperSMulRightTranslation`: `G` acts continuously on `G ×_K Z`,
-  and properly when `K` acts properly on `Z`.
-* `TauCeti.BalancedProduct.instT2SpaceRightTranslation`,
-  `TauCeti.BalancedProduct.instSecondCountableTopologyRightTranslation`: `G ×_K Z` is Hausdorff
-  for closed `K` and Hausdorff `Z`, and second countable when `G` and `Z` are.
+* {forward}`TauCeti.BalancedProduct.mk_toRightTranslation_eq_mk_toRightTranslation_iff`: when two
+  classes agree.
+* {forward}`TauCeti.BalancedProduct.stabilizer_mk_toRightTranslation`: the stabilizer of $`[g, z]`
+  in $`G` is $`g K_z g^{-1}`, which is $`K_z` when $`G` is commutative
+  ({forward}`TauCeti.BalancedProduct.stabilizer_mk_toRightTranslation_of_isMulCommutative`).
+* {forward}`TauCeti.BalancedProduct.orbitProj_eq_orbitProj_iff`,
+  {forward}`TauCeti.BalancedProduct.orbitRelQuotientEquivRightTranslation`: the fibres of the
+  projection onto $`Z / K` are the $`G`-orbits.
+* {forward}`TauCeti.BalancedProduct.orbitRelQuotientHomeomorphRightTranslation`: for topological
+  $`G` and $`Z`, the orbit space of $`G` on $`G \times_K Z` is homeomorphic to $`Z / K`.
+* {forward}`TauCeti.BalancedProduct.proj_zeroSectionRightTranslation`,
+  {forward}`TauCeti.BalancedProduct.range_zeroSectionRightTranslation`: the zero section is a
+  section of the projection onto $`G / K`, with image the $`G`-orbit of $`[1, z_0]`.
+* {forward}`TauCeti.BalancedProduct.eq_liftRightTranslation`,
+  {forward}`TauCeti.BalancedProduct.liftEquivRightTranslation`: $`G`-equivariant maps out of
+  $`G \times_K Z` correspond to $`K`-equivariant maps out of $`Z`.
+* {forward}`TauCeti.BalancedProduct.liftProjRightTranslation_injective`,
+  {forward}`TauCeti.BalancedProduct.mem_range_liftProjRightTranslation_iff`: for injective $`\iota`,
+  the map $`[g, z] \mapsto (g \cdot \iota z, g K)` is a bijection onto the pairs $`(m, g K)` with
+  $`g^{-1} \cdot m` in the image of $`\iota`.
+* {forward}`TauCeti.BalancedProduct.stabilizer_eq_map_subtype_stabilizer`: if
+  $`[g, z] \mapsto g \cdot \iota z` is injective on the classes $`[g, z]` with $`z \in W`, the
+  stabilizer of $`\iota z` in $`G` is that of $`z` in $`K` for $`z \in W`.
+* {forward}`TauCeti.BalancedProduct.isOpenQuotientMap_mk_toRightTranslation`:
+  $`(g, z) \mapsto [g, z]` is an open quotient map, so $`G \times_K V` is open for every open
+  $`V \subseteq Z` ({forward}`TauCeti.BalancedProduct.isOpen_setOf_exists_mk_toRightTranslation`).
+* {forward}`TauCeti.BalancedProduct.instContinuousSMulRightTranslation`,
+  {forward}`TauCeti.BalancedProduct.instProperSMulRightTranslation`: $`G` acts continuously on
+  $`G \times_K Z`, and properly when $`K` acts properly on $`Z`.
+* {forward}`TauCeti.BalancedProduct.instT2SpaceRightTranslation`,
+  {forward}`TauCeti.BalancedProduct.instSecondCountableTopologyRightTranslation`: $`G \times_K Z` is
+  Hausdorff for closed $`K` and Hausdorff $`Z`, and second countable when $`G` and $`Z` are.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press, 1972,
-  Section II.2 (twisted products `G ×_K A`).
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press, 1972,
+  Section II.2 (twisted products $`G \times_K A`).
 -/
 
 public section
 
-/-! ### `G` as a `K`-space under right translation -/
+/-! ### $`G` as a $`K`-space under right translation -/
 
 namespace Subgroup
 
-/-- The group `G` regarded as a space acted on by a subgroup `K` through right translation,
-`h • g = g h⁻¹`. The balanced product of this `K`-space with a `K`-space `Z` is `G ×_K Z`. -/
+/-- The group {lean}`G` regarded as a space acted on by a subgroup $`K` through right translation,
+$`h \cdot g = g h^{-1}`. The balanced product of this $`K`-space with a $`K`-space $`Z` is
+$`G \times_K Z`. -/
 @[expose] def RightTranslation {G : Type*} [Group G] (_K : Subgroup G) : Type _ := G
 
 variable {G : Type*} [Group G] (K : Subgroup G)
 
-/-- The identification of `G` with the `K`-space `Subgroup.RightTranslation K`. -/
+/-- The identification of {lean}`G` with the {lean}`K`-space {lean}`Subgroup.RightTranslation K`. -/
 @[expose] def toRightTranslation : G ≃ K.RightTranslation :=
   Equiv.refl _
 
@@ -125,7 +134,7 @@ variable {K}
 instance : SMul K K.RightTranslation where
   smul h x := K.toRightTranslation ((K.toRightTranslation.symm x) * (h : G)⁻¹)
 
-/-- An element `h` of `K` acts on `G` by right translation by `h⁻¹`. -/
+/-- An element {lean}`h` of {lean}`K` acts on {lean}`G` by right translation by $`h^{-1}`. -/
 @[simp]
 theorem smul_toRightTranslation (h : K) (g : G) :
     h • K.toRightTranslation g = K.toRightTranslation (g * (h : G)⁻¹) :=
@@ -139,7 +148,7 @@ theorem toRightTranslation_symm_smul (h : K) (x : K.RightTranslation) :
 instance : Inhabited K.RightTranslation :=
   ⟨K.toRightTranslation 1⟩
 
-/-- `K` acts on `G` by `h • g = g h⁻¹`. -/
+/-- {lean}`K` acts on {lean}`G` by $`h \cdot g = g h^{-1}`. -/
 instance : MulAction K K.RightTranslation where
   one_smul x := K.toRightTranslation.symm.injective (by simp)
   mul_smul h h' x := K.toRightTranslation.symm.injective (by simp [mul_assoc])
@@ -153,7 +162,8 @@ instance : IsCancelSMul K K.RightTranslation where
     exact Subtype.ext h1
 
 variable (K) in
-/-- The coset map `g ↦ g K`, read on the `K`-space `Subgroup.RightTranslation K`. -/
+/-- The coset map $`g \mapsto g K`, read on the {lean}`K`-space {lean}`Subgroup.RightTranslation K`.
+-/
 def quotientMk (x : K.RightTranslation) : G ⧸ K :=
   (K.toRightTranslation.symm x : G)
 
@@ -162,8 +172,8 @@ theorem quotientMk_toRightTranslation (g : G) :
     quotientMk K (K.toRightTranslation g) = (g : G ⧸ K) :=
   (rfl)
 
-/-- The coset map `g ↦ g K` is invariant under right translation by `K`, so it induces the
-projection `TauCeti.BalancedProduct.proj` of a balanced product onto `G ⧸ K`. -/
+/-- The coset map $`g \mapsto g K` is invariant under right translation by {lean}`K`, so it induces
+the projection {name}`TauCeti.BalancedProduct.proj` of a balanced product onto $`G / K`. -/
 theorem quotientMk_smul (h : K) (x : K.RightTranslation) : quotientMk K (h • x) = quotientMk K x :=
   QuotientGroup.mk_mul_of_mem _ (inv_mem h.property)
 
@@ -192,8 +202,9 @@ instance : ContinuousSMul K K.RightTranslation where
     continuous_toRightTranslation.comp ((continuous_toRightTranslation_symm.comp
       continuous_snd).mul (continuous_subtypeVal.comp continuous_fst).inv)
 
-/-- **Right translation by a closed subgroup is proper.** It is the restriction of Mathlib's
-proper action of `Gᵐᵒᵖ` on `G` by right translation along the closed embedding `h ↦ op h⁻¹`. -/
+/-- *Right translation by a closed subgroup is proper.* It is the restriction of Mathlib's proper
+action of $`G^{mop}` on {lean}`G` by right translation along the closed embedding
+$`h \mapsto op h^{-1}`. -/
 instance [IsClosed (K : Set G)] : ProperSMul K K.RightTranslation :=
   letI : MulAction Gᵐᵒᵖ K.RightTranslation := inferInstanceAs (MulAction Gᵐᵒᵖ G)
   haveI : ProperSMul Gᵐᵒᵖ K.RightTranslation := inferInstanceAs (ProperSMul Gᵐᵒᵖ G)
@@ -211,30 +222,30 @@ namespace TauCeti.BalancedProduct
 
 variable {G : Type*} [Group G] {K : Subgroup G} {Z : Type*} [MulAction K Z]
 
-/-! ### Classes `[g, z]` -/
+/-! ### Classes $`[g, z]` -/
 
-/-- Two classes `[g, z]` and `[g', z']` of `G ×_K Z` agree exactly when `g = g' h⁻¹` and
-`z = h • z'` for some `h ∈ K`. -/
+/-- Two classes $`[g, z]` and $`[g', z']` of $`G \times_K Z` agree exactly when $`g = g' h^{-1}` and
+$`z = h \cdot z'` for some $`h \in K`. -/
 theorem mk_toRightTranslation_eq_mk_toRightTranslation_iff {g g' : G} {z z' : Z} :
     mk K (K.toRightTranslation g) z = mk K (K.toRightTranslation g') z' ↔
       ∃ h : K, g' * (h : G)⁻¹ = g ∧ h • z' = z := by
   simp [mk_eq_mk_iff]
 
-/-- **The balancing relation** `[g h, z] = [g, h • z]` of `G ×_K Z`. -/
+/-- *The balancing relation* $`[g h, z] = [g, h \cdot z]` of $`G \times_K Z`. -/
 theorem mk_toRightTranslation_mul (g : G) (h : K) (z : Z) :
     mk K (K.toRightTranslation (g * h)) z = mk K (K.toRightTranslation g) (h • z) := by
   have h₁ := mk_smul_left (E := K.RightTranslation) h (K.toRightTranslation (g * h)) (h • z)
   rw [Subgroup.RightTranslation.smul_toRightTranslation, mul_inv_cancel_right, inv_smul_smul] at h₁
   exact h₁.symm
 
-/-- The quotient class of `x : K.RightTranslation × Z` is the class `[g, z]` with `g` the
-underlying element of `x.1` in `G`. -/
+/-- The quotient class of {lean}`x : K.RightTranslation × Z` is the class $`[g, z]` with $`g` the
+underlying element of {lean}`x.1` in {lean}`G`. -/
 theorem quotientMk_eq_mk_toRightTranslation (x : K.RightTranslation × Z) :
     Quotient.mk (MulAction.orbitRel K (K.RightTranslation × Z)) x =
       mk K (K.toRightTranslation (K.toRightTranslation.symm x.1)) x.2 := by
   rw [Equiv.apply_symm_apply]
 
-/-- Every point of `G ×_K Z` is a class `[g, z]`. -/
+/-- Every point of $`G \times_K Z` is a class $`[g, z]`. -/
 @[elab_as_elim]
 theorem induction_on_toRightTranslation {p : BalancedProduct K K.RightTranslation Z → Prop}
     (y : BalancedProduct K K.RightTranslation Z)
@@ -242,39 +253,40 @@ theorem induction_on_toRightTranslation {p : BalancedProduct K K.RightTranslatio
   induction y using Quotient.inductionOn with
   | h x => simpa using h (K.toRightTranslation.symm x.1) x.2
 
-/-! ### The action of `G` -/
+/-! ### The action of $`G` -/
 
 instance : SMul G (BalancedProduct K K.RightTranslation Z) where
   smul k := Quotient.map
     (fun x ↦ (K.toRightTranslation (k * K.toRightTranslation.symm x.1), x.2)) fun _ _ ⟨h, hh⟩ ↦
       ⟨h, by simp [← hh, mul_assoc]⟩
 
-/-- An element `k` of `G` acts on `G ×_K Z` by `[g, z] ↦ [k g, z]`. -/
+/-- An element {lean}`k` of {lean}`G` acts on $`G \times_K Z` by $`[g, z] \mapsto [k g, z]`. -/
 @[simp]
 theorem smul_mk_toRightTranslation (k g : G) (z : Z) :
     k • mk K (K.toRightTranslation g) z = mk K (K.toRightTranslation (k * g)) z :=
   (rfl)
 
-/-- `G` acts on `G ×_K Z` by left multiplication on the first factor. -/
+/-- {lean}`G` acts on $`G \times_K Z` by left multiplication on the first factor. -/
 instance : MulAction G (BalancedProduct K K.RightTranslation Z) where
   one_smul y := y.induction_on_toRightTranslation fun g z ↦ by simp
   mul_smul k k' y := y.induction_on_toRightTranslation fun g z ↦ by simp [mul_assoc]
 
-/-- The inclusion `z ↦ [1, z]` of `Z` into `G ×_K Z` is `K`-equivariant. -/
+/-- The inclusion $`z \mapsto [1, z]` of {lean}`Z` into $`G \times_K Z` is {lean}`K`-equivariant. -/
 theorem mk_toRightTranslation_one_smul (h : K) (z : Z) :
     mk K (K.toRightTranslation 1) (h • z) = (h : G) • mk K (K.toRightTranslation 1) z := by
   rw [smul_mk_toRightTranslation, mul_one, ← one_mul (h : G), mk_toRightTranslation_mul]
 
-/-- **The action of `K` on `G ×_K Z` lifts to conjugation.** For `k ∈ K`, translating `[g, z]` by
-`k` gives `[k g k⁻¹, k • z]`. -/
+/-- *The action of {lean}`K` on $`G \times_K Z` lifts to conjugation.* For $`k \in K`, translating
+$`[g, z]` by {lean}`k` gives $`[k g k^{-1}, k \cdot z]`. -/
 theorem val_smul_mk_toRightTranslation (k : K) (g : G) (z : Z) :
     (k : G) • mk K (K.toRightTranslation g) z =
       mk K (K.toRightTranslation ((k : G) * g * (k : G)⁻¹)) (k • z) := by
   rw [smul_mk_toRightTranslation, mk_smul_right, Subgroup.RightTranslation.smul_toRightTranslation]
   simp [mul_assoc]
 
-/-- **`G` acts freely on `G ×_K Z` when `K` acts freely on `Z`.** If `k • [g, z] = [g, z]`, then
-`k g = g h⁻¹` and `h • z = z` for some `h ∈ K`, so `h = 1` and `k = 1`. -/
+/-- *{lean}`G` acts freely on $`G \times_K Z` when {lean}`K` acts freely on {lean}`Z`.* If
+$`k \cdot [g, z] = [g, z]`, then $`k g = g h^{-1}` and $`h \cdot z = z` for some $`h \in K`, so
+$`h = 1` and $`k = 1`. -/
 instance [IsCancelSMul K Z] : IsCancelSMul G (BalancedProduct K K.RightTranslation Z) where
   left_cancel' k _ _ hxy := smul_left_cancel k hxy
   right_cancel' k k' y hy := by
@@ -288,8 +300,8 @@ instance [IsCancelSMul K Z] : IsCancelSMul G (BalancedProduct K K.RightTranslati
       simpa using hg.symm
 
 open _root_.MulAction in
-/-- **Stabilizers in `G ×_K Z`.** The stabilizer of `[g, z]` in `G` is the conjugate by `g` of the
-stabilizer of `z` in `K`: `G_[g, z] = g K_z g⁻¹`. -/
+/-- *Stabilizers in $`G \times_K Z`.* The stabilizer of $`[g, z]` in {lean}`G` is the conjugate by
+{lean}`g` of the stabilizer of {lean}`z` in {lean}`K`: $`G_{[g, z]} = g K_z g^{-1}`. -/
 theorem stabilizer_mk_toRightTranslation (g : G) (z : Z) :
     stabilizer G (mk K (K.toRightTranslation g) z) =
       ((stabilizer K z).map K.subtype).map (MulAut.conj g).toMonoidHom := by
@@ -305,8 +317,9 @@ theorem stabilizer_mk_toRightTranslation (g : G) (z : Z) :
   rw [← h1, ← stabilizer_smul_eq_stabilizer_map_conj, smul_mk_toRightTranslation, mul_one]
 
 open _root_.MulAction in
-/-- **Stabilizers in `G ×_K Z` for a commutative group.** If `G` is commutative, conjugation is
-trivial, so the stabilizer of `[g, z]` in `G` is the stabilizer `K_z` of `z` in `K`. -/
+/-- *Stabilizers in $`G \times_K Z` for a commutative group.* If {lean}`G` is commutative,
+conjugation is trivial, so the stabilizer of $`[g, z]` in {lean}`G` is the stabilizer $`K_z` of
+{lean}`z` in {lean}`K`. -/
 theorem stabilizer_mk_toRightTranslation_of_isMulCommutative [IsMulCommutative G] (g : G)
     (z : Z) :
     stabilizer G (mk K (K.toRightTranslation g) z) = (stabilizer K z).map K.subtype := by
@@ -315,9 +328,10 @@ theorem stabilizer_mk_toRightTranslation_of_isMulCommutative [IsMulCommutative G
     simp [mul_comm' g h]
   rw [stabilizer_mk_toRightTranslation, hconj, Subgroup.map_id]
 
-/-! ### The projection onto `G ⧸ K` -/
+/-! ### The projection onto $`G / K` -/
 
-/-- The projection `[g, z] ↦ g K` of `G ×_K Z` onto `G ⧸ K` is `G`-equivariant. -/
+/-- The projection $`[g, z] \mapsto g K` of $`G \times_K Z` onto $`G / K` is {lean}`G`-equivariant.
+-/
 @[simp]
 theorem proj_smul_rightTranslation (k : G) (y : BalancedProduct K K.RightTranslation Z) :
     proj Z Subgroup.RightTranslation.quotientMk_smul (k • y) =
@@ -330,35 +344,36 @@ section ZeroSection
 
 variable {z₀ : Z} (hz₀ : z₀ ∈ MulAction.fixedPoints K Z)
 
-/-- The zero section `g K ↦ [g, z₀]` of the projection of `G ×_K Z` onto `G ⧸ K`, for a point
-`z₀` of `Z` fixed by `K`. It is the orbit map `g ↦ g • [1, z₀]`, which descends to `G ⧸ K` because
-`K` stabilizes `[1, z₀]`: `h • [1, z₀] = [1, h • z₀] = [1, z₀]` for `h ∈ K`. -/
+/-- The zero section $`g K \mapsto [g, z_0]` of the projection of $`G \times_K Z` onto $`G / K`, for
+a point {lean}`z₀` of {lean}`Z` fixed by {lean}`K`. It is the orbit map
+$`g \mapsto g \cdot [1, z_0]`, which descends to $`G / K` because {lean}`K` stabilizes $`[1, z_0]`:
+$`h \cdot [1, z_0] = [1, h \cdot z_0] = [1, z_0]` for $`h \in K`. -/
 def zeroSectionRightTranslation : G ⧸ K → BalancedProduct K K.RightTranslation Z :=
   MulAction.ofQuotientStabilizer G (mk K (K.toRightTranslation 1) z₀) ∘
     Subgroup.quotientMapOfLE fun h hh ↦ by
       simpa [hz₀ ⟨h, hh⟩] using (mk_toRightTranslation_one_smul ⟨h, hh⟩ z₀).symm
 
-/-- The zero section sends `g K` to `[g, z₀]`. -/
+/-- The zero section sends $`g K` to $`[g, z_0]`. -/
 @[simp]
 theorem zeroSectionRightTranslation_mk (g : G) :
     zeroSectionRightTranslation hz₀ (g : G ⧸ K) = mk K (K.toRightTranslation g) z₀ := by
   simp [zeroSectionRightTranslation]
 
-/-- The zero section is a section of the projection onto `G ⧸ K`. -/
+/-- The zero section is a section of the projection onto $`G / K`. -/
 @[simp]
 theorem proj_zeroSectionRightTranslation (x : G ⧸ K) :
     proj Z Subgroup.RightTranslation.quotientMk_smul (zeroSectionRightTranslation hz₀ x) = x := by
   induction x using QuotientGroup.induction_on with
   | H g => simp [proj_mk]
 
-/-- The zero section is `G`-equivariant. -/
+/-- The zero section is {lean}`G`-equivariant. -/
 @[simp]
 theorem zeroSectionRightTranslation_smul (k : G) (x : G ⧸ K) :
     zeroSectionRightTranslation hz₀ (k • x) = k • zeroSectionRightTranslation hz₀ x := by
   induction x using QuotientGroup.induction_on with
   | H g => simp
 
-/-- **The image of the zero section is the `G`-orbit of `[1, z₀]`.** -/
+/-- *The image of the zero section is the {lean}`G`-orbit of $`[1, z_0]`.* -/
 theorem range_zeroSectionRightTranslation :
     Set.range (zeroSectionRightTranslation hz₀) =
       MulAction.orbit G (mk K (K.toRightTranslation 1) z₀) := by
@@ -367,15 +382,15 @@ theorem range_zeroSectionRightTranslation :
 
 end ZeroSection
 
-/-! ### The action map to a `G`-space -/
+/-! ### The action map to a $`G`-space -/
 
 section Lift
 
 variable {M : Type*} [MulAction G M] (ι : Z →ₑ[((↑) : K → G)] M)
 
-/-- The map `[g, z] ↦ g • ι z` from `G ×_K Z` to a `G`-space `M`, for a `K`-equivariant map
-`ι : Z → M`. It is the unique `G`-equivariant map sending `[1, z]` to `ι z`
-(`TauCeti.BalancedProduct.eq_liftRightTranslation`). -/
+/-- The map $`[g, z] \mapsto g \cdot \iota z` from $`G \times_K Z` to a {lean}`G`-space {lean}`M`,
+for a {lean}`K`-equivariant map $`\iota : Z \to M`. It is the unique {lean}`G`-equivariant map
+sending $`[1, z]` to $`\iota z` ({forward}`TauCeti.BalancedProduct.eq_liftRightTranslation`). -/
 def liftRightTranslation : BalancedProduct K K.RightTranslation Z → M :=
   Quotient.lift (fun x ↦ K.toRightTranslation.symm x.1 • ι x.2) fun _ _ ⟨h, hh⟩ ↦ by
     simp [← hh, map_smulₛₗ, mul_smul]
@@ -389,21 +404,25 @@ theorem liftRightTranslation_mk_one (z : Z) :
     liftRightTranslation ι (mk K (K.toRightTranslation 1) z) = ι z := by
   simp
 
-/-- On representatives `(g, z)` of `G ×_K Z`, the action map is `(g, z) ↦ g • ι z`. -/
+/-- On representatives $`(g, z)` of $`G \times_K Z`, the action map is
+$`(g, z) \mapsto g \cdot \iota z`.
+-/
 theorem liftRightTranslation_comp_quotientMk :
     liftRightTranslation ι ∘ Quotient.mk (MulAction.orbitRel K (K.RightTranslation × Z)) =
       fun x ↦ K.toRightTranslation.symm x.1 • ι x.2 :=
   funext fun x ↦ by
     rw [Function.comp_apply, quotientMk_eq_mk_toRightTranslation, liftRightTranslation_mk]
 
-/-- The action map is `G`-equivariant. -/
+/-- The action map is {lean}`G`-equivariant. -/
 @[simp]
 theorem liftRightTranslation_smul (k : G) (y : BalancedProduct K K.RightTranslation Z) :
     liftRightTranslation ι (k • y) = k • liftRightTranslation ι y :=
   y.induction_on_toRightTranslation fun g z ↦ by simp [mul_smul]
 
-/-- **The universal property of the balanced product.** A `G`-equivariant map from `G ×_K Z`
-which sends `[1, z]` to `ι z` for every `z` is the action map `liftRightTranslation ι`. -/
+/-- *The universal property of the balanced product.* A {lean}`G`-equivariant map from
+$`G \times_K Z` which sends $`[1, z]` to $`\iota z` for every $`z` is the action map
+{lean}`liftRightTranslation ι`.
+-/
 theorem eq_liftRightTranslation {f : BalancedProduct K K.RightTranslation Z → M}
     (hf : ∀ (k : G) y, f (k • y) = k • f y) (hι : ∀ z, f (mk K (K.toRightTranslation 1) z) = ι z) :
     f = liftRightTranslation ι := by
@@ -412,10 +431,10 @@ theorem eq_liftRightTranslation {f : BalancedProduct K K.RightTranslation Z → 
   | h g z => rw [liftRightTranslation_mk, ← hι, ← hf, smul_mk_toRightTranslation, mul_one]
 
 variable (K Z M) in
-/-- **The universal property of the balanced product** as a bijection: `G`-equivariant maps
-`G ×_K Z → M` correspond to `K`-equivariant maps `Z → M`, through
-`TauCeti.BalancedProduct.liftRightTranslation` in one direction and restriction to `z ↦ [1, z]` in
-the other. -/
+/-- *The universal property of the balanced product* as a bijection: {lean}`G`-equivariant maps
+$`G \times_K Z \to M` correspond to {lean}`K`-equivariant maps $`Z \to M`, through
+{name}`TauCeti.BalancedProduct.liftRightTranslation` in one direction and restriction to
+$`z \mapsto [1, z]` in the other. -/
 def liftEquivRightTranslation :
     (Z →ₑ[((↑) : K → G)] M) ≃ (BalancedProduct K K.RightTranslation Z →[G] M) where
   toFun ι := ⟨liftRightTranslation ι, liftRightTranslation_smul ι⟩
@@ -439,12 +458,12 @@ theorem liftEquivRightTranslation_symm_apply_apply
     (liftEquivRightTranslation K Z M).symm f z = f (mk K (K.toRightTranslation 1) z) :=
   (rfl)
 
-/-- The map `[g, z] ↦ (g • ι z, g K)` from `G ×_K Z` to `M × G ⧸ K`, which pairs the action map
-`TauCeti.BalancedProduct.liftRightTranslation ι` with the projection onto `G ⧸ K`. It is
-`G`-equivariant, injective when `ι` is
-(`TauCeti.BalancedProduct.liftProjRightTranslation_injective`), and its image consists of the
-pairs `(m, g K)` with `g⁻¹ • m` in the image of `ι`
-(`TauCeti.BalancedProduct.mem_range_liftProjRightTranslation_iff`). -/
+/-- The map $`[g, z] \mapsto (g \cdot \iota z, g K)` from $`G \times_K Z` to $`M \times G / K`,
+which pairs the action map {lean}`TauCeti.BalancedProduct.liftRightTranslation ι` with the
+projection onto $`G / K`. It is {lean}`G`-equivariant, injective when {lean}`ι` is
+({forward}`TauCeti.BalancedProduct.liftProjRightTranslation_injective`), and its image consists of
+the pairs $`(m, g K)` with $`g^{-1} \cdot m` in the image of {lean}`ι`
+({forward}`TauCeti.BalancedProduct.mem_range_liftProjRightTranslation_iff`). -/
 def liftProjRightTranslation (y : BalancedProduct K K.RightTranslation Z) : M × G ⧸ K :=
   (liftRightTranslation ι y, proj Z Subgroup.RightTranslation.quotientMk_smul y)
 
@@ -464,15 +483,16 @@ theorem liftProjRightTranslation_mk (g : G) (z : Z) :
   rw [liftProjRightTranslation, liftRightTranslation_mk, proj_mk,
     Subgroup.RightTranslation.quotientMk_toRightTranslation]
 
-/-- The map `[g, z] ↦ (g • ι z, g K)` is `G`-equivariant for the diagonal action on
-`M × G ⧸ K`. -/
+/-- The map $`[g, z] \mapsto (g \cdot \iota z, g K)` is {lean}`G`-equivariant for the diagonal
+action on $`M \times G / K`. -/
 @[simp]
 theorem liftProjRightTranslation_smul (k : G) (y : BalancedProduct K K.RightTranslation Z) :
     liftProjRightTranslation ι (k • y) = k • liftProjRightTranslation ι y :=
   Prod.ext (liftRightTranslation_smul ι k y) (proj_smul_rightTranslation k y)
 
-/-- **The image of `[g, z] ↦ (g • ι z, g K)`.** A pair `(m, o)` of `M × G ⧸ K` lies in the image
-exactly when `g⁻¹ • m` lies in the image of `ι`, for any representative `g` of `o`. -/
+/-- *The image of $`[g, z] \mapsto (g \cdot \iota z, g K)`.* A pair $`(m, o)` of $`M \times G / K`
+lies in the image exactly when $`g^{-1} \cdot m` lies in the image of {lean}`ι`, for any
+representative {lean}`g` of $`o`. -/
 theorem mem_range_liftProjRightTranslation_iff {p : M × G ⧸ K} {g : G} (hg : (g : G ⧸ K) = p.2) :
     p ∈ Set.range (liftProjRightTranslation ι) ↔ g⁻¹ • p.1 ∈ Set.range ι := by
   constructor
@@ -488,8 +508,9 @@ theorem mem_range_liftProjRightTranslation_iff {p : M × G ⧸ K} {g : G} (hg : 
     refine ⟨mk K (K.toRightTranslation g) z, ?_⟩
     rw [liftProjRightTranslation_mk, hz, smul_inv_smul, hg]
 
-/-- **`[g, z] ↦ (g • ι z, g K)` is injective when `ι` is.** If `g K = g' K`, then `g' = g h` for
-some `h ∈ K`, and `g • ι z = g h • ι z'` forces `z = h • z'`, so `[g', z'] = [g, h • z'] = [g, z]`.
+/-- *$`[g, z] \mapsto (g \cdot \iota z, g K)` is injective when {lean}`ι` is.* If $`g K = g' K`,
+then $`g' = g h` for some $`h \in K`, and $`g \cdot \iota z = g h \cdot \iota z'` forces
+$`z = h \cdot z'`, so $`[g', z'] = [g, h \cdot z'] = [g, z]`.
 -/
 theorem liftProjRightTranslation_injective (hι : Function.Injective ι) :
     Function.Injective (liftProjRightTranslation ι) := by
@@ -507,10 +528,11 @@ theorem liftProjRightTranslation_injective (hι : Function.Injective ι) :
     rw [hg', mk_toRightTranslation_mul, hz]
 
 open _root_.MulAction in
-/-- **Stabilizers of points of a tube.** Let `ι : Z → M` be `K`-equivariant for a subgroup `K` of
-`G`, and let the action map `[g, z] ↦ g • ι z` be injective on the classes `[g, z]` with `z ∈ W`,
-as on the tube of the slice theorem. Then for `z ∈ W` the stabilizer of `ι z` in `G` is the
-stabilizer of `z` in `K`. -/
+/-- *Stabilizers of points of a tube.* Let $`\iota : Z \to M` be {lean}`K`-equivariant for a
+subgroup {lean}`K` of {lean}`G`, and let the action map $`[g, z] \mapsto g \cdot \iota z` be
+injective on the classes $`[g, z]` with $`z \in W`, as on the tube of the slice theorem. Then for
+$`z \in W` the stabilizer of {lean}`ι z` in {lean}`G` is the stabilizer of {lean}`z` in {lean}`K`.
+-/
 theorem stabilizer_eq_map_subtype_stabilizer {W : Set Z}
     (hinj : Set.InjOn (liftRightTranslation ι)
       {y | ∃ g, ∃ z ∈ W, y = mk K (K.toRightTranslation g) z})
@@ -526,16 +548,17 @@ theorem stabilizer_eq_map_subtype_stabilizer {W : Set Z}
 
 end Lift
 
-/-! ### The projection onto `Z ⧸ K` -/
+/-! ### The projection onto $`Z / K` -/
 
-/-- The projection onto `Z ⧸ K` is constant on the orbits of `G`. -/
+/-- The projection onto $`Z / K` is constant on the orbits of {lean}`G`. -/
 @[simp]
 theorem orbitProj_smul (k : G) (y : BalancedProduct K K.RightTranslation Z) :
     orbitProj (k • y) = orbitProj y :=
   y.induction_on_toRightTranslation fun g z ↦ by simp
 
-/-- **The fibres of the projection onto `Z ⧸ K` are the orbits of `G`.** Two points of `G ×_K Z`
-have the same image in `Z ⧸ K` exactly when they lie in the same `G`-orbit. -/
+/-- *The fibres of the projection onto $`Z / K` are the orbits of {lean}`G`.* Two points of
+$`G \times_K Z` have the same image in $`Z / K` exactly when they lie in the same {lean}`G`-orbit.
+-/
 theorem orbitProj_eq_orbitProj_iff {y y' : BalancedProduct K K.RightTranslation Z} :
     orbitProj y = orbitProj y' ↔ ∃ k : G, k • y = y' := by
   induction y using induction_on_toRightTranslation with
@@ -553,8 +576,9 @@ theorem orbitProj_eq_orbitProj_iff {y y' : BalancedProduct K K.RightTranslation 
       exact Quotient.sound ⟨h⁻¹, by rw [← hz]; exact inv_smul_smul h z⟩
 
 variable (K Z) in
-/-- **The orbit space of `G` on `G ×_K Z` is `Z ⧸ K`**: the projection `[g, z] ↦ [z]` induces a
-bijection from the `G`-orbits, with inverse `[z] ↦ G • [1, z]`. -/
+/-- *The orbit space of {lean}`G` on $`G \times_K Z` is $`Z / K`*: the projection
+$`[g, z] \mapsto [z]` induces a bijection from the {lean}`G`-orbits, with inverse
+$`[z] \mapsto G \cdot [1, z]`. -/
 def orbitRelQuotientEquivRightTranslation :
     MulAction.orbitRel.Quotient G (BalancedProduct K K.RightTranslation Z) ≃
       MulAction.orbitRel.Quotient K Z where
@@ -588,9 +612,10 @@ section OrbitSpace
 variable [TopologicalSpace G] [TopologicalSpace Z]
 
 variable (K Z) in
-/-- **The orbit space of `G` on `G ×_K Z` is homeomorphic to `Z ⧸ K`**, by `G • [g, z] ↦ [z]`, with
-inverse `[z] ↦ G • [1, z]`. This is `TauCeti.BalancedProduct.orbitRelQuotientEquivRightTranslation`
-as a homeomorphism of the quotient topologies. -/
+/-- *The orbit space of {lean}`G` on $`G \times_K Z` is homeomorphic to $`Z / K`*, by
+$`G \cdot [g, z] \mapsto [z]`, with inverse $`[z] \mapsto G \cdot [1, z]`. This is
+{name}`TauCeti.BalancedProduct.orbitRelQuotientEquivRightTranslation` as a homeomorphism of the
+quotient topologies. -/
 def orbitRelQuotientHomeomorphRightTranslation :
     MulAction.orbitRel.Quotient G (BalancedProduct K K.RightTranslation Z) ≃ₜ
       MulAction.orbitRel.Quotient K Z where
@@ -621,7 +646,7 @@ theorem orbitRelQuotientHomeomorphRightTranslation_symm_mk (z : Z) :
 
 end OrbitSpace
 
-/-! ### Continuity and properness of the action of `G` -/
+/-! ### Continuity and properness of the action of $`G` -/
 
 section Topology
 
@@ -629,8 +654,8 @@ open Filter Topology
 
 variable [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace Z]
 
-/-- The map `(g, z) ↦ [g, z]` from `G × Z` onto `G ×_K Z` is an open quotient map when `K` acts
-on `Z` by homeomorphisms. -/
+/-- The map $`(g, z) \mapsto [g, z]` from $`G \times Z` onto $`G \times_K Z` is an open quotient map
+when {lean}`K` acts on {lean}`Z` by homeomorphisms. -/
 theorem isOpenQuotientMap_mk_toRightTranslation [ContinuousConstSMul K Z] :
     IsOpenQuotientMap fun p : G × Z ↦ mk K (K.toRightTranslation p.1) p.2 :=
   MulAction.isOpenQuotientMap_quotientMk.comp
@@ -639,8 +664,8 @@ theorem isOpenQuotientMap_mk_toRightTranslation [ContinuousConstSMul K Z] :
         continuous_invFun := Subgroup.RightTranslation.continuous_toRightTranslation_symm } :
       G ≃ₜ K.RightTranslation).prodCongr (Homeomorph.refl Z)).isOpenQuotientMap
 
-/-- The classes `[g, z]` with `z` in an open set `V` form an open subset `G ×_K V` of `G ×_K Z`,
-when `K` acts on `Z` by homeomorphisms. -/
+/-- The classes $`[g, z]` with $`z` in an open set {lean}`V` form an open subset $`G \times_K V` of
+$`G \times_K Z`, when {lean}`K` acts on {lean}`Z` by homeomorphisms. -/
 theorem isOpen_setOf_exists_mk_toRightTranslation [ContinuousConstSMul K Z] {V : Set Z}
     (hV : IsOpen V) :
     IsOpen {y : BalancedProduct K K.RightTranslation Z |
@@ -651,7 +676,9 @@ theorem isOpen_setOf_exists_mk_toRightTranslation [ContinuousConstSMul K Z] {V :
   ext y
   simp [eq_comm]
 
-/-- **`G` acts continuously on `G ×_K Z`** when `K` acts on `Z` by homeomorphisms. -/
+/-- *{lean}`G` acts continuously on $`G \times_K Z`* when {lean}`K` acts on {lean}`Z` by
+homeomorphisms.
+-/
 instance instContinuousSMulRightTranslation [ContinuousConstSMul K Z] :
     ContinuousSMul G (BalancedProduct K K.RightTranslation Z) where
   continuous_smul := by
@@ -666,8 +693,8 @@ instance instContinuousSMulRightTranslation [ContinuousConstSMul K Z] :
     rw [hcomp]
     exact hρ.continuous.comp (by fun_prop)
 
-/-- **`G` acts properly on `G ×_K Z` when `K` acts properly on `Z`.** No closedness of `K` in
-`G` is needed. -/
+/-- *{lean}`G` acts properly on $`G \times_K Z` when {lean}`K` acts properly on {lean}`Z`.* No
+closedness of {lean}`K` in {lean}`G` is needed. -/
 instance instProperSMulRightTranslation [ProperSMul K Z] :
     ProperSMul G (BalancedProduct K K.RightTranslation Z) := by
   -- Suppose that along an ultrafilter `(k • [g, z], [g, z])` converges to `([g₁, z₁], [g₂, z₂])`.
@@ -716,14 +743,15 @@ instance instProperSMulRightTranslation [ProperSMul K Z] :
     funext v
     simp [mul_assoc]
 
-/-- **`G ×_K Z` is Hausdorff** when `K` is closed and acts continuously on a Hausdorff space `Z`:
-it is the orbit space of the proper diagonal action of `K` on `G × Z`. -/
+/-- *$`G \times_K Z` is Hausdorff* when {lean}`K` is closed and acts continuously on a Hausdorff
+space {lean}`Z`: it is the orbit space of the proper diagonal action of {lean}`K` on $`G \times Z`.
+-/
 instance instT2SpaceRightTranslation [IsClosed (K : Set G)] [ContinuousSMul K Z] [T2Space Z] :
     T2Space (BalancedProduct K K.RightTranslation Z) :=
   t2Space_quotient_mulAction_of_properSMul
 
-/-- **`G ×_K Z` is second countable** when `G` and `Z` are and `K` acts on `Z` by
-homeomorphisms: it is the image of `G × Z` under an open quotient map. -/
+/-- *$`G \times_K Z` is second countable* when {lean}`G` and {lean}`Z` are and {lean}`K` acts on
+{lean}`Z` by homeomorphisms: it is the image of $`G \times Z` under an open quotient map. -/
 instance instSecondCountableTopologyRightTranslation [SecondCountableTopology G]
     [SecondCountableTopology Z] [ContinuousConstSMul K Z] :
     SecondCountableTopology (BalancedProduct K K.RightTranslation Z) :=

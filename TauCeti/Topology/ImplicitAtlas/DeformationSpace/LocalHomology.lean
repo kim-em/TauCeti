@@ -8,47 +8,52 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Closed
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Quadrant
 public import TauCeti.Topology.ImplicitAtlas.DeformationSpace.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology of deformation spaces
 
-Let `𝒜` be an implicit atlas with boundary (`TauCeti.ImplicitAtlasWithBoundary`) of virtual
-dimension `d` on `X`, and let `I ⊆ J ⊆ B` be finite sets of indices. The deformation space
-`D_(I,J,B)` (`TauCeti.ImplicitAtlas.Core.deformationSpace`) is locally a topological manifold with
-corners of dimension `d + m_B + |I|`, where `m_B = ∑_(α ∈ B) dim E_α`
-(`TauCeti.ImplicitAtlasWithBoundary.exists_homeomorph_deformationSpace`); near the boundary `∂X_J`
-the normal coordinate of the half-space is one more corner coordinate. This file proves that its
-local homology along compact sets vanishes above this dimension: for every compact
-`K ⊆ D_(I,J,B)`,
+Let $`\mathcal{A}` be an implicit atlas with boundary ({name}`TauCeti.ImplicitAtlasWithBoundary`) of
+virtual dimension $`d` on $`X`, and let $`I \subseteq J \subseteq B` be finite sets of indices. The
+deformation space $`D_{I,J,B}` ({name}`TauCeti.ImplicitAtlas.Core.deformationSpace`) is locally a
+topological manifold with corners of dimension $`d + m_B + |I|`, where
+$`m_B = \sum_{\alpha \in B} \dim E_{\alpha}`
+({name}`TauCeti.ImplicitAtlasWithBoundary.exists_homeomorph_deformationSpace`); near the boundary
+$`\partial X_J` the normal coordinate of the half-space is one more corner coordinate. This file
+proves that its local homology along compact sets vanishes above this dimension: for every compact
+$`K \subseteq D_{I,J,B}`,
 
-`Hₖ(D_(I,J,B), D_(I,J,B) ∖ K) = 0` for `k > d + m_B + |I|`
+$`H_k(D_{I,J,B}, D_{I,J,B} \setminus K) = 0` for $`k > d + m_B + |I|`
 
-(`TauCeti.ImplicitAtlasWithBoundary.isZero_localHomology_of_isCompact_deformationSpace`), with
-coefficients in a module. This is Hatcher's Lemma 3.27(b) for the corner charts of `D_(I,J,B)`, an
-application of `TauCeti.isZero_localHomology_of_homeomorph_quadrant` and, near the boundary, of
-`TauCeti.isZero_localHomology_of_homeomorph_prod_nnreal_quadrant`.
+({forward}`TauCeti.ImplicitAtlasWithBoundary.isZero_localHomology_of_isCompact_deformationSpace`),
+with coefficients in a module. This is Hatcher's Lemma 3.27(b) for the corner charts of
+$`D_{I,J,B}`, an application of {name}`TauCeti.isZero_localHomology_of_homeomorph_quadrant` and,
+near the boundary, of {name}`TauCeti.isZero_localHomology_of_homeomorph_prod_nnreal_quadrant`.
 
-Along closed subsets `Z ⊆ D_(I,J,B)`, compact or not, local homology vanishes two degrees above
-the dimension: `Hₖ(D_(I,J,B), D_(I,J,B) ∖ Z) = 0` for `k > d + m_B + |I| + 1`
-(`TauCeti.ImplicitAtlasWithBoundary.isZero_localHomology_of_isClosed_deformationSpace`), by
-`TauCeti.isZero_localHomology_of_isClosed`; when `d + m_B + |I|` is negative, `D_(I,J,B)` is
-empty (`TauCeti.ImplicitAtlasWithBoundary.isEmpty_deformationSpace_of_neg`). For an implicit atlas
-without boundary, the case of empty boundary, this is
-`TauCeti.ImplicitAtlas.isZero_localHomology_of_isClosed_deformationSpace`; it applies in
+Along closed subsets $`Z \subseteq D_{I,J,B}`, compact or not, local homology vanishes two degrees
+above the dimension: $`H_k(D_{I,J,B}, D_{I,J,B} \setminus Z) = 0` for $`k > d + m_B + |I| + 1`
+({forward}`TauCeti.ImplicitAtlasWithBoundary.isZero_localHomology_of_isClosed_deformationSpace`), by
+{name}`TauCeti.isZero_localHomology_of_isClosed`; when $`d + m_B + |I|` is negative, $`D_{I,J,B}` is
+empty ({name}`TauCeti.ImplicitAtlasWithBoundary.isEmpty_deformationSpace_of_neg`). For an implicit
+atlas without boundary, the case of empty boundary, this is
+{forward}`TauCeti.ImplicitAtlas.isZero_localHomology_of_isClosed_deformationSpace`; it applies in
 particular to the boundary atlas. This is the input for bounding from below the cohomology of the
-partial virtual complexes of the atlas (`TauCeti.ImplicitAtlas.Core.partialVirtualComplex`), the
-invariant relative chains of the pairs `(D_(I,J,B), D_(I,J,B) ∖ Z_K)` placed in cochain degrees
-`d + m_B - •`, whose supports `Z_K` are closed but in general not compact.
+partial virtual complexes of the atlas
+({name (scope := "TauCeti.Topology.ImplicitAtlas.PartialComplex.Basic")}`TauCeti.ImplicitAtlas.Core.partialVirtualComplex`),
+the invariant relative chains of the pairs $`(D_{I,J,B}, D_{I,J,B} \setminus Z_K)` placed in cochain
+degrees $`d + m_B - \cdot`, whose supports $`Z_K` are closed but in general not compact.
 
-Both bounds are stated for all finite sets `I`, not only `I ⊆ J`: indices of `I` outside `J` do
-not change the deformation space.
+Both bounds are stated for all finite sets $`I`, not only $`I \subseteq J`: indices of $`I` outside
+$`J` do not change the deformation space.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, Section 4.2 (deformation spaces
   are topological manifolds with corners) and Appendix A.6.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3, Lemma 3.27.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3, Lemma 3.27.
 -/
 
 public section
@@ -70,12 +75,13 @@ variable {A : Type u} [DecidableEq A] {Γ : A → Type u} [∀ α, Group (Γ α)
   {𝒜 : ImplicitAtlasWithBoundary Γ E ρ T act X bd d}
   {I J B : Finset A} {Λ : Type u} [Ring Λ] (N : ModuleCat.{u} Λ)
 
-/-- **Local homology of deformation spaces vanishes above their dimension** (Hatcher,
-Lemma 3.27(b), for the corner charts of Pardon, Section 4.2). For an implicit atlas with boundary,
-finite sets of indices `I` and `J ⊆ B` and a compact subset `K` of the deformation space
-`D_(I,J,B)`, the local homology `Hₖ(D_(I,J,B), D_(I,J,B) ∖ K)` with coefficients in a module
-vanishes in every degree `k > n`, for any `n ≥ d + m_B + |I|`. Near the boundary `∂X_J` the normal
-coordinate of the half-space model is one more corner coordinate of `D_(I,J,B)`. -/
+/-- *Local homology of deformation spaces vanishes above their dimension* (Hatcher, Lemma 3.27(b),
+for the corner charts of Pardon, Section 4.2). For an implicit atlas with boundary, finite sets of
+indices {lean}`I` and $`J \subseteq B` and a compact subset {lean}`K` of the deformation space
+$`D_{I,J,B}`, the local homology $`H_k(D_{I,J,B}, D_{I,J,B} \setminus K)` with coefficients in a
+module vanishes in every degree $`k > n`, for any $`n \ge d + m_B + |I|`. Near the boundary
+$`\partial X_J` the normal coordinate of the half-space model is one more corner coordinate of
+$`D_{I,J,B}`. -/
 theorem isZero_localHomology_of_isCompact_deformationSpace (hJB : J ⊆ B) {n : ℕ}
     (hn : d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ) + I.card ≤ n)
     {K : Set (𝒜.deformationSpace I hJB)} (hK : IsCompact K) {k : ℕ} (hk : n < k) :
@@ -113,12 +119,12 @@ theorem isZero_localHomology_of_isCompact_deformationSpace (hJB : J ⊆ B) {n : 
       isZero_localHomology_of_homeomorph_prod_nnreal_quadrant N rfl hU hO φ hLc hL
         (hdim.trans_lt hk)⟩
 
-/-- **Local homology of deformation spaces along closed sets vanishes two degrees above their
-dimension.** For an implicit atlas with boundary, finite sets of indices `I` and `J ⊆ B` and a
-closed subset `Z` of the deformation space `D_(I,J,B)`, compact or not, the local homology
-`Hₖ(D_(I,J,B), D_(I,J,B) ∖ Z)` with coefficients in a module vanishes in every degree
-`k > d + m_B + |I| + 1`. The supports `Z_K` of the partial virtual complexes are such closed,
-noncompact sets. -/
+/-- *Local homology of deformation spaces along closed sets vanishes two degrees above their
+dimension.* For an implicit atlas with boundary, finite sets of indices {lean}`I` and
+$`J \subseteq B` and a closed subset {lean}`Z` of the deformation space $`D_{I,J,B}`, compact or
+not, the local homology $`H_k(D_{I,J,B}, D_{I,J,B} \setminus Z)` with coefficients in a module
+vanishes in every degree $`k > d + m_B + |I| + 1`. The supports $`Z_K` of the partial virtual
+complexes are such closed, noncompact sets. -/
 theorem isZero_localHomology_of_isClosed_deformationSpace (hJB : J ⊆ B)
     {Z : Set (𝒜.deformationSpace I hJB)} (hZ : IsClosed Z) {k : ℕ}
     (hk : d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ) + I.card + 1 < k) :
@@ -143,10 +149,10 @@ variable {A : Type u} [DecidableEq A] {Γ : A → Type u} [∀ α, Group (Γ α)
   {X : Type u} [TopologicalSpace X] {d : ℤ} {𝒜 : ImplicitAtlas Γ E ρ T act X d}
   {I J B : Finset A} {Λ : Type u} [Ring Λ] (N : ModuleCat.{u} Λ)
 
-/-- **Local homology of deformation spaces along closed sets vanishes two degrees above their
-dimension**: for a closed subset `Z` of `D_(I,J,B)`, `Hₖ(D_(I,J,B), D_(I,J,B) ∖ Z)` vanishes for
-`k > d + m_B + |I| + 1`. This is the case of an implicit atlas with empty boundary of
-`TauCeti.ImplicitAtlasWithBoundary.isZero_localHomology_of_isClosed_deformationSpace`. -/
+/-- *Local homology of deformation spaces along closed sets vanishes two degrees above their
+dimension*: for a closed subset {lean}`Z` of $`D_{I,J,B}`, $`H_k(D_{I,J,B}, D_{I,J,B} \setminus Z)`
+vanishes for $`k > d + m_B + |I| + 1`. This is the case of an implicit atlas with empty boundary of
+{name}`TauCeti.ImplicitAtlasWithBoundary.isZero_localHomology_of_isClosed_deformationSpace`. -/
 theorem isZero_localHomology_of_isClosed_deformationSpace (hJB : J ⊆ B)
     {Z : Set (𝒜.deformationSpace I hJB)} (hZ : IsClosed Z) {k : ℕ}
     (hk : d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ) + I.card + 1 < k) :

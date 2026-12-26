@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Separation.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of joint limits
 
-Let `G i : X → Y` be a family of functions indexed by a filter `l`, and suppose that `G i t`
-tends to `g t₀` jointly as `i` tends along `l` and `t` tends to `t₀` within a set `s`, for every
-`t₀ ∈ s`. When `l` is nontrivial and `Y` is regular, the limit `g` is continuous on `s`
-(`TauCeti.continuousOn_of_tendsto_prod`), whether or not the `G i` are. Joint convergence is
-locally uniform convergence once the limit is known to be continuous, so this is the step that
-turns joint convergence into locally uniform convergence.
+Let $`G i : X \to Y` be a family of functions indexed by a filter $`l`, and suppose that $`G i t`
+tends to $`g t_0` jointly as $`i` tends along $`l` and $`t` tends to $`t_0` within a set $`s`, for
+every $`t_0 \in s`. When $`l` is nontrivial and $`Y` is regular, the limit $`g` is continuous on
+$`s` ({forward}`TauCeti.continuousOn_of_tendsto_prod`), whether or not the $`G i` are. Joint
+convergence is locally uniform convergence once the limit is known to be continuous, so this is the
+step that turns joint convergence into locally uniform convergence.
 -/
 
 public section
@@ -25,9 +28,9 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **A joint limit is continuous.** If `G i t` tends to `g t₀` as `i` tends along a nontrivial
-filter `l` and `t` tends to `t₀` within `s`, for every `t₀ ∈ s`, then `g` is continuous on `s`,
-for a regular target. No continuity of the `G i` is needed. -/
+/-- *A joint limit is continuous.* If $`G i t` tends to $`g t_0` as $`i` tends along a nontrivial
+filter {lean}`l` and $`t` tends to $`t_0` within {lean}`s`, for every $`t_0 \in s`, then {lean}`g`
+is continuous on {lean}`s`, for a regular target. No continuity of the $`G i` is needed. -/
 theorem continuousOn_of_tendsto_prod {ι X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [RegularSpace Y] {l : Filter ι} [l.NeBot] {G : ι → X → Y} {g : X → Y} {s : Set X}
     (hlim : ∀ t ∈ s, Tendsto (fun p : ι × X ↦ G p.1 p.2) (l ×ˢ 𝓝[s] t) (𝓝 (g t))) :

@@ -6,22 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.GenLoop.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Currying a loop direction of generalized loops
 
-Mathlib's generalized loops `Ω^ N X x` are the maps `I^N → X` sending the cube boundary to `x`.
-Reindexing the cube directions along `M ≃ N` is a homeomorphism `GenLoop.congr`, and Mathlib's
-`GenLoop.genLoopGenLoopEquiv` curries `Ω^ M (Ω^ N X x) const ≃ₜ Ω^ (M ⊕ N) X x`. This file
+Mathlib's generalized loops $`\Omega^N X x` are the maps $`I^N \to X` sending the cube boundary to
+$`x`. Reindexing the cube directions along $`M \simeq N` is a homeomorphism {name}`GenLoop.congr`,
+and Mathlib's {name}`GenLoop.genLoopGenLoopEquiv` curries
+$`\Omega^M (\Omega^N X x)\, \mathrm{const} \simeq_{t} \Omega^{M \oplus N} X x`. This file
 specializes the latter to a single extra direction, which is the path parameter of the loop space
-`Ω X x`: cube loops in the directions `M` of `Ω X x`, based at the constant loop, are cube loops of
-`X` in the directions `M ⊕ Fin 1`, and, for `Fin k`, in `k + 1` directions. These are statements
-about the topology of spaces of cube loops, and use no homotopy groups.
+$`\Omega X x`: cube loops in the directions $`M` of $`\Omega X x`, based at the constant loop, are
+cube loops of $`X` in the directions {forward_lean}`M ⊕ Fin 1`, and, for {forward_lean}`Fin k`, in
+$`k + 1` directions. These are statements about the topology of spaces of cube loops, and use no
+homotopy groups.
 
 ## Main declarations
 
-* `GenLoop.genLoopLoopSumHomeomorph`: `Ω^ M (Ω X x) (refl x) ≃ₜ Ω^ (M ⊕ Fin 1) X x`.
-* `GenLoop.genLoopLoopHomeomorph`: `Ω^ (Fin k) (Ω X x) (refl x) ≃ₜ Ω^ (Fin (k + 1)) X x`.
+* {forward}`GenLoop.genLoopLoopSumHomeomorph`:
+  $`\Omega^M (\Omega X x)\, \operatorname{refl}(x) \simeq_{t} \Omega^{M \oplus \operatorname{Fin} 1} X x`.
+* {forward}`GenLoop.genLoopLoopHomeomorph`:
+  $`\Omega^{\operatorname{Fin} k} (\Omega X x)\, \operatorname{refl}(x) \simeq_{t} \Omega^{\operatorname{Fin}(k + 1)} X x`.
 -/
 
 public section
@@ -52,8 +59,9 @@ theorem genLoopGenLoopEquiv_apply (p : Ω^ M (Ω^ N X x) _root_.GenLoop.const) (
 section Loop
 
 variable (x) in
-/-- Currying one extra cube direction: cube loops in the directions `M` of the loop space
-`Ω X x`, based at the constant loop, are cube loops of `X` in the directions `M ⊕ Fin 1`. -/
+/-- Currying one extra cube direction: cube loops in the directions {lean}`M` of the loop space
+{lean}`Ω X x`, based at the constant loop, are cube loops of {lean}`X` in the directions
+{lean}`M ⊕ Fin 1`. -/
 def genLoopLoopSumHomeomorph (M : Type*) :
     Ω^ M (Ω X x) (Path.refl x) ≃ₜ Ω^ (M ⊕ Fin 1) X x :=
   (Homeomorph.genLoopHomeomorph (homeomorphOfUnique (Fin 1)).symm
@@ -61,7 +69,7 @@ def genLoopLoopSumHomeomorph (M : Type*) :
     (genLoopGenLoopEquiv x)
 
 variable (x) in
-/-- The extra cube direction of `genLoopLoopSumHomeomorph` is the path parameter. -/
+/-- The extra cube direction of {name}`genLoopLoopSumHomeomorph` is the path parameter. -/
 @[simp]
 theorem genLoopLoopSumHomeomorph_apply (M : Type*) (p : Ω^ M (Ω X x) (Path.refl x))
     (t : I^(M ⊕ Fin 1)) :
@@ -70,8 +78,8 @@ theorem genLoopLoopSumHomeomorph_apply (M : Type*) (p : Ω^ M (Ω X x) (Path.ref
   simp
 
 variable (x) in
-/-- The homeomorphism `genLoopLoopSumHomeomorph` is based: it carries the constant cube loop to
-the constant cube loop. -/
+/-- The homeomorphism {name}`genLoopLoopSumHomeomorph` is based: it carries the constant cube loop
+to the constant cube loop. -/
 @[simp]
 theorem genLoopLoopSumHomeomorph_const (M : Type*) :
     genLoopLoopSumHomeomorph x M (const : Ω^ M (Ω X x) (Path.refl x)) = const := by
@@ -79,8 +87,8 @@ theorem genLoopLoopSumHomeomorph_const (M : Type*) :
   simp [genLoopLoopSumHomeomorph_apply]
 
 variable (x) in
-/-- The inverse of `genLoopLoopSumHomeomorph` also carries the constant cube loop to the constant
-cube loop. -/
+/-- The inverse of {name}`genLoopLoopSumHomeomorph` also carries the constant cube loop to the
+constant cube loop. -/
 @[simp]
 theorem genLoopLoopSumHomeomorph_symm_const (M : Type*) :
     (genLoopLoopSumHomeomorph x M).symm (const : Ω^ (M ⊕ Fin 1) X x) =
@@ -88,8 +96,8 @@ theorem genLoopLoopSumHomeomorph_symm_const (M : Type*) :
   (genLoopLoopSumHomeomorph x M).symm_apply_eq.2 (genLoopLoopSumHomeomorph_const x M).symm
 
 variable (x) in
-/-- The inverse of `genLoopLoopSumHomeomorph` evaluated at the cube coordinates `s` in the
-directions `M` and the path parameter `u`. -/
+/-- The inverse of {name}`genLoopLoopSumHomeomorph` evaluated at the cube coordinates {lean}`s` in
+the directions {lean}`M` and the path parameter {lean}`u`. -/
 @[simp]
 theorem genLoopLoopSumHomeomorph_symm_apply (M : Type*) (q : Ω^ (M ⊕ Fin 1) X x)
     (s : I^M) (u : I) :
@@ -99,9 +107,9 @@ theorem genLoopLoopSumHomeomorph_symm_apply (M : Type*) (q : Ω^ (M ⊕ Fin 1) X
   rw [Homeomorph.apply_symm_apply] at h
   simpa using h.symm
 
-/-- **Naturality of the currying homeomorphism**: `genLoopLoopSumHomeomorph` commutes with the maps
-induced on cube loops by a based continuous map `f : X → Y`, and by any map `F` of loop spaces
-that postcomposes loops with `f`, for any index type of cube directions. -/
+/-- *Naturality of the currying homeomorphism*: {name}`genLoopLoopSumHomeomorph` commutes with the
+maps induced on cube loops by a based continuous map $`f : X \to Y`, and by any map {lean}`F` of
+loop spaces that postcomposes loops with {lean}`f`, for any index type of cube directions. -/
 theorem _root_.ContinuousMap.genLoopLoopSumHomeomorph_map (f : C(X, Y)) (hf : f x = y)
     (F : C(Ω X x, Ω Y y)) (hFf : ∀ γ t, F γ t = f (γ t)) (M : Type*)
     (p : Ω^ M (Ω X x) (Path.refl x)) :
@@ -113,23 +121,24 @@ theorem _root_.ContinuousMap.genLoopLoopSumHomeomorph_map (f : C(X, Y)) (hf : f 
   exact (hFf _ _).trans (congrArg f (genLoopLoopSumHomeomorph_apply x M p t).symm)
 
 variable (x) in
-/-- Currying the last cube direction: cube loops in `k` directions of the loop space `Ω X x`,
-based at the constant loop, are cube loops of `X` in `k + 1` directions. This is
-`genLoopLoopSumHomeomorph` with the directions `Fin k ⊕ Fin 1` identified with `Fin (k + 1)`. -/
+/-- Currying the last cube direction: cube loops in {lean}`k` directions of the loop space
+{lean}`Ω X x`, based at the constant loop, are cube loops of {lean}`X` in $`k + 1` directions. This
+is {name}`genLoopLoopSumHomeomorph` with the directions {lean}`Fin k ⊕ Fin 1` identified with
+{lean}`Fin (k + 1)`. -/
 def genLoopLoopHomeomorph (k : ℕ) :
     Ω^ (Fin k) (Ω X x) (Path.refl x) ≃ₜ Ω^ (Fin (k + 1)) X x :=
   (genLoopLoopSumHomeomorph x (Fin k)).trans (congr x finSumFinEquiv)
 
 variable (x) in
-/-- `genLoopLoopHomeomorph` is `genLoopLoopSumHomeomorph` followed by the reindexing of the cube
-directions `Fin k ⊕ Fin 1 ≃ Fin (k + 1)`. -/
+/-- {name}`genLoopLoopHomeomorph` is {name}`genLoopLoopSumHomeomorph` followed by the reindexing of
+the cube directions {lean}`Fin k ⊕ Fin 1 ≃ Fin (k + 1)`. -/
 theorem genLoopLoopHomeomorph_apply_eq (k : ℕ) (p : Ω^ (Fin k) (Ω X x) (Path.refl x)) :
     genLoopLoopHomeomorph x k p =
       congr x finSumFinEquiv (genLoopLoopSumHomeomorph x _ p) := by
   rw [genLoopLoopHomeomorph, Homeomorph.trans_apply]
 
 variable (x) in
-/-- The last cube direction of `genLoopLoopHomeomorph` is the path parameter. -/
+/-- The last cube direction of {name}`genLoopLoopHomeomorph` is the path parameter. -/
 @[simp]
 theorem genLoopLoopHomeomorph_apply (k : ℕ) (p : Ω^ (Fin k) (Ω X x) (Path.refl x))
     (t : I^(Fin (k + 1))) :
@@ -142,7 +151,7 @@ theorem genLoopLoopHomeomorph_apply (k : ℕ) (p : Ω^ (Fin k) (Ω X x) (Path.re
   simp only [h']
 
 variable (x) in
-/-- The homeomorphism `genLoopLoopHomeomorph` is based: it carries the constant cube loop to
+/-- The homeomorphism {name}`genLoopLoopHomeomorph` is based: it carries the constant cube loop to
 the constant cube loop. -/
 @[simp]
 theorem genLoopLoopHomeomorph_const (k : ℕ) :
@@ -152,7 +161,7 @@ theorem genLoopLoopHomeomorph_const (k : ℕ) :
   simp [genLoopLoopHomeomorph_apply]
 
 variable (x) in
-/-- The inverse of `genLoopLoopHomeomorph` also carries the constant cube loop to the constant
+/-- The inverse of {name}`genLoopLoopHomeomorph` also carries the constant cube loop to the constant
 cube loop. -/
 @[simp]
 theorem genLoopLoopHomeomorph_symm_const (k : ℕ) :
@@ -161,8 +170,8 @@ theorem genLoopLoopHomeomorph_symm_const (k : ℕ) :
   (genLoopLoopHomeomorph x k).symm_apply_eq.2 (genLoopLoopHomeomorph_const x k).symm
 
 variable (x) in
-/-- The inverse of `genLoopLoopHomeomorph` evaluated at the first `k` coordinates `s` and the
-path parameter `u`. -/
+/-- The inverse of {name}`genLoopLoopHomeomorph` evaluated at the first {lean}`k` coordinates
+{lean}`s` and the path parameter {lean}`u`. -/
 @[simp]
 theorem genLoopLoopHomeomorph_symm_apply (k : ℕ) (q : Ω^ (Fin (k + 1)) X x)
     (s : I^(Fin k)) (u : I) :
@@ -179,8 +188,8 @@ section Transport
 
 variable [DecidableEq M] [DecidableEq N]
 
-/-- Reindexing carries a concatenation in the cube direction `i` to a concatenation in the
-direction `e i`. -/
+/-- Reindexing carries a concatenation in the cube direction {lean}`i` to a concatenation in the
+direction {lean}`e i`. -/
 @[simp]
 theorem congr_transAt (e : M ≃ N) (i : M) (p q : Ω^ M X x) :
     _root_.GenLoop.congr x e (_root_.GenLoop.transAt i p q) =
@@ -195,8 +204,8 @@ theorem congr_transAt (e : M ≃ N) (i : M) (p q : Ω^ M X x) :
     simp [Function.update_apply]
   split_ifs <;> rw [hupd]
 
-/-- Currying carries a concatenation in the cube direction `i` of the outer cube to a
-concatenation in the direction `Sum.inl i`. -/
+/-- Currying carries a concatenation in the cube direction {lean}`i` of the outer cube to a
+concatenation in the direction {lean}`Sum.inl i`. -/
 @[simp]
 theorem genLoopGenLoopEquiv_transAt (i : M) (p q : Ω^ M (Ω^ N X x) _root_.GenLoop.const) :
     _root_.GenLoop.genLoopGenLoopEquiv x (_root_.GenLoop.transAt i p q) =
@@ -218,8 +227,8 @@ theorem genLoopGenLoopEquiv_transAt (i : M) (p q : Ω^ M (Ω^ N X x) _root_.GenL
 
 end Transport
 
-/-- **Naturality of the currying homeomorphism** for `k` cube directions: the specialization of
-`ContinuousMap.genLoopLoopSumHomeomorph_map` to `Fin k`. -/
+/-- *Naturality of the currying homeomorphism* for {lean}`k` cube directions: the specialization of
+{name}`ContinuousMap.genLoopLoopSumHomeomorph_map` to {lean}`Fin k`. -/
 theorem _root_.ContinuousMap.genLoopLoopHomeomorph_map (f : C(X, Y)) (hf : f x = y)
     (F : C(Ω X x, Ω Y y)) (hFf : ∀ γ t, F γ t = f (γ t)) (k : ℕ)
     (p : Ω^ (Fin k) (Ω X x) (Path.refl x)) :

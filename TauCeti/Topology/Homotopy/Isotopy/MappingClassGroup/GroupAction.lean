@@ -8,27 +8,31 @@ module
 public import TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup.Ambient
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient isotopies along paths in a group acting on a space
 
-Let a group `G` with continuous inversion act continuously on a space `Y`. A path `γ` in `G` from
-`1` to `g` moves `Y` by the ambient isotopy `(t, y) ↦ γ t • y` (`TauCeti.AmbientIsotopy.ofPath`),
-whose level preserving total map has inverse `(t, y) ↦ (γ t)⁻¹ • y`. Its final homeomorphism is
-`y ↦ g • y`. So the action of every element of the identity path component of `G` is in `Homeo₀(Y)`
-(`TauCeti.smul_mem_ambientIsotopicToIdSubgroup`); for instance every rotation of the circle is
-ambient isotopic to the identity.
+Let a group $`G` with continuous inversion act continuously on a space $`Y`. A path $`\gamma` in
+$`G` from $`1` to $`g` moves $`Y` by the ambient isotopy $`(t, y) \mapsto \gamma t \cdot y`
+({forward}`TauCeti.AmbientIsotopy.ofPath`), whose level preserving total map has inverse
+$`(t, y) \mapsto (\gamma t)^{-1} \cdot y`. Its final homeomorphism is $`y \mapsto g \cdot y`. So the
+action of every element of the identity path component of $`G` is in $`\operatorname{Homeo}_0(Y)`
+({forward}`TauCeti.smul_mem_ambientIsotopicToIdSubgroup`); for instance every rotation of the circle
+is ambient isotopic to the identity.
 
 ## Main definitions
 
-* `TauCeti.AmbientIsotopy.ofPath`: the ambient isotopy moving `Y` along a path in `G`.
+* {forward}`TauCeti.AmbientIsotopy.ofPath`: the ambient isotopy moving $`Y` along a path in $`G`.
 
 ## Main results
 
-* `TauCeti.AmbientIsotopy.finalHomeomorph_ofPath`: its final homeomorphism is the action of the
-  end point.
-* `TauCeti.smul_mem_ambientIsotopicToIdSubgroup`: the action of an element joined to `1` is
-  ambient isotopic to the identity.
+* {forward}`TauCeti.AmbientIsotopy.finalHomeomorph_ofPath`: its final homeomorphism is the action of
+  the end point.
+* {forward}`TauCeti.smul_mem_ambientIsotopicToIdSubgroup`: the action of an element joined to $`1`
+  is ambient isotopic to the identity.
 -/
 
 public section
@@ -42,8 +46,8 @@ variable {G Y : Type*} [Group G] [TopologicalSpace G] [ContinuousInv G] [Topolog
 
 namespace AmbientIsotopy
 
-/-- The ambient isotopy `(t, y) ↦ γ t • y` moving `Y` along a path `γ` from `1` in a group acting
-continuously on `Y`. -/
+/-- The ambient isotopy $`(t, y) \mapsto \gamma t \cdot y` moving {lean}`Y` along a path {lean}`γ`
+from $`1` in a group acting continuously on {lean}`Y`. -/
 def ofPath {g : G} (γ : Path 1 g) : AmbientIsotopy Y where
   toFun p := γ p.1 • p.2
   continuous_toFun := (γ.continuous.comp continuous_fst).smul continuous_snd
@@ -63,15 +67,16 @@ theorem ofPath_apply {g : G} (γ : Path 1 g) (p : I × Y) :
     (ofPath γ : AmbientIsotopy Y).toContinuousMap p = γ p.1 • p.2 :=
   (rfl)
 
-/-- The time-`t` homeomorphism of the ambient isotopy along `γ` is the action of `γ t`. -/
+/-- The time-{lean}`t` homeomorphism of the ambient isotopy along {lean}`γ` is the action of
+{lean}`γ t`. -/
 @[simp]
 theorem homeomorph_ofPath {g : G} (γ : Path 1 g) (t : I) :
     (ofPath γ : AmbientIsotopy Y).homeomorph t = Homeomorph.smul (γ t) := by
   ext y
   simp
 
-/-- The final homeomorphism of the ambient isotopy along a path from `1` to `g` is the action
-of `g`. -/
+/-- The final homeomorphism of the ambient isotopy along a path from $`1` to {lean}`g` is the action
+of {lean}`g`. -/
 @[simp]
 theorem finalHomeomorph_ofPath {g : G} (γ : Path 1 g) :
     (ofPath γ : AmbientIsotopy Y).finalHomeomorph = Homeomorph.smul g := by
@@ -80,16 +85,16 @@ theorem finalHomeomorph_ofPath {g : G} (γ : Path 1 g) :
 
 end AmbientIsotopy
 
-/-- **Elements joined to the identity act by ambient isotopic homeomorphisms.** If `g` lies in the
-path component of `1` in a group with continuous inversion acting continuously on `Y`, then
-`y ↦ g • y` is in `Homeo₀(Y)`. -/
+/-- *Elements joined to the identity act by ambient isotopic homeomorphisms.* If {lean}`g` lies in
+the path component of $`1` in a group with continuous inversion acting continuously on {lean}`Y`,
+then $`y \mapsto g \cdot y` is in $`\operatorname{Homeo}_0(Y)`. -/
 theorem smul_mem_ambientIsotopicToIdSubgroup {g : G} (hg : Joined 1 g) :
     (Homeomorph.smul g : Y ≃ₜ Y) ∈ ambientIsotopicToIdSubgroup Y :=
   mem_ambientIsotopicToIdSubgroup.2
     ⟨AmbientIsotopy.ofPath hg.somePath, AmbientIsotopy.finalHomeomorph_ofPath _⟩
 
-/-- In a path-connected group with continuous inversion acting continuously on `Y`, the action of
-every element is in `Homeo₀(Y)`. -/
+/-- In a path-connected group with continuous inversion acting continuously on {lean}`Y`, the action
+of every element is in $`\operatorname{Homeo}_0(Y)`. -/
 theorem smul_mem_ambientIsotopicToIdSubgroup_of_pathConnectedSpace [PathConnectedSpace G]
     (g : G) : (Homeomorph.smul g : Y ≃ₜ Y) ∈ ambientIsotopicToIdSubgroup Y :=
   smul_mem_ambientIsotopicToIdSubgroup (PathConnectedSpace.joined 1 g)

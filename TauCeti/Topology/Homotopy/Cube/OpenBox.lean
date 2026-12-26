@@ -7,22 +7,27 @@ module
 
 public import TauCeti.Topology.Homotopy.Cube.Radius
 public import TauCeti.Topology.Homotopy.Extension.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial deformation onto the bottom and sides of a cube cylinder
 
-Projection from height two above the cube's centre gives a deformation `cubeLiftDeform`
-from the bottom-and-sides subspace to each point of the cylinder, reaching that point at
-`cubeLiftTime`. This time vanishes exactly on `cylinderExtensionDomain (Cube.boundary N)`.
-The construction includes the zero-dimensional cube. It is the geometric input for relative
-homotopy lifting along the bottom-and-sides inclusion of `I × Iᴺ`; the square (`N = Unit`)
-is the open-box case. Its denominator and initial projection reuse the unit-ball radial projection
-from `TauCeti.Topology.Homotopy.Extension.Ball` through
-`cubeHomeomorphClosedBall`.
+Projection from height two above the cube's centre gives a deformation
+{forward (full := TauCeti.cubeLiftDeform)}`cubeLiftDeform` from the bottom-and-sides subspace to
+each point of the cylinder, reaching that point at
+{forward (full := TauCeti.cubeLiftTime)}`cubeLiftTime`. This time vanishes exactly on
+{forward_lean (ns := TauCeti)}`cylinderExtensionDomain (Cube.boundary N)`. The construction includes
+the zero-dimensional cube. It is the geometric input for relative homotopy lifting along the
+bottom-and-sides inclusion of $`I \times I^N`; the square ({forward_lean}`N = Unit`) is the open-box
+case. Its denominator and initial projection reuse the unit-ball radial projection from
+{module}`TauCeti.Topology.Homotopy.Extension.Ball` through
+{forward_lean (ns := TauCeti)}`cubeHomeomorphClosedBall`.
 
 ## References
 
-* A. Strøm, *Note on cofibrations II*, Math. Scand. 22 (1968), 130–142.
+* A. Strøm, _Note on cofibrations II_, Math. Scand. 22 (1968), 130–142.
 -/
 
 public noncomputable section
@@ -49,7 +54,7 @@ theorem cubeLiftDen_le_two (x : I × (N → I)) : cubeLiftDen x ≤ 2 := by
   rw [cubeLiftDen_def]
   exact max_le (by linarith [x.1.property.1]) (by linarith [cubeRadius_le_one x.2])
 
-/-- Time at which the radial deformation reaches `x`. -/
+/-- Time at which the radial deformation reaches {lean}`x`. -/
 def cubeLiftTime (x : I × (N → I)) : ℝ := 2 / cubeLiftDen x - 1
 
 theorem cubeLiftTime_def (x : I × (N → I)) :
@@ -85,7 +90,7 @@ theorem cubeLiftTime_eq_zero {x : I × (N → I)}
     · exact le_max_of_le_right (by rw [(cubeRadius_eq_one_iff x.2).2 hz]; norm_num)
   simp [cubeLiftTime, hd]
 
-/-- Run the radial segment from the bottom and sides, stopping when it reaches `x`. -/
+/-- Run the radial segment from the bottom and sides, stopping when it reaches {lean}`x`. -/
 def cubeLiftDeform (s : I) (x : I × (N → I)) : I × (N → I) :=
   let a := cubeLiftTime x - min (cubeLiftTime x) (s : ℝ)
   (projIcc 0 1 zero_le_one ((x.1 : ℝ) + a * (x.1 - 2)), cubeScale (1 + a) x.2)
@@ -161,7 +166,7 @@ theorem cubeLiftTime_eq_zero_iff (x : I × (N → I)) :
   exact he ▸ cubeLiftDeform_zero_mem x
 
 /-- The initial radial projection of the top face lands on the bottom for radius at most
-`1 / 2`, and otherwise rescales by the reciprocal radius. -/
+$`1 / 2`, and otherwise rescales by the reciprocal radius. -/
 theorem cubeLiftDeform_zero_one (z : N → I) :
     cubeLiftDeform 0 (1, z) =
       if cubeRadius z ≤ 1 / 2 then (0, cubeScale 2 z)
@@ -190,7 +195,7 @@ theorem cubeLiftDeform_zero_one (z : N → I) :
     congr 2
     ring
 
-/-- Above radius `1 / 2`, the initial projection of the top face lies on a boundary side. -/
+/-- Above radius $`1 / 2`, the initial projection of the top face lies on a boundary side. -/
 theorem cubeLiftDeform_zero_one_snd_mem_boundary {z : N → I} (hz : 1 / 2 < cubeRadius z) :
     (cubeLiftDeform 0 (1, z)).2 ∈ Cube.boundary N := by
   rw [cubeLiftDeform_zero_one, ite_eq_right (not_le_of_gt hz)]
@@ -200,9 +205,11 @@ theorem cubeLiftDeform_zero_one_snd_mem_boundary {z : N → I} (hz : 1 / 2 < cub
   rw [cubeRadius_cubeScale hs (by simp [hr]), one_div_mul_cancel hr]
 
 omit [Fintype N] in
-/-- For `x` in `{0} × I^(Option N) ∪ I × ∂I^(Option N)`, either `x.2 none ∈ {0, 1}`, or the point
-obtained from `x.2` by replacing its `none` coordinate with `x.1` (via
-`piOptionEquivProdHomeomorph`, after dropping `x.2 none`) lies in `∂I^(Option N)`. -/
+/-- For {lean}`x` in
+$`\{0\} \times I^{\operatorname{Option} N} \cup I \times \partial I^{\operatorname{Option} N}`,
+either {lean}`x.2 none ∈ ({0, 1} : Set I)`, or the point obtained from {lean}`x.2` by replacing its
+{name}`none` coordinate with {lean}`x.1` (via {name}`piOptionEquivProdHomeomorph`, after dropping
+{lean}`x.2 none`) lies in $`\partial I^{\operatorname{Option} N}`. -/
 theorem eq_zero_or_eq_one_or_mem_boundary_of_mem_cylinderExtensionDomain
     {x : I × (Option N → I)} (hx : x ∈ cylinderExtensionDomain (Cube.boundary (Option N))) :
     (x.2 none = 0 ∨ x.2 none = 1) ∨

@@ -8,22 +8,25 @@ module
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.Path
 
+set_option doc.verso true
+
 /-!
 # Mapping-path replacements
 
-The mapping-path space of `f : C(B, K)` consists of a point of `B` and a path starting
-at its image. It has the subspace topology from `B × C(I, K)`, with the compact-open
-topology on paths. Constant paths include `B` into this replacement; shrinking the
-path by `γ(t) ↦ γ(s * t)` is a strong deformation retraction onto the image of that inclusion.
+The mapping-path space of $`f : C(B, K)` consists of a point of $`B` and a path starting at its
+image. It has the subspace topology from $`B \times C(I, K)`, with the compact-open topology on
+paths. Constant paths include $`B` into this replacement; shrinking the path by
+$`\gamma(t) \mapsto \gamma(s \cdot t)` is a strong deformation retraction onto the image of that
+inclusion.
 
 Commutative squares act on replacements, compatibly with the source projection,
 endpoint and shrinking homotopy. These constructions require no separation or
-local compactness assumptions on `B` or `K`: only the interval is used as an
+local compactness assumptions on $`B` or $`K`: only the interval is used as an
 exponentiable domain. The endpoint-fibre comparisons are developed separately.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.7.
 -/
 
 public section
@@ -77,7 +80,8 @@ theorem endpoint_comp_incl : (endpoint f).comp (incl f) = f := by
   rfl
 
 /-- Shrink a path toward its starting point, keeping the source coordinate fixed. This fixes the
-constant paths throughout, so it is a strong deformation retraction onto the image of `incl f`. -/
+constant paths throughout, so it is a strong deformation retraction onto the image of
+{lean}`incl f`. -/
 def shrinkHomotopy :
     ContinuousMap.HomotopyRel ((incl f).comp (proj f)) (ContinuousMap.id _)
       (Set.range (incl f)) where

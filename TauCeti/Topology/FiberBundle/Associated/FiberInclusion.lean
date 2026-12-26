@@ -9,34 +9,40 @@ public import TauCeti.Topology.FiberBundle.Associated.Basic
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Topology.Category.TopCat.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre inclusions of an associated bundle
 
-Let `P` be a principal `G`-bundle over `B` and `F` a space with a continuous action of `G`. Every
-point `p` of the total space of `P`, a frame over `p.proj`, identifies `F` with the fibre of the
-associated bundle `P ×_G F` over `p.proj` by `v ↦ [p, v]`
-(`TauCeti.AssociatedBundle.fiberInclusion`). This file records two facts about these inclusions.
+Let $`P` be a principal $`G`-bundle over $`B` and $`F` a space with a continuous action of $`G`.
+Every point $`p` of the total space of $`P`, a frame over {name}`Bundle.TotalSpace.proj` of $`p`,
+identifies $`F` with the fibre of the associated bundle $`P \times_G F` over
+{name}`Bundle.TotalSpace.proj` of $`p` by $`v \mapsto [p, v]`
+({forward}`TauCeti.AssociatedBundle.fiberInclusion`). This file records two facts about these
+inclusions.
 
-* **They are the fibre inclusions of the preferred charts.** In the preferred trivialization of
-  `P ×_G F` at `b`, the point with coordinates `(x, v)` is `[p, v]` for the frame `p` with
-  coordinates `(x, 1)` in the preferred trivialization of `P` at `b`
-  (`TauCeti.AssociatedBundle.trivializationAt_symm_eq_fiberInclusion`).
-  In `TopCat`, with the projection `TauCeti.AssociatedBundle.projHom`, this says that the fibre
-  inclusion of the preferred chart at `b` over `x` is the fibre inclusion of that frame
-  (`TauCeti.AssociatedBundle.trivialization_fiberInclusion_trivializationAt`).
-* **Joined frames give homotopic inclusions.** A path of frames `p_s` from `p` to `q` gives the
-  homotopy `(s, v) ↦ [p_s, v]` from the inclusion of `p` to that of `q`
-  (`TauCeti.AssociatedBundle.homotopic_fiberInclusion_of_joined`). So when the total space of `P` is
-  path connected, all fibre inclusions of `P ×_G F` are homotopic, as maps into the total space.
+* *They are the fibre inclusions of the preferred charts.* In the preferred trivialization of
+  $`P \times_G F` at $`b`, the point with coordinates $`(x, v)` is $`[p, v]` for the frame $`p` with
+  coordinates $`(x, 1)` in the preferred trivialization of $`P` at $`b`
+  ({forward}`TauCeti.AssociatedBundle.trivializationAt_symm_eq_fiberInclusion`). In {name}`TopCat`,
+  with the projection {forward}`TauCeti.AssociatedBundle.projHom`, this says that the fibre
+  inclusion of the preferred chart at $`b` over $`x` is the fibre inclusion of that frame
+  ({forward}`TauCeti.AssociatedBundle.trivialization_fiberInclusion_trivializationAt`).
+* *Joined frames give homotopic inclusions.* A path of frames $`p_s` from $`p` to $`q` gives the
+  homotopy $`(s, v) \mapsto [p_s, v]` from the inclusion of $`p` to that of $`q`
+  ({forward}`TauCeti.AssociatedBundle.homotopic_fiberInclusion_of_joined`). So when the total space
+  of $`P` is path connected, all fibre inclusions of $`P \times_G F` are homotopic, as maps into the
+  total space.
 
 The second fact lets a statement about the restrictions of global data to the fibres, such as the
 basis hypothesis of the Leray–Hirsch theorem, be checked over a single frame.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
-  Chapter 4, §5 (the bundle `P ×_G F` and the maps `F → P ×_G F` given by points of `P`).
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994, Chapter
+  4, §5 (the bundle $`P \times_G F` and the maps $`F \to P \times_G F` given by points of $`P`).
 -/
 
 public section
@@ -55,23 +61,24 @@ variable {G B : Type*} [TopologicalSpace B] [Group G] [TopologicalSpace G]
   {F : Type*} [TopologicalSpace F] [MulAction G F] [ContinuousSMul G F]
 
 variable (G F) in
-/-- The **fibre inclusion of a frame**: a point `p` of the total space of the principal bundle `P`
-includes `F` in the total space of `P ×_G F` as the fibre over `p.proj`, by `v ↦ [p, v]`. -/
+/-- The *fibre inclusion of a frame*: a point {lean}`p` of the total space of the principal bundle
+{lean}`P` includes {lean}`F` in the total space of $`P \times_G F` as the fibre over {lean}`p.proj`,
+by $`v \mapsto [p, v]`. -/
 def fiberInclusion (p : TotalSpace G P) : C(F, TotalSpace F (AssociatedBundle G P F)) where
   toFun v := ⟨p.proj, mk G p.snd v⟩
   continuous_toFun := Continuous.totalSpaceMk_associatedBundleMk (f := fun _ ↦ p.proj)
     (p := fun _ ↦ p.snd) continuous_const continuous_id
 
-/-- The fibre inclusion of the frame `p` sends `v` to the class `[p, v]`. -/
+/-- The fibre inclusion of the frame {lean}`p` sends {lean}`v` to the class $`[p, v]`. -/
 @[simp]
 theorem fiberInclusion_apply (p : TotalSpace G P) (v : F) :
     fiberInclusion G F p v = ⟨p.proj, mk G p.snd v⟩ :=
   (rfl)
 
-/-- **The charts of the associated bundle are given by frames.** For a point `x` of the base set of
-the preferred trivialization `e` of `P` at `b`, the inverse of the preferred trivialization of
-`P ×_G F` at `b` sends `(x, v)` to `[p, v]`, where `p = e⁻¹(x, 1)` is the frame over `x` with
-coordinate `1`. -/
+/-- *The charts of the associated bundle are given by frames.* For a point {lean}`x` of the base set
+of the preferred trivialization $`e` of {lean}`P` at {lean}`b`, the inverse of the preferred
+trivialization of $`P \times_G F` at {lean}`b` sends $`(x, v)` to $`[p, v]`, where
+$`p = e^{-1}(x, 1)` is the frame over {lean}`x` with coordinate $`1`. -/
 theorem trivializationAt_symm_eq_fiberInclusion {b x : B}
     (hx : x ∈ (trivializationAt G P b).baseSet) (v : F) :
     (trivializationAt F (AssociatedBundle G P F) b).toOpenPartialHomeomorph.symm (x, v) =
@@ -90,9 +97,9 @@ theorem trivializationAt_symm_eq_fiberInclusion {b x : B}
   rw [← happ, ← Trivialization.coe_coe,
     (trivializationAt F (AssociatedBundle G P F) b).toOpenPartialHomeomorph.left_inv hmem]
 
-/-- **Joined frames give homotopic fibre inclusions.** If two frames `p` and `q` are joined by a
-path in the total space of `P`, then the inclusions `v ↦ [p, v]` and `v ↦ [q, v]` of `F` in the
-total space of `P ×_G F` are homotopic. -/
+/-- *Joined frames give homotopic fibre inclusions.* If two frames {lean}`p` and {lean}`q` are
+joined by a path in the total space of {lean}`P`, then the inclusions $`v \mapsto [p, v]` and
+$`v \mapsto [q, v]` of {lean}`F` in the total space of $`P \times_G F` are homotopic. -/
 theorem homotopic_fiberInclusion_of_joined {p q : TotalSpace G P} (h : Joined p q) :
     (fiberInclusion G F p).Homotopic (fiberInclusion G F q) := by
   let γ := h.somePath
@@ -105,7 +112,7 @@ theorem homotopic_fiberInclusion_of_joined {p q : TotalSpace G P} (h : Joined p 
 
 end TauCeti.AssociatedBundle
 
-/-! ### The charts in `TopCat` -/
+/-! ### The charts in {name}`TopCat` -/
 
 namespace TauCeti.AssociatedBundle
 
@@ -115,12 +122,14 @@ variable {G : Type*} {B : Type w} [TopologicalSpace B] [Group G] [TopologicalSpa
   {F : Type w} [TopologicalSpace F] [MulAction G F] [ContinuousSMul G F]
 
 variable (G P F) in
-/-- The projection of the associated bundle `P ×_G F → B`, as a morphism of `TopCat`. -/
+/-- The projection of the associated bundle $`P \times_G F \to B`, as a morphism of {name}`TopCat`.
+-/
 abbrev projHom : TopCat.of (TotalSpace F (AssociatedBundle G P F)) ⟶ TopCat.of B :=
   TopCat.ofHom ⟨TotalSpace.proj, FiberBundle.continuous_proj F (AssociatedBundle G P F)⟩
 
-/-- The fibre inclusion of the preferred chart of `P ×_G F` at `b` over a point `x` of its base set
-is the fibre inclusion of the frame over `x` with coordinate `1` in the preferred chart of `P`. -/
+/-- The fibre inclusion of the preferred chart of $`P \times_G F` at {lean}`b` over a point
+{lean}`x` of its base set is the fibre inclusion of the frame over {lean}`x` with coordinate $`1` in
+the preferred chart of {lean}`P`. -/
 theorem trivialization_fiberInclusion_trivializationAt {b x : B}
     (hx : x ∈ (trivializationAt F (AssociatedBundle G P F) b).baseSet) :
     Bundle.Trivialization.fiberInclusion (p := projHom G P F)

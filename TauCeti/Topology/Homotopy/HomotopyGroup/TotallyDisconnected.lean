@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of totally disconnected spaces
 
 In positive dimensions, every homotopy group of a totally disconnected space is trivial
-(`HomotopyGroup.subsingleton_of_totallyDisconnectedSpace`): a generalized loop is constant, since
-the cube is connected, and it sends the nonempty boundary of the cube to the base point.
+({forward}`HomotopyGroup.subsingleton_of_totallyDisconnectedSpace`): a generalized loop is constant,
+since the cube is connected, and it sends the nonempty boundary of the cube to the base point.
 
-Consequently a map `f : X → Y` out of a totally disconnected space which meets every path
-component of `Y` exactly once is a weak homotopy equivalence as soon as the positive-dimensional
-homotopy groups of `Y` vanish at the points of its image
-(`ContinuousMap.isWeakHomotopyEquivalence_of_totallyDisconnectedSpace`). Taking for `X` the path
-components of `Y` with the discrete topology, this says that a space whose path components are
-weakly contractible is weakly equivalent to the discrete space of its path components.
+Consequently a map $`f : X \to Y` out of a totally disconnected space which meets every path
+component of $`Y` exactly once is a weak homotopy equivalence as soon as the positive-dimensional
+homotopy groups of $`Y` vanish at the points of its image
+({forward}`ContinuousMap.isWeakHomotopyEquivalence_of_totallyDisconnectedSpace`). Taking for $`X`
+the path components of $`Y` with the discrete topology, this says that a space whose path components
+are weakly contractible is weakly equivalent to the discrete space of its path components.
 
 ## Main results
 
-* `HomotopyGroup.subsingleton_of_totallyDisconnectedSpace`: `π_n(X, x)` is trivial for a totally
-  disconnected space `X` and `n ≥ 1`.
-* `ContinuousMap.isWeakHomotopyEquivalence_of_totallyDisconnectedSpace`: a map from a totally
-  disconnected space meeting each path component of the target exactly once, at points where the
-  positive-dimensional homotopy groups vanish, is a weak homotopy equivalence.
+* {forward}`HomotopyGroup.subsingleton_of_totallyDisconnectedSpace`: $`\pi_n(X, x)` is trivial for a
+  totally disconnected space $`X` and $`n \ge 1`.
+* {forward}`ContinuousMap.isWeakHomotopyEquivalence_of_totallyDisconnectedSpace`: a map from a
+  totally disconnected space meeting each path component of the target exactly once, at points where
+  the positive-dimensional homotopy groups vanish, is a weak homotopy equivalence.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 4.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 4.1.
 -/
 
 public section
@@ -63,10 +66,10 @@ namespace ContinuousMap
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **A map out of a totally disconnected space onto the path components.** Let `f : X → Y` be a
-map from a totally disconnected space which meets every path component of `Y`, and meets each of
-them at most once. If the positive-dimensional homotopy groups of `Y` vanish at the points of the
-image of `f`, then `f` is a weak homotopy equivalence. -/
+/-- *A map out of a totally disconnected space onto the path components.* Let $`f : X \to Y` be a
+map from a totally disconnected space which meets every path component of {lean}`Y`, and meets each
+of them at most once. If the positive-dimensional homotopy groups of {lean}`Y` vanish at the points
+of the image of {lean}`f`, then {lean}`f` is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_of_totallyDisconnectedSpace [TotallyDisconnectedSpace X]
     (f : C(X, Y)) (hsurj : ∀ y, ∃ x, Joined (f x) y) (hinj : ∀ a b, Joined (f a) (f b) → a = b)
     (hY : ∀ (n : ℕ) (x : X), Subsingleton (π_ (n + 1) Y (f x))) : f.IsWeakHomotopyEquivalence :=

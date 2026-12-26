@@ -10,25 +10,27 @@ public import TauCeti.Topology.Category.BasedTopologicalSpace.ReducedSuspension
 public import TauCeti.Topology.Convenient.CompactlyGenerated
 public import TauCeti.Topology.Homotopy.MappingCylinder
 
+set_option doc.verso true
+
 /-!
 # The reduced mapping cone of a based map
 
-For a based map `f : X ⟶ Y`, the reduced mapping cone attaches the cylinder `I × X`
-to `Y` by `(0, x) ∼ f x` and collapses its other end and the segment over the basepoint.
-It is built from `TauCeti.MappingCylinder` and `TopPair.ordinaryPairQuotient`.
-The cone parameter runs from the attached end to the apex, the reverse of the parameter
-in the mapping cylinder. The construction takes compactly generated spaces to
-compactly generated spaces.
+For a based map $`f : X \longrightarrow Y`, the reduced mapping cone attaches the cylinder
+$`I \times X` to $`Y` by $`(0, x) \sim f x` and collapses its other end and the segment over the
+basepoint. It is built from {name}`TauCeti.MappingCylinder` and
+{name}`TopPair.ordinaryPairQuotient`. The cone parameter runs from the attached end to the apex, the
+reverse of the parameter in the mapping cylinder. The construction takes compactly generated spaces
+to compactly generated spaces.
 
-A based map out of the cone specifies a based map on `Y` and a pointed nullhomotopy
-of its composite with `f`. In particular a based map on `Y` extends over the cone
-exactly when this composite is pointed-nullhomotopic. Collapsing the image of `Y`
-gives the reduced suspension of `X` via the map taking each cone line to its increasing
+A based map out of the cone specifies a based map on $`Y` and a pointed nullhomotopy
+of its composite with $`f`. In particular a based map on $`Y` extends over the cone
+exactly when this composite is pointed-nullhomotopic. Collapsing the image of $`Y`
+gives the reduced suspension of $`X` via the map taking each cone line to its increasing
 meridian. Both the inclusion and the collapse are natural in commutative squares of based maps.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 (mapping cones) and §4.3 (the cofiber sequence).
+* A. Hatcher, _Algebraic Topology_, Chapter 0 (mapping cones) and §4.3 (the cofiber sequence).
 -/
 
 public section
@@ -49,7 +51,7 @@ private abbrev conePair : TopPair.{u} :=
     (Set.range (MappingCylinder.incl f.toContinuousMap) ∪
       Set.range fun t : I ↦ MappingCylinder.mkCyl f.toContinuousMap (t, X.basepoint))
 
-/-- The **reduced mapping cone** of a based map, based at the collapsed end of its cylinder. -/
+/-- The *reduced mapping cone* of a based map, based at the collapsed end of its cylinder. -/
 def reducedMappingCone : BasedTopologicalSpace.{u} :=
   ⟨(conePair f).ordinaryPairQuotient, (conePair f).ordinaryPairQuotientBasepoint⟩
 
@@ -178,7 +180,7 @@ theorem desc_line (p : I × X.carrier) : desc f g H (line f p) = H p := by
   exact congrArg H (Prod.ext (unitInterval.symm_symm _) rfl)
 
 /-- Restricting a based map out of the cone to its lines gives a pointed nullhomotopy of its
-restriction along `X → Y → C_f`. -/
+restriction along $`X \to Y \to C_f`. -/
 def nullhomotopy (h : Hom (reducedMappingCone f) Z) :
     ((h.comp (incl f)).toContinuousMap.comp f.toContinuousMap).HomotopyRel
       (.const _ Z.basepoint) {X.basepoint} where
@@ -205,7 +207,7 @@ theorem exists_extension_iff :
 
 end Extension
 
-/-- The collapse `C_f → ΣX` sends the whole target to the suspension basepoint and a cone
+/-- The collapse $`C_f \to \Sigma X` sends the whole target to the suspension basepoint and a cone
 line to the increasing meridian. -/
 def collapse : Hom (reducedMappingCone f) (reducedSuspension.obj X) :=
   desc f ⟨.const _ ReducedSuspension.basepoint, rfl⟩

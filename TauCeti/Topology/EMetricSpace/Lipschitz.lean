@@ -17,38 +17,44 @@ import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Topology.MetricSpace.Lipschitz
 import TauCeti.Topology.UniformSpace.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz maps from extended metric spaces
 
 This file gives a real-valued Lipschitz estimate for the extended distance from a fixed point,
-records non-expansiveness (`edist` contraction) of `ENNReal.toReal` and `ENNReal.ofReal`
-(`ENNReal.edist_toReal_le`, `ENNReal.edist_ofReal_le`; stated directly in terms of `edist` because
-`ℝ≥0∞` carries `WeakEMetricSpace` rather than `PseudoEMetricSpace`), shows that the inclusion of a
-subset into a larger subset is `1`-Lipschitz, shows that a binary operation whose extended
-distances are bounded by the sum of those of its arguments is `2`-Lipschitz on the product
-(`LipschitzWith.uncurry_of_edist_le_add`), records that a map Lipschitz on a set is locally
-Lipschitz on that set (`LipschitzOnWith.locallyLipschitzOn`), covers any separable set on which a
-map is locally Lipschitz by countably many open sets on whose intersections with the set the map is
-Lipschitz (`LocallyLipschitzOn.exists_open_cover_lipschitzOnWith`), and shows
-(`LocallyLipschitzOn.comp`), also for outer maps locally Lipschitz only on a set containing the
-image, that composing a function locally Lipschitz on a set with a locally Lipschitz map keeps it
-locally Lipschitz on that set.
+records non-expansiveness ({name}`edist` contraction) of {name}`ENNReal.toReal` and
+{name}`ENNReal.ofReal` ({forward}`ENNReal.edist_toReal_le`, {forward}`ENNReal.edist_ofReal_le`;
+stated directly in terms of {name}`edist` because $`\mathbb{R}\ge0\infty` carries
+{name}`WeakEMetricSpace` rather than {name}`PseudoEMetricSpace`), shows that the inclusion of a
+subset into a larger subset is $`1`-Lipschitz, shows that a binary operation whose extended
+distances are bounded by the sum of those of its arguments is $`2`-Lipschitz on the product
+({forward}`LipschitzWith.uncurry_of_edist_le_add`), records that a map Lipschitz on a set is locally
+Lipschitz on that set ({forward}`LipschitzOnWith.locallyLipschitzOn`), covers any separable set on
+which a map is locally Lipschitz by countably many open sets on whose intersections with the set the
+map is Lipschitz ({forward}`LocallyLipschitzOn.exists_open_cover_lipschitzOnWith`), and shows
+({forward}`LocallyLipschitzOn.comp`), also for outer maps locally Lipschitz only on a set containing
+the image, that composing a function locally Lipschitz on a set with a locally Lipschitz map keeps
+it locally Lipschitz on that set.
 
-`LipschitzWith.pi` assembles maps into a finite product with the sup extended metric from a
-common coordinate bound, and `LipschitzWith.piMap` applies this bound to `Pi.map`.
+{forward}`LipschitzWith.pi` assembles maps into a finite product with the sup extended metric from a
+common coordinate bound, and {forward}`LipschitzWith.piMap` applies this bound to {name}`Pi.map`.
 
-`LipschitzOnWith.closure_of_continuousWithinAt` extends a Lipschitz bound to the closure when
-continuity is supplied only at the added points. `LipschitzOnWith.Icc_of_Ico` specializes this
-to a half-open real interval. `LipschitzOnWith.edist_apply_min_le` controls a backward time clamp.
+{forward}`LipschitzOnWith.closure_of_continuousWithinAt` extends a Lipschitz bound to the closure
+when continuity is supplied only at the added points. {forward}`LipschitzOnWith.Icc_of_Ico`
+specializes this to a half-open real interval. {forward}`LipschitzOnWith.edist_apply_min_le`
+controls a backward time clamp.
 
 Completeness gives a limit as a Lipschitz curve approaches the right endpoint from the left
-(`LipschitzOnWith.exists_tendsto_nhdsLT`). The extended distance to that limit is bounded by
-`L * edist s T` (`LipschitzOnWith.edist_le_mul_edist_of_tendsto_nhdsLT`), and in a pseudometric
-space the real distance is bounded by `L * (T - s)`
-(`LipschitzOnWith.dist_le_mul_sub_of_tendsto_nhdsLT`).
+({forward}`LipschitzOnWith.exists_tendsto_nhdsLT`). The extended distance to that limit is bounded
+by $`L \cdot \operatorname{edist}(s, T)`
+({forward}`LipschitzOnWith.edist_le_mul_edist_of_tendsto_nhdsLT`), and in a pseudometric space the
+real distance is bounded by $`L \cdot (T - s)`
+({forward}`LipschitzOnWith.dist_le_mul_sub_of_tendsto_nhdsLT`).
 
-The declaration `TauCeti.lipschitzWith_toReal_edist` and its proof follow
+The declaration {forward}`TauCeti.lipschitzWith_toReal_edist` and its proof follow
 [Mathlib pull request #41839](https://github.com/leanprover-community/mathlib4/pull/41839),
 available under Apache 2.0.
 -/
@@ -60,7 +66,7 @@ open scoped ENNReal NNReal Topology
 
 namespace TauCeti
 
-/-- Distance from a fixed point, converted to a real number, is `1`-Lipschitz. -/
+/-- Distance from a fixed point, converted to a real number, is $`1`-Lipschitz. -/
 theorem lipschitzWith_toReal_edist {X : Type*} [PseudoEMetricSpace X] (a : X) :
     LipschitzWith 1 (fun x ↦ (edist a x).toReal) := by
   -- At finite distance the triangle inequality transfers to real numbers, since then
@@ -80,7 +86,8 @@ theorem lipschitzWith_toReal_edist {X : Type*} [PseudoEMetricSpace X] (a : X) :
 end TauCeti
 
 /-- A binary operation that moves by at most the sum of the moves of its two arguments,
-`edist (f a b) (f a' b') ≤ edist a a' + edist b b'`, is `2`-Lipschitz as a map on the product. -/
+$`\operatorname{edist}(f(a, b), f(a', b')) \le \operatorname{edist}(a, a') + \operatorname{edist}(b, b')`,
+is $`2`-Lipschitz as a map on the product. -/
 theorem LipschitzWith.uncurry_of_edist_le_add {α β γ : Type*} [PseudoEMetricSpace α]
     [PseudoEMetricSpace β] [PseudoEMetricSpace γ] {f : α → β → γ}
     (h : ∀ a b a' b', edist (f a b) (f a' b') ≤ edist a a' + edist b b') :
@@ -89,15 +96,15 @@ theorem LipschitzWith.uncurry_of_edist_le_add {α β γ : Type*} [PseudoEMetricS
     LipschitzWith.uncurry (fun b ↦ .of_edist_le fun a a' ↦ by simpa using h a b a' b)
       (fun a ↦ .of_edist_le fun b b' ↦ by simpa using h a b a b')
 
-/-- A family of `K`-Lipschitz maps with a common domain gives a `K`-Lipschitz map into the
-finite product with the sup extended metric. -/
+/-- A family of {lean}`K`-Lipschitz maps with a common domain gives a {lean}`K`-Lipschitz map into
+the finite product with the sup extended metric. -/
 protected theorem LipschitzWith.pi {ι α : Type*} [Fintype ι] [PseudoEMetricSpace α]
     {Y : ι → Type*} [∀ i, PseudoEMetricSpace (Y i)] {K : ℝ≥0} {f : ∀ i, α → Y i}
     (hf : ∀ i, LipschitzWith K (f i)) : LipschitzWith K (fun x i ↦ f i x) :=
   fun x y ↦ edist_pi_le_iff.mpr fun i ↦ hf i x y
 
-/-- If each coordinate map is `K`-Lipschitz, then `Pi.map` is `K`-Lipschitz for the
-sup extended metrics on the finite products. -/
+/-- If each coordinate map is {lean}`K`-Lipschitz, then {name}`Pi.map` is {lean}`K`-Lipschitz for
+the sup extended metrics on the finite products. -/
 protected theorem LipschitzWith.piMap {ι : Type*} [Fintype ι] {X Y : ι → Type*}
     [∀ i, PseudoEMetricSpace (X i)] [∀ i, PseudoEMetricSpace (Y i)]
     {K : ℝ≥0} {f : ∀ i, X i → Y i} (hf : ∀ i, LipschitzWith K (f i)) :
@@ -119,8 +126,8 @@ theorem LipschitzOnWith.closure_of_continuousWithinAt {X Y : Type*} [PseudoEMetr
     · exact hc x ⟨hx, hxs⟩
   exact hf.closure (continuousOn_closure_inter_setOf.mono fun x hx ↦ ⟨hx, hcont x hx⟩)
 
-/-- A Lipschitz bound on `[a, b)` extends to `[a, b]` when the value at `b` is its left limit.
-The closed interval may be empty or a singleton. -/
+/-- A Lipschitz bound on $`[a, b)` extends to $`[a, b]` when the value at {lean}`b` is its left
+limit. The closed interval may be empty or a singleton. -/
 theorem LipschitzOnWith.Icc_of_Ico {Y : Type*} [PseudoEMetricSpace Y] {f : ℝ → Y}
     {a b : ℝ} {L : ℝ≥0} (hf : LipschitzOnWith L f (Ico a b))
     (hb : ContinuousWithinAt f (Iio b) b) : LipschitzOnWith L f (Icc a b) := by
@@ -173,8 +180,8 @@ theorem LipschitzOnWith.dist_le_mul_sub_of_tendsto_nhdsLT {Y : Type*} [PseudoMet
     simpa only [edist_dist, ENNReal.ofReal_mul hL, ENNReal.ofReal_coe_nnreal] using h
   simpa only [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hs.2.le), neg_sub] using hdist
 
-/-- A Lipschitz bound on `[a, b]` controls displacement under clamping a time at `a`.
-If the time is already at most `a`, the displacement is zero. -/
+/-- A Lipschitz bound on $`[a, b]` controls displacement under clamping a time at {lean}`a`.
+If the time is already at most {lean}`a`, the displacement is zero. -/
 theorem LipschitzOnWith.edist_apply_min_le {Y : Type*} [PseudoEMetricSpace Y]
     {f : ℝ → Y} {a b t : ℝ} {L : ℝ≥0} (hf : LipschitzOnWith L f (Icc a b)) (ht : t ≤ b) :
     edist (f t) (f (min t a)) ≤ L * edist a b := by
@@ -191,21 +198,21 @@ theorem LipschitzOnWith.edist_apply_min_le {Y : Type*} [PseudoEMetricSpace Y]
       abs_of_nonpos (sub_nonpos.mpr hab)]
     linarith
 
-/-- The inclusion of a subset into a larger subset is `1`-Lipschitz. -/
+/-- The inclusion of a subset into a larger subset is $`1`-Lipschitz. -/
 protected theorem LipschitzWith.inclusion {α : Type*} [PseudoEMetricSpace α] {s t : Set α}
     (h : s ⊆ t) : LipschitzWith 1 (Set.inclusion h) :=
   LipschitzWith.of_edist_le fun _ _ ↦ le_rfl
 
-/-- A function that is Lipschitz on `s` is locally Lipschitz on `s`. -/
+/-- A function that is Lipschitz on {lean}`s` is locally Lipschitz on {lean}`s`. -/
 protected theorem LipschitzOnWith.locallyLipschitzOn {α β : Type*} [PseudoEMetricSpace α]
     [PseudoEMetricSpace β] {K : ℝ≥0} {f : α → β} {s : Set α} (hf : LipschitzOnWith K f s) :
     LocallyLipschitzOn s f :=
   fun _ _ ↦ ⟨K, s, self_mem_nhdsWithin, hf⟩
 
-/-- If `f` is locally Lipschitz on a separable set `s` in an extended pseudometric space (for
-instance any set in a second-countable space, by `TopologicalSpace.IsSeparable.of_separableSpace`),
-then `s` can be covered by countably many open sets `U n` such that `f` is Lipschitz on each
-`s ∩ U n`. -/
+/-- If {lean}`f` is locally Lipschitz on a separable set {lean}`s` in an extended pseudometric space
+(for instance any set in a second-countable space, by
+{name}`TopologicalSpace.IsSeparable.of_separableSpace`), then {lean}`s` can be covered by countably
+many open sets $`U(n)` such that {lean}`f` is Lipschitz on each $`s \cap U n`. -/
 theorem LocallyLipschitzOn.exists_open_cover_lipschitzOnWith {α β : Type*}
     [PseudoEMetricSpace α] [PseudoEMetricSpace β]
     {s : Set α} {f : α → β} (hf : LocallyLipschitzOn s f) (hs : TopologicalSpace.IsSeparable s) :
@@ -226,8 +233,8 @@ theorem LocallyLipschitzOn.exists_open_cover_lipschitzOnWith {α β : Type*}
   exact ⟨fun n ↦ (g n).val.1, fun n ↦ (g n).val.2, fun n ↦ (g n).property.1, hg,
     fun n ↦ (g n).property.2⟩
 
-/-- Composing a function locally Lipschitz on `s` with a map locally Lipschitz on a set `t`
-containing its image gives a function locally Lipschitz on `s`. -/
+/-- Composing a function locally Lipschitz on {lean}`s` with a map locally Lipschitz on a set
+{lean}`t` containing its image gives a function locally Lipschitz on {lean}`s`. -/
 protected theorem LocallyLipschitzOn.comp {α β γ : Type*} [PseudoEMetricSpace α]
     [PseudoEMetricSpace β] [PseudoEMetricSpace γ] {g : β → γ} {f : α → β} {s : Set α}
     {t : Set β} (hg : LocallyLipschitzOn t g) (hf : LocallyLipschitzOn s f) (hst : MapsTo f s t) :
@@ -239,8 +246,9 @@ protected theorem LocallyLipschitzOn.comp {α β γ : Type*} [PseudoEMetricSpace
     inter_mem hu ((hf.continuousOn x hx).tendsto_nhdsWithin hst hv), ?_⟩
   exact hKg.comp (hKf.mono inter_subset_left) fun _ hy => hy.2
 
-/-- `ENNReal.toReal` does not increase extended distances. Stated directly via `edist` because
-`ℝ≥0∞` carries `WeakEMetricSpace` rather than `PseudoEMetricSpace`. -/
+/-- {name}`ENNReal.toReal` does not increase extended distances. Stated directly via {name}`edist`
+because $`\mathbb{R}\ge0\infty` carries {name}`WeakEMetricSpace` rather than
+{name}`PseudoEMetricSpace`. -/
 theorem ENNReal.edist_toReal_le (a b : ℝ≥0∞) : edist a.toReal b.toReal ≤ edist a b := by
   rcases eq_or_ne a ∞ with rfl | ha
   · rcases eq_or_ne b ∞ with rfl | hb
@@ -254,8 +262,9 @@ theorem ENNReal.edist_toReal_le (a b : ℝ≥0∞) : edist a.toReal b.toReal ≤
         NNReal.isometry_coe.edist_eq, ← ENNReal.edist_coe,
         ENNReal.coe_toNNReal ha, ENNReal.coe_toNNReal hb]
 
-/-- `ENNReal.ofReal` does not increase extended distances. Stated directly via `edist` because
-`ℝ≥0∞` carries `WeakEMetricSpace` rather than `PseudoEMetricSpace`. -/
+/-- {name}`ENNReal.ofReal` does not increase extended distances. Stated directly via {name}`edist`
+because $`\mathbb{R}\ge0\infty` carries {name}`WeakEMetricSpace` rather than
+{name}`PseudoEMetricSpace`. -/
 theorem ENNReal.edist_ofReal_le (a b : ℝ) :
     edist (ENNReal.ofReal a) (ENNReal.ofReal b) ≤ edist a b := by
   rw [← ENNReal.ofNNReal_toNNReal, ← ENNReal.ofNNReal_toNNReal, ENNReal.edist_coe]

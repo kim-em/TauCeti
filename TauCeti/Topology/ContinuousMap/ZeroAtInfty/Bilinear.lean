@@ -7,29 +7,37 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.Basic
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Curry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Outer products and two-variable functionals on `C₀`
+# Outer products and two-variable functionals on $`C_0`
 
-The currying isometry
-`ZeroAtInftyContinuousMap.curryEquiv : C₀(I × J, E) ≃ₗᵢ[R] C₀(I, C₀(J, E))` turns operations in
-one variable at a time into two-variable operations on the product space without auxiliary
-topological tensor products. The constructions below work for any topological spaces `I` and `J`:
+The currying isometry {name}`ZeroAtInftyContinuousMap.curryEquiv`, a linear isometric equivalence
+$`C_0(I \times J, E) \simeq_{\ell i}[R] C_0(I, C_0(J, E))`, turns operations in one variable at a
+time into two-variable operations on the product space without auxiliary topological tensor
+products. The constructions below work for any topological spaces $`I` and $`J`:
 
-* `ZeroAtInftyContinuousMap.prodMul`: the outer product `(a, b) ↦ ((i, j) ↦ a i * b j)` of two
-  scalar functions vanishing at infinity, satisfying `‖prodMul a b‖ ≤ ‖a‖ * ‖b‖`;
-* `ZeroAtInftyContinuousMap.prodFunctional`: the continuous linear functional
-  `C₀(I × J, R) →L[R] R` built from `u : C₀(I, R) →L[R] R` and a bounded
-  `v : C₀(J, R) →L[R] R` by applying `v` to the rows and `u` to the resulting column.
+* {forward}`ZeroAtInftyContinuousMap.prodMul`: the outer product
+  $`(a, b) \mapsto ((i, j) \mapsto a(i) b(j))` of two scalar functions vanishing at infinity,
+  satisfying $`\|\operatorname{prodMul}(a, b)\| \le \|a\| \|b\|`;
+* {forward}`ZeroAtInftyContinuousMap.prodFunctional`: the continuous linear functional on
+  $`C_0(I \times J, R)` (a continuous $`R`-linear map from $`C_0(I \times J, R)` to $`R`) built from
+  $`u`, a continuous $`R`-linear map from $`C_0(I, R)` to $`R`, and a bounded $`v`, a continuous
+  $`R`-linear map from $`C_0(J, R)` to $`R`, by applying $`v` to the rows and $`u` to the resulting
+  column.
 
-On outer products `prodFunctional u v hv (prodMul a b) = u a * v b`. Over a nontrivially normed
-field, the operator norm is multiplicative: `‖prodFunctional u v hv‖ = ‖u‖ * ‖v‖`. The results
-about coordinate vectors on discrete indices, including Fubini symmetry, are in
-`TauCeti.Topology.ContinuousMap.ZeroAtInfty.Bilinear.Discrete`.
+On outer products
+$`\operatorname{prodFunctional}(u, v, \mathit{hv}, \operatorname{prodMul}(a, b)) = u(a) v(b)`. Over
+a nontrivially normed field, the operator norm is multiplicative:
+$`\|\operatorname{prodFunctional}(u, v, \mathit{hv})\| = \|u\| \|v\|`. The results about coordinate
+vectors on discrete indices, including Fubini symmetry, are in
+{module -checked}`TauCeti.Topology.ContinuousMap.ZeroAtInfty.Bilinear.Discrete`.
 
 ## References
 
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §§10 and 17.
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §§10 and 17.
 -/
 
 public section
@@ -46,14 +54,15 @@ section SeminormedRing
 
 variable [SeminormedRing R]
 
-/-- **Outer product of scalar null families.** Given `a ∈ C₀(I, R)` and `b ∈ C₀(J, R)`, the
-two-variable family `(i, j) ↦ a i * b j` vanishes at infinity on `I × J`. -/
+/-- *Outer product of scalar null families.* Given $`a \in C_0(I, R)` and $`b \in C_0(J, R)`, the
+two-variable family {lean}`fun ((i, j) : I × J) => a i * b j` vanishes at infinity on $`I \times J`.
+-/
 noncomputable def prodMul (a : C₀(I, R)) (b : C₀(J, R)) : C₀(I × J, R) :=
   (curryEquiv R R).symm
     (compLeft (ContinuousLinearMap.toSpanSingleton R b)
       (ContinuousLinearMap.exists_norm_toSpanSingleton_apply_le R b) a)
 
-/-- `prodMul a b` evaluates at `(i, j)` to `a i * b j`. -/
+/-- {lean}`prodMul a b` evaluates at $`(i, j)` to $`a(i) \cdot b(j)`. -/
 @[simp]
 theorem prodMul_apply (a : C₀(I, R)) (b : C₀(J, R)) (p : I × J) :
     prodMul a b p = a p.1 * b p.2 := by
@@ -68,27 +77,27 @@ theorem norm_prodMul_le (a : C₀(I, R)) (b : C₀(J, R)) :
       (mul_le_mul (norm_coe_le_norm a p.1) (norm_coe_le_norm b p.2)
         (norm_nonneg _) (norm_nonneg _))
 
-/-- An outer product with `0` on the left is `0`. -/
+/-- An outer product with $`0` on the left is $`0`. -/
 @[simp]
 theorem prodMul_zero_left (b : C₀(J, R)) : prodMul (0 : C₀(I, R)) b = 0 := by
   ext; simp
 
-/-- An outer product with `0` on the right is `0`. -/
+/-- An outer product with $`0` on the right is $`0`. -/
 @[simp]
 theorem prodMul_zero_right (a : C₀(I, R)) : prodMul a (0 : C₀(J, R)) = 0 := by
   ext; simp
 
-/-- `prodMul` is additive in its first argument. -/
+/-- {name}`prodMul` is additive in its first argument. -/
 theorem prodMul_add_left (a₁ a₂ : C₀(I, R)) (b : C₀(J, R)) :
     prodMul (a₁ + a₂) b = prodMul a₁ b + prodMul a₂ b := by
   ext; simp [add_mul]
 
-/-- `prodMul` is additive in its second argument. -/
+/-- {name}`prodMul` is additive in its second argument. -/
 theorem prodMul_add_right (a : C₀(I, R)) (b₁ b₂ : C₀(J, R)) :
     prodMul a (b₁ + b₂) = prodMul a b₁ + prodMul a b₂ := by
   ext; simp [mul_add]
 
-/-- `prodMul` commutes with left scalar multiplication in its first argument. -/
+/-- {name}`prodMul` commutes with left scalar multiplication in its first argument. -/
 theorem prodMul_smul_left (r : R) (a : C₀(I, R)) (b : C₀(J, R)) :
     prodMul (r • a) b = r • prodMul a b := by
   ext; simp [mul_assoc]
@@ -99,7 +108,8 @@ theorem curryEquiv_prodMul (a : C₀(I, R)) (b : C₀(J, R)) (i : I) :
     curryEquiv R R (prodMul a b) i = a i • b := by
   ext j; simp
 
-/-- Currying an outer product applies coordinatewise right scalar multiplication by `b` to `a`. -/
+/-- Currying an outer product applies coordinatewise right scalar multiplication by {lean}`b` to
+{lean}`a`. -/
 theorem curryEquiv_prodMul_eq_compLeft (a : C₀(I, R)) (b : C₀(J, R)) :
     curryEquiv R R (prodMul a b) =
       compLeft (ContinuousLinearMap.toSpanSingleton R b)
@@ -112,7 +122,7 @@ section SeminormedCommRing
 
 variable [SeminormedCommRing R]
 
-/-- Over a commutative seminormed ring, `prodMul` commutes with scalar multiplication in its
+/-- Over a commutative seminormed ring, {name}`prodMul` commutes with scalar multiplication in its
 second argument. -/
 theorem prodMul_smul_right (r : R) (a : C₀(I, R)) (b : C₀(J, R)) :
     prodMul a (r • b) = r • prodMul a b := by
@@ -136,15 +146,16 @@ section SeminormedRing
 
 variable [SeminormedRing R]
 
-/-- **Product of two continuous linear functionals.** Given
-`u : C₀(I, R) →L[R] R` and a uniformly bounded `v : C₀(J, R) →L[R] R`, `prodFunctional u v hv`
-applies `v` to each row `j ↦ f (i, j)` via `curryEquiv` and then applies `u` to the resulting
-family on `I`. -/
+/-- *Product of two continuous linear functionals.* Given {lean}`u : C₀(I, R) →L[R] R` and a
+uniformly bounded {lean}`v : C₀(J, R) →L[R] R`, {lean}`prodFunctional u v hv` applies {lean}`v` to
+each row $`j \mapsto f (i, j)` via {name}`curryEquiv` and then applies {lean}`u` to the resulting
+family on {lean}`I`. -/
 noncomputable def prodFunctional (u : C₀(I, R) →L[R] R) (v : C₀(J, R) →L[R] R)
     (hv : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) : C₀(I × J, R) →L[R] R :=
   u ∘L compLeft v hv ∘L (curryEquiv (X := I) (Y := J) R R).toLinearIsometry.toContinuousLinearMap
 
-/-- `prodFunctional u v hv` evaluates `v` on the curried rows and `u` on the result. -/
+/-- {lean}`prodFunctional u v hv` evaluates {lean}`v` on the curried rows and {lean}`u` on the
+result. -/
 theorem prodFunctional_apply (u : C₀(I, R) →L[R] R) (v : C₀(J, R) →L[R] R)
     (hv : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) (f : C₀(I × J, R)) :
     prodFunctional u v hv f = u (compLeft v hv (curryEquiv R R f)) := (rfl)
@@ -154,13 +165,13 @@ theorem prodFunctional_congr_bound (u : C₀(I, R) →L[R] R) (v : C₀(J, R) �
     (hv₁ hv₂ : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) :
     prodFunctional u v hv₁ = prodFunctional u v hv₂ := (rfl)
 
-/-- A product functional with `0` on the left is `0`. -/
+/-- A product functional with $`0` on the left is $`0`. -/
 @[simp]
 theorem prodFunctional_zero_left (v : C₀(J, R) →L[R] R) (hv : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) :
     prodFunctional (0 : C₀(I, R) →L[R] R) v hv = 0 := by
   ext; simp [prodFunctional_apply]
 
-/-- A product functional with `0` on the right is `0`. -/
+/-- A product functional with $`0` on the right is $`0`. -/
 @[simp]
 theorem prodFunctional_zero_right (u : C₀(I, R) →L[R] R)
     (hv : ∃ C, ∀ y, ‖(0 : C₀(J, R) →L[R] R) y‖ ≤ C * ‖y‖) :
@@ -168,13 +179,13 @@ theorem prodFunctional_zero_right (u : C₀(I, R) →L[R] R)
   ext f
   simp [prodFunctional_apply]
 
-/-- `prodFunctional` is additive in its first factor. -/
+/-- {name}`prodFunctional` is additive in its first factor. -/
 theorem prodFunctional_add_left (u₁ u₂ : C₀(I, R) →L[R] R) (v : C₀(J, R) →L[R] R)
     (hv : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) :
     prodFunctional (u₁ + u₂) v hv = prodFunctional u₁ v hv + prodFunctional u₂ v hv := by
   ext; simp [prodFunctional_apply]
 
-/-- `prodFunctional` is additive in its second factor. -/
+/-- {name}`prodFunctional` is additive in its second factor. -/
 theorem prodFunctional_add_right (u : C₀(I, R) →L[R] R) (v₁ v₂ : C₀(J, R) →L[R] R)
     (hv₁ : ∃ C, ∀ y, ‖v₁ y‖ ≤ C * ‖y‖) (hv₂ : ∃ C, ∀ y, ‖v₂ y‖ ≤ C * ‖y‖)
     (hv : ∃ C, ∀ y, ‖(v₁ + v₂) y‖ ≤ C * ‖y‖) :
@@ -182,8 +193,8 @@ theorem prodFunctional_add_right (u : C₀(I, R) →L[R] R) (v₁ v₂ : C₀(J,
   ext f
   simp [prodFunctional_apply, compLeft_add v₁ v₂ hv₁ hv₂ hv]
 
-/-- If `u` is bounded by `C₁ ≥ 0` and `v` is bounded by `C₂`, then `prodFunctional u v hv` is
-bounded by `C₁ * C₂`. -/
+/-- If {lean}`u` is bounded by $`C_1 \ge 0` and {lean}`v` is bounded by {lean}`C₂`, then
+{lean}`prodFunctional u v hv` is bounded by $`C_1 \cdot C_2`. -/
 theorem norm_prodFunctional_apply_le (u : C₀(I, R) →L[R] R) (v : C₀(J, R) →L[R] R)
     (hv : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) {C₁ C₂ : ℝ} (hC₁₀ : 0 ≤ C₁)
     (hC₁ : ∀ x, ‖u x‖ ≤ C₁ * ‖x‖) (hC₂ : ∀ y, ‖v y‖ ≤ C₂ * ‖y‖) (f : C₀(I × J, R)) :
@@ -199,7 +210,8 @@ section SeminormedCommRing
 
 variable [SeminormedCommRing R]
 
-/-- On an outer product, `prodFunctional u v hv` multiplies the values of `u` and `v`. -/
+/-- On an outer product, {lean}`prodFunctional u v hv` multiplies the values of {lean}`u` and
+{lean}`v`. -/
 @[simp]
 theorem prodFunctional_prodMul (u : C₀(I, R) →L[R] R) (v : C₀(J, R) →L[R] R)
     (hv : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) (a : C₀(I, R)) (b : C₀(J, R)) :
@@ -209,13 +221,13 @@ theorem prodFunctional_prodMul (u : C₀(I, R) →L[R] R) (v : C₀(J, R) →L[R
     simp [mul_comm]
   rw [prodFunctional_apply, hrow, map_smul, smul_eq_mul, mul_comm]
 
-/-- `prodFunctional` commutes with scalar multiplication in its first factor. -/
+/-- {name}`prodFunctional` commutes with scalar multiplication in its first factor. -/
 theorem prodFunctional_smul_left (r : R) (u : C₀(I, R) →L[R] R) (v : C₀(J, R) →L[R] R)
     (hv : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) :
     prodFunctional (r • u) v hv = r • prodFunctional u v hv := by
   ext; simp [prodFunctional_apply]
 
-/-- `prodFunctional` commutes with scalar multiplication in its second factor. -/
+/-- {name}`prodFunctional` commutes with scalar multiplication in its second factor. -/
 theorem prodFunctional_smul_right (r : R) (u : C₀(I, R) →L[R] R) (v : C₀(J, R) →L[R] R)
     (hv : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) (hrv : ∃ C, ∀ y, ‖(r • v) y‖ ≤ C * ‖y‖) :
     prodFunctional u (r • v) hrv = r • prodFunctional u v hv := by
@@ -228,8 +240,8 @@ section NontriviallyNormedField
 
 variable {K : Type*} [NontriviallyNormedField K]
 
-/-- Over a nontrivially normed field, the operator norm of `prodFunctional u v` equals the product
-of the operator norms `‖u‖ * ‖v‖`. -/
+/-- Over a nontrivially normed field, the operator norm of {lean}`prodFunctional u v` equals the
+product of the operator norms $`\|u\| \cdot \|v\|`. -/
 @[simp]
 theorem opNorm_prodFunctional (u : C₀(I, K) →L[K] K) (v : C₀(J, K) →L[K] K)
     (hv : ∃ C, ∀ y, ‖v y‖ ≤ C * ‖y‖) :

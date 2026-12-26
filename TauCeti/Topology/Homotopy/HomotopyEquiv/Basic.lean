@@ -9,27 +9,31 @@ public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.Homotopy.Path
 import TauCeti.Topology.Homotopy.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy equivalences: path connectedness, products, and slices of a cylinder
 
-A homotopy equivalence `e : X ≃ₕ Y` is not surjective, so path connectedness of `Y` cannot be
-read off from the image of a path in `X`. What replaces surjectivity is the trace of the
-homotopy `e.toFun ∘ e.invFun ≃ id`: evaluated at a point `y`, it is a path from
-`e.toFun (e.invFun y)` to `y`. Two points of `Y` are therefore joined to points in the image of
-`e.toFun`, which are joined to each other because `X` is path connected.
+A homotopy equivalence $`e : X \simeq_h Y` is not surjective, so path connectedness of $`Y` cannot
+be read off from the image of a path in $`X`. What replaces surjectivity is the trace of the
+homotopy $`e \circ e^{-1} \simeq \operatorname{id}`: evaluated at a point $`y`, it is a path from
+$`e(e^{-1}(y))` to $`y`. Two points of $`Y` are therefore joined to points in the image of $`e`,
+which are joined to each other because $`X` is path connected.
 
 This is the prerequisite for the base-point-free homotopy-group statements in
-`TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv`, which need the target space to be path
-connected before base-point change is available there. The file also records that the product
-`ContinuousMap.HomotopyEquiv.prodCongr` of two homotopy equivalences acts componentwise, and that
-the projection `X × Y → X` is a homotopy equivalence when `Y` is contractible.
+{module -checked}`TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv`, which need the target
+space to be path connected before base-point change is available there. The file also records that
+the product {name}`ContinuousMap.HomotopyEquiv.prodCongr` of two homotopy equivalences acts
+componentwise, and that the projection $`X \times Y \to X` is a homotopy equivalence when $`Y` is
+contractible.
 
-Finally, the file records that a cylinder `X × [a, b]` is homotopy equivalent to `X`
-through any of its slices `X × {t}`: the interval deforms linearly onto the point `t`. This is how
-the two ends of a cylinder are seen to induce isomorphisms on homology.
-In the same way, a product `X × E` with a real vector space `E` deforms onto its zero section
-`X × {0}` by scaling the second factor.
+Finally, the file records that a cylinder $`X \times [a, b]` is homotopy equivalent to $`X` through
+any of its slices $`X \times \{t\}`: the interval deforms linearly onto the point $`t`. This is how
+the two ends of a cylinder are seen to induce isomorphisms on homology. In the same way, a product
+$`X \times E` with a real vector space $`E` deforms onto its zero section $`X \times \{0\}` by
+scaling the second factor.
 
 It also records that inverting a homotopy equivalence twice gives it back, and that a left and
 a right homotopy inverse of the same map are homotopic, so that a one-sided homotopy inverse of a
@@ -38,41 +42,49 @@ equivalence is one too, with the same homotopy inverse.
 
 ## Main declarations
 
-* `ContinuousMap.HomotopyEquiv.symm_symm`: the double inverse of a homotopy equivalence is itself.
-* `ContinuousMap.HomotopyEquiv.nonempty` and `ContinuousMap.HomotopyEquiv.nonempty_iff`:
-  nonemptiness is invariant under homotopy equivalence.
-* `ContinuousMap.Homotopic.preconnectedSpace_of_comp_homotopic_id`,
-  `ContinuousMap.Homotopic.connectedSpace_of_comp_homotopic_id`: (pre)connectedness passes to
-  homotopy retracts.
-* `ContinuousMap.HomotopyEquiv.preconnectedSpace`, `ContinuousMap.HomotopyEquiv.connectedSpace`:
-  a space homotopy equivalent to a (pre)connected space is (pre)connected; the `_iff` forms say
-  that homotopy equivalent spaces are simultaneously (pre)connected.
-* `ContinuousMap.Homotopic.pathConnectedSpace_of_comp_homotopic_id`: path connectedness passes to
-  homotopy retracts.
-* `ContinuousMap.HomotopyEquiv.pathConnectedSpace`,
-  `ContinuousMap.HomotopyEquiv.pathConnectedSpace_iff`: a space homotopy equivalent to a path
-  connected space is path connected, so homotopy equivalent spaces are simultaneously path
+* {forward}`ContinuousMap.HomotopyEquiv.symm_symm`: the double inverse of a homotopy equivalence is
+  itself.
+* {forward}`ContinuousMap.HomotopyEquiv.nonempty` and
+  {forward}`ContinuousMap.HomotopyEquiv.nonempty_iff`: nonemptiness is invariant under homotopy
+  equivalence.
+* {forward}`ContinuousMap.Homotopic.preconnectedSpace_of_comp_homotopic_id`,
+  {forward}`ContinuousMap.Homotopic.connectedSpace_of_comp_homotopic_id`: (pre)connectedness passes
+  to homotopy retracts.
+* {forward}`ContinuousMap.HomotopyEquiv.preconnectedSpace`,
+  {forward}`ContinuousMap.HomotopyEquiv.connectedSpace`: a space homotopy equivalent to a
+  (pre)connected space is (pre)connected; the forms
+  {forward}`ContinuousMap.HomotopyEquiv.preconnectedSpace_iff` and
+  {forward}`ContinuousMap.HomotopyEquiv.connectedSpace_iff` say that homotopy equivalent spaces
+  are simultaneously (pre)connected.
+* {forward}`ContinuousMap.Homotopic.pathConnectedSpace_of_comp_homotopic_id`: path connectedness
+  passes to homotopy retracts.
+* {forward}`ContinuousMap.HomotopyEquiv.pathConnectedSpace`,
+  {forward}`ContinuousMap.HomotopyEquiv.pathConnectedSpace_iff`: a space homotopy equivalent to a
+  path connected space is path connected, so homotopy equivalent spaces are simultaneously path
   connected.
-* `ContinuousMap.HomotopyEquiv.zerothHomotopyCongr`: a homotopy equivalence induces a bijection
-  of the sets of path components.
-* `ContinuousMap.HomotopyEquiv.prodCongr_apply`, `ContinuousMap.HomotopyEquiv.prodCongr_symm_apply`:
-  the product of two homotopy equivalences and its homotopy inverse act componentwise.
-* `ContinuousMap.HomotopyEquiv.prodContractibleAt`: for `Y` contractible and any point `y` of `Y`,
-  the inclusion of the slice `x ↦ (x, y)` is a homotopy equivalence `X ≃ₕ X × Y`, with homotopy
+* {forward}`ContinuousMap.HomotopyEquiv.zerothHomotopyCongr`: a homotopy equivalence induces a
+  bijection of the sets of path components.
+* {forward}`ContinuousMap.HomotopyEquiv.prodCongr_apply`,
+  {forward}`ContinuousMap.HomotopyEquiv.prodCongr_symm_apply`: the product of two homotopy
+  equivalences and its homotopy inverse act componentwise.
+* {forward}`ContinuousMap.HomotopyEquiv.prodContractibleAt`: for $`Y` contractible and any point
+  $`y` of $`Y`, the inclusion of the slice $`x \mapsto (x, y)` is a homotopy equivalence
+  $`X \simeq_h X \times Y`, with homotopy inverse the projection.
+* {forward}`ContinuousMap.HomotopyEquiv.prodContractible`: the homotopy equivalence
+  $`X \times Y \simeq_h X` given by the projection, for $`Y` contractible.
+* {forward}`ContinuousMap.HomotopyEquiv.prodIcc`: the slice $`x \mapsto (x, t)` is a homotopy
+  equivalence $`X \simeq_h X \times [a, b]`, with homotopy inverse the projection.
+* {forward}`ContinuousMap.HomotopyEquiv.prodZeroSection`: for a real vector space $`E`, the zero
+  section $`x \mapsto (x, 0)` is a homotopy equivalence $`X \simeq_h X \times E`, with homotopy
   inverse the projection.
-* `ContinuousMap.HomotopyEquiv.prodContractible`: the homotopy equivalence `X × Y ≃ₕ X` given by
-  the projection, for `Y` contractible.
-* `ContinuousMap.HomotopyEquiv.prodIcc`: the slice `x ↦ (x, t)` is a homotopy equivalence
-  `X ≃ₕ X × [a, b]`, with homotopy inverse the projection.
-* `ContinuousMap.HomotopyEquiv.prodZeroSection`: for a real vector space `E`, the zero section
-  `x ↦ (x, 0)` is a homotopy equivalence `X ≃ₕ X × E`, with homotopy inverse the projection.
-* `ContinuousMap.Homotopic.homotopic_of_comp_homotopic_id`: a left and a right homotopy inverse
-  of the same map are homotopic.
-* `ContinuousMap.Homotopic.comp_homotopic_id_of_comp_homotopic_id`: a left homotopy inverse that
-  has a left homotopy inverse itself is a right homotopy inverse.
-* `ContinuousMap.HomotopyEquiv.comp_toFun_homotopic_id_iff_toFun_comp_homotopic_id`: a map is a
-  left homotopy inverse of a homotopy equivalence if and only if it is a right homotopy inverse.
-* `ContinuousMap.HomotopyEquiv.ofHomotopic`: a map homotopic to a homotopy equivalence is a
+* {forward}`ContinuousMap.Homotopic.homotopic_of_comp_homotopic_id`: a left and a right homotopy
+  inverse of the same map are homotopic.
+* {forward}`ContinuousMap.Homotopic.comp_homotopic_id_of_comp_homotopic_id`: a left homotopy inverse
+  that has a left homotopy inverse itself is a right homotopy inverse.
+* {forward}`ContinuousMap.HomotopyEquiv.comp_toFun_homotopic_id_iff_toFun_comp_homotopic_id`: a map
+  is a left homotopy inverse of a homotopy equivalence if and only if it is a right homotopy
+  inverse.
+* {forward}`ContinuousMap.HomotopyEquiv.ofHomotopic`: a map homotopic to a homotopy equivalence is a
   homotopy equivalence.
 -/
 
@@ -98,8 +110,8 @@ theorem HomotopyEquiv.nonempty [Nonempty X] (e : X ≃ₕ Y) : Nonempty Y :=
 theorem HomotopyEquiv.nonempty_iff (e : X ≃ₕ Y) : Nonempty X ↔ Nonempty Y :=
   ⟨fun _ ↦ e.nonempty, fun _ ↦ e.symm.nonempty⟩
 
-/-- **Preconnectedness passes to homotopy retracts.** If `g ∘ f ≃ id_X` for continuous maps
-`f : C(X, Y)` and `g : C(Y, X)` and `Y` is preconnected, then `X` is preconnected. -/
+/-- *Preconnectedness passes to homotopy retracts.* If $`g \circ f \simeq id_X` for continuous maps
+$`f : C(X, Y)` and $`g : C(Y, X)` and {lean}`Y` is preconnected, then {lean}`X` is preconnected. -/
 theorem Homotopic.preconnectedSpace_of_comp_homotopic_id [PreconnectedSpace Y]
     {f : C(X, Y)} {g : C(Y, X)} (h : (g.comp f).Homotopic (ContinuousMap.id X)) :
     PreconnectedSpace X := by
@@ -114,36 +126,37 @@ theorem Homotopic.preconnectedSpace_of_comp_homotopic_id [PreconnectedSpace Y]
   rw [← connectedComponent_eq (hz x), connectedComponent_eq (hg ⟨f y, rfl⟩)]
   exact hz y
 
-/-- **Connectedness passes to homotopy retracts.** If `g ∘ f ≃ id_X` for continuous maps
-`f : C(X, Y)` and `g : C(Y, X)` and `Y` is connected, then `X` is connected. -/
+/-- *Connectedness passes to homotopy retracts.* If $`g \circ f \simeq id_X` for continuous maps
+$`f : C(X, Y)` and $`g : C(Y, X)` and {lean}`Y` is connected, then {lean}`X` is connected. -/
 theorem Homotopic.connectedSpace_of_comp_homotopic_id [ConnectedSpace Y]
     {f : C(X, Y)} {g : C(Y, X)} (h : (g.comp f).Homotopic (ContinuousMap.id X)) :
     ConnectedSpace X :=
   { toPreconnectedSpace := h.preconnectedSpace_of_comp_homotopic_id
     toNonempty := (inferInstance : Nonempty Y).map g }
 
-/-- **Preconnectedness is a homotopy invariant.** A space homotopy equivalent to a preconnected
+/-- *Preconnectedness is a homotopy invariant.* A space homotopy equivalent to a preconnected
 space is preconnected. -/
 theorem HomotopyEquiv.preconnectedSpace [PreconnectedSpace X] (e : X ≃ₕ Y) :
     PreconnectedSpace Y :=
   e.right_inv.preconnectedSpace_of_comp_homotopic_id
 
-/-- **Preconnectedness is preserved and reflected by homotopy equivalences.** -/
+/-- *Preconnectedness is preserved and reflected by homotopy equivalences.* -/
 theorem HomotopyEquiv.preconnectedSpace_iff (e : X ≃ₕ Y) :
     PreconnectedSpace X ↔ PreconnectedSpace Y :=
   ⟨fun _ ↦ e.preconnectedSpace, fun _ ↦ e.symm.preconnectedSpace⟩
 
-/-- **Connectedness is a homotopy invariant.** A space homotopy equivalent to a connected space
+/-- *Connectedness is a homotopy invariant.* A space homotopy equivalent to a connected space
 is connected. -/
 theorem HomotopyEquiv.connectedSpace [ConnectedSpace X] (e : X ≃ₕ Y) : ConnectedSpace Y :=
   e.right_inv.connectedSpace_of_comp_homotopic_id
 
-/-- **Connectedness is preserved and reflected by homotopy equivalences.** -/
+/-- *Connectedness is preserved and reflected by homotopy equivalences.* -/
 theorem HomotopyEquiv.connectedSpace_iff (e : X ≃ₕ Y) : ConnectedSpace X ↔ ConnectedSpace Y :=
   ⟨fun _ ↦ e.connectedSpace, fun _ ↦ e.symm.connectedSpace⟩
 
-/-- **Path connectedness passes to homotopy retracts.** If `g ∘ f ≃ id_X` for continuous maps
-`f : C(X, Y)` and `g : C(Y, X)` and `Y` is path connected, then `X` is path connected. -/
+/-- *Path connectedness passes to homotopy retracts.* If $`g \circ f \simeq id_X` for continuous
+maps $`f : C(X, Y)` and $`g : C(Y, X)` and {lean}`Y` is path connected, then {lean}`X` is path
+connected. -/
 theorem Homotopic.pathConnectedSpace_of_comp_homotopic_id [PathConnectedSpace Y]
     {f : C(X, Y)} {g : C(Y, X)} (h : (g.comp f).Homotopic (ContinuousMap.id X)) :
     PathConnectedSpace X where
@@ -154,18 +167,18 @@ theorem Homotopic.pathConnectedSpace_of_comp_homotopic_id [PathConnectedSpace Y]
     ((trace x₀).symm.trans ((PathConnectedSpace.joined (f x₀) (f x₁)).map g.continuous)).trans
       (trace x₁)
 
-/-- **Path connectedness is a homotopy invariant.** A space homotopy equivalent to a path
+/-- *Path connectedness is a homotopy invariant.* A space homotopy equivalent to a path
 connected space is path connected. -/
 theorem HomotopyEquiv.pathConnectedSpace [PathConnectedSpace X]
     (e : X ≃ₕ Y) : PathConnectedSpace Y :=
   e.right_inv.pathConnectedSpace_of_comp_homotopic_id
 
-/-- **Path connectedness is preserved and reflected by homotopy equivalences.** -/
+/-- *Path connectedness is preserved and reflected by homotopy equivalences.* -/
 theorem HomotopyEquiv.pathConnectedSpace_iff (e : X ≃ₕ Y) :
     PathConnectedSpace X ↔ PathConnectedSpace Y :=
   ⟨fun _ ↦ e.pathConnectedSpace, fun _ ↦ e.symm.pathConnectedSpace⟩
 
-/-- **The set of path components is a homotopy invariant.** A homotopy equivalence induces a
+/-- *The set of path components is a homotopy invariant.* A homotopy equivalence induces a
 bijection of the sets of path components: the two composites are homotopic to the identity, so
 they move each point within its path component. -/
 def HomotopyEquiv.zerothHomotopyCongr (e : X ≃ₕ Y) : ZerothHomotopy X ≃ ZerothHomotopy Y where
@@ -198,10 +211,11 @@ theorem HomotopyEquiv.prodCongr_symm_apply (h₁ : X ≃ₕ Y) (h₂ : Z ≃ₕ 
   (rfl)
 
 variable (X) in
-/-- **Each slice of a product with a contractible space is a homotopy equivalence.** For
-contractible `Y` and a point `y` of `Y`, the inclusion of the slice `x ↦ (x, y)` is a homotopy
-equivalence `X ≃ₕ X × Y`, with homotopy inverse the projection: a homotopy from the constant map
-at `y` to the identity of `Y` moves the second coordinate. This homotopy need not fix the slice. -/
+/-- *Each slice of a product with a contractible space is a homotopy equivalence.* For contractible
+{lean}`Y` and a point {lean}`y` of {lean}`Y`, the inclusion of the slice $`x \mapsto (x, y)` is a
+homotopy equivalence {lean}`X ≃ₕ X × Y`, with homotopy inverse the projection: a homotopy from the
+constant map at {lean}`y` to the identity of {lean}`Y` moves the second coordinate. This homotopy
+need not fix the slice. -/
 def HomotopyEquiv.prodContractibleAt [ContractibleSpace Y] (y : Y) : X ≃ₕ X × Y where
   toFun := (ContinuousMap.id X).prodMk (const X y)
   invFun := fst
@@ -212,7 +226,7 @@ def HomotopyEquiv.prodContractibleAt [ContractibleSpace Y] (y : Y) : X ≃ₕ X 
       (homotopic_of_contractibleSpace (const Y y) (ContinuousMap.id Y))
     convert h using 1 <;> ext <;> rfl
 
-/-- The slice homotopy equivalence sends `x` to `(x, y)`. -/
+/-- The slice homotopy equivalence sends {lean}`x` to $`(x, y)`. -/
 @[simp]
 theorem HomotopyEquiv.prodContractibleAt_apply [ContractibleSpace Y] (y : Y) (x : X) :
     HomotopyEquiv.prodContractibleAt X y x = (x, y) :=
@@ -225,27 +239,27 @@ theorem HomotopyEquiv.prodContractibleAt_symm_apply [ContractibleSpace Y] (y : Y
   (rfl)
 
 variable (X Y) in
-/-- The projection `X × Y → X` is a homotopy equivalence when `Y` is contractible: its homotopy
-inverse includes `X` at a point of `Y` to which `Y` contracts. -/
+/-- The projection $`X \times Y \to X` is a homotopy equivalence when {lean}`Y` is contractible: its
+homotopy inverse includes {lean}`X` at a point of {lean}`Y` to which {lean}`Y` contracts. -/
 noncomputable def HomotopyEquiv.prodContractible [ContractibleSpace Y] :
     (X × Y) ≃ₕ X :=
   (HomotopyEquiv.prodContractibleAt X (id_nullhomotopic Y).choose).symm
 
-/-- The underlying map of the homotopy equivalence `X × Y ≃ₕ X` for contractible `Y` is the
-projection. -/
+/-- The underlying map of the homotopy equivalence {lean}`X × Y ≃ₕ X` for contractible {lean}`Y` is
+the projection. -/
 theorem HomotopyEquiv.prodContractible_toFun [ContractibleSpace Y] :
     (HomotopyEquiv.prodContractible X Y).toFun = fst :=
   (rfl)
 
-/-- The homotopy equivalence `X × Y ≃ₕ X` for contractible `Y` is the projection. -/
+/-- The homotopy equivalence {lean}`X × Y ≃ₕ X` for contractible {lean}`Y` is the projection. -/
 @[simp]
 theorem HomotopyEquiv.coe_prodContractible [ContractibleSpace Y] :
     ⇑(HomotopyEquiv.prodContractible X Y) = Prod.fst :=
   (rfl)
 
-/-- **A cylinder deforms onto each of its slices.** For a point `t` of the interval `[a, b]`, the
-slice `x ↦ (x, t)` is a homotopy equivalence `X ≃ₕ X × [a, b]`, with homotopy inverse the
-projection: at time `s` a point `(x, u)` is sent to `(x, t + s (u - t))`. -/
+/-- *A cylinder deforms onto each of its slices.* For a point {lean}`t` of the interval $`[a, b]`,
+the slice $`x \mapsto (x, t)` is a homotopy equivalence $`X \simeq_h X \times [a, b]`, with homotopy
+inverse the projection: at time $`s` a point $`(x, u)` is sent to $`(x, t + s(u - t))`. -/
 def HomotopyEquiv.prodIcc {a b : ℝ} (t : Set.Icc a b) :
     X ≃ₕ X × Set.Icc a b where
   toFun := ⟨fun x ↦ (x, t), by fun_prop⟩
@@ -260,7 +274,7 @@ def HomotopyEquiv.prodIcc {a b : ℝ} (t : Set.Icc a b) :
       map_zero_left p := by simp
       map_one_left p := by simp }⟩
 
-/-- The slice homotopy equivalence at `t` sends `x` to `(x, t)`. -/
+/-- The slice homotopy equivalence at {lean}`t` sends {lean}`x` to $`(x, t)`. -/
 @[simp]
 theorem HomotopyEquiv.prodIcc_apply {a b : ℝ} (t : Set.Icc a b) (x : X) :
     HomotopyEquiv.prodIcc t x = (x, t) :=
@@ -276,9 +290,9 @@ section ZeroSection
 
 variable (X) (E : Type*) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
 
-/-- **The zero section of a product with a real vector space is a homotopy equivalence.** The
-zero section `x ↦ (x, 0)` is a homotopy equivalence `X ≃ₕ X × E`, with homotopy inverse the
-projection: at time `t` a point `(x, v)` is sent to `(x, t • v)`. -/
+/-- *The zero section of a product with a real vector space is a homotopy equivalence.* The zero
+section $`x \mapsto (x, 0)` is a homotopy equivalence {lean}`X ≃ₕ X × E`, with homotopy inverse the
+projection: at time $`t` a point $`(x, v)` is sent to $`(x, t \cdot v)`. -/
 def HomotopyEquiv.prodZeroSection : X ≃ₕ X × E where
   toFun := ⟨fun x ↦ (x, 0), by fun_prop⟩
   invFun := .fst
@@ -289,7 +303,7 @@ def HomotopyEquiv.prodZeroSection : X ≃ₕ X × E where
       map_zero_left p := by simp
       map_one_left p := by simp }⟩
 
-/-- The zero section homotopy equivalence sends `x` to `(x, 0)`. -/
+/-- The zero section homotopy equivalence sends {lean}`x` to $`(x, 0)`. -/
 @[simp]
 theorem HomotopyEquiv.prodZeroSection_apply (x : X) :
     HomotopyEquiv.prodZeroSection X E x = (x, 0) :=
@@ -303,9 +317,9 @@ theorem HomotopyEquiv.prodZeroSection_symm_apply (p : X × E) :
 
 end ZeroSection
 
-/-- **Left and right homotopy inverses are homotopic.** If `l ∘ f ≃ id` and `f ∘ r ≃ id`, then
-`l ≃ l f r ≃ r`. In particular `f` is then a homotopy equivalence, with `l` and `r` both two-sided
-homotopy inverses. -/
+/-- *Left and right homotopy inverses are homotopic.* If $`l \circ f \simeq id` and
+$`f \circ r \simeq id`, then $`l \simeq l f r \simeq r`. In particular {lean}`f` is then a homotopy
+equivalence, with {lean}`l` and {lean}`r` both two-sided homotopy inverses. -/
 theorem Homotopic.homotopic_of_comp_homotopic_id {f : C(X, Y)}
     {l r : C(Y, X)} (hl : (l.comp f).Homotopic (ContinuousMap.id X))
     (hr : (f.comp r).Homotopic (ContinuousMap.id Y)) : l.Homotopic r := by
@@ -314,20 +328,21 @@ theorem Homotopic.homotopic_of_comp_homotopic_id {f : C(X, Y)}
   simp only [comp_id, id_comp, comp_assoc] at h₁ h₂
   exact h₁.trans h₂
 
-/-- **A left homotopy inverse with its own left homotopy inverse is a right homotopy inverse.** If
-`l ∘ f ≃ id` and `k ∘ l ≃ id`, then `k ≃ f` as left and right homotopy inverses of `l`, so
-`f ∘ l ≃ k ∘ l ≃ id`. -/
+/-- *A left homotopy inverse with its own left homotopy inverse is a right homotopy inverse.* If
+$`l \circ f \simeq id` and $`k \circ l \simeq id`, then $`k \simeq f` as left and right homotopy
+inverses of {lean}`l`, so $`f \circ l \simeq k \circ l \simeq id`. -/
 theorem Homotopic.comp_homotopic_id_of_comp_homotopic_id {f : C(X, Y)}
     {l : C(Y, X)} {k : C(X, Y)} (hl : (l.comp f).Homotopic (ContinuousMap.id X))
     (hk : (k.comp l).Homotopic (ContinuousMap.id Y)) :
     (f.comp l).Homotopic (ContinuousMap.id Y) :=
   ((hk.homotopic_of_comp_homotopic_id hl).symm.comp (.refl l)).trans hk
 
-/-- **A one-sided homotopy inverse of a homotopy equivalence is two-sided.** For `e : X ≃ₕ Y` and
-`g : C(Y, X)`, `g ∘ e ≃ id` if and only if `e ∘ g ≃ id`. A left homotopy inverse `g` is homotopic
-to the right homotopy inverse `e⁻¹`, so `e ∘ g ≃ e ∘ e⁻¹ ≃ id`. Conversely, a right homotopy
-inverse `g` is a left one by `ContinuousMap.Homotopic.comp_homotopic_id_of_comp_homotopic_id`,
-since `e` has the left homotopy inverse `e⁻¹`. -/
+/-- *A one-sided homotopy inverse of a homotopy equivalence is two-sided.* For {lean}`e : X ≃ₕ Y`
+and $`g : C(Y, X)`, $`g \circ e \simeq id` if and only if $`e \circ g \simeq id`. A left homotopy
+inverse {lean}`g` is homotopic to the right homotopy inverse $`e^{-1}`, so
+$`e \circ g \simeq e \circ e^{-1} \simeq id`. Conversely, a right homotopy inverse {lean}`g` is a
+left one by {name}`ContinuousMap.Homotopic.comp_homotopic_id_of_comp_homotopic_id`, since {lean}`e`
+has the left homotopy inverse $`e^{-1}`. -/
 theorem HomotopyEquiv.comp_toFun_homotopic_id_iff_toFun_comp_homotopic_id
     (e : X ≃ₕ Y) {g : C(Y, X)} :
     (g.comp e.toFun).Homotopic (ContinuousMap.id X) ↔
@@ -336,8 +351,8 @@ theorem HomotopyEquiv.comp_toFun_homotopic_id_iff_toFun_comp_homotopic_id
       (hg.homotopic_of_comp_homotopic_id e.right_inv)).trans e.right_inv,
     fun hg ↦ hg.comp_homotopic_id_of_comp_homotopic_id e.left_inv⟩
 
-/-- **A map homotopic to a homotopy equivalence is a homotopy equivalence**, with the same
-homotopy inverse: `e.ofHomotopic f hf` has forward map `f`. -/
+/-- *A map homotopic to a homotopy equivalence is a homotopy equivalence*, with the same
+homotopy inverse: {lean}`e.ofHomotopic f hf` has forward map {lean}`f`. -/
 def HomotopyEquiv.ofHomotopic (e : X ≃ₕ Y) (f : C(X, Y)) (hf : f.Homotopic e.toFun) :
     X ≃ₕ Y where
   toFun := f
@@ -353,13 +368,13 @@ theorem HomotopyEquiv.ofHomotopic_invFun (e : X ≃ₕ Y) (f : C(X, Y)) (hf : f.
     (e.ofHomotopic f hf).invFun = e.invFun :=
   (rfl)
 
-/-- The homotopy equivalence `e.ofHomotopic f hf` is the map `f`. -/
+/-- The homotopy equivalence {lean}`e.ofHomotopic f hf` is the map {lean}`f`. -/
 @[simp]
 theorem HomotopyEquiv.coe_ofHomotopic (e : X ≃ₕ Y) (f : C(X, Y)) (hf : f.Homotopic e.toFun) :
     ⇑(e.ofHomotopic f hf) = f :=
   (rfl)
 
-/-- The inverse of `e.ofHomotopic f hf` is the inverse of `e`. -/
+/-- The inverse of {lean}`e.ofHomotopic f hf` is the inverse of {lean}`e`. -/
 @[simp]
 theorem HomotopyEquiv.coe_ofHomotopic_symm (e : X ≃ₕ Y) (f : C(X, Y))
     (hf : f.Homotopic e.toFun) : ⇑(e.ofHomotopic f hf).symm = e.symm :=

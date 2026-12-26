@@ -9,25 +9,27 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
 public import TauCeti.Analysis.Convex.PathConnected
 import TauCeti.Topology.Covering.LiftOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting maps out of convex sets through covering maps
 
 A nonempty convex subset of a real topological vector space is contractible
-(`Convex.contractibleSpace`), hence simply connected, and it is locally path-connected
-(`Convex.locallyPathConnectedSpace'`). By the lifting criterion
-(`IsCoveringMap.existsUnique_continuousMap_lifts`), every continuous map out of such a set lifts
-uniquely through a covering map once the lift of one point is prescribed
-(`IsCoveringMap.existsUnique_continuousMap_lifts_of_convex`). Equivalently, a function on the
-ambient space that is continuous on the set lifts to a function continuous on the set
-(`IsCoveringMap.exists_continuousOn_lift_of_convex`, a case of
-`IsCoveringMap.exists_continuousOn_lift`), the form used to lift curves on intervals.
-This applies, for instance, to the
-closed unit balls carrying the characteristic maps of CW complexes.
+({name}`Convex.contractibleSpace`), hence simply connected, and it is locally path-connected
+({name}`Convex.locallyPathConnectedSpace'`). By the lifting criterion
+({name}`IsCoveringMap.existsUnique_continuousMap_lifts`), every continuous map out of such a set
+lifts uniquely through a covering map once the lift of one point is prescribed
+({forward}`IsCoveringMap.existsUnique_continuousMap_lifts_of_convex`). Equivalently, a function on
+the ambient space that is continuous on the set lifts to a function continuous on the set
+({forward}`IsCoveringMap.exists_continuousOn_lift_of_convex`, a case of
+{name}`IsCoveringMap.exists_continuousOn_lift`), the form used to lift curves on intervals. This
+applies, for instance, to the closed unit balls carrying the characteristic maps of CW complexes.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 1.3, Proposition 1.33 (the lifting criterion) and Proposition 1.34 (unique lifting).
 -/
 

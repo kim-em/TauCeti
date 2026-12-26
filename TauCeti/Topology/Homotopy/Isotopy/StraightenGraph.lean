@@ -12,76 +12,84 @@ import Mathlib.Topology.Order.ProjIcc
 import TauCeti.Topology.Algebra.Module.Complement
 import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening a graph onto the zero section
 
-Let `X` be a topological space, `W` a real normed space and `g : X → W` a continuous map. The
-graph `{(x, g x)}` of `g` is a copy of `X` in the product `X × W`, and so is the zero section
-`{(x, 0)}`. This file moves the first onto the second by an ambient isotopy of `X × W`
-(`TauCeti.AmbientIsotopy.straightenGraph g κ hκ`, for a constant `κ > 2`) with three properties:
+Let $`X` be a topological space, $`W` a real normed space and $`g : X \to W` a continuous map. The
+graph $`\{(x, g(x))\}` of $`g` is a copy of $`X` in the product $`X \times W`, and so is the zero
+section $`\{(x, 0)\}`. This file moves the first onto the second by an ambient isotopy of
+$`X \times W` ({forward}`TauCeti.AmbientIsotopy.straightenGraph` applied to $`g`, the constant κ and
+the hypothesis hκ, for a constant $`\kappa > 2`) with three properties:
 
-* it preserves every fibre `{x} × W` (`TauCeti.AmbientIsotopy.straightenGraph_apply_fst`);
-* it moves only the points `(x, w)` with `‖w‖ < κ * ‖g x‖`, so it fixes the fibres over the zeros
-  of `g` and everything far from the graph
-  (`TauCeti.AmbientIsotopy.straightenGraph_apply_of_mul_norm_le`);
-* at time `t` it carries the graph of `g` onto the graph of `(1 - t) • g`, along straight lines
-  (`TauCeti.AmbientIsotopy.straightenGraph_apply_graph`), so at time `1` it carries the graph of
-  `g` onto the zero section (`TauCeti.AmbientIsotopy.straightenGraph_final_image_range`).
+* it preserves every fibre $`\{x\} \times W`
+  ({forward}`TauCeti.AmbientIsotopy.straightenGraph_apply_fst`);
+* it moves only the points $`(x, w)` with $`\|w\| < \kappa \cdot \|g(x)\|`, so it fixes the fibres
+  over the zeros of $`g` and everything far from the graph
+  ({forward}`TauCeti.AmbientIsotopy.straightenGraph_apply_of_mul_norm_le`);
+* at time $`t` it carries the graph of $`g` onto the graph of $`(1 - t) \cdot g`, along straight
+  lines ({forward}`TauCeti.AmbientIsotopy.straightenGraph_apply_graph`), so at time $`1` it carries
+  the graph of $`g` onto the zero section
+  ({forward}`TauCeti.AmbientIsotopy.straightenGraph_final_image_range`).
 
-The support condition is what makes the motion local: if `g` is small, the isotopy only moves
+The support condition is what makes the motion local: if $`g` is small, the isotopy only moves
 points close to the graph. This is the local step in straightening the arcs of a knot of class
-`C¹` onto the chords of a fine inscribed polygon, as in the proof that such knots are tame
-(Crowell and Fox, Appendix I). In coordinates `ℝ × W` along a chord, an arc running close to the
-chord and nearly parallel to it is the graph of a continuous `g : ℝ → W` vanishing outside the
-chord, with `‖g x‖` small compared to the distance from `x` to the ends of the chord. The
-straightening moves the arc onto the chord, inside a thin region around the arc which pinches to
-the two ends of the chord.
+$`C^1` onto the chords of a fine inscribed polygon, as in the proof that such knots are tame
+(Crowell and Fox, Appendix I). In coordinates $`\mathbb{R} \times W` along a chord, an arc running
+close to the chord and nearly parallel to it is the graph of a continuous $`g : \mathbb{R} \to W`
+vanishing outside the chord, with $`\|g x\|` small compared to the distance from $`x` to the ends of
+the chord. The straightening moves the arc onto the chord, inside a thin region around the arc which
+pinches to the two ends of the chord.
 
-For an arc `γ '' [a, b]` along which a continuous linear functional `φ` is strictly increasing,
-the coordinates `x ↦ (φ (x - γ a), …)` along the chord, with second coordinate in the kernel of
-`φ`, make the arc the graph of a map vanishing outside the chord. So some ambient isotopy carries
-the arc onto its chord `[γ a, γ b]`, moving only points `x` with `φ x` strictly between `φ (γ a)`
-and `φ (γ b)` and close to `γ a` (`TauCeti.AmbientIsotopy.exists_final_image_eq_segment`).
+For an arc $`\gamma '' [a, b]` along which a continuous linear functional $`\varphi` is strictly
+increasing, the coordinates $`x \mapsto (\varphi(x - \gamma(a)), \ldots)` along the chord, with
+second coordinate in the kernel of $`\varphi`, make the arc the graph of a map vanishing outside the
+chord. So some ambient isotopy carries the arc onto its chord $`[\gamma a, \gamma b]`, moving only
+points $`x` with $`\varphi x` strictly between $`\varphi(\gamma(a))` and $`\varphi(\gamma(b))` and
+close to $`\gamma a` ({forward}`TauCeti.AmbientIsotopy.exists_final_image_eq_segment`).
 
 ## Implementation notes
 
-In the fibre over `x` the isotopy is the push `TauCeti.AmbientIsotopy.push` of `W` from the point
-`g x` towards `0`, weighted by the radial function equal to `0` on the closed ball of radius
-`‖g x‖` and to `1` outside the ball of radius `κ * ‖g x‖`, interpolating linearly in between. Its
-slope `1 / ((κ - 1) * ‖g x‖)` is small enough for the push as soon as `κ > 2`. These pushes vary
-continuously with `x`: near a zero of `g` the displacement is at most `‖g x‖`, so it tends to `0`.
-The level-preserving total map is a continuous bijection, and it is a closed map: every point is
-recovered from its image by moving it back by `s • g x` for some `s ∈ [0, 1]`, and projecting
-along the compact parameter `s` is closed. So it is a homeomorphism, without any compactness or
-separation assumption on `X`.
+In the fibre over $`x` the isotopy is the push {name}`TauCeti.AmbientIsotopy.push` of $`W` from the
+point $`g(x)` towards $`0`, weighted by the radial function equal to $`0` on the closed ball of
+radius $`\|g x\|` and to $`1` outside the ball of radius $`\kappa \cdot \|g(x)\|`, interpolating
+linearly in between. Its slope $`1 / ((\kappa - 1) \cdot \|g(x)\|)` is small enough for the push as
+soon as $`\kappa > 2`. These pushes vary continuously with $`x`: near a zero of $`g` the
+displacement is at most $`\|g x\|`, so it tends to $`0`. The level-preserving total map is a
+continuous bijection, and it is a closed map: every point is recovered from its image by moving it
+back by $`s \cdot g x` for some $`s \in [0, 1]`, and projecting along the compact parameter $`s` is
+closed. So it is a homeomorphism, without any compactness or separation assumption on $`X`.
 
 ## Main definitions
 
-* `TauCeti.AmbientIsotopy.straightenGraph g κ hκ`: the ambient isotopy of `X × W` straightening
-  the graph of `g` onto the zero section, supported in `{(x, w) | ‖w‖ < κ * ‖g x‖}`.
+* {forward}`TauCeti.AmbientIsotopy.straightenGraph`, for $`g` and $`\kappa > 2`: the ambient
+  isotopy of $`X \times W` straightening the graph of $`g` onto the zero section, supported in
+  $`\{(x, w) \mid \|w\| < \kappa \cdot \|g(x)\|\}`.
 
 ## Main results
 
-* `TauCeti.AmbientIsotopy.exists_straightenGraph_apply_eq`: at time `t` the isotopy moves `(x, w)`
-  to `(x, w - s • g x)` for some `s ∈ [0, t]`.
-* `TauCeti.AmbientIsotopy.straightenGraph_apply_of_mul_norm_le`: it fixes `(x, w)` whenever
-  `κ * ‖g x‖ ≤ ‖w‖`.
-* `TauCeti.AmbientIsotopy.straightenGraph_apply_of_norm_le`: at time `t` it moves `(x, w)` to
-  `(x, w - t • g x)` whenever `‖w‖ ≤ ‖g x‖`.
-* `TauCeti.AmbientIsotopy.straightenGraph_apply_graph`: at time `t` it moves `(x, g x)` to
-  `(x, (1 - t) • g x)`.
-* `TauCeti.AmbientIsotopy.straightenGraph_final_image_range`: its final homeomorphism carries the
-  graph of `g` onto the zero section.
-* `TauCeti.AmbientIsotopy.exists_final_image_eq_segment`: an arc along which some continuous linear
-  functional is strictly increasing is carried onto its chord by an ambient isotopy supported near
-  the arc.
+* {forward}`TauCeti.AmbientIsotopy.exists_straightenGraph_apply_eq`: at time $`t` the isotopy moves
+  $`(x, w)` to $`(x, w - s \cdot g x)` for some $`s \in [0, t]`.
+* {forward}`TauCeti.AmbientIsotopy.straightenGraph_apply_of_mul_norm_le`: it fixes $`(x, w)`
+  whenever $`\kappa \cdot \|g(x)\| \le \|w\|`.
+* {forward}`TauCeti.AmbientIsotopy.straightenGraph_apply_of_norm_le`: at time $`t` it moves
+  $`(x, w)` to $`(x, w - t \cdot g x)` whenever $`\|w\| \le \|g x\|`.
+* {forward}`TauCeti.AmbientIsotopy.straightenGraph_apply_graph`: at time $`t` it moves $`(x, g(x))`
+  to $`(x, (1 - t) \cdot g x)`.
+* {forward}`TauCeti.AmbientIsotopy.straightenGraph_final_image_range`: its final homeomorphism
+  carries the graph of $`g` onto the zero section.
+* {forward}`TauCeti.AmbientIsotopy.exists_final_image_eq_segment`: an arc along which some
+  continuous linear functional is strictly increasing is carried onto its chord by an ambient
+  isotopy supported near the arc.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Springer GTM 57 (1977), Appendix I,
-  for straightening the arcs of a knot of class `C¹` onto the chords of an inscribed polygon.
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Springer GTM 57 (1977), Appendix I,
+  for straightening the arcs of a knot of class $`C^1` onto the chords of an inscribed polygon.
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1 §B, for pushes realizing moves of polygonal knots by ambient isotopies.
 -/
 
@@ -98,9 +106,9 @@ namespace AmbientIsotopy
 variable {X W : Type*} [TopologicalSpace X] [NormedAddCommGroup W] [NormedSpace ℝ W]
   (g : C(X, W)) {κ : ℝ}
 
-/-- The weight of the push at a point at distance `r` from the origin of a fibre in which the graph
-has norm `a`: `1` for `r ≤ a`, `0` for `r ≥ κ * a`, and linear in between. For `a = 0` it is `1`,
-since Lean's division by zero gives `0`. -/
+/-- The weight of the push at a point at distance {lean}`r` from the origin of a fibre in which the
+graph has norm {lean}`a`: $`1` for $`r \le a`, $`0` for $`r \ge \kappa \cdot a`, and linear in
+between. For $`a = 0` it is $`1`, since Lean's division by zero gives $`0`. -/
 private def weight (κ a r : ℝ) : ℝ :=
   max (1 - max ((r - a) / ((κ - 1) * a)) 0) 0
 
@@ -125,8 +133,8 @@ private theorem weight_of_mul_le (hκ : 1 < κ) {a r : ℝ} (ha : 0 < a) (hr : �
   rw [weight, max_eq_left (by linarith : (0 : ℝ) ≤ (r - a) / ((κ - 1) * a)),
     max_eq_right (by linarith)]
 
-/-- The displacement of the straightening at time `t` and point `(x, w)`: the multiple
-`t * weight κ ‖g x‖ ‖w‖` of `g x`. -/
+/-- The displacement of the straightening at time $`t` and point $`(x, w)`: the multiple
+$`t \cdot \operatorname{weight}(\kappa, \|g(x)\|, \|w\|)` of $`g(x)`. -/
 private def disp (κ : ℝ) (q : I × (X × W)) : W :=
   ((q.1 : ℝ) * weight κ ‖g q.2.1‖ ‖q.2.2‖) • g q.2.1
 
@@ -141,8 +149,8 @@ private theorem norm_disp_le (κ : ℝ) (q : I × (X × W)) : ‖disp g κ q‖ 
   rw [disp, norm_smul, Real.norm_of_nonneg h₀]
   exact mul_le_of_le_one_left (norm_nonneg _) (h₁.trans q.1.property.2)
 
-/-- The displacement is continuous. Where `g x ≠ 0` this is continuity of the weight; where
-`g x = 0` the displacement vanishes and is bounded by `‖g x‖` nearby. -/
+/-- The displacement is continuous. Where $`g x \ne 0` this is continuity of the weight; where
+$`g(x) = 0` the displacement vanishes and is bounded by $`\|g x\|` nearby. -/
 private theorem continuous_disp (hκ : 1 < κ) : Continuous (disp g κ) := by
   refine continuous_iff_continuousAt.2 fun q => ?_
   by_cases h : g q.2.1 = 0
@@ -160,8 +168,9 @@ private theorem continuous_disp (hκ : 1 < κ) : Continuous (disp g κ) := by
     exact ((continuous_subtypeVal.comp continuous_fst).continuousAt.mul hw).smul
       (by fun_prop)
 
-/-- In each fibre, at each time, the straightening is a bijection of `W`: it is the identity over
-a zero of `g`, and otherwise it is a time slice of a push from `g x` towards `0`. -/
+/-- In each fibre, at each time, the straightening is a bijection of {lean}`W`: it is the identity
+over a zero of {lean}`g`, and otherwise it is a time slice of a push from {lean}`g x` towards $`0`.
+-/
 private theorem bijective_sub_disp (hκ : 2 < κ) (t : I) (x : X) :
     Function.Bijective fun w : W => w - disp g κ (t, (x, w)) := by
   by_cases h : g x = 0
@@ -230,7 +239,8 @@ private theorem isClosedMap_straightenGraph_total (hκ : 2 < κ) :
   rw [heq]
   exact isClosedMap_fst_of_compactSpace _ (hR.inter (hC.preimage hG))
 
-/-- The level-preserving total map of the straightening is a homeomorphism of `I × (X × W)`. -/
+/-- The level-preserving total map of the straightening is a homeomorphism of
+$`I \times (X \times W)`. -/
 private theorem isHomeomorph_straightenGraph_total (hκ : 2 < κ) :
     IsHomeomorph fun q : I × (X × W) => (q.1, (q.2.1, q.2.2 - disp g κ q)) := by
   set F := fun q : I × (X × W) => (q.1, (q.2.1, q.2.2 - disp g κ q))
@@ -251,11 +261,12 @@ private theorem isHomeomorph_straightenGraph_total (hκ : 2 < κ) :
   exact isHomeomorph_iff_continuous_isClosedMap_bijective.2 ⟨hF, hclosed, hbij⟩
 
 variable (κ) in
-/-- The ambient isotopy of `X × W` **straightening the graph** of a continuous map `g : X → W`
-onto the zero section, for a constant `κ > 2`. At time `t` it moves `(x, w)` to `(x, w - s • g x)`
-for some `s ∈ [0, t]`, with `s = t` when `‖w‖ ≤ ‖g x‖` and `s = 0` when `κ * ‖g x‖ ≤ ‖w‖`. So it
-preserves the fibres, moves only points within `κ * ‖g x‖` of the zero section, and carries the
-graph of `g` onto the graph of `(1 - t) • g`. The constant `κ > 2` bounds the support. -/
+/-- The ambient isotopy of $`X \times W` *straightening the graph* of a continuous map
+$`g : X \to W` onto the zero section, for a constant $`\kappa > 2`. At time $`t` it moves $`(x, w)`
+to $`(x, w - s \cdot g x)` for some $`s \in [0, t]`, with $`s = t` when $`\|w\| \le \|g x\|` and
+$`s = 0` when $`\kappa \cdot \|g(x)\| \le \|w\|`. So it preserves the fibres, moves only points
+within $`\kappa \cdot \|g(x)\|` of the zero section, and carries the graph of {lean}`g` onto the
+graph of $`(1 - t) \cdot g`. The constant $`\kappa > 2` bounds the support. -/
 def straightenGraph (hκ : 2 < κ) : AmbientIsotopy (X × W) where
   toFun q := (q.2.1, q.2.2 - disp g κ q)
   continuous_toFun := by
@@ -271,21 +282,22 @@ private theorem straightenGraph_apply (q : I × (X × W)) :
     (straightenGraph g κ hκ).toContinuousMap q = (q.2.1, q.2.2 - disp g κ q) :=
   (rfl)
 
-/-- **The straightening preserves the fibres** `{x} × W`. -/
+/-- *The straightening preserves the fibres* $`\{x\} \times W`. -/
 @[simp]
 theorem straightenGraph_apply_fst (q : I × (X × W)) :
     ((straightenGraph g κ hκ).toContinuousMap q).1 = q.2.1 :=
   (rfl)
 
-/-- At time `t` the straightening moves a point `(x, w)` along the direction of `g x`, to
-`(x, w - s • g x)` for some `s ∈ [0, t]`. -/
+/-- At time $`t` the straightening moves a point $`(x, w)` along the direction of $`g(x)`, to
+$`(x, w - s \cdot g x)` for some $`s \in [0, t]`. -/
 theorem exists_straightenGraph_apply_eq (q : I × (X × W)) :
     ∃ s ∈ Icc (0 : ℝ) q.1,
       (straightenGraph g κ hκ).toContinuousMap q = (q.2.1, q.2.2 - s • g q.2.1) :=
   ⟨_, coeff_mem_Icc g κ q, straightenGraph_apply g hκ q⟩
 
-/-- **The straightening is supported near the graph**: it fixes every point `(x, w)` with
-`κ * ‖g x‖ ≤ ‖w‖`, at all times. In particular it fixes the fibres over the zeros of `g`. -/
+/-- *The straightening is supported near the graph*: it fixes every point $`(x, w)` with
+$`\kappa \cdot \|g(x)\| \le \|w\|`, at all times. In particular it fixes the fibres over the zeros
+of {lean}`g`. -/
 theorem straightenGraph_apply_of_mul_norm_le {y : X × W} (hy : κ * ‖g y.1‖ ≤ ‖y.2‖) (t : I) :
     (straightenGraph g κ hκ).toContinuousMap (t, y) = y := by
   rw [straightenGraph_apply]
@@ -293,21 +305,21 @@ theorem straightenGraph_apply_of_mul_norm_le {y : X × W} (hy : κ * ‖g y.1‖
   · simp [disp, h]
   · simp [disp, weight_of_mul_le (by linarith) (norm_pos_iff.2 h) hy]
 
-/-- Close to the zero section the straightening is a translation: at time `t` it moves every
-point `(x, w)` with `‖w‖ ≤ ‖g x‖` to `(x, w - t • g x)`. -/
+/-- Close to the zero section the straightening is a translation: at time {lean}`t` it moves every
+point $`(x, w)` with $`\|w\| \le \|g x\|` to $`(x, w - t \cdot g x)`. -/
 theorem straightenGraph_apply_of_norm_le {y : X × W} (hy : ‖y.2‖ ≤ ‖g y.1‖) (t : I) :
     (straightenGraph g κ hκ).toContinuousMap (t, y) = (y.1, y.2 - (t : ℝ) • g y.1) := by
   rw [straightenGraph_apply, disp, weight_of_le (by linarith) (norm_nonneg _) hy, mul_one]
 
-/-- **The straightening moves the graph along straight lines**: at time `t` it carries `(x, g x)`
-to `(x, (1 - t) • g x)`. -/
+/-- *The straightening moves the graph along straight lines*: at time {lean}`t` it carries
+{lean}`(x, g x)` to $`(x, (1 - t) \cdot g x)`. -/
 @[simp]
 theorem straightenGraph_apply_graph (t : I) (x : X) :
     (straightenGraph g κ hκ).toContinuousMap (t, (x, g x)) = (x, (1 - (t : ℝ)) • g x) := by
   rw [straightenGraph_apply_of_norm_le g hκ le_rfl, sub_smul, one_smul]
 
-/-- **The final homeomorphism of the straightening carries the graph of `g` onto the zero
-section** of `X × W`. -/
+/-- *The final homeomorphism of the straightening carries the graph of {lean}`g` onto the zero
+section* of $`X \times W`. -/
 theorem straightenGraph_final_image_range :
     (straightenGraph g κ hκ).final '' range (fun x => (x, g x)) =
       range fun x : X => (x, (0 : W)) := by
@@ -324,9 +336,9 @@ namespace AmbientIsotopy
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The arc `γ '' [a, b]` is the graph, over the chord parametrised by `r ∈ [0, L]` through the
-inverse `τ` of `s ↦ φ (γ s) - φ (γ a)`, of a continuous profile `g` with values in `ker φ`,
-vanishing outside `(0, L)` and bounded by `2 * D`. -/
+/-- The arc $`\gamma '' [a, b]` is the graph, over the chord parametrised by $`r \in [0, L]` through
+the inverse {lean}`τ` of {lean}`fun s ↦ φ (γ s) - φ (γ a)`, of a continuous profile $`g` with values
+in $`\ker \varphi`, vanishing outside $`(0, L)` and bounded by $`2 \cdot D`. -/
 private theorem exists_chordProfile {γ : ℝ → E} {a b : ℝ} (hγ : ContinuousOn γ (Icc a b))
     {φ : StrongDual ℝ E} (hφ : StrictMonoOn (fun t ↦ φ (γ t)) (Icc a b)) {D : ℝ}
     (hD : ∀ s ∈ Icc a b, ‖γ s - γ a‖ ≤ D) {L : ℝ} (hL : 0 < L)
@@ -369,8 +381,8 @@ private theorem exists_chordProfile {γ : ℝ → E} {a b : ℝ} (hγ : Continuo
           · exact hD b hb
       _ = 2 * D := by ring
 
-/-- The image of the arc under a map `F` that carries the point `γ (τ r)` to the point of the
-chord over `r ∈ [0, L]` is the chord. -/
+/-- The image of the arc under a map {lean}`F` that carries the point $`\gamma(\tau(r))` to the
+point of the chord over $`r \in [0, L]` is the chord. -/
 private theorem image_eq_segment_of_apply_eq {γ : ℝ → E} {a b : ℝ} {F : E → E} {ρ τ : ℝ → ℝ}
     {L : ℝ} (hL : 0 < L) (hρ : ∀ s ∈ Icc a b, ρ s ∈ Icc 0 L) (hτ_mem : ∀ r, τ r ∈ Icc a b)
     (hτ_self : ∀ s ∈ Icc a b, τ (ρ s) = s)
@@ -389,8 +401,8 @@ private theorem image_eq_segment_of_apply_eq {γ : ℝ → E} {a b : ℝ} {F : E
     refine ⟨γ (τ (θ * L)), mem_image_of_mem γ (hτ_mem _), ?_⟩
     rw [hfin _ hr, mul_div_cancel_right₀ _ hL.ne']
 
-/-- If `x = p + (s / L) • u + w` with `‖u‖ ≤ D`, `‖w‖ < 3 * G`, `G ≤ 2 * D`, and `G = 0` whenever
-`s ∉ (0, L)`, then `0 < s < L` and `‖x - p‖ < 7 * D`. -/
+/-- If $`x = p + (s / L) \cdot u + w` with $`\|u\| \le D`, $`\|w\| < 3 \cdot G`, $`G \le 2 \cdot D`,
+and $`G = 0` whenever $`s \notin (0, L)`, then $`0 < s < L` and $`\|x - p\| < 7 \cdot D`. -/
 private theorem moved_point_bounds {x p u w : E} {s L D G : ℝ} (hL : 0 < L) (huD : ‖u‖ ≤ D)
     (hx : x = p + (s / L) • u + w) (hG0 : s ≤ 0 ∨ L ≤ s → G = 0) (hG : G ≤ 2 * D)
     (hw : ‖w‖ < 3 * G) : 0 < s ∧ s < L ∧ ‖x - p‖ < 7 * D := by
@@ -414,11 +426,12 @@ private theorem moved_point_bounds {x p u w : E} {s L D G : ℝ} (hL : 0 < L) (h
         exact add_lt_add_of_le_of_lt (mul_le_mul hc1 huD (norm_nonneg _) zero_le_one) h2
     _ = 7 * D := by ring
 
-/-- **Straightening an arc onto its chord.** Let `γ` be continuous on `[a, b]`, `a < b`, let `φ` be
-a continuous linear functional with `φ ∘ γ` strictly increasing on `[a, b]`, and let `D` bound
-`‖γ s - γ a‖` for `s ∈ [a, b]`. Then some ambient isotopy of `E` carries the arc `γ '' [a, b]` onto
-the chord `[γ a, γ b]`, and at every time it moves only points `x` with `φ (γ a) < φ x < φ (γ b)`
-and `‖x - γ a‖ < 7 * D`. -/
+/-- *Straightening an arc onto its chord.* Let {lean}`γ` be continuous on $`[a, b]`, $`a < b`, let
+{lean}`φ` be a continuous linear functional with $`\varphi \circ \gamma` strictly increasing on
+$`[a, b]`, and let {lean}`D` bound $`\|\gamma s - \gamma a\|` for $`s \in [a, b]`. Then some ambient
+isotopy of {lean}`E` carries the arc $`\gamma '' [a, b]` onto the chord {lean}`[γ a, γ b]`, and at
+every time it moves only points $`x` with $`\varphi(\gamma(a)) < \varphi(x) < \varphi(\gamma(b))`
+and $`\|x - \gamma(a)\| < 7 \cdot D`. -/
 theorem exists_final_image_eq_segment {γ : ℝ → E} {a b : ℝ} (hab : a < b)
     (hγ : ContinuousOn γ (Icc a b)) {φ : StrongDual ℝ E}
     (hφ : StrictMonoOn (fun t ↦ φ (γ t)) (Icc a b)) {D : ℝ}

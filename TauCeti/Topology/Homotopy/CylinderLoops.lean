@@ -8,44 +8,50 @@ module
 public import TauCeti.Topology.ContinuousMap.CompactConvergence.Postcomp
 public import TauCeti.Topology.Homotopy.OfPath
 public import TauCeti.Topology.Homotopy.TimeReparam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free homotopy of loops swept out by a cylinder
 
-The loops `t ↦ u(s, t)` of a continuous map `u` of `ℝ × ℝ` (`TauCeti.cylinderLoops`), with
-`u(s, 0) = u(s, 1)`, which converge in `C(I, M)` to loops `γ₀` as `s → -∞` and `γ₁` as `s → ∞`,
-sweep out a free homotopy of loops from `γ₁` to `γ₀` (`TauCeti.cylinderLoopHomotopy`): from the
-positive end, the input of a Floer cylinder, to the negative end, its output. A stationary
-cylinder `u(s, t) = γ(t)` sweeps out the constant homotopy
-(`TauCeti.cylinderLoopHomotopy_eq_refl`).
+The loops $`t \mapsto u(s, t)` of a continuous map $`u` of $`\mathbb{R} \times \mathbb{R}`
+({forward}`TauCeti.cylinderLoops`), with $`u(s, 0) = u(s, 1)`, which converge in $`C(I, M)` to loops
+$`\gamma_0` as $`s \to -\infty` and $`\gamma_1` as $`s \to \infty`, sweep out a free homotopy of
+loops from $`\gamma_1` to $`\gamma_0` ({forward}`TauCeti.cylinderLoopHomotopy`): from the positive
+end, the input of a Floer cylinder, to the negative end, its output. A stationary cylinder
+$`u(s, t) = \gamma(t)` sweeps out the constant homotopy
+({forward}`TauCeti.cylinderLoopHomotopy_eq_refl`).
 
-Convergence of the loops in `C(I, M)` is uniform convergence after an inducing map `e : M → F`
-into a uniform space (`TauCeti.tendsto_cylinderLoops_of_tendstoUniformly`).
+Convergence of the loops in $`C(I, M)` is uniform convergence after an inducing map $`e : M \to F`
+into a uniform space ({forward}`TauCeti.tendsto_cylinderLoops_of_tendstoUniformly`).
 
-Reading a cylinder through a map `φ` of its longitudinal coordinate, as `(s, t) ↦ u (φ s, t)`,
-reads the free homotopy it sweeps out along the path traced by `s ↦ sigmoid (φ s)`
-(`Path.ofTendstoAtBotAtTop_comp_apply`). So a translated cylinder sweeps out the free homotopy of
-`u` with its time reparametrized
-(`TauCeti.exists_cylinderLoopHomotopy_comp_add_eq_reparamTime`), and cutting `u` at a height `L`
-into its upper half `(s, t) ↦ u (max s L, t)` and its lower half `(s, t) ↦ u (min s L, t)` splits
-that free homotopy, up to a reparametrization of time, into the concatenation of the free homotopies
-of the two halves (`TauCeti.exists_cylinderLoopHomotopy_trans_eq_reparamTime`).
+Reading a cylinder through a map $`\varphi` of its longitudinal coordinate, as
+$`(s, t) \mapsto u(\varphi(s), t)`, reads the free homotopy it sweeps out along the path traced by
+$`s \mapsto \operatorname{sigmoid}(\varphi(s))` ({name}`Path.ofTendstoAtBotAtTop_comp_apply`). So a
+translated cylinder sweeps out the free homotopy of $`u` with its time reparametrized
+({forward}`TauCeti.exists_cylinderLoopHomotopy_comp_add_eq_reparamTime`), and cutting $`u` at a
+height $`L` into its upper half $`(s, t) \mapsto u(\max(s, L), t)` and its lower half
+$`(s, t) \mapsto u(\min(s, L), t)` splits that free homotopy, up to a reparametrization of time,
+into the concatenation of the free homotopies of the two halves
+({forward}`TauCeti.exists_cylinderLoopHomotopy_trans_eq_reparamTime`).
 
 ## Main definitions
 
-* `TauCeti.cylinderLoops`: the loops of a map of the cylinder.
-* `TauCeti.cylinderLoopHomotopy`: the free homotopy of loops a cylinder sweeps out between its two
-  asymptotic loops.
+* {forward}`TauCeti.cylinderLoops`: the loops of a map of the cylinder.
+* {forward}`TauCeti.cylinderLoopHomotopy`: the free homotopy of loops a cylinder sweeps out between
+  its two asymptotic loops.
 
 ## Main results
 
-* `TauCeti.tendsto_cylinderLoops_of_tendstoUniformly`: uniform convergence of the loops after an
-  inducing map into a uniform space is convergence in `C(I, M)`.
-* `TauCeti.cylinderLoopHomotopy_eq_refl`: a stationary cylinder sweeps out the constant homotopy.
-* `TauCeti.exists_cylinderLoopHomotopy_comp_add_eq_reparamTime`: translating a cylinder
+* {forward}`TauCeti.tendsto_cylinderLoops_of_tendstoUniformly`: uniform convergence of the loops
+  after an inducing map into a uniform space is convergence in $`C(I, M)`.
+* {forward}`TauCeti.cylinderLoopHomotopy_eq_refl`: a stationary cylinder sweeps out the constant
+  homotopy.
+* {forward}`TauCeti.exists_cylinderLoopHomotopy_comp_add_eq_reparamTime`: translating a cylinder
   reparametrizes the time of its free homotopy.
-* `TauCeti.exists_cylinderLoopHomotopy_trans_eq_reparamTime`: cutting a cylinder at a height
-  splits its free homotopy into those of its two halves, up to a reparametrization of time.
+* {forward}`TauCeti.exists_cylinderLoopHomotopy_trans_eq_reparamTime`: cutting a cylinder at a
+  height splits its free homotopy into those of its two halves, up to a reparametrization of time.
 -/
 
 public section
@@ -58,8 +64,9 @@ namespace TauCeti
 
 variable {M : Type*} [TopologicalSpace M]
 
-/-- The **loops of a map of the cylinder**: for a continuous `u : ℝ × ℝ → M`, the continuous family
-of maps `t ↦ u(s, t)` of the unit interval, `s ∈ ℝ`. -/
+/-- The *loops of a map of the cylinder*: for a continuous
+$`u : \mathbb{R} \times \mathbb{R} \to M`, the continuous family of maps $`t \mapsto u(s, t)` of the
+unit interval, $`s \in \mathbb{R}`. -/
 def cylinderLoops (u : ℝ × ℝ → M) (hu : Continuous u) : C(ℝ, C(unitInterval, M)) :=
   ContinuousMap.curry ⟨fun q : ℝ × unitInterval => u (q.1, q.2), by fun_prop⟩
 
@@ -70,22 +77,22 @@ theorem cylinderLoops_apply (u : ℝ × ℝ → M) (hu : Continuous u) (s : ℝ)
 
 variable {u : ℝ × ℝ → M} {a b : M} {γ₀ : Path a a} {γ₁ : Path b b}
 
-/-- A map of the plane of period one in its second coordinate agrees on the two edges `t = 0` and
-`t = 1` of the strip `ℝ × [0, 1]`, so its loops `t ↦ u(s, t)` are closed. -/
+/-- A map of the plane of period one in its second coordinate agrees on the two edges $`t = 0` and
+$`t = 1` of the strip $`\mathbb{R} \times [0, 1]`, so its loops $`t \mapsto u(s, t)` are closed. -/
 theorem apply_mk_zero_eq_apply_mk_one {X : Type*} {u : ℝ × ℝ → X}
     (hup : ∀ z : ℝ × ℝ, u (z.1, z.2 + 1) = u z) (s : ℝ) : u (s, 0) = u (s, 1) := by
   simpa only [zero_add] using (hup (s, 0)).symm
 
-/-- The loops of a map of the cylinder with `u(s, 0) = u(s, 1)` are closed. -/
+/-- The loops of a map of the cylinder with $`u(s, 0) = u(s, 1)` are closed. -/
 theorem cylinderLoops_apply_zero_eq_apply_one (hu : Continuous u)
     (hper : ∀ s, u (s, 0) = u (s, 1)) (s : ℝ) :
     cylinderLoops u hu s 0 = cylinderLoops u hu s 1 := by
   simpa using hper s
 
-/-- **Convergence of the loops of a cylinder through an inducing map.** If the loops
-`t ↦ u(s, t)` converge along a filter `l` to a curve `x` uniformly after an inducing map `e` into a
-uniform space, then they converge along `l` in `C(I, M)` to every loop `γ` that agrees with `x` on
-the unit interval. -/
+/-- *Convergence of the loops of a cylinder through an inducing map.* If the loops
+$`t \mapsto u(s, t)` converge along a filter {lean}`l` to a curve {lean}`x` uniformly after an
+inducing map {lean}`e` into a uniform space, then they converge along {lean}`l` in $`C(I, M)` to
+every loop {lean}`γ` that agrees with {lean}`x` on the unit interval. -/
 theorem tendsto_cylinderLoops_of_tendstoUniformly {F : Type*} [UniformSpace F] {e : M → F}
     (he : IsInducing e) (hu : Continuous u) {l : Filter ℝ} {x : ℝ → M} {γ : C(unitInterval, M)}
     (hγ : ∀ t : unitInterval, γ t = x t)
@@ -97,12 +104,13 @@ theorem tendsto_cylinderLoops_of_tendstoUniformly {F : Type*} [UniformSpace F] {
   rw [hγe]
   exact hconv.comp fun t : unitInterval => (t : ℝ)
 
-/-- **The free homotopy of loops swept out by a cylinder.** Let `u : ℝ × ℝ → M` be continuous with
-`u(s, 0) = u(s, 1)` for every `s`, whose loops `t ↦ u(s, t)` converge in `C(I, M)` to a loop `γ₀` as
-`s → -∞` and to a loop `γ₁` as `s → ∞`. Then the loops of `u` form a free homotopy of loops from
-`γ₁` to `γ₀`: from the positive end, the input of a Floer cylinder, to its negative end, the output.
-It is the reverse of the homotopy `ContinuousMap.HomotopyWith.ofTendstoAtBotAtTop` swept out by the
-loops in increasing `s`. -/
+/-- *The free homotopy of loops swept out by a cylinder.* Let
+$`u : \mathbb{R} \times \mathbb{R} \to M` be continuous with $`u(s, 0) = u(s, 1)` for every $`s`,
+whose loops $`t \mapsto u(s, t)` converge in $`C(I, M)` to a loop {lean}`γ₀` as $`s \to -\infty` and
+to a loop {lean}`γ₁` as $`s \to \infty`. Then the loops of {lean}`u` form a free homotopy of loops
+from {lean}`γ₁` to {lean}`γ₀`: from the positive end, the input of a Floer cylinder, to its negative
+end, the output. It is the reverse of the homotopy
+{name}`ContinuousMap.HomotopyWith.ofTendstoAtBotAtTop` swept out by the loops in increasing $`s`. -/
 def cylinderLoopHomotopy (hu : Continuous u) (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 γ₀.toContinuousMap))
     (h₁ : Tendsto (cylinderLoops u hu) atTop (𝓝 γ₁.toContinuousMap)) :
@@ -110,8 +118,8 @@ def cylinderLoopHomotopy (hu : Continuous u) (hper : ∀ s, u (s, 0) = u (s, 1))
   (HomotopyWith.ofTendstoAtBotAtTop (cylinderLoops u hu).continuous h₀ h₁
     (cylinderLoops_apply_zero_eq_apply_one hu hper) (by simp) (by simp)).symm
 
-/-- The free homotopy of loops swept out by a cylinder passes through the loop of `u` at height `s`
-at the parameter `1 - sigmoid s`. -/
+/-- The free homotopy of loops swept out by a cylinder passes through the loop of {lean}`u` at
+height {lean}`s` at the parameter $`1 - \operatorname{sigmoid}(s)`. -/
 @[simp]
 theorem cylinderLoopHomotopy_apply_symm_sigmoid (hu : Continuous u)
     (hper : ∀ s, u (s, 0) = u (s, 1))
@@ -123,8 +131,9 @@ theorem cylinderLoopHomotopy_apply_symm_sigmoid (hu : Continuous u)
   rw [cylinderLoopHomotopy, HomotopyWith.symm_apply, unitInterval.symm_symm,
     HomotopyWith.ofTendstoAtBotAtTop_apply_sigmoid, cylinderLoops_apply]
 
-/-- **A stationary cylinder sweeps out the constant homotopy.** If every loop of `u` is the loop
-`γ`, the free homotopy of loops swept out by `u` from `γ` to itself is constant. -/
+/-- *A stationary cylinder sweeps out the constant homotopy.* If every loop of {lean}`u` is the loop
+{lean}`γ`, the free homotopy of loops swept out by {lean}`u` from {lean}`γ` to itself is constant.
+-/
 theorem cylinderLoopHomotopy_eq_refl {γ : Path a a} (hu : Continuous u)
     (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 γ.toContinuousMap))
@@ -140,32 +149,35 @@ theorem cylinderLoopHomotopy_eq_refl {γ : Path a a} (hu : Continuous u)
 
 /-! ### Translating and cutting a cylinder -/
 
-/-- The loops of the cylinder `(s, t) ↦ u (φ s, t)` are the loops of `u` at the heights `φ s`. -/
+/-- The loops of the cylinder {lean}`fun (s, t) ↦ u (φ s, t)` are the loops of {lean}`u` at the
+heights {lean}`φ s`. -/
 theorem cylinderLoops_comp_apply {φ : ℝ → ℝ} (hu : Continuous u)
     (hu' : Continuous fun z : ℝ × ℝ ↦ u (φ z.1, z.2)) (s : ℝ) :
     cylinderLoops (fun z : ℝ × ℝ ↦ u (φ z.1, z.2)) hu' s = cylinderLoops u hu (φ s) :=
   (rfl)
 
-/-- **Limits of the loops of a reparametrized cylinder.** If `φ` tends to `l'` along `l` and the
-loops of `u` tend to `γ` along `l'`, the loops of `(s, t) ↦ u (φ s, t)` tend to `γ` along `l`. -/
+/-- *Limits of the loops of a reparametrized cylinder.* If {lean}`φ` tends to {lean}`l'` along
+{lean}`l` and the loops of {lean}`u` tend to {lean}`γ` along {lean}`l'`, the loops of
+{lean}`fun (s, t) ↦ u (φ s, t)` tend to {lean}`γ` along {lean}`l`. -/
 theorem tendsto_cylinderLoops_comp {φ : ℝ → ℝ} (hu : Continuous u)
     (hu' : Continuous fun z : ℝ × ℝ ↦ u (φ z.1, z.2)) {l l' : Filter ℝ} {γ : C(unitInterval, M)}
     (hφ : Tendsto φ l l') (hγ : Tendsto (cylinderLoops u hu) l' (𝓝 γ)) :
     Tendsto (cylinderLoops (fun z : ℝ × ℝ ↦ u (φ z.1, z.2)) hu') l (𝓝 γ) :=
   (hγ.comp hφ).congr fun s ↦ (cylinderLoops_comp_apply hu hu' s).symm
 
-/-- **Limits of the loops of an eventually stationary reparametrized cylinder.** If `φ` is
-eventually equal to `L` along `l`, the loops of `(s, t) ↦ u (φ s, t)` tend along `l` to any loop `γ`
-that is the loop of `u` at the height `L`. -/
+/-- *Limits of the loops of an eventually stationary reparametrized cylinder.* If {lean}`φ` is
+eventually equal to {lean}`L` along {lean}`l`, the loops of {lean}`fun (s, t) ↦ u (φ s, t)` tend
+along {lean}`l` to any loop {lean}`γ` that is the loop of {lean}`u` at the height {lean}`L`. -/
 theorem tendsto_cylinderLoops_comp_of_eventually_eq {φ : ℝ → ℝ}
     (hu' : Continuous fun z : ℝ × ℝ ↦ u (φ z.1, z.2)) {l : Filter ℝ} {L : ℝ}
     (hφ : ∀ᶠ s in l, φ s = L) {γ : C(unitInterval, M)} (hγ : ∀ t, γ t = u (L, t)) :
     Tendsto (cylinderLoops (fun z : ℝ × ℝ ↦ u (φ z.1, z.2)) hu') l (𝓝 γ) :=
   tendsto_const_nhds.congr' <| hφ.mono fun s hs ↦ ContinuousMap.ext fun t ↦ by simp [hs, hγ]
 
-/-- The free homotopy swept out by the cylinder `(s, t) ↦ u (φ s, t)` is the one swept out by `u`,
-read along the path traced by `s ↦ sigmoid (φ s)`; `cylinderLoopHomotopy` runs from `+∞` to `-∞`,
-whence the reversals `unitInterval.symm`. -/
+/-- The free homotopy swept out by the cylinder {lean}`fun (s, t) ↦ u (φ s, t)` is the one swept out
+by {lean}`u`, read along the path traced by $`s \mapsto \operatorname{sigmoid}(\varphi(s))`;
+{name}`cylinderLoopHomotopy` runs from $`+\infty` to $`-\infty`, whence the reversals
+{name}`unitInterval.symm`. -/
 private theorem cylinderLoopHomotopy_comp_apply {φ : ℝ → ℝ} {a' b' : M} {γ₀' : Path a' a'}
     {γ₁' : Path b' b'} (hu : Continuous u) (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 γ₀.toContinuousMap))
@@ -189,9 +201,10 @@ private theorem cylinderLoopHomotopy_comp_apply {φ : ℝ → ℝ} {a' b' : M} {
   rw [Path.ofTendstoAtBotAtTop_comp_apply (cylinderLoops u hu).continuous h₀ h₁
     (cylinderLoops _ hu').continuous h₀' h₁' hρ hα hβ (cylinderLoops_comp_apply hu hu') hα' hβ']
 
-/-- **Translating a cylinder reparametrizes the free homotopy it sweeps out.** The free homotopy
-of loops swept out by the translated cylinder `(s, t) ↦ u (s + c, t)` is the one swept out by `u`
-with its time reparametrized by a continuous self-map of the unit interval fixing `0` and `1`. -/
+/-- *Translating a cylinder reparametrizes the free homotopy it sweeps out.* The free homotopy of
+loops swept out by the translated cylinder $`(s, t) \mapsto u (s + c, t)` is the one swept out by
+{lean}`u` with its time reparametrized by a continuous self-map of the unit interval fixing $`0` and
+$`1`. -/
 theorem exists_cylinderLoopHomotopy_comp_add_eq_reparamTime (hu : Continuous u)
     (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 γ₀.toContinuousMap))
@@ -219,11 +232,12 @@ theorem exists_cylinderLoopHomotopy_comp_add_eq_reparamTime (hu : Continuous u)
     hρ hα hβ (by simp) (by simp)]
   simp [ρ]
 
-/-- **Cutting a cylinder at a height splits the free homotopy it sweeps out.** Cut the cylinder `u`
-at the height `L`, whose loop is `γ`: the upper half `(s, t) ↦ u (max s L, t)` sweeps out a free
-homotopy of loops from `γ₁` to `γ`, and the lower half `(s, t) ↦ u (min s L, t)` one from `γ` to
-`γ₀`. Their concatenation is the free homotopy swept out by `u`, with its time reparametrized by a
-continuous self-map of the unit interval fixing `0` and `1`. -/
+/-- *Cutting a cylinder at a height splits the free homotopy it sweeps out.* Cut the cylinder
+{lean}`u` at the height {lean}`L`, whose loop is {lean}`γ`: the upper half
+{lean}`fun (s, t) ↦ u (max s L, t)` sweeps out a free homotopy of loops from {lean}`γ₁` to
+{lean}`γ`, and the lower half {lean}`fun (s, t) ↦ u (min s L, t)` one from {lean}`γ` to {lean}`γ₀`.
+Their concatenation is the free homotopy swept out by {lean}`u`, with its time reparametrized by a
+continuous self-map of the unit interval fixing $`0` and $`1`. -/
 theorem exists_cylinderLoopHomotopy_trans_eq_reparamTime (hu : Continuous u)
     (hper : ∀ s, u (s, 0) = u (s, 1))
     (h₀ : Tendsto (cylinderLoops u hu) atBot (𝓝 γ₀.toContinuousMap))

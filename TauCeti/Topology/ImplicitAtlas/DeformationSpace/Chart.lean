@@ -9,68 +9,84 @@ public import TauCeti.Topology.ImplicitAtlas.Boundary.Basic
 public import TauCeti.Topology.ImplicitAtlas.DeformationSpace.Basic
 import TauCeti.Geometry.Manifold.Boundary.Collar.Basic
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corner charts of deformation spaces
 
-Let `𝒜` be an implicit atlas of virtual dimension `d` on `X`, and let `I ⊆ J ⊆ B` be finite sets
-of indices. The deformation space `D_(I,J,B)` (`TauCeti.ImplicitAtlas.Core.deformationSpace`) is
-locally a topological manifold with corners of dimension `d + m_B + |I|`, where
-`m_B = ∑_(α ∈ B) dim E_α` (Pardon, Section 4.2): near each of its points it is homeomorphic to an
-open subset of the quadrant `ℝ^N × [0, ∞)^I`, and the corner coordinates are the parameters
-`t_α`, `α ∈ I`. This file constructs these charts
-(`TauCeti.ImplicitAtlas.exists_homeomorph_deformationSpace`), and their analogues for implicit
-atlases with boundary (`TauCeti.ImplicitAtlasWithBoundary.exists_homeomorph_deformationSpace`).
+Let $`\mathcal{A}` be an implicit atlas of virtual dimension $`d` on $`X`, and let
+$`I \subseteq J \subseteq B` be finite sets of indices. The deformation space $`D_{I,J,B}`
+({name}`TauCeti.ImplicitAtlas.Core.deformationSpace`) is locally a topological manifold with corners
+of dimension $`d + m_B + |I|`, where $`m_B = \sum_{\alpha \in B} \dim E_{\alpha}` (Pardon, Section
+4.2): near each of its points it is homeomorphic to an open subset of the quadrant
+$`\mathbb{R}^N \times [0, \infty)^I`, and the corner coordinates are the parameters $`t_{\alpha}`,
+$`\alpha \in I`. This file constructs these charts
+({forward}`TauCeti.ImplicitAtlas.exists_homeomorph_deformationSpace`), and their analogues for
+implicit atlases with boundary
+({forward}`TauCeti.ImplicitAtlasWithBoundary.exists_homeomorph_deformationSpace`).
 
-At a point `(e, t, x)` of `D_(I,J,B)`, let `S = {α | t_α > 0} ⊆ I` be its positive indices. The
-point `x` lies over the regular locus of `X_S`, so the product axiom of the atlas gives a local
-homeomorphism `c` of `X_J` onto an open subset of `F × E_(J \ S)`, whose second coordinate is the
-extra obstruction `s_(J \ S)`. For an implicit atlas `F = ℝ^n` with `n = d + m_S`; for an implicit
-atlas with boundary, `F = ℝ^n` away from the boundary `∂X_J`, and near it `F` is the half-space
-`EuclideanHalfSpace (n + 1) ≃ₜ ℝ^n × ℝ≥0` with `n + 1 = d + m_S`. The chart is
+At a point $`(e, t, x)` of $`D_{I,J,B}`, let $`S = \{\alpha \mid t_{\alpha} > 0\} \subseteq I` be
+its positive indices. The point $`x` lies over the regular locus of $`X_S`, so the product axiom of
+the atlas gives a local homeomorphism $`c` of $`X_J` onto an open subset of
+$`F \times E_{J \setminus S}`, whose second coordinate is the extra obstruction
+$`s_{J \setminus S}`. For an implicit atlas $`F = \mathbb{R}^n` with $`n = d + m_S`; for an implicit
+atlas with boundary, $`F = \mathbb{R}^n` away from the boundary $`\partial X_J`, and near it $`F` is
+the half-space {name}`EuclideanHalfSpace` of dimension $`n + 1 = d + m_S`, homeomorphic to
+$`\mathbb{R}^n \times \mathbb{R}_{\ge 0}`. The chart is
 
-`(e, t, x) ↦ ((c x).1, e|_(B \ S), t|_I) ∈ F × E_(B \ S) × ℝ^I`
+$`(e, t, x) \mapsto (\operatorname{pr}_1(c(x)), e|_{B \setminus S}, t|_I) \in F \times E_{B \setminus S} \times \mathbb{R}^I`
 
-(`TauCeti.ImplicitAtlas.Core.exists_homeomorph_deformationSpace_of_openPartialHomeomorph`, for any
-model `F`).
+({forward}`TauCeti.ImplicitAtlas.Core.exists_homeomorph_deformationSpace_of_openPartialHomeomorph`,
+for any model $`F`).
 
-Its inverse recovers the remaining coordinates from the equations `s_α(x) = t_α e_α`: the
-parameters `t` vanish off `I`, the point is `x = c⁻¹(u, (t_α e_α)_(α ∈ J \ S))`, and for
-`α ∈ S`, where `t_α > 0` near the point, the obstruction coordinate is `e_α = t_α⁻¹ s_α(x)`.
-The condition defining `D_(I,J,B)` that `ψ_(S'J)(x)` be regular for the positive indices `S'`
-of `t` is open near a point regular for `S ⊆ S'`
-(`TauCeti.ImplicitAtlas.Core.exists_isOpen_forall_footprintMap_mem_regLocus`), because
-`ψ_(S S') ∘ ψ_(S'J) = ψ_(SJ)` and `ψ_(SS')⁻¹(X_S^reg) ⊆ X_(S')^reg`. The dimension of the model is
-`d + m_B + |I|`, whatever `S` is; near the boundary the normal coordinate `ℝ≥0` of the half-space
-is one more corner coordinate.
+Its inverse recovers the remaining coordinates from the equations
+$`s_{\alpha}(x) = t_{\alpha} e_{\alpha}`: the parameters $`t` vanish off $`I`, the point is
+$`x = c^{-1}(u, (t_{\alpha} e_{\alpha})_{\alpha \in J \setminus S})`, and for $`\alpha \in S`, where
+$`t_{\alpha} > 0` near the point, the obstruction coordinate is
+$`e_{\alpha} = t_{\alpha}^{-1} s_{\alpha}(x)`. The condition defining $`D_{I,J,B}` that
+$`\psi_{S'J}(x)` be regular for the positive indices $`S'` of $`t` is open near a point regular for
+$`S \subseteq S'`
+({name}`TauCeti.ImplicitAtlas.Core.exists_isOpen_forall_footprintMap_mem_regLocus`), because
+$`\psi_{SS'} \circ \psi_{S'J} = \psi_{SJ}` and
+$`\psi_{SS'}^{-1}(X_S^{\mathrm{reg}}) \subseteq X_{S'}^{\mathrm{reg}}`. The dimension of the model
+is $`d + m_B + |I|`, whatever $`S` is; near the boundary the normal coordinate $`\mathbb{R}\ge0` of
+the half-space is one more corner coordinate.
 
-Consequently `D_(I,J,B)` is locally compact
-(`TauCeti.ImplicitAtlasWithBoundary.locallyCompactSpace_deformationSpace`), for all `I`:
-parameters at indices of `I` outside `J` must vanish, so `D_(I,J,B) = D_(I ∩ J,J,B)`
-(`TauCeti.ImplicitAtlas.Core.deformationSpace_inter_left`). With the Hausdorff property inherited
-from `E_B × ℝ^B × X_J`, this makes `D_(I,J,B)` a space on which K-presheaves, indexed by its compact
-subsets, such as the relative chains of the pairs `(D_(I,J,B), D_(I,J,B) \ Z_K)`, are considered.
-Since the dimension of a chart is a natural number, `D_(I,J,B)` is empty when `d + m_B + |I|` is
-negative (`TauCeti.ImplicitAtlasWithBoundary.isEmpty_deformationSpace_of_neg`). An implicit atlas is
-an implicit atlas with empty boundary (`TauCeti.ImplicitAtlas.toImplicitAtlasWithBoundary`), so
-both facts hold for implicit atlases; the instance
-`TauCeti.ImplicitAtlas.locallyCompactSpace_deformationSpace` records local compactness for them.
+Consequently $`D_{I,J,B}` is locally compact
+({forward}`TauCeti.ImplicitAtlasWithBoundary.locallyCompactSpace_deformationSpace`), for all $`I`:
+parameters at indices of $`I` outside $`J` must vanish, so $`D_{I,J,B} = D_{I \cap J,J,B}`
+({name}`TauCeti.ImplicitAtlas.Core.deformationSpace_inter_left`). With the Hausdorff property
+inherited from $`E_B \times \mathbb{R}^B \times X_J`, this makes $`D_{I,J,B}` a space on which
+K-presheaves, indexed by its compact subsets, such as the relative chains of the pairs
+$`(D_{I,J,B}, D_{I,J,B} \setminus Z_K)`, are considered. Since the dimension of a chart is a natural
+number, $`D_{I,J,B}` is empty when $`d + m_B + |I|` is negative
+({forward}`TauCeti.ImplicitAtlasWithBoundary.isEmpty_deformationSpace_of_neg`). An implicit atlas is
+an implicit atlas with empty boundary ({name}`TauCeti.ImplicitAtlas.toImplicitAtlasWithBoundary`),
+so both facts hold for implicit atlases; the instance
+{forward}`TauCeti.ImplicitAtlas.locallyCompactSpace_deformationSpace` records local compactness for
+them.
 
-The hypothesis `I ⊆ J` of the chart cannot be dropped: for `J = B = ∅` and `I = {α}` the
-deformation space is `D_(∅,∅,∅) = X_∅^reg`, of dimension `d` rather than `d + 1`.
+The hypothesis $`I \subseteq J` of the chart cannot be dropped: for $`J = B = \emptyset` and
+$`I = \{\alpha\}` the deformation space is
+$`D_{\emptyset,\emptyset,\emptyset} = X_{\emptyset}^{\mathrm{reg}}`, of dimension $`d` rather than
+$`d + 1`.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.Core.exists_homeomorph_deformationSpace_of_openPartialHomeomorph`: the
-  corner chart of `D_(I,J,B)` given by a product chart of `X_J`.
-* `TauCeti.ImplicitAtlas.exists_homeomorph_deformationSpace`: the corner charts of `D_(I,J,B)`.
-* `TauCeti.ImplicitAtlasWithBoundary.exists_homeomorph_deformationSpace`: the corner charts of
-  `D_(I,J,B)` for an implicit atlas with boundary.
-* `TauCeti.ImplicitAtlas.Core.deformationSpace_inter_left`: `D_(I ∩ J,J,B) = D_(I,J,B)`.
-* `TauCeti.ImplicitAtlasWithBoundary.isEmpty_deformationSpace_of_neg`: `D_(I,J,B)` is empty when
-  `d + m_B + |I| < 0`.
-* `TauCeti.ImplicitAtlasWithBoundary.locallyCompactSpace_deformationSpace`,
-  `TauCeti.ImplicitAtlas.locallyCompactSpace_deformationSpace`: `D_(I,J,B)` is locally compact.
+* {forward}`TauCeti.ImplicitAtlas.Core.exists_homeomorph_deformationSpace_of_openPartialHomeomorph`:
+  the corner chart of $`D_{I,J,B}` given by a product chart of $`X_J`.
+* {forward}`TauCeti.ImplicitAtlas.exists_homeomorph_deformationSpace`: the corner charts of
+  $`D_{I,J,B}`.
+* {forward}`TauCeti.ImplicitAtlasWithBoundary.exists_homeomorph_deformationSpace`: the corner charts
+  of $`D_{I,J,B}` for an implicit atlas with boundary.
+* {name}`TauCeti.ImplicitAtlas.Core.deformationSpace_inter_left`: $`D_{I \cap J,J,B} = D_{I,J,B}`.
+* {forward}`TauCeti.ImplicitAtlasWithBoundary.isEmpty_deformationSpace_of_neg`: $`D_{I,J,B}` is
+  empty when $`d + m_B + |I| < 0`.
+* {forward}`TauCeti.ImplicitAtlasWithBoundary.locallyCompactSpace_deformationSpace`,
+  {forward}`TauCeti.ImplicitAtlas.locallyCompactSpace_deformationSpace`: $`D_{I,J,B}` is locally
+  compact.
 
 ## References
 
@@ -94,7 +110,8 @@ variable {A : Type*} [DecidableEq A] {Γ : A → Type*} [∀ α, Group (Γ α)] 
 
 /-! ### The chart maps -/
 
-/-- The forward chart map `(e, t, x) ↦ ((c x).1, e|_(B \ S), t|_I)`. -/
+/-- The forward chart map
+$`(e, t, x) \mapsto (\operatorname{pr}_1(c(x)), e|_{B \setminus S}, t|_I)`. -/
 private def chartFwd {S I J B : Finset A} (hIB : I ⊆ B)
     (c : T J → F × ((α : ↥(J \ S)) → E α)) (p : ((α : B) → E α) × (B → ℝ) × T J) :
     F × ((α : ↥(B \ S)) → E α) × (↥I → ℝ) :=
@@ -103,7 +120,7 @@ private def chartFwd {S I J B : Finset A} (hIB : I ⊆ B)
 
 omit [∀ α, NormedAddCommGroup (E α)] [∀ α, NormedSpace ℝ (E α)] [∀ α, FiniteDimensional ℝ (E α)]
   [∀ I, TopologicalSpace (T I)] [∀ I, T2Space (T I)] [TopologicalSpace F] in
-/-- The corner coordinates of the forward chart map are the restricted parameters `t|_I`. -/
+/-- The corner coordinates of the forward chart map are the restricted parameters $`t|_I`. -/
 private theorem chartFwd_snd_snd {S I J B : Finset A} (hIB : I ⊆ B)
     (c : T J → F × ((α : ↥(J \ S)) → E α))
     (p : ((α : B) → E α) × (B → ℝ) × T J) :
@@ -119,8 +136,8 @@ private theorem continuousOn_chartFwd {S I J B : Finset A} (hIB : I ⊆ B)
       (((Finset.continuous_restrict₂ (A := E) Finset.sdiff_subset).comp continuous_fst).prodMk
         ((Finset.continuous_restrict₂ (A := fun _ ↦ ℝ) hIB).comp continuous_snd.fst)).continuousOn
 
-/-- The argument `(u, (t_α e_α)_(α ∈ J \ S))` of `c⁻¹` in the inverse chart map, where `t` is
-extended by zero. -/
+/-- The argument $`(u, (t_{\alpha} e_{\alpha})_{\alpha \in J \setminus S})` of $`c^{-1}` in the
+inverse chart map, where $`t` is extended by zero. -/
 private def chartArg {S I J B : Finset A} (hJB : J ⊆ B)
     (m : F × ((α : ↥(B \ S)) → E α) × (↥I → ℝ)) : F × ((α : ↥(J \ S)) → E α) :=
   (m.1, fun α ↦
@@ -129,7 +146,7 @@ private def chartArg {S I J B : Finset A} (hJB : J ⊆ B)
         ⟨hJB (Finset.mem_sdiff.1 α.property).1, (Finset.mem_sdiff.1 α.property).2⟩⟩)
 
 omit [∀ α, FiniteDimensional ℝ (E α)] [TopologicalSpace F] in
-/-- The first coordinate of the argument of `c⁻¹` is the coordinate `u` of the model. -/
+/-- The first coordinate of the argument of $`c^{-1}` is the coordinate $`u` of the model. -/
 private theorem chartArg_fst {S I J B : Finset A} (hJB : J ⊆ B)
     (m : F × ((α : ↥(B \ S)) → E α) × (↥I → ℝ)) :
     (chartArg (E := E) hJB m).1 = m.1 :=
@@ -145,8 +162,10 @@ private theorem continuous_chartArg {S I J B : Finset A} (hJB : J ⊆ B) :
 
 variable (𝒜 : ImplicitAtlas.Core Γ E ρ T act X)
 
-/-- The inverse chart map `(u, f, τ) ↦ (e, τ, x)`, with `τ` extended by zero,
-`x = c⁻¹(u, (τ_α f_α)_(α ∈ J \ S))`, and `e_α = τ_α⁻¹ s_α(x)` for `α ∈ S`, `e_α = f_α` otherwise. -/
+/-- The inverse chart map $`(u, f, \tau) \mapsto (e, \tau, x)`, with $`\tau` extended by zero,
+$`x = c^{-1}(u, (\tau_{\alpha} f_{\alpha})_{\alpha \in J \setminus S})`, and
+$`e_{\alpha} = \tau_{\alpha}^{-1} s_{\alpha}(x)` for $`\alpha \in S`, $`e_{\alpha} = f_{\alpha}`
+otherwise. -/
 private noncomputable def chartInv {S I J B : Finset A} (hSJ : S ⊆ J) (hJB : J ⊆ B)
     (c : OpenPartialHomeomorph (T J) (F × ((α : ↥(J \ S)) → E α)))
     (m : F × ((α : ↥(B \ S)) → E α) × (↥I → ℝ)) :
@@ -204,8 +223,9 @@ private theorem chartInv_mem_deformationSpace
   exact hpos _ hα
 
 include hc in
-/-- On the deformation space, the argument of `c⁻¹` computed from the forward chart is `c x`: the
-equations `s_α(x) = t_α e_α` identify `(t_α e_α)_(α ∈ J \ S)` with `s_(J \ S)(x)`. -/
+/-- On the deformation space, the argument of $`c^{-1}` computed from the forward chart is $`c(x)`:
+the equations $`s_{\alpha}(x) = t_{\alpha} e_{\alpha}` identify
+$`(t_{\alpha} e_{\alpha})_{\alpha \in J \setminus S}` with $`s_{J \setminus S}(x)`. -/
 private theorem chartArg_chartFwd {p : ((α : B) → E α) × (B → ℝ) × T J}
     (hp : p ∈ 𝒜.deformationSpace I hJB) (hpc : p.2.2 ∈ c.source) :
     chartArg hJB (chartFwd (hIJ.trans hJB) c p) = c p.2.2 := by
@@ -247,7 +267,8 @@ private theorem chartFwd_chartInv
       dite_eq_right (Finset.mem_sdiff.1 α.property).2]
   · simp only [chartFwd, chartInv, Finset.restrict₂_extendByZero₂]
 
-/-- The inverse chart map is continuous where `t` is positive on `S` and `c⁻¹` is defined. -/
+/-- The inverse chart map is continuous where $`t` is positive on {lean}`S` and $`c^{-1}` is
+defined. -/
 private theorem continuousOn_chartInv :
     ContinuousOn (chartInv 𝒜 (hSI.trans hIJ) hJB c)
       {m | chartArg hJB m ∈ c.target ∧ ∀ α : I, α.val ∈ S → 0 < m.2.2 α} := by
@@ -273,15 +294,17 @@ end Chart
 
 variable {I J B : Finset A}
 
-/-- **Corner charts of deformation spaces from product charts** (Pardon, Section 4.2). Let `𝒜` be
-the core of an implicit atlas, `I ⊆ J ⊆ B`, and `p = (e, t, x)` a point of `D_(I,J,B)` with
-positive indices `S = {α | t_α > 0}`. A chart `c` of `X_J` at `x` with values in a product
-`F × E_(J \ S)`, whose second coordinate is the extra obstruction `s_(J \ S)`, gives an open
-neighbourhood `U` of `p` homeomorphic to the intersection of an open set `O` with the quadrant
-`{(u, f, τ) | τ ≥ 0}` of `F × E_(B \ S) × ℝ^I`, through
-`(e', t', x') ↦ ((c x').1, e'|_(B \ S), t'|_I)`; its corner coordinates `τ` are the parameters
-`t'|_I`. The product models of implicit atlases, with `F = ℝ^n`, and of implicit atlases with
-boundary, with `F` a Euclidean space or a half-space, are such charts. -/
+/-- *Corner charts of deformation spaces from product charts* (Pardon, Section 4.2). Let {lean}`𝒜`
+be the core of an implicit atlas, $`I \subseteq J \subseteq B`, and $`p = (e, t, x)` a point of
+$`D_{I,J,B}` with positive indices $`S = \{\alpha \mid t_{\alpha} > 0\}`. A chart {lean}`c` of
+$`X_J` at $`x` with values in a product $`F \times E_{J \setminus S}`, whose second coordinate is
+the extra obstruction $`s_{J \setminus S}`, gives an open neighbourhood $`U` of {lean}`p`
+homeomorphic to the intersection of an open set $`O` with the quadrant
+{forward_lean}`{(u, f, τ) | τ ≥ 0}` of $`F \times E_{B \setminus S} \times \mathbb{R}^I`, through
+$`(e', t', x') \mapsto (\operatorname{pr}_1(c(x')), e'|_{B \setminus S}, t'|_I)`; its corner
+coordinates $`\tau` are the parameters $`t'|_I`. The product models of implicit atlases, with
+$`F = \mathbb{R}^n`, and of implicit atlases with boundary, with {lean}`F` a Euclidean space or a
+half-space, are such charts. -/
 theorem Core.exists_homeomorph_deformationSpace_of_openPartialHomeomorph
     (𝒜 : ImplicitAtlas.Core Γ E ρ T act X) (hIJ : I ⊆ J) (hJB : J ⊆ B)
     (p : 𝒜.deformationSpace I hJB)
@@ -333,8 +356,10 @@ theorem Core.exists_homeomorph_deformationSpace_of_openPartialHomeomorph
         ⟨m.property.1.1.1, m.property.1.2⟩) _) _
 
 omit [∀ I, T2Space (T I)] in
-/-- The model of the corner chart at a point with positive indices `S ⊆ I ⊆ B`, for the product
-model `ℝ^n` of `X_S^reg` with `n = d + m_S`, has dimension `d + m_B + |I|`. -/
+/-- The model of the corner chart at a point with positive indices $`S \subseteq I \subseteq B`, for
+the product model $`\mathbb{R}^n` of $`X_S^{\mathrm{reg}}` with $`n = d + m_S`, has dimension
+$`d + m_B + |I|`.
+-/
 private theorem finrank_chartModel {S : Finset A} (hSB : S ⊆ B) {n : ℕ}
     (hn : (n : ℤ) = d + ∑ α ∈ S, (Module.finrank ℝ (E α) : ℤ)) :
     (Module.finrank ℝ (EuclideanSpace ℝ (Fin n) × ((α : ↥(B \ S)) → E α) × (↥I → ℝ)) : ℤ) =
@@ -346,13 +371,14 @@ private theorem finrank_chartModel {S : Finset A} (hSB : S ⊆ B) {n : ℕ}
     ← Finset.sum_sdiff hSB, hn]
   ring
 
-/-- **Corner charts of deformation spaces** (Pardon, Section 4.2). For `I ⊆ J ⊆ B`, every point
-`p = (e, t, x)` of `D_(I,J,B)` has an open neighbourhood `U` homeomorphic to the intersection of an
-open set `O` with the quadrant `{(u, f, τ) | τ ≥ 0}` of `ℝ^n × E_(B \ S) × ℝ^I`, where
-`S = {α | t_α > 0}`. The model has dimension `d + m_B + |I|`, and the homeomorphism sends a point
-`(e', t', x')` to a point whose corner coordinates `τ` are the parameters `t'|_I`. So `D_(I,J,B)` is
-locally a topological manifold with corners of dimension `d + m_B + |I|`, whose corner faces are
-the faces `t_α = 0`, `α ∈ I`. -/
+/-- *Corner charts of deformation spaces* (Pardon, Section 4.2). For $`I \subseteq J \subseteq B`,
+every point $`p = (e, t, x)` of $`D_{I,J,B}` has an open neighbourhood $`U` homeomorphic to the
+intersection of an open set $`O` with the quadrant {forward_lean}`{(u, f, τ) | τ ≥ 0}` of
+$`\mathbb{R}^n \times E_{B \setminus S} \times \mathbb{R}^I`, where
+$`S = \{\alpha \mid t_{\alpha} > 0\}`. The model has dimension $`d + m_B + |I|`, and the
+homeomorphism sends a point $`(e', t', x')` to a point whose corner coordinates $`\tau` are the
+parameters $`t'|_I`. So $`D_{I,J,B}` is locally a topological manifold with corners of dimension
+$`d + m_B + |I|`, whose corner faces are the faces $`t_{\alpha} = 0`, $`\alpha \in I`. -/
 theorem exists_homeomorph_deformationSpace {𝒜 : ImplicitAtlas Γ E ρ T act X d} (hIJ : I ⊆ J)
     (hJB : J ⊆ B) (p : 𝒜.deformationSpace I hJB) :
     ∃ n : ℕ, (Module.finrank ℝ (EuclideanSpace ℝ (Fin n) ×
@@ -382,16 +408,17 @@ variable {A : Type*} [DecidableEq A] {Γ : A → Type*} [∀ α, Group (Γ α)] 
   {X : Type*} [TopologicalSpace X] {bd : Set X} {d : ℤ}
   {𝒜 : ImplicitAtlasWithBoundary Γ E ρ T act X bd d} {I J B : Finset A}
 
-/-- **Corner charts of deformation spaces of an implicit atlas with boundary** (Pardon,
-Section 4.2). For `I ⊆ J ⊆ B`, every point `p = (e, t, x)` of `D_(I,J,B)`, with
-`S = {α | t_α > 0}`, has an open neighbourhood `U` homeomorphic to the intersection of an open set
-`O` with the quadrant `{(u, f, τ) | τ ≥ 0}` of a model `F × E_(B \ S) × ℝ^I`, through a
-homeomorphism whose corner coordinates `τ` are the parameters `t'|_I`. Away from the boundary
-`∂X_J` the model is `F = ℝ^n`, of dimension `d + m_B + |I|` with `n`; near it the model is
-`F = ℝ^n × ℝ≥0`, the half-space `EuclideanHalfSpace (n + 1)` with its normal coordinate split off,
-of dimension `d + m_B + |I|` with `n + 1`. So `D_(I,J,B)` is locally a topological manifold with
-corners of dimension `d + m_B + |I|`, the normal coordinate to `∂X_J` being one more corner
-coordinate. -/
+/-- *Corner charts of deformation spaces of an implicit atlas with boundary* (Pardon, Section 4.2).
+For $`I \subseteq J \subseteq B`, every point $`p = (e, t, x)` of $`D_{I,J,B}`, with
+$`S = \{\alpha \mid t_{\alpha} > 0\}`, has an open neighbourhood $`U` homeomorphic to the
+intersection of an open set $`O` with the quadrant {forward_lean}`{(u, f, τ) | τ ≥ 0}` of a model
+$`F \times E_{B \setminus S} \times \mathbb{R}^I`, through a homeomorphism whose corner coordinates
+$`\tau` are the parameters $`t'|_I`. Away from the boundary $`\partial X_J` the model is
+$`F = \mathbb{R}^n`, of dimension $`d + m_B + |I|` with $`n`; near it the model is
+$`F = \mathbb{R}^n \times \mathbb{R}\ge0`, the half-space {forward_lean}`EuclideanHalfSpace (n + 1)`
+with its normal coordinate split off, of dimension $`d + m_B + |I|` with $`n + 1`. So $`D_{I,J,B}`
+is locally a topological manifold with corners of dimension $`d + m_B + |I|`, the normal coordinate
+to $`\partial X_J` being one more corner coordinate. -/
 theorem exists_homeomorph_deformationSpace (hIJ : I ⊆ J) (hJB : J ⊆ B)
     (p : 𝒜.deformationSpace I hJB) :
     ∃ n : ℕ,
@@ -427,9 +454,9 @@ theorem exists_homeomorph_deformationSpace (hIJ : I ⊆ J) (hJB : J ⊆ B)
     rw [hsrc] at hy
     simpa [e] using hc y hy
 
-/-- **A deformation space of negative dimension is empty.** If `d + m_B + |I| < 0`, the deformation
-space `D_(I,J,B)` of an implicit atlas with boundary has no points: a point would have a corner
-chart of dimension `d + m_B + |I ∩ J| ≤ d + m_B + |I|`, a natural number. -/
+/-- *A deformation space of negative dimension is empty.* If $`d + m_B + |I| < 0`, the deformation
+space $`D_{I,J,B}` of an implicit atlas with boundary has no points: a point would have a corner
+chart of dimension $`d + m_B + |I \cap J| \le d + m_B + |I|`, a natural number. -/
 theorem isEmpty_deformationSpace_of_neg (hJB : J ⊆ B)
     (h : d + ∑ α ∈ B, (Module.finrank ℝ (E α) : ℤ) + I.card < 0) :
     IsEmpty (𝒜.deformationSpace I hJB) := by
@@ -439,8 +466,8 @@ theorem isEmpty_deformationSpace_of_neg (hJB : J ⊆ B)
   rcases exists_homeomorph_deformationSpace Finset.inter_subset_right hJB p with
     ⟨m, ⟨hm, -⟩ | ⟨hm, -⟩⟩ <;> lia
 
-/-- **Deformation spaces of implicit atlases with boundary are locally compact**: each point of
-`D_(I,J,B)` has a neighbourhood homeomorphic to the intersection of an open set and a closed
+/-- *Deformation spaces of implicit atlases with boundary are locally compact*: each point of
+$`D_{I,J,B}` has a neighbourhood homeomorphic to the intersection of an open set and a closed
 quadrant in a locally compact model. -/
 instance locallyCompactSpace_deformationSpace {I : Finset A} {hJB : J ⊆ B} :
     LocallyCompactSpace (𝒜.deformationSpace I hJB) := by
@@ -474,8 +501,8 @@ variable {A : Type*} [DecidableEq A] {Γ : A → Type*} [∀ α, Group (Γ α)] 
   {X : Type*} [TopologicalSpace X] {d : ℤ} {𝒜 : ImplicitAtlas Γ E ρ T act X d}
   {I J B : Finset A}
 
-/-- **Deformation spaces are locally compact**: the case of an implicit atlas with empty boundary of
-`TauCeti.ImplicitAtlasWithBoundary.locallyCompactSpace_deformationSpace`. -/
+/-- *Deformation spaces are locally compact*: the case of an implicit atlas with empty boundary of
+{name}`TauCeti.ImplicitAtlasWithBoundary.locallyCompactSpace_deformationSpace`. -/
 instance locallyCompactSpace_deformationSpace {I : Finset A} {hJB : J ⊆ B} :
     LocallyCompactSpace (𝒜.deformationSpace I hJB) := by
   have := ImplicitAtlasWithBoundary.locallyCompactSpace_deformationSpace

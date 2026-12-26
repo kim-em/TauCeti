@@ -7,29 +7,35 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Opens
 public import TauCeti.Topology.GTopology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous maps of G-topologies
 
-A map `f : X → Y` between spaces with G-topologies is continuous if the preimage of every
+A map $`f : X \to Y` between spaces with G-topologies is continuous if the preimage of every
 admissible open is admissible and the preimage of every admissible cover is an admissible cover.
-`GTopology.ContinuousMap` bundles such a map with its preimage map on admissible opens. The
-preimage map is determined by `f`, so continuous maps are extensional in their underlying
-function.
+{forward (full := TauCeti.GTopology.ContinuousMap)}`GTopology.ContinuousMap` bundles such a map with
+its preimage map on admissible opens. The preimage map is determined by $`f`, so continuous maps are
+extensional in their underlying function.
 
-The preimage map preserves finite meets, so it is a representably flat functor between the
-preorder categories of admissible opens. Together with the preservation of admissible covers,
-this makes it a continuous functor of the associated sites
-(`GTopology.ContinuousMap.isContinuous_comapFunctor`). Consequently Mathlib's
-`Functor.sheafPushforwardContinuous` provides the direct image of sheaves along a continuous map
-of G-topologies, compatibly with identities and composition.
+The preimage map preserves finite meets, so it is a representably flat functor between the preorder
+categories of admissible opens. Together with the preservation of admissible covers, this makes it a
+continuous functor of the associated sites
+({forward (full := TauCeti.GTopology.ContinuousMap.isContinuous_comapFunctor)}`GTopology.ContinuousMap.isContinuous_comapFunctor`).
+Consequently Mathlib's
+{name (full := CategoryTheory.Functor.sheafPushforwardContinuous)}`Functor.sheafPushforwardContinuous`
+provides the direct image of sheaves along a continuous map of G-topologies, compatibly with
+identities and composition.
 
-For the G-topologies of ordinary open covers, continuous maps of G-topologies are exactly
-continuous maps (`GTopology.ContinuousMap.topologicalEquiv`).
+For the G-topologies of ordinary open covers, continuous maps of G-topologies are exactly continuous
+maps
+({forward (full := TauCeti.GTopology.ContinuousMap.topologicalEquiv)}`GTopology.ContinuousMap.topologicalEquiv`).
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §9.1.1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §9.1.1.
 -/
 
 public section
@@ -47,7 +53,8 @@ variable {X : Type u} {B : Type v} [SemilatticeInf B] [OrderTop B] {ι : B ↪o 
   {Z : Type u''} {B'' : Type v''} [SemilatticeInf B''] [OrderTop B''] {ι'' : B'' ↪o Set Z}
 
 /-- A continuous map of G-topologies: preimages of admissible opens are admissible, recorded by
-`comap`, and preimages of admissible covers are admissible covers. -/
+{forward (full := TauCeti.GTopology.ContinuousMap.comap)}`comap`, and preimages of admissible covers
+are admissible covers. -/
 structure ContinuousMap (G : GTopology ι) (G' : GTopology ι') where
   /-- The underlying function. -/
   toFun : X → Y
@@ -206,7 +213,7 @@ theorem coverPreserving_comapFunctor (f : G.ContinuousMap G') :
     ⟨_, f.covers_comap hS, Set.forall_mem_image.2 fun W hW ↦ ⟨W, hW, le_rfl⟩⟩
 
 /-- The preimage functor of a continuous map of G-topologies is a continuous functor of sites,
-so it induces the direct image `Functor.sheafPushforwardContinuous` of sheaves. -/
+so it induces the direct image {name}`Functor.sheafPushforwardContinuous` of sheaves. -/
 instance isContinuous_comapFunctor (f : G.ContinuousMap G') :
     f.comapFunctor.IsContinuous G'.grothendieckTopology G.grothendieckTopology :=
   Functor.isContinuous_of_coverPreserving (compatiblePreservingOfFlat _ _)
@@ -241,8 +248,8 @@ theorem coe_comap_topological (f : (topological X).ContinuousMap (topological Y)
     (f.comap V : Set X) = f ⁻¹' V := by
   rw [← opensEmbedding_apply, coe_comap, opensEmbedding_apply]
 
-/-- For ordinary open covers, the preimage functor is Mathlib's `Opens.map`, so the direct image
-of sheaves recovers the usual topological pushforward. -/
+/-- For ordinary open covers, the preimage functor is Mathlib's {name}`Opens.map`, so the direct
+image of sheaves recovers the usual topological pushforward. -/
 theorem comapFunctor_ofContinuousMap {X₁ X₂ : Type u} [TopologicalSpace X₁]
     [TopologicalSpace X₂] (f : C(X₁, X₂)) :
     (ofContinuousMap f).comapFunctor = Opens.map (TopCat.ofHom f) :=

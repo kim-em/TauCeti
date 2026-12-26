@@ -6,46 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.HurewiczFibration.MappingPath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy pullbacks of topological spaces
 
-Given a cospan `A --f--> B <--g-- C` of continuous maps, the **homotopy pullback**
-`TauCeti.HomotopyPullback f g` is the double mapping-path space
-$$A \times_B^h C =
-  \{(a, c, \gamma) \in A \times C \times C(I, B) \mid \gamma(0) = f(a),\ \gamma(1) = g(c)\}$$
-with the subspace topology from `A × C × C(I, B)` (`C(I, B)` carrying the compact-open topology),
-across arbitrary universes and without compact-generation or base-point assumptions.
+Given a cospan $`A --f-\to B <--g-- C` of continuous maps, the *homotopy pullback*
+{forward}`TauCeti.HomotopyPullback` of $`f` and $`g` is the double mapping-path space
+$$`A \times_B^h C = \{(a, c, \gamma) \in A \times C \times C(I, B) \mid \gamma(0) = f(a),\ \gamma(1) = g(c)\}`
+with the subspace topology from $`A \times C \times C(I, B)` ($`C(I, B)` carrying the compact-open
+topology), across arbitrary universes and without compact-generation or base-point assumptions.
 
-Continuous maps `X → HomotopyPullback f g` correspond bijectively (`liftEquiv`) to homotopy cones
-`(α : C(X, A), β : C(X, C), H : (f.comp α).Homotopy (g.comp β))`, and the strict pullback maps in
-by constant paths (`ofPullback`). Identifying `HomotopyPullback f g` over `C` with the pullback of
-`MappingPathSpace.endpoint f` along `g` (`pullbackEndpointLeftHomeomorph`) shows that both
-projections `fst` and `snd` are Hurewicz fibrations in every lifting universe, identifies their
-fibres with `MappingPathFiber`, and makes `ofPullback` a fibre homotopy equivalence when either leg
-is a Hurewicz fibration.
+Continuous maps $`X \to \operatorname{HomotopyPullback}(f, g)` correspond bijectively
+({forward (full := TauCeti.HomotopyPullback.liftEquiv)}`liftEquiv`) to homotopy cones
+$`(\alpha : C(X, A),\ \beta : C(X, C),\ H : \operatorname{Homotopy}(f \circ \alpha, g \circ \beta))`,
+and the strict pullback maps in by constant paths
+({forward (full := TauCeti.HomotopyPullback.ofPullback)}`ofPullback`). Identifying
+$`\operatorname{HomotopyPullback}(f, g)` over $`C` with the pullback of
+{name}`TauCeti.MappingPathSpace.endpoint` of $`f` along $`g`
+({forward (full := TauCeti.HomotopyPullback.pullbackEndpointLeftHomeomorph)}`pullbackEndpointLeftHomeomorph`)
+shows that both projections {forward (full := TauCeti.HomotopyPullback.fst)}`fst` and
+{forward (full := TauCeti.HomotopyPullback.snd)}`snd` are Hurewicz fibrations in every lifting
+universe, identifies their fibres with {name (full := TauCeti.MappingPathFiber)}`MappingPathFiber`,
+and makes {forward (full := TauCeti.HomotopyPullback.ofPullback)}`ofPullback` a fibre homotopy
+equivalence when either leg is a Hurewicz fibration.
 
 ## Main definitions and results
 
-* `TauCeti.HomotopyPullback`: homotopy pullback with `fst`, `snd`, `pathMap`, `path`, `homotopy`.
-* `TauCeti.HomotopyPullback.lift`, `liftEquiv`, `liftStrict`, `ofPullback`: universal property and
+* {forward}`TauCeti.HomotopyPullback`: homotopy pullback with
+  {forward (full := TauCeti.HomotopyPullback.fst)}`fst`,
+  {forward (full := TauCeti.HomotopyPullback.snd)}`snd`,
+  {forward (full := TauCeti.HomotopyPullback.pathMap)}`pathMap`,
+  {forward (full := TauCeti.HomotopyPullback.path)}`path`,
+  {forward (full := TauCeti.HomotopyPullback.homotopy)}`homotopy`.
+* {forward}`TauCeti.HomotopyPullback.lift`,
+  {forward (full := TauCeti.HomotopyPullback.liftEquiv)}`liftEquiv`,
+  {forward (full := TauCeti.HomotopyPullback.liftStrict)}`liftStrict`,
+  {forward (full := TauCeti.HomotopyPullback.ofPullback)}`ofPullback`: universal property and
   strict-pullback comparison.
-* `TauCeti.HomotopyPullback.swapHomeomorph`, `map`: symmetry and functoriality in cospan morphisms.
-* `TauCeti.HomotopyPullback.pullbackEndpointLeftHomeomorph`, `isHurewiczFibration_snd`,
-  `isHurewiczFibration_fst`, `sndFiberHomeomorph`, `fstFiberHomeomorph`: fibration structure and
-  strict fibres.
-* `TauCeti.HomotopyPullback.idRightHomeomorph`, `idLeftHomeomorph`, `constRightProdHomeomorph`,
-  `uniqueRightHomeomorph`, `uniqueLeftHomeomorph`, `homeomorphPathOfUnique`,
-  `homeomorphLoopSpaceOfUnique`: canonical homeomorphisms for identity, constant, and one-point
-  legs.
-* `TauCeti.IsHurewiczFibration.pullbackHomotopyPullbackLeftFiberHomotopyEquiv`,
-  `pullbackHomotopyPullbackRightFiberHomotopyEquiv`: fibre homotopy equivalence from `f.Pullback g`.
+* {forward}`TauCeti.HomotopyPullback.swapHomeomorph`,
+  {forward (full := TauCeti.HomotopyPullback.map)}`map`: symmetry and functoriality in cospan
+  morphisms.
+* {forward}`TauCeti.HomotopyPullback.pullbackEndpointLeftHomeomorph`,
+  {forward (full := TauCeti.HomotopyPullback.isHurewiczFibration_snd)}`isHurewiczFibration_snd`,
+  {forward (full := TauCeti.HomotopyPullback.isHurewiczFibration_fst)}`isHurewiczFibration_fst`,
+  {forward (full := TauCeti.HomotopyPullback.sndFiberHomeomorph)}`sndFiberHomeomorph`,
+  {forward (full := TauCeti.HomotopyPullback.fstFiberHomeomorph)}`fstFiberHomeomorph`: fibration
+  structure and strict fibres.
+* {forward}`TauCeti.HomotopyPullback.idRightHomeomorph`,
+  {forward (full := TauCeti.HomotopyPullback.idLeftHomeomorph)}`idLeftHomeomorph`,
+  {forward (full := TauCeti.HomotopyPullback.constRightProdHomeomorph)}`constRightProdHomeomorph`,
+  {forward (full := TauCeti.HomotopyPullback.uniqueRightHomeomorph)}`uniqueRightHomeomorph`,
+  {forward (full := TauCeti.HomotopyPullback.uniqueLeftHomeomorph)}`uniqueLeftHomeomorph`,
+  {forward (full := TauCeti.HomotopyPullback.homeomorphPathOfUnique)}`homeomorphPathOfUnique`,
+  {forward (full := TauCeti.HomotopyPullback.homeomorphLoopSpaceOfUnique)}`homeomorphLoopSpaceOfUnique`:
+  canonical homeomorphisms for identity, constant, and one-point legs.
+* {forward}`TauCeti.IsHurewiczFibration.pullbackHomotopyPullbackLeftFiberHomotopyEquiv`,
+  {forward (full := TauCeti.IsHurewiczFibration.pullbackHomotopyPullbackRightFiberHomotopyEquiv)}`pullbackHomotopyPullbackRightFiberHomotopyEquiv`:
+  fibre homotopy equivalence from {name}`Function.Pullback` of $`f` and $`g`.
 
 ## References
 
-* D. Quillen, *Higher Algebraic K-Theory: I*, Lecture Notes in Mathematics 341, Springer, 1973, §1.
-* M. Mather, *Pull-backs in homotopy theory*, Canad. J. Math. **28** (1976), 225–263.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I.7.
+* D. Quillen, _Higher Algebraic K-Theory: I_, Lecture Notes in Mathematics 341, Springer, 1973, §1.
+* M. Mather, _Pull-backs in homotopy theory_, Canad. J. Math. *28* (1976), 225–263.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter I.7.
 -/
 
 public section
@@ -56,9 +82,9 @@ universe u v w u' v' w'
 
 namespace TauCeti
 
-/-- The **homotopy pullback** of `f : C(A, B)` and `g : C(C, B)`: triples `(a, c, γ)` in
-`A × C × C(I, B)` where `γ` is a path in `B` from `f a` to `g c`, with the subspace compact-open
-topology. -/
+/-- The *homotopy pullback* of $`f : C(A, B)` and $`g : C(C, B)`: triples $`(a, c, \gamma)` in
+$`A \times C \times C(I, B)` where $`\gamma` is a path in {lean}`B` from $`f(a)` to $`g(c)`, with
+the subspace compact-open topology. -/
 abbrev HomotopyPullback {A : Type u} {B : Type v} {C : Type w}
     [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C]
     (f : C(A, B)) (g : C(C, B)) :=
@@ -73,21 +99,22 @@ section Basic
 
 variable (f : C(A, B)) (g : C(C, B))
 
-/-- Construct a point of `HomotopyPullback f g` from points `a : A`, `c : C`, and a path
-`γ : Path (f a) (g c)`. -/
+/-- Construct a point of {lean}`HomotopyPullback f g` from points $`a : A`, $`c : C`, and a path
+{lean}`γ : Path (f a) (g c)`. -/
 def mk' {f : C(A, B)} {g : C(C, B)} (a : A) (c : C) (γ : Path (f a) (g c)) : HomotopyPullback f g :=
   ⟨(a, c, γ.toContinuousMap), γ.source, γ.target⟩
 
 @[simp] theorem mk'_val {f : C(A, B)} {g : C(C, B)} (a : A) (c : C) (γ : Path (f a) (g c)) :
     (mk' a c γ : HomotopyPullback f g).val = (a, c, γ.toContinuousMap) := (rfl)
 
-/-- Projection `HomotopyPullback f g → A` to the first leg. -/
+/-- Projection {lean}`HomotopyPullback f g → A` to the first leg. -/
 def fst : C(HomotopyPullback f g, A) := ⟨fun p ↦ p.val.1, continuous_subtypeVal.fst⟩
 
-/-- Projection `HomotopyPullback f g → C` to the second leg. -/
+/-- Projection {lean}`HomotopyPullback f g → C` to the second leg. -/
 def snd : C(HomotopyPullback f g, C) := ⟨fun p ↦ p.val.2.1, continuous_subtypeVal.snd.fst⟩
 
-/-- Projection `HomotopyPullback f g → C(I, B)` forgetting the endpoints and keeping the path. -/
+/-- Projection {lean}`HomotopyPullback f g → C(I, B)` forgetting the endpoints and keeping the path.
+-/
 def pathMap : C(HomotopyPullback f g, C(I, B)) :=
   ⟨fun p ↦ p.val.2.2, continuous_subtypeVal.snd.snd⟩
 
@@ -101,15 +128,15 @@ theorem pathMap_zero (p : HomotopyPullback f g) : pathMap f g p 0 = f (fst f g p
 
 theorem pathMap_one (p : HomotopyPullback f g) : pathMap f g p 1 = g (snd f g p) := p.property.2
 
-/-- Two points of `HomotopyPullback f g` are equal iff their `fst`, `snd`, and path evaluations
-agree. -/
+/-- Two points of {lean}`HomotopyPullback f g` are equal iff their {name}`fst`, {name}`snd`, and
+path evaluations agree. -/
 @[ext] theorem ext {f : C(A, B)} {g : C(C, B)} {p q : HomotopyPullback f g}
     (h₁ : fst f g p = fst f g q) (h₂ : snd f g p = snd f g q)
     (h₃ : ∀ t : I, pathMap f g p t = pathMap f g q t) : p = q :=
   Subtype.ext <| Prod.ext h₁ <| Prod.ext h₂ <| ContinuousMap.ext h₃
 
-/-- The path component of a point `p : HomotopyPullback f g` as a `Path` from `f (fst f g p)` to
-`g (snd f g p)`. -/
+/-- The path component of a point {lean}`p : HomotopyPullback f g` as a {name}`Path` from
+{lean}`f (fst f g p)` to {lean}`g (snd f g p)`. -/
 def path {f : C(A, B)} {g : C(C, B)} (p : HomotopyPullback f g) :
     Path (f (fst f g p)) (g (snd f g p)) :=
   ⟨pathMap f g p, pathMap_zero f g p, pathMap_one f g p⟩
@@ -123,7 +150,8 @@ def path {f : C(A, B)} {g : C(C, B)} (p : HomotopyPullback f g) :
 @[simp] theorem mk'_fst_snd_path {f : C(A, B)} {g : C(C, B)} (p : HomotopyPullback f g) :
     mk' (fst f g p) (snd f g p) (path p) = p := ext rfl rfl fun _ ↦ rfl
 
-/-- The universal homotopy from `f ∘ fst` to `g ∘ snd` on `HomotopyPullback f g`. -/
+/-- The universal homotopy from $`f \circ \operatorname{fst}` to $`g \circ \operatorname{snd}` on
+{lean}`HomotopyPullback f g`. -/
 def homotopy : (f.comp (fst f g)).Homotopy (g.comp (snd f g)) where
   toFun q := q.2.val.2.2 q.1
   continuous_toFun := continuous_subtypeVal.snd.snd.comp continuous_snd |>.eval continuous_fst
@@ -144,9 +172,9 @@ section UniversalProperty
 
 variable {X : Type u'} [TopologicalSpace X] {f : C(A, B)} {g : C(C, B)}
 
-/-- **Universal property of the homotopy pullback.** A pair of continuous maps `α : C(X, A)`,
-`β : C(X, C)` together with a homotopy `H : (f.comp α).Homotopy (g.comp β)` induces a continuous
-map `lift α β H : C(X, HomotopyPullback f g)`. -/
+/-- *Universal property of the homotopy pullback.* A pair of continuous maps $`\alpha : C(X, A)`,
+$`\beta : C(X, C)` together with a homotopy {lean}`H : (f.comp α).Homotopy (g.comp β)` induces a
+continuous map {lean}`lift α β H : C(X, HomotopyPullback f g)`. -/
 def lift (α : C(X, A)) (β : C(X, C)) (H : (f.comp α).Homotopy (g.comp β)) :
     C(X, HomotopyPullback f g) where
   toFun x := ⟨(α x, β x, (H.evalAt x).toContinuousMap), H.apply_zero x, H.apply_one x⟩
@@ -170,15 +198,17 @@ def lift (α : C(X, A)) (β : C(X, C)) (H : (f.comp α).Homotopy (g.comp β)) :
       (congrArg f.comp (fst_comp_lift α β H)) (congrArg g.comp (snd_comp_lift α β H)) = H := by
   ext ⟨_, _⟩ : 1; rfl
 
-/-- Any continuous map `φ : C(X, HomotopyPullback f g)` is uniquely reconstructed as `lift` from
-its two projections and the pulled-back universal homotopy. -/
+/-- Any continuous map {lean}`φ : C(X, HomotopyPullback f g)` is uniquely reconstructed as
+{name}`lift` from its two projections and the pulled-back universal homotopy. -/
 theorem eq_lift (φ : C(X, HomotopyPullback f g)) :
     φ = lift ((fst f g).comp φ) ((snd f g).comp φ)
       (((homotopy f g).compContinuousMap φ).cast rfl rfl) := by
   ext x : 1; exact ext rfl rfl fun _ ↦ rfl
 
-/-- Continuous maps `X → HomotopyPullback f g` correspond bijectively to homotopy-commutative cones
-`(α : C(X, A), β : C(X, C), H : (f.comp α).Homotopy (g.comp β))`. -/
+/-- Continuous maps {lean}`X → HomotopyPullback f g` correspond bijectively to homotopy-commutative
+cones
+$`(\alpha : C(X, A),\ \beta : C(X, C),\ H : \operatorname{Homotopy}(f \circ \alpha, g \circ \beta))`.
+-/
 def liftEquiv (X : Type u') [TopologicalSpace X] (f : C(A, B)) (g : C(C, B)) :
     C(X, HomotopyPullback f g) ≃
       Σ (α : C(X, A)) (β : C(X, C)), (f.comp α).Homotopy (g.comp β) where
@@ -200,8 +230,8 @@ def liftEquiv (X : Type u') [TopologicalSpace X] (f : C(A, B)) (g : C(C, B)) :
     (t : Σ (α : C(X, A)) (β : C(X, C)), (f.comp α).Homotopy (g.comp β)) :
     (liftEquiv X f g).symm t = lift t.1 t.2.1 t.2.2 := (rfl)
 
-/-- Lift a strictly commuting cone `f ∘ α = g ∘ β` to `HomotopyPullback f g` using constant
-paths. -/
+/-- Lift a strictly commuting cone $`f \circ \alpha = g \circ \beta` to {lean}`HomotopyPullback f g`
+using constant paths. -/
 def liftStrict {α : C(X, A)} {β : C(X, C)} (h : f.comp α = g.comp β) : C(X, HomotopyPullback f g) :=
   lift α β ((ContinuousMap.Homotopy.refl (f.comp α)).cast rfl h)
 
@@ -218,8 +248,8 @@ theorem liftStrict_def {α : C(X, A)} {β : C(X, C)} (h : f.comp α = g.comp β)
 @[simp] theorem snd_comp_liftStrict {α : C(X, A)} {β : C(X, C)} (h : f.comp α = g.comp β) :
     (snd f g).comp (liftStrict h) = β := snd_comp_lift _ _ _
 
-/-- Precomposing `liftStrict` with a cone morphism `φ` yields `liftStrict` on the pulled-back
-strictly commuting cone. -/
+/-- Precomposing {name}`liftStrict` with a cone morphism {lean}`φ` yields {name}`liftStrict` on the
+pulled-back strictly commuting cone. -/
 theorem liftStrict_comp {Y : Type v'} [TopologicalSpace Y] {α : C(X, A)} {β : C(X, C)}
     (h : f.comp α = g.comp β) {α' : C(Y, A)} {β' : C(Y, C)} (h' : f.comp α' = g.comp β')
     (φ : C(Y, X)) (hα : α.comp φ = α') (hβ : β.comp φ = β') :
@@ -228,8 +258,9 @@ theorem liftStrict_comp {Y : Type v'} [TopologicalSpace Y] {α : C(X, A)} {β : 
   exact ext (by simpa using hαy) (by simpa using ContinuousMap.congr_fun hβ y)
     fun _ ↦ by simpa using congrArg f hαy
 
-/-- The canonical comparison map from the strict pullback `f.Pullback g` to `HomotopyPullback f g`
-sending `(a, c)` with `f a = g c` to `(a, c, const I (f a))`. -/
+/-- The canonical comparison map from the strict pullback {name}`Function.Pullback` of $`f` and $`g`
+to {lean}`HomotopyPullback f g` sending $`(a, c)` with $`f(a) = g(c)` to
+$`(a, c, \operatorname{const}(I, f(a)))`. -/
 def ofPullback (f : C(A, B)) (g : C(C, B)) : C((⇑f).Pullback ⇑g, HomotopyPullback f g) :=
   liftStrict (α := ContinuousMap.pullbackFst ⇑f ⇑g) (β := ContinuousMap.pullbackSnd ⇑f ⇑g)
     (ContinuousMap.ext fun x ↦ by
@@ -252,7 +283,7 @@ end UniversalProperty
 
 /-! ### Symmetry -/
 
-/-- Swap the two factors of `HomotopyPullback f g` by reversing the path in `B`. -/
+/-- Swap the two factors of {lean}`HomotopyPullback f g` by reversing the path in {lean}`B`. -/
 def swap (f : C(A, B)) (g : C(C, B)) : C(HomotopyPullback f g, HomotopyPullback g f) where
   toFun p := ⟨(p.val.2.1, p.val.1, p.val.2.2.comp ⟨σ, continuous_symm⟩),
     (congrArg p.val.2.2 symm_zero).trans p.property.2,
@@ -287,8 +318,8 @@ theorem pathMap_swap_apply (f : C(A, B)) (g : C(C, B)) (p : HomotopyPullback f g
 @[simp] theorem swap_swap (f : C(A, B)) (g : C(C, B)) (p : HomotopyPullback f g) :
     swap g f (swap f g p) = p := ContinuousMap.congr_fun (swap_comp_swap f g) p
 
-/-- **Symmetry of homotopy pullbacks.** Swapping the two legs and reversing the path is a
-homeomorphism `HomotopyPullback f g ≃ₜ HomotopyPullback g f`. -/
+/-- *Symmetry of homotopy pullbacks.* Swapping the two legs and reversing the path is a
+homeomorphism {lean}`HomotopyPullback f g ≃ₜ HomotopyPullback g f`. -/
 def swapHomeomorph (f : C(A, B)) (g : C(C, B)) : HomotopyPullback f g ≃ₜ HomotopyPullback g f where
   toFun := swap f g
   invFun := swap g f
@@ -333,8 +364,8 @@ def swapHomeomorph (f : C(A, B)) (g : C(C, B)) : HomotopyPullback f g ≃ₜ Hom
 
 /-! ### Pullback-of-replacement factorization, fibrations, and fibres -/
 
-/-- `HomotopyPullback f g` is homeomorphic over `C` to the strict pullback along `g` of the
-mapping-path endpoint fibration `MappingPathSpace.endpoint f`. -/
+/-- {lean}`HomotopyPullback f g` is homeomorphic over {lean}`C` to the strict pullback along
+{lean}`g` of the mapping-path endpoint fibration {lean}`MappingPathSpace.endpoint f`. -/
 def pullbackEndpointLeftHomeomorph (f : C(A, B)) (g : C(C, B)) :
     HomotopyPullback f g ≃ₜ (⇑g).Pullback ⇑(MappingPathSpace.endpoint f) where
   toFun p := ⟨(p.val.2.1, ⟨(p.val.1, p.val.2.2), p.property.1⟩), p.property.2.symm.trans
@@ -363,24 +394,24 @@ def pullbackEndpointLeftHomeomorph (f : C(A, B)) (g : C(C, B)) :
       (pullbackEndpointLeftHomeomorph f g).toContinuousMap = snd f g := by
   ext p : 1; simp [Function.Pullback.fst]
 
-/-- **The second projection of any homotopy pullback is a Hurewicz fibration** in every lifting
-universe, as the pullback along `g` of `MappingPathSpace.endpoint f` precomposed with
-`pullbackEndpointLeftHomeomorph f g`. -/
+/-- *The second projection of any homotopy pullback is a Hurewicz fibration* in every lifting
+universe, as the pullback along {lean}`g` of {lean}`MappingPathSpace.endpoint f` precomposed with
+{lean}`pullbackEndpointLeftHomeomorph f g`. -/
 theorem isHurewiczFibration_snd (f : C(A, B)) (g : C(C, B)) :
     IsHurewiczFibration.{u'} (snd f g) := by
   convert ((MappingPathSpace.isHurewiczFibration_endpoint f).pullback g).comp_homeomorph
     (pullbackEndpointLeftHomeomorph f g) using 1
   ext; rfl
 
-/-- **The first projection of any homotopy pullback is a Hurewicz fibration** in every lifting
+/-- *The first projection of any homotopy pullback is a Hurewicz fibration* in every lifting
 universe. -/
 theorem isHurewiczFibration_fst (f : C(A, B)) (g : C(C, B)) :
     IsHurewiczFibration.{u'} (fst f g) := by
   convert (isHurewiczFibration_snd g f).comp_homeomorph (swapHomeomorph f g) using 1
   ext; rfl
 
-/-- The strict fibre of `snd f g` over `c : C` is canonically homeomorphic to
-`MappingPathFiber f (g c)`. -/
+/-- The strict fibre of {lean}`snd f g` over $`c : C` is canonically homeomorphic to
+{lean}`MappingPathFiber f (g c)`. -/
 def sndFiberHomeomorph (f : C(A, B)) (g : C(C, B)) (c : C) :
     (snd f g) ⁻¹' {c} ≃ₜ MappingPathFiber f (g c) where
   toFun x := ⟨(x.val.val.1, x.val.val.2.2), x.val.property.1, x.val.property.2.trans
@@ -399,8 +430,8 @@ def sndFiberHomeomorph (f : C(A, B)) (g : C(C, B)) (c : C) :
     (((sndFiberHomeomorph f g c).symm p).val : HomotopyPullback f g).val = (p.val.1, c, p.val.2) :=
   (rfl)
 
-/-- The strict fibre of `fst f g` over `a : A` is canonically homeomorphic to
-`MappingPathFiber g (f a)` by reversing paths. -/
+/-- The strict fibre of {lean}`fst f g` over $`a : A` is canonically homeomorphic to
+{lean}`MappingPathFiber g (f a)` by reversing paths. -/
 def fstFiberHomeomorph (f : C(A, B)) (g : C(C, B)) (a : A) :
     (fst f g) ⁻¹' {a} ≃ₜ MappingPathFiber g (f a) :=
   ((swapHomeomorph f g).sets rfl).trans (sndFiberHomeomorph g f a)
@@ -419,8 +450,8 @@ def fstFiberHomeomorph (f : C(A, B)) (g : C(C, B)) (a : A) :
 
 /-! ### Special cases: identity and constant legs -/
 
-/-- `HomotopyPullback f (.id B)` is homeomorphic to `MappingPathSpace f`, since `c = γ 1` is
-uniquely determined by the path. -/
+/-- {lean}`HomotopyPullback f (.id B)` is homeomorphic to {lean}`MappingPathSpace f`, since
+$`c = \gamma 1` is uniquely determined by the path. -/
 def idRightHomeomorph (f : C(A, B)) : HomotopyPullback f (.id B) ≃ₜ MappingPathSpace f where
   toFun p := ⟨(p.val.1, p.val.2.2), p.property.1⟩
   invFun q := ⟨(q.val.1, MappingPathSpace.endpoint f q, q.val.2), q.property,
@@ -436,15 +467,17 @@ def idRightHomeomorph (f : C(A, B)) : HomotopyPullback f (.id B) ≃ₜ MappingP
 @[simp] theorem idRightHomeomorph_symm_val (f : C(A, B)) (q : MappingPathSpace f) :
     ((idRightHomeomorph f).symm q).val = (q.val.1, MappingPathSpace.endpoint f q, q.val.2) := (rfl)
 
-/-- For any map `f : C(A, B)`, the strict comparison of the horizontal-identity square
-`f ∘ id = id ∘ f` identifies under `idRightHomeomorph f` with `MappingPathSpace.incl f`. -/
+/-- For any map $`f : C(A, B)`, the strict comparison of the horizontal-identity square
+$`f \circ id = id \circ f` identifies under {lean}`idRightHomeomorph f` with
+{lean}`MappingPathSpace.incl f`. -/
 @[simp] theorem idRightHomeomorph_comp_liftStrict_id (f : C(A, B)) :
     (idRightHomeomorph f).toContinuousMap.comp (liftStrict (f.comp_id.trans f.id_comp.symm)) =
       MappingPathSpace.incl f := by
   ext x : 1; apply Subtype.ext
   rw [ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap, idRightHomeomorph_val]; simp
 
-/-- `HomotopyPullback (.id B) g` is homeomorphic to `MappingPathSpace g` via path reversal. -/
+/-- {lean}`HomotopyPullback (.id B) g` is homeomorphic to {lean}`MappingPathSpace g` via path
+reversal. -/
 def idLeftHomeomorph (g : C(C, B)) : HomotopyPullback (.id B) g ≃ₜ MappingPathSpace g :=
   (swapHomeomorph (.id B) g).trans (idRightHomeomorph g)
 
@@ -456,8 +489,8 @@ def idLeftHomeomorph (g : C(C, B)) : HomotopyPullback (.id B) g ≃ₜ MappingPa
     ((idLeftHomeomorph g).symm q).val =
       (MappingPathSpace.endpoint g q, q.val.1, q.val.2.comp ⟨σ, continuous_symm⟩) := (rfl)
 
-/-- `HomotopyPullback f (.const C b)` splits as `MappingPathFiber f b × C`, since the path endpoint
-condition `γ 1 = b` is independent of `c : C`. -/
+/-- {lean}`HomotopyPullback f (.const C b)` splits as {lean}`MappingPathFiber f b × C`, since the
+path endpoint condition $`\gamma 1 = b` is independent of $`c : C`. -/
 def constRightProdHomeomorph (f : C(A, B)) (b : B) :
     HomotopyPullback f (.const C b) ≃ₜ MappingPathFiber f b × C where
   toFun p := (⟨(p.val.1, p.val.2.2), p.property.1, p.property.2⟩, p.val.2.1)
@@ -480,8 +513,8 @@ def constRightProdHomeomorph (f : C(A, B)) (b : B) :
     (q : MappingPathFiber f b × C) :
     ((constRightProdHomeomorph f b).symm q).val = (q.1.val.1, q.2, q.1.val.2) := (rfl)
 
-/-- Over a one-point right corner `C`, `HomotopyPullback f g` is canonically homeomorphic to
-`MappingPathFiber f (g default)`. -/
+/-- Over a one-point right corner {lean}`C`, {lean}`HomotopyPullback f g` is canonically
+homeomorphic to {lean}`MappingPathFiber f (g default)`. -/
 def uniqueRightHomeomorph [Unique C] (f : C(A, B)) (g : C(C, B)) :
     HomotopyPullback f g ≃ₜ MappingPathFiber f (g default) where
   toFun p := ⟨(p.val.1, p.val.2.2), p.property.1,
@@ -500,9 +533,9 @@ def uniqueRightHomeomorph [Unique C] (f : C(A, B)) (g : C(C, B)) :
     (q : MappingPathFiber f (g default)) :
     ((uniqueRightHomeomorph f g).symm q).val = (q.val.1, default, q.val.2) := (rfl)
 
-/-- Under `uniqueRightHomeomorph f g`, the strict-square comparison of any commuting square from
-the strict fibre `f ⁻¹' {g default}` over a one-point space `C` is the constant-path fibre
-inclusion `MappingPathFiber.ofFiber f (g default)`. -/
+/-- Under {lean}`uniqueRightHomeomorph f g`, the strict-square comparison of any commuting square
+from the strict fibre {lean}`f ⁻¹' {g default}` over a one-point space {lean}`C` is the
+constant-path fibre inclusion {lean}`MappingPathFiber.ofFiber f (g default)`. -/
 @[simp] theorem uniqueRightHomeomorph_comp_liftStrict_eq_ofFiber [Unique C]
     {f : C(A, B)} {g : C(C, B)} {p' : C(↥(f ⁻¹' {g default}), C)}
     (hcomm : f.comp ⟨Subtype.val, continuous_subtypeVal⟩ = g.comp p') :
@@ -512,8 +545,8 @@ inclusion `MappingPathFiber.ofFiber f (g default)`. -/
   rw [ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap, uniqueRightHomeomorph_val]
   simp [Set.mem_singleton_iff.mp x.property]
 
-/-- Over a one-point left corner `A`, `HomotopyPullback f g` is canonically homeomorphic to
-`MappingPathFiber g (f default)` via path reversal. -/
+/-- Over a one-point left corner {lean}`A`, {lean}`HomotopyPullback f g` is canonically homeomorphic
+to {lean}`MappingPathFiber g (f default)` via path reversal. -/
 def uniqueLeftHomeomorph [Unique A] (f : C(A, B)) (g : C(C, B)) :
     HomotopyPullback f g ≃ₜ MappingPathFiber g (f default) :=
   (swapHomeomorph f g).trans (uniqueRightHomeomorph g f)
@@ -528,8 +561,8 @@ def uniqueLeftHomeomorph [Unique A] (f : C(A, B)) (g : C(C, B)) :
     ((uniqueLeftHomeomorph f g).symm q).val =
       (default, q.val.1, q.val.2.comp ⟨σ, continuous_symm⟩) := (rfl)
 
-/-- The homotopy pullback of two maps out of one-point spaces `A` and `C` is canonically
-homeomorphic to `Path (f default) (g default)`. -/
+/-- The homotopy pullback of two maps out of one-point spaces {lean}`A` and {lean}`C` is canonically
+homeomorphic to {lean}`Path (f default) (g default)`. -/
 def homeomorphPathOfUnique [Unique A] [Unique C] (f : C(A, B)) (g : C(C, B)) :
     HomotopyPullback f g ≃ₜ Path (f default) (g default) where
   toFun p := ⟨p.val.2.2, p.property.1.trans (congrArg f (Unique.eq_default _)),
@@ -548,8 +581,8 @@ def homeomorphPathOfUnique [Unique A] [Unique C] (f : C(A, B)) (g : C(C, B)) :
     (γ : Path (f default) (g default)) :
     (homeomorphPathOfUnique f g).symm γ = mk' default default γ := (rfl)
 
-/-- The homotopy pullback of a map out of a one-point space `A` with itself is homeomorphic to the
-based loop space `Ω B (f default)`. -/
+/-- The homotopy pullback of a map out of a one-point space {lean}`A` with itself is homeomorphic to
+the based loop space {lean}`Ω B (f default)`. -/
 abbrev homeomorphLoopSpaceOfUnique [Unique A] (f : C(A, B)) :
     HomotopyPullback f f ≃ₜ Ω B (f default) := homeomorphPathOfUnique f f
 
@@ -561,8 +594,8 @@ variable {A' : Type u'} {B' : Type v'} {C' : Type w'}
   [TopologicalSpace A'] [TopologicalSpace B'] [TopologicalSpace C']
   {f : C(A, B)} {g : C(C, B)} {f' : C(A', B')} {g' : C(C', B')}
 
-/-- A strictly commuting morphism `(a, b, c)` of cospans induces a continuous map on homotopy
-pullbacks by acting on the corner points and postcomposing the path with `b`. -/
+/-- A strictly commuting morphism $`(a, b, c)` of cospans induces a continuous map on homotopy
+pullbacks by acting on the corner points and postcomposing the path with {lean}`b`. -/
 def map (a : C(A, A')) (b : C(B, B')) (c : C(C, C'))
     (hf : b.comp f = f'.comp a) (hg : b.comp g = g'.comp c) :
     C(HomotopyPullback f g, HomotopyPullback f' g') where
@@ -627,10 +660,10 @@ namespace IsHurewiczFibration
 variable {A : Type u} {B : Type v} {C : Type w}
   [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C]
 
-/-- **Strict vs. homotopy pullback along a Hurewicz fibration (left leg).** When `p : C(A, B)` is
-a Hurewicz fibration, the constant-path inclusion `HomotopyPullback.ofPullback p g` from the strict
-pullback `p.Pullback g` to `HomotopyPullback p g` is part of a fibre homotopy equivalence over
-`C`. -/
+/-- *Strict vs. homotopy pullback along a Hurewicz fibration (left leg).* When $`p : C(A, B)` is a
+Hurewicz fibration, the constant-path inclusion {lean}`HomotopyPullback.ofPullback p g` from the
+strict pullback {lean}`(⇑p).Pullback ⇑g` to {lean}`HomotopyPullback p g` is part of a fibre homotopy
+equivalence over {lean}`C`. -/
 noncomputable def pullbackHomotopyPullbackLeftFiberHomotopyEquiv
     {p : C(A, B)} (hp : IsHurewiczFibration.{max u v} p) (g : C(C, B)) :
     FiberHomotopyEquiv (ContinuousMap.pullbackSnd ⇑p ⇑g) (HomotopyPullback.snd p g) :=
@@ -650,9 +683,9 @@ noncomputable def pullbackHomotopyPullbackLeftFiberHomotopyEquiv
     (by simp [pullbackHomotopyPullbackLeftFiberHomotopyEquiv])
     fun _ ↦ by simp [pullbackHomotopyPullbackLeftFiberHomotopyEquiv]
 
-/-- **Strict vs. homotopy pullback along a Hurewicz fibration (right leg).** When `q : C(C, B)` is
-a Hurewicz fibration, `HomotopyPullback.ofPullback f q` is part of a fibre homotopy equivalence
-from `f.Pullback q` to `HomotopyPullback f q` over `A`. -/
+/-- *Strict vs. homotopy pullback along a Hurewicz fibration (right leg).* When $`q : C(C, B)` is a
+Hurewicz fibration, {lean}`HomotopyPullback.ofPullback f q` is part of a fibre homotopy equivalence
+from {lean}`(⇑f).Pullback ⇑q` to {lean}`HomotopyPullback f q` over {lean}`A`. -/
 noncomputable def pullbackHomotopyPullbackRightFiberHomotopyEquiv
     (f : C(A, B)) {q : C(C, B)} (hq : IsHurewiczFibration.{max w v} q) :
     FiberHomotopyEquiv (ContinuousMap.pullbackFst ⇑f ⇑q) (HomotopyPullback.fst f q) :=

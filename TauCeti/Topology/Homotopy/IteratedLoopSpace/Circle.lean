@@ -9,25 +9,29 @@ public import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 public import TauCeti.Topology.Circle.BasedMapLift
 public import TauCeti.Topology.MappingSpace.Sphere.Basic
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The higher iterated loop spaces of the circle are contractible
 
-For `k ≥ 2` the `k`-fold iterated loop space `Ω^[k] S¹` of the circle, based at `1`, is
-contractible. It is homeomorphic to the based mapping space `Map_*(S^k, S¹)`
-(`TauCeti.BasedTopologicalSpace.basedMapSphereHomeomorphIteratedLoopSpace`), and for `k ≥ 2` the
-sphere `S^k` is compact, simply connected and locally path-connected, so every based map
-`S^k → S¹` has a based angle function depending continuously on the map and
-`Map_*(S^k, S¹)` is contractible (`Circle.contractibleSpace_basedMap`). In particular all homotopy
-groups `π_j(Ω²S¹) ≅ π_{j+2}(S¹)` vanish, and `Ω²S¹` is path-connected.
+For $`k \ge 2` the $`k`-fold iterated loop space $`\Omega^k S^1` of the circle, based at $`1`, is
+contractible. It is homeomorphic to the based mapping space $`\operatorname{Map}_*(S^k, S^1)`
+({name}`TauCeti.BasedTopologicalSpace.basedMapSphereHomeomorphIteratedLoopSpace`), and for
+$`k \ge 2` the sphere $`S^k` is compact, simply connected and locally path-connected, so every based
+map $`S^k \to S^1` has a based angle function depending continuously on the map and
+$`\operatorname{Map}_*(S^k, S^1)` is contractible ({name}`Circle.contractibleSpace_basedMap`). In
+particular all homotopy groups $`\pi_j(\Omega^2S^1) \cong \pi_{j+2}(S^1)` vanish, and $`\Omega^2S^1`
+is path-connected.
 
 ## Main declarations
 
-* `Circle.contractibleSpace_iteratedLoopSpace`: `Ω^[n + 2] S¹` is contractible.
+* {forward}`Circle.contractibleSpace_iteratedLoopSpace`: $`\Omega^{n + 2} S^1` is contractible.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.33 and §4.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.33 and §4.1.
 -/
 
 public section
@@ -36,9 +40,10 @@ open Metric TauCeti
 
 namespace Circle
 
-/-- **The higher iterated loop spaces of the circle are contractible**: for every `n`, the
-`(n + 2)`-fold loop space `Ω^[n + 2] S¹` of the circle based at `1` is contractible. In
-particular `Ω²S¹` is contractible, so `π_j(Ω²S¹) ≅ π_{j+2}(S¹)` vanishes for every `j ≥ 0`. -/
+/-- *The higher iterated loop spaces of the circle are contractible*: for every {lean}`n`, the
+$`(n + 2)`-fold loop space $`\Omega^{n + 2} S^1` of the circle based at $`1` is contractible. In
+particular $`\Omega^2S^1` is contractible, so $`\pi_j(\Omega^2S^1) \cong \pi_{j+2}(S^1)` vanishes
+for every $`j \ge 0`. -/
 instance contractibleSpace_iteratedLoopSpace (n : ℕ) :
     ContractibleSpace (BasedTopologicalSpace.iteratedLoopSpace ⟨Circle, 1⟩ (n + 2)).carrier :=
   -- the sphere is a manifold, hence locally path-connected

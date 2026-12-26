@@ -6,52 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Connected.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nested intersections of continua
 
-A **continuum** is a nonempty compact connected set. This file proves the standard structural
-theorem about them: the intersection of a family of compact connected sets that is *downward
-directed* — any two members contain a third — is again compact and connected. Mathlib has the union
-counterpart, `IsPreconnected.sUnion_directed`, and Cantor's intersection theorem
-`IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed`, but not the preservation of
-connectedness under a directed intersection; this file supplies it.
+A *continuum* is a nonempty compact connected set. This file proves the standard structural theorem
+about them: the intersection of a family of compact connected sets that is *downward directed* — any
+two members contain a third — is again compact and connected. Mathlib has the union counterpart,
+{name}`IsPreconnected.sUnion_directed`, and Cantor's intersection theorem
+{name}`IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed`, but not the preservation
+of connectedness under a directed intersection; this file supplies it.
 
-Boundary cluster sets, ω-limit sets and prime-end impressions are such intersections under
-suitable hypotheses — a continuous map or curve with values in a compact set, approached through
-connected regions or along a half-line, or a null chain in a bounded domain — and are then
-preconnected or continua: see `TauCeti.isConnected_clusterSetOn`,
-`TauCeti.isPreconnected_setOf_mapClusterPt_atTop` and
-`TauCeti.IsNullChain.isConnected_nullChainImpression`. Without such hypotheses these sets need not
-be connected, or even nonempty.
+Boundary cluster sets, ω-limit sets and prime-end impressions are such intersections under suitable
+hypotheses — a continuous map or curve with values in a compact set, approached through connected
+regions or along a half-line, or a null chain in a bounded domain — and are then preconnected or
+continua: see {name (scope := "TauCeti.Topology.ClusterSet")}`TauCeti.isConnected_clusterSetOn`,
+{name (scope := "TauCeti.Topology.OmegaLimit")}`TauCeti.isPreconnected_setOf_mapClusterPt_atTop` and
+{name (scope := "TauCeti.Analysis.Complex.Conformal.PrimeEnd.Impression")}`TauCeti.IsNullChain.isConnected_nullChainImpression`.
+Without such hypotheses these sets need not be connected, or even nonempty.
 
-Both hypotheses on the family are essential. Without directedness a circle and a secant line are
-two continua meeting in two points, a disconnected intersection. Without compactness the theorem
-fails even for a *decreasing sequence*: in `ℝ × ℝ` the closed connected sets
-`(ℝ ×ˢ {0}) ∪ (ℝ ×ˢ {1}) ∪ (Ici n ×ˢ Icc 0 1)` — two parallel lines bridged by a strip that
-recedes to infinity — intersect in the two lines, which are disconnected.
+Both hypotheses on the family are essential. Without directedness a circle and a secant line are two
+continua meeting in two points, a disconnected intersection. Without compactness the theorem fails
+even for a _decreasing sequence_: in $`\mathbb{R} \times \mathbb{R}` the closed connected sets
+$`(\mathbb{R} \times \{0\}) \cup (\mathbb{R} \times \{1\}) \cup (\operatorname{Ici}(n) \times \operatorname{Icc}(0, 1))`
+— two parallel lines bridged by a strip that recedes to infinity — intersect in the two lines, which
+are disconnected.
 
 ## The argument
 
-The intersection `C` is compact, hence closed, so it suffices to show that whenever `C` is
-covered by two disjoint closed sets `u` and `v`, it lies in one of them. The pieces `C ∩ u` and
-`C ∩ v` are disjoint compact sets, so in a Hausdorff space they have disjoint open neighbourhoods
-`U` and `V`, and `C ⊆ U ∪ V`. So `U ∪ V` is a neighbourhood of `C`, and
-`exists_subset_nhds_of_isCompact` — any neighbourhood of the intersection of a directed family of
-compacts already contains one member — supplies a single `t i ⊆ U ∪ V`. Being preconnected, `t i`
-lies in `U` or in `V`, and so does `C`; then `C` misses `v` or `u` respectively.
+The intersection $`C` is compact, hence closed, so it suffices to show that whenever $`C` is covered
+by two disjoint closed sets $`u` and $`v`, it lies in one of them. The pieces $`C \cap u` and
+$`C \cap v` are disjoint compact sets, so in a Hausdorff space they have disjoint open
+neighbourhoods $`U` and $`V`, and $`C \subseteq U \cup V`. So $`U \cup V` is a neighbourhood of
+$`C`, and {name}`exists_subset_nhds_of_isCompact` — any neighbourhood of the intersection of a
+directed family of compacts already contains one member — supplies a single
+$`t i \subseteq U \cup V`. Being preconnected, $`t(i)` lies in $`U` or in $`V`, and so does $`C`;
+then $`C` misses $`v` or $`u` respectively.
 
 ## Main results
 
-* `TauCeti.isPreconnected_iInter_of_directed` — a directed intersection of compact preconnected
-  sets is preconnected.
-* `TauCeti.isConnected_iInter_of_directed` — the continuum form: a directed intersection of
+* {forward}`TauCeti.isPreconnected_iInter_of_directed` — a directed intersection of compact
+  preconnected sets is preconnected.
+* {forward}`TauCeti.isConnected_iInter_of_directed` — the continuum form: a directed intersection of
   continua is a continuum.
 
 ## References
 
-* E. F. Collingwood and A. J. Lohwater, *The Theory of Cluster Sets*, Ch. 1.
-* K. Kuratowski, *Topology II*, §47.
+* E. F. Collingwood and A. J. Lohwater, _The Theory of Cluster Sets_, Ch. 1.
+* K. Kuratowski, _Topology II_, §47.
 -/
 
 public section
@@ -62,7 +67,7 @@ open Set
 
 variable {X : Type*} [TopologicalSpace X] {ι : Type*} {t : ι → Set X}
 
-/-- **A directed intersection of compact preconnected sets is preconnected.** The family `t` is
+/-- *A directed intersection of compact preconnected sets is preconnected.* The family {lean}`t` is
 indexed by a nonempty type and directed downwards: any two members contain a third.
 
 Both hypotheses on the family are needed; see the module docstring for the two counterexamples. -/
@@ -90,7 +95,7 @@ theorem isPreconnected_iInter_of_directed [T2Space X] [Nonempty ι] (htd : Direc
   · exact .inr fun x hx => (hCuv hx).resolve_left fun hxu =>
       disjoint_left.mp hUV (hCU ⟨hx, hxu⟩) (h (iInter_subset t i hx))
 
-/-- **A directed intersection of continua is a continuum.** The family `t` of nonempty compact
+/-- *A directed intersection of continua is a continuum.* The family {lean}`t` of nonempty compact
 preconnected sets is indexed by a nonempty type and directed downwards. -/
 theorem isConnected_iInter_of_directed [T2Space X] [Nonempty ι] (htd : Directed (· ⊇ ·) t)
     (htn : ∀ i, (t i).Nonempty) (htc : ∀ i, IsCompact (t i)) (htp : ∀ i, IsPreconnected (t i)) :

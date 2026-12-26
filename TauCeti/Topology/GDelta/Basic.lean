@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Maps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Gδ` sets under topological embeddings
+# $`G_\delta` sets under topological embeddings
 
-Under a topological embedding `f : X → Y` whose range is a `Gδ` set in `Y`—in particular under any
-open embedding—a subset `s ⊆ X` is a `Gδ` set if and only if its image `f '' s` is a `Gδ` set in
-`Y`.
+Under a topological embedding $`f : X \to Y` whose range is a $`G_\delta` set in $`Y`—in particular
+under any open embedding—a subset $`s \subseteq X` is a $`G_\delta` set if and only if its image
+$`f '' s` is a $`G_\delta` set in $`Y`.
 
 ## Main results
 
-* `Topology.IsEmbedding.isGδ_iff_image_isGδ`: under an embedding with `Gδ` range, `s` is `Gδ` if and
-  only if `f '' s` is `Gδ`.
-* `Topology.IsOpenEmbedding.isGδ_iff_image_isGδ` and `Topology.IsOpenEmbedding.isGδ_image`:
-  specialization to open embeddings, complementing
-  `Topology.IsOpenEmbedding.isOpen_iff_image_isOpen`.
+* {forward}`Topology.IsEmbedding.isGδ_iff_image_isGδ`: under an embedding with $`G_\delta` range,
+  $`s` is $`G_\delta` if and only if $`f '' s` is $`G_\delta`.
+* {forward}`Topology.IsOpenEmbedding.isGδ_iff_image_isGδ` and
+  {forward}`Topology.IsOpenEmbedding.isGδ_image`: specialization to open embeddings, complementing
+  {name}`Topology.IsOpenEmbedding.isOpen_iff_image_isOpen`.
 -/
 
 public section
@@ -32,7 +35,8 @@ namespace Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 
-/-- Under an embedding whose range is a `Gδ` set, a set is `Gδ` if and only if its image is `Gδ`. -/
+/-- Under an embedding whose range is a $`G_\delta` set, a set is $`G_\delta` if and only if its
+image is $`G_\delta`. -/
 theorem IsEmbedding.isGδ_iff_image_isGδ (hf : IsEmbedding f) (hr : IsGδ (range f)) {s : Set X} :
     IsGδ s ↔ IsGδ (f '' s) where
   mp hs := by
@@ -44,12 +48,12 @@ theorem IsEmbedding.isGδ_iff_image_isGδ (hf : IsEmbedding f) (hr : IsGδ (rang
   mpr hs := by
     simpa only [preimage_image_eq _ hf.injective] using hs.preimage hf.continuous
 
-/-- Under an open embedding, a set is `Gδ` if and only if its image is `Gδ`. -/
+/-- Under an open embedding, a set is $`G_\delta` if and only if its image is $`G_\delta`. -/
 theorem IsOpenEmbedding.isGδ_iff_image_isGδ (hf : IsOpenEmbedding f) {s : Set X} :
     IsGδ s ↔ IsGδ (f '' s) :=
   hf.isEmbedding.isGδ_iff_image_isGδ hf.isOpen_range.isGδ
 
-/-- An open embedding maps `Gδ` sets to `Gδ` sets. -/
+/-- An open embedding maps $`G_\delta` sets to $`G_\delta` sets. -/
 theorem IsOpenEmbedding.isGδ_image (hf : IsOpenEmbedding f) {s : Set X} (hs : IsGδ s) :
     IsGδ (f '' s) :=
   hf.isGδ_iff_image_isGδ.1 hs

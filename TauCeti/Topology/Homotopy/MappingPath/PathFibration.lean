@@ -7,44 +7,53 @@ module
 
 public import TauCeti.Topology.Homotopy.MappingPath.Fiber
 public import TauCeti.Topology.Homotopy.MappingPath.LiftingFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The source projection of a mapping-path fibre
 
-For `f : C(B, K)` and `k : K`, the mapping-path fibre `MappingPathFiber f k` consists of a point
-`b` of `B` and a path in `K` from `f b` to `k`. Its projection to `B` is a Hurewicz fibration with
-an explicit lifting function: the lift of a path `β` from `(b, γ)` at time `s` is `β s` together
-with `f ∘ β` run backwards on `[0, s]` followed by `γ`, at speed `1 + s`. At `s = 1` this is the
-concatenation `(f ∘ β)⁻¹ * γ`, so transport in this fibration prepends the reversed image path.
+For $`f : C(B, K)` and $`k : K`, the mapping-path fibre {forward}`TauCeti.MappingPathFiber` $`f`
+$`k` consists of a point $`b` of $`B` and a path in $`K` from $`f(b)` to $`k`. Its projection to
+$`B` is a Hurewicz fibration with an explicit lifting function: the lift of a path $`\beta` from
+$`(b, \gamma)` at time $`s` is $`\beta s` together with $`f \circ \beta` run backwards on $`[0, s]`
+followed by $`\gamma`, at speed $`1 + s`. At $`s = 1` this is the concatenation
+$`(f \circ \beta)^{-1} \cdot \gamma`, so transport in this fibration prepends the reversed image
+path.
 
-For `f = id` the projection is the fixed-end path fibration of `K`, sending a path ending at `k`
-to its starting point. The fibre projection for a general `f` is its base change along `f`, by an
-explicit homeomorphism over `B`. The fibre of the projection over `b` is the native path space
-`Path (f b) k`; it may be empty.
+For $`f = \operatorname{id}` the projection is the fixed-end path fibration of $`K`, sending a path
+ending at $`k` to its starting point. The fibre projection for a general $`f` is its base change
+along $`f`, by an explicit homeomorphism over $`B`. The fibre of the projection over $`b` is the
+native path space {name}`Path` from $`f(b)` to $`k`; it may be empty.
 
 The path-prepending construction below adapts
-`MappingPathSpace.endpointLiftingFunction` from `MappingPath/LiftingFunction.lean`, reversing the
-attachment direction so that the new segment is prepended rather than appended.
+{name (full := TauCeti.MappingPathSpace.endpointLiftingFunction)}`MappingPathSpace.endpointLiftingFunction`
+from {module}`TauCeti.Topology.Homotopy.MappingPath.LiftingFunction`, reversing the attachment
+direction so that the new segment is prepended rather than appended.
 
 ## Main definitions
 
-* `TauCeti.MappingPathFiber.proj f k`: the source projection `MappingPathFiber f k → B`.
-* `TauCeti.MappingPathFiber.projLiftingFunction f k`: its path-prepending lifting function.
-* `TauCeti.MappingPathFiber.pullbackHomeomorph f k`: the identification of
-  `MappingPathFiber f k` with the base change along `f` of the fixed-end path fibration.
-* `TauCeti.MappingPathFiber.projFiberHomeomorphPath f k b`: the fibre of the projection over `b`
-  is `Path (f b) k`.
+* {forward}`TauCeti.MappingPathFiber.proj` applied to $`f` and $`k`: the source projection
+  $`\operatorname{MappingPathFiber}(f, k) \to B`.
+* {forward}`TauCeti.MappingPathFiber.projLiftingFunction` applied to $`f` and $`k`: its
+  path-prepending lifting function.
+* {forward}`TauCeti.MappingPathFiber.pullbackHomeomorph` applied to $`f` and $`k`: the
+  identification of {forward}`TauCeti.MappingPathFiber` $`f` $`k` with the base change along $`f` of
+  the fixed-end path fibration.
+* {forward}`TauCeti.MappingPathFiber.projFiberHomeomorphPath` applied to $`f`, $`k` and $`b`: the
+  fibre of the projection over $`b` is {name}`Path` from $`f(b)` to $`k`.
 
 ## Main results
 
-* `TauCeti.MappingPathFiber.isHurewiczFibration_proj`: the source projection is a Hurewicz
+* {forward}`TauCeti.MappingPathFiber.isHurewiczFibration_proj`: the source projection is a Hurewicz
   fibration, for test spaces in every universe.
-* `TauCeti.MappingPathFiber.projLiftingFunction_lift_one_val_snd`: the lift at time `1` carries
-  the concatenation `(f ∘ β)⁻¹ * γ`.
+* {forward}`TauCeti.MappingPathFiber.projLiftingFunction_lift_one_val_snd`: the lift at time $`1`
+  carries the concatenation $`(f \circ \beta)^{-1} \cdot \gamma`.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter I.7.
 -/
 
 public section
@@ -60,8 +69,9 @@ namespace MappingPathFiber
 variable {B : Type u} {K : Type v} [TopologicalSpace B] [TopologicalSpace K]
 variable (f : C(B, K)) (k : K)
 
-/-- The path `δ` run backwards on `[0, s]`, followed by `γ`, at speed `1 + s`. When
-`δ 0 = γ 0` this is a continuous path from `δ s` to `γ 1`, equal to `γ` at `s = 0`. -/
+/-- The path {lean}`δ` run backwards on $`[0, s]`, followed by {lean}`γ`, at speed $`1 + s`. When
+{lean}`δ 0 = γ 0` this is a continuous path from {lean}`δ s` to {lean}`γ 1`, equal to {lean}`γ` at
+$`s = 0`. -/
 private noncomputable def prependPath (δ γ : C(I, K)) (s u : I) : K :=
   if (1 + (s : ℝ)) * u ≤ s then IccExtend zero_le_one δ (s - (1 + (s : ℝ)) * u)
   else IccExtend zero_le_one γ ((1 + (s : ℝ)) * u - s)
@@ -94,9 +104,9 @@ private theorem path_zero_eq (x : MappingPathSpace (proj f k)) :
     f.comp x.val.2 0 = x.val.1.val.2 0 := by
   rw [ContinuousMap.comp_apply, x.property, proj_apply, x.val.1.property.1]
 
-/-- The lifting function of the source projection of `MappingPathFiber f k`: the lift of a path
-`β` from `(b, γ)` at time `s` is `β s` together with `f ∘ β` run backwards on `[0, s]` followed by
-`γ`, at speed `1 + s`. -/
+/-- The lifting function of the source projection of {lean}`MappingPathFiber f k`: the lift of a
+path $`\beta` from $`(b, \gamma)` at time $`s` is $`\beta s` together with $`f \circ \beta` run
+backwards on $`[0, s]` followed by $`\gamma`, at speed $`1 + s`. -/
 noncomputable def projLiftingFunction : LiftingFunction (proj f k) where
   toContinuousMap := ContinuousMap.curry
     { toFun q := ⟨(q.1.val.2 q.2,
@@ -127,8 +137,8 @@ theorem projLiftingFunction_lift_val_fst (x : MappingPathFiber f k) (β : C(I, B
     ((projLiftingFunction f k).lift x β h s).val.1 = β s := by
   simp [LiftingFunction.lift_def, projLiftingFunction]
 
-/-- The path of a lift of the source projection: at time `s`, the image path `f ∘ β` run
-backwards on `[0, s]` and followed by the original path `γ`, at speed `1 + s`. -/
+/-- The path of a lift of the source projection: at time {lean}`s`, the image path $`f \circ \beta`
+run backwards on $`[0, s]` and followed by the original path $`\gamma`, at speed $`1 + s`. -/
 theorem projLiftingFunction_lift_val_snd (x : MappingPathFiber f k) (β : C(I, B))
     (h : β 0 = proj f k x) (s u : I) :
     ((projLiftingFunction f k).lift x β h s).val.2 u =
@@ -136,7 +146,8 @@ theorem projLiftingFunction_lift_val_snd (x : MappingPathFiber f k) (β : C(I, B
       else IccExtend zero_le_one x.val.2 ((1 + (s : ℝ)) * u - s) := by
   simp [LiftingFunction.lift_def, projLiftingFunction, prependPath]
 
-/-- At time `1`, the lift of `β` from `(b, γ)` carries the concatenation `(f ∘ β)⁻¹ * γ`. -/
+/-- At time $`1`, the lift of {lean}`β` from $`(b, \gamma)` carries the concatenation
+$`(f \circ \beta)^{-1} \cdot \gamma`. -/
 theorem projLiftingFunction_lift_one_val_snd (x : MappingPathFiber f k) (β : C(I, B))
     (h : β 0 = proj f k x) :
     ((projLiftingFunction f k).lift x β h 1).val.2 =

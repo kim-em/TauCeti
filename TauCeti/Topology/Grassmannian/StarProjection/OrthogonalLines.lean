@@ -7,52 +7,58 @@ module
 
 public import TauCeti.Topology.Grassmannian.StarProjection.Action
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal families of lines in the projection-form Grassmannian
 
-Let `E` be an inner product space over `𝕜 = ℝ` or `ℂ`, with its lines recorded by their
-orthogonal projectors, the points of the Grassmannian `G(E, 1)` in projection form
-(`Euclidean.grassmannian 𝕜 E 1`). This file studies families `L : ι → G(E, 1)` of pairwise
-orthogonal lines (`Euclidean.grassmannian.orthogonalLines 𝕜 E ι`). The unitary group of `E` acts
-on them pointwise, `(u • L) i = u • L i`.
+Let $`E` be an inner product space over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, with its lines
+recorded by their orthogonal projectors, the points of the Grassmannian $`G(E, 1)` in projection
+form ({name}`Euclidean.grassmannian` applied to 𝕜, E and 1). This file studies families
+$`L : \iota \to G(E, 1)` of pairwise orthogonal lines
+({forward}`Euclidean.grassmannian.orthogonalLines` applied to 𝕜, E and ι). The unitary group of $`E`
+acts on them pointwise, $`(u \cdot L) i = u \cdot L i`.
 
-When `ι` has as many elements as the dimension of `E`, such a family is an orthogonal
-decomposition `E = ⨁ᵢ Lᵢ` into lines. For `ι = Fin n` it is the same as a complete flag
-`0 ⊂ V₁ ⊂ ⋯ ⊂ Vₙ = E`, with `Vₖ = L₀ ⊕ ⋯ ⊕ Lₖ₋₁` and `Lₖ = Vₖ₊₁ ⊖ Vₖ`; this is the unitary
-model of the full flag manifold `U(n) / Tⁿ`. In that case:
+When $`\iota` has as many elements as the dimension of $`E`, such a family is an orthogonal
+decomposition $`E = \bigoplus_i L_i` into lines. For {forward_lean}`ι = Fin n` it is the same as a
+complete flag $`0 \subset V_1 \subset \cdots \subset V_n = E`, with
+$`V_k = L_0 \oplus \cdots \oplus L_{k-1}` and $`L_k = V_{k+1} \ominus V_k`; this is the unitary
+model of the full flag manifold $`U(n) / T^n`. In that case:
 
-* **Orthonormal frames.** The lines of a family are spanned by the vectors of an orthonormal
-  family (`Euclidean.grassmannian.exists_orthonormal_eq_spanLine`), and conversely the lines
+* *Orthonormal frames.* The lines of a family are spanned by the vectors of an orthonormal family
+  ({forward}`Euclidean.grassmannian.exists_orthonormal_eq_spanLine`), and conversely the lines
   spanned by an orthonormal family are pairwise orthogonal
-  (`Euclidean.grassmannian.spanLine_mem_orthogonalLines`).
-* **Transitivity.** The unitary group of a finite-dimensional `E` acts transitively on the
-  orthogonal decompositions into `dim E` lines
-  (`Euclidean.grassmannian.exists_unitary_smul_eq_of_mem_orthogonalLines`): a unitary carries one
-  orthonormal basis to another.
-* **Spectral determination.** For pairwise distinct scalars `cᵢ`, the operator `∑ᵢ cᵢ Πᵢ` built
-  from the projectors `Πᵢ` of the lines determines the decomposition
-  (`Euclidean.grassmannian.eq_of_sum_smul_eq_sum_smul`): the line `Lⱼ` is its `cⱼ`-eigenspace.
+  ({forward}`Euclidean.grassmannian.spanLine_mem_orthogonalLines`).
+* *Transitivity.* The unitary group of a finite-dimensional $`E` acts transitively on the orthogonal
+  decompositions into $`\dim E` lines
+  ({forward}`Euclidean.grassmannian.exists_unitary_smul_eq_of_mem_orthogonalLines`): a unitary
+  carries one orthonormal basis to another.
+* *Spectral determination.* For pairwise distinct scalars $`c_i`, the operator $`\sum_i c_i \Pi_i`
+  built from the projectors $`\Pi_i` of the lines determines the decomposition
+  ({forward}`Euclidean.grassmannian.eq_of_sum_smul_eq_sum_smul`): the line $`L_j` is its
+  $`c_j`-eigenspace.
 
-These are the facts behind the identification of the regular coadjoint orbits of `U(n)` with the
+These are the facts behind the identification of the regular coadjoint orbits of $`U(n)` with the
 full flag manifold.
 
 ## Main definitions
 
-* `Euclidean.grassmannian.orthogonalLines 𝕜 E ι`: the families of pairwise orthogonal lines of `E`
-  indexed by `ι`, as a set invariant under the unitary group of `E`.
+* {forward}`Euclidean.grassmannian.orthogonalLines` applied to 𝕜, E and ι: the families of pairwise
+  orthogonal lines of $`E` indexed by $`\iota`, as a set invariant under the unitary group of $`E`.
 
 ## Main results
 
-* `Euclidean.grassmannian.exists_unitary_smul_eq_of_mem_orthogonalLines`: transitivity of the
-  unitary group on orthogonal decompositions into lines.
-* `Euclidean.grassmannian.eq_of_sum_smul_eq_sum_smul`: an orthogonal decomposition into lines is
-  determined by any combination of its projectors with distinct coefficients.
+* {forward}`Euclidean.grassmannian.exists_unitary_smul_eq_of_mem_orthogonalLines`: transitivity of
+  the unitary group on orthogonal decompositions into lines.
+* {forward}`Euclidean.grassmannian.eq_of_sum_smul_eq_sum_smul`: an orthogonal decomposition into
+  lines is determined by any combination of its projectors with distinct coefficients.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
-  1984, Section 26 (flag manifolds as coadjoint orbits of `U(n)`).
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
+  1984, Section 26 (flag manifolds as coadjoint orbits of $`U(n)`).
 -/
 
 public section
@@ -71,23 +77,25 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*} [NormedAddCommGroup E] [InnerP
   [CompleteSpace E] {ι : Type*}
 
 variable (𝕜 E ι) in
-/-- The families `L : ι → G(E, 1)` of pairwise orthogonal lines of `E`, as a set invariant under
-the unitary group of `E` acting pointwise. When `ι` has `dim E` elements, these are the orthogonal
-decompositions `E = ⨁ᵢ Lᵢ` into lines; for `ι = Fin n` they correspond to the complete flags of `E`
-through the partial sums `L₀ ⊕ ⋯ ⊕ Lₖ₋₁`. -/
+/-- The families $`L : \iota \to G(E, 1)` of pairwise orthogonal lines of {lean}`E`, as a set
+invariant under the unitary group of {lean}`E` acting pointwise. When {lean}`ι` has $`\dim E`
+elements, these are the orthogonal decompositions $`E = \bigoplus_i L_i` into lines; for
+{forward_lean}`ι = Fin n` they correspond to the complete flags of {lean}`E` through the partial
+sums $`L_0 \oplus \cdots \oplus L_{k-1}`. -/
 def orthogonalLines : SubMulAction (unitary (E →L[𝕜] E)) (ι → grassmannian 𝕜 E 1) where
   carrier := {L | Pairwise fun i j ↦ (L i : E →L[𝕜] E).range ⟂ (L j : E →L[𝕜] E).range}
   smul_mem' u L hL i j hij := by
     simp only [Pi.smul_apply, range_coe_smul]
     exact (hL hij).map (Unitary.linearIsometryEquiv u).toLinearIsometry
 
-/-- A family of lines lies in `orthogonalLines 𝕜 E ι` when its lines are pairwise orthogonal. -/
+/-- A family of lines lies in {lean}`orthogonalLines 𝕜 E ι` when its lines are pairwise orthogonal.
+-/
 theorem mem_orthogonalLines_iff {L : ι → grassmannian 𝕜 E 1} :
     L ∈ orthogonalLines 𝕜 E ι ↔
       Pairwise fun i j ↦ (L i : E →L[𝕜] E).range ⟂ (L j : E →L[𝕜] E).range :=
   Iff.rfl
 
-/-- **The lines of an orthonormal family are pairwise orthogonal.** -/
+/-- *The lines of an orthonormal family are pairwise orthogonal.* -/
 theorem spanLine_mem_orthogonalLines {v : ι → E} (hv : Orthonormal 𝕜 v) :
     (fun i ↦ spanLine 𝕜 (v i) (hv.ne_zero i)) ∈ orthogonalLines 𝕜 E ι := by
   intro i j hij
@@ -97,7 +105,7 @@ theorem spanLine_mem_orthogonalLines {v : ι → E} (hv : Orthonormal 𝕜 v) :
     subst hx hy
     exact hv.2 hij
 
-/-- **The lines of a family of pairwise orthogonal lines are spanned by an orthonormal family.** -/
+/-- *The lines of a family of pairwise orthogonal lines are spanned by an orthonormal family.* -/
 theorem exists_orthonormal_eq_spanLine {L : ι → grassmannian 𝕜 E 1}
     (hL : L ∈ orthogonalLines 𝕜 E ι) :
     ∃ (v : ι → E) (hv : Orthonormal 𝕜 v), L = fun i ↦ spanLine 𝕜 (v i) (hv.ne_zero i) := by
@@ -111,9 +119,9 @@ theorem exists_orthonormal_eq_spanLine {L : ι → grassmannian 𝕜 E 1}
 
 variable [Fintype ι] [FiniteDimensional 𝕜 E]
 
-/-- **The unitary group acts transitively on the orthogonal decompositions of `E` into `dim E`
-lines**: a unitary carries an orthonormal basis spanning the lines of one decomposition onto one
-spanning the lines of the other. -/
+/-- *The unitary group acts transitively on the orthogonal decompositions of {lean}`E` into
+$`\dim E` lines*: a unitary carries an orthonormal basis spanning the lines of one decomposition
+onto one spanning the lines of the other. -/
 theorem exists_unitary_smul_eq_of_mem_orthogonalLines (hι : Fintype.card ι = finrank 𝕜 E)
     {L L' : ι → grassmannian 𝕜 E 1} (hL : L ∈ orthogonalLines 𝕜 E ι)
     (hL' : L' ∈ orthogonalLines 𝕜 E ι) : ∃ u : unitary (E →L[𝕜] E), u • L = L' := by
@@ -129,7 +137,7 @@ theorem exists_unitary_smul_eq_of_mem_orthogonalLines (hι : Fintype.card ι = f
   rw [Unitary.coe_symm_linearIsometryEquiv_apply]
   simp
 
-/-- One inclusion behind `Euclidean.grassmannian.eq_of_sum_smul_eq_sum_smul`: if the
+/-- One inclusion behind {forward}`Euclidean.grassmannian.eq_of_sum_smul_eq_sum_smul`: if the
 combinations of the projectors of two orthonormal bases with the same distinct coefficients agree,
 then each vector of the first basis lies on the corresponding line of the second. -/
 private theorem mem_span_singleton_of_sum_smul_eq {v w : ι → E} (hv : Orthonormal 𝕜 v)
@@ -153,10 +161,10 @@ private theorem mem_span_singleton_of_sum_smul_eq {v w : ι → E} (hv : Orthono
   rw [← hexp]
   exact smul_mem _ _ (mem_span_singleton_self _)
 
-/-- **An orthogonal decomposition into lines is determined by a combination of its projectors with
-distinct coefficients**: if `∑ᵢ cᵢ Πᵢ = ∑ᵢ cᵢ Πᵢ'` for two orthogonal decompositions of `E` into
-`dim E` lines and pairwise distinct `cᵢ`, the decompositions agree. The line `Lⱼ` is the
-`cⱼ`-eigenspace of `∑ᵢ cᵢ Πᵢ`. -/
+/-- *An orthogonal decomposition into lines is determined by a combination of its projectors with
+distinct coefficients*: if $`\sum_i c_i \Pi_i = \sum_i c_i \Pi_i'` for two orthogonal decompositions
+of {lean}`E` into $`\dim E` lines and pairwise distinct $`c_i`, the decompositions agree. The line
+$`L_j` is the $`c_j`-eigenspace of $`\sum_i c_i \Pi_i`. -/
 theorem eq_of_sum_smul_eq_sum_smul (hι : Fintype.card ι = finrank 𝕜 E)
     {L L' : ι → grassmannian 𝕜 E 1} (hL : L ∈ orthogonalLines 𝕜 E ι)
     (hL' : L' ∈ orthogonalLines 𝕜 E ι) {c : ι → 𝕜} (hc : Function.Injective c)

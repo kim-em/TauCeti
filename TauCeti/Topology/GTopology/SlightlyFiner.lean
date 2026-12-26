@@ -7,40 +7,52 @@ module
 
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.SheafEquiv
 public import TauCeti.Topology.GTopology.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slightly finer G-topologies
 
-The conditions (G0)–(G2) of [BGR, §9.1.2] on a G-topology are `GTopology.Saturated`, in
-`TauCeti.Topology.GTopology.Basic`.
+The conditions (G0)–(G2) of \[BGR, §9.1.2\] on a G-topology are
+{name (full := TauCeti.GTopology.Saturated)}`GTopology.Saturated`, in
+{module}`TauCeti.Topology.GTopology.Basic`.
 
-A G-topology `G'` on `X` is *slightly finer* than `G` (`GTopology.SlightlyFiner`, [BGR, 9.1.2/1])
-if it is finer, the admissible opens of `G` form a basis of `G'`, and every `G'`-cover of a
-`G`-admissible open is refined by a `G`-cover. This is the relation between the weak and the
-strong G-topology of an affinoid space [BGR, 9.1.4], and sheaves extend uniquely along it
-[BGR, 9.2.3/1].
+A G-topology $`G'` on $`X` is _slightly finer_ than $`G`
+({forward (full := TauCeti.GTopology.SlightlyFiner)}`GTopology.SlightlyFiner`, \[BGR, 9.1.2/1\]) if
+it is finer, the admissible opens of $`G` form a basis of $`G'`, and every $`G'`-cover of a
+$`G`-admissible open is refined by a $`G`-cover. This is the relation between the weak and the
+strong G-topology of an affinoid space \[BGR, 9.1.4\], and sheaves extend uniquely along it \[BGR,
+9.2.3/1\].
 
-`GTopology.finestSlightlyFiner` is the finest G-topology that is slightly finer than `G`
-[BGR, 9.1.2/2]. Its admissible opens are the unions of admissible opens of `G`, that is, the open
-sets of the topology they generate (`GTopology.isOpen_generateFrom_range_iff`). A covering of
-such a union `V` is admissible when its restriction to every `G`-admissible open contained in `V`
-is refined by a `G`-cover. We prove that it satisfies (G0)–(G2)
-(`GTopology.saturated_finestSlightlyFiner`), that it is slightly finer than `G`
-(`GTopology.slightlyFiner_finestSlightlyFiner`), and its universal property: every G-topology
-slightly finer than `G` is coarser than `G.finestSlightlyFiner`
-(`GTopology.SlightlyFiner.exists_continuousMap_finestSlightlyFiner`).
+{forward (full := TauCeti.GTopology.finestSlightlyFiner)}`GTopology.finestSlightlyFiner` is the
+finest G-topology that is slightly finer than $`G` \[BGR, 9.1.2/2\]. Its admissible opens are the
+unions of admissible opens of $`G`, that is, the open sets of the topology they generate
+({name (full := TauCeti.GTopology.isOpen_generateFrom_range_iff)}`GTopology.isOpen_generateFrom_range_iff`).
+A covering of such a union $`V` is admissible when its restriction to every $`G`-admissible open
+contained in $`V` is refined by a $`G`-cover. We prove that it satisfies (G0)–(G2)
+({forward (full := TauCeti.GTopology.saturated_finestSlightlyFiner)}`GTopology.saturated_finestSlightlyFiner`),
+that it is slightly finer than $`G`
+({forward (full := TauCeti.GTopology.slightlyFiner_finestSlightlyFiner)}`GTopology.slightlyFiner_finestSlightlyFiner`),
+and its universal property: every G-topology slightly finer than $`G` is coarser than
+{forward (full := TauCeti.GTopology.finestSlightlyFiner)}`GTopology.finestSlightlyFiner` of $`G`
+({forward (full := TauCeti.GTopology.SlightlyFiner.exists_continuousMap_finestSlightlyFiner)}`GTopology.SlightlyFiner.exists_continuousMap_finestSlightlyFiner`).
 
-Sheaves extend uniquely along a slightly finer G-topology [BGR, 9.2.3/1]. If `G'` is slightly
-finer than `G`, the preimage functor of the identity of `X` exhibits the site of `G` as a dense
-subsite of the site of `G'` (`GTopology.SlightlyFiner.isDenseSubsite`), so Mathlib's
-`Functor.IsDenseSubsite.sheafEquiv` gives an equivalence between the two categories of sheaves,
-whose inverse is restriction of sheaves (`GTopology.SlightlyFiner.sheafEquiv`). In particular
-every sheaf on `G` extends uniquely to `G.finestSlightlyFiner`
-(`GTopology.sheafEquivFinestSlightlyFiner`).
+Sheaves extend uniquely along a slightly finer G-topology \[BGR, 9.2.3/1\]. If $`G'` is slightly
+finer than $`G`, the preimage functor of the identity of $`X` exhibits the site of $`G` as a dense
+subsite of the site of $`G'`
+({forward (full := TauCeti.GTopology.SlightlyFiner.isDenseSubsite)}`GTopology.SlightlyFiner.isDenseSubsite`),
+so Mathlib's
+{name (full := CategoryTheory.Functor.IsDenseSubsite.sheafEquiv)}`Functor.IsDenseSubsite.sheafEquiv`
+gives an equivalence between the two categories of sheaves, whose inverse is restriction of sheaves
+({forward (full := TauCeti.GTopology.SlightlyFiner.sheafEquiv)}`GTopology.SlightlyFiner.sheafEquiv`).
+In particular every sheaf on $`G` extends uniquely to
+{forward (full := TauCeti.GTopology.finestSlightlyFiner)}`GTopology.finestSlightlyFiner` of $`G`
+({forward (full := TauCeti.GTopology.sheafEquivFinestSlightlyFiner)}`GTopology.sheafEquivFinestSlightlyFiner`).
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§9.1.2, 9.1.4 and 9.2.3.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§9.1.2, 9.1.4 and 9.2.3.
 -/
 
 public section
@@ -56,24 +68,25 @@ namespace GTopology
 variable {X : Type u} {B : Type v} [SemilatticeInf B] [OrderTop B] {ι : B ↪o Set X}
   {B' : Type v'} [SemilatticeInf B'] [OrderTop B'] {ι' : B' ↪o Set X}
 
-/-- The G-topology `G'` on `X` is slightly finer than `G` [BGR, 9.1.2/1]: it is finer, the
-admissible opens of `G` form a basis of `G'`, and every `G'`-cover of a `G`-admissible open is
-refined by a `G`-cover. -/
+/-- The G-topology {lean}`G'` on {lean}`X` is slightly finer than {lean}`G` \[BGR, 9.1.2/1\]: it
+is finer, the admissible opens of {lean}`G` form a basis of {lean}`G'`, and every {lean}`G'`-cover
+of a {lean}`G`-admissible open is refined by a {lean}`G`-cover. -/
 structure SlightlyFiner (G' : GTopology ι') (G : GTopology ι) : Prop where
-  /-- `G'` is finer than `G`: the identity of `X` is a continuous map from `G'` to `G`. -/
+  /-- {lean}`G'` is finer than {lean}`G`: the identity of {lean}`X` is a continuous map from
+  {lean}`G'` to {lean}`G`. -/
   exists_continuousMap : ∃ f : G'.ContinuousMap G, ∀ x, f x = x
-  /-- Every `G'`-admissible open has a `G'`-cover by `G`-admissible opens. -/
+  /-- Every {lean}`G'`-admissible open has a {lean}`G'`-cover by {lean}`G`-admissible opens. -/
   exists_covers : ∀ V : B', ∃ S : Set B', G'.Covers V S ∧ ∀ W ∈ S, ι' W ∈ Set.range ι
-  /-- Every `G'`-cover of a `G`-admissible open is refined by a `G`-cover. -/
+  /-- Every {lean}`G'`-cover of a {lean}`G`-admissible open is refined by a {lean}`G`-cover. -/
   exists_refinement : ∀ {U : B} {V : B'} {S : Set B'}, ι' V = ι U → G'.Covers V S →
     ∃ R : Set B, G.Covers U R ∧ ∀ W ∈ R, ∃ W' ∈ S, ι W ⊆ ι' W'
 
-/-- The admissible opens of `GTopology.finestSlightlyFiner`: the open sets of the topology
-generated by the admissible opens of `ι`. -/
+/-- The admissible opens of {forward}`GTopology.finestSlightlyFiner`: the open sets of the topology
+generated by the admissible opens of {lean}`ι`. -/
 abbrev GeneratedOpens (ι : B ↪o Set X) : Type u :=
   @Opens X (generateFrom (Set.range ι))
 
-/-- The underlying subsets of the admissible opens of `GTopology.finestSlightlyFiner`. -/
+/-- The underlying subsets of the admissible opens of {forward}`GTopology.finestSlightlyFiner`. -/
 abbrev generatedOpensEmbedding (ι : B ↪o Set X) : GeneratedOpens ι ↪o Set X :=
   @opensEmbedding X (generateFrom (Set.range ι))
 
@@ -83,7 +96,8 @@ theorem generatedOpensEmbedding_apply (V : GeneratedOpens ι) :
   @opensEmbedding_apply X (generateFrom (Set.range ι)) V
 
 variable (ι) in
-/-- Every admissible open of `ι` is an admissible open of `GTopology.finestSlightlyFiner`. -/
+/-- Every admissible open of {lean}`ι` is an admissible open of
+{forward}`GTopology.finestSlightlyFiner`. -/
 def toGeneratedOpens (U : B) : GeneratedOpens ι :=
   @Opens.mk X (generateFrom (Set.range ι)) (ι U) (.basic _ ⟨U, rfl⟩)
 
@@ -92,9 +106,10 @@ omit [OrderTop B] in
 theorem coe_toGeneratedOpens (U : B) : (toGeneratedOpens ι U : Set X) = ι U :=
   @Opens.coe_mk X (generateFrom (Set.range ι)) _ _
 
-/-- The finest G-topology slightly finer than `G` [BGR, 9.1.2/2]. Its admissible opens are the
-unions of admissible opens of `G`. A covering `S` of such a union `V` is admissible if its
-restriction to every `G`-admissible open contained in `V` is refined by a `G`-cover. -/
+/-- The finest G-topology slightly finer than {lean}`G` \[BGR, 9.1.2/2\]. Its admissible opens are
+the unions of admissible opens of {lean}`G`. A covering $`S` of such a union $`V` is admissible if
+its restriction to every {lean}`G`-admissible open contained in $`V` is refined by a
+{lean}`G`-cover. -/
 def finestSlightlyFiner (G : GTopology ι) : GTopology (generatedOpensEmbedding ι) where
   map_top := (@topological X (generateFrom (Set.range ι))).map_top
   map_inf := (@topological X (generateFrom (Set.range ι))).map_inf
@@ -135,7 +150,7 @@ def finestSlightlyFiner (G : GTopology ι) : GTopology (generatedOpensEmbedding 
       obtain ⟨Z', hZ', hZZ'⟩ := hR'T W hW Z hZ
       exact ⟨Z', Set.mem_biUnion (hW' W hW) hZ', hZZ'⟩
 
-/-- The admissible covers of `G.finestSlightlyFiner`. -/
+/-- The admissible covers of {lean}`G.finestSlightlyFiner`. -/
 @[simp]
 theorem finestSlightlyFiner_covers_iff (G : GTopology ι) {V : GeneratedOpens ι}
     {S : Set (GeneratedOpens ι)} :
@@ -143,7 +158,7 @@ theorem finestSlightlyFiner_covers_iff (G : GTopology ι) {V : GeneratedOpens ι
       ∀ U : B, ι U ⊆ V → ∃ R : Set B, G.Covers U R ∧ ∀ W ∈ R, ∃ W' ∈ S, ι W ⊆ W' :=
   Iff.rfl
 
-/-- The finest G-topology slightly finer than `G` satisfies (G0)–(G2). -/
+/-- The finest G-topology slightly finer than {lean}`G` satisfies (G0)–(G2). -/
 theorem saturated_finestSlightlyFiner (G : GTopology ι) : G.finestSlightlyFiner.Saturated where
   empty_mem_range :=
     ⟨⊥, (generatedOpensEmbedding_apply _).trans (@Opens.coe_bot X (generateFrom (Set.range ι)))⟩
@@ -161,8 +176,8 @@ theorem saturated_finestSlightlyFiner (G : GTopology ι) : G.finestSlightlyFiner
     obtain ⟨W'', hW'', hW'W''⟩ := hRS W' hW'
     exact ⟨W'', hW'', hWW'.trans hW'W''⟩
 
-/-- The identity of `X`, as a continuous map from the finest G-topology slightly finer than `G`
-to `G`. -/
+/-- The identity of {lean}`X`, as a continuous map from the finest G-topology slightly finer than
+{lean}`G` to {lean}`G`. -/
 def finestSlightlyFinerId (G : GTopology ι) : G.finestSlightlyFiner.ContinuousMap G where
   toFun := id
   comap := toGeneratedOpens ι
@@ -183,7 +198,7 @@ theorem coe_finestSlightlyFinerId (G : GTopology ι) : ⇑G.finestSlightlyFinerI
 theorem finestSlightlyFinerId_comap (G : GTopology ι) :
     G.finestSlightlyFinerId.comap = toGeneratedOpens ι := (rfl)
 
-/-- `G.finestSlightlyFiner` is slightly finer than `G`. -/
+/-- {lean}`G.finestSlightlyFiner` is slightly finer than {lean}`G`. -/
 theorem slightlyFiner_finestSlightlyFiner (G : GTopology ι) :
     G.finestSlightlyFiner.SlightlyFiner G where
   exists_continuousMap := ⟨G.finestSlightlyFinerId, fun _ ↦ by rw [coe_finestSlightlyFinerId, id]⟩
@@ -207,9 +222,9 @@ theorem slightlyFiner_finestSlightlyFiner (G : GTopology ι) :
     obtain ⟨R, hR, hRS⟩ := hS.2 U hVU.ge
     exact ⟨R, hR, by simpa only [generatedOpensEmbedding_apply] using hRS⟩
 
-/-- The universal property of `G.finestSlightlyFiner` [BGR, 9.1.2/2]: every G-topology slightly
-finer than `G` is coarser than `G.finestSlightlyFiner`, in the sense that the identity of `X` is a
-continuous map from `G.finestSlightlyFiner` to it. -/
+/-- The universal property of {lean}`G.finestSlightlyFiner` \[BGR, 9.1.2/2\]: every G-topology
+slightly finer than {lean}`G` is coarser than {lean}`G.finestSlightlyFiner`, in the sense that the
+identity of {lean}`X` is a continuous map from {lean}`G.finestSlightlyFiner` to it. -/
 theorem SlightlyFiner.exists_continuousMap_finestSlightlyFiner {G : GTopology ι}
     {G' : GTopology ι'} (h : G'.SlightlyFiner G) :
     ∃ f : G.finestSlightlyFiner.ContinuousMap G', ∀ x, f x = x := by
@@ -242,8 +257,8 @@ variable {G : GTopology ι} {G' : GTopology ι'} (h : G'.SlightlyFiner G)
   {f : G'.ContinuousMap G} (hf : ∀ x, f x = x)
 
 include h hf in
-/-- If `G'` is slightly finer than `G`, the site of `G` is a dense subsite of the site of `G'`
-along the preimage functor of the identity of `X` [BGR, 9.2.3/1]. -/
+/-- If {lean}`G'` is slightly finer than {lean}`G`, the site of {lean}`G` is a dense subsite of the
+site of {lean}`G'` along the preimage functor of the identity of {lean}`X` \[BGR, 9.2.3/1\]. -/
 theorem isDenseSubsite :
     f.comapFunctor.IsDenseSubsite G.grothendieckTopology G'.grothendieckTopology := by
   have hcomap (U : B) := ContinuousMap.coe_comap_of_forall_eq hf U
@@ -276,9 +291,10 @@ theorem isDenseSubsite :
 variable (A : Type w) [Category.{w'} A]
   [∀ V, Limits.HasLimitsOfShape (StructuredArrow V f.comapFunctor.op) A]
 
-/-- Sheaves extend uniquely along a slightly finer G-topology [BGR, 9.2.3/1]: if `G'` is slightly
-finer than `G`, sheaves on `G` are equivalent to sheaves on `G'`. The inverse equivalence is
-restriction of sheaves along the preimage functor of the identity of `X`. -/
+/-- Sheaves extend uniquely along a slightly finer G-topology \[BGR, 9.2.3/1\]: if {lean}`G'` is
+slightly finer than {lean}`G`, sheaves on {lean}`G` are equivalent to sheaves on {lean}`G'`. The
+inverse equivalence is restriction of sheaves along the preimage functor of the identity of
+{lean}`X`. -/
 noncomputable def sheafEquiv :
     Sheaf G.grothendieckTopology A ≌ Sheaf G'.grothendieckTopology A :=
   haveI := h.isDenseSubsite hf
@@ -297,7 +313,7 @@ variable (G : GTopology ι) (A : Type w) [Category.{w'} A]
   [∀ V, Limits.HasLimitsOfShape (StructuredArrow V G.finestSlightlyFinerId.comapFunctor.op) A]
 
 /-- Every sheaf on a G-topology extends uniquely to the finest slightly finer G-topology
-[BGR, 9.1.2/2 and 9.2.3/1]. -/
+\[BGR, 9.1.2/2 and 9.2.3/1\]. -/
 noncomputable def sheafEquivFinestSlightlyFiner :
     Sheaf G.grothendieckTopology A ≌ Sheaf G.finestSlightlyFiner.grothendieckTopology A :=
   G.slightlyFiner_finestSlightlyFiner.sheafEquiv (fun x ↦ by rw [coe_finestSlightlyFinerId, id]) A

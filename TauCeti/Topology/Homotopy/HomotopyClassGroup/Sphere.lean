@@ -10,59 +10,72 @@ public import TauCeti.AlgebraicTopology.Sphere.CubeQuotient
 public import TauCeti.AlgebraicTopology.Sphere.Zero
 public import TauCeti.Topology.Homotopy.HomotopyClassGroup.Basic
 public import TauCeti.Topology.Homotopy.HomotopyGroup.TopologicalMonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free homotopy classes of maps from a sphere into a topological group
 
-Let `G` be a topological group, `Sⁿ` the unit sphere of `EuclideanSpace ℝ (Fin (n + 1))` with
-its north pole `N` (`TauCeti.sphereNorthPole`), and `[Sⁿ, G]` the group of free homotopy classes
-of maps `Sⁿ → G` under pointwise multiplication (`TauCeti.HomotopyClassGroup`). Write `π₀(G)` for
-`G ⧸ G₀`, the quotient by the path component of the identity.
+Let $`G` be a topological group, $`S^n` the unit sphere of
+{forward_lean}`EuclideanSpace ℝ (Fin (n + 1))` with its north pole $`N`
+({name}`TauCeti.sphereNorthPole`), and $`[S^n, G]` the group of free homotopy classes of maps
+$`S^n \to G` under pointwise multiplication ({name}`TauCeti.HomotopyClassGroup`). Write $`\pi_0(G)`
+for $`G / G_0`, the quotient by the path component of the identity.
 
-For `n ≥ 1`, sending the class of a generalized loop `p` at `1` to the class of the corresponding
-map `Sⁿ → G` (`GenLoop.toSphere`) is a homomorphism `πₙ(G, 1) →* [Sⁿ, G]`
-(`TauCeti.HomotopyClassGroup.ofHomotopyGroup`): in a topological group the product of `πₙ` is the
-pointwise product, by the Eckmann–Hilton argument (`HomotopyGroup.map_mul_prod`). It is injective,
-because based maps that are freely homotopic are homotopic relative to `N`, and its image is the
-kernel of evaluation at `N`. Evaluation at `N` is split by constant maps. So
+For $`n \ge 1`, sending the class of a generalized loop $`p` at $`1` to the class of the
+corresponding map $`S^n \to G` ({name}`GenLoop.toSphere`) is a homomorphism
+$`\pi_n(G, 1) \to [S^n, G]` ({forward}`TauCeti.HomotopyClassGroup.ofHomotopyGroup`): in a
+topological group the product of $`\pi_n` is the pointwise product, by the Eckmann–Hilton argument
+({name}`HomotopyGroup.map_mul_prod`). It is injective, because based maps that are freely homotopic
+are homotopic relative to $`N`, and its image is the kernel of evaluation at $`N`. Evaluation at
+$`N` is split by constant maps. So
 
-`1 → πₙ(G, 1) → [Sⁿ, G] → π₀(G) → 1`
+$`1 \to \pi_n(G, 1) \to [S^n, G] \to \pi_0(G) \to 1`
 
-is a split extension of groups (`TauCeti.HomotopyClassGroup.sphereGroupExtension`,
-`TauCeti.HomotopyClassGroup.sphereSplitting`), and `[Sⁿ, G]` is the semidirect product
-`πₙ(G, 1) ⋊ π₀(G)` (`TauCeti.HomotopyClassGroup.sphereMulEquiv`), for the left action of `π₀(G)`
-on `πₙ(G, 1)` by pointwise conjugation `[g] · [α] = [g α g⁻¹]`
-(`TauCeti.HomotopyClassGroup.sphereSplitting_conjAct`). The decomposition of the class of `f` is
-`([z ↦ f z (f N)⁻¹], [f N])` (`TauCeti.HomotopyClassGroup.sphereMulEquiv_symm_mk`).
+is a split extension of groups ({forward}`TauCeti.HomotopyClassGroup.sphereGroupExtension`,
+{forward}`TauCeti.HomotopyClassGroup.sphereSplitting`), and $`[S^n, G]` is the semidirect product
+$`\pi_n(G, 1) \rtimes \pi_0(G)` ({forward}`TauCeti.HomotopyClassGroup.sphereMulEquiv`), for the left
+action of $`\pi_0(G)` on $`\pi_n(G, 1)` by pointwise conjugation
+$`[g] \cdot [\alpha] = [g \alpha g^{-1}]`
+({forward}`TauCeti.HomotopyClassGroup.sphereSplitting_conjAct`). The decomposition of the class of
+$`f` is $`([z \mapsto f(z) f(N)^{-1}], [f(N)])`
+({forward}`TauCeti.HomotopyClassGroup.sphereMulEquiv_symm_mk`).
 
-For `n = 0` the sphere `S⁰` is the discrete space `{N, -N}`, and
-`[S⁰, G] ≃* π₀(G) × π₀(G)` by evaluation at both points
-(`TauCeti.HomotopyClassGroup.sphereZeroMulEquiv`).
+For $`n = 0` the sphere $`S^0` is the discrete space $`\{N, -N\}`, and
+$`[S^0, G] \simeq_{*} \pi_0(G) \times \pi_0(G)` by evaluation at both points
+({forward}`TauCeti.HomotopyClassGroup.sphereZeroMulEquiv`).
 
-These are the free homotopy classes of clutching functions: principal `G`-bundles over `Sⁿ⁺¹` are
-glued from trivial bundles over the two hemispheres along a map `Sⁿ → G`.
+These are the free homotopy classes of clutching functions: principal $`G`-bundles over $`S^{n+1}`
+are glued from trivial bundles over the two hemispheres along a map $`S^n \to G`.
 
 ## Main definitions
 
-* `TauCeti.HomotopyClassGroup.ofHomotopyGroup n G : πₙ(G, 1) →* [Sⁿ, G]`.
-* `TauCeti.HomotopyClassGroup.sphereGroupExtension n G`: the extension
-  `1 → πₙ(G, 1) → [Sⁿ, G] → π₀(G) → 1`.
-* `TauCeti.HomotopyClassGroup.sphereSplitting n G`: its splitting by constant maps.
-* `TauCeti.HomotopyClassGroup.sphereMulEquiv n G : πₙ(G, 1) ⋊ π₀(G) ≃* [Sⁿ, G]`.
-* `TauCeti.HomotopyClassGroup.sphereZeroMulEquiv G : [S⁰, G] ≃* π₀(G) × π₀(G)`.
+* {forward}`TauCeti.HomotopyClassGroup.ofHomotopyGroup` applied to $`n` and $`G`: the
+  homomorphism $`\pi_n(G, 1) \to_{*} [S^n, G]`.
+* {forward}`TauCeti.HomotopyClassGroup.sphereGroupExtension` applied to $`n` and $`G`: the extension
+  $`1 \to \pi_n(G, 1) \to [S^n, G] \to \pi_0(G) \to 1`.
+* {forward}`TauCeti.HomotopyClassGroup.sphereSplitting` applied to $`n` and $`G`: its splitting by
+  constant maps.
+* {forward}`TauCeti.HomotopyClassGroup.sphereMulEquiv` applied to $`n` and $`G`: the group
+  isomorphism $`\pi_n(G, 1) \rtimes \pi_0(G) \simeq_{*} [S^n, G]`.
+* {forward}`TauCeti.HomotopyClassGroup.sphereZeroMulEquiv` applied to $`G`: the group isomorphism
+  $`[S^0, G] \simeq_{*} \pi_0(G) \times \pi_0(G)`.
 
 ## Main results
 
-* `TauCeti.HomotopyClassGroup.ofHomotopyGroup_injective`,
-  `TauCeti.HomotopyClassGroup.range_ofHomotopyGroup`: exactness on the left and in the middle.
-* `TauCeti.HomotopyClassGroup.sphereSplitting_conjAct`: `π₀(G)` acts by pointwise conjugation.
-* `TauCeti.HomotopyClassGroup.sphereMulEquiv_symm_mk`: the decomposition of a class.
+* {forward}`TauCeti.HomotopyClassGroup.ofHomotopyGroup_injective`,
+  {forward}`TauCeti.HomotopyClassGroup.range_ofHomotopyGroup`: exactness on the left and in the
+  middle.
+* {forward}`TauCeti.HomotopyClassGroup.sphereSplitting_conjAct`: $`\pi_0(G)` acts by pointwise
+  conjugation.
+* {forward}`TauCeti.HomotopyClassGroup.sphereMulEquiv_symm_mk`: the decomposition of a class.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Graduate Texts in Mathematics 61, Springer
+* G. W. Whitehead, _Elements of Homotopy Theory_, Graduate Texts in Mathematics 61, Springer
   (1978), Chapter III, §5.
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.2, Proposition 1.11 and its proof (clutching
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.2, Proposition 1.11 and its proof (clutching
   functions up to homotopy).
 -/
 
@@ -77,8 +90,8 @@ section Positive
 
 variable (n : ℕ) [NeZero n] {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
 
-/-- The free homotopy class of the map `Sⁿ → G` of a class of `πₙ(G, 1)`, the function underlying
-`TauCeti.HomotopyClassGroup.ofHomotopyGroup`. -/
+/-- The free homotopy class of the map $`S^n \to G` of a class of $`\pi_n(G, 1)`, the function
+underlying {forward}`TauCeti.HomotopyClassGroup.ofHomotopyGroup`. -/
 private noncomputable def ofHomotopyGroupFun :
     HomotopyGroup (Fin n) G 1 →
       HomotopyClassGroup (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) G :=
@@ -86,9 +99,10 @@ private noncomputable def ofHomotopyGroupFun :
     mk_eq_mk_iff.2 (GenLoop.homotopic_iff_toSphere.1 h).homotopic
 
 variable (G) in
-/-- The homomorphism `πₙ(G, 1) →* [Sⁿ, G]` sending the class of a generalized loop `p` at `1` to
-the free homotopy class of the corresponding map `GenLoop.toSphere p : Sⁿ → G`. It is a
-homomorphism because the product of `πₙ(G, 1)` is the pointwise product. -/
+/-- The homomorphism $`\pi_n(G, 1) \to [S^n, G]` sending the class of a generalized loop $`p` at
+$`1` to the free homotopy class of the corresponding map $`S^n \to G`, which is
+{name}`GenLoop.toSphere` of $`p`. It is a homomorphism because the product of $`\pi_n(G, 1)` is
+the pointwise product. -/
 noncomputable def ofHomotopyGroup :
     HomotopyGroup (Fin n) G 1 →*
       HomotopyClassGroup (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) G where
@@ -120,8 +134,8 @@ theorem ofHomotopyGroup_mk (p : Ω^ (Fin n) G 1) :
     ofHomotopyGroup n G ⟦p⟧ = mk _ G (GenLoop.toSphere p) :=
   (rfl)
 
-/-- **Exactness on the left**: based maps out of the sphere that are freely homotopic are
-homotopic relative to the north pole, so `πₙ(G, 1) →* [Sⁿ, G]` is injective. -/
+/-- *Exactness on the left*: based maps out of the sphere that are freely homotopic are
+homotopic relative to the north pole, so $`\pi_n(G, 1) \to [S^n, G]` is injective. -/
 theorem ofHomotopyGroup_injective : Function.Injective (ofHomotopyGroup n G) := by
   intro a b hab
   induction a using Quotient.inductionOn with | h p =>
@@ -130,8 +144,8 @@ theorem ofHomotopyGroup_injective : Function.Injective (ofHomotopyGroup n G) := 
     mk_eq_mk_iff_homotopicRel (q := sphereNorthPole n) (by simp)] at hab
   exact Quotient.sound (GenLoop.homotopic_iff_toSphere.2 hab)
 
-/-- **Exactness in the middle**: the image of `πₙ(G, 1)` in `[Sⁿ, G]` is the kernel of evaluation
-at the north pole. -/
+/-- *Exactness in the middle*: the image of $`\pi_n(G, 1)` in $`[S^n, G]` is the kernel of
+evaluation at the north pole. -/
 theorem range_ofHomotopyGroup :
     (ofHomotopyGroup n G).range = (eval G (sphereNorthPole n)).ker := by
   ext a
@@ -145,9 +159,9 @@ theorem range_ofHomotopyGroup :
     rw [ofHomotopyGroup_mk, ← GenLoop.coe_sphereEquiv_apply, Equiv.apply_symm_apply]
 
 variable (G) in
-/-- **The free homotopy classes of maps `Sⁿ → G` as an extension**: for `n ≥ 1` the sequence
-`1 → πₙ(G, 1) → [Sⁿ, G] → π₀(G) → 1`, the second map induced by `GenLoop.toSphere` and the third
-by evaluation at the north pole, is exact. -/
+/-- *The free homotopy classes of maps $`S^n \to G` as an extension*: for $`n \ge 1` the sequence
+$`1 \to \pi_n(G, 1) \to [S^n, G] \to \pi_0(G) \to 1`, the second map induced by
+{name}`GenLoop.toSphere` and the third by evaluation at the north pole, is exact. -/
 noncomputable def sphereGroupExtension :
     GroupExtension (HomotopyGroup (Fin n) G 1)
       (HomotopyClassGroup (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) G)
@@ -168,7 +182,8 @@ theorem sphereGroupExtension_rightHom :
   (rfl)
 
 variable (G) in
-/-- The splitting of `1 → πₙ(G, 1) → [Sⁿ, G] → π₀(G) → 1` by the classes of constant maps. -/
+/-- The splitting of $`1 \to \pi_n(G, 1) \to [S^n, G] \to \pi_0(G) \to 1` by the classes of constant
+maps. -/
 noncomputable def sphereSplitting : (sphereGroupExtension n G).Splitting where
   toMonoidHom := const _
   rightInverse_rightHom := eval_const _
@@ -178,9 +193,10 @@ theorem sphereSplitting_apply (a : G ⧸ Subgroup.pathComponentOne G) :
     sphereSplitting n G a = const _ a :=
   (rfl)
 
-/-- **The action of `π₀(G)` on `πₙ(G, 1)` in the split extension is pointwise conjugation**:
-`[g] · α = [g α g⁻¹]`, the image of `α` under the conjugation `x ↦ g * x * g⁻¹` of `G`.
-Not a `simp` lemma: its left-hand side is not in `simp` normal form. -/
+/-- *The action of $`\pi_0(G)` on $`\pi_n(G, 1)` in the split extension is pointwise conjugation*:
+$`[g] \cdot \alpha = [g \alpha g^{-1}]`, the image of $`\alpha` under the conjugation
+$`x \mapsto g \cdot x \cdot g^{-1}` of {lean}`G`. Not a {tactic}`simp` lemma: its left-hand side is
+not in {tactic}`simp` normal form. -/
 theorem sphereSplitting_conjAct (g : G) (a : HomotopyGroup (Fin n) G 1) :
     (sphereSplitting n G).conjAct (g : G ⧸ Subgroup.pathComponentOne G) a =
       HomotopyGroup.map ⟨fun x ↦ g * x * g⁻¹, by fun_prop⟩ (by simp) a := by
@@ -200,17 +216,18 @@ theorem sphereSplitting_conjAct (g : G) (a : HomotopyGroup (Fin n) G 1) :
   simpa using congrArg (mk _ G) h
 
 variable (G) in
-/-- **`[Sⁿ, G]` is a semidirect product**: for `n ≥ 1`,
-`πₙ(G, 1) ⋊ π₀(G) ≃* [Sⁿ, G]`, `(α, [g]) ↦ α · [g]`, where `π₀(G)` acts on `πₙ(G, 1)` by pointwise
-conjugation (`TauCeti.HomotopyClassGroup.sphereSplitting_conjAct`). -/
+/-- *$`[S^n, G]` is a semidirect product*: for $`n \ge 1`,
+$`\pi_n(G, 1) \rtimes \pi_0(G) \simeq_{*} [S^n, G]`, $`(\alpha, [g]) \mapsto \alpha \cdot [g]`,
+where $`\pi_0(G)` acts on $`\pi_n(G, 1)` by pointwise conjugation
+({name}`TauCeti.HomotopyClassGroup.sphereSplitting_conjAct`). -/
 noncomputable def sphereMulEquiv :
     HomotopyGroup (Fin n) G 1 ⋊[(sphereSplitting n G).conjAct]
         (G ⧸ Subgroup.pathComponentOne G) ≃*
       HomotopyClassGroup (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) G :=
   (sphereSplitting n G).semidirectProductMulEquiv
 
-/-- The pair `(α, a)` corresponds to the product of `α ∈ πₙ(G, 1)` with the class of a constant
-map in the path component `a`. -/
+/-- The pair $`(\alpha, a)` corresponds to the product of $`\alpha \in \pi_n(G, 1)` with the class
+of a constant map in the path component $`a`. -/
 @[simp]
 theorem sphereMulEquiv_apply
     (x : HomotopyGroup (Fin n) G 1 ⋊[(sphereSplitting n G).conjAct]
@@ -218,8 +235,9 @@ theorem sphereMulEquiv_apply
     sphereMulEquiv n G x = ofHomotopyGroup n G x.left * const _ x.right :=
   (rfl)
 
-/-- **The decomposition of a class in `[Sⁿ, G]`**: the class of `f` corresponds to the pair of the
-class of the based map `z ↦ f z * (f N)⁻¹` in `πₙ(G, 1)` and the path component of `f N`. -/
+/-- *The decomposition of a class in $`[S^n, G]`*: the class of {lean}`f` corresponds to the pair of
+the class of the based map $`z \mapsto f(z) \cdot f(N)^{-1}` in $`\pi_n(G, 1)` and the path
+component of $`f(N)`. -/
 @[simp]
 theorem sphereMulEquiv_symm_mk (f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, G)) :
     (sphereMulEquiv n G).symm (mk _ G f) =
@@ -239,8 +257,9 @@ section Zero
 variable {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
 
 variable (G) in
-/-- **Homotopy classes of maps out of the zero-sphere**: `[S⁰, G] ≃* π₀(G) × π₀(G)`, the class of
-`f` going to the path components of its values at the north pole and at its antipode. -/
+/-- *Homotopy classes of maps out of the zero-sphere*:
+$`[S^0, G] \simeq_{*} \pi_0(G) \times \pi_0(G)`, the class of $`f` going to the path components of
+its values at the north pole and at its antipode. -/
 noncomputable def sphereZeroMulEquiv :
     HomotopyClassGroup (sphere (0 : EuclideanSpace ℝ (Fin 1)) 1) G ≃*
       (G ⧸ Subgroup.pathComponentOne G) × (G ⧸ Subgroup.pathComponentOne G) :=

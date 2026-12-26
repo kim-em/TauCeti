@@ -7,60 +7,66 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 import TauCeti.Topology.Homotopy.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy extension property
 
-A subset `A` of a topological space `X` has the *homotopy extension property* when a homotopy of
-maps out of `A` can be extended over `X` as soon as its initial map extends: given `f : C(X, Y)`
-and `H : C(I × A, Y)` with `H (0, a) = f a` for every `a ∈ A`, there is a homotopy
-`G : C(I × X, Y)` with `G (0, x) = f x` and `G (t, a) = H (t, a)`.  In this situation the
-inclusion of `A` into `X` is a cofibration, and it is a *closed* cofibration as soon as `X` is
-Hausdorff, because the property then forces `A` to be closed.
+A subset $`A` of a topological space $`X` has the _homotopy extension property_ when a homotopy of
+maps out of $`A` can be extended over $`X` as soon as its initial map extends: given $`f : C(X, Y)`
+and $`H : C(I \times A, Y)` with $`H(0, a) = f(a)` for every $`a \in A`, there is a homotopy
+$`G : C(I \times X, Y)` with $`G(0, x) = f(x)` and $`G(t, a) = H(t, a)`.  In this situation the
+inclusion of $`A` into $`X` is a cofibration, and it is a _closed_ cofibration as soon as $`X` is
+Hausdorff, because the property then forces $`A` to be closed.
 
-For closed `A` the property is equivalent to a purely geometric statement: the subspace
-`{0} × X ∪ I × A` of the cylinder `I × X` is a retract of the whole cylinder.  This is how the
-property is verified in practice, and it is also what frees it from the universe the target
-space `Y` is taken in: the definition below quantifies over targets in the universe of `X`, and
-`TauCeti.HasHomotopyExtensionProperty.exists_extension_of_isClosed` upgrades a closed subset
-with that property to one that extends homotopies with values in a space in any universe.
+For closed $`A` the property is equivalent to a purely geometric statement: the subspace
+$`\{0\} \times X \cup I \times A` of the cylinder $`I \times X` is a retract of the whole cylinder.
+This is how the property is verified in practice, and it is also what frees it from the universe the
+target space $`Y` is taken in: the definition below quantifies over targets in the universe of $`X`,
+and {forward}`TauCeti.HasHomotopyExtensionProperty.exists_extension_of_isClosed` upgrades a closed
+subset with that property to one that extends homotopies with values in a space in any universe.
 
 ## Main declarations
 
-* `TauCeti.cylinderExtensionDomain`: the subspace `{0} × X ∪ I × A` of the cylinder `I × X`, the
-  domain of the initial data of a homotopy extension problem.
-* `TauCeti.HasHomotopyExtensionProperty`: the homotopy extension property of a subset, together
-  with `TauCeti.hasHomotopyExtensionProperty_iff` and
-  `TauCeti.HasHomotopyExtensionProperty.exists_extension` restating it.
-* `TauCeti.hasHomotopyExtensionProperty_iff_exists_retraction`: **a closed subset has the
-  homotopy extension property exactly when `{0} × X ∪ I × A` is a retract of `I × X`.**
-* `TauCeti.HasHomotopyExtensionProperty.exists_extension_of_isClosed` and
-  `TauCeti.HasHomotopyExtensionProperty.exists_homotopy_of_restrict`: for a closed subset,
+* {forward}`TauCeti.cylinderExtensionDomain`: the subspace $`\{0\} \times X \cup I \times A` of the
+  cylinder $`I \times X`, the domain of the initial data of a homotopy extension problem.
+* {forward}`TauCeti.HasHomotopyExtensionProperty`: the homotopy extension property of a subset,
+  together with {forward}`TauCeti.hasHomotopyExtensionProperty_iff` and
+  {forward}`TauCeti.HasHomotopyExtensionProperty.exists_extension` restating it.
+* {forward}`TauCeti.hasHomotopyExtensionProperty_iff_exists_retraction`: *a closed subset has the
+  homotopy extension property exactly when $`\{0\} \times X \cup I \times A` is a retract of
+  $`I \times X`.*
+* {forward}`TauCeti.HasHomotopyExtensionProperty.exists_extension_of_isClosed` and
+  {forward}`TauCeti.HasHomotopyExtensionProperty.exists_homotopy_of_restrict`: for a closed subset,
   extension of homotopies with values in a space in an arbitrary universe, in terms of raw maps
   and of Mathlib's bundled homotopies.
-* `IsClopen.hasHomotopyExtensionProperty`: a clopen subset has the homotopy extension property.
-* `TauCeti.HasHomotopyExtensionProperty.isClosed`: in a Hausdorff space the property forces the
-  subset to be closed, so the inclusion is a closed cofibration.
-* `TauCeti.HasHomotopyExtensionProperty.image` and
-  `TauCeti.HasHomotopyExtensionProperty.image_of_isClosed`: transport of the property along a
-  homeomorphism, inside one universe and, for a closed subset, across universes.
-* `TauCeti.HasHomotopyExtensionProperty.image_of_isEmbedding`: cofibrations compose, the image of
-  a subset with the property under an embedding whose image has the property has it too.
-* `TauCeti.HasHomotopyExtensionProperty.sigma`: disjoint unions of cofibrations are cofibrations.
-* `TauCeti.HasHomotopyExtensionProperty.homotopicRel_of_retracing`: a homotopy followed by a
-  homotopy which retraces it at the points of a subset with the homotopy extension property can
-  be replaced by a homotopy relative to that subset.
-* `TauCeti.HasHomotopyExtensionProperty.exists_homotopy_apply_eq_of_trans_refl`: a homotopy which
-  at the points of such a subset runs through a given homotopy and then stays put can be replaced
-  by one which is exactly the given homotopy there.
+* {forward}`IsClopen.hasHomotopyExtensionProperty`: a clopen subset has the homotopy extension
+  property.
+* {forward}`TauCeti.HasHomotopyExtensionProperty.isClosed`: in a Hausdorff space the property forces
+  the subset to be closed, so the inclusion is a closed cofibration.
+* {forward}`TauCeti.HasHomotopyExtensionProperty.image` and
+  {forward}`TauCeti.HasHomotopyExtensionProperty.image_of_isClosed`: transport of the property along
+  a homeomorphism, inside one universe and, for a closed subset, across universes.
+* {forward}`TauCeti.HasHomotopyExtensionProperty.image_of_isEmbedding`: cofibrations compose, the
+  image of a subset with the property under an embedding whose image has the property has it too.
+* {forward}`TauCeti.HasHomotopyExtensionProperty.sigma`: disjoint unions of cofibrations are
+  cofibrations.
+* {forward}`TauCeti.HasHomotopyExtensionProperty.homotopicRel_of_retracing`: a homotopy followed by
+  a homotopy which retraces it at the points of a subset with the homotopy extension property can be
+  replaced by a homotopy relative to that subset.
+* {forward}`TauCeti.HasHomotopyExtensionProperty.exists_homotopy_apply_eq_of_trans_refl`: a homotopy
+  which at the points of such a subset runs through a given homotopy and then stays put can be
+  replaced by one which is exactly the given homotopy there.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, the section "The Homotopy Extension Property": the retraction criterion and the
   closedness of a subset with the property in a Hausdorff space are the unnumbered discussion
   opening that section.
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.
 -/
 
 public section
@@ -73,11 +79,11 @@ universe u u' v
 
 variable {X : Type u} {A : Set X}
 
-/-- The subspace `{0} × X ∪ I × A` of the cylinder `I × X`: the bottom of the cylinder together
-with the part of the cylinder lying over `A`.  For closed `A`, a homotopy extension problem for
-`A ⊆ X` is exactly the problem of extending a map defined on this subspace over the whole
-cylinder; the closedness is what lets the two pieces of initial data be glued into a single
-continuous map on the union. -/
+/-- The subspace $`\{0\} \times X \cup I \times A` of the cylinder $`I \times X`: the bottom of the
+cylinder together with the part of the cylinder lying over {lean}`A`. For closed {lean}`A`, a
+homotopy extension problem for $`A \subseteq X` is exactly the problem of extending a map defined on
+this subspace over the whole cylinder; the closedness is what lets the two pieces of initial data be
+glued into a single continuous map on the union. -/
 def cylinderExtensionDomain (A : Set X) : Set (I × X) := {p | p.1 = 0 ∨ p.2 ∈ A}
 
 @[simp]
@@ -96,19 +102,20 @@ lemma isClosed_cylinderExtensionDomain (hA : IsClosed A) :
     IsClosed (cylinderExtensionDomain A) :=
   ((isClosed_singleton (x := (0 : I))).preimage continuous_fst).union (hA.preimage continuous_snd)
 
-/-- A subset `A` of `X` has the *homotopy extension property* when every homotopy of maps out of
-`A` whose initial map extends to `X` is itself the restriction of a homotopy of maps out of `X`.
+/-- A subset {lean}`A` of {lean}`X` has the _homotopy extension property_ when every homotopy of
+maps out of {lean}`A` whose initial map extends to {lean}`X` is itself the restriction of a homotopy
+of maps out of {lean}`X`.
 
-Only targets `Y` in the universe of `X` are quantified over here.  For a closed subset this is
-no restriction: `TauCeti.HasHomotopyExtensionProperty.exists_extension_of_isClosed` then
+Only targets $`Y` in the universe of {lean}`X` are quantified over here. For a closed subset this is
+no restriction: {forward}`TauCeti.HasHomotopyExtensionProperty.exists_extension_of_isClosed` then
 extends homotopies with values in a space in an arbitrary universe. -/
 def HasHomotopyExtensionProperty (A : Set X) : Prop :=
   ∀ {Y : Type u} [TopologicalSpace Y] (f : C(X, Y)) (H : C(I × A, Y)),
     (∀ a : A, H (0, a) = f a) →
       ∃ G : C(I × X, Y), (∀ x, G (0, x) = f x) ∧ ∀ (t : I) (a : A), G (t, a) = H (t, a)
 
-/-- Unfolding of `TauCeti.HasHomotopyExtensionProperty`, so that the property can be proved and
-used in modules that only import this one. -/
+/-- Unfolding of {name}`TauCeti.HasHomotopyExtensionProperty`, so that the property can be proved
+and used in modules that only import this one. -/
 theorem hasHomotopyExtensionProperty_iff :
     HasHomotopyExtensionProperty A ↔
       ∀ {Y : Type u} [TopologicalSpace Y] (f : C(X, Y)) (H : C(I × A, Y)),
@@ -116,21 +123,22 @@ theorem hasHomotopyExtensionProperty_iff :
           ∃ G : C(I × X, Y), (∀ x, G (0, x) = f x) ∧ ∀ (t : I) (a : A), G (t, a) = H (t, a) :=
   Iff.rfl
 
-/-- The empty subset has the homotopy extension property: a homotopy out of `∅` imposes nothing,
-and the constant homotopy extends the initial map. -/
+/-- The empty subset has the homotopy extension property: a homotopy out of {lean}`(∅ : Set X)`
+imposes nothing, and the constant homotopy extends the initial map. -/
 theorem hasHomotopyExtensionProperty_empty : HasHomotopyExtensionProperty (∅ : Set X) :=
   fun f _ _ ↦ ⟨f.comp ContinuousMap.snd, fun _ ↦ rfl, fun _ a ↦ a.property.elim⟩
 
-/-- The defining consequence of the homotopy extension property: a homotopy out of `A` whose
-initial map extends to `X` extends to a homotopy out of `X`. -/
+/-- The defining consequence of the homotopy extension property: a homotopy out of {lean}`A` whose
+initial map extends to {lean}`X` extends to a homotopy out of {lean}`X`. -/
 theorem HasHomotopyExtensionProperty.exists_extension (h : HasHomotopyExtensionProperty A)
     {Y : Type u} [TopologicalSpace Y] (f : C(X, Y)) (H : C(I × A, Y))
     (hH : ∀ a : A, H (0, a) = f a) :
     ∃ G : C(I × X, Y), (∀ x, G (0, x) = f x) ∧ ∀ (t : I) (a : A), G (t, a) = H (t, a) :=
   h f H hH
 
-/-- A retraction of the cylinder `I × X` onto `{0} × X ∪ I × A` solves every homotopy extension
-problem for a closed subset `A ⊆ X`, with values in a space in any universe. -/
+/-- A retraction of the cylinder $`I \times X` onto $`\{0\} \times X \cup I \times A` solves every
+homotopy extension problem for a closed subset $`A \subseteq X`, with values in a space in any
+universe. -/
 theorem exists_homotopy_extension_of_retraction {Y : Type v} [TopologicalSpace Y]
     (hA : IsClosed A) {r : C(I × X, I × X)} (hr : ∀ p, r p ∈ cylinderExtensionDomain A)
     (hr' : ∀ p ∈ cylinderExtensionDomain A, r p = p)
@@ -172,8 +180,8 @@ theorem hasHomotopyExtensionProperty_of_retraction (hA : IsClosed A) {r : C(I ×
   fun f H hH => exists_homotopy_extension_of_retraction hA hr hr' f H hH
 
 /-- A clopen subset has the homotopy extension property: the cylinder retracts onto
-`{0} × X ∪ I × A` by fixing the part over `A` and collapsing the part over the complement of `A`
-to the bottom of the cylinder. -/
+$`\{0\} \times X \cup I \times A` by fixing the part over {lean}`A` and collapsing the part over the
+complement of {lean}`A` to the bottom of the cylinder. -/
 theorem _root_.IsClopen.hasHomotopyExtensionProperty (hA : IsClopen A) :
     HasHomotopyExtensionProperty A := by
   classical
@@ -190,7 +198,8 @@ theorem _root_.IsClopen.hasHomotopyExtensionProperty (hA : IsClopen A) :
     · simp [hx]
 
 /-- Solving the universal homotopy extension problem, the one whose target is the subspace
-`{0} × X ∪ I × A` itself, produces a retraction of the cylinder onto that subspace. -/
+$`\{0\} \times X \cup I \times A` itself, produces a retraction of the cylinder onto that subspace.
+-/
 theorem HasHomotopyExtensionProperty.exists_retraction (h : HasHomotopyExtensionProperty A) :
     ∃ r : C(I × X, I × X), (∀ p, r p ∈ cylinderExtensionDomain A) ∧
       ∀ p ∈ cylinderExtensionDomain A, r p = p := by
@@ -206,8 +215,8 @@ theorem HasHomotopyExtensionProperty.exists_retraction (h : HasHomotopyExtension
     exact congrArg Subtype.val (hG₀ x)
   · exact congrArg Subtype.val (hG₁ t ⟨x, hx⟩)
 
-/-- **A closed subset has the homotopy extension property exactly when the subspace
-`{0} × X ∪ I × A` is a retract of the cylinder `I × X`.** -/
+/-- *A closed subset has the homotopy extension property exactly when the subspace
+$`\{0\} \times X \cup I \times A` is a retract of the cylinder $`I \times X`.* -/
 theorem hasHomotopyExtensionProperty_iff_exists_retraction (hA : IsClosed A) :
     HasHomotopyExtensionProperty A ↔
       ∃ r : C(I × X, I × X), (∀ p, r p ∈ cylinderExtensionDomain A) ∧
@@ -216,7 +225,7 @@ theorem hasHomotopyExtensionProperty_iff_exists_retraction (hA : IsClosed A) :
     fun ⟨_, hr, hr'⟩ => hasHomotopyExtensionProperty_of_retraction hA hr hr'⟩
 
 /-- For a closed subset, the homotopy extension property extends homotopies with values in a
-space in an arbitrary universe, not only in the universe of `X`.  The closedness hypothesis is
+space in an arbitrary universe, not only in the universe of {lean}`X`.  The closedness hypothesis is
 what routes the argument through the retraction characterisation, which is universe-free. -/
 theorem HasHomotopyExtensionProperty.exists_extension_of_isClosed (hA : IsClosed A)
     (h : HasHomotopyExtensionProperty A) {Y : Type v} [TopologicalSpace Y] (f : C(X, Y))
@@ -225,10 +234,10 @@ theorem HasHomotopyExtensionProperty.exists_extension_of_isClosed (hA : IsClosed
   let ⟨_, hr, hr'⟩ := h.exists_retraction
   exists_homotopy_extension_of_retraction hA hr hr' f H hH
 
-/-- For a closed subset, the homotopy extension property in terms of bundled homotopies: a
-homotopy starting at the restriction of `f : C(X, Y)` to `A` is the restriction of a homotopy
-starting at `f`.  As in `TauCeti.HasHomotopyExtensionProperty.exists_extension_of_isClosed`,
-closedness lets `Y` live in any universe. -/
+/-- For a closed subset, the homotopy extension property in terms of bundled homotopies: a homotopy
+starting at the restriction of $`f : C(X, Y)` to {lean}`A` is the restriction of a homotopy starting
+at {lean}`f`. As in {name}`TauCeti.HasHomotopyExtensionProperty.exists_extension_of_isClosed`,
+closedness lets {lean}`Y` live in any universe. -/
 theorem HasHomotopyExtensionProperty.exists_homotopy_of_restrict (hA : IsClosed A)
     (h : HasHomotopyExtensionProperty A) {Y : Type v} [TopologicalSpace Y] (f : C(X, Y))
     {g : C(A, Y)} (H : (f.restrict A).Homotopy g) :
@@ -253,8 +262,8 @@ theorem HasHomotopyExtensionProperty.isClosed [T2Space X] (h : HasHomotopyExtens
   exact hA ▸ isClosed_eq (by fun_prop) (by fun_prop)
 
 /-- The homotopy extension property transports along a homeomorphism onto a space in the same
-universe, with no hypothesis on `A`: a homotopy extension problem for `e '' A` is carried back
-along `e` to one for `A`, and its solution carried forward again. -/
+universe, with no hypothesis on {lean}`A`: a homotopy extension problem for $`e '' A` is carried
+back along {lean}`e` to one for {lean}`A`, and its solution carried forward again. -/
 theorem HasHomotopyExtensionProperty.image {X' : Type u} [TopologicalSpace X']
     (h : HasHomotopyExtensionProperty A) (e : X ≃ₜ X') :
     HasHomotopyExtensionProperty (e '' A) := by
@@ -274,7 +283,7 @@ theorem HasHomotopyExtensionProperty.image {X' : Type u} [TopologicalSpace X']
 /-- For a closed subset, the homotopy extension property transports along a homeomorphism onto a
 space in an arbitrary universe.  Closedness enters because the cross-universe transport goes
 through the retraction characterisation; for a homeomorphism inside one universe,
-`TauCeti.HasHomotopyExtensionProperty.image` needs no hypothesis on `A`. -/
+{name}`TauCeti.HasHomotopyExtensionProperty.image` needs no hypothesis on {lean}`A`. -/
 theorem HasHomotopyExtensionProperty.image_of_isClosed {X' : Type u'} [TopologicalSpace X']
     (h : HasHomotopyExtensionProperty A) (e : X ≃ₜ X') (hA : IsClosed A) :
     HasHomotopyExtensionProperty (e '' A) := by
@@ -291,10 +300,10 @@ theorem HasHomotopyExtensionProperty.image_of_isClosed {X' : Type u'} [Topologic
       · exact Or.inr (by rw [← hae, e.symm_apply_apply]; exact ha)
     simp [hr' _ hq']
 
-/-- **Cofibrations compose.** If `j : X → X'` is an embedding whose image has the homotopy
-extension property in `X'`, and `A` has the homotopy extension property in `X`, then the image
-`j '' A` has the homotopy extension property in `X'`: a homotopy on `j '' A` is extended first over
-`X`, then from the image of `j` over `X'`. -/
+/-- *Cofibrations compose.* If $`j : X \to X'` is an embedding whose image has the homotopy
+extension property in {lean}`X'`, and {lean}`A` has the homotopy extension property in {lean}`X`,
+then the image $`j '' A` has the homotopy extension property in {lean}`X'`: a homotopy on $`j '' A`
+is extended first over {lean}`X`, then from the image of {lean}`j` over {lean}`X'`. -/
 theorem HasHomotopyExtensionProperty.image_of_isEmbedding {X' : Type u} [TopologicalSpace X']
     (h : HasHomotopyExtensionProperty A) {j : X → X'} (hj : Topology.IsEmbedding j)
     (hj' : HasHomotopyExtensionProperty (range j)) :
@@ -312,10 +321,11 @@ theorem HasHomotopyExtensionProperty.image_of_isEmbedding {X' : Type u} [Topolog
   rw [hG' t ⟨j a, mem_range_self a⟩]
   simp [hG t ⟨a, ha⟩]
 
-/-- **Disjoint unions of cofibrations are cofibrations.** If `A i` has the homotopy extension
-property in `X i` for every `i`, then `Set.univ.sigma A`, the union of the copies of the `A i`, has
-the homotopy extension property in the disjoint union `Σ i, X i`: a homotopy extension problem
-splits into one on each summand, and the solutions glue because the summands are open. -/
+/-- *Disjoint unions of cofibrations are cofibrations.* If $`A(i)` has the homotopy extension
+property in $`X(i)` for every $`i`, then {lean}`Set.univ.sigma A`, the union of the copies of the
+$`A(i)`, has the homotopy extension property in the disjoint union {lean}`Σ i, X i`: a homotopy
+extension problem splits into one on each summand, and the solutions glue because the summands are
+open. -/
 theorem HasHomotopyExtensionProperty.sigma {ι : Type u} {X : ι → Type u}
     [∀ i, TopologicalSpace (X i)] {A : ∀ i, Set (X i)}
     (h : ∀ i, HasHomotopyExtensionProperty (A i)) :
@@ -333,10 +343,10 @@ section Retracing
 
 variable {Y : Type u} [TopologicalSpace Y] {f₀ f₁ f₂ : C(X, Y)}
 
-/-- **A homotopy which retraces itself on `A` can be made stationary on `A`.** Let `F` be a
-homotopy from `f₀` to `f₁`, and `G` a homotopy from `f₁` to `f₂` which, at every point of a subset
-`A` with the homotopy extension property, runs backwards along `F`. Then `f₀` and `f₂` are
-homotopic relative to `A`. -/
+/-- *A homotopy which retraces itself on {lean}`A` can be made stationary on {lean}`A`.* Let
+{lean}`F` be a homotopy from {lean}`f₀` to {lean}`f₁`, and {lean}`G` a homotopy from {lean}`f₁` to
+{lean}`f₂` which, at every point of a subset {lean}`A` with the homotopy extension property, runs
+backwards along {lean}`F`. Then {lean}`f₀` and {lean}`f₂` are homotopic relative to {lean}`A`. -/
 theorem HasHomotopyExtensionProperty.homotopicRel_of_retracing
     (hA : HasHomotopyExtensionProperty A) (F : f₀.Homotopy f₁) (G : f₁.Homotopy f₂)
     (hG : ∀ t, ∀ x ∈ A, G (t, x) = F (σ t, x)) :
@@ -367,11 +377,12 @@ section StationaryTail
 
 variable {Y : Type u} [TopologicalSpace Y] {f₀ f₁ : C(X, Y)}
 
-/-- **Removing a stationary tail on `A`.** Let `F` be a homotopy from `f₀` to `f₁`, and `G` a
-homotopy between the restrictions of `f₀` and `f₁` to a subset `A` with the homotopy extension
-property. If at every point of `A` the homotopy `F` runs through `G` at double speed and then
-stays put, that is, `F` is `G.trans (Homotopy.refl _)` on `A`, then some homotopy from `f₀` to `f₁`
-is exactly `G` on `A`. -/
+/-- *Removing a stationary tail on {lean}`A`.* Let {lean}`F` be a homotopy from {lean}`f₀` to
+{lean}`f₁`, and {lean}`G` a homotopy between the restrictions of {lean}`f₀` and {lean}`f₁` to a
+subset {lean}`A` with the homotopy extension property. If at every point of {lean}`A` the homotopy
+{lean}`F` runs through {lean}`G` at double speed and then stays put, that is, {lean}`F` is
+{lean}`G.trans (ContinuousMap.Homotopy.refl _)` on {lean}`A`, then some homotopy from {lean}`f₀` to
+{lean}`f₁` is exactly {lean}`G` on {lean}`A`. -/
 theorem HasHomotopyExtensionProperty.exists_homotopy_apply_eq_of_trans_refl
     (hA : HasHomotopyExtensionProperty A) (F : f₀.Homotopy f₁)
     (G : (f₀.comp (ContinuousMap.subtypeVal A)).Homotopy (f₁.comp (ContinuousMap.subtypeVal A)))

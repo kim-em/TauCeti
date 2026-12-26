@@ -10,43 +10,57 @@ public import TauCeti.Topology.FiberBundle.Principal.MilnorJoin.Contractible
 public import TauCeti.Topology.PartitionOfUnity.Shrink
 import Mathlib.Topology.LocalAtTarget
 import TauCeti.Topology.Algebra.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong-topology Milnor numerable principal bundle
 
-For a topological group `G`, this file defines the base space `TauCeti.MilnorClassifyingSpace G`
-as the orbit quotient of `TauCeti.MilnorTotalSpace G` by the free right `G`-action
-(`MulAction Gᵐᵒᵖ`), and constructs the numerable principal `G`-bundle `TauCeti.MilnorBundleFiber G`
-over a partition-of-unity-subordinate coordinate cover (whose total space is weakly contractible).
+For a topological group $`G`, this file defines the base space
+{forward}`TauCeti.MilnorClassifyingSpace` of $`G` as the orbit quotient of
+{forward_lean}`TauCeti.MilnorTotalSpace G` by the free right $`G`-action
+({forward_lean}`MulAction Gᵐᵒᵖ`), and constructs the numerable principal $`G`-bundle
+{forward}`TauCeti.MilnorBundleFiber` of $`G` over a partition-of-unity-subordinate coordinate cover
+(whose total space is weakly contractible).
 
 Specifically, this module constructs Milnor's numerable partition of unity
-`TauCeti.milnorPartitionOfUnity` subordinate to the coordinate cover
-`MilnorClassifyingSpace.baseCoordSet G`, equips the projection with normalized local sections
-and principal `G`-bundle charts `TauCeti.milnorTrivialization G i` forming the bundle atlas,
-computes the transition cocycle and division element, and establishes path-connectedness and
-Hausdorffness (for a Hausdorff topological group `G`, i.e. `[IsTopologicalGroup G] [T2Space G]`)
-of the base space.
+{forward}`TauCeti.milnorPartitionOfUnity` subordinate to the coordinate cover
+{forward}`TauCeti.MilnorClassifyingSpace.baseCoordSet` of $`G`, equips the projection with
+normalized local sections and principal $`G`-bundle charts {forward}`TauCeti.milnorTrivialization`
+for $`G` and $`i` forming the bundle atlas, computes the transition cocycle and division element,
+and establishes path-connectedness and Hausdorffness (for a Hausdorff topological group $`G`, i.e.
+{name}`IsTopologicalGroup` and {name}`T2Space` hold for $`G`) of the base space.
 
 ## Main definitions and results
 
-* `TauCeti.MilnorClassifyingSpace`, `TauCeti.milnorClassifyingSpaceProj`,
-  `milnorClassifyingSpaceBasepoint`, `instPathConnectedSpaceMilnorClassifyingSpace`,
-  `isOpenQuotientMap_milnorClassifyingSpaceProj`: orbit quotient of `MilnorTotalSpace G`.
-* `TauCeti.MilnorClassifyingSpace.baseWeight`, `baseCoordSet`, `maxBaseWeight`,
-  `TauCeti.milnorPartitionOfUnity`, `milnorPartitionOfUnity_apply`,
-  `milnorPartitionOfUnity_pos_iff`, `isSubordinate_milnorPartitionOfUnity`: descended weights `t_i`,
-  open cover `V_i`, continuous supremum `m = ⨆ i, t_i`, and subordinate partition of unity.
-* `TauCeti.MilnorClassifyingSpace.localSection`, `TauCeti.MilnorBundleFiber`,
-  `TauCeti.milnorTrivialization`, `coordChange_milnorTrivialization`,
-  `instPrincipalBundleMilnorBundleFiber`, `MilnorBundleFiber.division_eq`,
-  `instT2SpaceMilnorClassifyingSpace`, `ContinuousMonoidHom.milnorClassifyingSpaceMap`:
-  atlas of principal `G`-bundle trivializations, Hausdorff base space, and group-homomorphism
-  functoriality.
+* {forward}`TauCeti.MilnorClassifyingSpace`, {forward}`TauCeti.milnorClassifyingSpaceProj`,
+  {forward (full := TauCeti.milnorClassifyingSpaceBasepoint)}`milnorClassifyingSpaceBasepoint`,
+  {forward (full := TauCeti.instPathConnectedSpaceMilnorClassifyingSpace)}`instPathConnectedSpaceMilnorClassifyingSpace`,
+  {forward (full := TauCeti.isOpenQuotientMap_milnorClassifyingSpaceProj)}`isOpenQuotientMap_milnorClassifyingSpaceProj`:
+  orbit quotient of {forward_lean (ns := TauCeti.MilnorClassifyingSpace)}`MilnorTotalSpace G`.
+* {forward}`TauCeti.MilnorClassifyingSpace.baseWeight`,
+  {forward (full := TauCeti.MilnorClassifyingSpace.baseCoordSet)}`baseCoordSet`,
+  {forward (full := TauCeti.MilnorClassifyingSpace.maxBaseWeight)}`maxBaseWeight`,
+  {forward}`TauCeti.milnorPartitionOfUnity`,
+  {forward (full := TauCeti.milnorPartitionOfUnity_apply)}`milnorPartitionOfUnity_apply`,
+  {forward (full := TauCeti.milnorPartitionOfUnity_pos_iff)}`milnorPartitionOfUnity_pos_iff`,
+  {forward (full := TauCeti.isSubordinate_milnorPartitionOfUnity)}`isSubordinate_milnorPartitionOfUnity`:
+  descended weights $`t_i`, open cover $`V_i`, continuous supremum $`m = \sup_i t_i`, and
+  subordinate partition of unity.
+* {forward}`TauCeti.MilnorClassifyingSpace.localSection`, {forward}`TauCeti.MilnorBundleFiber`,
+  {forward}`TauCeti.milnorTrivialization`,
+  {forward (full := TauCeti.coordChange_milnorTrivialization)}`coordChange_milnorTrivialization`,
+  {forward (full := TauCeti.instPrincipalBundleMilnorBundleFiber)}`instPrincipalBundleMilnorBundleFiber`,
+  {forward (full := TauCeti.MilnorBundleFiber.division_eq)}`MilnorBundleFiber.division_eq`,
+  {forward (full := TauCeti.instT2SpaceMilnorClassifyingSpace)}`instT2SpaceMilnorClassifyingSpace`,
+  {forward}`ContinuousMonoidHom.milnorClassifyingSpaceMap`: atlas of principal $`G`-bundle
+  trivializations, Hausdorff base space, and group-homomorphism functoriality.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. (2) 63 (1956), 430–436, §§2–3.
-* T. tom Dieck, *Algebraic Topology*, EMS Textbooks in Mathematics, 2008, §14.4.3.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. (2) 63 (1956), 430–436, §§2–3.
+* T. tom Dieck, _Algebraic Topology_, EMS Textbooks in Mathematics, 2008, §14.4.3.
 -/
 
 public section
@@ -63,26 +77,27 @@ section OrbitQuotient
 
 variable (G : Type u) [Group G]
 
-/-- Milnor's classifying space `B_join(G)` with the quotient of the strong coordinate topology on
-`MilnorTotalSpace G` by the free right action of `G` (`MulAction Gᵐᵒᵖ`). -/
+/-- Milnor's classifying space $`B_{\operatorname{join}}(G)` with the quotient of the strong
+coordinate topology on {lean}`MilnorTotalSpace G` by the free right action of {lean}`G`
+({lean}`MulAction Gᵐᵒᵖ`). -/
 abbrev MilnorClassifyingSpace : Type u :=
   MulAction.orbitRel.Quotient Gᵐᵒᵖ (MilnorTotalSpace G)
 
-/-- The orbit projection from `MilnorTotalSpace G` to `MilnorClassifyingSpace G`. -/
+/-- The orbit projection from {lean}`MilnorTotalSpace G` to {lean}`MilnorClassifyingSpace G`. -/
 def milnorClassifyingSpaceProj : MilnorTotalSpace G → MilnorClassifyingSpace G :=
   Quotient.mk''
 
-/-- `milnorClassifyingSpaceProj G` is the orbit quotient map `Quotient.mk''`. -/
+/-- {lean}`milnorClassifyingSpaceProj G` is the orbit quotient map {name}`Quotient.mk''`. -/
 theorem milnorClassifyingSpaceProj_def {G : Type u} [Group G] (p : MilnorTotalSpace G) :
     milnorClassifyingSpaceProj G p = Quotient.mk'' p :=
   (rfl)
 
-/-- The distinguished base point of `MilnorClassifyingSpace G`. -/
+/-- The distinguished base point of {lean}`MilnorClassifyingSpace G`. -/
 def milnorClassifyingSpaceBasepoint : MilnorClassifyingSpace G :=
   milnorClassifyingSpaceProj G (MilnorTotalSpace.basepoint G)
 
-/-- The base point of `MilnorClassifyingSpace G` is the orbit of
-`MilnorTotalSpace.basepoint G`. -/
+/-- The base point of {lean}`MilnorClassifyingSpace G` is the orbit of
+{lean}`MilnorTotalSpace.basepoint G`. -/
 @[simp] theorem milnorClassifyingSpaceProj_basepoint :
     milnorClassifyingSpaceProj G (MilnorTotalSpace.basepoint G) =
       milnorClassifyingSpaceBasepoint G :=
@@ -91,42 +106,43 @@ def milnorClassifyingSpaceBasepoint : MilnorClassifyingSpace G :=
 instance instInhabitedMilnorClassifyingSpace : Inhabited (MilnorClassifyingSpace G) :=
   ⟨milnorClassifyingSpaceBasepoint G⟩
 
-/-- The orbit projection `milnorClassifyingSpaceProj G` is an open quotient map. -/
+/-- The orbit projection {lean}`milnorClassifyingSpaceProj G` is an open quotient map. -/
 theorem isOpenQuotientMap_milnorClassifyingSpaceProj [TopologicalSpace G] [ContinuousMul G] :
     IsOpenQuotientMap (milnorClassifyingSpaceProj G) :=
   MulAction.isOpenQuotientMap_quotientMk
 
-/-- The orbit projection `milnorClassifyingSpaceProj G` is a quotient map. -/
+/-- The orbit projection {lean}`milnorClassifyingSpaceProj G` is a quotient map. -/
 theorem isQuotientMap_milnorClassifyingSpaceProj [TopologicalSpace G] :
     IsQuotientMap (milnorClassifyingSpaceProj G) :=
   isQuotientMap_quotient_mk'
 
-/-- The orbit projection `milnorClassifyingSpaceProj G` is continuous. -/
+/-- The orbit projection {lean}`milnorClassifyingSpaceProj G` is continuous. -/
 @[fun_prop, continuity]
 theorem continuous_milnorClassifyingSpaceProj [TopologicalSpace G] :
     Continuous (milnorClassifyingSpaceProj G) :=
   (isQuotientMap_milnorClassifyingSpaceProj G).continuous
 
-/-- Every point of `MilnorClassifyingSpace G` is the orbit of a point of `MilnorTotalSpace G`. -/
+/-- Every point of {lean}`MilnorClassifyingSpace G` is the orbit of a point of
+{lean}`MilnorTotalSpace G`. -/
 theorem milnorClassifyingSpaceProj_surjective :
     Function.Surjective (milnorClassifyingSpaceProj G) :=
   Quotient.mk_surjective
 
-/-- Two points of `MilnorTotalSpace G` have the same image in `MilnorClassifyingSpace G` iff they
-lie in the same `Gᵐᵒᵖ`-orbit. -/
+/-- Two points of {lean}`MilnorTotalSpace G` have the same image in {lean}`MilnorClassifyingSpace G`
+iff they lie in the same $`G^{mop}`-orbit. -/
 theorem milnorClassifyingSpaceProj_eq_iff {G : Type u} [Group G] {p q : MilnorTotalSpace G} :
     milnorClassifyingSpaceProj G p = milnorClassifyingSpaceProj G q ↔
       p ∈ MulAction.orbit Gᵐᵒᵖ q :=
   Quotient.eq''.trans MulAction.orbitRel_apply
 
-/-- Right translation does not change the image in `MilnorClassifyingSpace G`. -/
+/-- Right translation does not change the image in {lean}`MilnorClassifyingSpace G`. -/
 @[simp] theorem milnorClassifyingSpaceProj_smul {G : Type u} [Group G] (g : Gᵐᵒᵖ)
     (p : MilnorTotalSpace G) :
     milnorClassifyingSpaceProj G (g • p) = milnorClassifyingSpaceProj G p :=
   milnorClassifyingSpaceProj_eq_iff.mpr (MulAction.mem_orbit p g)
 
-/-- `MilnorClassifyingSpace G` is path-connected as the quotient of the path-connected space
-`MilnorTotalSpace G`. -/
+/-- {lean}`MilnorClassifyingSpace G` is path-connected as the quotient of the path-connected space
+{lean}`MilnorTotalSpace G`. -/
 instance instPathConnectedSpaceMilnorClassifyingSpace [TopologicalSpace G] :
     PathConnectedSpace (MilnorClassifyingSpace G) :=
   (milnorClassifyingSpaceProj_surjective G).pathConnectedSpace
@@ -142,7 +158,8 @@ section BaseWeights
 
 variable (G : Type u) [Group G] [TopologicalSpace G]
 
-/-- The `i`-th barycentric weight descended to a continuous map `MilnorClassifyingSpace G → ℝ`. -/
+/-- The {lean}`i`-th barycentric weight descended to a continuous map
+{lean}`MilnorClassifyingSpace G → ℝ`. -/
 def baseWeight (i : ℕ) : C(MilnorClassifyingSpace G, ℝ) where
   toFun := MulAction.orbitRelQuotientLift (MilnorTotalSpace.weight i)
     fun g p ↦ MilnorTotalSpace.weight_smul g i p
@@ -153,7 +170,8 @@ def baseWeight (i : ℕ) : C(MilnorClassifyingSpace G, ℝ) where
     baseWeight G i (milnorClassifyingSpaceProj G p) = MilnorTotalSpace.weight i p :=
   MulAction.orbitRelQuotientLift_mk p
 
-/-- The `i`-th coordinate open set `V_i = {b | 0 < t_i(b)}` in `MilnorClassifyingSpace G`. -/
+/-- The {lean}`i`-th coordinate open set $`V_i = \{b \mid 0 < t_i(b)\}` in
+{lean}`MilnorClassifyingSpace G`. -/
 def baseCoordSet (i : ℕ) : Set (MilnorClassifyingSpace G) := {b | 0 < baseWeight G i b}
 
 variable {G}
@@ -194,7 +212,8 @@ theorem exists_mem_baseCoordSet (b : MilnorClassifyingSpace G) : ∃ i, b ∈ ba
     ⋃ i, baseCoordSet G i = univ :=
   eq_univ_of_forall fun b ↦ mem_iUnion.mpr (exists_mem_baseCoordSet b)
 
-/-- Pointwise maximum weight `m(b) = ⨆ i, baseWeight G i b` as a continuous function. -/
+/-- Pointwise maximum weight $`m`, given by
+{lean}`fun b : MilnorClassifyingSpace G ↦ ⨆ i : ℕ, baseWeight G i b` as a continuous function. -/
 def maxBaseWeight (G : Type u) [Group G] [TopologicalSpace G] : C(MilnorClassifyingSpace G, ℝ) :=
   ⟨fun b ↦ ⨆ i : ℕ, baseWeight G i b,
     continuous_ciSup_of_hasSum_one (baseWeight G)
@@ -213,7 +232,7 @@ end BaseWeights
 
 end MilnorClassifyingSpace
 
-/-- **Milnor's subordinate partition of unity** on `MilnorClassifyingSpace G`. -/
+/-- *Milnor's subordinate partition of unity* on {lean}`MilnorClassifyingSpace G`. -/
 def milnorPartitionOfUnity (G : Type u) [Group G] [TopologicalSpace G] :
     PartitionOfUnity ℕ (MilnorClassifyingSpace G) :=
   PartitionOfUnity.shrinkOfThreshold (MilnorClassifyingSpace.baseWeight G)
@@ -225,7 +244,8 @@ def milnorPartitionOfUnity (G : Type u) [Group G] [TopologicalSpace G] :
       MilnorClassifyingSpace.maxBaseWeight_apply)
     fun b ↦ exists_lt_of_lt_ciSup (half_lt_self (MilnorClassifyingSpace.maxBaseWeight_pos b))
 
-/-- Pointwise formula for the `i`-th weight of `milnorPartitionOfUnity G` at `b`. -/
+/-- Pointwise formula for the {lean}`i`-th weight of {lean}`milnorPartitionOfUnity G` at {lean}`b`.
+-/
 theorem milnorPartitionOfUnity_apply (G : Type u) [Group G] [TopologicalSpace G]
     (i : ℕ) (b : MilnorClassifyingSpace G) :
     milnorPartitionOfUnity G i b =
@@ -235,16 +255,16 @@ theorem milnorPartitionOfUnity_apply (G : Type u) [Group G] [TopologicalSpace G]
           MilnorClassifyingSpace.maxBaseWeight G b / 2) :=
   PartitionOfUnity.shrinkOfThreshold_apply _ _ _ _ i b
 
-/-- The `i`-th weight of `milnorPartitionOfUnity G` is positive at `b` iff
-`maxBaseWeight G b / 2 < baseWeight G i b`. -/
+/-- The {lean}`i`-th weight of {lean}`milnorPartitionOfUnity G` is positive at {lean}`b` iff
+{lean}`MilnorClassifyingSpace.maxBaseWeight G b / 2 < MilnorClassifyingSpace.baseWeight G i b`. -/
 @[simp] theorem milnorPartitionOfUnity_pos_iff (G : Type u) [Group G] [TopologicalSpace G]
     {i : ℕ} {b : MilnorClassifyingSpace G} :
     0 < milnorPartitionOfUnity G i b ↔
       MilnorClassifyingSpace.maxBaseWeight G b / 2 < MilnorClassifyingSpace.baseWeight G i b :=
   PartitionOfUnity.shrinkOfThreshold_pos_iff
 
-/-- Milnor's partition of unity on `MilnorClassifyingSpace G` is subordinate to the open cover
-`MilnorClassifyingSpace.baseCoordSet G` of positive-weight coordinate sets. -/
+/-- Milnor's partition of unity on {lean}`MilnorClassifyingSpace G` is subordinate to the open cover
+{lean}`MilnorClassifyingSpace.baseCoordSet G` of positive-weight coordinate sets. -/
 theorem isSubordinate_milnorPartitionOfUnity (G : Type u) [Group G] [TopologicalSpace G] :
     (milnorPartitionOfUnity G).IsSubordinate (MilnorClassifyingSpace.baseCoordSet G) :=
   PartitionOfUnity.isSubordinate_shrinkOfThreshold MilnorClassifyingSpace.maxBaseWeight_pos
@@ -334,7 +354,8 @@ private theorem continuousOn_localSectionAux (G : Type u) [Group G] [Topological
   exact (continuousOn_iff_continuous_domRestrict.mp hnorm).congr fun p ↦
     (localSectionAux_proj i p.val).symm
 
-/-- Local section `s_i : V_i → MilnorTotalSpace G` normalized by `label i (s_i b) = 1`. -/
+/-- Local section $`s_i` from $`V_i` to {lean}`MilnorTotalSpace G` normalized by
+$`\operatorname{label}(i, s_i(b)) = 1`. -/
 def localSection (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (i : ℕ) :
     C(baseCoordSet G i, MilnorTotalSpace G) :=
   ⟨(baseCoordSet G i).domRestrict (localSectionAux G i),
@@ -365,8 +386,8 @@ end LocalSections
 
 end MilnorClassifyingSpace
 
-/-- `MilnorClassifyingSpace G` is Hausdorff whenever `G` is a Hausdorff topological group
-(`[IsTopologicalGroup G] [T2Space G]`). -/
+/-- {lean}`MilnorClassifyingSpace G` is Hausdorff whenever {lean}`G` is a Hausdorff topological
+group ({name}`IsTopologicalGroup` and {name}`T2Space` hold for $`G`). -/
 instance instT2SpaceMilnorClassifyingSpace (G : Type u) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [T2Space G] : T2Space (MilnorClassifyingSpace G) :=
   t2Space_iff_disjoint_nhds.mpr fun b₁ b₂ hb ↦ by
@@ -394,9 +415,9 @@ instance instT2SpaceMilnorClassifyingSpace (G : Type u) [Group G] [TopologicalSp
 
 section PrincipalBundle
 
-/-- The fibre over `b : MilnorClassifyingSpace G` of Milnor's numerable principal `G`-bundle
-(over a partition-of-unity-subordinate cover, with weakly contractible total space), realized as
-the orbit `b.orbit` under the free right action of `G`. -/
+/-- The fibre over {lean}`b : MilnorClassifyingSpace G` of Milnor's numerable principal
+{lean}`G`-bundle (over a partition-of-unity-subordinate cover, with weakly contractible total
+space), realized as the orbit {lean}`b.orbit` under the free right action of {lean}`G`. -/
 abbrev MilnorBundleFiber (G : Type u) [Group G] (b : MilnorClassifyingSpace G) : Type u :=
   MulAction.orbitRel.Quotient.orbit (G := Gᵐᵒᵖ) (α := MilnorTotalSpace G) b
 
@@ -409,8 +430,8 @@ variable {G : Type u} [Group G]
 instance instNonempty (b : MilnorClassifyingSpace G) : Nonempty (MilnorBundleFiber G b) :=
   (MulAction.orbitRel.Quotient.nonempty_orbit b).to_subtype
 
-/-- Canonical equivalence identifying `TotalSpace G (MilnorBundleFiber G)` with
-`MilnorTotalSpace G`. -/
+/-- Canonical equivalence identifying {lean}`TotalSpace G (MilnorBundleFiber G)` with
+{lean}`MilnorTotalSpace G`. -/
 def totalSpaceEquiv (G : Type u) [Group G] :
     TotalSpace G (MilnorBundleFiber G) ≃ MilnorTotalSpace G where
   toFun x := x.snd.val
@@ -441,13 +462,14 @@ section Topology
 
 variable (G : Type u) [Group G] [TopologicalSpace G]
 
-/-- The topology on `TotalSpace G (MilnorBundleFiber G)` induced along `totalSpaceEquiv G` from
-the strong coordinate topology on `MilnorTotalSpace G`. -/
+/-- The topology on {lean}`TotalSpace G (MilnorBundleFiber G)` induced along
+{lean}`totalSpaceEquiv G` from the strong coordinate topology on {lean}`MilnorTotalSpace G`. -/
 instance instTopologicalSpaceTotalSpace :
     TopologicalSpace (TotalSpace G (MilnorBundleFiber G)) :=
   .induced (totalSpaceEquiv G) inferInstance
 
-/-- Homeomorphism identifying `TotalSpace G (MilnorBundleFiber G)` with `MilnorTotalSpace G`. -/
+/-- Homeomorphism identifying {lean}`TotalSpace G (MilnorBundleFiber G)` with
+{lean}`MilnorTotalSpace G`. -/
 def totalSpaceHomeomorph : TotalSpace G (MilnorBundleFiber G) ≃ₜ MilnorTotalSpace G :=
   (totalSpaceEquiv G).toHomeomorphOfIsInducing ⟨rfl⟩
 
@@ -455,15 +477,16 @@ def totalSpaceHomeomorph : TotalSpace G (MilnorBundleFiber G) ≃ₜ MilnorTotal
 @[simp] theorem coe_totalSpaceHomeomorph_symm :
     ⇑(totalSpaceHomeomorph G).symm = (totalSpaceEquiv G).symm := (rfl)
 
-/-- Under `totalSpaceHomeomorph G`, the bundle projection `π G (MilnorBundleFiber G)` is the
-strong-coordinate orbit quotient `milnorClassifyingSpaceProj G`, and hence is continuous. -/
+/-- Under {lean}`totalSpaceHomeomorph G`, the bundle projection {lean}`π G (MilnorBundleFiber G)` is
+the strong-coordinate orbit quotient {lean}`milnorClassifyingSpaceProj G`, and hence is continuous.
+-/
 theorem continuous_proj : Continuous (π G (MilnorBundleFiber G)) := by
   have heq : π G (MilnorBundleFiber G) = milnorClassifyingSpaceProj G ∘ totalSpaceHomeomorph G :=
     funext fun x ↦ (proj_totalSpaceEquiv_apply x).symm
   exact heq ▸ (continuous_milnorClassifyingSpaceProj G).comp (totalSpaceHomeomorph G).continuous
 
-/-- A point in the fibre over `b` lies in the `i`-th total-space coordinate open set iff `b`
-lies in `baseCoordSet G i`. -/
+/-- A point in the fibre over {lean}`b` lies in the {lean}`i`-th total-space coordinate open set iff
+{lean}`b` lies in {lean}`MilnorClassifyingSpace.baseCoordSet G i`. -/
 theorem val_mem_coordSet_iff {G : Type u} [Group G] [TopologicalSpace G]
     {b : MilnorClassifyingSpace G} (p : MilnorBundleFiber G b) {i : ℕ} :
     p.val ∈ MilnorTotalSpace.coordSet G i ↔ b ∈ MilnorClassifyingSpace.baseCoordSet G i := by
@@ -488,8 +511,10 @@ private theorem proj_totalSpaceEquiv_symm_smul_localSectionAux {i : ℕ}
 
 variable [IsTopologicalGroup G]
 
-/-- Principal `G`-bundle trivialization of `MilnorBundleFiber G` over `baseCoordSet G i`, sending
-`p` to `(p.proj, label i p.2.val)` with inverse `(b, g) ↦ s_i(b) · g`. -/
+/-- Principal {lean}`G`-bundle trivialization of {lean}`MilnorBundleFiber G` over
+{lean}`MilnorClassifyingSpace.baseCoordSet G i`, sending $`p` to
+$`(\operatorname{proj}(p), \operatorname{label}(i, p_2))` with inverse
+$`(b, g) \mapsto s_i(b) \cdot g`. -/
 def milnorTrivialization (i : ℕ) : Trivialization G (π G (MilnorBundleFiber G)) where
   toFun p := (p.proj, MilnorTotalSpace.label i p.snd.val)
   invFun x := (MilnorBundleFiber.totalSpaceEquiv G).symm
@@ -553,7 +578,7 @@ instance isEquivariant_milnorTrivialization (i : ℕ) :
   snd_apply_smul _ hb p g :=
     MilnorTotalSpace.label_op_smul g ((MilnorBundleFiber.val_mem_coordSet_iff p).mpr hb)
 
-/-- **Noncommutative transition cocycle of Milnor's principal bundle charts.** -/
+/-- *Noncommutative transition cocycle of Milnor's principal bundle charts.* -/
 theorem coordChange_milnorTrivialization {i j : ℕ} {p : MilnorTotalSpace G}
     (hpi : p ∈ MilnorTotalSpace.coordSet G i) (hpj : p ∈ MilnorTotalSpace.coordSet G j) (g : G) :
     (milnorTrivialization G i).coordChange (milnorTrivialization G j)
@@ -575,8 +600,9 @@ theorem coordChange_milnorTrivialization {i j : ℕ} {p : MilnorTotalSpace G}
     MilnorClassifyingSpace.localSection_proj hpi, MilnorTotalSpace.label_op_smul _ hpj] at hsec
   rw [(milnorTrivialization G i).coordChange_eq_mul (milnorTrivialization G j) hbi hbj g, hsec]
 
-/-- Coordinate-chart `FiberBundle` instance on `MilnorBundleFiber G` whose atlas is generated by
-`milnorTrivialization G i` over the cover `MilnorClassifyingSpace.baseCoordSet G`. -/
+/-- Coordinate-chart {name}`FiberBundle` instance on {lean}`MilnorBundleFiber G` whose atlas is
+generated by {lean}`fun i : ℕ ↦ milnorTrivialization G i` over the cover
+{lean}`MilnorClassifyingSpace.baseCoordSet G`. -/
 instance instFiberBundleMilnorBundleFiber : FiberBundle G (MilnorBundleFiber G) where
   totalSpaceMk_isInducing' b := by
     have hcomp : ⇑(MilnorBundleFiber.totalSpaceHomeomorph G) ∘ TotalSpace.mk b = Subtype.val :=
@@ -591,18 +617,21 @@ instance instFiberBundleMilnorBundleFiber : FiberBundle G (MilnorBundleFiber G) 
     exact (MilnorClassifyingSpace.exists_mem_baseCoordSet b).choose_spec
   trivialization_mem_atlas' _ := ⟨_, rfl⟩
 
-/-- Every coordinate trivialization `milnorTrivialization G i` belongs to the bundle atlas of
-`MilnorBundleFiber G`. -/
+/-- Every coordinate trivialization {lean}`milnorTrivialization G i` belongs to the bundle atlas of
+{lean}`MilnorBundleFiber G`. -/
 instance memTrivializationAtlas_milnorTrivialization (i : ℕ) :
     MemTrivializationAtlas (milnorTrivialization G i) := ⟨⟨i, rfl⟩⟩
 
-/-- `MilnorBundleFiber G` is a principal `G`-bundle over `MilnorClassifyingSpace G`, equivariant
-with respect to the coordinate-chart atlas `milnorTrivialization G`. -/
+/-- {lean}`MilnorBundleFiber G` is a principal {lean}`G`-bundle over
+{lean}`MilnorClassifyingSpace G`, equivariant with respect to the coordinate-chart atlas
+{lean}`milnorTrivialization G`. -/
 instance instPrincipalBundleMilnorBundleFiber : PrincipalBundle G (MilnorBundleFiber G) where
   isEquivariant_trivialization' _ ht := by obtain ⟨_, rfl⟩ := ht.out; infer_instance
 
-/-- Explicit chart formula for the principal-bundle division element over `baseCoordSet G i`:
-`division p q = (label i p.val)⁻¹ * label i q.val`. -/
+/-- Explicit chart formula for the principal-bundle division element over
+{lean}`MilnorClassifyingSpace.baseCoordSet G i`:
+{lean}`PrincipalBundle.division G p q = (MilnorTotalSpace.label i p.val)⁻¹ * MilnorTotalSpace.label i q.val`.
+-/
 theorem MilnorBundleFiber.division_eq {i : ℕ} {b : MilnorClassifyingSpace G}
     (hb : b ∈ MilnorClassifyingSpace.baseCoordSet G i) (p q : MilnorBundleFiber G b) :
     PrincipalBundle.division G p q =
@@ -632,8 +661,8 @@ private theorem milnorTotalSpaceMulActionHom_apply (φ : G →ₜ* H) (p : Milno
     φ.milnorTotalSpaceMulActionHom p = MilnorTotalSpace.map φ.toContinuousMap p :=
   rfl
 
-/-- A continuous group homomorphism `φ : G →ₜ* H` induces a continuous map
-`MilnorClassifyingSpace G → MilnorClassifyingSpace H`. -/
+/-- A continuous group homomorphism {lean}`φ : G →ₜ* H` induces a continuous map
+{lean}`MilnorClassifyingSpace G → MilnorClassifyingSpace H`. -/
 def milnorClassifyingSpaceMap (φ : G →ₜ* H) :
     C(MilnorClassifyingSpace G, MilnorClassifyingSpace H) where
   toFun := φ.milnorTotalSpaceMulActionHom.orbitRelQuotientMap

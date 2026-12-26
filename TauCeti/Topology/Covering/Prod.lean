@@ -9,6 +9,8 @@ public import Mathlib.Topology.Covering.Basic
 
 import TauCeti.Topology.Covering.Homeomorph
 
+set_option doc.verso true
+
 /-!
 # Products of covering maps
 
@@ -45,7 +47,8 @@ theorem IsCoveringMap.prodMap (hf : IsCoveringMap f) (hg : IsCoveringMap g) :
 
 namespace TauCeti
 
-/-- **The trivial cover.** The projection `X × A → X` is a covering map when `A` is discrete. -/
+/-- *The trivial cover.* The projection $`X \times A \to X` is a covering map when {lean}`A` is
+discrete. -/
 theorem isCoveringMap_fst [DiscreteTopology A] : IsCoveringMap (Prod.fst : X × A → X) := by
   have h : IsCoveringMap (Prod.map id fun _ : A ↦ () : X × A → X × Unit) :=
     (Homeomorph.refl X).isCoveringMap.prodMap (.of_discreteTopology _)

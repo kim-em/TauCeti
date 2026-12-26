@@ -9,24 +9,30 @@ public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Homotopy.Contractible
 import Mathlib.Algebra.Order.Pi
 import Mathlib.Analysis.Convex.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements of boxes at the boundary of a quadrant
 
-Let `V` be a real topological vector space and `ι` a type. In the quadrant
-`Q = {(v, t) ∈ V × ℝ^ι | t_i ≥ 0 for all i}`, the local model of manifolds with corners, consider a
-set `K` on which a corner coordinate `t_j` is bounded above, and which is downward closed in the
-direction of `t_j` as long as `t_j` stays nonnegative, such as a box `C × ∏_i [a_i, b_i]` with
-`a_j ≤ 0`. Then `Q ∖ K` is contractible (`TauCeti.contractibleSpace_quadrant_diff`): pushing a
-point of `Q ∖ K` in the direction of `t_j` keeps it outside `K`, and moves it into the convex
-region `t_j ≥ b + 1` of `Q`, which misses `K`.
+Let $`V` be a real topological vector space and $`\iota` a type. In the quadrant
+$`Q = \{(v, t) \in V \times \mathbb{R}^{\iota} \mid t_i \ge 0 \text{ for all } i\}`, the local model
+of manifolds with corners, consider a set $`K` on which a corner coordinate $`t_j` is bounded above,
+and which is downward closed in the direction of $`t_j` as long as $`t_j` stays nonnegative, such as
+a box $`C \times \prod_i [a_i, b_i]` with $`a_j \le 0`. Then $`Q \setminus K` is contractible
+({forward}`TauCeti.contractibleSpace_quadrant_diff`): pushing a point of $`Q \setminus K` in the
+direction of $`t_j` keeps it outside $`K`, and moves it into the convex region $`t_j \ge b + 1` of
+$`Q`, which misses $`K`.
 
-This is the input for the vanishing of local homology of manifolds with corners along boxes
-meeting the boundary, `TauCeti.isZero_localHomology_quadrant_prod_pi`. Unlike a half-space, where
-the complement of a compact convex set meeting the boundary hyperplane is handled by radial
-pushes from a boundary point (`StarConvex.contractibleSpace_halfSpace_diff`), a quadrant is not
-closed under radial pushes from a point of one face: in `[0, ∞)²`, the push from `(0, 1)` moves
-`(1, 0)` to `(2, -1)`.
+This is the input for the vanishing of local homology of manifolds with corners along boxes meeting
+the boundary,
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Quadrant")}`TauCeti.isZero_localHomology_quadrant_prod_pi`.
+Unlike a half-space, where the complement of a compact convex set meeting the boundary hyperplane is
+handled by radial pushes from a boundary point
+({name (scope := "TauCeti.Topology.Homotopy.StarConvexComplement")}`StarConvex.contractibleSpace_halfSpace_diff`),
+a quadrant is not closed under radial pushes from a point of one face: in $`[0, \infty)^2`, the push
+from $`(0, 1)` moves $`(1, 0)` to $`(2, -1)`.
 -/
 
 public section
@@ -40,12 +46,12 @@ namespace TauCeti
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [ContinuousAdd V]
   [ContinuousSMul ℝ V] {ι : Type*} [DecidableEq ι]
 
-/-- **The complement of a box at the boundary of the quadrant is contractible.** Let `K` be a set
-of `V × ℝ^ι` on which the corner coordinate `t_j` is bounded above by `b`, and which is downward
-closed in the direction of `t_j` as long as `t_j` stays nonnegative. Then the complement of `K` in
-the quadrant `{t ≥ 0}` is contractible: pushing a point outside `K` in the direction of `t_j`
-keeps it outside `K`, and moves it into the convex region `t_j ≥ b + 1` of the quadrant, which
-misses `K`. -/
+/-- *The complement of a box at the boundary of the quadrant is contractible.* Let {lean}`K` be a
+set of $`V \times \mathbb{R}^{\iota}` on which the corner coordinate $`t_j` is bounded above by
+{lean}`b`, and which is downward closed in the direction of $`t_j` as long as $`t_j` stays
+nonnegative. Then the complement of {lean}`K` in the quadrant $`\{t \ge 0\}` is contractible:
+pushing a point outside {lean}`K` in the direction of $`t_j` keeps it outside {lean}`K`, and moves
+it into the convex region $`t_j \ge b + 1` of the quadrant, which misses {lean}`K`. -/
 theorem contractibleSpace_quadrant_diff {K : Set (V × (ι → ℝ))} (j : ι) (b : ℝ)
     (hKb : ∀ y ∈ K, y.2 j ≤ b)
     (hKd : ∀ y ∈ K, ∀ s : ℝ, 0 ≤ s → s ≤ y.2 j → y - s • ((0 : V), Pi.single j (1 : ℝ)) ∈ K) :

@@ -8,36 +8,40 @@ module
 public import TauCeti.Dynamics.Flow.LusternikSchnirelmann
 public import TauCeti.Topology.Homotopy.LusternikSchnirelmann.CupLength
 import TauCeti.Dynamics.Flow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rest points of flows with a Lyapunov function and the Lusternik–Schnirelmann category
 
-Let `ϕ` be a flow of `ℝ` on a compact locally contractible space `α`, such as a compact manifold,
-and let `W : α → ℝ` be a continuous function which strictly decreases along every nonconstant orbit
-of `ϕ`. This file shows that `ϕ` has at least as many rest points as the unnormalized
-Lusternik–Schnirelmann count of `α` (`Flow.lsCategoryCount_univ_le_encard`), and hence, for
-nonempty `α`, at least `cl + 1` rest points, where `cl` is the cup length of the singular cohomology
-of `α` with coefficients in any commutative ring (`Flow.lsCupLength_add_one_le_encard`). For
-instance, such a flow on an `n`-torus has at least `n + 1` rest points.
+Let $`\phi` be a flow of $`\mathbb{R}` on a compact locally contractible space $`\alpha`, such as a
+compact manifold, and let $`W : \alpha \to \mathbb{R}` be a continuous function which strictly
+decreases along every nonconstant orbit of $`\phi`. This file shows that $`\phi` has at least as
+many rest points as the unnormalized Lusternik–Schnirelmann count of $`\alpha`
+({forward}`Flow.lsCategoryCount_univ_le_encard`), and hence, for nonempty $`\alpha`, at least
+$`cl + 1` rest points, where $`cl` is the cup length of the singular cohomology of $`\alpha` with
+coefficients in any commutative ring ({forward}`Flow.lsCupLength_add_one_le_encard`). For instance,
+such a flow on an $`n`-torus has at least $`n + 1` rest points.
 
-Both follow from the abstract bound `Flow.index_univ_le_encard`, applied to the index
-`TauCeti.lsCategoryCount α`: it is monotone and subadditive, the time-`t` map of the flow is
-homotopic to the identity so it does not increase the count, and local contractibility gives every
-point an open neighbourhood of count at most `1`. Without local contractibility the last property
-can fail.
+Both follow from the abstract bound {name}`Flow.index_univ_le_encard`, applied to the index
+$`\operatorname{lsCategoryCount}(\alpha)`: it is monotone and subadditive, the time-$`t` map of the
+flow is homotopic to the identity so it does not increase the count, and local contractibility gives
+every point an open neighbourhood of count at most $`1`. Without local contractibility the last
+property can fail.
 
 ## Main results
 
-* `Flow.lsCategoryCount_univ_le_encard`: the Lusternik–Schnirelmann count of `α` is at most the
-  number of rest points.
-* `Flow.lsCupLength_add_one_le_encard`: on a nonempty space, the cup length plus one is at most
-  the number of rest points.
+* {forward}`Flow.lsCategoryCount_univ_le_encard`: the Lusternik–Schnirelmann count of $`\alpha` is
+  at most the number of rest points.
+* {forward}`Flow.lsCupLength_add_one_le_encard`: on a nonempty space, the cup length plus one is at
+  most the number of rest points.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* O. Cornea, G. Lupton, J. Oprea and D. Tanré, *Lusternik–Schnirelmann Category*, Mathematical
+* O. Cornea, G. Lupton, J. Oprea and D. Tanré, _Lusternik–Schnirelmann Category_, Mathematical
   Surveys and Monographs 103, AMS, 2003, Chapter 1.
 -/
 
@@ -51,8 +55,8 @@ universe u
 
 variable {α : Type u} [TopologicalSpace α] [CompactSpace α] {ϕ : Flow ℝ α} {W : α → ℝ}
 
-/-- **The Lusternik–Schnirelmann theorem for flows.** On a compact locally contractible space, a
-flow with a continuous function `W` strictly decreasing along every nonconstant orbit has at least
+/-- *The Lusternik–Schnirelmann theorem for flows.* On a compact locally contractible space, a flow
+with a continuous function {lean}`W` strictly decreasing along every nonconstant orbit has at least
 as many rest points as the Lusternik–Schnirelmann count of the space. -/
 theorem lsCategoryCount_univ_le_encard (hX : LocallyContractibleSpace α) (hWc : Continuous W)
     (hW : ∀ x t, 0 < t → ϕ t x ≠ x → W (ϕ t x) < W x) :
@@ -65,10 +69,10 @@ theorem lsCategoryCount_univ_le_encard (hX : LocallyContractibleSpace α) (hWc :
   · obtain ⟨U, hUo, hxU, hU⟩ := exists_isOpen_mem_lsCategoryCount_le_one hX x
     exact ⟨U, hUo.mem_nhds hxU, hU⟩
 
-/-- **The cup-length bound for flows.** On a nonempty compact locally contractible space, a flow
-with a continuous function `W` strictly decreasing along every nonconstant orbit has at least
-`cl + 1` rest points, where `cl` is the cup length of the singular cohomology of the space with
-coefficients in the commutative ring `R`. -/
+/-- *The cup-length bound for flows.* On a nonempty compact locally contractible space, a flow
+with a continuous function {lean}`W` strictly decreasing along every nonconstant orbit has at least
+$`cl + 1` rest points, where $`cl` is the cup length of the singular cohomology of the space with
+coefficients in the commutative ring {lean}`R`. -/
 theorem lsCupLength_add_one_le_encard [Nonempty α] (R : Type u) [CommRing R]
     (hX : LocallyContractibleSpace α) (hWc : Continuous W)
     (hW : ∀ x t, 0 < t → ϕ t x ≠ x → W (ϕ t x) < W x) :

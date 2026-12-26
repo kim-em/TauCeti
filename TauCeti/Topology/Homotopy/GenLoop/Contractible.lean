@@ -8,24 +8,27 @@ module
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Homotopy.HomotopyGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractible spaces of generalized loops
 
-If a space `E` contracts onto a point `e` through a homotopy fixing `e`, then applying this
-homotopy pointwise contracts the space `Ω^ N E e` of generalized loops at `e`, with its
-compact-open topology (`GenLoop.contractibleSpace_of_homotopyRel`). The basepoint must stay fixed
-during the contraction: a homotopy that merely contracts `E` would move the loops off `e`.
+If a space $`E` contracts onto a point $`e` through a homotopy fixing $`e`, then applying this
+homotopy pointwise contracts the space $`\Omega^N E e` of generalized loops at $`e`, with its
+compact-open topology ({forward}`GenLoop.contractibleSpace_of_homotopyRel`). The basepoint must stay
+fixed during the contraction: a homotopy that merely contracts $`E` would move the loops off $`e`.
 
 A real topological vector space contracts onto any of its points along straight lines, which fix
 that point, so its spaces of generalized loops are contractible.
 
 ## Main declarations
 
-* `GenLoop.contractibleSpace_of_homotopyRel`: `Ω^ N E e` is contractible when the identity of `E`
-  is homotopic to the constant map at `e` relative to `{e}`.
-* The instance `GenLoop.contractibleSpace_of_module`: `Ω^ N E e` is contractible for a real
-  topological vector space `E`.
+* {forward}`GenLoop.contractibleSpace_of_homotopyRel`: $`\Omega^N E e` is contractible when the
+  identity of $`E` is homotopic to the constant map at $`e` relative to $`\{e\}`.
+* The instance {forward}`GenLoop.contractibleSpace_of_module`: $`\Omega^N E e` is contractible for a
+  real topological vector space $`E`.
 -/
 
 public section
@@ -36,9 +39,9 @@ namespace GenLoop
 
 variable {N E : Type*} [TopologicalSpace E] {e : E}
 
-/-- **A contraction of a space onto a point fixing that point contracts its generalized loops.**
-If the identity of `E` is homotopic to the constant map at `e` relative to `{e}`, then the space
-`Ω^ N E e` of generalized loops at `e` is contractible. -/
+/-- *A contraction of a space onto a point fixing that point contracts its generalized loops.* If
+the identity of {lean}`E` is homotopic to the constant map at {lean}`e` relative to $`\{e\}`, then
+the space {lean}`Ω^ N E e` of generalized loops at {lean}`e` is contractible. -/
 theorem contractibleSpace_of_homotopyRel
     (H : (ContinuousMap.id E).HomotopyRel (ContinuousMap.const E e) {e}) :
     ContractibleSpace (Ω^ N E e) := by

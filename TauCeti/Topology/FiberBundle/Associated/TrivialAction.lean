@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.FiberBundle.Associated.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associated bundles of trivial actions
 
-If `G` acts trivially on `F`, the class `[p, v]` in the associated bundle `P ×_G F` of a principal
-`G`-bundle `P → B` does not depend on the frame `p`: `[p • g, v] = [p, g • v] = [p, v]`. So
-`[p, v] ↦ (b, v)` is a well-defined bijection of `P ×_G F` with the product `B × F`, and it is a
-homeomorphism (`TauCeti.AssociatedBundle.prodHomeomorphOfTrivial`), even though `P` itself need
-not be trivial. In every preferred chart the coordinate of `[p, v]` is `v`
-(`TauCeti.AssociatedBundle.trivializationAt_mk_snd_of_trivial`). An equivariant map between two
-spaces with trivial actions induces the product map `id × f` under these homeomorphisms
-(`TauCeti.AssociatedBundle.prodHomeomorphOfTrivial_totalSpaceMap`).
+If $`G` acts trivially on $`F`, the class $`[p, v]` in the associated bundle $`P \times_G F` of a
+principal $`G`-bundle $`P \to B` does not depend on the frame $`p`:
+$`[p \cdot g, v] = [p, g \cdot v] = [p, v]`. So $`[p, v] \mapsto (b, v)` is a well-defined bijection
+of $`P \times_G F` with the product $`B \times F`, and it is a homeomorphism
+({forward}`TauCeti.AssociatedBundle.prodHomeomorphOfTrivial`), even though $`P` itself need not be
+trivial. In every preferred chart the coordinate of $`[p, v]` is $`v`
+({forward}`TauCeti.AssociatedBundle.trivializationAt_mk_snd_of_trivial`). An equivariant map between
+two spaces with trivial actions induces the product map $`id \times f` under these homeomorphisms
+({forward}`TauCeti.AssociatedBundle.prodHomeomorphOfTrivial_totalSpaceMap`).
 
-For instance, the Borel construction `ET ×_T F` of a space `F` with trivial action of a group `T`
-is the product `BT × F`.
+For instance, the Borel construction $`ET \times_T F` of a space $`F` with trivial action of a group
+$`T` is the product $`BT \times F`.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
   Chapter 4, §5.
 -/
 
@@ -44,21 +48,22 @@ variable {G B F : Type*} [TopologicalSpace B] [Group G] [TopologicalSpace G]
 
 include hF
 
-/-- For a trivial action, the classes `[p, v]` over `b` do not depend on the frame `p`. -/
+/-- For a trivial action, the classes $`[p, v]` over {lean}`b` do not depend on the frame {lean}`p`.
+-/
 theorem mk_eq_mk_of_trivial {b : B} (p q : P b) (v : F) : mk G p v = mk G q v :=
   mk_eq_mk_iff.2 (hF _ v).symm
 
-/-- For a trivial action, the coordinate of `[p, v]` in every preferred chart whose base set
-contains its base point is `v`. -/
+/-- For a trivial action, the coordinate of $`[p, v]` in every preferred chart whose base set
+contains its base point is {lean}`v`. -/
 theorem trivializationAt_mk_snd_of_trivial {b' b : B}
     (hb : b ∈ (trivializationAt G P b').baseSet) (p : P b) (v : F) :
     (trivializationAt F (AssociatedBundle G P F) b' ⟨b, mk G p v⟩).2 = v := by
   rw [trivializationAt_mk_snd hb, hF]
 
 variable (P) in
-/-- **An associated bundle of a trivial action is a product.** If `G` acts trivially on `F`, then
-`[p, v] ↦ (b, v)` is a homeomorphism from the total space of `P ×_G F` onto `B × F`. Its inverse
-sends `(b, v)` to `[p, v]` for any frame `p` over `b`. -/
+/-- *An associated bundle of a trivial action is a product.* If {lean}`G` acts trivially on
+{lean}`F`, then $`[p, v] \mapsto (b, v)` is a homeomorphism from the total space of $`P \times_G F`
+onto $`B \times F`. Its inverse sends $`(b, v)` to $`[p, v]` for any frame $`p` over $`b`. -/
 def prodHomeomorphOfTrivial : TotalSpace F (AssociatedBundle G P F) ≃ₜ B × F where
   toFun z := (z.proj, (trivializationAt F (AssociatedBundle G P F) z.proj z).2)
   invFun x := ⟨x.1, mk G ((FiberBundle.homeomorphAt G P x.1).symm 1) x.2⟩
@@ -85,15 +90,15 @@ def prodHomeomorphOfTrivial : TotalSpace F (AssociatedBundle G P F) ≃ₜ B × 
       (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt G P x₀.1))] with x hx
     exact trivializationAt_mk_snd_of_trivial hF hx _ _
 
-/-- The homeomorphism of an associated bundle of a trivial action with the product sends `[p, v]`
-over `b` to `(b, v)`. -/
+/-- The homeomorphism of an associated bundle of a trivial action with the product sends $`[p, v]`
+over {lean}`b` to $`(b, v)`. -/
 @[simp]
 theorem prodHomeomorphOfTrivial_mk {b : B} (p : P b) (v : F) :
     prodHomeomorphOfTrivial P hF ⟨b, mk G p v⟩ = (b, v) :=
   Prod.ext rfl (trivializationAt_mk_snd_of_trivial hF (mem_baseSet_trivializationAt G P b) p v)
 
 /-- The inverse of the homeomorphism of an associated bundle of a trivial action with the product
-sends `(b, v)` to `[p, v]`, for every frame `p` over `b`. -/
+sends $`(b, v)` to $`[p, v]`, for every frame {lean}`p` over {lean}`b`. -/
 theorem prodHomeomorphOfTrivial_symm_apply {b : B} (p : P b) (v : F) :
     (prodHomeomorphOfTrivial P hF).symm (b, v) = ⟨b, mk G p v⟩ :=
   (prodHomeomorphOfTrivial P hF).symm_apply_eq.2 (prodHomeomorphOfTrivial_mk hF p v).symm
@@ -104,9 +109,9 @@ theorem fst_prodHomeomorphOfTrivial (z : TotalSpace F (AssociatedBundle G P F)) 
     (prodHomeomorphOfTrivial P hF z).1 = z.proj :=
   (rfl)
 
-/-- **Naturality of the product homeomorphism.** An equivariant map `f : F → F'` between spaces on
-which `G` acts trivially induces, under the homeomorphisms of the associated bundles with the
-products `B × F` and `B × F'`, the product map `(b, v) ↦ (b, f v)`. -/
+/-- *Naturality of the product homeomorphism.* An equivariant map $`f : F \to F'` between spaces on
+which {lean}`G` acts trivially induces, under the homeomorphisms of the associated bundles with the
+products $`B \times F` and $`B \times F'`, the product map $`(b, v) \mapsto (b, f v)`. -/
 theorem prodHomeomorphOfTrivial_totalSpaceMap {F' : Type*} [TopologicalSpace F'] [MulAction G F']
     [ContinuousSMul G F'] (hF' : ∀ (g : G) (v : F'), g • v = v) (f : F →[G] F')
     (z : TotalSpace F (AssociatedBundle G P F)) :

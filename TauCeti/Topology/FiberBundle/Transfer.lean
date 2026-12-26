@@ -7,26 +7,33 @@ module
 
 public import Mathlib.Topology.FiberBundle.Basic
 import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting fibre bundles along fibrewise homeomorphisms
 
 To change the fibre family of a topological bundle—for instance, when shrinking or lifting fibres
-across universes on rank strata—one needs to transport an existing `[FiberBundle F E]` structure
-to a fibrewise homeomorphic family `E'`.
+across universes on rank strata—one needs to transport an existing {name}`FiberBundle` $`F` $`E`
+structure to a fibrewise homeomorphic family $`E'`.
 
-* `TauCeti.totalSpaceInduced` equips `TotalSpace F E'` with the topology pulled back along any
-  fibrewise map `e : ∀ b : B, E' b → E b` (`TauCeti.isInducing_totalSpaceInduced`).
-* When `e : ∀ b : B, E' b ≃ₜ E b` is a family of fibrewise homeomorphisms inducing the topology on
-  `TotalSpace F E'`, it upgrades to a total-space homeomorphism
-  `TauCeti.totalSpaceHomeomorphOfHomeomorph`, pulls back local trivializations via
-  `Bundle.Trivialization.compFiberHomeomorph`, and transports `[FiberBundle F E]` to
-  `FiberBundle.ofHomeomorph` (with preferred trivializations and atlas given by
-  `FiberBundle.trivializationAt_ofHomeomorph` and `FiberBundle.trivializationAtlas_ofHomeomorph`).
+* {forward}`TauCeti.totalSpaceInduced` equips
+  {forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E'` with the topology pulled back along
+  any fibrewise map $`e : \forall b : B,\ E'(b) \to E(b)`
+  ({forward}`TauCeti.isInducing_totalSpaceInduced`).
+* When $`e : \forall b : B,\ E'(b) \simeq_{t} E(b)` is a family of fibrewise homeomorphisms inducing
+  the topology on {forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E'`, it upgrades to a
+  total-space homeomorphism {forward}`TauCeti.totalSpaceHomeomorphOfHomeomorph`, pulls back local
+  trivializations via {forward}`Bundle.Trivialization.compFiberHomeomorph`, and transports
+  {name}`FiberBundle` $`F` $`E` to {forward}`FiberBundle.ofHomeomorph` (with preferred
+  trivializations and atlas given by {forward}`FiberBundle.trivializationAt_ofHomeomorph` and
+  {forward}`FiberBundle.trivializationAtlas_ofHomeomorph`).
 
-The trivialization pullback specializes `Bundle.Trivialization.compHomeomorphOfEq`. For the
-linear specialization to `VectorBundle` see `TauCeti.Topology.VectorBundle.Transfer`, and for empty
-base strata see `TauCeti.Topology.FiberBundle.Empty`.
+The trivialization pullback specializes {name}`Bundle.Trivialization.compHomeomorphOfEq`. For the
+linear specialization to {name (scope := "Mathlib.Topology.VectorBundle.Basic")}`VectorBundle` see
+{module -checked}`TauCeti.Topology.VectorBundle.Transfer`, and for empty base strata see
+{module -checked}`TauCeti.Topology.FiberBundle.Empty`.
 -/
 
 public section
@@ -39,16 +46,17 @@ section TotalSpace
 
 namespace TauCeti
 
-/-- The total-space topology on `TotalSpace F E'` induced from `TotalSpace F E` along a fibrewise
-map `e : ∀ b : B, E' b → E b`. -/
+/-- The total-space topology on {lean}`TotalSpace F E'` induced from {lean}`TotalSpace F E` along a
+fibrewise map {lean}`e : ∀ b : B, E' b → E b`. -/
 @[instance_reducible]
 def totalSpaceInduced {B : Type*} (F : Type*) {E : B → Type*} [TopologicalSpace (TotalSpace F E)]
     {E' : B → Type*} (e : ∀ b : B, E' b → E b) : TopologicalSpace (TotalSpace F E') :=
   TopologicalSpace.induced
     (fun p : TotalSpace F E' ↦ (⟨p.proj, e p.proj p.snd⟩ : TotalSpace F E)) inferInstance
 
-/-- Equipping `TotalSpace F E'` with `TauCeti.totalSpaceInduced F e` makes the total-space map
-`p ↦ ⟨p.proj, e p.proj p.snd⟩` inducing. -/
+/-- Equipping {lean}`TotalSpace F E'` with {lean}`TauCeti.totalSpaceInduced F e` makes the
+total-space map {lean}`fun p : TotalSpace F E' ↦ (⟨p.proj, e p.proj p.snd⟩ : TotalSpace F E)`
+inducing. -/
 theorem isInducing_totalSpaceInduced {B : Type*} (F : Type*) {E : B → Type*}
     [TopologicalSpace (TotalSpace F E)] {E' : B → Type*} (e : ∀ b : B, E' b → E b) :
     letI := totalSpaceInduced F e
@@ -62,7 +70,7 @@ variable {B : Type*} (F : Type*) {E : B → Type*} [∀ b, TopologicalSpace (E b
   [TopologicalSpace (TotalSpace F E')]
 
 /-- A family of fibrewise homeomorphisms inducing the total-space topology defines a homeomorphism
-`TotalSpace F E' ≃ₜ TotalSpace F E` over `B`. -/
+{lean}`TotalSpace F E' ≃ₜ TotalSpace F E` over {lean}`B`. -/
 def totalSpaceHomeomorphOfHomeomorph (e : ∀ b : B, E' b ≃ₜ E b)
     (h_ind : IsInducing (fun p : TotalSpace F E' ↦ (⟨p.proj, e p.proj p.snd⟩ : TotalSpace F E))) :
     TotalSpace F E' ≃ₜ TotalSpace F E :=
@@ -96,8 +104,8 @@ variable {B : Type*} [TopologicalSpace B] {F : Type*} [TopologicalSpace F]
   {E : B → Type*} [∀ b, TopologicalSpace (E b)] [TopologicalSpace (TotalSpace F E)]
   {E' : B → Type*} [∀ b, TopologicalSpace (E' b)] [TopologicalSpace (TotalSpace F E')]
 
-/-- Pull back a local trivialization of `E` along fibrewise homeomorphisms `e : ∀ b, E' b ≃ₜ E b`
-inducing the total-space topology on `TotalSpace F E'`. -/
+/-- Pull back a local trivialization of {lean}`E` along fibrewise homeomorphisms
+{lean}`e : ∀ b, E' b ≃ₜ E b` inducing the total-space topology on {lean}`TotalSpace F E'`. -/
 def compFiberHomeomorph (t : Trivialization F (π F E)) (e : ∀ b : B, E' b ≃ₜ E b)
     (h_ind : IsInducing (fun p : TotalSpace F E' ↦ (⟨p.proj, e p.proj p.snd⟩ : TotalSpace F E))) :
     Trivialization F (π F E') :=
@@ -125,8 +133,8 @@ def compFiberHomeomorph (t : Trivialization F (π F E)) (e : ∀ b : B, E' b ≃
         (t.toOpenPartialHomeomorph.symm p) :=
   t.compHomeomorphOfEq_toOpenPartialHomeomorph_symm_apply _ _ p
 
-/-- On `t.baseSet`, the fibrewise inverse of `t.compFiberHomeomorph e h_ind` applies `(e b).symm`
-to `t.symm b v`. -/
+/-- On {lean}`t.baseSet`, the fibrewise inverse of {lean}`t.compFiberHomeomorph e h_ind` applies
+{lean}`(e b).symm` to {lean}`t.symm b v`. -/
 @[simp] theorem compFiberHomeomorph_symm [∀ b, Nonempty (E b)] [∀ b, Nonempty (E' b)]
     (t : Trivialization F (π F E)) (e : ∀ b : B, E' b ≃ₜ E b)
     (h_ind : IsInducing (fun p : TotalSpace F E' ↦ (⟨p.proj, e p.proj p.snd⟩ : TotalSpace F E)))
@@ -144,8 +152,8 @@ end Bundle.Trivialization
 
 section Transfer
 
-/-- Transfer a `FiberBundle F E` structure to `E'` along fibrewise homeomorphisms
-`e : ∀ b, E' b ≃ₜ E b` inducing the total-space topology on `TotalSpace F E'`. -/
+/-- Transfer a {lean}`FiberBundle F E` structure to {lean}`E'` along fibrewise homeomorphisms
+{lean}`e : ∀ b, E' b ≃ₜ E b` inducing the total-space topology on {lean}`TotalSpace F E'`. -/
 @[instance_reducible]
 def FiberBundle.ofHomeomorph {B : Type*} [TopologicalSpace B] (F : Type*) [TopologicalSpace F]
     {E : B → Type*} [∀ b, TopologicalSpace (E b)] [TopologicalSpace (TotalSpace F E)]
@@ -163,8 +171,8 @@ def FiberBundle.ofHomeomorph {B : Type*} [TopologicalSpace B] (F : Type*) [Topol
     exact mem_baseSet_trivializationAt F E b
   trivialization_mem_atlas' b := ⟨trivializationAt F E b, trivialization_mem_atlas F E b, rfl⟩
 
-/-- Under `FiberBundle.ofHomeomorph`, the preferred trivialization at `b` is pulled back from
-`trivializationAt F E b` along `e`. -/
+/-- Under {name}`FiberBundle.ofHomeomorph`, the preferred trivialization at {lean}`b` is pulled back
+from {lean}`trivializationAt F E b` along {lean}`e`. -/
 @[simp] theorem FiberBundle.trivializationAt_ofHomeomorph {B : Type*} [TopologicalSpace B]
     (F : Type*) [TopologicalSpace F] {E : B → Type*} [∀ b, TopologicalSpace (E b)]
     [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] {E' : B → Type*}
@@ -175,8 +183,8 @@ def FiberBundle.ofHomeomorph {B : Type*} [TopologicalSpace B] (F : Type*) [Topol
     letI := FiberBundle.ofHomeomorph F e h_ind
     trivializationAt F E' b = (trivializationAt F E b).compFiberHomeomorph e h_ind := (rfl)
 
-/-- Under `FiberBundle.ofHomeomorph`, the trivialization atlas is the image of
-`trivializationAtlas F E` under `Trivialization.compFiberHomeomorph`. -/
+/-- Under {name}`FiberBundle.ofHomeomorph`, the trivialization atlas is the image of
+{lean}`trivializationAtlas F E` under {name}`Trivialization.compFiberHomeomorph`. -/
 @[simp] theorem FiberBundle.trivializationAtlas_ofHomeomorph {B : Type*} [TopologicalSpace B]
     (F : Type*) [TopologicalSpace F] {E : B → Type*} [∀ b, TopologicalSpace (E b)]
     [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] {E' : B → Type*}

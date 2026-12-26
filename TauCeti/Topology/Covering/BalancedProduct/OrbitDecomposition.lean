@@ -8,18 +8,21 @@ module
 public import TauCeti.Topology.Covering.BalancedProduct.Basic
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 
+set_option doc.verso true
+
 /-!
 # Orbitwise decomposition of balanced products
 
-When every label orbit in `A` is open, the balanced product `E ×_G A` is the topological
-disjoint union of `E ×_G o.orbit`, indexed by the label orbits `o`. This holds in particular
-for discrete labels. The comparison includes each orbit's labels into `A` and keeps the point
-of `E` fixed. It commutes with every invariant projection
-from `E`, so it decomposes associated covering spaces over their base, not just their total
-spaces. Neither freeness, transitivity, nor continuity of the actions is needed.
+When every label orbit in $`A` is open, the balanced product $`E \times_G A` is the topological
+disjoint union of $`E \times_G \operatorname{orbit}(o)`, indexed by the label orbits $`o`. This
+holds in particular for discrete labels. The comparison includes each orbit's labels into $`A` and
+keeps the point of $`E` fixed. It commutes with every invariant projection from $`E`, so it
+decomposes associated covering spaces over their base, not just their total spaces. Neither
+freeness, transitivity, nor continuity of the actions is needed.
 
-The algebraic construction uses Mathlib's `MulAction.selfEquivSigmaOrbits'` and Tau Ceti's
-`MulAction.orbitRelQuotientSigmaEquiv` and `MulAction.orbitRelQuotientCongr`.
+The algebraic construction uses Mathlib's {name}`MulAction.selfEquivSigmaOrbits'` and Tau Ceti's
+{name (full := TauCeti.MulAction.orbitRelQuotientSigmaEquiv)}`MulAction.orbitRelQuotientSigmaEquiv`
+and {name (full := TauCeti.MulAction.orbitRelQuotientCongr)}`MulAction.orbitRelQuotientCongr`.
 -/
 
 public section
@@ -30,7 +33,7 @@ open Topology
 
 variable {G E A : Type*} [Group G] [MulAction G A]
 
-/-- Forget the orbit index of a label, retaining the point of `E`. -/
+/-- Forget the orbit index of a label, retaining the point of {lean}`E`. -/
 private def orbitPairsEquiv :
     (Σ o : MulAction.orbitRel.Quotient G A, E × o.orbit) ≃ E × A :=
   ((Equiv.sigmaCongrRight fun o : MulAction.orbitRel.Quotient G A =>
@@ -53,7 +56,7 @@ private theorem orbitPairsEquiv_smul [SMul G E] (g : G)
 variable [MulAction G E]
 
 /-- A balanced product is the disjoint union of the balanced products of its label orbits.
-The map on each summand is induced by inclusion of the orbit into `A`. -/
+The map on each summand is induced by inclusion of the orbit into {lean}`A`. -/
 def orbitEquiv : (Σ o : MulAction.orbitRel.Quotient G A, BalancedProduct G E o.orbit) ≃
     BalancedProduct G E A :=
   MulAction.orbitRelQuotientSigmaEquiv.symm.trans
@@ -129,7 +132,7 @@ def orbitHomeomorph : (Σ o : MulAction.orbitRel.Quotient G A, BalancedProduct G
     simpa only [Equiv.apply_symm_apply, orbitPairsEquiv_apply, mk, Quotient.mk'] using
       (orbitEquiv_mk o e a).symm
 
-/-- The topological orbit decomposition has underlying equivalence `orbitEquiv`. -/
+/-- The topological orbit decomposition has underlying equivalence {name}`orbitEquiv`. -/
 @[simp]
 theorem orbitHomeomorph_toEquiv :
     (orbitHomeomorph (E := E) hopen).toEquiv = orbitEquiv :=
@@ -142,7 +145,7 @@ theorem orbitHomeomorph_apply (o : MulAction.orbitRel.Quotient G A)
       mapRight Subtype.val (fun _ _ => MulAction.orbitRel.Quotient.orbit.coe_smul) z :=
   orbitEquiv_apply o z
 
-/-- The topological comparison keeps the point of `E` and forgets orbit membership. -/
+/-- The topological comparison keeps the point of {lean}`E` and forgets orbit membership. -/
 @[simp]
 theorem orbitHomeomorph_mk (o : MulAction.orbitRel.Quotient G A) (e : E) (a : o.orbit) :
     orbitHomeomorph hopen ⟨o, mk G e a⟩ = mk G e (a : A) :=
@@ -159,7 +162,7 @@ end Topology
 
 variable {X : Type*} {q : E → X} (hq : ∀ (g : G) (e : E), q (g • e) = q e)
 
-/-- The orbit decomposition commutes with the invariant projection from `E`. -/
+/-- The orbit decomposition commutes with the invariant projection from {lean}`E`. -/
 @[simp]
 theorem proj_orbitEquiv (o : MulAction.orbitRel.Quotient G A)
     (z : BalancedProduct G E o.orbit) :

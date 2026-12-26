@@ -8,49 +8,57 @@ module
 public import TauCeti.Topology.ImplicitAtlas.LocallyOrientable.Basic
 public import TauCeti.Topology.ImplicitAtlas.Sum
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local orientability of disjoint unions of implicit atlases
 
-Let `𝒜₁` and `𝒜₂` be implicit atlases of the same virtual dimension `d` on `X₁` and `X₂`, and
-`𝒜₁.sum 𝒜₂` their disjoint union on `X₁ ⊕ X₂` (`TauCeti.ImplicitAtlas.sum`, Pardon, Lemma 5.2.3).
-This file proves that the disjoint union is locally orientable exactly when both atlases are
-(`TauCeti.ImplicitAtlas.isLocallyOrientable_sum_iff`). Local orientability is the hypothesis under
-which the virtual orientation sheaf, and with it the virtual fundamental class, is defined, so this
-is what lets the class of a disjoint union be compared with the classes of its pieces.
+Let $`\mathcal{A}_1` and $`\mathcal{A}_2` be implicit atlases of the same virtual dimension $`d` on
+$`X_1` and $`X_2`, and $`\operatorname{sum}(\mathcal{A}_1, \mathcal{A}_2)` their disjoint union on
+$`X_1 \oplus X_2` ({name}`TauCeti.ImplicitAtlas.sum`, Pardon, Lemma 5.2.3). This file proves that
+the disjoint union is locally orientable exactly when both atlases are
+({forward}`TauCeti.ImplicitAtlas.isLocallyOrientable_sum_iff`). Local orientability is the
+hypothesis under which the virtual orientation sheaf, and with it the virtual fundamental class, is
+defined, so this is what lets the class of a disjoint union be compared with the classes of its
+pieces.
 
-At a finite set `I` of indices in `A₁ ⊕ A₂` with left and right parts `I₁` and `I₂`, the thickening
-of the disjoint union is `X₁_(I₁)` if `I₂ = ∅`, `X₂_(I₂)` if `I₁ = ∅`, and empty otherwise, with
-`Γ_I = Γ₁_(I₁) × Γ₂_(I₂)` acting through `Γ₁_(I₁)` on the first summand and through `Γ₂_(I₂)` on
-the second (`TauCeti.ImplicitAtlas.SumThickening`, `TauCeti.ImplicitAtlas.sumAct`). At a point
-`x` of the first summand, so that `I₂ = ∅`, the condition of local orientability for an element
-`g = (g₁, g₂)` fixing `x` is the condition for `g₁` in `𝒜₁`.
+At a finite set $`I` of indices in $`A_1 \oplus A_2` with left and right parts $`I_1` and $`I_2`,
+the thickening of the disjoint union is $`{X_1}_{I_1}` if $`I_2 = \emptyset`, $`{X_2}_{I_2}` if
+$`I_1 = \emptyset`, and empty otherwise, with $`\Gamma_I = {\Gamma_1}_{I_1} \times {\Gamma_2}_{I_2}`
+acting through $`{\Gamma_1}_{I_1}` on the first summand and through $`{\Gamma_2}_{I_2}` on the
+second ({name}`TauCeti.ImplicitAtlas.SumThickening`, {name}`TauCeti.ImplicitAtlas.sumAct`). At a
+point $`x` of the first summand, so that $`I_2 = \emptyset`, the condition of local orientability
+for an element $`g = (g_1, g_2)` fixing $`x` is the condition for $`g_1` in $`\mathcal{A}_1`.
 
-* **On the local orientation line.** The first summand is an open subspace of the thickening
-  (`TauCeti.ImplicitAtlas.isOpenEmbedding_sumThickening_inl`), so the local homology of the
-  thickening at `x` is that of `X₁_(I₁)` at `x`, and `g` acts on it as `g₁` does
-  (`TauCeti.localHomologyMap_eq_zsmul_id_iff_of_isOpenEmbedding`).
-* **On the obstruction space.** The determinant of `g` on `E_I = E₁_(I₁) × E₂_(I₂)` is the product
-  of the determinants of `g₁` and of `g₂` (`TauCeti.ImplicitAtlas.det_externalPi_sumElimRep`), and
-  the second factor is `1` because `E₂_(I₂)` is the zero space.
-* **The expected dimensions** `d + dim E_I` and `d + dim E₁_(I₁)` agree.
+* *On the local orientation line.* The first summand is an open subspace of the thickening
+  ({name}`TauCeti.ImplicitAtlas.isOpenEmbedding_sumThickening_inl`), so the local homology of the
+  thickening at $`x` is that of $`{X_1}_{I_1}` at $`x`, and $`g` acts on it as $`g_1` does
+  ({name}`TauCeti.localHomologyMap_eq_zsmul_id_iff_of_isOpenEmbedding`).
+* *On the obstruction space.* The determinant of $`g` on $`E_I = {E_1}_{I_1} \times {E_2}_{I_2}` is
+  the product of the determinants of $`g_1` and of $`g_2`
+  ({name}`TauCeti.ImplicitAtlas.det_externalPi_sumElimRep`), and the second factor is $`1` because
+  $`{E_2}_{I_2}` is the zero space.
+* *The expected dimensions* $`d + \dim E_I` and $`d + \dim {E_1}_{I_1}` agree.
 
-Every finite set `I₁` of indices of `𝒜₁` is the left part of `I₁ ⊔ ∅`, and every element of
-`Γ₁_(I₁)` is the left part of an element of `Γ_(I₁ ⊔ ∅)`, so the condition for `𝒜₁` at every
-point is an instance of the condition for the disjoint union. Symmetrically for `𝒜₂`.
+Every finite set $`I_1` of indices of $`\mathcal{A}_1` is the left part of $`I_1 \sqcup \emptyset`,
+and every element of $`{\Gamma_1}_{I_1}` is the left part of an element of
+$`\Gamma_{I_1 \sqcup \emptyset}`, so the condition for $`\mathcal{A}_1` at every point is an
+instance of the condition for the disjoint union. Symmetrically for $`\mathcal{A}_2`.
 
-The local homology of the thickenings is taken with integral coefficients `ULift ℤ`, as in
-`TauCeti.ImplicitAtlas.IsLocallyOrientable`, in the universe of the thickenings, so the thickenings
-of the two atlases are taken in one universe.
+The local homology of the thickenings is taken with integral coefficients {lean}`ULift ℤ`, as in
+{name}`TauCeti.ImplicitAtlas.IsLocallyOrientable`, in the universe of the thickenings, so the
+thickenings of the two atlases are taken in one universe.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.IsLocallyOrientable.sum`: the disjoint union of locally orientable
+* {forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.sum`: the disjoint union of locally orientable
   atlases is locally orientable.
-* `TauCeti.ImplicitAtlas.IsLocallyOrientable.of_sum_left`,
-  `TauCeti.ImplicitAtlas.IsLocallyOrientable.of_sum_right`: if the disjoint union is locally
-  orientable, so are the two atlases.
-* `TauCeti.ImplicitAtlas.isLocallyOrientable_sum_iff`: the two together.
+* {forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.of_sum_left`,
+  {forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.of_sum_right`: if the disjoint union is
+  locally orientable, so are the two atlases.
+* {forward}`TauCeti.ImplicitAtlas.isLocallyOrientable_sum_iff`: the two together.
 
 ## References
 
@@ -82,10 +90,10 @@ variable {A₁ A₂ : Type*} [DecidableEq A₁] [DecidableEq A₂]
   {X₂ : Type*} [TopologicalSpace X₂] {d : ℤ}
 
 omit [DecidableEq A₁] [DecidableEq A₂] [∀ a, Finite (Γ₁ a)] [∀ b, Finite (Γ₂ b)] in
-/-- At a point `x` of the first summand of the thickening of a disjoint union at `I`, which has no
-right indices, an element `g` of `Γ_I` acts on the local orientation line by the sign of its
-determinant on `E_I` exactly when its left part `g₁` acts on the local orientation line of
-`X₁_(I₁)` at `x` by the sign of its determinant on `E₁_(I₁)`. -/
+/-- At a point {lean}`x` of the first summand of the thickening of a disjoint union at {lean}`I`,
+which has no right indices, an element {lean}`g` of $`\Gamma_I` acts on the local orientation line
+by the sign of its determinant on $`E_I` exactly when its left part $`g_1` acts on the local
+orientation line of $`{X_1}_{I_1}` at {lean}`x` by the sign of its determinant on $`{E_1}_{I_1}`. -/
 private theorem localHomologyMap_sumAct_inl_eq_iff {I : Finset (A₁ ⊕ A₂)} (hI : I.toRight = ∅)
     (x : T₁ I.toLeft) (g : (α : I) → Sum.elim Γ₁ Γ₂ α)
     (hg : act₁ I.toLeft ((Equiv.piFinsetSum (Sum.elim Γ₁ Γ₂) I I.toLeft I.toRight
@@ -112,10 +120,10 @@ private theorem localHomologyMap_sumAct_inl_eq_iff {I : Finset (A₁ ⊕ A₂)} 
     (isOpenEmbedding_sumThickening_inl hI) x (fun z ↦ sumAct_inl act₁ act₂ I g ⟨z, hI⟩) _ _ n _
 
 omit [DecidableEq A₁] [DecidableEq A₂] [∀ a, Finite (Γ₁ a)] [∀ b, Finite (Γ₂ b)] in
-/-- At a point `y` of the second summand of the thickening of a disjoint union at `I`, which has no
-left indices, an element `g` of `Γ_I` acts on the local orientation line by the sign of its
-determinant on `E_I` exactly when its right part `g₂` acts on the local orientation line of
-`X₂_(I₂)` at `y` by the sign of its determinant on `E₂_(I₂)`. -/
+/-- At a point {lean}`y` of the second summand of the thickening of a disjoint union at {lean}`I`,
+which has no left indices, an element {lean}`g` of $`\Gamma_I` acts on the local orientation line by
+the sign of its determinant on $`E_I` exactly when its right part $`g_2` acts on the local
+orientation line of $`{X_2}_{I_2}` at {lean}`y` by the sign of its determinant on $`{E_2}_{I_2}`. -/
 private theorem localHomologyMap_sumAct_inr_eq_iff {I : Finset (A₁ ⊕ A₂)} (hI : I.toLeft = ∅)
     (y : T₂ I.toRight) (g : (α : I) → Sum.elim Γ₁ Γ₂ α)
     (hg : act₂ I.toRight ((Equiv.piFinsetSum (Sum.elim Γ₁ Γ₂) I I.toLeft I.toRight
@@ -143,7 +151,7 @@ private theorem localHomologyMap_sumAct_inr_eq_iff {I : Finset (A₁ ⊕ A₂)} 
 
 variable {𝒜₁ : ImplicitAtlas Γ₁ E₁ ρ₁ T₁ act₁ X₁ d} {𝒜₂ : ImplicitAtlas Γ₂ E₂ ρ₂ T₂ act₂ X₂ d}
 
-/-- **The disjoint union of locally orientable atlases is locally orientable** (Pardon,
+/-- *The disjoint union of locally orientable atlases is locally orientable* (Pardon,
 Lemma 5.2.3). -/
 theorem IsLocallyOrientable.sum (h₁ : 𝒜₁.IsLocallyOrientable) (h₂ : 𝒜₂.IsLocallyOrientable) :
     (𝒜₁.sum 𝒜₂).IsLocallyOrientable := by
@@ -165,7 +173,8 @@ theorem IsLocallyOrientable.sum (h₁ : 𝒜₁.IsLocallyOrientable) (h₂ : �
     exact (localHomologyMap_sumAct_inr_eq_iff hI y g hg₂ n).2
       (h₂.localHomologyMap_eq hx hx₀ hg₂ hn)
 
-/-- If the disjoint union `𝒜₁.sum 𝒜₂` is locally orientable, then so is the first atlas `𝒜₁`. -/
+/-- If the disjoint union {lean}`𝒜₁.sum 𝒜₂` is locally orientable, then so is the first atlas
+{lean}`𝒜₁`. -/
 theorem IsLocallyOrientable.of_sum_left (h : (𝒜₁.sum 𝒜₂).IsLocallyOrientable) :
     𝒜₁.IsLocallyOrientable := by
   refine isLocallyOrientable_iff.2 fun I₁ x hx hx₀ g₁ hg₁ n hn ↦ ?_
@@ -184,7 +193,8 @@ theorem IsLocallyOrientable.of_sum_left (h : (𝒜₁.sum 𝒜₂).IsLocallyOrie
   · rwa [toCore_sum, Core.inl_mem_kuranishiZeroSet_sum, toLeft_empty]
   · rwa [sum_finrank_sumElim, hI, sum_empty, add_zero]
 
-/-- If the disjoint union `𝒜₁.sum 𝒜₂` is locally orientable, then so is the second atlas `𝒜₂`. -/
+/-- If the disjoint union {lean}`𝒜₁.sum 𝒜₂` is locally orientable, then so is the second atlas
+{lean}`𝒜₂`. -/
 theorem IsLocallyOrientable.of_sum_right (h : (𝒜₁.sum 𝒜₂).IsLocallyOrientable) :
     𝒜₂.IsLocallyOrientable := by
   refine isLocallyOrientable_iff.2 fun I₂ y hy hy₀ g₂ hg₂ n hn ↦ ?_
@@ -203,10 +213,10 @@ theorem IsLocallyOrientable.of_sum_right (h : (𝒜₁.sum 𝒜₂).IsLocallyOri
   · rwa [toCore_sum, Core.inr_mem_kuranishiZeroSet_sum, toRight_empty]
   · rwa [sum_finrank_sumElim, hI, sum_empty, zero_add]
 
-/-- **The disjoint union of implicit atlases is locally orientable exactly when both atlases
-are.** For implicit atlases `𝒜₁` and `𝒜₂` of the same virtual dimension, with thickenings in one
-universe, the disjoint union `𝒜₁.sum 𝒜₂` on `X₁ ⊕ X₂` is locally orientable if and only if `𝒜₁`
-and `𝒜₂` are (Pardon, Lemma 5.2.3). -/
+/-- *The disjoint union of implicit atlases is locally orientable exactly when both atlases are.*
+For implicit atlases {lean}`𝒜₁` and {lean}`𝒜₂` of the same virtual dimension, with thickenings in
+one universe, the disjoint union {lean}`𝒜₁.sum 𝒜₂` on $`X_1 \oplus X_2` is locally orientable if and
+only if {lean}`𝒜₁` and {lean}`𝒜₂` are (Pardon, Lemma 5.2.3). -/
 @[simp]
 theorem isLocallyOrientable_sum_iff :
     (𝒜₁.sum 𝒜₂).IsLocallyOrientable ↔ 𝒜₁.IsLocallyOrientable ∧ 𝒜₂.IsLocallyOrientable :=

@@ -10,26 +10,33 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.Topology.Homotopy.HomotopyGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tail truncation and homotopy groups of the strong-coordinate Milnor join
 
-Following Milnor (*Construction of universal bundles, II*, §3) and tom Dieck (*Algebraic Topology*,
-§14.4.3), we give the explicit tail truncation of a map into `TauCeti.MilnorTotalSpace G`.
-For a map with compact image, `exists_one_half_lt_partialWeightSum_of_isCompact_range`
-gives a uniform cutoff `N` with `1 / 2 < partialWeightSum G N (f x)` for all `x`.
-`tailTruncationHomotopy` deforms the map to `tailTruncationMap` by scaling the tail weights
-to zero and renormalizing. Its coordinate formulas are `weight_tailTruncationHomotopy` and
-`label_tailTruncationHomotopy`.
+Following Milnor (_Construction of universal bundles, II_, §3) and tom Dieck (_Algebraic Topology_,
+§14.4.3), we give the explicit tail truncation of a map into
+{forward_lean}`TauCeti.MilnorTotalSpace G`. For a map with compact image,
+{forward (full := TauCeti.MilnorTotalSpace.exists_one_half_lt_partialWeightSum_of_isCompact_range)}`exists_one_half_lt_partialWeightSum_of_isCompact_range`
+gives a uniform cutoff $`N` with $`1 / 2 < \operatorname{partialWeightSum}(G, N, f(x))` for all
+$`x`. {forward (full := TauCeti.MilnorTotalSpace.tailTruncationHomotopy)}`tailTruncationHomotopy`
+deforms the map to {forward (full := TauCeti.MilnorTotalSpace.tailTruncationMap)}`tailTruncationMap`
+by scaling the tail weights to zero and renormalizing. Its coordinate formulas are
+{forward (full := TauCeti.MilnorTotalSpace.weight_tailTruncationHomotopy)}`weight_tailTruncationHomotopy`
+and
+{forward (full := TauCeti.MilnorTotalSpace.label_tailTruncationHomotopy)}`label_tailTruncationHomotopy`.
 
-`TauCeti.instSubsingletonHomotopyGroupMilnorTotalSpace` gives trivial homotopy groups at any
-base point, using `HomotopyGroup.subsingleton_of_contractibleSpace` in finite dimensions and
-`HomotopyGroup.subsingleton_of_infinite` for infinite index types.
+{forward}`TauCeti.instSubsingletonHomotopyGroupMilnorTotalSpace` gives trivial homotopy groups at
+any base point, using {name}`HomotopyGroup.subsingleton_of_contractibleSpace` in finite dimensions
+and {name}`HomotopyGroup.subsingleton_of_infinite` for infinite index types.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. (2) 63 (1956), 430–436, §3.
-* T. tom Dieck, *Algebraic Topology*, EMS Textbooks in Mathematics, 2008, §14.4.3.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. (2) 63 (1956), 430–436, §3.
+* T. tom Dieck, _Algebraic Topology_, EMS Textbooks in Mathematics, 2008, §14.4.3.
 -/
 
 public section
@@ -51,7 +58,8 @@ section PartialWeightSum
 
 variable (G : Type u) [TopologicalSpace G]
 
-/-- Continuous partial sum `S_N(p) = ∑_{i < N} t_i(p)` of the first `N` barycentric weights. -/
+/-- Continuous partial sum $`S_N(p) = \sum_{i < N} t_i(p)` of the first {lean}`N` barycentric
+weights. -/
 def partialWeightSum (N : ℕ) : C(MilnorTotalSpace G, ℝ) where
   toFun p := ∑ i ∈ Finset.range N, weight i p
   continuous_toFun := by fun_prop
@@ -81,13 +89,13 @@ theorem exists_partialWeightSum_eq_one (p : MilnorTotalSpace G) :
   ⟨N, sum_weight_of_support_subset fun _ hi ↦
     hN _ (not_lt.mp (Finset.mem_range.not.mp hi))⟩
 
-/-- Every point of `MilnorTotalSpace G` has some cutoff `N` with
-`1 / 2 < partialWeightSum G N p`. -/
+/-- Every point of {lean}`MilnorTotalSpace G` has some cutoff $`N` with
+$`1 / 2 < \operatorname{partialWeightSum}(G, N, p)`. -/
 theorem exists_one_half_lt_partialWeightSum (p : MilnorTotalSpace G) :
     ∃ N, 1 / 2 < partialWeightSum G N p := by
   obtain ⟨N, hN⟩ := exists_partialWeightSum_eq_one p; exact ⟨N, by linarith⟩
 
-/-- **Compact tail bound:** a single cutoff `N` satisfies `1 / 2 < S_N(f x)` for all `x : X`. -/
+/-- *Compact tail bound:* a single cutoff $`N` satisfies $`1 / 2 < S_N(f x)` for all $`x : X`. -/
 theorem exists_one_half_lt_partialWeightSum_of_isCompact_range {X : Type v} [TopologicalSpace X]
     {f : C(X, MilnorTotalSpace G)} (hf : IsCompact (Set.range f)) :
     ∃ N, ∀ x, 1 / 2 < partialWeightSum G N (f x) := by
@@ -192,7 +200,8 @@ private theorem tailTruncationHomotopyFun_apply (N : ℕ) (f : C(X, MilnorTotalS
     (hf : ∀ x, 0 < partialWeightSum G N (f x)) (z : I × X) :
     tailTruncationHomotopyFun N f hf z = tailTruncationPt N f hf z := rfl
 
-/-- Truncated map (`s = 1`): renormalizes weights `< N` by `S_N(f x)` and zeros weights `≥ N`. -/
+/-- Truncated map ($`s = 1`): renormalizes weights $`< N` by $`S_N(f x)` and zeros weights $`\ge N`.
+-/
 def tailTruncationMap (N : ℕ) (f : C(X, MilnorTotalSpace G))
     (hf : ∀ x, 0 < partialWeightSum G N (f x)) : C(X, MilnorTotalSpace G) :=
   (tailTruncationHomotopyFun N f hf).comp ⟨fun x ↦ (1, x), by fun_prop⟩
@@ -220,7 +229,7 @@ theorem weight_tailTruncationMap_eq_zero_of_le (N : ℕ) (f : C(X, MilnorTotalSp
     simp only [tailWeight, hi, ↓reduceIte]
     exact div_pos (mem_coordSet_iff.mp hx) (tailDenom_pos hf (1, x)))
 
-/-- **Renormalized tail-truncation homotopy** from `f` to `tailTruncationMap N f hf`. -/
+/-- *Renormalized tail-truncation homotopy* from {lean}`f` to {lean}`tailTruncationMap N f hf`. -/
 def tailTruncationHomotopy (N : ℕ) (f : C(X, MilnorTotalSpace G))
     (hf : ∀ x, 0 < partialWeightSum G N (f x)) : f.Homotopy (tailTruncationMap N f hf) where
   toContinuousMap := tailTruncationHomotopyFun N f hf
@@ -232,7 +241,7 @@ def tailTruncationHomotopy (N : ℕ) (f : C(X, MilnorTotalSpace G))
         (by simpa [weight_tailTruncationPt] using mem_coordSet_iff.mp hi))
   map_one_left _ := rfl
 
-/-- The `i`-th barycentric weight along `tailTruncationHomotopy N f hf` at `(s, x)`. -/
+/-- The {lean}`i`-th barycentric weight along {lean}`tailTruncationHomotopy N f hf` at $`(s, x)`. -/
 @[simp] theorem weight_tailTruncationHomotopy (N : ℕ) (f : C(X, MilnorTotalSpace G))
     (hf : ∀ x, 0 < partialWeightSum G N (f x)) (s : I) (x : X) (i : ℕ) :
     weight i (tailTruncationHomotopy N f hf (s, x)) =
@@ -240,8 +249,8 @@ def tailTruncationHomotopy (N : ℕ) (f : C(X, MilnorTotalSpace G))
         (partialWeightSum G N (f x) + (1 - (s : ℝ)) * (1 - partialWeightSum G N (f x))) :=
   weight_tailTruncationPt N f hf (s, x) i
 
-/-- Along `tailTruncationHomotopy N f hf`, every positive-weight coordinate retains the original
-vertex label `label i (f x)`. -/
+/-- Along {lean}`tailTruncationHomotopy N f hf`, every positive-weight coordinate retains the
+original vertex label {lean}`label i (f x)`. -/
 @[simp] theorem label_tailTruncationHomotopy (N : ℕ) (f : C(X, MilnorTotalSpace G))
     (hf : ∀ x, 0 < partialWeightSum G N (f x)) {s : I} {x : X} {i : ℕ}
     (h : tailTruncationHomotopy N f hf (s, x) ∈ coordSet G i) :
@@ -257,7 +266,8 @@ end TauCeti
 
 namespace TauCeti
 
-/-- All homotopy groups of `MilnorTotalSpace G`, including `π₀`, are trivial at any base point. -/
+/-- All homotopy groups of {lean}`MilnorTotalSpace G`, including $`\pi_0`, are trivial at any base
+point. -/
 instance instSubsingletonHomotopyGroupMilnorTotalSpace
     {G : Type u} [TopologicalSpace G] (N : Type*) (x : MilnorTotalSpace G) :
     Subsingleton (HomotopyGroup N (MilnorTotalSpace G) x) := by

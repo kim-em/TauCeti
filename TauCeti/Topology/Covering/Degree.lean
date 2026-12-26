@@ -9,18 +9,19 @@ public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 
+set_option doc.verso true
+
 /-!
 # The locally constant degree of a covering
 
-The cardinality of the fibres of a covering map is locally constant, including over a
-disconnected base and at points with empty fibres. This holds for the cardinal `Cardinal.mk` of
-the fibre, and hence for `Nat.card`. For finite fibres the latter is the number of
-sheets. This supplies the variable degree in the transfer formula for singular homology.
-For infinite fibres, `Nat.card` has its usual value zero; no finite-sheet interpretation is
-asserted in that case.
+The cardinality of the fibres of a covering map is locally constant, including over a disconnected
+base and at points with empty fibres. This holds for the cardinal {name}`Cardinal.mk` of the fibre,
+and hence for {name}`Nat.card`. For finite fibres the latter is the number of sheets. This supplies
+the variable degree in the transfer formula for singular homology. For infinite fibres,
+{name}`Nat.card` has its usual value zero; no finite-sheet interpretation is asserted in that case.
 
-The construction uses Mathlib's `IsEvenlyCovered.fiberHomeomorph`. See Hatcher,
-*Algebraic Topology*, Sections 1.3 and 3.G, for covering degree and transfer.
+The construction uses Mathlib's {name}`IsEvenlyCovered.fiberHomeomorph`. See Hatcher,
+_Algebraic Topology_, Sections 1.3 and 3.G, for covering degree and transfer.
 -/
 
 public section
@@ -30,7 +31,7 @@ namespace IsCoveringMap
 variable {E B : Type*} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
 
 /-- The cardinal of the fibres of a covering is locally constant, without connectedness or
-surjectivity assumptions. Unlike `Nat.card`, this distinguishes the infinite fibres. -/
+surjectivity assumptions. Unlike {name}`Nat.card`, this distinguishes the infinite fibres. -/
 theorem isLocallyConstant_cardinalMk_fiber (hp : IsCoveringMap p) :
     IsLocallyConstant (fun b ↦ Cardinal.mk (p ⁻¹' {b})) := by
   refine (IsLocallyConstant.iff_exists_open _).2 fun b ↦ ?_
@@ -40,7 +41,7 @@ theorem isLocallyConstant_cardinalMk_fiber (hp : IsCoveringMap p) :
   exact (Cardinal.mk_congr h.fiberHomeomorph.toEquiv).symm
 
 /-- Fibre cardinality is locally constant for a covering, without connectedness or
-surjectivity assumptions. Infinite fibres have `Nat.card` equal to zero. -/
+surjectivity assumptions. Infinite fibres have {name}`Nat.card` equal to zero. -/
 theorem isLocallyConstant_natCard_fiber (hp : IsCoveringMap p) :
     IsLocallyConstant (fun b ↦ Nat.card (p ⁻¹' {b})) :=
   hp.isLocallyConstant_cardinalMk_fiber.comp Cardinal.toNat

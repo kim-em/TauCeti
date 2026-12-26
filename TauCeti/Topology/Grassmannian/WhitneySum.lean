@@ -11,26 +11,29 @@ public import TauCeti.Topology.VectorBundle.Hom
 public import TauCeti.Topology.Grassmannian.DirectSum
 public import TauCeti.Topology.VectorBundle.Pullback
 
+set_option doc.verso true
+
 /-!
 # Interleaved Whitney sums of finite Grassmannians
 
-The sum of a `k`-plane in `𝕜ᵃ` and an `l`-plane in `𝕜ᵇ` is a `(k+l)`-plane in
-`𝕜^(2 max(a,b))`. The first plane occupies the even coordinates and the second the odd
-coordinates. This fixed convention gives a concrete finite-stage sum, rather than a sum
-specified only up to a coordinate isomorphism. Its continuity is for the frame-quotient
-topologies: concatenating frames lifts the sum, and the product of the two open frame-span
-quotient maps is a quotient map. The induced linear equivalences on tautological fibres
-assemble into an actual homeomorphism of the pulled-back bundle total spaces.
+The sum of a $`k`-plane in $`\mathbb{k}^a` and an $`l`-plane in $`\mathbb{k}^b` is a $`(k+l)`-plane
+in $`\mathbb{k}^{2 \max(a,b)}`. The first plane occupies the even coordinates and the second the odd
+coordinates. This fixed convention gives a concrete finite-stage sum, rather than a sum specified
+only up to a coordinate isomorphism. Its continuity is for the frame-quotient topologies:
+concatenating frames lifts the sum, and the product of the two open frame-span quotient maps is a
+quotient map. The induced linear equivalences on tautological fibres assemble into an actual
+homeomorphism of the pulled-back bundle total spaces.
 
-The construction specializes the existing `finiteGrassmannian.directSum` and
-`finiteFullRankFrame.directSum` APIs to the interleaving linear map. The total-space
-comparison uses `TauCeti.bundleHomeomorph`, whose inverse-continuity theorem applies to
-finite-dimensional bundle models. These constructions include zero ranks and empty
-Grassmannians.
+The construction specializes the existing
+{name (full := TauCeti.finiteGrassmannian.directSum)}`finiteGrassmannian.directSum` and
+{name (full := TauCeti.finiteFullRankFrame.directSum)}`finiteFullRankFrame.directSum` APIs to the
+interleaving linear map. The total-space comparison uses {name}`TauCeti.bundleHomeomorph`, whose
+inverse-continuity theorem applies to finite-dimensional bundle models. These constructions include
+zero ranks and empty Grassmannians.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.1 (direct sums) and §1.2,
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.1 (direct sums) and §1.2,
   proof of Theorem 1.16, pp. 29–30 (tautological pullback identification and disjoint
   odd/even coordinate embeddings). We use zero-based coordinates, with the first
   input in even positions.
@@ -85,7 +88,7 @@ end finiteFullRankFrame
 namespace finiteGrassmannian
 
 /-- The Whitney sum of two planes, with the first in even positions and the second in odd
-positions in the ambient space of dimension `2 * max a b`. -/
+positions in the ambient space of dimension {lean}`2 * max a b`. -/
 noncomputable def whitneySum (V : finiteGrassmannian 𝕜 k a)
     (W : finiteGrassmannian 𝕜 l b) : finiteGrassmannian 𝕜 (k + l) (2 * max a b) :=
   directSum (interleaveLinearMap 𝕜 𝕜 a b) interleaveLinearMap_injective V W
@@ -260,7 +263,8 @@ instance : VectorBundle 𝕜 (Fin (k + l) → 𝕜)
       finiteGrassmannian 𝕜 (k + l) (2 * max a b)))
 
 /-- The actual tautological-bundle isomorphism for the interleaved finite-stage sum:
-`pr₁*γₖ ⊕ pr₂*γₗ ≃ μ*γₖ₊ₗ`, over the identity on the product of Grassmannians. -/
+$`pr_1\cdot\gamma_k \oplus pr_2\cdot\gamma_l \simeq \mu\cdot\gamma_{k+l}`, over the identity on the
+product of Grassmannians. -/
 noncomputable def whitneySumTautologicalHomeomorph :
     TotalSpace ((Fin k → 𝕜) × (Fin l → 𝕜))
       ((Prod.fst *ᵖ (Tautological 𝕜 k a)) ×ᵇ (Prod.snd *ᵖ (Tautological 𝕜 l b))) ≃ₜ

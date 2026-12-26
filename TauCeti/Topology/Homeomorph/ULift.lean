@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The universe-lift homeomorphism
 
@@ -19,7 +21,7 @@ universe u v
 
 variable {T : Type v} [TopologicalSpace T]
 
-/-- The inverse of the universe-lift homeomorphism is the constructor of `ULift`. -/
+/-- The inverse of the universe-lift homeomorphism is the constructor of {name}`ULift`. -/
 @[simp]
 theorem Homeomorph.ulift_symm_apply (t : T) :
     Homeomorph.ulift.{u, v}.symm t = ULift.up t := (rfl)

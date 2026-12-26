@@ -9,30 +9,33 @@ public import Mathlib.Topology.Connected.HausdorffMeasure
 public import TauCeti.Analysis.ConstantSpeed
 import Mathlib.Order.Interval.Set.Union
 
+set_option doc.verso true
+
 /-!
 # Hausdorff measure and the length of curves
 
-A continuous curve on a compact real interval `[a, b]` that is injective on the open interval
-`(a, b)` has variation equal to the one-dimensional Hausdorff measure of its trace. This covers
-injective arcs and simple closed curves, where `γ a = γ b`; the endpoints may also coincide
-with other points of the trace. In particular, finite trace measure is equivalent to bounded
-variation, without any Lipschitz or bounded-variation hypothesis on the parametrization.
-The results include empty and singleton parameter intervals.
+A continuous curve on a compact real interval $`[a, b]` that is injective on the open interval
+$`(a, b)` has variation equal to the one-dimensional Hausdorff measure of its trace. This covers
+injective arcs and simple closed curves, where $`\gamma a = \gamma b`; the endpoints may also
+coincide with other points of the trace. In particular, finite trace measure is equivalent to
+bounded variation, without any Lipschitz or bounded-variation hypothesis on the parametrization. The
+results include empty and singleton parameter intervals.
 
-Both raw Hausdorff measure `μH[1]` and Euclidean-normalized measure `μHE[1]` are supported.
-These results let one compute the length of such a curve from its trace using either convention.
+Both raw Hausdorff measure $`\mu_H^{1}` and Euclidean-normalized measure $`\mu_{HE}^{1}` are
+supported. These results let one compute the length of such a curve from its trace using either
+convention.
 
 For an arbitrary continuous curve, the variation is the Hausdorff integral of the extended
 cardinality of the fibers: the Banach indicatrix formula, which counts repeated traversals. A
 partition argument bounds the variation by the integral. Conversely, along uniform partitions the
 number of subarcs through a point eventually reaches the number of parameters over it, and each
 such count has integral at most the variation, so Fatou's lemma gives the reverse bound. For a
-curve injective on `(a, b)`, almost every fiber over the trace is a single point, which gives the
+curve injective on $`(a, b)`, almost every fiber over the trace is a single point, which gives the
 bound by the trace measure.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, Theorem 2.10.13 (the Banach indicatrix formula for
+* H. Federer, _Geometric Measure Theory_, Theorem 2.10.13 (the Banach indicatrix formula for
   continuous curves).
 -/
 
@@ -47,9 +50,10 @@ variable {X : Type*} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
 variable {γ : ℝ → X} {a b : ℝ}
 
 omit [EMetricSpace X] [MeasurableSpace X] [BorelSpace X] in
-/-- Given a partition of `[a, b]` and a point `y` that is not a value at a partition point, the
-number of partition subarcs through `y` is at most the number of parameters over `y`. Each such
-subarc meets the fiber in its open parameter interval, and these intervals are disjoint. -/
+/-- Given a partition of $`[a, b]` and a point {lean}`y` that is not a value at a partition point,
+the number of partition subarcs through {lean}`y` is at most the number of parameters over
+{lean}`y`. Each such subarc meets the fiber in its open parameter interval, and these intervals are
+disjoint. -/
 private theorem sum_indicator_image_Icc_le_encard {n : ℕ} {u : ℕ → ℝ}
     (hu : StrictMonoOn u (Iic n)) (hus : ∀ i ∈ Iic n, u i ∈ Icc a b) {y : X}
     (hy : y ∉ (fun i ↦ γ (u i)) '' Iic n) :
@@ -88,7 +92,7 @@ private theorem sum_indicator_image_Icc_le_encard {n : ℕ} {u : ℕ → ℝ}
     · exact (hlt i hi j hj h).ne hij
     · exact (hlt j hj i hi h).ne hij.symm
 
-/-- **Banach indicatrix inequality.** The variation of a continuous curve on `[a, b]` is at most
+/-- *Banach indicatrix inequality.* The variation of a continuous curve on $`[a, b]` is at most
 the raw one-dimensional Hausdorff integral of the extended cardinality of its fibers. No
 injectivity or rectifiability hypothesis is needed; repeated traversals are counted by the
 fiber cardinality. -/
@@ -127,7 +131,7 @@ theorem eVariationOn_le_lintegral_encard (hγ : ContinuousOn γ (Icc a b)) :
       · exact fun i hi ↦ measurable_const.indicator (hK i (Finset.mem_range.mp hi))
     _ ≤ _ := lintegral_mono_ae hcount
 
-/-- For a partition `u` of `[u 0, u n]` into intervals with measurable images, the raw
+/-- For a partition {lean}`u` of {lean}`[u 0, u n]` into intervals with measurable images, the raw
 one-dimensional Hausdorff integral of the number of subarcs through each point is at most the
 variation. Each subarc has measure at most its variation, and variation adds over the partition. -/
 private theorem lintegral_sum_indicator_image_Icc_le {n : ℕ} {u : ℕ → ℝ} (hu : Monotone u)
@@ -144,10 +148,10 @@ private theorem lintegral_sum_indicator_image_Icc_le {n : ℕ} {u : ℕ → ℝ}
     _ = _ := eVariationOn.sum' γ hu
 
 omit [EMetricSpace X] [MeasurableSpace X] [BorelSpace X] in
-/-- Let `u` be a partition of `[u 0, u (n + 1)]` whose intervals have length at most `δ`. A finite
-set of parameters over `y` whose distinct points are more than `δ` apart has at most as many points
-as there are subarcs through `y`: each parameter lies in some partition interval, and no interval
-holds two of them. -/
+/-- Let {lean}`u` be a partition of {lean}`[u 0, u (n + 1)]` whose intervals have length at most
+{lean}`δ`. A finite set of parameters over {lean}`y` whose distinct points are more than {lean}`δ`
+apart has at most as many points as there are subarcs through {lean}`y`: each parameter lies in some
+partition interval, and no interval holds two of them. -/
 private theorem card_le_sum_indicator_image_Icc {n : ℕ} {u : ℕ → ℝ} (hu : Monotone u) {δ : ℝ}
     (hmesh : ∀ i, u (i + 1) - u i ≤ δ) {y : X} {F : Finset ℝ}
     (hF : (F : Set ℝ) ⊆ Icc (u 0) (u (n + 1)) ∩ γ ⁻¹' {y})
@@ -177,9 +181,9 @@ private theorem card_le_sum_indicator_image_Icc {n : ℕ} {u : ℕ → ℝ} (hu 
     _ = _ := by simp [Set.indicator_apply, Finset.sum_boole]
 
 omit [EMetricSpace X] [MeasurableSpace X] [BorelSpace X] in
-/-- Along partitions of `[a, b]` into `n + 1` intervals whose meshes tend to zero, the number of
-parameters over `y`, finite or not, is at most the lower limit of the number of subarcs through
-`y`: a finite set of parameters is eventually separated by the mesh. -/
+/-- Along partitions of $`[a, b]` into $`n + 1` intervals whose meshes tend to zero, the number of
+parameters over {lean}`y`, finite or not, is at most the lower limit of the number of subarcs
+through {lean}`y`: a finite set of parameters is eventually separated by the mesh. -/
 private theorem encard_le_liminf_sum_indicator_image_Icc {u : ℕ → ℕ → ℝ}
     (hu : ∀ n, Monotone (u n)) (hu0 : ∀ n, u n 0 = a) (hun : ∀ n, u n (n + 1) = b)
     {δ : ℕ → ℝ} (hmesh : ∀ n i, u n (i + 1) - u n i ≤ δ n) (hδ : Tendsto δ atTop (𝓝 0))
@@ -206,7 +210,7 @@ private theorem encard_le_liminf_sum_indicator_image_Icc {u : ℕ → ℕ → �
     obtain ⟨F, hF, rfl⟩ := hS.exists_subset_card_eq k
     exact le_trans (by exact_mod_cast hk) (hfin F hF)
 
-/-- **Banach indicatrix formula.** The variation of a continuous curve on `[a, b]` is the raw
+/-- *Banach indicatrix formula.* The variation of a continuous curve on $`[a, b]` is the raw
 one-dimensional Hausdorff integral of the extended cardinality of its fibers. No Lipschitz or
 bounded-variation hypothesis is needed: both sides are infinite together. Pauses and repeated
 traversals are allowed, and infinite fibers have infinite multiplicity. -/
@@ -240,7 +244,7 @@ theorem eVariationOn_eq_lintegral_encard (hγ : ContinuousOn γ (Icc a b)) :
     _ ≤ _ := liminf_le_of_frequently_le' <| .of_forall fun n ↦ by
       simpa only [hu0, hun] using lintegral_sum_indicator_image_Icc_le (hu n) (hK n)
 
-/-- The variation of a continuous curve on `[a, b]` that is injective on `(a, b)`, such as an
+/-- The variation of a continuous curve on $`[a, b]` that is injective on $`(a, b)`, such as an
 injective arc or a simple closed curve, is at most the raw one-dimensional Hausdorff measure of
 its trace. No rectifiability hypothesis on the parametrization is needed. -/
 theorem eVariationOn_le_hausdorffMeasure_image (hγ : ContinuousOn γ (Icc a b))
@@ -268,7 +272,7 @@ theorem eVariationOn_le_hausdorffMeasure_image (hγ : ContinuousOn γ (Icc a b))
     _ = μH[1] (γ '' Icc a b) :=
       lintegral_indicator_one (isCompact_Icc.image_of_continuousOn hγ).measurableSet
 
-/-- The variation of a continuous curve on `[a, b]` that is injective on `(a, b)`, such as an
+/-- The variation of a continuous curve on $`[a, b]` that is injective on $`(a, b)`, such as an
 injective arc or a simple closed curve, is at most the Euclidean-normalized one-dimensional
 Hausdorff measure of its trace. This also covers empty and singleton intervals. -/
 theorem eVariationOn_le_euclideanHausdorffMeasure_image (hγ : ContinuousOn γ (Icc a b))
@@ -276,7 +280,7 @@ theorem eVariationOn_le_euclideanHausdorffMeasure_image (hγ : ContinuousOn γ (
   rw [Measure.euclideanHausdorffMeasure_one]
   exact hγ.eVariationOn_le_hausdorffMeasure_image hinj
 
-/-- A continuous curve on `[a, b]` that is injective on `(a, b)`, such as an injective arc or
+/-- A continuous curve on $`[a, b]` that is injective on $`(a, b)`, such as an injective arc or
 a simple closed curve, has variation equal to the raw one-dimensional Hausdorff measure of its
 trace. The equality also holds for infinite length and for empty or singleton intervals. -/
 theorem eVariationOn_eq_hausdorffMeasure_image (hγ : ContinuousOn γ (Icc a b))
@@ -284,7 +288,7 @@ theorem eVariationOn_eq_hausdorffMeasure_image (hγ : ContinuousOn γ (Icc a b))
   le_antisymm (hγ.eVariationOn_le_hausdorffMeasure_image hinj)
     (eVariationOn.hausdorffMeasure_image_le γ (Icc a b))
 
-/-- A continuous curve on `[a, b]` that is injective on `(a, b)`, such as an injective arc or
+/-- A continuous curve on $`[a, b]` that is injective on $`(a, b)`, such as an injective arc or
 a simple closed curve, has variation equal to the Euclidean-normalized one-dimensional
 Hausdorff measure of its trace, including when the length is infinite. -/
 theorem eVariationOn_eq_euclideanHausdorffMeasure_image (hγ : ContinuousOn γ (Icc a b))

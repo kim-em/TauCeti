@@ -6,36 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.ReducedMappingCone.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cofiber of the target inclusion is the suspension
 
-For a based map `f : X → Y` with reduced mapping cone `C_f` and target inclusion `i : Y → C_f`,
-the reduced mapping cone `C_i` is `C_f` with a second cone attached along `Y`. Collapsing that
-second cone gives the based map `C_i → ΣX` extending the collapse `C_f → ΣX`; it is a pointed
-homotopy equivalence. A homotopy inverse `ΣX → C_i` runs the meridian through `x` down the cone
-line of `Y` through `f x` and then up the cone line of `X` through `x`.
+For a based map $`f : X \to Y` with reduced mapping cone $`C_f` and target inclusion
+$`i : Y \to C_f`, the reduced mapping cone $`C_i` is $`C_f` with a second cone attached along $`Y`.
+Collapsing that second cone gives the based map $`C_i \to \Sigma X` extending the collapse
+$`C_f \to \Sigma X`; it is a pointed homotopy equivalence. A homotopy inverse $`\Sigma X \to C_i`
+runs the meridian through $`x` down the cone line of $`Y` through $`f(x)` and then up the cone line
+of $`X` through $`x`.
 
-Under this equivalence the collapse `C_i → ΣY` becomes `Σf` precomposed with the reversal of the
-suspension coordinate. This is the step that continues the sequence `X → Y → C_f` to the Puppe
-sequence `X → Y → C_f → ΣX → ΣY → ⋯`, with the sign carried by the reversal.
+Under this equivalence the collapse $`C_i \to \Sigma Y` becomes $`\Sigma f` precomposed with the
+reversal of the suspension coordinate. This is the step that continues the sequence
+$`X \to Y \to C_f` to the Puppe sequence $`X \to Y \to C_f \to \Sigma X \to \Sigma Y \to \cdots`,
+with the sign carried by the reversal.
 
 ## Main declarations
 
-* `TauCeti.BasedTopologicalSpace.reducedMappingCone.inclConeCollapse`: the map `C_i → ΣX`
-  collapsing the cone on `Y`; it restricts to the collapse of `C_f` along `i`
-  (`inclConeCollapse_comp_incl`).
-* `TauCeti.BasedTopologicalSpace.reducedMappingCone.suspensionToInclCone`: its homotopy inverse.
-* `homotopicRel_inclConeCollapse_comp_suspensionToInclCone` and
-  `homotopicRel_suspensionToInclCone_comp_inclConeCollapse`: the two composites are pointed
-  homotopic to the identities.
-* `homotopicRel_collapse_comp_suspensionToInclCone`: the collapse `C_i → ΣY` precomposed with
-  the inverse is pointed homotopic to `Σf` after reversal.
+* {forward}`TauCeti.BasedTopologicalSpace.reducedMappingCone.inclConeCollapse`: the map
+  $`C_i \to \Sigma X` collapsing the cone on $`Y`; it restricts to the collapse of $`C_f` along $`i`
+  ({forward (full := TauCeti.BasedTopologicalSpace.reducedMappingCone.inclConeCollapse_comp_incl)}`inclConeCollapse_comp_incl`).
+* {forward}`TauCeti.BasedTopologicalSpace.reducedMappingCone.suspensionToInclCone`: its homotopy
+  inverse.
+* {forward (full := TauCeti.BasedTopologicalSpace.reducedMappingCone.homotopicRel_inclConeCollapse_comp_suspensionToInclCone)}`homotopicRel_inclConeCollapse_comp_suspensionToInclCone`
+  and
+  {forward (full := TauCeti.BasedTopologicalSpace.reducedMappingCone.homotopicRel_suspensionToInclCone_comp_inclConeCollapse)}`homotopicRel_suspensionToInclCone_comp_inclConeCollapse`:
+  the two composites are pointed homotopic to the identities.
+* {forward (full := TauCeti.BasedTopologicalSpace.reducedMappingCone.homotopicRel_collapse_comp_suspensionToInclCone)}`homotopicRel_collapse_comp_suspensionToInclCone`:
+  the collapse $`C_i \to \Sigma Y` precomposed with the inverse is pointed homotopic to $`\Sigma f`
+  after reversal.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §4.3, the cofiber sequence `X → Y → C_f → ΣX → ΣY` and the
-  reversal of the suspension coordinate in it.
+* A. Hatcher, _Algebraic Topology_, §4.3, the cofiber sequence
+  $`X \to Y \to C_f \to \Sigma X \to \Sigma Y` and the reversal of the suspension coordinate in it.
 -/
 
 public section
@@ -53,8 +61,8 @@ variable {X Y : BasedTopologicalSpace.{u}} (f : Hom X Y)
 
 /-! ### The collapse of the cone on the target -/
 
-/-- The map `C_i → ΣX`, for the target inclusion `i : Y → C_f`, that collapses the cone on `Y`
-and is the collapse `C_f → ΣX` on `C_f`. -/
+/-- The map $`C_i \to \Sigma X`, for the target inclusion $`i : Y \to C_f`, that collapses the cone
+on {lean}`Y` and is the collapse $`C_f \to \Sigma X` on $`C_f`. -/
 def inclConeCollapse : Hom (reducedMappingCone (incl f)) (reducedSuspension.obj X) :=
   desc (incl f) (collapse f)
     ((ContinuousMap.HomotopyRel.refl _ _).cast rfl
@@ -71,7 +79,7 @@ theorem inclConeCollapse_line (p : I × Y.carrier) :
   rw [inclConeCollapse, desc_line]
   simp
 
-/-- On `C_f`, collapsing the cone on `Y` is the collapse `C_f → ΣX`. -/
+/-- On $`C_f`, collapsing the cone on {lean}`Y` is the collapse $`C_f \to \Sigma X`. -/
 @[simp]
 theorem inclConeCollapse_comp_incl : (inclConeCollapse f).comp (incl (incl f)) = collapse f :=
   DFunLike.ext _ _ fun z ↦ (Hom.comp_apply _ _ z).trans (inclConeCollapse_incl f z)
@@ -117,9 +125,9 @@ private lemma collapse_meridianLine (r : ℝ) (x : X.carrier) :
   · rw [joinedLine_of_nonneg _ _ _ hr, collapse_incl, projIcc_of_le_left _ (neg_nonpos.2 hr)]
     exact (ReducedSuspension.mk_zero _).symm
 
-/-- The homotopy inverse `ΣX → C_i` of `inclConeCollapse`: the meridian through `x` runs down the
-cone line of `Y` through `f x` during the first half and up the cone line of `X` through `x` during
-the second half. -/
+/-- The homotopy inverse $`\Sigma X \to C_i` of {name}`inclConeCollapse`: the meridian through $`x`
+runs down the cone line of {lean}`Y` through $`f(x)` during the first half and up the cone line of
+{lean}`X` through $`x` during the second half. -/
 def suspensionToInclCone : Hom (reducedSuspension.obj X) (reducedMappingCone (incl f)) where
   toContinuousMap := ReducedSuspension.lift
     ((meridianLine f).comp ⟨fun p ↦ (2 * (p.2 : ℝ) - 1, p.1), by fun_prop⟩)
@@ -140,14 +148,16 @@ private lemma suspensionToInclCone_mk (p : X.carrier × I) :
     suspensionToInclCone f (ReducedSuspension.mk p) = meridianLine f (2 * (p.2 : ℝ) - 1, p.1) :=
   ReducedSuspension.lift_mk _ _ _ p
 
-/-- During the first half, the meridian through `x` runs down the cone line of `Y` through `f x`. -/
+/-- During the first half, the meridian through {lean}`x` runs down the cone line of {lean}`Y`
+through {lean}`f x`. -/
 theorem suspensionToInclCone_mk_of_le {s : I} (hs : (s : ℝ) ≤ 1 / 2) (x : X.carrier) :
     suspensionToInclCone f (ReducedSuspension.mk (x, s)) =
       line (incl f) (projIcc 0 1 zero_le_one (1 - 2 * s), f x) := by
   rw [suspensionToInclCone_mk, joinedLine_of_nonpos _ _ _ (by linarith), coneLineHomotopy_apply,
     neg_sub]
 
-/-- During the second half, the meridian through `x` runs up the cone line of `X` through `x`. -/
+/-- During the second half, the meridian through {lean}`x` runs up the cone line of {lean}`X`
+through {lean}`x`. -/
 theorem suspensionToInclCone_mk_of_ge {s : I} (hs : 1 / 2 ≤ (s : ℝ)) (x : X.carrier) :
     suspensionToInclCone f (ReducedSuspension.mk (x, s)) =
       incl (incl f) (line f (projIcc 0 1 zero_le_one (2 * s - 1), x)) := by
@@ -155,8 +165,8 @@ theorem suspensionToInclCone_mk_of_ge {s : I} (hs : 1 / 2 ≤ (s : ℝ)) (x : X.
 
 /-! ### Reparametrizing meridians -/
 
-/-- **The suspension is a homotopy retract of `C_i`.** Collapsing the cone on `Y` after the
-inverse `ΣX → C_i` is pointed homotopic to the identity of `ΣX`. -/
+/-- *The suspension is a homotopy retract of $`C_i`.* Collapsing the cone on {lean}`Y` after the
+inverse $`\Sigma X \to C_i` is pointed homotopic to the identity of $`\Sigma X`. -/
 theorem homotopicRel_inclConeCollapse_comp_suspensionToInclCone :
     ((inclConeCollapse f).comp (suspensionToInclCone f)).toContinuousMap.HomotopicRel
       (ContinuousMap.id _) {(reducedSuspension.obj X).basepoint} := by
@@ -173,8 +183,9 @@ theorem homotopicRel_inclConeCollapse_comp_suspensionToInclCone :
     rw [show 2 * (s : ℝ) - 1 + (1 - s) = s by ring, projIcc_val]
     exact ContinuousMap.id_apply _
 
-/-- **The sign of the Puppe sequence.** The collapse `C_i → ΣY` after the inverse `ΣX → C_i` is
-pointed homotopic to the suspension `Σf` after the reversal of `ΣX`. -/
+/-- *The sign of the Puppe sequence.* The collapse $`C_i \to \Sigma Y` after the inverse
+$`\Sigma X \to C_i` is pointed homotopic to the suspension $`\Sigma f` after the reversal of
+$`\Sigma X`. -/
 theorem homotopicRel_collapse_comp_suspensionToInclCone :
     ((collapse (incl f)).comp (suspensionToInclCone f)).toContinuousMap.HomotopicRel
       ((ReducedSuspension.map f.toContinuousMap f.map_basepoint).comp ReducedSuspension.reverse)
@@ -245,8 +256,8 @@ private lemma inclConeTrack_line (p : I × Y.carrier) (t : I) :
       line (incl f) (projIcc 0 1 zero_le_one (p.1 + t * (1 - p.1)), p.2) := by
   rw [inclConeTrack, desc_line, inclConeTrackLine_apply]
 
-/-- **The other composite is homotopic to the identity of `C_i`.** The inverse `ΣX → C_i` after
-collapsing the cone on `Y` is pointed homotopic to the identity of `C_i`. -/
+/-- *The other composite is homotopic to the identity of $`C_i`.* The inverse $`\Sigma X \to C_i`
+after collapsing the cone on {lean}`Y` is pointed homotopic to the identity of $`C_i`. -/
 theorem homotopicRel_suspensionToInclCone_comp_inclConeCollapse :
     ((suspensionToInclCone f).comp (inclConeCollapse f)).toContinuousMap.HomotopicRel
       (ContinuousMap.id _) {(reducedMappingCone (incl f)).basepoint} := by

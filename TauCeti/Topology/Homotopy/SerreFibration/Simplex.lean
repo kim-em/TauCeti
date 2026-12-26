@@ -10,6 +10,8 @@ public import TauCeti.Topology.Homotopy.SerreFibration.Basic
 import TauCeti.Geometry.Convex.ConvexSpace.Cube
 import TauCeti.Topology.Homotopy.Lifting.Relative
 
+set_option doc.verso true
+
 /-!
 # Lifting a simplex from a prescribed horn
 
@@ -19,10 +21,11 @@ so the relative lifting theorem applies to this pair.
 
 ## References
 
-* J. Lurie, [*Kerodon*, Proposition 3.6.6.5](https://kerodon.net/tag/021V),
-  for the use of the minimum non-apex weight in lifting relative to a horn.
-  The retraction `hornRetraction` and the deformation `hornDeformationRetraction`
-  are from `TauCeti.Geometry.Convex.ConvexSpace.SimplexHorn`.
+* J. Lurie, [_Kerodon_, Proposition 3.6.6.5](https://kerodon.net/tag/021V), for the use of the
+  minimum non-apex weight in lifting relative to a horn. The retraction
+  {name (full := Convexity.StdSimplex.hornRetraction)}`hornRetraction` and the deformation
+  {name (full := Convexity.StdSimplex.hornDeformationRetraction)}`hornDeformationRetraction` are
+  from {module}`TauCeti.Geometry.Convex.ConvexSpace.SimplexHorn`.
 -/
 
 public section

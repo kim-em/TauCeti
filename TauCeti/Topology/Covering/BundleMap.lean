@@ -13,35 +13,41 @@ import TauCeti.Topology.Covering.Homeomorph
 import TauCeti.Topology.Covering.Prod
 import TauCeti.Topology.FiberBundle.Trivialization
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant bundle maps along covering maps
 
-Let `projP : P → B` and `projQ : Q → B` be bundles over a base `B` equipped with right actions of
-`G` and `H`, and let `φ : P → Q` cover the identity of `B` equivariantly along a covering map
-`ρ : G → H` into a topological group `H`. Over the overlap `W` of equivariant trivializations
-`e : Trivialization G projP` and `t : Trivialization H projQ`, reading `φ` in the two
-trivializations conjugates `φ` over `projQ ⁻¹' W` to `(y, g) ↦ (y, c y * ρ g)`, where
-`c : W → H` is the fibre coordinate in `t` of the image of the unit section of `e`. Since
-`(y, h) ↦ (y, c y * h)` is a self-homeomorphism of `W × H` and `Prod.map id ρ` is a covering map,
-`φ` is a covering map over `projQ ⁻¹' W`
-(`IsCoveringMap.isCoveringMapOn_of_equivariant_trivialization`). When such equivariant
-trivializations exist around every point of `Q`, `φ` is a global covering map
-(`IsCoveringMap.of_equivariant_trivialization`).
+Let $`\operatorname{projP} : P \to B` and $`\operatorname{projQ} : Q \to B` be bundles over a base
+$`B` equipped with right actions of $`G` and $`H`, and let $`\varphi : P \to Q` cover the identity
+of $`B` equivariantly along a covering map $`\rho : G \to H` into a topological group $`H`. Over the
+overlap $`W` of equivariant trivializations
+$`e : \operatorname{Trivialization}(G, \operatorname{projP})` and
+$`t : \operatorname{Trivialization}(H, \operatorname{projQ})`, reading $`\varphi` in the two
+trivializations conjugates $`\varphi` over $`\operatorname{projQ}^{-1}(W)` to
+$`(y, g) \mapsto (y, c(y) \cdot \rho(g))`, where $`c : W \to H` is the fibre coordinate in $`t` of
+the image of the unit section of $`e`. Since $`(y, h) \mapsto (y, c(y) \cdot h)` is a
+self-homeomorphism of $`W \times H` and {forward_lean}`Prod.map id ρ` is a covering map, $`\varphi`
+is a covering map over $`\operatorname{projQ}^{-1}(W)`
+({forward}`IsCoveringMap.isCoveringMapOn_of_equivariant_trivialization`). When such equivariant
+trivializations exist around every point of $`Q`, $`\varphi` is a global covering map
+({forward}`IsCoveringMap.of_equivariant_trivialization`).
 
 ## Main results
 
-* `IsCoveringMap.isCoveringMapOn_of_equivariant_trivialization`: an equivariant map between
-  bundles along a covering map `ρ : G → H` is a covering map over the overlap of equivariant
+* {forward}`IsCoveringMap.isCoveringMapOn_of_equivariant_trivialization`: an equivariant map between
+  bundles along a covering map $`\rho : G \to H` is a covering map over the overlap of equivariant
   trivializations.
-* `IsCoveringMap.of_equivariant_trivialization`: an equivariant map between locally equivariantly
-  trivialized bundles along a covering map `ρ : G → H` is a covering map.
+* {forward}`IsCoveringMap.of_equivariant_trivialization`: an equivariant map between locally
+  equivariantly trivialized bundles along a covering map $`\rho : G \to H` is a covering map.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, third edition, Graduate Texts in Mathematics 20, Springer, 1994,
+* D. Husemoller, _Fibre Bundles_, third edition, Graduate Texts in Mathematics 20, Springer, 1994,
   Chapter 4 (morphisms of principal bundles).
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, Part I, §2
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, Part I, §2
   (bundle maps in local trivializations).
 -/
 
@@ -58,9 +64,9 @@ variable {B P Q G H : Type*}
   [SMul Gᵐᵒᵖ P] [SMul Hᵐᵒᵖ Q]
   {projP : P → B} {projQ : Q → B} {φ : P → Q} {ρ : G → H}
 
-/-- Over the overlap of equivariant trivializations `e` and `t`, a map `φ : P → Q` over `B` that
-is equivariant along a covering map `ρ : G → H` is a covering map on `projQ ⁻¹' (e.baseSet ∩
-t.baseSet)`. -/
+/-- Over the overlap of equivariant trivializations {lean}`e` and {lean}`t`, a map
+$`\varphi : P \to Q` over {lean}`B` that is equivariant along a covering map $`\rho : G \to H` is a
+covering map on {lean}`projQ ⁻¹' (e.baseSet ∩ t.baseSet)`. -/
 theorem isCoveringMapOn_of_equivariant_trivialization (hρ : IsCoveringMap ρ)
     (e : Trivialization G projP) (t : Trivialization H projQ)
     (hφ : ContinuousOn φ (projP ⁻¹' (e.baseSet ∩ t.baseSet)))
@@ -113,10 +119,10 @@ theorem isCoveringMapOn_of_equivariant_trivialization (hρ : IsCoveringMap ρ)
   exact (((IsCoveringMap.id.prodMap hρ).homeomorph_comp shift).homeomorph_comp
     hCod.symm).comp_homeomorph hDom
 
-/-- **An equivariant bundle map along a covering map is a covering map.** If `φ : P → Q` covers
-the identity of `B` equivariantly along a covering map `ρ : G → H` into a topological group `H`,
-and around every point of `Q` both bundles admit equivariant local trivializations, then `φ` is a
-covering map. -/
+/-- *An equivariant bundle map along a covering map is a covering map.* If $`\varphi : P \to Q`
+covers the identity of {lean}`B` equivariantly along a covering map $`\rho : G \to H` into a
+topological group {lean}`H`, and around every point of {lean}`Q` both bundles admit equivariant
+local trivializations, then {lean}`φ` is a covering map. -/
 theorem of_equivariant_trivialization (hρ : IsCoveringMap ρ)
     (hφ : Continuous φ)
     (hproj : ∀ p, projQ (φ p) = projP p)

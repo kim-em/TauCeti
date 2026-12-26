@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Data.Set.Card
 public import Mathlib.Topology.DiscreteQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous projections and finite separation for discrete quotients
 
-`DiscreteQuotient.projContinuousMap` bundles the projection onto a discrete quotient as a
+{forward}`DiscreteQuotient.projContinuousMap` bundles the projection onto a discrete quotient as a
 continuous map. For the quotient attached to a locally constant function,
-`LocallyConstant.lift_proj` computes its lift on the image of each point.
+{forward}`LocallyConstant.lift_proj` computes its lift on the image of each point.
 
 On a profinite set, two distinct points are separated by some discrete quotient
-(`DiscreteQuotient.eq_of_forall_proj_eq`). Taking the meet over all pairs, finitely many points are
-separated by a single discrete quotient (`DiscreteQuotient.exists_injOn_proj`). Consequently an
-infinite profinite set has finite discrete quotients with arbitrarily many points
-(`DiscreteQuotient.exists_lt_natCard`).
+({name}`DiscreteQuotient.eq_of_forall_proj_eq`). Taking the meet over all pairs, finitely many
+points are separated by a single discrete quotient ({forward}`DiscreteQuotient.exists_injOn_proj`).
+Consequently an infinite profinite set has finite discrete quotients with arbitrarily many points
+({forward}`DiscreteQuotient.exists_lt_natCard`).
 -/
 
 public section
@@ -32,7 +35,7 @@ variable {X : Type*} [TopologicalSpace X]
 def projContinuousMap (Q : DiscreteQuotient X) : C(X, Q) :=
   ⟨Q.proj, Q.proj_continuous⟩
 
-/-- The bundled quotient projection has underlying function `DiscreteQuotient.proj`. -/
+/-- The bundled quotient projection has underlying function {name}`DiscreteQuotient.proj`. -/
 @[simp]
 theorem coe_projContinuousMap (Q : DiscreteQuotient X) : ⇑Q.projContinuousMap = Q.proj :=
   (rfl)

@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverses of continuous families of equivalences
 
 For a family of equivalences from a compact space to a Hausdorff space, joint continuity of
 forward evaluation implies joint continuity of inverse evaluation. This is the parametric form of
-Mathlib's `Continuous.continuous_symm_of_equiv_compact_to_t2`; in particular it applies to
+Mathlib's {name}`Continuous.continuous_symm_of_equiv_compact_to_t2`; in particular it applies to
 families of homeomorphisms. It allows inverse points to vary continuously without imposing a
 topology on the type of equivalences itself. The proof uses Mathlib's compact-codomain
-closed-graph criterion `continuous_of_isClosed_graph`.
+closed-graph criterion {name}`continuous_of_isClosed_graph`.
 
 The same holds without compactness of the space for families of permutations of a weakly locally
-compact Hausdorff space that are all the identity outside one compact set `K`
-(`TauCeti.continuous_equiv_symm_eval_of_isCompact`). Near a point `y₀`, take a compact
-neighbourhood `C` of `y₀`: an inverse image of a point of `C` lies in `K` or is the point itself,
-so the inverse evaluation maps `P × C` into the compact set `K ∪ C`, where the closed-graph
-criterion applies again. This is the case of compactly supported diffeomorphisms of a noncompact
-manifold.
+compact Hausdorff space that are all the identity outside one compact set $`K`
+({forward}`TauCeti.continuous_equiv_symm_eval_of_isCompact`). Near a point $`y_0`, take a compact
+neighbourhood $`C` of $`y_0`: an inverse image of a point of $`C` lies in $`K` or is the point
+itself, so the inverse evaluation maps $`P \times C` into the compact set $`K \cup C`, where the
+closed-graph criterion applies again. This is the case of compactly supported diffeomorphisms of a
+noncompact manifold.
 -/
 
 public section
@@ -48,10 +51,10 @@ theorem continuous_equiv_symm_eval {P X Y : Type*}
   rw [hgraph]
   exact isClosed_eq (by fun_prop) (by fun_prop)
 
-/-- **Inverse evaluation of compactly supported permutations.** Let `e p` be a family of
-permutations of a weakly locally compact Hausdorff space `X`, each equal to the identity outside
-one compact set `K`. If forward evaluation is jointly continuous, so is inverse evaluation. The
-parameter space is arbitrary. -/
+/-- *Inverse evaluation of compactly supported permutations.* Let $`e(p)` be a family of
+permutations of a weakly locally compact Hausdorff space {lean}`X`, each equal to the identity
+outside one compact set {lean}`K`. If forward evaluation is jointly continuous, so is inverse
+evaluation. The parameter space is arbitrary. -/
 theorem continuous_equiv_symm_eval_of_isCompact {P X : Type*} [TopologicalSpace P]
     [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X] (e : P → X ≃ X) {K : Set X}
     (hK : IsCompact K) (hKe : ∀ p, ∀ x ∉ K, e p x = x)

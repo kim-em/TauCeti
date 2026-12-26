@@ -15,24 +15,35 @@ import TauCeti.Topology.FiberBundle.Pullback
 import TauCeti.Topology.Instances.Matrix
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal tautological bundle over the infinite Grassmannian
 
-For a field `𝕜` and `k : ℕ`, `TauCeti.infiniteGrassmannian.Tautological 𝕜 k` is the universal
-rank-`k` bundle over `TauCeti.infiniteGrassmannian 𝕜 k` whose pullbacks classify rank-`k` vector
-bundles (`TauCeti.Topology.Grassmannian.Infinite.Classification`). Each plane carries the canonical
-`𝕜`-module topology, and the total space embeds into `infiniteGrassmannian 𝕜 k × (ℕ → 𝕜)`
-(`isEmbedding_totalSpaceEmbed`, `continuous_totalSpace_iff`). Over
-`[IsTopologicalDivisionRing 𝕜] [T1Space 𝕜]` it is a rank-`k` `FiberBundle` over the
-coordinate-minor charts `chartDomain u` (`u : Fin k ↪ ℕ`), functorial under ambient injections
-(`mapTautologicalHomeomorph`); over `[NontriviallyNormedField 𝕜]` it is a `VectorBundle`, and over
-`[RCLike 𝕜]` its pullback along finite-stage inclusions agrees with the finite Grassmannian bundle
-(`finiteGrassmannian.toInfiniteTautologicalHomeomorph`).
+For a field $`\mathbb{k}` and $`k : \mathbb{N}`,
+{forward}`TauCeti.infiniteGrassmannian.Tautological` of $`\mathbb{k}` and $`k` is the universal
+rank-$`k` bundle over {name}`TauCeti.infiniteGrassmannian` of $`\mathbb{k}` and $`k` whose
+pullbacks classify rank-$`k` vector bundles
+({module -checked}`TauCeti.Topology.Grassmannian.Infinite.Classification`).
+Each plane carries the canonical $`\mathbb{k}`-module topology, and the total space embeds into
+$`\operatorname{infiniteGrassmannian}(\mathbb{k}, k) \times (\mathbb{N} \to \mathbb{k})`
+({forward (full := TauCeti.infiniteGrassmannian.isEmbedding_totalSpaceEmbed)}`isEmbedding_totalSpaceEmbed`,
+{forward (full := TauCeti.infiniteGrassmannian.continuous_totalSpace_iff)}`continuous_totalSpace_iff`).
+When $`\mathbb{k}` is an {name}`IsTopologicalDivisionRing` and a {name}`T1Space`, it is a
+rank-$`k` {name}`FiberBundle` over the coordinate-minor charts
+{name (full := TauCeti.infiniteGrassmannian.chartDomain)}`chartDomain` $`u`
+({forward_lean}`u : Fin k ↪ ℕ`), functorial under ambient injections
+({forward (full := TauCeti.infiniteGrassmannian.mapTautologicalHomeomorph)}`mapTautologicalHomeomorph`);
+over {forward_lean}`[NontriviallyNormedField 𝕜]` it is a {name}`VectorBundle`, and over
+{forward_lean}`[RCLike 𝕜]` its pullback along finite-stage inclusions agrees with the finite
+Grassmannian bundle
+({forward (full := TauCeti.finiteGrassmannian.toInfiniteTautologicalHomeomorph)}`finiteGrassmannian.toInfiniteTautologicalHomeomorph`).
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §5; A. Hatcher, *Vector Bundles*, §1.2.
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §5; A. Hatcher, _Vector Bundles_, §1.2.
 -/
 
 public noncomputable section
@@ -46,11 +57,12 @@ open finiteGrassmannian
 
 section TautologicalFiber
 variable (𝕜 : Type*) [Field 𝕜] (k : ℕ)
-/-- The **universal tautological bundle** `γ^k(𝕜^∞)` over `infiniteGrassmannian 𝕜 k`. -/
+/-- The *universal tautological bundle* $`\gamma^k(\mathbb{k}^{\infty})` over
+{lean}`infiniteGrassmannian 𝕜 k`. -/
 @[ext] structure Tautological (W : infiniteGrassmannian 𝕜 k) where
-  /-- The underlying ambient coordinate vector in `ℕ →₀ 𝕜`. -/
+  /-- The underlying ambient coordinate vector in {lean}`ℕ →₀ 𝕜`. -/
   val : ℕ →₀ 𝕜
-  /-- Membership of the vector in the subspace `W`. -/
+  /-- Membership of the vector in the subspace {lean}`W`. -/
   property : val ∈ W.val
 
 section Algebraic
@@ -80,18 +92,19 @@ instance : AddCommGroup (Tautological 𝕜 k W) :=
 instance : Module 𝕜 (Tautological 𝕜 k W) :=
   (Tautological.val_injective W).module 𝕜
     { toFun := Tautological.val, map_zero' := rfl, map_add' := fun _ _ ↦ rfl } fun _ _ ↦ rfl
-/-- The canonical linear inclusion of the tautological fibre over `W` into `ℕ →₀ 𝕜`. -/
+/-- The canonical linear inclusion of the tautological fibre over {lean}`W` into {lean}`ℕ →₀ 𝕜`. -/
 def Tautological.subtype : Tautological 𝕜 k W →ₗ[𝕜] (ℕ →₀ 𝕜) :=
   { toFun := Tautological.val, map_add' := fun _ _ ↦ rfl, map_smul' := fun _ _ ↦ rfl }
 @[simp] theorem Tautological.subtype_apply (v : Tautological 𝕜 k W) :
     Tautological.subtype W v = v.val := (rfl)
 theorem Tautological.subtype_injective : Injective (Tautological.subtype W) :=
   Tautological.val_injective W
-/-- The image of `Tautological.subtype W` is the underlying submodule `W.1`. -/
+/-- The image of {lean}`Tautological.subtype W` is the underlying submodule {lean}`W.1`. -/
 @[simp] theorem Tautological.range_subtype : LinearMap.range (Tautological.subtype W) = W.val :=
   le_antisymm (by rintro _ ⟨v, rfl⟩; exact v.property) fun w hw ↦ ⟨⟨w, hw⟩, rfl⟩
 variable (𝕜 k) in
-/-- The tautological fibre over `W` identified `𝕜`-linearly with the submodule `W.1`. -/
+/-- The tautological fibre over {lean}`W` identified {lean}`𝕜`-linearly with the submodule
+{lean}`W.1`. -/
 def tautologicalEquiv (W : infiniteGrassmannian 𝕜 k) : Tautological 𝕜 k W ≃ₗ[𝕜] W.val :=
   { toFun := fun v ↦ ⟨v.val, v.property⟩, invFun := fun v ↦ ⟨v.val, v.property⟩,
     map_add' := fun _ _ ↦ rfl, map_smul' := fun _ _ ↦ rfl,
@@ -109,7 +122,7 @@ end Algebraic
 
 section FiberTopology
 variable {𝕜 k} [TopologicalSpace 𝕜] (W : infiniteGrassmannian 𝕜 k)
-/-- Each fibre of `Tautological 𝕜 k` carries its canonical `𝕜`-module topology. -/
+/-- Each fibre of {lean}`Tautological 𝕜 k` carries its canonical {lean}`𝕜`-module topology. -/
 instance : TopologicalSpace (Tautological 𝕜 k W) := moduleTopology 𝕜 (Tautological 𝕜 k W)
 instance : IsModuleTopology 𝕜 (Tautological 𝕜 k W) := ⟨rfl⟩
 instance : IsTopologicalAddGroup (Tautological 𝕜 k W) :=
@@ -123,7 +136,8 @@ end TautologicalFiber
 
 section CoordProj
 variable {𝕜 : Type*} [Semiring 𝕜] {k : ℕ}
-/-- Projection of `ℕ →₀ 𝕜` onto the `k` coordinates selected by `u : Fin k ↪ ℕ`. -/
+/-- Projection of {lean}`ℕ →₀ 𝕜` onto the {lean}`k` coordinates selected by {lean}`u : Fin k ↪ ℕ`.
+-/
 def coordProj (u : Fin k ↪ ℕ) : (ℕ →₀ 𝕜) →ₗ[𝕜] (Fin k → 𝕜) := LinearMap.pi fun i ↦
     FunLike.evalLinearMap 𝕜 (ℕ →₀ 𝕜) (u i)
 @[simp] theorem coordProj_apply (u : Fin k ↪ ℕ) (v : ℕ →₀ 𝕜) (i : Fin k) :
@@ -132,12 +146,13 @@ end CoordProj
 
 section ChartAlgebra
 variable {𝕜 : Type*} [Field 𝕜] {k : ℕ}
-/-- Restriction of the `u`-coordinate projection to the tautological fibre over `W`. -/
+/-- Restriction of the {lean}`u`-coordinate projection to the tautological fibre over {lean}`W`. -/
 def chartLinearMap (u : Fin k ↪ ℕ) (W : infiniteGrassmannian 𝕜 k) :
     Tautological 𝕜 k W →ₗ[𝕜] (Fin k → 𝕜) := (coordProj u).comp (Tautological.subtype W)
 @[simp] theorem chartLinearMap_apply (u : Fin k ↪ ℕ) (W : infiniteGrassmannian 𝕜 k)
     (v : Tautological 𝕜 k W) (i : Fin k) : chartLinearMap u W v i = v.val (u i) := (rfl)
-/-- The chart domain for `u : Fin k ↪ ℕ`: `k`-planes projecting bijectively onto `u`. -/
+/-- The chart domain for {lean}`u : Fin k ↪ ℕ`: {lean}`k`-planes projecting bijectively onto
+{lean}`u`. -/
 def chartDomain (u : Fin k ↪ ℕ) : Set (infiniteGrassmannian 𝕜 k) :=
   {W | Bijective (chartLinearMap u W)}
 @[simp] theorem mem_chartDomain_iff {u : Fin k ↪ ℕ} {W : infiniteGrassmannian 𝕜 k} :
@@ -174,7 +189,9 @@ private theorem toInfinite_frameSpan_mem_chartDomain_iff (u : Fin k ↪ ℕ) {n 
   rw [mem_chartDomain_iff_injective, ← Matrix.mulVec_injective_iff_isUnit, ← hcomp]
   exact ⟨fun h ↦ h.comp (stageFrameBasis f).equivFun.symm.injective, fun h _ _ hxy ↦
     (stageFrameBasis f).equivFun.injective (h (by simpa [comp_apply] using hxy))⟩
-/-- Every `k`-plane in `ℕ →₀ 𝕜` lies in `chartDomain u` for some `u : Fin k ↪ ℕ`. -/
+/-- Every {lean}`k`-plane in {lean}`ℕ →₀ 𝕜` lies in
+{name (full := TauCeti.infiniteGrassmannian.chartDomain)}`chartDomain` $`u` for some
+{forward_lean}`u : Fin k ↪ ℕ`. -/
 theorem exists_mem_chartDomain (W : infiniteGrassmannian 𝕜 k) :
     ∃ u : Fin k ↪ ℕ, W ∈ chartDomain u := by
   obtain ⟨n, V, rfl⟩ := exists_toInfinite_eq W; obtain ⟨f, rfl⟩ := frameSpan_surjective V
@@ -185,13 +202,14 @@ theorem exists_mem_chartDomain (W : infiniteGrassmannian 𝕜 k) :
   have hmat : frameCoordMatrix u f = ((Matrix.of f.val).submatrix id e)ᵀ := by
     ext j i; simp [frameCoordMatrix, u, coordinateInclusion_apply_val]
   rwa [hmat, Matrix.det_transpose]
-/-- A chosen coordinate chart index `u : Fin k ↪ ℕ` whose domain contains `W`. -/
+/-- A chosen coordinate chart index {forward_lean}`u : Fin k ↪ ℕ` whose domain contains {lean}`W`.
+-/
 def chartIndex (W : infiniteGrassmannian 𝕜 k) : Fin k ↪ ℕ := (exists_mem_chartDomain W).choose
-/-- Every point `W` lies in the chart domain of `chartIndex W`. -/
+/-- Every point {lean}`W` lies in the chart domain of {lean}`chartIndex W`. -/
 theorem mem_chartDomain_chartIndex (W : infiniteGrassmannian 𝕜 k) :
     W ∈ chartDomain (chartIndex W) := (exists_mem_chartDomain W).choose_spec
-/-- Canonical embedding of `TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k)` into
-`infiniteGrassmannian 𝕜 k × (ℕ → 𝕜)`. -/
+/-- Canonical embedding of {lean}`TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k)` into
+{lean}`infiniteGrassmannian 𝕜 k × (ℕ → 𝕜)`. -/
 def totalSpaceEmbed (p : TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k)) :
     infiniteGrassmannian 𝕜 k × (ℕ → 𝕜) := (p.proj, fun m ↦ p.snd.val m)
 @[simp] theorem totalSpaceEmbed_fst (p : TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k)) :
@@ -208,26 +226,30 @@ end ChartAlgebra
 section TotalSpaceTopology
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] {k : ℕ}
 variable (𝕜 k) in
-/-- The total space of `Tautological 𝕜 k` carries the topology induced by `totalSpaceEmbed`. -/
+/-- The total space of {lean}`Tautological 𝕜 k` carries the topology induced by
+{name}`totalSpaceEmbed`. -/
 instance : TopologicalSpace (TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k)) :=
   TopologicalSpace.induced totalSpaceEmbed inferInstance
-/-- `totalSpaceEmbed` is a topological embedding into `infiniteGrassmannian 𝕜 k × (ℕ → 𝕜)`. -/
+/-- {name}`totalSpaceEmbed` is a topological embedding into
+{lean}`infiniteGrassmannian 𝕜 k × (ℕ → 𝕜)`. -/
 theorem isEmbedding_totalSpaceEmbed :
     IsEmbedding (totalSpaceEmbed : TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k) → _) :=
   ⟨⟨rfl⟩, totalSpaceEmbed_injective⟩
-/-- A map into `TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k)` is continuous iff its base map and all
-ambient coordinates `m : ℕ` are continuous. -/
+/-- A map into {lean}`TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k)` is continuous iff its base map and
+all ambient coordinates $`m : \mathbb{N}` are continuous. -/
 theorem continuous_totalSpace_iff {Z : Type*} [TopologicalSpace Z]
     {f : Z → TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k)} :
     Continuous f ↔ Continuous (fun z ↦ (f z).proj) ∧ ∀ m : ℕ, Continuous fun z ↦ (f z).snd.val m
         := by
   rw [isEmbedding_totalSpaceEmbed.isInducing.continuous_iff]
   simp only [comp_def, totalSpaceEmbed, continuous_prodMk, continuous_pi_iff]
-/-- Evaluating coordinate `m : ℕ` is continuous on the total space of `Tautological 𝕜 k`. -/
+/-- Evaluating coordinate $`m : \mathbb{N}` is continuous on the total space of
+{lean}`Tautological 𝕜 k`. -/
 @[fun_prop] theorem continuous_evalCoord (m : ℕ) :
     Continuous fun p : TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k) ↦ p.snd.val m :=
   (continuous_totalSpace_iff.1 continuous_id).2 m
-/-- An injective linear endomorphism `φ` of `ℕ →₀ 𝕜` acts fibrewise on `Tautological 𝕜 k`. -/
+/-- An injective linear endomorphism {lean}`φ` of {lean}`ℕ →₀ 𝕜` acts fibrewise on
+{lean}`Tautological 𝕜 k`. -/
 def mapTautologicalEquiv (φ : (ℕ →₀ 𝕜) →ₗ[𝕜] (ℕ →₀ 𝕜)) (hφ : Injective φ)
     (W : infiniteGrassmannian 𝕜 k) : Tautological 𝕜 k W ≃L[𝕜] Tautological 𝕜 k (map φ hφ W) :=
   ((tautologicalEquiv 𝕜 k W).trans <| (Submodule.equivMapOfInjective φ hφ W.val).trans <|
@@ -242,7 +264,9 @@ section ChartEquiv
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalSemiring 𝕜] {k : ℕ}
 section Maps
 variable (u : Fin k ↪ ℕ) {W : infiniteGrassmannian 𝕜 k} (hW : W ∈ chartDomain u)
-/-- Continuous linear equivalence `Tautological 𝕜 k W ≃L[𝕜] (Fin k → 𝕜)` over `chartDomain u`. -/
+/-- Continuous linear equivalence {lean}`Tautological 𝕜 k W ≃L[𝕜] (Fin k → 𝕜)` over
+{name (full := TauCeti.infiniteGrassmannian.chartDomain)}`chartDomain` $`u`.
+-/
 def chartEquiv : Tautological 𝕜 k W ≃L[𝕜] (Fin k → 𝕜) :=
   (LinearEquiv.ofBijective (chartLinearMap u W) hW).toContinuousLinearEquivOfIsModuleTopology
 @[simp] theorem chartEquiv_apply (v : Tautological 𝕜 k W) :
@@ -267,7 +291,8 @@ private theorem chartEquiv_symm_stageFrameBasis (u : Fin k ↪ ℕ) {n : ℕ}
   have hu := (toInfinite_frameSpan_mem_chartDomain_iff u f).1 hf; apply hf.1
   rw [chartLinearMap_chartEquiv_symm, chartLinearMap_stageFrameBasis_symm, Matrix.mulVec_mulVec,
     Matrix.mul_nonsing_inv _ ((Matrix.isUnit_iff_isUnit_det _).1 hu), Matrix.one_mulVec]
-/-- Inclusion of a fibre `Tautological 𝕜 k W` into the total space is a topological inducing map. -/
+/-- Inclusion of a fibre {lean}`Tautological 𝕜 k W` into the total space is a topological inducing
+map. -/
 theorem isInducing_totalSpaceMk (W : infiniteGrassmannian 𝕜 k) :
     IsInducing
       (TotalSpace.mk W : Tautological 𝕜 k W → TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k)) := by
@@ -295,7 +320,9 @@ private def chartSymm (u : Fin k ↪ ℕ) (W : infiniteGrassmannian 𝕜 k) (v :
     Tautological 𝕜 k W := if hW : W ∈ chartDomain u then (chartEquiv u hW).symm v else 0
 end ChartEquiv
 
-/-- Every coordinate-projection chart domain `chartDomain u` is open in `infiniteGrassmannian`. -/
+/-- Every coordinate-projection chart domain
+{name (full := TauCeti.infiniteGrassmannian.chartDomain)}`chartDomain` $`u` is open in
+{name}`infiniteGrassmannian`. -/
 theorem isOpen_chartDomain {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
     [T1Space 𝕜] {k : ℕ} (u : Fin k ↪ ℕ) : IsOpen (chartDomain (𝕜 := 𝕜) u) := by
   refine isOpen_iff.2 fun n ↦ isQuotientMap_frameSpan.isOpen_preimage.1 ?_
@@ -349,7 +376,9 @@ end ChartCompCont
 
 section Triv
 variable (u : Fin k ↪ ℕ)
-/-- The local trivialization of `Tautological 𝕜 k` over `chartDomain u` (`u : Fin k ↪ ℕ`). -/
+/-- The local trivialization of {lean}`Tautological 𝕜 k` over
+{name (full := TauCeti.infiniteGrassmannian.chartDomain)}`chartDomain` $`u` ({lean}`u : Fin k ↪ ℕ`).
+-/
 def trivialization : Trivialization (Fin k → 𝕜) (π (Fin k → 𝕜) (Tautological 𝕜 k)) where
   toFun p := (p.proj, chartLinearMap u p.proj p.snd)
   invFun q := ⟨q.1, chartSymm u q.1 q.2⟩
@@ -392,8 +421,10 @@ instance isLinear_trivialization : (trivialization (𝕜 := 𝕜) u).IsLinear �
 end Triv
 
 variable (𝕜 k) in
-/-- The rank-`k` fiber-bundle structure on `Tautological 𝕜 k` given by the coordinate-projection
-trivializations `trivialization u` over `chartDomain u` (`u : Fin k ↪ ℕ`). -/
+/-- The rank-{lean}`k` fiber-bundle structure on {lean}`Tautological 𝕜 k` given by the
+coordinate-projection trivializations {name}`trivialization` $`u` over
+{name (full := TauCeti.infiniteGrassmannian.chartDomain)}`chartDomain` $`u`
+({forward_lean}`u : Fin k ↪ ℕ`). -/
 instance : FiberBundle (Fin k → 𝕜) (Tautological 𝕜 k) where
   totalSpaceMk_isInducing' := isInducing_totalSpaceMk
   trivializationAtlas' := range (trivialization (𝕜 := 𝕜) (k := k))
@@ -401,9 +432,11 @@ instance : FiberBundle (Fin k → 𝕜) (Tautological 𝕜 k) where
   mem_baseSet_trivializationAt' W :=
     (trivialization_baseSet (𝕜 := 𝕜) _).symm ▸ mem_chartDomain_chartIndex W
   trivialization_mem_atlas' W := ⟨chartIndex W, rfl⟩
-/-- Every `trivialization u` belongs to the trivialization atlas of `Tautological 𝕜 k`. -/
+/-- Every {lean}`trivialization (𝕜 := 𝕜) u` belongs to the trivialization atlas of
+{lean}`Tautological 𝕜 k`. -/
 instance (u : Fin k ↪ ℕ) : MemTrivializationAtlas (trivialization (𝕜 := 𝕜) u) := ⟨⟨u, rfl⟩⟩
-/-- The trivialization atlas of `Tautological 𝕜 k` is `range trivialization`. -/
+/-- The trivialization atlas of {lean}`Tautological 𝕜 k` is
+{lean}`range (trivialization (𝕜 := 𝕜) (k := k))`. -/
 theorem trivializationAtlas_tautological :
     FiberBundle.trivializationAtlas (Fin k → 𝕜) (Tautological 𝕜 k) =
       range (trivialization (𝕜 := 𝕜) (k := k)) := (rfl)
@@ -411,13 +444,13 @@ theorem mem_trivializationAtlas_tautological_iff
     {e : Trivialization (Fin k → 𝕜) (π (Fin k → 𝕜) (Tautological 𝕜 k))} :
     e ∈ FiberBundle.trivializationAtlas (Fin k → 𝕜) (Tautological 𝕜 k) ↔
       ∃ u : Fin k ↪ ℕ, trivialization u = e := Iff.rfl
-/-- The preferred local trivialization of `Tautological 𝕜 k` at `W` is
-`trivialization (chartIndex W)`. -/
+/-- The preferred local trivialization of {lean}`Tautological 𝕜 k` at {lean}`W` is
+{name}`trivialization` of {lean}`chartIndex W`. -/
 @[simp] theorem trivializationAt_tautological (W : infiniteGrassmannian 𝕜 k) :
     trivializationAt (Fin k → 𝕜) (Tautological 𝕜 k) W = trivialization (chartIndex W) := (rfl)
 
-/-- Every linear map `ψ : (ℕ →₀ 𝕜) →ₗ[𝕜] F` into a topological `𝕜`-module is continuous on the
-total space of `Tautological 𝕜 k`. -/
+/-- Every linear map {lean}`ψ : (ℕ →₀ 𝕜) →ₗ[𝕜] F` into a topological {lean}`𝕜`-module is continuous
+on the total space of {lean}`Tautological 𝕜 k`. -/
 theorem continuous_linearMap_totalSpace {F : Type*} [AddCommMonoid F] [Module 𝕜 F]
     [TopologicalSpace F] [ContinuousAdd F] [ContinuousSMul 𝕜 F] (ψ : (ℕ →₀ 𝕜) →ₗ[𝕜] F) :
     Continuous fun p : TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k) ↦ ψ p.snd.val := by
@@ -435,7 +468,8 @@ theorem continuous_linearMap_totalSpace {F : Type*} [AddCommMonoid F] [Module �
 
 section MapHomeo
 variable (φ : (ℕ →₀ 𝕜) →ₗ[𝕜] (ℕ →₀ 𝕜)) (hφ : Injective φ)
-/-- `Tautological 𝕜 k` is bundle-homeomorphic to its pullback along `mapContinuousMap φ hφ`. -/
+/-- {lean}`Tautological 𝕜 k` is bundle-homeomorphic to its pullback along
+{lean}`mapContinuousMap φ hφ`. -/
 def mapTautologicalHomeomorph : TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k) ≃ₜ
     TotalSpace (Fin k → 𝕜) ((mapContinuousMap (k := k) φ hφ : _ → _) *ᵖ (Tautological 𝕜 k)) where
   toFun p := TotalSpace.mk' (Fin k → 𝕜) p.proj (mapTautologicalEquiv φ hφ p.proj p.snd)
@@ -487,8 +521,8 @@ private theorem continuousOn_coordChangeL_trivialization (u u' : Fin k ↪ ℕ) 
   conv_lhs => rw [hv, map_sum]
   exact Finset.sum_congr rfl fun r _ ↦ map_smul _ (v r) (Pi.single r 1)
 variable (𝕜 k) in
-/-- The rank-`k` `𝕜`-vector-bundle structure on `Tautological 𝕜 k` over a nontrivially normed
-field `𝕜`. -/
+/-- The rank-{lean}`k` {lean}`𝕜`-vector-bundle structure on {lean}`Tautological 𝕜 k` over a
+nontrivially normed field {lean}`𝕜`. -/
 instance : VectorBundle 𝕜 (Fin k → 𝕜) (Tautological 𝕜 k) where
   trivialization_linear' := by rintro _ ⟨u, rfl⟩; exact isLinear_trivialization u
   continuousOn_coordChange' := by
@@ -498,8 +532,8 @@ end infiniteGrassmannian
 
 namespace finiteGrassmannian
 variable {𝕜 : Type*} [RCLike 𝕜] {k n : ℕ}
-/-- Over `RCLike 𝕜`, coordinate inclusion identifies `Tautological 𝕜 k n V` with
-`infiniteGrassmannian.Tautological 𝕜 k V.toInfinite`. -/
+/-- Over {lean}`RCLike 𝕜`, coordinate inclusion identifies {lean}`Tautological 𝕜 k n V` with
+{lean}`infiniteGrassmannian.Tautological 𝕜 k V.toInfinite`. -/
 def toInfiniteTautologicalEquiv (V : finiteGrassmannian 𝕜 k n) :
     Tautological 𝕜 k n V ≃L[𝕜] infiniteGrassmannian.Tautological 𝕜 k V.toInfinite :=
   ((tautologicalEquiv 𝕜 k n V).trans <|
@@ -518,8 +552,9 @@ def toInfiniteTautologicalEquiv (V : finiteGrassmannian 𝕜 k n) :
   rw [ContinuousLinearEquiv.apply_symm_apply] at h
   exact WithLp.ofLp_injective 2 (funext fun i ↦ by simp [h, coordinateInclusion_apply_val])
 variable (𝕜 k n) in
-/-- Over `RCLike 𝕜`, `finiteGrassmannian.Tautological 𝕜 k n` is bundle-homeomorphic to the pullback
-of `infiniteGrassmannian.Tautological 𝕜 k` along `toInfiniteContinuousMap`. -/
+/-- Over {lean}`RCLike 𝕜`, {lean}`finiteGrassmannian.Tautological 𝕜 k n` is bundle-homeomorphic to
+the pullback of {lean}`infiniteGrassmannian.Tautological 𝕜 k` along {name}`toInfiniteContinuousMap`.
+-/
 def toInfiniteTautologicalHomeomorph : TotalSpace (Fin k → 𝕜) (Tautological 𝕜 k n) ≃ₜ
     TotalSpace (Fin k → 𝕜) ((toInfiniteContinuousMap (𝕜 := 𝕜) (k := k) (n := n) : _ → _) *ᵖ
       (infiniteGrassmannian.Tautological 𝕜 k)) :=

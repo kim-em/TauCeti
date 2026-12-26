@@ -12,53 +12,57 @@ public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
 public import TauCeti.Analysis.Matrix.EuclideanLin
 public import TauCeti.Topology.Grassmannian.Basic
 import TauCeti.LinearAlgebra.Matrix.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal frames and compactness of finite Grassmannians
 
-For `𝕜 = ℝ` or `ℂ` (more generally `RCLike 𝕜`), a frame `f : Fin r → Fin N → 𝕜` is orthonormal
-when its vectors are orthonormal for the standard inner product, read through the native
-coordinate transport `WithLp.toLp 2 : (Fin N → 𝕜) → EuclideanSpace 𝕜 (Fin N)`. Orthonormal
-frames form the subspace `TauCeti.finiteOrthonormalFrame 𝕜 r N` of `Fin r → Fin N → 𝕜`; it is
-closed and bounded, hence compact.
+For $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` (more generally {forward_lean}`RCLike 𝕜`), a frame
+{forward_lean}`(f : Fin r → Fin N → 𝕜)` is orthonormal when its vectors are orthonormal for the
+standard inner product, read through the native coordinate transport
+{forward_lean}`(WithLp.toLp 2 : (Fin N → 𝕜) → EuclideanSpace 𝕜 (Fin N))`. Orthonormal frames form
+the subspace {forward}`TauCeti.finiteOrthonormalFrame` applied to 𝕜, $`r` and $`N` of
+{forward_lean}`Fin r → Fin N → 𝕜`; it is closed and bounded, hence compact.
 
-Every orthonormal frame is a frame (`TauCeti.finiteOrthonormalFrame.toFullRankFrame`), so its
-vectors are nonzero, the two vectors of an orthonormal two-frame are linearly independent
-(`TauCeti.finiteOrthonormalFrame.linearIndependent_val_pair`), and those of an orthonormal two-frame
-of `𝕜³` have nonzero cross product (`TauCeti.finiteOrthonormalFrame.crossProduct_ne_zero`). In the
-other direction, Mathlib's normalized Gram-Schmidt process `InnerProductSpace.gramSchmidtNormed`
-turns a frame into an orthonormal frame with the same span
-(`TauCeti.finiteFullRankFrame.orthonormalize`). It is continuous and fixes orthonormal frames,
-so the orthonormal frames are a retract of all frames. Consequently the span map restricted to
-orthonormal frames is again a quotient map onto the finite Grassmannian
-(`TauCeti.finiteGrassmannian.isQuotientMap_frameSpan_toFullRankFrame`), and the finite
-Grassmannian is compact.
+Every orthonormal frame is a frame ({forward}`TauCeti.finiteOrthonormalFrame.toFullRankFrame`), so
+its vectors are nonzero, the two vectors of an orthonormal two-frame are linearly independent
+({forward}`TauCeti.finiteOrthonormalFrame.linearIndependent_val_pair`), and those of an orthonormal
+two-frame of $`\mathbb{k}^3` have nonzero cross product
+({forward}`TauCeti.finiteOrthonormalFrame.crossProduct_ne_zero`). In the other direction, Mathlib's
+normalized Gram-Schmidt process {name}`InnerProductSpace.gramSchmidtNormed` turns a frame into an
+orthonormal frame with the same span ({forward}`TauCeti.finiteFullRankFrame.orthonormalize`). It is
+continuous and fixes orthonormal frames, so the orthonormal frames are a retract of all frames.
+Consequently the span map restricted to orthonormal frames is again a quotient map onto the finite
+Grassmannian ({forward}`TauCeti.finiteGrassmannian.isQuotientMap_frameSpan_toFullRankFrame`), and
+the finite Grassmannian is compact.
 
-The unitary group `Matrix.unitaryGroup (Fin r) 𝕜` acts on orthonormal frames by left
-multiplication of the matrix of row vectors, restricting the action of `GL (Fin r) 𝕜` on frames.
-Two orthonormal frames span the same subspace exactly when they lie in the same unitary orbit,
-because a change of basis between orthonormal families is unitary
-(`Orthonormal.orthonormal_sum_smul_iff`). Hence the finite Grassmannian is homeomorphic to the
-orbit space of orthonormal frames under the unitary group
-(`TauCeti.finiteGrassmannian.unitaryOrbitHomeomorph`); for `𝕜 = ℝ` this is the orthogonal group.
-The special unitary group, the special orthogonal group when `𝕜 = ℝ`, acts through its inclusion
-into the unitary group.
+The unitary group {name}`Matrix.unitaryGroup` of {forward_lean}`Fin r` over 𝕜 acts on orthonormal
+frames by left multiplication of the matrix of row vectors, restricting the action of
+$`\operatorname{GL}(\operatorname{Fin}(r), \mathbb{k})` on frames. Two orthonormal frames span the
+same subspace exactly when they lie in the same unitary orbit, because a change of basis between
+orthonormal families is unitary ({name}`Orthonormal.orthonormal_sum_smul_iff`). Hence the finite
+Grassmannian is homeomorphic to the orbit space of orthonormal frames under the unitary group
+({forward}`TauCeti.finiteGrassmannian.unitaryOrbitHomeomorph`); for $`\mathbb{k} = \mathbb{R}` this
+is the orthogonal group. The special unitary group, the special orthogonal group when
+$`\mathbb{k} = \mathbb{R}`, acts through its inclusion into the unitary group.
 
-The unitary group `Matrix.unitaryGroup (Fin N) 𝕜` of the ambient space also acts on orthonormal
+The unitary group $`\operatorname{U}(N, \mathbb{k})` of the ambient space also acts on orthonormal
 frames, by applying a matrix to each vector of the frame
-(`TauCeti.finiteOrthonormalFrame.unitaryMap`); this action commutes with the change of frame. It
-is the definition `TauCeti.finiteOrthonormalFrame.unitaryMulAction` rather than an instance, since
-for `r = N` the two actions would be actions of the same group; it restricts to the special
-unitary group (`TauCeti.finiteOrthonormalFrame.specialUnitaryMulAction`) and, over `ℝ`, to the
-special orthogonal group (`TauCeti.finiteOrthonormalFrame.specialOrthogonalMulAction`). The
-standard orthonormal frame `(e₀, …, e_{r-1})` is `TauCeti.finiteOrthonormalFrame.standard`, so
-orthonormal `r`-frames exist exactly when `r ≤ N`
-(`TauCeti.finiteOrthonormalFrame.nonempty_iff_le`).
-An orthonormal one-frame is the same as a unit vector
-(`TauCeti.finiteOrthonormalFrame.sphereHomeomorph`).
+({forward}`TauCeti.finiteOrthonormalFrame.unitaryMap`); this action commutes with the change of
+frame. It is the definition {forward}`TauCeti.finiteOrthonormalFrame.unitaryMulAction` rather than
+an instance, since for $`r = N` the two actions would be actions of the same group; it restricts to
+the special unitary group ({forward}`TauCeti.finiteOrthonormalFrame.specialUnitaryMulAction`) and,
+over $`\mathbb{R}`, to the special orthogonal group
+({forward}`TauCeti.finiteOrthonormalFrame.specialOrthogonalMulAction`). The standard orthonormal
+frame $`(e_0, \ldots, e_{r-1})` is {forward}`TauCeti.finiteOrthonormalFrame.standard`, so
+orthonormal $`r`-frames exist exactly when $`r \le N`
+({forward}`TauCeti.finiteOrthonormalFrame.nonempty_iff_le`). An orthonormal one-frame is the same as
+a unit vector ({forward}`TauCeti.finiteOrthonormalFrame.sphereHomeomorph`).
 
 The comparison of the frame-quotient description of Grassmannians with orthonormal frames follows
-J. Milnor and J. Stasheff, *Characteristic Classes*, §5.
+J. Milnor and J. Stasheff, _Characteristic Classes_, §5.
 -/
 
 public section
@@ -69,9 +73,9 @@ namespace TauCeti
 
 variable (𝕜 : Type*) [RCLike 𝕜] (r N : ℕ)
 
-/-- The orthonormal `r`-frames in the coordinate space `Fin N → 𝕜`, orthonormal for the standard
-inner product of `EuclideanSpace 𝕜 (Fin N)`, with the topology inherited from
-`Fin r → Fin N → 𝕜`. -/
+/-- The orthonormal {lean}`r`-frames in the coordinate space {lean}`Fin N → 𝕜`, orthonormal for the
+standard inner product of {lean}`EuclideanSpace 𝕜 (Fin N)`, with the topology inherited from
+{lean}`Fin r → Fin N → 𝕜`. -/
 abbrev finiteOrthonormalFrame : Type _ :=
   {f : Fin r → Fin N → 𝕜 //
     Orthonormal 𝕜 fun i ↦ (WithLp.toLp 2 (f i) : EuclideanSpace 𝕜 (Fin N))}
@@ -111,14 +115,15 @@ theorem linearIndependent_val_pair (f : finiteOrthonormalFrame 𝕜 2 N) :
   exact h ▸ f.toFullRankFrame.property
 
 open Matrix in
-/-- **The two vectors of an orthonormal two-frame of `𝕜³` have a nonzero cross product**, since
-they are linearly independent. -/
+/-- *The two vectors of an orthonormal two-frame of $`\mathbb{k}^3` have a nonzero cross product*,
+since they are linearly independent. -/
 theorem crossProduct_ne_zero (f : finiteOrthonormalFrame 𝕜 2 3) : f.val 0 ⨯₃ f.val 1 ≠ 0 :=
   crossProduct_ne_zero_iff_linearIndependent.2 f.linearIndependent_val_pair
 
-/-- The orthonormal frames form a compact subset of `Fin r → Fin N → 𝕜`: they are cut out by the
-continuous equations `⟪f i, f j⟫ = if i = j then 1 else 0`, and every coordinate of a unit vector
-has norm at most one. -/
+/-- The orthonormal frames form a compact subset of {lean}`Fin r → Fin N → 𝕜`: they are cut out by
+the continuous equations
+$`\langle f(i), f(j) \rangle = \text{if } i = j \text{ then } 1 \text{ else } 0`, and every
+coordinate of a unit vector has norm at most one. -/
 theorem isCompact_setOf_orthonormal :
     IsCompact {f : Fin r → Fin N → 𝕜 |
       Orthonormal 𝕜 fun i ↦ (WithLp.toLp 2 (f i) : EuclideanSpace 𝕜 (Fin N))} := by
@@ -135,7 +140,8 @@ theorem isCompact_setOf_orthonormal :
 instance : CompactSpace (finiteOrthonormalFrame 𝕜 r N) :=
   isCompact_iff_compactSpace.1 isCompact_setOf_orthonormal
 
-/-- The `i`th vector of an orthonormal frame, as a unit vector of `EuclideanSpace 𝕜 (Fin N)`. -/
+/-- The {lean}`i`th vector of an orthonormal frame, as a unit vector of
+{lean}`EuclideanSpace 𝕜 (Fin N)`. -/
 def toSphere (f : finiteOrthonormalFrame 𝕜 r N) (i : Fin r) :
     Metric.sphere (0 : EuclideanSpace 𝕜 (Fin N)) 1 :=
   ⟨WithLp.toLp 2 (f.val i), mem_sphere_zero_iff_norm.2 (f.property.1 i)⟩
@@ -152,7 +158,7 @@ theorem continuous_toSphere (i : Fin r) :
     ((continuous_apply i).comp continuous_subtypeVal)) _
 
 /-- The unitary group acts on orthonormal frames by left multiplication of the matrix of row
-vectors: `A • f` has `j`th vector `∑ i, A j i • f i`. -/
+vectors: $`A \cdot f` has $`j`th vector $`\sum_i A(j, i) \cdot f(i)`. -/
 instance : SMul (Matrix.unitaryGroup (Fin r) 𝕜) (finiteOrthonormalFrame 𝕜 r N) where
   smul A f := ⟨fun j ↦ ∑ i, (A : Matrix (Fin r) (Fin r) 𝕜) j i • f.val i, by
     simpa only [WithLp.toLp_sum, WithLp.toLp_smul] using
@@ -186,7 +192,7 @@ instance : ContinuousConstSMul (Matrix.unitaryGroup (Fin r) 𝕜) (finiteOrthono
         (continuous_const_smul (Unitary.toUnits A)).comp continuous_toFullRankFrame
 
 /-- The special unitary group acts on orthonormal frames through its inclusion into the unitary
-group. For `𝕜 = ℝ` this is the action of the special orthogonal group. -/
+group. For $`\mathbb{k} = \mathbb{R}` this is the action of the special orthogonal group. -/
 instance : MulAction (Matrix.specialUnitaryGroup (Fin r) 𝕜) (finiteOrthonormalFrame 𝕜 r N) :=
   .compHom _ (Submonoid.inclusion Matrix.specialUnitaryGroup_le_unitaryGroup)
 
@@ -198,14 +204,14 @@ theorem specialUnitaryGroup_smul_def (A : Matrix.specialUnitaryGroup (Fin r) �
   (rfl)
 
 
-/-! ### Unitary matrices acting on the vectors of a frame -/
+/-! ## Unitary matrices acting on the vectors of a frame -/
 
 section UnitaryMap
 
 open Matrix
 
-/-- A unitary matrix `A` carries an orthonormal frame to the orthonormal frame obtained by
-applying `A` to each of its vectors. -/
+/-- A unitary matrix {lean}`A` carries an orthonormal frame to the orthonormal frame obtained by
+applying {lean}`A` to each of its vectors. -/
 def unitaryMap (A : unitaryGroup (Fin N) 𝕜) (f : finiteOrthonormalFrame 𝕜 r N) :
     finiteOrthonormalFrame 𝕜 r N :=
   ⟨fun i ↦ A.val *ᵥ f.val i, by
@@ -230,7 +236,7 @@ theorem unitaryMap_mul (A B : unitaryGroup (Fin N) 𝕜) (f : finiteOrthonormalF
   Subtype.ext <| funext fun i ↦ by simp [mulVec_mulVec]
 
 /-- Applying a unitary matrix to the vectors of a frame commutes with the change of frame by a
-unitary matrix of size `r`. -/
+unitary matrix of size {lean}`r`. -/
 theorem unitaryMap_smul (A : unitaryGroup (Fin N) 𝕜) (B : unitaryGroup (Fin r) 𝕜)
     (f : finiteOrthonormalFrame 𝕜 r N) : unitaryMap A (B • f) = B • unitaryMap A f :=
   Subtype.ext <| funext fun j ↦ by simp [mulVec_sum, mulVec_smul]
@@ -246,7 +252,8 @@ theorem continuous_unitaryMap :
       ((continuous_apply i).comp (continuous_subtypeVal.comp continuous_snd))
 
 variable (𝕜) in
-/-- The **standard orthonormal frame** `(e₀, …, e_{r-1})` of `𝕜^N`, for `r ≤ N`. -/
+/-- The *standard orthonormal frame* $`(e_0, \ldots, e_{r-1})` of $`\mathbb{k}^N`, for $`r \le N`.
+-/
 def standard (h : r ≤ N) : finiteOrthonormalFrame 𝕜 r N :=
   ⟨fun i ↦ Pi.single (Fin.castLE h i) 1, by
     simpa only [Function.comp_def, PiLp.toLp_single] using
@@ -259,24 +266,25 @@ theorem coe_standard (h : r ≤ N) :
   (rfl)
 
 variable (𝕜 r N) in
-/-- The action of the unitary group `U(N)` on orthonormal `r`-frames by `unitaryMap`. It is a
-definition rather than an instance: `U(r)` already acts on the frames by change of frame, and the
-two groups coincide when `r = N`. -/
+/-- The action of the unitary group $`U(N)` on orthonormal {lean}`r`-frames by {name}`unitaryMap`.
+It is a definition rather than an instance: $`U(r)` already acts on the frames by change of frame,
+and the two groups coincide when $`r = N`. -/
 abbrev unitaryMulAction : MulAction (unitaryGroup (Fin N) 𝕜) (finiteOrthonormalFrame 𝕜 r N) where
   smul := unitaryMap
   one_smul := unitaryMap_one
   mul_smul := unitaryMap_mul
 
 variable (𝕜 r N) in
-/-- The action of `SU(N)` on orthonormal `r`-frames, through the unitary group. Like
-`unitaryMulAction`, it is a definition rather than an instance. -/
+/-- The action of $`\operatorname{SU}(N)` on orthonormal {lean}`r`-frames, through the unitary
+group. Like {name}`unitaryMulAction`, it is a definition rather than an instance. -/
 noncomputable abbrev specialUnitaryMulAction :
     MulAction (specialUnitaryGroup (Fin N) 𝕜) (finiteOrthonormalFrame 𝕜 r N) :=
   letI := unitaryMulAction 𝕜 r N
   MulAction.compHom _ (Submonoid.inclusion specialUnitaryGroup_le_unitaryGroup)
 
-/-- Under `specialUnitaryMulAction`, a special unitary matrix acts on frames by `unitaryMap`. It is
-not a `simp` lemma: over `ℝ` it would subsume `specialOrthogonal_smul_def`. -/
+/-- Under {name}`specialUnitaryMulAction`, a special unitary matrix acts on frames by
+{name}`unitaryMap`. It is not a {tactic}`simp` lemma: over $`\mathbb{R}` it would subsume
+{forward}`specialOrthogonal_smul_def`. -/
 theorem specialUnitary_smul_def (A : specialUnitaryGroup (Fin N) 𝕜)
     (f : finiteOrthonormalFrame 𝕜 r N) :
     letI := specialUnitaryMulAction 𝕜 r N
@@ -284,7 +292,8 @@ theorem specialUnitary_smul_def (A : specialUnitaryGroup (Fin N) 𝕜)
   (rfl)
 
 variable (𝕜 r N) in
-/-- The action `specialUnitaryMulAction` of `SU(N)` on orthonormal frames is jointly continuous. -/
+/-- The action {name}`specialUnitaryMulAction` of $`\operatorname{SU}(N)` on orthonormal frames is
+jointly continuous. -/
 theorem continuousSMul_specialUnitaryMulAction :
     letI := specialUnitaryMulAction 𝕜 r N
     ContinuousSMul (specialUnitaryGroup (Fin N) 𝕜) (finiteOrthonormalFrame 𝕜 r N) :=
@@ -293,15 +302,15 @@ theorem continuousSMul_specialUnitaryMulAction :
     (((continuous_subtypeVal.subtype_mk _).comp continuous_fst).prodMk continuous_snd)⟩
 
 variable (r N) in
-/-- The action of `SO(N)` on orthonormal real `r`-frames: the action `specialUnitaryMulAction` of
-`SU(N)` over `ℝ`, since `Matrix.specialOrthogonalGroup` is `Matrix.specialUnitaryGroup` for the
-trivial star. -/
+/-- The action of $`\operatorname{SO}(N)` on orthonormal real {lean}`r`-frames: the action
+{name}`specialUnitaryMulAction` of $`\operatorname{SU}(N)` over $`\mathbb{R}`, since
+{name}`Matrix.specialOrthogonalGroup` is {name}`Matrix.specialUnitaryGroup` for the trivial star. -/
 noncomputable abbrev specialOrthogonalMulAction :
     MulAction (specialOrthogonalGroup (Fin N) ℝ) (finiteOrthonormalFrame ℝ r N) :=
   specialUnitaryMulAction ℝ r N
 
-/-- Under `specialOrthogonalMulAction`, a special orthogonal matrix acts on frames by
-`unitaryMap`. -/
+/-- Under {name}`specialOrthogonalMulAction`, a special orthogonal matrix acts on frames by
+{name}`unitaryMap`. -/
 @[simp]
 theorem specialOrthogonal_smul_def (A : specialOrthogonalGroup (Fin N) ℝ)
     (f : finiteOrthonormalFrame ℝ r N) :
@@ -309,8 +318,8 @@ theorem specialOrthogonal_smul_def (A : specialOrthogonalGroup (Fin N) ℝ)
     A • f = unitaryMap ⟨A.val, A.property.1⟩ f :=
   specialUnitary_smul_def A f
 
-/-- The action `specialOrthogonalMulAction` of `SO(N)` on orthonormal real frames is jointly
-continuous. -/
+/-- The action {name}`specialOrthogonalMulAction` of $`\operatorname{SO}(N)` on orthonormal real
+frames is jointly continuous. -/
 theorem continuousSMul_specialOrthogonalMulAction :
     letI := specialOrthogonalMulAction r N
     ContinuousSMul (specialOrthogonalGroup (Fin N) ℝ) (finiteOrthonormalFrame ℝ r N) :=
@@ -324,7 +333,7 @@ namespace finiteFullRankFrame
 
 variable {𝕜 r N}
 
-/-- The vectors of a frame, transported to `EuclideanSpace 𝕜 (Fin N)`, are linearly
+/-- The vectors of a frame, transported to {lean}`EuclideanSpace 𝕜 (Fin N)`, are linearly
 independent. -/
 theorem linearIndependent_toLp (f : finiteFullRankFrame 𝕜 r N) :
     LinearIndependent 𝕜 fun i ↦ (WithLp.toLp 2 (f.val i) : EuclideanSpace 𝕜 (Fin N)) :=
@@ -332,7 +341,7 @@ theorem linearIndependent_toLp (f : finiteFullRankFrame 𝕜 r N) :
     (WithLp.linearEquiv 2 𝕜 (Fin N → 𝕜)).symm.ker
 
 /-- The orthonormal frame obtained from a frame by the normalized Gram-Schmidt process for the
-standard inner product of `EuclideanSpace 𝕜 (Fin N)`. -/
+standard inner product of {lean}`EuclideanSpace 𝕜 (Fin N)`. -/
 noncomputable def orthonormalize (f : finiteFullRankFrame 𝕜 r N) : finiteOrthonormalFrame 𝕜 r N :=
   ⟨fun i ↦ WithLp.ofLp (gramSchmidtNormed 𝕜
       (fun j ↦ (WithLp.toLp 2 (f.val j) : EuclideanSpace 𝕜 (Fin N))) i), by
@@ -381,8 +390,9 @@ of all frames. -/
   simp [finiteFullRankFrame.coe_orthonormalize, gramSchmidtNormed, hgs, f.property.1 i]
 
 variable (𝕜) in
-/-- An orthonormal one-frame of `𝕜^N` is the same as a unit vector of `EuclideanSpace 𝕜 (Fin N)`.
-For `𝕜 = ℂ` this identifies `V₁(ℂ^N)` with the sphere `S^(2N-1)`. -/
+/-- An orthonormal one-frame of $`\mathbb{k}^N` is the same as a unit vector of
+{lean}`EuclideanSpace 𝕜 (Fin N)`. For $`\mathbb{k} = \mathbb{C}` this identifies
+$`V_1(\mathbb{C}^N)` with the sphere $`S^{2N-1}`. -/
 def sphereHomeomorph (N : ℕ) :
     finiteOrthonormalFrame 𝕜 1 N ≃ₜ Metric.sphere (0 : EuclideanSpace 𝕜 (Fin N)) 1 where
   toFun f := ⟨WithLp.toLp 2 (f.val 0), mem_sphere_zero_iff_norm.2 (f.property.1 0)⟩
@@ -406,13 +416,14 @@ theorem coe_sphereHomeomorph_symm_apply (y : Metric.sphere (0 : EuclideanSpace �
     ((sphereHomeomorph 𝕜 N).symm y).val i = WithLp.ofLp (y : EuclideanSpace 𝕜 (Fin N)) :=
   (rfl)
 
-/-- There is an orthonormal `r`-frame of `𝕜^N` exactly when `r ≤ N`: the span of such a frame is
-an `r`-dimensional subspace, and the standard frame `(e₀, …, e_{r-1})` exists for `r ≤ N`. -/
+/-- There is an orthonormal {lean}`r`-frame of $`\mathbb{k}^N` exactly when $`r \le N`: the span of
+such a frame is an {lean}`r`-dimensional subspace, and the standard frame $`(e_0, \ldots, e_{r-1})`
+exists for $`r \le N`. -/
 theorem nonempty_iff_le : Nonempty (finiteOrthonormalFrame 𝕜 r N) ↔ r ≤ N :=
   ⟨fun ⟨f⟩ ↦ finiteGrassmannian.nonempty_iff_le.1 ⟨finiteGrassmannian.frameSpan f.toFullRankFrame⟩,
     fun h ↦ ⟨standard 𝕜 h⟩⟩
 
-/-- For `N < r`, there is no orthonormal `r`-frame of `𝕜^N`. -/
+/-- For $`N < r`, there is no orthonormal {lean}`r`-frame of $`\mathbb{k}^N`. -/
 theorem isEmpty_of_lt (h : N < r) : IsEmpty (finiteOrthonormalFrame 𝕜 r N) :=
   not_nonempty_iff.1 fun hf ↦ (nonempty_iff_le.1 hf).not_gt h
 
@@ -428,7 +439,7 @@ variable {𝕜 r N}
   rw [Subtype.ext_iff, coe_frameSpan, coe_frameSpan, finiteOrthonormalFrame.coe_toFullRankFrame]
   exact f.span_range_orthonormalize
 
-/-- Every `r`-dimensional subspace of `Fin N → 𝕜` is spanned by an orthonormal frame. -/
+/-- Every {lean}`r`-dimensional subspace of {lean}`Fin N → 𝕜` is spanned by an orthonormal frame. -/
 theorem frameSpan_toFullRankFrame_surjective :
     Function.Surjective fun f : finiteOrthonormalFrame 𝕜 r N ↦ frameSpan f.toFullRankFrame :=
   fun V ↦

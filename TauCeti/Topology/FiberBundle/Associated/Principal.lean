@@ -6,26 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.FiberBundle.Associated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associated principal bundles, transitivity, and equivariant principal maps
 
-When a group `H` carries a continuous left action of `G` commuting with right multiplication on `H`
-(`[SMulCommClass G Hᵐᵒᵖ H]`), the associated bundle `TauCeti.AssociatedBundle G P H = P ×_G H` of a
-principal `G`-bundle `P` over `B` is itself a principal `H`-bundle (`instPrincipalBundle`).
+When a group $`H` carries a continuous left action of $`G` commuting with right multiplication on
+$`H` (the instance {name}`SMulCommClass` of $`G`, $`H^{\mathrm{mop}}` and $`H`), the associated
+bundle {name}`TauCeti.AssociatedBundle` of $`G`, $`P`, $`H`, written $`P \times_G H`, of a
+principal $`G`-bundle $`P` over $`B` is itself a principal $`H`-bundle
+({forward (full := TauCeti.AssociatedBundle.instPrincipalBundle)}`instPrincipalBundle`).
 
-Given `F` with compatible continuous left actions of `H` and `G` (`[IsScalarTower G H F]`),
-`(P ×_G H) ×_H F` is canonically homeomorphic over `B` to `P ×_G F` via `[[p, h], v] ↦ [p, h • v]`
-(`assocHomeomorph`). More generally, any continuous `ρ`-equivariant map `φ : ∀ b, P b → Q b` into a
-principal `H`-bundle `Q` identifies `P ×_G F` with `Q ×_H F` via `[p, v] ↦ [φ b p, v]` whenever `H`
-has continuous inversion and `G` acts on `F` through `ρ` (`homeomorphOfEquivariant`).
+Given $`F` with compatible continuous left actions of $`H` and $`G` (the instance
+{name}`IsScalarTower` of $`G`, $`H` and $`F`), $`(P \times_G H) \times_H F` is canonically
+homeomorphic over $`B` to $`P \times_G F` via $`[[p, h], v] \mapsto [p, h \cdot v]`
+({forward (full := TauCeti.AssociatedBundle.assocHomeomorph)}`assocHomeomorph`). More generally, any
+continuous $`\rho`-equivariant map $`\varphi : \forall b, P(b) \to Q(b)` into a principal
+$`H`-bundle $`Q` identifies $`P \times_G F` with $`Q \times_H F` via
+$`[p, v] \mapsto [\varphi(b)(p), v]` whenever $`H` has continuous inversion and $`G` acts on $`F`
+through $`\rho`
+({forward (full := TauCeti.AssociatedBundle.homeomorphOfEquivariant)}`homeomorphOfEquivariant`).
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience, 1963, Ch. I, §5.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience, 1963, Ch. I, §5.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §§10.7 and 10.12.
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Springer, 1994, Ch. 4, §5 and Ch. 6, §2.
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Springer, 1994, Ch. 4, §5 and Ch. 6, §2.
 -/
 
 public section
@@ -43,21 +52,22 @@ section Principal
 
 variable [MulAction G H] [ContinuousSMul G H]
 
-/-- The fibres of `AssociatedBundle G P H` carry the right multiplication action of `H`. -/
+/-- The fibres of {lean}`AssociatedBundle G P H` carry the right multiplication action of {lean}`H`.
+-/
 instance instMulActionOp (b : B) : MulAction Hᵐᵒᵖ (AssociatedBundle G P H b) :=
   inferInstanceAs (MulAction Hᵐᵒᵖ H)
 
 variable [SMulCommClass G Hᵐᵒᵖ H]
 
-/-- Right multiplication by `h'` on `AssociatedBundle G P H` acts by right multiplication on the
-`H`-coordinate: `[p, h] • h' = [p, h * h']`. -/
+/-- Right multiplication by {lean}`h'` on {lean}`AssociatedBundle G P H` acts by right
+multiplication on the {lean}`H`-coordinate: $`[p, h] \cdot h' = [p, h \cdot h']`. -/
 @[simp] theorem smul_mk {b : B} (p : P b) (h h' : H) :
     op h' • mk G p h = mk G p (h * h') := by
   rw [mk_def, mk_def, ← op_smul_eq_mul]
   exact (smul_comm (trivializationAt G P b ⟨b, p⟩).2 (op h') h).symm
 
-/-- **An associated bundle with a group fibre is principal** whenever the left action of `G` on `H`
-commutes with right multiplication on `H`. -/
+/-- *An associated bundle with a group fibre is principal* whenever the left action of {lean}`G` on
+{lean}`H` commutes with right multiplication on {lean}`H`. -/
 instance instPrincipalBundle : PrincipalBundle H (AssociatedBundle G P H) where
   isEquivariant_trivialization' e he := by
     obtain ⟨b', rfl⟩ := he.out
@@ -72,15 +82,16 @@ instance instPrincipalBundle : PrincipalBundle H (AssociatedBundle G P H) where
     exact (associatedBundleCore_coordChange (F := H) b b' b (vH * h')).trans <|
       hcomm.trans (congrArg (· * h') (associatedBundleCore_coordChange (F := H) b b' b vH).symm)
 
-/-- The principal `H`-division from `[p, h₁]` to `[q, h₂]` is `h₁⁻¹ * (division G p q • h₂)`. -/
+/-- The principal {lean}`H`-division from $`[p, h_1]` to $`[q, h_2]` is
+$`h_1^{-1} \cdot (\operatorname{division}(G, p, q) \cdot h_2)`. -/
 theorem division_mk {b : B} (p q : P b) (h₁ h₂ : H) :
     PrincipalBundle.division H (mk G p h₁) (mk G q h₂) =
       h₁⁻¹ * (PrincipalBundle.division G p q • h₂) :=
   PrincipalBundle.division_eq_iff.2 <| by
     rw [smul_mk, mul_inv_cancel_left, ← mk_smul, PrincipalBundle.smul_division]
 
-/-- On classes with the same `P`-representative, `PrincipalBundle.division H` simplifies to
-`h₁⁻¹ * h₂`. -/
+/-- On classes with the same {lean}`P`-representative, {name}`PrincipalBundle.division` at
+{lean}`H` simplifies to $`h_1^{-1} \cdot h_2`. -/
 @[simp] theorem division_mk_same {b : B} (p : P b) (h₁ h₂ : H) :
     PrincipalBundle.division H (mk G p h₁) (mk G p h₂) = h₁⁻¹ * h₂ := by
   rw [division_mk, PrincipalBundle.division_self, one_smul]
@@ -93,9 +104,9 @@ variable [MulAction G H] [ContinuousSMul G H] [SMulCommClass G Hᵐᵒᵖ H] [To
   [MulAction H F] [ContinuousSMul H F] [MulAction G F] [ContinuousSMul G F] [IsScalarTower G H F]
 
 omit [IsScalarTower G H F] in
-/-- Preferred-chart fibre equivalence `(P ×_G H) ×_H F ≃ P ×_G F` via the preferred unit section
-of `P` at `b`. Under `[IsScalarTower G H F]`, this agrees on all representatives with
-`[[p, h], v] ↦ [p, h • v]`; see `assocEquiv_mk`. -/
+/-- Preferred-chart fibre equivalence $`(P \times_G H) \times_H F \simeq P \times_G F` via the
+preferred unit section of {lean}`P` at {lean}`b`. Under {lean}`[IsScalarTower G H F]`, this agrees
+on all representatives with $`[[p, h], v] \mapsto [p, h \cdot v]`; see {forward}`assocEquiv_mk`. -/
 noncomputable def assocEquiv (b : B) :
     AssociatedBundle H (AssociatedBundle G P H) F b ≃ AssociatedBundle G P F b :=
   let p : P b := (FiberBundle.homeomorphAt G P b).symm 1
@@ -126,7 +137,7 @@ noncomputable def assocEquiv (b : B) :
       mk H (P := AssociatedBundle G P H) (mk G p (1 : H)) v :=
   (assocEquiv b).symm_apply_eq.2 (by rw [assocEquiv_mk, one_smul])
 
-/-- In preferred charts, `assocEquiv` preserves fibre coordinates identically. -/
+/-- In preferred charts, {name}`assocEquiv` preserves fibre coordinates identically. -/
 theorem trivializationAt_assocEquiv_snd {b' b : B} (hb : b ∈ (trivializationAt G P b').baseSet)
     (z : AssociatedBundle H (AssociatedBundle G P H) F b) :
     (trivializationAt F (AssociatedBundle H (AssociatedBundle G P H) F) b' ⟨b, z⟩).2 =
@@ -147,8 +158,8 @@ private theorem continuousAt_assocEquiv_iff {X : Type*} [TopologicalSpace X] {f 
     (mem_baseSet_trivializationAt G P (f x₀)))] with x hx
   exact trivializationAt_assocEquiv_snd hx (q x)
 
-/-- **Transitivity of associated bundles**: `(P ×_G H) ×_H F` is canonically homeomorphic over `B`
-to `P ×_G F`. -/
+/-- *Transitivity of associated bundles*: $`(P \times_G H) \times_H F` is canonically homeomorphic
+over {lean}`B` to $`P \times_G F`. -/
 noncomputable def assocHomeomorph :
     TotalSpace F (AssociatedBundle H (AssociatedBundle G P H) F) ≃ₜ
       TotalSpace F (AssociatedBundle G P F) where
@@ -190,9 +201,9 @@ variable {Q : B → Type*} [TopologicalSpace (TotalSpace H Q)] [∀ b, Topologic
   [FiberBundle H Q] [∀ b, MulAction Hᵐᵒᵖ (Q b)] [PrincipalBundle H Q]
   [TopologicalSpace F] [MulAction G F] [ContinuousSMul G F] [MulAction H F] [ContinuousSMul H F]
 
-/-- A `ρ`-equivariant fibrewise map `φ : ∀ b, P b → Q b` between principal bundles identifies
-`AssociatedBundle G P F` fibrewise with `AssociatedBundle H Q F` whenever `G` acts on `F` through
-`ρ`, sending `[p, v]` to `[φ b p, v]`. -/
+/-- A {lean}`ρ`-equivariant fibrewise map {lean}`φ : ∀ b, P b → Q b` between principal bundles
+identifies {lean}`AssociatedBundle G P F` fibrewise with {lean}`AssociatedBundle H Q F` whenever
+{lean}`G` acts on {lean}`F` through {lean}`ρ`, sending $`[p, v]` to $`[\varphi b p, v]`. -/
 noncomputable def equivOfEquivariant (ρ : G →* H) (φ : ∀ b, P b → Q b)
     (_hφ : ∀ b (p : P b) (g : G), φ b (op g • p) = op (ρ g) • φ b p)
     (_hF : ∀ (g : G) (v : F), g • v = ρ g • v) (b : B) :
@@ -227,9 +238,10 @@ variable [ContinuousInv H] (ρ : G →* H) (φ : ∀ b, P b → Q b)
   (hφc : Continuous fun x : TotalSpace G P ↦ TotalSpace.mk' H x.proj (φ x.proj x.snd))
   (hF : ∀ (g : G) (v : F), g • v = ρ g • v)
 
-/-- **Associated bundles along a principal lift or reduction.** If `φ : ∀ b, P b → Q b` is a
-continuous `ρ`-equivariant map of principal bundles and `H` has continuous inversion, then
-`[p, v] ↦ [φ b p, v]` is a homeomorphism `P ×_G F ≃ₜ Q ×_H F` when `G` acts on `F` through `ρ`. -/
+/-- *Associated bundles along a principal lift or reduction.* If {lean}`φ : ∀ b, P b → Q b` is a
+continuous {lean}`ρ`-equivariant map of principal bundles and {lean}`H` has continuous inversion,
+then $`[p, v] \mapsto [\varphi b p, v]` is a homeomorphism $`P \times_G F \simeq_t Q \times_H F`
+when {lean}`G` acts on {lean}`F` through {lean}`ρ`. -/
 noncomputable def homeomorphOfEquivariant :
     TotalSpace F (AssociatedBundle G P F) ≃ₜ TotalSpace F (AssociatedBundle H Q F) where
   toFun z := ⟨z.proj, equivOfEquivariant ρ φ hφ hF z.proj z.snd⟩

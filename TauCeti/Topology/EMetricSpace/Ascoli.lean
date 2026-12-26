@@ -8,22 +8,25 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A refined Arzelà–Ascoli theorem for maps with an asymptotic modulus
 
-Let `v k : T → X` be a sequence of maps from a separable topological space `T` to an extended
-metric space `X`, or more generally a weak extended metric space. The maps need not be
-continuous: they are only asked to be *asymptotically* equicontinuous, in the sense that
+Let $`v k : T \to X` be a sequence of maps from a separable topological space $`T` to an extended
+metric space $`X`, or more generally a weak extended metric space. The maps need not be
+continuous: they are only asked to be _asymptotically_ equicontinuous, in the sense that
 
-`limsup_k d(v k s, v k t) ≤ ω s t`
+$`\limsup_k d(v k s, v k t) \le \omega s t`
 
-for a function `ω` with `ω t s → 0` as `s → t`. The values are compared through an auxiliary
-convergence `y_n ⇀ y` on `X`, given by filters `l y`, which may be weaker than that of the metric
-but for which the distance is jointly lower semicontinuous. If the values at each time lie in a
-set that is relatively sequentially compact for `⇀`, then a subsequence of the maps converges
-pointwise for `⇀` to a map `u` with `d(u s, u t) ≤ ω s t`
-(`TauCeti.tendsto_subseq_of_limsup_edist_le`).
+for a function $`\omega` with $`\omega t s \to 0` as $`s \to t`. The values are compared through an
+auxiliary convergence $`y_n \rightharpoonup y` on $`X`, given by filters $`l(y)`, which may be
+weaker than that of the metric but for which the distance is jointly lower semicontinuous. If the
+values at each time lie in a set that is relatively sequentially compact for $`\rightharpoonup`,
+then a subsequence of the maps converges pointwise for $`\rightharpoonup` to a map $`u` with
+$`d(u s, u t) \le \omega s t` ({forward}`TauCeti.tendsto_subseq_of_limsup_edist_le`).
 
 This is the compactness theorem behind the convergence of the minimizing movement scheme. The
 piecewise constant interpolants of the scheme jump at every time step, so they are not
@@ -34,13 +37,13 @@ over a proper underlying space, where bounded sets are tight, although they need
 relatively compact for the metric.
 
 The proof extracts, by a diagonal argument, a subsequence converging at the points of a countable
-dense set. At any other time `t`, two limits of further subsequences are both within `ω t s` of
-the limit at every point `s` of the dense set, so they coincide, and the whole subsequence
+dense set. At any other time $`t`, two limits of further subsequences are both within $`\omega t s`
+of the limit at every point $`s` of the dense set, so they coincide, and the whole subsequence
 converges.
 
 ## Main results
 
-* `TauCeti.tendsto_subseq_of_limsup_edist_le`: the refined Arzelà–Ascoli theorem.
+* {forward}`TauCeti.tendsto_subseq_of_limsup_edist_le`: the refined Arzelà–Ascoli theorem.
 
 ## References
 
@@ -58,18 +61,18 @@ namespace TauCeti
 variable {T X : Type*} [TopologicalSpace T] [TopologicalSpace X] [WeakEMetricSpace X]
   {l : X → Filter X}
 
-/-- **A refined Arzelà–Ascoli theorem** (Ambrosio–Gigli–Savaré, Proposition 3.3.1). Let `l y` be
-the filter of an auxiliary convergence `y_n ⇀ y` on a weak extended metric space `X`, for which
-the distance is jointly sequentially lower semicontinuous. The topology of `X` need not be
-induced by its extended distance; the auxiliary convergence is specified only by `l`. Let
-`v k : T → X` be maps on a separable space `T` such that
+/-- *A refined Arzelà–Ascoli theorem* (Ambrosio–Gigli–Savaré, Proposition 3.3.1). Let $`l(y)` be the
+filter of an auxiliary convergence $`y_n \rightharpoonup y` on a weak extended metric space
+{lean}`X`, for which the distance is jointly sequentially lower semicontinuous. The topology of
+{lean}`X` need not be induced by its extended distance; the auxiliary convergence is specified only
+by {lean}`l`. Let $`v k : T \to X` be maps on a separable space {lean}`T` such that
 
-* at each time `t`, the values `v k t` lie in a set `K t` in which every sequence has a
-  `⇀`-convergent subsequence;
-* `limsup_k d(v k s, v k t) ≤ ω s t`, where `ω t s → 0` as `s → t`.
+* at each time $`t`, the values $`v k t` lie in a set $`K t` in which every sequence has a
+  $`\rightharpoonup`-convergent subsequence;
+* $`\limsup_k d(v k s, v k t) \le \omega s t`, where $`\omega t s \to 0` as $`s \to t`.
 
-Then a subsequence `v (ψ n)` converges pointwise for `⇀` to a map `u : T → X` with
-`d(u s, u t) ≤ ω s t`. The maps `v k` need not be continuous. -/
+Then a subsequence $`v (\psi n)` converges pointwise for $`\rightharpoonup` to a map $`u : T \to X`
+with $`d(u s, u t) \le \omega s t`. The maps $`v k` need not be continuous. -/
 theorem tendsto_subseq_of_limsup_edist_le [TopologicalSpace.SeparableSpace T]
     (hd : ∀ ⦃v w : ℕ → X⦄ ⦃y z : X⦄, Tendsto v atTop (l y) → Tendsto w atTop (l z) →
       edist y z ≤ liminf (fun n ↦ edist (v n) (w n)) atTop)

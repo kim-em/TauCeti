@@ -11,42 +11,51 @@ public import TauCeti.Geometry.Convex.ConvexSpace.Topology
 import TauCeti.Data.Fin.Basic
 import TauCeti.Data.Fin.SuccAbove
 import TauCeti.Topology.Homotopy.HomotopyGroup.TransAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized loops as maps out of a simplex
 
-Mathlib's homotopy groups `HomotopyGroup (Fin n) X x` are built from generalized loops
-`Ω^ (Fin n) X x`, the maps `Iⁿ → X` sending the boundary of the cube to `x`. This file describes
-them, and their homotopies relative to the boundary, by maps out of standard simplices, which is
-the form in which homotopy groups of the singular simplicial set of `X` are defined.
+Mathlib's homotopy groups {name}`HomotopyGroup` indexed by {name}`Fin` $`n`, of $`X` at $`x` are
+built from generalized loops $`\Omega^{\operatorname{Fin}(n)}(X, x)`, the maps $`I^n \to X` sending
+the boundary of the cube to $`x`. This file describes them, and their homotopies relative to the
+boundary, by maps out of standard simplices, which is the form in which homotopy groups of the
+singular simplicial set of $`X` are defined.
 
-The map `Convexity.StdSimplex.ofCube n : Iⁿ → Δⁿ` is a continuous surjection from a compact space
-onto a Hausdorff space, hence a quotient map, and it only identifies points of the boundary of
-the cube, which it sends to the boundary of the simplex. So precomposition with it is a
-bijection from the maps `Δⁿ → X` sending every facet to `x` onto the generalized loops
-(`GenLoop.simplexEquiv`).
+The map $`\operatorname{ofCube}(n) : I^n \to \Delta^n` is a continuous surjection from a compact
+space onto a Hausdorff space, hence a quotient map, and it only identifies points of the boundary of
+the cube, which it sends to the boundary of the simplex. So precomposition with it is a bijection
+from the maps $`\Delta^n \to X` sending every facet to $`x` onto the generalized loops
+({forward}`GenLoop.simplexEquiv`).
 
-Similarly, `(s, t) ↦ prism s (ofCube n t)` is a quotient map `I × Iⁿ → Δⁿ⁺¹` whose ends are the
-facets `0` and `1` of `Δⁿ⁺¹`, and which sends `I × ∂Iⁿ` to the union of the other facets and of
-the boundaries of the facets `0` and `1`. Hence two generalized loops coming from maps
-`φ, ψ : Δⁿ → X` are homotopic relative to the boundary exactly when there is a map
-`τ : Δⁿ⁺¹ → X` whose facets `0` and `1` are `φ` and `ψ` and whose other facets are sent to `x`
-(`GenLoop.homotopic_simplexEquiv_iff`). This is the topological counterpart of the combinatorial
-homotopy relation `SSet.PtSimplex.RelStruct₀` on pointed simplices.
+Similarly, $`(s, t) \mapsto \operatorname{prism}(s, \operatorname{ofCube}(n, t))` is a quotient map
+$`I \times I^n \to \Delta^{n+1}` whose ends are the facets $`0` and $`1` of $`\Delta^{n+1}`, and
+which sends $`I \times \partial I^n` to the union of the other facets and of the boundaries of the
+facets $`0` and $`1`. Hence two generalized loops coming from maps $`\varphi, \psi : \Delta^n \to X`
+are homotopic relative to the boundary exactly when there is a map $`\tau : \Delta^{n+1} \to X`
+whose facets $`0` and $`1` are $`\varphi` and $`\psi` and whose other facets are sent to $`x`
+({forward}`GenLoop.homotopic_simplexEquiv_iff`). This is the topological counterpart of the
+combinatorial homotopy relation
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct")}`SSet.PtSimplex.RelStruct₀`
+on pointed simplices.
 
-Products are described in the same way. Let `τ : Δⁿ⁺² → X` send its facets `j < n` to `x`, with
-facets `n`, `n + 1` and `n + 2` sending their boundaries to `x`. The last coordinate of the cube
-`Iⁿ⁺¹` runs along an edge of the triangle spanned by the last three vertices of `Δⁿ⁺²`, coned off
-over the first `n` coordinates (`Convexity.StdSimplex.splitLast_ofCube_init`). A straight-line
-homotopy in that triangle, from the edge `n → n + 2` to the edges `n → n + 1 → n + 2`, shows that
-the generalized loop of the facet `n + 1` is homotopic to the concatenation, along the last
-direction, of the generalized loops of the facets `n + 2` and `n`
-(`GenLoop.homotopic_simplexEquiv_transAt_last`). This is the topological counterpart of
-`SSet.PtSimplex.MulStruct`, which defines products in homotopy groups of Kan complexes.
+Products are described in the same way. Let $`\tau : \Delta^{n+2} \to X` send its facets $`j < n` to
+$`x`, with facets $`n`, $`n + 1` and $`n + 2` sending their boundaries to $`x`. The last coordinate
+of the cube $`I^{n+1}` runs along an edge of the triangle spanned by the last three vertices of
+$`\Delta^{n+2}`, coned off over the first $`n` coordinates
+({name}`Convexity.StdSimplex.splitLast_ofCube_init`). A straight-line homotopy in that triangle,
+from the edge $`n \to n + 2` to the edges $`n \to n + 1 \to n + 2`, shows that the generalized loop
+of the facet $`n + 1` is homotopic to the concatenation, along the last direction, of the
+generalized loops of the facets $`n + 2` and $`n`
+({forward}`GenLoop.homotopic_simplexEquiv_transAt_last`). This is the topological counterpart of
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct")}`SSet.PtSimplex.MulStruct`,
+which defines products in homotopy groups of Kan complexes.
 
 ## References
 
-* J. P. May, *Simplicial Objects in Algebraic Topology*, University of Chicago Press, 1967,
+* J. P. May, _Simplicial Objects in Algebraic Topology_, University of Chicago Press, 1967,
   §16, for the comparison of simplicial and topological homotopy groups.
 -/
 
@@ -60,22 +69,23 @@ namespace GenLoop
 
 variable {X : Type*} [TopologicalSpace X] {x : X}
 
-/-- `Convexity.StdSimplex.ofCube n` as a continuous map. -/
+/-- {lean}`Convexity.StdSimplex.ofCube n` as a continuous map. -/
 private def ofCubeMap (n : ℕ) : C(I^(Fin n), StdSimplex ℝ (Fin (n + 1))) :=
   ⟨StdSimplex.ofCube n, StdSimplex.continuous_ofCube n⟩
 
 private lemma isQuotientMap_ofCubeMap (n : ℕ) : IsQuotientMap (ofCubeMap n) :=
   .of_surjective_continuous (StdSimplex.surjective_ofCube n) (StdSimplex.continuous_ofCube n)
 
-/-- A generalized loop is constant on the fibres of `ofCube n`, which are points or lie in
-`∂Iⁿ`. -/
+/-- A generalized loop is constant on the fibres of $`\operatorname{ofCube}(n)`, which are points or
+lie in $`\partial I^n`. -/
 private lemma factorsThrough_ofCubeMap {n : ℕ} (g : Ω^ (Fin n) X x) :
     Function.FactorsThrough g.val (ofCubeMap n) := fun t t' h => by
   rcases StdSimplex.eq_or_mem_boundary_of_ofCube_eq h with rfl | ⟨ht, ht'⟩
   · rfl
   · exact (g.property t ht).trans (g.property t' ht').symm
 
-/-- The generalized loop `φ ∘ ofCube n` of a map `φ : Δⁿ → X` sending every facet to `x`. -/
+/-- The generalized loop $`\varphi \circ \operatorname{ofCube}(n)` of a map
+$`\varphi : \Delta^n \to X` sending every facet to {lean}`x`. -/
 private def toGenLoop {n : ℕ} {φ : C(StdSimplex ℝ (Fin (n + 1)), X)}
     (hφ : ∀ (i : Fin (n + 1)) (z : StdSimplex ℝ (Fin n)), φ (z.map i.succAbove) = x) :
     Ω^ (Fin n) X x :=
@@ -83,8 +93,8 @@ private def toGenLoop {n : ℕ} {φ : C(StdSimplex ℝ (Fin (n + 1)), X)}
     obtain ⟨k, hk⟩ := StdSimplex.exists_weights_ofCube_eq_zero_iff.2 ht
     exact StdSimplex.apply_eq_of_weights_eq_zero hφ hk⟩
 
-/-- The map `Δⁿ → X` through which a generalized loop factors along the quotient map
-`ofCube n`. -/
+/-- The map $`\Delta^n \to X` through which a generalized loop factors along the quotient map
+$`\operatorname{ofCube}(n)`. -/
 private def ofGenLoop {n : ℕ} (g : Ω^ (Fin n) X x) :
     {φ : C(StdSimplex ℝ (Fin (n + 1)), X) //
       ∀ (i : Fin (n + 1)) (z : StdSimplex ℝ (Fin n)), φ (z.map i.succAbove) = x} :=
@@ -97,8 +107,9 @@ private def ofGenLoop {n : ℕ} (g : Ω^ (Fin n) X x) :
       (g.property t (StdSimplex.mem_boundary_of_weights_ofCube_eq_zero hb))⟩
 
 variable (X x) in
-/-- The generalized loops `Iⁿ → X` at `x` are the maps `Δⁿ → X` sending every facet to `x`,
-through precomposition with the quotient map `Convexity.StdSimplex.ofCube n : Iⁿ → Δⁿ`. -/
+/-- The generalized loops $`I^n \to X` at {lean}`x` are the maps $`\Delta^n \to X` sending every
+facet to {lean}`x`, through precomposition with the quotient map
+$`\operatorname{ofCube}(n) : I^n \to \Delta^n`. -/
 def simplexEquiv (n : ℕ) :
     {φ : C(StdSimplex ℝ (Fin (n + 1)), X) //
       ∀ (i : Fin (n + 1)) (z : StdSimplex ℝ (Fin n)), φ (z.map i.succAbove) = x} ≃
@@ -126,7 +137,8 @@ lemma simplexEquiv_symm_apply_ofCube {n : ℕ} (g : Ω^ (Fin n) X x) (t : I^(Fin
     ((simplexEquiv X x n).symm g).val (StdSimplex.ofCube n t) = g t :=
   DFunLike.congr_fun ((isQuotientMap_ofCubeMap n).lift_comp g.val (factorsThrough_ofCubeMap g)) t
 
-/-- The map `I × Iⁿ → Δⁿ⁺¹`, `(s, t) ↦ prism s (ofCube n t)`. -/
+/-- The map $`I \times I^n \to \Delta^{n+1}`,
+$`(s, t) \mapsto \operatorname{prism}(s, \operatorname{ofCube}(n, t))`. -/
 private def prismOfCubeMap (n : ℕ) : C(I × I^(Fin n), StdSimplex ℝ (Fin (n + 2))) :=
   ⟨fun p => StdSimplex.prism p.1 (StdSimplex.ofCube n p.2), by fun_prop⟩
 
@@ -140,8 +152,9 @@ private lemma isQuotientMap_prismOfCubeMap (n : ℕ) : IsQuotientMap (prismOfCub
   obtain ⟨t, rfl⟩ := StdSimplex.surjective_ofCube n w
   exact ⟨(s, t), rfl⟩
 
-/-- A homotopy relative to the boundary between the generalized loops of `φ` and `ψ` descends
-along the quotient map `I × Iⁿ → Δⁿ⁺¹` to a map with facets `φ`, `ψ` and `x`. -/
+/-- A homotopy relative to the boundary between the generalized loops of {lean}`φ` and {lean}`ψ`
+descends along the quotient map $`I \times I^n \to \Delta^{n+1}` to a map with facets {lean}`φ`,
+{lean}`ψ` and {lean}`x`. -/
 private lemma exists_isFacetHomotopy {n : ℕ}
     {φ ψ : {φ : C(StdSimplex ℝ (Fin (n + 1)), X) //
       ∀ (i : Fin (n + 1)) (z : StdSimplex ℝ (Fin n)), φ (z.map i.succAbove) = x}}
@@ -182,9 +195,11 @@ private lemma exists_isFacetHomotopy {n : ℕ}
     rw [← hst, prismOfCubeMap_apply, hτ]
     exact hF s (StdSimplex.mem_boundary_of_weights_ofCube_eq_zero hb)
 
-/-- A map `τ : Δⁿ⁺¹ → X` whose facet `0` sends its boundary to `x` and whose facets other than
-`0` and `1` are sent to `x` sends `prism s (ofCube n t)` to `x` for `t` on the boundary of the
-cube: such a point lies in a facet `k + 2` of `Δⁿ⁺¹`, or in the boundary of its facet `0`. -/
+/-- A map $`\tau : \Delta^{n+1} \to X` whose facet $`0` sends its boundary to {lean}`x` and whose
+facets other than $`0` and $`1` are sent to {lean}`x` sends
+$`\operatorname{prism}(s, \operatorname{ofCube}(n, t))` to {lean}`x` for {lean}`t` on the boundary
+of the cube: such a point lies in a facet $`k + 2` of $`\Delta^{n+1}`, or in the boundary of its
+facet $`0`. -/
 private lemma apply_prism_ofCube_of_mem_boundary {n : ℕ} {φ : C(StdSimplex ℝ (Fin (n + 1)), X)}
     (hφ : ∀ (i : Fin (n + 1)) (z : StdSimplex ℝ (Fin n)), φ (z.map i.succAbove) = x)
     {τ : C(StdSimplex ℝ (Fin (n + 2)), X)}
@@ -209,9 +224,9 @@ private lemma apply_prism_ofCube_of_mem_boundary {n : ℕ} {φ : C(StdSimplex �
       (StdSimplex.prism s (StdSimplex.ofCube n t))).2 (by simp [hk])
     exact hz ▸ hj k.succ.succ (by simp [Fin.lt_def]) z
 
-/-- Two generalized loops coming from maps `φ, ψ : Δⁿ → X` are homotopic relative to the
-boundary exactly when `φ` and `ψ` are the facets `0` and `1` of a map `τ : Δⁿ⁺¹ → X` sending its
-other facets to `x`. -/
+/-- Two generalized loops coming from maps $`\varphi, \psi : \Delta^n \to X` are homotopic relative
+to the boundary exactly when {lean}`φ` and {lean}`ψ` are the facets $`0` and $`1` of a map
+$`\tau : \Delta^{n+1} \to X` sending its other facets to {lean}`x`. -/
 theorem homotopic_simplexEquiv_iff {n : ℕ}
     {φ ψ : {φ : C(StdSimplex ℝ (Fin (n + 1)), X) //
       ∀ (i : Fin (n + 1)) (z : StdSimplex ℝ (Fin n)), φ (z.map i.succAbove) = x}} :
@@ -234,9 +249,10 @@ theorem homotopic_simplexEquiv_iff {n : ℕ}
 
 /-! ### Concatenation along the last direction -/
 
-/-- The straight-line homotopy in the triangle `Δ²` from the edge path `0 → 2` to the
-concatenation of the edge paths `0 → 1` and `1 → 2`: at time `u` and parameter `s` its barycentric
-coordinates are `(1 - u) (1 - s, 0, s) + u (max (1 - 2s) 0, min (2s) (2 - 2s), max (2s - 1) 0)`. -/
+/-- The straight-line homotopy in the triangle $`\Delta^2` from the edge path $`0 \to 2` to the
+concatenation of the edge paths $`0 \to 1` and $`1 \to 2`: at time {lean}`u` and parameter {lean}`s`
+its barycentric coordinates are
+$`(1 - u)(1 - s, 0, s) + u(\max(1 - 2s, 0), \min(2s, 2 - 2s), \max(2s - 1, 0))`. -/
 private def triangleHomotopy (u s : I) : StdSimplex ℝ (Fin 3) where
   weights := Finsupp.equivFunOnFinite.symm
     ![(1 - u) * (1 - s) + u * max (1 - 2 * (s : ℝ)) 0, u * min (2 * (s : ℝ)) (2 - 2 * s),
@@ -268,7 +284,7 @@ private lemma continuous_triangleHomotopy {Y : Type*} [TopologicalSpace Y] {u s 
     simp only [Function.comp_apply, triangleHomotopy, Finsupp.equivFunOnFinite_symm_apply_apply] <;>
     fun_prop
 
-/-- At time `0`, the homotopy `triangleHomotopy` is the edge path `0 → 2`. -/
+/-- At time $`0`, the homotopy {name}`triangleHomotopy` is the edge path $`0 \to 2`. -/
 private lemma triangleHomotopy_zero (s : I) :
     triangleHomotopy 0 s = (StdSimplex.ofCube 1 fun _ => s).map (1 : Fin 3).succAbove := by
   refine StdSimplex.ext_fin_three ?_ ?_ ?_
@@ -280,8 +296,8 @@ private lemma triangleHomotopy_zero (s : I) :
       StdSimplex.ofCube_one_weights_one]
     simp [triangleHomotopy]
 
-/-- At time `1` and on the first half, the homotopy `triangleHomotopy` runs the edge path
-`0 → 1` at double speed. -/
+/-- At time $`1` and on the first half, the homotopy {name}`triangleHomotopy` runs the edge path
+$`0 \to 1` at double speed. -/
 private lemma triangleHomotopy_one_of_le {s : I} (h : (s : ℝ) ≤ 1 / 2) {a : I}
     (ha : (a : ℝ) = 2 * s) :
     triangleHomotopy 1 s = (StdSimplex.ofCube 1 fun _ => a).map (2 : Fin 3).succAbove := by
@@ -297,8 +313,8 @@ private lemma triangleHomotopy_one_of_le {s : I} (h : (s : ℝ) ≤ 1 / 2) {a : 
   · rw [StdSimplex.weights_map_succAbove_self]
     simp [triangleHomotopy, max_eq_right h2]
 
-/-- At time `1` and on the second half, the homotopy `triangleHomotopy` runs the edge path
-`1 → 2` at double speed. -/
+/-- At time $`1` and on the second half, the homotopy {name}`triangleHomotopy` runs the edge path
+$`1 \to 2` at double speed. -/
 private lemma triangleHomotopy_one_of_lt {s : I} (h : 1 / 2 < (s : ℝ)) {a : I}
     (ha : (a : ℝ) = 2 * s - 1) :
     triangleHomotopy 1 s = (StdSimplex.ofCube 1 fun _ => a).map (0 : Fin 3).succAbove := by
@@ -315,9 +331,10 @@ private lemma triangleHomotopy_one_of_lt {s : I} (h : 1 / 2 < (s : ℝ)) {a : I}
       StdSimplex.ofCube_one_weights_one]
     simp [triangleHomotopy, ha, max_eq_left h2]
 
-/-- A map `τ : Δⁿ⁺² → X` whose facets `j < n` are sent to `x` and whose facets `n` and `n + 2` send
-their boundaries to `x` sends to `x` every point whose weight `n + 1` vanishes together with the
-weight `n` or the weight `n + 2`: such a point lies on the boundary of the facet `n` or `n + 2`. -/
+/-- A map $`\tau : \Delta^{n+2} \to X` whose facets $`j < n` are sent to {lean}`x` and whose facets
+{lean}`n` and $`n + 2` send their boundaries to {lean}`x` sends to {lean}`x` every point whose
+weight $`n + 1` vanishes together with the weight {lean}`n` or the weight $`n + 2`: such a point
+lies on the boundary of the facet {lean}`n` or $`n + 2`. -/
 private lemma apply_eq_of_weights_natAdd_eq_zero {n : ℕ} {τ : C(StdSimplex ℝ (Fin (n + 3)), X)}
     {φ ψ : {φ : C(StdSimplex ℝ (Fin (n + 2)), X) //
       ∀ (i : Fin (n + 2)) (z : StdSimplex ℝ (Fin (n + 1))), φ (z.map i.succAbove) = x}}
@@ -342,9 +359,10 @@ private lemma apply_eq_of_weights_natAdd_eq_zero {n : ℕ} {τ : C(StdSimplex �
     rw [← hi, StdSimplex.weights_map_apply_of_injective Fin.succAbove_right_injective] at h1
     rw [hφ, StdSimplex.apply_eq_of_weights_eq_zero φ.property h1]
 
-/-- The map `I × Iⁿ⁺¹ → Δⁿ⁺²` which runs `triangleHomotopy` in the triangle spanned by the last
-three vertices, at the parameter given by the last coordinate of the cube: the last vertex of
-`ofCube n` of the first `n` coordinates is split into the point of that triangle. -/
+/-- The map $`I \times I^{n+1} \to \Delta^{n+2}` which runs {name}`triangleHomotopy` in the triangle
+spanned by the last three vertices, at the parameter given by the last coordinate of the cube: the
+last vertex of $`\operatorname{ofCube}(n)` of the first {lean}`n` coordinates is split into the
+point of that triangle. -/
 private def triangleCubeMap (n : ℕ) (p : I × (I^(Fin (n + 1)))) : StdSimplex ℝ (Fin (n + 3)) :=
   StdSimplex.splitLast (StdSimplex.ofCube n (Fin.init p.2))
     (triangleHomotopy p.1 (p.2 (Fin.last n)))
@@ -356,15 +374,16 @@ private lemma continuous_triangleCubeMap (n : ℕ) : Continuous (triangleCubeMap
     (continuous_triangleHomotopy continuous_fst
       ((continuous_apply (Fin.last n)).comp continuous_snd))
 
-/-- At time `0`, `triangleCubeMap` is `ofCube (n + 1)` followed by the face map `n + 1`. -/
+/-- At time $`0`, {name}`triangleCubeMap` is $`\operatorname{ofCube}(n + 1)` followed by the face
+map $`n + 1`. -/
 private lemma triangleCubeMap_zero {n : ℕ} (t : I^(Fin (n + 1))) :
     triangleCubeMap n (0, t) =
       (StdSimplex.ofCube (n + 1) t).map (Fin.natAdd n (1 : Fin 3)).succAbove := by
   rw [triangleCubeMap, triangleHomotopy_zero, StdSimplex.splitLast_map_succAbove,
     StdSimplex.splitLast_ofCube_init]
 
-/-- At time `1` and on the first half, `triangleCubeMap` is `ofCube (n + 1)` at the point with
-doubled last coordinate, followed by the face map `n + 2`. -/
+/-- At time $`1` and on the first half, {name}`triangleCubeMap` is $`\operatorname{ofCube}(n + 1)`
+at the point with doubled last coordinate, followed by the face map $`n + 2`. -/
 private lemma triangleCubeMap_one_of_le {n : ℕ} {t : I^(Fin (n + 1))}
     (h : (t (Fin.last n) : ℝ) ≤ 1 / 2) {a : I} (ha : (a : ℝ) = 2 * t (Fin.last n)) :
     triangleCubeMap n (1, t) =
@@ -373,8 +392,8 @@ private lemma triangleCubeMap_one_of_le {n : ℕ} {t : I^(Fin (n + 1))}
   rw [triangleCubeMap, triangleHomotopy_one_of_le h ha, StdSimplex.splitLast_map_succAbove,
     StdSimplex.splitLast_ofCube_init_ofCube_one]
 
-/-- At time `1` and on the second half, `triangleCubeMap` is `ofCube (n + 1)` at the point with
-last coordinate `2 tₙ - 1`, followed by the face map `n`. -/
+/-- At time $`1` and on the second half, {name}`triangleCubeMap` is $`\operatorname{ofCube}(n + 1)`
+at the point with last coordinate $`2 t_n - 1`, followed by the face map {lean}`n`. -/
 private lemma triangleCubeMap_one_of_lt {n : ℕ} {t : I^(Fin (n + 1))}
     (h : 1 / 2 < (t (Fin.last n) : ℝ)) {a : I} (ha : (a : ℝ) = 2 * t (Fin.last n) - 1) :
     triangleCubeMap n (1, t) =
@@ -383,8 +402,9 @@ private lemma triangleCubeMap_one_of_lt {n : ℕ} {t : I^(Fin (n + 1))}
   rw [triangleCubeMap, triangleHomotopy_one_of_lt h ha, StdSimplex.splitLast_map_succAbove,
     StdSimplex.splitLast_ofCube_init_ofCube_one]
 
-/-- Over the boundary of the cube, `triangleCubeMap` lands in a facet `j < n` of `Δⁿ⁺²`, or on the
-boundary of its facet `n` or `n + 2`. So a map `τ` sending these to `x` sends it to `x`. -/
+/-- Over the boundary of the cube, {name}`triangleCubeMap` lands in a facet $`j < n` of
+$`\Delta^{n+2}`, or on the boundary of its facet {lean}`n` or $`n + 2`. So a map {lean}`τ` sending
+these to {lean}`x` sends it to {lean}`x`. -/
 private lemma apply_triangleCubeMap_of_mem_boundary {n : ℕ} {τ : C(StdSimplex ℝ (Fin (n + 3)), X)}
     {φ ψ : {φ : C(StdSimplex ℝ (Fin (n + 2)), X) //
       ∀ (i : Fin (n + 2)) (z : StdSimplex ℝ (Fin (n + 1))), φ (z.map i.succAbove) = x}}
@@ -420,11 +440,13 @@ private lemma apply_triangleCubeMap_of_mem_boundary {n : ℕ} {τ : C(StdSimplex
         (by simp [triangleCubeMap, triangleHomotopy, hi])
         (Or.inl (by simp [triangleCubeMap, triangleHomotopy, hi]))
 
-/-- Let `τ : Δⁿ⁺² → X` send its facets `j < n` to `x`, and let its facets `n`, `n + 1` and `n + 2`
-be `ψ`, `χ` and `φ`, maps `Δⁿ⁺¹ → X` sending every facet to `x`. Then the generalized loop of `χ`
-is homotopic relative to the boundary to the concatenation, along the last direction of the cube,
-of the generalized loops of `φ` and `ψ`. This is the topological counterpart of the products
-`SSet.PtSimplex.MulStruct` in the last direction. -/
+/-- Let $`\tau : \Delta^{n+2} \to X` send its facets $`j < n` to {lean}`x`, and let its facets
+{lean}`n`, $`n + 1` and $`n + 2` be {lean}`ψ`, {lean}`χ` and {lean}`φ`, maps $`\Delta^{n+1} \to X`
+sending every facet to {lean}`x`. Then the generalized loop of {lean}`χ` is homotopic relative to
+the boundary to the concatenation, along the last direction of the cube, of the generalized loops of
+{lean}`φ` and {lean}`ψ`. This is the topological counterpart of the products
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct")}`SSet.PtSimplex.MulStruct`
+in the last direction. -/
 theorem homotopic_simplexEquiv_transAt_last {n : ℕ}
     {φ ψ χ : {φ : C(StdSimplex ℝ (Fin (n + 2)), X) //
       ∀ (i : Fin (n + 2)) (z : StdSimplex ℝ (Fin (n + 1))), φ (z.map i.succAbove) = x}}

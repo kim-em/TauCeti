@@ -10,11 +10,14 @@ public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import TauCeti.Topology.PathSpace.Prepend
 import TauCeti.Topology.Path.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of mapping-path replacements
 
-The mapping-path fibre over `k` retains the source point and a path ending at `k`.
+The mapping-path fibre over $`k` retains the source point and a path ending at $`k`.
 Flattening the two endpoint constraints identifies it homeomorphically with the
 literal fibre of the replacement's endpoint map. For a constant map from a point,
 this is exactly the native compact-open path space, and hence at equal endpoints
@@ -22,27 +25,31 @@ the native loop space. In particular, this identification does not presume that
 an endpoint fibre is nonempty.
 
 A point of the fibre is determined by its source point and its path
-(`TauCeti.MappingPathFiber.ext`), and by its source point alone when `k` is the only point of its
-path component, since every path ending at `k` is then constant
-(`TauCeti.MappingPathFiber.proj_injective`).
+({forward}`TauCeti.MappingPathFiber.ext`), and by its source point alone when $`k` is the only point
+of its path component, since every path ending at $`k` is then constant
+({forward}`TauCeti.MappingPathFiber.proj_injective`).
 
-The fibre of the source projection over `b` is the space of paths from `f b` to `k`. It is
-empty exactly when `f b` and `k` lie in different path components
-(`MappingPathFiber.isEmpty_projFiber_iff`). A chosen reference path `α` from `f b` to `k`
-makes it homotopy equivalent to the loop space `Ω K k`
-(`MappingPathFiber.projFiberHomotopyEquivLoopSpace`): a path `γ` is sent to the loop
-`α.symm.trans γ`, and a loop `ℓ` back to the path `α.trans ℓ`. This equivalence depends on `α`;
-no identification independent of a reference path is asserted.
+The fibre of the source projection over $`b` is the space of paths from $`f(b)` to $`k`. It is empty
+exactly when $`f(b)` and $`k` lie in different path components
+({forward (full := TauCeti.MappingPathFiber.isEmpty_projFiber_iff)}`MappingPathFiber.isEmpty_projFiber_iff`).
+A chosen reference path $`\alpha` from $`f(b)` to $`k` makes it homotopy equivalent to the loop
+space $`\Omega K k`
+({forward (full := TauCeti.MappingPathFiber.projFiberHomotopyEquivLoopSpace)}`MappingPathFiber.projFiberHomotopyEquivLoopSpace`):
+a path $`\gamma` is sent to the loop the reverse of $`\alpha` followed by $`\gamma`
+({name}`Path.trans` of {name}`Path.symm` of $`\alpha` with $`\gamma`), and a loop $`\mathcal{l}`
+back to the path $`\alpha` followed by $`\mathcal{l}` ({name}`Path.trans` of $`\alpha` with
+$`\mathcal{l}`). This equivalence depends on $`\alpha`; no identification independent of a reference
+path is asserted.
 
 The full based path space is contractible by the shrinking homotopy, whereas its
 endpoint fibres generally are not. Reversing paths identifies it with the space of paths
-ending at a fixed point (`TauCeti.mappingPathFiberIdHomeomorph`), the fibre of the
+ending at a fixed point ({forward}`TauCeti.mappingPathFiberIdHomeomorph`), the fibre of the
 mapping-path replacement of the identity, which is therefore contractible as well. No
 fibration or homotopy exact-sequence theorem is asserted here.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.7.
 -/
 
 public section
@@ -55,7 +62,7 @@ namespace TauCeti
 
 variable {B : Type u} {K : Type v} [TopologicalSpace B] [TopologicalSpace K]
 
-/-- The mapping-path fibre, with the subspace topology from `B × C(I, K)`. -/
+/-- The mapping-path fibre, with the subspace topology from $`B \times C(I, K)`. -/
 abbrev MappingPathFiber (f : C(B, K)) (k : K) :=
   {p : B × C(I, K) // p.2 0 = f p.1 ∧ p.2 1 = k}
 
@@ -70,7 +77,7 @@ def proj : C(MappingPathFiber f k, B) :=
 @[simp]
 theorem proj_apply (p : MappingPathFiber f k) : proj f k p = p.val.1 := (rfl)
 
-/-- The path of a point of the mapping-path fibre, as a path from `f x` to `k`. -/
+/-- The path of a point of the mapping-path fibre, as a path from $`f(x)` to {lean}`k`. -/
 def toPath (q : MappingPathFiber f k) : Path (f q.val.1) k :=
   ⟨q.val.2, q.property.1, q.property.2⟩
 
@@ -89,8 +96,8 @@ theorem ext {q q' : MappingPathFiber f k} (h₁ : proj f k q = proj f k q')
     (h₂ : ∀ t, toPath f k q t = toPath f k q' t) : q = q' :=
   Subtype.ext (Prod.ext h₁ (ContinuousMap.ext h₂))
 
-/-- **When `k` is alone in its path component, a point of the mapping-path fibre is determined by
-its source point**: every path ending at `k` is constant. -/
+/-- *When {lean}`k` is alone in its path component, a point of the mapping-path fibre is determined
+by its source point*: every path ending at {lean}`k` is constant. -/
 theorem proj_injective (hk : pathComponent k = {k}) : Function.Injective (proj f k) :=
   fun q q' h ↦ ext f k h fun t ↦ by
     rw [Path.apply_eq_of_pathComponent_eq_singleton hk,
@@ -117,7 +124,7 @@ theorem endpointHomeomorph_symm_val
     (p : {p : MappingPathSpace f // MappingPathSpace.endpoint f p = k}) :
     ((endpointHomeomorph f k).symm p).val = p.val.val := (rfl)
 
-/-- Include the ordinary fibre over `k` into the mapping-path fibre by constant paths. -/
+/-- Include the ordinary fibre over {lean}`k` into the mapping-path fibre by constant paths. -/
 def ofFiber : C(f ⁻¹' {k}, MappingPathFiber f k) :=
   ⟨fun b ↦ ⟨(b.val, ContinuousMap.const I k), b.property.symm, rfl⟩,
     (continuous_subtypeVal.prodMk continuous_const).subtype_mk _⟩
@@ -141,8 +148,8 @@ theorem endpointHomeomorph_ofFiber_val (b : f ⁻¹' {k}) :
   ext _
   exact b.property.symm
 
-/-- `MappingPathFiber f k` is the base change along `f` of the fixed-end path fibration
-`proj (ContinuousMap.id K) k`. -/
+/-- {lean}`MappingPathFiber f k` is the base change along {lean}`f` of the fixed-end path fibration
+{lean}`proj (ContinuousMap.id K) k`. -/
 def pullbackHomeomorph :
     MappingPathFiber f k ≃ₜ
       {x : B × MappingPathFiber (ContinuousMap.id K) k // f x.1 = proj (.id K) k x.2} where
@@ -172,13 +179,13 @@ theorem pullbackHomeomorph_symm_val
     (x : {x : B × MappingPathFiber (ContinuousMap.id K) k // f x.1 = proj (.id K) k x.2}) :
     ((pullbackHomeomorph f k).symm x).val = (x.val.1, x.val.2.val.2) := (rfl)
 
-/-- The base-change identification lies over `B`. -/
+/-- The base-change identification lies over {lean}`B`. -/
 theorem proj_eq_comp_pullbackHomeomorph :
     ⇑(proj f k) = (fun x ↦ x.val.1) ∘ pullbackHomeomorph f k :=
   (rfl)
 
-/-- The fibre of the source projection over `b` is the native space of paths from `f b`
-to `k`. -/
+/-- The fibre of the source projection over {lean}`b` is the native space of paths from {lean}`f b`
+to {lean}`k`. -/
 def projFiberHomeomorphPath (b : B) :
     {p : MappingPathFiber f k // proj f k p = b} ≃ₜ Path (f b) k where
   toFun p := ⟨p.val.val.2, p.val.property.1.trans (congrArg f p.property), p.val.property.2⟩
@@ -197,21 +204,24 @@ theorem projFiberHomeomorphPath_apply (b : B) (p : {p : MappingPathFiber f k // 
 theorem projFiberHomeomorphPath_symm_val_val (b : B) (γ : Path (f b) k) :
     ((projFiberHomeomorphPath f k b).symm γ).val.val = (b, γ.toContinuousMap) := (rfl)
 
-/-- The fibre of the source projection over `b` is nonempty exactly when `f b` is joined to `k`
-by a path. -/
+/-- The fibre of the source projection over {lean}`b` is nonempty exactly when {lean}`f b` is joined
+to {lean}`k` by a path. -/
 theorem nonempty_projFiber_iff (b : B) :
     Nonempty {p : MappingPathFiber f k // proj f k p = b} ↔ Joined (f b) k :=
   (projFiberHomeomorphPath f k b).toEquiv.nonempty_congr
 
-/-- The fibre of the source projection over `b` is empty exactly when `f b` and `k` lie in
-different path components. -/
+/-- The fibre of the source projection over {lean}`b` is empty exactly when {lean}`f b` and
+{lean}`k` lie in different path components. -/
 theorem isEmpty_projFiber_iff (b : B) :
     IsEmpty {p : MappingPathFiber f k // proj f k p = b} ↔ ¬Joined (f b) k := by
   rw [← nonempty_projFiber_iff, not_nonempty_iff]
 
-/-- A reference path `α` from `f b` to `k` makes the fibre of the source projection over `b`
-homotopy equivalent to the loop space `Ω K k`. A path `γ` from `f b` to `k` is sent to the loop
-`α.symm.trans γ`, and the homotopy inverse sends a loop `ℓ` to the path `α.trans ℓ`. -/
+/-- A reference path {lean}`α` from {lean}`f b` to {lean}`k` makes the fibre of the source
+projection over {lean}`b` homotopy equivalent to the loop space {lean}`Ω K k`. A path $`\gamma` from
+{lean}`f b` to {lean}`k` is sent to the loop the reverse of $`\alpha` followed by $`\gamma`
+({name}`Path.trans` of {name}`Path.symm` of $`\alpha` with $`\gamma`), and the homotopy inverse
+sends a loop $`\mathcal{l}` to the path $`\alpha` followed by $`\mathcal{l}` ({name}`Path.trans` of
+$`\alpha` with $`\mathcal{l}`). -/
 noncomputable def projFiberHomotopyEquivLoopSpace (b : B) (α : Path (f b) k) :
     ContinuousMap.HomotopyEquiv {p : MappingPathFiber f k // proj f k p = b} (Ω K k) :=
   (projFiberHomeomorphPath f k b).toHomotopyEquiv.trans (Path.prependHomotopyEquiv α k).symm
@@ -272,8 +282,9 @@ theorem mappingPathFiberConstHomeomorphLoopSpace_refl (k : K) :
 instance (k : K) : ContractibleSpace (MappingPathSpace (ContinuousMap.const Unit k)) :=
   (MappingPathSpace.homotopyEquiv (ContinuousMap.const Unit k)).symm.contractibleSpace
 
-/-- Reversing paths identifies the fibre over `k` of the mapping-path replacement of the identity,
-the paths ending at `k`, with the based path space of the paths starting at `k`. -/
+/-- Reversing paths identifies the fibre over {lean}`k` of the mapping-path replacement of the
+identity, the paths ending at {lean}`k`, with the based path space of the paths starting at
+{lean}`k`. -/
 def mappingPathFiberIdHomeomorph (k : K) :
     MappingPathFiber (ContinuousMap.id K) k ≃ₜ MappingPathSpace (ContinuousMap.const Unit k) where
   toFun p := ⟨((), p.val.2.comp ⟨σ, continuous_symm⟩),
@@ -296,8 +307,8 @@ theorem mappingPathFiberIdHomeomorph_apply_val (k : K) (p : MappingPathFiber (Co
     (t : I) : (mappingPathFiberIdHomeomorph k p).val.2 t = p.val.2 (σ t) := (rfl)
 
 /-- The paths ending at a fixed point form a contractible space: this is the total space of the
-fixed-end path fibration of `K`, the source projection of
-`MappingPathFiber (ContinuousMap.id K) k`. -/
+fixed-end path fibration of {lean}`K`, the source projection of
+{lean}`MappingPathFiber (ContinuousMap.id K) k`. -/
 instance (k : K) : ContractibleSpace (MappingPathFiber (ContinuousMap.id K) k) :=
   (mappingPathFiberIdHomeomorph k).contractibleSpace
 

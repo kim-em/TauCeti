@@ -7,24 +7,29 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Basic
 public import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing on pairwise disjoint open sets
 
-Functions and continuous maps given on the pieces of a family of pairwise disjoint open sets glue
-to a function or a continuous map on their union. For functions to a commutative monoid the glued
-function is the product `∏ᶠ k, (T k).mulIndicator (f k)` of the indicators, which equals `f j` on
-`T j` (`TauCeti.finprod_mulIndicator_of_mem`). When `T j` is open it equals `f j` near every point
-of `T j`, so it inherits any local property of `f j` there. Continuous maps on the products
-`X × T j` glue by Mathlib's `ContinuousMap.liftCover` to a continuous map on `X × ⋃ j, T j`; the
-factor `X` carries a time parameter when gluing homotopies.
+Functions and continuous maps given on the pieces of a family of pairwise disjoint open sets glue to
+a function or a continuous map on their union. For functions to a commutative monoid the glued
+function is the product $`\prod^{\mathrm{f}}_{k} \operatorname{mulIndicator}(T(k), f(k))` of the
+indicators, which equals $`f(j)` on $`T(j)` ({name}`TauCeti.finprod_mulIndicator_of_mem`). When
+$`T(j)` is open it equals $`f(j)` near every point of $`T(j)`, so it inherits any local property of
+$`f(j)` there. Continuous maps on the products $`X \times T j` glue by Mathlib's
+{name}`ContinuousMap.liftCover` to a continuous map on $`X \times \bigcup j, T j`; the factor $`X`
+carries a time parameter when gluing homotopies.
 
 ## Main results
 
-* `TauCeti.finprod_mulIndicator_eventuallyEq` and `TauCeti.finsum_indicator_eventuallyEq`: near a
-  point of an open piece `T j`, the glued function equals `f j`.
-* `TauCeti.exists_continuousMap_prod_iUnion`: continuous maps `X × T j → Y` on pairwise disjoint
-  open sets `T j` glue to a continuous map `X × ⋃ j, T j → Y`.
+* {forward}`TauCeti.finprod_mulIndicator_eventuallyEq` and
+  {forward}`TauCeti.finsum_indicator_eventuallyEq`: near a point of an open piece $`T(j)`, the glued
+  function equals $`f(j)`.
+* {forward}`TauCeti.exists_continuousMap_prod_iUnion`: continuous maps $`X \times T j \to Y` on
+  pairwise disjoint open sets $`T(j)` glue to a continuous map $`X \times \bigcup j, T j \to Y`.
 -/
 
 public section
@@ -35,17 +40,18 @@ open Function Set Filter Topology
 
 variable {α ι : Type*} [TopologicalSpace α] {T : ι → Set α}
 
-/-- If the sets `T k` are pairwise disjoint and `T j` is open, then near a point of `T j` the
-product of the multiplicative indicators of `f k` on `T k` equals `f j`. -/
-@[to_additive /-- If the sets `T k` are pairwise disjoint and `T j` is open, then near a point of
-`T j` the sum of the indicators of `f k` on `T k` equals `f j`. -/]
+/-- If the sets $`T(k)` are pairwise disjoint and {lean}`T j` is open, then near a point of
+{lean}`T j` the product of the multiplicative indicators of $`f(k)` on $`T(k)` equals {lean}`f j`.
+-/
+@[to_additive /-- If the sets $`T(k)` are pairwise disjoint and {lean}`T j` is open, then near a
+point of {lean}`T j` the sum of the indicators of $`f(k)` on $`T(k)` equals {lean}`f j`. -/]
 theorem finprod_mulIndicator_eventuallyEq {M : Type*} [CommMonoid M]
     (hT : Pairwise (Disjoint on T)) (f : ι → α → M) {j : ι} (hTj : IsOpen (T j)) {x : α}
     (hx : x ∈ T j) : (fun y ↦ ∏ᶠ k, (T k).mulIndicator (f k) y) =ᶠ[𝓝 x] f j :=
   eventually_of_mem (hTj.mem_nhds hx) fun _ hy ↦ finprod_mulIndicator_of_mem hT f hy
 
-/-- Continuous maps `φ j : X × T j → Y` on pairwise disjoint open sets `T j` glue to a continuous
-map of `X × ⋃ j, T j` to `Y`. -/
+/-- Continuous maps $`\varphi j : X \times T j \to Y` on pairwise disjoint open sets $`T(j)` glue to
+a continuous map of {lean}`X × ⋃ j, T j` to {lean}`Y`. -/
 theorem exists_continuousMap_prod_iUnion {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (hTo : ∀ j, IsOpen (T j)) (hT : Pairwise (Disjoint on T)) (φ : ∀ j, C(X × T j, Y)) :
     ∃ ψ : C(X × ↥(⋃ j, T j), Y),

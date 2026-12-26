@@ -6,21 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Homeomorph.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphisms between members of a family at equal indices
 
-For a family of topological spaces `X : ι → Type*` and an equality of indices `h : i = j`, the
-cast `X i → X j` along `congrArg X h` is a homeomorphism, `Homeomorph.cast X h`. As for Mathlib's
-`ContinuousAlgEquiv.cast`, it takes an equality of indices rather than an equality of types, so
-that the topologies on `X i` and `X j` need not be compared.
+For a family of topological spaces $`X : \iota \to \mathrm{Type}^*` and an equality of indices
+$`h : i = j`, the cast $`X i \to X j` along {forward_lean}`congrArg X h` is a homeomorphism,
+{forward}`Homeomorph.cast` applied to $`X` and $`h`. As for Mathlib's
+{name (scope := "Mathlib.Topology.Algebra.Algebra.Equiv")}`ContinuousAlgEquiv.cast`, it takes an
+equality of indices rather than an equality of types, so that the topologies on $`X(i)` and $`X(j)`
+need not be compared.
 
-These homeomorphisms are the identity at `i = i` and compose and invert like the equalities they
+These homeomorphisms are the identity at $`i = i` and compose and invert like the equalities they
 are built from.
 
 ## Main definitions
 
-* `Homeomorph.cast`: the homeomorphism `X i ≃ₜ X j` along an equality `i = j` of indices.
+* {forward}`Homeomorph.cast`: the homeomorphism $`X(i) \simeq_t X(j)` along an equality $`i = j` of
+  indices.
 -/
 
 public section
@@ -29,8 +35,8 @@ namespace Homeomorph
 
 variable {ι : Type*} (X : ι → Type*) [∀ i, TopologicalSpace (X i)]
 
-/-- `Equiv.cast (congrArg X h)` as a homeomorphism `X i ≃ₜ X j`, for an equality `h : i = j` of
-indices of a family of topological spaces. -/
+/-- {lean}`Equiv.cast (congrArg X h)` as a homeomorphism {lean}`X i ≃ₜ X j`, for an equality
+$`h : i = j` of indices of a family of topological spaces. -/
 def cast {i j : ι} (h : i = j) : X i ≃ₜ X j where
   toEquiv := Equiv.cast (congrArg X h)
   continuous_toFun := by cases h; exact continuous_id

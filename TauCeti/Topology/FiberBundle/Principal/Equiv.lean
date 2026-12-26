@@ -7,24 +7,32 @@ module
 
 public import Mathlib.Algebra.Group.Action.Opposite
 public import Mathlib.Topology.FiberBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences of principal bundles
 
-An **equivalence** `TauCeti.PrincipalBundle.Equiv H Q Q'` of two bundles `Q` and `Q'` over the
-same base, each with a right action of `H` on its fibres, is a family of bijections
-`Q x ≃ Q' x` that is `H`-equivariant and induces continuous maps of total spaces in both
-directions. For principal `H`-bundles these are the isomorphisms of principal bundles over the
-identity of the base. Equivalences form a groupoid (`refl`, `symm`, `trans`, with the groupoid
-laws `symm_symm`, `refl_trans`, `trans_refl`, `self_trans_symm`, `symm_trans_self` and
-`symm_trans`).
+An *equivalence* (a {name}`TauCeti.PrincipalBundle.Equiv`) of two bundles $`Q` and $`Q'` over the
+same base, each with a right action of $`H` on its fibres, is a family of bijections
+$`Q x \simeq Q' x` that is $`H`-equivariant and induces continuous maps of total spaces in both
+directions. For principal $`H`-bundles these are the isomorphisms of principal bundles over the
+identity of the base. Equivalences form a groupoid ({name}`refl`, {name}`symm`,
+{forward (full := TauCeti.PrincipalBundle.Equiv.trans)}`trans`, with the groupoid laws
+{forward (full := TauCeti.PrincipalBundle.Equiv.symm_symm)}`symm_symm`,
+{forward (full := TauCeti.PrincipalBundle.Equiv.refl_trans)}`refl_trans`,
+{forward (full := TauCeti.PrincipalBundle.Equiv.trans_refl)}`trans_refl`,
+{forward (full := TauCeti.PrincipalBundle.Equiv.self_trans_symm)}`self_trans_symm`,
+{forward (full := TauCeti.PrincipalBundle.Equiv.symm_trans_self)}`symm_trans_self` and
+{forward (full := TauCeti.PrincipalBundle.Equiv.symm_trans)}`symm_trans`).
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.Equiv`: an equivariant fibrewise bijection, continuous on total spaces
-  in both directions.
-* `TauCeti.PrincipalBundle.Equiv.refl`, `TauCeti.PrincipalBundle.Equiv.symm`,
-  `TauCeti.PrincipalBundle.Equiv.trans`: the identity, inverse and composite equivalences.
+* {forward}`TauCeti.PrincipalBundle.Equiv`: an equivariant fibrewise bijection, continuous on total
+  spaces in both directions.
+* {forward}`TauCeti.PrincipalBundle.Equiv.refl`, {forward}`TauCeti.PrincipalBundle.Equiv.symm`,
+  {forward}`TauCeti.PrincipalBundle.Equiv.trans`: the identity, inverse and composite equivalences.
 -/
 
 public section
@@ -38,9 +46,9 @@ variable {X : Type*} (H : Type*) [Group H] (Q Q' Q'' : X → Type*)
   [TopologicalSpace (TotalSpace H Q'')]
   [∀ x, MulAction Hᵐᵒᵖ (Q x)] [∀ x, MulAction Hᵐᵒᵖ (Q' x)] [∀ x, MulAction Hᵐᵒᵖ (Q'' x)]
 
-/-- An **equivalence of principal `H`-bundles** `Q ≃ Q'` over the same base: a family of
-bijections between the fibres, equivariant for the right action of `H`, inducing continuous maps
-of total spaces in both directions. -/
+/-- An *equivalence of principal {lean}`H`-bundles* $`Q \simeq Q'` over the same base: a family of
+bijections between the fibres, equivariant for the right action of {lean}`H`, inducing continuous
+maps of total spaces in both directions. -/
 structure Equiv where
   /-- The bijection between fibres. -/
   toEquiv : ∀ x, Q x ≃ Q' x

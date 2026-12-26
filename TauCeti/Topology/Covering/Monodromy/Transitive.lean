@@ -7,40 +7,43 @@ module
 
 public import TauCeti.Topology.Covering.Monodromy.Connected
 import TauCeti.Topology.Covering.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monodromy of connected covers over a path-connected base
 
 Over a path-connected base the fibres of a connected covering space are nonempty, so its
-monodromy action is *transitive* on each fibre and not merely pretransitive. This file records
+monodromy action is _transitive_ on each fibre and not merely pretransitive. This file records
 that strengthening and lifts the monodromy functor of connected covers to the full subcategory
 of fibrewise transitive fundamental-groupoid actions.
 
-The distinction is not cosmetic. Over a base with several path components a connected cover has
-its image in one of them, so its fibres over the other components are empty, which is why
-`TauCeti.FundamentalGroupoidAction.isFiberwisePretransitive` is the right condition there and is
-what `TauCeti.ConnectedCoveringSpace.monodromyFunctor` is stated against. Once the base is path
-connected the empty action drops out of the essential image, and it has to: the empty action is
-fibrewise pretransitive, while `TauCeti.ConnectedCoveringSpace` carries `ConnectedSpace` and so
-has a nonempty total space. Transitivity is therefore exactly the extra condition that makes
+The distinction is not cosmetic. Over a base with several path components a connected cover has its
+image in one of them, so its fibres over the other components are empty, which is why
+{name}`TauCeti.FundamentalGroupoidAction.isFiberwisePretransitive` is the right condition there and
+is what {name}`TauCeti.ConnectedCoveringSpace.monodromyFunctor` is stated against. Once the base is
+path connected the empty action drops out of the essential image, and it has to: the empty action is
+fibrewise pretransitive, while {name}`TauCeti.ConnectedCoveringSpace` carries {name}`ConnectedSpace`
+and so has a nonempty total space. Transitivity is therefore exactly the extra condition that makes
 monodromy an equivalence onto the actions, which is proved in
-`TauCeti.AlgebraicTopology.UniversalCover.Classification.Monodromy.Equivalence`.
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Classification.Monodromy.Equivalence`.
 
 ## Main declarations
 
-* `TauCeti.FundamentalGroupoidAction.isFiberwiseTransitive`: fibrewise pretransitive with
+* {forward}`TauCeti.FundamentalGroupoidAction.isFiberwiseTransitive`: fibrewise pretransitive with
   nonempty fibres.
-* `TauCeti.TransitiveFundamentalGroupoidAction`: the corresponding full subcategory.
-* `TauCeti.ConnectedCoveringSpace.nonempty_fiber`: over a preconnected base every fibre of a
-  connected cover is nonempty.
-* `TauCeti.ConnectedCoveringSpace.transitiveMonodromyFunctor`: monodromy of connected covers,
-  valued in fibrewise transitive actions.
+* {forward}`TauCeti.TransitiveFundamentalGroupoidAction`: the corresponding full subcategory.
+* {forward}`TauCeti.ConnectedCoveringSpace.nonempty_fiber`: over a preconnected base every fibre of
+  a connected cover is nonempty.
+* {forward}`TauCeti.ConnectedCoveringSpace.transitiveMonodromyFunctor`: monodromy of connected
+  covers, valued in fibrewise transitive actions.
 
 ## References
 
 This is the connected/transitive restriction in the classification of connected covers by
-*transitive* fundamental-group sets. This file builds on the fibrewise pretransitive packaging in
-`TauCeti.Topology.Covering.Monodromy.Connected`.
+_transitive_ fundamental-group sets. This file builds on the fibrewise pretransitive packaging in
+{module}`TauCeti.Topology.Covering.Monodromy.Connected`.
 -/
 
 public section
@@ -142,7 +145,7 @@ namespace ConnectedCoveringSpace
 variable {X : TopCat.{u}}
 
 /-- Over a preconnected base, every fibre of a connected covering space is nonempty: its
-projection is surjective (`IsCoveringMap.surjective`). -/
+projection is surjective ({name}`IsCoveringMap.surjective`). -/
 theorem nonempty_fiber [PreconnectedSpace X] (p : ConnectedCoveringSpace X) (x : X) :
     Nonempty (⇑p.proj ⁻¹' {x}) :=
   let ⟨e, he⟩ := p.isCoveringMap_proj.surjective x

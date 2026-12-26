@@ -7,28 +7,34 @@ module
 
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Precomposition with a proper surjection
 
-If `q : A → B` is a proper continuous surjection, then precomposition with `q` embeds the space
-`C(B, X)` of continuous maps, with the compact-open topology, in `C(A, X)`. The reason is that the
-preimage of a compact subset of `B` under `q` is compact, so every subbasic compact-open condition
-on `B` is the pullback of a subbasic compact-open condition on `A`.
+If $`q : A \to B` is a proper continuous surjection, then precomposition with $`q` embeds the space
+$`C(B, X)` of continuous maps, with the compact-open topology, in $`C(A, X)`. The reason is that the
+preimage of a compact subset of $`B` under $`q` is compact, so every subbasic compact-open condition
+on $`B` is the pullback of a subbasic compact-open condition on $`A`.
 
 The main example is a continuous surjection from a compact space to a Hausdorff space, which is
-proper by `Continuous.isProperMap`. Combined with the fact that a proper surjection is a quotient
-map, this identifies mapping spaces out of a quotient such as `I^n / ∂I^n ≅ S^n` (for `n ≥ 1`)
-with subspaces of mapping spaces out of the cube.
+proper by {name}`Continuous.isProperMap`. Combined with the fact that a proper surjection is a
+quotient map, this identifies mapping spaces out of a quotient such as
+$`I^n / \partial I^n \cong S^n` (for $`n \ge 1`) with subspaces of mapping spaces out of the cube.
 
 ## Main declarations
 
-* `ContinuousMap.isInducing_precomp_of_surjective`: precomposition with a proper continuous
-  surjection `q : A → B` is inducing, on the compact-open topologies.
-* `ContinuousMap.isEmbedding_precomp_of_surjective`: the same, as an embedding.
-* `ContinuousMap.homeomorphFactorsThrough`, with `homeomorphFactorsThrough_apply` and
-  `homeomorphFactorsThrough_symm_apply_comp`: for such a `q`, `C(B, X)` is homeomorphic to the
-  subspace of maps `A → X` that are constant on the fibres of `q`.
+* {forward}`ContinuousMap.isInducing_precomp_of_surjective`: precomposition with a proper continuous
+  surjection $`q : A \to B` is inducing, on the compact-open topologies.
+* {forward}`ContinuousMap.isEmbedding_precomp_of_surjective`: the same, as an embedding.
+* {forward}`ContinuousMap.homeomorphFactorsThrough`, with
+  {forward (full := ContinuousMap.homeomorphFactorsThrough_apply)}`homeomorphFactorsThrough_apply`
+  and
+  {forward (full := ContinuousMap.homeomorphFactorsThrough_symm_apply_comp)}`homeomorphFactorsThrough_symm_apply_comp`:
+  for such a $`q`, $`C(B, X)` is homeomorphic to the subspace of maps $`A \to X` that are constant
+  on the fibres of $`q`.
 -/
 
 public section
@@ -39,7 +45,7 @@ namespace ContinuousMap
 
 variable {A B X : Type*} [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace X]
 
-/-- Precomposition with a proper continuous surjection `q` is inducing for the compact-open
+/-- Precomposition with a proper continuous surjection {lean}`q` is inducing for the compact-open
 topologies. -/
 theorem isInducing_precomp_of_surjective (q : C(A, B)) (hq : IsProperMap q)
     (hsurj : Function.Surjective q) :
@@ -58,15 +64,15 @@ theorem isInducing_precomp_of_surjective (q : C(A, B)) (hq : IsProperMap q)
   · intro h a ha
     exact h ha
 
-/-- Precomposition with a proper continuous surjection `q` is an embedding. -/
+/-- Precomposition with a proper continuous surjection {lean}`q` is an embedding. -/
 theorem isEmbedding_precomp_of_surjective (q : C(A, B)) (hq : IsProperMap q)
     (hsurj : Function.Surjective q) :
     IsEmbedding (fun f : C(B, X) => f.comp q) :=
   ⟨isInducing_precomp_of_surjective q hq hsurj, fun _ _ h => (cancel_right hsurj).1 h⟩
 
-/-- Maps out of the quotient `B` of `A` by a proper continuous surjection `q` are the maps out of
-`A` that are constant on the fibres of `q`: precomposition with `q` is a homeomorphism from
-`C(B, X)` onto the subspace of such maps. -/
+/-- Maps out of the quotient {lean}`B` of {lean}`A` by a proper continuous surjection {lean}`q` are
+the maps out of {lean}`A` that are constant on the fibres of {lean}`q`: precomposition with
+{lean}`q` is a homeomorphism from $`C(B, X)` onto the subspace of such maps. -/
 noncomputable def homeomorphFactorsThrough (q : C(A, B)) (hq : IsProperMap q)
     (hsurj : Function.Surjective q) :
     C(B, X) ≃ₜ {g : C(A, X) // Function.FactorsThrough g q} :=
@@ -76,7 +82,8 @@ noncomputable def homeomorphFactorsThrough (q : C(A, B)) (hq : IsProperMap q)
   (hqm.liftEquiv (Z := X)).symm.toHomeomorphOfIsInducing
     (IsInducing.of_comp hcont continuous_subtypeVal (isInducing_precomp_of_surjective q hq hsurj))
 
-/-- The map out of `A` attached to `f : C(B, X)` by `homeomorphFactorsThrough` is `f ∘ q`. -/
+/-- The map out of {lean}`A` attached to $`f : C(B, X)` by {name}`homeomorphFactorsThrough` is
+$`f \circ q`. -/
 @[simp]
 theorem homeomorphFactorsThrough_apply (q : C(A, B)) (hq : IsProperMap q)
     (hsurj : Function.Surjective q) (f : C(B, X)) :
@@ -85,8 +92,8 @@ theorem homeomorphFactorsThrough_apply (q : C(A, B)) (hq : IsProperMap q)
   -- the underlying function of the equivalence is `lift`'s inverse, i.e. precomposition with `q`
   rfl
 
-/-- The inverse of `homeomorphFactorsThrough` evaluates, at the image under `q` of a point, to the
-value at that point of the map out of the source. -/
+/-- The inverse of {name}`homeomorphFactorsThrough` evaluates, at the image under {lean}`q` of a
+point, to the value at that point of the map out of the source. -/
 @[simp]
 theorem homeomorphFactorsThrough_symm_apply_comp (q : C(A, B)) (hq : IsProperMap q)
     (hsurj : Function.Surjective q) (g : {g : C(A, X) // Function.FactorsThrough g q}) (a : A) :

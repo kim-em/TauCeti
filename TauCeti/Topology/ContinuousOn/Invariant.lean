@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant neighbourhoods for finitely many local maps
 
-Let finitely many maps `f g : X → X`, indexed by a finite type `M` with a multiplication, be
-continuous on open sets `T g` containing a point `x`, and fix `x`. Suppose they compose like `M`
-on a neighbourhood `V` of `x` (`f (g * h) y = f g (f h y)`), and that each `f h` sends `V` into
-every `T g`. Then `x` has an open neighbourhood inside `V` and inside every `T g` that every
-`f h` sends into itself
-(`TauCeti.exists_isOpen_forall_mem_of_continuousOn_mul`).
+Let finitely many maps $`f g : X \to X`, indexed by a finite type $`M` with a multiplication, be
+continuous on open sets $`T(g)` containing a point $`x`, and fix $`x`. Suppose they compose like
+$`M` on a neighbourhood $`V` of $`x` ($`f(g \cdot h, y) = f(g, f(h, y))`), and that each $`f(h)`
+sends $`V` into every $`T(g)`. Then $`x` has an open neighbourhood inside $`V` and inside every
+$`T(g)` that every $`f(h)` sends into itself
+({forward}`TauCeti.exists_isOpen_forall_mem_of_continuousOn_mul`).
 
 This shrinks a neighbourhood on which a finite group acts only by local maps to an invariant one,
 such as the local action of an isotropy group on a neighbourhood in an étale groupoid.
@@ -29,9 +32,9 @@ namespace TauCeti
 
 variable {X M : Type*} [TopologicalSpace X] [Mul M] [Finite M]
 
-/-- Shrinking a neighbourhood `V` of `x` on which finitely many maps `f g`, each continuous on an
-open set `T g` containing `x` and fixing `x`, compose like `M`, to an open neighbourhood `U`
-of `x` that each `f h` maps into itself. -/
+/-- Shrinking a neighbourhood {lean}`V` of {lean}`x` on which finitely many maps $`f(g)`, each
+continuous on an open set $`T(g)` containing {lean}`x` and fixing {lean}`x`, compose like {lean}`M`,
+to an open neighbourhood $`U` of {lean}`x` that each $`f(h)` maps into itself. -/
 theorem exists_isOpen_forall_mem_of_continuousOn_mul {f : M → X → X} {T : M → Set X} {V : Set X}
     {x : X} (hV : IsOpen V) (hxV : x ∈ V) (hT : ∀ g, IsOpen (T g))
     (hf : ∀ g, ContinuousOn (f g) (T g)) (hxT : ∀ g, x ∈ T g) (hfx : ∀ g, f g x = x)

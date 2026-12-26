@@ -10,75 +10,80 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue covering dimension
 
-A topological space `X` has *covering dimension at most `d`* when every open cover of `X` has an
-open refinement in which every point lies in at most `d + 1` distinct members. Covers and
-refinements are sets of open sets, so a member listed twice counts once. The covering dimension
-of `X` is the least such `d`, valued in `WithBot ℕ∞`: it is `⊥` (dimension `-1`) exactly for the
-empty space and `⊤` when no finite bound exists.
+A topological space $`X` has _covering dimension at most $`d`_ when every open cover of $`X` has an
+open refinement in which every point lies in at most $`d + 1` distinct members. Covers and
+refinements are sets of open sets, so a member listed twice counts once. The covering dimension of
+$`X` is the least such $`d`, valued in {lean}`WithBot ℕ∞`: it is {lean}`(⊥ : WithBot ℕ∞)` (dimension
+$`-1`) exactly for the empty space and {lean}`(⊤ : WithBot ℕ∞)` when no finite bound exists.
 
 Covers here are arbitrary families of open sets, not only finite ones. For compact spaces this
 agrees with the finite-cover definition of Čech–Lebesgue dimension used by Engelking, since a
 finite subcover of a refinement is again a refinement, of no larger order.
 
 Covering dimension is the dimension theory used for function rings: the Bass stable rank of
-`C(X, ℝ)` and `C(X, ℂ)` over a compact Hausdorff space `X` is computed from the covering dimension
-of `X` (Vaserstein). This file sets up the predicate and the dimension value, their invariance
-properties, the description by shrinkings of open covers, Hemmingsen's characterization by covers
-with `d + 2` members, the sum theorem for finite closed covers, and the first computations.
+$`C(X, \mathbb{R})` and $`C(X, \mathbb{C})` over a compact Hausdorff space $`X` is computed from the
+covering dimension of $`X` (Vaserstein). This file sets up the predicate and the dimension value,
+their invariance properties, the description by shrinkings of open covers, Hemmingsen's
+characterization by covers with $`d + 2` members, the sum theorem for finite closed covers, and the
+first computations.
 
 ## Main definitions
 
-* `TauCeti.HasCoveringDimensionLE X d`: every open cover of `X` has an open refinement of order at
-  most `d + 1`.
-* `TauCeti.coveringDimension X`: the covering dimension of `X` in `WithBot ℕ∞`.
+* {forward}`TauCeti.HasCoveringDimensionLE` $`X` $`d`: every open cover of $`X` has an open
+  refinement of order at most $`d + 1`.
+* {forward}`TauCeti.coveringDimension` $`X`: the covering dimension of $`X` in {lean}`WithBot ℕ∞`.
 
 ## Main results
 
-* `TauCeti.hasCoveringDimensionLE_iff`, `TauCeti.HasCoveringDimensionLE.exists_refinement`: the
-  refinement form of the predicate.
-* `TauCeti.HasCoveringDimensionLE.mono`: the predicate is monotone in `d`.
-* `TauCeti.coveringDimension_le_iff`, `TauCeti.coveringDimension_lt_add_one_iff`,
-  `TauCeti.coveringDimension_eq_bot_iff`, `TauCeti.coveringDimension_neg_iff`,
-  `TauCeti.coveringDimension_eq_top_iff`, `TauCeti.coveringDimension_lt_top_iff`,
-  `TauCeti.coveringDimension_eq_zero_iff`, `TauCeti.coveringDimension_eq_add_one_iff`: the order
-  characterization of the dimension value.
-* `Topology.IsClosedEmbedding.hasCoveringDimensionLE`: a closed subspace has dimension at most that
-  of the ambient space, with `IsHomeomorph.hasCoveringDimensionLE_iff` and
-  `IsHomeomorph.coveringDimension_eq` for homeomorphism invariance.
-* `TauCeti.hasCoveringDimensionLE_iff_exists_shrinking`: covering dimension at most `d` means
-  that every open cover `U` has an open shrinking `V` (so `V i ⊆ U i`) of order at most `d + 1`;
-  `TauCeti.HasCoveringDimensionLE.exists_shrinking` gives such shrinkings for covers indexed by an
-  arbitrary type.
-* `TauCeti.HasCoveringDimensionLE.exists_shrinking_iInter_eq_empty` and
-  `TauCeti.hasCoveringDimensionLE_iff_forall_exists_shrinking_iInter_eq_empty`: Hemmingsen's
-  characterization; a compact space has covering dimension at most `d` exactly when every open
-  cover by `d + 2` sets has an open shrinking with empty intersection.
-* `TauCeti.hasCoveringDimensionLE_of_iUnion_eq_univ`,
-  `TauCeti.coveringDimension_eq_iSup_of_iUnion_eq_univ`: the sum theorem; a space covered by
-  finitely many closed subsets of covering dimension at most `d` has covering dimension at most
-  `d`, so its covering dimension is the largest of theirs.
-* `TauCeti.coveringDimension_eq_zero_of_discreteTopology`: a nonempty discrete space has covering
-  dimension `0`.
-* `TauCeti.hasCoveringDimensionLE_zero_iff_of_connectedSpace`,
-  `TauCeti.not_hasCoveringDimensionLE_zero`: a preconnected `T₁` space with two points does not have
-  covering dimension `0`.
-* `Real.hasCoveringDimensionLE_one_of_isCompact`: a compact subset of `ℝ` has covering dimension
-  at most `1`, and `unitInterval.coveringDimension_eq_one`: the unit interval has covering
-  dimension `1`.
+* {forward}`TauCeti.hasCoveringDimensionLE_iff`,
+  {forward}`TauCeti.HasCoveringDimensionLE.exists_refinement`: the refinement form of the predicate.
+* {forward}`TauCeti.HasCoveringDimensionLE.mono`: the predicate is monotone in $`d`.
+* {forward}`TauCeti.coveringDimension_le_iff`, {forward}`TauCeti.coveringDimension_lt_add_one_iff`,
+  {forward}`TauCeti.coveringDimension_eq_bot_iff`, {forward}`TauCeti.coveringDimension_neg_iff`,
+  {forward}`TauCeti.coveringDimension_eq_top_iff`, {forward}`TauCeti.coveringDimension_lt_top_iff`,
+  {forward}`TauCeti.coveringDimension_eq_zero_iff`,
+  {forward}`TauCeti.coveringDimension_eq_add_one_iff`: the order characterization of the dimension
+  value.
+* {forward}`Topology.IsClosedEmbedding.hasCoveringDimensionLE`: a closed subspace has dimension at
+  most that of the ambient space, with {forward}`IsHomeomorph.hasCoveringDimensionLE_iff` and
+  {forward}`IsHomeomorph.coveringDimension_eq` for homeomorphism invariance.
+* {forward}`TauCeti.hasCoveringDimensionLE_iff_exists_shrinking`: covering dimension at most $`d`
+  means that every open cover $`U` has an open shrinking $`V` (so $`V i \subseteq U i`) of order at
+  most $`d + 1`; {forward}`TauCeti.HasCoveringDimensionLE.exists_shrinking` gives such shrinkings
+  for covers indexed by an arbitrary type.
+* {forward}`TauCeti.HasCoveringDimensionLE.exists_shrinking_iInter_eq_empty` and
+  {forward}`TauCeti.hasCoveringDimensionLE_iff_forall_exists_shrinking_iInter_eq_empty`:
+  Hemmingsen's characterization; a compact space has covering dimension at most $`d` exactly when
+  every open cover by $`d + 2` sets has an open shrinking with empty intersection.
+* {forward}`TauCeti.hasCoveringDimensionLE_of_iUnion_eq_univ`,
+  {forward}`TauCeti.coveringDimension_eq_iSup_of_iUnion_eq_univ`: the sum theorem; a space covered
+  by finitely many closed subsets of covering dimension at most $`d` has covering dimension at most
+  $`d`, so its covering dimension is the largest of theirs.
+* {forward}`TauCeti.coveringDimension_eq_zero_of_discreteTopology`: a nonempty discrete space has
+  covering dimension $`0`.
+* {forward}`TauCeti.hasCoveringDimensionLE_zero_iff_of_connectedSpace`,
+  {forward}`TauCeti.not_hasCoveringDimensionLE_zero`: a preconnected $`T_1` space with two points
+  does not have covering dimension $`0`.
+* {forward}`Real.hasCoveringDimensionLE_one_of_isCompact`: a compact subset of $`\mathbb{R}` has
+  covering dimension at most $`1`, and {forward}`unitInterval.coveringDimension_eq_one`: the unit
+  interval has covering dimension $`1`.
 
 ## References
 
-* R. Engelking, *Dimension Theory*, North-Holland, 1978, §3.1 (Definition 3.1.1 of the covering
+* R. Engelking, _Dimension Theory_, North-Holland, 1978, §3.1 (Definition 3.1.1 of the covering
   dimension, Theorem 3.1.4 for closed subspaces, and Theorem 3.1.8 for the sum theorem, of which
-  `TauCeti.hasCoveringDimensionLE_of_iUnion_eq_univ` is the case of a finite closed cover), and
-  §3.2 for Hemmingsen's characterization by covers with `n + 2` members.
-* E. Hemmingsen, *Some theorems in dimension theory for normal Hausdorff spaces*, Duke Math. J.
+  {forward}`TauCeti.hasCoveringDimensionLE_of_iUnion_eq_univ` is the case of a finite closed cover),
+  and §3.2 for Hemmingsen's characterization by covers with $`n + 2` members.
+* E. Hemmingsen, _Some theorems in dimension theory for normal Hausdorff spaces_, Duke Math. J.
   13 (1946), 495–504.
-* L. N. Vaserstein, *Stable rank of rings and dimensionality of topological spaces*, Funct. Anal.
+* L. N. Vaserstein, _Stable rank of rings and dimensionality of topological spaces_, Funct. Anal.
   Appl. 5 (1971), 102–110.
 * The set-of-sets encoding of covers and refinements, counting distinct members, follows the
   design of the closed Mathlib proposals
@@ -96,31 +101,32 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- Lebesgue covering dimension at most `d`: every open cover `𝒰` of `X` has an open refinement
-`𝒱`, each member of which lies in a member of `𝒰`, such that every point of `X` lies in at most
-`d + 1` distinct members of `𝒱`. -/
+/-- Lebesgue covering dimension at most {lean}`d`: every open cover $`\mathcal{U}` of {lean}`X` has
+an open refinement $`\mathcal{V}`, each member of which lies in a member of $`\mathcal{U}`, such
+that every point of {lean}`X` lies in at most $`d + 1` distinct members of $`\mathcal{V}`. -/
 def HasCoveringDimensionLE (X : Type*) [TopologicalSpace X] (d : ℕ) : Prop :=
   ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
     ∃ 𝒱 : Set (Set X), (∀ V ∈ 𝒱, IsOpen V) ∧ ⋃₀ 𝒱 = univ ∧ (∀ V ∈ 𝒱, ∃ U ∈ 𝒰, V ⊆ U) ∧
       ∀ x : X, {V | V ∈ 𝒱 ∧ x ∈ V}.encard ≤ ((d + 1 : ℕ) : ℕ∞)
 
-/-- Unfolding `HasCoveringDimensionLE`: every open cover `𝒰` of `X` has an open refinement `𝒱` in
-which every point lies in at most `d + 1` distinct members. -/
+/-- Unfolding {name}`HasCoveringDimensionLE`: every open cover $`\mathcal{U}` of {lean}`X` has an
+open refinement $`\mathcal{V}` in which every point lies in at most $`d + 1` distinct members. -/
 theorem hasCoveringDimensionLE_iff {d : ℕ} :
     HasCoveringDimensionLE X d ↔ ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
       ∃ 𝒱 : Set (Set X), (∀ V ∈ 𝒱, IsOpen V) ∧ ⋃₀ 𝒱 = univ ∧ (∀ V ∈ 𝒱, ∃ U ∈ 𝒰, V ⊆ U) ∧
         ∀ x : X, {V | V ∈ 𝒱 ∧ x ∈ V}.encard ≤ ((d + 1 : ℕ) : ℕ∞) :=
   Iff.rfl
 
-/-- In a space of covering dimension at most `d`, every open cover `𝒰` has an open refinement `𝒱`
-in which every point lies in at most `d + 1` distinct members. -/
+/-- In a space of covering dimension at most {lean}`d`, every open cover {lean}`𝒰` has an open
+refinement $`\mathcal{V}` in which every point lies in at most $`d + 1` distinct members. -/
 theorem HasCoveringDimensionLE.exists_refinement {d : ℕ} (h : HasCoveringDimensionLE X d)
     {𝒰 : Set (Set X)} (h𝒰o : ∀ U ∈ 𝒰, IsOpen U) (h𝒰c : ⋃₀ 𝒰 = univ) :
     ∃ 𝒱 : Set (Set X), (∀ V ∈ 𝒱, IsOpen V) ∧ ⋃₀ 𝒱 = univ ∧ (∀ V ∈ 𝒱, ∃ U ∈ 𝒰, V ⊆ U) ∧
       ∀ x : X, {V | V ∈ 𝒱 ∧ x ∈ V}.encard ≤ ((d + 1 : ℕ) : ℕ∞) :=
   h 𝒰 h𝒰o h𝒰c
 
-/-- Covering dimension at most `d` implies covering dimension at most `e` for `d ≤ e`. -/
+/-- Covering dimension at most {lean}`d` implies covering dimension at most {lean}`e` for
+$`d \le e`. -/
 theorem HasCoveringDimensionLE.mono {d e : ℕ} (h : HasCoveringDimensionLE X d) (hde : d ≤ e) :
     HasCoveringDimensionLE X e := by
   -- A refinement of order at most `d + 1` also has order at most `e + 1`.
@@ -128,12 +134,12 @@ theorem HasCoveringDimensionLE.mono {d e : ℕ} (h : HasCoveringDimensionLE X d)
   obtain ⟨𝒱, h𝒱o, h𝒱c, h𝒱r, h𝒱m⟩ := h 𝒰 h𝒰o h𝒰c
   exact ⟨𝒱, h𝒱o, h𝒱c, h𝒱r, fun x ↦ (h𝒱m x).trans (by exact_mod_cast Nat.succ_le_succ hde)⟩
 
-/-- The empty space has covering dimension at most `d` for every `d`. -/
+/-- The empty space has covering dimension at most {lean}`d` for every {lean}`d`. -/
 theorem hasCoveringDimensionLE_of_isEmpty [IsEmpty X] (d : ℕ) : HasCoveringDimensionLE X d :=
   -- The empty family refines every cover.
   fun _ _ _ ↦ ⟨∅, by simp, Subsingleton.elim _ _, by simp, fun x ↦ isEmptyElim x⟩
 
-/-- A discrete space has covering dimension at most `0`. -/
+/-- A discrete space has covering dimension at most $`0`. -/
 theorem hasCoveringDimensionLE_zero_of_discreteTopology [DiscreteTopology X] :
     HasCoveringDimensionLE X 0 := by
   -- The singletons refine every open cover, and each point lies in only one of them.
@@ -150,7 +156,7 @@ theorem hasCoveringDimensionLE_zero_of_discreteTopology [DiscreteTopology X] :
     rw [mem_singleton_iff.1 hxy]
     exact mem_singleton _
 
-/-- In a connected space, covering dimension at most `0` means that every open cover contains the
+/-- In a connected space, covering dimension at most $`0` means that every open cover contains the
 whole space. -/
 theorem hasCoveringDimensionLE_zero_iff_of_connectedSpace [ConnectedSpace X] :
     HasCoveringDimensionLE X 0 ↔
@@ -184,9 +190,9 @@ theorem hasCoveringDimensionLE_zero_iff_of_connectedSpace [ConnectedSpace X] :
     exact ⟨{univ}, by simp, by simp, fun V hV ↦ ⟨univ, h 𝒰 h𝒰o h𝒰c, (mem_singleton_iff.1 hV).le⟩,
       fun x ↦ (encard_le_encard (sep_subset _ _)).trans (by simp)⟩
 
-/-- A preconnected `T₁` space with two distinct points does not have covering dimension `0`. The
-`T₁` hypothesis is needed: the Sierpiński space is connected, and has covering dimension `0` since
-every open cover of it contains the whole space. -/
+/-- A preconnected $`T_1` space with two distinct points does not have covering dimension $`0`. The
+$`T_1` hypothesis is needed: the Sierpiński space is connected, and has covering dimension $`0`
+since every open cover of it contains the whole space. -/
 theorem not_hasCoveringDimensionLE_zero [PreconnectedSpace X] [T1Space X] [Nontrivial X] :
     ¬ HasCoveringDimensionLE X 0 := by
   -- The complements of two distinct points form an open cover without the whole space.
@@ -205,12 +211,14 @@ theorem not_hasCoveringDimensionLE_zero [PreconnectedSpace X] [T1Space X] [Nontr
   · exact mem_compl_singleton_iff.1 (eq_univ_iff_forall.1 hmem.symm y) rfl
 
 open Classical in
-/-- The Lebesgue covering dimension of `X`: `⊥` for the empty space, and otherwise the least `d`
-with `HasCoveringDimensionLE X d`, or `⊤` if there is none. -/
+/-- The Lebesgue covering dimension of {lean}`X`: {lean}`(⊥ : WithBot ℕ∞)` for the empty space, and
+otherwise the least $`d` with {name}`HasCoveringDimensionLE` {lean}`X` $`d`, or
+{lean}`(⊤ : WithBot ℕ∞)` if there is none. -/
 noncomputable def coveringDimension (X : Type*) [TopologicalSpace X] : WithBot ℕ∞ :=
   if IsEmpty X then ⊥ else ⨅ (d : ℕ) (_ : HasCoveringDimensionLE X d), (d : WithBot ℕ∞)
 
-/-- The covering dimension is at most `d` exactly when `X` has covering dimension at most `d`. -/
+/-- The covering dimension is at most {lean}`d` exactly when {lean}`X` has covering dimension at
+most {lean}`d`. -/
 theorem coveringDimension_le_iff {d : ℕ} :
     coveringDimension X ≤ d ↔ HasCoveringDimensionLE X d := by
   rw [coveringDimension]
@@ -230,8 +238,8 @@ theorem coveringDimension_le_iff {d : ℕ} :
     norm_cast at this
     omega
 
-/-- The covering dimension is less than `d + 1` exactly when `X` has covering dimension at most
-`d`. -/
+/-- The covering dimension is less than $`d + 1` exactly when {lean}`X` has covering dimension at
+most {lean}`d`. -/
 theorem coveringDimension_lt_add_one_iff {d : ℕ} :
     coveringDimension X < (d + 1 : ℕ) ↔ HasCoveringDimensionLE X d := by
   rw [← coveringDimension_le_iff]
@@ -243,7 +251,7 @@ theorem coveringDimension_lt_add_one_iff {d : ℕ} :
     | top => simpa using (WithBot.coe_lt_coe.2 (ENat.natCast_lt_top d)).ne
     | coe n => norm_cast; omega
 
-/-- The covering dimension is `⊥` exactly for the empty space. -/
+/-- The covering dimension is {lean}`(⊥ : WithBot ℕ∞)` exactly for the empty space. -/
 @[simp]
 theorem coveringDimension_eq_bot_iff : coveringDimension X = ⊥ ↔ IsEmpty X := by
   rw [coveringDimension]
@@ -260,7 +268,7 @@ theorem coveringDimension_neg_iff : coveringDimension X < 0 ↔ IsEmpty X := by
   | bot => simp
   | coe n => simp
 
-/-- The covering dimension is `⊤` exactly when no finite bound holds. -/
+/-- The covering dimension is {lean}`(⊤ : WithBot ℕ∞)` exactly when no finite bound holds. -/
 theorem coveringDimension_eq_top_iff :
     coveringDimension X = ⊤ ↔ ∀ d : ℕ, ¬ HasCoveringDimensionLE X d := by
   simp_rw [← coveringDimension_le_iff, not_le, ENat.WithBot.eq_top_iff_forall_ge]
@@ -272,20 +280,21 @@ theorem coveringDimension_lt_top_iff :
     coveringDimension X < ⊤ ↔ ∃ d : ℕ, HasCoveringDimensionLE X d := by
   rw [lt_top_iff_ne_top, Ne, coveringDimension_eq_top_iff, not_forall_not]
 
-/-- The covering dimension is `0` exactly for a nonempty space of covering dimension at most `0`. -/
+/-- The covering dimension is $`0` exactly for a nonempty space of covering dimension at most $`0`.
+-/
 theorem coveringDimension_eq_zero_iff :
     coveringDimension X = 0 ↔ Nonempty X ∧ HasCoveringDimensionLE X 0 := by
   rw [← coveringDimension_le_iff, Nat.cast_zero, ← not_isEmpty_iff,
     ← coveringDimension_neg_iff, not_lt, and_comm, le_antisymm_iff]
 
-/-- The covering dimension is `d + 1` exactly when `X` has covering dimension at most `d + 1` but
-not at most `d`. -/
+/-- The covering dimension is $`d + 1` exactly when {lean}`X` has covering dimension at most
+$`d + 1` but not at most {lean}`d`. -/
 theorem coveringDimension_eq_add_one_iff {d : ℕ} :
     coveringDimension X = (d + 1 : ℕ) ↔
       HasCoveringDimensionLE X (d + 1) ∧ ¬ HasCoveringDimensionLE X d := by
   rw [← coveringDimension_le_iff, ← coveringDimension_lt_add_one_iff, not_lt, le_antisymm_iff]
 
-/-- A nonempty discrete space has covering dimension `0`. -/
+/-- A nonempty discrete space has covering dimension $`0`. -/
 theorem coveringDimension_eq_zero_of_discreteTopology [DiscreteTopology X] [Nonempty X] :
     coveringDimension X = 0 :=
   coveringDimension_eq_zero_iff.2 ⟨‹_›, hasCoveringDimensionLE_zero_of_discreteTopology⟩
@@ -298,8 +307,8 @@ open TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- A closed subspace of a space of covering dimension at most `d` has covering dimension at most
-`d` (Engelking, Theorem 3.1.4). -/
+/-- A closed subspace of a space of covering dimension at most {lean}`d` has covering dimension at
+most {lean}`d` (Engelking, Theorem 3.1.4). -/
 theorem hasCoveringDimensionLE {f : X → Y} (hf : IsClosedEmbedding f) {d : ℕ}
     (h : HasCoveringDimensionLE Y d) : HasCoveringDimensionLE X d := by
   -- An open cover of `X` extends to an open cover of `Y` by adding the complement of the image;
@@ -354,7 +363,7 @@ open TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Covering dimension at most `d` is invariant under homeomorphisms. -/
+/-- Covering dimension at most {lean}`d` is invariant under homeomorphisms. -/
 theorem hasCoveringDimensionLE_iff {f : X → Y} (hf : IsHomeomorph f) {d : ℕ} :
     HasCoveringDimensionLE X d ↔ HasCoveringDimensionLE Y d :=
   ⟨(hf.homeomorph f).symm.isClosedEmbedding.hasCoveringDimensionLE,
@@ -374,9 +383,9 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- In a space of covering dimension at most `d`, every open cover `U`, indexed by any type, has an
-open shrinking: an open cover `V` with `V i ⊆ U i` for every `i`, in which every point lies in at
-most `d + 1` of the sets `V i`. -/
+/-- In a space of covering dimension at most {lean}`d`, every open cover {lean}`U`, indexed by any
+type, has an open shrinking: an open cover $`V` with $`V i \subseteq U i` for every $`i`, in which
+every point lies in at most $`d + 1` of the sets $`V i`. -/
 theorem HasCoveringDimensionLE.exists_shrinking {d : ℕ} (h : HasCoveringDimensionLE X d)
     {ι : Type*} {U : ι → Set X} (hUo : ∀ i, IsOpen (U i)) (hU : ⋃ i, U i = univ) :
     ∃ V : ι → Set X, (∀ i, IsOpen (V i)) ∧ (∀ i, V i ⊆ U i) ∧ ⋃ i, V i = univ ∧
@@ -403,8 +412,8 @@ theorem HasCoveringDimensionLE.exists_shrinking {d : ℕ} (h : HasCoveringDimens
     rintro _ ⟨W, hxW, rfl⟩
     exact ⟨W.property, hxW⟩
 
-/-- Covering dimension at most `d` means that every open cover has an open shrinking in which
-every point lies in at most `d + 1` members. -/
+/-- Covering dimension at most {lean}`d` means that every open cover has an open shrinking in which
+every point lies in at most $`d + 1` members. -/
 theorem hasCoveringDimensionLE_iff_exists_shrinking {X : Type u} [TopologicalSpace X] {d : ℕ} :
     HasCoveringDimensionLE X d ↔ ∀ (ι : Type u) (U : ι → Set X), (∀ i, IsOpen (U i)) →
       ⋃ i, U i = univ → ∃ V : ι → Set X, (∀ i, IsOpen (V i)) ∧ (∀ i, V i ⊆ U i) ∧
@@ -419,8 +428,9 @@ theorem hasCoveringDimensionLE_iff_exists_shrinking {X : Type u} [TopologicalSpa
   rintro _ ⟨⟨U, rfl⟩, hxU⟩
   exact ⟨U, hxU, rfl⟩
 
-/-- If a closed subset `s` of `X` has covering dimension at most `d`, then every open cover `U` of
-`X` has an open shrinking in which every point of `s` lies in at most `d + 1` members. -/
+/-- If a closed subset {lean}`s` of {lean}`X` has covering dimension at most {lean}`d`, then every
+open cover {lean}`U` of {lean}`X` has an open shrinking in which every point of {lean}`s` lies in at
+most $`d + 1` members. -/
 theorem HasCoveringDimensionLE.exists_shrinking_of_isClosed {s : Set X} (hs : IsClosed s)
     {d : ℕ} (h : HasCoveringDimensionLE s d) {ι : Type*} {U : ι → Set X}
     (hUo : ∀ i, IsOpen (U i)) (hU : ⋃ i, U i = univ) :
@@ -444,8 +454,9 @@ theorem HasCoveringDimensionLE.exists_shrinking_of_isClosed {s : Set X} (hs : Is
     obtain ⟨hxO, -⟩ := hi.resolve_right fun hi ↦ hi.2 hx
     exact (Set.ext_iff.1 (hOG i) _).1 (mem_preimage.2 hxO)
 
-/-- The finite sum theorem: a space covered by finitely many closed subsets of covering dimension
-at most `d` has covering dimension at most `d` (Engelking, Theorem 3.1.8 for finite covers). -/
+/-- The finite sum theorem: a space covered by finitely many closed subsets of covering dimension at
+most {lean}`d` has covering dimension at most {lean}`d` (Engelking, Theorem 3.1.8 for finite
+covers). -/
 theorem hasCoveringDimensionLE_of_iUnion_eq_univ {ι : Type*} [Finite ι] {F : ι → Set X}
     (hF : ∀ i, IsClosed (F i)) (hFX : ⋃ i, F i = univ) {d : ℕ}
     (h : ∀ i, HasCoveringDimensionLE (F i) d) : HasCoveringDimensionLE X d := by
@@ -497,8 +508,8 @@ theorem coveringDimension_eq_iSup_of_iUnion_eq_univ {ι : Type*} [Finite ι] {F 
 
 /-! ### Hemmingsen's characterization -/
 
-/-- In a space of covering dimension at most `d`, every open cover by `d + 2` sets has an open
-shrinking with empty intersection. -/
+/-- In a space of covering dimension at most {lean}`d`, every open cover by $`d + 2` sets has an
+open shrinking with empty intersection. -/
 theorem HasCoveringDimensionLE.exists_shrinking_iInter_eq_empty {d : ℕ}
     (h : HasCoveringDimensionLE X d) {U : Fin (d + 2) → Set X} (hUo : ∀ i, IsOpen (U i))
     (hU : ⋃ i, U i = univ) :
@@ -511,15 +522,15 @@ theorem HasCoveringDimensionLE.exists_shrinking_iInter_eq_empty {d : ℕ}
   have := hVm x
   simp [hall] at this
 
-/-- The hypothesis of Hemmingsen's characterization: every open cover of `X` by `d + 2` sets has
-an open shrinking with empty intersection. -/
+/-- The hypothesis of Hemmingsen's characterization: every open cover of {lean}`X` by $`d + 2` sets
+has an open shrinking with empty intersection. -/
 private abbrev ShrinkingCondition (X : Type*) [TopologicalSpace X] (d : ℕ) : Prop :=
   ∀ U : Fin (d + 2) → Set X, (∀ i, IsOpen (U i)) → ⋃ i, U i = univ →
     ∃ V : Fin (d + 2) → Set X, (∀ i, IsOpen (V i)) ∧ (∀ i, V i ⊆ U i) ∧ ⋃ i, V i = univ ∧
       ⋂ i, V i = ∅
 
 /-- One shrinking step: under Hemmingsen's condition, an open cover indexed by any type has an
-open shrinking whose members indexed by a given set `S` of `d + 2` indices have empty
+open shrinking whose members indexed by a given set {lean}`S` of $`d + 2` indices have empty
 intersection. -/
 private theorem exists_shrinking_biInter_eq_empty {d : ℕ} (h : ShrinkingCondition X d)
     {ι : Type*} {U : ι → Set X} (hUo : ∀ i, IsOpen (U i)) (hU : ⋃ i, U i = univ)
@@ -558,7 +569,7 @@ private theorem exists_shrinking_biInter_eq_empty {d : ℕ} (h : ShrinkingCondit
     exact this.2
 
 /-- Under Hemmingsen's condition, a finite open cover has an open shrinking in which every
-`d + 2` members have empty intersection. -/
+$`d + 2` members have empty intersection. -/
 private theorem exists_shrinking_forall_biInter_eq_empty {d : ℕ} (h : ShrinkingCondition X d)
     {ι : Type*} [Finite ι] {U : ι → Set X} (hUo : ∀ i, IsOpen (U i)) (hU : ⋃ i, U i = univ) :
     ∃ V : ι → Set X, (∀ i, IsOpen (V i)) ∧ (∀ i, V i ⊆ U i) ∧ ⋃ i, V i = univ ∧
@@ -587,9 +598,9 @@ private theorem exists_shrinking_forall_biInter_eq_empty {d : ℕ} (h : Shrinkin
       · exact absurd hTc hS
       · exact hVe T hT hTc
 
-/-- **Hemmingsen's characterization**, the converse direction: a compact space in which every open
-cover by `d + 2` sets has an open shrinking with empty intersection has covering dimension at most
-`d`. -/
+/-- *Hemmingsen's characterization*, the converse direction: a compact space in which every open
+cover by $`d + 2` sets has an open shrinking with empty intersection has covering dimension at most
+{lean}`d`. -/
 theorem hasCoveringDimensionLE_of_forall_exists_shrinking_iInter_eq_empty [CompactSpace X]
     {d : ℕ} (h : ∀ U : Fin (d + 2) → Set X, (∀ i, IsOpen (U i)) → ⋃ i, U i = univ →
       ∃ V : Fin (d + 2) → Set X, (∀ i, IsOpen (V i)) ∧ (∀ i, V i ⊆ U i) ∧ ⋃ i, V i = univ ∧
@@ -619,8 +630,8 @@ theorem hasCoveringDimensionLE_of_forall_exists_shrinking_iInter_eq_empty [Compa
   refine (eq_empty_iff_forall_notMem.1 (hVe S hSc)) x (mem_iInter₂.2 fun i hi ↦ ?_)
   simpa using hSs hi
 
-/-- **Hemmingsen's characterization**: a compact space has covering dimension at most `d` exactly
-when every open cover by `d + 2` sets has an open shrinking with empty intersection. -/
+/-- *Hemmingsen's characterization*: a compact space has covering dimension at most {lean}`d`
+exactly when every open cover by $`d + 2` sets has an open shrinking with empty intersection. -/
 theorem hasCoveringDimensionLE_iff_forall_exists_shrinking_iInter_eq_empty [CompactSpace X]
     {d : ℕ} :
     HasCoveringDimensionLE X d ↔ ∀ U : Fin (d + 2) → Set X, (∀ i, IsOpen (U i)) →
@@ -635,7 +646,7 @@ namespace Real
 
 open TauCeti
 
-/-- A compact subset of `ℝ` has covering dimension at most `1`. -/
+/-- A compact subset of $`\mathbb{R}` has covering dimension at most $`1`. -/
 theorem hasCoveringDimensionLE_one_of_isCompact {s : Set ℝ} (hs : IsCompact s) :
     HasCoveringDimensionLE s 1 := by
   -- For a Lebesgue number `3 h` of the cover, the traces of the open intervals of radius `h`
@@ -693,7 +704,7 @@ namespace unitInterval
 
 open TauCeti
 
-/-- The unit interval has covering dimension `1`. -/
+/-- The unit interval has covering dimension $`1`. -/
 theorem coveringDimension_eq_one : coveringDimension I = 1 :=
   coveringDimension_eq_add_one_iff (d := 0).2
     ⟨Real.hasCoveringDimensionLE_one_of_isCompact isCompact_Icc, not_hasCoveringDimensionLE_zero⟩

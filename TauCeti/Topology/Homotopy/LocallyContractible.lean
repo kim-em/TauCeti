@@ -7,16 +7,20 @@ module
 
 public import Mathlib.Topology.Homotopy.LocallyContractible
 public import Mathlib.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally contractible spaces are locally path-connected
 
-Mathlib's `LocallyContractibleSpace` is the classical notion: every neighbourhood `U` of a point
-contains a neighbourhood `V` whose inclusion into `U` is null-homotopic. Mathlib derives local
-path-connectedness only from the stronger `StronglyLocallyContractibleSpace`. The classical notion
-already suffices: the homotopy from the inclusion `V ↪ U` to a constant map joins every point of
-`V` inside `U` to the same point, so `V` lies in the path component of `U` through the given point
-(`LocallyContractibleSpace.locallyPathConnectedSpace`).
+Mathlib's {name}`LocallyContractibleSpace` is the classical notion: every neighbourhood $`U` of a
+point contains a neighbourhood $`V` whose inclusion into $`U` is null-homotopic. Mathlib derives
+local path-connectedness only from the stronger {name}`StronglyLocallyContractibleSpace`. The
+classical notion already suffices: the homotopy from the inclusion $`V \hookrightarrow U` to a
+constant map joins every point of $`V` inside $`U` to the same point, so $`V` lies in the path
+component of $`U` through the given point
+({forward}`LocallyContractibleSpace.locallyPathConnectedSpace`).
 -/
 
 public section

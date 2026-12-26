@@ -7,24 +7,29 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy with a predicate is path connectedness
 
-Mathlib's `ContinuousMap.HomotopicWith f g P` asks for a homotopy from `f` to `g` all of whose
-stages satisfy `P`. This file proves that, under `LocallyCompactPair X Y` (for instance, when the
-domain is locally compact), this is exactly path connectedness of `f` and `g` in the subspace
-`{h : C(X, Y) // P h}` of the compact-open topology: currying a homotopy gives the path, and
-uncurrying a path gives the homotopy.
+Mathlib's {name}`ContinuousMap.HomotopicWith` of $`f`, $`g` and $`P` asks for a homotopy from
+$`f` to $`g` all of whose stages satisfy $`P`. This file proves that, under the instance
+{name}`LocallyCompactPair` of $`X` and $`Y` (for instance, when the domain is locally compact),
+this is exactly path connectedness of $`f` and $`g` in the subspace
+$`\{h : C(X, Y) \mid P(h)\}` of the compact-open topology: currying a homotopy gives the path,
+and uncurrying a path gives the homotopy.
 
 ## Main declarations
 
-* `Path.toHomotopyWith`: a path in `C(X, Y)` through maps satisfying `P` is a homotopy through maps
-  satisfying `P`.
-* `ContinuousMap.homotopicWith_iff_joined`: `f.HomotopicWith g P` holds exactly when `f` and `g`
-  are joined by a path in `{h : C(X, Y) // P h}`.
-* `ContinuousMap.homotopic_iff_joined`: `f.Homotopic g` holds exactly when `f` and `g` are joined
-  by a path in `C(X, Y)`.
+* {forward}`Path.toHomotopyWith`: a path in $`C(X, Y)` through maps satisfying $`P` is a homotopy
+  through maps satisfying $`P`.
+* {forward}`ContinuousMap.homotopicWith_iff_joined`: {name}`ContinuousMap.HomotopicWith` of
+  $`f`, $`g` and $`P` holds exactly when $`f` and $`g` are joined by a path in
+  $`\{h : C(X, Y) \mid P(h)\}`.
+* {forward}`ContinuousMap.homotopic_iff_joined`: {name}`ContinuousMap.Homotopic` of $`f` and
+  $`g` holds exactly when $`f` and $`g` are joined by a path in $`C(X, Y)`.
 -/
 
 public section
@@ -37,9 +42,10 @@ namespace Path
 
 variable [LocallyCompactPair X Y] {f₀ f₁ : C(X, Y)}
 
-/-- **A path of maps is a homotopy.** A path `p` in `C(X, Y)` from `f₀` to `f₁`, for a locally
-compact pair `X`, `Y`, through maps with a property `P`, is the homotopy `(τ, x) ↦ p τ x` from `f₀`
-to `f₁` through maps with property `P`. -/
+/-- *A path of maps is a homotopy.* A path {lean}`p` in $`C(X, Y)` from {lean}`f₀` to {lean}`f₁`,
+for a locally compact pair {lean}`X`, {lean}`Y`, through maps with a property {lean}`P`, is the
+homotopy $`(\tau, x) \mapsto p \tau x` from {lean}`f₀` to {lean}`f₁` through maps with property
+{lean}`P`. -/
 def toHomotopyWith (p : Path f₀ f₁) (hp : ∀ τ, P (p τ)) : ContinuousMap.HomotopyWith f₀ f₁ P where
   toFun x := p x.1 x.2
   continuous_toFun := by fun_prop
@@ -56,8 +62,9 @@ end Path
 
 namespace ContinuousMap
 
-/-- **Homotopy through maps satisfying `P` is path connectedness in `{h : C(X, Y) // P h}`**,
-under `LocallyCompactPair X Y` (for instance, for a locally compact domain). -/
+/-- *Homotopy through maps satisfying {lean}`P` is path connectedness in
+{lean}`{h : C(X, Y) // P h}`*, under {lean}`LocallyCompactPair X Y` (for instance, for a locally
+compact domain). -/
 theorem homotopicWith_iff_joined [LocallyCompactPair X Y] {f g : C(X, Y)} (hf : P f)
     (hg : P g) : f.HomotopicWith g P ↔ Joined (⟨f, hf⟩ : {h // P h}) ⟨g, hg⟩ := by
   refine ⟨fun ⟨F⟩ => ⟨?_⟩, fun ⟨γ⟩ => ⟨?_⟩⟩
@@ -68,8 +75,8 @@ theorem homotopicWith_iff_joined [LocallyCompactPair X Y] {f g : C(X, Y)} (hf : 
         target' := Subtype.ext F.toHomotopy.curry_one }
   · exact (γ.map continuous_subtypeVal).toHomotopyWith fun t => (γ t).property
 
-/-- **Homotopy is path connectedness in `C(X, Y)`**, under `LocallyCompactPair X Y` (for instance,
-for a locally compact domain). -/
+/-- *Homotopy is path connectedness in $`C(X, Y)`*, under {lean}`LocallyCompactPair X Y` (for
+instance, for a locally compact domain). -/
 theorem homotopic_iff_joined [LocallyCompactPair X Y] {f g : C(X, Y)} :
     f.Homotopic g ↔ Joined f g := by
   have h : f.Homotopic g ↔ f.HomotopicWith g (fun _ ↦ True) :=

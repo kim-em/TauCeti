@@ -9,49 +9,54 @@ public import Mathlib.Analysis.Complex.Tietze
 public import Mathlib.Geometry.Manifold.SmoothApprox
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotoping a map off a point of a higher-dimensional chart
 
-Let `D` be a closed subset of a finite-dimensional real normed space `E`, let `Y` be a Hausdorff
-space, and let `φ` be a chart of `Y` with values in a finite-dimensional real normed space `F`
-whose target contains a ball `B = ball c r`. If `dim E < dim F`, then every map `f : D → Y` is
-homotopic, relative to the points that `f` sends outside `φ⁻¹(B)`, to a map that misses a point
-of `φ⁻¹(B)`.
+Let $`D` be a closed subset of a finite-dimensional real normed space $`E`, let $`Y` be a Hausdorff
+space, and let $`\varphi` be a chart of $`Y` with values in a finite-dimensional real normed space
+$`F` whose target contains a ball $`B = \operatorname{ball}(c, r)`. If $`\dim E < \dim F`, then
+every map $`f : D \to Y` is homotopic, relative to the points that $`f` sends outside
+$`\varphi^{-1}(B)`, to a map that misses a point of $`\varphi^{-1}(B)`.
 
-This is the key lemma behind cellular approximation, where `D` is a cube or a disk, `Y` is a
-complex `Z ∪ eⁿ` with a cell attached, and `φ` is the inverse of the characteristic map on the
-open cell. Hatcher's proof approximates `f` by a map that is linear on the simplices of a fine
-subdivision. Here the approximation is differentiable instead:
+This is the key lemma behind cellular approximation, where $`D` is a cube or a disk, $`Y` is a
+complex $`Z \cup e^n` with a cell attached, and $`\varphi` is the inverse of the characteristic map
+on the open cell. Hatcher's proof approximates $`f` by a map that is linear on the simplices of a
+fine subdivision. Here the approximation is differentiable instead:
 
-* by the Tietze extension theorem, `φ ∘ f` restricted to the closed set of points sent into
-  `φ⁻¹(closedBall c (r / 2))` extends to a continuous map `E → F`, which Mathlib approximates
-  uniformly within `r / 8` by a differentiable map `G : E → F`
-  (`Continuous.exists_contDiff_approx`);
-* since `dim E < dim F`, the complement of the range of `G` is dense
-  (`Differentiable.dense_compl_range_of_finrank_lt_finrank`), so some point `p` of
-  `ball c (r / 8)` is not a value of `G`;
-* a bump function (`ContDiffBump`) equal to `1` on `closedBall c (r / 4)` and supported in
-  `ball c (r / 2)` interpolates between `φ ∘ f` and `G`. The interpolated map agrees with `G`,
-  hence avoids `p`, where `φ ∘ f` lies in `closedBall c (r / 4)`, and moves `φ ∘ f` by less than
-  `r / 8` elsewhere, hence also avoids `p` there;
-* the straight-line homotopy in the chart from `φ ∘ f` to the interpolated map stays in
-  `ball c r` and is stationary wherever the bump function vanishes, so it glues with the constant
-  homotopy outside the chart (`ContinuousMap.exists_homotopyRel_of_segment_subset_target`).
+* by the Tietze extension theorem, $`\varphi \circ f` restricted to the closed set of points sent
+  into $`\varphi^{-1}(\operatorname{closedBall}(c, r / 2))` extends to a continuous map $`E \to F`,
+  which Mathlib approximates uniformly within $`r / 8` by a differentiable map $`G : E \to F`
+  ({name}`Continuous.exists_contDiff_approx`);
+* since $`\dim E < \dim F`, the complement of the range of $`G` is dense
+  ({name}`Differentiable.dense_compl_range_of_finrank_lt_finrank`), so some point $`p` of
+  $`\operatorname{ball}(c, r / 8)` is not a value of $`G`;
+* a bump function ({name}`ContDiffBump`) equal to $`1` on $`\operatorname{closedBall}(c, r / 4)` and
+  supported in $`\operatorname{ball}(c, r / 2)` interpolates between $`\varphi \circ f` and $`G`.
+  The interpolated map agrees with $`G`, hence avoids $`p`, where $`\varphi \circ f` lies in
+  $`\operatorname{closedBall}(c, r / 4)`, and moves $`\varphi \circ f` by less than $`r / 8`
+  elsewhere, hence also avoids $`p` there;
+* the straight-line homotopy in the chart from $`\varphi \circ f` to the interpolated map stays in
+  $`\operatorname{ball}(c, r)` and is stationary wherever the bump function vanishes, so it glues
+  with the constant homotopy outside the chart
+  ({forward}`ContinuousMap.exists_homotopyRel_of_segment_subset_target`).
 
 ## Main results
 
-* `ContinuousMap.exists_homotopyRel_of_segment_subset_target`: a map can be moved along straight
-  lines in a chart, relative to the points that do not move, provided the closure of the moving
-  points stays in the chart.
-* `ContinuousMap.exists_homotopyRel_notMem_range`: a map from a closed subset of a space of
-  smaller dimension is homotopic, relative to the preimage of the complement of `φ⁻¹(B)`, to a
-  map missing a point of `φ⁻¹(B)` and still sending the points sent into the chart into the
-  chart.
+* {forward}`ContinuousMap.exists_homotopyRel_of_segment_subset_target`: a map can be moved along
+  straight lines in a chart, relative to the points that do not move, provided the closure of the
+  moving points stays in the chart.
+* {forward}`ContinuousMap.exists_homotopyRel_notMem_range`: a map from a closed subset of a space of
+  smaller dimension is homotopic, relative to the preimage of the complement of $`\varphi^{-1}(B)`,
+  to a map missing a point of $`\varphi^{-1}(B)` and still sending the points sent into the chart
+  into the chart.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Lemma 4.10.
 -/
 
@@ -67,12 +72,12 @@ variable {X Y F : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousSMul ℝ F]
 
-/-- **Straight-line homotopy inside a chart.** Let `φ` be a chart of `Y` with values in a real
-topological vector space, and let `w` assign a new chart value, continuously, to each point that
-`f` sends into the chart, so that the segment from `φ (f x)` to `w x` stays in the target. If the
-closure of the set of points that actually move stays inside `f ⁻¹' φ.source`, then `f` is
-homotopic, relative to any set of points that do not move, to the map equal to `φ.symm ∘ w` on
-`f ⁻¹' φ.source` and to `f` elsewhere. -/
+/-- *Straight-line homotopy inside a chart.* Let {lean}`φ` be a chart of {lean}`Y` with values in a
+real topological vector space, and let {lean}`w` assign a new chart value, continuously, to each
+point that {lean}`f` sends into the chart, so that the segment from $`\varphi(f(x))` to $`w(x)`
+stays in the target. If the closure of the set of points that actually move stays inside
+{lean}`f ⁻¹' φ.source`, then {lean}`f` is homotopic, relative to any set of points that do not move,
+to the map equal to {lean}`φ.symm ∘ w` on {lean}`f ⁻¹' φ.source` and to {lean}`f` elsewhere. -/
 theorem exists_homotopyRel_of_segment_subset_target (f : C(X, Y)) (φ : OpenPartialHomeomorph Y F)
     {w : X → F} (hw : ContinuousOn w (f ⁻¹' φ.source))
     (hclosure : closure {x | f x ∈ φ.source ∧ w x ≠ φ (f x)} ⊆ f ⁻¹' φ.source)
@@ -123,8 +128,9 @@ variable {E F Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace Y] [T2Space Y]
 
-/-- A differentiable map `G : E → F` approximating `φ ∘ f` within `r / 8` on the points sent into
-the chart `closedBall c (r / 2)`, together with a point `p` of `ball c (r / 8)` that `G` misses. -/
+/-- A differentiable map $`G : E \to F` approximating $`\varphi \circ f` within $`r / 8` on the
+points sent into the chart {lean}`closedBall c (r / 2)`, together with a point $`p` of
+{lean}`ball c (r / 8)` that $`G` misses. -/
 private lemma exists_differentiable_approx_notMem_range {D : Set E} (f : C(D, Y))
     (hD : IsClosed D) (hEF : finrank ℝ E < finrank ℝ F) (φ : OpenPartialHomeomorph Y F) {c : F}
     {r : ℝ} (hr : 0 < r) (hφ : ball c r ⊆ φ.target) :
@@ -153,11 +159,11 @@ private lemma exists_differentiable_approx_notMem_range {D : Set E} (f : C(D, Y)
   exact hGu x
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- Interpolating `φ ∘ f` towards a map `G` that is close to it on `closedBall c (r / 2)`, by a
-bump function, gives a new chart value `w x` for each point sent into the chart. Moving along the
-straight segments stays in the chart, points that are not sent into `φ.symm '' ball c r` do not
-move, the map equals `G` where `φ ∘ f` lies in `closedBall c (r / 4)`, and no point moves by
-`r / 8` or more. -/
+/-- Interpolating $`\varphi \circ f` towards a map {lean}`G` that is close to it on
+{lean}`closedBall c (r / 2)`, by a bump function, gives a new chart value $`w(x)` for each point
+sent into the chart. Moving along the straight segments stays in the chart, points that are not sent
+into {lean}`φ.symm '' ball c r` do not move, the map equals {lean}`G` where $`\varphi \circ f` lies
+in {lean}`closedBall c (r / 4)`, and no point moves by $`r / 8` or more. -/
 private lemma exists_chart_value_interpolation {D : Set E} (f : C(D, Y))
     (φ : OpenPartialHomeomorph Y F) {c : F} {r : ℝ} (hr : 0 < r) (hφ : ball c r ⊆ φ.target)
     {G : E → F} (hG : Continuous G)
@@ -215,12 +221,14 @@ private lemma exists_chart_value_interpolation {D : Set E} (f : C(D, Y))
     simpa [dist_eq_norm, d] using hd_lt x hx
 
 omit [FiniteDimensional ℝ F] in
-/-- **Homotoping a map off a point of a higher-dimensional chart** (Hatcher, Lemma 4.10). Let
-`D` be a closed subset of `E`, and let `φ` be a chart of the Hausdorff space `Y` into `F` whose
-target contains `ball c r`. If `finrank ℝ E < finrank ℝ F` (so `F` is finite dimensional), then
-every map `f : D → Y` is homotopic, relative to the points that `f` does not send into
-`φ.symm '' ball c r`, to a map `g` missing the point `φ.symm p` for some `p ∈ ball c r`. The map
-`g` sends the points that `f` sends into the chart into the chart. -/
+/-- *Homotoping a map off a point of a higher-dimensional chart* (Hatcher, Lemma 4.10). Let
+{lean}`D` be a closed subset of {lean}`E`, and let {lean}`φ` be a chart of the Hausdorff space
+{lean}`Y` into {lean}`F` whose target contains {lean}`ball c r`. If
+{lean}`finrank ℝ E < finrank ℝ F` (so {lean}`F` is finite dimensional), then every map
+$`f : D \to Y` is homotopic, relative to the points that {lean}`f` does not send into
+{lean}`φ.symm '' ball c r`, to a map $`g` missing the point {lean}`φ.symm` applied to $`p` for some
+$`p \in \operatorname{ball}(c, r)`. The map $`g` sends the points that {lean}`f` sends into the
+chart into the chart. -/
 theorem exists_homotopyRel_notMem_range {D : Set E} (f : C(D, Y)) (hD : IsClosed D)
     (hEF : finrank ℝ E < finrank ℝ F) (φ : OpenPartialHomeomorph Y F) {c : F} {r : ℝ}
     (hr : 0 < r) (hφ : ball c r ⊆ φ.target) :

@@ -8,22 +8,25 @@ module
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies along paths of linear isometries
 
-A path `γ` of linear isometries of a normed space `E`, continuous in the operator-norm topology,
-moves every point `x` of `E` along the path `t ↦ γ t x`. On a subset `S` of `E` preserved by
-every `γ t`, this is a homotopy `(t, x) ↦ γ t x` between any two self-maps of `S` acting as
-`γ 0` and `γ 1`.
+A path $`\gamma` of linear isometries of a normed space $`E`, continuous in the operator-norm
+topology, moves every point $`x` of $`E` along the path $`t \mapsto \gamma t x`. On a subset $`S` of
+$`E` preserved by every $`\gamma t`, this is a homotopy $`(t, x) \mapsto \gamma t x` between any two
+self-maps of $`S` acting as $`\gamma 0` and $`\gamma 1`.
 
 ## Main declarations
 
-* `TauCeti.linearIsometryEquivPathHomotopy`: the homotopy `(t, x) ↦ γ t x` of self-maps of an
-  invariant subset `S`, read on `ULift S` so that it applies to the disks and spheres of
-  `TopCat`.
-* `TauCeti.coe_linearIsometryEquivPathHomotopy_apply_down`: the homotopy acts at time `t` by
-  `γ t`.
+* {forward}`TauCeti.linearIsometryEquivPathHomotopy`: the homotopy $`(t, x) \mapsto \gamma t x` of
+  self-maps of an invariant subset $`S`, read on {forward_lean}`ULift S` so that it applies to the
+  disks and spheres of {name (scope := "Mathlib.Topology.Category.TopCat.Basic")}`TopCat`.
+* {forward}`TauCeti.coe_linearIsometryEquivPathHomotopy_apply_down`: the homotopy acts at time $`t`
+  by $`\gamma t`.
 -/
 
 public section
@@ -39,9 +42,10 @@ namespace TauCeti
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   {S : Set E} {γ : I → (E ≃ₗᵢ[𝕜] E)}
 
-/-- A path `γ` of linear isometries of `E`, continuous in the operator-norm topology and
-preserving a subset `S`, gives the homotopy `(t, x) ↦ γ t x` from a self-map `f₀` of `S` acting as
-`γ 0` to a self-map `f₁` of `S` acting as `γ 1`. -/
+/-- A path {lean}`γ` of linear isometries of {lean}`E`, continuous in the operator-norm topology and
+preserving a subset {lean}`S`, gives the homotopy $`(t, x) \mapsto \gamma t x` from a self-map
+{lean}`f₀` of {lean}`S` acting as {lean}`γ 0` to a self-map {lean}`f₁` of {lean}`S` acting as
+{lean}`γ 1`. -/
 def linearIsometryEquivPathHomotopy (hS : ∀ t, MapsTo (γ t) S S)
     (hγ : Continuous (fun t ↦ ((γ t).toContinuousLinearEquiv : E →L[𝕜] E)))
     {f₀ f₁ : C(ULift.{u} S, ULift.{u} S)}
@@ -53,7 +57,8 @@ def linearIsometryEquivPathHomotopy (hS : ∀ t, MapsTo (γ t) S S)
   map_zero_left x := ULift.ext (Subtype.ext (hf₀ x).symm)
   map_one_left x := ULift.ext (Subtype.ext (hf₁ x).symm)
 
-/-- The homotopy `TauCeti.linearIsometryEquivPathHomotopy` acts at time `t` by `γ t`. -/
+/-- The homotopy {name}`TauCeti.linearIsometryEquivPathHomotopy` acts at time $`t` by $`\gamma t`.
+-/
 @[simp]
 theorem coe_linearIsometryEquivPathHomotopy_apply_down (hS : ∀ t, MapsTo (γ t) S S)
     (hγ : Continuous (fun t ↦ ((γ t).toContinuousLinearEquiv : E →L[𝕜] E)))

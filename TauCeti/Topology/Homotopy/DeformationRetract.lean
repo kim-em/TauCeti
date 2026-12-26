@@ -11,63 +11,69 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 public import TauCeti.Topology.ContinuousMap.CodRestrict
 public import TauCeti.Topology.Homeomorph.Extend
 import TauCeti.Topology.OpenPartialHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deformation retractions
 
-Two successive strong deformation retractions compose: first deform onto the intermediate
-space, then run its deformation after the first retraction. The resulting homotopy fixes
-the image of the final inclusion throughout. Inclusions are expressed as continuous maps,
-so the result also applies to subspaces represented by different but homeomorphic types; for
-subsets of one space, `ContinuousMap.HomotopicRel.exists_inter_deformation_trans` states it with
-set inclusions.
+Two successive strong deformation retractions compose: first deform onto the intermediate space,
+then run its deformation after the first retraction. The resulting homotopy fixes the image of the
+final inclusion throughout. Inclusions are expressed as continuous maps, so the result also applies
+to subspaces represented by different but homeomorphic types; for subsets of one space,
+{forward}`ContinuousMap.HomotopicRel.exists_inter_deformation_trans` states it with set inclusions.
 A strong deformation retraction also determines every retraction onto the same subspace up to
-homotopy relative to that subspace (`ContinuousMap.HomotopicRel.of_leftInverse`).
-Strong deformation retractions of subsets also transport along homeomorphisms
-(`Homeomorph.exists_deformation_of_image_eq`).
+homotopy relative to that subspace ({forward}`ContinuousMap.HomotopicRel.of_leftInverse`). Strong
+deformation retractions of subsets also transport along homeomorphisms
+({forward}`Homeomorph.exists_deformation_of_image_eq`).
 
-A homotopy from the identity, relative to `K`, that maps a set `S` into itself at all times
-restricts to a homotopy from the identity of `S` relative to the points of `S` in `K`
-(`ContinuousMap.HomotopyRel.restrictInvariant`), ending at the restricted end map
-(`ContinuousMap.HomotopyRel.restrictInvariantEnd`). In particular, a contraction of the points
-satisfying a predicate `P` onto a point `x₀`, relative to `{x₀}`, restricts to a contraction of the
-points satisfying any stronger predicate `Q` that it preserves
-(`ContinuousMap.HomotopyRel.restrictSubtype`).
+A homotopy from the identity, relative to $`K`, that maps a set $`S` into itself at all times
+restricts to a homotopy from the identity of $`S` relative to the points of $`S` in $`K`
+({forward}`ContinuousMap.HomotopyRel.restrictInvariant`), ending at the restricted end map
+({forward}`ContinuousMap.HomotopyRel.restrictInvariantEnd`). In particular, a contraction of the
+points satisfying a predicate $`P` onto a point $`x_0`, relative to $`\{x_0\}`, restricts to a
+contraction of the points satisfying any stronger predicate $`Q` that it preserves
+({forward}`ContinuousMap.HomotopyRel.restrictSubtype`).
 
-A homotopy from the identity that fixes a subset `S` at all times and ends in `S` gives a strong
-deformation retraction onto `S` (`TauCeti.exists_strong_deformation_retraction_of_homotopy`).
+A homotopy from the identity that fixes a subset $`S` at all times and ends in $`S` gives a strong
+deformation retraction onto $`S`
+({forward}`TauCeti.exists_strong_deformation_retraction_of_homotopy`).
 
-Strong deformation retractions of model spaces glue along open partial homeomorphisms with
-disjoint sources. If `φ i : M → Y i` have pairwise disjoint sources and `G i` deforms `Y i` onto
-`Q i`, reading `G i` in the chart `φ i` and extending by the identity gives a deformation of a set
-`X ⊆ M`, provided the points of `X` that the model deformations move stay in `X` and in compact
-subsets of the chart targets. It retracts `X` onto the points of `X` whose image in every chart
-containing them lies in `Q i` (`TauCeti.exists_inter_deformation_of_charts`). This is how Milnor's
-handle retraction in a quadratic model is carried to a manifold, both in Morse charts and in
-tubular neighbourhoods of Morse–Bott critical submanifolds.
+Strong deformation retractions of model spaces glue along open partial homeomorphisms with disjoint
+sources. If $`\varphi i : M \to Y i` have pairwise disjoint sources and $`G(i)` deforms $`Y(i)` onto
+$`Q(i)`, reading $`G(i)` in the chart $`\varphi i` and extending by the identity gives a deformation
+of a set $`X \subseteq M`, provided the points of $`X` that the model deformations move stay in $`X`
+and in compact subsets of the chart targets. It retracts $`X` onto the points of $`X` whose image in
+every chart containing them lies in $`Q(i)` ({forward}`TauCeti.exists_inter_deformation_of_charts`).
+This is how Milnor's handle retraction in a quadratic model is carried to a manifold, both in Morse
+charts and in tubular neighbourhoods of Morse–Bott critical submanifolds.
 
-A deformation retraction — a map `i : Y → Z` with a continuous left inverse `r : Z → Y` such that
-`i ∘ r` is homotopic to the identity — exhibits `i` as a homotopy equivalence `Y ≃ₕ Z`
-(`ContinuousMap.HomotopyEquiv.ofDeformationRetraction`). More generally, a deformation retraction in
-the weak sense of `B` onto `A ⊆ B` is a deformation of `B` within itself, starting at the identity,
-ending inside `A`, and keeping `A` inside `A` at all times; the inclusion of `A` is then a homotopy
-equivalence (`ContinuousMap.HomotopyEquiv.ofWeakDeformationRetraction`). Unlike a strong
-deformation retraction, the deformation need not fix `A`, which allows straight-line deformations
-that slide points of `A` within `A`.
+A deformation retraction — a map $`i : Y \to Z` with a continuous left inverse $`r : Z \to Y` such
+that $`i \circ r` is homotopic to the identity — exhibits $`i` as a homotopy equivalence
+$`Y \simeq_h Z` ({forward}`ContinuousMap.HomotopyEquiv.ofDeformationRetraction`). More generally, a
+deformation retraction in the weak sense of $`B` onto $`A \subseteq B` is a deformation of $`B`
+within itself, starting at the identity, ending inside $`A`, and keeping $`A` inside $`A` at all
+times; the inclusion of $`A` is then a homotopy equivalence
+({forward}`ContinuousMap.HomotopyEquiv.ofWeakDeformationRetraction`). Unlike a strong deformation
+retraction, the deformation need not fix $`A`, which allows straight-line deformations that slide
+points of $`A` within $`A`.
 
-Deformations of an open piece extend by the identity. Let `j : Y → X` be an open embedding. A
-continuous family of self-maps of `Y` which fixes the points of `j ⁻¹' V`, for an open
-neighbourhood `V` of the complement of the range of `j`, extends by the identity to a continuous
-family of self-maps of `X` (`Topology.IsOpenEmbedding.exists_continuousMap_extend_id`). Hence a
-strong deformation retraction of `j ⁻¹' S` onto `j ⁻¹' T` extends to one of `S` onto `T`,
-provided the points of `S` outside the range of `j` have an open neighbourhood `V` with
-`S ∩ V ⊆ T` (`Topology.IsOpenEmbedding.exists_deformation_of_preimage`). This is how deformations
-of the smooth part `X \ A` of a space, built for instance from the flow of a function `F` that is
-small near the closed set `A`, are turned into deformations of `X` fixing `A`.
+Deformations of an open piece extend by the identity. Let $`j : Y \to X` be an open embedding. A
+continuous family of self-maps of $`Y` which fixes the points of {forward_lean}`j ⁻¹' V`, for an
+open neighbourhood $`V` of the complement of the range of $`j`, extends by the identity to a
+continuous family of self-maps of $`X`
+({name}`Topology.IsOpenEmbedding.exists_continuousMap_extend_id`). Hence a strong deformation
+retraction of {forward_lean}`j ⁻¹' S` onto {forward_lean}`j ⁻¹' T` extends to one of $`S` onto $`T`,
+provided the points of $`S` outside the range of $`j` have an open neighbourhood $`V` with
+$`S \cap V \subseteq T` ({forward}`Topology.IsOpenEmbedding.exists_deformation_of_preimage`). This
+is how deformations of the smooth part $`X \setminus A` of a space, built for instance from the flow
+of a function $`F` that is small near the closed set $`A`, are turned into deformations of $`X`
+fixing $`A`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0, Exercise 4
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0, Exercise 4
   (deformation retractions in the weak sense).
 -/
 
@@ -105,10 +111,10 @@ theorem comp_retractions {i : C(Y, X)} {j : C(Z, Y)} {r : C(X, Y)} {s : C(Y, Z)}
           ContinuousMap.id_apply] using congrArg i (G.eq_fst t (mem_range_self z)) }
   exact ⟨H'.trans G'⟩
 
-/-- **Retractions onto a strong deformation retract are unique up to relative homotopy.** If the
-composite of `r'` with `i` is homotopic to the identity relative to `S`, then every left inverse
-`r` of `i` is homotopic to `r'` relative to `S`. No condition relating `S` to the range of `i` is
-needed. -/
+/-- *Retractions onto a strong deformation retract are unique up to relative homotopy.* If the
+composite of {lean}`r'` with {lean}`i` is homotopic to the identity relative to {lean}`S`, then
+every left inverse {lean}`r` of {lean}`i` is homotopic to {lean}`r'` relative to {lean}`S`. No
+condition relating {lean}`S` to the range of {lean}`i` is needed. -/
 theorem of_leftInverse {i : C(Y, X)} {r r' : C(X, Y)} {S : Set X}
     (h : (i.comp r').HomotopicRel (ContinuousMap.id X) S) (hr : LeftInverse r i) :
     r'.HomotopicRel r S := by
@@ -118,9 +124,10 @@ theorem of_leftInverse {i : C(Y, X)} {r r' : C(X, Y)} {S : Set X}
     h.comp_continuousMap r
 
 variable {A B S : Set X} in
-/-- **Strong deformation retractions of subspaces compose.** Let `B ⊆ A` be subspaces, and let
-`S` be a set with `A ∩ S ⊆ B`. If `B` is a strong deformation retract of `A`, and `B ∩ S` is
-one of `B`, then `A ∩ S` is a strong deformation retract of `A`. -/
+/-- *Strong deformation retractions of subspaces compose.* Let $`B \subseteq A` be subspaces, and
+let {lean}`S` be a set with $`A \cap S \subseteq B`. If {lean}`B` is a strong deformation retract of
+{lean}`A`, and $`B \cap S` is one of {lean}`B`, then $`A \cap S` is a strong deformation retract of
+{lean}`A`. -/
 theorem exists_inter_deformation_trans (hBA : B ⊆ A) (hSB : A ∩ S ⊆ B)
     (h₁ : ∃ r : C(A, B), (∀ b, r (ContinuousMap.inclusion hBA b) = b) ∧
       Nonempty (((ContinuousMap.inclusion hBA).comp r).HomotopyRel (.id A) {x | (x : X) ∈ B}))
@@ -154,8 +161,8 @@ namespace ContinuousMap.HomotopyRel
 
 variable {X : Type*} [TopologicalSpace X] {g : C(X, X)} {K S : Set X}
 
-/-- The end map of a homotopy from the identity that maps a set `S` into itself at all times, as a
-self-map of `S`. -/
+/-- The end map of a homotopy from the identity that maps a set {lean}`S` into itself at all times,
+as a self-map of {lean}`S`. -/
 def restrictInvariantEnd (H : (ContinuousMap.id X).HomotopyRel g K)
     (hS : ∀ t, ∀ x ∈ S, H (t, x) ∈ S) : C(S, S) :=
   (g.restrict S).codRestrict S fun x ↦ H.apply_one x ▸ hS 1 x x.property
@@ -165,10 +172,11 @@ theorem coe_restrictInvariantEnd_apply (H : (ContinuousMap.id X).HomotopyRel g K
     (hS : ∀ t, ∀ x ∈ S, H (t, x) ∈ S) (x : S) : (H.restrictInvariantEnd hS x : X) = g x :=
   coe_codRestrict_apply _ _ _ x
 
-/-- **The restriction of a deformation to an invariant set.** A homotopy from the identity to `g`,
-relative to `K`, that maps a set `S` into itself at all times restricts to a homotopy from the
-identity of `S` to `g` read on `S`, relative to the points of `S` in `K`. If `g` takes its values in
-`K`, then `S ∩ K` is a strong deformation retract of `S`. -/
+/-- *The restriction of a deformation to an invariant set.* A homotopy from the identity to
+{lean}`g`, relative to {lean}`K`, that maps a set {lean}`S` into itself at all times restricts to a
+homotopy from the identity of {lean}`S` to {lean}`g` read on {lean}`S`, relative to the points of
+{lean}`S` in {lean}`K`. If {lean}`g` takes its values in {lean}`K`, then $`S \cap K` is a strong
+deformation retract of {lean}`S`. -/
 def restrictInvariant (H : (ContinuousMap.id X).HomotopyRel g K)
     (hS : ∀ t, ∀ x ∈ S, H (t, x) ∈ S) :
     (ContinuousMap.id S).HomotopyRel (H.restrictInvariantEnd hS) {x | (x : X) ∈ K} where
@@ -188,10 +196,10 @@ theorem coe_restrictInvariant_apply (H : (ContinuousMap.id X).HomotopyRel g K)
 
 variable {P Q : X → Prop}
 
-/-- **The restriction of a contraction to a stronger predicate.** A contraction of the points
-satisfying `P` onto `x₀`, relative to `{x₀}`, which keeps the points satisfying a stronger
-predicate `Q` in `Q` at all times, restricts to a contraction of the points satisfying `Q` onto
-`x₀`, relative to `{x₀}`. -/
+/-- *The restriction of a contraction to a stronger predicate.* A contraction of the points
+satisfying {lean}`P` onto {lean}`x₀`, relative to $`\{x_0\}`, which keeps the points satisfying a
+stronger predicate {lean}`Q` in {lean}`Q` at all times, restricts to a contraction of the points
+satisfying {lean}`Q` onto {lean}`x₀`, relative to $`\{x_0\}`. -/
 def restrictSubtype (hQP : ∀ x, Q x → P x) {x₀ : {x // P x}} (hx₀ : Q x₀)
     (H : (ContinuousMap.id {x // P x}).HomotopyRel (.const _ x₀) {x₀})
     (hH : ∀ t x (hx : Q x), Q (H (t, ⟨x, hQP x hx⟩))) :
@@ -207,7 +215,7 @@ def restrictSubtype (hQP : ∀ x, Q x → P x) {x₀ : {x // P x}} (hx₀ : Q x�
     subst hx
     exact Subtype.ext congr(Subtype.val $(H.eq_fst t rfl))
 
-/-- The restricted contraction `restrictSubtype` is the original contraction on the points
+/-- The restricted contraction {name}`restrictSubtype` is the original contraction on the points
 satisfying the stronger predicate. -/
 @[simp]
 theorem coe_restrictSubtype_apply (hQP : ∀ x, Q x → P x) {x₀ : {x // P x}} (hx₀ : Q x₀)
@@ -222,10 +230,11 @@ namespace Homeomorph
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **Strong deformation retractions transport along homeomorphisms.** If `B` is a strong
-deformation retract of `A ⊇ B` and a homeomorphism `e` carries `A` onto `A'` and `B` onto `B'`,
-then `B'` is a strong deformation retract of `A'`. The images are given as equations, so that
-`A'` and `B'` may be described independently of `e`. -/
+/-- *Strong deformation retractions transport along homeomorphisms.* If {lean}`B` is a strong
+deformation retract of $`A \supseteq B` and a homeomorphism {lean}`e` carries {lean}`A` onto
+{lean}`A'` and {lean}`B` onto {lean}`B'`, then {lean}`B'` is a strong deformation retract of
+{lean}`A'`. The images are given as equations, so that {lean}`A'` and {lean}`B'` may be described
+independently of {lean}`e`. -/
 theorem exists_deformation_of_image_eq (e : X ≃ₜ Y) {A B : Set X} {A' B' : Set Y}
     (hBA : B ⊆ A) (hBA' : B' ⊆ A') (hA : e '' A = A') (hB : e '' B = B')
     (h : ∃ r : C(A, B), (∀ b, r (ContinuousMap.inclusion hBA b) = b) ∧
@@ -259,11 +268,11 @@ namespace ContinuousMap.HomotopyEquiv
 
 open scoped unitInterval
 
-/-- **A deformation retraction gives a homotopy equivalence.** If `r : C(Z, Y)` is a left inverse
-of `i : C(Y, Z)` and `i ∘ r` is homotopic to the identity of `Z`, then `i` is a homotopy
-equivalence `Y ≃ₕ Z` with homotopy inverse `r`. For `A ⊆ B`, taking for `i` the inclusion
-`ContinuousMap.inclusion` shows that the inclusion of a strong deformation retract is a homotopy
-equivalence. -/
+/-- *A deformation retraction gives a homotopy equivalence.* If $`r : C(Z, Y)` is a left inverse of
+$`i : C(Y, Z)` and $`i \circ r` is homotopic to the identity of {lean}`Z`, then {lean}`i` is a
+homotopy equivalence {lean}`Y ≃ₕ Z` with homotopy inverse {lean}`r`. For $`A \subseteq B`, taking
+for {lean}`i` the inclusion {name}`ContinuousMap.inclusion` shows that the inclusion of a strong
+deformation retract is a homotopy equivalence. -/
 def ofDeformationRetraction {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
     (i : C(Y, Z)) (r : C(Z, Y)) (hri : LeftInverse r i)
     (hir : (i.comp r).Homotopic (ContinuousMap.id Z)) : Y ≃ₕ Z where
@@ -274,7 +283,8 @@ def ofDeformationRetraction {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace
     h ▸ ContinuousMap.Homotopic.refl _
   right_inv := hir
 
-/-- The forward continuous map of `ContinuousMap.HomotopyEquiv.ofDeformationRetraction` is `i`. -/
+/-- The forward continuous map of {name}`ContinuousMap.HomotopyEquiv.ofDeformationRetraction` is
+{lean}`i`. -/
 @[simp]
 theorem ofDeformationRetraction_toFun {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
     (i : C(Y, Z)) (r : C(Z, Y)) (hri : LeftInverse r i)
@@ -282,7 +292,8 @@ theorem ofDeformationRetraction_toFun {Y Z : Type*} [TopologicalSpace Y] [Topolo
     (ofDeformationRetraction i r hri hir).toFun = i :=
   (rfl)
 
-/-- The inverse continuous map of `ContinuousMap.HomotopyEquiv.ofDeformationRetraction` is `r`. -/
+/-- The inverse continuous map of {name}`ContinuousMap.HomotopyEquiv.ofDeformationRetraction` is
+{lean}`r`. -/
 @[simp]
 theorem ofDeformationRetraction_invFun {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
     (i : C(Y, Z)) (r : C(Z, Y)) (hri : LeftInverse r i)
@@ -290,15 +301,15 @@ theorem ofDeformationRetraction_invFun {Y Z : Type*} [TopologicalSpace Y] [Topol
     (ofDeformationRetraction i r hri hir).invFun = r :=
   (rfl)
 
-/-- `ContinuousMap.HomotopyEquiv.ofDeformationRetraction` acts on points as `i`. -/
+/-- {name}`ContinuousMap.HomotopyEquiv.ofDeformationRetraction` acts on points as {lean}`i`. -/
 theorem ofDeformationRetraction_apply {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
     (i : C(Y, Z)) (r : C(Z, Y)) (hri : LeftInverse r i)
     (hir : (i.comp r).Homotopic (ContinuousMap.id Z)) (y : Y) :
     ofDeformationRetraction i r hri hir y = i y :=
   (rfl)
 
-/-- The homotopy inverse of `ContinuousMap.HomotopyEquiv.ofDeformationRetraction` acts on points
-as `r`. -/
+/-- The homotopy inverse of {name}`ContinuousMap.HomotopyEquiv.ofDeformationRetraction` acts on
+points as {lean}`r`. -/
 @[simp]
 theorem ofDeformationRetraction_symm_apply {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
     (i : C(Y, Z)) (r : C(Z, Y)) (hri : LeftInverse r i)
@@ -308,10 +319,11 @@ theorem ofDeformationRetraction_symm_apply {Y Z : Type*} [TopologicalSpace Y] [T
 
 variable {X : Type*} [TopologicalSpace X] {A B : Set X}
 
-/-- **The inclusion of a weak deformation retract is a homotopy equivalence.** Let `A ⊆ B`, and
-let `H : I × B → X` be a deformation of `B` within `B` which starts at the identity, ends inside
-`A`, and keeps `A` inside `A` at all times. Then the inclusion `A → B` is a homotopy equivalence,
-whose homotopy inverse is the end map of `H`. -/
+/-- *The inclusion of a weak deformation retract is a homotopy equivalence.* Let $`A \subseteq B`,
+and let $`H : I \times B \to X` be a deformation of {lean}`B` within {lean}`B` which starts at the
+identity, ends inside {lean}`A`, and keeps {lean}`A` inside {lean}`A` at all times. Then the
+inclusion $`A \to B` is a homotopy equivalence, whose homotopy inverse is the end map of {lean}`H`.
+-/
 def ofWeakDeformationRetraction (hAB : A ⊆ B) (H : I × B → X) (hH : Continuous H)
     (hHB : ∀ p, H p ∈ B) (h₀ : ∀ x, H (0, x) = x) (h₁ : ∀ x, H (1, x) ∈ A)
     (hHA : ∀ t (x : B), (x : X) ∈ A → H (t, x) ∈ A) : A ≃ₕ B where
@@ -328,7 +340,7 @@ def ofWeakDeformationRetraction (hAB : A ⊆ B) (H : I × B → X) (hH : Continu
       map_zero_left := fun x ↦ Subtype.ext (h₀ x)
       map_one_left := fun _ ↦ rfl }⟩
 
-/-- The homotopy equivalence `ContinuousMap.HomotopyEquiv.ofWeakDeformationRetraction` is the
+/-- The homotopy equivalence {name}`ContinuousMap.HomotopyEquiv.ofWeakDeformationRetraction` is the
 inclusion. -/
 @[simp]
 theorem coe_ofWeakDeformationRetraction_apply (hAB : A ⊆ B) (H : I × B → X) (hH : Continuous H)
@@ -337,8 +349,8 @@ theorem coe_ofWeakDeformationRetraction_apply (hAB : A ⊆ B) (H : I × B → X)
     (ofWeakDeformationRetraction hAB H hH hHB h₀ h₁ hHA a : X) = a :=
   (rfl)
 
-/-- The homotopy inverse of `ContinuousMap.HomotopyEquiv.ofWeakDeformationRetraction` is the end
-map of the deformation. -/
+/-- The homotopy inverse of {name}`ContinuousMap.HomotopyEquiv.ofWeakDeformationRetraction` is the
+end map of the deformation. -/
 @[simp]
 theorem coe_ofWeakDeformationRetraction_symm_apply (hAB : A ⊆ B) (H : I × B → X)
     (hH : Continuous H) (hHB : ∀ p, H p ∈ B) (h₀ : ∀ x, H (0, x) = x) (h₁ : ∀ x, H (1, x) ∈ A)
@@ -354,12 +366,13 @@ open unitInterval
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {j : Y → X}
 
-/-- **A strong deformation retraction extends by the identity off an open embedding.** Let
-`j : Y → X` be an open embedding and `T ⊆ S` subsets of `X`, with preimages `t ⊆ s` in `Y`.
-Suppose the points of `S` outside the range of `j` have an open neighbourhood `V` with
-`S ∩ V ⊆ T`. If `H` is a strong deformation retraction of `s` onto `t`, then `T` is a strong
-deformation retract of `S`: the deformation is `H` transported along `j` and extended by the
-identity, which it already is on `j ⁻¹' V`. -/
+/-- *A strong deformation retraction extends by the identity off an open embedding.* Let
+$`j : Y \to X` be an open embedding and $`T \subseteq S` subsets of {lean}`X`, with preimages
+$`t \subseteq s` in {lean}`Y`. Suppose the points of {lean}`S` outside the range of {lean}`j` have
+an open neighbourhood {lean}`V` with $`S \cap V \subseteq T`. If {lean}`H` is a strong deformation
+retraction of {lean}`s` onto {lean}`t`, then {lean}`T` is a strong deformation retract of {lean}`S`:
+the deformation is {lean}`H` transported along {lean}`j` and extended by the identity, which it
+already is on {lean}`j ⁻¹' V`. -/
 theorem exists_deformation_of_preimage (hj : IsOpenEmbedding j) {S T V : Set X} {s t : Set Y}
     (hTS : T ⊆ S) (hts : t ⊆ s) (hs : j ⁻¹' S = s) (ht : j ⁻¹' T = t) (hV : IsOpen V)
     (hSV : S \ range j ⊆ V) (hVT : S ∩ V ⊆ T) (r : C(s, t))
@@ -402,9 +415,9 @@ end Topology.IsOpenEmbedding
 
 namespace TauCeti
 
-/-- A homotopy from the identity that fixes a subset `S` at all times and ends in `S` gives a
-strong deformation retraction onto `S`: the retraction is the corestriction of the time-one
-map. -/
+/-- A homotopy from the identity that fixes a subset {lean}`S` at all times and ends in {lean}`S`
+gives a strong deformation retraction onto {lean}`S`: the retraction is the corestriction of the
+time-one map. -/
 theorem exists_strong_deformation_retraction_of_homotopy {X : Type*} [TopologicalSpace X]
     {S : Set X} {F : unitInterval × X → X} (hFc : Continuous F) (hzero : ∀ x, F (0, x) = x)
     (hone : ∀ x, F (1, x) ∈ S) (hfix : ∀ t, ∀ x ∈ S, F (t, x) = x) :
@@ -428,8 +441,8 @@ variable {M ι : Type*} [TopologicalSpace M] {Y : ι → Type*} [∀ i, Topologi
   {φ : ∀ i, OpenPartialHomeomorph M (Y i)} {r : ∀ i, C(Y i, Y i)} {Q : ∀ i, Set (Y i)}
   {G : ∀ i, (r i).HomotopyRel (ContinuousMap.id (Y i)) (Q i)} {t : I} {x : M} {i : ι}
 
-/-- The deformations `G i` read in the charts `φ i`, and extended by the identity outside their
-sources. -/
+/-- The deformations $`G(i)` read in the charts $`\varphi i`, and extended by the identity outside
+their sources. -/
 private noncomputable def chartDeformation (φ : ∀ i, OpenPartialHomeomorph M (Y i))
     (G : ∀ i, (r i).HomotopyRel (ContinuousMap.id (Y i)) (Q i)) (t : I) (x : M) : M := by
   classical
@@ -457,8 +470,8 @@ variable {C : ∀ i, Set (Y i)} {X : Set M}
 include hX
 
 include hCφ in
-/-- In a chart, the model deformation of a point of `X` stays in the chart target, and returns to
-`X`. -/
+/-- In a chart, the model deformation of a point of {lean}`X` stays in the chart target, and returns
+to {lean}`X`. -/
 private theorem deformation_mem_target_and_mem (hxX : x ∈ X) (hx : x ∈ (φ i).source) (t : I) :
     G i (t, φ i x) ∈ (φ i).target ∧ (φ i).symm (G i (t, φ i x)) ∈ X := by
   by_cases hQ : φ i x ∈ Q i
@@ -476,7 +489,7 @@ private theorem chartDeformation_mem (hx : x ∈ X) (t : I) : chartDeformation �
   · rwa [chartDeformation_of_forall_notMem (not_exists.1 h)]
 
 include hφ in
-/-- A point of `X` in a chart whose image lies outside `C i` is not moved. -/
+/-- A point of {lean}`X` in a chart whose image lies outside {lean}`C i` is not moved. -/
 private theorem chartDeformation_eq_self_of_notMem (hxX : x ∈ X) (hx : x ∈ (φ i).source)
     (hxC : φ i x ∉ C i) (t : I) : chartDeformation φ G t x = x := by
   have hQ : φ i x ∈ Q i := by
@@ -485,8 +498,8 @@ private theorem chartDeformation_eq_self_of_notMem (hxX : x ∈ X) (hx : x ∈ (
   rw [chartDeformation_of_mem hφ hx, (G i).eq_snd t hQ, ContinuousMap.id_apply, (φ i).left_inv hx]
 
 include hφ hCφ in
-/-- The glued deformation is continuous on `X`: near a point of a chart source it is the model
-deformation read in that chart, and away from the compact sets `(φ i).symm '' C i` it is the
+/-- The glued deformation is continuous on {lean}`X`: near a point of a chart source it is the model
+deformation read in that chart, and away from the compact sets $`(\varphi(i))^{-1}(C(i))` it is the
 identity. -/
 private theorem continuous_chartDeformation [T2Space M] [Finite ι] (hC : ∀ i, IsCompact (C i)) :
     Continuous fun p : I × X ↦ chartDeformation φ G p.1 p.2 := by
@@ -519,14 +532,14 @@ private theorem continuous_chartDeformation [T2Space M] [Finite ι] (hC : ∀ i,
     · exact (chartDeformation_of_forall_notMem (not_exists.1 hq')).symm
 
 include hφ hCφ in
-/-- **Strong deformation retractions glue along charts with disjoint sources.** Let `φ i` be open
-partial homeomorphisms of `M` with pairwise disjoint sources, and let `G i` be a homotopy from a
-retraction `r i` of `Y i` onto `Q i` to the identity which fixes `Q i`. Let `X ⊆ M` be a set
-whose points `x` in a chart with `φ i x ∉ Q i` are moved by `G i` only within a compact set
-`C i` inside the chart target, and back into `X`. Then `X ∩ S` is a strong deformation retract of
-`X`, where `S` consists, among the points of `X`, of those whose image in every chart containing
-them lies in `Q i`: the deformation is `G i` read in the chart `φ i`, and the identity outside the
-chart sources. -/
+/-- *Strong deformation retractions glue along charts with disjoint sources.* Let $`\varphi i` be
+open partial homeomorphisms of {lean}`M` with pairwise disjoint sources, and let $`G(i)` be a
+homotopy from a retraction $`r(i)` of $`Y(i)` onto $`Q(i)` to the identity which fixes $`Q(i)`. Let
+$`X \subseteq M` be a set whose points $`x` in a chart with $`\varphi i x \notin Q i` are moved by
+$`G(i)` only within a compact set $`C(i)` inside the chart target, and back into {lean}`X`. Then
+$`X \cap S` is a strong deformation retract of {lean}`X`, where {lean}`S` consists, among the points
+of {lean}`X`, of those whose image in every chart containing them lies in $`Q(i)`: the deformation
+is $`G(i)` read in the chart $`\varphi i`, and the identity outside the chart sources. -/
 theorem exists_inter_deformation_of_charts [T2Space M] [Finite ι] (hC : ∀ i, IsCompact (C i))
     (hr : ∀ i y, r i y ∈ Q i) {S : Set M}
     (hS : ∀ x ∈ X, x ∈ S ↔ ∀ i, x ∈ (φ i).source → φ i x ∈ Q i) :

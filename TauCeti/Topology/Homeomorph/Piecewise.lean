@@ -10,17 +10,21 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphisms glued from a closed ball and its exterior
 
-Let `X` and `Y` be proper metric spaces, `g` a map continuous on a closed ball `closedBall c r`
-of `X` and bijective from it onto a set `s ⊆ Y`, and `h` a map continuous on the closed exterior
-`(ball c r)ᶜ`, bijective from the open exterior `(closedBall c r)ᶜ` onto `sᶜ`, and tending to
-infinity at infinity. If `g` and `h` agree on the sphere `sphere c r`, the map that is `g` on the
-closed ball and `h` outside it is a homeomorphism of `X` onto `Y`
-(`TauCeti.exists_homeomorph_of_bijOn_closedBall_compl`): it is a continuous bijection and a proper
-map, hence closed.
+Let $`X` and $`Y` be proper metric spaces, $`g` a map continuous on a closed ball
+$`\operatorname{closedBall}(c, r)` of $`X` and bijective from it onto a set $`s \subseteq Y`, and
+$`h` a map continuous on the closed exterior $`\operatorname{ball}(c, r)^c`, bijective from the open
+exterior $`\operatorname{closedBall}(c, r)^c` onto $`s^c`, and tending to infinity at infinity. If
+$`g` and $`h` agree on the sphere $`\operatorname{sphere}(c, r)`, the map that is $`g` on the closed
+ball and $`h` outside it is a homeomorphism of $`X` onto $`Y`
+({forward}`TauCeti.exists_homeomorph_of_bijOn_closedBall_compl`): it is a continuous bijection and a
+proper map, hence closed.
 -/
 
 public section
@@ -31,9 +35,10 @@ namespace TauCeti
 
 variable {X Y : Type*} [MetricSpace X] [ProperSpace X] [MetricSpace Y] [ProperSpace Y]
 
-/-- **Gluing across a sphere.** A map `g` continuous on `closedBall c r` and bijective from it onto
-`s`, and a map `h` continuous on `(ball c r)ᶜ`, bijective from `(closedBall c r)ᶜ` onto `sᶜ` and
-tending to infinity at infinity, that agree on `sphere c r`, glue to a homeomorphism `X ≃ₜ Y`. -/
+/-- *Gluing across a sphere.* A map {lean}`g` continuous on {lean}`closedBall c r` and bijective
+from it onto {lean}`s`, and a map {lean}`h` continuous on {lean}`(ball c r)ᶜ`, bijective from
+{lean}`(closedBall c r)ᶜ` onto $`s^c` and tending to infinity at infinity, that agree on
+{lean}`sphere c r`, glue to a homeomorphism {lean}`X ≃ₜ Y`. -/
 theorem exists_homeomorph_of_bijOn_closedBall_compl {g h : X → Y} {c : X} {r : ℝ} {s : Set Y}
     (hgc : ContinuousOn g (closedBall c r)) (hg : BijOn g (closedBall c r) s)
     (hhc : ContinuousOn h (ball c r)ᶜ) (hh : BijOn h (closedBall c r)ᶜ sᶜ)

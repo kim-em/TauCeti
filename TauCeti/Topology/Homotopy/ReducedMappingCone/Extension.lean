@@ -8,22 +8,28 @@ module
 public import TauCeti.Topology.Homotopy.ReducedMappingCone.Basic
 public import TauCeti.Topology.Homotopy.Homotopic.Rel
 public import TauCeti.Topology.Category.BasedTopologicalSpace.TrackSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed homotopy extension for the reduced mapping cone
 
-A based homotopy on `Y` of the restriction of a map `C_f → Z` extends to a based
-homotopy on `C_f`. Thus a map `C_f → Z` factors through the collapse to `ΣX` up to
-pointed homotopy if and only if its restriction to `Y` is pointed-nullhomotopic.
-This is exactness at `[C_f,Z]` in the sequence of pointed homotopy classes.
+A based homotopy on $`Y` of the restriction of a map $`C_f \to Z` extends to a based
+homotopy on $`C_f`. Thus a map $`C_f \to Z` factors through the collapse to $`\Sigma X` up to
+pointed homotopy if and only if its restriction to $`Y` is pointed-nullhomotopic.
+This is exactness at $`[C_f,Z]` in the sequence of pointed homotopy classes.
 
-The extension is an explicit based map `extensionTrack` from `C_f` to the track space of `Z`.
-A point of `Y` follows the given homotopy, and the cone line through `x` follows `joinedLine`,
-the line of `h` through `x` joined to the track of `f x`.
+The extension is an explicit based map
+{forward (full := TauCeti.BasedTopologicalSpace.reducedMappingCone.extensionTrack)}`extensionTrack`
+from $`C_f` to the track space of $`Z`. A point of $`Y` follows the given homotopy, and the cone
+line through $`x` follows
+{forward (full := TauCeti.BasedTopologicalSpace.reducedMappingCone.joinedLine)}`joinedLine`, the
+line of $`h` through $`x` joined to the track of $`f(x)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §4.3, the mapping cone and the cofiber sequence.
+* A. Hatcher, _Algebraic Topology_, §4.3, the mapping cone and the cofiber sequence.
 -/
 
 public section
@@ -41,9 +47,9 @@ variable {X Y Z : BasedTopologicalSpace.{u}} (f : Hom X Y) (h : Hom (reducedMapp
   {g : Hom Y Z} (K : (h.comp (incl f)).toContinuousMap.HomotopyRel g.toContinuousMap
     {Y.basepoint})
 
-/-- The cone line of `h` through `x`, joined at `r = 0` to the track of `f x` under `K` run
-backwards: for `r ≤ 0` it is `K (-r, f x)`, and for `r ≥ 0` it is `h` on the cone line through `x`
-at height `r`. -/
+/-- The cone line of {lean}`h` through $`x`, joined at $`r = 0` to the track of $`f(x)` under
+{lean}`K` run backwards: for $`r \le 0` it is $`K(-r, f(x))`, and for $`r \ge 0` it is {lean}`h` on
+the cone line through $`x` at height $`r`. -/
 def joinedLine : C(ℝ × X.carrier, Z.carrier) where
   toFun p := if p.1 ≤ 0 then K (projIcc 0 1 zero_le_one (-p.1), f p.2)
     else h (line f (projIcc 0 1 zero_le_one p.1, p.2))
@@ -82,7 +88,7 @@ private lemma targetTrack_apply (y : Y.carrier) (t : I) :
     (targetTrack f h K).toContinuousMap y t = K (t, y) := by
   simp [targetTrack]
 
-/-- At time `t`, stretch the cone coordinate `s` over the signed interval `[-t,1]`.
+/-- At time $`t`, stretch the cone coordinate $`s` over the signed interval $`[-t,1]`.
 This leaves the apex fixed and runs the prescribed homotopy on the attaching face. -/
 private def coneTrack : C(I × X.carrier, C(I, Z.carrier)) :=
   ((joinedLine f h K).comp
@@ -92,10 +98,10 @@ private def coneTrack : C(I × X.carrier, C(I, Z.carrier)) :=
 private lemma coneTrack_apply (s : I) (x : X.carrier) (t : I) :
     coneTrack f h K (s, x) t = joinedLine f h K ((s : ℝ) - t * (1 - s), x) := (rfl)
 
-/-- The **extension track** of the homotopy `K`: each point of `C_f` follows a track starting at
-its image under `h`. A point `y` of the target follows `K` (`extensionTrack_incl`); the cone line
-through `x` is stretched at time `t` over the signed interval `[-t, 1]` of `joinedLine`
-(`extensionTrack_line`). -/
+/-- The *extension track* of the homotopy {lean}`K`: each point of $`C_f` follows a track starting
+at its image under {lean}`h`. A point $`y` of the target follows {lean}`K`
+({forward}`extensionTrack_incl`); the cone line through $`x` is stretched at time $`t` over the
+signed interval $`[-t, 1]` of {name}`joinedLine` ({forward}`extensionTrack_line`). -/
 def extensionTrack : Hom (reducedMappingCone f) (trackSpace Z) :=
   desc f (targetTrack f h K)
     { toContinuousMap := coneTrack f h K
@@ -124,7 +130,7 @@ theorem extensionTrack_line (p : I × X.carrier) (t : I) :
   rw [extensionTrack, desc_line, ← ContinuousMap.HomotopyWith.coe_toContinuousMap,
     coneTrack_apply]
 
-/-- At time `0` the extension track of every point starts at its image under `h`. -/
+/-- At time $`0` the extension track of every point starts at its image under {lean}`h`. -/
 @[simp]
 theorem extensionTrack_zero (z : (reducedMappingCone f).carrier) :
     extensionTrack f h K z 0 = h z := by
@@ -134,8 +140,8 @@ theorem extensionTrack_zero (z : (reducedMappingCone f).carrier) :
   | cone p =>
     rw [extensionTrack_line, Icc.coe_zero, zero_mul, sub_zero, joinedLine_pos]
 
-/-- **Pointed homotopy extension along the target inclusion.** A pointed homotopy starting at
-the restriction of `h` extends over the whole cone, agreeing at every time on the target. -/
+/-- *Pointed homotopy extension along the target inclusion.* A pointed homotopy starting at
+the restriction of {lean}`h` extends over the whole cone, agreeing at every time on the target. -/
 theorem exists_homotopy_extension :
     ∃ (h' : Hom (reducedMappingCone f) Z)
       (L : h.toContinuousMap.HomotopyRel h'.toContinuousMap {(reducedMappingCone f).basepoint}),
@@ -145,7 +151,7 @@ theorem exists_homotopy_extension :
       rw [Hom.comp_apply, trackSpace.eval_apply], fun t y ↦ ?_⟩
   rw [trackSpace.homotopyRel_apply, extensionTrack_incl]
 
-/-- **Exactness at the mapping cone.** Up to pointed homotopy, a map on the cone factors
+/-- *Exactness at the mapping cone.* Up to pointed homotopy, a map on the cone factors
 through the suspension precisely when its restriction to the target is pointed-nullhomotopic. -/
 theorem exists_homotopicRel_comp_collapse_iff :
     (∃ d : Hom (reducedSuspension.obj X) Z,

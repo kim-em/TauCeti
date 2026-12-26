@@ -11,76 +11,82 @@ public import TauCeti.Topology.Homotopy.Covering
 
 import Mathlib.Data.Finite.Perm
 import TauCeti.Topology.Homotopy.Monodromy.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subgroup a cover recovers from a chosen lift of the basepoint
 
-Let `p : E → X` be a covering map and let `e` be a point of the fibre over `x`. Mathlib's
-`IsCoveringMap.fundamentalGroupMulAction` makes `π₁(X, x)` act on that fibre by monodromy.
-This file identifies the stabiliser of `e` for that action with the image of `π₁(E, e)` under
-`p`:
+Let $`p : E \to X` be a covering map and let $`e` be a point of the fibre over $`x`. Mathlib's
+{name}`IsCoveringMap.fundamentalGroupMulAction` makes $`\pi_1(X, x)` act on that fibre by monodromy.
+This file identifies the stabiliser of $`e` for that action with the image of $`\pi_1(E, e)` under
+$`p`:
 
-`MulAction.stabilizer (π₁(X, x)) e = (FundamentalGroup.mapOfEq ⟨p, hp.continuous⟩ e.2).range`.
+$$`\operatorname{Stab}_{\pi_1(X, x)}(e) = p_*\bigl(\pi_1(E, e)\bigr)`
 
-That image is the subgroup the classification of covering spaces attaches to the *pointed*
-cover `(E, e)`, so the identification is the bridge between the topological side (which loops
+({forward}`IsCoveringMap.stabilizer_eq_range`).
+
+That image is the subgroup the classification of covering spaces attaches to the _pointed_
+cover $`(E, e)`, so the identification is the bridge between the topological side (which loops
 of the base lift to loops of the cover) and the group-theoretic side (which subgroup of
-`π₁(X, x)` is recovered).
+$`\pi_1(X, x)` is recovered).
 
 Three consequences follow, and are the reason the identification is worth isolating.
 
 * A covering map is injective on fundamental groups
-  (`IsCoveringMap.mapOfEq_injective`, in `TauCeti.Topology.Homotopy.Covering`), so the
-  recovered subgroup is a copy of `π₁(E, e)` itself.
-* When `E` is path connected the monodromy action is transitive, so the orbit-stabiliser
+  ({name}`IsCoveringMap.mapOfEq_injective`, in {module}`TauCeti.Topology.Homotopy.Covering`), so the
+  recovered subgroup is a copy of $`\pi_1(E, e)` itself.
+* When $`E` is path connected the monodromy action is transitive, so the orbit-stabiliser
   theorem turns the fibre into the coset space of the recovered subgroup; in particular the
   number of sheets of the cover is the index of that subgroup.
-* Changing the lift `e` inside the fibre conjugates the recovered subgroup, and when `E` is
+* Changing the lift $`e` inside the fibre conjugates the recovered subgroup, and when $`E` is
   path connected every conjugate arises this way: a pointed cover recovers a subgroup, an
   unpointed connected cover only its conjugacy class. The recovered subgroup is normal exactly
   when it does not depend on the chosen lift.
 
-Mathlib proves the analogous statement `IsQuotientCoveringMap.ker_monodromyPerm` only for a
+Mathlib proves the analogous statement {name}`IsQuotientCoveringMap.ker_monodromyPerm` only for a
 cover presented as a quotient by a group action, where the stabiliser of a single point is
 automatically the kernel of the whole monodromy representation. For a general cover the two
 subgroups differ, and it is the stabiliser, not the kernel, that the classification uses.
 
 ## Main declarations
 
-* `TauCeti.coveringFiberEquiv`: monodromy along a homotopy class of paths is a bijection between
-  the fibres over its endpoints.
-* `IsCoveringMap.toPermHom_eq_monodromyPerm`: the permutation representation of the monodromy
-  action is `IsCoveringMap.monodromyPerm`.
-* `IsCoveringMap.monodromy_eq_self_iff_mem_range`: a loop class of the base fixes the
+* {forward}`TauCeti.coveringFiberEquiv`: monodromy along a homotopy class of paths is a bijection
+  between the fibres over its endpoints.
+* {forward}`IsCoveringMap.toPermHom_eq_monodromyPerm`: the permutation representation of the
+  monodromy action is {name}`IsCoveringMap.monodromyPerm`.
+* {forward}`IsCoveringMap.monodromy_eq_self_iff_mem_range`: a loop class of the base fixes the
   chosen lift under monodromy exactly when it is the image of a loop class of the cover.
-* `IsCoveringMap.stabilizer_eq_range`, `IsCoveringMap.comap_stabilizer_monodromyPerm`: the same
-  statement for the monodromy `MulAction` and for the monodromy homomorphism.
-* `IsCoveringMap.monodromyPerm_pow_eq_one`: over a fibre with `d` points, the `n`-th power of
-  every loop class has trivial monodromy whenever `d !` divides `n`.
-* `IsCoveringMap.exists_monodromy_eq_of_joined`,
-  `IsCoveringMap.exists_monodromy_eq` and
-  `IsCoveringMap.monodromy_isPretransitive`: monodromy carries a lift to any lift joined
+* {forward}`IsCoveringMap.stabilizer_eq_range`,
+  {forward}`IsCoveringMap.comap_stabilizer_monodromyPerm`: the same statement for the monodromy
+  {name}`MulAction` and for the monodromy homomorphism.
+* {forward}`IsCoveringMap.monodromyPerm_pow_eq_one`: over a fibre with $`d` points, the $`n`-th
+  power of every loop class has trivial monodromy whenever $`d!` divides $`n`.
+* {forward}`IsCoveringMap.exists_monodromy_eq_of_joined`,
+  {forward}`IsCoveringMap.exists_monodromy_eq` and
+  {forward}`IsCoveringMap.monodromy_isPretransitive`: monodromy carries a lift to any lift joined
   to it by a path, so it is transitive on a fibre of a path-connected cover.
-* `IsCoveringMap.joined_monodromy` and `IsCoveringMap.pathConnectedSpace_iff`: conversely a
-  point is joined to its image under monodromy, so over a path-connected base the total space is
-  path connected exactly when monodromy is transitive on a nonempty fibre.
-* `IsCoveringMap.exists_section_iff_forall_monodromy_eq`: over a path-connected, locally
+* {forward}`IsCoveringMap.joined_monodromy` and {forward}`IsCoveringMap.pathConnectedSpace_iff`:
+  conversely a point is joined to its image under monodromy, so over a path-connected base the total
+  space is path connected exactly when monodromy is transitive on a nonempty fibre.
+* {forward}`IsCoveringMap.exists_section_iff_forall_monodromy_eq`: over a path-connected, locally
   path-connected base, a continuous section through a lift of the basepoint exists exactly when
   monodromy around every loop fixes that lift.
-* `IsCoveringMap.fiberEquivQuotientRange` and
-  `IsCoveringMap.card_fiber_eq_index`: the fibre is the coset space of the recovered
+* {forward}`IsCoveringMap.fiberEquivQuotientRange` and
+  {forward}`IsCoveringMap.card_fiber_eq_index`: the fibre is the coset space of the recovered
   subgroup, so the number of sheets is its index.
-* `IsCoveringMap.range_mapOfEq_monodromy`,
-  `IsCoveringMap.exists_range_eq_map_conj_of_joined` and
-  `IsCoveringMap.exists_range_eq_map_conj`: changing the lift conjugates the recovered
+* {forward}`IsCoveringMap.range_mapOfEq_monodromy`,
+  {forward}`IsCoveringMap.exists_range_eq_map_conj_of_joined` and
+  {forward}`IsCoveringMap.exists_range_eq_map_conj`: changing the lift conjugates the recovered
   subgroup, and on a path-connected cover realises every conjugate.
-* `IsCoveringMap.normal_range_iff`: the recovered subgroup is normal exactly when it is
+* {forward}`IsCoveringMap.normal_range_iff`: the recovered subgroup is normal exactly when it is
   independent of the chosen lift.
 
 ## References
 
 Everything here is built from Junyan Xu's monodromy API in
-`Mathlib/Topology/Homotopy/Lifting.lean`; no Mathlib proof is vendored.
+{module}`Mathlib.Topology.Homotopy.Lifting`; no Mathlib proof is vendored.
 -/
 
 public section
@@ -91,8 +97,8 @@ variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] {p : E → X} {
 
 /-! ### Monodromy as a bijection between fibres -/
 
-/-- **Monodromy along a homotopy class of paths is a bijection between the fibres** over its
-endpoints. It is `IsCoveringMap.monodromy`, whose bijectivity Mathlib records, packaged as an
+/-- *Monodromy along a homotopy class of paths is a bijection between the fibres* over its
+endpoints. It is {name}`IsCoveringMap.monodromy`, whose bijectivity Mathlib records, packaged as an
 equivalence. -/
 noncomputable def coveringFiberEquiv (hp : IsCoveringMap p) {x y : X}
     (γ : Path.Homotopic.Quotient x y) : ↥(p ⁻¹' {x}) ≃ ↥(p ⁻¹' {y}) :=
@@ -104,7 +110,8 @@ theorem coveringFiberEquiv_apply (hp : IsCoveringMap p) {x y : X}
     coveringFiberEquiv hp γ e = hp.monodromy γ e :=
   Equiv.ofBijective_apply _ _ _
 
-/-- The inverse of monodromy along `γ` is monodromy along the reversed class `γ.symm`. -/
+/-- The inverse of monodromy along {lean}`γ` is monodromy along the reversed class {lean}`γ.symm`.
+-/
 @[simp]
 theorem coveringFiberEquiv_symm_apply (hp : IsCoveringMap p) {x y : X}
     (γ : Path.Homotopic.Quotient x y) (e : ↥(p ⁻¹' {y})) :
@@ -112,8 +119,9 @@ theorem coveringFiberEquiv_symm_apply (hp : IsCoveringMap p) {x y : X}
   rw [Equiv.symm_apply_eq, coveringFiberEquiv_apply, ← hp.monodromy_trans_apply,
     Path.Homotopic.Quotient.symm_trans, hp.monodromy_refl, id]
 
-/-- The permutation representation of the monodromy action of `π₁(X, x)` on the fibre over `x`
-is Mathlib's monodromy homomorphism `IsCoveringMap.monodromyPerm`, which is defined as it. -/
+/-- The permutation representation of the monodromy action of $`\pi_1(X, x)` on the fibre over
+{lean}`x` is Mathlib's monodromy homomorphism {name}`IsCoveringMap.monodromyPerm`, which is defined
+as it. -/
 theorem _root_.IsCoveringMap.toPermHom_eq_monodromyPerm (hp : IsCoveringMap p) (x : X) :
     letI := hp.fundamentalGroupMulAction x
     MulAction.toPermHom (FundamentalGroup X x) (p ⁻¹' {x}) = hp.monodromyPerm x :=
@@ -123,11 +131,11 @@ section
 
 /-! ### The recovered subgroup -/
 
-/-- A loop class of the base fixes a chosen lift `e` of the basepoint under monodromy exactly
-when it is the image of a loop class of the total space based at `e`.
+/-- A loop class of the base fixes a chosen lift {lean}`e` of the basepoint under monodromy exactly
+when it is the image of a loop class of the total space based at {lean}`e`.
 
-The image subgroup on the right is the subgroup of `π₁(X, x)` that the classification of covers
-attaches to the pointed cover `(E, e)`. -/
+The image subgroup on the right is the subgroup of $`\pi_1(X, x)` that the classification of covers
+attaches to the pointed cover $`(E, e)`. -/
 theorem _root_.IsCoveringMap.monodromy_eq_self_iff_mem_range (hp : IsCoveringMap p) (e : p ⁻¹' {x})
     (γ : FundamentalGroup X x) :
     hp.monodromy γ.toPath e = e ↔
@@ -165,8 +173,9 @@ theorem _root_.IsCoveringMap.monodromy_eq_self_iff_mem_range (hp : IsCoveringMap
     erw [Path.Homotopic.Quotient.cast_cast]
     exact eq_of_heq (Path.Homotopic.Quotient.cast_heq _ _).symm
 
-/-- The stabiliser of a chosen lift `e` of the basepoint, for the monodromy action of
-`π₁(X, x)` on the fibre over `x`, is the image of `π₁(E, e)` under the covering map. -/
+/-- The stabiliser of a chosen lift {lean}`e` of the basepoint, for the monodromy action of
+$`\pi_1(X, x)` on the fibre over {lean}`x`, is the image of $`\pi_1(E, e)` under the covering map.
+-/
 @[simp]
 theorem _root_.IsCoveringMap.stabilizer_eq_range (hp : IsCoveringMap p) (e : p ⁻¹' {x}) :
     letI := hp.fundamentalGroupMulAction x
@@ -176,8 +185,9 @@ theorem _root_.IsCoveringMap.stabilizer_eq_range (hp : IsCoveringMap p) (e : p �
   ext γ
   exact IsCoveringMap.monodromy_eq_self_iff_mem_range hp e γ
 
-/-- The preimage under the monodromy homomorphism `IsCoveringMap.monodromyPerm` of the stabiliser
-of a chosen lift `e` of the basepoint is the image of `π₁(E, e)` under the covering map. -/
+/-- The preimage under the monodromy homomorphism {name}`IsCoveringMap.monodromyPerm` of the
+stabiliser of a chosen lift {lean}`e` of the basepoint is the image of $`\pi_1(E, e)` under the
+covering map. -/
 theorem _root_.IsCoveringMap.comap_stabilizer_monodromyPerm (hp : IsCoveringMap p)
     (e : p ⁻¹' {x}) :
     (MulAction.stabilizer (Equiv.Perm (p ⁻¹' {x})) e).comap (hp.monodromyPerm x) =
@@ -186,9 +196,10 @@ theorem _root_.IsCoveringMap.comap_stabilizer_monodromyPerm (hp : IsCoveringMap 
   rw [Subgroup.mem_comap, MulAction.mem_stabilizer_iff, Equiv.Perm.smul_def,
     IsCoveringMap.coe_monodromyPerm, IsCoveringMap.monodromy_eq_self_iff_mem_range]
 
-/-- **Over a finite fibre, a suitable power of every loop has trivial monodromy.** If the fibre
-over `x` has `d` points and `d !` divides `n`, then the `n`-th power of every loop class at `x`
-acts trivially on that fibre, because the monodromy permutation lies in a group of order `d !`. -/
+/-- *Over a finite fibre, a suitable power of every loop has trivial monodromy.* If the fibre over
+{lean}`x` has $`d` points and $`d!` divides {lean}`n`, then the {lean}`n`-th power of every loop
+class at {lean}`x` acts trivially on that fibre, because the monodromy permutation lies in a group
+of order $`d!`. -/
 theorem _root_.IsCoveringMap.monodromyPerm_pow_eq_one (hp : IsCoveringMap p)
     [Finite (p ⁻¹' {x})] {n : ℕ} (hn : (Nat.card (p ⁻¹' {x})).factorial ∣ n)
     (γ : FundamentalGroup X x) : hp.monodromyPerm x (γ ^ n) = 1 := by
@@ -219,7 +230,7 @@ theorem _root_.IsCoveringMap.exists_monodromy_eq
     ∃ γ : FundamentalGroup X x, hp.monodromy γ.toPath e = e' :=
   IsCoveringMap.exists_monodromy_eq_of_joined hp (PathConnectedSpace.joined (e : E) (e' : E))
 
-/-- The monodromy action of `π₁(X, x)` on a fibre of a path-connected cover is transitive. -/
+/-- The monodromy action of $`\pi_1(X, x)` on a fibre of a path-connected cover is transitive. -/
 theorem _root_.IsCoveringMap.monodromy_isPretransitive
     [PathConnectedSpace E] (hp : IsCoveringMap p) (x : X) :
     letI := hp.fundamentalGroupMulAction x
@@ -242,9 +253,9 @@ theorem _root_.IsCoveringMap.comp_subtypeVal_connectedComponent_surjective
   obtain ⟨e, he⟩ := hp.comp_subtypeVal_pathComponent_surjective e₀ x
   exact ⟨⟨e, pathComponent_subset_component e₀ e.property⟩, he⟩
 
-/-- **A cover of a path-connected space is path connected exactly when monodromy is transitive on
-a nonempty fibre.** Every point of the total space is joined to the fibre over `x` by lifting a
-path to `x`, and two points of that fibre are joined by lifting a loop. -/
+/-- *A cover of a path-connected space is path connected exactly when monodromy is transitive on
+a nonempty fibre.* Every point of the total space is joined to the fibre over {lean}`x` by lifting a
+path to {lean}`x`, and two points of that fibre are joined by lifting a loop. -/
 theorem _root_.IsCoveringMap.pathConnectedSpace_iff [PathConnectedSpace X] (hp : IsCoveringMap p)
     (x : X) :
     PathConnectedSpace E ↔ Nonempty (p ⁻¹' {x}) ∧
@@ -268,9 +279,9 @@ theorem _root_.IsCoveringMap.pathConnectedSpace_iff [PathConnectedSpace X] (hp :
 
 /-! ### Sections -/
 
-/-- **A covering map has a section through a lift exactly when monodromy fixes that lift.** Over
-a path-connected, locally path-connected base, there is a continuous section `s` of `p` with
-`s x = e` if and only if monodromy around every loop at `x` fixes `e`. -/
+/-- *A covering map has a section through a lift exactly when monodromy fixes that lift.* Over
+a path-connected, locally path-connected base, there is a continuous section $`s` of {lean}`p` with
+$`s(x) = e` if and only if monodromy around every loop at {lean}`x` fixes {lean}`e`. -/
 theorem _root_.IsCoveringMap.exists_section_iff_forall_monodromy_eq [PathConnectedSpace X]
     [LocallyPathConnectedSpace X] (hp : IsCoveringMap p) (e : p ⁻¹' {x}) :
     (∃ s : C(X, E), s x = e ∧ p ∘ s = id) ↔
@@ -287,9 +298,9 @@ theorem _root_.IsCoveringMap.exists_section_iff_forall_monodromy_eq [PathConnect
 
 /-! ### The fibre as a coset space -/
 
-/-- **Orbit-stabiliser for a covering map.** Choosing a lift `e` of the basepoint identifies the
-fibre over `x` with the coset space of the subgroup of `π₁(X, x)` recovered from `(E, e)`,
-provided the cover is path connected. -/
+/-- *Orbit-stabiliser for a covering map.* Choosing a lift {lean}`e` of the basepoint identifies the
+fibre over {lean}`x` with the coset space of the subgroup of $`\pi_1(X, x)` recovered from
+$`(E, e)`, provided the cover is path connected. -/
 noncomputable def _root_.IsCoveringMap.fiberEquivQuotientRange
     [PathConnectedSpace E] (hp : IsCoveringMap p)
     (e : p ⁻¹' {x}) :
@@ -328,7 +339,7 @@ theorem _root_.IsCoveringMap.fiberEquivQuotientRange_symm_apply_mk
   simp only [IsCoveringMap.fiberEquivQuotientRange, Equiv.symm_trans_apply, Equiv.symm_symm, hq,
     Equiv.subtypeUnivEquiv_apply, ho, hsmul]
 
-/-- **The number of sheets of a path-connected cover is the index of the recovered subgroup.** -/
+/-- *The number of sheets of a path-connected cover is the index of the recovered subgroup.* -/
 theorem _root_.IsCoveringMap.card_fiber_eq_index
     [PathConnectedSpace E] (hp : IsCoveringMap p) (e : p ⁻¹' {x}) :
     Nat.card (p ⁻¹' {x}) =

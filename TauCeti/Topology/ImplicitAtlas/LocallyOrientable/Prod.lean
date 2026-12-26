@@ -8,37 +8,43 @@ module
 public import TauCeti.Topology.ImplicitAtlas.LocallyOrientable.Basic
 public import TauCeti.Topology.ImplicitAtlas.Prod
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local orientability of product atlases
 
-Let `𝒜₁` and `𝒜₂` be implicit atlases on `X₁` and `X₂`, and `𝒜₁.prod 𝒜₂` their product on
-`X₁ × X₂` (`TauCeti.ImplicitAtlas.prod`, Pardon, Definition 6.3.1). At a finite set `I` of indices
-in `A₁ ⊕ A₂` with left and right parts `I₁` and `I₂`, the product atlas has the thickening
-`X₁_(I₁) × X₂_(I₂)`, on which `Γ_I = Γ₁_(I₁) × Γ₂_(I₂)` acts factorwise, and the obstruction space
-`E_I = E₁_(I₁) × E₂_(I₂)`. This file proves that the product of locally orientable atlases is
-locally orientable (`TauCeti.ImplicitAtlas.IsLocallyOrientable.prod`), as Pardon's product of
-virtual fundamental classes requires.
+Let $`\mathcal{A}_1` and $`\mathcal{A}_2` be implicit atlases on $`X_1` and $`X_2`, and
+$`\mathcal{A}_1 \times \mathcal{A}_2` their product on $`X_1 \times X_2`
+({name}`TauCeti.ImplicitAtlas.prod`, Pardon, Definition 6.3.1). At a finite set $`I` of indices in
+$`A_1 \oplus A_2` with left and right parts $`I_1` and $`I_2`, the product atlas has the thickening
+$`{X_1}_{I_1} \times {X_2}_{I_2}`, on which $`\Gamma_I = {\Gamma_1}_{I_1} \times {\Gamma_2}_{I_2}`
+acts factorwise, and the obstruction space $`E_I = {E_1}_{I_1} \times {E_2}_{I_2}`. This file proves
+that the product of locally orientable atlases is locally orientable
+({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.prod`), as Pardon's product of virtual
+fundamental classes requires.
 
-At a regular zero `x = (x₁, x₂)` of `X_I`, an element `g = (g₁, g₂)` fixing `x` fixes `x₁` and `x₂`,
-which are regular zeros of the factors, so by local orientability of the factors `gᵢ` acts on the
-local orientation line `oᵢ` of `Xᵢ_(Iᵢ)` at `xᵢ` by the sign `εᵢ` of the determinant of its action
-on `Eᵢ_(Iᵢ)`. The two signs multiply on both sides.
+At a regular zero $`x = (x_1, x_2)` of $`X_I`, an element $`g = (g_1, g_2)` fixing $`x` fixes $`x_1`
+and $`x_2`, which are regular zeros of the factors, so by local orientability of the factors $`g_i`
+acts on the local orientation line $`o_i` of $`{X_i}_{I_i}` at $`x_i` by the sign $`\varepsilon_i`
+of the determinant of its action on $`{E_i}_{I_i}`. The two signs multiply on both sides.
 
-* **On the local orientation line.** Every regular point `xᵢ` of a factor has a chart of the
-  thickening `Xᵢ_(Iᵢ)` to `ℝ^(dᵢ + m_Iᵢ)`
-  (`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_of_mem_regLocus`), so the product map
-  `g₁ × g₂` acts on the local orientation line of `X₁_(I₁) × X₂_(I₂)` at `(x₁, x₂)` by `ε₁ ε₂`
-  (`TauCeti.localHomologyMap_uliftInt_prodMap_eq_smul`, through the Künneth map of local
+* *On the local orientation line.* Every regular point $`x_i` of a factor has a chart of the
+  thickening $`{X_i}_{I_i}` to $`\mathbb{R}^{d_i + m_{I_i}}`
+  ({name}`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_of_mem_regLocus`), so the product map
+  $`g_1 \times g_2` acts on the local orientation line of $`{X_1}_{I_1} \times {X_2}_{I_2}` at
+  $`(x_1, x_2)` by $`\varepsilon_1 \varepsilon_2`
+  ({name}`TauCeti.localHomologyMap_uliftInt_prodMap_eq_smul`, through the Künneth map of local
   homology).
-* **On the obstruction space.** The determinant of `g` on `E_I` is the product of the determinants
-  of `g₁` on `E₁_(I₁)` and of `g₂` on `E₂_(I₂)`
-  (`TauCeti.ImplicitAtlas.det_externalPi_sumElimRep`).
+* *On the obstruction space.* The determinant of $`g` on $`E_I` is the product of the determinants
+  of $`g_1` on $`{E_1}_{I_1}` and of $`g_2` on $`{E_2}_{I_2}`
+  ({name}`TauCeti.ImplicitAtlas.det_externalPi_sumElimRep`).
 
-The local homology of the thickenings is taken with integral coefficients `ULift ℤ`, as in
-`TauCeti.ImplicitAtlas.IsLocallyOrientable`, and the Künneth theorem is applied with coefficients
-`ℤ`; since its coefficient ring lives in the universe of the spaces, the thickenings of the two
-factors are taken in `Type`.
+The local homology of the thickenings is taken with integral coefficients {lean}`ULift ℤ`, as in
+{name}`TauCeti.ImplicitAtlas.IsLocallyOrientable`, and the Künneth theorem is applied with
+coefficients $`\mathbb{Z}`; since its coefficient ring lives in the universe of the spaces, the
+thickenings of the two factors are taken in {lean}`Type`.
 
 ## References
 
@@ -70,9 +76,9 @@ variable {T₁ : Finset A₁ → Type} [∀ I, TopologicalSpace (T₁ I)] [∀ I
   {act₂ : ∀ I : Finset A₂, ((b : I) → Γ₂ b) →* (T₂ I ≃ₜ T₂ I)}
   {X₂ : Type*} [TopologicalSpace X₂] {d₂ : ℤ}
 
-/-- **The product of locally orientable atlases is locally orientable.** If the implicit atlases
-`𝒜₁` and `𝒜₂`, whose thickenings are in `Type`, are locally orientable, then so is their product
-`𝒜₁.prod 𝒜₂` on `X₁ × X₂`. -/
+/-- *The product of locally orientable atlases is locally orientable.* If the implicit atlases
+{lean}`𝒜₁` and {lean}`𝒜₂`, whose thickenings are in {lean}`Type`, are locally orientable, then so is
+their product {lean}`𝒜₁.prod 𝒜₂` on $`X_1 \times X_2`. -/
 theorem IsLocallyOrientable.prod {𝒜₁ : ImplicitAtlas Γ₁ E₁ ρ₁ T₁ act₁ X₁ d₁}
     {𝒜₂ : ImplicitAtlas Γ₂ E₂ ρ₂ T₂ act₂ X₂ d₂} (h₁ : 𝒜₁.IsLocallyOrientable)
     (h₂ : 𝒜₂.IsLocallyOrientable) : (𝒜₁.prod 𝒜₂).IsLocallyOrientable := by

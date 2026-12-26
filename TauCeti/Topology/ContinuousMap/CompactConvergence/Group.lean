@@ -55,9 +55,9 @@ open Filter Set Topology
 
 /-- *Convergence of maps into a compact set is read through a continuous injection.* Let {lean}`f`
 be continuous and injective on a compact set {lean}`K`, with values in a Hausdorff uniform space,
-and let `g i` and {lean}`g₀` be continuous maps with values in {lean}`K`. If the maps $`f \circ g i`
-converge locally uniformly to $`f \circ g_0`, then the maps `g i` converge to {lean}`g₀` in the
-compact-open topology. -/
+and let $`g_i` and {lean}`g₀` be continuous maps with values in {lean}`K`. If the maps
+$`f \circ g i` converge locally uniformly to $`f \circ g_0`, then the maps $`g_i` converge to
+{lean}`g₀` in the compact-open topology. -/
 theorem _root_.IsCompact.tendsto_of_tendstoLocallyUniformly_comp {T X Y ι : Type*}
     [TopologicalSpace T] [TopologicalSpace X] [UniformSpace Y] [T2Space Y] {K : Set X}
     {f : X → Y} (hK : IsCompact K) (hf : ContinuousOn f K) (hinj : InjOn f K) {l : Filter ι}

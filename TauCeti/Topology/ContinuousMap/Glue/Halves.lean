@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing two maps along the halves of a parameter
 
-Given a continuous parameter `s : C(Z, I)` and two maps `a, a' : C(Z, X)` that agree where
-`s = 1/2`, `ContinuousMap.glueHalves s a a'` is `a` on `s ≤ 1/2` and `a'` on `1/2 ≤ s`.
+Given a continuous parameter $`s : C(Z, I)` and two maps $`a, a' : C(Z, X)` that agree where
+$`s = 1/2`, {forward}`ContinuousMap.glueHalves` applied to $`s`, $`a` and $`a'` is $`a` on
+$`s \le 1/2` and $`a'` on $`1/2 \le s`.
 
 ## Main definitions
 
-* `ContinuousMap.glueHalves`: the glued map, with the evaluation lemmas
-  `ContinuousMap.glueHalves_of_le` and `ContinuousMap.glueHalves_of_not_le`.
+* {forward}`ContinuousMap.glueHalves`: the glued map, with the evaluation lemmas
+  {forward}`ContinuousMap.glueHalves_of_le` and {forward}`ContinuousMap.glueHalves_of_not_le`.
 -/
 
 public section
@@ -25,8 +29,8 @@ open unitInterval
 
 namespace ContinuousMap
 
-/-- Glue two maps along the two halves `s ≤ 1/2` and `1/2 ≤ s` of the parameter `s`, assuming
-that they agree where `s = 1/2`. -/
+/-- Glue two maps along the two halves $`s \le 1/2` and $`1/2 \le s` of the parameter {lean}`s`,
+assuming that they agree where $`s = 1/2`. -/
 noncomputable def glueHalves {Z X : Type*} [TopologicalSpace Z] [TopologicalSpace X] (s : C(Z, I))
     (a a' : C(Z, X)) (h : ∀ z, (s z : ℝ) = 2⁻¹ → a z = a' z) : C(Z, X) :=
   ⟨fun z ↦ if (s z : ℝ) ≤ 2⁻¹ then a z else a' z,

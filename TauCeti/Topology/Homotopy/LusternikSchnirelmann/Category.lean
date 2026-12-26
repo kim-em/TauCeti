@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.LusternikSchnirelmann.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized Lusternik–Schnirelmann category
 
-`TauCeti.normalizedLSCategory X` is the unnormalized categorical-cover count minus one.
-On nonempty spaces its cover characterization uses `n + 1` categorical opens; in particular a
-contractible space has normalized category zero. Homotopy equivalences preserve this invariant.
-The definition is totalized to zero on empty spaces, whose unnormalized count remains zero:
-the formula recovering the unnormalized count by adding one requires nonemptiness.
-The normalization also breaks additivity: the unnormalized count of a disjoint union `X ⊕ Y` is
-the sum of the counts of `X` and `Y`, so for nonempty `X` and `Y` the normalized category of
-`X ⊕ Y` exceeds the sum of theirs by one (`TauCeti.normalizedLSCategory_sum`).
+{forward}`TauCeti.normalizedLSCategory` of $`X` is the unnormalized categorical-cover count minus
+one. On nonempty spaces its cover characterization uses $`n + 1` categorical opens; in particular a
+contractible space has normalized category zero. Homotopy equivalences preserve this invariant. The
+definition is totalized to zero on empty spaces, whose unnormalized count remains zero: the formula
+recovering the unnormalized count by adding one requires nonemptiness. The normalization also breaks
+additivity: the unnormalized count of a disjoint union $`X \oplus Y` is the sum of the counts of
+$`X` and $`Y`, so for nonempty $`X` and $`Y` the normalized category of $`X \oplus Y` exceeds the
+sum of theirs by one ({forward}`TauCeti.normalizedLSCategory_sum`).
 
 Compact locally contractible spaces have finite normalized category, by finiteness of the
-categorical-cover count established in `TauCeti.Topology.Homotopy.LusternikSchnirelmann.Basic`.
+categorical-cover count established in
+{module}`TauCeti.Topology.Homotopy.LusternikSchnirelmann.Basic`.
 
 ## References
 
-* O. Cornea, G. Lupton, J. Oprea and D. Tanré, *Lusternik–Schnirelmann Category*,
+* O. Cornea, G. Lupton, J. Oprea and D. Tanré, _Lusternik–Schnirelmann Category_,
   Mathematical Surveys and Monographs 103, AMS, 2003, Chapter 1.
 -/
 
@@ -62,7 +66,8 @@ theorem normalizedLSCategory_le_iff {n : ℕ∞} :
     normalizedLSCategory X ≤ n ↔ lsCategoryCount X univ ≤ n + 1 :=
   tsub_le_iff_right
 
-/-- Normalized category is at most `n` exactly when `n + 1` categorical opens cover the space. -/
+/-- Normalized category is at most {lean}`n` exactly when $`n + 1` categorical opens cover the
+space. -/
 theorem normalizedLSCategory_le_natCast_iff [Nonempty X] {n : ℕ} :
     normalizedLSCategory X ≤ n ↔ Nonempty (LSCategoricalCover X univ (n + 1)) := by
   rw [normalizedLSCategory_le_iff, nonempty_lsCategoricalCover_iff]
@@ -118,9 +123,10 @@ theorem normalizedLSCategory_of_discreteTopology [DiscreteTopology X] :
     normalizedLSCategory X = (univ : Set X).encard - 1 := by
   rw [normalizedLSCategory_def, lsCategoryCount_eq_encard]
 
-/-- **Normalized category is not additive.** For nonempty `X` and `Y`, the normalized category of
-`X ⊕ Y` is one more than the sum of the normalized categories of `X` and `Y`, because each summand
-needs its own categorical open sets while the normalization subtracts one only once. -/
+/-- *Normalized category is not additive.* For nonempty {lean}`X` and {lean}`Y`, the normalized
+category of $`X \oplus Y` is one more than the sum of the normalized categories of {lean}`X` and
+{lean}`Y`, because each summand needs its own categorical open sets while the normalization
+subtracts one only once. -/
 @[simp]
 theorem normalizedLSCategory_sum [Nonempty X] [Nonempty Y] :
     normalizedLSCategory (X ⊕ Y) = normalizedLSCategory X + normalizedLSCategory Y + 1 := by

@@ -8,66 +8,81 @@ module
 public import Mathlib.Topology.FiberBundle.Basic
 public import TauCeti.Topology.FiberBundle.Principal.Basic
 public import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre bundle of a locally trivial map
 
-Let `proj : P → B` be a map of topological spaces, and suppose every point of `B` lies in the base
-set of a trivialization of `proj`, a homeomorphism `proj⁻¹ U ≃ U × F` over an open set `U`. Then
-the fibres `TauCeti.MapFiber proj b = {p // proj p = b}`, with their subspace topologies, form a
-fibre bundle over `B` with model fibre `F` in Mathlib's sense. Its total space is identified with
-`P` by `⟨b, p⟩ ↦ p` (`TauCeti.MapFiber.totalSpaceHomeomorph`), and it carries the topology of `P`
-transported along this bijection; no other topology is put on it. Every trivialization `e` of
-`proj` gives a trivialization `e.toMapFiber` of this bundle with the same base set and the same
-coordinate changes.
+Let $`\operatorname{proj} : P \to B` be a map of topological spaces, and suppose every point of $`B`
+lies in the base set of a trivialization of $`\operatorname{proj}`, a homeomorphism
+$`\operatorname{proj}^{-1}(U) \simeq U \times F` over an open set $`U`. Then the fibres
+{forward}`TauCeti.MapFiber` applied to $`\operatorname{proj}` and $`b`, that is
+$`\{p \mid \operatorname{proj}(p) = b\}`, with their subspace topologies, form a fibre bundle over
+$`B` with model fibre $`F` in Mathlib's sense. Its total space is identified with $`P` by
+$`\langle b, p\rangle \mapsto p` ({forward}`TauCeti.MapFiber.totalSpaceHomeomorph`), and it carries
+the topology of $`P` transported along this bijection; no other topology is put on it. Every
+trivialization $`e` of $`\operatorname{proj}` gives a trivialization of this bundle, namely
+{forward}`Bundle.Trivialization.toMapFiber` of $`e`, with the same base set and the same coordinate
+changes.
 
 This is the passage from a bundle given by its total space, as in classical differential geometry,
-to Mathlib's `FiberBundle` on a family of fibres. The trivializations are packaged as a
-`TauCeti.MapFiber.Atlas F proj` (optionally with an explicit covering set `charts` containing each
-`trivAt b`, or built from a covering set via `TauCeti.MapFiber.Atlas.ofSet`), and the fibre bundle
-is the definition `TauCeti.MapFiber.Atlas.fiberBundle` rather than an instance, because it depends
-on the atlas.
+to Mathlib's {name}`FiberBundle` on a family of fibres. The trivializations are packaged as a
+{forward}`TauCeti.MapFiber.Atlas` for $`F` and $`\operatorname{proj}` (optionally with an explicit
+covering set {forward (full := TauCeti.MapFiber.Atlas.charts)}`charts` containing each
+$`\operatorname{trivAt}(b)`, or built from a covering set via
+{forward}`TauCeti.MapFiber.Atlas.ofSet`), and the fibre bundle is the definition
+{forward}`TauCeti.MapFiber.Atlas.fiberBundle` rather than an instance, because it depends on the
+atlas.
 
-More generally, any family of fibres `Q` over `B` whose total space is identified with `P` over `B`
-by a homeomorphism `h` is a fibre bundle (`TauCeti.MapFiber.Atlas.fiberBundleOfHomeomorph`), with
-the trivializations `e.compHomeomorphOfEq h hh` transported along `h`; the fibres of `proj` are
-the case `h = TauCeti.MapFiber.totalSpaceHomeomorph`. This lets a bundle given by its total space
-be presented by fibres of a prescribed type, for instance in a smaller universe.
+More generally, any family of fibres $`Q` over $`B` whose total space is identified with $`P` over
+$`B` by a homeomorphism $`h` is a fibre bundle
+({forward}`TauCeti.MapFiber.Atlas.fiberBundleOfHomeomorph`), with the trivializations
+{name}`Bundle.Trivialization.compHomeomorphOfEq` of $`e`, $`h` and $`hh` transported along $`h`; the
+fibres of $`\operatorname{proj}` are the case
+{forward_lean}`h = TauCeti.MapFiber.totalSpaceHomeomorph`. This lets a bundle given by its total
+space be presented by fibres of a prescribed type, for instance in a smaller universe.
 
-When `G` is a group with a right action on `P` (an action of `Gᵐᵒᵖ`) preserving each fibre of
-`proj`, the action restricts to the fibres (`TauCeti.MapFiber.mulAction`). If every trivialization
-of the atlas intertwines it with right multiplication on `G`, the bundle of fibres is a principal
-`G`-bundle (`TauCeti.MapFiber.Atlas.principalBundle`), and likewise for a family of fibres
-identified with `P` by an equivariant homeomorphism
-(`TauCeti.MapFiber.Atlas.principalBundle_of_homeomorph`).
+When $`G` is a group with a right action on $`P` (an action of $`G^{mop}`) preserving each fibre of
+$`\operatorname{proj}`, the action restricts to the fibres ({forward}`TauCeti.MapFiber.mulAction`).
+If every trivialization of the atlas intertwines it with right multiplication on $`G`, the bundle of
+fibres is a principal $`G`-bundle ({forward}`TauCeti.MapFiber.Atlas.principalBundle`), and likewise
+for a family of fibres identified with $`P` by an equivariant homeomorphism
+({forward}`TauCeti.MapFiber.Atlas.principalBundle_of_homeomorph`).
 
 ## Main definitions
 
-* `TauCeti.MapFiber proj b`: the fibre of `proj` over `b`.
-* `TauCeti.MapFiber.totalSpaceHomeomorph`: the total space of the fibres is homeomorphic to `P`.
-* `Bundle.Trivialization.toMapFiber`: a trivialization of `proj` as a trivialization of the bundle
-  of its fibres.
-* `TauCeti.MapFiber.Atlas`: a choice of a trivialization of `proj` around every point of `B`,
-  together with a set `charts` of trivializations containing each chosen chart.
-* `TauCeti.MapFiber.Atlas.ofTrivAt`, `TauCeti.MapFiber.Atlas.ofSet`: build an atlas from chosen
-  trivializations or from any covering set of trivializations.
-* `TauCeti.MapFiber.Atlas.fiberBundleOfHomeomorph`: the fibre bundle structure on a family of
-  fibres whose total space is homeomorphic to `P` over `B`.
-* `TauCeti.MapFiber.Atlas.fiberBundle`: the fibre bundle structure on the fibres of `proj`.
-* `TauCeti.MapFiber.mulAction`: a fibre-preserving action restricted to the fibres.
+* {forward}`TauCeti.MapFiber` applied to $`\operatorname{proj}` and $`b`: the fibre of
+  $`\operatorname{proj}` over $`b`.
+* {forward}`TauCeti.MapFiber.totalSpaceHomeomorph`: the total space of the fibres is homeomorphic to
+  $`P`.
+* {forward}`Bundle.Trivialization.toMapFiber`: a trivialization of $`\operatorname{proj}` as a
+  trivialization of the bundle of its fibres.
+* {forward}`TauCeti.MapFiber.Atlas`: a choice of a trivialization of $`\operatorname{proj}` around
+  every point of $`B`, together with a set {forward (full := TauCeti.MapFiber.Atlas.charts)}`charts`
+  of trivializations containing each chosen chart.
+* {forward}`TauCeti.MapFiber.Atlas.ofTrivAt`, {forward}`TauCeti.MapFiber.Atlas.ofSet`: build an
+  atlas from chosen trivializations or from any covering set of trivializations.
+* {forward}`TauCeti.MapFiber.Atlas.fiberBundleOfHomeomorph`: the fibre bundle structure on a family
+  of fibres whose total space is homeomorphic to $`P` over $`B`.
+* {forward}`TauCeti.MapFiber.Atlas.fiberBundle`: the fibre bundle structure on the fibres of
+  $`\operatorname{proj}`.
+* {forward}`TauCeti.MapFiber.mulAction`: a fibre-preserving action restricted to the fibres.
 
 ## Main results
 
-* `Bundle.Trivialization.isEquivariant_toMapFiber_iff`: equivariance characterization for
-  `t.toMapFiber`.
-* `TauCeti.MapFiber.Atlas.principalBundle_of_homeomorph`, `TauCeti.MapFiber.Atlas.principalBundle`:
-  equivariant trivializations make the bundle of fibres a principal bundle.
+* {forward}`Bundle.Trivialization.isEquivariant_toMapFiber_iff`: equivariance characterization for
+  {forward}`Bundle.Trivialization.toMapFiber` of $`t`.
+* {forward}`TauCeti.MapFiber.Atlas.principalBundle_of_homeomorph`,
+  {forward}`TauCeti.MapFiber.Atlas.principalBundle`: equivariant trivializations make the bundle of
+  fibres a principal bundle.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience, 1963,
   Chapter I, §5 (principal bundles given by their total space and local trivializations).
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §2.
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §2.
 -/
 
 public section
@@ -78,8 +93,9 @@ namespace TauCeti
 
 variable {B P F : Type*}
 
-/-- The fibre `{p // proj p = b}` of a map `proj : P → B` over `b`. With their subspace topologies
-the fibres of a locally trivial map form a fibre bundle over `B`, whose total space is `P`. -/
+/-- The fibre {lean}`{p // proj p = b}` of a map {lean}`proj : P → B` over {lean}`b`. With their
+subspace topologies the fibres of a locally trivial map form a fibre bundle over {lean}`B`, whose
+total space is {lean}`P`. -/
 abbrev MapFiber (proj : P → B) (b : B) : Type _ := {p : P // proj p = b}
 
 namespace MapFiber
@@ -90,7 +106,8 @@ section MulAction
 
 variable {M : Type*} [Monoid M] [MulAction M P]
 
-/-- An action on `P` that preserves each fibre of `proj` restricts to an action on each fibre. -/
+/-- An action on {lean}`P` that preserves each fibre of {lean}`proj` restricts to an action on each
+fibre. -/
 @[instance_reducible]
 def mulAction (hproj : ∀ (m : M) (p : P), proj (m • p) = proj p) (b : B) :
     MulAction M (MapFiber proj b) where
@@ -98,7 +115,7 @@ def mulAction (hproj : ∀ (m : M) (p : P), proj (m • p) = proj p) (b : B) :
   one_smul p := Subtype.ext (one_smul M p.val)
   mul_smul m m' p := Subtype.ext (mul_smul m m' p.val)
 
-/-- The restricted action is the action on `P`, read on points of a fibre. -/
+/-- The restricted action is the action on {lean}`P`, read on points of a fibre. -/
 @[simp]
 theorem coe_smul (hproj : ∀ (m : M) (p : P), proj (m • p) = proj p) {b : B} (m : M)
     (p : MapFiber proj b) :
@@ -110,13 +127,14 @@ end MulAction
 
 variable [TopologicalSpace P]
 
-/-- The total space of the fibres of `proj` carries the topology of `P`, induced by
-`⟨b, p⟩ ↦ p`. -/
+/-- The total space of the fibres of {lean}`proj` carries the topology of {lean}`P`, induced by
+$`\langle b, p\rangle \mapsto p`. -/
 instance : TopologicalSpace (TotalSpace F (MapFiber proj)) :=
   TopologicalSpace.induced (fun x ↦ x.snd.val) ‹TopologicalSpace P›
 
 variable (F proj) in
-/-- The total space of the fibres of `proj` is homeomorphic to `P` by `⟨b, p⟩ ↦ p`. -/
+/-- The total space of the fibres of {lean}`proj` is homeomorphic to {lean}`P` by
+$`\langle b, p\rangle \mapsto p`. -/
 def totalSpaceHomeomorph : TotalSpace F (MapFiber proj) ≃ₜ P :=
   Equiv.toHomeomorphOfIsInducing
     { toFun x := x.snd.val
@@ -136,20 +154,20 @@ theorem totalSpaceHomeomorph_symm_apply (p : P) :
     (totalSpaceHomeomorph F proj).symm p = ⟨proj p, ⟨p, rfl⟩⟩ :=
   (rfl)
 
-/-- The point of `P` underlying a point of the total space of the fibres lies over its base
+/-- The point of {lean}`P` underlying a point of the total space of the fibres lies over its base
 point. -/
 theorem proj_totalSpaceHomeomorph (x : TotalSpace F (MapFiber proj)) :
     proj (totalSpaceHomeomorph F proj x) = x.proj :=
   x.snd.property
 
-/-- The base point of the point of the total space corresponding to `p` is `proj p`. -/
+/-- The base point of the point of the total space corresponding to {lean}`p` is {lean}`proj p`. -/
 theorem proj_totalSpaceHomeomorph_symm (p : P) :
     ((totalSpaceHomeomorph F proj).symm p).proj = proj p :=
   (rfl)
 
 variable (F) in
 /-- Each fibre is embedded in the total space of the fibres, since both carry topologies induced
-from `P`. -/
+from {lean}`P`. -/
 theorem isInducing_totalSpaceMk (b : B) :
     IsInducing (TotalSpace.mk b : MapFiber proj b → TotalSpace F (MapFiber proj)) :=
   (totalSpaceHomeomorph F proj).isInducing.of_comp_iff.1 <| by
@@ -172,8 +190,8 @@ open TauCeti
 variable {B P F : Type*} [TopologicalSpace B] [TopologicalSpace P] [TopologicalSpace F]
   {proj : P → B} (e : Trivialization F proj)
 
-/-- A trivialization of a map `proj` as a trivialization, with the same base set, of the bundle of
-fibres of `proj`: the point `p` of the fibre over `b` is sent to `e p`. -/
+/-- A trivialization of a map {lean}`proj` as a trivialization, with the same base set, of the
+bundle of fibres of {lean}`proj`: the point $`p` of the fibre over $`b` is sent to $`e(p)`. -/
 def toMapFiber : Trivialization F (π F (MapFiber proj)) :=
   e.compHomeomorphOfEq (MapFiber.totalSpaceHomeomorph F proj)
     MapFiber.proj_totalSpaceHomeomorph
@@ -198,16 +216,17 @@ theorem toMapFiber_source :
     e.toMapFiber.source = (MapFiber.totalSpaceHomeomorph F proj) ⁻¹' e.source :=
   e.compHomeomorphOfEq_source _ _
 
-/-- The coordinate changes between trivializations of the fibres of `proj` are those between the
-trivializations of `proj` they come from. -/
+/-- The coordinate changes between trivializations of the fibres of {lean}`proj` are those between
+the trivializations of {lean}`proj` they come from. -/
 @[simp]
 theorem toMapFiber_coordChange (e' : Trivialization F proj) :
     e.toMapFiber.coordChange e'.toMapFiber = e.coordChange e' :=
   e.compHomeomorphOfEq_coordChange e' (MapFiber.totalSpaceHomeomorph F proj)
     MapFiber.proj_totalSpaceHomeomorph
 
-/-- `t.toMapFiber` is `G`-equivariant iff `t` intertwines the right `G`-action on
-`proj ⁻¹' t.baseSet` with right multiplication on the second factor `G`. -/
+/-- {lean}`t.toMapFiber` is {lean}`G`-equivariant iff {lean}`t` intertwines the right
+{lean}`G`-action on {lean}`proj ⁻¹' t.baseSet` with right multiplication on the second factor
+{lean}`G`. -/
 theorem isEquivariant_toMapFiber_iff {G : Type*} [Group G] [TopologicalSpace G]
     [MulAction Gᵐᵒᵖ P] (t : Trivialization G proj)
     (hinv : ∀ (g : Gᵐᵒᵖ) (x : P), proj (g • x) = proj x) :
@@ -233,25 +252,28 @@ variable {B P F : Type*} [TopologicalSpace B] [TopologicalSpace P] [TopologicalS
 namespace MapFiber
 
 variable (F) in
-/-- An atlas of a map `proj : P → B` with model fibre `F`: a trivialization `trivAt b` of `proj`
-whose base set contains `b`, for every point `b` of `B`, together with the set `charts` of
+/-- An atlas of a map {lean}`proj : P → B` with model fibre {lean}`F`: a trivialization
+$`\operatorname{trivAt}(b)` of {lean}`proj` whose base set contains $`b`, for every point $`b` of
+{lean}`B`, together with the set {forward (full := TauCeti.MapFiber.Atlas.charts)}`charts` of
 trivializations belonging to the atlas. -/
 structure Atlas (proj : P → B) where
   /-- The trivialization chosen at a point of the base. -/
   trivAt : B → Trivialization F proj
-  /-- The trivialization chosen at `b` trivializes `proj` over a neighbourhood of `b`. -/
+  /-- The trivialization chosen at {lean}`b` trivializes {lean}`proj` over a neighbourhood of
+  {lean}`b`. -/
   mem_baseSet_trivAt : ∀ b, b ∈ (trivAt b).baseSet
   /-- The set of trivializations belonging to the atlas. -/
   charts : Set (Trivialization F proj)
-  /-- Every chosen trivialization `trivAt b` belongs to `charts`. -/
+  /-- Every chosen trivialization $`\operatorname{trivAt}(b)` belongs to
+  {name (full := TauCeti.MapFiber.Atlas.charts)}`charts`. -/
   trivAt_mem_charts : ∀ b, trivAt b ∈ charts
 
 namespace Atlas
 
 variable {proj : P → B} (A : Atlas F proj)
 
-/-- Construct a `MapFiber.Atlas` from a choice of trivialization `trivAt b` at every base point
-`b`. -/
+/-- Construct a {name}`MapFiber.Atlas` from a choice of trivialization $`\operatorname{trivAt}(b)`
+at every base point $`b`. -/
 def ofTrivAt (trivAt : B → Trivialization F proj)
     (mem_baseSet_trivAt : ∀ b, b ∈ (trivAt b).baseSet) :
     Atlas F proj where
@@ -260,21 +282,24 @@ def ofTrivAt (trivAt : B → Trivialization F proj)
   charts := range trivAt
   trivAt_mem_charts := mem_range_self
 
-/-- The chosen trivialization of `Atlas.ofTrivAt trivAt h` is `trivAt`. -/
+/-- The chosen trivialization of {name (full := TauCeti.MapFiber.Atlas.ofTrivAt)}`Atlas.ofTrivAt`
+applied to {lean}`trivAt` and $`h` is {name}`trivAt`. -/
 @[simp]
 theorem trivAt_ofTrivAt (trivAt : B → Trivialization F proj)
     (mem_baseSet_trivAt : ∀ b, b ∈ (trivAt b).baseSet) :
     (ofTrivAt trivAt mem_baseSet_trivAt).trivAt = trivAt :=
   (rfl)
 
-/-- The chart set of `Atlas.ofTrivAt trivAt h` is `range trivAt`. -/
+/-- The chart set of {name (full := TauCeti.MapFiber.Atlas.ofTrivAt)}`Atlas.ofTrivAt` applied to
+{lean}`trivAt` and $`h` is {lean}`range trivAt`. -/
 @[simp]
 theorem charts_ofTrivAt (trivAt : B → Trivialization F proj)
     (mem_baseSet_trivAt : ∀ b, b ∈ (trivAt b).baseSet) :
     (ofTrivAt trivAt mem_baseSet_trivAt).charts = range trivAt :=
   (rfl)
 
-/-- Construct a `MapFiber.Atlas` from a covering set `charts` of trivializations of `proj`. -/
+/-- Construct a {name}`MapFiber.Atlas` from a covering set {name}`charts` of trivializations of
+{lean}`proj`. -/
 noncomputable def ofSet (charts : Set (Trivialization F proj))
     (hcharts : ∀ b : B, ∃ t ∈ charts, b ∈ t.baseSet) : Atlas F proj where
   trivAt b := (hcharts b).choose
@@ -282,17 +307,18 @@ noncomputable def ofSet (charts : Set (Trivialization F proj))
   charts := charts
   trivAt_mem_charts b := (hcharts b).choose_spec.1
 
-/-- The chart set of `Atlas.ofSet charts hcharts` is `charts`. -/
+/-- The chart set of {lean}`Atlas.ofSet charts hcharts` is {name}`charts`. -/
 @[simp]
 theorem charts_ofSet (charts : Set (Trivialization F proj))
     (hcharts : ∀ b : B, ∃ t ∈ charts, b ∈ t.baseSet) :
     (ofSet charts hcharts).charts = charts :=
   (rfl)
 
-/-- **A family of fibres of a locally trivial map is a fibre bundle.** Let `Q` be a family of
-fibres over `B` whose total space is identified with `P` over `B` by the homeomorphism `h`, and in
-whose total space each fibre is embedded. Then `Q` is a fibre bundle over `B` with model fibre `F`,
-whose atlas consists of the trivializations of `A` transported along `h`. -/
+/-- *A family of fibres of a locally trivial map is a fibre bundle.* Let {lean}`Q` be a family of
+fibres over {lean}`B` whose total space is identified with {lean}`P` over {lean}`B` by the
+homeomorphism {lean}`h`, and in whose total space each fibre is embedded. Then {lean}`Q` is a fibre
+bundle over {lean}`B` with model fibre {lean}`F`, whose atlas consists of the trivializations of
+{lean}`A` transported along {lean}`h`. -/
 @[instance_reducible]
 def fiberBundleOfHomeomorph {Q : B → Type*} [TopologicalSpace (TotalSpace F Q)]
     [∀ b, TopologicalSpace (Q b)] (h : TotalSpace F Q ≃ₜ P) (hh : ∀ x, proj (h x) = x.proj)
@@ -303,8 +329,8 @@ def fiberBundleOfHomeomorph {Q : B → Type*} [TopologicalSpace (TotalSpace F Q)
   mem_baseSet_trivializationAt' b := by simp [A.mem_baseSet_trivAt]
   trivialization_mem_atlas' b := ⟨A.trivAt b, A.trivAt_mem_charts b, rfl⟩
 
-/-- The trivialization at `b` of the bundle `A.fiberBundleOfHomeomorph h hh hQ` is that of `A`,
-transported along `h`. -/
+/-- The trivialization at {lean}`b` of the bundle {lean}`A.fiberBundleOfHomeomorph h hh hQ` is that
+of {lean}`A`, transported along {lean}`h`. -/
 theorem trivializationAt_fiberBundleOfHomeomorph {Q : B → Type*}
     [TopologicalSpace (TotalSpace F Q)] [∀ b, TopologicalSpace (Q b)] (h : TotalSpace F Q ≃ₜ P)
     (hh : ∀ x, proj (h x) = x.proj) (hQ : ∀ b, IsInducing (TotalSpace.mk b : Q b → TotalSpace F Q))
@@ -313,8 +339,8 @@ theorem trivializationAt_fiberBundleOfHomeomorph {Q : B → Type*}
     trivializationAt F Q b = (A.trivAt b).compHomeomorphOfEq h hh :=
   (rfl)
 
-/-- The trivializations of the atlas of `A.fiberBundleOfHomeomorph h hh hQ` are those of `A`,
-transported along `h`. -/
+/-- The trivializations of the atlas of {lean}`A.fiberBundleOfHomeomorph h hh hQ` are those of
+{lean}`A`, transported along {lean}`h`. -/
 theorem mem_trivializationAtlas_fiberBundleOfHomeomorph_iff {Q : B → Type*}
     [TopologicalSpace (TotalSpace F Q)] [∀ b, TopologicalSpace (Q b)] (h : TotalSpace F Q ≃ₜ P)
     (hh : ∀ x, proj (h x) = x.proj) (hQ : ∀ b, IsInducing (TotalSpace.mk b : Q b → TotalSpace F Q))
@@ -323,9 +349,9 @@ theorem mem_trivializationAtlas_fiberBundleOfHomeomorph_iff {Q : B → Type*}
     e ∈ trivializationAtlas F Q ↔ ∃ t ∈ A.charts, t.compHomeomorphOfEq h hh = e :=
   Iff.rfl
 
-/-- **The fibre bundle of a locally trivial map.** The fibres of `proj`, with their subspace
-topologies, form a fibre bundle over `B` with model fibre `F` and total space `P`, whose atlas
-consists of the trivializations of `A`. -/
+/-- *The fibre bundle of a locally trivial map.* The fibres of {lean}`proj`, with their subspace
+topologies, form a fibre bundle over {lean}`B` with model fibre {lean}`F` and total space {lean}`P`,
+whose atlas consists of the trivializations of {lean}`A`. -/
 @[instance_reducible]
 def fiberBundle : FiberBundle F (MapFiber proj) :=
   A.fiberBundleOfHomeomorph (totalSpaceHomeomorph F proj) proj_totalSpaceHomeomorph
@@ -336,15 +362,15 @@ theorem trivializationAt_eq (b : B) :
     trivializationAt F (MapFiber proj) b = (A.trivAt b).toMapFiber :=
   A.trivializationAt_fiberBundleOfHomeomorph _ _ _ b
 
-/-- The trivialization atlas of `A.fiberBundle` is
-`Bundle.Trivialization.toMapFiber '' A.charts`. -/
+/-- The trivialization atlas of {lean}`A.fiberBundle` is
+{lean}`Bundle.Trivialization.toMapFiber '' A.charts`. -/
 @[simp]
 theorem trivializationAtlas_fiberBundle :
     letI := A.fiberBundle
     trivializationAtlas F (MapFiber proj) = Bundle.Trivialization.toMapFiber '' A.charts :=
   (rfl)
 
-/-- The trivializations of the atlas of the bundle of fibres are those of `A`. -/
+/-- The trivializations of the atlas of the bundle of fibres are those of {lean}`A`. -/
 theorem mem_trivializationAtlas_iff (e : Trivialization F (π F (MapFiber proj))) :
     letI := A.fiberBundle
     e ∈ trivializationAtlas F (MapFiber proj) ↔ ∃ t ∈ A.charts, t.toMapFiber = e :=
@@ -356,10 +382,11 @@ end Atlas
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [MulAction Gᵐᵒᵖ P] {proj : P → B}
 
-/-- **Principal bundles given by their total space.** Let `G` act on the right on `P` and on a
-family of fibres `Q` whose total space is identified with `P` over `B` by the equivariant
-homeomorphism `h`, and let every trivialization of the atlas `A` intertwine the action on `P` with
-right multiplication on `G`. Then `Q` is a principal `G`-bundle. -/
+/-- *Principal bundles given by their total space.* Let {lean}`G` act on the right on {lean}`P` and
+on a family of fibres {lean}`Q` whose total space is identified with {lean}`P` over {lean}`B` by the
+equivariant homeomorphism {lean}`h`, and let every trivialization of the atlas {lean}`A` intertwine
+the action on {lean}`P` with right multiplication on {lean}`G`. Then {lean}`Q` is a principal
+{lean}`G`-bundle. -/
 theorem Atlas.principalBundle_of_homeomorph (A : Atlas G proj) {Q : B → Type*}
     [TopologicalSpace (TotalSpace G Q)] [∀ b, TopologicalSpace (Q b)] [∀ b, MulAction Gᵐᵒᵖ (Q b)]
     (h : TotalSpace G Q ≃ₜ P) (hh : ∀ x, proj (h x) = x.proj)
@@ -378,9 +405,10 @@ theorem Atlas.principalBundle_of_homeomorph (A : Atlas G proj) {Q : B → Type*}
     simpa using hb'
   simpa only [Bundle.Trivialization.compHomeomorphOfEq_apply, hsmul] using hA t ht _ hq g
 
-/-- **Principal bundles given by their total space.** Let `G` act on the right on `P`, preserving
-the fibres of `proj`, and let every trivialization of the atlas `A` intertwine the action with right
-multiplication on `G`. Then the fibres of `proj` form a principal `G`-bundle. -/
+/-- *Principal bundles given by their total space.* Let {lean}`G` act on the right on {lean}`P`,
+preserving the fibres of {lean}`proj`, and let every trivialization of the atlas {lean}`A`
+intertwine the action with right multiplication on {lean}`G`. Then the fibres of {lean}`proj` form a
+principal {lean}`G`-bundle. -/
 theorem Atlas.principalBundle (A : Atlas G proj)
     (hproj : ∀ (g : Gᵐᵒᵖ) (p : P), proj (g • p) = proj p)
     (hA : ∀ t ∈ A.charts, ∀ (p : P), proj p ∈ t.baseSet → ∀ g : G,

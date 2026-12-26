@@ -9,21 +9,25 @@ public import TauCeti.LinearAlgebra.Projectivization.Plucker
 public import TauCeti.Topology.Algebra.Plucker
 public import TauCeti.Topology.Algebra.Projectivization
 public import TauCeti.Topology.Grassmannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous Plücker map of a finite Grassmannian
 
-The Plücker point of an `r`-plane in `𝕜^N` lies in projective space with coordinates
-indexed by the `r`-element subsets of `Fin N`. The fixed-rank map `pluckerMap` is
-continuous for the frame-quotient topology and injective. Consequently the finite
-real and complex Grassmannians are Hausdorff, including the empty and extreme-rank
-cases. No compactness or choice of orthonormal frames is needed.
+The Plücker point of an $`r`-plane in $`\mathbb{k}^N` lies in projective space with coordinates
+indexed by the $`r`-element subsets of {forward_lean}`Fin N`. The fixed-rank map
+{forward (full := TauCeti.finiteGrassmannian.pluckerMap)}`pluckerMap` is continuous for the
+frame-quotient topology and injective. Consequently the finite real and complex Grassmannians are
+Hausdorff, including the empty and extreme-rank cases. No compactness or choice of orthonormal
+frames is needed.
 
-The algebraic input is `TauCeti.mk_plucker_eq_mk_plucker_iff`: proportional maximal
+The algebraic input is {name}`TauCeti.mk_plucker_eq_mk_plucker_iff`: proportional maximal
 minors characterize equality of spans. The topology on the target is the native
-projective quotient topology developed in `TauCeti.Topology.Algebra.Projectivization`.
+projective quotient topology developed in {module}`TauCeti.Topology.Algebra.Projectivization`.
 
-The construction follows Milnor–Stasheff, *Characteristic Classes*, §5.
+The construction follows Milnor–Stasheff, _Characteristic Classes_, §5.
 -/
 
 public section
@@ -34,8 +38,8 @@ namespace TauCeti.finiteGrassmannian
 
 variable {𝕜 : Type*} [Field 𝕜] {r N : ℕ}
 
-/-- The existing `Submodule.relativePluckerPoint`, transported to the projective
-coordinate space indexed by `r` rather than by the subspace's dimension. -/
+/-- The existing {name}`Submodule.relativePluckerPoint`, transported to the projective
+coordinate space indexed by {lean}`r` rather than by the subspace's dimension. -/
 noncomputable def pluckerMap (V : finiteGrassmannian 𝕜 r N) :
     Projectivization 𝕜 (Set.powersetCard (Fin N) r → 𝕜) :=
   cast (congrArg (fun n ↦ Projectivization 𝕜 (Set.powersetCard (Fin N) n → 𝕜)) V.property)

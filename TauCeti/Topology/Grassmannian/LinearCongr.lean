@@ -6,41 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Grassmannian.ImagePlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grassmannians under linear equivalences
 
-A continuous linear equivalence `L : E ≃L[ℝ] F` of finite-dimensional real inner product spaces,
-not necessarily isometric, carries each `k`-plane `S` of `E` to the `k`-plane `L S` of `F`. In the
-projection form of the Grassmannian (`Euclidean.grassmannian ℝ E k`), where a plane is recorded by
-its orthogonal projection, this is the map `P ↦ P_{L (range P)}`
-(`ContinuousLinearEquiv.grassmannianMap`), the image-plane map
-`Euclidean.grassmannian.imagePlane` at `(L, P)`. Its value depends on the inner product of `F`, not
-only on `L`: the orthogonal projection onto `L S` is in general not `L P L⁻¹`.
+A continuous linear equivalence $`L` from $`E` to $`F` of finite-dimensional real inner product
+spaces, not necessarily isometric, carries each $`k`-plane $`S` of $`E` to the $`k`-plane $`L(S)` of
+$`F`. In the projection form of the Grassmannian ({name}`Euclidean.grassmannian` over ℝ for $`E` and
+$`k`), where a plane is recorded by its orthogonal projection, this is the map
+$`P \mapsto P_{L(\operatorname{range} P)}` ({forward}`ContinuousLinearEquiv.grassmannianMap`), the
+image-plane map {name}`Euclidean.grassmannian.imagePlane` at $`(L, P)`. Its value depends on the
+inner product of $`F`, not only on $`L`: the orthogonal projection onto $`L(S)` is in general not
+$`L P L^{-1}`.
 
-The map is functorial (`ContinuousLinearEquiv.grassmannianMap_refl`,
-`ContinuousLinearEquiv.grassmannianMap_trans`), so it is a homeomorphism `G(E, k) ≃ₜ G(F, k)`
-(`ContinuousLinearEquiv.grassmannianCongr`). It depends continuously on `L` and `P` jointly
-(`ContinuousAt.grassmannianMap`). For a linear isometry equivalence it is conjugation
-`P ↦ U P U⁻¹` (`LinearIsometryEquiv.grassmannianMap_toContinuousLinearEquiv`), and more generally,
-when `L` multiplies inner products by a constant `c²`, the projection onto `L (range P)` is
-`L P L⁻¹` (`ContinuousLinearEquiv.coe_grassmannianMap_of_inner_map_map`).
+The map is functorial ({forward}`ContinuousLinearEquiv.grassmannianMap_refl`,
+{forward}`ContinuousLinearEquiv.grassmannianMap_trans`), so it is a homeomorphism
+$`G(E, k) \simeq_{t} G(F, k)` ({forward}`ContinuousLinearEquiv.grassmannianCongr`). It depends
+continuously on $`L` and $`P` jointly ({forward}`ContinuousAt.grassmannianMap`). For a linear
+isometry equivalence it is conjugation $`P \mapsto U P U^{-1}`
+({forward}`LinearIsometryEquiv.grassmannianMap_toContinuousLinearEquiv`), and more generally, when
+$`L` multiplies inner products by a constant $`c^2`, the projection onto
+$`L(\operatorname{range} P)` is $`L P L^{-1}`
+({forward}`ContinuousLinearEquiv.coe_grassmannianMap_of_inner_map_map`).
 
 These are the fibres of the canonical homeomorphism between the Grassmann bundles of a vector
-bundle for two fibre metrics (W. K. Allard, *On the first variation of a varifold*, Section 3).
+bundle for two fibre metrics (W. K. Allard, _On the first variation of a varifold_, Section 3).
 
 ## Main definitions
 
-* `ContinuousLinearEquiv.grassmannianMap`: the map `P ↦ P_{L (range P)}` of Grassmannians.
-* `ContinuousLinearEquiv.grassmannianCongr`: the same map, as a homeomorphism.
+* {forward}`ContinuousLinearEquiv.grassmannianMap`: the map
+  $`P \mapsto P_{L(\operatorname{range} P)}` of Grassmannians.
+* {forward}`ContinuousLinearEquiv.grassmannianCongr`: the same map, as a homeomorphism.
 
 ## Main results
 
-* `ContinuousLinearEquiv.range_coe_grassmannianMap_apply`: the plane of the image is `L (range P)`.
-* `ContinuousLinearEquiv.grassmannianMap_trans`: functoriality.
-* `ContinuousAt.grassmannianMap`: joint continuity in the equivalence and the plane.
-* `ContinuousLinearEquiv.coe_grassmannianMap_of_inner_map_map`: for a conformal equivalence with
-  constant factor the image of `P` is `L P L⁻¹`.
+* {forward}`ContinuousLinearEquiv.range_coe_grassmannianMap_apply`: the plane of the image is
+  $`L(\operatorname{range} P)`.
+* {forward}`ContinuousLinearEquiv.grassmannianMap_trans`: functoriality.
+* {forward}`ContinuousAt.grassmannianMap`: joint continuity in the equivalence and the plane.
+* {forward}`ContinuousLinearEquiv.coe_grassmannianMap_of_inner_map_map`: for a conformal equivalence
+  with constant factor the image of $`P` is $`L P L^{-1}`.
 -/
 
 public section
@@ -57,25 +65,27 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
 variable (L : E ≃L[ℝ] F)
 
 variable (k) in
-/-- The map of Grassmannians induced by a continuous linear equivalence `L : E ≃L[ℝ] F`: a point
-`P` of `G(E, k)` goes to the orthogonal projection onto the `k`-plane `L (range P)` of `F`. -/
+/-- The map of Grassmannians induced by a continuous linear equivalence {lean}`L : E ≃L[ℝ] F`: a
+point {lean}`P` of $`G(E, k)` goes to the orthogonal projection onto the {lean}`k`-plane
+$`L(\operatorname{range} P)` of {lean}`F`. -/
 noncomputable def grassmannianMap (P : grassmannian ℝ E k) : grassmannian ℝ F k :=
   ⟨((L : E →L[ℝ] F) ∘L (P : E →L[ℝ] E)).range.starProjection,
     grassmannian.starProjection_range_comp_mem P.property L.injective.injOn⟩
 
-/-- The image of `P` is the orthogonal projection onto the range of `L ∘L P`. -/
+/-- The image of {lean}`P` is the orthogonal projection onto the range of
+{lean}`(L : E →L[ℝ] F) ∘L (P : E →L[ℝ] E)`. -/
 theorem coe_grassmannianMap_apply (P : grassmannian ℝ E k) :
     (L.grassmannianMap k P : F →L[ℝ] F) =
       ((L : E →L[ℝ] F) ∘L (P : E →L[ℝ] E)).range.starProjection :=
   (rfl)
 
-/-- `ContinuousLinearEquiv.grassmannianMap` is the image-plane map at `(L, P)`. -/
+/-- {name}`ContinuousLinearEquiv.grassmannianMap` is the image-plane map at $`(L, P)`. -/
 theorem grassmannianMap_eq_imagePlane (P : grassmannian ℝ E k) :
     L.grassmannianMap k P =
       grassmannian.imagePlane E F k ⟨((L : E →L[ℝ] F), P), L.injective.injOn⟩ :=
   Subtype.ext (by rw [grassmannian.coe_imagePlane_apply, coe_grassmannianMap_apply])
 
-/-- The plane of the image of `P` is `L (range P)`. -/
+/-- The plane of the image of {lean}`P` is $`L(\operatorname{range} P)`. -/
 @[simp]
 theorem range_coe_grassmannianMap_apply (P : grassmannian ℝ E k) :
     (L.grassmannianMap k P : F →L[ℝ] F).range =
@@ -91,7 +101,7 @@ theorem grassmannianMap_refl (P : grassmannian ℝ E k) :
   rw [range_coe_grassmannianMap_apply]
   exact Submodule.map_id _
 
-/-- **Functoriality.** The map induced by a composite is the composite of the induced maps. -/
+/-- *Functoriality.* The map induced by a composite is the composite of the induced maps. -/
 theorem grassmannianMap_trans (L' : F ≃L[ℝ] G) (P : grassmannian ℝ E k) :
     (L.trans L').grassmannianMap k P = L'.grassmannianMap k (L.grassmannianMap k P) := by
   refine grassmannian.ext_range ?_
@@ -109,8 +119,8 @@ theorem grassmannianMap_symm_grassmannianMap (Q : grassmannian ℝ F k) :
     L.grassmannianMap k (L.symm.grassmannianMap k Q) = Q := by
   simpa using L.symm.symm_grassmannianMap_grassmannianMap Q
 
-/-- The induced map depends only on the plane `L (range P)`: two equivalences with the same image
-of `range P` send `P` to the same point. -/
+/-- The induced map depends only on the plane $`L(\operatorname{range} P)`: two equivalences with
+the same image of $`\operatorname{range} P` send {lean}`P` to the same point. -/
 theorem grassmannianMap_eq_of_map_eq {L' : E ≃L[ℝ] F} {P : grassmannian ℝ E k}
     (h : (P : E →L[ℝ] E).range.map (L : E →ₗ[ℝ] F) =
       (P : E →L[ℝ] E).range.map (L' : E →ₗ[ℝ] F)) :
@@ -119,8 +129,9 @@ theorem grassmannianMap_eq_of_map_eq {L' : E ≃L[ℝ] F} {P : grassmannian ℝ 
   rw [range_coe_grassmannianMap_apply, range_coe_grassmannianMap_apply, h]
 
 variable (k) in
-/-- The **homeomorphism of Grassmannians induced by a continuous linear equivalence**
-`L : E ≃L[ℝ] F`: `P ↦ P_{L (range P)}`, with inverse induced by `L⁻¹`. -/
+/-- The *homeomorphism of Grassmannians induced by a continuous linear equivalence*
+{lean}`L : E ≃L[ℝ] F`: $`P \mapsto P_{L(\operatorname{range} P)}`, with inverse induced by
+$`L^{-1}`. -/
 noncomputable def grassmannianCongr : grassmannian ℝ E k ≃ₜ grassmannian ℝ F k where
   toFun := L.grassmannianMap k
   invFun := L.symm.grassmannianMap k
@@ -149,8 +160,8 @@ namespace LinearIsometryEquiv
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] {k : ℕ}
 
-/-- For a linear isometry equivalence `U`, the map of Grassmannians induced by `U` as a continuous
-linear equivalence is conjugation `P ↦ U P U⁻¹`. -/
+/-- For a linear isometry equivalence {lean}`U`, the map of Grassmannians induced by {lean}`U` as a
+continuous linear equivalence is conjugation $`P \mapsto U P U^{-1}`. -/
 theorem grassmannianMap_toContinuousLinearEquiv (U : E ≃ₗᵢ[ℝ] F) (P : grassmannian ℝ E k) :
     U.toContinuousLinearEquiv.grassmannianMap k P = U.grassmannianCongr k P := by
   refine grassmannian.ext_range ?_
@@ -166,8 +177,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] {k : ℕ}
   (L : E ≃L[ℝ] F)
 
-/-- For a continuous linear equivalence `L` that multiplies inner products by the constant `c²`,
-the orthogonal projection onto `L (range P)` is `L P L⁻¹`. -/
+/-- For a continuous linear equivalence {lean}`L` that multiplies inner products by the constant
+$`c^2`, the orthogonal projection onto $`L(\operatorname{range} P)` is $`L P L^{-1}`. -/
 theorem coe_grassmannianMap_of_inner_map_map {c : ℝ}
     (h : ∀ u v, ⟪L u, L v⟫_ℝ = c ^ 2 * ⟪u, v⟫_ℝ) (P : grassmannian ℝ E k) :
     (L.grassmannianMap k P : F →L[ℝ] F) =
@@ -219,9 +230,9 @@ variable {X E F : Type*} [TopologicalSpace X]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] {k : ℕ}
   {L : X → E ≃L[ℝ] F} {P : X → grassmannian ℝ E k} {x : X}
 
-/-- **Joint continuity of the induced maps of Grassmannians**: if the equivalences `L x`, seen as
-operators, and the planes `P x` depend continuously on `x` at `x₀`, so does the projection onto
-`L x (range (P x))`. -/
+/-- *Joint continuity of the induced maps of Grassmannians*: if the equivalences {lean}`L x`, seen
+as operators, and the planes {lean}`P x` depend continuously on {lean}`x` at $`x_0`, so does the
+projection onto $`L(x)(\operatorname{range}(P(x)))`. -/
 theorem ContinuousAt.grassmannianMap (hL : ContinuousAt (fun x ↦ (L x : E →L[ℝ] F)) x)
     (hP : ContinuousAt P x) : ContinuousAt (fun x ↦ (L x).grassmannianMap k (P x)) x := by
   let g : X → {x : (E →L[ℝ] F) × grassmannian ℝ E k //
@@ -232,7 +243,7 @@ theorem ContinuousAt.grassmannianMap (hL : ContinuousAt (fun x ↦ (L x : E →L
   exact ((grassmannian.imagePlane E F k).continuous.continuousAt.comp hg).congr
     (Filter.Eventually.of_forall fun x ↦ ((L x).grassmannianMap_eq_imagePlane (P x)).symm)
 
-/-- **Joint continuity of the induced maps of Grassmannians**, global form. -/
+/-- *Joint continuity of the induced maps of Grassmannians*, global form. -/
 theorem Continuous.grassmannianMap (hL : Continuous fun x ↦ (L x : E →L[ℝ] F))
     (hP : Continuous P) : Continuous fun x ↦ (L x).grassmannianMap k (P x) :=
   continuous_iff_continuousAt.2 fun _ ↦ hL.continuousAt.grassmannianMap hP.continuousAt

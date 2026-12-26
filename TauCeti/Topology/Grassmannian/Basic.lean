@@ -12,36 +12,41 @@ public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Homeomorph.Quotient
 import TauCeti.LinearAlgebra.Matrix.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Grassmannians as quotients of frame spaces
 
-For a field `𝕜` and natural numbers `r N`, `TauCeti.finiteGrassmannian 𝕜 r N` is the type of
-`r`-dimensional subspaces of the coordinate space `Fin N → 𝕜`, as a subtype of
-`Submodule 𝕜 (Fin N → 𝕜)`. A frame is a linearly independent `r`-tuple of vectors of
-`Fin N → 𝕜`; frames form the subspace `TauCeti.finiteFullRankFrame 𝕜 r N` of
-`Fin r → Fin N → 𝕜`. Taking spans gives `TauCeti.finiteGrassmannian.frameSpan`, and the
-Grassmannian carries the quotient topology of this map. The span of a frame is the range of its
-linear combinations (`TauCeti.finiteGrassmannian.coe_frameSpan_eq_range_linearCombination`), and
-an injective linear map `A : 𝕜ʳ → 𝕜ᴺ` has the frame `TauCeti.finiteFullRankFrame.ofInjective`,
-whose linear combinations recover `A`.
+For a field $`\mathbb{k}` and natural numbers $`r` and $`N`,
+$`\operatorname{finiteGrassmannian}(\mathbb{k}, r, N)` is the type of $`r`-dimensional subspaces of
+the coordinate space {forward_lean}`Fin N → 𝕜`, as a subtype of
+$`\operatorname{Submodule}(\mathbb{k}, \operatorname{Fin}(N) \to \mathbb{k})`. A frame is a linearly
+independent $`r`-tuple of vectors of {forward_lean}`Fin N → 𝕜`; frames form the subspace
+$`\operatorname{finiteFullRankFrame}(\mathbb{k}, r, N)` of {forward_lean}`Fin r → Fin N → 𝕜`. Taking
+spans gives {forward}`TauCeti.finiteGrassmannian.frameSpan`, and the Grassmannian carries the
+quotient topology of this map. The span of a frame is the range of its linear combinations
+({forward}`TauCeti.finiteGrassmannian.coe_frameSpan_eq_range_linearCombination`), and an injective
+linear map $`A : \mathbb{k}^r \to \mathbb{k}^N` has the frame
+{forward}`TauCeti.finiteFullRankFrame.ofInjective`, whose linear combinations recover $`A`.
 
-Viewing a frame as the `r × N` matrix whose rows are its vectors, the general linear group
-`GL (Fin r) 𝕜` acts on frames by left multiplication, which replaces the frame by another
-basis of the same subspace. Two frames have the same span exactly when they lie in the same
-orbit, so the Grassmannian is homeomorphic to the orbit space
-(`TauCeti.finiteGrassmannian.orbitHomeomorph`). Over a topological ring of scalars, the action
-is by homeomorphisms, and the span map is an open quotient map.
+Viewing a frame as the $`r \times N` matrix whose rows are its vectors, the general linear group
+$`\operatorname{GL}(\operatorname{Fin}(r), \mathbb{k})` acts on frames by left multiplication, which
+replaces the frame by another basis of the same subspace. Two frames have the same span exactly when
+they lie in the same orbit, so the Grassmannian is homeomorphic to the orbit space
+({forward}`TauCeti.finiteGrassmannian.orbitHomeomorph`). Over a topological ring of scalars, the
+action is by homeomorphisms, and the span map is an open quotient map.
 
-The degenerate ranks are handled explicitly: there is an `r`-dimensional subspace exactly when
-`r ≤ N`, while the zero subspace and the whole space are the only points for `r = 0` and
-`r = N`. Finally, `TauCeti.finiteGrassmannian.equivModuleGrassmannian` identifies the subspace
-convention with Mathlib's `Module.Grassmannian 𝕜 (Fin N → 𝕜) (N - r)`, whose points are the
-submodules with locally free quotient of rank `N - r`, without changing the underlying
-submodule.
+The degenerate ranks are handled explicitly: there is an $`r`-dimensional subspace exactly when
+$`r \le N`, while the zero subspace and the whole space are the only points for $`r = 0` and
+$`r = N`. Finally, {forward}`TauCeti.finiteGrassmannian.equivModuleGrassmannian` identifies the
+subspace convention with Mathlib's {name}`Module.Grassmannian` for $`\mathbb{k}^N` and $`N - r`,
+whose points are the submodules with locally free quotient of rank $`N - r`, without changing the
+underlying submodule.
 
 The construction of Grassmannians as quotients of frame spaces follows
-J. Milnor and J. Stasheff, *Characteristic Classes*, §5.
+J. Milnor and J. Stasheff, _Characteristic Classes_, §5.
 -/
 
 public section
@@ -52,12 +57,13 @@ namespace TauCeti
 
 variable (𝕜 : Type*) [Field 𝕜] (r N : ℕ)
 
-/-- The finite Grassmannian of `r`-dimensional subspaces of the coordinate space `Fin N → 𝕜`. -/
+/-- The finite Grassmannian of {lean}`r`-dimensional subspaces of the coordinate space
+{lean}`Fin N → 𝕜`. -/
 abbrev finiteGrassmannian : Type _ :=
   {V : Submodule 𝕜 (Fin N → 𝕜) // Module.finrank 𝕜 V = r}
 
-/-- The frames of `r` linearly independent vectors in the coordinate space `Fin N → 𝕜`, with the
-topology inherited from `Fin r → Fin N → 𝕜`. -/
+/-- The frames of {lean}`r` linearly independent vectors in the coordinate space {lean}`Fin N → 𝕜`,
+with the topology inherited from {lean}`Fin r → Fin N → 𝕜`. -/
 abbrev finiteFullRankFrame : Type _ :=
   {f : Fin r → Fin N → 𝕜 // LinearIndependent 𝕜 f}
 
@@ -80,7 +86,7 @@ theorem continuous_ofNeZero [TopologicalSpace 𝕜] :
   (continuous_pi fun _ ↦ continuous_subtypeVal).subtype_mk _
 
 /-- The general linear group acts on frames by left multiplication of the matrix of row
-vectors: `A • f` has `j`th vector `∑ i, A j i • f i`. -/
+vectors: $`A \cdot f` has $`j`th vector $`\sum_i A(j, i) \cdot f(i)`. -/
 instance : SMul (GL (Fin r) 𝕜) (finiteFullRankFrame 𝕜 r N) where
   smul A f := ⟨fun j => ∑ i, (A : Matrix (Fin r) (Fin r) 𝕜) j i • f.val i, by
     -- The new vectors are the images of the rows of `A` under the injective map `c ↦ ∑ c i • f i`.
@@ -112,20 +118,21 @@ instance [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜] :
     exact ((continuous_apply i : Continuous fun p : Fin r → Fin N → 𝕜 => p i).comp
       continuous_subtypeVal).const_smul ((A : Matrix (Fin r) (Fin r) 𝕜) j i)
 
-/-- The frame of an injective linear map `A : 𝕜ʳ → 𝕜ᴺ`: the images of the standard basis. -/
+/-- The frame of an injective linear map $`A : \mathbb{k}^r \to \mathbb{k}^N`: the images of the
+standard basis. -/
 noncomputable def ofInjective (A : (Fin r → 𝕜) →ₗ[𝕜] Fin N → 𝕜) (hA : Function.Injective A) :
     finiteFullRankFrame 𝕜 r N :=
   ⟨A ∘ Pi.basisFun 𝕜 (Fin r),
     (Pi.basisFun 𝕜 (Fin r)).linearIndependent.map' A (LinearMap.ker_eq_bot.2 hA)⟩
 
-/-- The `i`th vector of the frame of an injective linear map `A` is the image under `A` of the
-`i`th standard basis vector. -/
+/-- The {lean}`i`th vector of the frame of an injective linear map {lean}`A` is the image under
+{lean}`A` of the {lean}`i`th standard basis vector. -/
 @[simp]
 theorem coe_ofInjective_apply {A : (Fin r → 𝕜) →ₗ[𝕜] Fin N → 𝕜} (hA : Function.Injective A)
     (i : Fin r) : (ofInjective A hA).val i = A (Pi.single i 1) :=
   congrArg A (Pi.basisFun_apply 𝕜 (Fin r) i)
 
-/-- The linear combinations of the frame of an injective linear map `A` recover `A`. -/
+/-- The linear combinations of the frame of an injective linear map {lean}`A` recover {lean}`A`. -/
 @[simp]
 theorem linearCombination_ofInjective {A : (Fin r → 𝕜) →ₗ[𝕜] Fin N → 𝕜}
     (hA : Function.Injective A) : Fintype.linearCombination 𝕜 (ofInjective A hA).val = A :=
@@ -137,7 +144,7 @@ namespace finiteGrassmannian
 
 variable {𝕜 r N}
 
-/-- The span of a frame, an `r`-dimensional subspace of `Fin N → 𝕜`. -/
+/-- The span of a frame, an {lean}`r`-dimensional subspace of {lean}`Fin N → 𝕜`. -/
 noncomputable def frameSpan (f : finiteFullRankFrame 𝕜 r N) : finiteGrassmannian 𝕜 r N :=
   ⟨Submodule.span 𝕜 (range f.val), by rw [finrank_span_eq_card f.property, Fintype.card_fin]⟩
 
@@ -150,13 +157,14 @@ theorem coe_frameSpan_eq_range_linearCombination (f : finiteFullRankFrame 𝕜 r
       LinearMap.range (Fintype.linearCombination 𝕜 f.val) := by
   rw [Fintype.range_linearCombination, coe_frameSpan]
 
-/-- The span of the frame of an injective linear map `A : 𝕜ʳ → 𝕜ᴺ` is the range of `A`. -/
+/-- The span of the frame of an injective linear map $`A : \mathbb{k}^r \to \mathbb{k}^N` is the
+range of {lean}`A`. -/
 theorem coe_frameSpan_ofInjective {A : (Fin r → 𝕜) →ₗ[𝕜] Fin N → 𝕜} (hA : Function.Injective A) :
     (frameSpan (finiteFullRankFrame.ofInjective A hA) : Submodule 𝕜 (Fin N → 𝕜)) =
       LinearMap.range A := by
   rw [coe_frameSpan_eq_range_linearCombination, finiteFullRankFrame.linearCombination_ofInjective]
 
-/-- Every `r`-dimensional subspace is spanned by a frame. -/
+/-- Every {lean}`r`-dimensional subspace is spanned by a frame. -/
 theorem frameSpan_surjective :
     Function.Surjective (frameSpan : finiteFullRankFrame 𝕜 r N → _) := by
   rintro ⟨V, hV⟩
@@ -165,7 +173,7 @@ theorem frameSpan_surjective :
   rw [coe_frameSpan, range_comp, Submodule.span_image, b.span_eq, Submodule.map_top,
     Submodule.range_subtype]
 
-/-- The vectors of `A • f` lie in the span of `f`. -/
+/-- The vectors of $`A \cdot f` lie in the span of {lean}`f`. -/
 private theorem span_range_smul_le (A : GL (Fin r) 𝕜) (f : finiteFullRankFrame 𝕜 r N) :
     Submodule.span 𝕜 (range (A • f).val) ≤ Submodule.span 𝕜 (range f.val) :=
   Submodule.span_le.2 <| range_subset_iff.2 fun j => by
@@ -200,18 +208,18 @@ theorem frameSpan_eq_frameSpan_iff {f g : finiteFullRankFrame 𝕜 r N} :
   · rintro ⟨A, rfl⟩
     exact (frameSpan_smul A f).symm
 
-/-- There is an `r`-dimensional subspace of `Fin N → 𝕜` exactly when `r ≤ N`. -/
+/-- There is an {lean}`r`-dimensional subspace of {lean}`Fin N → 𝕜` exactly when $`r \le N`. -/
 theorem nonempty_iff_le : Nonempty (finiteGrassmannian 𝕜 r N) ↔ r ≤ N := by
   refine ⟨fun ⟨V⟩ => ?_, fun h => ⟨frameSpan ⟨fun i => Pi.single (Fin.castLE h i) 1, ?_⟩⟩⟩
   · simpa [V.property] using Submodule.finrank_le V.val
   · simpa [Function.comp_def] using
       (Pi.basisFun 𝕜 (Fin N)).linearIndependent.comp _ (Fin.castLE_injective h)
 
-/-- There is no `r`-dimensional subspace of `Fin N → 𝕜` exactly when `N < r`. -/
+/-- There is no {lean}`r`-dimensional subspace of {lean}`Fin N → 𝕜` exactly when $`N < r`. -/
 theorem isEmpty_iff_lt : IsEmpty (finiteGrassmannian 𝕜 r N) ↔ N < r := by
   rw [← not_nonempty_iff, nonempty_iff_le, not_le]
 
-/-- For `N < r`, there is no `r`-dimensional subspace of `Fin N → 𝕜`. -/
+/-- For $`N < r`, there is no {lean}`r`-dimensional subspace of {lean}`Fin N → 𝕜`. -/
 theorem isEmpty_of_lt (h : N < r) : IsEmpty (finiteGrassmannian 𝕜 r N) :=
   isEmpty_iff_lt.2 h
 
@@ -223,30 +231,31 @@ instance : Unique (finiteGrassmannian 𝕜 0 N) where
 @[simp] theorem coe_default_zero :
     ((default : finiteGrassmannian 𝕜 0 N) : Submodule 𝕜 (Fin N → 𝕜)) = ⊥ := (rfl)
 
-/-- The only `N`-dimensional subspace of `Fin N → 𝕜` is the whole space. -/
+/-- The only {lean}`N`-dimensional subspace of {lean}`Fin N → 𝕜` is the whole space. -/
 @[simp] theorem coe_eq_top (V : finiteGrassmannian 𝕜 N N) :
     (V : Submodule 𝕜 (Fin N → 𝕜)) = ⊤ :=
   Submodule.eq_top_of_finrank_eq (V.property.trans (Module.finrank_fin_fun 𝕜).symm)
 
-/-- The full-rank Grassmannian has at most one point; it is nonempty by `nonempty_iff_le`. -/
+/-- The full-rank Grassmannian has at most one point; it is nonempty by {name}`nonempty_iff_le`. -/
 instance : Subsingleton (finiteGrassmannian 𝕜 N N) :=
   ⟨fun V W => Subtype.ext ((coe_eq_top V).trans (coe_eq_top W).symm)⟩
 
-/-- The quotient by an `r`-dimensional subspace of `Fin N → 𝕜` has dimension `N - r`. -/
+/-- The quotient by an {lean}`r`-dimensional subspace of {lean}`Fin N → 𝕜` has dimension $`N - r`.
+-/
 theorem finrank_quotient (V : finiteGrassmannian 𝕜 r N) :
     Module.finrank 𝕜 ((Fin N → 𝕜) ⧸ V.val) = N - r := by
   rw [Submodule.finrank_quotient, Module.finrank_fin_fun, V.property]
 
-/-- The rank at every stalk of a quotient of `Fin N → 𝕜` is the dimension of the quotient. -/
+/-- The rank at every stalk of a quotient of {lean}`Fin N → 𝕜` is the dimension of the quotient. -/
 private theorem rankAtStalk_quotient (W : Submodule 𝕜 (Fin N → 𝕜)) (p : PrimeSpectrum 𝕜) :
     Module.rankAtStalk ((Fin N → 𝕜) ⧸ W) p = N - Module.finrank 𝕜 W := by
   rw [Module.rankAtStalk_eq_finrank_of_free, Pi.natCast_apply, Nat.cast_id,
     Submodule.finrank_quotient, Module.finrank_fin_fun]
 
 variable (𝕜) in
-/-- For `r ≤ N`, the `r`-dimensional subspaces of `Fin N → 𝕜` are the points of Mathlib's
-Grassmannian `Module.Grassmannian 𝕜 (Fin N → 𝕜) (N - r)`, whose points are the submodules with
-quotient of rank `N - r`. The underlying submodule is unchanged. -/
+/-- For $`r \le N`, the {lean}`r`-dimensional subspaces of {lean}`Fin N → 𝕜` are the points of
+Mathlib's Grassmannian {lean}`Module.Grassmannian 𝕜 (Fin N → 𝕜) (N - r)`, whose points are the
+submodules with quotient of rank $`N - r`. The underlying submodule is unchanged. -/
 noncomputable def equivModuleGrassmannian (h : r ≤ N) :
     finiteGrassmannian 𝕜 r N ≃ Module.Grassmannian 𝕜 (Fin N → 𝕜) (N - r) where
   toFun V :=

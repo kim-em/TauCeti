@@ -13,11 +13,13 @@ import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import TauCeti.Topology.FiberBundle.Pullback
 import TauCeti.Topology.VectorBundle.Hom
 
+set_option doc.verso true
+
 /-!
 # Realification of the finite tautological bundle
 
 Pulling back the real tautological bundle along scalar forgetting gives the underlying
-real bundle of the complex tautological bundle. The comparison uses `TauCeti.bundleHomeomorph`
+real bundle of the complex tautological bundle. The comparison uses {name}`TauCeti.bundleHomeomorph`
 with the fibrewise identification that interleaves the real and imaginary coordinates.
 -/
 

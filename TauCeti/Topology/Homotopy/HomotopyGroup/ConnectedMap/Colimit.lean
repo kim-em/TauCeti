@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Topology.Homotopy.HomotopyGroup.CompactApproximation
 public import TauCeti.Topology.Homotopy.HomotopyGroup.ConnectedMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectivity of the stages of a sequential colimit
 
-Let `F` be a sequence of `T1` spaces `F 0 → F 1 → ⋯` with colimit `c` in `TopCat`, whose maps
-from the stages to the colimit are embeddings, as for the union `⋃ₙ RPⁿ` of the real projective
-spaces with its final topology. If the maps `F m → F (m + 1)` of the sequence are `n`-connected
-from the stage `N` on, then so is the map `F N → colim F` from the stage `N` to the colimit
-(`TauCeti.TopCat.isNConnected_ι_app_of_isColimit`).
+Let $`F` be a sequence of $`T_1` spaces $`F 0 \to F 1 \to \cdots` with colimit $`c` in
+{name}`TopCat`, whose maps from the stages to the colimit are embeddings, as for the union
+$`\bigcup_n \mathbb{RP}^n` of the real projective spaces with its final topology. If the maps
+$`F m \to F (m + 1)` of the sequence are $`n`-connected from the stage $`N` on, then so is the map
+$`F(N) \to \operatorname{colim}(F)` from the stage $`N` to the colimit
+({forward}`TauCeti.TopCat.isNConnected_ι_app_of_isColimit`).
 
 Indeed every map of a compact space into the colimit lands in a single stage, and so does every
 homotopy between such maps, so the homotopy groups of the colimit are the colimits of those of the
-stages (`TauCeti.exists_homotopyGroupMap_map_eq_of_homotopyGroupMap_ι_app_eq` and
-`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_homotopyGroupMap_ι_app_eq`, for the
-coherent approximation `TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`), and the maps
-`F N → F m` for `N ≤ m` are `n`-connected as composites of `n`-connected maps
-(`TauCeti.TopCat.isNConnected_map_homOfLE`).
+stages ({name}`TauCeti.exists_homotopyGroupMap_map_eq_of_homotopyGroupMap_ι_app_eq` and
+{name}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_homotopyGroupMap_ι_app_eq`, for
+the coherent approximation {name}`TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`), and the
+maps $`F N \to F m` for $`N \le m` are $`n`-connected as composites of $`n`-connected maps
+({forward}`TauCeti.TopCat.isNConnected_map_homOfLE`).
 
 ## Main results
 
-* `TauCeti.TopCat.isNConnected_map_homOfLE`: the maps `F N → F m` of the sequence are
-  `n`-connected when its one-step maps from `F N` on are.
-* `TauCeti.TopCat.isNConnected_ι_app_of_isColimit`: the map from a stage to the colimit is
-  `n`-connected when the one-step maps of the sequence from that stage on are.
+* {forward}`TauCeti.TopCat.isNConnected_map_homOfLE`: the maps $`F N \to F m` of the sequence are
+  $`n`-connected when its one-step maps from $`F N` on are.
+* {forward}`TauCeti.TopCat.isNConnected_ι_app_of_isColimit`: the map from a stage to the colimit is
+  $`n`-connected when the one-step maps of the sequence from that stage on are.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.1 (`n`-connected maps) and the proof of Proposition 4.13 (homotopy groups of an
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 4.1 ($`n`-connected maps) and the proof of Proposition 4.13 (homotopy groups of an
   increasing union of subcomplexes).
 -/
 
@@ -50,9 +54,10 @@ namespace TauCeti.TopCat
 
 variable {F : ℕ ⥤ TopCat.{w}} {N n : ℕ}
 
-/-- **The maps of a sequence are `n`-connected from a stage on** if its one-step maps
-`F m → F (m + 1)` are `n`-connected for every `m ≥ N`: then `F N → F m` is `n`-connected for every
-`m ≥ N`, as the composite of the one-step maps, or the identity for `m = N`. -/
+/-- *The maps of a sequence are {lean}`n`-connected from a stage on* if its one-step maps
+$`F m \to F (m + 1)` are {lean}`n`-connected for every $`m \ge N`: then $`F N \to F m` is
+{lean}`n`-connected for every $`m \ge N`, as the composite of the one-step maps, or the identity for
+$`m = N`. -/
 theorem isNConnected_map_homOfLE
     (hF : ∀ m, N ≤ m → (F.map (homOfLE m.le_succ)).hom.IsNConnected n) {m : ℕ} (h : N ≤ m) :
     (F.map (homOfLE h)).hom.IsNConnected n := by
@@ -66,10 +71,10 @@ theorem isNConnected_map_homOfLE
       F.map_comp, TopCat.hom_comp]
     exact (hF m hNm).comp ih
 
-/-- **The stages of a sequential colimit are as connected as the maps after them.** Let `c` be a
-colimit of a sequence `F` of `T1` spaces whose maps from the stages to the colimit are embeddings.
-If the one-step maps `F m → F (m + 1)` are `n`-connected for every `m ≥ N`, then the map
-`F N → colim F` from the stage `N` is `n`-connected. -/
+/-- *The stages of a sequential colimit are as connected as the maps after them.* Let {lean}`c` be a
+colimit of a sequence {lean}`F` of $`T_1` spaces whose maps from the stages to the colimit are
+embeddings. If the one-step maps $`F m \to F (m + 1)` are {lean}`n`-connected for every $`m \ge N`,
+then the map $`F(N) \to \operatorname{colim}(F)` from the stage {lean}`N` is {lean}`n`-connected. -/
 theorem isNConnected_ι_app_of_isColimit {c : Cocone F} [∀ n, T1Space (F.obj n)]
     (hc : IsColimit c) (hι : ∀ n, Topology.IsEmbedding (c.ι.app n))
     (hF : ∀ m, N ≤ m → (F.map (homOfLE m.le_succ)).hom.IsNConnected n) :

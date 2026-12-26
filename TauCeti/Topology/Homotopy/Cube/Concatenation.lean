@@ -6,33 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.Cube.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenation and reversal of maps out of a cube
 
-Mathlib concatenates and reverses generalized loops `I^N → X` along a direction `j : N` of the
-cube (`GenLoop.transAt`, `GenLoop.symmAt`), using that they are constant on the boundary. This file
-does the same for arbitrary continuous maps `Z × I^N → Y`, with an extra parameter space `Z`:
+Mathlib concatenates and reverses generalized loops $`I^N \to X` along a direction $`j : N` of the
+cube ({name}`GenLoop.transAt`, {name}`GenLoop.symmAt`), using that they are constant on the
+boundary. This file does the same for arbitrary continuous maps $`Z \times I^N \to Y`, with an extra
+parameter space $`Z`:
 
-* `TauCeti.cubeTransAt j f g h` runs `f` on the half `t j ≤ 1 / 2` and `g` on the other half, when
-  the face `t j = 1` of `f` agrees with the face `t j = 0` of `g` (the hypothesis `h`);
-* `TauCeti.cubeSymmAt j f` reverses `f` by `t j ↦ 1 - t j`.
+* {forward}`TauCeti.cubeTransAt` $`j`, $`f`, $`g`, $`h` runs $`f` on the half $`t j \le 1 / 2` and
+  $`g` on the other half, when the face $`t j = 1` of $`f` agrees with the face $`t j = 0` of $`g`
+  (the hypothesis $`h`);
+* {forward}`TauCeti.cubeSymmAt` $`j`, $`f` reverses $`f` by $`t j \mapsto 1 - t j`.
 
-Both operations preserve maps of pairs `(I × I^N, ∂(I × I^N)) → (Y, B)`
-(`TauCeti.mapsTo_cubeTransAt`, `TauCeti.mapsTo_cubeSymmAt`), and concatenating two homotopies
-through maps of pairs that agree on the common face gives a homotopy through maps of pairs
-between the concatenations (`TauCeti.homotopicWith_cubeTransAt`). For relative cubes they are
-`TauCeti.RelGenLoop.transAt` and `TauCeti.RelGenLoop.symmAt`, which is how the group laws of
-relative homotopy groups extend to maps of pairs that are not relative cubes.
+Both operations preserve maps of pairs $`(I \times I^N, \partial(I \times I^N)) \to (Y, B)`
+({forward}`TauCeti.mapsTo_cubeTransAt`, {forward}`TauCeti.mapsTo_cubeSymmAt`), and concatenating two
+homotopies through maps of pairs that agree on the common face gives a homotopy through maps of
+pairs between the concatenations ({forward}`TauCeti.homotopicWith_cubeTransAt`). For relative cubes
+they are
+{name (scope := "TauCeti.AlgebraicTopology.Homotopy.Relative.Group")}`TauCeti.RelGenLoop.transAt`
+and
+{name (scope := "TauCeti.AlgebraicTopology.Homotopy.Relative.Group")}`TauCeti.RelGenLoop.symmAt`,
+which is how the group laws of relative homotopy groups extend to maps of pairs that are not
+relative cubes.
 
 ## Main definitions and results
 
-* `TauCeti.cubeTransAt`, `TauCeti.cubeSymmAt`: concatenation and reversal along a direction of the
-  cube, with their faces `TauCeti.cubeTransAt_update_zero`, `TauCeti.cubeTransAt_update_one`,
-  `TauCeti.cubeSymmAt_update_zero`, `TauCeti.cubeSymmAt_update_one`, and the involution
-  `TauCeti.cubeSymmAt_cubeSymmAt`.
-* `TauCeti.mapsTo_cubeTransAt`, `TauCeti.mapsTo_cubeSymmAt`: both preserve maps of pairs.
-* `TauCeti.homotopicWith_cubeTransAt`: concatenation of homotopies through maps of pairs.
+* {forward}`TauCeti.cubeTransAt`, {forward}`TauCeti.cubeSymmAt`: concatenation and reversal along a
+  direction of the cube, with their faces {forward}`TauCeti.cubeTransAt_update_zero`,
+  {forward}`TauCeti.cubeTransAt_update_one`, {forward}`TauCeti.cubeSymmAt_update_zero`,
+  {forward}`TauCeti.cubeSymmAt_update_one`, and the involution
+  {forward}`TauCeti.cubeSymmAt_cubeSymmAt`.
+* {forward}`TauCeti.mapsTo_cubeTransAt`, {forward}`TauCeti.mapsTo_cubeSymmAt`: both preserve maps of
+  pairs.
+* {forward}`TauCeti.homotopicWith_cubeTransAt`: concatenation of homotopies through maps of pairs.
 -/
 
 public section
@@ -46,10 +57,13 @@ namespace TauCeti
 
 variable {N : Type*} {Z Y : Type*} [TopologicalSpace Z] [TopologicalSpace Y] [DecidableEq N]
 
-/-- Concatenation of two maps `f g : Z × I^N → Y` along a direction `j : N` of the cube `I^N`,
-when the face `t j = 1` of `f` agrees with the face `t j = 0` of `g`: the map runs `f` on the half
-`t j ≤ 1 / 2` and `g` on the other half, both reparametrised. For relative cubes this is
-`TauCeti.RelGenLoop.transAt` (`TauCeti.RelGenLoop.coe_transAt`). -/
+/-- Concatenation of two maps $`f g : Z \times I^N \to Y` along a direction $`j : N` of the cube
+$`I^N`, when the face $`t j = 1` of {lean}`f` agrees with the face $`t j = 0` of {lean}`g`: the map
+runs {lean}`f` on the half $`t j \le 1 / 2` and {lean}`g` on the other half, both reparametrised.
+For relative cubes this is
+{name (scope := "TauCeti.AlgebraicTopology.Homotopy.Relative.Group")}`TauCeti.RelGenLoop.transAt`
+({name (scope := "TauCeti.AlgebraicTopology.Homotopy.Relative.Group")}`TauCeti.RelGenLoop.coe_transAt`).
+-/
 def cubeTransAt (j : N) (f g : C(Z × (I^N), Y))
     (h : ∀ s t, f (s, Function.update t j 1) = g (s, Function.update t j 0)) :
     C(Z × (I^N), Y) where
@@ -69,23 +83,27 @@ theorem cubeTransAt_apply (j : N) (f g : C(Z × (I^N), Y))
       else g (w.1, Function.update w.2 j (projIcc 0 1 zero_le_one (2 * w.2 j - 1))) :=
   (rfl)
 
-/-- The face `t j = 0` of the concatenation along `j` is the face `t j = 0` of the first map. -/
+/-- The face {lean}`t j = 0` of the concatenation along {lean}`j` is the face {lean}`t j = 0` of the
+first map. -/
 @[simp]
 theorem cubeTransAt_update_zero (j : N) (f g : C(Z × (I^N), Y))
     (h : ∀ s t, f (s, Function.update t j 1) = g (s, Function.update t j 0)) (s : Z) (t : I^N) :
     cubeTransAt j f g h (s, Function.update t j 0) = f (s, Function.update t j 0) := by
   simp [cubeTransAt_apply]
 
-/-- The face `t j = 1` of the concatenation along `j` is the face `t j = 1` of the second map. -/
+/-- The face {lean}`t j = 1` of the concatenation along {lean}`j` is the face {lean}`t j = 1` of the
+second map. -/
 @[simp]
 theorem cubeTransAt_update_one (j : N) (f g : C(Z × (I^N), Y))
     (h : ∀ s t, f (s, Function.update t j 1) = g (s, Function.update t j 0)) (s : Z) (t : I^N) :
     cubeTransAt j f g h (s, Function.update t j 1) = g (s, Function.update t j 1) := by
   norm_num [cubeTransAt_apply]
 
-/-- Reversal of a map `f : Z × I^N → Y` along a direction `j : N` of the cube `I^N`, by
-`t j ↦ 1 - t j`. For relative cubes this is `TauCeti.RelGenLoop.symmAt`
-(`TauCeti.RelGenLoop.coe_symmAt`). -/
+/-- Reversal of a map $`f : Z \times I^N \to Y` along a direction $`j : N` of the cube $`I^N`, by
+$`t j \mapsto 1 - t j`. For relative cubes this is
+{name (scope := "TauCeti.AlgebraicTopology.Homotopy.Relative.Group")}`TauCeti.RelGenLoop.symmAt`
+({name (scope := "TauCeti.AlgebraicTopology.Homotopy.Relative.Group")}`TauCeti.RelGenLoop.coe_symmAt`).
+-/
 def cubeSymmAt (j : N) (f : C(Z × (I^N), Y)) : C(Z × (I^N), Y) :=
   f.comp ⟨fun w ↦ (w.1, fun i ↦ if i = j then σ (w.2 j) else w.2 i),
     continuous_fst.prodMk (continuous_pi fun i ↦ by split_ifs <;> fun_prop)⟩
@@ -94,7 +112,7 @@ theorem cubeSymmAt_apply (j : N) (f : C(Z × (I^N), Y)) (w : Z × I^N) :
     cubeSymmAt j f w = f (w.1, fun i ↦ if i = j then σ (w.2 j) else w.2 i) :=
   (rfl)
 
-/-- Reversal along `j` exchanges the faces `t j = 0` and `t j = 1`. -/
+/-- Reversal along {lean}`j` exchanges the faces {lean}`t j = 0` and {lean}`t j = 1`. -/
 @[simp]
 theorem cubeSymmAt_update_zero (j : N) (f : C(Z × (I^N), Y)) (s : Z) (t : I^N) :
     cubeSymmAt j f (s, Function.update t j 0) = f (s, Function.update t j 1) := by
@@ -106,7 +124,7 @@ theorem cubeSymmAt_update_zero (j : N) (f : C(Z × (I^N), Y)) (s : Z) (t : I^N) 
     simp
   · simp [hij]
 
-/-- Reversal along `j` exchanges the faces `t j = 1` and `t j = 0`. -/
+/-- Reversal along {lean}`j` exchanges the faces {lean}`t j = 1` and {lean}`t j = 0`. -/
 @[simp]
 theorem cubeSymmAt_update_one (j : N) (f : C(Z × (I^N), Y)) (s : Z) (t : I^N) :
     cubeSymmAt j f (s, Function.update t j 1) = f (s, Function.update t j 0) := by
@@ -160,8 +178,8 @@ theorem mapsTo_cubeSymmAt {B : Set Y} {j : N} {f : C(I × (I^N), Y)}
     rcases hi with hi | hi <;> simp [hi]
   · simpa [hij] using hi
 
-/-- Concatenating along `j` two homotopies through maps of pairs that agree on the common face at
-all times gives a homotopy through maps of pairs between the concatenations. -/
+/-- Concatenating along {lean}`j` two homotopies through maps of pairs that agree on the common face
+at all times gives a homotopy through maps of pairs between the concatenations. -/
 theorem homotopicWith_cubeTransAt {B : Set Y} {j : N} {f g f' g' : C(I × (I^N), Y)}
     {h : ∀ s t, f (s, Function.update t j 1) = g (s, Function.update t j 0)}
     {h' : ∀ s t, f' (s, Function.update t j 1) = g' (s, Function.update t j 0)}

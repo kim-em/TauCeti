@@ -10,80 +10,87 @@ public import TauCeti.Topology.Category.TopCat.Pushout
 public import TauCeti.Topology.Homotopy.Extension.Basic
 public import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 import TauCeti.Topology.Homotopy.DeformationRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of attaching along a cofibration
 
-Let `i : B → Y` be an embedding whose image has the homotopy extension property, and let
-`P = Z ∪_a Y` be the space obtained by attaching `Y` to `Z` along `a : B → Z`, given as a pushout
-square in `TopCat` with maps `j : Y → P` and `k : Z → P`. This file shows that, up to homotopy
-equivalence, `P` depends only on the homotopy class of the attaching map and on the homotopy type
-of `Z`:
+Let $`i : B \to Y` be an embedding whose image has the homotopy extension property, and let
+$`P = Z \cup_a Y` be the space obtained by attaching $`Y` to $`Z` along $`a : B \to Z`, given as a
+pushout square in {name}`TopCat` with maps $`j : Y \to P` and $`k : Z \to P`. This file shows that,
+up to homotopy equivalence, $`P` depends only on the homotopy class of the attaching map and on the
+homotopy type of $`Z`:
 
-* if `K : a₀ ≃ a₁` is a homotopy, there are maps `φ : Z ∪_{a₀} Y → Z ∪_{a₁} Y` and
-  `ψ : Z ∪_{a₁} Y → Z ∪_{a₀} Y` which are the identity on `Z` and are inverse to each other up to
-  homotopies fixing `Z` (`CategoryTheory.IsPushout.exists_homotopicRel_id_of_homotopy`);
-* if `f : Z → Z'` is a homotopy equivalence with homotopy inverse `g`, the map
-  `Z ∪_a Y → Z' ∪_{a ≫ f} Y` which is `f` on `Z` and the identity on `Y` is a homotopy
-  equivalence, with a homotopy inverse which is `g` on `Z'`
-  (`CategoryTheory.IsPushout.exists_homotopic_id_of_homotopic_id`).
+* if $`K : a_0 \simeq a_1` is a homotopy, there are maps
+  $`\varphi : Z \cup_{a_0} Y \to Z \cup_{a_1} Y` and $`\psi : Z \cup_{a_1} Y \to Z \cup_{a_0} Y`
+  which are the identity on $`Z` and are inverse to each other up to homotopies fixing $`Z`
+  ({forward}`CategoryTheory.IsPushout.exists_homotopicRel_id_of_homotopy`);
+* if $`f : Z \to Z'` is a homotopy equivalence with homotopy inverse $`g`, the map
+  $`Z \cup_a Y \to Z' \cup_{a \gg f} Y` which is $`f` on $`Z` and the identity on $`Y` is a homotopy
+  equivalence, with a homotopy inverse which is $`g` on $`Z'`
+  ({forward}`CategoryTheory.IsPushout.exists_homotopic_id_of_homotopic_id`).
 
 For instance, a cell attachment depends only on the homotopy classes of its attaching maps, and
 attaching cells to homotopy equivalent spaces along corresponding maps gives homotopy equivalent
 spaces. These are the steps by which a space built by successive cell attachments, such as a
 sublevel of a Morse function, is compared with a CW complex.
 
-The map `φ` is the identity on `Z`, and on `Y` it is the end of a homotopy starting at `j₁` which,
-over `B`, runs backwards along `K`: such a homotopy is provided by the homotopy extension property
-of `B`, and at its end it agrees on `B` with `k₁ ∘ a₀`, so it descends to the pushout
-(`CategoryTheory.IsPushout.exists_homotopy_inl_comp`). Built from `K` reversed, `ψ` likewise.
-On `Y`, the composite `ψ ∘ φ` is then joined to `j₀` by two homotopies, the second of which
-retraces the first over `B`, so `TauCeti.HasHomotopyExtensionProperty.homotopicRel_of_retracing`
-gives a homotopy fixing `B`. Such a homotopy, together with the constant homotopy on `Z`, descends
-to a homotopy on the pushout fixing `Z`
-(`CategoryTheory.IsPushout.homotopicRel_of_homotopicRel_comp_inl`), glued by
-`CategoryTheory.IsPushout.homotopyDesc` since the product of the pushout with the locally compact
-interval is again a pushout. The same descent shows that the
-image of `Z` in `Z ∪_a Y` has the homotopy extension property
-(`CategoryTheory.IsPushout.hasHomotopyExtensionProperty_range_inr`).
+The map $`\varphi` is the identity on $`Z`, and on $`Y` it is the end of a homotopy starting at
+$`j_1` which, over $`B`, runs backwards along $`K`: such a homotopy is provided by the homotopy
+extension property of $`B`, and at its end it agrees on $`B` with $`k_1 \circ a_0`, so it descends
+to the pushout ({forward}`CategoryTheory.IsPushout.exists_homotopy_inl_comp`). Built from $`K`
+reversed, $`\psi` likewise. On $`Y`, the composite $`\psi \circ \varphi` is then joined to $`j_0` by
+two homotopies, the second of which retraces the first over $`B`, so
+{name}`TauCeti.HasHomotopyExtensionProperty.homotopicRel_of_retracing` gives a homotopy fixing $`B`.
+Such a homotopy, together with the constant homotopy on $`Z`, descends to a homotopy on the pushout
+fixing $`Z` ({forward}`CategoryTheory.IsPushout.homotopicRel_of_homotopicRel_comp_inl`), glued by
+{name}`CategoryTheory.IsPushout.homotopyDesc` since the product of the pushout with the locally
+compact interval is again a pushout. The same descent shows that the image of $`Z` in $`Z \cup_a Y`
+has the homotopy extension property
+({forward}`CategoryTheory.IsPushout.hasHomotopyExtensionProperty_range_inr`).
 
-For the change of `Z`, let `F` and `F'` be the maps induced by `f` and `g`. Reattaching along the
-homotopy `g ∘ f ∘ a ≃ a` gives a homotopy equivalence `E : Z ∪_{a ≫ f ≫ g} Y → Z ∪_a Y` with
-`E ∘ F' ∘ F` homotopic to the identity, by the reattaching homotopy on `Y` and `g ∘ f ≃ id` on `Z`.
-The same argument with the roles of `f` and `g` exchanged gives `F'` a left homotopy inverse, while
-`F ∘ E` is a right homotopy inverse of `F'`; hence `F'` is a homotopy equivalence and `E ∘ F'` is
-a two-sided homotopy inverse of `F`.
+For the change of $`Z`, let $`F` and $`F'` be the maps induced by $`f` and $`g`. Reattaching along
+the homotopy $`g \circ f \circ a \simeq a` gives a homotopy equivalence
+$`E : Z \cup_{a \gg f \gg g} Y \to Z \cup_a Y` with $`E \circ F' \circ F` homotopic to the identity,
+by the reattaching homotopy on $`Y` and $`g \circ f \simeq id` on $`Z`. The same argument with the
+roles of $`f` and $`g` exchanged gives $`F'` a left homotopy inverse, while $`F \circ E` is a right
+homotopy inverse of $`F'`; hence $`F'` is a homotopy equivalence and $`E \circ F'` is a two-sided
+homotopy inverse of $`F`.
 
 ## Main declarations
 
-* `CategoryTheory.IsPushout.hasHomotopyExtensionProperty_range_inr`: attaching along a cofibration
-  gives a cofibration.
-* `CategoryTheory.IsPushout.homotopicRel_of_homotopicRel_comp_inl`: two maps out of `Z ∪_a Y`
-  which agree on `Z`, and whose restrictions to `Y` are homotopic relative to `B`, are homotopic
-  relative to `Z`.
-* `CategoryTheory.IsPushout.exists_homotopy_inl_comp`: the map `Z ∪_{a₀} Y → Z ∪_{a₁} Y` which
-  is the identity on `Z` and deforms `Y` backwards along a homotopy `a₀ ≃ a₁`.
-* `CategoryTheory.IsPushout.exists_homotopicRel_id_of_homotopy`: **attaching along homotopic maps
-  gives spaces which are homotopy equivalent relative to `Z`.**
-* `CategoryTheory.IsPushout.exists_homotopic_id_of_homotopic_id`: **a homotopy equivalence of the
-  base induces a homotopy equivalence of attachments.**
-* `ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_pushout`: the same for the pushouts in
-  `TopCat`, as a homotopy equivalence `Z ∪_a Y ≃ₕ Z' ∪_{e ∘ a} Y` which is `e` on `Z`.
-* `TauCeti.exists_homotopyEquiv_pushout_of_isPushout`: if a subspace `X` is obtained from `L ⊆ X`
-  by an attachment, given as a pushout square in `TopCat`, and `X` is a strong deformation retract
-  of `Y`, then `Y` is homotopy equivalent to the pushout, by a homotopy equivalence which is the
-  inclusion on `L`.
-* `TauCeti.TopCat.hasHomotopyExtensionProperty_range_sigmaMap`: a coproduct in `TopCat` of
-  cofibrations is a cofibration, so that several pieces can be attached at once along a coproduct
-  of cofibrations.
+* {forward}`CategoryTheory.IsPushout.hasHomotopyExtensionProperty_range_inr`: attaching along a
+  cofibration gives a cofibration.
+* {forward}`CategoryTheory.IsPushout.homotopicRel_of_homotopicRel_comp_inl`: two maps out of
+  $`Z \cup_a Y` which agree on $`Z`, and whose restrictions to $`Y` are homotopic relative to $`B`,
+  are homotopic relative to $`Z`.
+* {forward}`CategoryTheory.IsPushout.exists_homotopy_inl_comp`: the map
+  $`Z \cup_{a_0} Y \to Z \cup_{a_1} Y` which is the identity on $`Z` and deforms $`Y` backwards
+  along a homotopy $`a_0 \simeq a_1`.
+* {forward}`CategoryTheory.IsPushout.exists_homotopicRel_id_of_homotopy`: *attaching along homotopic
+  maps gives spaces which are homotopy equivalent relative to $`Z`.*
+* {forward}`CategoryTheory.IsPushout.exists_homotopic_id_of_homotopic_id`: *a homotopy equivalence
+  of the base induces a homotopy equivalence of attachments.*
+* {forward}`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_pushout`: the same for the pushouts in
+  {name}`TopCat`, as a homotopy equivalence $`Z \cup_a Y \simeq_h Z' \cup_{e \circ a} Y` which is
+  $`e` on $`Z`.
+* {forward}`TauCeti.exists_homotopyEquiv_pushout_of_isPushout`: if a subspace $`X` is obtained from
+  $`L \subseteq X` by an attachment, given as a pushout square in {name}`TopCat`, and $`X` is a
+  strong deformation retract of $`Y`, then $`Y` is homotopy equivalent to the pushout, by a homotopy
+  equivalence which is the inclusion on $`L`.
+* {forward}`TauCeti.TopCat.hasHomotopyExtensionProperty_range_sigmaMap`: a coproduct in
+  {name}`TopCat` of cofibrations is a cofibration, so that several pieces can be attached at once
+  along a coproduct of cofibrations.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Proposition 0.18.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemmas 3.6 and 3.7, for cells attached to a space.
-* R. Brown, *Topology and Groupoids*, 2006, Section 7.5, for the gluing theorem for homotopy
+* R. Brown, _Topology and Groupoids_, 2006, Section 7.5, for the gluing theorem for homotopy
   equivalences.
 -/
 
@@ -99,7 +106,8 @@ universe u
 
 variable {B Y Z P : TopCat.{u}} {i : B ⟶ Y} {a : B ⟶ Z} {j : Y ⟶ P} {k : Z ⟶ P}
 
-/-- A map out of `I × B`, read on `I × range i` through the inverse of an embedding `i`. -/
+/-- A map out of $`I \times B`, read on {lean}`I × range i` through the inverse of an embedding
+{lean}`i`. -/
 private def rangeLift (hi : IsEmbedding i) {W : Type u} [TopologicalSpace W] (G : C(I × B, W)) :
     C(I × range i, W) :=
   G.comp ⟨fun p ↦ (p.1, hi.toHomeomorph.symm p.2), by fun_prop⟩
@@ -108,9 +116,9 @@ private theorem rangeLift_apply (hi : IsEmbedding i) {W : Type u} [TopologicalSp
     (G : C(I × B, W)) (t : I) (b : B) : rangeLift hi G (t, ⟨i b, mem_range_self b⟩) = G (t, b) := by
   simp [rangeLift]
 
-/-- **Attaching along a cofibration gives a cofibration.** If `i : B → Y` is an embedding whose
-image has the homotopy extension property, then so does the image of `Z` in the space
-`P = Z ∪_a Y` obtained by attaching `Y` along `a : B → Z`. -/
+/-- *Attaching along a cofibration gives a cofibration.* If $`i : B \to Y` is an embedding whose
+image has the homotopy extension property, then so does the image of {lean}`Z` in the space
+$`P = Z \cup_a Y` obtained by attaching {lean}`Y` along $`a : B \to Z`. -/
 theorem hasHomotopyExtensionProperty_range_inr (h : IsPushout i a j k) (hi : IsEmbedding i)
     (hA : HasHomotopyExtensionProperty (range i)) :
     HasHomotopyExtensionProperty (range k) := by
@@ -133,9 +141,9 @@ theorem hasHomotopyExtensionProperty_range_inr (h : IsPushout i a j k) (hi : IsE
   · obtain ⟨_, z, rfl⟩ := q
     simp [hHZ]
 
-/-- **Homotopies on a pushout.** Let `f, g : Z ∪_a Y → W` agree on `Z`. If their restrictions to
-`Y` are homotopic relative to the image of `B`, then `f` and `g` are homotopic relative to the
-image of `Z`. -/
+/-- *Homotopies on a pushout.* Let $`f, g : Z \cup_a Y \to W` agree on {lean}`Z`. If their
+restrictions to {lean}`Y` are homotopic relative to the image of {lean}`B`, then {lean}`f` and
+{lean}`g` are homotopic relative to the image of {lean}`Z`. -/
 theorem homotopicRel_of_homotopicRel_comp_inl (h : IsPushout i a j k) {W : Type u}
     [TopologicalSpace W] {f g : C(P, W)} (hk : ∀ z, f (k z) = g (k z))
     (hj : (f.comp j.hom).HomotopicRel (g.comp j.hom) (range i)) :
@@ -153,10 +161,11 @@ theorem homotopicRel_of_homotopicRel_comp_inl (h : IsPushout i a j k) {W : Type 
 variable {a₀ a₁ : B ⟶ Z} {P₀ P₁ : TopCat.{u}} {j₀ : Y ⟶ P₀} {k₀ : Z ⟶ P₀} {j₁ : Y ⟶ P₁}
   {k₁ : Z ⟶ P₁}
 
-/-- **Reattaching along a homotopy.** Let `K : a₀ ≃ a₁` be a homotopy of attaching maps along an
-embedding `i : B → Y` whose image has the homotopy extension property. There is a map
-`φ : Z ∪_{a₀} Y → Z ∪_{a₁} Y` which is the identity on `Z`, together with a homotopy from `j₁` to
-`φ ∘ j₀` which over `B` runs backwards along `K`. -/
+/-- *Reattaching along a homotopy.* Let $`K : a_0 \simeq a_1` be a homotopy of attaching maps along
+an embedding $`i : B \to Y` whose image has the homotopy extension property. There is a map
+$`\varphi : Z \cup_{a_0} Y \to Z \cup_{a_1} Y` which is the identity on {lean}`Z`, together with a
+homotopy from {lean}`j₁` to $`\varphi \circ j_0` which over {lean}`B` runs backwards along
+{lean}`K`. -/
 theorem exists_homotopy_inl_comp (h₀ : IsPushout i a₀ j₀ k₀) (h₁ : IsPushout i a₁ j₁ k₁)
     (hi : IsEmbedding i) (hA : HasHomotopyExtensionProperty (range i))
     (K : a₀.hom.Homotopy a₁.hom) :
@@ -178,7 +187,8 @@ theorem exists_homotopy_inl_comp (h₀ : IsPushout i a₀ j₀ k₀) (h₁ : IsP
     h₀.inr_desc _ _ _, hGi⟩
   exact (ConcreteCategory.congr_hom (h₀.inl_desc g₁ k₁ _) y).symm
 
-/-- One composite of the two reattachment maps is homotopic to the identity relative to `Z`. -/
+/-- One composite of the two reattachment maps is homotopic to the identity relative to {lean}`Z`.
+-/
 private theorem comp_homotopicRel_id (h₀ : IsPushout i a₀ j₀ k₀)
     (hA : HasHomotopyExtensionProperty (range i)) {K : a₀.hom.Homotopy a₁.hom}
     {φ : P₀ ⟶ P₁} {ψ : P₁ ⟶ P₀} (hφ : k₀ ≫ φ = k₁) (hψ : k₁ ≫ ψ = k₀)
@@ -199,11 +209,11 @@ private theorem comp_homotopicRel_id (h₀ : IsPushout i a₀ j₀ k₀)
     rw [← ConcreteCategory.comp_apply, hψ]
   simpa using this
 
-/-- **Attaching along homotopic maps.** Let `i : B → Y` be an embedding whose image has the
-homotopy extension property, and let `K : a₀ ≃ a₁` be a homotopy of attaching maps `B → Z`. Then
-the spaces `Z ∪_{a₀} Y` and `Z ∪_{a₁} Y` are homotopy equivalent relative to `Z`: there are maps
-`φ` and `ψ` between them which are the identity on `Z` and whose composites are homotopic to the
-identities relative to `Z`. -/
+/-- *Attaching along homotopic maps.* Let $`i : B \to Y` be an embedding whose image has the
+homotopy extension property, and let $`K : a_0 \simeq a_1` be a homotopy of attaching maps
+$`B \to Z`. Then the spaces $`Z \cup_{a_0} Y` and $`Z \cup_{a_1} Y` are homotopy equivalent relative
+to {lean}`Z`: there are maps $`\varphi` and $`\psi` between them which are the identity on {lean}`Z`
+and whose composites are homotopic to the identities relative to {lean}`Z`. -/
 theorem exists_homotopicRel_id_of_homotopy (h₀ : IsPushout i a₀ j₀ k₀)
     (h₁ : IsPushout i a₁ j₁ k₁) (hi : IsEmbedding i)
     (hA : HasHomotopyExtensionProperty (range i)) (K : a₀.hom.Homotopy a₁.hom) :
@@ -222,9 +232,10 @@ section ChangeOfBase
 variable {Z' P' P'' : TopCat.{u}} {a' : B ⟶ Z'} {a'' : B ⟶ Z} {j' : Y ⟶ P'}
   {k' : Z' ⟶ P'} {j'' : Y ⟶ P''} {k'' : Z ⟶ P''}
 
-/-- If `F` and `F'` are the maps of attachments induced by `f : Z → Z'` and by a left homotopy
-inverse `g` of `f`, there is a homotopy equivalence `E` from `Z ∪_{a ≫ f ≫ g} Y` back to
-`Z ∪_a Y`, which is the identity on `Z`, with `E ∘ F' ∘ F` homotopic to the identity. -/
+/-- If {lean}`F` and {lean}`F'` are the maps of attachments induced by $`f : Z \to Z'` and by a left
+homotopy inverse {lean}`g` of {lean}`f`, there is a homotopy equivalence $`E` from
+$`Z \cup_{a \gg f \gg g} Y` back to $`Z \cup_a Y`, which is the identity on {lean}`Z`, with
+$`E \circ F' \circ F` homotopic to the identity. -/
 private theorem exists_comp_comp_homotopic_id (h : IsPushout i a j k)
     (h'' : IsPushout i a'' j'' k'') (hi : IsEmbedding i)
     (hA : HasHomotopyExtensionProperty (range i)) {f : Z ⟶ Z'} {g : Z' ⟶ Z}
@@ -257,11 +268,11 @@ private theorem exists_comp_comp_homotopic_id (h : IsPushout i a j k)
   simp only [Homotopy.cast_apply, Homotopy.symm_apply, hG, symm_symm, hK, Homotopy.comp_apply,
     Homotopy.refl_apply]
 
-/-- **Changing the base of an attachment by a homotopy equivalence.** Let `i : B → Y` be an
-embedding whose image has the homotopy extension property, let `a : B → Z` be an attaching map,
-and let `f : Z → Z'` be a homotopy equivalence with homotopy inverse `g`. Then the map
-`F : Z ∪_a Y → Z' ∪_{a ≫ f} Y` which is `f` on `Z` and the identity on `Y` is a homotopy
-equivalence, with a homotopy inverse which is `g` on `Z'`. -/
+/-- *Changing the base of an attachment by a homotopy equivalence.* Let $`i : B \to Y` be an
+embedding whose image has the homotopy extension property, let $`a : B \to Z` be an attaching map,
+and let $`f : Z \to Z'` be a homotopy equivalence with homotopy inverse {lean}`g`. Then the map
+$`F : Z \cup_a Y \to Z' \cup_{a \gg f} Y` which is {lean}`f` on {lean}`Z` and the identity on
+{lean}`Y` is a homotopy equivalence, with a homotopy inverse which is {lean}`g` on {lean}`Z'`. -/
 theorem exists_homotopic_id_of_homotopic_id (h : IsPushout i a j k)
     (h' : IsPushout i a' j' k') (hi : IsEmbedding i)
     (hA : HasHomotopyExtensionProperty (range i)) {f : Z ⟶ Z'} {g : Z' ⟶ Z}
@@ -306,11 +317,11 @@ universe u
 
 variable {B Y : TopCat.{u}} {Z Z' : Type u} [TopologicalSpace Z] [TopologicalSpace Z']
 
-/-- **Changing the base of an attachment by a homotopy equivalence.** Let `i : B → Y` be an
-embedding whose image has the homotopy extension property, and `a : B → Z` an attaching map. A
-homotopy equivalence `e : Z ≃ₕ Z'` induces a homotopy equivalence `Z ∪_a Y ≃ₕ Z' ∪_{e ∘ a} Y`
-between the pushouts, which is `e` on `Z` and whose homotopy inverse is the homotopy inverse of
-`e` on `Z'`. -/
+/-- *Changing the base of an attachment by a homotopy equivalence.* Let $`i : B \to Y` be an
+embedding whose image has the homotopy extension property, and $`a : B \to Z` an attaching map. A
+homotopy equivalence {lean}`e : Z ≃ₕ Z'` induces a homotopy equivalence
+$`Z \cup_a Y \simeq_h Z' \cup_{e \circ a} Y` between the pushouts, which is {lean}`e` on {lean}`Z`
+and whose homotopy inverse is the homotopy inverse of {lean}`e` on {lean}`Z'`. -/
 theorem exists_homotopyEquiv_pushout (e : Z ≃ₕ Z') (i : B ⟶ Y) (hi : IsEmbedding i)
     (hA : HasHomotopyExtensionProperty (range i)) (a : B ⟶ TopCat.of Z) :
     ∃ E : ↑(pushout i a) ≃ₕ ↑(pushout i (a ≫ TopCat.ofHom e.toFun)),
@@ -341,9 +352,9 @@ universe u
 
 variable {ι : Type u} {A X : ι → TopCat.{u}} (φ : ∀ i, A i ⟶ X i)
 
-/-- **A coproduct of cofibrations in `TopCat` is a cofibration**: if the image of each `φ i` has
-the homotopy extension property in `X i`, then the image of `Limits.Sigma.map φ` has the homotopy
-extension property in `∐ X`. -/
+/-- *A coproduct of cofibrations in {name}`TopCat` is a cofibration*: if the image of each
+$`\varphi i` has the homotopy extension property in $`X(i)`, then the image of
+{lean}`Limits.Sigma.map φ` has the homotopy extension property in {lean}`∐ X`. -/
 theorem hasHomotopyExtensionProperty_range_sigmaMap
     (hφ : ∀ i, HasHomotopyExtensionProperty (range (φ i))) :
     HasHomotopyExtensionProperty (range (Limits.Sigma.map φ)) := by
@@ -367,10 +378,11 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M]
 
-/-- **An attachment onto a strong deformation retract.** If a subset `X` of `M` is obtained from
-`L ⊆ X` by attaching `D` along `α : A → L`, as a pushout square in `TopCat`, and `X` is a strong
-deformation retract of `Y ⊇ X`, then `Y` is homotopy equivalent to the pushout of `j` and `α`, by a
-homotopy equivalence which is the inclusion on `L`. -/
+/-- *An attachment onto a strong deformation retract.* If a subset {lean}`X` of {lean}`M` is
+obtained from $`L \subseteq X` by attaching {lean}`D` along $`\alpha : A \to L`, as a pushout square
+in {name}`TopCat`, and {lean}`X` is a strong deformation retract of $`Y \supseteq X`, then {lean}`Y`
+is homotopy equivalent to the pushout of {lean}`j` and {lean}`α`, by a homotopy equivalence which is
+the inclusion on {lean}`L`. -/
 theorem exists_homotopyEquiv_pushout_of_isPushout {L X Y : Set M} (hLX : L ⊆ X)
     (hXY : X ⊆ Y) {A D : TopCat.{u}} {j : A ⟶ D} {α : A ⟶ TopCat.of L} {χ : D ⟶ TopCat.of X}
     (sq : IsPushout j α χ (TopCat.ofHom (ContinuousMap.inclusion hLX)))

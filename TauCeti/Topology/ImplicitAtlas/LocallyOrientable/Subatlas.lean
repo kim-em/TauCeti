@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Topology.ImplicitAtlas.LocallyOrientable.Basic
 public import TauCeti.Topology.ImplicitAtlas.Subatlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local orientability of relabelled atlases and subatlases
 
-Local orientability of an implicit atlas (`TauCeti.ImplicitAtlas.IsLocallyOrientable`) is a
-condition at the regular zeros of each thickening `X_I` separately: every element of `Γ_I` fixing
-such a point `x` acts on the local orientation line `o_x` by the sign of its determinant on the
-obstruction space `E_I`. The relabelling `𝒜.relabel f h` of an atlas along an embedding
-`f : A' ↪ A` of index sets has, at a finite `I ⊆ A'`, the thickening `X_(f I)`, the regular locus
-`X_(f I)^reg`, the same zero set, and the group `∏_(α ∈ I) Γ_(f α)` acting through the relabelling
-isomorphism onto `Γ_(f I)`; its obstruction space `∏_(α ∈ I) E_(f α)` is `E_(f I)` relabelled,
-on which an element acts with the same determinant. So the condition for the relabelled atlas at
-`I` is the condition for `𝒜` at `f I`, and local orientability passes to relabellings
-(`TauCeti.ImplicitAtlas.IsLocallyOrientable.relabel`) and in particular to subatlases
-(`TauCeti.ImplicitAtlas.IsLocallyOrientable.restrict`), such as the finite subatlases of an atlas
-on a compact space (`TauCeti.ImplicitAtlas.exists_finset_iUnion_footprint_eq_univ`). The virtual
-cochain complex and the virtual fundamental class of a compact locally orientable atlas are built
-from a finite subatlas (Pardon, Definition 5.1.1), and comparing two finite subatlases compares
-two locally orientable atlases; both uses need the subatlases to be locally orientable.
+Local orientability of an implicit atlas ({name}`TauCeti.ImplicitAtlas.IsLocallyOrientable`) is a
+condition at the regular zeros of each thickening $`X_I` separately: every element of $`\Gamma_I`
+fixing such a point $`x` acts on the local orientation line $`o_x` by the sign of its determinant on
+the obstruction space $`E_I`. The relabelling $`\operatorname{relabel}(\mathcal{A}, f, h)` of an atlas along an embedding
+$`f : A' \hookrightarrow A` of index sets has, at a finite $`I \subseteq A'`, the thickening
+$`X_{f I}`, the regular locus $`X_{f I}^{\mathrm{reg}}`, the same zero set, and the group
+$`\prod_{\alpha \in I} \Gamma_{f \alpha}` acting through the relabelling isomorphism onto
+$`\Gamma_{f I}`; its obstruction space $`\prod_{\alpha \in I} E_{f \alpha}` is $`E_{f I}`
+relabelled, on which an element acts with the same determinant. So the condition for the relabelled
+atlas at $`I` is the condition for $`\mathcal{A}` at $`f I`, and local orientability passes to
+relabellings ({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.relabel`) and in particular to
+subatlases ({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.restrict`), such as the finite
+subatlases of an atlas on a compact space
+({name}`TauCeti.ImplicitAtlas.exists_finset_iUnion_footprint_eq_univ`). The virtual cochain complex
+and the virtual fundamental class of a compact locally orientable atlas are built from a finite
+subatlas (Pardon, Definition 5.1.1), and comparing two finite subatlases compares two locally
+orientable atlases; both uses need the subatlases to be locally orientable.
 
-A subatlas only constrains the thickenings `X_I` with `I` inside its index set, so its local
+A subatlas only constrains the thickenings $`X_I` with $`I` inside its index set, so its local
 orientability says nothing about the regular zeros of the other thickenings.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.IsLocallyOrientable.relabel`: the relabelling of a locally orientable
-  atlas along an embedding of index sets is locally orientable.
-* `TauCeti.ImplicitAtlas.IsLocallyOrientable.restrict`: a subatlas of a locally orientable atlas is
-  locally orientable.
+* {forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.relabel`: the relabelling of a locally
+  orientable atlas along an embedding of index sets is locally orientable.
+* {forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.restrict`: a subatlas of a locally orientable
+  atlas is locally orientable.
 
 ## References
 
@@ -61,9 +66,9 @@ variable {A A' : Type*} [DecidableEq A] [DecidableEq A'] {Γ : A → Type*} [∀
   {act : ∀ I : Finset A, ((α : I) → Γ α) →* (T I ≃ₜ T I)}
   {X : Type*} [TopologicalSpace X] {d : ℤ} {𝒜 : ImplicitAtlas Γ E ρ T act X d}
 
-/-- **Local orientability of relabelled atlases.** The relabelling of a locally orientable implicit
-atlas along an embedding `f : A' ↪ A` of index sets is locally orientable: its condition at a
-finite `I ⊆ A'` is the condition for `𝒜` at `f I`. -/
+/-- *Local orientability of relabelled atlases.* The relabelling of a locally orientable implicit
+atlas along an embedding $`f : A' \hookrightarrow A` of index sets is locally orientable: its
+condition at a finite $`I \subseteq A'` is the condition for {lean}`𝒜` at $`f I`. -/
 theorem IsLocallyOrientable.relabel (h : 𝒜.IsLocallyOrientable) (f : A' ↪ A)
     (hf : ⋃ I : Finset A', 𝒜.footprint (I.map f) = univ) :
     (𝒜.relabel f hf).IsLocallyOrientable := by
@@ -86,8 +91,8 @@ theorem IsLocallyOrientable.relabel (h : 𝒜.IsLocallyOrientable) (f : A' ↪ A
   exact h.localHomologyMap_eq (I := I.map f) hx
     ((𝒜.kuranishiZeroSet_relabel f hf ∅ I) ▸ hx₀) hg' (by rw [hn, sum_map])
 
-/-- **Local orientability of subatlases.** A subatlas of a locally orientable implicit atlas, on a
-set `S` of indices whose footprints cover, is locally orientable (Pardon, Lemma 5.2.3). -/
+/-- *Local orientability of subatlases.* A subatlas of a locally orientable implicit atlas, on a
+set {lean}`S` of indices whose footprints cover, is locally orientable (Pardon, Lemma 5.2.3). -/
 theorem IsLocallyOrientable.restrict (h : 𝒜.IsLocallyOrientable) (S : Set A)
     (hS : ⋃ (I : Finset A) (_ : (I : Set A) ⊆ S), 𝒜.footprint I = univ) :
     (𝒜.restrict S hS).IsLocallyOrientable := by

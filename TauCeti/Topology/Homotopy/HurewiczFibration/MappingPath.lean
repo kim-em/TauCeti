@@ -9,23 +9,25 @@ public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 public import TauCeti.Topology.Homotopy.MappingPath.Functoriality
 public import TauCeti.Topology.Homotopy.MappingPath.LiftingFunction
 
+set_option doc.verso true
+
 /-!
 # Ordinary fibres and mapping-path fibres of Hurewicz fibrations
 
-A lifting function for `p : E → B` gives a fibre homotopy inverse to the constant-path
-inclusion `E → MappingPathSpace p`, over `B`: lift the path from its supplied starting
+A lifting function for $`p : E \to B` gives a fibre homotopy inverse to the constant-path inclusion
+$`E \to \operatorname{MappingPathSpace}(p)`, over $`B`: lift the path from its supplied starting
 point and take its endpoint. Thus every ordinary fibre of a Hurewicz fibration is homotopy
 equivalent to its mapping-path homotopy fibre, by the constant-path inclusion.
 
 The inverse homotopies are explicit. On the replacement, move the starting point along
-the lifted path while retaining the remaining tail of the original path. On `E`, lift
+the lifted path while retaining the remaining tail of the original path. On $`E`, lift
 constant paths. The latter lifts need not be constant, so these are ordinary, not based,
 homotopy equivalences; no regularity of the lifting function is assumed. All constructions
 retain empty fibres and allow the source and base to lie in distinct universes.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.7.
 -/
 
 public section

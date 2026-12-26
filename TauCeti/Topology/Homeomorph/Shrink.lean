@@ -9,20 +9,23 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.Bounded
 import TauCeti.Analysis.Normed.Module.Ball.Radial.OrderIso
 import TauCeti.Topology.Homeomorph.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shrinking a compact set inside a Euclidean open piece
 
-Let `θ : E → M` be an open embedding of a finite-dimensional real normed space into a metric space.
-Every compact subset of the range of `θ` can be made as small as we like by a homeomorphism of `M`
-fixing every point outside the range of `θ`: a radial squeeze of `E`
-(`TauCeti.exists_homeomorph_mapsTo_closedBall`), read through `θ` and extended by the identity
-(`Topology.IsOpenEmbedding.exists_homeomorph_extend`).
+Let $`\theta : E \to M` be an open embedding of a finite-dimensional real normed space into a metric
+space. Every compact subset of the range of $`\theta` can be made as small as we like by a
+homeomorphism of $`M` fixing every point outside the range of $`\theta`: a radial squeeze of $`E`
+({name}`TauCeti.exists_homeomorph_mapsTo_closedBall`), read through $`\theta` and extended by the
+identity ({name}`Topology.IsOpenEmbedding.exists_homeomorph_extend`).
 
 ## Main results
 
-* `Topology.IsOpenEmbedding.exists_homeomorph_diam_image_lt`: a compact subset of a Euclidean open
-  piece is shrunk by a homeomorphism supported in that piece.
+* {forward}`Topology.IsOpenEmbedding.exists_homeomorph_diam_image_lt`: a compact subset of a
+  Euclidean open piece is shrunk by a homeomorphism supported in that piece.
 -/
 
 public section
@@ -34,10 +37,10 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace Topology.IsOpenEmbedding
 
-/-- **Shrinking inside a Euclidean piece.** Let `θ : E → M` be an open embedding of a
-finite-dimensional real normed space and `C` a compact subset of its range. For every `ε > 0` there
-is a homeomorphism of `M`, fixing every point outside the range of `θ`, which maps `C` onto a set of
-diameter less than `ε`. -/
+/-- *Shrinking inside a Euclidean piece.* Let $`\theta : E \to M` be an open embedding of a
+finite-dimensional real normed space and {lean}`C` a compact subset of its range. For every
+$`\varepsilon > 0` there is a homeomorphism of {lean}`M`, fixing every point outside the range of
+{lean}`θ`, which maps {lean}`C` onto a set of diameter less than {lean}`ε`. -/
 theorem exists_homeomorph_diam_image_lt {θ : E → M} (hθ : IsOpenEmbedding θ) {C : Set M}
     (hC : IsCompact C) (hCθ : C ⊆ range θ) {ε : ℝ} (hε : 0 < ε) :
     ∃ ψ : M ≃ₜ M, (∀ y ∉ range θ, ψ y = y) ∧ diam (ψ '' C) < ε := by

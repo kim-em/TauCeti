@@ -10,69 +10,76 @@ public import Mathlib.Topology.Homeomorph.Quotient
 public import TauCeti.Topology.FiberBundle.GroupCocycle
 public import TauCeti.Topology.FiberBundle.Trivialization
 public import TauCeti.Topology.Maps.LocalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associated bundles
 
-Let `P` be a principal `G`-bundle over `B` and let `G` act continuously on the left on a space
-`F`. The *associated bundle* `P ×_G F` is the quotient of `P × F` (pairs over a common base point)
-by `(p • g, v) ∼ (p, g • v)`. Its points over `b` are the classes `[p, v]` of a point `p` of the
-fibre of `P` over `b` and of `v : F`. It is a fibre bundle over `B` with model fibre `F`.
+Let $`P` be a principal $`G`-bundle over $`B` and let $`G` act continuously on the left on a space
+$`F`. The _associated bundle_ $`P \times_G F` is the quotient of $`P \times F` (pairs over a common
+base point) by $`(p \cdot g, v) \sim (p, g \cdot v)`. Its points over $`b` are the classes $`[p, v]`
+of a point $`p` of the fibre of $`P` over $`b` and of $`v : F`. It is a fibre bundle over $`B` with
+model fibre $`F`.
 
-Here `TauCeti.AssociatedBundle G P F` is constructed by gluing local products: its charts are
-indexed by the base points `b`, the chart at `b` has the base set of the preferred trivialization
-`e_b = trivializationAt G P b` of `P`, and the transition from the chart at `b` to the chart at
-`b'` acts on `F` by the transition function `x ↦ e_b.coordChange e_b' x 1` of `P`. These
-transition functions are continuous (`Bundle.Trivialization.continuousOn_coordChange`) and form a
-`G`-valued cocycle, because the coordinate changes of a principal bundle are left multiplications
-(`Bundle.Trivialization.coordChange_one_mul_coordChange_one`); so the glued bundle is
-`TauCeti.fiberBundleCoreOfGroupCocycle`. Its total space is Hausdorff when `B`
-and `F` are (`TauCeti.FiberBundle.t2Space_totalSpace`).
+Here {forward}`TauCeti.AssociatedBundle` applied to $`G`, $`P` and $`F` is constructed by gluing
+local products: its charts are indexed by the base points $`b`, the chart at $`b` has the base set
+of the preferred trivialization $`e_b = \operatorname{trivializationAt}(G, P, b)` of $`P`, and the
+transition from the chart at $`b` to the chart at $`b'` acts on $`F` by the transition function
+$`x \mapsto \operatorname{coordChange}(e_b, e_{b'}, x, 1)` of $`P`. These transition functions are
+continuous ({name}`Bundle.Trivialization.continuousOn_coordChange`) and form a $`G`-valued cocycle,
+because the coordinate changes of a principal bundle are left multiplications
+({name}`Bundle.Trivialization.coordChange_one_mul_coordChange_one`); so the glued bundle is
+{name}`TauCeti.fiberBundleCoreOfGroupCocycle`. Its total space is Hausdorff when $`B` and $`F` are
+({name (scope := "TauCeti.Topology.FiberBundle.Separation")}`TauCeti.FiberBundle.t2Space_totalSpace`).
 
-The class `[p, v]` is `TauCeti.AssociatedBundle.mk G p v`, the point with coordinate `(e p).2 • v`
-in the chart at its base point `b`, where `e = trivializationAt G P b`. In every chart the same
-formula holds with the corresponding trivialization of `P`
-(`TauCeti.AssociatedBundle.trivializationAt_mk`): the charts of the associated bundle intertwine
-the action of `G` on `F` with the charts of `P`. The class map identifies `P ×_G F` with the
-quotient: `[p • g, v] = [p, g • v]` (`TauCeti.AssociatedBundle.mk_smul`), two classes agree
-exactly when the pairs differ by the action (`TauCeti.AssociatedBundle.mk_eq_mk_iff`), and the map
-`(p, v) ↦ [p, v]` on the total spaces is an open quotient map
-(`TauCeti.AssociatedBundle.isOpenQuotientMap_totalSpaceMk_mk`). Hence the total space of the
-associated bundle is homeomorphic to the quotient of `P × F` by the orbit relation
-(`TauCeti.AssociatedBundle.quotientHomeomorph`).
+The class $`[p, v]` is {forward}`TauCeti.AssociatedBundle.mk` applied to $`G`, $`p` and $`v`, the
+point with coordinate $`(e(p))_2 \cdot v` in the chart at its base point $`b`, where
+$`e = \operatorname{trivializationAt}(G, P, b)`. In every chart the same formula holds with the
+corresponding trivialization of $`P` ({forward}`TauCeti.AssociatedBundle.trivializationAt_mk`): the
+charts of the associated bundle intertwine the action of $`G` on $`F` with the charts of $`P`. The
+class map identifies $`P \times_G F` with the quotient: $`[p \cdot g, v] = [p, g \cdot v]`
+({forward}`TauCeti.AssociatedBundle.mk_smul`), two classes agree exactly when the pairs differ by
+the action ({forward}`TauCeti.AssociatedBundle.mk_eq_mk_iff`), and the map $`(p, v) \mapsto [p, v]`
+on the total spaces is an open quotient map
+({forward}`TauCeti.AssociatedBundle.isOpenQuotientMap_totalSpaceMk_mk`). Hence the total space of
+the associated bundle is homeomorphic to the quotient of $`P \times F` by the orbit relation
+({forward}`TauCeti.AssociatedBundle.quotientHomeomorph`).
 
 ## Main definitions
 
-* `TauCeti.associatedBundleCore G P F`: the fibre bundle core glued from the transition functions
-  of `P` acting on `F`.
-* `TauCeti.AssociatedBundle G P F`: the associated bundle `P ×_G F`.
-* `TauCeti.AssociatedBundle.mk G p v`: the class `[p, v]`.
-* `TauCeti.AssociatedBundle.orbitRel G P F`: the relation `(p • g, v) ∼ (p, g • v)` on pairs of
-  points of the total space of `P` and of `F`.
-* `TauCeti.AssociatedBundle.quotientHomeomorph G P F`: the homeomorphism from the quotient by this
-  relation onto the total space of the associated bundle.
+* {forward}`TauCeti.associatedBundleCore` applied to $`G`, $`P` and $`F`: the fibre bundle core
+  glued from the transition functions of $`P` acting on $`F`.
+* {forward}`TauCeti.AssociatedBundle` applied to $`G`, $`P` and $`F`: the associated bundle
+  $`P \times_G F`.
+* {forward}`TauCeti.AssociatedBundle.mk` applied to $`G`, $`p` and $`v`: the class $`[p, v]`.
+* {forward}`TauCeti.AssociatedBundle.orbitRel` applied to $`G`, $`P` and $`F`: the relation
+  $`(p \cdot g, v) \sim (p, g \cdot v)` on pairs of points of the total space of $`P` and of $`F`.
+* {forward}`TauCeti.AssociatedBundle.quotientHomeomorph` applied to $`G`, $`P` and $`F`: the
+  homeomorphism from the quotient by this relation onto the total space of the associated bundle.
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.trivializationAt_mk`: the charts of the associated bundle in terms of
-  the charts of `P`.
-* `TauCeti.AssociatedBundle.mk_smul` and `TauCeti.AssociatedBundle.mk_eq_mk_iff`: the classes are
-  the orbits of `(p, v) ↦ (p • g, g⁻¹ • v)`.
-* `TauCeti.AssociatedBundle.mk_bijective`: each point `p` of a fibre of `P` identifies `F` with
-  the fibre of the associated bundle.
-* `Continuous.totalSpaceMk_associatedBundleMk`: the class of a continuous family of pairs is
-  continuous.
-* `TauCeti.AssociatedBundle.isOpenQuotientMap_totalSpaceMk_mk`: `(p, v) ↦ [p, v]` is an open
-  quotient map.
+* {forward}`TauCeti.AssociatedBundle.trivializationAt_mk`: the charts of the associated bundle in
+  terms of the charts of $`P`.
+* {forward}`TauCeti.AssociatedBundle.mk_smul` and {forward}`TauCeti.AssociatedBundle.mk_eq_mk_iff`:
+  the classes are the orbits of $`(p, v) \mapsto (p \cdot g, g^{-1} \cdot v)`.
+* {forward}`TauCeti.AssociatedBundle.mk_bijective`: each point $`p` of a fibre of $`P` identifies
+  $`F` with the fibre of the associated bundle.
+* {forward}`Continuous.totalSpaceMk_associatedBundleMk`: the class of a continuous family of pairs
+  is continuous.
+* {forward}`TauCeti.AssociatedBundle.isOpenQuotientMap_totalSpaceMk_mk`: $`(p, v) \mapsto [p, v]` is
+  an open quotient map.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §10.7 (associated bundles, glued from the transition functions of the principal bundle and
-  identified with the quotient of `P × F`).
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
-  Chapter 4, §5 (the fibre bundle `P ×_G F` associated with a principal bundle).
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §8 (the bundle
+  identified with the quotient of $`P \times F`).
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
+  Chapter 4, §5 (the fibre bundle $`P \times_G F` associated with a principal bundle).
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §8 (the bundle
   associated with a coordinate bundle and a new fibre).
 -/
 
@@ -89,11 +96,12 @@ variable (G : Type*) {B : Type*} [TopologicalSpace B] [Group G] [TopologicalSpac
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P]
   (F : Type*) [TopologicalSpace F] [MulAction G F] [ContinuousSMul G F]
 
-/-- The fibre bundle core of the bundle associated with the principal bundle `P` and the action of
-`G` on `F`. Its charts are indexed by the points `b` of the base, the chart at `b` has the base set
-of `trivializationAt G P b`, and the transition from the chart at `b` to the chart at `b'` acts on
-`F` by the transition function `x ↦ (trivializationAt G P b).coordChange (trivializationAt G P b')
-x 1` of `P`. -/
+/-- The fibre bundle core of the bundle associated with the principal bundle {lean}`P` and the
+action of {lean}`G` on {lean}`F`. Its charts are indexed by the points $`b` of the base, the chart
+at $`b` has the base set of $`\operatorname{trivializationAt}(G, P, b)`, and the transition from the
+chart at $`b` to the chart at $`b'` acts on {lean}`F` by the transition function
+$`x \mapsto \operatorname{coordChange}(\operatorname{trivializationAt}(G, P, b), \operatorname{trivializationAt}(G, P, b'), x, 1)`
+of {lean}`P`. -/
 noncomputable def associatedBundleCore : FiberBundleCore B B F :=
   fiberBundleCoreOfGroupCocycle (fun b ↦ (trivializationAt G P b).baseSet)
     (fun b b' x ↦ (trivializationAt G P b).coordChange (trivializationAt G P b') x 1)
@@ -102,7 +110,8 @@ noncomputable def associatedBundleCore : FiberBundleCore B B F :=
     fun b b' ↦ ((trivializationAt G P b).continuousOn_coordChange (trivializationAt G P b')).comp
       (continuousOn_id.prodMk continuousOn_const) fun _ hx ↦ ⟨hx, mem_univ _⟩
 
-/-- The associated bundle core is glued from the transition functions of `P` acting on `F`. -/
+/-- The associated bundle core is glued from the transition functions of {lean}`P` acting on
+{lean}`F`. -/
 theorem associatedBundleCore_def :
     associatedBundleCore G P F =
       fiberBundleCoreOfGroupCocycle (fun b ↦ (trivializationAt G P b).baseSet)
@@ -116,32 +125,34 @@ theorem associatedBundleCore_def :
   (rfl)
 
 variable {G P F} in
-/-- The preferred chart of the associated bundle core at `b` is the chart of index `b`. -/
+/-- The preferred chart of the associated bundle core at {lean}`b` is the chart of index {lean}`b`.
+-/
 @[simp]
 theorem associatedBundleCore_indexAt (b : B) : (associatedBundleCore G P F).indexAt b = b := by
   rw [associatedBundleCore_def, fiberBundleCoreOfGroupCocycle_indexAt, id]
 
 variable {G P F} in
-/-- The chart of index `b` of the associated bundle core has the base set of
-`trivializationAt G P b`. -/
+/-- The chart of index {lean}`b` of the associated bundle core has the base set of
+{lean}`trivializationAt G P b`. -/
 @[simp]
 theorem associatedBundleCore_localTriv_baseSet (b : B) :
     ((associatedBundleCore G P F).localTriv b).baseSet = (trivializationAt G P b).baseSet := by
   rw [associatedBundleCore_def, fiberBundleCoreOfGroupCocycle_localTriv_baseSet]
 
 variable {G P F} in
-/-- The coordinate change of the associated bundle core from the chart of index `b` to the chart of
-index `b'` is the action of the transition function of `P`. -/
+/-- The coordinate change of the associated bundle core from the chart of index {lean}`b` to the
+chart of index {lean}`b'` is the action of the transition function of {lean}`P`. -/
 @[simp]
 theorem associatedBundleCore_coordChange (b b' x : B) (v : F) :
     (associatedBundleCore G P F).coordChange b b' x v =
       (trivializationAt G P b).coordChange (trivializationAt G P b') x 1 • v := by
   rw [associatedBundleCore_def, fiberBundleCoreOfGroupCocycle_coordChange]
 
-/-- The *associated bundle* `P ×_G F` of a principal `G`-bundle `P` and a left action of `G` on
-`F`: the fibre bundle with model fibre `F` glued from the transition functions of `P` acting on
-`F`. Its point over `b` with coordinate `v` in the chart at `b` is the class `[p, v]` of the point
-`p` of `P` with coordinate `1` in `trivializationAt G P b` (`TauCeti.AssociatedBundle.mk`). -/
+/-- The _associated bundle_ $`P \times_G F` of a principal {lean}`G`-bundle {lean}`P` and a left
+action of {lean}`G` on {lean}`F`: the fibre bundle with model fibre {lean}`F` glued from the
+transition functions of {lean}`P` acting on {lean}`F`. Its point over $`b` with coordinate $`v` in
+the chart at $`b` is the class $`[p, v]` of the point $`p` of {lean}`P` with coordinate $`1` in
+$`\operatorname{trivializationAt}(G, P, b)` ({forward}`TauCeti.AssociatedBundle.mk`). -/
 abbrev AssociatedBundle : B → Type _ :=
   (associatedBundleCore G P F).Fiber
 
@@ -155,15 +166,15 @@ theorem trivializationAt_eq_localTriv (b : B) :
   -- The preferred trivialization at `b` is, by definition, the chart of index `indexAt b`.
   congrArg (associatedBundleCore G P F).localTriv (associatedBundleCore_indexAt b)
 
-/-- The preferred trivialization of the associated bundle at `b` has the base set of the preferred
-trivialization of `P` at `b`. -/
+/-- The preferred trivialization of the associated bundle at {lean}`b` has the base set of the
+preferred trivialization of {lean}`P` at {lean}`b`. -/
 @[simp]
 theorem baseSet_trivializationAt (b : B) :
     (trivializationAt F (AssociatedBundle G P F) b).baseSet = (trivializationAt G P b).baseSet := by
   rw [trivializationAt_eq_localTriv, associatedBundleCore_localTriv_baseSet]
 
-/-- On overlaps of preferred charts, the coordinate change of the associated bundle acts on `F` by
-the transition function of `P`. -/
+/-- On overlaps of preferred charts, the coordinate change of the associated bundle acts on
+{lean}`F` by the transition function of {lean}`P`. -/
 theorem coordChange_trivializationAt {b b' x : B} (hb : x ∈ (trivializationAt G P b).baseSet)
     (hb' : x ∈ (trivializationAt G P b').baseSet) (v : F) :
     (trivializationAt F (AssociatedBundle G P F) b).coordChange
@@ -173,12 +184,13 @@ theorem coordChange_trivializationAt {b b' x : B} (hb : x ∈ (trivializationAt 
   exact fiberBundleCoreOfGroupCocycle_localTriv_coordChange _ _ _ _ _ _ _ _ b b' ⟨hb, hb'⟩ v
 
 variable (G) in
-/-- The class `[p, v]` in the associated bundle of a point `p` of the fibre of `P` over `b` and of
-`v : F`: the point over `b` with coordinate `(e p).2 • v` in the chart at `b`, where
-`e = trivializationAt G P b`. It satisfies `[p • g, v] = [p, g • v]`
-(`TauCeti.AssociatedBundle.mk_smul`), and in every chart its coordinate is given by the same
-formula (`TauCeti.AssociatedBundle.trivializationAt_mk`). The group `G` is explicit, since the
-fibres of `P` alone do not determine it. -/
+/-- The class $`[p, v]` in the associated bundle of a point {lean}`p` of the fibre of {lean}`P` over
+{lean}`b` and of $`v : F`: the point over {lean}`b` with coordinate $`(e(p))_2 \cdot v` in the chart
+at {lean}`b`, where $`e = \operatorname{trivializationAt}(G, P, b)`. It satisfies
+$`[p \cdot g, v] = [p, g \cdot v]` ({forward}`TauCeti.AssociatedBundle.mk_smul`), and in every chart
+its coordinate is given by the same formula
+({forward}`TauCeti.AssociatedBundle.trivializationAt_mk`). The group {lean}`G` is explicit, since
+the fibres of {lean}`P` alone do not determine it. -/
 noncomputable def mk {b : B} (p : P b) (v : F) : AssociatedBundle G P F b :=
   -- The fibre is a type synonym of `F`, so the action of `G` on `F` is supplied explicitly.
   @HSMul.hSMul G F F _ (trivializationAt G P b ⟨b, p⟩).2 v
@@ -187,9 +199,9 @@ noncomputable def mk {b : B} (p : P b) (v : F) : AssociatedBundle G P F b :=
 theorem mk_def {b : B} (p : P b) (v : F) :
     mk G p v = @HSMul.hSMul G F F _ (trivializationAt G P b ⟨b, p⟩).2 v := (rfl)
 
-/-- **The charts of the associated bundle.** In the preferred trivialization at `b'`, the class
-`[p, v]` over a point `b` of its base set has coordinate `(e p).2 • v`, where
-`e = trivializationAt G P b'`. -/
+/-- *The charts of the associated bundle.* In the preferred trivialization at {lean}`b'`, the class
+$`[p, v]` over a point {lean}`b` of its base set has coordinate $`(e(p))_2 \cdot v`, where
+$`e = \operatorname{trivializationAt}(G, P, b')`. -/
 theorem trivializationAt_mk {b' b : B} (hb : b ∈ (trivializationAt G P b').baseSet) (p : P b)
     (v : F) :
     trivializationAt F (AssociatedBundle G P F) b' ⟨b, mk G p v⟩ =
@@ -201,38 +213,41 @@ theorem trivializationAt_mk {b' b : B} (hb : b ∈ (trivializationAt G P b').bas
   rw [mk, smul_smul, ← (trivializationAt G P b).coordChange_eq_mul _ hb₀ hb]
   exact congrArg (· • v) ((trivializationAt G P b).coordChange_apply_snd _ (p := ⟨b, p⟩) hb₀)
 
-/-- The second coordinate of the class `[p, v]` in the preferred trivialization at `b'`. -/
+/-- The second coordinate of the class $`[p, v]` in the preferred trivialization at {lean}`b'`. -/
 theorem trivializationAt_mk_snd {b' b : B} (hb : b ∈ (trivializationAt G P b').baseSet) (p : P b)
     (v : F) :
     (trivializationAt F (AssociatedBundle G P F) b' ⟨b, mk G p v⟩).2 =
       (trivializationAt G P b' ⟨b, p⟩).2 • v := by
   rw [trivializationAt_mk hb]
 
-/-- In the preferred trivialization at `b'`, the class `[p, g⁻¹ • v]` has coordinate `v`, where
-`g` is the coordinate of `p` in the preferred trivialization of `P` at `b'`. -/
+/-- In the preferred trivialization at {lean}`b'`, the class $`[p, g^{-1} \cdot v]` has coordinate
+{lean}`v`, where $`g` is the coordinate of {lean}`p` in the preferred trivialization of {lean}`P` at
+{lean}`b'`. -/
 theorem trivializationAt_mk_inv_smul_snd {b' b : B}
     (hb : b ∈ (trivializationAt G P b').baseSet) (p : P b) (v : F) :
     (trivializationAt F (AssociatedBundle G P F) b'
         ⟨b, mk G p ((trivializationAt G P b' ⟨b, p⟩).2⁻¹ • v)⟩).2 = v := by
   rw [trivializationAt_mk_snd hb, smul_inv_smul]
 
-/-- In the preferred trivialization at `b'`, the class `[p, v]` has coordinate `v` when `p` is the
-point of `P` with coordinate `1` in the preferred trivialization of `P` at `b'`. -/
+/-- In the preferred trivialization at {lean}`b'`, the class $`[p, v]` has coordinate {lean}`v` when
+$`p` is the point of {lean}`P` with coordinate $`1` in the preferred trivialization of {lean}`P` at
+{lean}`b'`. -/
 theorem trivializationAt_mk_symm_one_snd [∀ b, Nonempty (P b)] {b' b : B}
     (hb : b ∈ (trivializationAt G P b').baseSet) (v : F) :
     (trivializationAt F (AssociatedBundle G P F) b'
         ⟨b, mk G ((trivializationAt G P b').symm b 1) v⟩).2 = v := by
   rw [trivializationAt_mk_snd hb, (trivializationAt G P b').apply_mk_symm hb, one_smul]
 
-/-- **The classes are the orbits of the action.** The classes of `(p • g, v)` and of
-`(p, g • v)` agree. -/
+/-- *The classes are the orbits of the action.* The classes of $`(p \cdot g, v)` and of
+$`(p, g \cdot v)` agree. -/
 @[simp]
 theorem mk_smul {b : B} (p : P b) (g : G) (v : F) : mk G (op g • p) v = mk G p (g • v) := by
   have hb := mem_baseSet_trivializationAt G P b
   rw [mk, mk, (trivializationAt G P b).snd_apply_smul hb, mul_smul]
 
-/-- Two classes over the same point agree exactly when the second components differ by the
-division map of the first ones: `[p, v] = [q, w]` if and only if `v = (division G p q) • w`. -/
+/-- Two classes over the same point agree exactly when the second components differ by the division
+map of the first ones: $`[p, v] = [q, w]` if and only if
+$`v = (\operatorname{division}(G, p, q)) \cdot w`. -/
 theorem mk_eq_mk_iff {b : B} {p q : P b} {v w : F} :
     mk G p v = mk G q w ↔ v = PrincipalBundle.division G p q • w := by
   have hb := mem_baseSet_trivializationAt G P b
@@ -240,8 +255,8 @@ theorem mk_eq_mk_iff {b : B} {p q : P b} {v w : F} :
   -- The left side is an equation in the fibre, a type synonym of `F`.
   exact Iff.rfl
 
-/-- The classes `[p, v]` with a fixed first component `p` exhaust the fibre exactly once: `p`
-identifies `F` with the fibre of the associated bundle over its base point. -/
+/-- The classes $`[p, v]` with a fixed first component {lean}`p` exhaust the fibre exactly once:
+{lean}`p` identifies {lean}`F` with the fibre of the associated bundle over its base point. -/
 theorem mk_bijective {b : B} (p : P b) :
     Function.Bijective (mk G p : F → AssociatedBundle G P F b) := by
   -- By definition, the map is the action of `(e p).2` on `F`, a bijection.
@@ -255,20 +270,21 @@ theorem exists_mk {b : B} (v : AssociatedBundle G P F b) :
   obtain ⟨w, hw⟩ := (mk_bijective (F := F) p).2 v
   exact ⟨p, w, hw⟩
 
-/-- When the model fibre `F` is nonempty, every fibre of the associated bundle is nonempty. -/
+/-- When the model fibre {lean}`F` is nonempty, every fibre of the associated bundle is nonempty. -/
 instance instNonempty [Nonempty F] (b : B) : Nonempty (AssociatedBundle G P F b) :=
   let ⟨v⟩ := ‹Nonempty F›
   ⟨mk G ((FiberBundle.homeomorphAt G P b).symm 1) v⟩
 
 /-! ### The quotient topology -/
 
-/-- The class of `(p • g, g⁻¹ • v)` is the class of `(p, v)`. -/
+/-- The class of $`(p \cdot g, g^{-1} \cdot v)` is the class of $`(p, v)`. -/
 theorem mk_smul_inv_smul {b : B} (p : P b) (g : G) (v : F) :
     mk G (op g • p) (g⁻¹ • v) = mk G p v := by
   rw [mk_smul, smul_inv_smul]
 
-/-- Two pairs of points of the total space of `P` and of `F` have the same class exactly when they
-differ by the action of an element `g` of `G`, acting by `(p, v) ↦ (p • g, g⁻¹ • v)`. -/
+/-- Two pairs of points of the total space of {lean}`P` and of {lean}`F` have the same class exactly
+when they differ by the action of an element $`g` of {lean}`G`, acting by
+$`(p, v) \mapsto (p \cdot g, g^{-1} \cdot v)`. -/
 theorem totalSpaceMk_mk_eq_iff {x y : TotalSpace G P × F} :
     (⟨x.1.proj, mk G x.1.snd x.2⟩ : TotalSpace F (AssociatedBundle G P F)) =
         ⟨y.1.proj, mk G y.1.snd y.2⟩ ↔
@@ -287,9 +303,9 @@ theorem totalSpaceMk_mk_eq_iff {x y : TotalSpace G P × F} :
     rw [eq_of_heq hq, mk_smul_inv_smul]
 
 variable (G P F) in
-/-- The relation on pairs of points of the total space of `P` and of `F` identifying `(p, v)` with
-`(p • g, g⁻¹ • v)` for every `g : G`. Its quotient is the associated bundle
-(`TauCeti.AssociatedBundle.quotientHomeomorph`). -/
+/-- The relation on pairs of points of the total space of {lean}`P` and of {lean}`F` identifying
+$`(p, v)` with $`(p \cdot g, g^{-1} \cdot v)` for every $`g : G`. Its quotient is the associated
+bundle ({forward}`TauCeti.AssociatedBundle.quotientHomeomorph`). -/
 def orbitRel : Setoid (TotalSpace G P × F) where
   r x y := ∃ g : G, y = (⟨x.1.proj, op g • x.1.snd⟩, g⁻¹ • x.2)
   -- By `totalSpaceMk_mk_eq_iff`, the relation says that the two pairs have the same class.
@@ -298,12 +314,13 @@ def orbitRel : Setoid (TotalSpace G P × F) where
   iseqv.trans h h' := totalSpaceMk_mk_eq_iff.1
     ((totalSpaceMk_mk_eq_iff.2 h).trans (totalSpaceMk_mk_eq_iff.2 h'))
 
-/-- Two pairs are related by `orbitRel` when they differ by the action of an element of `G`. -/
+/-- Two pairs are related by {name}`orbitRel` when they differ by the action of an element of
+{lean}`G`. -/
 theorem orbitRel_iff {x y : TotalSpace G P × F} :
     orbitRel G P F x y ↔ ∃ g : G, y = (⟨x.1.proj, op g • x.1.snd⟩, g⁻¹ • x.2) :=
   Iff.rfl
 
-/-- The orbit relation is the kernel of `(p, v) ↦ [p, v]`. -/
+/-- The orbit relation is the kernel of $`(p, v) \mapsto [p, v]`. -/
 theorem orbitRel_eq_ker :
     orbitRel G P F = Setoid.ker fun x : TotalSpace G P × F ↦
       (⟨x.1.proj, mk G x.1.snd x.2⟩ : TotalSpace F (AssociatedBundle G P F)) :=
@@ -324,9 +341,10 @@ variable {G B : Type*} [TopologicalSpace B] [Group G] [TopologicalSpace G]
   {X : Type*} [TopologicalSpace X] {f : X → B} {p : ∀ x, P (f x)} {v : X → F} {s : Set X}
   {x₀ : X}
 
-/-- **Classes depend continuously on the pair.** For a continuous family of points `⟨f x, p x⟩`
-of the total space of `P` and a continuous family `v x` of points of `F`, the classes
-`[p x, v x]` form a continuous family in the total space of the associated bundle. -/
+/-- *Classes depend continuously on the pair.* For a continuous family of points
+$`\langle f x, p x\rangle` of the total space of {lean}`P` and a continuous family $`v(x)` of points
+of {lean}`F`, the classes $`[p(x), v(x)]` form a continuous family in the total space of the
+associated bundle. -/
 theorem ContinuousWithinAt.totalSpaceMk_associatedBundleMk
     (hp : ContinuousWithinAt (fun x ↦ TotalSpace.mk' G (f x) (p x)) s x₀)
     (hv : ContinuousWithinAt v s x₀) :
@@ -371,15 +389,15 @@ namespace TauCeti.AssociatedBundle
 
 variable (G P F)
 
-/-- The map `(p, v) ↦ [p, v]` from pairs of points of the total space of `P` and of `F` to the
-total space of the associated bundle is continuous. -/
+/-- The map $`(p, v) \mapsto [p, v]` from pairs of points of the total space of {lean}`P` and of
+{lean}`F` to the total space of the associated bundle is continuous. -/
 theorem continuous_totalSpaceMk_mk :
     Continuous fun x : TotalSpace G P × F ↦
       (⟨x.1.proj, mk G x.1.snd x.2⟩ : TotalSpace F (AssociatedBundle G P F)) :=
   Continuous.totalSpaceMk_associatedBundleMk (f := fun x : TotalSpace G P × F ↦ x.1.proj)
     continuous_fst continuous_snd
 
-/-- The map `(p, v) ↦ [p, v]` is an open map. -/
+/-- The map $`(p, v) \mapsto [p, v]` is an open map. -/
 theorem isOpenMap_totalSpaceMk_mk :
     IsOpenMap fun x : TotalSpace G P × F ↦
       (⟨x.1.proj, mk G x.1.snd x.2⟩ : TotalSpace F (AssociatedBundle G P F)) := by
@@ -428,9 +446,9 @@ theorem isOpenMap_totalSpaceMk_mk :
   filter_upwards [(FiberBundle.continuous_proj F _).continuousAt.preimage_mem_nhds
     (e.open_baseSet.mem_nhds hb₀)] with y hy using hΦψ y hy
 
-/-- **The associated bundle is the quotient of `P × F`.** The map `(p, v) ↦ [p, v]` from pairs of
-points of the total space of `P` and of `F` onto the total space of the associated bundle is an
-open quotient map. -/
+/-- *The associated bundle is the quotient of $`P \times F`.* The map $`(p, v) \mapsto [p, v]` from
+pairs of points of the total space of {lean}`P` and of {lean}`F` onto the total space of the
+associated bundle is an open quotient map. -/
 theorem isOpenQuotientMap_totalSpaceMk_mk :
     IsOpenQuotientMap fun x : TotalSpace G P × F ↦
       (⟨x.1.proj, mk G x.1.snd x.2⟩ : TotalSpace F (AssociatedBundle G P F)) where
@@ -440,9 +458,9 @@ theorem isOpenQuotientMap_totalSpaceMk_mk :
   continuous := continuous_totalSpaceMk_mk G P F
   isOpenMap := isOpenMap_totalSpaceMk_mk G P F
 
-/-- The total space of the associated bundle is homeomorphic to the quotient of `P × F` by the
-orbit relation `(p, v) ∼ (p • g, g⁻¹ • v)`; the homeomorphism sends the class of `(p, v)` to
-`[p, v]` (`TauCeti.AssociatedBundle.quotientHomeomorph_mk`). -/
+/-- The total space of the associated bundle is homeomorphic to the quotient of $`P \times F` by the
+orbit relation $`(p, v) \sim (p \cdot g, g^{-1} \cdot v)`; the homeomorphism sends the class of
+$`(p, v)` to $`[p, v]` ({forward}`TauCeti.AssociatedBundle.quotientHomeomorph_mk`). -/
 noncomputable def quotientHomeomorph :
     Quotient (orbitRel G P F) ≃ₜ TotalSpace F (AssociatedBundle G P F) :=
   (Homeomorph.Quotient.congrRight (Setoid.ext_iff.1 orbitRel_eq_ker)).trans
@@ -451,7 +469,7 @@ noncomputable def quotientHomeomorph :
 
 variable {G P F}
 
-/-- The homeomorphism `quotientHomeomorph` sends the class of `(p, v)` to `[p, v]`. -/
+/-- The homeomorphism {name}`quotientHomeomorph` sends the class of $`(p, v)` to $`[p, v]`. -/
 @[simp]
 theorem quotientHomeomorph_mk (x : TotalSpace G P × F) :
     quotientHomeomorph G P F (Quotient.mk _ x) = ⟨x.1.proj, mk G x.1.snd x.2⟩ :=

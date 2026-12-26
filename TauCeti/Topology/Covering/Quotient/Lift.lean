@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Subgroup.Actions
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Covering.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifts between subgroup orbit coverings
 
@@ -17,12 +19,18 @@ projection is a covering is exactly the set of ambient group elements acting
 trivially downstairs. This identifies conjugated subgroups and the ambiguity of
 lifts between orbit spaces.
 
-The comparison at one fibre followed by uniqueness of covering lifts adapts the
-arguments in `Geometry/Surfaces/Hyperbolic/OriginalMulticutTransportedFrames.lean`
-and `Geometry/Fuchsian/Signature/ActualOrbifoldRigidity.lean`, under
-`LowDimensionalTopology/`, from
+The comparison at one fibre followed by uniqueness of covering lifts adapts the arguments in
+[Geometry/Surfaces/Hyperbolic/OriginalMulticutTransportedFrames.lean][OMTFrames]
+and [Geometry/Fuchsian/Signature/ActualOrbifoldRigidity.lean][ActualOrbifoldRigidity], under
+[LowDimensionalTopology/](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/tree/87c21bb4fc1850e4008020b21dc35b8d2e913655/LowDimensionalTopology),
+from
 [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology),
-revision `87c21bb4fc1850e4008020b21dc35b8d2e913655` (Apache 2.0).
+revision [87c21bb4fc1850e4008020b21dc35b8d2e913655][leanlowdimensionaltopology-87c21bb] (Apache
+2.0).
+
+[OMTFrames]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/87c21bb4fc1850e4008020b21dc35b8d2e913655/LowDimensionalTopology/Geometry/Surfaces/Hyperbolic/OriginalMulticutTransportedFrames.lean
+[ActualOrbifoldRigidity]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/87c21bb4fc1850e4008020b21dc35b8d2e913655/LowDimensionalTopology/Geometry/Fuchsian/Signature/ActualOrbifoldRigidity.lean
+[leanlowdimensionaltopology-87c21bb]: https://github.com/shuxuezhuyi/lean-low-dimensional-topology/tree/87c21bb4fc1850e4008020b21dc35b8d2e913655
 -/
 
 public section

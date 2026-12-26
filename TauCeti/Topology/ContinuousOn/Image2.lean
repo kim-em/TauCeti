@@ -9,11 +9,13 @@ public import Mathlib.Data.Set.NAry
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Connected.Basic
 
+set_option doc.verso true
+
 /-!
 # Binary images under continuous maps
 
 A binary map continuous on a product preserves compactness and connectedness of the factors.
-These forms apply directly to set-valued operations expressed using `Set.image2`, including
+These forms apply directly to set-valued operations expressed using {name}`Set.image2`, including
 operations that are continuous only on the sets in question.
 -/
 

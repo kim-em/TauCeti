@@ -15,81 +15,87 @@ import Mathlib.Analysis.Convex.PathConnected
 import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.On
 import TauCeti.Topology.ContinuousMap.CompactConvergence.Postcomp
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from the circle into a simply connected space are null-homotopic
 
-A continuous map `f : AddCircle p → X` (with `0 < p`) is read as the based loop
-`t ↦ f (t * p)` on the unit interval. When `X` is simply connected this loop is homotopic to the
-constant loop relative to its endpoints, and such a homotopy descends along the quotient map
-`I × I → I × AddCircle p`, `(s, t) ↦ (s, t * p)` (built from `AddCircle.ofUnitInterval`),
-because it is constant on the two ends `t = 0` and `t = 1`, which are the only points
-identified. The descended map is a free null-homotopy of `f`
-(`ContinuousMap.nullhomotopic_addCircle_of_simplyConnectedSpace`).
+A continuous map $`f : \operatorname{AddCircle}(p) \to X` (with $`0 < p`) is read as the based loop
+$`t \mapsto f(t \cdot p)` on the unit interval. When $`X` is simply connected this loop is homotopic
+to the constant loop relative to its endpoints, and such a homotopy descends along the quotient map
+$`I \times I \to I \times \operatorname{AddCircle}(p)`, $`(s, t) \mapsto (s, t \cdot p)` (built from
+{name}`AddCircle.ofUnitInterval`), because it is constant on the two ends $`t = 0` and $`t = 1`,
+which are the only points identified. The descended map is a free null-homotopy of $`f`
+({forward}`ContinuousMap.nullhomotopic_addCircle_of_simplyConnectedSpace`).
 
-The same descent shows more generally that `f` is null-homotopic exactly when its based loop is
-homotopic to the constant loop (`ContinuousMap.nullhomotopic_iff_homotopic_refl`); for the
-converse, a free null-homotopy of `f` collapses every loop in the circle, in particular the loop
-`t ↦ t * p`. This translates statements about free loops into statements about based loops, to
-which the path-homotopy machinery applies.
+The same descent shows more generally that $`f` is null-homotopic exactly when its based loop is
+homotopic to the constant loop ({forward}`ContinuousMap.nullhomotopic_iff_homotopic_refl`); for the
+converse, a free null-homotopy of $`f` collapses every loop in the circle, in particular the loop
+$`t \mapsto t \cdot p`. This translates statements about free loops into statements about based
+loops, to which the path-homotopy machinery applies.
 
-Mathlib's `SimplyConnectedSpace` is phrased with based paths; this file supplies its consequence
-for free loops parametrised by the circle, which is how circles are compared in conditions such as
-simple connectivity at infinity.
+Mathlib's {name}`SimplyConnectedSpace` is phrased with based paths; this file supplies its
+consequence for free loops parametrised by the circle, which is how circles are compared in
+conditions such as simple connectivity at infinity.
 
-After rotating the circle, a continuous `p`-periodic curve `γ : ℝ → X` is contractible, as a map
-`ℝ ⧸ pℤ → X`, exactly when the loop it traces over a period `[s, s + p]` (`Function.Periodic.loop`)
-is null-homotopic (`Function.Periodic.exists_nullhomotopic_iff_loop_homotopic_refl`). Since that
-loop only changes by a reparametrization, contractibility of a periodic curve survives a monotone
-change of time that carries one period onto another
-(`Function.Periodic.exists_nullhomotopic_comp_iff`).
+After rotating the circle, a continuous $`p`-periodic curve $`\gamma : \mathbb{R} \to X` is
+contractible, as a map $`\mathbb{R} / p\mathbb{Z} \to X`, exactly when the loop it traces over a
+period $`[s, s + p]` ({forward}`Function.Periodic.loop`) is null-homotopic
+({forward}`Function.Periodic.exists_nullhomotopic_iff_loop_homotopic_refl`). Since that loop only
+changes by a reparametrization, contractibility of a periodic curve survives a monotone change of
+time that carries one period onto another
+({forward}`Function.Periodic.exists_nullhomotopic_comp_iff`).
 
-Running a periodic curve over `n` periods traces the `n`-th power of its loop over one period in
-the fundamental group (`Function.Periodic.fromPath_mk_loop_nsmul`): the loop over `n + 1` periods is
-a reparametrization of the loop over `n` periods followed by the loop over one more period
-(`Function.Periodic.loop_nsmul_succ_homotopic_trans`).
+Running a periodic curve over $`n` periods traces the $`n`-th power of its loop over one period in
+the fundamental group ({forward}`Function.Periodic.fromPath_mk_loop_nsmul`): the loop over $`n + 1`
+periods is a reparametrization of the loop over $`n` periods followed by the loop over one more
+period ({forward}`Function.Periodic.loop_nsmul_succ_homotopic_trans`).
 
 Null-homotopy of a loop does not depend on its constant speed: a null-homotopic loop
-`g : AddCircle T → X`, run at speed `a ≠ 0` (backwards when `a < 0`), is the null-homotopic loop
-`t ↦ g (t * a)` on `AddCircle (T / |a|)` (`ContinuousMap.Nullhomotopic.exists_addCircle_comp_mul`).
+$`g : \operatorname{AddCircle}(T) \to X`, run at speed $`a \ne 0` (backwards when $`a < 0`), is the
+null-homotopic loop $`t \mapsto g(t \cdot a)` on {forward_lean}`AddCircle ((T : ℝ) / |(a : ℝ)|)`
+({forward}`ContinuousMap.Nullhomotopic.exists_addCircle_comp_mul`).
 
 In the other direction, the circle with one point removed contracts in the circle: lifting its
-points to the open interval of length `p` above it, they move linearly to its midpoint
-(`AddCircle.nullhomotopic_subtypeVal_compl_singleton`). So any subset of a torus on which every
-coordinate avoids a point of its circle has nullhomotopic inclusion.
+points to the open interval of length $`p` above it, they move linearly to its midpoint
+({forward}`AddCircle.nullhomotopic_subtypeVal_compl_singleton`). So any subset of a torus on which
+every coordinate avoids a point of its circle has nullhomotopic inclusion.
 
-Through the winding number (`AddCircle.windingNumber`), the loop `t ↦ n • (t * p) + x` that winds
-`n` times around the circle is homotopic to the constant loop only for `n = 0`
-(`AddCircle.zsmulLoop_homotopic_refl_iff`).
+Through the winding number ({name}`AddCircle.windingNumber`), the loop
+$`t \mapsto n \cdot (t \cdot p) + x` that winds $`n` times around the circle is homotopic to the
+constant loop only for $`n = 0` ({forward}`AddCircle.zsmulLoop_homotopic_refl_iff`).
 
 ## Main declarations
 
-* `ContinuousMap.toLoop`: a continuous map `f : C(AddCircle p, X)` read as a based loop at `f 0`
-  via `AddCircle.ofUnitInterval p`.
-* `ContinuousMap.nullhomotopic_iff_homotopic_refl`: a map from a circle `AddCircle p` with
-  `0 < p` is null-homotopic exactly when its based loop `t ↦ f (t * p)` is homotopic to the
-  constant loop.
-* `ContinuousMap.nullhomotopic_addCircle_of_simplyConnectedSpace`: every continuous map from a
-  circle `AddCircle p` with `0 < p` into a simply connected space is null-homotopic.
-* `Function.Periodic.loop`: the loop traced by a continuous periodic curve over one period.
-* `Function.Periodic.fromPath_mk_loop_nsmul`: the loop of a periodic curve over `n` periods is the
-  `n`-th power of its loop over one period.
-* `Function.Periodic.exists_nullhomotopic_iff_loop_homotopic_refl`: a continuous periodic curve is
-  contractible exactly when its loop over a period is null-homotopic.
-* `Function.Periodic.exists_nullhomotopic_comp_iff`: contractibility of a periodic curve is
+* {forward}`ContinuousMap.toLoop`: a continuous map $`f : C(\operatorname{AddCircle}(p), X)` read as
+  a based loop at $`f(0)` via {forward_lean}`AddCircle.ofUnitInterval p`.
+* {forward}`ContinuousMap.nullhomotopic_iff_homotopic_refl`: a map from a circle
+  {forward_lean}`AddCircle (p : ℝ)` with $`0 < p` is null-homotopic exactly when its based loop
+  $`t \mapsto f(t \cdot p)` is homotopic to the constant loop.
+* {forward}`ContinuousMap.nullhomotopic_addCircle_of_simplyConnectedSpace`: every continuous map
+  from a circle {forward_lean}`AddCircle (p : ℝ)` with $`0 < p` into a simply connected space is
+  null-homotopic.
+* {forward}`Function.Periodic.loop`: the loop traced by a continuous periodic curve over one period.
+* {forward}`Function.Periodic.fromPath_mk_loop_nsmul`: the loop of a periodic curve over $`n`
+  periods is the $`n`-th power of its loop over one period.
+* {forward}`Function.Periodic.exists_nullhomotopic_iff_loop_homotopic_refl`: a continuous periodic
+  curve is contractible exactly when its loop over a period is null-homotopic.
+* {forward}`Function.Periodic.exists_nullhomotopic_comp_iff`: contractibility of a periodic curve is
   unchanged by a monotone change of time.
-* `ContinuousMap.Nullhomotopic.exists_addCircle_comp_mul`: a null-homotopic loop run at constant
-  nonzero speed is null-homotopic.
-* `IsPathConnected.exists_nullhomotopic_addCircle_of_periodic`: in a continuous family of
-  `T`-periodic curves indexed by a path-connected set, if one curve is contractible as a map from
-  `AddCircle T`, then every curve in the family is.
-* `Function.Periodic.exists_nullhomotopic_addCircle_of_tendstoUniformly` and
-  `Function.Periodic.exists_nullhomotopic_addCircle_of_tendstoUniformly_Ioi`: uniform limits
-  (through an inducing map) of contractible periodic curves are contractible.
-* `AddCircle.nullhomotopic_subtypeVal_compl_singleton`: the circle with a point removed contracts
-  in the circle.
-* `AddCircle.zsmulLoop_homotopic_refl_iff`: the loop winding `n` times around the circle is
-  homotopic to the constant loop exactly when `n = 0`.
+* {forward}`ContinuousMap.Nullhomotopic.exists_addCircle_comp_mul`: a null-homotopic loop run at
+  constant nonzero speed is null-homotopic.
+* {forward}`IsPathConnected.exists_nullhomotopic_addCircle_of_periodic`: in a continuous family of
+  $`T`-periodic curves indexed by a path-connected set, if one curve is contractible as a map from
+  {forward_lean}`AddCircle (T : ℝ)`, then every curve in the family is.
+* {forward}`Function.Periodic.exists_nullhomotopic_addCircle_of_tendstoUniformly` and
+  {forward}`Function.Periodic.exists_nullhomotopic_addCircle_of_tendstoUniformly_Ioi`: uniform
+  limits (through an inducing map) of contractible periodic curves are contractible.
+* {forward}`AddCircle.nullhomotopic_subtypeVal_compl_singleton`: the circle with a point removed
+  contracts in the circle.
+* {forward}`AddCircle.zsmulLoop_homotopic_refl_iff`: the loop winding $`n` times around the circle
+  is homotopic to the constant loop exactly when $`n = 0`.
 -/
 
 public section
@@ -103,23 +109,24 @@ namespace ContinuousMap
 
 variable {p : ℝ} {X : Type*} [TopologicalSpace X]
 
-/-- A continuous map from the circle `AddCircle p` read as a based loop at `f 0` via
-`AddCircle.ofUnitInterval p`. -/
+/-- A continuous map from the circle {lean}`AddCircle p` read as a based loop at {lean}`f 0` via
+{lean}`AddCircle.ofUnitInterval p`. -/
 def toLoop (f : C(AddCircle p, X)) : Path (f 0) (f 0) where
   toContinuousMap := f.comp (AddCircle.ofUnitInterval p)
   source' := by simp
   target' := by simp [AddCircle.coe_period]
 
-/-- Evaluation of `f.toLoop` at `t ∈ [0, 1]`. -/
+/-- Evaluation of {lean}`f.toLoop` at $`t \in [0, 1]`. -/
 @[simp]
 theorem toLoop_apply (f : C(AddCircle p, X)) (t : I) :
     f.toLoop t = f (((t : ℝ) * p : ℝ) : AddCircle p) := by
   simp [toLoop]
 
-/-- **A circle map is null-homotopic exactly when its based loop is.** Let `γ` be the based loop
-`t ↦ f (t * p)` of `f : AddCircle p → X`, `0 < p`. A homotopy of `γ` to the constant loop relative
-to its endpoints descends to a free null-homotopy of `f`; conversely, a free null-homotopy of `f`
-collapses the loop `t ↦ t * p` of the circle, and with it `γ`. -/
+/-- *A circle map is null-homotopic exactly when its based loop is.* Let {lean}`γ` be the based loop
+$`t \mapsto f(t \cdot p)` of {lean}`f : AddCircle p → X`, $`0 < p`. A homotopy of {lean}`γ` to the
+constant loop relative to its endpoints descends to a free null-homotopy of {lean}`f`; conversely, a
+free null-homotopy of {lean}`f` collapses the loop $`t \mapsto t \cdot p` of the circle, and with it
+{lean}`γ`. -/
 theorem nullhomotopic_iff_homotopic_refl [Fact (0 < p)] (f : C(AddCircle p, X)) {x : X}
     (γ : Path x x) (hγ : ∀ t : I, γ t = f (AddCircle.ofUnitInterval p t)) :
     f.Nullhomotopic ↔ γ.Homotopic (Path.refl x) := by
@@ -152,15 +159,15 @@ theorem nullhomotopic_iff_homotopic_refl [Fact (0 < p)] (f : C(AddCircle p, X)) 
   · exact (hG 0 t).trans ((F.apply_zero t).trans (hγ t))
   · exact (hG 1 t).trans (F.apply_one t)
 
-/-- **Every map from a circle into a simply connected space is null-homotopic.** -/
+/-- *Every map from a circle into a simply connected space is null-homotopic.* -/
 theorem nullhomotopic_addCircle_of_simplyConnectedSpace [Fact (0 < p)] [SimplyConnectedSpace X]
     (f : C(AddCircle p, X)) : f.Nullhomotopic :=
   (f.nullhomotopic_iff_homotopic_refl (toLoop f) fun _ ↦ rfl).2
     (SimplyConnectedSpace.paths_homotopic _ _)
 
-/-- **Constant-speed reparametrization of a null-homotopic loop.** If the loop
-`g : AddCircle T → X` is null-homotopic and `a ≠ 0`, then `t ↦ g (t * a)`, a loop of period
-`T / |a|` run backwards when `a < 0`, is null-homotopic. -/
+/-- *Constant-speed reparametrization of a null-homotopic loop.* If the loop
+{lean}`g : AddCircle T → X` is null-homotopic and $`a \ne 0`, then $`t \mapsto g(t \cdot a)`, a loop
+of period $`T / |a|` run backwards when $`a < 0`, is null-homotopic. -/
 theorem Nullhomotopic.exists_addCircle_comp_mul {T a : ℝ} (hT : T ≠ 0) (ha : a ≠ 0)
     {g : C(AddCircle T, X)} (hg : g.Nullhomotopic) :
     ∃ g' : C(AddCircle (T / |a|), X), g'.Nullhomotopic ∧
@@ -188,8 +195,8 @@ namespace Function.Periodic
 
 variable {p : ℝ} {X : Type*} [TopologicalSpace X] {γ : ℝ → X}
 
-/-- The loop at `γ s` traced by a continuous `p`-periodic curve `γ` over the period `[s, s + p]`:
-`t ↦ γ (s + t * p)` on the unit interval. -/
+/-- The loop at {lean}`γ s` traced by a continuous {lean}`p`-periodic curve {lean}`γ` over the
+period $`[s, s + p]`: {lean}`fun t : I => γ (s + t * p)` on the unit interval. -/
 def loop (hp : Periodic γ p) (hγ : Continuous γ) (s : ℝ) : Path (γ s) (γ s) where
   toFun t := γ (s + t * p)
   continuous_toFun := by fun_prop
@@ -201,9 +208,9 @@ theorem loop_apply (hp : Periodic γ p) (hγ : Continuous γ) (s : ℝ) (t : I) 
     hp.loop hγ s t = γ (s + t * p) :=
   (rfl)
 
-/-- The loop traced by a periodic curve over `n + 1` periods is homotopic to its loop over `n`
-periods followed by its loop over one period: it is a reparametrization of that concatenation,
-which runs the first `n` periods on the first half of the unit interval. -/
+/-- The loop traced by a periodic curve over $`n + 1` periods is homotopic to its loop over
+{lean}`n` periods followed by its loop over one period: it is a reparametrization of that
+concatenation, which runs the first {lean}`n` periods on the first half of the unit interval. -/
 theorem loop_nsmul_succ_homotopic_trans (hp : Periodic γ p) (hγ : Continuous γ) (s : ℝ) (n : ℕ) :
     ((hp.nsmul (n + 1)).loop hγ s).Homotopic (((hp.nsmul n).loop hγ s).trans (hp.loop hγ s)) := by
   -- The reparametrization `g` runs `[0, 1 / 2]` onto `[0, n / (n + 1)]` and `[1 / 2, 1]` onto
@@ -250,9 +257,10 @@ theorem loop_nsmul_succ_homotopic_trans (hp : Periodic γ p) (hγ : Continuous �
       ring
   exact heq ▸ ⟨Path.Homotopy.reparam _ f hf hf₀ hf₁⟩
 
-/-- **The loop over `n` periods is the `n`-th power of the loop over one period.** For a continuous
-`p`-periodic curve `γ`, the loop `t ↦ γ (s + t * n p)` that it traces over `n` periods is, in the
-fundamental group at `γ s`, the `n`-th power of the loop `t ↦ γ (s + t * p)` over one period. -/
+/-- *The loop over {lean}`n` periods is the {lean}`n`-th power of the loop over one period.* For a
+continuous {lean}`p`-periodic curve {lean}`γ`, the loop $`t \mapsto \gamma(s + t \cdot n p)` that it
+traces over {lean}`n` periods is, in the fundamental group at {lean}`γ s`, the {lean}`n`-th power of
+the loop {lean}`fun t : I => γ (s + t * p)` over one period. -/
 theorem fromPath_mk_loop_nsmul (hp : Periodic γ p) (hγ : Continuous γ) (s : ℝ) (n : ℕ) :
     FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk ((hp.nsmul n).loop hγ s)) =
       FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (hp.loop hγ s)) ^ n := by
@@ -266,10 +274,10 @@ theorem fromPath_mk_loop_nsmul (hp : Periodic γ p) (hγ : Continuous γ) (s : �
     rw [Path.Homotopic.Quotient.eq.2 (loop_nsmul_succ_homotopic_trans hp hγ s n),
       Path.Homotopic.Quotient.mk_trans, pow_succ', ← ih, FundamentalGroup.mul_def]
 
-/-- **A periodic curve is contractible exactly when its loop over a period is.** For `0 < p`, the
-map `ℝ ⧸ pℤ → X` induced by a continuous `p`-periodic curve `γ` is null-homotopic exactly when
-the loop traced by `γ` over the period `[s, s + p]` is null-homotopic relative to its endpoints,
-for any initial time `s`. -/
+/-- *A periodic curve is contractible exactly when its loop over a period is.* For $`0 < p`, the map
+$`\mathbb{R} / p\mathbb{Z} \to X` induced by a continuous {lean}`p`-periodic curve {lean}`γ` is
+null-homotopic exactly when the loop traced by {lean}`γ` over the period $`[s, s + p]` is
+null-homotopic relative to its endpoints, for any initial time {lean}`s`. -/
 theorem exists_nullhomotopic_iff_loop_homotopic_refl [Fact (0 < p)] (hp : Periodic γ p)
     (hγ : Continuous γ) (s : ℝ) :
     (∃ g : C(AddCircle p, X), g.Nullhomotopic ∧ ∀ t : ℝ, g t = γ t) ↔
@@ -297,11 +305,12 @@ theorem exists_nullhomotopic_iff_loop_homotopic_refl [Fact (0 < p)] (hp : Period
     have hgγ (t : ℝ) : g t = γ t := hp.lift_coe t
     exact ⟨g, hrot g ((key g hgγ).2 h), hgγ⟩
 
-/-- **Contractibility does not depend on a monotone change of time.** Let `γ` be a continuous
-`p`-periodic curve, `0 < p`, and let `ψ` be continuous, monotone on `[0, T]`, with `ψ 0 = 0` and
-`ψ T = p`, such that `γ ∘ ψ` is `T`-periodic, `0 < T`. Then `γ ∘ ψ` is contractible as a map
-`ℝ ⧸ Tℤ → X` exactly when `γ` is contractible as a map `ℝ ⧸ pℤ → X`: over one period, the loop
-of `γ ∘ ψ` is a reparametrization of the loop of `γ`. -/
+/-- *Contractibility does not depend on a monotone change of time.* Let {lean}`γ` be a continuous
+{lean}`p`-periodic curve, $`0 < p`, and let {lean}`ψ` be continuous, monotone on $`[0, T]`, with
+{lean}`ψ 0 = 0` and {lean}`ψ T = p`, such that $`\gamma \circ \psi` is {lean}`T`-periodic, $`0 < T`.
+Then $`\gamma \circ \psi` is contractible as a map $`\mathbb{R} / T\mathbb{Z} \to X` exactly when
+{lean}`γ` is contractible as a map $`\mathbb{R} / p\mathbb{Z} \to X`: over one period, the loop of
+$`\gamma \circ \psi` is a reparametrization of the loop of {lean}`γ`. -/
 theorem exists_nullhomotopic_comp_iff [Fact (0 < p)] (hp : Periodic γ p) (hγ : Continuous γ)
     {ψ : ℝ → ℝ} (hψ : Continuous ψ) {T : ℝ} [Fact (0 < T)] (hψm : MonotoneOn ψ (Icc 0 T))
     (hψ0 : ψ 0 = 0) (hψT : ψ T = p) (hT : Periodic (γ ∘ ψ) T) :
@@ -337,11 +346,11 @@ theorem exists_nullhomotopic_comp_iff [Fact (0 < p)] (hp : Periodic γ p) (hγ :
 
 end Function.Periodic
 
-/-- **Null-homotopy of periodic curves propagates along a path-connected parameter set.** Let `U`
-be a path-connected subset of `Y`, and let `u : Y × ℝ → X` be continuous on `U × ℝ` such that
-`t ↦ u (y, t)` is `T`-periodic for every `y ∈ U`. If at some `y₀ ∈ U` the circle map induced by
-`t ↦ u (y₀, t)` is null-homotopic, then so is the circle map induced by `t ↦ u (y, t)` for every
-`y ∈ U`. -/
+/-- *Null-homotopy of periodic curves propagates along a path-connected parameter set.* Let
+{lean}`U` be a path-connected subset of {lean}`Y`, and let $`u : Y \times \mathbb{R} \to X` be
+continuous on $`U \times \mathbb{R}` such that $`t \mapsto u (y, t)` is {lean}`T`-periodic for every
+$`y \in U`. If at some $`y_0 \in U` the circle map induced by $`t \mapsto u (y_0, t)` is
+null-homotopic, then so is the circle map induced by $`t \mapsto u (y, t)` for every $`y \in U`. -/
 theorem IsPathConnected.exists_nullhomotopic_addCircle_of_periodic {Y X : Type*}
     [TopologicalSpace Y] [TopologicalSpace X] {U : Set Y} (hU : IsPathConnected U)
     {u : Y × ℝ → X} (hu : ContinuousOn u (U ×ˢ univ)) {T : ℝ}
@@ -373,12 +382,13 @@ theorem IsPathConnected.exists_nullhomotopic_addCircle_of_periodic {Y X : Type*}
 
 namespace Function.Periodic
 
-/-- **Uniform limits of contractible periodic curves are contractible.** Let `X` be locally
-path-connected and semilocally simply connected, and let `e : X → F` restrict to a topological
-inducing map on `K ⊆ X` into a uniform space `F`. If `γ` is a continuous `T`-periodic curve
-(`0 < T`) in `K`, eventually along `l` each `u i` is a continuous `T`-periodic curve in `K` with
-`e ∘ u i → e ∘ γ` uniformly, and frequently the circle map of `u i` is null-homotopic, then the
-circle map of `γ` is null-homotopic. -/
+/-- *Uniform limits of contractible periodic curves are contractible.* Let {lean}`X` be locally
+path-connected and semilocally simply connected, and let $`e : X \to F` restrict to a topological
+inducing map on $`K \subseteq X` into a uniform space {lean}`F`. If {lean}`γ` is a continuous
+{lean}`T`-periodic curve ($`0 < T`) in {lean}`K`, eventually along {lean}`l` each $`u(i)` is a
+continuous {lean}`T`-periodic curve in {lean}`K` with $`e \circ u i \to e \circ \gamma` uniformly,
+and frequently the circle map of $`u(i)` is null-homotopic, then the circle map of {lean}`γ` is
+null-homotopic. -/
 theorem exists_nullhomotopic_addCircle_of_tendstoUniformly {T : ℝ} {X ι F : Type*}
     [TopologicalSpace X] [LocallyPathConnectedSpace X] [TauCeti.SemilocallySimplyConnectedSpace X]
     {l : Filter ι} [UniformSpace F] {K : Set X} {e : X → F} {γ : ℝ → X}
@@ -433,12 +443,14 @@ theorem exists_nullhomotopic_addCircle_of_tendstoUniformly {T : ℝ} {X ι F : T
   exact ⟨gγ, (gγ.nullhomotopic_iff_homotopic_refl (loopOf fγ) fun τ ↦ by
     simp [loopOf, fγ, kγ, inclK, AddCircle.ofUnitInterval_apply, hgγ]).2 hfγ_mem, hgγ⟩
 
-/-- **Uniform slice limits along a half-cylinder with a contractible slice are contractible.** Let
-`X` be locally path-connected and semilocally simply connected, and let `u : ℝ × ℝ → X` be
-continuous on `(a, ∞) × ℝ`, with `T`-periodic slices (`0 < T`) in a compact set `K` on which a
-continuous map `e : X → F` into a Hausdorff uniform space is injective. If some slice `s > a` is
-contractible on `AddCircle T`, then any continuous `T`-periodic curve `γ` in `K` with
-`e ∘ u(φ i, ·) → e ∘ γ` uniformly along a nontrivial `l` (`φ i > a` eventually) is contractible. -/
+/-- *Uniform slice limits along a half-cylinder with a contractible slice are contractible.* Let
+{lean}`X` be locally path-connected and semilocally simply connected, and let
+$`u : \mathbb{R} \times \mathbb{R} \to X` be continuous on $`(a, \infty) \times \mathbb{R}`, with
+{lean}`T`-periodic slices ($`0 < T`) in a compact set {lean}`K` on which a continuous map
+$`e : X \to F` into a Hausdorff uniform space is injective. If some slice $`s > a` is contractible
+on {lean}`AddCircle T`, then any continuous {lean}`T`-periodic curve {lean}`γ` in {lean}`K` with
+$`e \circ u(\varphi i, \cdot) \to e \circ \gamma` uniformly along a nontrivial {lean}`l`
+($`\varphi i > a` eventually) is contractible. -/
 theorem exists_nullhomotopic_addCircle_of_tendstoUniformly_Ioi {T : ℝ} {X ι F : Type*}
     [TopologicalSpace X] [LocallyPathConnectedSpace X] [TauCeti.SemilocallySimplyConnectedSpace X]
     {l : Filter ι} [l.NeBot] [UniformSpace F] [T2Space F] {K : Set X} {e : X → F} {γ : ℝ → X}
@@ -466,9 +478,9 @@ namespace AddCircle
 
 variable {p : ℝ} [Fact (0 < p)]
 
-/-- **The circle with a point removed contracts in the circle.** The inclusion of the complement
-of a point `c` of `AddCircle p` is nullhomotopic: lifting to the interval `(a, a + p)` above it,
-where `a` represents `c`, the points move linearly to the midpoint of that interval. -/
+/-- *The circle with a point removed contracts in the circle.* The inclusion of the complement of a
+point {lean}`c` of {lean}`AddCircle p` is nullhomotopic: lifting to the interval $`(a, a + p)` above
+it, where $`a` represents {lean}`c`, the points move linearly to the midpoint of that interval. -/
 theorem nullhomotopic_subtypeVal_compl_singleton (c : AddCircle p) :
     (ContinuousMap.subtypeVal ({c}ᶜ : Set (AddCircle p))).Nullhomotopic := by
   obtain ⟨a, rfl⟩ := QuotientAddGroup.mk_surjective c
@@ -485,14 +497,14 @@ theorem nullhomotopic_subtypeVal_compl_singleton (c : AddCircle p) :
     map_zero_left := fun x ↦ by simp
     map_one_left := fun x ↦ by simp }⟩⟩
 
-/-- The trivial class of `π₁(AddCircle p, x)` has winding number `0`. -/
+/-- The trivial class of $`\pi_1(\operatorname{AddCircle}(p), x)` has winding number $`0`. -/
 @[simp]
 theorem windingNumber_one (x : AddCircle p) :
     windingNumber (1 : FundamentalGroup (AddCircle p) x) = 0 := by
   rw [windingNumber, map_one, toAdd_one]
 
-/-- The loop `t ↦ n • (t * p) + x`, which winds `n` times around the circle, is homotopic to the
-constant loop exactly when `n = 0`: its winding number is `n`. -/
+/-- The loop $`t \mapsto n \cdot (t \cdot p) + x`, which winds {lean}`n` times around the circle, is
+homotopic to the constant loop exactly when $`n = 0`: its winding number is {lean}`n`. -/
 theorem zsmulLoop_homotopic_refl_iff (x : ℝ) (n : ℤ) :
     (zsmulLoop p x n).Homotopic (Path.refl _) ↔ n = 0 := by
   refine ⟨fun h ↦ ?_, ?_⟩

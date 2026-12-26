@@ -10,6 +10,9 @@ public import TauCeti.Topology.Homotopy.Isotopy.Basic
 public import TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup
 
 import TauCeti.Topology.Homotopy.AmbientIsotopyConj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of ambient isotopy classes of homeomorphisms
@@ -17,15 +20,16 @@ import TauCeti.Topology.Homotopy.AmbientIsotopyConj
 An ambient isotopy is a continuous family whose level-preserving total map is a
 homeomorphism. Its endpoint lies in a normal subgroup of all self-homeomorphisms.
 
-A homeomorphism `e : X ≃ₜ Y` transports ambient isotopies of `X` to ambient isotopies of `Y`
-(`TauCeti.AmbientIsotopy.transport`), so conjugation by `e` carries
-`ambientIsotopicToIdSubgroup X` onto `ambientIsotopicToIdSubgroup Y`
-(`TauCeti.map_homeoCongr_ambientIsotopicToIdSubgroup`) and induces an isomorphism
-`AmbientMappingClassGroup X ≃* AmbientMappingClassGroup Y`, `[f] ↦ [e f e⁻¹]`
-(`TauCeti.AmbientMappingClassGroup.congr`). It is
-functorial in `e` and compatible with the comparison map to the topological mapping class group
-(`TauCeti.AmbientMappingClassGroup.toMappingClassGroupFull_congr`). For a self-homeomorphism
-`k` it is conjugation by the class of `k` (`TauCeti.AmbientMappingClassGroup.congr_self_apply`).
+A homeomorphism $`e : X \simeq_{t} Y` transports ambient isotopies of $`X` to ambient isotopies of
+$`Y` ({name}`TauCeti.AmbientIsotopy.transport`), so conjugation by $`e` carries
+{name}`TauCeti.ambientIsotopicToIdSubgroup` of $`X` onto {name}`TauCeti.ambientIsotopicToIdSubgroup`
+of $`Y` ({forward}`TauCeti.map_homeoCongr_ambientIsotopicToIdSubgroup`) and induces an isomorphism
+$`\operatorname{AmbientMappingClassGroup}(X) \simeq_{*} \operatorname{AmbientMappingClassGroup}(Y)`,
+$`[f] \mapsto [e f e^{-1}]` ({forward}`TauCeti.AmbientMappingClassGroup.congr`). It is functorial in
+$`e` and compatible with the comparison map to the topological mapping class group
+({forward}`TauCeti.AmbientMappingClassGroup.toMappingClassGroupFull_congr`). For a
+self-homeomorphism $`k` it is conjugation by the class of $`k`
+({forward}`TauCeti.AmbientMappingClassGroup.congr_self_apply`).
 -/
 
 public section
@@ -93,8 +97,8 @@ end AmbientMappingClassGroup
 
 variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- Conjugation by a homeomorphism `e : X ≃ₜ Y` sends homeomorphisms ambient isotopic to the
-identity on `X` to homeomorphisms ambient isotopic to the identity on `Y`. -/
+/-- Conjugation by a homeomorphism {lean}`e : X ≃ₜ Y` sends homeomorphisms ambient isotopic to the
+identity on {lean}`X` to homeomorphisms ambient isotopic to the identity on {lean}`Y`. -/
 theorem homeoCongr_mem_ambientIsotopicToIdSubgroup (e : X ≃ₜ Y) {f : X ≃ₜ X}
     (hf : f ∈ ambientIsotopicToIdSubgroup X) :
     Homeomorph.homeoCongr e f ∈ ambientIsotopicToIdSubgroup Y := by
@@ -104,15 +108,15 @@ theorem homeoCongr_mem_ambientIsotopicToIdSubgroup (e : X ≃ₜ Y) {f : X ≃�
     ext y
     simp⟩
 
-/-- Conjugation by a homeomorphism `e : X ≃ₜ Y` preserves ambient isotopy to the identity. -/
+/-- Conjugation by a homeomorphism {lean}`e : X ≃ₜ Y` preserves ambient isotopy to the identity. -/
 theorem homeoCongr_mem_ambientIsotopicToIdSubgroup_iff (e : X ≃ₜ Y) {f : X ≃ₜ X} :
     Homeomorph.homeoCongr e f ∈ ambientIsotopicToIdSubgroup Y ↔
       f ∈ ambientIsotopicToIdSubgroup X := by
   refine ⟨fun h ↦ ?_, homeoCongr_mem_ambientIsotopicToIdSubgroup e⟩
   simpa [← Homeomorph.homeoCongr_symm] using homeoCongr_mem_ambientIsotopicToIdSubgroup e.symm h
 
-/-- Conjugation by a homeomorphism `e : X ≃ₜ Y` carries `ambientIsotopicToIdSubgroup X` onto
-`ambientIsotopicToIdSubgroup Y`. -/
+/-- Conjugation by a homeomorphism {lean}`e : X ≃ₜ Y` carries {lean}`ambientIsotopicToIdSubgroup X`
+onto {lean}`ambientIsotopicToIdSubgroup Y`. -/
 theorem map_homeoCongr_ambientIsotopicToIdSubgroup (e : X ≃ₜ Y) :
     (ambientIsotopicToIdSubgroup X).map (Homeomorph.homeoCongr e : (X ≃ₜ X) →* (Y ≃ₜ Y)) =
       ambientIsotopicToIdSubgroup Y := by
@@ -122,12 +126,13 @@ theorem map_homeoCongr_ambientIsotopicToIdSubgroup (e : X ≃ₜ Y) :
 
 namespace AmbientMappingClassGroup
 
-/-- A homeomorphism `e : X ≃ₜ Y` induces an isomorphism of ambient mapping class groups,
-`[f] ↦ [e ∘ f ∘ e⁻¹]`. -/
+/-- A homeomorphism {lean}`e : X ≃ₜ Y` induces an isomorphism of ambient mapping class groups,
+$`[f] \mapsto [e \circ f \circ e^{-1}]`. -/
 noncomputable def congr (e : X ≃ₜ Y) : AmbientMappingClassGroup X ≃* AmbientMappingClassGroup Y :=
   QuotientGroup.congr _ _ (Homeomorph.homeoCongr e) (map_homeoCongr_ambientIsotopicToIdSubgroup e)
 
-/-- The induced isomorphism sends the class of `f` to the class of `e ∘ f ∘ e⁻¹`. -/
+/-- The induced isomorphism sends the class of {lean}`f` to the class of $`e \circ f \circ e^{-1}`.
+-/
 @[simp]
 theorem congr_mk (e : X ≃ₜ Y) (f : X ≃ₜ X) :
     congr e (QuotientGroup.mk f) = QuotientGroup.mk (Homeomorph.homeoCongr e f) :=
@@ -149,15 +154,15 @@ theorem congr_trans (e : X ≃ₜ Y) (e' : Y ≃ₜ Z) :
   obtain ⟨f, rfl⟩ := QuotientGroup.mk_surjective a
   simp
 
-/-- The isomorphism induced by `e.symm` is the inverse of the one induced by `e`. -/
+/-- The isomorphism induced by {lean}`e.symm` is the inverse of the one induced by {lean}`e`. -/
 @[simp]
 theorem congr_symm (e : X ≃ₜ Y) : (congr e).symm = congr e.symm := by
   ext a
   obtain ⟨f, rfl⟩ := QuotientGroup.mk_surjective a
   simp [MulEquiv.symm_apply_eq, ← Homeomorph.homeoCongr_symm]
 
-/-- **Conjugation by a self-homeomorphism is inner on ambient mapping classes**: the isomorphism
-induced by `k : X ≃ₜ X` is conjugation by the class of `k`. -/
+/-- *Conjugation by a self-homeomorphism is inner on ambient mapping classes*: the isomorphism
+induced by {lean}`k : X ≃ₜ X` is conjugation by the class of {lean}`k`. -/
 theorem congr_self_apply (k : X ≃ₜ X) (a : AmbientMappingClassGroup X) :
     congr k a = (QuotientGroup.mk k : AmbientMappingClassGroup X) * a * (QuotientGroup.mk k)⁻¹ := by
   obtain ⟨f, rfl⟩ := QuotientGroup.mk_surjective a

@@ -8,55 +8,62 @@ module
 public import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 public import TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups are invariant under homotopy equivalence
 
-Postcomposition with a continuous map induces a map on homotopy groups, and maps homotopic
-relative to the base point induce the same one. A *free* homotopy `H` from `f` to `g` moves the
-base point along its trace `H.evalAt x`, and the two induced maps then differ exactly by
-base-point change. This is immediate from the machinery already in place: dragging a generalized
-loop `p` through `H` is a homotopy along the trace, in the sense of
-`TauCeti.GenLoop.HomotopyAlong`, from `f ∘ p` to `g ∘ p`, and such a homotopy is canonical by
-`TauCeti.GenLoop.HomotopyAlong.homotopic_transport`.
+Postcomposition with a continuous map induces a map on homotopy groups, and maps homotopic relative
+to the base point induce the same one. A _free_ homotopy $`H` from $`f` to $`g` moves the base point
+along its trace {name}`ContinuousMap.Homotopy.evalAt` of $`H` at $`x`, and the two induced maps then
+differ exactly by base-point change. This is immediate from the machinery already in place: dragging
+a generalized loop $`p` through $`H` is a homotopy along the trace, in the sense of
+{name}`TauCeti.GenLoop.HomotopyAlong`, from $`f \circ p` to $`g \circ p`, and such a homotopy is
+canonical by {name}`TauCeti.GenLoop.HomotopyAlong.homotopic_transport`.
 
 The trace formula takes the base points of the two induced maps as equations, as
-`HomotopyGroup.map` does, and the trace is recast along them with `Path.cast`. This is what lets
-a round trip `g ∘ f ≃ id` be stated at the base points `g (f x)` and `x` themselves, rather than at
-`(g.comp f) x` and `(ContinuousMap.id X) x`.
+{name}`HomotopyGroup.map` does, and the trace is recast along them with {name}`Path.cast`. This is
+what lets a round trip $`g \circ f \simeq id` be stated at the base points $`g(f(x))` and $`x`
+themselves, rather than at $`(g \circ f)(x)` and {name}`ContinuousMap.id` on $`X`, applied to $`x`.
 
-Applied to a homotopy equivalence `e : X ≃ₕ Y`, this makes each round trip of `e` bijective on
-homotopy groups after correcting the base point. Both round trips are needed: a homotopy inverse
-recovers the identity only up to a free homotopy, so one composite alone gives injectivity of the
-map induced by `e.toFun` and surjectivity of the map induced by `e.invFun`, and the other
-composite is what upgrades the latter to a bijection. The inverse of the resulting bijection is
-the map induced by `e.invFun`, corrected by base-point change along the trace of the round trip.
+Applied to a homotopy equivalence $`e`, a {name}`ContinuousMap.HomotopyEquiv` from $`X` to $`Y`,
+this makes each round trip of $`e` bijective on homotopy groups after correcting the base point.
+Both round trips are needed: a homotopy inverse recovers the identity only up to a free homotopy, so
+one composite alone gives injectivity of the map induced by
+{name}`ContinuousMap.HomotopyEquiv.toFun` of $`e` and surjectivity of the map induced by
+{name}`ContinuousMap.HomotopyEquiv.invFun` of $`e`, and the other composite is what upgrades the
+latter to a bijection. The inverse of the resulting bijection is the map induced by
+{name}`ContinuousMap.HomotopyEquiv.invFun` of $`e`, corrected by base-point change along the trace
+of the round trip.
 
 The statements about the induced map alone need no finiteness of the index type beyond
-`[Finite N]`; the statements that mention transport, which uses the collar construction, ask for
-the `[Fintype N]` that the cube radius uses.
+{forward_lean}`[Finite N]`; the statements that mention transport, which uses the collar
+construction, ask for the {forward_lean}`[Fintype N]` that the cube radius uses.
 
 ## Main declarations
 
-* `TauCeti.GenLoop.homotopyAlongMap`: dragging a generalized loop through a homotopy is a
+* {forward}`TauCeti.GenLoop.homotopyAlongMap`: dragging a generalized loop through a homotopy is a
   homotopy along the trace of that homotopy at the base point.
-* `TauCeti.homotopyGroupTransport_map`: **freely homotopic maps induce the same map on homotopy
-  groups, up to transport along the trace of the homotopy.**
-* `HomotopyGroup.map_eq_homotopyGroupEquivOfPath_comp_of_homotopy`: the same statement for the
-  induced maps themselves, as base-point change along the trace.
-* `TauCeti.homotopyGroupTransport_map_map`: the case of a round trip `g ∘ f ≃ id`.
-* `HomotopyGroup.map_eq_one_of_nullhomotopic`: in positive dimensions a null-homotopic map
+* {forward}`TauCeti.homotopyGroupTransport_map`: *freely homotopic maps induce the same map on
+  homotopy groups, up to transport along the trace of the homotopy.*
+* {forward}`HomotopyGroup.map_eq_homotopyGroupEquivOfPath_comp_of_homotopy`: the same statement for
+  the induced maps themselves, as base-point change along the trace.
+* {forward}`TauCeti.homotopyGroupTransport_map_map`: the case of a round trip
+  $`g \circ f \simeq id`.
+* {forward}`HomotopyGroup.map_eq_one_of_nullhomotopic`: in positive dimensions a null-homotopic map
   induces the trivial map on homotopy groups.
-* `HomotopyGroup.map_bijective_of_homotopyEquiv`: a homotopy equivalence induces a bijection on
-  homotopy groups.
-* `HomotopyGroup.equivOfHomotopyEquiv`, `HomotopyGroup.mulEquivOfHomotopyEquiv`: that bijection,
-  as an equivalence and, in positive dimensions, as a group isomorphism, with their identity and
-  composition laws.
+* {forward}`HomotopyGroup.map_bijective_of_homotopyEquiv`: a homotopy equivalence induces a
+  bijection on homotopy groups.
+* {forward}`HomotopyGroup.equivOfHomotopyEquiv`, {forward}`HomotopyGroup.mulEquivOfHomotopyEquiv`:
+  that bijection, as an equivalence and, in positive dimensions, as a group isomorphism, with their
+  identity and composition laws.
 
 ## References
 
 That a homotopy equivalence induces isomorphisms on all homotopy groups is Proposition 4.21 of
-[hatcher02]; the trace formula for a free homotopy is the discussion preceding it in Section 4.1.
+\[hatcher02\]; the trace formula for a free homotopy is the discussion preceding it in Section 4.1.
 -/
 
 public section
@@ -75,9 +82,10 @@ variable [Fintype N]
 
 namespace GenLoop
 
-/-- Dragging a generalized loop `p` based at `x` through a homotopy `H` from `f` to `g` is a
-homotopy from `f ∘ p` to `g ∘ p` along the trace of `H` at `x`: on the cube boundary `p` is
-constant at `x`, so there the dragged loop traces `H.evalAt x`. -/
+/-- Dragging a generalized loop {lean}`p` based at {lean}`x` through a homotopy {lean}`H` from
+{lean}`f` to {lean}`g` is a homotopy from $`f \circ p` to $`g \circ p` along the trace of {lean}`H`
+at {lean}`x`: on the cube boundary {lean}`p` is constant at {lean}`x`, so there the dragged loop
+traces {lean}`H.evalAt x`. -/
 def homotopyAlongMap {f g : C(X, Y)} (H : f.Homotopy g) {x : X} {y₀ y₁ : Y} (hf : f x = y₀)
     (hg : g x = y₁) (p : Ω^ N X x) :
     HomotopyAlong ((H.evalAt x).cast hf.symm hg.symm) (_root_.GenLoop.map f hf p)
@@ -87,8 +95,8 @@ def homotopyAlongMap {f g : C(X, Y)} (H : f.Homotopy g) {x : X} {y₀ y₁ : Y} 
   map_one_left z := (H.apply_one (p z)).trans (_root_.GenLoop.map_apply g hg p z).symm
   map_boundary t z hz := congrArg (fun w => H (t, w)) (_root_.GenLoop.boundary p z hz)
 
-/-- **Freely homotopic maps agree on generalized loops, up to transport along the trace of the
-homotopy at the base point.** -/
+/-- *Freely homotopic maps agree on generalized loops, up to transport along the trace of the
+homotopy at the base point.* -/
 theorem homotopic_map_transport {f g : C(X, Y)} (H : f.Homotopy g) {x : X} {y₀ y₁ : Y}
     (hf : f x = y₀) (hg : g x = y₁) (p : Ω^ N X x) :
     _root_.GenLoop.Homotopic (_root_.GenLoop.map g hg p)
@@ -97,9 +105,11 @@ theorem homotopic_map_transport {f g : C(X, Y)} (H : f.Homotopy g) {x : X} {y₀
 
 end GenLoop
 
-/-- **Freely homotopic maps induce the same map on homotopy groups, after transporting along the
-trace of the homotopy at the base point.** For a homotopy that fixes the base point the trace is
-constant, and this is the pointed statement `HomotopyGroup.map_eq_of_homotopicRel`. -/
+/-- *Freely homotopic maps induce the same map on homotopy groups, after transporting along the
+trace of the homotopy at the base point.* For a homotopy that fixes the base point the trace is
+constant, and this is the pointed statement
+{name (scope := "TauCeti.Topology.Homotopy.HomotopyGroup.Homotopy")}`HomotopyGroup.map_eq_of_homotopicRel`.
+-/
 theorem homotopyGroupTransport_map {f g : C(X, Y)} (H : f.Homotopy g) {x : X} {y₀ y₁ : Y}
     (hf : f x = y₀) (hg : g x = y₁) (a : HomotopyGroup N X x) :
     homotopyGroupTransport ((H.evalAt x).cast hf.symm hg.symm) (_root_.HomotopyGroup.map f hf a) =
@@ -109,8 +119,8 @@ theorem homotopyGroupTransport_map {f g : C(X, Y)} (H : f.Homotopy g) {x : X} {y
     rw [_root_.HomotopyGroup.map_mk, homotopyGroupTransport_mk, _root_.HomotopyGroup.map_mk]
     exact (Quotient.sound (GenLoop.homotopic_map_transport H hf hg p)).symm
 
-/-- If `g ∘ f` is freely homotopic to the identity, then transport along the trace of the
-homotopy undoes the composite of the maps that `f` and `g` induce on homotopy groups. -/
+/-- If $`g \circ f` is freely homotopic to the identity, then transport along the trace of the
+homotopy undoes the composite of the maps that {lean}`f` and {lean}`g` induce on homotopy groups. -/
 theorem homotopyGroupTransport_map_map {f : C(X, Y)} {g : C(Y, X)}
     (H : (g.comp f).Homotopy (ContinuousMap.id X)) (x : X) (a : HomotopyGroup N X x) :
     homotopyGroupTransport
@@ -129,9 +139,9 @@ namespace HomotopyGroup
 variable {N X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 variable [Fintype N] in
-/-- **Freely homotopic maps induce the same map on homotopy groups, up to base-point change.** The
-map induced by `g` is the map induced by `f` followed by base-point change along the trace of a
-homotopy `H` from `f` to `g` at the base point. -/
+/-- *Freely homotopic maps induce the same map on homotopy groups, up to base-point change.* The map
+induced by {lean}`g` is the map induced by {lean}`f` followed by base-point change along the trace
+of a homotopy {lean}`H` from {lean}`f` to {lean}`g` at the base point. -/
 theorem map_eq_homotopyGroupEquivOfPath_comp_of_homotopy {f g : C(X, Y)} (H : f.Homotopy g)
     (x : X) :
     map (N := N) g (rfl : g x = g x) =
@@ -144,9 +154,9 @@ section Finite
 
 variable [Finite N]
 
-/-- If `g ∘ f` is freely homotopic to the identity, the composite of the maps that `f` and `g`
-induce on homotopy groups is a bijection: it is base-point change along the trace of the
-homotopy, reversed. -/
+/-- If $`g \circ f` is freely homotopic to the identity, the composite of the maps that {lean}`f`
+and {lean}`g` induce on homotopy groups is a bijection: it is base-point change along the trace of
+the homotopy, reversed. -/
 theorem map_comp_map_bijective_of_homotopy_id {f : C(X, Y)} {g : C(Y, X)}
     (H : (g.comp f).Homotopy (ContinuousMap.id X)) (x : X) :
     Function.Bijective (map (N := N) g rfl ∘ map (N := N) f (rfl : f x = f x)) := by
@@ -160,9 +170,10 @@ theorem map_comp_map_bijective_of_homotopy_id {f : C(X, Y)} {g : C(Y, X)}
   rw [hfun]
   exact Equiv.bijective _
 
-/-- **A null-homotopic map is trivial on homotopy groups in positive dimensions.** A free
-null-homotopy of `f` to a constant map moves the base point along a path, and base-point change
-along that path, a group isomorphism, carries the map induced by `f` to the trivial one. -/
+/-- *A null-homotopic map is trivial on homotopy groups in positive dimensions.* A free
+null-homotopy of {lean}`f` to a constant map moves the base point along a path, and base-point
+change along that path, a group isomorphism, carries the map induced by {lean}`f` to the trivial
+one. -/
 theorem map_eq_one_of_nullhomotopic [Nonempty N] [DecidableEq N] {f : C(X, Y)}
     (hf : f.Nullhomotopic) {x : X} {y : Y} (hfx : f x = y) (a : HomotopyGroup N X x) :
     map f hfx a = 1 := by
@@ -173,7 +184,7 @@ theorem map_eq_one_of_nullhomotopic [Nonempty N] [DecidableEq N] {f : C(X, Y)}
     TauCeti.homotopyGroupTransport_map H hfx rfl]
   exact map_continuousMap_const_apply_eq_one c rfl a
 
-/-- **A homotopy equivalence induces a bijection on homotopy groups.** -/
+/-- *A homotopy equivalence induces a bijection on homotopy groups.* -/
 theorem map_bijective_of_homotopyEquiv (e : X ≃ₕ Y) (x : X) :
     Function.Bijective (map (N := N) e.toFun (rfl : e.toFun x = e.toFun x)) := by
   -- The left inverse makes the composite `e.invFun⁎ ∘ e.toFun⁎` bijective at `x`, the right
@@ -195,20 +206,20 @@ def equivOfHomotopyEquiv (e : X ≃ₕ Y) (x : X) :
     HomotopyGroup N X x ≃ HomotopyGroup N Y (e.toFun x) :=
   Equiv.ofBijective _ (map_bijective_of_homotopyEquiv e x)
 
-/-- The bijection induced by a homotopy equivalence acts as the map induced by `e.toFun`. -/
+/-- The bijection induced by a homotopy equivalence acts as the map induced by {lean}`e.toFun`. -/
 @[simp]
 theorem equivOfHomotopyEquiv_apply (e : X ≃ₕ Y) (x : X) (a : HomotopyGroup N X x) :
     equivOfHomotopyEquiv e x a = map e.toFun rfl a :=
   (rfl)
 
-/-- **The homotopy groups of a contractible space are trivial**, in every dimension and at every
+/-- *The homotopy groups of a contractible space are trivial*, in every dimension and at every
 base point, since such a space is homotopy equivalent to a point. -/
 instance subsingleton_of_contractibleSpace [ContractibleSpace X] {x : X} :
     Subsingleton (HomotopyGroup N X x) :=
   (map_bijective_of_homotopyEquiv (N := N) (ContractibleSpace.hequiv_unit X).some x).injective
     |>.subsingleton
 
-/-- **A homotopy equivalence induces a group isomorphism on homotopy groups.** In positive
+/-- *A homotopy equivalence induces a group isomorphism on homotopy groups.* In positive
 dimensions the bijection induced by a homotopy equivalence is a group isomorphism, being induced
 by a continuous map. -/
 def mulEquivOfHomotopyEquiv [Nonempty N] [DecidableEq N] (e : X ≃ₕ Y) (x : X) :
@@ -216,7 +227,7 @@ def mulEquivOfHomotopyEquiv [Nonempty N] [DecidableEq N] (e : X ≃ₕ Y) (x : X
   MulEquiv.ofBijective (mapHom e.toFun rfl) (map_bijective_of_homotopyEquiv e x)
 
 /-- The group isomorphism induced by a homotopy equivalence acts as the map induced by
-`e.toFun`. -/
+{lean}`e.toFun`. -/
 @[simp]
 theorem mulEquivOfHomotopyEquiv_apply [Nonempty N] [DecidableEq N] (e : X ≃ₕ Y) (x : X)
     (a : HomotopyGroup N X x) :
@@ -257,9 +268,9 @@ end Finite
 
 variable [Fintype N]
 
-/-- The inverse of the bijection induced by a homotopy equivalence `e` is the map induced by
-`e.invFun`, followed by base-point change along the trace of the round trip
-`e.invFun ∘ e.toFun ≃ id`. -/
+/-- The inverse of the bijection induced by a homotopy equivalence {lean}`e` is the map induced by
+{lean}`e.invFun`, followed by base-point change along the trace of the round trip
+{lean}`ContinuousMap.Homotopic (e.invFun.comp e.toFun) (ContinuousMap.id X)`. -/
 @[simp]
 theorem equivOfHomotopyEquiv_symm_apply (e : X ≃ₕ Y) (x : X) (b : HomotopyGroup N Y (e.toFun x)) :
     (equivOfHomotopyEquiv e x).symm b =
@@ -270,9 +281,9 @@ theorem equivOfHomotopyEquiv_symm_apply (e : X ≃ₕ Y) (x : X) (b : HomotopyGr
   rw [Equiv.symm_apply_apply, equivOfHomotopyEquiv_apply,
     TauCeti.homotopyGroupTransport_map_map]
 
-/-- The inverse of the group isomorphism induced by a homotopy equivalence `e` is the map induced
-by `e.invFun`, followed by base-point change along the trace of the round trip
-`e.invFun ∘ e.toFun ≃ id`. -/
+/-- The inverse of the group isomorphism induced by a homotopy equivalence {lean}`e` is the map
+induced by {lean}`e.invFun`, followed by base-point change along the trace of the round trip
+{lean}`ContinuousMap.Homotopic (e.invFun.comp e.toFun) (ContinuousMap.id X)`. -/
 @[simp]
 theorem mulEquivOfHomotopyEquiv_symm_apply [Nonempty N] [DecidableEq N] (e : X ≃ₕ Y) (x : X)
     (b : HomotopyGroup N Y (e.toFun x)) :
@@ -291,7 +302,7 @@ namespace TauCeti
 variable {N X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- Over a path connected space, homotopy equivalence identifies the homotopy groups in a fixed
-positive dimension at *any* pair of base points, by composing with base-point change. -/
+positive dimension at _any_ pair of base points, by composing with base-point change. -/
 theorem nonempty_homotopyGroupMulEquiv_of_homotopyEquiv [Finite N] [Nonempty N] [DecidableEq N]
     [PathConnectedSpace X] (e : X ≃ₕ Y) (x : X) (y : Y) :
     Nonempty (HomotopyGroup N X x ≃* HomotopyGroup N Y y) := by

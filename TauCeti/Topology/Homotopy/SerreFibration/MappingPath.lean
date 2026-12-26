@@ -9,29 +9,37 @@ public import TauCeti.Topology.Homotopy.MappingPath.Fiber
 public import TauCeti.Topology.Homotopy.MappingPath.LiftingFunction
 public import TauCeti.Topology.Homotopy.MappingPath.WeakHomotopyEquivalence
 public import TauCeti.Topology.Homotopy.SerreFibration.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict fibres and mapping-path fibres of Serre fibrations
 
-Every map `p : E → B` factors through its mapping-path replacement `MappingPathSpace p` as the
-homotopy equivalence `MappingPathSpace.incl p` followed by the Hurewicz fibration
-`MappingPathSpace.endpoint p`. When `p` is a Serre fibration in `TopCat`, this factorization is a
-commutative square of Serre fibrations over the identity of `B` whose map of total spaces is a weak
-homotopy equivalence. By `TauCeti.TopCat.isWeakHomotopyEquivalence_fiberMap`, the induced map on
-every fibre is a weak homotopy equivalence; identifying the endpoint fibre with
-`MappingPathFiber p b` shows that `MappingPathFiber.ofFiber p b : p⁻¹(b) → MappingPathFiber p b` is
-a weak homotopy equivalence for every `b : B`, including when `p⁻¹(b)` is empty.
+Every map $`p : E \to B` factors through its mapping-path replacement
+$`\operatorname{MappingPathSpace}(p)` as the homotopy equivalence
+{name (full := TauCeti.MappingPathSpace.incl)}`MappingPathSpace.incl` of $`p` followed by the
+Hurewicz fibration {name (full := TauCeti.MappingPathSpace.endpoint)}`MappingPathSpace.endpoint` of
+$`p`. When $`p` is a Serre fibration in {name}`TopCat`, this factorization is a commutative square
+of Serre fibrations over the identity of $`B` whose map of total spaces is a weak homotopy
+equivalence. By {name}`TauCeti.TopCat.isWeakHomotopyEquivalence_fiberMap`, the induced map on every
+fibre is a weak homotopy equivalence; identifying the endpoint fibre with
+$`\operatorname{MappingPathFiber}(p, b)` shows that the map
+{name (full := TauCeti.MappingPathFiber.ofFiber)}`MappingPathFiber.ofFiber` of $`p` and $`b`, from
+$`p^{-1}(b)` to $`\operatorname{MappingPathFiber}(p, b)`, is a weak homotopy equivalence for every
+$`b : B`, including when $`p^{-1}(b)` is empty.
 
 ## Main results
 
-* `TauCeti.TopCat.isWeakHomotopyEquivalence_ofFiber`: for a Serre fibration `p : E ⟶ B`, the
-  constant-path inclusion `p⁻¹(b) → MappingPathFiber p.hom b` is a weak homotopy equivalence for
-  every `b : B`.
+* {forward}`TauCeti.TopCat.isWeakHomotopyEquivalence_ofFiber`: for a Serre fibration
+  $`p : E \longrightarrow B`, the constant-path inclusion $`p^{-1}(b)` to
+  {forward_lean (ns := TauCeti)}`MappingPathFiber p.hom b` is a weak homotopy equivalence for every
+  $`b : B`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Proposition 4.65.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapters I.7 and IV.8.
+* A. Hatcher, _Algebraic Topology_, Proposition 4.65.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapters I.7 and IV.8.
 -/
 
 public section
@@ -42,10 +50,11 @@ universe u
 
 namespace TauCeti.TopCat
 
-/-- **Strict-to-homotopy fibre comparison for Serre fibrations.** For a Serre fibration
-`p : E ⟶ B` and any point `b : B` (including when the fibre over `b` is empty), the constant-path
-inclusion `MappingPathFiber.ofFiber p.hom b` from the strict fibre `p ⁻¹' {b}` to the mapping-path
-fibre `MappingPathFiber p.hom b` is a weak homotopy equivalence. -/
+/-- *Strict-to-homotopy fibre comparison for Serre fibrations.* For a Serre fibration
+$`p : E \longrightarrow B` and any point $`b : B` (including when the fibre over {lean}`b` is
+empty), the constant-path inclusion {lean}`MappingPathFiber.ofFiber p.hom b` from the strict fibre
+{lean}`p ⁻¹' {b}` to the mapping-path fibre {lean}`MappingPathFiber p.hom b` is a weak homotopy
+equivalence. -/
 theorem isWeakHomotopyEquivalence_ofFiber {E B : _root_.TopCat.{u}} {p : E ⟶ B}
     (hp : serreFibrations p) (b : B) :
     (MappingPathFiber.ofFiber p.hom b).IsWeakHomotopyEquivalence := by

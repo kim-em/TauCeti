@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.FiberBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate changes of the trivializations of a fibre bundle core
 
-A fibre bundle core `Z` prescribes coordinate changes `Z.coordChange i j` between its charts, and
-Mathlib glues from it a fibre bundle whose atlas consists of the local trivializations
-`Z.localTriv i`. The coordinate changes between these trivializations, in the sense of
-`Bundle.Trivialization.coordChange`, are the prescribed ones over the overlaps of the base sets
-(`FiberBundleCore.localTriv_coordChange`). This identifies the transition functions of the glued
-bundle, for instance to check that they are smooth.
+A fibre bundle core $`Z` prescribes coordinate changes $`\operatorname{coordChange}_Z(i, j)` between
+its charts, and Mathlib glues from it a fibre bundle whose atlas consists of the local
+trivializations $`\operatorname{localTriv}_Z(i)`. The coordinate changes between these
+trivializations, in the sense of {name}`Bundle.Trivialization.coordChange`, are the prescribed ones
+over the overlaps of the base sets ({forward}`FiberBundleCore.localTriv_coordChange`). This
+identifies the transition functions of the glued bundle, for instance to check that they are smooth.
 -/
 
 public section
@@ -26,9 +29,10 @@ namespace FiberBundleCore
 
 variable {ι B F : Type*} [TopologicalSpace B] [TopologicalSpace F] (Z : FiberBundleCore ι B F)
 
-/-- **The local trivializations of a fibre bundle core change by its coordinate changes.** Over
-the overlap of the base sets of the charts `i` and `j`, the coordinate change from the local
-trivialization of `Z` at `i` to the one at `j` is the coordinate change `Z.coordChange i j`. -/
+/-- *The local trivializations of a fibre bundle core change by its coordinate changes.* Over the
+overlap of the base sets of the charts {lean}`i` and {lean}`j`, the coordinate change from the local
+trivialization of {lean}`Z` at {lean}`i` to the one at {lean}`j` is the coordinate change
+{lean}`Z.coordChange i j`. -/
 theorem localTriv_coordChange {i j : ι} {b : B} (hb : b ∈ Z.baseSet i ∩ Z.baseSet j) (v : F) :
     (Z.localTriv i).coordChange (Z.localTriv j) b v = Z.coordChange i j b v := by
   simp only [Trivialization.coordChange, localTriv_symm_apply, localTriv_apply]

@@ -11,71 +11,81 @@ public import TauCeti.Topology.Homeomorph.Action
 public import TauCeti.Topology.ImplicitAtlas.Basic
 
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Footprint maps of an implicit atlas are local homeomorphisms over the regular locus
 
-Let `𝒜` be an implicit atlas (`TauCeti.ImplicitAtlas.Core`), with thickenings `X_I`, Kuranishi
-maps `s_α`, regular loci `X_I^reg` and footprint maps `ψ_IJ : Z_IJ → X_I` defined on the zero sets
-`Z_IJ = {x ∈ X_J | s_α(x) = 0 for α ∈ J \ I}`. The footprint map identifies `Z_IJ / Γ_(J \ I)` with
-its open image `U_IJ`, and over `X_I^reg` the finite group `Γ_(J \ I)` acts freely. A free action
-of a finite group on a Hausdorff space is properly discontinuous, so the quotient map is a covering
-map. This file proves the local half of that statement for the footprint maps, and its consequence
-for local homology, on which the orientation lines of the charts of an implicit atlas are built.
+Let $`\mathcal{A}` be an implicit atlas ({name}`TauCeti.ImplicitAtlas.Core`), with thickenings
+$`X_I`, Kuranishi maps $`s_{\alpha}`, regular loci $`X_I^{\mathrm{reg}}` and footprint maps
+$`\psi_{IJ} \colon Z_{IJ} \to X_I` defined on the zero sets
+$`Z_{IJ} = \{x \in X_J \mid s_{\alpha}(x) = 0 \text{ for } \alpha \in J \setminus I\}`. The
+footprint map identifies $`Z_{IJ} / \Gamma_{J \setminus I}` with its open image $`U_{IJ}`, and over
+$`X_I^{\mathrm{reg}}` the finite group $`\Gamma_{J \setminus I}` acts freely. A free action of a
+finite group on a Hausdorff space is properly discontinuous, so the quotient map is a covering map.
+This file proves the local half of that statement for the footprint maps, and its consequence for
+local homology, on which the orientation lines of the charts of an implicit atlas are built.
 
-* **Local injectivity.** A point `x ∈ Z_IJ` over `X_I^reg` has a neighbourhood on which `ψ_IJ` is
-  injective (`TauCeti.ImplicitAtlas.Core.exists_mem_nhds_injOn_footprintMap`): it is separated from
-  each of its finitely many translates `g x`, `g ∈ Γ_(J \ I)`, `g ≠ 1`, which are distinct from it
-  by freeness, and two points of `Z_IJ` with the same image differ by such a `g`.
-* **Local homeomorphism.** Since `ψ_IJ` is also an open map
-  (`TauCeti.ImplicitAtlas.Core.isOpenMap_footprintMap`), it is a local homeomorphism on the open
-  set `ψ_IJ⁻¹(X_I^reg)` (`TauCeti.ImplicitAtlas.Core.isLocalHomeomorphOn_footprintMap`), and its
-  restriction to that set is a local homeomorphism
-  (`TauCeti.ImplicitAtlas.Core.isLocalHomeomorph_restrict_footprintMap`).
-* **Local homology.** Consequently, at `x ∈ Z_IJ` over `X_I^reg`, the footprint map identifies the
-  local homology `Hₖ(Z_IJ, Z_IJ ∖ {x})` of the zero set with the local homology
-  `Hₖ(X_I, X_I ∖ {ψ_IJ x})` of the thickening at the image point
-  (`TauCeti.ImplicitAtlas.Core.localHomologyFootprintMapIso`), through excision into
-  `ψ_IJ⁻¹(X_I^reg)` and `TauCeti.localHomologyIsoOfIsLocalHomeomorph`.
-* **Equivariance.** The action of `g ∈ Γ_J` on `Z_IJ` (`TauCeti.ImplicitAtlas.Core.zeroSetAct`)
-  covers the action of its restriction `g|_I ∈ Γ_I` on `X_I`, so these identifications intertwine
-  the maps the two actions induce on local homology
-  (`TauCeti.ImplicitAtlas.Core.localHomologyMap_zeroSetAct_comp_localHomologyFootprintMapIso_hom`),
-  by `TauCeti.localHomologyIsoOfIsLocalHomeomorph_hom_comp_localHomologyMap`. In particular an
-  element fixing `x` acts on the local homology of `Z_IJ` at `x` as multiplication by an integer
-  `c` exactly when its restriction acts on the local homology of `X_I` at `ψ_IJ x` as
-  multiplication by `c`
-  (`TauCeti.ImplicitAtlas.Core.localHomologyMap_zeroSetAct_eq_zsmul_id_iff`).
+* *Local injectivity.* A point $`x \in Z_{IJ}` over $`X_I^{\mathrm{reg}}` has a neighbourhood on
+  which $`\psi_{IJ}` is injective
+  ({forward}`TauCeti.ImplicitAtlas.Core.exists_mem_nhds_injOn_footprintMap`): it is separated from
+  each of its finitely many translates $`g x`, $`g \in \Gamma_{J \setminus I}`, $`g \ne 1`, which
+  are distinct from it by freeness, and two points of $`Z_{IJ}` with the same image differ by such a
+  $`g`.
+* *Local homeomorphism.* Since $`\psi_{IJ}` is also an open map
+  ({name}`TauCeti.ImplicitAtlas.Core.isOpenMap_footprintMap`), it is a local homeomorphism on the
+  open set $`\psi_{IJ}^{-1}(X_I^{\mathrm{reg}})`
+  ({forward}`TauCeti.ImplicitAtlas.Core.isLocalHomeomorphOn_footprintMap`), and its restriction to
+  that set is a local homeomorphism
+  ({forward}`TauCeti.ImplicitAtlas.Core.isLocalHomeomorph_restrict_footprintMap`).
+* *Local homology.* Consequently, at $`x \in Z_{IJ}` over $`X_I^{\mathrm{reg}}`, the footprint map
+  identifies the local homology $`H_k(Z_{IJ}, Z_{IJ} \setminus \{x\})` of the zero set with the
+  local homology $`H_k(X_I, X_I \setminus \{\psi_{IJ}(x)\})` of the thickening at the image point
+  ({forward}`TauCeti.ImplicitAtlas.Core.localHomologyFootprintMapIso`), through excision into
+  $`\psi_{IJ}^{-1}(X_I^{\mathrm{reg}})` and {name}`TauCeti.localHomologyIsoOfIsLocalHomeomorph`.
+* *Equivariance.* The action of $`g \in \Gamma_J` on $`Z_{IJ}`
+  ({name}`TauCeti.ImplicitAtlas.Core.zeroSetAct`) covers the action of its restriction
+  $`g|_I \in \Gamma_I` on $`X_I`, so these identifications intertwine the maps the two actions
+  induce on local homology
+  ({forward}`TauCeti.ImplicitAtlas.Core.localHomologyMap_zeroSetAct_comp_localHomologyFootprintMapIso_hom`),
+  by {name}`TauCeti.localHomologyIsoOfIsLocalHomeomorph_hom_comp_localHomologyMap`. In particular an
+  element fixing $`x` acts on the local homology of $`Z_{IJ}` at $`x` as multiplication by an
+  integer $`c` exactly when its restriction acts on the local homology of $`X_I` at $`\psi_{IJ}(x)`
+  as multiplication by $`c`
+  ({forward}`TauCeti.ImplicitAtlas.Core.localHomologyMap_zeroSetAct_eq_zsmul_id_iff`).
 
-The local orientation line of the regular locus `X_J^reg` at a point `x ∈ Z_IJ` over `X_I^reg` is
-that of `Z_IJ` at `x` tensored with the orientation line of the normal directions `E_(J \ I)`, read
-through the local product model of the atlas, and the identification above moves the first factor
-to `X_I`. This is how the orientation lines `o_x ⊗ o_(E_I)^∨` of the charts are compared along the
-footprint maps. The normal factor, and the resulting passage of the local orientability condition
-along a coordinate change, are in
-`TauCeti.Topology.ImplicitAtlas.LocallyOrientable.CoordinateChange`.
+The local orientation line of the regular locus $`X_J^{\mathrm{reg}}` at a point $`x \in Z_{IJ}`
+over $`X_I^{\mathrm{reg}}` is that of $`Z_{IJ}` at $`x` tensored with the orientation line of the
+normal directions $`E_{J \setminus I}`, read through the local product model of the atlas, and the
+identification above moves the first factor to $`X_I`. This is how the orientation lines
+$`o_x \otimes o_{E_I}^{\vee}` of the charts are compared along the footprint maps. The normal
+factor, and the resulting passage of the local orientability condition along a coordinate change,
+are in {module -checked}`TauCeti.Topology.ImplicitAtlas.LocallyOrientable.CoordinateChange`.
 
 ## Main definition
 
-* `TauCeti.ImplicitAtlas.Core.localHomologyFootprintMapIso`: the isomorphism
-  `Hₖ(Z_IJ, Z_IJ ∖ {x}) ≅ Hₖ(X_I, X_I ∖ {ψ_IJ x})` at a point over the regular locus.
+* {forward}`TauCeti.ImplicitAtlas.Core.localHomologyFootprintMapIso`: the isomorphism
+  $`H_k(Z_{IJ}, Z_{IJ} \setminus \{x\}) \cong H_k(X_I, X_I \setminus \{\psi_{IJ}(x)\})` at a point
+  over the regular locus.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.Core.isLocalHomeomorphOn_footprintMap`: the footprint map is a local
-  homeomorphism on `ψ_IJ⁻¹(X_I^reg)`.
-* `TauCeti.ImplicitAtlas.Core.localHomologyMap_zeroSetAct_comp_localHomologyFootprintMapIso_hom`:
+* {forward}`TauCeti.ImplicitAtlas.Core.isLocalHomeomorphOn_footprintMap`: the footprint map is a
+  local homeomorphism on $`\psi_{IJ}^{-1}(X_I^{\mathrm{reg}})`.
+* {forward}`TauCeti.ImplicitAtlas.Core.localHomologyMap_zeroSetAct_comp_localHomologyFootprintMapIso_hom`:
   the local homology isomorphisms of the footprint maps are equivariant.
-* `TauCeti.ImplicitAtlas.Core.localHomologyMap_zeroSetAct_eq_zsmul_id_iff`: an element fixing a
-  point acts as multiplication by an integer `c` on the local homology of `Z_IJ` exactly when its
-  restriction acts as multiplication by `c` on that of `X_I`.
+* {forward}`TauCeti.ImplicitAtlas.Core.localHomologyMap_zeroSetAct_eq_zsmul_id_iff`: an element
+  fixing a point acts as multiplication by an integer $`c` on the local homology of $`Z_{IJ}`
+  exactly when its restriction acts as multiplication by $`c` on that of $`X_I`.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, Definition 3.1.1 (implicit
   atlases) and Definitions 4.1.1–4.1.3 (orientation lines and the virtual orientation sheaf).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Proposition 1.40 (free properly discontinuous actions give covering maps) and Section 3.3 (local
   homology).
 -/
@@ -99,8 +109,9 @@ variable {A : Type*} [DecidableEq A] {Γ : A → Type*} [∀ α, Group (Γ α)] 
 
 /-! ### Footprint maps are local homeomorphisms over the regular locus -/
 
-/-- **The footprint map is injective near a point over the regular locus.** A point
-`x ∈ Z_IJ` with `ψ_IJ x ∈ X_I^reg` has a neighbourhood on which `ψ_IJ` is injective. -/
+/-- *The footprint map is injective near a point over the regular locus.* A point $`x \in Z_{IJ}`
+with $`\psi_{IJ}(x) \in X_I^{\mathrm{reg}}` has a neighbourhood on which $`\psi_{IJ}` is injective.
+-/
 theorem exists_mem_nhds_injOn_footprintMap {I J : Finset A} (h : I ⊆ J)
     {x : kuranishiZeroSet 𝒜.kuranishi I J} (hx : 𝒜.footprintMap h x ∈ 𝒜.regLocus I) :
     ∃ W ∈ 𝓝 x, InjOn (𝒜.footprintMap h) W := by
@@ -126,9 +137,10 @@ theorem exists_mem_nhds_injOn_footprintMap {I J : Finset A} (h : I ⊆ J)
     have hy'g : 𝒜.zeroSetAct I g y = y' := Subtype.ext ((𝒜.coe_zeroSetAct_apply I g y).trans hgy)
     exact absurd (hy'g ▸ mem_iInter₂.1 hy' g hgG) (hWg g hgG y (mem_iInter₂.1 hy g hgG))
 
-/-- **The footprint map is a local homeomorphism over the regular locus.** On the open set
-`ψ_IJ⁻¹(X_I^reg)` of points of `Z_IJ` over the regular locus of `X_I`, the footprint map
-`ψ_IJ : Z_IJ → X_I` is a local homeomorphism: it is open, and injective near each such point. -/
+/-- *The footprint map is a local homeomorphism over the regular locus.* On the open set
+$`\psi_{IJ}^{-1}(X_I^{\mathrm{reg}})` of points of $`Z_{IJ}` over the regular locus of $`X_I`, the
+footprint map $`\psi_{IJ} \colon Z_{IJ} \to X_I` is a local homeomorphism: it is open, and injective
+near each such point. -/
 theorem isLocalHomeomorphOn_footprintMap {I J : Finset A} (h : I ⊆ J) :
     IsLocalHomeomorphOn (𝒜.footprintMap h) (𝒜.footprintMap h ⁻¹' 𝒜.regLocus I) := by
   refine (isLocalHomeomorphOn_iff_isOpenEmbedding_restrict _).2 fun x hx ↦ ?_
@@ -140,8 +152,8 @@ theorem isLocalHomeomorphOn_footprintMap {I J : Finset A} (h : I ⊆ J) :
     ((𝒜.isOpenMap_footprintMap h).domRestrict hU)⟩
   exact fun a b hab ↦ Subtype.ext (hinj a.property b.property hab)
 
-/-- The footprint map restricted to the open set `ψ_IJ⁻¹(X_I^reg)` of points over the regular
-locus is a local homeomorphism `ψ_IJ⁻¹(X_I^reg) → X_I`. -/
+/-- The footprint map restricted to the open set $`\psi_{IJ}^{-1}(X_I^{\mathrm{reg}})` of points
+over the regular locus is a local homeomorphism $`\psi_{IJ}^{-1}(X_I^{\mathrm{reg}}) \to X_I`. -/
 theorem isLocalHomeomorph_restrict_footprintMap {I J : Finset A} (h : I ⊆ J) :
     IsLocalHomeomorph fun p : 𝒜.footprintMap h ⁻¹' 𝒜.regLocus I ↦ 𝒜.footprintMap h p :=
   (𝒜.isLocalHomeomorphOn_footprintMap h).isLocalHomeomorph_domRestrict
@@ -151,11 +163,12 @@ theorem isLocalHomeomorph_restrict_footprintMap {I J : Finset A} (h : I ⊆ J) :
 
 variable {𝒞 : Type u} [Category.{v} 𝒞] [HasCoproducts.{w} 𝒞] [Abelian 𝒞] (R : 𝒞)
 
-/-- **The local homology of the zero set and of the thickening along the footprint map.** At a
-point `x ∈ Z_IJ` over the regular locus of `X_I`, the footprint map identifies the local homology
-`Hₖ(Z_IJ, Z_IJ ∖ {x})` with `Hₖ(X_I, X_I ∖ {ψ_IJ x})`: excision into the open set
-`ψ_IJ⁻¹(X_I^reg)`, followed by the isomorphism of the local homeomorphism
-`ψ_IJ⁻¹(X_I^reg) → X_I` (`TauCeti.localHomologyIsoOfIsLocalHomeomorph`). -/
+/-- *The local homology of the zero set and of the thickening along the footprint map.* At a point
+$`x \in Z_{IJ}` over the regular locus of $`X_I`, the footprint map identifies the local homology
+$`H_k(Z_{IJ}, Z_{IJ} \setminus \{x\})` with $`H_k(X_I, X_I \setminus \{\psi_{IJ}(x)\})`: excision
+into the open set $`\psi_{IJ}^{-1}(X_I^{\mathrm{reg}})`, followed by the isomorphism of the local
+homeomorphism $`\psi_{IJ}^{-1}(X_I^{\mathrm{reg}}) \to X_I`
+({name}`TauCeti.localHomologyIsoOfIsLocalHomeomorph`). -/
 def localHomologyFootprintMapIso {I J : Finset A} (h : I ⊆ J)
     (x : kuranishiZeroSet 𝒜.kuranishi I J) (hx : 𝒜.footprintMap h x ∈ 𝒜.regLocus I) (k : ℕ) :
     localHomology R ({x} : Set (kuranishiZeroSet 𝒜.kuranishi I J)) k ≅
@@ -165,9 +178,9 @@ def localHomologyFootprintMapIso {I J : Finset A} (h : I ⊆ J)
     localHomologyIsoOfIsLocalHomeomorph R (𝒜.isLocalHomeomorph_restrict_footprintMap h)
       ⟨x, hx⟩ k
 
-/-- The isomorphism `TauCeti.ImplicitAtlas.Core.localHomologyFootprintMapIso` is the inverse of
-excision into `ψ_IJ⁻¹(X_I^reg)` followed by the isomorphism of the local homeomorphism
-`ψ_IJ⁻¹(X_I^reg) → X_I`. -/
+/-- The isomorphism {name}`TauCeti.ImplicitAtlas.Core.localHomologyFootprintMapIso` is the inverse
+of excision into $`\psi_{IJ}^{-1}(X_I^{\mathrm{reg}})` followed by the isomorphism of the local
+homeomorphism $`\psi_{IJ}^{-1}(X_I^{\mathrm{reg}}) \to X_I`. -/
 theorem localHomologyFootprintMapIso_hom {I J : Finset A} (h : I ⊆ J)
     (x : kuranishiZeroSet 𝒜.kuranishi I J) (hx : 𝒜.footprintMap h x ∈ 𝒜.regLocus I) (k : ℕ) :
     (𝒜.localHomologyFootprintMapIso R h x hx k).hom =
@@ -177,11 +190,12 @@ theorem localHomologyFootprintMapIso_hom {I J : Finset A} (h : I ⊆ J)
           ⟨x, hx⟩ k).hom := by
   simp only [localHomologyFootprintMapIso, Iso.trans_hom, Iso.symm_hom]
 
-/-- **The local homology isomorphisms of the footprint maps are equivariant.** For `g ∈ Γ_J`
-sending `x ∈ Z_IJ` over the regular locus to `y`, the map induced by `g` from the local homology
-of `Z_IJ` at `x` to that at `y`, followed by the isomorphism of the footprint map at `y`, is the
-isomorphism at `x` followed by the map induced by the restriction `g|_I ∈ Γ_I` from the local
-homology of `X_I` at `ψ_IJ x` to that at `ψ_IJ y`. -/
+/-- *The local homology isomorphisms of the footprint maps are equivariant.* For $`g \in \Gamma_J`
+sending $`x \in Z_{IJ}` over the regular locus to {lean}`y`, the map induced by {lean}`g` from the
+local homology of $`Z_{IJ}` at {lean}`x` to that at {lean}`y`, followed by the isomorphism of the
+footprint map at {lean}`y`, is the isomorphism at {lean}`x` followed by the map induced by the
+restriction $`g|_I \in \Gamma_I` from the local homology of $`X_I` at $`\psi_{IJ}(x)` to that at
+$`\psi_{IJ}(y)`. -/
 @[reassoc]
 theorem localHomologyMap_zeroSetAct_comp_localHomologyFootprintMapIso_hom {I J : Finset A}
     (h : I ⊆ J) (g : (α : J) → Γ α) {x y : kuranishiZeroSet 𝒜.kuranishi I J}
@@ -235,11 +249,12 @@ theorem localHomologyMap_zeroSetAct_comp_localHomologyFootprintMapIso_hom {I J :
   rw [localHomologyFootprintMapIso_hom, localHomologyFootprintMapIso_hom, Category.assoc,
     ← reassoc_of% e₃, ← e₁]
 
-/-- **An element fixing a point acts as multiplication by an integer on the local homology of the
-zero set exactly when its restriction does so on that of the thickening.** Let `g ∈ Γ_J` fix a
-point `x ∈ Z_IJ` over the regular locus of `X_I`. Then `g` acts on the local homology of `Z_IJ`
-at `x` as multiplication by an integer `c` exactly when its restriction `g|_I ∈ Γ_I` acts on the
-local homology of `X_I` at `ψ_IJ x` as multiplication by `c`. -/
+/-- *An element fixing a point acts as multiplication by an integer on the local homology of the
+zero set exactly when its restriction does so on that of the thickening.* Let $`g \in \Gamma_J` fix
+a point $`x \in Z_{IJ}` over the regular locus of $`X_I`. Then {lean}`g` acts on the local homology
+of $`Z_{IJ}` at {lean}`x` as multiplication by an integer {lean}`c` exactly when its restriction
+$`g|_I \in \Gamma_I` acts on the local homology of $`X_I` at $`\psi_{IJ}(x)` as multiplication by
+{lean}`c`. -/
 theorem localHomologyMap_zeroSetAct_eq_zsmul_id_iff {I J : Finset A} (h : I ⊆ J)
     (g : (α : J) → Γ α) {x : kuranishiZeroSet 𝒜.kuranishi I J} (hgx : 𝒜.zeroSetAct I g x = x)
     (hx : 𝒜.footprintMap h x ∈ 𝒜.regLocus I) (k : ℕ) (c : ℤ) :

@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Topology.Covering.Monodromy.Basic
 public import TauCeti.Topology.Homotopy.Monodromy.Full
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fullness of covering-space monodromy
 
 When the base is locally path-connected, the monodromy functor from covering spaces to
-fundamental-groupoid actions is full. The unbundled construction of the map between total spaces
-is proved in `TauCeti.Topology.Homotopy.Monodromy.Full`; this file packages it for bundled covering
-spaces. Its fully faithful restriction from connected covers to fibrewise pretransitive actions is
-packaged in `TauCeti.Topology.Covering.Monodromy.Connected`.
+fundamental-groupoid actions is full. The unbundled construction of the map between total spaces is
+proved in {module}`TauCeti.Topology.Homotopy.Monodromy.Full`; this file packages it for bundled
+covering spaces. Its fully faithful restriction from connected covers to fibrewise pretransitive
+actions is packaged in {module -checked}`TauCeti.Topology.Covering.Monodromy.Connected`.
 
 ## Main declaration
 
-* `TauCeti.CoveringSpace.monodromyFunctor_full`: over a locally path-connected base, the
+* {forward}`TauCeti.CoveringSpace.monodromyFunctor_full`: over a locally path-connected base, the
   monodromy functor on covering spaces is full.
 -/
 

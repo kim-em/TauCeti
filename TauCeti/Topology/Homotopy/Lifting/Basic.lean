@@ -6,43 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Homotopy.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy lifting property
 
-A map `p : E → B` has the *homotopy lifting property* with respect to a space `A` when every
-homotopy `H : I × A → B` whose initial map lifts along `p` to `f : A → E` lifts along `p` to a
-homotopy `G : I × A → E` starting at `f`.  The property is stated for maps between topological
-spaces in arbitrary universes.  Covering maps have it for every space
-(`IsCoveringMap.hasHomotopyLiftingProperty`), as do product projections
-(`TauCeti.hasHomotopyLiftingProperty_fst`), maps to a subsingleton
-(`TauCeti.hasHomotopyLiftingProperty_of_subsingleton`) and homeomorphisms
-(`Homeomorph.hasHomotopyLiftingProperty`); it is closed under composition
-(`TauCeti.HasHomotopyLiftingProperty.comp`), products
-(`TauCeti.HasHomotopyLiftingProperty.prodMap`), base change
-(`TauCeti.HasHomotopyLiftingProperty.pullback`), restriction over a subset of the base
-(`TauCeti.HasHomotopyLiftingProperty.restrictPreimage`) and restriction to a subset of the total
-space closed under joining by paths (`TauCeti.HasHomotopyLiftingProperty.comp_subtypeVal`), and
-homotopy lifting of
-`U.restrictPreimage p` lifts homotopies valued in `U`
-(`TauCeti.HasHomotopyLiftingProperty.exists_lift_of_mem`); it depends on the space only up to
-homeomorphism (`Homeomorph.hasHomotopyLiftingProperty_iff`), passes from open subsets along open
-embeddings (`TauCeti.HasHomotopyLiftingProperty.of_isOpenEmbedding`), and a map with it lifts paths
-(`TauCeti.HasHomotopyLiftingProperty.exists_path_lift`), from fibre to fibre
-(`TauCeti.HasHomotopyLiftingProperty.exists_path_lift_fiber`), so that a point of the total space
-over the path component of `b` is joined to the fibre over `b`
-(`TauCeti.HasHomotopyLiftingProperty.exists_joined_of_joined`). Over a base contracted onto a
-point, it has a section through the path component of every point of the fibre over that point
-(`TauCeti.HasHomotopyLiftingProperty.exists_section`). By uniqueness of lifts, a covering
+A map $`p : E \to B` has the _homotopy lifting property_ with respect to a space $`A` when every
+homotopy $`H : I \times A \to B` whose initial map lifts along $`p` to $`f : A \to E` lifts along
+$`p` to a homotopy $`G : I \times A \to E` starting at $`f`. The property is stated for maps between
+topological spaces in arbitrary universes. Covering maps have it for every space
+({forward}`IsCoveringMap.hasHomotopyLiftingProperty`), as do product projections
+({forward}`TauCeti.hasHomotopyLiftingProperty_fst`), maps to a subsingleton
+({forward}`TauCeti.hasHomotopyLiftingProperty_of_subsingleton`) and homeomorphisms
+({forward}`Homeomorph.hasHomotopyLiftingProperty`); it is closed under composition
+({forward}`TauCeti.HasHomotopyLiftingProperty.comp`), products
+({forward}`TauCeti.HasHomotopyLiftingProperty.prodMap`), base change
+({forward}`TauCeti.HasHomotopyLiftingProperty.pullback`), restriction over a subset of the base
+({forward}`TauCeti.HasHomotopyLiftingProperty.restrictPreimage`) and restriction to a subset of the
+total space closed under joining by paths
+({forward}`TauCeti.HasHomotopyLiftingProperty.comp_subtypeVal`), and homotopy lifting of
+{name}`Set.restrictPreimage` applied to $`U` and $`p` lifts homotopies valued in $`U`
+({forward}`TauCeti.HasHomotopyLiftingProperty.exists_lift_of_mem`); it depends on the space only up
+to homeomorphism ({forward}`Homeomorph.hasHomotopyLiftingProperty_iff`), passes from open subsets
+along open embeddings ({forward}`TauCeti.HasHomotopyLiftingProperty.of_isOpenEmbedding`), and a map
+with it lifts paths ({forward}`TauCeti.HasHomotopyLiftingProperty.exists_path_lift`), from fibre to
+fibre ({forward}`TauCeti.HasHomotopyLiftingProperty.exists_path_lift_fiber`), so that a point of the
+total space over the path component of $`b` is joined to the fibre over $`b`
+({forward}`TauCeti.HasHomotopyLiftingProperty.exists_joined_of_joined`). Over a base contracted onto
+a point, it has a section through the path component of every point of the fibre over that point
+({forward}`TauCeti.HasHomotopyLiftingProperty.exists_section`). By uniqueness of lifts, a covering
 map also lifts a free homotopy of loops to a free homotopy of loops starting at any loop lifting the
-first loop (`IsCoveringMap.exists_lift_freeHomotopy`).
+first loop ({forward}`IsCoveringMap.exists_lift_freeHomotopy`).
 
 Serre fibrations, the maps with the homotopy lifting property with respect to every disk, are in
-`TauCeti.Topology.Homotopy.SerreFibration.Basic`.
+{module -checked}`TauCeti.Topology.Homotopy.SerreFibration.Basic`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.2, the homotopy lifting property.
 -/
 
@@ -59,15 +62,15 @@ variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B]
 
 namespace TauCeti
 
-/-- A map `p : E → B` has the *homotopy lifting property* with respect to a space `A` when every
-homotopy `H : I × A → B` whose initial map lifts along `p` to some `f : A → E` lifts along `p` to a
-homotopy `G : I × A → E` starting at `f`. -/
+/-- A map $`p : E \to B` has the _homotopy lifting property_ with respect to a space {lean}`A` when
+every homotopy $`H : I \times A \to B` whose initial map lifts along {lean}`p` to some
+$`f : A \to E` lifts along {lean}`p` to a homotopy $`G : I \times A \to E` starting at $`f`. -/
 @[expose] def HasHomotopyLiftingProperty (p : E → B) (A : Type w) [TopologicalSpace A] : Prop :=
   ∀ (f : C(A, E)) (H : C(I × A, B)), (∀ a, H (0, a) = p (f a)) →
     ∃ G : C(I × A, E), p ∘ G = H ∧ ∀ a, G (0, a) = f a
 
 /-- A map with the homotopy lifting property with respect to a nonempty space lifts paths: a path
-in `B` starting at `p e` lifts to a path in `E` starting at `e`. -/
+in {lean}`B` starting at {lean}`p e` lifts to a path in {lean}`E` starting at {lean}`e`. -/
 theorem HasHomotopyLiftingProperty.exists_path_lift [Nonempty A]
     (h : HasHomotopyLiftingProperty p A) {e : E} {b : B} (γ : Path (p e) b) :
     ∃ Γ : C(I, E), Γ 0 = e ∧ p ∘ Γ = γ := by
@@ -76,9 +79,9 @@ theorem HasHomotopyLiftingProperty.exists_path_lift [Nonempty A]
   refine ⟨⟨fun t ↦ G (t, a), by fun_prop⟩, hG₀ a, funext fun t ↦ ?_⟩
   exact congrFun hG (t, a)
 
-/-- A map with the homotopy lifting property with respect to a nonempty space lifts a path `γ`
-from `b₀` to `b₁`, from each point `x` of the fibre over `b₀`, to a path of `E` from `x` ending in
-the fibre over `b₁`. -/
+/-- A map with the homotopy lifting property with respect to a nonempty space lifts a path {lean}`γ`
+from {lean}`b₀` to {lean}`b₁`, from each point {lean}`x` of the fibre over {lean}`b₀`, to a path of
+{lean}`E` from {lean}`x` ending in the fibre over {lean}`b₁`. -/
 theorem HasHomotopyLiftingProperty.exists_path_lift_fiber [Nonempty A]
     (h : HasHomotopyLiftingProperty p A) {b₀ b₁ : B} (γ : Path b₀ b₁) (x : p ⁻¹' {b₀}) :
     ∃ (y : p ⁻¹' {b₁}) (Γ : Path (x : E) y), ∀ t, p (Γ t) = γ t := by
@@ -86,8 +89,9 @@ theorem HasHomotopyLiftingProperty.exists_path_lift_fiber [Nonempty A]
   have hΓ' (t : I) : p (Γ t) = γ t := congrFun hΓ t
   exact ⟨⟨Γ 1, (hΓ' 1).trans γ.target⟩, ⟨Γ, hΓ₀, rfl⟩, hΓ'⟩
 
-/-- For a map with the homotopy lifting property with respect to a nonempty space, a point `y` of
-the total space whose image is joined to `b` is joined to a point of the fibre over `b`. -/
+/-- For a map with the homotopy lifting property with respect to a nonempty space, a point {lean}`y`
+of the total space whose image is joined to {lean}`b` is joined to a point of the fibre over
+{lean}`b`. -/
 theorem HasHomotopyLiftingProperty.exists_joined_of_joined [Nonempty A]
     (h : HasHomotopyLiftingProperty p A) {b : B} {y : E} (hy : Joined (p y) b) :
     ∃ x : p ⁻¹' {b}, Joined (x : E) y := by
@@ -95,16 +99,18 @@ theorem HasHomotopyLiftingProperty.exists_joined_of_joined [Nonempty A]
   exact ⟨x, ⟨Γ.symm⟩⟩
 
 /-- For a map with the homotopy lifting property with respect to a nonempty space onto a
-path-connected space, every point of the total space is joined to a point of the fibre over `b`. -/
+path-connected space, every point of the total space is joined to a point of the fibre over
+{lean}`b`. -/
 theorem HasHomotopyLiftingProperty.exists_joined [Nonempty A] [PathConnectedSpace B]
     (h : HasHomotopyLiftingProperty p A) (b : B) (y : E) : ∃ x : p ⁻¹' {b}, Joined (x : E) y :=
   h.exists_joined_of_joined (PathConnectedSpace.joined _ _)
 
-/-- **Sections over a base contracted onto a point.** Let `p : E → B` have the homotopy lifting
-property with respect to `B` itself, and let `H` be a homotopy from the constant map at `b` to the
-identity of `B` that keeps `b` fixed. Then every point `e` over `b` is joined, inside the fibre over
-`b`, to the value at `b` of a continuous section `s` of `p`: lift `H` starting at the constant map
-at `e`, and take its end. -/
+/-- *Sections over a base contracted onto a point.* Let $`p : E \to B` have the homotopy lifting
+property with respect to {lean}`B` itself, and let {lean}`H` be a homotopy from the constant map at
+{lean}`b` to the identity of {lean}`B` that keeps {lean}`b` fixed. Then every point {lean}`e` over
+{lean}`b` is joined, inside the fibre over {lean}`b`, to the value at {lean}`b` of a continuous
+section $`s` of {lean}`p`: lift {lean}`H` starting at the constant map at {lean}`e`, and take its
+end. -/
 theorem HasHomotopyLiftingProperty.exists_section (h : HasHomotopyLiftingProperty p B) {b : B}
     (H : (ContinuousMap.const B b).Homotopy (ContinuousMap.id B)) (hb : ∀ t, H (t, b) = b)
     {e : E} (he : p e = b) :
@@ -123,8 +129,8 @@ theorem HasHomotopyLiftingProperty.surjective [Nonempty A] [Nonempty E] [PathCon
   obtain ⟨x, -⟩ := h.exists_joined b (Classical.arbitrary E)
   exact ⟨x, x.property⟩
 
-/-- The projection `B × F → B` has the homotopy lifting property with respect to every space: a
-homotopy lifts by keeping the `F`-coordinate of the initial lift fixed. -/
+/-- The projection $`B \times F \to B` has the homotopy lifting property with respect to every
+space: a homotopy lifts by keeping the {lean}`F`-coordinate of the initial lift fixed. -/
 theorem hasHomotopyLiftingProperty_fst (F : Type*) [TopologicalSpace F] (A : Type w)
     [TopologicalSpace A] : HasHomotopyLiftingProperty (Prod.fst : B × F → B) A :=
   fun f H hH ↦ ⟨⟨fun x ↦ (H x, (f x.2).2), by fun_prop⟩, rfl, fun a ↦ Prod.ext (hH a) rfl⟩
@@ -135,8 +141,8 @@ theorem hasHomotopyLiftingProperty_of_subsingleton [Subsingleton B] (A : Type w)
     [TopologicalSpace A] : HasHomotopyLiftingProperty p A :=
   fun f _ _ ↦ ⟨f.comp ContinuousMap.snd, funext fun _ ↦ Subsingleton.elim _ _, fun _ ↦ rfl⟩
 
-/-- The product of two maps with the homotopy lifting property with respect to `A` has it as well:
-a homotopy lifts coordinatewise. -/
+/-- The product of two maps with the homotopy lifting property with respect to {lean}`A` has it as
+well: a homotopy lifts coordinatewise. -/
 theorem HasHomotopyLiftingProperty.prodMap {E' : Type*} {B' : Type*} [TopologicalSpace E']
     [TopologicalSpace B'] {q : E' → B'} (hp : HasHomotopyLiftingProperty p A)
     (hq : HasHomotopyLiftingProperty q A) : HasHomotopyLiftingProperty (Prod.map p q) A := by
@@ -162,8 +168,8 @@ theorem HasHomotopyLiftingProperty.comp {C : Type*} [TopologicalSpace C] {q : B 
   obtain ⟨G₂, hG₂, hG₂₀⟩ := hp f G₁ hG₁₀
   exact ⟨G₂, by rw [Function.comp_assoc, hG₂, hG₁], hG₂₀⟩
 
-/-- The homotopy lifting property passes to the base change `{(b', e) | g b' = p e} → B'` along
-any continuous map `g : B' → B`. -/
+/-- The homotopy lifting property passes to the base change {lean}`{(b', e) | g b' = p e} → B'`
+along any continuous map $`g : B' \to B`. -/
 theorem HasHomotopyLiftingProperty.pullback {B' : Type*} [TopologicalSpace B']
     (hp : HasHomotopyLiftingProperty p A) (g : C(B', B)) :
     HasHomotopyLiftingProperty (fun x : {x : B' × E // g x.1 = p x.2} ↦ x.val.1) A := by
@@ -175,8 +181,8 @@ theorem HasHomotopyLiftingProperty.pullback {B' : Type*} [TopologicalSpace B']
   refine ⟨⟨fun x ↦ ⟨(H x, G x), (congrFun hG x).symm⟩, by fun_prop⟩, funext fun x ↦ rfl, fun a ↦ ?_⟩
   exact Subtype.ext (Prod.ext (hH a) (hG₀ a))
 
-/-- The homotopy lifting property passes to the restriction `p⁻¹(t) → t` of `p` over any subset
-`t` of the base: a lift of a homotopy in `t` lies over `t`. -/
+/-- The homotopy lifting property passes to the restriction $`p^{-1}(t) \to t` of {lean}`p` over any
+subset {lean}`t` of the base: a lift of a homotopy in {lean}`t` lies over {lean}`t`. -/
 theorem HasHomotopyLiftingProperty.restrictPreimage (hp : HasHomotopyLiftingProperty p A)
     (t : Set B) : HasHomotopyLiftingProperty (t.restrictPreimage p) A := by
   intro f H hH
@@ -190,9 +196,9 @@ theorem HasHomotopyLiftingProperty.restrictPreimage (hp : HasHomotopyLiftingProp
   exact ⟨⟨fun x ↦ ⟨G x, hGt x⟩, by fun_prop⟩, funext fun x ↦ Subtype.ext (congrFun hG x),
     fun a ↦ Subtype.ext (hG₀ a)⟩
 
-/-- The homotopy lifting property passes to the restriction `S → B` of `p` to a subset `S` of the
-total space that is closed under joining by paths, for instance a union of path components: each
-value of a lift is joined to the starting point of its track. -/
+/-- The homotopy lifting property passes to the restriction $`S \to B` of {lean}`p` to a subset
+{lean}`S` of the total space that is closed under joining by paths, for instance a union of path
+components: each value of a lift is joined to the starting point of its track. -/
 theorem HasHomotopyLiftingProperty.comp_subtypeVal (hp : HasHomotopyLiftingProperty p A)
     {S : Set E} (hS : ∀ ⦃e e' : E⦄, e ∈ S → Joined e e' → e' ∈ S) :
     HasHomotopyLiftingProperty (p ∘ Subtype.val : S → B) A := by
@@ -208,9 +214,9 @@ theorem HasHomotopyLiftingProperty.comp_subtypeVal (hp : HasHomotopyLiftingPrope
     exact hS (f x.2).property h'
   exact ⟨⟨fun x ↦ ⟨G x, hGS x⟩, by fun_prop⟩, hG, fun a ↦ Subtype.ext (hG₀ a)⟩
 
-/-- The homotopy lifting property passes to the corestriction `E → S` of `p` to a subset `S` of the
-base containing its range: a lift along `p` of a homotopy valued in `S` is a lift along the
-corestriction. -/
+/-- The homotopy lifting property passes to the corestriction $`E \to S` of {lean}`p` to a subset
+{lean}`S` of the base containing its range: a lift along {lean}`p` of a homotopy valued in {lean}`S`
+is a lift along the corestriction. -/
 theorem HasHomotopyLiftingProperty.codRestrict (hp : HasHomotopyLiftingProperty p A) {S : Set B}
     (hS : ∀ e, p e ∈ S) : HasHomotopyLiftingProperty (Set.codRestrict p S hS) A := by
   intro f H hH
@@ -218,10 +224,10 @@ theorem HasHomotopyLiftingProperty.codRestrict (hp : HasHomotopyLiftingProperty 
     fun a ↦ congrArg Subtype.val (hH a)
   exact ⟨G, funext fun x ↦ Subtype.ext (congrFun hG x), hG₀⟩
 
-/-- If the restriction `U.restrictPreimage p : p ⁻¹' U → U` over `U : Set B` has the homotopy
-lifting property with respect to `A`, then every homotopy `H : C(I × A, B)` valued in `U` whose
-initial map lifts along `p` to `f : C(A, E)` lifts along `p` to a homotopy `G : C(I × A, E)`
-starting at `f`. -/
+/-- If the restriction {lean}`U.restrictPreimage p : p ⁻¹' U → U` over {lean}`U : Set B` has the
+homotopy lifting property with respect to {lean}`A`, then every homotopy $`H : C(I \times A, B)`
+valued in {lean}`U` whose initial map lifts along {lean}`p` to $`f : C(A, E)` lifts along {lean}`p`
+to a homotopy $`G : C(I \times A, E)` starting at {lean}`f`. -/
 theorem HasHomotopyLiftingProperty.exists_lift_of_mem {U : Set B}
     (h : HasHomotopyLiftingProperty (U.restrictPreimage p) A)
     (f : C(A, E)) (H : C(I × A, B)) (hHU : ∀ z, H z ∈ U) (hH : ∀ a, H (0, a) = p (f a)) :
@@ -254,8 +260,9 @@ theorem HasHomotopyLiftingProperty.of_homeomorph (h : HasHomotopyLiftingProperty
     (e : A ≃ₜ A') : HasHomotopyLiftingProperty p A :=
   h.of_retract e.toContinuousMap e.symm.toContinuousMap e.symm_apply_apply
 
-/-- If `p` has the homotopy lifting property with respect to every open subset of `A'`, then it has
-the homotopy lifting property with respect to every space admitting an open embedding into `A'`. -/
+/-- If {lean}`p` has the homotopy lifting property with respect to every open subset of {lean}`A'`,
+then it has the homotopy lifting property with respect to every space admitting an open embedding
+into {lean}`A'`. -/
 theorem HasHomotopyLiftingProperty.of_isOpenEmbedding
     (h : ∀ W : Set A', IsOpen W → HasHomotopyLiftingProperty p W)
     {e : A → A'} (he : Topology.IsOpenEmbedding e) :
@@ -277,10 +284,11 @@ theorem IsCoveringMap.hasHomotopyLiftingProperty (hp : IsCoveringMap p) (A : Typ
     [TopologicalSpace A] : HasHomotopyLiftingProperty p A :=
   fun f H hH ↦ ⟨hp.liftHomotopy H f hH, hp.liftHomotopy_lifts H f hH, hp.liftHomotopy_zero H f hH⟩
 
-/-- **Lifting free homotopies of loops through a covering map.** Let `H : I × I → B` be a free
-homotopy of loops, so that each `H (·, s)` is a loop, and let `γ` be a loop in `E` lifting the
-first loop `H (·, 0)`. Then `H` lifts to a free homotopy of loops `G` starting at `γ`:
-`p ∘ G = H`, `G (·, 0) = γ`, and each `G (·, s)` is a loop. -/
+/-- *Lifting free homotopies of loops through a covering map.* Let $`H : I \times I \to B` be a free
+homotopy of loops, so that each $`H (\cdot, s)` is a loop, and let {lean}`γ` be a loop in {lean}`E`
+lifting the first loop $`H (\cdot, 0)`. Then {lean}`H` lifts to a free homotopy of loops $`G`
+starting at {lean}`γ`: $`p \circ G = H`, $`G (\cdot, 0) = \gamma`, and each $`G (\cdot, s)` is a
+loop. -/
 theorem IsCoveringMap.exists_lift_freeHomotopy (hp : IsCoveringMap p) (H : C(I × I, B))
     (hH : ∀ s, H (0, s) = H (1, s)) (γ : C(I, E)) (hγ : ∀ t, p (γ t) = H (t, 0))
     (hγ₁ : γ 0 = γ 1) :

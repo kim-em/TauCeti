@@ -7,49 +7,57 @@ module
 
 public import TauCeti.Topology.FiberBundle.Trivialization
 public import TauCeti.Topology.Homotopy.HurewiczFibration.Numerable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerable and paracompact locally trivial bundles are Hurewicz fibrations
 
-Every local trivialization `e : Bundle.Trivialization F p` makes the restriction
-`p ⁻¹' e.baseSet → e.baseSet` a Hurewicz fibration
-(`Bundle.Trivialization.isHurewiczFibration_restrictPreimage`). Combining this with Dold's
-local-to-global theorem over numerable covers (`TauCeti.isHurewiczFibration_of_partitionOfUnity`)
-shows that:
+Every local trivialization $`e` : {name}`Bundle.Trivialization` $`F` $`p` makes the restriction
+$`p^{-1}(\operatorname{baseSet}(e)) \to \operatorname{baseSet}(e)` a Hurewicz fibration
+({forward}`Bundle.Trivialization.isHurewiczFibration_restrictPreimage`). Combining this with Dold's
+local-to-global theorem over numerable covers
+({name}`TauCeti.isHurewiczFibration_of_partitionOfUnity`) shows that:
 
-* a map `p : E → B` equipped with an explicit numerable trivializing cover — a family of
-  trivializations `(e i : Bundle.Trivialization F p)` and a partition of unity
-  `ρ : PartitionOfUnity ι B` with `support (ρ i) ⊆ (e i).baseSet` — is a Hurewicz fibration
-  (`TauCeti.isHurewiczFibration_of_partitionOfUnity_trivialization`);
-* over a normal paracompact base `B` (which includes every paracompact Hausdorff base via Mathlib's
-  `NormalSpace` instance), any locally trivial map
-  (`∀ b, ∃ e : Bundle.Trivialization F p, b ∈ e.baseSet`) is a Hurewicz fibration
-  (`TauCeti.isHurewiczFibration_of_exists_trivialization`), and in particular the projection of
-  every `FiberBundle F E` over `B` is a Hurewicz fibration
-  (`FiberBundle.isHurewiczFibration_proj`).
+* a map $`p : E \to B` equipped with an explicit numerable trivializing cover — a family of
+  trivializations $`e(i)` : {name}`Bundle.Trivialization` $`F` $`p` and a partition of unity
+  $`\rho` : {name}`PartitionOfUnity` $`\iota` $`B` with
+  $`\operatorname{support}(\rho(i)) \subseteq \operatorname{baseSet}(e(i))` — is a Hurewicz
+  fibration ({forward}`TauCeti.isHurewiczFibration_of_partitionOfUnity_trivialization`);
+* over a normal paracompact base $`B` (which includes every paracompact Hausdorff base via Mathlib's
+  {name}`NormalSpace` instance), any locally trivial map
+  ($`\forall b, \exists e : \operatorname{Trivialization}(F, p),\ b \in \operatorname{baseSet}(e)`)
+  is a Hurewicz fibration
+  ({forward}`TauCeti.isHurewiczFibration_of_exists_trivialization`), and in particular the
+  projection of every {name}`FiberBundle` $`F` $`E` over $`B` is a Hurewicz fibration
+  ({forward}`FiberBundle.isHurewiczFibration_proj`).
 
-Test spaces may lie in any universe `w`, with no separation, countability or paracompactness
-assumption on them, and the fibre `F`, total space `E`, and base `B` may lie in distinct universes.
+Test spaces may lie in any universe $`w`, with no separation, countability or paracompactness
+assumption on them, and the fibre $`F`, total space $`E`, and base $`B` may lie in distinct
+universes.
 
 ## Main results
 
-* `Bundle.Trivialization.hasHomotopyLiftingProperty_restrictPreimage` and
-  `Bundle.Trivialization.isHurewiczFibration_restrictPreimage`: the restriction of `p` over the base
-  set of a local trivialization is a Hurewicz fibration.
-* `TauCeti.hasHomotopyLiftingProperty_of_partitionOfUnity_trivialization` and
-  `TauCeti.isHurewiczFibration_of_partitionOfUnity_trivialization`: a map with an explicit
+* {forward}`Bundle.Trivialization.hasHomotopyLiftingProperty_restrictPreimage` and
+  {forward}`Bundle.Trivialization.isHurewiczFibration_restrictPreimage`: the restriction of $`p`
+  over the base set of a local trivialization is a Hurewicz fibration.
+* {forward}`TauCeti.hasHomotopyLiftingProperty_of_partitionOfUnity_trivialization` and
+  {forward}`TauCeti.isHurewiczFibration_of_partitionOfUnity_trivialization`: a map with an explicit
   numerable trivializing cover is a Hurewicz fibration.
-* `TauCeti.isHurewiczFibration_of_isSubordinate_trivialization`: convenience form for closed-support
-  subordination `ρ.IsSubordinate fun i ↦ (e i).baseSet`.
-* `TauCeti.hasHomotopyLiftingProperty_of_exists_trivialization` and
-  `TauCeti.isHurewiczFibration_of_exists_trivialization`: over a normal paracompact base, a locally
-  trivial map is a Hurewicz fibration.
-* `FiberBundle.hasHomotopyLiftingProperty_proj` and `FiberBundle.isHurewiczFibration_proj`: over a
-  normal paracompact base, the projection of a fibre bundle is a Hurewicz fibration.
+* {forward}`TauCeti.isHurewiczFibration_of_isSubordinate_trivialization`: convenience form for
+  closed-support subordination of $`\rho` to $`i \mapsto \operatorname{baseSet}(e(i))`
+  ({name}`PartitionOfUnity.IsSubordinate`).
+* {forward}`TauCeti.hasHomotopyLiftingProperty_of_exists_trivialization` and
+  {forward}`TauCeti.isHurewiczFibration_of_exists_trivialization`: over a normal paracompact base, a
+  locally trivial map is a Hurewicz fibration.
+* {forward}`FiberBundle.hasHomotopyLiftingProperty_proj` and
+  {forward}`FiberBundle.isHurewiczFibration_proj`: over a normal paracompact base, the projection of
+  a fibre bundle is a Hurewicz fibration.
 
 ## References
 
-* A. Dold, *Partitions of unity in the theory of fibrations*, Ann. of Math. (2) 78 (1963),
+* A. Dold, _Partitions of unity in the theory of fibrations_, Ann. of Math. (2) 78 (1963),
   223–255, Theorem 4.8.
 -/
 
@@ -64,8 +72,8 @@ namespace Bundle.Trivialization
 variable {E : Type u} {B : Type v} {F : Type uF}
   [TopologicalSpace E] [TopologicalSpace B] [TopologicalSpace F] {p : E → B}
 
-/-- Over the base set of a local trivialization `e`, the restricted projection
-`p ⁻¹' e.baseSet → e.baseSet` is a Hurewicz fibration. -/
+/-- Over the base set of a local trivialization {lean}`e`, the restricted projection
+{lean}`p ⁻¹' e.baseSet → e.baseSet` is a Hurewicz fibration. -/
 theorem isHurewiczFibration_restrictPreimage (e : Trivialization F p) :
     TauCeti.IsHurewiczFibration.{w} (e.baseSet.restrictPreimage p) := by
   have heq : (Prod.fst : e.baseSet × F → e.baseSet) ∘ e.preimageHomeomorph subset_rfl =
@@ -74,8 +82,9 @@ theorem isHurewiczFibration_restrictPreimage (e : Trivialization F p) :
     simp
   exact heq ▸ (TauCeti.isHurewiczFibration_fst F).comp_homeomorph (e.preimageHomeomorph subset_rfl)
 
-/-- Over the base set of a local trivialization `e`, the restricted projection
-`p ⁻¹' e.baseSet → e.baseSet` has the homotopy lifting property with respect to every space `A`. -/
+/-- Over the base set of a local trivialization {lean}`e`, the restricted projection
+{lean}`p ⁻¹' e.baseSet → e.baseSet` has the homotopy lifting property with respect to every space
+{lean}`A`. -/
 theorem hasHomotopyLiftingProperty_restrictPreimage (e : Trivialization F p) (A : Type w)
     [TopologicalSpace A] :
     TauCeti.HasHomotopyLiftingProperty (e.baseSet.restrictPreimage p) A :=
@@ -90,9 +99,10 @@ section Trivializations
 variable {ι : Type*} {E : Type u} {B : Type v} {F : Type uF}
   [TopologicalSpace E] [TopologicalSpace B] [TopologicalSpace F] {p : E → B}
 
-/-- A map equipped with a numerable trivializing cover — a family of trivializations `e i` and a
-partition of unity `ρ` on `B` with `support (ρ i) ⊆ (e i).baseSet` — has the homotopy lifting
-property with respect to every space `A`. -/
+/-- A map equipped with a numerable trivializing cover — a family of trivializations $`e(i)` and a
+partition of unity {lean}`ρ` on {lean}`B` with
+$`\operatorname{support}(\rho(i)) \subseteq \operatorname{baseSet}(e(i))` — has the homotopy lifting
+property with respect to every space {lean}`A`. -/
 theorem hasHomotopyLiftingProperty_of_partitionOfUnity_trivialization
     (e : ι → Trivialization F p) (ρ : PartitionOfUnity ι B)
     (hρ : ∀ i, support (ρ i) ⊆ (e i).baseSet) (A : Type w) [TopologicalSpace A] :
@@ -101,8 +111,9 @@ theorem hasHomotopyLiftingProperty_of_partitionOfUnity_trivialization
     fun i W _ ↦ (e i).hasHomotopyLiftingProperty_restrictPreimage W
 
 /-- A map equipped with an explicit numerable trivializing cover — a family of trivializations
-`e i` and a partition of unity `ρ` on `B` with `support (ρ i) ⊆ (e i).baseSet` — is a Hurewicz
-fibration. Global continuity of `p` follows automatically from the trivializations covering `B`. -/
+$`e(i)` and a partition of unity {lean}`ρ` on {lean}`B` with
+$`\operatorname{support}(\rho(i)) \subseteq \operatorname{baseSet}(e(i))` — is a Hurewicz fibration.
+Global continuity of {lean}`p` follows automatically from the trivializations covering {lean}`B`. -/
 theorem isHurewiczFibration_of_partitionOfUnity_trivialization
     (e : ι → Trivialization F p) (ρ : PartitionOfUnity ι B)
     (hρ : ∀ i, support (ρ i) ⊆ (e i).baseSet) :
@@ -113,9 +124,9 @@ theorem isHurewiczFibration_of_partitionOfUnity_trivialization
   exact isHurewiczFibration_of_partitionOfUnity hp ρ hρ
     fun i ↦ (e i).isHurewiczFibration_restrictPreimage
 
-/-- Convenience form of `TauCeti.isHurewiczFibration_of_partitionOfUnity_trivialization` when `ρ`
-is subordinate to `(e i).baseSet` in the closed-support sense
-(`PartitionOfUnity.IsSubordinate`). -/
+/-- Convenience form of {name}`TauCeti.isHurewiczFibration_of_partitionOfUnity_trivialization` when
+{lean}`ρ` is subordinate to {lean}`fun i ↦ (e i).baseSet` in the closed-support sense
+({name}`PartitionOfUnity.IsSubordinate`). -/
 theorem isHurewiczFibration_of_isSubordinate_trivialization
     (e : ι → Trivialization F p) {ρ : PartitionOfUnity ι B}
     (hρ : ρ.IsSubordinate fun i ↦ (e i).baseSet) :
@@ -124,7 +135,7 @@ theorem isHurewiczFibration_of_isSubordinate_trivialization
     fun i ↦ (subset_tsupport _).trans (hρ i)
 
 /-- Over a normal paracompact base (including every paracompact Hausdorff base), a locally trivial
-map has the homotopy lifting property with respect to every space `A`. -/
+map has the homotopy lifting property with respect to every space {lean}`A`. -/
 theorem hasHomotopyLiftingProperty_of_exists_trivialization
     [NormalSpace B] [ParacompactSpace B]
     (h : ∀ b, ∃ e : Trivialization F p, b ∈ e.baseSet) (A : Type w) [TopologicalSpace A] :
@@ -158,7 +169,7 @@ variable {B : Type v} {F : Type uF} {E : B → Type u}
 
 variable (F E) in
 /-- Over a normal paracompact base (including every paracompact Hausdorff base), the projection of
-a fibre bundle has the homotopy lifting property with respect to every space `A`. -/
+a fibre bundle has the homotopy lifting property with respect to every space {lean}`A`. -/
 theorem hasHomotopyLiftingProperty_proj [NormalSpace B] [ParacompactSpace B]
     (A : Type w) [TopologicalSpace A] :
     TauCeti.HasHomotopyLiftingProperty (TotalSpace.proj : TotalSpace F E → B) A :=

@@ -9,54 +9,65 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import TauCeti.Topology.FilledHull
 import Mathlib.Topology.MetricSpace.Bounded
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets filled in an open set
 
-A set `K` is *filled in* a set `Ω` (`TauCeti.IsFilledIn K Ω`) if no connected component of
-`Ω \ K` is relatively compact in `Ω`, that is, has compact closure contained in `Ω`. This is the
-topological hypothesis of Runge-type approximation theorems, under which functions holomorphic, or
-harmonic, near a compact set `K ⊆ Ω` are uniform limits on `K` of functions holomorphic, or
-harmonic, on all of `Ω`.
+A set $`K` is _filled in_ a set $`\Omega` ({forward}`TauCeti.IsFilledIn` applied to $`K` and
+$`\Omega`) if no connected component of $`\Omega \setminus K` is relatively compact in $`\Omega`,
+that is, has compact closure contained in $`\Omega`.
+This is the topological hypothesis of Runge-type approximation theorems, under which functions
+holomorphic, or harmonic, near a compact set $`K \subseteq \Omega` are uniform limits on $`K` of
+functions holomorphic, or harmonic, on all of $`\Omega`.
 
 In a proper, locally connected metric space,
-`TauCeti.isFilledIn_iff_forall_mem_filledHull_sdiff_not_connectedComponentIn_subset` recasts the
-condition through the bounded components of `Kᶜ`, which make up the filled hull
-`TauCeti.filledHull K \ K`: for closed `K ⊆ Ω`, the set `K` is filled in `Ω` exactly when every
-bounded connected component of `Kᶜ` meets `Ωᶜ`. This is the form in which the condition enters
-unique-continuation arguments on the complement of `K`: each component of `Kᶜ` is unbounded or
-reaches a point outside `Ω`.
-For `Ω` the whole space, being filled in it means being equal to the filled hull
-(`TauCeti.isFilledIn_univ_iff`).
+{forward}`TauCeti.isFilledIn_iff_forall_mem_filledHull_sdiff_not_connectedComponentIn_subset`
+recasts the condition through the bounded components of $`K^c`, which make up the filled hull
+$`\operatorname{filledHull}(K) \setminus K` ({name}`TauCeti.filledHull`): for closed
+$`K \subseteq \Omega`, the set $`K` is filled in $`\Omega` exactly when every bounded connected
+component of $`K^c` meets $`\Omega^c`. This is the form in which the condition enters
+unique-continuation arguments on the complement of $`K`: each component of $`K^c` is unbounded or
+reaches a point outside $`\Omega`. For $`\Omega` the whole space, being filled in it
+means being equal to the filled hull ({forward}`TauCeti.isFilledIn_univ_iff`).
 
 Filled compact exhaustions of open sets in proper real normed spaces are constructed in
-`TauCeti/Analysis/Normed/Module/Exhaustion.lean`.
+{module -checked}`TauCeti.Analysis.Normed.Module.Exhaustion`.
 
 ## Main declarations
 
-* `TauCeti.IsFilledIn`: no connected component of `Ω \ K` is relatively compact in `Ω`.
-* `TauCeti.IsFilledIn.compl_inter_connectedComponentIn_nonempty`: every bounded connected
-  component of `Kᶜ` meets `Ωᶜ` (without closedness, openness, or local connectedness).
-* `TauCeti.isFilledIn_iff_forall_mem_filledHull_sdiff_not_connectedComponentIn_subset`: the same
-  condition through the bounded components of `Kᶜ`.
-* `TauCeti.isFilledIn_univ_iff`: a closed set is filled in the whole space exactly when it equals
-  its filled hull.
-* `TauCeti.fillIn`: the closure operator on `Set X` sending `K` to `K` together with all
-  connected components of `Ω \ K` having compact closure contained in `Ω`. Its closed sets are the
-  sets filled in `Ω` (`TauCeti.isClosed_fillIn_iff`), so extensivity, monotonicity, idempotence
-  and minimality among filled-in supersets are the generic `ClosureOperator` API (`le_closure`,
-  `monotone`, `idempotent`, `closure_min`). See also `TauCeti.isFilledIn_fillIn`,
-  `TauCeti.fillIn_eq_self_iff_isFilledIn`, `TauCeti.fillIn_univ`,
-  `TauCeti.fillIn_subset_filledHull`, and `IsClosed.fillIn`.
-* `TauCeti.frontier_connectedComponentIn_sdiff_subset` and
-  `TauCeti.connectedComponentIn_sdiff_eq_of_closure_subset`: when `Ω \ K` is open, a connected
-  component of `Ω \ K` whose closure lies in `Ω` has frontier in `K` and coincides with the
-  connected component in `Kᶜ`.
+* {forward}`TauCeti.IsFilledIn`: no connected component of $`\Omega \setminus K` is relatively
+  compact in $`\Omega`.
+* {forward}`TauCeti.IsFilledIn.compl_inter_connectedComponentIn_nonempty`: every bounded connected
+  component of $`K^c` meets $`\Omega^c` (without closedness, openness, or local connectedness).
+* {forward}`TauCeti.isFilledIn_iff_forall_mem_filledHull_sdiff_not_connectedComponentIn_subset`: the
+  same condition through the bounded components of $`K^c`.
+* {forward}`TauCeti.isFilledIn_univ_iff`: a closed set is filled in the whole space exactly when it
+  equals its filled hull.
+* {forward}`TauCeti.fillIn`: the closure operator on {forward_lean}`Set X` sending $`K` to $`K`
+  together with all connected components of $`\Omega \setminus K` having compact closure contained
+  in $`\Omega`.
+  Its closed sets are the sets filled in $`\Omega` ({forward}`TauCeti.isClosed_fillIn_iff`), so
+  extensivity, monotonicity, idempotence and minimality among filled-in supersets are the generic
+  {name}`ClosureOperator` API
+  ({name (full := ClosureOperator.le_closure)}`le_closure`,
+  {name (full := ClosureOperator.monotone)}`monotone`,
+  {name (full := ClosureOperator.idempotent)}`idempotent`,
+  {name (full := ClosureOperator.closure_min)}`closure_min`). See also
+  {forward}`TauCeti.isFilledIn_fillIn`, {forward}`TauCeti.fillIn_eq_self_iff_isFilledIn`,
+  {forward}`TauCeti.fillIn_univ`, {forward}`TauCeti.fillIn_subset_filledHull`, and
+  {forward}`IsClosed.fillIn`.
+* {forward}`TauCeti.frontier_connectedComponentIn_sdiff_subset` and
+  {forward}`TauCeti.connectedComponentIn_sdiff_eq_of_closure_subset`: when $`\Omega \setminus K` is
+  open, a connected component of $`\Omega \setminus K` whose closure lies in $`\Omega` has frontier
+  in $`K` and coincides with the connected component in $`K^c`.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Theorem 13.3.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., Theorem 1.3.9.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Theorem 13.3.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., Theorem 1.3.9.
 -/
 
 public section
@@ -69,24 +80,26 @@ section Topology
 
 variable {X : Type*} [TopologicalSpace X] {K Ω : Set X}
 
-/-- A set `K` is **filled in** a set `Ω` if no connected component of `Ω \ K` is relatively compact
-in `Ω`: the closure of each such component is noncompact or leaves `Ω`. -/
+/-- A set {lean}`K` is *filled in* a set {lean}`Ω` if no connected component of {lean}`Ω \ K` is
+relatively compact in {lean}`Ω`: the closure of each such component is noncompact or leaves
+{lean}`Ω`. -/
 def IsFilledIn (K Ω : Set X) : Prop :=
   ∀ x ∈ Ω \ K,
     ¬ (IsCompact (closure (connectedComponentIn (Ω \ K) x)) ∧
       closure (connectedComponentIn (Ω \ K) x) ⊆ Ω)
 
-/-- Unfolding `TauCeti.IsFilledIn`. -/
+/-- Unfolding {name}`TauCeti.IsFilledIn`. -/
 theorem isFilledIn_iff :
     IsFilledIn K Ω ↔ ∀ x ∈ Ω \ K,
       ¬ (IsCompact (closure (connectedComponentIn (Ω \ K) x)) ∧
         closure (connectedComponentIn (Ω \ K) x) ⊆ Ω) :=
   (Iff.rfl)
 
-/-- The domain-relative filling in `Ω`, as a closure operator on `Set X`: it sends `K` to `K`
-together with all connected components of `Ω \ K` whose closures are compact subsets of `Ω`. Its
-closed sets are the sets filled in `Ω` (`TauCeti.isClosed_fillIn_iff`), and `fillIn Ω K` is the
-least set containing `K` that is filled in `Ω` (`ClosureOperator.closure_min`). -/
+/-- The domain-relative filling in {lean}`Ω`, as a closure operator on {lean}`Set X`: it sends $`K`
+to $`K` together with all connected components of $`\Omega \setminus K` whose closures are compact
+subsets of {lean}`Ω`. Its closed sets are the sets filled in {lean}`Ω`
+({forward}`TauCeti.isClosed_fillIn_iff`), and $`\operatorname{fillIn}(\Omega, K)` is the least set
+containing $`K` that is filled in {lean}`Ω` ({name}`ClosureOperator.closure_min`). -/
 noncomputable def fillIn (Ω : Set X) : ClosureOperator (Set X) :=
   .ofPred
     (fun K ↦ K ∪ {z | z ∈ Ω \ K ∧
@@ -121,51 +134,51 @@ noncomputable def fillIn (Ω : Set X) : ClosureOperator (Set X) :=
       exact hL z ⟨hzΩK.1, hzL⟩ ⟨hcpt.of_isClosed_subset isClosed_closure (closure_mono hC),
         (closure_mono hC).trans hsub⟩)
 
-/-- Unfolding `TauCeti.fillIn`. -/
+/-- Unfolding {name}`TauCeti.fillIn`. -/
 theorem fillIn_def (Ω K : Set X) :
     fillIn Ω K = K ∪ {z | z ∈ Ω \ K ∧
       IsCompact (closure (connectedComponentIn (Ω \ K) z)) ∧
       closure (connectedComponentIn (Ω \ K) z) ⊆ Ω} :=
   (rfl)
 
-/-- Membership in `TauCeti.fillIn`. -/
+/-- Membership in {name}`TauCeti.fillIn`. -/
 theorem mem_fillIn_iff {z : X} :
     z ∈ fillIn Ω K ↔ z ∈ K ∨ z ∈ Ω \ K ∧
       IsCompact (closure (connectedComponentIn (Ω \ K) z)) ∧
       closure (connectedComponentIn (Ω \ K) z) ⊆ Ω :=
   (Iff.rfl)
 
-/-- The closed sets of `TauCeti.fillIn Ω` are the sets filled in `Ω`. -/
+/-- The closed sets of {lean}`TauCeti.fillIn Ω` are the sets filled in {lean}`Ω`. -/
 @[simp]
 theorem isClosed_fillIn_iff : (fillIn Ω).IsClosed K ↔ IsFilledIn K Ω :=
   (Iff.rfl)
 
-/-- When `K ⊆ Ω`, `TauCeti.fillIn Ω K` is contained in `Ω`. -/
+/-- When $`K \subseteq \Omega`, {lean}`TauCeti.fillIn Ω K` is contained in {lean}`Ω`. -/
 theorem fillIn_subset (hKΩ : K ⊆ Ω) : fillIn Ω K ⊆ Ω := by
   rw [fillIn_def]
   exact union_subset hKΩ fun _ hz => hz.1.1
 
-/-- `TauCeti.fillIn Ω K` is always filled in `Ω`. -/
+/-- {lean}`TauCeti.fillIn Ω K` is always filled in {lean}`Ω`. -/
 @[simp]
 theorem isFilledIn_fillIn (Ω K : Set X) : IsFilledIn (fillIn Ω K) Ω :=
   isClosed_fillIn_iff.mp ((fillIn Ω).isClosed_closure K)
 
-/-- `TauCeti.fillIn Ω K` equals `K` if and only if `K` is filled in `Ω`. -/
+/-- {lean}`TauCeti.fillIn Ω K` equals {lean}`K` if and only if {lean}`K` is filled in {lean}`Ω`. -/
 theorem fillIn_eq_self_iff_isFilledIn : fillIn Ω K = K ↔ IsFilledIn K Ω :=
   (fillIn Ω).isClosed_iff.symm.trans isClosed_fillIn_iff
 
-/-- Filling `K` in the empty ambient set leaves `K` unchanged. -/
+/-- Filling {lean}`K` in the empty ambient set leaves {lean}`K` unchanged. -/
 @[simp]
 theorem fillIn_empty_left (K : Set X) : fillIn ∅ K = K := by
   simp [fillIn_def]
 
-/-- Filling `K` in itself leaves `K` unchanged. -/
+/-- Filling {lean}`K` in itself leaves {lean}`K` unchanged. -/
 @[simp]
 theorem fillIn_self (K : Set X) : fillIn K K = K := by
   simp [fillIn_def]
 
-/-- If `Ω \ K` is open in a locally connected space and a connected component of `Ω \ K` has
-closure contained in `Ω`, then its frontier lies in `K`. -/
+/-- If {lean}`Ω \ K` is open in a locally connected space and a connected component of {lean}`Ω \ K`
+has closure contained in {lean}`Ω`, then its frontier lies in {lean}`K`. -/
 theorem frontier_connectedComponentIn_sdiff_subset [LocallyConnectedSpace X]
     (hΩK : IsOpen (Ω \ K)) {x : X} (hsub : closure (connectedComponentIn (Ω \ K) x) ⊆ Ω) :
     frontier (connectedComponentIn (Ω \ K) x) ⊆ K := fun y hy => by
@@ -173,9 +186,9 @@ theorem frontier_connectedComponentIn_sdiff_subset [LocallyConnectedSpace X]
   exact frontier_connectedComponentIn_subset_compl hΩK x hy
     ⟨hsub (frontier_subset_closure hy), hyK⟩
 
-/-- If `Ω \ K` is open in a locally connected space and the connected component of `x ∈ Ω \ K` in
-`Ω \ K` has closure contained in `Ω`, then it coincides with the connected component of `x` in
-`Kᶜ`. -/
+/-- If {lean}`Ω \ K` is open in a locally connected space and the connected component of
+{lean}`x ∈ Ω \ K` in {lean}`Ω \ K` has closure contained in {lean}`Ω`, then it coincides with the
+connected component of {lean}`x` in $`K^c`. -/
 theorem connectedComponentIn_sdiff_eq_of_closure_subset [LocallyConnectedSpace X]
     (hΩK : IsOpen (Ω \ K)) {x : X} (hx : x ∈ Ω \ K)
     (hsub : closure (connectedComponentIn (Ω \ K) x) ⊆ Ω) :
@@ -191,8 +204,9 @@ section MetricSpace
 
 variable {X : Type*} [PseudoMetricSpace X] [ProperSpace X] {K Ω : Set X}
 
-/-- If a set `K ⊆ Ω` is filled in `Ω`, then every bounded connected component of `Kᶜ` meets
-`Ωᶜ` (without requiring `K` to be closed, `Ω` to be open, or `X` to be locally connected). -/
+/-- If a set $`K \subseteq \Omega` is filled in {lean}`Ω`, then every bounded connected component of
+$`K^c` meets $`\Omega^c` (without requiring {lean}`K` to be closed, {lean}`Ω` to be open, or
+{lean}`X` to be locally connected). -/
 theorem IsFilledIn.compl_inter_connectedComponentIn_nonempty (hfill : IsFilledIn K Ω)
     (hKΩ : K ⊆ Ω) {x : X} (hx : x ∈ filledHull K \ K) :
     (Ωᶜ ∩ connectedComponentIn Kᶜ x).Nonempty := by
@@ -210,9 +224,10 @@ theorem IsFilledIn.compl_inter_connectedComponentIn_nonempty (hfill : IsFilledIn
 
 variable [LocallyConnectedSpace X]
 
-/-- **Filledness through the filled hull.** For a closed set `K` inside an open set `Ω` of a proper,
-locally connected metric space, `K` is filled in `Ω` exactly when no bounded connected component
-of `Kᶜ` lies in `Ω`, i.e. every bounded component of `Kᶜ` meets `Ωᶜ`. -/
+/-- *Filledness through the filled hull.* For a closed set {lean}`K` inside an open set {lean}`Ω` of
+a proper, locally connected metric space, {lean}`K` is filled in {lean}`Ω` exactly when no bounded
+connected component of $`K^c` lies in {lean}`Ω`, i.e. every bounded component of $`K^c` meets
+$`\Omega^c`. -/
 theorem isFilledIn_iff_forall_mem_filledHull_sdiff_not_connectedComponentIn_subset
     (hK : IsClosed K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) :
     IsFilledIn K Ω ↔ ∀ x ∈ filledHull K \ K, ¬ connectedComponentIn Kᶜ x ⊆ Ω := by
@@ -237,8 +252,8 @@ theorem isFilledIn_univ_iff (hK : IsClosed K) : IsFilledIn K univ ↔ filledHull
     fun h x hx _ => hx.2 (h ▸ hx.1)⟩
 
 omit [LocallyConnectedSpace X] in
-/-- Filling `K` in the whole space `Set.univ` of a proper pseudometric space equals
-`TauCeti.filledHull K`. -/
+/-- Filling {lean}`K` in the whole space {name}`Set.univ` of a proper pseudometric space equals
+{lean}`TauCeti.filledHull K`. -/
 @[simp]
 theorem fillIn_univ (K : Set X) : fillIn univ K = filledHull K := by
   ext z
@@ -250,8 +265,8 @@ theorem fillIn_univ (K : Set X) : fillIn univ K = filledHull K := by
       fun hbdd => isCompact_of_isClosed_isBounded isClosed_closure hbdd.closure⟩
 
 omit [ProperSpace X] in
-/-- When `Ω \ K` is open in a locally connected pseudometric space, `TauCeti.fillIn Ω K` lies
-inside `TauCeti.filledHull K`. -/
+/-- When {lean}`Ω \ K` is open in a locally connected pseudometric space, {lean}`TauCeti.fillIn Ω K`
+lies inside {lean}`TauCeti.filledHull K`. -/
 theorem fillIn_subset_filledHull (hΩK : IsOpen (Ω \ K)) :
     fillIn Ω K ⊆ filledHull K := fun z hz ↦ by
   rcases mem_fillIn_iff.mp hz with hzK | ⟨hz, hcpt, hsub⟩
@@ -261,8 +276,8 @@ theorem fillIn_subset_filledHull (hΩK : IsOpen (Ω \ K)) :
       (mem_connectedComponentIn hz)
 
 omit [ProperSpace X] in
-/-- For an open set `Ω` and closed `K` in a locally connected pseudometric space,
-`TauCeti.fillIn Ω K` is closed. -/
+/-- For an open set {lean}`Ω` and closed {lean}`K` in a locally connected pseudometric space,
+{lean}`TauCeti.fillIn Ω K` is closed. -/
 protected theorem _root_.IsClosed.fillIn (hK : IsClosed K) (hΩ : IsOpen Ω) :
     IsClosed (TauCeti.fillIn Ω K) := by
   rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]

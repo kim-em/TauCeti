@@ -8,127 +8,145 @@ module
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary frontier lemmas
 
-Facts about `frontier` that carry no structure of their own: straddling, splitting a domain in
+Facts about {name}`frontier` that carry no structure of their own: straddling, splitting a domain in
 two, clinging to it from inside, and the frontier of an image.
 Each is the topological core of a step that a boundary argument would otherwise carry out inside
 a concrete space. The list is open-ended; nothing below depends on how many entries it has.
 
-Also recorded here is the sublevel-set lemma `TauCeti.exists_isOpen_subset_pos_forall_frontier_le`:
-if `u` and `w` are continuous on the closure of an open set `Ω`, `w` lies below `u` on the frontier
-of `Ω` and above it at a point of `Ω`, then `Ω ∩ {u < w}` is an open subset of `Ω` whose closure
-lies in `Ω` and on whose frontier `w ≤ u`. Its variant
-`TauCeti.le_of_mem_frontier_inter_preimage_Ioi` needs no strict inequality and no continuity on the
-closure: if `f` is continuous on an open set `U` and `f ≤ a` on `frontier U`, then `f ≤ a` on the
-frontier of the superlevel set `U ∩ {a < f}`.
+Also recorded here is the sublevel-set lemma
+{forward}`TauCeti.exists_isOpen_subset_pos_forall_frontier_le`: if $`u` and $`w` are continuous on
+the closure of an open set $`\Omega`, $`w` lies below $`u` on the frontier of $`\Omega` and above it
+at a point of $`\Omega`, then $`\Omega \cap \{u < w\}` is an open subset of $`\Omega` whose closure
+lies in $`\Omega` and on whose frontier $`w \le u`. Its variant
+{forward}`TauCeti.le_of_mem_frontier_inter_preimage_Ioi` needs no strict inequality and no
+continuity on the closure: if $`f` is continuous on an open set $`U` and $`f \le a` on
+$`\operatorname{frontier}(U)`, then $`f \le a` on the frontier of the superlevel set
+$`U \cap \{a < f\}`.
 
 ## A connected set that straddles a set meets its frontier
 
-A preconnected set that meets both a set `V` and its complement must meet `frontier V`: it cannot
-cross from the inside of `V` to the outside without touching the boundary. This is the
-intermediate-value principle in its purely topological form, and it is the mechanism by which a
-*path* leaving a set produces a *boundary point* of that set.
+A preconnected set that meets both a set $`V` and its complement must meet
+$`\operatorname{frontier}(V)`: it cannot cross from the inside of $`V` to the outside without
+touching the boundary. This is the intermediate-value principle in its purely topological form, and
+it is the mechanism by which a _path_ leaving a set produces a _boundary point_ of that set.
 
-Mathlib records the two extreme cases — `frontier_eq_empty_iff` and `nonempty_frontier_iff` say
-that in a preconnected *space* the frontier of `V` is empty exactly when `V` is `∅` or `univ` — but
-not this relative form, which is the one an argument along a segment or a path needs. No hypothesis
-is placed on `V`; only preconnectedness of the straddling set is used.
+Mathlib records the two extreme cases — {name}`frontier_eq_empty_iff` and
+{name}`nonempty_frontier_iff` say that in a preconnected _space_ the frontier of $`V` is empty
+exactly when $`V` is $`\emptyset` or {name}`Set.univ` — but not this relative form, which is the one
+an argument along a segment or a path needs. No hypothesis is placed on $`V`; only preconnectedness
+of the straddling set is used.
 
-The proof is the standard clopen argument: the complement of `frontier V` is the disjoint union of
-the two open sets `interior V` and `interior Vᶜ` (`compl_frontier_eq_union_interior`), so a
-preconnected set avoiding the frontier lies inside one of them, and then it misses `V` entirely or
-is contained in `V` entirely.
+The proof is the standard clopen argument: the complement of $`\operatorname{frontier}(V)` is the
+disjoint union of the two open sets $`\operatorname{interior}(V)` and
+$`\operatorname{interior}(V^c)` ({name}`compl_frontier_eq_union_interior`), so a preconnected set
+avoiding the frontier lies inside one of them, and then it misses $`V` entirely or is contained in
+$`V` entirely.
 
 ## Where the boundary of the image of one side of a split domain can lie
 
-Split a set `U` into two pieces `s` and `t` that a map `f` sends to *disjoint open* sets, plus a
-remainder `u`. Then `frontier (f '' s) ⊆ f '' u ∪ frontier (f '' U)`
-(`TauCeti.frontier_image_subset_image_union_frontier_image`): the boundary of the image of one side
-consists of images of the remainder — the cut — and of boundary points of the whole image, and of
-nothing else.
+Split a set $`U` into two pieces $`s` and $`t` that a map $`f` sends to _disjoint open_ sets, plus a
+remainder $`u`. Then
+$`\operatorname{frontier}(f '' s) \subseteq f '' u \cup \operatorname{frontier}(f '' U)`
+({forward}`TauCeti.frontier_image_subset_image_union_frontier_image`): the boundary of the image of
+one side consists of images of the remainder — the cut — and of boundary points of the whole image,
+and of nothing else.
 
-The proof is a three-way case split. A point `p` of `frontier (f '' s)` lies in `closure (f '' U)`,
-so if it is not on `frontier (f '' U)` it is a value `f w` with `w` in one of the three covering
-sets. It cannot come from `s`, since `f '' s` is open and therefore disjoint from its own frontier;
-and it cannot come from `t`, since `f '' t` is then an open neighbourhood of `p`, which must meet
-`f '' s`, contradicting disjointness of the two images. So `w ∈ u`.
+The proof is a three-way case split. A point $`p` of $`\operatorname{frontier}(f '' s)` lies in
+$`\operatorname{closure}(f '' U)`, so if it is not on $`\operatorname{frontier}(f '' U)` it is a
+value $`f(w)` with $`w` in one of the three covering sets. It cannot come from $`s`, since $`f '' s`
+is open and therefore disjoint from its own frontier; and it cannot come from $`t`, since $`f '' t`
+is then an open neighbourhood of $`p`, which must meet $`f '' s`, contradicting disjointness of the
+two images. So $`w \in u`.
 
 The source carries no topology; the sides enter topologically only through their images, which are
-asked to be open and disjoint, and that is all the argument uses of them. What is asked of the
-sides themselves is purely set-theoretic: `s ⊆ U` and the covering `U ⊆ s ∪ t ∪ u`. In particular
-`t` need not lie in `U`, and neither side need be open or disjoint from the other. A consumer whose
-map is open and injective on two disjoint open sides supplies both image hypotheses, as the
-conformal one below does through the open mapping theorem and `Disjoint.image`.
+asked to be open and disjoint, and that is all the argument uses of them. What is asked of the sides
+themselves is purely set-theoretic: $`s \subseteq U` and the covering
+$`U \subseteq s \cup t \cup u`. In particular $`t` need not lie in $`U`, and neither side need be
+open or disjoint from the other. A consumer whose map is open and injective on two disjoint open
+sides supplies both image hypotheses, as the conformal one below does through the open mapping
+theorem and {name}`Disjoint.image`.
 
 ## What a set's frontier sees of a subset
 
-A subset `A` of a set `V` cannot reach `frontier V` except through its own frontier:
+A subset $`A` of a set $`V` cannot reach $`\operatorname{frontier}(V)` except through its own
+frontier:
 
-> `frontier V ∩ closure A = frontier V ∩ frontier A`
+>
+$`\operatorname{frontier}(V) \cap \operatorname{closure}(A) = \operatorname{frontier}(V) \cap \operatorname{frontier}(A)`
 
-(`TauCeti.frontier_inter_closure_eq_frontier_inter_frontier`). The reason is that `closure A` is
-`A ∪ frontier A`, and a point of `A` on `frontier V` is already on `frontier A`: it is adherent to
-`A` and, since `interior A ⊆ interior V`, it is not interior to `A`. So the part of `frontier V`
-that `A` clings to has two interchangeable descriptions — as the reach of `closure A`, and as the
-meeting of two frontiers. The first is the one an argument about limits of points of `A` produces;
-the second is the one a diameter estimate consumes, `frontier` being where the estimates of a
-domain-splitting argument live.
+({forward}`TauCeti.frontier_inter_closure_eq_frontier_inter_frontier`). The reason is that
+$`\operatorname{closure}(A)` is $`A \cup \operatorname{frontier}(A)`, and a point of $`A` on
+$`\operatorname{frontier}(V)` is already on $`\operatorname{frontier}(A)`: it is adherent to $`A`
+and, since $`\operatorname{interior}(A) \subseteq \operatorname{interior}(V)`, it is not interior to
+$`A`. So the part of $`\operatorname{frontier}(V)` that $`A` clings to has two interchangeable
+descriptions — as the reach of $`\operatorname{closure}(A)`, and as the meeting of two frontiers.
+The first is the one an argument about limits of points of $`A` produces; the second is the one a
+diameter estimate consumes, {name}`frontier` being where the estimates of a domain-splitting
+argument live.
 
 ## A local defining function takes its boundary value on the frontier
 
-If, on an open set `U`, a set `D` is the superlevel set `{a ≤ f}` of a function `f` with values in
-a linear order with closed order topology, then `f x = a` at every frontier point `x ∈ U` of `D`
-at which `f` is continuous (`TauCeti.eq_of_mem_frontier_of_mem_iff_le`). Where `a < f x`,
-continuity puts a whole neighbourhood of `x` in `D`, so `x` is interior to `D`; where `f x < a`, it
-puts a whole neighbourhood of `x` outside `D`, so `x` is not adherent to `D`. Neither `D` nor `f`
-needs any further hypothesis: `D` need not be closed, and `f` need only be continuous at `x`.
+If, on an open set $`U`, a set $`D` is the superlevel set $`\{a \le f\}` of a function $`f` with
+values in a linear order with closed order topology, then $`f(x) = a` at every frontier point
+$`x \in U` of $`D` at which $`f` is continuous
+({forward}`TauCeti.eq_of_mem_frontier_of_mem_iff_le`). Where $`a < f(x)`, continuity puts a whole
+neighbourhood of $`x` in $`D`, so $`x` is interior to $`D`; where $`f(x) < a`, it puts a whole
+neighbourhood of $`x` outside $`D`, so $`x` is not adherent to $`D`. Neither $`D` nor $`f` needs any
+further hypothesis: $`D` need not be closed, and $`f` need only be continuous at $`x`.
 
 ## Consumers
 
 The straddling, splitting and clinging lemmas serve Carathéodory's boundary correspondence for
-conformal maps. The first does so through `TauCeti/Analysis/Normed/Module/DiamFrontier.lean`: a
-ray leaving a bounded set crosses its frontier, which is what makes the frontier of such a set as
-wide as the set itself. The second is the splitting step of
-`TauCeti/Analysis/Complex/Conformal/CutDiameter.lean`, where `s` and `t` are the two sides of a
-circular crosscut of a domain and `u` is the crosscut arc. The third is what lets
-`TauCeti/Analysis/Complex/Conformal/ClusterSet.lean` identify the boundary piece that one side of
-such a crosscut cuts off, whose description as a union of cluster sets is naturally a statement
-about a closure. The image lemma is used quite differently, for a partial homeomorphism of a real
-coordinate space. Nothing here is specific to any of those uses; no lemma mentions a metric,
-let alone a holomorphic map.
+conformal maps. The first does so through
+{module -checked}`TauCeti.Analysis.Normed.Module.DiamFrontier`: a ray leaving a bounded set crosses
+its frontier, which is what makes the frontier of such a set as wide as the set itself. The second
+is the splitting step of {module -checked}`TauCeti.Analysis.Complex.Conformal.CutDiameter`, where
+$`s` and $`t` are the two sides of a circular crosscut of a domain and $`u` is the crosscut arc. The
+third is what lets {module -checked}`TauCeti.Analysis.Complex.Conformal.ClusterSet` identify the
+boundary piece that one side of such a crosscut cuts off, whose description as a union of cluster
+sets is naturally a statement about a closure. The image lemma is used quite differently, for a
+partial homeomorphism of a real coordinate space. Nothing here is specific to any of those uses; no
+lemma mentions a metric, let alone a holomorphic map.
 
 ## Main results
 
-* `IsPreconnected.inter_frontier_nonempty` — a preconnected set meeting both a set and its
+* {forward}`IsPreconnected.inter_frontier_nonempty` — a preconnected set meeting both a set and its
   complement meets the frontier of that set.
-* `IsPreconnected.subset_of_disjoint_frontier` — a preconnected set that meets a set and misses its
-  frontier lies in that set.
-* `TauCeti.frontier_image_subset_image_union_frontier_image` — for a set split into two sides with
-  disjoint open images plus a remainder, the frontier of the image of the side lying in that set
-  lies on the image of the remainder and on the frontier of the image of the whole.
-* `TauCeti.frontier_inter_closure_eq_frontier_inter_frontier` — the frontier of a set meets the
-  closure of a subset exactly where it meets that subset's frontier.
-* `TauCeti.closure_subset_interior_of_subset_of_disjoint_frontier` — the closure of a subset
-  lies in the larger set's interior when the two frontiers are disjoint.
-* `IsClosed.forall_mem_of_forall_mem_closure_interior` — a property holds on a closed set once
-  it holds on its frontier and follows, on the closure of its interior, from holding on the
+* {forward}`IsPreconnected.subset_of_disjoint_frontier` — a preconnected set that meets a set and
+  misses its frontier lies in that set.
+* {forward}`TauCeti.frontier_image_subset_image_union_frontier_image` — for a set split into two
+  sides with disjoint open images plus a remainder, the frontier of the image of the side lying in
+  that set lies on the image of the remainder and on the frontier of the image of the whole.
+* {forward}`TauCeti.frontier_inter_closure_eq_frontier_inter_frontier` — the frontier of a set meets
+  the closure of a subset exactly where it meets that subset's frontier.
+* {forward}`TauCeti.closure_subset_interior_of_subset_of_disjoint_frontier` — the closure of a
+  subset lies in the larger set's interior when the two frontiers are disjoint.
+* {forward}`IsClosed.forall_mem_of_forall_mem_closure_interior` — a property holds on a closed set
+  once it holds on its frontier and follows, on the closure of its interior, from holding on the
   frontier of its interior.
-* `TauCeti.frontier_image_subset_of_closure_subset` — for an open map whose image closure adds at
-  most a set `t`, the frontier of an image lies on the image of the frontier, together with `t`.
-* `IsOpenMap.isClosed_preimage_iff_disjoint_frontier` — the preimage of an open set under a
+* {forward}`TauCeti.frontier_image_subset_of_closure_subset` — for an open map whose image closure
+  adds at most a set $`t`, the frontier of an image lies on the image of the frontier, together with
+  $`t`.
+* {forward}`IsOpenMap.isClosed_preimage_iff_disjoint_frontier` — the preimage of an open set under a
   continuous open map is closed exactly when the range is disjoint from its frontier.
-* `TauCeti.le_of_mem_frontier_inter_preimage_Ioi` — a function continuous on an open set and at most
-  `a` on its frontier is at most `a` on the frontier of its superlevel set `{a < f}` in that set.
-* `TauCeti.eq_of_mem_frontier_of_mem_iff_le` — a function whose superlevel set `{a ≤ f}` agrees
-  with a set on an open set takes the value `a` at the frontier points of the set in that open
-  set where it is continuous.
-* `TauCeti.nonneg_of_forall_abs_le_frontier` — a bound for the absolute value of a function on the
-  frontier of a nonempty compact set in a preconnected noncompact space is nonnegative.
-* `IsOpen.frontier_sdiff_of_isClosed` — the frontier of an open set with a closed subset removed.
-* `IsOpen.frontier_sdiff_biUnion` — the frontier of an open set with finitely many
+* {forward}`TauCeti.le_of_mem_frontier_inter_preimage_Ioi` — a function continuous on an open set
+  and at most $`a` on its frontier is at most $`a` on the frontier of its superlevel set
+  $`\{a < f\}` in that set.
+* {forward}`TauCeti.eq_of_mem_frontier_of_mem_iff_le` — a function whose superlevel set
+  $`\{a \le f\}` agrees with a set on an open set takes the value $`a` at the frontier points of the
+  set in that open set where it is continuous.
+* {forward}`TauCeti.nonneg_of_forall_abs_le_frontier` — a bound for the absolute value of a function
+  on the frontier of a nonempty compact set in a preconnected noncompact space is nonnegative.
+* {forward}`IsOpen.frontier_sdiff_of_isClosed` — the frontier of an open set with a closed subset
+  removed.
+* {forward}`IsOpen.frontier_sdiff_biUnion` — the frontier of an open set with finitely many
   pairwise-disjoint closed subsets removed.
 -/
 
@@ -142,8 +160,9 @@ section Straddle
 
 variable {X : Type*} [TopologicalSpace X] {S V : Set X}
 
-/-- **A preconnected set missing the frontier lies in the interior or in the exterior.** If `S` is
-preconnected and disjoint from `frontier V`, then `S ⊆ interior V` or `S ⊆ (closure V)ᶜ`. -/
+/-- *A preconnected set missing the frontier lies in the interior or in the exterior.* If {lean}`S`
+is preconnected and disjoint from {lean}`frontier V`, then {lean}`S ⊆ interior V` or
+{lean}`S ⊆ (closure V)ᶜ`. -/
 theorem _root_.IsPreconnected.subset_interior_or_subset_compl_closure (hS : IsPreconnected S)
     (h : Disjoint S (frontier V)) : S ⊆ interior V ∨ S ⊆ (closure V)ᶜ := by
   have hsub : S ⊆ interior V ∪ interior Vᶜ := by
@@ -153,16 +172,18 @@ theorem _root_.IsPreconnected.subset_interior_or_subset_compl_closure (hS : IsPr
   exact hS.subset_or_subset isOpen_interior isClosed_closure.isOpen_compl
     (disjoint_compl_right.mono_left (interior_subset.trans subset_closure)) hsub
 
-/-- A preconnected set missing the frontier of a closed set `V` lies in `interior V` or in `Vᶜ`. -/
+/-- A preconnected set missing the frontier of a closed set {lean}`V` lies in {lean}`interior V` or
+in $`V^c`. -/
 theorem _root_.IsPreconnected.subset_interior_or_subset_compl_of_isClosed (hS : IsPreconnected S)
     (hV : IsClosed V) (h : Disjoint S (frontier V)) : S ⊆ interior V ∨ S ⊆ Vᶜ := by
   simpa only [hV.closure_eq] using hS.subset_interior_or_subset_compl_closure h
 
-/-- **A preconnected set that meets both a set and its complement meets its frontier.** If `S` is
-preconnected and contains a point of `V` and a point outside `V`, then `S` meets `frontier V`.
+/-- *A preconnected set that meets both a set and its complement meets its frontier.* If {lean}`S`
+is preconnected and contains a point of {lean}`V` and a point outside {lean}`V`, then {lean}`S`
+meets {lean}`frontier V`.
 
-Nothing is assumed about `V`; a preconnected set missing the frontier is confined to the interior
-or to the exterior of `V` and therefore cannot straddle `V`. -/
+Nothing is assumed about {lean}`V`; a preconnected set missing the frontier is confined to the
+interior or to the exterior of {lean}`V` and therefore cannot straddle {lean}`V`. -/
 theorem _root_.IsPreconnected.inter_frontier_nonempty (hS : IsPreconnected S)
     (h₁ : (S ∩ V).Nonempty) (h₂ : (S \ V).Nonempty) : (S ∩ frontier V).Nonempty := by
   by_contra hcon
@@ -173,8 +194,8 @@ theorem _root_.IsPreconnected.inter_frontier_nonempty (hS : IsPreconnected S)
   · obtain ⟨x, hxS, hxV⟩ := h₁
     exact h hxS (subset_closure hxV)
 
-/-- A preconnected set that meets `V` and misses its frontier lies in `V`: otherwise it would
-straddle `V` and so meet `frontier V`. -/
+/-- A preconnected set that meets {lean}`V` and misses its frontier lies in {lean}`V`: otherwise it
+would straddle {lean}`V` and so meet {lean}`frontier V`. -/
 theorem _root_.IsPreconnected.subset_of_disjoint_frontier (hS : IsPreconnected S)
     (hdisj : Disjoint S (frontier V)) (hmeet : (S ∩ V).Nonempty) : S ⊆ V := by
   by_contra h
@@ -209,10 +230,10 @@ theorem _root_.IsPreconnected.disjoint_of_frontier_neighborhood {A U : Set X}
     exact (hxV (hall (mem_univ (⟨x, hxA⟩ : A)))).elim
   · exact disjoint_left.mpr fun x hxA hxV ↦ hnone (mem_univ (⟨x, hxA⟩ : A)) hxV
 
-/-- **The connected component of a point in the complement of a set `F` stays inside any set
-containing the point whose frontier lies in `F`.** Otherwise the component, being preconnected,
-would meet both the set and its complement, hence its frontier, which lies in `F`. No hypothesis
-places the point outside `F`: for a point of `F` the component is empty. -/
+/-- *The connected component of a point in the complement of a set {lean}`F` stays inside any set
+containing the point whose frontier lies in {lean}`F`.* Otherwise the component, being preconnected,
+would meet both the set and its complement, hence its frontier, which lies in {lean}`F`. No
+hypothesis places the point outside {lean}`F`: for a point of {lean}`F` the component is empty. -/
 theorem connectedComponentIn_subset_of_frontier_subset {F : Set X} {x₀ : X} (hs : x₀ ∈ V)
     (hfr : frontier V ⊆ F) : connectedComponentIn Fᶜ x₀ ⊆ V := by
   by_contra h
@@ -230,27 +251,27 @@ section ImageSplit
 
 variable {X Y : Type*} [TopologicalSpace Y] {f : X → Y} {U s t u : Set X}
 
-/-- **The boundary of the image of one side of a split domain lies on the image of the remainder
-and on the boundary of the image of the domain.** If `U` is covered by two sets `s`, `t` with
-disjoint open images together with a third set `u`, and `s ⊆ U`, then
-`frontier (f '' s) ⊆ f '' u ∪ frontier (f '' U)`.
+/-- *The boundary of the image of one side of a split domain lies on the image of the remainder and
+on the boundary of the image of the domain.* If {lean}`U` is covered by two sets {lean}`s`,
+{lean}`t` with disjoint open images together with a third set {lean}`u`, and $`s \subseteq U`, then
+{lean}`frontier (f '' s) ⊆ f '' u ∪ frontier (f '' U)`.
 
-The conclusion is about `s`, the side that is asked to lie in `U`. The argument treats the two
-sides alike apart from that, so a consumer with `t ⊆ U` in hand bounds `t` as well by swapping
-their roles.
+The conclusion is about {lean}`s`, the side that is asked to lie in {lean}`U`. The argument treats
+the two sides alike apart from that, so a consumer with $`t \subseteq U` in hand bounds {lean}`t` as
+well by swapping their roles.
 
-A frontier point of `f '' s` lies in `closure (f '' U)`, so if it is not a frontier point of
-`f '' U` it is a value `f w` with `w` in one of the three covering sets: `w ∈ s` would place it
-inside the open set `f '' s`, which is disjoint from its own frontier, and `w ∈ t` inside the open
-set `f '' t`, which meets `f '' s` because the point is in its closure, contradicting disjointness
-of the two images. So `w ∈ u`.
+A frontier point of $`f '' s` lies in {lean}`closure (f '' U)`, so if it is not a frontier point of
+$`f '' U` it is a value $`f(w)` with $`w` in one of the three covering sets: $`w \in s` would place
+it inside the open set $`f '' s`, which is disjoint from its own frontier, and $`w \in t` inside the
+open set $`f '' t`, which meets $`f '' s` because the point is in its closure, contradicting
+disjointness of the two images. So $`w \in u`.
 
-The source carries no topology at all: `U` and the three sets covering it are constrained only by
-the two set-theoretic hypotheses `hsU : s ⊆ U` and `hcov : U ⊆ s ∪ t ∪ u`, while every topological
-hypothesis, and the conclusion, lives in the target. In particular `t` need not lie in `U`, and
-the two sides need be neither open nor disjoint nor separated by injectivity — only their images
-need be open and disjoint, which is what the argument uses and what an injective open map on two
-disjoint open sides supplies. -/
+The source carries no topology at all: {lean}`U` and the three sets covering it are constrained only
+by the two set-theoretic hypotheses {lean}`hsU : s ⊆ U` and {lean}`hcov : U ⊆ s ∪ t ∪ u`, while
+every topological hypothesis, and the conclusion, lives in the target. In particular {lean}`t` need
+not lie in {lean}`U`, and the two sides need be neither open nor disjoint nor separated by
+injectivity — only their images need be open and disjoint, which is what the argument uses and what
+an injective open map on two disjoint open sides supplies. -/
 theorem frontier_image_subset_image_union_frontier_image (hfs : IsOpen (f '' s))
     (hft : IsOpen (f '' t)) (hst : Disjoint (f '' s) (f '' t)) (hsU : s ⊆ U)
     (hcov : U ⊆ s ∪ t ∪ u) :
@@ -273,19 +294,20 @@ section Inside
 
 variable {X : Type*} [TopologicalSpace X] {A V : Set X}
 
-/-- **The frontier of a set meets the closure of a subset exactly where it meets that subset's
-frontier.** For any `A ⊆ V`,
+/-- *The frontier of a set meets the closure of a subset exactly where it meets that subset's
+frontier.* For any $`A \subseteq V`,
 
-> `frontier V ∩ closure A = frontier V ∩ frontier A`.
+> {lean}`frontier V ∩ closure A = frontier V ∩ frontier A`.
 
-Writing `closure A` as `A ∪ frontier A`, the first piece brings nothing new: a point of `A` on
-`frontier V` is adherent to `A` and is kept out of `interior A` by `interior A ⊆ interior V`, so it
-already lies on `frontier A`. Only the inclusion `A ⊆ V` is used — `V` need be neither open nor
-closed, and `A` is arbitrary.
+Writing {lean}`closure A` as {lean}`A ∪ frontier A`, the first piece brings nothing new: a point of
+{lean}`A` on {lean}`frontier V` is adherent to {lean}`A` and is kept out of {lean}`interior A` by
+{lean}`interior A ⊆ interior V`, so it already lies on {lean}`frontier A`. Only the inclusion
+$`A \subseteq V` is used — {lean}`V` need be neither open nor closed, and {lean}`A` is arbitrary.
 
-So the part of `frontier V` that `A` clings to may be described either as its meeting with
-`closure A` or as its meeting with `frontier A`. An argument about limits of points of `A` produces
-the first; a diameter estimate obtained by splitting `V` into pieces consumes the second. -/
+So the part of {lean}`frontier V` that {lean}`A` clings to may be described either as its meeting
+with {lean}`closure A` or as its meeting with {lean}`frontier A`. An argument about limits of points
+of {lean}`A` produces the first; a diameter estimate obtained by splitting {lean}`V` into pieces
+consumes the second. -/
 theorem frontier_inter_closure_eq_frontier_inter_frontier (hAV : A ⊆ V) :
     frontier V ∩ closure A = frontier V ∩ frontier A := by
   rw [closure_eq_self_union_frontier, inter_union_distrib_left]
@@ -305,10 +327,10 @@ theorem closure_subset_interior_of_subset_of_disjoint_frontier {B C : Set X}
     exact ⟨hxC, hx⟩
   exact Set.disjoint_left.mp hdisjoint hxBC.2 hxBC.1
 
-/-- **A boundary-value statement on a closed set reduces to its interior.** A property holds at
-every point of a closed set `K` if it holds on `frontier K` and if, on the closure of the open set
-`interior K`, it follows from holding on `frontier (interior K)`. Both pieces fit since
-`frontier (interior K) ⊆ frontier K` and `K = interior K ∪ frontier K`. -/
+/-- *A boundary-value statement on a closed set reduces to its interior.* A property holds at every
+point of a closed set {lean}`K` if it holds on {lean}`frontier K` and if, on the closure of the open
+set {lean}`interior K`, it follows from holding on {lean}`frontier (interior K)`. Both pieces fit
+since {lean}`frontier (interior K) ⊆ frontier K` and {lean}`K = interior K ∪ frontier K`. -/
 theorem _root_.IsClosed.forall_mem_of_forall_mem_closure_interior {K : Set X} (hK : IsClosed K)
     {p : X → Prop}
     (hint : (∀ ⦃x⦄, x ∈ frontier (interior K) → p x) → ∀ ⦃x⦄, x ∈ closure (interior K) → p x)
@@ -325,21 +347,22 @@ section OpenImage
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} {s : Set X}
   {t : Set Y}
 
-/-- **The frontier of an image lies on the image of the frontier, plus whatever the closure adds.**
-For an open map `f` whose image closure satisfies `closure (f '' s) ⊆ f '' closure s ∪ t`,
+/-- *The frontier of an image lies on the image of the frontier, plus whatever the closure adds.*
+For an open map {lean}`f` whose image closure satisfies
+{lean}`closure (f '' s) ⊆ f '' closure s ∪ t`,
 
-> `frontier (f '' s) ⊆ f '' frontier s ∪ t`.
+> {lean}`frontier (f '' s) ⊆ f '' frontier s ∪ t`.
 
-The extra set `t` absorbs whatever an unbounded direction of `s` escapes to: without it the
-inclusion would say that the frontier of an image is the image of a frontier, which fails as soon
-as `f` sends a divergent sequence somewhere convergent. A consumer supplies `t` together with the
-closure hypothesis, typically from a compactness statement about the image; it is often a single
-point, but nothing in the argument needs that.
+The extra set {lean}`t` absorbs whatever an unbounded direction of {lean}`s` escapes to: without it
+the inclusion would say that the frontier of an image is the image of a frontier, which fails as
+soon as {lean}`f` sends a divergent sequence somewhere convergent. A consumer supplies {lean}`t`
+together with the closure hypothesis, typically from a compactness statement about the image; it is
+often a single point, but nothing in the argument needs that.
 
-Openness is what the argument uses: it keeps the image of the interior inside the interior of
-the image, and it cannot be dropped, as the inclusion of `[0, 1]` into `ℝ` with `s = univ` and
-`t = ∅` shows. No injectivity is needed, since a difference of images always lies in the image of
-the difference. -/
+Openness is what the argument uses: it keeps the image of the interior inside the interior of the
+image, and it cannot be dropped, as the inclusion of $`[0, 1]` into $`\mathbb{R}` with
+{lean}`s = univ` and $`t = \emptyset` shows. No injectivity is needed, since a difference of images
+always lies in the image of the difference. -/
 theorem frontier_image_subset_of_closure_subset (hf : IsOpenMap f)
     (hcl : closure (f '' s) ⊆ f '' closure s ∪ t) :
     frontier (f '' s) ⊆ f '' frontier s ∪ t := by
@@ -365,9 +388,10 @@ section SublevelBetween
 
 variable {X : Type*} [TopologicalSpace X] {Ω : Set X} {u : X → ℝ}
 
-/-- Let `u` and `w` be continuous on the closure of an open set `Ω` with `w < u` on its frontier,
-and `u x₀ < w x₀` at some `x₀ ∈ Ω`. Then `G = Ω ∩ {u < w}` is an open subset of `Ω` containing `x₀`,
-and the closure of `G` lies in `Ω` and `w ≤ u` on the frontier of `G`. -/
+/-- Let {lean}`u` and {lean}`w` be continuous on the closure of an open set {lean}`Ω` with $`w < u`
+on its frontier, and {lean}`u x₀ < w x₀` at some $`x_0 \in \Omega`. Then
+$`G = \Omega \cap \{u < w\}` is an open subset of {lean}`Ω` containing {lean}`x₀`, and the closure
+of $`G` lies in {lean}`Ω` and $`w \le u` on the frontier of $`G`. -/
 theorem exists_isOpen_subset_pos_forall_frontier_le (hΩo : IsOpen Ω) {w : X → ℝ}
     (huc : ContinuousOn u (closure Ω)) (hwc : ContinuousOn w (closure Ω))
     (hfrw : ∀ y ∈ frontier Ω, w y < u y) {x₀ : X} (hx₀ : x₀ ∈ Ω) (hlt : u x₀ < w x₀) :
@@ -398,9 +422,9 @@ section SuperlevelSet
 variable {X α : Type*} [TopologicalSpace X] [LinearOrder α] [TopologicalSpace α]
   [ClosedIicTopology α] {U : Set X} {f : X → α} {a : α} {x : X}
 
-/-- **A function at most `a` on the frontier of an open set is at most `a` on the frontier of its
-superlevel set there.** If `f` is continuous on an open set `U` and `f ≤ a` on `frontier U`, then
-`f ≤ a` on the frontier of `U ∩ {a < f}`. -/
+/-- *A function at most {lean}`a` on the frontier of an open set is at most {lean}`a` on the
+frontier of its superlevel set there.* If {lean}`f` is continuous on an open set {lean}`U` and
+$`f \le a` on {lean}`frontier U`, then $`f \le a` on the frontier of $`U \cap \{a < f\}`. -/
 theorem le_of_mem_frontier_inter_preimage_Ioi (hU : IsOpen U) (hf : ContinuousOn f U)
     (hfr : ∀ y ∈ frontier U, f y ≤ a) (hx : x ∈ frontier (U ∩ f ⁻¹' Ioi a)) : f x ≤ a := by
   -- The superlevel set is open, so a point of its frontier is not in it: either the point lies
@@ -419,10 +443,10 @@ open Filter Topology
 variable {X α : Type*} [TopologicalSpace X] [LinearOrder α] [TopologicalSpace α]
   [OrderClosedTopology α] {D U : Set X} {f : X → α} {a : α} {x : X}
 
-/-- **A local defining function takes its boundary value on the frontier.** If, on an open set
-`U`, the set `D` is the superlevel set `{a ≤ f}` of a function `f` with values in a linear order
-with closed order topology, then `f x = a` at every point `x ∈ U` of `frontier D` at which `f` is
-continuous. -/
+/-- *A local defining function takes its boundary value on the frontier.* If, on an open set
+{lean}`U`, the set {lean}`D` is the superlevel set $`\{a \le f\}` of a function {lean}`f` with
+values in a linear order with closed order topology, then {lean}`f x = a` at every point $`x \in U`
+of {lean}`frontier D` at which {lean}`f` is continuous. -/
 theorem eq_of_mem_frontier_of_mem_iff_le (hU : IsOpen U) (hD : ∀ y ∈ U, y ∈ D ↔ a ≤ f y)
     (hxU : x ∈ U) (hf : ContinuousAt f x) (hx : x ∈ frontier D) : f x = a := by
   refine le_antisymm (not_lt.1 fun h ↦ hx.2 (mem_interior_iff_mem_nhds.2 ?_)) (not_lt.1 fun h ↦ ?_)
@@ -440,8 +464,8 @@ section Bound
 
 variable {X : Type*} [TopologicalSpace X] [PreconnectedSpace X] [NoncompactSpace X]
 
-/-- A nonempty compact set `K` in a preconnected noncompact space has a nonempty frontier, so a
-bound `M` for the absolute value of a function on `frontier K` is nonnegative. -/
+/-- A nonempty compact set {lean}`K` in a preconnected noncompact space has a nonempty frontier, so
+a bound {lean}`M` for the absolute value of a function on {lean}`frontier K` is nonnegative. -/
 theorem nonneg_of_forall_abs_le_frontier {K : Set X} (hK : IsCompact K) (hne : K.Nonempty)
     {f : X → ℝ} {M : ℝ} (hbdry : ∀ ⦃x⦄, x ∈ frontier K → |f x| ≤ M) : 0 ≤ M := by
   obtain ⟨y, hy⟩ := nonempty_frontier_iff.2 ⟨hne, hK.ne_univ⟩
@@ -453,8 +477,8 @@ section FiniteHoles
 
 variable {X ι : Type*} [TopologicalSpace X]
 
-/-- Removing a closed subset `K ⊆ U` from an open set `U` gives a set whose frontier is
-`frontier U ∪ frontier K`. -/
+/-- Removing a closed subset $`K \subseteq U` from an open set {lean}`U` gives a set whose frontier
+is {lean}`frontier U ∪ frontier K`. -/
 theorem _root_.IsOpen.frontier_sdiff_of_isClosed {U K : Set X} (hU : IsOpen U) (hK : IsClosed K)
     (hKU : K ⊆ U) : frontier (U \ K) = frontier U ∪ frontier K := by
   refine Subset.antisymm ?_ ?_
@@ -486,9 +510,9 @@ theorem frontier_biUnion_of_isClosed_of_pairwiseDisjoint {s : Finset ι} {K : ι
   · exact hxiint (hji ▸ hxjint)
   · exact Set.disjoint_left.mp (hdisj hi hj (Ne.symm hji)) hxi (interior_subset hxjint)
 
-/-- **Frontier of an open set with finitely many pairwise-disjoint closed holes.** For an open set
-`U` and finitely many pairwise-disjoint closed subsets `K i ⊆ U` (`i ∈ s`), the frontier of
-`U \ ⋃ i ∈ s, K i` is `frontier U ∪ ⋃ i ∈ s, frontier (K i)`. -/
+/-- *Frontier of an open set with finitely many pairwise-disjoint closed holes.* For an open set
+{lean}`U` and finitely many pairwise-disjoint closed subsets $`K i \subseteq U` ($`i \in s`), the
+frontier of {lean}`U \ ⋃ i ∈ s, K i` is {lean}`frontier U ∪ ⋃ i ∈ s, frontier (K i)`. -/
 theorem _root_.IsOpen.frontier_sdiff_biUnion {U : Set X} (hU : IsOpen U) (s : Finset ι)
     {K : ι → Set X} (hK : ∀ i ∈ s, IsClosed (K i)) (hsub : ∀ i ∈ s, K i ⊆ U)
     (hdisj : (s : Set ι).PairwiseDisjoint K) :

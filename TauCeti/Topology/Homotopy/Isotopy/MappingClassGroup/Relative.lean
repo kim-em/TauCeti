@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup.Ambient
 public import TauCeti.Topology.Homeomorph.PreservingSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complement-isotopy subgroup of a marked set
 
-An ambient homeomorphism preserving the marked set belongs to this normal subgroup
-when its restriction to the complement is ambient isotopic to the identity.
-Restriction to the complement descends to an injective homomorphism
-`restrictComplAmbientMappingClassHom` from marked mapping classes to the ambient mapping class
-group of the complement.
+An ambient homeomorphism preserving the marked set belongs to this normal subgroup when its
+restriction to the complement is ambient isotopic to the identity. Restriction to the complement
+descends to an injective homomorphism
+{forward (full := TauCeti.restrictComplAmbientMappingClassHom)}`restrictComplAmbientMappingClassHom`
+from marked mapping classes to the ambient mapping class group of the complement.
 -/
 
 public section

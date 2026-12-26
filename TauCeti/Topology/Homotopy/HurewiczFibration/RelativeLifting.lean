@@ -8,27 +8,32 @@ module
 public import TauCeti.Topology.Homotopy.Lifting.Relative
 public import TauCeti.Topology.Homotopy.Extension.NDRPair
 public import TauCeti.Topology.Homotopy.HurewiczFibration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative lifting for Hurewicz fibrations
 
-The strong deformation retraction of the cylinder `I × X` onto `{0} × X ∪ I × A` of an
-NDR pair `(X, A)` (`TauCeti.NDRPair.cylinderHomotopyRel`), together with
-`HasHomotopyLiftingProperty.zeroSetSDR_liftingInclusion`, gives the relative homotopy
-lifting property: a homotopy in `B` lifts, starting at a prescribed lift and agreeing on `A` with a
-prescribed lift over `A` (`TauCeti.IsHurewiczFibration.exists_lift_of_ndrPair`). For instance,
-when the basepoint of the parameter space forms an NDR pair with it, the lift can follow an
-arbitrary prescribed track of the basepoint.
+The strong deformation retraction of the cylinder $`I \times X` onto
+$`\{0\} \times X \cup I \times A` of an NDR pair $`(X, A)`
+({name}`TauCeti.NDRPair.cylinderHomotopyRel`), together with
+{name (full := TauCeti.HasHomotopyLiftingProperty.zeroSetSDR_liftingInclusion)}`HasHomotopyLiftingProperty.zeroSetSDR_liftingInclusion`,
+gives the relative homotopy lifting property: a homotopy in $`B` lifts, starting at a prescribed
+lift and agreeing on $`A` with a prescribed lift over $`A`
+({forward}`TauCeti.IsHurewiczFibration.exists_lift_of_ndrPair`). For instance, when the basepoint of
+the parameter space forms an NDR pair with it, the lift can follow an arbitrary prescribed track of
+the basepoint.
 
 ## Main results
 
-* `TauCeti.IsHurewiczFibration.exists_lift_of_ndrPair`: the relative homotopy lifting property
-  with respect to an NDR pair.
+* {forward}`TauCeti.IsHurewiczFibration.exists_lift_of_ndrPair`: the relative homotopy lifting
+  property with respect to an NDR pair.
 
 ## References
 
-* A. Strøm, *Note on cofibrations II*, Math. Scand. 22 (1968), 130–142.
-* J. P. May, *A Concise Course in Algebraic Topology*, Chapters 6 and 7.
+* A. Strøm, _Note on cofibrations II_, Math. Scand. 22 (1968), 130–142.
+* J. P. May, _A Concise Course in Algebraic Topology_, Chapters 6 and 7.
 -/
 
 public section
@@ -41,9 +46,10 @@ namespace TauCeti
 
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
 
-/-- **Relative homotopy lifting for NDR pairs.** Let `(X, A)` be an NDR pair and `p` a Hurewicz
-fibration. A homotopy `H : I × X → B` lifts to a homotopy `G : I × X → E` with prescribed initial
-lift `f` and prescribed lift `g` over `I × A`, provided `f` and `g` agree at time `0`. -/
+/-- *Relative homotopy lifting for NDR pairs.* Let $`(X, A)` be an NDR pair and {lean}`p` a Hurewicz
+fibration. A homotopy $`H : I \times X \to B` lifts to a homotopy $`G : I \times X \to E` with
+prescribed initial lift {lean}`f` and prescribed lift {lean}`g` over $`I \times A`, provided
+{lean}`f` and {lean}`g` agree at time $`0`. -/
 theorem IsHurewiczFibration.exists_lift_of_ndrPair (hp : IsHurewiczFibration.{w} p) {X : Type w}
     [TopologicalSpace X] {A : Set X} (N : NDRPair A) (f : C(X, E)) (H : C(I × X, B))
     (hH : ∀ x, H (0, x) = p (f x)) (g : C(I × A, E)) (hg : ∀ t (a : A), p (g (t, a)) = H (t, a))

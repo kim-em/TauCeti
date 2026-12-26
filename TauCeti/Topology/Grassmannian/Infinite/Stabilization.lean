@@ -7,18 +7,24 @@ module
 
 public import TauCeti.Topology.Grassmannian.Infinite.Basic
 import TauCeti.Data.Nat.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank stabilization of the infinite Grassmannian
 
-The map `infiniteGrassmannian.rankStabilization` shifts a plane one coordinate to the right
-and adjoins the first coordinate line. It extends `finiteGrassmannian.rankStabilization`
-through `finiteGrassmannian.toInfinite` and preserves the standard basepoint. Over the reals
-and complexes it is a closed embedding onto the planes containing the first coordinate line,
-giving the transition maps for the stable Grassmannian tower.
+The map
+{forward (full := TauCeti.infiniteGrassmannian.rankStabilization)}`infiniteGrassmannian.rankStabilization`
+shifts a plane one coordinate to the right and adjoins the first coordinate line. It extends
+{name (full := TauCeti.finiteGrassmannian.rankStabilization)}`finiteGrassmannian.rankStabilization`
+through {name (full := TauCeti.finiteGrassmannian.toInfinite)}`finiteGrassmannian.toInfinite` and
+preserves the standard basepoint. Over the reals and complexes it is a closed embedding onto the
+planes containing the first coordinate line, giving the transition maps for the stable Grassmannian
+tower.
 
-The stable Grassmannian construction is described in Hatcher, *Vector Bundles and K-Theory*,
-§1.2. We use Mathlib's `Finsupp.lcomapDomain` for deleting the first coordinate.
+The stable Grassmannian construction is described in Hatcher, _Vector Bundles and K-Theory_,
+§1.2. We use Mathlib's {name}`Finsupp.lcomapDomain` for deleting the first coordinate.
 -/
 
 public section
@@ -58,7 +64,7 @@ noncomputable def rankStabilization (V : infiniteGrassmannian 𝕜 k) :
     exact W.rankStabilization.toInfinite.property⟩
 
 /-- The stabilized plane is the inverse image of the original plane under coordinate
-deletion. Use `mem_rankStabilization` to simplify membership. -/
+deletion. Use {forward}`mem_rankStabilization` to simplify membership. -/
 theorem coe_rankStabilization (V : infiniteGrassmannian 𝕜 k) :
     (V.rankStabilization).val =
       V.val.comap (Finsupp.lcomapDomain (R := 𝕜) Nat.succ Nat.succ_injective) := (rfl)

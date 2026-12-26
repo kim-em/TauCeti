@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Topology.FiberBundle.Basic
 
+set_option doc.verso true
+
 /-!
 # Local compactness of fibre bundles
 
-A fibre bundle with locally compact base and model fibre has locally compact total space: near
-each point, a local trivialization identifies it with an open subset of the locally compact product
-of base and fibre. Together with `TauCeti.FiberBundle.secondCountableTopology_totalSpace`, this
-allows σ-compactness results for manifolds to apply to finite-dimensional vector bundles,
+A fibre bundle with locally compact base and model fibre has locally compact total space: near each
+point, a local trivialization identifies it with an open subset of the locally compact product of
+base and fibre. Together with
+{name (scope := "TauCeti.Topology.FiberBundle.Countable")}`TauCeti.FiberBundle.secondCountableTopology_totalSpace`,
+this allows σ-compactness results for manifolds to apply to finite-dimensional vector bundles,
 including normal and cotangent bundles.
 -/
 
@@ -25,8 +28,9 @@ namespace TauCeti.FiberBundle
 
 /-- A fibre bundle with locally compact base and model fibre has locally compact total space: near
 each point it is homeomorphic to an open subset of the locally compact product of base and fibre.
-Together with `TauCeti.FiberBundle.secondCountableTopology_totalSpace`, this makes the total space
-σ-compact over a second-countable base with a second-countable fibre. -/
+Together with
+{name (scope := "TauCeti.Topology.FiberBundle.Countable")}`TauCeti.FiberBundle.secondCountableTopology_totalSpace`,
+this makes the total space σ-compact over a second-countable base with a second-countable fibre. -/
 instance locallyCompactSpace_totalSpace {B F : Type*} {V : B → Type*}
     [TopologicalSpace B] [TopologicalSpace F] [∀ b, TopologicalSpace (V b)]
     [TopologicalSpace (TotalSpace F V)] [FiberBundle F V]

@@ -9,65 +9,70 @@ public import TauCeti.Topology.Homotopy.CompactApproximation
 public import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
 public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of a space approximated on compact sets
 
-Let `F` be a diagram of spaces with a cocone `gⱼ : Fⱼ → X`, for instance the spaces `𝓛ʳQ` of
-closed broken geodesics with `r` breaks in a closed Riemannian manifold `Q`, mapped into the free
-loop space `X = 𝓛Q` by the broken-geodesic maps `geoʳ`. When the diagram approximates `X` on
-compact sets up to homotopy, every free homotopy class of maps from a compact space to `X` comes
-from the diagram (`TauCeti.exists_ι_app_comp_homotopic`), and two maps into some `Fⱼ` which become
-freely homotopic in `X` are freely homotopic further along the diagram
-(`TauCeti.exists_map_comp_homotopic_map_comp`). This file gives the corresponding statements for
-the homotopy groups `π_N(X, gⱼ(q))` at the points of the image of the legs. When the index
-category is filtered, as for the sequences indexed by `ℕ` of the applications, they are the two
-halves that make `π_N(X, gⱼ(q))` the colimit of the groups `π_N(Fₖ, F.map f q)` over the morphisms
-`f : j ⟶ k`.
+Let $`F` be a diagram of spaces with a cocone $`g_j : F_j \to X`, for instance the spaces
+$`\mathcal{L}^rQ` of closed broken geodesics with $`r` breaks in a closed Riemannian manifold $`Q`,
+mapped into the free loop space $`X = \mathcal{L}Q` by the broken-geodesic maps
+$`\operatorname{geo}^r`. When the diagram approximates $`X` on compact sets up to homotopy, every
+free homotopy class of maps from a compact space to $`X` comes from the diagram
+({name}`TauCeti.exists_ι_app_comp_homotopic`), and two maps into some $`F_j` which become freely
+homotopic in $`X` are freely homotopic further along the diagram
+({name}`TauCeti.exists_map_comp_homotopic_map_comp`). This file gives the corresponding statements
+for the homotopy groups $`\pi_N(X, g_j(q))` at the points of the image of the legs. When the index
+category is filtered, as for the sequences indexed by $`\mathbb{N}` of the applications, they are
+the two halves that make $`\pi_N(X, g_j(q))` the colimit of the groups $`\pi_N(F_k, F(f)(q))` over
+the morphisms $`f : j \longrightarrow k`.
 
-* Two classes of `π_N(Fⱼ, q)` with the same image in `π_N(X, gⱼ(q))` have the same image in
-  `π_N(Fₖ, F.map f q)` for some `f : j ⟶ k`
-  (`TauCeti.exists_homotopyGroupMap_map_eq_of_homotopyGroupMap_ι_app_eq`). The approximation
-  needed is the one for free homotopy classes: a homotopy rel boundary in `X` between the images
-  of the two classes has compact image `L`, and a map `e : L → Fₖ` with `e ∘ gⱼ` homotopic to
-  `F.map f` carries it into `Fₖ`. The homotopy from `e ∘ gⱼ` to `F.map f` moves the base point
-  along the same path for both classes, so transport along that path identifies their images.
-* Every class of `π_N(X, gⱼ(q))` is the image of a class of some `π_N(Fₖ, F.map f q)`
-  (`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_homotopyGroupMap_ι_app_eq`). Here
-  the free approximation does not suffice: a sphere `φ` in `X` is moved into the diagram by a map
-  `e : L → Fₖ` with a homotopy `G` from `gₖ ∘ e` to the inclusion of `L`, which drags the base
-  point `gⱼ(q)` along a path. The class of `e ∘ φ` lives at the base point `e(gⱼ(q))`, and the
-  homotopy `H` from `e ∘ gⱼ` to `F.map f` at `q` is a path from it to `F.map f q`. Transport along
-  `H` gives a class at `F.map f q`, and its image under `gₖ` is the class of `φ` exactly when the
-  image of the path traced by `H` agrees with the path traced by `G` up to homotopy. This is the
-  coherence of `CategoryTheory.Limits.Cocone.IsCoherentCompactApprox`.
+* Two classes of $`\pi_N(F_j, q)` with the same image in $`\pi_N(X, g_j(q))` have the same image in
+  $`\pi_N(F_k, F(f)(q))` for some $`f : j \longrightarrow k`
+  ({forward}`TauCeti.exists_homotopyGroupMap_map_eq_of_homotopyGroupMap_ι_app_eq`). The
+  approximation needed is the one for free homotopy classes: a homotopy rel boundary in $`X` between
+  the images of the two classes has compact image $`L`, and a map $`e : L \to F_k` with
+  $`e \circ g_j` homotopic to $`F(f)` carries it into $`F_k`. The homotopy from $`e \circ g_j` to
+  $`F(f)` moves the base point along the same path for both classes, so transport along that path
+  identifies their images.
+* Every class of $`\pi_N(X, g_j(q))` is the image of a class of some $`\pi_N(F_k, F(f)(q))`
+  ({forward}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_homotopyGroupMap_ι_app_eq`).
+  Here the free approximation does not suffice: a sphere $`\varphi` in $`X` is moved into the
+  diagram by a map $`e : L \to F_k` with a homotopy $`G` from $`g_k \circ e` to the inclusion of
+  $`L`, which drags the base point $`g_j(q)` along a path. The class of $`e \circ \varphi` lives at
+  the base point $`e(g_j(q))`, and the homotopy $`H` from $`e \circ g_j` to $`F(f)` at $`q` is a
+  path from it to $`F(f)(q)`. Transport along $`H` gives a class at $`F(f)(q)`, and its image under
+  $`g_k` is the class of $`\varphi` exactly when the image of the path traced by $`H` agrees with
+  the path traced by $`G` up to homotopy. This is the coherence of
+  {name}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox`.
 
-Together these identify the homotopy groups of two coherent approximations of the same diagram, so
-a morphism of cocones between them is a weak homotopy equivalence
-(`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.isWeakHomotopyEquivalence`). A sequential
-colimit of `T1` spaces whose maps from the stages to the colimit are embeddings is such an
-approximation of itself, so the map from it to a coherently approximated space is a weak homotopy
-equivalence
-(`TauCeti.TopCat.isWeakHomotopyEquivalence_desc_of_isColimit`).
+Together these identify the homotopy groups of two coherent approximations of the same diagram, so a
+morphism of cocones between them is a weak homotopy equivalence
+({forward}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.isWeakHomotopyEquivalence`). A
+sequential colimit of $`T_1` spaces whose maps from the stages to the colimit are embeddings is such
+an approximation of itself, so the map from it to a coherently approximated space is a weak homotopy
+equivalence ({forward}`TauCeti.TopCat.isWeakHomotopyEquivalence_desc_of_isColimit`).
 
 ## Main results
 
-* `TauCeti.exists_homotopyGroupMap_map_eq_of_homotopyGroupMap_ι_app_eq`: classes of the diagram
-  with the same image in the apex have the same image further along the diagram.
-* `CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_homotopyGroupMap_ι_app_eq`: for a
-  coherent approximation, every class of the apex at a point of the image of a leg comes from the
-  diagram.
-* `CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.isWeakHomotopyEquivalence`: a morphism of
-  coherent approximations of the same diagram is a weak homotopy equivalence.
-* `TauCeti.TopCat.isWeakHomotopyEquivalence_desc_of_isColimit`: the map from a sequential colimit
-  of `T1` spaces whose maps from the stages to the colimit are embeddings to a coherently
+* {forward}`TauCeti.exists_homotopyGroupMap_map_eq_of_homotopyGroupMap_ι_app_eq`: classes of the
+  diagram with the same image in the apex have the same image further along the diagram.
+* {forward}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_homotopyGroupMap_ι_app_eq`:
+  for a coherent approximation, every class of the apex at a point of the image of a leg comes from
+  the diagram.
+* {forward}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.isWeakHomotopyEquivalence`: a
+  morphism of coherent approximations of the same diagram is a weak homotopy equivalence.
+* {forward}`TauCeti.TopCat.isWeakHomotopyEquivalence_desc_of_isColimit`: the map from a sequential
+  colimit of $`T_1` spaces whose maps from the stages to the colimit are embeddings to a coherently
   approximated space is a weak homotopy equivalence.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry
   and topology*, IRMA Lect. Math. Theor. Phys. 24 (2015), §11.2, Proposition 11.2.4.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §16.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §16.
 -/
 
 public section
@@ -81,17 +86,18 @@ namespace TauCeti
 
 variable {N : Type*} [Finite N] {J : Type*} [Category J] {F : J ⥤ TopCat.{w}} {c : Cocone F}
 
-/-- **Classes of the approximations with the same image in the approximated space have the same
-image in a later approximation.** Let `c` be a cocone over a diagram of spaces such that, for every
-compact subset `K` of a space `F j` of the diagram and every compact subset `L` of the apex
-containing the image of `K` under the leg `c.ι.app j`, there are a morphism `f : j ⟶ k` and a map
-`e : L → F k` with `e ∘ c.ι.app j` homotopic on `K` to `F.map f`. If two classes `a` and `b` of
-`π_N(F j, q)` have the same image under the leg `c.ι.app j`, then they have the same image under
-`F.map f` for some `f : j ⟶ k`.
+/-- *Classes of the approximations with the same image in the approximated space have the same image
+in a later approximation.* Let {lean}`c` be a cocone over a diagram of spaces such that, for every
+compact subset $`K` of a space {lean}`F.obj j` of the diagram and every compact subset $`L` of the
+apex containing the image of $`K` under the leg {lean}`c.ι.app j`, there are a morphism
+$`f : j \longrightarrow k` and a map $`e : L \to F k` with $`e` composed with
+{lean}`c.ι.app j` homotopic on $`K` to $`F(f)`. If two classes {lean}`a` and {lean}`b` of
+$`\pi_N(F j, q)` have the same image under the leg {lean}`c.ι.app j`, then they have the same
+image under $`F(f)` for some $`f : j \longrightarrow k`.
 
 Only this free approximation condition is needed, not the coherence of the two homotopies. A
 coherent approximation satisfies it
-(`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_comp_ι_app_homotopic_map`). -/
+({name}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_comp_ι_app_homotopic_map`). -/
 theorem exists_homotopyGroupMap_map_eq_of_homotopyGroupMap_ι_app_eq
     (hcompat : ∀ (j : J) (K : Set (F.obj j)) (L : Set c.pt), IsCompact K → IsCompact L →
       ∀ hKL : MapsTo (c.ι.app j) K L, ∃ (k : J) (f : j ⟶ k) (e : C(L, F.obj k)),
@@ -150,11 +156,13 @@ theorem exists_homotopyGroupMap_map_eq_of_homotopyGroupMap_ι_app_eq
       (fun y ↦ mem_insert_of_mem _ (mem_range_self y)) _ _)
   rw [hK α hαK, hK β hβK, hr]
 
-/-- **Every class of a coherently approximated space comes from the approximations.** Let `c` be a
-cocone over a diagram of spaces which approximates its apex coherently on compact sets. Then for
-every point `q` of a space `F j` of the diagram, every class `x` of `π_N(c.pt, c.ι.app j q)` is the
-image under the leg `c.ι.app k` of a class of `π_N(F k, F.map f q)` for some `f : j ⟶ k`, the base
-point `c.ι.app k (F.map f q)` being read as `c.ι.app j q` through the cocone condition. -/
+/-- *Every class of a coherently approximated space comes from the approximations.* Let {lean}`c` be
+a cocone over a diagram of spaces which approximates its apex coherently on compact sets. Then for
+every point {lean}`q` of a space {lean}`F.obj j` of the diagram, every class {lean}`x` of
+{lean}`HomotopyGroup N c.pt (c.ι.app j q)` is the image under the leg {lean}`c.ι.app` at $`k` of
+a class of $`\pi_N(F(k), F(f)(q))` for some $`f : j \longrightarrow k`, the base point the image of
+$`F(f)(q)` under {lean}`c.ι.app` at $`k` being read as
+{lean}`c.ι.app j q` through the cocone condition. -/
 theorem _root_.CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_homotopyGroupMap_ι_app_eq
     (hc : c.IsCoherentCompactApprox) {j : J} (q : F.obj j)
     (x : HomotopyGroup N c.pt (c.ι.app j q)) :
@@ -187,8 +195,8 @@ theorem _root_.CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_homot
       ((homotopyGroupTransport_map G rfl rfl ⟦φ'⟧).trans hφ))
   exact congrArg _ (HomotopyGroup.map_comp_apply _ rfl e rfl ⟦φ'⟧)
 
-/-- `CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_homotopyGroupMap_ι_app_eq` with
-the base point `c.ι.app j q` of the apex given up to equality. -/
+/-- {name}`CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.exists_homotopyGroupMap_ι_app_eq`
+with the base point {lean}`c.ι.app j q` of the apex given up to equality. -/
 private theorem exists_homotopyGroupMap_ι_app_eq_of_eq (hc : c.IsCoherentCompactApprox) {j : J}
     (q : F.obj j) {x : c.pt} (hx : c.ι.app j q = x) (a : HomotopyGroup N c.pt x) :
     ∃ (k : J) (f : j ⟶ k) (a' : HomotopyGroup N (F.obj k) (F.map f q))
@@ -197,9 +205,9 @@ private theorem exists_homotopyGroupMap_ι_app_eq_of_eq (hc : c.IsCoherentCompac
   obtain ⟨k, f, a', ha'⟩ := hc.exists_homotopyGroupMap_ι_app_eq q a
   exact ⟨k, f, a', _, ha'⟩
 
-/-- A morphism of cocones `φ : c ⟶ d` over a diagram of spaces, both of which approximate their
-apex coherently on compact sets, is bijective on homotopy groups at every point `c.ι.app j q` of
-the image of a leg. -/
+/-- A morphism of cocones $`\varphi : c \longrightarrow d` over a diagram of spaces, both of which
+approximate their apex coherently on compact sets, is bijective on homotopy groups at every point
+{lean}`c.ι.app j q` of the image of a leg. -/
 private theorem bijective_homotopyGroupMap_hom_ι_app {c d : Cocone F}
     (hc : c.IsCoherentCompactApprox) (hd : d.IsCoherentCompactApprox) (φ : c ⟶ d) {j : J}
     (q : F.obj j) :
@@ -243,16 +251,16 @@ private theorem bijective_homotopyGroupMap_hom_ι_app {c d : Cocone F}
     refine ⟨HomotopyGroup.map (c.ι.app k).hom (ConcreteCategory.congr_hom (c.w f) q) β, ?_⟩
     exact congrFun (HomotopyGroup.map_comp_map_of_comp_eq (hφ k) hφq _ _) β
 
-/-- **A map of coherent compact approximations is a weak homotopy equivalence.** Let `c` and `d`
-be cocones over a diagram of spaces indexed by a nonempty category, each of which approximates its
-apex coherently on compact sets, and let `φ : c ⟶ d` be a morphism of cocones. Then `φ` is a weak
-homotopy equivalence: at a point of the image of a leg, the homotopy groups of both apices are
-the colimits of those of the diagram, compatibly with `φ`.
+/-- *A map of coherent compact approximations is a weak homotopy equivalence.* Let {lean}`c` and
+{lean}`d` be cocones over a diagram of spaces indexed by a nonempty category, each of which
+approximates its apex coherently on compact sets, and let $`\varphi : c \longrightarrow d` be a
+morphism of cocones. Then {lean}`φ` is a weak homotopy equivalence: at a point of the image of a
+leg, the homotopy groups of both apices are the colimits of those of the diagram, compatibly with
+{lean}`φ`.
 
-For a sequential colimit of `T1` spaces whose maps from the stages to the colimit are embeddings,
-which approximates itself coherently (`TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`), this
-is
-`TauCeti.TopCat.isWeakHomotopyEquivalence_desc_of_isColimit`. -/
+For a sequential colimit of $`T_1` spaces whose maps from the stages to the colimit are embeddings,
+which approximates itself coherently ({name}`TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`),
+this is {forward}`TauCeti.TopCat.isWeakHomotopyEquivalence_desc_of_isColimit`. -/
 theorem _root_.CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.isWeakHomotopyEquivalence
     [Nonempty J] {c d : Cocone F} (hc : c.IsCoherentCompactApprox)
     (hd : d.IsCoherentCompactApprox) (φ : c ⟶ d) : φ.hom.hom.IsWeakHomotopyEquivalence where
@@ -269,13 +277,13 @@ theorem _root_.CategoryTheory.Limits.Cocone.IsCoherentCompactApprox.isWeakHomoto
     exact (φ.hom.hom.bijective_map_iff_of_path (G.evalAt x')).1
       (bijective_homotopyGroupMap_hom_ι_app hc hd φ (e x'))
 
-/-- **The map from a sequential colimit to a coherently approximated space is a weak homotopy
-equivalence.** Let `c` be a colimit of a sequence of `T1` spaces whose maps to the colimit are
-embeddings, and `d` a cocone over the same sequence which approximates its apex coherently on
-compact sets. Then the map `colim F → d.pt` induced by `d` is a weak homotopy equivalence. For
-the closed broken geodesics with `n` breaks in a Riemannian manifold, mapped into its free loop
-space, this is Abouzaid's comparison of the broken-geodesic approximation with the free loop
-space, in its weak form. -/
+/-- *The map from a sequential colimit to a coherently approximated space is a weak homotopy
+equivalence.* Let {lean}`c` be a colimit of a sequence of $`T_1` spaces whose maps to the colimit
+are embeddings, and {lean}`d` a cocone over the same sequence which approximates its apex coherently
+on compact sets. Then the map from $`\operatorname{colim} F` to {lean}`d.pt` induced by {lean}`d` is
+a weak homotopy equivalence. For the closed broken geodesics with $`n` breaks in a Riemannian
+manifold, mapped into its free loop space, this is Abouzaid's comparison of the broken-geodesic
+approximation with the free loop space, in its weak form. -/
 theorem TopCat.isWeakHomotopyEquivalence_desc_of_isColimit {F : ℕ ⥤ TopCat.{w}} {c : Cocone F}
     [∀ n, T1Space (F.obj n)] (hc : IsColimit c) (hι : ∀ n, Topology.IsEmbedding (c.ι.app n))
     {d : Cocone F} (hd : d.IsCoherentCompactApprox) : (hc.desc d).hom.IsWeakHomotopyEquivalence :=

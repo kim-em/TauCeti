@@ -7,31 +7,35 @@ module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import Mathlib.Topology.Homotopy.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise products of paths, up to homotopy
 
-A path `γ` in `X` from `a₁` to `a₂` and a path `δ` in `Y` from `b₁` to `b₂` give the path
-`t ↦ (γ t, δ t)` in `X × Y` (`Path.prod`). It moves in both coordinates at once, and it is
-homotopic to the path that first moves in `X` and then in `Y`
-(`Path.Homotopic.prod_refl_trans_refl_prod`), and to the path that first moves in `Y` and then in
-`X` (`Path.Homotopic.refl_prod_trans_prod_refl`): the square `I × I` can be crossed along its
-diagonal or along two adjacent sides, either way round.
+A path $`\gamma` in $`X` from $`a_1` to $`a_2` and a path $`\delta` in $`Y` from $`b_1` to $`b_2`
+give the path $`t \mapsto (\gamma t, \delta t)` in $`X \times Y` ({name}`Path.prod`). It moves in
+both coordinates at once, and it is homotopic to the path that first moves in $`X` and then in $`Y`
+({forward}`Path.Homotopic.prod_refl_trans_refl_prod`), and to the path that first moves in $`Y` and
+then in $`X` ({forward}`Path.Homotopic.refl_prod_trans_prod_refl`): the square $`I \times I` can be
+crossed along its diagonal or along two adjacent sides, either way round.
 
-Composing with a continuous multiplication `X × X → X`, the same holds for the pointwise product
-`t ↦ γ t * δ t` of two paths in `X` (`Path.mul`). When `X` has a two-sided unit `1`, multiplying
-a path pointwise by the constant path at `1` does not change it. Hence if `γ` ends at `1` and `δ`
-starts at `1`, their pointwise product is homotopic to `γ` followed by `δ`
-(`Path.Homotopic.cast_mul_trans`), and if `δ` ends at `1` and `γ` starts at `1`, it is homotopic
-to `δ` followed by `γ` (`Path.Homotopic.cast_mul_trans_swap`). For two loops at `1` the pointwise
-product is therefore homotopic to their concatenation in either order. This compares the
-pointwise product of loops in a topological group, or more generally in a topological space with
-a continuous multiplication and a two-sided unit, with the group law of the fundamental group,
-which is concatenation of loops.
+Composing with a continuous multiplication $`X \times X \to X`, the same holds for the pointwise
+product $`t \mapsto \gamma(t) \cdot \delta(t)` of two paths in $`X` ({name}`Path.mul`). When $`X`
+has a two-sided unit $`1`, multiplying a path pointwise by the constant path at $`1` does not change
+it. Hence if $`\gamma` ends at $`1` and $`\delta` starts at $`1`, their pointwise product is
+homotopic to $`\gamma` followed by $`\delta` ({forward}`Path.Homotopic.cast_mul_trans`), and if
+$`\delta` ends at $`1` and $`\gamma` starts at $`1`, it is homotopic to $`\delta` followed by
+$`\gamma` ({forward}`Path.Homotopic.cast_mul_trans_swap`). For two loops at $`1` the pointwise
+product is therefore homotopic to their concatenation in either order. This compares the pointwise
+product of loops in a topological group, or more generally in a topological space with a continuous
+multiplication and a two-sided unit, with the group law of the fundamental group, which is
+concatenation of loops.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.C, Exercise 5.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.C, Exercise 5.
 -/
 
 public section
@@ -100,12 +104,12 @@ variable {M : Type*} [TopologicalSpace M] [MulOneClass M] [ContinuousMul M] {a b
 
 namespace Homotopic
 
-/-- **The pointwise product of paths through `1` is their concatenation.** If `γ` ends at `1`
-and `δ` starts at `1`, the pointwise product `t ↦ γ t * δ t`, a path from `a * 1 = a` to
-`1 * c = c`, is homotopic to `γ` followed by `δ`. -/
-@[to_additive /-- **The pointwise sum of paths through `0` is their concatenation.** If `γ` ends
-at `0` and `δ` starts at `0`, the pointwise sum `t ↦ γ t + δ t`, a path from `a + 0 = a` to
-`0 + c = c`, is homotopic to `γ` followed by `δ`. -/]
+/-- *The pointwise product of paths through $`1` is their concatenation.* If {lean}`γ` ends at $`1`
+and {lean}`δ` starts at $`1`, the pointwise product $`t \mapsto \gamma(t) \cdot \delta(t)`, a path
+from $`a \cdot 1 = a` to $`1 \cdot c = c`, is homotopic to {lean}`γ` followed by {lean}`δ`. -/
+@[to_additive /-- *The pointwise sum of paths through $`0` is their concatenation.* If {lean}`γ`
+ends at $`0` and {lean}`δ` starts at $`0`, the pointwise sum $`t \mapsto \gamma t + \delta t`, a
+path from $`a + 0 = a` to $`0 + c = c`, is homotopic to {lean}`γ` followed by {lean}`δ`. -/]
 theorem cast_mul_trans (γ : Path a 1) (δ : Path 1 c) :
     ((γ.mul δ).cast (mul_one a).symm (one_mul c).symm).Homotopic (γ.trans δ) := by
   have h : ((γ.mul (Path.refl 1)).trans ((Path.refl 1).mul δ)).cast (mul_one a).symm
@@ -115,12 +119,12 @@ theorem cast_mul_trans (γ : Path a 1) (δ : Path 1 c) :
   rw [← h]
   exact ((mul_refl_trans_refl_mul γ δ).pathCast _ _).symm
 
-/-- **The pointwise product of paths through `1`, in the other order.** If `γ` starts at `1`
-and `δ` ends at `1`, the pointwise product `t ↦ γ t * δ t`, a path from `1 * a = a` to
-`b * 1 = b`, is homotopic to `δ` followed by `γ`. -/
-@[to_additive /-- **The pointwise sum of paths through `0`, in the other order.** If `γ` starts
-at `0` and `δ` ends at `0`, the pointwise sum `t ↦ γ t + δ t`, a path from `0 + a = a` to
-`b + 0 = b`, is homotopic to `δ` followed by `γ`. -/]
+/-- *The pointwise product of paths through $`1`, in the other order.* If {lean}`γ` starts at $`1`
+and {lean}`δ` ends at $`1`, the pointwise product $`t \mapsto \gamma(t) \cdot \delta(t)`, a path
+from $`1 \cdot a = a` to $`b \cdot 1 = b`, is homotopic to {lean}`δ` followed by {lean}`γ`. -/
+@[to_additive /-- *The pointwise sum of paths through $`0`, in the other order.* If {lean}`γ` starts
+at $`0` and {lean}`δ` ends at $`0`, the pointwise sum $`t \mapsto \gamma t + \delta t`, a path from
+$`0 + a = a` to $`b + 0 = b`, is homotopic to {lean}`δ` followed by {lean}`γ`. -/]
 theorem cast_mul_trans_swap (γ : Path 1 b) (δ : Path a 1) :
     ((γ.mul δ).cast (one_mul a).symm (mul_one b).symm).Homotopic (δ.trans γ) := by
   have h : (((Path.refl 1).mul δ).trans (γ.mul (Path.refl 1))).cast (one_mul a).symm

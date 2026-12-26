@@ -9,50 +9,58 @@ public import TauCeti.Topology.ImplicitAtlas.LocalHomeomorph
 public import TauCeti.Topology.ImplicitAtlas.LocallyOrientable.Basic
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Slice
 import TauCeti.RepresentationTheory.Continuous.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal directions of a coordinate change of an implicit atlas
 
-Let `𝒜` be an implicit atlas of virtual dimension `d`, let `I ⊆ J` be finite sets of indices, and
-let `x` be a point of the zero set `Z_IJ = s_(J ∖ I)⁻¹(0) ⊆ X_J` of the extra obstruction
-`s_(J ∖ I) : X_J → E_(J ∖ I) = ∏_(α ∈ J ∖ I) E_α`, lying over the regular locus of `X_I`. The
-coordinate change at `x` compares the local orientation line `Hₙ(X_J, X_J ∖ {x}; ℤ)`,
-`n = d + dim E_J`, with that of `X_I` at `ψ_IJ x`, and it has two factors: the footprint map
-`ψ_IJ : Z_IJ → X_I` relates the line of `Z_IJ` at `x` to that of `X_I`, and the normal directions
-`E_(J ∖ I)` relate the line of `X_J` to that of `Z_IJ`. This file treats the second factor, for the
-action of the stabilizer of `x`, and combines it with the first, which is in
-`TauCeti.Topology.ImplicitAtlas.LocalHomeomorph`.
+Let $`\mathcal{A}` be an implicit atlas of virtual dimension $`d`, let $`I \subseteq J` be finite
+sets of indices, and let $`x` be a point of the zero set
+$`Z_{IJ} = s_{J \setminus I}^{-1}(0) \subseteq X_J` of the extra obstruction
+$`s_{J \setminus I} : X_J \to E_{J \setminus I} = \prod_{\alpha \in J \setminus I} E_{\alpha}`,
+lying over the regular locus of $`X_I`. The coordinate change at $`x` compares the local orientation
+line $`H_n(X_J, X_J \setminus \{x\}; \mathbb{Z})`, $`n = d + \dim E_J`, with that of $`X_I` at
+$`\psi_{IJ}(x)`, and it has two factors: the footprint map $`\psi_{IJ} : Z_{IJ} \to X_I` relates the
+line of $`Z_{IJ}` at $`x` to that of $`X_I`, and the normal directions $`E_{J \setminus I}` relate
+the line of $`X_J` to that of $`Z_{IJ}`. This file treats the second factor, for the action of the
+stabilizer of $`x`, and combines it with the first, which is in
+{module}`TauCeti.Topology.ImplicitAtlas.LocalHomeomorph`.
 
-Over the regular locus, `s_(J ∖ I)` is locally a product projection
-(`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph`), so `Z_IJ` is a slice of `X_J` cut out by
-the normal coordinate `s_(J ∖ I)`, and `Γ_J` transforms that coordinate linearly, through its
-representation on `E_(J ∖ I)`. Hence an element `g` of `Γ_J` fixing `x` acts on the local
-orientation line of `X_J` at `x` as it acts on that of `Z_IJ`, times the sign of the determinant of
-its action on `E_(J ∖ I)`
-(`TauCeti.ImplicitAtlas.localHomologyMap_act_eq_sign_det_mul_smul`, from
-`TauCeti.localHomologyMap_uliftInt_eq_sign_det_mul_smul_of_slice`).
+Over the regular locus, $`s_{J \setminus I}` is locally a product projection
+({name}`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph`), so $`Z_{IJ}` is a slice of $`X_J` cut
+out by the normal coordinate $`s_{J \setminus I}`, and $`\Gamma_J` transforms that coordinate
+linearly, through its representation on $`E_{J \setminus I}`. Hence an element $`g` of $`\Gamma_J`
+fixing $`x` acts on the local orientation line of $`X_J` at $`x` as it acts on that of $`Z_{IJ}`,
+times the sign of the determinant of its action on $`E_{J \setminus I}`
+({forward}`TauCeti.ImplicitAtlas.localHomologyMap_act_eq_sign_det_mul_smul`, from
+{name}`TauCeti.localHomologyMap_uliftInt_eq_sign_det_mul_smul_of_slice`).
 
-Since the determinant of the action on `E_J = E_I × E_(J ∖ I)` is the product of the determinants
-on the two factors, the condition of local orientability passes from the slice to `X_J`: if `g`
-acts on the line of `Z_IJ` at `x` by the sign of the determinant of its restriction to `Γ_I` on
-`E_I`, then it acts on the line of `X_J` at `x` by the sign of its determinant on `E_J`
-(`TauCeti.ImplicitAtlas.localHomologyMap_act_eq_sign_det_smul_of_kuranishiZeroSet`). In
-orientation lines: the stabilizer acts on `o_x(X_J) ⊗ o(E_J)^∨` as on `o_x(Z_IJ) ⊗ o(E_I)^∨`. This
-is the normal-direction ingredient of the compatibility, with coordinate changes, of the
-identifications `ψ_∅I^* o_X ≅ o_(X_I^reg) ⊗ o(E_I)^∨` used to build the virtual orientation sheaf
-`o_X`; neither `o_X` nor those identifications are constructed here. In it, the action of `g` on
-`Z_IJ` is any continuous self-map `k` of `Z_IJ` agreeing with `g`.
+Since the determinant of the action on $`E_J = E_I \times E_{J \setminus I}` is the product of the
+determinants on the two factors, the condition of local orientability passes from the slice to
+$`X_J`: if $`g` acts on the line of $`Z_{IJ}` at $`x` by the sign of the determinant of its
+restriction to $`\Gamma_I` on $`E_I`, then it acts on the line of $`X_J` at $`x` by the sign of its
+determinant on $`E_J`
+({forward}`TauCeti.ImplicitAtlas.localHomologyMap_act_eq_sign_det_smul_of_kuranishiZeroSet`). In
+orientation lines: the stabilizer acts on $`o_x(X_J) \otimes o(E_J)^\vee` as on
+$`o_x(Z_{IJ}) \otimes o(E_I)^\vee`. This is the normal-direction ingredient of the compatibility,
+with coordinate changes, of the identifications
+$`\psi_{\emptyset I}^* o_X \cong o_{X_I^{\mathrm{reg}}} \otimes o(E_I)^\vee` used to build the
+virtual orientation sheaf $`o_X`; neither $`o_X` nor those identifications are constructed here. In
+it, the action of $`g` on $`Z_{IJ}` is any continuous self-map $`k` of $`Z_{IJ}` agreeing with $`g`.
 
-Over the regular locus of `X_I` the footprint map is a local homeomorphism, equivariant for `Γ_J`
-acting on `Z_IJ` and on `X_I` through the restriction `Γ_J → Γ_I`, so `g` acts on the line of
-`Z_IJ` at `x` as its restriction acts on the line of `X_I` at `ψ_IJ x`
-(`TauCeti.ImplicitAtlas.Core.localHomologyMap_zeroSetAct_eq_zsmul_id_iff`). Together, the
-condition of local orientability passes along the coordinate change: if the restriction of `g` to
-`Γ_I` acts on the line of `X_I` at `ψ_IJ x` by the sign of its determinant on `E_I`, then `g` acts
-on the line of `X_J` at `x` by the sign of its determinant on `E_J`
-(`TauCeti.ImplicitAtlas.localHomologyMap_act_eq_sign_det_smul_of_footprintMap`).
+Over the regular locus of $`X_I` the footprint map is a local homeomorphism, equivariant for
+$`\Gamma_J` acting on $`Z_{IJ}` and on $`X_I` through the restriction $`\Gamma_J \to \Gamma_I`, so
+$`g` acts on the line of $`Z_{IJ}` at $`x` as its restriction acts on the line of $`X_I` at
+$`\psi_{IJ}(x)` ({name}`TauCeti.ImplicitAtlas.Core.localHomologyMap_zeroSetAct_eq_zsmul_id_iff`).
+Together, the condition of local orientability passes along the coordinate change: if the
+restriction of $`g` to $`\Gamma_I` acts on the line of $`X_I` at $`\psi_{IJ}(x)` by the sign of its
+determinant on $`E_I`, then $`g` acts on the line of $`X_J` at $`x` by the sign of its determinant
+on $`E_J` ({forward}`TauCeti.ImplicitAtlas.localHomologyMap_act_eq_sign_det_smul_of_footprintMap`).
 
-The thickenings are taken in `Type`, as in `TauCeti.localHomologyMap_uliftInt_slice_eq_smul`.
+The thickenings are taken in {lean}`Type`, as in
+{name}`TauCeti.localHomologyMap_uliftInt_slice_eq_smul`.
 
 ## References
 
@@ -74,12 +82,13 @@ variable {A : Type*} [DecidableEq A] {Γ : A → Type*} [∀ α, Group (Γ α)] 
   {act : ∀ I : Finset A, ((α : I) → Γ α) →* (T I ≃ₜ T I)}
   {X : Type*} [TopologicalSpace X] {d : ℤ}
 
-/-- **The normal factor of a coordinate change.** Let `I ⊆ J`, let `x` be a point of the zero set
-`Z_IJ` of the extra obstruction `s_(J ∖ I)` whose footprint `ψ_IJ x` is regular, and let `g` in
-`Γ_J` fix `x`, acting on `Z_IJ` by `k`. If `k` acts on the local orientation line
-`Hₘ(Z_IJ, Z_IJ ∖ {x}; ℤ)`, `m = d + dim E_I`, as multiplication by `ε`, then `g` acts on the local
-orientation line `Hₙ(X_J, X_J ∖ {x}; ℤ)`, `n = d + dim E_J`, as multiplication by `ε` times the
-sign of the determinant of its action on `E_(J ∖ I)`. -/
+/-- *The normal factor of a coordinate change.* Let $`I \subseteq J`, let {lean}`x` be a point of
+the zero set $`Z_{IJ}` of the extra obstruction $`s_{J \setminus I}` whose footprint $`\psi_{IJ}(x)`
+is regular, and let {lean}`g` in $`\Gamma_J` fix {lean}`x`, acting on $`Z_{IJ}` by {lean}`k`. If
+{lean}`k` acts on the local orientation line $`H_m(Z_{IJ}, Z_{IJ} \setminus \{x\}; \mathbb{Z})`,
+$`m = d + \dim E_I`, as multiplication by {lean}`ε`, then {lean}`g` acts on the local orientation
+line $`H_n(X_J, X_J \setminus \{x\}; \mathbb{Z})`, $`n = d + \dim E_J`, as multiplication by
+{lean}`ε` times the sign of the determinant of its action on $`E_{J \setminus I}`. -/
 theorem localHomologyMap_act_eq_sign_det_mul_smul (𝒜 : ImplicitAtlas Γ E ρ T act X d)
     {I J : Finset A} (hIJ : I ⊆ J) (x : kuranishiZeroSet 𝒜.kuranishi I J)
     (hx : 𝒜.footprintMap hIJ x ∈ 𝒜.regLocus I) {g : (α : J) → Γ α} (hg : act J g x = x)
@@ -137,13 +146,15 @@ theorem localHomologyMap_act_eq_sign_det_mul_smul (𝒜 : ImplicitAtlas Γ E ρ 
     (Homeomorph.preimage_singleton_subset_of_apply_eq hg) hL hν hk hk' finrank_euclideanSpace_fin
     finrank_euclideanSpace_fin hε
 
-/-- **Local orientability passes from the slice along the normal directions.** Let `I ⊆ J`, let
-`x` be a point of the zero set `Z_IJ` whose footprint `ψ_IJ x` is regular, and let `g` in `Γ_J` fix
-`x`, acting on `Z_IJ` by `k`. If `k` acts on the local orientation line
-`Hₘ(Z_IJ, Z_IJ ∖ {x}; ℤ)`, `m = d + dim E_I`, by the sign of the determinant of the action of the
-restriction of `g` to `Γ_I` on `E_I`, then `g` acts on the local orientation line
-`Hₙ(X_J, X_J ∖ {x}; ℤ)`, `n = d + dim E_J`, by the sign of the determinant of its action on `E_J`,
-as local orientability (`TauCeti.ImplicitAtlas.IsLocallyOrientable`) asks of it. -/
+/-- *Local orientability passes from the slice along the normal directions.* Let $`I \subseteq J`,
+let {lean}`x` be a point of the zero set $`Z_{IJ}` whose footprint $`\psi_{IJ}(x)` is regular, and
+let {lean}`g` in $`\Gamma_J` fix {lean}`x`, acting on $`Z_{IJ}` by {lean}`k`. If {lean}`k` acts on
+the local orientation line $`H_m(Z_{IJ}, Z_{IJ} \setminus \{x\}; \mathbb{Z})`, $`m = d + \dim E_I`,
+by the sign of the determinant of the action of the restriction of {lean}`g` to $`\Gamma_I` on
+$`E_I`, then {lean}`g` acts on the local orientation line
+$`H_n(X_J, X_J \setminus \{x\}; \mathbb{Z})`, $`n = d + \dim E_J`, by the sign of the determinant of
+its action on $`E_J`, as local orientability ({name}`TauCeti.ImplicitAtlas.IsLocallyOrientable`)
+asks of it. -/
 theorem localHomologyMap_act_eq_sign_det_smul_of_kuranishiZeroSet
     (𝒜 : ImplicitAtlas Γ E ρ T act X d) {I J : Finset A} (hIJ : I ⊆ J)
     (x : kuranishiZeroSet 𝒜.kuranishi I J) (hx : 𝒜.footprintMap hIJ x ∈ 𝒜.regLocus I)
@@ -173,12 +184,13 @@ theorem localHomologyMap_act_eq_sign_det_smul_of_kuranishiZeroSet
   rw [hprod _ Finset.sdiff_subset, hprod I hIJ, hJ, ← Finset.prod_sdiff hIJ, sign_mul,
     SignType.coe_mul]
 
-/-- **Local orientability passes along a coordinate change.** Let `I ⊆ J`, let `x` be a point of
-the zero set `Z_IJ` whose footprint `ψ_IJ x` is regular, and let `g` in `Γ_J` fix `x`, so that its
-restriction `g|_I` to `Γ_I` fixes `ψ_IJ x`. If `g|_I` acts on the local orientation line
-`Hₘ(X_I, X_I ∖ {ψ_IJ x}; ℤ)`, `m = d + dim E_I`, by the sign of the determinant of its action on
-`E_I`, then `g` acts on the local orientation line `Hₙ(X_J, X_J ∖ {x}; ℤ)`, `n = d + dim E_J`, by
-the sign of the determinant of its action on `E_J`. -/
+/-- *Local orientability passes along a coordinate change.* Let $`I \subseteq J`, let {lean}`x` be a
+point of the zero set $`Z_{IJ}` whose footprint $`\psi_{IJ}(x)` is regular, and let {lean}`g` in
+$`\Gamma_J` fix {lean}`x`, so that its restriction $`g|_I` to $`\Gamma_I` fixes $`\psi_{IJ}(x)`. If
+$`g|_I` acts on the local orientation line $`H_m(X_I, X_I \setminus \{\psi_{IJ}(x)\}; \mathbb{Z})`,
+$`m = d + \dim E_I`, by the sign of the determinant of its action on $`E_I`, then {lean}`g` acts on
+the local orientation line $`H_n(X_J, X_J \setminus \{x\}; \mathbb{Z})`, $`n = d + \dim E_J`, by the
+sign of the determinant of its action on $`E_J`. -/
 theorem localHomologyMap_act_eq_sign_det_smul_of_footprintMap
     (𝒜 : ImplicitAtlas Γ E ρ T act X d) {I J : Finset A} (hIJ : I ⊆ J)
     (x : kuranishiZeroSet 𝒜.kuranishi I J) (hx : 𝒜.footprintMap hIJ x ∈ 𝒜.regLocus I)

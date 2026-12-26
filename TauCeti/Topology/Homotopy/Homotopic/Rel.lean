@@ -6,40 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shrinking the fixed set of a relative homotopy, and pointed homotopy
 
-A homotopy relative to a set `S` fixes every point of `S` at all times, so it is also a homotopy
-relative to every subset of `S`. This lets relative homotopies obtained relative to different sets
-be composed relative to a common subset. Precomposed with a map `e`, it is a homotopy relative to
-the preimage `e ⁻¹' S`, with a converse when `e` is a homeomorphism, and composites of relative
-homotopies are again relative homotopies.
+A homotopy relative to a set $`S` fixes every point of $`S` at all times, so it is also a homotopy
+relative to every subset of $`S`. This lets relative homotopies obtained relative to different sets
+be composed relative to a common subset. Precomposed with a map $`e`, it is a homotopy relative to
+the preimage {forward_lean}`e ⁻¹' S`, with a converse when $`e` is a homeomorphism, and composites
+of relative homotopies are again relative homotopies.
 
 Homotopy relative to a single point is pointed homotopy: it is an equivalence relation on the
-pointed maps `(Y, y₀) → (X, x)`, whose classes are the pointed homotopy classes of maps.
+pointed maps $`(Y, y_0) \to (X, x)`, whose classes are the pointed homotopy classes of maps.
 
 ## Main declarations
 
-* `ContinuousMap.HomotopyRel.mono`: a homotopy relative to `S` as a homotopy relative to `T ⊆ S`.
-* `ContinuousMap.HomotopicRel.mono`: maps homotopic relative to `S` are homotopic relative to
-  every `T ⊆ S`.
-* `ContinuousMap.HomotopyRel.precomp`, `ContinuousMap.HomotopicRel.precomp`: precomposing a
-  homotopy relative to `S` with `e` gives a homotopy relative to `e ⁻¹' S`.
-* `ContinuousMap.homotopicRel_comp_homeomorph_iff`, `ContinuousMap.homotopic_comp_homeomorph_iff`:
-  precomposing with a homeomorphism `e` identifies homotopy relative to `e ⁻¹' S` with homotopy
-  relative to `S`, and free homotopy of precomposed maps with free homotopy.
-* `Homeomorph.homotopicQuotientCongr`: post-composition with a homeomorphism is a bijection of
-  free homotopy classes.
-* `Homeomorph.homotopicRelQuotCongr`: precomposition with a homeomorphism is a bijection of
+* {forward}`ContinuousMap.HomotopyRel.mono`: a homotopy relative to $`S` as a homotopy relative to
+  $`T \subseteq S`.
+* {forward}`ContinuousMap.HomotopicRel.mono`: maps homotopic relative to $`S` are homotopic relative
+  to every $`T \subseteq S`.
+* {forward}`ContinuousMap.HomotopyRel.precomp`, {forward}`ContinuousMap.HomotopicRel.precomp`:
+  precomposing a homotopy relative to $`S` with $`e` gives a homotopy relative to
+  {forward_lean}`e ⁻¹' S`.
+* {forward}`ContinuousMap.homotopicRel_comp_homeomorph_iff`,
+  {forward}`ContinuousMap.homotopic_comp_homeomorph_iff`: precomposing with a homeomorphism $`e`
+  identifies homotopy relative to {forward_lean}`e ⁻¹' S` with homotopy relative to $`S`, and free
+  homotopy of precomposed maps with free homotopy.
+* {forward}`Homeomorph.homotopicQuotientCongr`: post-composition with a homeomorphism is a bijection
+  of free homotopy classes.
+* {forward}`Homeomorph.homotopicRelQuotCongr`: precomposition with a homeomorphism is a bijection of
   relative homotopy classes of maps satisfying transported predicates.
-* `ContinuousMap.HomotopicRel.comp`: relative homotopies compose.
-* `ContinuousMap.HomotopicRel.comp_id`: self-maps homotopic to the identity relative to `S` are
-  closed under composition.
-* `ContinuousMap.HomotopicRel.mapsTo_self`: a self-map homotopic to the identity relative to `S`
-  maps `S` into itself.
-* `TauCeti.homotopicSetoid` and `TauCeti.pointedHomotopySetoid`: free homotopy on `C(X, Y)` and
-  pointed homotopy on pointed maps, packaged as setoids.
+* {forward}`ContinuousMap.HomotopicRel.comp`: relative homotopies compose.
+* {forward}`ContinuousMap.HomotopicRel.comp_id`: self-maps homotopic to the identity relative to
+  $`S` are closed under composition.
+* {forward}`ContinuousMap.HomotopicRel.mapsTo_self`: a self-map homotopic to the identity relative
+  to $`S` maps $`S` into itself.
+* {forward}`TauCeti.homotopicSetoid` and {forward}`TauCeti.pointedHomotopySetoid`: free homotopy on
+  $`C(X, Y)` and pointed homotopy on pointed maps, packaged as setoids.
 -/
 
 public section
@@ -50,7 +56,7 @@ namespace ContinuousMap
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f₀ f₁ : C(X, Y)} {S T : Set X}
 
-/-- A homotopy relative to `S` is a homotopy relative to every subset of `S`. -/
+/-- A homotopy relative to {lean}`S` is a homotopy relative to every subset of {lean}`S`. -/
 def HomotopyRel.mono (F : HomotopyRel f₀ f₁ S) (hTS : T ⊆ S) : HomotopyRel f₀ f₁ T where
   toFun := F
   continuous_toFun := F.continuous
@@ -64,7 +70,7 @@ lemma HomotopyRel.mono_apply (F : HomotopyRel f₀ f₁ S) (hTS : T ⊆ S) (x : 
     F.mono hTS x = F x :=
   (rfl)
 
-/-- Maps homotopic relative to `S` are homotopic relative to every subset of `S`. -/
+/-- Maps homotopic relative to {lean}`S` are homotopic relative to every subset of {lean}`S`. -/
 theorem HomotopicRel.mono (h : HomotopicRel f₀ f₁ S) (hTS : T ⊆ S) : HomotopicRel f₀ f₁ T :=
   h.map (·.mono hTS)
 
@@ -87,8 +93,8 @@ theorem HomotopicRel.apply_eq_of_comp {f : C(X, Y)} {g : C(Y, X)}
 
 variable {W : Type*} [TopologicalSpace W]
 
-/-- Precomposing a homotopy relative to `S` with `e : C(W, X)` gives a homotopy relative to the
-preimage `e ⁻¹' S`. -/
+/-- Precomposing a homotopy relative to {lean}`S` with $`e : C(W, X)` gives a homotopy relative to
+the preimage {lean}`e ⁻¹' S`. -/
 def HomotopyRel.precomp (F : HomotopyRel f₀ f₁ S) (e : C(W, X)) :
     HomotopyRel (f₀.comp e) (f₁.comp e) (e ⁻¹' S) where
   toHomotopy := F.toHomotopy.compContinuousMap e
@@ -100,40 +106,41 @@ lemma HomotopyRel.precomp_apply (F : HomotopyRel f₀ f₁ S) (e : C(W, X)) (x :
     F.precomp e x = F (x.1, e x.2) :=
   (rfl)
 
-/-- If `f₀` and `f₁` are homotopic relative to `S`, then `f₀ ∘ e` and `f₁ ∘ e` are homotopic
-relative to `e ⁻¹' S`. -/
+/-- If {lean}`f₀` and {lean}`f₁` are homotopic relative to {lean}`S`, then $`f_0 \circ e` and
+$`f_1 \circ e` are homotopic relative to {lean}`e ⁻¹' S`. -/
 theorem HomotopicRel.precomp (h : HomotopicRel f₀ f₁ S) (e : C(W, X)) :
     HomotopicRel (f₀.comp e) (f₁.comp e) (e ⁻¹' S) :=
   h.map (·.precomp e)
 
-/-- Precomposition with a homeomorphism `e : W ≃ₜ X` identifies homotopy relative to `e ⁻¹' S`
-with homotopy relative to `S`. -/
+/-- Precomposition with a homeomorphism {lean}`e : W ≃ₜ X` identifies homotopy relative to
+{lean}`e ⁻¹' S` with homotopy relative to {lean}`S`. -/
 theorem homotopicRel_comp_homeomorph_iff (e : W ≃ₜ X) :
     HomotopicRel (f₀.comp e.toContinuousMap) (f₁.comp e.toContinuousMap) (e ⁻¹' S) ↔
       HomotopicRel f₀ f₁ S := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.precomp e.toContinuousMap⟩
   simpa [comp_assoc, Set.preimage_preimage] using h.precomp e.symm.toContinuousMap
 
-/-- Precomposition with a homeomorphism `e : W ≃ₜ X` identifies free homotopy of precomposed maps
-with free homotopy. -/
+/-- Precomposition with a homeomorphism {lean}`e : W ≃ₜ X` identifies free homotopy of precomposed
+maps with free homotopy. -/
 theorem homotopic_comp_homeomorph_iff (e : W ≃ₜ X) :
     Homotopic (f₀.comp e.toContinuousMap) (f₁.comp e.toContinuousMap) ↔ Homotopic f₀ f₁ := by
   simpa using homotopicRel_comp_homeomorph_iff (f₀ := f₀) (f₁ := f₁) (S := ∅) e
 
-/-- A self-map homotopic to the identity relative to `S` fixes `S` pointwise, so it maps `S` into
-itself. -/
+/-- A self-map homotopic to the identity relative to {lean}`S` fixes {lean}`S` pointwise, so it maps
+{lean}`S` into itself. -/
 theorem HomotopicRel.mapsTo_self {f : C(X, X)} (h : HomotopicRel f (ContinuousMap.id X) S) :
     Set.MapsTo f S S :=
   (Set.mapsTo_id S).congr fun _ hx ↦ (h.fst_eq_snd hx).symm
 
-/-- Homotopies relative to `T` and to `S` compose to a homotopy relative to `S` when the inner
-map carries `S` into `T`, the relative form of `ContinuousMap.Homotopic.comp`. -/
+/-- Homotopies relative to {lean}`T` and to {lean}`S` compose to a homotopy relative to {lean}`S`
+when the inner map carries {lean}`S` into {lean}`T`, the relative form of
+{name}`ContinuousMap.Homotopic.comp`. -/
 theorem HomotopicRel.comp {Z : Type*} [TopologicalSpace Z] {g₀ g₁ : C(Y, Z)} {T : Set Y}
     (hg : HomotopicRel g₀ g₁ T) (hf : HomotopicRel f₀ f₁ S) (hST : Set.MapsTo f₀ S T) :
     HomotopicRel (g₀.comp f₀) (g₁.comp f₁) S :=
   ((hg.precomp f₀).mono hST.subset_preimage).trans (hf.comp_continuousMap g₁)
 
-/-- Self-maps homotopic to the identity relative to `S` are closed under composition. -/
+/-- Self-maps homotopic to the identity relative to {lean}`S` are closed under composition. -/
 theorem HomotopicRel.comp_id {f g : C(X, X)} (hg : HomotopicRel g (ContinuousMap.id X) S)
     (hf : HomotopicRel f (ContinuousMap.id X) S) :
     HomotopicRel (g.comp f) (ContinuousMap.id X) S :=
@@ -145,21 +152,21 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Free homotopy as an equivalence relation on continuous maps `C(X, Y)`. Its classes are the
-free homotopy classes `[X, Y]`. -/
+/-- Free homotopy as an equivalence relation on continuous maps $`C(X, Y)`. Its classes are the
+free homotopy classes $`[X, Y]`. -/
 def homotopicSetoid (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] : Setoid C(X, Y) where
   r := ContinuousMap.Homotopic
   iseqv := ContinuousMap.Homotopic.equivalence
 
-/-- Two continuous maps are related by `TauCeti.homotopicSetoid` exactly when they are freely
+/-- Two continuous maps are related by {name}`TauCeti.homotopicSetoid` exactly when they are freely
 homotopic. -/
 lemma homotopicSetoid_iff {f g : C(X, Y)} :
     homotopicSetoid X Y f g ↔ f.Homotopic g :=
   Iff.rfl
 
 variable (X) in
-/-- Post-composition with a homeomorphism `e : Y ≃ₜ Y'` is a bijection of free homotopy classes
-`[X, Y] ≃ [X, Y']`. -/
+/-- Post-composition with a homeomorphism {lean}`e : Y ≃ₜ Y'` is a bijection of free homotopy
+classes $`[X, Y] \simeq [X, Y']`. -/
 def _root_.Homeomorph.homotopicQuotientCongr {Y' : Type*} [TopologicalSpace Y'] (e : Y ≃ₜ Y') :
     Quotient (homotopicSetoid X Y) ≃ Quotient (homotopicSetoid X Y') where
   toFun := Quotient.map (fun f ↦ e.toContinuousMap.comp f) fun _ _ h ↦
@@ -238,7 +245,7 @@ theorem _root_.Homeomorph.homotopicRelQuotCongr_symm_mk (e : W ≃ₜ X) (hST : 
 end
 
 /-- Pointed homotopy, homotopy relative to the base point, as an equivalence relation on the
-pointed maps `(Y, y₀) → (X, x)`.  Its classes are the pointed homotopy classes of maps. -/
+pointed maps $`(Y, y_0) \to (X, x)`.  Its classes are the pointed homotopy classes of maps. -/
 def pointedHomotopySetoid (y₀ : Y) (x : X) : Setoid {f : C(Y, X) // f y₀ = x} where
   r f g := f.val.HomotopicRel g.val {y₀}
   iseqv := ⟨fun f ↦ .refl f.val, fun h ↦ h.symm, fun h₁ h₂ ↦ h₁.trans h₂⟩

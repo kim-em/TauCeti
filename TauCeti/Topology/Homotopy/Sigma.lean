@@ -8,35 +8,39 @@ module
 public import Mathlib.Topology.ContinuousMap.Sigma
 public import Mathlib.Topology.Homotopy.Path
 import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths and homotopies in a disjoint union
 
-A path in a disjoint union `Σ i, X i` never leaves the summand it starts in, because the unit
-interval is connected: this is Mathlib's `ContinuousMap.exists_lift_sigma`. This file draws the
-consequences that the fundamental groupoid of a disjoint union needs: the two endpoints of a path
-lie in the same summand, and a path between two points of the `i`-th summand is the image of a
+A path in a disjoint union $`\Sigma i, X i` never leaves the summand it starts in, because the unit
+interval is connected: this is Mathlib's {name}`ContinuousMap.exists_lift_sigma`. This file draws
+the consequences that the fundamental groupoid of a disjoint union needs: the two endpoints of a
+path lie in the same summand, and a path between two points of the $`i`-th summand is the image of a
 path in that summand; both also for path homotopy classes.
 
 In the other direction, maps out of a disjoint union are homotopic as soon as their restrictions
 to the summands are: homotopies of the summands glue to a homotopy of the map they define
-(`ContinuousMap.Homotopy.sigma`). Since the summands are open, no compatibility between the
+({forward}`ContinuousMap.Homotopy.sigma`). Since the summands are open, no compatibility between the
 homotopies is needed.
 
-The inclusion of a summand is spelled out as the anonymous bundled map
-`⟨Sigma.mk i, continuous_sigmaMk⟩` rather than `ContinuousMap.sigmaMk i`, because only the former
-has an application that reduces definitionally, which the dependently typed rewrites downstream
-need.
+The inclusion of a summand is spelled out as the anonymous bundled map built from
+{name}`Sigma.mk` applied to $`i` and {name}`continuous_sigmaMk`, rather than as
+{name}`ContinuousMap.sigmaMk` applied to $`i`,
+because only the former has an application that reduces definitionally, which the dependently typed
+rewrites downstream need.
 
 ## Main declarations
 
-* `Path.sigma_fst_eq`: the endpoints of a path in a disjoint union lie in the same summand.
-* `Path.exists_map_sigmaMk_eq`: **a path between two points of the `i`-th summand is the image
-  of a path in that summand.**
-* `Path.Homotopic.Quotient.sigma_fst_eq`, `Path.Homotopic.Quotient.exists_map_sigmaMk_eq`: the
-  same for path homotopy classes.
-* `ContinuousMap.Homotopy.sigma` and `ContinuousMap.Homotopic.sigma`: homotopies of the summands of
-  a map out of a disjoint union glue to a homotopy of the map.
+* {forward}`Path.sigma_fst_eq`: the endpoints of a path in a disjoint union lie in the same summand.
+* {forward}`Path.exists_map_sigmaMk_eq`: *a path between two points of the $`i`-th summand is the
+  image of a path in that summand.*
+* {forward}`Path.Homotopic.Quotient.sigma_fst_eq`,
+  {forward}`Path.Homotopic.Quotient.exists_map_sigmaMk_eq`: the same for path homotopy classes.
+* {forward}`ContinuousMap.Homotopy.sigma` and {forward}`ContinuousMap.Homotopic.sigma`: homotopies
+  of the summands of a map out of a disjoint union glue to a homotopy of the map.
 -/
 
 public section
@@ -51,8 +55,8 @@ theorem sigma_fst_eq {x y : Σ i, X i} (γ : Path x y) : x.1 = y.1 := by
   have hγ : ∀ t, (γ t).1 = j := fun t => congrArg Sigma.fst (DFunLike.congr_fun hg t)
   simpa using (hγ 0).trans (hγ 1).symm
 
-/-- **A path between two points of the `i`-th summand of a disjoint union is the image of a path
-in that summand.** -/
+/-- *A path between two points of the {lean}`i`-th summand of a disjoint union is the image of a
+path in that summand.* -/
 theorem exists_map_sigmaMk_eq {i : ι} {x y : X i} (γ : Path (⟨i, x⟩ : Σ j, X j) ⟨i, y⟩) :
     ∃ γ' : Path x y, γ'.map continuous_sigmaMk = γ := by
   obtain ⟨j, g, hg⟩ := ContinuousMap.exists_lift_sigma γ.toContinuousMap
@@ -68,8 +72,8 @@ theorem sigma_fst_eq {x y : Σ i, X i} (γ : Path.Homotopic.Quotient x y) : x.1 
   obtain ⟨γ⟩ := γ
   exact γ.sigma_fst_eq
 
-/-- **A path homotopy class between two points of the `i`-th summand of a disjoint union is the
-image of a class in that summand.** -/
+/-- *A path homotopy class between two points of the {lean}`i`-th summand of a disjoint union is the
+image of a class in that summand.* -/
 theorem exists_map_sigmaMk_eq {i : ι} {x y : X i}
     (γ : Path.Homotopic.Quotient (⟨i, x⟩ : Σ j, X j) ⟨i, y⟩) :
     ∃ γ' : Path.Homotopic.Quotient x y,
@@ -88,9 +92,9 @@ open unitInterval
 
 variable {Y : Type*} [TopologicalSpace Y] {f g : ∀ i, C(X i, Y)}
 
-/-- **Homotopies of the summands glue.** A family of homotopies `f i ≃ g i` of maps out of the
-summands of a disjoint union is a homotopy of the maps `ContinuousMap.sigma f` and
-`ContinuousMap.sigma g` out of the disjoint union. -/
+/-- *Homotopies of the summands glue.* A family of homotopies $`f i \simeq g i` of maps out of the
+summands of a disjoint union is a homotopy of the maps {lean}`ContinuousMap.sigma f` and
+{lean}`ContinuousMap.sigma g` out of the disjoint union. -/
 def Homotopy.sigma (H : ∀ i, (f i).Homotopy (g i)) :
     (sigma f).Homotopy (sigma g) where
   toFun p := H p.2.1 (p.1, p.2.2)

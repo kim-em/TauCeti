@@ -6,34 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.AmbientIsotopic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of isotopies and ambient isotopies
 
-An isotopy is a homotopy through topological embeddings, and an ambient isotopy is a homotopy
-from the identity whose total map is a homeomorphism. This file
-records that both notions are closed under taking products: an isotopy `f₀ ≈ f₁` and an isotopy
-`g₀ ≈ g₁` combine, *along the shared time parameter*, into an isotopy `f₀ × g₀ ≈ f₁ × g₁` of the
+An isotopy is a homotopy through topological embeddings, and an ambient isotopy is a homotopy from
+the identity whose total map is a homeomorphism. This file records that both notions are closed
+under taking products: an isotopy $`f_0 \approx f_1` and an isotopy $`g_0 \approx g_1` combine,
+_along the shared time parameter_, into an isotopy $`f_0 \times g_0 \approx f_1 \times g_1` of the
 product maps, and likewise for ambient isotopies of a product space.
 
-For `TauCeti.Isotopy`, the construction follows Mathlib's product lemmas for embeddings
-(`Topology.IsEmbedding.prodMap`) and homotopy (`ContinuousMap.Homotopy.prodMap`). For ambient
-isotopies, the two factors share one time coordinate, so the homeomorphism statement uses the
-time-duplicating embedding `(t, x, x') ↦ ((t, x), (t, x'))`.
+For {name}`TauCeti.Isotopy`, the construction follows Mathlib's product lemmas for embeddings
+({name}`Topology.IsEmbedding.prodMap`) and homotopy ({name}`ContinuousMap.Homotopy.prodMap`). For
+ambient isotopies, the two factors share one time coordinate, so the homeomorphism statement uses
+the time-duplicating embedding $`(t, x, x') \mapsto ((t, x), (t, x'))`.
 
 ## Main definitions
 
-* `TauCeti.Isotopy.prodMap`: the product of an isotopy `f₀ ≈ f₁` and an isotopy `g₀ ≈ g₁`, an
-  isotopy `f₀.prodMap g₀ ≈ f₁.prodMap g₁`.
-* `TauCeti.AmbientIsotopy.prodCongr`: the product of an ambient isotopy of `Y` and one of `Y'`, an
-  ambient isotopy of `Y × Y'`.
+* {forward}`TauCeti.Isotopy.prodMap`: the product of an isotopy $`f_0 \approx f_1` and an isotopy
+  $`g_0 \approx g_1`, an isotopy
+  $`\operatorname{prodMap}(f_0, g_0) \approx \operatorname{prodMap}(f_1, g_1)`.
+* {forward}`TauCeti.AmbientIsotopy.prodCongr`: the product of an ambient isotopy of $`Y` and one of
+  $`Y'`, an ambient isotopy of $`Y \times Y'`.
 
 ## Main results
 
-* `TauCeti.Isotopic.prodMap`: the same closure on the isotopy *relation*.
-* `TauCeti.AmbientIsotopy.final_prodCongr`: the final map of a product ambient isotopy
+* {forward}`TauCeti.Isotopic.prodMap`: the same closure on the isotopy _relation_.
+* {forward}`TauCeti.AmbientIsotopy.final_prodCongr`: the final map of a product ambient isotopy
   is the product of the two final maps.
-* `TauCeti.AmbientIsotopic.prodMap`: the product closure on the ambient-isotopy relation.
+* {forward}`TauCeti.AmbientIsotopic.prodMap`: the product closure on the ambient-isotopy relation.
 -/
 
 public section
@@ -45,8 +49,8 @@ open unitInterval ContinuousMap Topology
 variable {X X' Y Y' : Type*} [TopologicalSpace X] [TopologicalSpace X']
   [TopologicalSpace Y] [TopologicalSpace Y']
 
-/-- The time-duplicating map `(t, (x, x')) ↦ ((t, x), (t, x'))` is a topological embedding: it has
-the continuous left inverse `((a, x), (b, x')) ↦ (a, (x, x'))`. -/
+/-- The time-duplicating map $`(t, (x, x')) \mapsto ((t, x), (t, x'))` is a topological embedding:
+it has the continuous left inverse $`((a, x), (b, x')) \mapsto (a, (x, x'))`. -/
 private theorem isEmbedding_dupTime :
     IsEmbedding fun p : I × (X × X') => ((p.1, p.2.1), (p.1, p.2.2)) := by
   refine IsEmbedding.of_comp (by fun_prop)
@@ -56,11 +60,12 @@ private theorem isEmbedding_dupTime :
   rw [this]
   exact IsEmbedding.id
 
-/-- The core embedding lemma used by the ambient-isotopy product. If `u` and `v` are embeddings of
-`I × X → I × Y` and `I × X' → I × Y'` that preserve the time coordinate, then the
-*merged* total map `(t, (x, x')) ↦ (t, ((u (t, x)).2, (v (t, x')).2))` reading both at the same
-time `t` is an embedding. It factors as the time-duplicating embedding, then `u × v`, then the
-projection identifying the two (equal) time coordinates. -/
+/-- The core embedding lemma used by the ambient-isotopy product. If {lean}`u` and {lean}`v` are
+embeddings of $`I \times X \to I \times Y` and $`I \times X' \to I \times Y'` that preserve the time
+coordinate, then the _merged_ total map
+{lean}`fun ((t, (x, x')) : I × (X × X')) => (t, ((u (t, x)).2, (v (t, x')).2))` reading both at the
+same time $`t` is an embedding. It factors as the time-duplicating embedding, then $`u \times v`,
+then the projection identifying the two (equal) time coordinates. -/
 theorem isEmbedding_mergeTotal {u : C(I × X, I × Y)} {v : C(I × X', I × Y')}
     (hu : IsEmbedding u) (hv : IsEmbedding v) (hu1 : ∀ p, (u p).1 = p.1)
     (hv1 : ∀ p, (v p).1 = p.1) :
@@ -84,10 +89,11 @@ namespace Isotopy
 
 variable {f₀ f₁ : C(X, Y)} {g₀ g₁ : C(X', Y')}
 
-/-- The **product of two isotopies**, sharing the time parameter: from an isotopy `f₀ ≈ f₁` and an
-isotopy `g₀ ≈ g₁` build an isotopy `f₀.prodMap g₀ ≈ f₁.prodMap g₁` whose value at `(t, (x, x'))` is
-`(F (t, x), G (t, x'))`. The underlying homotopy is Mathlib's `ContinuousMap.Homotopy.prodMap`,
-and each slice is a product of embeddings. -/
+/-- The *product of two isotopies*, sharing the time parameter: from an isotopy $`f_0 \approx f_1`
+and an isotopy $`g_0 \approx g_1` build an isotopy
+$`\operatorname{prodMap}(f_0, g_0) \approx \operatorname{prodMap}(f_1, g_1)` whose value at
+$`(t, (x, x'))` is $`(F(t, x), G(t, x'))`. The underlying homotopy is Mathlib's
+{name}`ContinuousMap.Homotopy.prodMap`, and each slice is a product of embeddings. -/
 def prodMap (F : Isotopy f₀ f₁) (G : Isotopy g₀ g₁) :
     Isotopy (f₀.prodMap g₀) (f₁.prodMap g₁) where
   toHomotopy := F.toHomotopy.prodMap G.toHomotopy
@@ -103,8 +109,8 @@ namespace Isotopic
 
 variable {f₀ f₁ : C(X, Y)} {g₀ g₁ : C(X', Y')}
 
-/-- Products preserve the isotopy relation: if `f₀ ≈ f₁` and `g₀ ≈ g₁`, then
-`f₀.prodMap g₀ ≈ f₁.prodMap g₁`. -/
+/-- Products preserve the isotopy relation: if $`f_0 \approx f_1` and $`g_0 \approx g_1`, then
+$`\operatorname{prodMap}(f_0, g_0) \approx \operatorname{prodMap}(f_1, g_1)`. -/
 theorem prodMap (h : Isotopic f₀ f₁) (h' : Isotopic g₀ g₁) :
     Isotopic (f₀.prodMap g₀) (f₁.prodMap g₁) :=
   of_isotopy ((isotopic_def.mp h).some.prodMap (isotopic_def.mp h').some)
@@ -113,11 +119,11 @@ end Isotopic
 
 namespace AmbientIsotopy
 
-/-- The **product of two ambient isotopies**, sharing the time parameter: from an ambient isotopy
-`Φ` of `Y` and one `Ψ` of `Y'` build an ambient isotopy of `Y × Y'` whose value at `(t, (y, y'))`
-is `(Φ (t, y), Ψ (t, y'))`. Its total map is a homeomorphism, being an embedding (by
-`isEmbedding_mergeTotal`) and surjective (each factor is surjective at every time, by
-`AmbientIsotopy.isHomeomorph_apply`). -/
+/-- The *product of two ambient isotopies*, sharing the time parameter: from an ambient isotopy
+{lean}`Φ` of {lean}`Y` and one {lean}`Ψ` of {lean}`Y'` build an ambient isotopy of $`Y \times Y'`
+whose value at $`(t, (y, y'))` is $`(\Phi (t, y), \Psi (t, y'))`. Its total map is a homeomorphism,
+being an embedding (by {name}`isEmbedding_mergeTotal`) and surjective (each factor is surjective at
+every time, by {name}`AmbientIsotopy.isHomeomorph_apply`). -/
 def prodCongr (Φ : AmbientIsotopy Y) (Ψ : AmbientIsotopy Y') : AmbientIsotopy (Y × Y') where
   toContinuousMap :=
     ⟨fun p => (Φ.toContinuousMap (p.1, p.2.1), Ψ.toContinuousMap (p.1, p.2.2)), by fun_prop⟩
@@ -150,9 +156,10 @@ namespace AmbientIsotopic
 
 variable {f f' : C(X, Y)} {g g' : C(X', Y')}
 
-/-- Products preserve the ambient-isotopy relation: if `f` and `f'` are ambient isotopic in `Y` and
-`g` and `g'` are ambient isotopic in `Y'`, then `f.prodMap g` and `f'.prodMap g'` are ambient
-isotopic in `Y × Y'`, via the product ambient isotopy. -/
+/-- Products preserve the ambient-isotopy relation: if {lean}`f` and {lean}`f'` are ambient isotopic
+in {lean}`Y` and {lean}`g` and {lean}`g'` are ambient isotopic in {lean}`Y'`, then
+{lean}`f.prodMap g` and {lean}`f'.prodMap g'` are ambient isotopic in $`Y \times Y'`, via the
+product ambient isotopy. -/
 theorem prodMap (h : AmbientIsotopic f f') (h' : AmbientIsotopic g g') :
     AmbientIsotopic (f.prodMap g) (f'.prodMap g') := by
   obtain ⟨Φ, hΦ⟩ := ambientIsotopic_def.mp h

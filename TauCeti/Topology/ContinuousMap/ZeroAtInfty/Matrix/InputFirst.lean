@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Input-first coordinates for operators on null families
 
-`ContinuousLinearMap.matrixCoeffInputFirst` writes the input index before the output index.
-It is the transpose of the output-first array `ContinuousLinearMap.matrixCoeff`, rather than
+{forward}`ContinuousLinearMap.matrixCoeffInputFirst` writes the input index before the output index.
+It is the transpose of the output-first array {name}`ContinuousLinearMap.matrixCoeff`, rather than
 a new operator on null families. This convention is useful when the image of each coordinate
 vector is stored as a row, for example in distribution coordinates.
 
-For normed coefficients the action is `(u x) i = ∑' j, x j * u.matrixCoeffInputFirst j i`.
-The `HasSum` statements also apply to seminormed coefficients. Composition reverses
-matrix multiplication order: the array of `u.comp v` is the product of the array of `v`
-with that of `u`, with an unconditionally convergent sum over the middle index. In finite
-dimensions this is ordinary matrix multiplication, and the array is the transpose of
-Mathlib's `LinearMap.toMatrix'`.
+For normed coefficients the action is
+$`(u(x))_i = \sum_j x_j \cdot \operatorname{matrixCoeffInputFirst}(u)(j, i)`. The {name}`HasSum`
+statements also apply to seminormed coefficients. Composition reverses matrix multiplication order:
+the array of $`u \circ v` is the product of the array of $`v` with that of $`u`, with an
+unconditionally convergent sum over the middle index. In finite dimensions this is ordinary matrix
+multiplication, and the array is the transpose of Mathlib's {name}`LinearMap.toMatrix'`.
 
 Each row of the input-first array is null. Decay of the suprema of its columns is a different,
-uniform condition: these are the output-first row norms used for output truncations.
-Transposition of the array does not assert that it defines an operator on `C₀` in the opposite
-direction. The continuous dual operator instead acts on bounded families; see
-`ContinuousLinearMap.transposeLpInfty`.
+uniform condition: these are the output-first row norms used for output truncations. Transposition
+of the array does not assert that it defines an operator on $`C_0` in the opposite direction. The
+continuous dual operator instead acts on bounded families; see
+{name (scope := "TauCeti.Topology.ContinuousMap.ZeroAtInfty.UltrametricDual")}`ContinuousLinearMap.transposeLpInfty`.
 -/
 
 public section
@@ -43,8 +46,8 @@ section SeminormedRing
 
 variable [SeminormedRing R]
 
-/-- The input-first matrix of an operator between model spaces. Its row `j` is the image of
-the input coordinate vector at `j`; it is the transpose of the output-first coefficient array. -/
+/-- The input-first matrix of an operator between model spaces. Its row $`j` is the image of
+the input coordinate vector at $`j`; it is the transpose of the output-first coefficient array. -/
 noncomputable def matrixCoeffInputFirst (u : C₀(J, R) →L[R] C₀(I, R)) : Matrix J I R :=
   u.matrixCoeff.transpose
 

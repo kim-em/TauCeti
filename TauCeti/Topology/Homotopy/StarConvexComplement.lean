@@ -8,55 +8,63 @@ module
 public import TauCeti.Analysis.Normed.Module.Ball.Radial.PuncturedBall
 public import TauCeti.Topology.Category.TopPair
 public import TauCeti.Topology.Homotopy.Punctured.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complement of a bounded star-convex set retracts onto a sphere
 
-Let `K` be a subset of a real normed space which contains a point `p`, is star-convex about `p`,
-and lies in the open ball `ball p r`. Then the complement `Kᶜ` deformation retracts onto the
-sphere `sphere p r`. The retraction is the radial projection `z ↦ p + (r / ‖z - p‖) • (z - p)`,
-and the homotopy is the straight line from it to the identity. Every point of such a segment has
-the form `p + c • (z - p)` where `c` lies between `1` and `r / ‖z - p‖`. If `c ≥ 1`, the point
-`z` lies on the segment from `p` to `p + c • (z - p)`, so star-convexity keeps the latter out of
-`K`; if `c ≤ 1`, then `c ≥ r / ‖z - p‖` puts it outside `ball p r`.
+Let $`K` be a subset of a real normed space which contains a point $`p`, is star-convex about $`p`,
+and lies in the open ball $`\operatorname{ball}(p, r)`. Then the complement $`K^c` deformation
+retracts onto the sphere $`\operatorname{sphere}(p, r)`. The retraction is the radial projection
+$`z \mapsto p + (r / \|z - p\|) \cdot (z - p)`, and the homotopy is the straight line from it to the
+identity. Every point of such a segment has the form $`p + c \cdot (z - p)` where $`c` lies between
+$`1` and $`r / \|z - p\|`. If $`c \ge 1`, the point $`z` lies on the segment from $`p` to
+$`p + c \cdot (z - p)`, so star-convexity keeps the latter out of $`K`; if $`c \le 1`, then
+$`c \ge r / \|z - p\|` puts it outside $`\operatorname{ball}(p, r)`.
 
-In particular the complements of `K` and of `{p}` have the same homotopy type: this is the input
-for comparing the relative homology groups `H(X, X ∖ K)` and `H(X, X ∖ {p})` in the local
-homology of manifolds.
+In particular the complements of $`K` and of $`\{p\}` have the same homotopy type: this is the input
+for comparing the relative homology groups $`H(X, X \setminus K)` and $`H(X, X \setminus \{p\})` in
+the local homology of manifolds.
 
-The same comparison holds inside a set `S` closed under outward radial moves from `p`, that is
-with `p + c • (z - p) ∈ S` for `z ∈ S` and `c ≥ 1`, such as a closed half-space whose boundary
-hyperplane contains `p`. There the radial projection may leave `S`, so `S \ K` is compared with
-`S \ {p}` directly, by the outward push `z ↦ p + max 1 (r / ‖z - p‖) • (z - p)`, which moves
-points only away from `p`. For a closed half-space `{x | 0 ≤ f x}` with `f ≠ 0` and `p` on its
-boundary, the punctured half-space is star-convex about any interior point, so the complement of
-`K` in the half-space is contractible. This is the local model at boundary points of manifolds
-with boundary.
+The same comparison holds inside a set $`S` closed under outward radial moves from $`p`, that is
+with $`p + c \cdot (z - p) \in S` for $`z \in S` and $`c \ge 1`, such as a closed half-space whose
+boundary hyperplane contains $`p`. There the radial projection may leave $`S`, so $`S \setminus K`
+is compared with $`S \setminus \{p\}` directly, by the outward push
+$`z \mapsto p + \max 1 (r / \|z - p\|) \cdot (z - p)`, which moves points only away from $`p`. For a
+closed half-space $`\{x \mid 0 \le f(x)\}` with $`f \ne 0` and $`p` on its boundary, the punctured
+half-space is star-convex about any interior point, so the complement of $`K` in the half-space is
+contractible. This is the local model at boundary points of manifolds with boundary.
 
 ## Main declarations
 
-* `StarConvex.complSphereHomotopyEquiv`: the inclusion `sphere p r → Kᶜ` as a homotopy
-  equivalence, with the radial projection as homotopy inverse
-  (`StarConvex.coe_complSphereHomotopyEquiv_apply`,
-  `StarConvex.coe_complSphereHomotopyEquiv_symm_apply`).
-* `StarConvex.complRadialHomotopy`: the straight-line deformation from the radial projection to
-  the identity of `Kᶜ`.
-* `StarConvex.ofHom_complSphereHomotopyEquiv_comp_snd`: the sphere inclusion into `Kᶜ`, followed
-  by the subspace map of the pair map `(E, Kᶜ) ⟶ (E, {p}ᶜ)`, is the sphere inclusion into `{p}ᶜ`.
-* `StarConvex.diffHomotopyEquivDiffSingleton`: inside a set `S` closed under outward radial moves
-  from `p`, the inclusion `S \ K → S \ {p}` as a homotopy equivalence.
-* `StarConvex.contractibleSpace_halfSpace_diff`: the complement of `K` in a closed half-space
-  whose boundary contains `p` is contractible.
+* {forward}`StarConvex.complSphereHomotopyEquiv`: the inclusion
+  $`\operatorname{sphere}(p, r) \to K^c` as a homotopy equivalence, with the radial projection as
+  homotopy inverse ({forward}`StarConvex.coe_complSphereHomotopyEquiv_apply`,
+  {forward}`StarConvex.coe_complSphereHomotopyEquiv_symm_apply`).
+* {forward}`StarConvex.complRadialHomotopy`: the straight-line deformation from the radial
+  projection to the identity of $`K^c`.
+* {forward}`StarConvex.ofHom_complSphereHomotopyEquiv_comp_snd`: the sphere inclusion into $`K^c`,
+  followed by the subspace map of the pair map $`(E, K^c) \to (E, \{p\}^c)`, is the sphere inclusion
+  into $`\{p\}^c`.
+* {forward}`StarConvex.diffHomotopyEquivDiffSingleton`: inside a set $`S` closed under outward
+  radial moves from $`p`, the inclusion $`S \setminus K \to S \setminus \{p\}` as a homotopy
+  equivalence.
+* {forward}`StarConvex.contractibleSpace_halfSpace_diff`: the complement of $`K` in a closed
+  half-space whose boundary contains $`p` is contractible.
 
 ## References
 
-The radial deformation retraction is the standard one; compare Hatcher, *Algebraic Topology*,
-Chapter 0, where `ℝⁿ ∖ {0}` is deformation retracted onto the unit sphere by the same formula.
+The radial deformation retraction is the standard one; compare Hatcher, _Algebraic Topology_,
+Chapter 0, where $`\mathbb{R}^n \setminus \{0\}` is deformation retracted onto the unit sphere by
+the same formula.
 
 The construction follows the companion construction for punctured star-convex sets in
-`TauCeti.Topology.Homotopy.Punctured.StarConvex`, whose `StarConvex.sphereHomotopyEquiv` retracts
-`V ∖ {p}` onto a sphere inside `V`; here the sphere lies outside `K` instead, and the radial
-projection is the restriction of `TauCeti.radialProjectionToSphere`.
+{module}`TauCeti.Topology.Homotopy.Punctured.StarConvex`, whose
+{name}`StarConvex.sphereHomotopyEquiv` retracts $`V \setminus \{p\}` onto a sphere inside $`V`; here
+the sphere lies outside $`K` instead, and the radial projection is the restriction of
+{name}`TauCeti.radialProjectionToSphere`.
 -/
 
 public section
@@ -69,9 +77,9 @@ namespace StarConvex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E} {p : E} {r : ℝ}
 
-/-- A point `p + c • (z - p)` with `z ∉ K` stays outside `K` when `c ≥ 1`, by
-star-convexity of `K` about `p`, or when `c ≥ r / ‖z - p‖`, since it then lies outside
-`ball p r ⊇ K` provided `z ≠ p`. -/
+/-- A point $`p + c \cdot (z - p)` with $`z \notin K` stays outside {lean}`K` when $`c \ge 1`, by
+star-convexity of {lean}`K` about {lean}`p`, or when $`c \ge r / \|z - p\|`, since it then lies
+outside {lean}`ball p r ⊇ K` provided $`z \ne p`. -/
 theorem add_smul_sub_mem_compl (hK : StarConvex ℝ p K) (hKr : K ⊆ ball p r) {z : E}
     (hz : z ∉ K) {c : ℝ} (hc : 1 ≤ c ∨ (r / ‖z - p‖ ≤ c ∧ z ≠ p)) : p + c • (z - p) ∉ K := by
   intro h
@@ -90,8 +98,8 @@ theorem add_smul_sub_mem_compl (hK : StarConvex ℝ p K) (hKr : K ⊆ ball p r) 
 
 open TauCeti
 
-/-- The straight-line homotopy from the radial projection onto `sphere p r` to the identity of
-`Kᶜ`, for `K` star-convex about `p ∈ K` and contained in `ball p r`. -/
+/-- The straight-line homotopy from the radial projection onto {lean}`sphere p r` to the identity of
+$`K^c`, for {lean}`K` star-convex about $`p \in K` and contained in {lean}`ball p r`. -/
 def complRadialHomotopy (hK : StarConvex ℝ p K) (hp : p ∈ K) (hKr : K ⊆ ball p r) :
     ((ContinuousMap.inclusion (sphere_disjoint_ball.mono_right hKr).subset_compl_right).comp
       (complRadialProjection hp (pos_of_mem_ball (hKr hp)))).Homotopy (ContinuousMap.id ↥Kᶜ) where
@@ -120,7 +128,7 @@ def complRadialHomotopy (hK : StarConvex ℝ p K) (hp : p ∈ K) (hKr : K ⊆ ba
     ext
     simp
 
-/-- The radial deformation of `Kᶜ` has the stated pointwise straight-line formula. -/
+/-- The radial deformation of $`K^c` has the stated pointwise straight-line formula. -/
 @[simp]
 theorem coe_complRadialHomotopy_apply (hK : StarConvex ℝ p K) (hp : p ∈ K)
     (hKr : K ⊆ ball p r) (t : I) (z : ↥Kᶜ) :
@@ -128,7 +136,7 @@ theorem coe_complRadialHomotopy_apply (hK : StarConvex ℝ p K) (hp : p ∈ K)
       p + ((1 - (t : ℝ)) * (r / ‖(z : E) - p‖) + t) • ((z : E) - p) :=
   (rfl)
 
-/-- The radial deformation of `Kᶜ` fixes every included point of the sphere throughout the
+/-- The radial deformation of $`K^c` fixes every included point of the sphere throughout the
 homotopy. -/
 @[simp]
 theorem complRadialHomotopy_apply_inclusion (hK : StarConvex ℝ p K) (hp : p ∈ K)
@@ -140,10 +148,10 @@ theorem complRadialHomotopy_apply_inclusion (hK : StarConvex ℝ p K) (hp : p �
   have hx : ‖(x : E) - p‖ = r := by simpa [dist_eq_norm] using x.property
   simp [hx, div_self (pos_of_mem_ball (hKr hp)).ne']
 
-/-- **The complement of a bounded star-convex set is homotopy equivalent to a sphere.** If `K`
-contains `p`, is star-convex about `p` and lies in `ball p r`, then the inclusion
-`sphere p r → Kᶜ` is a homotopy equivalence; its homotopy inverse is the radial projection
-`z ↦ p + (r / ‖z - p‖) • (z - p)`. -/
+/-- *The complement of a bounded star-convex set is homotopy equivalent to a sphere.* If {lean}`K`
+contains {lean}`p`, is star-convex about {lean}`p` and lies in {lean}`ball p r`, then the inclusion
+$`\operatorname{sphere}(p, r) \to K^c` is a homotopy equivalence; its homotopy inverse is the radial
+projection $`z \mapsto p + (r / \|z - p\|) \cdot (z - p)`. -/
 def complSphereHomotopyEquiv (hK : StarConvex ℝ p K) (hp : p ∈ K) (hKr : K ⊆ ball p r) :
     ContinuousMap.HomotopyEquiv (sphere p r) ↥Kᶜ where
   toFun := ContinuousMap.inclusion (sphere_disjoint_ball.mono_right hKr).subset_compl_right
@@ -156,7 +164,7 @@ def complSphereHomotopyEquiv (hK : StarConvex ℝ p K) (hp : p ∈ K) (hKr : K �
     simp [hx, div_self (pos_of_mem_ball (hKr hp)).ne']
   right_inv := ⟨hK.complRadialHomotopy hp hKr⟩
 
-/-- The homotopy equivalence `StarConvex.complSphereHomotopyEquiv` is the inclusion of the
+/-- The homotopy equivalence {name}`StarConvex.complSphereHomotopyEquiv` is the inclusion of the
 sphere. -/
 @[simp]
 theorem coe_complSphereHomotopyEquiv_apply (hK : StarConvex ℝ p K) (hp : p ∈ K)
@@ -164,8 +172,8 @@ theorem coe_complSphereHomotopyEquiv_apply (hK : StarConvex ℝ p K) (hp : p ∈
     (hK.complSphereHomotopyEquiv hp hKr x : E) = x :=
   (rfl)
 
-/-- The homotopy inverse of `StarConvex.complSphereHomotopyEquiv` is the radial projection onto
-the sphere. -/
+/-- The homotopy inverse of {name}`StarConvex.complSphereHomotopyEquiv` is the radial projection
+onto the sphere. -/
 @[simp]
 theorem coe_complSphereHomotopyEquiv_symm_apply (hK : StarConvex ℝ p K) (hp : p ∈ K)
     (hKr : K ⊆ ball p r) (z : ↥Kᶜ) :
@@ -173,9 +181,11 @@ theorem coe_complSphereHomotopyEquiv_symm_apply (hK : StarConvex ℝ p K) (hp : 
       p + (r / ‖(z : E) - p‖) • ((z : E) - p) :=
   coe_complRadialProjection_apply hp (pos_of_mem_ball (hKr hp)) z
 
-/-- The sphere inclusion `sphere p r → E ∖ K` of `StarConvex.complSphereHomotopyEquiv`, followed by
-the inclusion `E ∖ K ⊆ E ∖ {p}`, is the sphere inclusion `sphere p r → E ∖ {p}`. This identifies
-the subspace map of `(E, E ∖ K) ⟶ (E, E ∖ {p})` up to two homotopy equivalences. -/
+/-- The sphere inclusion $`\operatorname{sphere}(p, r) \to E \setminus K` of
+{name}`StarConvex.complSphereHomotopyEquiv`, followed by the inclusion
+$`E \setminus K \subseteq E \setminus \{p\}`, is the sphere inclusion
+$`\operatorname{sphere}(p, r) \to E \setminus \{p\}`. This identifies the subspace map of
+$`(E, E \setminus K) \to (E, E \setminus \{p\})` up to two homotopy equivalences. -/
 theorem ofHom_complSphereHomotopyEquiv_comp_snd (hK : StarConvex ℝ p K) (hp : p ∈ K)
     (hKr : K ⊆ ball p r) :
     (TopCat.ofHom (hK.complSphereHomotopyEquiv hp hKr).toFun :
@@ -200,10 +210,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K S T : Set E} 
 
 open TauCeti
 
-/-- The outward radial push `z ↦ p + max 1 (r / ‖z - p‖) • (z - p)` of a set `T` not containing
-`p` and closed under moving its points away from `p` along rays from `p`. It moves every point of
-`T` to distance at least `r` from `p`; it is the endpoint of `TauCeti.puncturedBallPush r`
-centred at `p`. -/
+/-- The outward radial push $`z \mapsto p + \max 1 (r / \|z - p\|) \cdot (z - p)` of a set {lean}`T`
+not containing {lean}`p` and closed under moving its points away from {lean}`p` along rays from
+{lean}`p`. It moves every point of {lean}`T` to distance at least {lean}`r` from {lean}`p`; it is
+the endpoint of {name}`TauCeti.puncturedBallPush` with radius {lean}`r` centred at {lean}`p`. -/
 private def outwardPush (hpT : p ∉ T) (hT : ∀ z ∈ T, ∀ c : ℝ, 1 ≤ c → p + c • (z - p) ∈ T)
     (r : ℝ) : C(T, T) where
   toFun z := ⟨p + puncturedBallPush r 1 ((z : E) - p), by
@@ -223,15 +233,16 @@ private lemma coe_outwardPush_apply (hpT : p ∉ T)
     (outwardPush hpT hT r z : E) = p + max 1 (r / ‖(z : E) - p‖) • ((z : E) - p) := by
   simp [outwardPush, puncturedBallPush_apply]
 
-/-- A set `S` closed under outward radial moves from `p` stays so after removing `p`. -/
+/-- A set {lean}`S` closed under outward radial moves from {lean}`p` stays so after removing
+{lean}`p`. -/
 private lemma add_smul_sub_mem_diff_singleton
     (hS : ∀ z ∈ S, ∀ c : ℝ, 1 ≤ c → p + c • (z - p) ∈ S) :
     ∀ z ∈ S \ {p}, ∀ c : ℝ, 1 ≤ c → p + c • (z - p) ∈ S \ {p} := fun z hz c hc ↦
   ⟨hS _ hz.1 _ hc, fun h ↦ hz.2 <| by simpa [sub_eq_zero, (one_pos.trans_le hc).ne'] using h⟩
 
-/-- The homotopy from the outward radial push to the identity of `T`: at time `t` it is the
-punctured-ball push `TauCeti.puncturedBallPush r (σ t)` centred at `p`, which moves every point
-`z` to `p + c • (z - p)` with `c ≥ 1`. -/
+/-- The homotopy from the outward radial push to the identity of {lean}`T`: at time $`t` it is the
+punctured-ball push $`\operatorname{puncturedBallPush}(r, \sigma(t))` centred at {lean}`p`, which
+moves every point $`z` to $`p + c \cdot (z - p)` with $`c \ge 1`. -/
 private def outwardPushHomotopy (hpT : p ∉ T)
     (hT : ∀ z ∈ T, ∀ c : ℝ, 1 ≤ c → p + c • (z - p) ∈ T) (r : ℝ) :
     (outwardPush hpT hT r).Homotopy (ContinuousMap.id T) where
@@ -253,12 +264,14 @@ private def outwardPushHomotopy (hpT : p ∉ T)
     ext
     simp
 
-/-- **The complement of a bounded star-convex set inside a set closed under outward radial
-moves.** Let `S` be closed under outward radial moves from `p`, in the sense that
-`p + c • (z - p) ∈ S` for `z ∈ S` and `c ≥ 1`, such as a closed half-space whose boundary
-contains `p`. If `K` contains `p`, is star-convex about `p` and lies in `ball p r`, then the
-inclusion `S \ K → S \ {p}` is a homotopy equivalence; its homotopy inverse is the outward radial
-push `z ↦ p + max 1 (r / ‖z - p‖) • (z - p)`. -/
+/-- *The complement of a bounded star-convex set inside a set closed under outward radial moves.*
+Let {lean}`S` be closed under outward radial moves from {lean}`p`, in the sense that
+$`p + c \cdot (z - p) \in S` for $`z \in S` and $`c \ge 1`, such as a closed half-space whose
+boundary contains {lean}`p`. If {lean}`K` contains {lean}`p`, is star-convex about {lean}`p` and
+lies in {lean}`ball p r`, then the inclusion $`S \setminus K \to S \setminus \{p\}` is a homotopy
+equivalence; its homotopy inverse is the outward radial push
+$`z \mapsto p + \max 1 (r / \|z - p\|) \cdot (z - p)`.
+-/
 def diffHomotopyEquivDiffSingleton (hK : StarConvex ℝ p K) (hp : p ∈ K) (hKr : K ⊆ ball p r)
     (hS : ∀ z ∈ S, ∀ c : ℝ, 1 ≤ c → p + c • (z - p) ∈ S) :
     ContinuousMap.HomotopyEquiv ↥(S \ K) ↥(S \ {p}) where
@@ -289,14 +302,14 @@ def diffHomotopyEquivDiffSingleton (hK : StarConvex ℝ p K) (hp : p ∈ K) (hKr
     ext z
     simp
 
-/-- The homotopy equivalence `StarConvex.diffHomotopyEquivDiffSingleton` is the inclusion. -/
+/-- The homotopy equivalence {name}`StarConvex.diffHomotopyEquivDiffSingleton` is the inclusion. -/
 @[simp]
 theorem coe_diffHomotopyEquivDiffSingleton_apply (hK : StarConvex ℝ p K) (hp : p ∈ K)
     (hKr : K ⊆ ball p r) (hS : ∀ z ∈ S, ∀ c : ℝ, 1 ≤ c → p + c • (z - p) ∈ S) (z : ↥(S \ K)) :
     (hK.diffHomotopyEquivDiffSingleton hp hKr hS z : E) = z :=
   (rfl)
 
-/-- The homotopy inverse of `StarConvex.diffHomotopyEquivDiffSingleton` is the outward radial
+/-- The homotopy inverse of {name}`StarConvex.diffHomotopyEquivDiffSingleton` is the outward radial
 push. -/
 @[simp]
 theorem coe_diffHomotopyEquivDiffSingleton_symm_apply (hK : StarConvex ℝ p K) (hp : p ∈ K)
@@ -306,13 +319,13 @@ theorem coe_diffHomotopyEquivDiffSingleton_symm_apply (hK : StarConvex ℝ p K) 
       p + max 1 (r / ‖(z : E) - p‖) • ((z : E) - p) :=
   coe_outwardPush_apply (T := S \ {p}) (fun h ↦ h.2 rfl) (add_smul_sub_mem_diff_singleton hS) r z
 
-/-- **The complement in a closed half-space of a bounded star-convex set about a boundary point is
-contractible.** Let `f` be a nonzero continuous linear functional and `K` a bounded set,
-star-convex about a point `p ∈ K` on the boundary hyperplane `f = 0`. Then the complement of `K`
-in the half-space `{x | 0 ≤ f x}` is contractible: the half-space is closed under outward radial
-moves from `p`, so `StarConvex.diffHomotopyEquivDiffSingleton` identifies the complement of `K`
-with the half-space punctured at `p`, which is star-convex about any point `p + v` with
-`0 < f v`. -/
+/-- *The complement in a closed half-space of a bounded star-convex set about a boundary point is
+contractible.* Let {lean}`f` be a nonzero continuous linear functional and {lean}`K` a bounded set,
+star-convex about a point $`p \in K` on the boundary hyperplane $`f = 0`. Then the complement of
+{lean}`K` in the half-space {lean}`{x | 0 ≤ f x}` is contractible: the half-space is closed under
+outward radial moves from {lean}`p`, so {name}`StarConvex.diffHomotopyEquivDiffSingleton` identifies
+the complement of {lean}`K` with the half-space punctured at {lean}`p`, which is star-convex about
+any point $`p + v` with $`0 < f(v)`. -/
 theorem contractibleSpace_halfSpace_diff (hK : StarConvex ℝ p K) (hp : p ∈ K)
     (hKb : Bornology.IsBounded K) {f : StrongDual ℝ E} (hf : f ≠ 0) (hfp : f p = 0) :
     ContractibleSpace ↥({x | 0 ≤ f x} \ K) := by

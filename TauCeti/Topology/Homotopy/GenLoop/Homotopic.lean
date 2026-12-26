@@ -7,28 +7,33 @@ module
 
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import TauCeti.Topology.Homotopy.Homotopic.With
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy of generalized loops is path connectedness
 
-Mathlib defines `GenLoop.Homotopic`, homotopy of generalized loops relative to the cube
-boundary, and separately topologises `Ω^ N X x` with the compact-open topology, but does not
-relate the two. Two generalized loops are homotopic relative to the cube boundary exactly when
-they are joined by a path in `Ω^ N X x`. This is `ContinuousMap.homotopicWith_iff_joined` for the
-predicate of being a generalized loop: since every generalized loop is constant at `x` on the cube
-boundary, a homotopy fixes the boundary exactly when all of its stages are generalized loops.
-Consequently any homeomorphism between spaces of generalized loops preserves and reflects
-homotopy.
+Mathlib defines {name}`GenLoop.Homotopic`, homotopy of generalized loops relative to the cube
+boundary, and separately topologises $`\Omega^N X x` with the compact-open topology, but does not
+relate the two. Two generalized loops are homotopic relative to the cube boundary exactly when they
+are joined by a path in $`\Omega^N X x`. This is {name}`ContinuousMap.homotopicWith_iff_joined` for
+the predicate of being a generalized loop: since every generalized loop is constant at $`x` on the
+cube boundary, a homotopy fixes the boundary exactly when all of its stages are generalized loops.
+Consequently any homeomorphism between spaces of generalized loops preserves and reflects homotopy.
 
 ## Main declarations
 
-* `GenLoop.homotopic_of_continuousMap`: a map `I × I^N → X` between two generalized loops that is
-  stationary at the basepoint over the cube boundary is a homotopy relative to the boundary.
-* `GenLoop.homotopic_of_forall_apply_eq_comp`: reparametrizing the cube coordinates by self-maps
-  of the unit interval fixing `0` and `1` does not change the class of a generalized loop.
-* `GenLoop.homotopic_iff_joined`: homotopy relative to the cube boundary is path connectedness.
-* `Homeomorph.genLoopHomotopic_iff`: a homeomorphism of generalized-loop spaces preserves and
-  reflects homotopy.
+* {forward}`GenLoop.homotopic_of_continuousMap`: a map $`I \times I^N \to X` between two generalized
+  loops that is stationary at the basepoint over the cube boundary is a homotopy relative to the
+  boundary.
+* {forward}`GenLoop.homotopic_of_forall_apply_eq_comp`: reparametrizing the cube coordinates by
+  self-maps of the unit interval fixing $`0` and $`1` does not change the class of a generalized
+  loop.
+* {forward}`GenLoop.homotopic_iff_joined`: homotopy relative to the cube boundary is path
+  connectedness.
+* {forward}`Homeomorph.genLoopHomotopic_iff`: a homeomorphism of generalized-loop spaces preserves
+  and reflects homotopy.
 -/
 
 public section
@@ -41,8 +46,9 @@ namespace GenLoop
 variable {M N X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {x : X} {y : Y}
 
-/-- A continuous map `I × I^N → X` from `p` to `q` that takes the value `x` over the cube boundary
-is a homotopy of generalized loops relative to the cube boundary. -/
+/-- A continuous map $`I \times I^N \to X` from {lean}`p` to {lean}`q` that takes the value
+{lean}`x` over the cube boundary is a homotopy of generalized loops relative to the cube boundary.
+-/
 theorem homotopic_of_continuousMap {p q : Ω^ N X x} (H : C(I × I^N, X))
     (h₀ : ∀ z, H (0, z) = p z) (h₁ : ∀ z, H (1, z) = q z)
     (hb : ∀ t, ∀ z ∈ Cube.boundary N, H (t, z) = x) : _root_.GenLoop.Homotopic p q :=
@@ -51,9 +57,10 @@ theorem homotopic_of_continuousMap {p q : Ω^ N X x} (H : C(I × I^N, X))
      map_one_left := h₁
      prop' t z hz := (hb t z hz).trans (_root_.GenLoop.boundary p z hz).symm }⟩
 
-/-- **Reparametrizing the cube coordinates does not change the class of a generalized loop.** If
-`q` is `p` precomposed with self-maps `f i` of the unit interval in the coordinates `i`, each
-fixing `0` and `1`, then `p` and `q` are homotopic relative to the cube boundary. -/
+/-- *Reparametrizing the cube coordinates does not change the class of a generalized loop.* If
+{lean}`q` is {lean}`p` precomposed with self-maps $`f(i)` of the unit interval in the coordinates
+$`i`, each fixing $`0` and $`1`, then {lean}`p` and {lean}`q` are homotopic relative to the cube
+boundary. -/
 theorem homotopic_of_forall_apply_eq_comp {p q : Ω^ N X x} (f : N → C(I, I))
     (h₀ : ∀ i, f i 0 = 0) (h₁ : ∀ i, f i 1 = 1) (hq : ∀ z, q z = p fun i ↦ f i (z i)) :
     _root_.GenLoop.Homotopic p q := by
@@ -71,9 +78,9 @@ theorem homotopic_of_forall_apply_eq_comp {p q : Ω^ N X x} (f : N → C(I, I))
   · exact Or.inl (by simp [hi, h₀, Set.Icc.convexComb_eq])
   · exact Or.inr (by simp [hi, h₁, Set.Icc.convexComb_eq])
 
-/-- **Two generalized loops are homotopic relative to the cube boundary exactly when they are
-joined by a path in the space of generalized loops.** The compact-open topology on `Ω^ N X x`
-therefore records the homotopy relation of `HomotopyGroup N X x` as its path components. -/
+/-- *Two generalized loops are homotopic relative to the cube boundary exactly when they are
+joined by a path in the space of generalized loops.* The compact-open topology on {lean}`Ω^ N X x`
+therefore records the homotopy relation of {lean}`HomotopyGroup N X x` as its path components. -/
 theorem homotopic_iff_joined {p q : Ω^ N X x} :
     _root_.GenLoop.Homotopic p q ↔ Joined p q := by
   -- Fixing the boundary values of `p` is the same as fixing them at `x`, i.e. as staying in

@@ -7,27 +7,29 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient extension of operators on model spaces
 
-A bounded unital ring homomorphism `f : R →+* S` extends the matrix of an operator
-`C₀(J, R) →L[R] C₀(I, R)` coefficientwise to an operator over `S`. Null columns and a
-uniform entry bound ensure that the extended matrix defines a continuous linear map.
-The construction respects identities, addition, scalar multiplication, composition and polynomial
-evaluation (`ContinuousLinearMap.aeval_mapCoeffs`),
-including composition of coefficient homomorphisms. Its matrix characterizes it uniquely.
-Over Tate target scalars it is Lipschitz in operator norm, so it preserves operator-norm sums
-and sends the closure of the polynomials in an endomorphism `u` into the closure of the
-polynomials in its extension.
+A bounded unital ring homomorphism $`f` from $`R` to $`S` extends the matrix of an operator from
+$`C_0(J, R)` to $`C_0(I, R)` (a continuous $`R`-linear map) coefficientwise to an operator over
+$`S`. Null columns and a uniform entry bound ensure that the extended matrix defines a continuous
+linear map. The construction respects identities, addition, scalar multiplication, composition and
+polynomial evaluation ({forward}`ContinuousLinearMap.aeval_mapCoeffs`), including composition of
+coefficient homomorphisms. Its matrix characterizes it uniquely. Over Tate target scalars it is
+Lipschitz in operator norm, so it preserves operator-norm sums and sends the closure of the
+polynomials in an endomorphism $`u` into the closure of the polynomials in its extension.
 
 The coefficient rings need not have a common ground field. Tate data on the source supplies
 the entry bound; the target need only be complete and ultrametric.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§2–3.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§2–3.
 -/
 
 public section
@@ -174,7 +176,7 @@ noncomputable def mapCoeffsRingHom (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r,
   map_zero' := mapCoeffs_zero f hf
   map_add' u v := mapCoeffs_add u v f hf
 
-/-- Applying `mapCoeffsRingHom` is coefficient extension `mapCoeffs`. -/
+/-- Applying {name}`mapCoeffsRingHom` is coefficient extension {name}`mapCoeffs`. -/
 @[simp]
 theorem mapCoeffsRingHom_apply (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖)
     (u : C₀(J, R) →L[R] C₀(J, R)) :
@@ -187,7 +189,7 @@ theorem mapCoeffs_pow (u : C₀(J, R) →L[R] C₀(J, R)) (f : R →+* S)
     (u ^ n).mapCoeffs f hf = u.mapCoeffs f hf ^ n := by
   simpa only [mapCoeffsRingHom_apply] using RingHom.map_pow (mapCoeffsRingHom f hf) u n
 
-/-- Polynomial evaluation on `C₀(J, R) →L[R] C₀(J, R)` commutes with bounded coefficient
+/-- Polynomial evaluation on {lean}`C₀(J, R) →L[R] C₀(J, R)` commutes with bounded coefficient
 extension. -/
 @[simp]
 theorem aeval_mapCoeffs (u : C₀(J, R) →L[R] C₀(J, R)) (f : R →+* S)
@@ -201,8 +203,8 @@ section Topology
 
 variable [TauCeti.NormedRing.IsTate S]
 
-/-- Coefficient extension along a homomorphism with bound `C` is `C`-Lipschitz in operator
-norm. -/
+/-- Coefficient extension along a homomorphism with bound {lean}`C` is {lean}`C`-Lipschitz in
+operator norm. -/
 theorem lipschitzWith_mapCoeffs (f : R →+* S) (C : ℝ≥0) (hf : ∀ r, ‖f r‖ ≤ C * ‖r‖) :
     LipschitzWith C fun u : C₀(J, R) →L[R] C₀(I, R) ↦ u.mapCoeffs f ⟨C, hf⟩ :=
   LipschitzWith.of_dist_le_mul fun u v ↦ by
@@ -222,8 +224,8 @@ theorem _root_.HasSum.mapCoeffs {ι : Type*} {u : ι → C₀(J, R) →L[R] C₀
   simpa only [HasSum, Function.comp_def, mapCoeffs_sum] using
     ((continuous_mapCoeffs f hf).tendsto v).comp h
 
-/-- Coefficient extension sends the operator-norm closure of the polynomials in `u` into the
-closure of the polynomials in the extension of `u`. -/
+/-- Coefficient extension sends the operator-norm closure of the polynomials in {lean}`u` into the
+closure of the polynomials in the extension of {lean}`u`. -/
 theorem mapCoeffs_mem_closure_adjoin {u v : C₀(J, R) →L[R] C₀(J, R)} (f : R →+* S)
     (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖)
     (hv : v ∈ closure (Algebra.adjoin R {u} : Set (C₀(J, R) →L[R] C₀(J, R)))) :

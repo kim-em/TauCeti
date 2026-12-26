@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.EMetricSpace.VariationOnFromTo
 import Mathlib.Analysis.Normed.Group.Uniform
 
+set_option doc.verso true
+
 /-!
 # Continuous Jordan decomposition of locally bounded-variation paths
 
@@ -17,7 +19,7 @@ interval, not finite variation on a half-line or on the whole line. This decompo
 continuous finite-variation paths to be treated through continuous increasing integrators.
 
 The construction is Mathlib's signed-variation decomposition
-`LocallyBoundedVariationOn.exists_monotoneOn_sub_monotoneOn'`, due to Sébastien Gouëzel,
+{name}`LocallyBoundedVariationOn.exists_monotoneOn_sub_monotoneOn'`, due to Sébastien Gouëzel,
 with continuity supplied by the local continuity theorem for cumulative variation. The two
 increasing parts have combined increments equal to the variation of the original path.
 -/
@@ -61,7 +63,7 @@ namespace TauCeti
 
 /-- On a subset of an ordered topological domain, continuous locally bounded-variation real
 functions are exactly differences of continuous nondecreasing functions on that subset.
-In particular, on all of `ℝ` local bounded variation is the two-sided condition on every
+In particular, on all of $`\mathbb{R}` local bounded variation is the two-sided condition on every
 compact interval. -/
 theorem continuousOn_and_locallyBoundedVariationOn_iff
     {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]

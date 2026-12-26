@@ -6,34 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.ContinuousMap.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Non-unital star-algebra homomorphisms and equivalences on `C(X, A)`
+# Non-unital star-algebra homomorphisms and equivalences on $`C(X, A)`
 
-Mathlib's `Mathlib.Topology.ContinuousMap.Star` bundles precomposition, postcomposition,
-homeomorphism transport, and point evaluation on `C(X, A)` as unital `StarAlgHom`s / `StarAlgEquiv`s
-under `[Semiring A]`. For non-unital C⋆-algebras and `C₀`-fibers (cones, suspensions, and mapping
-cones), we need the corresponding non-unital `⋆`-algebra homomorphisms (`A →⋆ₙₐ[𝕜] B`) and
-`⋆`-equivalences (`A ≃⋆ₐ[𝕜] B`), together with the constant-function `⋆`-homomorphism and currying
-`C(X × Y, A) ≃⋆ₐ[𝕜] C(X, C(Y, A))`.
+Mathlib's {module}`Mathlib.Topology.ContinuousMap.Star` bundles precomposition, postcomposition,
+homeomorphism transport, and point evaluation on $`C(X, A)` as unital {name}`StarAlgHom`s /
+{name}`StarAlgEquiv`s under {forward_lean}`[Semiring A]`. For non-unital C⋆-algebras and
+$`C_0`-fibers (cones, suspensions, and mapping cones), we need the corresponding non-unital
+$`\star`-algebra homomorphisms (from $`A` to $`B` over $`\Bbbk`) and $`\star`-equivalences (between
+$`A` and $`B` over $`\Bbbk`), together with the constant-function $`\star`-homomorphism and currying
+of $`C(X \times Y, A)` into $`C(X, C(Y, A))`, a $`\star`-algebra equivalence over $`\Bbbk`,.
 
 ## Main declarations
 
-* `ContinuousMap.instContinuousStar`: continuity of `star` on `C(X, A)` in the compact-open
-  topology whenever `A` has a continuous `star`.
-* `ContinuousMap.compNonUnitalStarAlgHom'`: precomposition `C(Y, A) →⋆ₙₐ[𝕜] C(X, A)` along
-  `f : C(X, Y)`.
-* `Homeomorph.compNonUnitalStarAlgEquiv'`: precomposition `C(Y, A) ≃⋆ₐ[𝕜] C(X, A)` along a
-  homeomorphism `f : X ≃ₜ Y`.
-* `ContinuousMap.compNonUnitalStarAlgHom`: postcomposition `C(X, A) →⋆ₙₐ[𝕜] C(X, B)` with a
-  continuous `φ : A →⋆ₙₐ[𝕜] B`.
-* `ContinuousMap.evalNonUnitalStarAlgHom` and `ContinuousMap.constNonUnitalStarAlgHom`: evaluation
-  `C(X, A) →⋆ₙₐ[𝕜] A` at `x : X` and constant-function homomorphism `A →⋆ₙₐ[𝕜] C(X, A)`
-  (injective when `X` is nonempty).
-* `ContinuousMap.curryStarAlgEquiv`: currying `C(X × Y, A) ≃⋆ₐ[𝕜] C(X, C(Y, A))` when `Y` is
-  locally compact.
-* `ContinuousMap.nonUnitalStarAlgHomOfPointwise`: bundle a map `A → C(X, B)` that is pointwise
-  a `⋆`-homomorphism into `A →⋆ₙₐ[𝕜] C(X, B)`.
+* {forward}`ContinuousMap.instContinuousStar`: continuity of {name}`star` on $`C(X, A)` in the
+  compact-open topology whenever $`A` has a continuous {name}`star`.
+* {forward}`ContinuousMap.compNonUnitalStarAlgHom'`: precomposition from $`C(Y, A)` to $`C(X, A)` (a
+  non-unital $`\star`-algebra homomorphism over $`\Bbbk`) along $`f : C(X, Y)`.
+* {forward}`Homeomorph.compNonUnitalStarAlgEquiv'`: precomposition from $`C(Y, A)` to $`C(X, A)` (a
+  $`\star`-algebra equivalence over $`\Bbbk`) along a homeomorphism $`f` from $`X` to $`Y`.
+* {forward}`ContinuousMap.compNonUnitalStarAlgHom`: postcomposition from $`C(X, A)` to $`C(X, B)` (a
+  non-unital $`\star`-algebra homomorphism over $`\Bbbk`) with a continuous $`\varphi`, a non-unital
+  $`\star`-algebra homomorphism from $`A` to $`B` over $`\Bbbk`.
+* {forward}`ContinuousMap.evalNonUnitalStarAlgHom` and
+  {forward}`ContinuousMap.constNonUnitalStarAlgHom`: evaluation from $`C(X, A)` to $`A` (a
+  non-unital $`\star`-algebra homomorphism over $`\Bbbk`) at $`x : X` and the constant-function
+  non-unital $`\star`-algebra homomorphism from $`A` to $`C(X, A)` over $`\Bbbk` (injective when
+  $`X` is nonempty).
+* {forward}`ContinuousMap.curryStarAlgEquiv`: currying of $`C(X \times Y, A)` into $`C(X, C(Y, A))`,
+  a $`\star`-algebra equivalence over $`\Bbbk`, when $`Y` is locally compact.
+* {forward}`ContinuousMap.nonUnitalStarAlgHomOfPointwise`: bundle a map $`A \to C(X, B)` that is
+  pointwise a $`\star`-homomorphism into a non-unital $`\star`-algebra homomorphism from $`A` to
+  $`C(X, B)` over $`\Bbbk`.
 -/
 
 public section
@@ -50,8 +58,8 @@ variable (𝕜 A : Type*) [Monoid 𝕜] [TopologicalSpace A] [NonUnitalNonAssocS
   [IsTopologicalSemiring A] [DistribMulAction 𝕜 A] [ContinuousConstSMul 𝕜 A]
   [Star A] [ContinuousStar A]
 
-/-- Precomposition with `f : C(X, Y)` as a non-unital `⋆`-algebra homomorphism
-`C(Y, A) →⋆ₙₐ[𝕜] C(X, A)`. -/
+/-- Precomposition with $`f : C(X, Y)` as a non-unital $`\star`-algebra homomorphism
+{lean}`C(Y, A) →⋆ₙₐ[𝕜] C(X, A)`. -/
 def compNonUnitalStarAlgHom' (f : C(X, Y)) : C(Y, A) →⋆ₙₐ[𝕜] C(X, A) where
   toFun g := g.comp f
   map_smul' _ _ := rfl
@@ -82,8 +90,9 @@ variable [TopologicalSpace A] [NonUnitalNonAssocSemiring A] [IsTopologicalSemiri
 variable [TopologicalSpace B] [NonUnitalNonAssocSemiring B] [IsTopologicalSemiring B]
   [DistribMulAction 𝕜 B] [ContinuousConstSMul 𝕜 B] [Star B] [ContinuousStar B]
 
-/-- Postcomposition with a continuous non-unital `⋆`-algebra homomorphism `φ : A →⋆ₙₐ[𝕜] B` as a
-non-unital `⋆`-algebra homomorphism `C(X, A) →⋆ₙₐ[𝕜] C(X, B)`. -/
+/-- Postcomposition with a continuous non-unital $`\star`-algebra homomorphism
+{lean}`φ : A →⋆ₙₐ[𝕜] B` as a non-unital $`\star`-algebra homomorphism
+{lean}`C(X, A) →⋆ₙₐ[𝕜] C(X, B)`. -/
 def compNonUnitalStarAlgHom (φ : A →⋆ₙₐ[𝕜] B) (hφ : Continuous φ) :
     C(X, A) →⋆ₙₐ[𝕜] C(X, B) where
   toFun f := (⟨φ, hφ⟩ : C(A, B)).comp f
@@ -115,7 +124,8 @@ variable (𝕜 A : Type*) [Monoid 𝕜] [TopologicalSpace A] [NonUnitalNonAssocS
   [IsTopologicalSemiring A] [DistribMulAction 𝕜 A] [ContinuousConstSMul 𝕜 A]
   [Star A] [ContinuousStar A] {X : Type*} [TopologicalSpace X]
 
-/-- Evaluation at `x : X` as a non-unital `⋆`-algebra homomorphism `C(X, A) →⋆ₙₐ[𝕜] A`. -/
+/-- Evaluation at $`x : X` as a non-unital $`\star`-algebra homomorphism {lean}`C(X, A) →⋆ₙₐ[𝕜] A`.
+-/
 def evalNonUnitalStarAlgHom (x : X) : C(X, A) →⋆ₙₐ[𝕜] A where
   toFun f := f x
   map_smul' _ _ := rfl
@@ -135,8 +145,8 @@ variable (𝕜 X A : Type*) [TopologicalSpace X] [Monoid 𝕜] [TopologicalSpace
   [NonUnitalNonAssocSemiring A] [IsTopologicalSemiring A] [DistribMulAction 𝕜 A]
   [ContinuousConstSMul 𝕜 A] [Star A] [ContinuousStar A]
 
-/-- The constant-function non-unital `⋆`-algebra homomorphism `A →⋆ₙₐ[𝕜] C(X, A)` (injective when
-`X` is nonempty). -/
+/-- The constant-function non-unital $`\star`-algebra homomorphism {lean}`A →⋆ₙₐ[𝕜] C(X, A)`
+(injective when {lean}`X` is nonempty). -/
 def constNonUnitalStarAlgHom : A →⋆ₙₐ[𝕜] C(X, A) where
   toFun := const X
   map_smul' _ _ := rfl
@@ -165,8 +175,8 @@ variable (𝕜 X Y A : Type*) [TopologicalSpace X] [TopologicalSpace Y] [Locally
   [TopologicalSpace A] [Add A] [ContinuousAdd A] [Mul A] [ContinuousMul A]
   [SMul 𝕜 A] [ContinuousConstSMul 𝕜 A] [Star A] [ContinuousStar A]
 
-/-- Currying `C(X × Y, A) ≃⋆ₐ[𝕜] C(X, C(Y, A))` as a `⋆`-algebra equivalence when `Y` is locally
-compact. -/
+/-- Currying {lean}`C(X × Y, A) ≃⋆ₐ[𝕜] C(X, C(Y, A))` as a $`\star`-algebra equivalence when
+{lean}`Y` is locally compact. -/
 def curryStarAlgEquiv : C(X × Y, A) ≃⋆ₐ[𝕜] C(X, C(Y, A)) where
   toFun := curry
   invFun := uncurry
@@ -193,8 +203,9 @@ variable {𝕜 A B : Type*} [Monoid 𝕜]
   [TopologicalSpace B] [NonUnitalNonAssocSemiring B] [IsTopologicalSemiring B]
   [DistribMulAction 𝕜 B] [ContinuousConstSMul 𝕜 B] [Star B] [ContinuousStar B]
 
-/-- Bundle a map `f : A → C(X, B)` as a non-unital `⋆`-algebra homomorphism `A →⋆ₙₐ[𝕜] C(X, B)`
-when at every point `x : X` evaluation `a ↦ f a x` agrees with some `ψ : A →⋆ₙₐ[𝕜] B`. -/
+/-- Bundle a map $`f : A \to C(X, B)` as a non-unital $`\star`-algebra homomorphism
+{lean}`A →⋆ₙₐ[𝕜] C(X, B)` when at every point $`x : X` evaluation $`a \mapsto f a x` agrees with
+some $`\psi` of type {lean}`A →⋆ₙₐ[𝕜] B`. -/
 def nonUnitalStarAlgHomOfPointwise (f : A → C(X, B))
     (hf : ∀ x : X, ∃ ψ : A →⋆ₙₐ[𝕜] B, ∀ a, f a x = ψ a) :
     A →⋆ₙₐ[𝕜] C(X, B) where
@@ -219,8 +230,8 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable (𝕜 A : Type*) [TopologicalSpace A] [Add A] [ContinuousAdd A] [Mul A] [ContinuousMul A]
   [SMul 𝕜 A] [ContinuousConstSMul 𝕜 A] [Star A] [ContinuousStar A]
 
-/-- Precomposition with a homeomorphism `f : X ≃ₜ Y` as a `⋆`-algebra equivalence
-`C(Y, A) ≃⋆ₐ[𝕜] C(X, A)`; the non-unital analogue of `Homeomorph.compStarAlgEquiv'`. -/
+/-- Precomposition with a homeomorphism {lean}`f : X ≃ₜ Y` as a $`\star`-algebra equivalence
+{lean}`C(Y, A) ≃⋆ₐ[𝕜] C(X, A)`; the non-unital analogue of {name}`Homeomorph.compStarAlgEquiv'`. -/
 def compNonUnitalStarAlgEquiv' (f : X ≃ₜ Y) : C(Y, A) ≃⋆ₐ[𝕜] C(X, A) where
   toFun g := g.comp f.toContinuousMap
   invFun g := g.comp f.symm.toContinuousMap

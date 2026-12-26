@@ -11,24 +11,28 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 import Mathlib.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotopies through homeomorphisms on topological manifolds
 
-An isotopy starting at a homeomorphism onto a finite-dimensional boundaryless manifold,
-with onto slices, induces an ambient isotopy. Its endpoints are therefore ambient isotopic.
-The level-preserving total map is a homeomorphism: extend the time parameter to the real line
-using the endpoint maps, apply invariance of domain there, and restrict back to the unit interval.
-See Hatcher, *Algebraic Topology*, Theorem 2B.3, for invariance of domain. The total map
-`TauCeti.Isotopy.totalMap` and the induced ambient isotopy `TauCeti.AmbientIsotopy.ofIsotopy` are
-defined in `TauCeti.Topology.Homotopy.Isotopy.Basic`.
+An isotopy starting at a homeomorphism onto a finite-dimensional boundaryless manifold, with onto
+slices, induces an ambient isotopy. Its endpoints are therefore ambient isotopic. The
+level-preserving total map is a homeomorphism: extend the time parameter to the real line using the
+endpoint maps, apply invariance of domain there, and restrict back to the unit interval. See
+Hatcher, _Algebraic Topology_, Theorem 2B.3, for invariance of domain. The total map
+{name}`TauCeti.Isotopy.totalMap` and the induced ambient isotopy
+{name}`TauCeti.AmbientIsotopy.ofIsotopy` are defined in
+{module}`TauCeti.Topology.Homotopy.Isotopy.Basic`.
 
 ## Main results
 
-* `TauCeti.Isotopy.isEmbedding_totalMap`: for an isotopy starting at a homeomorphism `f₀` onto a
-  finite-dimensional boundaryless manifold, the total map is an embedding.
-* `TauCeti.Isotopy.isHomeomorph_totalMap`: with onto slices it is a homeomorphism.
-* `TauCeti.Isotopy.ambientIsotopic_of_surjective`: the endpoints of such an isotopy are
+* {forward}`TauCeti.Isotopy.isEmbedding_totalMap`: for an isotopy starting at a homeomorphism $`f_0`
+  onto a finite-dimensional boundaryless manifold, the total map is an embedding.
+* {forward}`TauCeti.Isotopy.isHomeomorph_totalMap`: with onto slices it is a homeomorphism.
+* {forward}`TauCeti.Isotopy.ambientIsotopic_of_surjective`: the endpoints of such an isotopy are
   ambient isotopic.
 -/
 
@@ -45,8 +49,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ChartedSpace E Y]
 
 include E in
-/-- For an isotopy starting at a homeomorphism `f₀` onto a finite-dimensional boundaryless
-manifold, the level-preserving total map `(t, y) ↦ (t, F (t, f₀⁻¹ y))` is an embedding. -/
+/-- For an isotopy starting at a homeomorphism {lean}`f₀` onto a finite-dimensional boundaryless
+manifold, the level-preserving total map $`(t, y) \mapsto (t, F(t, f_0^{-1}(y)))` is an embedding.
+-/
 theorem Isotopy.isEmbedding_totalMap (F : Isotopy f₀.toContinuousMap f₁) :
     IsEmbedding (F.totalMap f₀) := by
   -- Extend the total map to `ℝ × Y` by keeping the endpoint maps constant outside `[0, 1]`.
@@ -75,7 +80,7 @@ theorem Isotopy.isEmbedding_totalMap (F : Isotopy f₀.toContinuousMap f₁) :
   exact hl.of_comp_iff.1 (by rw [hcomp]; exact hQemb.isEmbedding.comp hl)
 
 include E in
-/-- For an isotopy starting at a homeomorphism `f₀` onto a finite-dimensional boundaryless
+/-- For an isotopy starting at a homeomorphism {lean}`f₀` onto a finite-dimensional boundaryless
 manifold, with onto slices, the level-preserving total map is a homeomorphism. -/
 theorem Isotopy.isHomeomorph_totalMap (F : Isotopy f₀.toContinuousMap f₁)
     (hF : ∀ t, Surjective fun x ↦ F (t, x)) :
@@ -84,8 +89,8 @@ theorem Isotopy.isHomeomorph_totalMap (F : Isotopy f₀.toContinuousMap f₁)
     (F.surjective_totalMap f₀ hF)).isHomeomorph
 
 include E in
-/-- An isotopy starting at a homeomorphism `f₀` onto a finite-dimensional boundaryless manifold,
-through onto slices, witnesses that its endpoints are ambient isotopic. -/
+/-- An isotopy starting at a homeomorphism {lean}`f₀` onto a finite-dimensional boundaryless
+manifold, through onto slices, witnesses that its endpoints are ambient isotopic. -/
 theorem Isotopy.ambientIsotopic_of_surjective (F : Isotopy f₀.toContinuousMap f₁)
     (hF : ∀ t, Surjective fun x ↦ F (t, x)) :
     AmbientIsotopic f₀.toContinuousMap f₁ := by

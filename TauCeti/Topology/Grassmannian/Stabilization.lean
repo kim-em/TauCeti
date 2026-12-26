@@ -11,27 +11,33 @@ public import TauCeti.Topology.Grassmannian.Plucker
 public import TauCeti.LinearAlgebra.Submodule.Fin
 public import TauCeti.LinearAlgebra.ExtendByZero
 public import TauCeti.Topology.Algebra.Module.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate stabilization of finite Grassmannians
 
-Ambient stabilization appends a zero last coordinate. Rank stabilization puts a new
-coordinate line first: it sends `V` to `𝕜 e₀ ⊕ shift(V)`, with shift sending coordinate
-`i` to `i.succ`. The two stabilizations commute strictly, so they can be used as the
-two structure maps of a Grassmannian tower without choosing coordinate permutations.
+Ambient stabilization appends a zero last coordinate. Rank stabilization puts a new coordinate line
+first: it sends $`V` to $`\mathbb{k}(e_0) \oplus \operatorname{shift}(V)`, with shift sending
+coordinate $`i` to {name}`Fin.succ` of $`i`. The two stabilizations commute strictly, so they can be
+used as the two structure maps of a Grassmannian tower without choosing coordinate permutations.
 
-`ambientInclusion` includes `𝕜^N` into the first coordinates of `𝕜^M` for any `N ≤ M`.
-These inclusions compose functorially and agree with `ambientStabilization` in one step.
+{forward (full := TauCeti.finiteGrassmannian.ambientInclusion)}`ambientInclusion` includes
+$`\mathbb{k}^N` into the first coordinates of $`\mathbb{k}^M` for any $`N \le M`. These inclusions
+compose functorially and agree with
+{forward (full := TauCeti.finiteGrassmannian.ambientStabilization)}`ambientStabilization` in one
+step.
 
-The rank map is continuous for the frame-quotient topology and injective. Its image
-consists exactly of the planes containing `e₀`. Each stabilized subspace is identified
-linearly with `𝕜 × V`, in that order, by `Submodule.finConsEquiv`. Over the real or
-complex numbers both stabilizations and all ambient inclusions are closed embeddings.
-All constructions include rank zero and empty Grassmannians.
+The rank map is continuous for the frame-quotient topology and injective. Its image consists exactly
+of the planes containing $`e_0`. Each stabilized subspace is identified linearly with
+$`\mathbb{k} \times V`, in that order, by {name}`Submodule.finConsEquiv`. Over the real or complex
+numbers both stabilizations and all ambient inclusions are closed embeddings. All constructions
+include rank zero and empty Grassmannians.
 
 The continuity proof uses the frame-span quotient from
-`TauCeti.Topology.Grassmannian.Basic`; the coordinate splitting is Mathlib's
-`Fin.consLinearEquiv`.
+{module}`TauCeti.Topology.Grassmannian.Basic`; the coordinate splitting is Mathlib's
+{name}`Fin.consLinearEquiv`.
 -/
 
 public section
@@ -44,7 +50,7 @@ namespace finiteFullRankFrame
 
 variable {𝕜 : Type*} [Field 𝕜] {r N : ℕ}
 
-/-- Prepend `e₀` to a frame and shift each old vector into the remaining coordinates. -/
+/-- Prepend $`e_0` to a frame and shift each old vector into the remaining coordinates. -/
 def rankStabilization (v : finiteFullRankFrame 𝕜 r N) :
     finiteFullRankFrame 𝕜 (r + 1) (N + 1) :=
   ⟨Fin.cons (Pi.single 0 1) (fun i ↦ Fin.cons 0 (v.val i)), by
@@ -83,7 +89,7 @@ namespace finiteGrassmannian
 variable {𝕜 : Type*} [Field 𝕜] {r N : ℕ}
 
 /-- Prepend the first coordinate line to a plane, shifting all its old coordinates
-by `Fin.succ`. The rank increases by one. -/
+by {name}`Fin.succ`. The rank increases by one. -/
 def rankStabilization (V : finiteGrassmannian 𝕜 r N) :
     finiteGrassmannian 𝕜 (r + 1) (N + 1) :=
   ⟨V.val.comap (LinearMap.funLeft 𝕜 𝕜 Fin.succ), by
@@ -91,7 +97,7 @@ def rankStabilization (V : finiteGrassmannian 𝕜 r N) :
     omega⟩
 
 /-- Rank stabilization is inverse image under deletion of coordinate zero.
-Use `mem_rankStabilization` for membership simplification. -/
+Use {forward}`mem_rankStabilization` for membership simplification. -/
 theorem coe_rankStabilization (V : finiteGrassmannian 𝕜 r N) :
     (rankStabilization V).val = V.val.comap (LinearMap.funLeft 𝕜 𝕜 Fin.succ) := (rfl)
 
@@ -117,8 +123,8 @@ theorem rankStabilization_injective :
     (LinearMap.funLeft_surjective_of_injective 𝕜 𝕜 Fin.succ (Fin.succ_injective N))
   exact congrArg Subtype.val h
 
-/-- The inclusion `𝕜^N → 𝕜^M`, for `N ≤ M`, onto the first `N` coordinates, on planes. Its
-one-step case is `ambientStabilization`. -/
+/-- The inclusion $`\mathbb{k}^N \to \mathbb{k}^M`, for $`N \le M`, onto the first {lean}`N`
+coordinates, on planes. Its one-step case is {forward}`ambientStabilization`. -/
 noncomputable def ambientInclusion {M : ℕ} (h : N ≤ M) (V : finiteGrassmannian 𝕜 r N) :
     finiteGrassmannian 𝕜 r M :=
   map (Function.ExtendByZero.linearMap 𝕜 𝕜 (Fin.castLE h))
@@ -183,8 +189,8 @@ theorem ambientInclusion_succ (V : finiteGrassmannian 𝕜 r N) :
     ambientInclusion (Nat.le_succ N) V = ambientStabilization V :=
   (rfl)
 
-/-- Ambient stabilization is exactly the image under extension along `Fin.castSucc`.
-Use `mem_ambientStabilization` for membership simplification. -/
+/-- Ambient stabilization is exactly the image under extension along {name}`Fin.castSucc`.
+Use {forward}`mem_ambientStabilization` for membership simplification. -/
 theorem coe_ambientStabilization (V : finiteGrassmannian 𝕜 r N) :
     (ambientStabilization V).val =
       V.val.map (Function.ExtendByZero.linearMap 𝕜 𝕜 Fin.castSucc) := by

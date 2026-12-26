@@ -16,36 +16,42 @@ import TauCeti.Topology.Category.TopCat.Lindelof
 import TauCeti.Topology.Category.TopCat.Normal
 import TauCeti.Topology.Compactness.Paracompact
 import TauCeti.Topology.Grassmannian.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinite Grassmannian of a fixed rank
 
-For a field `𝕜` and `k : ℕ`, `TauCeti.infiniteGrassmannian 𝕜 k` is the set of `k`-dimensional
-subspaces of the countable coordinate space `ℕ →₀ 𝕜`. A subspace of the finite coordinate space
-`Fin n → 𝕜` is sent into it by the coordinate inclusion `e_i ↦ e_i`
-(`TauCeti.finiteGrassmannian.toInfinite`), and this inclusion is compatible with the ambient
-stabilization `𝕜^n → 𝕜^(n + 1)` that appends a zero last coordinate. Every finite-dimensional
-subspace of `ℕ →₀ 𝕜` lies in a finite coordinate stage, so the infinite Grassmannian is the union
-of the finite Grassmannians along these inclusions. It carries the final topology for the stage
-inclusions.
+For a field $`\mathbb{k}` and $`k : \mathbb{N}`, {forward}`TauCeti.infiniteGrassmannian` applied to
+$`\mathbb{k}` and $`k` is the set of $`k`-dimensional subspaces of the countable coordinate space
+$`\mathbb{N} \to_0 \mathbb{k}`. A
+subspace of the finite coordinate space {forward_lean}`Fin n → 𝕜` is sent into it by the coordinate
+inclusion $`e_i \mapsto e_i` ({forward}`TauCeti.finiteGrassmannian.toInfinite`), and this inclusion
+is compatible with the ambient stabilization $`\mathbb{k}^n \to \mathbb{k}^{n + 1}` that appends a
+zero last coordinate. Every finite-dimensional subspace of $`\mathbb{N} \to_0 \mathbb{k}` lies in a
+finite coordinate stage, so the infinite Grassmannian is the union of the finite Grassmannians along
+these inclusions. It carries the final topology for the stage inclusions.
 
-We show that this union is the colimit, in `TopCat`, of the sequence of finite Grassmannians
-`Gr_k(𝕜^n)` along ambient stabilization (`TauCeti.infiniteGrassmannian.isColimit`); the stages
-with `n < k` are empty, so this is the same as the colimit of the stages `Gr_k(𝕜^(N + k))`.
-Points are closed whenever they are closed in each finite stage. Over the real or complex
-numbers, where the finite Grassmannians are compact Hausdorff, each stage inclusion is a closed
-embedding, equipping `infiniteGrassmannian 𝕜 k` with `LindelofSpace`, `T4Space`, and
-`ParacompactSpace` instances; we also record functoriality under ambient injections (`map`,
-`mapContinuousMap`).
+We show that this union is the colimit, in {name}`TopCat`, of the sequence of finite Grassmannians
+$`\operatorname{Gr}_k(\mathbb{k}^n)` along ambient stabilization
+({forward}`TauCeti.infiniteGrassmannian.isColimit`); the stages with $`n < k` are empty, so this is
+the same as the colimit of the stages $`\operatorname{Gr}_k(\mathbb{k}^{N + k})`. Points are closed
+whenever they are closed in each finite stage. Over the real or complex numbers, where the finite
+Grassmannians are compact Hausdorff, each stage inclusion is a closed embedding, equipping
+the infinite Grassmannian with {name}`LindelofSpace`, {name}`T4Space`, and {name}`ParacompactSpace`
+instances; we also record functoriality under ambient injections
+({forward (full := TauCeti.infiniteGrassmannian.map)}`map`,
+{forward (full := TauCeti.infiniteGrassmannian.mapContinuousMap)}`mapContinuousMap`).
 
-Over `ℝ` and `ℂ` these are the standard models `BO(k)` and `BU(k)` for classifying rank-`k` real
-and complex vector bundles, and the rank-one case is the infinite projective space `ℝP∞` or
-`ℂP∞`; the tautological bundle and the classification theorem are not part of this file.
-The basepoint in rank `k` is the span of the first `k` coordinate vectors; in rank zero it is the
-only point.
+Over $`\mathbb{R}` and $`\mathbb{C}` these are the standard models $`BO(k)` and $`BU(k)` for
+classifying rank-$`k` real and complex vector bundles, and the rank-one case is the infinite
+projective space $`\mathbb{R}P^\infty` or $`\mathbb{C}P^\infty`; the tautological bundle and the
+classification theorem are not part of this file. The basepoint in rank $`k` is the span of the
+first $`k` coordinate vectors; in rank zero it is the only point.
 
 The construction of the infinite Grassmannian as the union of the finite ones with the direct
-limit topology follows J. Milnor and J. Stasheff, *Characteristic Classes*, §5.
+limit topology follows J. Milnor and J. Stasheff, _Characteristic Classes_, §5.
 -/
 
 public section
@@ -59,9 +65,9 @@ section
 
 variable (𝕜 : Type*) [Field 𝕜] (k : ℕ)
 
-/-- The infinite Grassmannian of `k`-dimensional subspaces of the countable coordinate space
-`ℕ →₀ 𝕜`. The rank is a cardinal, so every point is a finite-dimensional subspace, including in
-rank zero. -/
+/-- The infinite Grassmannian of {lean}`k`-dimensional subspaces of the countable coordinate space
+{lean}`ℕ →₀ 𝕜`. The rank is a cardinal, so every point is a finite-dimensional subspace, including
+in rank zero. -/
 abbrev infiniteGrassmannian : Type _ :=
   {V : Submodule 𝕜 (ℕ →₀ 𝕜) // Module.rank 𝕜 V = k}
 
@@ -69,7 +75,8 @@ namespace finiteGrassmannian
 
 variable {𝕜 k} {n : ℕ}
 
-/-- A `k`-dimensional subspace of `𝕜^n`, viewed in `ℕ →₀ 𝕜` through the coordinate inclusion. -/
+/-- A {lean}`k`-dimensional subspace of $`\mathbb{k}^n`, viewed in {lean}`ℕ →₀ 𝕜` through the
+coordinate inclusion. -/
 noncomputable def toInfinite (V : finiteGrassmannian 𝕜 k n) : infiniteGrassmannian 𝕜 k :=
   ⟨V.val.map (coordinateInclusion n), by
     rw [rank_map_eq (coordinateInclusion_injective n), ← Module.finrank_eq_rank, V.property]⟩
@@ -97,7 +104,7 @@ theorem mem_toInfinite (V : finiteGrassmannian 𝕜 k n) (v : ℕ →₀ 𝕜) :
 
 /-- A coordinate vector belongs to an included plane exactly when its finite coordinate
 representative belongs to the plane. Use this directly to bypass the coordinate bounds
-in `mem_toInfinite`. -/
+in {name}`mem_toInfinite`. -/
 theorem single_mem_toInfinite_iff {V : finiteGrassmannian 𝕜 k n} {i : Fin n} {a : 𝕜} :
     Finsupp.single (i : ℕ) a ∈ V.toInfinite.val ↔ Pi.single i a ∈ V.val := by
   rw [coe_toInfinite, ← coordinateInclusion_single (R := 𝕜) n i a]
@@ -112,7 +119,7 @@ theorem toInfinite_injective : Function.Injective (toInfinite : finiteGrassmanni
 theorem toInfinite_inj {V W : finiteGrassmannian 𝕜 k n} : toInfinite V = toInfinite W ↔ V = W :=
   toInfinite_injective.eq_iff
 
-/-- Including into a larger coordinate space does not change the subspace of `ℕ →₀ 𝕜`. -/
+/-- Including into a larger coordinate space does not change the subspace of {lean}`ℕ →₀ 𝕜`. -/
 @[simp]
 theorem toInfinite_ambientInclusion {m : ℕ} (h : n ≤ m) (V : finiteGrassmannian 𝕜 k n) :
     toInfinite (ambientInclusion h V) = toInfinite V := by
@@ -120,7 +127,7 @@ theorem toInfinite_ambientInclusion {m : ℕ} (h : n ≤ m) (V : finiteGrassmann
   rw [coe_toInfinite, coe_ambientInclusion, ← Submodule.map_comp,
     coordinateInclusion_comp_extendByZero_castLE, coe_toInfinite]
 
-/-- Appending a zero last coordinate does not change the subspace of `ℕ →₀ 𝕜`. -/
+/-- Appending a zero last coordinate does not change the subspace of {lean}`ℕ →₀ 𝕜`. -/
 @[simp]
 theorem toInfinite_ambientStabilization (V : finiteGrassmannian 𝕜 k n) :
     toInfinite (ambientStabilization V) = toInfinite V := by
@@ -132,8 +139,8 @@ theorem toInfinite_eq_toInfinite_iff {m : ℕ} (h : n ≤ m) {V : finiteGrassman
     {W : finiteGrassmannian 𝕜 k m} : toInfinite V = toInfinite W ↔ ambientInclusion h V = W := by
   rw [← toInfinite_ambientInclusion h V, toInfinite_inj]
 
-/-- A point of the infinite Grassmannian comes from the `n`-th finite stage exactly when it
-consists of functions vanishing from coordinate `n` on. -/
+/-- A point of the infinite Grassmannian comes from the {lean}`n`-th finite stage exactly when it
+consists of functions vanishing from coordinate {lean}`n` on. -/
 theorem mem_range_toInfinite_iff (W : infiniteGrassmannian 𝕜 k) :
     W ∈ range (toInfinite : finiteGrassmannian 𝕜 k n → _) ↔
       W.val ≤ Finsupp.supported 𝕜 𝕜 (Iio n) := by
@@ -175,7 +182,7 @@ theorem iUnion_range_toInfinite :
     exact ⟨n, V, rfl⟩
 
 variable (𝕜 k) in
-/-- The basepoint in rank `k`: the span of the first `k` coordinate vectors. -/
+/-- The basepoint in rank {lean}`k`: the span of the first {lean}`k` coordinate vectors. -/
 noncomputable def basepoint : infiniteGrassmannian 𝕜 k :=
   toInfinite (⟨⊤, finrank_top 𝕜 _ |>.trans (Module.finrank_fin_fun 𝕜)⟩ : finiteGrassmannian 𝕜 k k)
 
@@ -207,7 +214,8 @@ theorem _root_.TauCeti.finiteGrassmannian.continuous_toInfinite {n : ℕ} :
   continuous_iff_coinduced_le.2 <| le_iSup
     (fun n ↦ TopologicalSpace.coinduced (toInfinite : finiteGrassmannian 𝕜 k n → _) inferInstance) n
 
-/-- `finiteGrassmannian.toInfinite` as a `ContinuousMap` (exposed for pullback fibre reduction). -/
+/-- {name}`finiteGrassmannian.toInfinite` as a {name}`ContinuousMap` (exposed for pullback fibre
+reduction). -/
 @[expose] noncomputable def _root_.TauCeti.finiteGrassmannian.toInfiniteContinuousMap {n : ℕ} :
     C(finiteGrassmannian 𝕜 k n, infiniteGrassmannian 𝕜 k) := ⟨toInfinite, continuous_toInfinite⟩
 
@@ -241,7 +249,7 @@ theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : infiniteGrassmannia
   simp only [continuous_def, isOpen_iff, preimage_comp]
   exact ⟨fun h n U hU ↦ h U hU n, fun h U hU n ↦ h n U hU⟩
 
-/-- On an open set, continuity on `infiniteGrassmannian 𝕜 k` reduces to every finite stage. -/
+/-- On an open set, continuity on {lean}`infiniteGrassmannian 𝕜 k` reduces to every finite stage. -/
 theorem continuousOn_iff_of_isOpen {X : Type*} [TopologicalSpace X]
     {U : Set (infiniteGrassmannian 𝕜 k)} (hU : IsOpen U) {f : infiniteGrassmannian 𝕜 k → X} :
     ContinuousOn f U ↔
@@ -262,9 +270,9 @@ section Colimit
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] (k : ℕ)
 
 variable (𝕜) in
-/-- The sequence of finite Grassmannians `Gr_k(𝕜^n)` along the inclusions onto the first
-coordinates; its one-step maps are ambient stabilization. The body is exposed so that its objects
-are the finite Grassmannians themselves and its maps apply to their points. -/
+/-- The sequence of finite Grassmannians $`\operatorname{Gr}_k(\mathbb{k}^n)` along the inclusions
+onto the first coordinates; its one-step maps are ambient stabilization. The body is exposed so that
+its objects are the finite Grassmannians themselves and its maps apply to their points. -/
 @[expose] noncomputable def diagram : ℕ ⥤ TopCat where
   obj n := TopCat.of (finiteGrassmannian 𝕜 k n)
   map φ := TopCat.ofHom ⟨ambientInclusion (leOfHom φ), continuous_ambientInclusion _⟩
@@ -299,7 +307,7 @@ noncomputable def isColimitForget : IsColimit ((forget TopCat).mapCocone (cocone
       exact ⟨n, 𝟙 n, congrArg _ (toInfinite_injective h')⟩
 
 variable (𝕜) in
-/-- The infinite Grassmannian is the colimit in `TopCat` of the finite Grassmannians along
+/-- The infinite Grassmannian is the colimit in {name}`TopCat` of the finite Grassmannians along
 ambient stabilization. -/
 noncomputable def isColimit : IsColimit (cocone 𝕜 k) :=
   Classical.choice <|
@@ -344,14 +352,15 @@ theorem _root_.TauCeti.finiteGrassmannian.isClosedEmbedding_toInfinite {n : ℕ}
   .of_continuous_injective_isClosedMap continuous_toInfinite toInfinite_injective
     fun _ ↦ isClosed_image_toInfinite
 
-/-- Over `RCLike 𝕜`, the infinite Grassmannian is `T4` (normal and Hausdorff). -/
+/-- Over {lean}`RCLike 𝕜`, the infinite Grassmannian is $`T_4` (normal and Hausdorff). -/
 instance : T4Space (infiniteGrassmannian 𝕜 k) :=
   let _ (n : ℕ) : T4Space ((diagram 𝕜 k).obj n) :=
     inferInstanceAs (T4Space (finiteGrassmannian 𝕜 k n))
   TopCat.t4Space_of_isColimit (F := diagram 𝕜 k)
     (fun n ↦ isClosedEmbedding_ambientInclusion (Nat.le_succ n)) (isColimit 𝕜 k)
 
-/-- Over `RCLike 𝕜`, the infinite Grassmannian is paracompact for its direct-limit topology. -/
+/-- Over {lean}`RCLike 𝕜`, the infinite Grassmannian is paracompact for its direct-limit topology.
+-/
 instance : ParacompactSpace (infiniteGrassmannian 𝕜 k) :=
   paracompactSpace_of_regularSpace_lindelofSpace
 end RCLike
@@ -360,7 +369,8 @@ section Map
 variable {𝕜 : Type*} [Field 𝕜] {k : ℕ}
 section MapAlg
 variable (φ : (ℕ →₀ 𝕜) →ₗ[𝕜] (ℕ →₀ 𝕜)) (hφ : Injective φ)
-/-- An injective linear endomorphism of `ℕ →₀ 𝕜` acts on `infiniteGrassmannian 𝕜 k` by image. -/
+/-- An injective linear endomorphism of {lean}`ℕ →₀ 𝕜` acts on {lean}`infiniteGrassmannian 𝕜 k` by
+image. -/
 noncomputable def map (W : infiniteGrassmannian 𝕜 k) : infiniteGrassmannian 𝕜 k :=
   ⟨W.val.map φ, by rw [rank_map_eq hφ, W.property]⟩
 @[simp] theorem coe_map (W : infiniteGrassmannian 𝕜 k) : (map φ hφ W).val = W.val.map φ := (rfl)
@@ -377,7 +387,7 @@ end MapAlg
 section MapTopology
 variable [TopologicalSpace 𝕜] [IsTopologicalSemiring 𝕜]
   (φ : (ℕ →₀ 𝕜) →ₗ[𝕜] (ℕ →₀ 𝕜)) (hφ : Injective φ)
-/-- Any injective `𝕜`-linear endomorphism of `ℕ →₀ 𝕜` induces a continuous self-map. -/
+/-- Any injective {lean}`𝕜`-linear endomorphism of {lean}`ℕ →₀ 𝕜` induces a continuous self-map. -/
 @[fun_prop] theorem continuous_map : Continuous (map (k := k) φ hφ) := by
   refine continuous_iff.2 fun n ↦ ?_
   obtain ⟨m, hm⟩ := Finsupp.exists_support_map_subset_range φ n
@@ -391,7 +401,8 @@ variable [TopologicalSpace 𝕜] [IsTopologicalSemiring 𝕜]
   refine (continuous_toInfinite.comp
     (finiteGrassmannian.continuous_map _ hinj g.continuous_on_pi)).congr fun V ↦ Subtype.ext ?_
   simp [coe_toInfinite, ← Submodule.map_comp, hcomp]
-/-- `infiniteGrassmannian.map` as a `ContinuousMap` (exposed for pullback fibre reduction). -/
+/-- {name}`infiniteGrassmannian.map` as a {name}`ContinuousMap` (exposed for pullback fibre
+reduction). -/
 @[expose] noncomputable def mapContinuousMap :
     C(infiniteGrassmannian 𝕜 k, infiniteGrassmannian 𝕜 k) := ⟨map φ hφ, continuous_map φ hφ⟩
 @[simp] theorem mapContinuousMap_apply (W : infiniteGrassmannian 𝕜 k) :

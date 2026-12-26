@@ -16,85 +16,96 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.StdBasis
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 public import TauCeti.Topology.ContinuousMap.Bounded.FiniteSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The model space `C₀(I, E)` on a discrete index
+# The model space $`C_0(I, E)` on a discrete index
 
-For a discrete space `I`, the cocompact filter on `I` is the cofinite filter, so `C₀(I, E)` is
-the space of families `I → E` tending to zero along the cofinite filter, with the sup norm. Over
-a complete ultrametric normed ring `R`, the spaces `C₀(I, R)` are the model spaces of
+For a discrete space $`I`, the cocompact filter on $`I` is the cofinite filter, so $`C_0(I, E)` is
+the space of families $`I \to E` tending to zero along the cofinite filter, with the sup norm. Over
+a complete ultrametric normed ring $`R`, the spaces $`C_0(I, R)` are the model spaces of
 nonarchimedean functional analysis: orthonormalisable Banach modules are those linearly isometric
-to some `C₀(I, R)`.
+to some $`C_0(I, R)`.
 
-This file develops the coordinate structure of `C₀(I, E)`:
+This file develops the coordinate structure of $`C_0(I, E)`:
 
-* `ZeroAtInftyContinuousMap.mkOfDiscrete`: a family tending to zero along the cofinite filter as
-  an element of `C₀(I, E)`;
-* `ZeroAtInftyContinuousMap.single i x`: the coordinate vector supported at `i` with value `x`,
-  of norm `‖x‖` (`ZeroAtInftyContinuousMap.norm_single`), so that on an infinite index the
-  coordinate vectors with a fixed nonzero value are not norm null
-  (`ZeroAtInftyContinuousMap.not_tendsto_single_cofinite`); a finite sum of coordinate vectors at
-  distinct coordinates has the maximum of their norms
-  (`ZeroAtInftyContinuousMap.nnnorm_sum_single`), so any family supported on a finite set has norm
-  equal to its maximum on that set (`ZeroAtInftyContinuousMap.norm_eq_sup_of_forall_eq_zero`);
-* `ZeroAtInftyContinuousMap.not_exists_identity`: on an infinite index, `C₀(I, β)` has no
-  multiplicative identity;
-* `ZeroAtInftyContinuousMap.singleCLM R i`: the isometry `x ↦ single i x` as a continuous linear
-  map;
-* `ZeroAtInftyContinuousMap.tendsto_toWeakDual_evalCLM_cofinite` and
-  `ZeroAtInftyContinuousMap.opNorm_evalCLM`: the coordinate functionals `evalCLM R i` of
-  `C₀(I, R)` are weak-star null along the cofinite filter, and over a nontrivially normed field and
-  nontrivial normed space have operator norm `1`;
-* `ZeroAtInftyContinuousMap.cons`: prepend one entry to a null sequence, with norm
-  `max ‖b‖ ‖f‖` (`ZeroAtInftyContinuousMap.norm_cons`);
-* `ZeroAtInftyContinuousMap.exists_norm_coe_eq_norm`: the sup norm is attained at some
-  coordinate when `I` is nonempty;
-* `ZeroAtInftyContinuousMap.hasSum_single`: every `f` is the unconditional sum of its coordinate
-  vectors `single i (f i)`, every continuous linear map out of `C₀(I, E)` is given by its
-  coordinate-map series (`ZeroAtInftyContinuousMap.hasSum_comp_singleCLM`), and for scalar families
-  `f = ∑ i, f i • single i 1` (`ZeroAtInftyContinuousMap.hasSum_smul_single_one`);
-* `ZeroAtInftyContinuousMap.dense_setOf_finite_support` and
-  `ZeroAtInftyContinuousMap.dense_span_single_one`: finitely supported families are dense, and
-  the coordinate vectors `single i 1` span a dense submodule of `C₀(I, R)`; the span of those
-  with `i` in a finite set `S` consists of the families vanishing off `S`
-  (`ZeroAtInftyContinuousMap.mem_span_image_single_one_iff`);
-* `ZeroAtInftyContinuousMap.closure_setOf_hasFiniteSupport_eq_range_toBCF`:
+* {forward}`ZeroAtInftyContinuousMap.mkOfDiscrete`: a family tending to zero along the cofinite
+  filter as an element of $`C_0(I, E)`;
+* {forward}`ZeroAtInftyContinuousMap.single` applied to $`i` and $`x`: the coordinate vector
+  supported at $`i` with value $`x`, of norm $`\|x\|`
+  ({forward}`ZeroAtInftyContinuousMap.norm_single`), so that on an infinite index the coordinate
+  vectors with a fixed nonzero value are not norm null
+  ({forward}`ZeroAtInftyContinuousMap.not_tendsto_single_cofinite`); a finite sum of coordinate
+  vectors at distinct coordinates has the maximum of their norms
+  ({forward}`ZeroAtInftyContinuousMap.nnnorm_sum_single`), so any family supported on a finite set
+  has norm equal to its maximum on that set
+  ({forward}`ZeroAtInftyContinuousMap.norm_eq_sup_of_forall_eq_zero`);
+* {forward}`ZeroAtInftyContinuousMap.not_exists_identity`: on an infinite index, $`C_0(I, \beta)`
+  has no multiplicative identity;
+* {forward}`ZeroAtInftyContinuousMap.singleCLM` applied to $`R` and $`i`: the isometry
+  $`x \mapsto \operatorname{single}(i, x)` as a continuous linear map;
+* {forward}`ZeroAtInftyContinuousMap.tendsto_toWeakDual_evalCLM_cofinite` and
+  {forward}`ZeroAtInftyContinuousMap.opNorm_evalCLM`: the coordinate functionals
+  $`\operatorname{evalCLM}(R, i)` of $`C_0(I, R)` are weak-star null along the cofinite filter, and
+  over a nontrivially normed field and nontrivial normed space have operator norm $`1`;
+* {forward}`ZeroAtInftyContinuousMap.cons`: prepend one entry to a null sequence, with norm
+  $`\max \|b\| \|f\|` ({forward}`ZeroAtInftyContinuousMap.norm_cons`);
+* {forward}`ZeroAtInftyContinuousMap.exists_norm_coe_eq_norm`: the sup norm is attained at some
+  coordinate when $`I` is nonempty;
+* {forward}`ZeroAtInftyContinuousMap.hasSum_single`: every $`f` is the unconditional sum of its
+  coordinate vectors $`\operatorname{single}(i, f(i))`, every continuous linear map out of
+  $`C_0(I, E)` is given by its coordinate-map series
+  ({forward}`ZeroAtInftyContinuousMap.hasSum_comp_singleCLM`), and for scalar families
+  $`f = \sum_i f(i) \cdot \operatorname{single}(i, 1)`
+  ({forward}`ZeroAtInftyContinuousMap.hasSum_smul_single_one`);
+* {forward}`ZeroAtInftyContinuousMap.dense_setOf_finite_support` and
+  {forward}`ZeroAtInftyContinuousMap.dense_span_single_one`: finitely supported families are dense,
+  and the coordinate vectors $`\operatorname{single}(i, 1)` span a dense submodule of $`C_0(I, R)`;
+  the span of those with $`i` in a finite set $`S` consists of the families vanishing off $`S`
+  ({forward}`ZeroAtInftyContinuousMap.mem_span_image_single_one_iff`);
+* {forward}`ZeroAtInftyContinuousMap.closure_setOf_hasFiniteSupport_eq_range_toBCF`:
   the uniform closure of finitely supported bounded continuous functions is the image of
-  `C₀(I, E)` under `ZeroAtInftyContinuousMap.toBCF`; for sequences this identifies
-  `c₀` inside `ℓ∞`;
-* `ZeroAtInftyContinuousMap.linearIndependent_single_one`: the coordinate vectors `single i 1`
-  are linearly independent, so over a ring with the strong rank condition a finitely generated
-  submodule contains only finitely many of them
-  (`ZeroAtInftyContinuousMap.finite_setOf_single_one_mem`);
-* `ZeroAtInftyContinuousMap.continuousLinearMap_ext`: continuous linear maps out of `C₀(I, E)`
-  are determined by their values on coordinate vectors;
-* `ZeroAtInftyContinuousMap.indicatorCLM R S`: the coordinate projection `f ↦ S.indicator f`
-  onto a set `S` of indices, of norm at most one; it has finite rank when `S` is finite and the
-  coefficients form a finitely generated module, as on `C₀(I, R)`
-  (`ZeroAtInftyContinuousMap.isFiniteRank_indicatorCLM`); these projections converge
-  to the original family when every coordinate is retained eventually
-  (`ZeroAtInftyContinuousMap.tendsto_indicatorCLM`).
+  $`C_0(I, E)` under {name}`ZeroAtInftyContinuousMap.toBCF`; for sequences this identifies
+  $`c_0` inside $`\ell^\infty`;
+* {forward}`ZeroAtInftyContinuousMap.linearIndependent_single_one`: the coordinate vectors
+  $`\operatorname{single}(i, 1)` are linearly independent, so over a ring with the strong rank
+  condition a finitely generated submodule contains only finitely many of them
+  ({forward}`ZeroAtInftyContinuousMap.finite_setOf_single_one_mem`);
+* {forward}`ZeroAtInftyContinuousMap.continuousLinearMap_ext`: continuous linear maps out of
+  $`C_0(I, E)` are determined by their values on coordinate vectors;
+* {forward}`ZeroAtInftyContinuousMap.indicatorCLM` applied to $`R` and $`S`: the coordinate
+  projection $`f \mapsto \operatorname{indicator}(S, f)` onto a set $`S` of indices, of norm at most
+  one; it has finite rank when $`S` is finite and the coefficients form a finitely generated module,
+  as on $`C_0(I, R)` ({forward}`ZeroAtInftyContinuousMap.isFiniteRank_indicatorCLM`); these
+  projections converge to the original family when every coordinate is retained eventually
+  ({forward}`ZeroAtInftyContinuousMap.tendsto_indicatorCLM`).
 
 It also compares the model spaces over different discrete index types. These isometries send
 coordinate vectors to coordinate vectors and commute with the coordinatewise action
-`ZeroAtInftyContinuousMap.compLeft` of a bounded coefficient map:
+{name}`ZeroAtInftyContinuousMap.compLeft` of a bounded coefficient map:
 
-* `ZeroAtInftyContinuousMap.sumEquiv`: `C₀(I ⊕ J, E) ≃ₗᵢ[R] C₀(I, E) × C₀(J, E)`;
-* `ZeroAtInftyContinuousMap.equivFunOnFintype`: `C₀(I, E) ≃ₗᵢ[R] (I → E)` for finite `I`;
-* `ZeroAtInftyContinuousMap.curryEquiv`: `C₀(I × J, E) ≃ₗᵢ[R] C₀(I, C₀(J, E))`, constructed for
-  arbitrary topological spaces in `TauCeti.Topology.ContinuousMap.ZeroAtInfty.Curry`.
+* {forward}`ZeroAtInftyContinuousMap.sumEquiv`:
+  $`C_0(I \oplus J, E) \simeq_{\ell i}[R] C_0(I, E) \times C_0(J, E)`;
+* {forward}`ZeroAtInftyContinuousMap.equivFunOnFintype`: $`C_0(I, E) \simeq_{\ell i}[R] (I \to E)`
+  for finite $`I`;
+* {name}`ZeroAtInftyContinuousMap.curryEquiv`:
+  $`C_0(I \times J, E) \simeq_{\ell i}[R] C_0(I, C_0(J, E))`, constructed for arbitrary topological
+  spaces in {module}`TauCeti.Topology.ContinuousMap.ZeroAtInfty.Curry`.
 
-Reindexing along an equivalence `e : I ≃ J` is the case `e.toHomeomorphOfDiscrete` of
-`ZeroAtInftyContinuousMap.congrLeft`.
+Reindexing along an equivalence $`e : I \simeq J` is the case
+{name (scope := "Mathlib.Topology.Homeomorph.Defs")}`Equiv.toHomeomorphOfDiscrete` applied to $`e`
+of {name}`ZeroAtInftyContinuousMap.congrLeft`.
 
 None of these statements needs completeness or the ultrametric inequality. The extension of
-bounded families to continuous linear maps out of `C₀(I, R)` is developed in
-`TauCeti.Topology.ContinuousMap.ZeroAtInfty.LinearCombination`.
+bounded families to continuous linear maps out of $`C_0(I, R)` is developed in
+{module -checked}`TauCeti.Topology.ContinuousMap.ZeroAtInfty.LinearCombination`.
 
 ## References
 
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §10.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §10.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
   Publ. Math. IHÉS 12 (1962), 69–85.
 -/
 
@@ -123,16 +134,16 @@ def mkOfDiscrete (f : I → β) (hf : Tendsto f cofinite (𝓝 0)) : C₀(I, β)
   continuous_toFun := continuous_of_discreteTopology
   zero_at_infty' := by rwa [cocompact_eq_cofinite]
 
-/-- `mkOfDiscrete f hf` has underlying family `f`. -/
+/-- {lean}`mkOfDiscrete f hf` has underlying family {lean}`f`. -/
 @[simp]
 theorem coe_mkOfDiscrete (f : I → β) (hf : Tendsto f cofinite (𝓝 0)) :
     ⇑(mkOfDiscrete f hf) = f := (rfl)
 
-/-- `mkOfDiscrete` recovers every function vanishing at infinity on a discrete space. -/
+/-- {name}`mkOfDiscrete` recovers every function vanishing at infinity on a discrete space. -/
 @[simp]
 theorem mkOfDiscrete_coe (f : C₀(I, β)) : mkOfDiscrete f f.tendsto_cofinite = f := (rfl)
 
-/-- Replacing the coordinates outside a set `S` by zero preserves vanishing at infinity. -/
+/-- Replacing the coordinates outside a set {lean}`S` by zero preserves vanishing at infinity. -/
 theorem tendsto_indicator_cofinite (S : Set I) (f : C₀(I, β)) :
     Tendsto (S.indicator f) cofinite (𝓝 0) := by
   classical
@@ -141,24 +152,24 @@ theorem tendsto_indicator_cofinite (S : Set I) (f : C₀(I, β)) :
 
 variable [DecidableEq I]
 
-/-- The coordinate vector `single i b` of `C₀(I, β)`: the family with value `b` at `i` and zero
-elsewhere. -/
+/-- The coordinate vector {lean}`single i b` of $`C_0(I, \beta)`: the family with value {lean}`b` at
+{lean}`i` and zero elsewhere. -/
 def single (i : I) (b : β) : C₀(I, β) :=
   mkOfDiscrete (Pi.single i b) <| tendsto_const_nhds.congr' <|
     (eventually_cofinite_ne i).mono fun _ hj ↦ by simp [hj]
 
-/-- `single i b` has underlying family `Pi.single i b`. -/
+/-- {lean}`single i b` has underlying family {lean}`(Pi.single i b : I → β)`. -/
 @[simp]
 theorem coe_single (i : I) (b : β) : ⇑(single i b) = Pi.single i b := (rfl)
 
-/-- The coordinates of `single i b`. -/
+/-- The coordinates of {lean}`single i b`. -/
 theorem single_apply (i j : I) (b : β) : single i b j = if j = i then b else 0 :=
   Pi.single_apply i b j
 
-/-- `single i b` takes the value `b` at `i`. -/
+/-- {lean}`single i b` takes the value {lean}`b` at {lean}`i`. -/
 theorem single_eq_same (i : I) (b : β) : single i b i = b := by simp
 
-/-- `single i b` vanishes away from `i`. -/
+/-- {lean}`single i b` vanishes away from {lean}`i`. -/
 theorem single_eq_of_ne {i j : I} (h : j ≠ i) (b : β) : single i b j = 0 := by simp [h]
 
 /-- The coordinate vector with value zero is zero. -/
@@ -231,7 +242,7 @@ section Algebra
 
 variable [DecidableEq I] [TopologicalSpace β]
 
-/-- `single i` is additive. -/
+/-- $`\operatorname{single}(i)` is additive. -/
 theorem single_add [AddZeroClass β] [ContinuousAdd β] (i : I) (b c : β) :
     single i (b + c) = single i b + single i c := by
   ext; simp [Pi.single_add]
@@ -246,13 +257,13 @@ theorem single_sub [AddGroup β] [IsTopologicalAddGroup β] (i : I) (b c : β) :
     single i (b - c) = single i b - single i c := by
   ext; simp [Pi.single_sub]
 
-/-- `single i` commutes with scalar multiplication. -/
+/-- $`\operatorname{single}(i)` commutes with scalar multiplication. -/
 theorem single_smul {R : Type*} [Zero β] [SMulZeroClass R β] [ContinuousConstSMul R β] (i : I)
     (r : R) (b : β) : single i (r • b) = r • single i b := by
   ext j; by_cases h : j = i <;> simp [h]
 
-/-- In `C₀(I, R)`, the coordinate vector `single i r` is `r` times the unit vector
-`single i 1`. -/
+/-- In $`C_0(I, R)`, the coordinate vector {lean}`single i r` is {lean}`r` times the unit vector
+{lean}`single i 1`. -/
 theorem smul_single_one {R : Type*} [TopologicalSpace R] [MulZeroOneClass R]
     [ContinuousConstSMul R R] (i : I) (r : R) :
     r • single i (1 : R) = single i r := by
@@ -266,7 +277,7 @@ theorem sum_single_apply [AddCommMonoid β] [ContinuousAdd β] (b : I → β) (s
 
 end Algebra
 
-/-- On an infinite discrete index, `C₀(I, β)` has no unit: no element is a two-sided
+/-- On an infinite discrete index, $`C_0(I, \beta)` has no unit: no element is a two-sided
 multiplicative identity. -/
 theorem not_exists_identity [Infinite I] [TopologicalSpace β] [T2Space β] [MulZeroOneClass β]
     [Nontrivial β] [ContinuousMul β] :
@@ -291,8 +302,8 @@ theorem norm_single [DecidableEq I] (i : I) (b : β) : ‖single i b‖ = ‖b�
 
 variable (R : Type*) [Semiring R] [Module R β] [ContinuousConstSMul R β] [DecidableEq I]
 
-/-- The **coordinate vector** map `b ↦ single i b`, as a continuous linear map
-`β →L[R] C₀(I, β)`. It is an isometry by `norm_single`. -/
+/-- The *coordinate vector* map {lean}`fun b : β ↦ single i b`, as a continuous linear map
+{lean}`β →L[R] C₀(I, β)`. It is an isometry by {name}`norm_single`. -/
 noncomputable def singleCLM (i : I) : β →L[R] C₀(I, β) :=
   -- LinearMap.mkContinuous requires ring scalars, so attach continuity directly for semirings.
   let L : β →ₗ[R] C₀(I, β) :=
@@ -324,10 +335,11 @@ private theorem norm_mkOfDiscrete_indicator_le (S : Set I) (f : C₀(I, β)) :
 
 variable (R : Type*) [Semiring R] [Module R β] [ContinuousConstSMul R β]
 
-/-- The **coordinate projection** onto a set `S` of indices: the continuous linear map sending
-`f` to the family `S.indicator f`, which keeps the coordinates in `S` and replaces the others by
-zero. It has norm at most one (`norm_indicatorCLM_apply_le`), and for finite `S` it is the
-partial sum of the coordinate expansion over `S` (`indicatorCLM_finset_apply`). -/
+/-- The *coordinate projection* onto a set {lean}`S` of indices: the continuous linear map sending
+$`f` to the family {lean}`S.indicator (M := β)` applied to $`f`, which keeps the coordinates in
+{lean}`S` and replaces the others by zero. It has norm at most one
+({forward}`norm_indicatorCLM_apply_le`), and for finite {lean}`S` it is the partial sum of the
+coordinate expansion over {lean}`S` ({forward}`indicatorCLM_finset_apply`). -/
 noncomputable def indicatorCLM (S : Set I) : C₀(I, β) →L[R] C₀(I, β) :=
   -- LinearMap.mkContinuous requires ring scalars, so attach continuity directly for semirings.
   let L : C₀(I, β) →ₗ[R] C₀(I, β) :=
@@ -399,16 +411,16 @@ theorem indicatorCLM_eq_self {S : Set I} {f : C₀(I, β)} (hf : ∀ i ∉ S, f 
   ext i
   by_cases hi : i ∈ S <;> simp [hi, hf i]
 
-/-- For a finite set `s`, the coordinate projection onto `s` is the partial sum of the coordinate
-expansion over `s`. -/
+/-- For a finite set {lean}`s`, the coordinate projection onto {lean}`s` is the partial sum of the
+coordinate expansion over {lean}`s`. -/
 theorem indicatorCLM_finset_apply [DecidableEq I] (s : Finset I) (f : C₀(I, β)) :
     indicatorCLM R (s : Set I) f = ∑ i ∈ s, single i (f i) := by
   ext j
   simp [Set.indicator_apply]
 
-/-- The coordinate projection of `C₀(I, β)` onto a finite set of indices has finite rank when `β`
-is a finitely generated module, for instance on `C₀(I, R)`: its range lies in the span of the
-coordinate vectors at these indices with values in a finite generating set of `β`. -/
+/-- The coordinate projection of $`C_0(I, \beta)` onto a finite set of indices has finite rank when
+{lean}`β` is a finitely generated module, for instance on $`C_0(I, R)`: its range lies in the span
+of the coordinate vectors at these indices with values in a finite generating set of {lean}`β`. -/
 theorem isFiniteRank_indicatorCLM [Module.Finite R β] (s : Finset I) :
     ((indicatorCLM R (s : Set I) : C₀(I, β) →L[R] C₀(I, β)) :
       C₀(I, β) →ₗ[R] C₀(I, β)).IsFiniteRank := by
@@ -444,7 +456,7 @@ theorem nnnorm_sum_single [DecidableEq I] (s : Finset I) (b : I → β) :
   · rw [← NNReal.coe_le_coe, coe_nnNorm, coe_nnNorm]
     simpa [sum_single_apply, hi] using norm_coe_le_norm (∑ i ∈ s, single i (b i)) i
 
-/-- Signed sums of distinct coordinate vectors of `C₀(I, R)` have norm at most one. -/
+/-- Signed sums of distinct coordinate vectors of $`C_0(I, R)` have norm at most one. -/
 theorem norm_sum_units_smul_single_le_one {R : Type*} [SeminormedRing R] [NormOneClass R]
     [DecidableEq I] (s : Finset I) (ε : s → ℤˣ) :
     ‖∑ i : s, ε i • (single (i : I) (1 : R) : C₀(I, R))‖ ≤ 1 := by
@@ -454,7 +466,8 @@ theorem norm_sum_units_smul_single_le_one {R : Type*} [SeminormedRing R] [NormOn
     ← coe_nnNorm, nnnorm_sum_single, NNReal.coe_le_one]
   exact Finset.sup_le fun j _ ↦ by simp only [nnNorm_units_zsmul, nnNorm_one, le_refl]
 
-/-- A family vanishing outside a finite set `s` has `nnNorm` equal to the maximum over `s`. -/
+/-- A family vanishing outside a finite set {lean}`s` has {name}`nnNorm` equal to the maximum over
+{lean}`s`. -/
 theorem nnnorm_eq_sup_of_forall_eq_zero {s : Finset I} {f : C₀(I, β)}
     (hf : ∀ i ∉ s, f i = 0) :
     ‖f‖₊ = s.sup fun i ↦ ‖f i‖₊ := by
@@ -463,15 +476,17 @@ theorem nnnorm_eq_sup_of_forall_eq_zero {s : Finset I} {f : C₀(I, β)}
     indicatorCLM_eq_self fun i hi ↦ hf i (Finset.mem_coe.not.1 hi)
   conv_lhs => rw [← h, indicatorCLM_finset_apply, nnnorm_sum_single]
 
-/-- A family vanishing outside a finite set `s` has norm equal to the maximum of its norms on `s`.
+/-- A family vanishing outside a finite set {lean}`s` has norm equal to the maximum of its norms on
+{lean}`s`.
 -/
 theorem norm_eq_sup_of_forall_eq_zero {s : Finset I} {f : C₀(I, β)}
     (hf : ∀ i ∉ s, f i = 0) :
     ‖f‖ = ((s.sup fun i ↦ ‖f i‖₊ : NNReal) : ℝ) :=
   congrArg NNReal.toReal (nnnorm_eq_sup_of_forall_eq_zero hf)
 
-/-- **The sup norm is attained**: on a nonempty discrete index, some coordinate of `f ∈ C₀(I, β)`
-has norm `‖f‖`. This covers every nonzero `f`, whose index type is necessarily nonempty. -/
+/-- *The sup norm is attained*: on a nonempty discrete index, some coordinate of
+$`f \in C_0(I, \beta)` has norm $`\|f\|`. This covers every nonzero {lean}`f`, whose index type is
+necessarily nonempty. -/
 theorem exists_norm_coe_eq_norm [Nonempty I] (f : C₀(I, β)) : ∃ i, ‖f i‖ = ‖f‖ := by
   obtain ⟨i, hi⟩ := f.tendsto_cofinite.exists_forall_norm_le
   exact ⟨i, le_antisymm (norm_coe_le_norm f i) ((norm_le (norm_nonneg _)).2 hi)⟩
@@ -480,22 +495,22 @@ section
 
 variable [DecidableEq I]
 
-/-- **Coordinate expansion**: every `f ∈ C₀(I, β)` is the unconditional sum of its coordinate
-vectors `single i (f i)`. -/
+/-- *Coordinate expansion*: every $`f \in C_0(I, \beta)` is the unconditional sum of its coordinate
+vectors $`\operatorname{single}(i, f(i))`. -/
 theorem hasSum_single (f : C₀(I, β)) : HasSum (fun i ↦ single i (f i)) f := by
   simpa only [HasSum, SummationFilter.unconditional_filter, indicatorCLM_finset_apply] using
     tendsto_indicatorCLM ℕ (s := fun s : Finset I ↦ (s : Set I))
       eventually_finset_mem_atTop f
 
-/-- Every continuous linear map out of `C₀(I, β)` is given by the series of its coordinate maps
-`φ ∘ singleCLM R i`. -/
+/-- Every continuous linear map out of $`C_0(I, \beta)` is given by the series of its coordinate
+maps $`\varphi \circ \operatorname{singleCLM}(R, i)`. -/
 theorem hasSum_comp_singleCLM {R M : Type*} [Semiring R] [Module R β] [ContinuousConstSMul R β]
     [AddCommMonoid M] [TopologicalSpace M] [Module R M]
     (φ : C₀(I, β) →L[R] M) (f : C₀(I, β)) :
     HasSum (fun i ↦ φ.comp (singleCLM R i) (f i)) (φ f) := by
   simpa using (hasSum_single f).mapL φ
 
-/-- Continuous linear maps out of `C₀(I, β)` agreeing on all coordinate vectors are equal. -/
+/-- Continuous linear maps out of $`C_0(I, \beta)` agreeing on all coordinate vectors are equal. -/
 theorem continuousLinearMap_ext {R M : Type*} [Semiring R] [Module R β] [ContinuousConstSMul R β]
     [AddCommMonoid M] [Module R M] [TopologicalSpace M] [T2Space M]
     {φ ψ : C₀(I, β) →L[R] M} (h : ∀ i b, φ (single i b) = ψ (single i b)) : φ = ψ := by
@@ -504,7 +519,7 @@ theorem continuousLinearMap_ext {R M : Type*} [Semiring R] [Module R β] [Contin
 
 end
 
-/-- **Finite-support density**: the finitely supported families are dense in `C₀(I, β)`. -/
+/-- *Finite-support density*: the finitely supported families are dense in $`C_0(I, \beta)`. -/
 theorem dense_setOf_finite_support : Dense {f : C₀(I, β) | (Function.support f).Finite} := by
   classical
   exact fun f ↦ mem_closure_of_tendsto (hasSum_single f) <| Eventually.of_forall fun s ↦
@@ -518,7 +533,7 @@ open scoped BoundedContinuousFunction
 
 open Set in
 /-- On a discrete source, the uniform closure of the finitely supported bounded continuous
-functions is the image of the functions vanishing at infinity under `toBCF`. -/
+functions is the image of the functions vanishing at infinity under {name}`toBCF`. -/
 theorem closure_setOf_hasFiniteSupport_eq_range_toBCF [PseudoMetricSpace β] [Zero β] :
     closure {g : I →ᵇ β | Function.HasFiniteSupport g} =
       range (toBCF : C₀(I, β) → I →ᵇ β) := by
@@ -529,9 +544,9 @@ theorem closure_setOf_hasFiniteSupport_eq_range_toBCF [PseudoMetricSpace β] [Ze
   rintro ⟨g, rfl⟩
   exact g.tendsto_cofinite
 
-/-- On an infinite index type, the coordinate vectors `single i b` with a fixed nonzero value `b`
-do not tend to zero in norm along the cofinite filter. In particular the unit coordinate vectors
-of `c₀` are not norm null. -/
+/-- On an infinite index type, the coordinate vectors {lean}`fun i : I ↦ single i b` with a fixed
+nonzero value {lean}`b` do not tend to zero in norm along the cofinite filter. In particular the
+unit coordinate vectors of $`c_0` are not norm null. -/
 theorem not_tendsto_single_cofinite [NormedAddCommGroup β] [DecidableEq I] [Infinite I] {b : β}
     (hb : b ≠ 0) : ¬ Tendsto (fun i : I ↦ single i b) cofinite (𝓝 0) := fun h ↦ by
   have h1 := h.norm
@@ -539,7 +554,7 @@ theorem not_tendsto_single_cofinite [NormedAddCommGroup β] [DecidableEq I] [Inf
   exact hb (norm_eq_zero.1 (tendsto_const_nhds_iff.1 h1))
 
 variable (R : Type*) [SeminormedCommRing R] in
-/-- The coordinate functionals of `C₀(I, R)` tend to zero in the weak-star topology along the
+/-- The coordinate functionals of $`C_0(I, R)` tend to zero in the weak-star topology along the
 cofinite filter. -/
 theorem tendsto_toWeakDual_evalCLM_cofinite :
     Tendsto (fun i : I ↦ StrongDual.toWeakDual (evalCLM R i : StrongDual R C₀(I, R))) cofinite
@@ -550,7 +565,7 @@ theorem tendsto_toWeakDual_evalCLM_cofinite :
     exact this
 
 /-- Over a nontrivially normed field and a nontrivial normed space, evaluation at a point of a
-discrete index has operator norm `1`. -/
+discrete index has operator norm $`1`. -/
 @[simp]
 theorem opNorm_evalCLM {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [Nontrivial E] (i : I) :
@@ -567,19 +582,20 @@ section Ring
 
 variable {R : Type*} [SeminormedRing R] [DecidableEq I]
 
-/-- **Coordinate expansion in the unit vectors**: every `f ∈ C₀(I, R)` is the unconditional sum
-`∑ i, f i • single i 1`. -/
+/-- *Coordinate expansion in the unit vectors*: every $`f \in C_0(I, R)` is the unconditional sum
+$`\sum_i f(i) \cdot \operatorname{single}(i, 1)`. -/
 theorem hasSum_smul_single_one (f : C₀(I, R)) : HasSum (fun i ↦ f i • single i (1 : R)) f := by
   simpa only [smul_single_one] using hasSum_single f
 
-/-- The unit vectors `single i 1` span a dense submodule of `C₀(I, R)`. -/
+/-- The unit vectors $`\operatorname{single}(i, 1)` span a dense submodule of $`C_0(I, R)`. -/
 theorem dense_span_single_one :
     Dense (Submodule.span R (Set.range fun i : I ↦ single i (1 : R)) : Set C₀(I, R)) :=
   fun f ↦ mem_closure_of_tendsto (hasSum_smul_single_one f) <| Eventually.of_forall fun _ ↦
     Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
-/-- For a finite set `S` of indices, the span of the unit vectors `single i 1` with `i ∈ S`
-consists of the elements of `C₀(I, R)` vanishing off `S`. -/
+/-- For a finite set {lean}`S` of indices, the span of the unit vectors
+$`\operatorname{single}(i, 1)` with $`i \in S` consists of the elements of $`C_0(I, R)` vanishing
+off {lean}`S`. -/
 theorem mem_span_image_single_one_iff {S : Set I} (hS : S.Finite) {f : C₀(I, R)} :
     f ∈ Submodule.span R ((fun i ↦ single i (1 : R)) '' S) ↔ ∀ i ∉ S, f i = 0 := by
   refine ⟨fun hf i hi ↦ ?_, fun hf ↦ ?_⟩
@@ -600,7 +616,7 @@ theorem mem_span_image_single_one_iff {S : Set I} (hS : S.Finite) {f : C₀(I, R
     exact Submodule.sum_mem _ fun i hi ↦ Submodule.smul_mem _ _
       (Submodule.subset_span ⟨i, hS.mem_toFinset.1 hi, rfl⟩)
 
-/-- The unit vectors `single i 1` of `C₀(I, R)` are linearly independent. -/
+/-- The unit vectors $`\operatorname{single}(i, 1)` of $`C_0(I, R)` are linearly independent. -/
 theorem linearIndependent_single_one : LinearIndependent R fun i : I ↦ single i (1 : R) := by
   let f : C₀(I, R) →ₗ[R] I → R := {
     toFun := (⇑)
@@ -608,8 +624,8 @@ theorem linearIndependent_single_one : LinearIndependent R fun i : I ↦ single 
     map_smul' := FunLike.coe_smul }
   exact .of_comp f (by simpa [f, Function.comp_def] using Pi.linearIndependent_single_one I R)
 
-/-- Over a ring with the strong rank condition, a finitely generated submodule of `C₀(I, R)`
-contains only finitely many of the unit vectors `single i 1`. -/
+/-- Over a ring with the strong rank condition, a finitely generated submodule of $`C_0(I, R)`
+contains only finitely many of the unit vectors $`\operatorname{single}(i, 1)`. -/
 theorem finite_setOf_single_one_mem [StrongRankCondition R] {Q : Submodule R C₀(I, R)}
     (hQ : Q.FG) : {i | single i (1 : R) ∈ Q}.Finite := by
   obtain ⟨s, rfl⟩ := hQ
@@ -618,8 +634,8 @@ theorem finite_setOf_single_one_mem [StrongRankCondition R] {Q : Submodule R C�
       fun i : {i | single i (1 : R) ∈ Submodule.span R s} ↦ i.property
   exact Set.toFinite _
 
-/-- Continuous linear maps out of `C₀(I, R)` agreeing on the unit vectors `single i 1` are
-equal. -/
+/-- Continuous linear maps out of $`C_0(I, R)` agreeing on the unit vectors
+$`\operatorname{single}(i, 1)` are equal. -/
 theorem continuousLinearMap_ext_single_one {M : Type*} [AddCommMonoid M] [Module R M]
     [TopologicalSpace M] [T2Space M] {φ ψ : C₀(I, R) →L[R] M}
     (h : ∀ i, φ (single i 1) = ψ (single i 1)) : φ = ψ :=
@@ -654,9 +670,8 @@ theorem compLeft_single [DecidableEq I] (u : E →L[R] F) (hu : ∃ C, ∀ x, �
   by_cases h : j = i <;> simp [h]
 
 variable (R E) in
-/-- **Disjoint sums of index types.** Restriction to the two summands identifies
-`C₀(I ⊕ J, E)` isometrically with the product `C₀(I, E) × C₀(J, E)`, which carries the max
-norm. -/
+/-- *Disjoint sums of index types.* Restriction to the two summands identifies $`C_0(I \oplus J, E)`
+isometrically with the product $`C_0(I, E) \times C_0(J, E)`, which carries the max norm. -/
 def sumEquiv : C₀(I ⊕ J, E) ≃ₗᵢ[R] C₀(I, E) × C₀(J, E) where
   toFun f :=
     (mkOfDiscrete (f ∘ Sum.inl) (f.tendsto_cofinite.comp Sum.inl_injective.tendsto_cofinite),
@@ -678,15 +693,17 @@ def sumEquiv : C₀(I ⊕ J, E) ≃ₗᵢ[R] C₀(I, E) × C₀(J, E) where
       · exact le_max_of_le_left (norm_coe_le_norm (mkOfDiscrete (f ∘ Sum.inl) hl) i)
       · exact le_max_of_le_right (norm_coe_le_norm (mkOfDiscrete (f ∘ Sum.inr) hr) j)
 
-/-- The first component of `sumEquiv R E f` is the restriction of `f` to the left summand. -/
+/-- The first component of {lean}`sumEquiv R E f` is the restriction of {lean}`f` to the left
+summand. -/
 @[simp]
 theorem coe_sumEquiv_fst (f : C₀(I ⊕ J, E)) : ⇑(sumEquiv R E f).1 = f ∘ Sum.inl := (rfl)
 
-/-- The second component of `sumEquiv R E f` is the restriction of `f` to the right summand. -/
+/-- The second component of {lean}`sumEquiv R E f` is the restriction of {lean}`f` to the right
+summand. -/
 @[simp]
 theorem coe_sumEquiv_snd (f : C₀(I ⊕ J, E)) : ⇑(sumEquiv R E f).2 = f ∘ Sum.inr := (rfl)
 
-/-- The inverse of `sumEquiv` glues the two components. -/
+/-- The inverse of {name}`sumEquiv` glues the two components. -/
 @[simp]
 theorem coe_sumEquiv_symm (g : C₀(I, E) × C₀(J, E)) :
     ⇑((sumEquiv R E).symm g) = Sum.elim g.1 g.2 := (rfl)
@@ -715,8 +732,8 @@ theorem sumEquiv_compLeft (u : E →L[R] F) (hu : ∃ C, ∀ x, ‖u x‖ ≤ C 
   ext <;> simp
 
 variable (R E) in
-/-- **Finite blocks.** For a finite index type `I`, every family `I → E` vanishes at infinity,
-and `C₀(I, E)` is isometric to the finite product `I → E` with its sup norm. -/
+/-- *Finite blocks.* For a finite index type {lean}`I`, every family $`I \to E` vanishes at
+infinity, and $`C_0(I, E)` is isometric to the finite product $`I \to E` with its sup norm. -/
 def equivFunOnFintype [Fintype I] : C₀(I, E) ≃ₗᵢ[R] (I → E) where
   toFun f := f
   invFun g := mkOfDiscrete g (by rw [cofinite_eq_bot]; exact tendsto_bot)
@@ -727,17 +744,17 @@ def equivFunOnFintype [Fintype I] : C₀(I, E) ≃ₗᵢ[R] (I → E) where
   norm_map' f := le_antisymm ((pi_norm_le_iff_of_nonneg (norm_nonneg f)).2 (norm_coe_le_norm f))
     ((norm_le (norm_nonneg _)).2 fun i ↦ norm_le_pi_norm (⇑f) i)
 
-/-- `equivFunOnFintype R E f` is the underlying family of `f`. -/
+/-- {lean}`equivFunOnFintype R E f` is the underlying family of {lean}`f`. -/
 @[simp]
 theorem equivFunOnFintype_apply [Fintype I] (f : C₀(I, E)) : equivFunOnFintype R E f = ⇑f := (rfl)
 
-/-- The inverse of `equivFunOnFintype` has underlying family `g`. -/
+/-- The inverse of {name}`equivFunOnFintype` has underlying family {lean}`g`. -/
 @[simp]
 theorem coe_equivFunOnFintype_symm [Fintype I] (g : I → E) :
     ⇑((equivFunOnFintype R E).symm g) = g := (rfl)
 
-/-- The identification of `C₀(I, E)` with `I → E` for finite `I` commutes with the coordinatewise
-action of a bounded coefficient map. -/
+/-- The identification of $`C_0(I, E)` with $`I \to E` for finite {lean}`I` commutes with the
+coordinatewise action of a bounded coefficient map. -/
 theorem equivFunOnFintype_compLeft [Fintype I] (u : E →L[R] F)
     (hu : ∃ C, ∀ x, ‖u x‖ ≤ C * ‖x‖) (f : C₀(I, E)) :
     equivFunOnFintype R F (compLeft u hu f) = u ∘ equivFunOnFintype R E f := by

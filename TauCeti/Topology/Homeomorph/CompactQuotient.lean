@@ -8,17 +8,20 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identifying the image of a compact set by its fibres
 
-Let `π : X → Y` be continuous on a compact set `S ⊆ X` with Hausdorff image `π '' S` (for
-instance when `Y` is Hausdorff). To identify the image `π '' S` with a model space `T`, it
-suffices to give a continuous surjection `S → T` onto a Hausdorff space with the same fibres as
-`π`. The map `S → π '' S` is a quotient map, since `S` is compact, so `f` descends to a
-continuous bijection `π '' S → T` from a compact space to a Hausdorff one. The same compactness
-argument makes a continuous injection on a compact set a homeomorphism onto its Hausdorff image,
-`IsCompact.imageHomeomorph`.
+Let $`\pi : X \to Y` be continuous on a compact set $`S \subseteq X` with Hausdorff image
+$`\pi '' S` (for instance when $`Y` is Hausdorff). To identify the image $`\pi '' S` with a model
+space $`T`, it suffices to give a continuous surjection $`S \to T` onto a Hausdorff space with the
+same fibres as $`\pi`. The map $`S \to \pi '' S` is a quotient map, since $`S` is compact, so $`f`
+descends to a continuous bijection $`\pi '' S \to T` from a compact space to a Hausdorff one. The
+same compactness argument makes a continuous injection on a compact set a homeomorphism onto its
+Hausdorff image, {forward}`IsCompact.imageHomeomorph`.
 -/
 
 public section
@@ -27,10 +30,11 @@ open Set Function
 
 namespace TauCeti
 
-/-- **Compact images by fibres.** Let `π : X → Y` be continuous on a compact set `S ⊆ X`, with
-Hausdorff image `π '' S` (for instance when `Y` is Hausdorff). If `f : S → T` is a continuous
-surjection onto a Hausdorff space whose fibres are the fibres of `π` on `S`, then the image `π '' S`
-is homeomorphic to `T`, by a homeomorphism sending `π x` to `f x`. -/
+/-- *Compact images by fibres.* Let $`\pi : X \to Y` be continuous on a compact set
+$`S \subseteq X`, with Hausdorff image $`\pi '' S` (for instance when {lean}`Y` is Hausdorff). If
+$`f : S \to T` is a continuous surjection onto a Hausdorff space whose fibres are the fibres of
+{lean}`π` on {lean}`S`, then the image $`\pi '' S` is homeomorphic to {lean}`T`, by a homeomorphism
+sending $`\pi x` to $`f(x)`. -/
 theorem exists_homeomorph_image_of_forall_eq_iff {X Y T : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace T] {π : X → Y} {S : Set X} [T2Space (π '' S)]
     [T2Space T] (hπ : ContinuousOn π S) (hS : IsCompact S) (f : S → T) (hf : Continuous f)
@@ -67,7 +71,7 @@ end TauCeti
 namespace IsCompact
 
 /-- A continuous injection defined on a compact set is a homeomorphism onto its image, when the
-image is Hausdorff. This is the set-level form of `Continuous.homeoOfEquivCompactToT2`. -/
+image is Hausdorff. This is the set-level form of {name}`Continuous.homeoOfEquivCompactToT2`. -/
 noncomputable def imageHomeomorph {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {C : Set X} (hC : IsCompact C) {g : X → Y} (hg : ContinuousOn g C)
     (hgi : InjOn g C) [T2Space (g '' C)] : C ≃ₜ g '' C :=
@@ -78,15 +82,16 @@ noncomputable def imageHomeomorph {X Y : Type*} [TopologicalSpace X]
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {C : Set X} (hC : IsCompact C)
   {g : X → Y} (hg : ContinuousOn g C) (hgi : InjOn g C) [T2Space (g '' C)]
 
-/-- The homeomorphism `IsCompact.imageHomeomorph` sends a point `x` of `C` to `g x`. -/
+/-- The homeomorphism {name}`IsCompact.imageHomeomorph` sends a point {lean}`x` of {lean}`C` to
+{lean}`g x`. -/
 @[simp]
 theorem imageHomeomorph_apply (x : C) :
     hC.imageHomeomorph hg hgi x = ⟨g x, mem_image_of_mem g x.property⟩ := by
   unfold imageHomeomorph
   rfl
 
-/-- The inverse of `IsCompact.imageHomeomorph` is a section of `g`: applying `g` to the inverse
-image of `y` gives back `y`. -/
+/-- The inverse of {name}`IsCompact.imageHomeomorph` is a section of {lean}`g`: applying {lean}`g`
+to the inverse image of {lean}`y` gives back {lean}`y`. -/
 theorem apply_imageHomeomorph_symm (y : g '' C) :
     g ((hC.imageHomeomorph hg hgi).symm y) = y := by
   have h := hC.imageHomeomorph_apply hg hgi ((hC.imageHomeomorph hg hgi).symm y)

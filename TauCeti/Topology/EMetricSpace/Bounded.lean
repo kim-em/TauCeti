@@ -8,16 +8,20 @@ module
 public import Mathlib.Topology.EMetricSpace.Diam
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extended diameters of bounded families and compact sets
 
-A family at distance at most `R ≠ ⊤` from a point has range of finite diameter.
+A family at distance at most $`R \ne \top` from a point has range of finite diameter.
 
 ## Main results
 
-* `TauCeti.ediam_range_ne_top_of_edist_le`: the range of such a family has finite diameter.
-* `IsCompact.exists_mem_ediam_eq_edist`: a nonempty compact set attains its extended diameter.
+* {forward}`TauCeti.ediam_range_ne_top_of_edist_le`: the range of such a family has finite diameter.
+* {forward}`IsCompact.exists_mem_ediam_eq_edist`: a nonempty compact set attains its extended
+  diameter.
 -/
 
 public section
@@ -29,7 +33,7 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoEMetricSpace X] {x : X}
 
-/-- A family at distance at most `R ≠ ⊤` from a point has range of finite diameter. -/
+/-- A family at distance at most $`R \ne \top` from a point has range of finite diameter. -/
 theorem ediam_range_ne_top_of_edist_le {ι : Type*} {R : ℝ≥0∞} (hR : R ≠ ⊤) {w : ι → X}
     (hw : ∀ i, edist x (w i) ≤ R) : Metric.ediam (range w) ≠ ⊤ := by
   refine ne_top_of_le_ne_top (b := 2 * R) (by finiteness)

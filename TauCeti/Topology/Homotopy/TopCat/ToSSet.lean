@@ -8,14 +8,16 @@ module
 public import Mathlib.Topology.Homotopy.TopCat.ToSSet
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 
+set_option doc.verso true
+
 /-!
 # Evaluating singular homotopies
 
-Mathlib's `TopCat.Homotopy.toSSet` applies the singular functor to a continuous
-homotopy. Take a singular simplex of `X` and a simplex of the simplicial interval
-`Δ[1]`. The value of the singular homotopy on this pair, at a barycentric point `w`,
-is the original homotopy at the point of `X` and the time obtained by evaluating
-the two simplices at the same `w`.
+Mathlib's {name}`TopCat.Homotopy.toSSet` applies the singular functor to a continuous
+homotopy. Take a singular simplex of $`X` and a simplex of the simplicial interval
+$`\Delta[1]`. The value of the singular homotopy on this pair, at a barycentric point $`w`,
+is the original homotopy at the point of $`X` and the time obtained by evaluating
+the two simplices at the same $`w`.
 This formula makes prescribed restrictions of singular homotopies explicit.
 -/
 

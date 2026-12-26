@@ -12,61 +12,71 @@ import Mathlib.Analysis.InnerProductSpace.Orientation
 import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented Grassmannian of a real inner product space
 
-An oriented `k`-plane of a real inner product space `E` is a subspace `P` of dimension `k`
-together with an orientation of `P`. The oriented `k`-planes form the type
-`TauCeti.OrientedGrassmannian E k`, the sigma type of the planes of dimension `k` with an
-`Orientation ℝ P (Fin k)`, written as a structure. Reversing the orientation is the negation
-`p ↦ -p`, a fixed-point-free involution whose orbits are the fibres of the map
-`TauCeti.OrientedGrassmannian.plane` forgetting the orientation
-(`TauCeti.OrientedGrassmannian.eq_or_eq_neg_of_plane_eq`).
+An oriented $`k`-plane of a real inner product space $`E` is a subspace $`P` of dimension $`k`
+together with an orientation of $`P`. The oriented $`k`-planes form the type
+{forward}`TauCeti.OrientedGrassmannian` of $`E` and $`k`, the sigma type of the planes of
+dimension $`k` with an {name}`Orientation` of $`P` over $`\mathbb{R}` indexed by
+$`\operatorname{Fin}(k)`, written as a structure. Reversing the orientation is the negation
+$`p \mapsto -p`, a fixed-point-free involution whose orbits are the fibres of the map
+{forward}`TauCeti.OrientedGrassmannian.plane` forgetting the orientation
+({forward}`TauCeti.OrientedGrassmannian.eq_or_eq_neg_of_plane_eq`).
 
-A linearly independent frame `v : Fin k → E` spans the oriented plane
-`TauCeti.OrientedGrassmannian.ofLinearIndependent v`: its span, oriented by the basis `v`. On the
-Stiefel manifold `TauCeti.stiefel E k` of orthonormal frames this gives
-`TauCeti.OrientedGrassmannian.ofStiefel`, which is onto in positive degree. Two orthonormal frames
-span the same oriented plane exactly when they have the same wedge `v₁ ∧ ⋯ ∧ v_k`, that is exactly
-when they differ by a special orthogonal change of frame
-(`TauCeti.OrientedGrassmannian.ofStiefel_eq_ofStiefel_iff`). The oriented Grassmannian carries the
-quotient topology of `ofStiefel`, so in positive degree it is the orbit space of the orthonormal
-frames under the right action of `SO(k)`; it is compact when `E` is finite-dimensional, and
-reversing orientation is continuous. Degree zero is excluded from the statements that need a frame
-of every oriented plane: the zero plane carries two orientations, while the only orthonormal
-frame, the empty one, spans it with its canonical orientation.
+A linearly independent frame $`v \colon \operatorname{Fin}(k) \to E` spans the oriented plane
+{forward}`TauCeti.OrientedGrassmannian.ofLinearIndependent` of $`v`: its span, oriented by the
+basis $`v`. On the Stiefel manifold {name}`TauCeti.stiefel` of $`E` and $`k` of orthonormal
+frames this gives
+{forward}`TauCeti.OrientedGrassmannian.ofStiefel`, which is onto in positive degree. Two orthonormal
+frames span the same oriented plane exactly when they have the same wedge
+$`v_1 \land \cdots \land v_k`, that is exactly when they differ by a special orthogonal change of
+frame ({forward}`TauCeti.OrientedGrassmannian.ofStiefel_eq_ofStiefel_iff`). The oriented
+Grassmannian carries the quotient topology of
+{forward (full := TauCeti.OrientedGrassmannian.ofStiefel)}`ofStiefel`, so in positive degree it is
+the orbit space of the orthonormal frames under the right action of $`\operatorname{SO}(k)`; it is
+compact when $`E` is finite-dimensional, and reversing orientation is continuous. Degree zero is
+excluded from the statements that need a frame of every oriented plane: the zero plane carries two
+orientations, while the only orthonormal frame, the empty one, spans it with its canonical
+orientation.
 
 ## Main definitions
 
-* `TauCeti.OrientedGrassmannian E k`: the oriented `k`-planes of `E`.
-* `TauCeti.OrientedGrassmannian.ofLinearIndependent`: the oriented span of an independent frame.
-* `TauCeti.OrientedGrassmannian.ofStiefel`: the oriented span of an orthonormal frame.
+* {forward}`TauCeti.OrientedGrassmannian` of $`E` and $`k`: the oriented $`k`-planes of $`E`.
+* {forward}`TauCeti.OrientedGrassmannian.ofLinearIndependent`: the oriented span of an independent
+  frame.
+* {forward}`TauCeti.OrientedGrassmannian.ofStiefel`: the oriented span of an orthonormal frame.
 
 ## Main results
 
-* `TauCeti.OrientedGrassmannian.ofLinearIndependent_eq_ofLinearIndependent_iff_det_pos`: a frame
-  in the span of an independent frame `v` spans the same oriented plane exactly when its
-  determinant with respect to `v` is positive.
-* `TauCeti.OrientedGrassmannian.ofStiefel_eq_ofStiefel_iff`: two orthonormal frames span the same
-  oriented plane exactly when they differ by a special orthogonal change of frame, and
-  `TauCeti.OrientedGrassmannian.ofStiefel_eq_ofStiefel_iff_ιMulti_eq` exactly when they have the
-  same wedge.
-* `TauCeti.OrientedGrassmannian.ofStiefel_surjective`: in positive degree every oriented plane is
-  spanned by an orthonormal frame.
-* `TauCeti.OrientedGrassmannian.isOpen_iff`, `TauCeti.OrientedGrassmannian.isClosed_iff` and
-  `TauCeti.OrientedGrassmannian.continuous_iff`: in every degree, open and closed sets and
+* {forward}`TauCeti.OrientedGrassmannian.ofLinearIndependent_eq_ofLinearIndependent_iff_det_pos`: a
+  frame in the span of an independent frame $`v` spans the same oriented plane exactly when its
+  determinant with respect to $`v` is positive.
+* {forward}`TauCeti.OrientedGrassmannian.ofStiefel_eq_ofStiefel_iff`: two orthonormal frames span
+  the same oriented plane exactly when they differ by a special orthogonal change of frame, and
+  {forward}`TauCeti.OrientedGrassmannian.ofStiefel_eq_ofStiefel_iff_ιMulti_eq` exactly when they
+  have the same wedge.
+* {forward}`TauCeti.OrientedGrassmannian.ofStiefel_surjective`: in positive degree every oriented
+  plane is spanned by an orthonormal frame.
+* {forward}`TauCeti.OrientedGrassmannian.isOpen_iff`,
+  {forward}`TauCeti.OrientedGrassmannian.isClosed_iff` and
+  {forward}`TauCeti.OrientedGrassmannian.continuous_iff`: in every degree, open and closed sets and
   continuous maps out of the oriented Grassmannian are detected on orthonormal frames.
-* `TauCeti.OrientedGrassmannian.isQuotientMap_ofStiefel` and the `CompactSpace` instance: the
-  oriented Grassmannian is a quotient of the Stiefel manifold, compact in finite dimension.
-* `TauCeti.OrientedGrassmannian.ofStiefel_update_neg` and the `ContinuousNeg` instance: negating
-  one vector of a frame reverses the orientation of its span, and orientation reversal is
-  continuous.
+* {forward}`TauCeti.OrientedGrassmannian.isQuotientMap_ofStiefel` and the {name}`CompactSpace`
+  instance: the oriented Grassmannian is a quotient of the Stiefel manifold, compact in finite
+  dimension.
+* {forward}`TauCeti.OrientedGrassmannian.ofStiefel_update_neg` and the {name}`ContinuousNeg`
+  instance: negating one vector of a frame reverses the orientation of its span, and orientation
+  reversal is continuous.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, version 2.2, 2017, §1.2.
-* R. Harvey and H. B. Lawson, *Calibrated geometries*, Acta Math. 148 (1982), §II.3.
+* A. Hatcher, _Vector Bundles and K-Theory_, version 2.2, 2017, §1.2.
+* R. Harvey and H. B. Lawson, _Calibrated geometries_, Acta Math. 148 (1982), §II.3.
 -/
 
 public section
@@ -79,12 +89,12 @@ namespace TauCeti
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] (k : ℕ)
 
-/-- The **oriented Grassmannian** of oriented `k`-planes of a real inner product space `E`: the
-subspaces `P` of dimension `k`, each with an orientation of `P`. -/
+/-- The *oriented Grassmannian* of oriented {lean}`k`-planes of a real inner product space
+{lean}`E`: the subspaces $`P` of dimension {lean}`k`, each with an orientation of $`P`. -/
 structure OrientedGrassmannian where
-  /-- The underlying `k`-plane of an oriented plane. -/
+  /-- The underlying {lean}`k`-plane of an oriented plane. -/
   plane : Submodule ℝ E
-  /-- The underlying plane has dimension `k`. -/
+  /-- The underlying plane has dimension {lean}`k`. -/
   rank_plane : Module.rank ℝ plane = k
   /-- The orientation of an oriented plane. -/
   orientation : Orientation ℝ plane (Fin k)
@@ -96,7 +106,7 @@ variable {E k}
 instance (p : OrientedGrassmannian E k) : FiniteDimensional ℝ p.plane :=
   Module.finite_of_rank_eq_nat p.rank_plane
 
-/-- The underlying plane of an oriented `k`-plane has dimension `k`. -/
+/-- The underlying plane of an oriented {lean}`k`-plane has dimension {lean}`k`. -/
 @[simp]
 theorem finrank_plane (p : OrientedGrassmannian E k) : finrank ℝ p.plane = k :=
   finrank_eq_of_rank_eq p.rank_plane
@@ -144,7 +154,7 @@ theorem plane_neg (p : OrientedGrassmannian E k) : (-p).plane = p.plane :=
 theorem orientation_neg (p : OrientedGrassmannian E k) : (-p).orientation = -p.orientation :=
   (rfl)
 
-/-- Reversing the orientation of `(P, o)` gives `(P, -o)`. -/
+/-- Reversing the orientation of $`(P, o)` gives $`(P, -o)`. -/
 @[simp]
 theorem neg_mk (P : Submodule ℝ E) (hP : Module.rank ℝ P = k) (o : Orientation ℝ P (Fin k)) :
     -(⟨P, hP, o⟩ : OrientedGrassmannian E k) = ⟨P, hP, -o⟩ :=
@@ -172,10 +182,10 @@ theorem eq_or_eq_neg_of_plane_eq {p q : OrientedGrassmannian E k} (h : p.plane =
   rcases Orientation.eq_or_eq_neg o o' (by simp [finrank_eq_of_rank_eq hP]) with h | h <;>
     simp [h]
 
-/-! ### Oriented spans of frames -/
+/-! # Oriented spans of frames -/
 
-/-- The oriented plane spanned by a linearly independent frame `v`: the span of `v`, oriented by
-the basis `v`. -/
+/-- The oriented plane spanned by a linearly independent frame {lean}`v`: the span of {lean}`v`,
+oriented by the basis {lean}`v`. -/
 def ofLinearIndependent (v : Fin k → E) (hv : LinearIndependent ℝ v) : OrientedGrassmannian E k
     where
   plane := span ℝ (range v)
@@ -188,15 +198,15 @@ theorem plane_ofLinearIndependent (v : Fin k → E) (hv : LinearIndependent ℝ 
     (ofLinearIndependent v hv).plane = span ℝ (range v) :=
   (rfl)
 
-/-- The oriented span of an independent frame `v` is its span with the orientation of the basis
-`v`. -/
+/-- The oriented span of an independent frame {lean}`v` is its span with the orientation of the
+basis {lean}`v`. -/
 theorem ofLinearIndependent_def (v : Fin k → E) (hv : LinearIndependent ℝ v) :
     ofLinearIndependent v hv = ⟨span ℝ (range v),
       by rw [rank_eq_card_basis (Basis.span hv), Fintype.card_fin], (Basis.span hv).orientation⟩ :=
   (rfl)
 
-/-- The oriented span of the frame of a basis `c` of a `k`-plane `P` is `P` with the orientation
-of `c`. -/
+/-- The oriented span of the frame of a basis {lean}`c` of a {lean}`k`-plane {lean}`P` is {lean}`P`
+with the orientation of {lean}`c`. -/
 theorem ofLinearIndependent_eq_mk {P : Submodule ℝ E} (hP : Module.rank ℝ P = k)
     (c : Basis (Fin k) ℝ P) {v : Fin k → E} (hv : LinearIndependent ℝ v) (hcv : ∀ i, c i = v i) :
     ofLinearIndependent v hv = ⟨P, hP, c.orientation⟩ := by
@@ -211,8 +221,8 @@ theorem ofLinearIndependent_eq_mk {P : Submodule ℝ E} (hP : Module.rank ℝ P 
   refine Basis.eq_of_apply_eq fun i ↦ Subtype.ext ?_
   simp [hcv]
 
-/-- A linearly independent frame `w` in the span of an independent frame `v` is a basis of that
-span, so its oriented span is that span with the orientation of this basis. -/
+/-- A linearly independent frame {lean}`w` in the span of an independent frame {lean}`v` is a basis
+of that span, so its oriented span is that span with the orientation of this basis. -/
 private theorem exists_basis_ofLinearIndependent_eq_mk {v w : Fin k → E}
     (hv : LinearIndependent ℝ v) (hw : LinearIndependent ℝ w)
     (hwv : ∀ j, w j ∈ span ℝ (range v)) :
@@ -227,9 +237,9 @@ private theorem exists_basis_ofLinearIndependent_eq_mk {v w : Fin k → E}
   have hc : ⇑c = fun j ↦ ⟨w j, hwv j⟩ := coe_basisOfLinearIndependentOfCardEqFinrank' ..
   exact ⟨hP, c, hc, ofLinearIndependent_eq_mk hP c hw fun j ↦ by rw [hc]⟩
 
-/-- Let `v` be a linearly independent frame and `w` a linearly independent frame in the span of
-`v`. Then `w` spans the same oriented plane as `v` exactly when the determinant of `w` with
-respect to the basis `v` of that span is positive. -/
+/-- Let {lean}`v` be a linearly independent frame and {lean}`w` a linearly independent frame in the
+span of {lean}`v`. Then {lean}`w` spans the same oriented plane as {lean}`v` exactly when the
+determinant of {lean}`w` with respect to the basis {lean}`v` of that span is positive. -/
 theorem ofLinearIndependent_eq_ofLinearIndependent_iff_det_pos {v w : Fin k → E}
     (hv : LinearIndependent ℝ v) (hw : LinearIndependent ℝ w)
     (hwv : ∀ j, w j ∈ span ℝ (range v)) :
@@ -238,9 +248,9 @@ theorem ofLinearIndependent_eq_ofLinearIndependent_iff_det_pos {v w : Fin k → 
   obtain ⟨hP, c, hc, h⟩ := exists_basis_ofLinearIndependent_eq_mk hv hw hwv
   rw [h, ofLinearIndependent_def, mk_eq_mk_iff, eq_comm, Basis.orientation_eq_iff_det_pos, hc]
 
-/-- Let `v` be a linearly independent frame and `w` a linearly independent frame in the span of
-`v`. Then `w` spans the oppositely oriented plane exactly when the determinant of `w` with respect
-to the basis `v` of that span is negative. -/
+/-- Let {lean}`v` be a linearly independent frame and {lean}`w` a linearly independent frame in the
+span of {lean}`v`. Then {lean}`w` spans the oppositely oriented plane exactly when the determinant
+of {lean}`w` with respect to the basis {lean}`v` of that span is negative. -/
 theorem ofLinearIndependent_eq_neg_iff_det_neg {v w : Fin k → E}
     (hv : LinearIndependent ℝ v) (hw : LinearIndependent ℝ w)
     (hwv : ∀ j, w j ∈ span ℝ (range v)) :
@@ -269,7 +279,7 @@ theorem ofStiefel_def (v : stiefel E k) :
   (rfl)
 
 /-- Two orthonormal frames span the same oriented plane exactly when they have the same wedge
-`v₁ ∧ ⋯ ∧ v_k`. -/
+$`v_1 \land \cdots \land v_k`. -/
 theorem ofStiefel_eq_ofStiefel_iff_ιMulti_eq {v w : stiefel E k} :
     ofStiefel w = ofStiefel v ↔
       exteriorPower.ιMulti ℝ k (w : Fin k → E) = exteriorPower.ιMulti ℝ k (v : Fin k → E) := by
@@ -320,7 +330,7 @@ theorem ofStiefel_eq_ofStiefel_iff_ιMulti_eq {v w : stiefel E k} :
     norm_num at h1
 
 /-- Two orthonormal frames span the same oriented plane exactly when they differ by a special
-orthogonal change of frame `wⱼ = ∑ i, A j i • vᵢ`, `A ∈ SO(k)`. -/
+orthogonal change of frame $`w_j = \sum_i A_{ji} v_i`, $`A \in \operatorname{SO}(k)`. -/
 theorem ofStiefel_eq_ofStiefel_iff {v w : stiefel E k} :
     ofStiefel w = ofStiefel v ↔ ∃ A ∈ Matrix.specialOrthogonalGroup (Fin k) ℝ,
       (w : Fin k → E) = fun j ↦ ∑ i, A j i • (v : Fin k → E) i := by
@@ -363,7 +373,7 @@ theorem ofStiefel_surjective [NeZero k] :
   rw [ofStiefel_def, ofLinearIndependent_eq_mk p.rank_plane b.toBasis _ fun i ↦ by simp]
   simp only [b, OrthonormalBasis.orientation_adjustToOrientation]
 
-/-! ### Topology -/
+/-! # Topology -/
 
 /-- The oriented Grassmannian carries the quotient topology of the oriented span of orthonormal
 frames. -/
@@ -411,8 +421,8 @@ instance : ContinuousNeg (OrientedGrassmannian E k) where
           ((continuous_apply _).comp continuous_subtypeVal).neg) _)
 
 /-- In positive degree the oriented span of orthonormal frames is a quotient map, so the oriented
-Grassmannian is the orbit space of the orthonormal frames under `SO(k)`
-(`TauCeti.OrientedGrassmannian.ofStiefel_eq_ofStiefel_iff`). -/
+Grassmannian is the orbit space of the orthonormal frames under $`\operatorname{SO}(k)`
+({name}`TauCeti.OrientedGrassmannian.ofStiefel_eq_ofStiefel_iff`). -/
 theorem isQuotientMap_ofStiefel [NeZero k] :
     Topology.IsQuotientMap (ofStiefel : stiefel E k → OrientedGrassmannian E k) :=
   ⟨⟨rfl⟩, ofStiefel_surjective⟩

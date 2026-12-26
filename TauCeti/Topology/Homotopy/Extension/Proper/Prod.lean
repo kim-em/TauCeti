@@ -11,60 +11,67 @@ public import TauCeti.Topology.Homotopy.Extension.Proper.Basic
 import TauCeti.Topology.Homotopy.Proper
 import TauCeti.Topology.Homotopy.Trans
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper NDR pairs, products of proper cofibrations, and proper retracing
 
-In the ordinary theory (`TauCeti.nonempty_ndrPair_iff`), closed subsets with the homotopy extension
-property are characterized by Strøm's NDR data `(u, H)`. Adding properness of the deformation
-`H : I × X → X` gives the exact counterpart in the proper category:
+In the ordinary theory ({name}`TauCeti.nonempty_ndrPair_iff`), closed subsets with the homotopy
+extension property are characterized by Strøm's NDR data $`(u, H)`. Adding properness of the
+deformation $`H : I \times X \to X` gives the exact counterpart in the proper category:
 
-* if `r : I × X → I × X` is a proper retraction onto `{0} × X ∪ I × A`, then the deformation
-  `(t, x) ↦ (r (t, x)).2` of `TauCeti.NDRPair.ofRetraction` is proper
-  (`TauCeti.NDRPair.isProperMap_ofRetraction_deformation`);
-* conversely, if `N : NDRPair A` has proper deformation `N.deformation`, then the cylinder
-  deformation `N.cylinderDeformation : I × (I × X) → I × X` is proper
-  (`TauCeti.NDRPair.isProperMap_cylinderDeformation`), hence `A` has the proper homotopy extension
-  property (`TauCeti.NDRPair.hasProperHomotopyExtensionProperty`);
-* if `N : NDRPair A` and `M : NDRPair B` both have proper deformations, then so does their product
-  `N.prod M` (`TauCeti.NDRPair.isProperMap_prod_deformation`).
+* if $`r : I \times X \to I \times X` is a proper retraction onto $`\{0\} \times X \cup I \times A`,
+  then the deformation $`(t, x) \mapsto \operatorname{pr}_2(r(t, x))` of
+  {name}`TauCeti.NDRPair.ofRetraction` is proper
+  ({forward}`TauCeti.NDRPair.isProperMap_ofRetraction_deformation`);
+* conversely, if $`N` a {name}`TauCeti.NDRPair` on $`A` has proper deformation
+  {name}`TauCeti.NDRPair.deformation` of $`N`, then the cylinder deformation
+  {name}`TauCeti.NDRPair.cylinderDeformation` of $`N`, a map $`I \times (I \times X) \to I \times X`
+  is proper ({forward}`TauCeti.NDRPair.isProperMap_cylinderDeformation`), hence $`A` has the proper
+  homotopy extension property ({forward}`TauCeti.NDRPair.hasProperHomotopyExtensionProperty`);
+* if $`N` a {name}`TauCeti.NDRPair` on $`A` and $`M` a {name}`TauCeti.NDRPair` on $`B` both have
+  proper deformations, then so does their product {name}`TauCeti.NDRPair.prod` of $`N` and $`M`
+  ({forward}`TauCeti.NDRPair.isProperMap_prod_deformation`).
 
-This yields **Strøm's product theorem for closed proper cofibrations**
-(`TauCeti.HasProperHomotopyExtensionProperty.prod_univ_union_univ_prod`) on arbitrary topological
-spaces with no local compactness or separation assumptions on `X` or `Y`. Specializing the first
-factor to `{0, 1} ⊆ I` gives the proper homotopy extension property for
-`{0, 1} × X ∪ I × A ⊆ I × X`
-(`TauCeti.HasProperHomotopyExtensionProperty.zero_one_prod_univ_union_univ_prod`), which upgrades
-any proper homotopy `F` concatenated with a proper homotopy `G` that retraces `F` on `A` to a
-proper homotopy *relative* to `A`
-(`TauCeti.HasProperHomotopyExtensionProperty.exists_homotopyRel_isProperMap_of_retracing`).
+This yields *Strøm's product theorem for closed proper cofibrations*
+({forward}`TauCeti.HasProperHomotopyExtensionProperty.prod_univ_union_univ_prod`) on arbitrary
+topological spaces with no local compactness or separation assumptions on $`X` or $`Y`. Specializing
+the first factor to $`\{0, 1\} \subseteq I` gives the proper homotopy extension property for
+$`\{0, 1\} \times X \cup I \times A \subseteq I \times X`
+({forward}`TauCeti.HasProperHomotopyExtensionProperty.zero_one_prod_univ_union_univ_prod`), which
+upgrades any proper homotopy $`F` concatenated with a proper homotopy $`G` that retraces $`F` on
+$`A` to a proper homotopy _relative_ to $`A`
+({forward}`TauCeti.HasProperHomotopyExtensionProperty.exists_homotopyRel_isProperMap_of_retracing`).
 
 ## Main declarations
 
-* `TauCeti.NDRPair.isProperMap_cylinderDeformation`,
-  `TauCeti.NDRPair.hasProperHomotopyExtensionProperty`,
-  `TauCeti.exists_ndrPair_isProperMap_iff`: **Strøm's characterization of closed proper
-  cofibrations** by NDR pairs with proper deformation.
-* `TauCeti.NDRPair.isProperMap_prod_deformation`,
-  `TauCeti.HasProperHomotopyExtensionProperty.prod_univ_union_univ_prod`: **Strøm's product
-  theorem** for closed proper cofibrations, together with
-  `TauCeti.HasProperHomotopyExtensionProperty.univ_prod`.
-* `TauCeti.hasProperHomotopyExtensionProperty_cubeBoundary`,
-  `TauCeti.hasProperHomotopyExtensionProperty_singleton_unitInterval`,
-  `TauCeti.hasProperHomotopyExtensionProperty_zero_one`, and
-  `TauCeti.HasProperHomotopyExtensionProperty.zero_one_prod_univ_union_univ_prod`: cube boundaries,
-  singletons in `I`, and cylinder ends-and-wall subspaces have the proper homotopy extension
-  property.
-* `TauCeti.HasProperHomotopyExtensionProperty.exists_homotopyRel_isProperMap_of_retracing`:
-  **proper retracing**, turning a proper concatenation `F.trans G` that retraces itself on a closed
-  proper cofibration `A` into a proper homotopy relative to `A`.
+* {forward}`TauCeti.NDRPair.isProperMap_cylinderDeformation`,
+  {forward}`TauCeti.NDRPair.hasProperHomotopyExtensionProperty`,
+  {forward}`TauCeti.exists_ndrPair_isProperMap_iff`: *Strøm's characterization of closed proper
+  cofibrations* by NDR pairs with proper deformation.
+* {forward}`TauCeti.NDRPair.isProperMap_prod_deformation`,
+  {forward}`TauCeti.HasProperHomotopyExtensionProperty.prod_univ_union_univ_prod`: *Strøm's product
+  theorem* for closed proper cofibrations, together with
+  {forward}`TauCeti.HasProperHomotopyExtensionProperty.univ_prod`.
+* {forward}`TauCeti.hasProperHomotopyExtensionProperty_cubeBoundary`,
+  {forward}`TauCeti.hasProperHomotopyExtensionProperty_singleton_unitInterval`,
+  {forward}`TauCeti.hasProperHomotopyExtensionProperty_zero_one`, and
+  {forward}`TauCeti.HasProperHomotopyExtensionProperty.zero_one_prod_univ_union_univ_prod`: cube
+  boundaries, singletons in $`I`, and cylinder ends-and-wall subspaces have the proper homotopy
+  extension property.
+* {forward}`TauCeti.HasProperHomotopyExtensionProperty.exists_homotopyRel_isProperMap_of_retracing`:
+  *proper retracing*, turning a proper concatenation {name}`ContinuousMap.Homotopy.trans` of $`F`
+  and $`G` that retraces itself on a closed proper cofibration $`A` into a proper homotopy relative
+  to $`A`.
 
 ## References
 
-* F. T. Farrell, L. R. Taylor, J. B. Wagoner, *The Whitehead theorem in the proper category*,
+* F. T. Farrell, L. R. Taylor, J. B. Wagoner, _The Whitehead theorem in the proper category_,
   Compositio Math. 27 (1973), 1–23, §1 (Theorem 1.6).
-* A. Strøm, *Note on cofibrations II*, Math. Scand. 22 (1968), 130–142.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0, Proposition 0.19.
+* A. Strøm, _Note on cofibrations II_, Math. Scand. 22 (1968), 130–142.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0, Proposition 0.19.
 -/
 
 public section
@@ -79,8 +86,8 @@ namespace NDRPair
 
 variable {X : Type u} [TopologicalSpace X] {A : Set X}
 
-/-- If a retraction `r` of `I × X` onto `{0} × X ∪ I × A` is proper, then the deformation of the
-resulting NDR pair `NDRPair.ofRetraction` is proper. -/
+/-- If a retraction {lean}`r` of $`I \times X` onto $`\{0\} \times X \cup I \times A` is proper,
+then the deformation of the resulting NDR pair {name}`NDRPair.ofRetraction` is proper. -/
 theorem isProperMap_ofRetraction_deformation {r : C(I × X, I × X)} (hrp : IsProperMap r)
     (hr : ∀ p, r p ∈ cylinderExtensionDomain A) (hr' : ∀ p ∈ cylinderExtensionDomain A, r p = p)
     (hA : IsClosed A) :
@@ -89,8 +96,8 @@ theorem isProperMap_ofRetraction_deformation {r : C(I × X, I × X)} (hrp : IsPr
   funext p
   exact ofRetraction_deformation hr hr' hA p
 
-/-- Ultrafilter convergence for an NDR deformation evaluated at a `projIcc`-rescaled time
-`s z * projIcc 0 1 zero_le_one (v z / N.control (q z))`. -/
+/-- Ultrafilter convergence for an NDR deformation evaluated at a {name}`projIcc`-rescaled time
+{lean}`fun z ↦ s z * projIcc 0 1 zero_le_one ((v z : ℝ) / N.control (q z))`. -/
 private lemma exists_tendsto_of_tendsto_deformation_mul_projIcc {Z : Type*} [TopologicalSpace Z]
     (N : NDRPair A) (hN : IsProperMap N.deformation) {s : Z → I} {v : Z → I} {q : Z → X}
     (hs : Continuous s) (hv : Continuous v) (hq : Continuous q) {𝒰 : Ultrafilter Z} {x₀ : X}
@@ -106,8 +113,8 @@ private lemma exists_tendsto_of_tendsto_deformation_mul_projIcc {Z : Type*} [Top
       (N.control.continuousAt_projIcc_div_of_notMem N.control_eq_zero_iff hv hq hz))
     hw
 
-/-- If the deformation of an NDR pair `N` is proper, then so is its cylinder deformation
-`N.cylinderDeformation : I × (I × X) → I × X`. -/
+/-- If the deformation of an NDR pair {lean}`N` is proper, then so is its cylinder deformation
+{lean}`N.cylinderDeformation : I × (I × X) → I × X`. -/
 theorem isProperMap_cylinderDeformation (N : NDRPair A) (hN : IsProperMap N.deformation) :
     IsProperMap N.cylinderDeformation := by
   rw [isProperMap_iff_ultrafilter]
@@ -130,8 +137,8 @@ theorem isProperMap_cylinderDeformation (N : NDRPair A) (hN : IsProperMap N.defo
     exact hx₁_eq (s₁, t₁, x₁) rfl hle
   exact ⟨(s₁, t₁, x₁), Prod.ext ht₀_eq hx₀_eq, hle⟩
 
-/-- If the deformation of an NDR pair `N` is proper, then so is its cylinder retraction
-`N.cylinderRetraction : I × X → {0} × X ∪ I × A`. -/
+/-- If the deformation of an NDR pair {lean}`N` is proper, then so is its cylinder retraction
+{lean}`N.cylinderRetraction`, a map $`I \times X \to \{0\} \times X \cup I \times A`. -/
 theorem isProperMap_cylinderRetraction (N : NDRPair A) (hN : IsProperMap N.deformation) :
     IsProperMap N.cylinderRetraction := by
   refine isProperMap_of_comp_of_inj N.cylinderRetraction.continuous continuous_subtypeVal ?_
@@ -157,7 +164,8 @@ protected theorem hasProperHomotopyExtensionProperty (N : NDRPair A)
     fun z hz ↦ ?_
   simpa using congrArg Subtype.val (N.cylinderRetraction_apply_coe ⟨z, hz⟩)
 
-/-- If two NDR pairs `N` and `M` have proper deformations, then so does their product `N.prod M`. -/
+/-- If two NDR pairs {lean}`N` and {lean}`M` have proper deformations, then so does their product
+{lean}`N.prod M`. -/
 theorem isProperMap_prod_deformation {Y : Type v} [TopologicalSpace Y] {B : Set Y}
     (N : NDRPair A) (M : NDRPair B) (hN : IsProperMap N.deformation)
     (hM : IsProperMap M.deformation) :
@@ -183,9 +191,9 @@ theorem isProperMap_prod_deformation {Y : Type v} [TopologicalSpace Y] {B : Set 
 
 end NDRPair
 
-/-- **Strøm's characterization of closed proper cofibrations**: a subset `A ⊆ X` admits NDR data
-with proper deformation if and only if `A` is closed and has the proper homotopy extension
-property. -/
+/-- *Strøm's characterization of closed proper cofibrations*: a subset $`A \subseteq X` admits NDR
+data with proper deformation if and only if {lean}`A` is closed and has the proper homotopy
+extension property. -/
 theorem exists_ndrPair_isProperMap_iff {X : Type u} [TopologicalSpace X] {A : Set X} :
     (∃ N : NDRPair A, IsProperMap N.deformation) ↔
       IsClosed A ∧ HasProperHomotopyExtensionProperty A :=
@@ -198,9 +206,9 @@ section Products
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
   {A : Set X} {B : Set Y}
 
-/-- **Strøm's product theorem for closed proper cofibrations**: if closed subsets `A ⊆ X` and
-`B ⊆ Y` have the proper homotopy extension property, then so does
-`A × Y ∪ X × B ⊆ X × Y`. -/
+/-- *Strøm's product theorem for closed proper cofibrations*: if closed subsets $`A \subseteq X` and
+$`B \subseteq Y` have the proper homotopy extension property, then so does
+$`A \times Y \cup X \times B \subseteq X \times Y`. -/
 theorem HasProperHomotopyExtensionProperty.prod_univ_union_univ_prod
     (hA : HasProperHomotopyExtensionProperty A) (hA' : IsClosed A)
     (hB : HasProperHomotopyExtensionProperty B) (hB' : IsClosed B) :
@@ -216,26 +224,27 @@ theorem HasProperHomotopyExtensionProperty.univ_prod
     HasProperHomotopyExtensionProperty ((univ : Set Y) ×ˢ A) := by
   simpa using hasProperHomotopyExtensionProperty_empty.prod_univ_union_univ_prod isClosed_empty h hA
 
-/-- The boundary `Cube.boundary N` of a finite-dimensional cube `I^N` has the proper homotopy
-extension property in `I^N`. -/
+/-- The boundary {lean}`Cube.boundary N` of a finite-dimensional cube $`I^N` has the proper homotopy
+extension property in $`I^N`. -/
 theorem hasProperHomotopyExtensionProperty_cubeBoundary {N : Type*} [Finite N] :
     HasProperHomotopyExtensionProperty (Cube.boundary N) :=
   hasHomotopyExtensionProperty_cubeBoundary.hasProperHomotopyExtensionProperty
 
-/-- Every singleton `{t₀}` in the unit interval `I` (in particular `{0}` and `{1}`) has the proper
-homotopy extension property. -/
+/-- Every singleton {lean}`({t₀} : Set I)` in the unit interval $`I` (in particular
+{lean}`({0} : Set I)` and {lean}`({1} : Set I)`) has the proper homotopy extension property. -/
 theorem hasProperHomotopyExtensionProperty_singleton_unitInterval (t₀ : I) :
     HasProperHomotopyExtensionProperty ({t₀} : Set I) :=
   (hasHomotopyExtensionProperty_singleton_unitInterval t₀).hasProperHomotopyExtensionProperty
 
-/-- The endpoints `{0, 1}` of the unit interval have the proper homotopy extension property in
-`I`. -/
+/-- The endpoints {lean}`({0, 1} : Set I)` of the unit interval have the proper homotopy extension
+property in $`I`. -/
 theorem hasProperHomotopyExtensionProperty_zero_one :
     HasProperHomotopyExtensionProperty ({0, 1} : Set I) :=
   hasHomotopyExtensionProperty_zero_one.hasProperHomotopyExtensionProperty
 
-/-- **The cylinder on a closed proper cofibration**: if a closed subset `A ⊆ X` has the proper
-homotopy extension property, then so does `{0, 1} × X ∪ I × A ⊆ I × X`. -/
+/-- *The cylinder on a closed proper cofibration*: if a closed subset $`A \subseteq X` has the
+proper homotopy extension property, then so does
+$`\{0, 1\} \times X \cup I \times A \subseteq I \times X`. -/
 theorem HasProperHomotopyExtensionProperty.zero_one_prod_univ_union_univ_prod
     (h : HasProperHomotopyExtensionProperty A) (hA : IsClosed A) :
     HasProperHomotopyExtensionProperty (({0, 1} : Set I) ×ˢ (univ : Set X) ∪ univ ×ˢ A) :=
@@ -245,7 +254,7 @@ end Products
 
 section Retracing
 
-/-- Cutoff of `TauCeti.iccTent t` by `s`, clamped to `[0, 1]`. -/
+/-- Cutoff of {lean}`TauCeti.iccTent t` by {lean}`s`, clamped to $`[0, 1]`. -/
 private noncomputable def retraceTime (s t : I) : I :=
   projIcc 0 1 zero_le_one ((iccTent t : ℝ) - s)
 
@@ -265,9 +274,9 @@ private lemma retraceTime_one_right (s : I) : retraceTime s 1 = 0 :=
 private lemma retraceTime_one_left (t : I) : retraceTime 1 t = 0 :=
   projIcc_eq_zero.2 (by rw [Icc.coe_one]; linarith [(iccTent t).property.2])
 
-/-- Boundary data on `I × ({0, 1} × X ∪ I × A)` contracting the tent-reparametrised loop on `A`
-to the stationary path `f₀` while keeping the endpoints `t = 0` and `t = 1` fixed at `f₀` and
-`f₂`. -/
+/-- Boundary data on $`I \times (\{0, 1\} \times X \cup I \times A)` contracting the
+tent-reparametrised loop on {lean}`A` to the stationary path {lean}`f₀` while keeping the endpoints
+$`t = 0` and $`t = 1` fixed at {lean}`f₀` and {lean}`f₂`. -/
 private noncomputable def retraceBoundary {X : Type u} {Y : Type v}
     [TopologicalSpace X] [TopologicalSpace Y] {A : Set X} {f₀ f₁ f₂ : C(X, Y)}
     (F : f₀.Homotopy f₁) :
@@ -341,9 +350,10 @@ private lemma isProperMap_retraceBoundary {X : Type u} {Y : Type v}
       ((Homeomorph.prodAssoc I I X).symm.isProperMap.comp hι))).restrict (hC 2)
   · omega
 
-/-- **Proper retracing**: if `F : f₀.Homotopy f₁` and `G : f₁.Homotopy f₂` are proper homotopies
-and `G` runs backwards along `F` on a closed subset `A ⊆ X` with the proper homotopy extension
-property, then there is a proper homotopy `H : f₀.HomotopyRel f₂ A` relative to `A`. -/
+/-- *Proper retracing*: if {lean}`F : f₀.Homotopy f₁` and {lean}`G : f₁.Homotopy f₂` are proper
+homotopies and {lean}`G` runs backwards along {lean}`F` on a closed subset $`A \subseteq X` with the
+proper homotopy extension property, then there is a proper homotopy $`H` of type
+{lean}`f₀.HomotopyRel f₂ A` relative to {lean}`A`. -/
 theorem HasProperHomotopyExtensionProperty.exists_homotopyRel_isProperMap_of_retracing
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {A : Set X}
     (hA : HasProperHomotopyExtensionProperty A) (hA' : IsClosed A) {f₀ f₁ f₂ : C(X, Y)}

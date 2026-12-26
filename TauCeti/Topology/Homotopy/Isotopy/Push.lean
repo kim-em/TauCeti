@@ -9,47 +9,52 @@ public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing along a vector inside a region
 
-Let `P` be a real normed affine space with space of translations `V`, let `p : P` and `v : V`, and
-let `μ : V → ℝ` be continuous and nonnegative. The **push** along `v` weighted by `μ` moves a
-point `x` by
+Let $`P` be a real normed affine space with space of translations $`V`, let $`p : P` and $`v : V`,
+and let $`\mu : V \to \mathbb{R}` be continuous and nonnegative. The *push* along $`v` weighted by
+$`\mu` moves a point $`x` by
 
-`x ↦ (t * max (1 - μ (x -ᵥ p)) 0) • v +ᵥ x`
+$`x \mapsto (t \cdot \max(1 - \mu(x - p), 0)) \cdot v + x`
 
-at time `t ∈ [0, 1]`. It is the identity where `μ (x -ᵥ p) ≥ 1`, and it moves the point `p` itself
-by `t • v` when `μ 0 = 0`. If `μ` grows more slowly than unit speed along `v`, that is
-`μ (w + r • v) < μ w + r` for all `w` and `r > 0`, then every time-`t` map is a homeomorphism of
-`P`, and the push is an ambient isotopy (`TauCeti.AmbientIsotopy.push`). Each time-`t` map
-preserves the lines parallel to `v`, along which it is strictly increasing, and it moves every point
-by at most `‖v‖`, so its level-preserving total map is a proper continuous bijection of `I × P`.
+at time $`t \in [0, 1]`. It is the identity where $`\mu(x - p) \ge 1`, and it moves the point $`p`
+itself by $`t \cdot v` when $`\mu 0 = 0`. If $`\mu` grows more slowly than unit speed along $`v`,
+that is $`\mu (w + r \cdot v) < \mu w + r` for all $`w` and $`r > 0`, then every time-$`t` map is a
+homeomorphism of $`P`, and the push is an ambient isotopy ({forward}`TauCeti.AmbientIsotopy.push`).
+Each time-$`t` map preserves the lines parallel to $`v`, along which it is strictly increasing, and
+it moves every point by at most $`\|v\|`, so its level-preserving total map is a proper continuous
+bijection of $`I \times P`.
 
-The growth condition holds for the gauge `μ` of a convex neighbourhood `Q` of `0` in `V`
-(or any continuous sublinear function) as soon as `μ v < 1`, that is `p +ᵥ v` lies in the
-interior of `p +ᵥ Q`. Then the push is supported in `p +ᵥ Q`, and when `μ` is positively homogeneous
-its final map carries each segment from `p` to a point `y` with `μ (y -ᵥ p) = 1` affinely onto the
-segment from `v +ᵥ p` to `y`: it pushes `p` to `v +ᵥ p` and drags the segments ending at `p`
-along. This is the motion realizing a Δ-move of a polygonal knot by an ambient isotopy
-(Burde and Zieschang, Proposition 1.10).
+The growth condition holds for the gauge $`\mu` of a convex neighbourhood $`Q` of $`0` in $`V` (or
+any continuous sublinear function) as soon as $`\mu v < 1`, that is $`p + v` lies in the interior of
+$`p + Q`. Then the push is supported in $`p + Q`, and when $`\mu` is positively homogeneous its
+final map carries each segment from $`p` to a point $`y` with $`\mu(y - p) = 1` affinely onto the
+segment from $`v + p` to $`y`: it pushes $`p` to $`v + p` and drags the segments ending at $`p`
+along. This is the motion realizing a Δ-move of a polygonal knot by an ambient isotopy (Burde and
+Zieschang, Proposition 1.10).
 
 ## Main definitions
 
-* `TauCeti.AmbientIsotopy.push`: the push along `v` weighted by `μ`, as an ambient isotopy.
+* {forward}`TauCeti.AmbientIsotopy.push`: the push along $`v` weighted by $`\mu`, as an ambient
+  isotopy.
 
 ## Main results
 
-* `TauCeti.AmbientIsotopy.push_apply`: the formula of the push.
-* `TauCeti.AmbientIsotopy.push_final_apply`: the formula of its final map.
-* `TauCeti.AmbientIsotopy.push_apply_of_one_le`: the push fixes every point `x` with
-  `1 ≤ μ (x -ᵥ p)`.
-* `TauCeti.AmbientIsotopy.exists_final_eq_of_mem_ball`: a radial push moves the center to
+* {forward}`TauCeti.AmbientIsotopy.push_apply`: the formula of the push.
+* {forward}`TauCeti.AmbientIsotopy.push_final_apply`: the formula of its final map.
+* {forward}`TauCeti.AmbientIsotopy.push_apply_of_one_le`: the push fixes every point $`x` with
+  $`1 \le \mu(x - p)`.
+* {forward}`TauCeti.AmbientIsotopy.exists_final_eq_of_mem_ball`: a radial push moves the center to
   any point in the open ball and fixes the complement of the closed ball.
 
 ## References
 
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1 §B, Proposition 1.10, for realizing Δ-moves by ambient isotopies.
 -/
 
@@ -66,9 +71,9 @@ namespace AmbientIsotopy
 variable {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P] {μ : V → ℝ} {p : P} {v : V}
 
-/-- Along each line parallel to `v`, the displacement `s ↦ s + t * max (1 - μ (·)) 0` of the push
-at a time `t ∈ [0, 1]` is strictly increasing, because `μ` grows more slowly than unit speed
-along `v`. -/
+/-- Along each line parallel to {lean}`v`, the displacement
+$`s \mapsto s + t \cdot \max(1 - \mu(\cdot), 0)` of the push at a time $`t \in [0, 1]` is strictly
+increasing, because {lean}`μ` grows more slowly than unit speed along {lean}`v`. -/
 private theorem strictMono_add_mul_max
     (hv : ∀ (w : V) (r : ℝ), 0 < r → μ (w + r • v) < μ w + r) {t : ℝ} (ht₀ : 0 ≤ t)
     (ht₁ : t ≤ 1) (x : P) :
@@ -94,12 +99,13 @@ private theorem strictMono_add_mul_max
   · nlinarith
 
 omit [NormedSpace ℝ V] in
-/-- The push weight `max (1 - μ (x -ᵥ p)) 0` lies in `[0, 1]` when `μ` is nonnegative. -/
+/-- The push weight {lean}`max (1 - μ (x -ᵥ p)) 0` lies in $`[0, 1]` when {lean}`μ` is nonnegative.
+-/
 private theorem max_one_sub_le_one (hμ₀ : ∀ w, 0 ≤ μ w) (x : P) :
     max (1 - μ (x -ᵥ p)) 0 ≤ 1 :=
   max_le (by linarith [hμ₀ (x -ᵥ p)]) zero_le_one
 
-/-- The time-`t` map of the push, for `t ∈ [0, 1]`, is a bijection of `P`. -/
+/-- The time-{lean}`t` map of the push, for $`t \in [0, 1]`, is a bijection of {lean}`P`. -/
 private theorem bijective_push (hμ : Continuous μ) (hμ₀ : ∀ w, 0 ≤ μ w)
     (hv : ∀ (w : V) (r : ℝ), 0 < r → μ (w + r • v) < μ w + r) {t : ℝ} (ht₀ : 0 ≤ t)
     (ht₁ : t ≤ 1) :
@@ -137,9 +143,9 @@ private theorem bijective_push (hμ : Continuous μ) (hμ₀ : ∀ w, 0 ≤ μ w
     rw [vadd_vadd, ← add_smul, show t * max (1 - μ (((-s) • v +ᵥ y) -ᵥ p)) 0 + -s = 0 by
       linarith, zero_smul, zero_vadd]
 
-/-- The level-preserving total map of the push is a homeomorphism of `I × P`: it is a continuous
-bijection, and it is proper because it moves every point by a multiple `s • v` of `v` with
-`s ∈ [0, 1]`. -/
+/-- The level-preserving total map of the push is a homeomorphism of $`I \times P`: it is a
+continuous bijection, and it is proper because it moves every point by a multiple $`s \cdot v` of
+{lean}`v` with $`s \in [0, 1]`. -/
 private theorem isHomeomorph_push (hμ : Continuous μ) (hμ₀ : ∀ w, 0 ≤ μ w)
     (hv : ∀ (w : V) (r : ℝ), 0 < r → μ (w + r • v) < μ w + r) :
     IsHomeomorph fun q : I × P => (q.1, ((q.1 : ℝ) * max (1 - μ (q.2 -ᵥ p)) 0) • v +ᵥ q.2) := by
@@ -170,10 +176,10 @@ private theorem isHomeomorph_push (hμ : Continuous μ) (hμ₀ : ∀ w, 0 ≤ �
   exact isHomeomorph_iff_continuous_isClosedMap_bijective.2 ⟨hF, hproper.isClosedMap, hbij⟩
 
 variable (μ p v) in
-/-- The **push** along `v` weighted by `μ`, from the base point `p`: at time `t` it moves `x` to
-`(t * max (1 - μ (x -ᵥ p)) 0) • v +ᵥ x`. It is an ambient isotopy when `μ` is continuous and
-nonnegative and grows more slowly than unit speed along `v`. It fixes the points `x` with
-`1 ≤ μ (x -ᵥ p)` at all times. -/
+/-- The *push* along {lean}`v` weighted by {lean}`μ`, from the base point {lean}`p`: at time $`t` it
+moves $`x` to {lean}`fun (t : ℝ) (x : P) => (t * max (1 - μ (x -ᵥ p)) 0) • v +ᵥ x`. It is an ambient
+isotopy when {lean}`μ` is continuous and nonnegative and grows more slowly than unit speed along
+{lean}`v`. It fixes the points $`x` with $`1 \le \mu(x - p)` at all times. -/
 def push (hμ : Continuous μ) (hμ₀ : ∀ w, 0 ≤ μ w)
     (hv : ∀ (w : V) (r : ℝ), 0 < r → μ (w + r • v) < μ w + r) : AmbientIsotopy P where
   toFun q := ((q.1 : ℝ) * max (1 - μ (q.2 -ᵥ p)) 0) • v +ᵥ q.2
@@ -184,20 +190,20 @@ def push (hμ : Continuous μ) (hμ₀ : ∀ w, 0 ≤ μ w)
 variable (hμ : Continuous μ) (hμ₀ : ∀ w, 0 ≤ μ w)
   (hv : ∀ (w : V) (r : ℝ), 0 < r → μ (w + r • v) < μ w + r)
 
-/-- The push evaluated at a time-point pair `(t, x)`: at time `t` it moves `x` to
-`(t * max (1 - μ (x -ᵥ p)) 0) • v +ᵥ x`. -/
+/-- The push evaluated at a time-point pair $`(t, x)`: at time $`t` it moves $`x` to
+{lean}`fun (t : ℝ) (x : P) => (t * max (1 - μ (x -ᵥ p)) 0) • v +ᵥ x`. -/
 @[simp]
 theorem push_apply (q : I × P) :
     (push μ p v hμ hμ₀ hv).toContinuousMap q =
       ((q.1 : ℝ) * max (1 - μ (q.2 -ᵥ p)) 0) • v +ᵥ q.2 :=
   (rfl)
 
-/-- The final map of the push moves `x` by `max (1 - μ (x -ᵥ p)) 0 • v`. -/
+/-- The final map of the push moves {lean}`x` by {lean}`max (1 - μ (x -ᵥ p)) 0 • v`. -/
 theorem push_final_apply (x : P) :
     (push μ p v hμ hμ₀ hv).final x = max (1 - μ (x -ᵥ p)) 0 • v +ᵥ x := by
   simp
 
-/-- The push fixes every point `x` with `1 ≤ μ (x -ᵥ p)`, at all times. -/
+/-- The push fixes every point {lean}`x` with {lean}`1 ≤ μ (x -ᵥ p)`, at all times. -/
 theorem push_apply_of_one_le {x : P} (hx : 1 ≤ μ (x -ᵥ p)) (t : I) :
     (push μ p v hμ hμ₀ hv).toContinuousMap (t, x) = x := by
   simp [max_eq_right (sub_nonpos.2 hx)]

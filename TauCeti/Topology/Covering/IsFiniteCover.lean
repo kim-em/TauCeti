@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Topology.Covering.Comp
 public import TauCeti.Topology.Covering.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite covers
 
-A map `p : N → M` is a *finite cover* when it is a surjective covering map with finite fibres,
-that is, `N` is a finite-sheeted covering space of `M` with every sheet count positive.
-Surjectivity is imposed because Mathlib's `IsCoveringMap` allows empty fibres: without it the
+A map $`p : N \to M` is a _finite cover_ when it is a surjective covering map with finite fibres,
+that is, $`N` is a finite-sheeted covering space of $`M` with every sheet count positive.
+Surjectivity is imposed because Mathlib's {name}`IsCoveringMap` allows empty fibres: without it the
 inclusion of one component of a disconnected space would count as a finite cover.
 
 This is the unbundled form, a predicate on a map between types with their topologies. Finite
-covering spaces in the bundled sense, as objects of `TopCat / X`, are
-`TauCeti.FiniteCoveringSpace`.
+covering spaces in the bundled sense, as objects of $`\operatorname{TopCat} / X`, are
+{name (scope := "TauCeti.Topology.Covering.Finite.Basic")}`TauCeti.FiniteCoveringSpace`.
 
 ## Main definitions
 
-* `TauCeti.IsFiniteCover p`: `p` is a surjective covering map with finite fibres.
+* {forward}`TauCeti.IsFiniteCover` $`p`: $`p` is a surjective covering map with finite fibres.
 
 ## Main results
 
-* `Homeomorph.isFiniteCover`, `TauCeti.IsFiniteCover.id`: homeomorphisms, and in particular the
-  identity, are finite covers.
-* `TauCeti.IsFiniteCover.comp`: a composite of finite covers is a finite cover; in particular
-  (`TauCeti.IsFiniteCover.homeomorph_comp`) so is a finite cover followed by a homeomorphism.
-* `TauCeti.IsFiniteCover.connectedSpace`, `TauCeti.IsFiniteCover.infinite`: the base of a finite
-  cover by a connected, respectively infinite, space is connected, respectively infinite.
+* {forward}`Homeomorph.isFiniteCover`, {forward}`TauCeti.IsFiniteCover.id`: homeomorphisms, and in
+  particular the identity, are finite covers.
+* {forward}`TauCeti.IsFiniteCover.comp`: a composite of finite covers is a finite cover; in
+  particular ({forward}`TauCeti.IsFiniteCover.homeomorph_comp`) so is a finite cover followed by a
+  homeomorphism.
+* {forward}`TauCeti.IsFiniteCover.connectedSpace`, {forward}`TauCeti.IsFiniteCover.infinite`: the
+  base of a finite cover by a connected, respectively infinite, space is connected, respectively
+  infinite.
 -/
 
 public section
@@ -41,7 +46,7 @@ namespace TauCeti
 variable {N M M' : Type*} [TopologicalSpace N] [TopologicalSpace M] [TopologicalSpace M']
   {p : N → M}
 
-/-- A map `p : N → M` is a **finite cover** if it is a surjective covering map with finite
+/-- A map $`p : N \to M` is a *finite cover* if it is a surjective covering map with finite
 fibres. -/
 structure IsFiniteCover (p : N → M) : Prop where
   /-- A finite cover is a covering map. -/

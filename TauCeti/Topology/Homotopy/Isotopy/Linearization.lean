@@ -11,45 +11,52 @@ import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Topology.Compactness.Normed
 import TauCeti.Topology.OpenPartialHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Isotopy of a map of `S × V` to its linearization along the zero section
+# Isotopy of a map of $`S \times V` to its linearization along the zero section
 
-Let `S` be a topological space and `V` a real normed space. A map `h : S × V → S × V` fixing the
-zero section is rescaled along it by `h_t (x, w) = ((h (x, t w)).1, t⁻¹ (h (x, t w)).2)` for
-`t ∈ (0, 1]`, extended at `t = 0` by a family `L` of linear maps, `(x, w) ↦ (x, L x w)`
-(`TauCeti.zeroSectionRescale`). At `t = 1` it is `h`. If `h` is continuous on an open set
-`U ⊇ S × {0}` and has fibre derivative `L` along the zero section uniformly in `x`, with `L`
-continuous, the family is continuous on the open set of `(t, x, w)` with `(x, t w) ∈ U`, also at
-`t = 0` (`TauCeti.continuousOn_zeroSectionRescale`); for `U = S × V` it is continuous.
+Let $`S` be a topological space and $`V` a real normed space. A map $`h : S \times V \to S \times V`
+fixing the zero section is rescaled along it by
+$`h_t(x, w) = (\operatorname{pr}_1(h(x, t w)), t^{-1} \operatorname{pr}_2(h(x, t w)))` for
+$`t \in (0, 1]`, extended at $`t = 0` by a family $`L` of linear maps, $`(x, w) \mapsto (x, L x w)`
+({forward}`TauCeti.zeroSectionRescale`). At $`t = 1` it is $`h`. If $`h` is continuous on an open
+set $`U \supseteq S \times \{0\}` and has fibre derivative $`L` along the zero section uniformly in
+$`x`, with $`L` continuous, the family is continuous on the open set of $`(t, x, w)` with
+$`(x, t w) \in U`, also at $`t = 0` ({forward}`TauCeti.continuousOn_zeroSectionRescale`); for
+$`U = S \times V` it is continuous.
 
-For an open embedding `g` of `S × V` fixing the zero section, with `S` compact and fibre
-derivative a continuous family `A` of linear automorphisms of `V`, the rescalings form an isotopy
-of open embeddings from the linearization `(x, w) ↦ (x, A x w)` to `g`
-(`TauCeti.isOpenEmbedding_zeroSectionRescale`). Its inverse is the rescaling of the inverse of
-`g`, which has fibre derivative `(A x)⁻¹` along the zero section by compactness of `S`
-(`TauCeti.exists_norm_snd_inverse_sub_le`). This is the rescaling step in the proof that tubular
-neighbourhoods are unique up to isotopy.
+For an open embedding $`g` of $`S \times V` fixing the zero section, with $`S` compact and fibre
+derivative a continuous family $`A` of linear automorphisms of $`V`, the rescalings form an isotopy
+of open embeddings from the linearization $`(x, w) \mapsto (x, A x w)` to $`g`
+({forward}`TauCeti.isOpenEmbedding_zeroSectionRescale`). Its inverse is the rescaling of the inverse
+of $`g`, which has fibre derivative $`(A x)^{-1}` along the zero section by compactness of $`S`
+({forward}`TauCeti.exists_norm_snd_inverse_sub_le`). This is the rescaling step in the proof that
+tubular neighbourhoods are unique up to isotopy.
 
 ## Main definitions
 
-* `TauCeti.zeroSectionRescale h L`: the rescalings of `h` along the zero section, with limit
-  `L` at `t = 0`.
+* {forward}`TauCeti.zeroSectionRescale` of $`h` and $`L`: the rescalings of $`h` along the zero
+  section, with limit $`L` at $`t = 0`.
 
 ## Main results
 
-* `TauCeti.zeroSectionRescale_zero`, `TauCeti.zeroSectionRescale_one`: the endpoints.
-* `TauCeti.continuousOn_zeroSectionRescale`: the rescaling is continuous on the open set of
-  `(t, x, w)` with `(x, t w) ∈ U` when `h` is continuous on an open set `U ⊇ S × {0}` and has fibre
-  derivative a continuous family `L` along the zero section.
-* `TauCeti.exists_norm_snd_inverse_sub_le`: the inverse of an open embedding with fibre derivative
-  `A` has fibre derivative `A⁻¹`.
-* `TauCeti.isOpenEmbedding_zeroSectionRescale`: the rescalings of an open embedding form an
+* {forward}`TauCeti.zeroSectionRescale_zero`, {forward}`TauCeti.zeroSectionRescale_one`: the
+  endpoints.
+* {forward}`TauCeti.continuousOn_zeroSectionRescale`: the rescaling is continuous on the open set of
+  $`(t, x, w)` with $`(x, t w) \in U` when $`h` is continuous on an open set
+  $`U \supseteq S \times \{0\}` and has fibre derivative a continuous family $`L` along the zero
+  section.
+* {forward}`TauCeti.exists_norm_snd_inverse_sub_le`: the inverse of an open embedding with fibre
+  derivative $`A` has fibre derivative $`A^{-1}`.
+* {forward}`TauCeti.isOpenEmbedding_zeroSectionRescale`: the rescalings of an open embedding form an
   isotopy of open embeddings to its linearization.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 4, §5 (uniqueness of tubular neighbourhoods, through the rescaling of an embedding to
   its derivative along the zero section).
 -/
@@ -63,14 +70,16 @@ namespace TauCeti
 variable {S V W : Type*} [TopologicalSpace S] [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-! ### Rescaling a map of `S × V` along the zero section -/
+/-! ### Rescaling a map of $`S \times V` along the zero section -/
 
-/-- The rescaling of a map `h : S × V → S × W` along the zero section, with limit `L` at `t = 0`:
-at `(t, x, w)` it is `(h (x, t w)).1, t⁻¹ (h (x, t w)).2` for `t ≠ 0`, and `(x, L x w)` for
-`t = 0`. For `t = 1` it is `h`. If `h` is continuous on an open set `U ⊇ S × {0}`, fixes the
-zero section, and has fibre derivative a continuous family `L` along it, this is continuous on
-`{(t, x, w) | (x, t w) ∈ U}` (`TauCeti.continuousOn_zeroSectionRescale`): it is the deformation
-of `h` into its linearization along the zero section. -/
+/-- The rescaling of a map $`h : S \times V \to S \times W` along the zero section, with limit
+{lean}`L` at $`t = 0`: at $`(t, x, w)` it is
+$`\operatorname{pr}_1(h(x, t w)), t^{-1} \operatorname{pr}_2(h(x, t w))` for $`t \ne 0`, and
+$`(x, L(x, w))` for $`t = 0`. For $`t = 1` it is {lean}`h`. If {lean}`h` is continuous on an open
+set $`U \supseteq S \times \{0\}`, fixes the zero section, and has fibre derivative a continuous
+family {lean}`L` along it, this is continuous on $`\{(t, x, w) \mid (x, t w) \in U\}`
+({forward}`TauCeti.continuousOn_zeroSectionRescale`): it is the deformation of {lean}`h` into its
+linearization along the zero section. -/
 noncomputable def zeroSectionRescale (h : S × V → S × W) (L : S → V →L[ℝ] W)
     (q : unitInterval × (S × V)) : S × W :=
   if (q.1 : ℝ) = 0 then (q.2.1, L q.2.1 q.2.2)
@@ -90,21 +99,21 @@ theorem zeroSectionRescale_of_ne_zero {h : S × V → S × W} {L : S → V →L[
   simp [zeroSectionRescale, hq]
 
 omit [TopologicalSpace S] in
-/-- At `t = 0` the rescaling is the linearization `(x, w) ↦ (x, L x w)`. -/
+/-- At $`t = 0` the rescaling is the linearization $`(x, w) \mapsto (x, L x w)`. -/
 @[simp]
 theorem zeroSectionRescale_zero (h : S × V → S × W) (L : S → V →L[ℝ] W) (p : S × V) :
     zeroSectionRescale h L (0, p) = (p.1, L p.1 p.2) :=
   zeroSectionRescale_of_eq_zero rfl
 
 omit [TopologicalSpace S] in
-/-- At `t = 1` the rescaling is the map itself. -/
+/-- At $`t = 1` the rescaling is the map itself. -/
 @[simp]
 theorem zeroSectionRescale_one (h : S × V → S × W) (L : S → V →L[ℝ] W) (p : S × V) :
     zeroSectionRescale h L (1, p) = h p := by
   simp [zeroSectionRescale_of_ne_zero (q := (1, p)) one_ne_zero]
 
 omit [TopologicalSpace S] in
-/-- Away from `t = 0`, rescaling back by `t` recovers the value of `h`. -/
+/-- Away from $`t = 0`, rescaling back by $`t` recovers the value of {lean}`h`. -/
 private theorem zeroSectionRescale_smul_eq {h : S × V → S × W} (L : S → V →L[ℝ] W)
     {q : unitInterval × (S × V)} (hq : (q.1 : ℝ) ≠ 0) :
     ((zeroSectionRescale h L q).1, (q.1 : ℝ) • (zeroSectionRescale h L q).2) =
@@ -112,8 +121,8 @@ private theorem zeroSectionRescale_smul_eq {h : S × V → S × W} (L : S → V 
   rw [zeroSectionRescale_of_ne_zero hq, smul_inv_smul₀ hq]
 
 omit [TopologicalSpace S] in
-/-- If `h` fixes the zero section, the first component of its rescaling at `(t, x, w)` is that of
-`h (x, t w)`, also at `t = 0`. -/
+/-- If {lean}`h` fixes the zero section, the first component of its rescaling at $`(t, x, w)` is
+that of $`h(x, t w)`, also at $`t = 0`. -/
 theorem fst_zeroSectionRescale {h : S × V → S × W} (L : S → V →L[ℝ] W)
     (h0 : ∀ x, h (x, 0) = (x, 0)) (q : unitInterval × (S × V)) :
     (zeroSectionRescale h L q).1 = (h (q.2.1, (q.1 : ℝ) • q.2.2)).1 := by
@@ -121,9 +130,10 @@ theorem fst_zeroSectionRescale {h : S × V → S × W} (L : S → V →L[ℝ] W)
   · rw [zeroSectionRescale_of_eq_zero hq, hq, zero_smul, h0]
   · rw [zeroSectionRescale_of_ne_zero hq]
 
-/-- **The rescaling is continuous.** Let `h` be continuous on an open set `U ⊇ S × {0}`, fixing
-the zero section, with fibre derivative a continuous family `L` along it uniformly in `x`. Then
-the rescaling of `h` is continuous on the open set of `(t, x, w)` with `(x, t w) ∈ U`. -/
+/-- *The rescaling is continuous.* Let {lean}`h` be continuous on an open set
+$`U \supseteq S \times \{0\}`, fixing the zero section, with fibre derivative a continuous family
+{lean}`L` along it uniformly in {lean}`x`. Then the rescaling of {lean}`h` is continuous on the open
+set of $`(t, x, w)` with $`(x, t w) \in U`. -/
 theorem continuousOn_zeroSectionRescale {h : S × V → S × W}
     {L : S → V →L[ℝ] W} (hL : Continuous L) {U : Set (S × V)} (hU : IsOpen U)
     (hh : ContinuousOn h U) (h0 : ∀ x, h (x, 0) = (x, 0))
@@ -180,10 +190,10 @@ theorem continuousOn_zeroSectionRescale {h : S × V → S × W}
 
 /-! ### The isotopy of an open embedding to its linearization -/
 
-/-- **The inverse has the inverse fibre derivative.** Let `g` be an open embedding of `S × V`
-fixing the zero section, with fibre derivative `A x` along it uniformly in `x`, and let `g'` be an
-inverse of `g` on its range. If `S` is compact, `g'` has fibre derivative `(A x)⁻¹` along the zero
-section, uniformly in `x`. -/
+/-- *The inverse has the inverse fibre derivative.* Let {lean}`g` be an open embedding of
+$`S \times V` fixing the zero section, with fibre derivative $`A(x)` along it uniformly in $`x`, and
+let {lean}`g'` be an inverse of {lean}`g` on its range. If {lean}`S` is compact, {lean}`g'` has
+fibre derivative $`(A x)^{-1}` along the zero section, uniformly in $`x`. -/
 theorem exists_norm_snd_inverse_sub_le [CompactSpace S] {g g' : S × V → S × V}
     (hg : IsOpenEmbedding g) (hg' : ContinuousOn g' (range g)) (hg'g : ∀ p, g' (g p) = p)
     (hgg' : ∀ q ∈ range g, g (g' q) = q) (h0 : ∀ x, g (x, 0) = (x, 0))
@@ -233,11 +243,13 @@ theorem exists_norm_snd_inverse_sub_le [CompactSpace S] {g g' : S × V → S × 
           h₃.le
     _ ≤ ε * ‖u‖ := by nlinarith [norm_nonneg u]
 
-/-- **The isotopy of an open embedding to its linearization.** Let `g` be an open embedding of
-`S × V` fixing the zero section, with `S` compact and fibre derivative `A x` along it uniformly in
-`x`, for a continuous family `A` of linear automorphisms of `V`. Then the rescalings of `g`, joined
-at `t = 0` to its linearization `(x, v) ↦ (x, A x v)`, form an isotopy of open embeddings: the
-total map `(t, x, v) ↦ (t, zeroSectionRescale g A (t, x, v))` is an open embedding. -/
+/-- *The isotopy of an open embedding to its linearization.* Let {lean}`g` be an open embedding of
+$`S \times V` fixing the zero section, with {lean}`S` compact and fibre derivative $`A(x)` along it
+uniformly in $`x`, for a continuous family {lean}`A` of linear automorphisms of {lean}`V`. Then the
+rescalings of {lean}`g`, joined at $`t = 0` to its linearization $`(x, v) \mapsto (x, A x v)`, form
+an isotopy of open embeddings: the total map
+{lean}`fun ((t, x, v) : unitInterval × S × V) ↦ (t, zeroSectionRescale g (fun x ↦ (A x : V →L[ℝ] V)) (t, x, v))`
+is an open embedding. -/
 theorem isOpenEmbedding_zeroSectionRescale [CompactSpace S] {g : S × V → S × V}
     (hg : IsOpenEmbedding g) (h0 : ∀ x, g (x, 0) = (x, 0)) {A : S → (V →L[ℝ] V)ˣ}
     (hA : Continuous A)

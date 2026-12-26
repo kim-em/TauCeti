@@ -8,21 +8,23 @@ module
 public import TauCeti.Topology.FiberBundle.Associated.Basic
 public import Mathlib.Topology.FiberBundle.Constructions
 
+set_option doc.verso true
+
 /-!
 # Fibrewise products of associated bundles
 
-For a principal right `G`-bundle `P`, association commutes with products of left `G`-spaces:
-`P ×_G (F₁ × F₂)` is canonically homeomorphic to the fibrewise product of `P ×_G F₁` and
-`P ×_G F₂`. Both factors must use the same principal frame. This comparison lets equivariant
-operations with two inputs, such as Clifford multiplication and invariant pairings, descend to
-operations on the associated bundles.
+For a principal right $`G`-bundle $`P`, association commutes with products of left $`G`-spaces:
+$`P \times_G (F_1 \times F_2)` is canonically homeomorphic to the fibrewise product of
+$`P \times_G F_1` and $`P \times_G F_2`. Both factors must use the same principal frame. This
+comparison lets equivariant operations with two inputs, such as Clifford multiplication and
+invariant pairings, descend to operations on the associated bundles.
 
 The comparison retains the existing glued carriers and their topologies. In the preferred
 principal frame its fibre map is the identity on the pair of coordinates.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_,
   Springer, 1993, §§10.7 and 10.9.
 -/
 
@@ -143,7 +145,7 @@ theorem prodHomeomorph_symm_proj
     (v : TotalSpace (F₁ × F₂) (AssociatedBundle G P F₁ ×ᵇ AssociatedBundle G P F₂)) :
     ((prodHomeomorph G P F₁ F₂).symm v).proj = v.proj := (rfl)
 
-/-- The product homeomorphism acts fibrewise by `prodEquiv`. -/
+/-- The product homeomorphism acts fibrewise by {name}`prodEquiv`. -/
 @[simp]
 theorem prodHomeomorph_apply {b : B} (v : AssociatedBundle G P (F₁ × F₂) b) :
     prodHomeomorph G P F₁ F₂ ⟨b, v⟩ = ⟨b, prodEquiv b v⟩ := (rfl)

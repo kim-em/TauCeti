@@ -10,81 +10,96 @@ public import TauCeti.Topology.ImplicitAtlas.Basic
 public import TauCeti.Topology.Sets.Compacts
 import TauCeti.Algebra.Group.Pi.Finset
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deformation spaces of implicit atlases
 
-Let `𝒜` be the core (`TauCeti.ImplicitAtlas.Core`) of an implicit atlas on `X`, with or without
-boundary (`TauCeti.ImplicitAtlas`, `TauCeti.ImplicitAtlasWithBoundary`): its thickenings `X_I`,
-Kuranishi maps `s_α`, regular loci `X_I^reg` and footprint maps `ψ_IJ`. For
-finite sets of indices `I ⊆ J ⊆ B`, Pardon's **deformation space** `D_(I,J,B)` consists of the
-triples `(e, t, x)` with `e ∈ E_B = ∏_(α ∈ B) E_α`, `t ∈ ℝ^B` and `x ∈ X_J` such that
+Let $`\mathcal{A}` be the core ({name}`TauCeti.ImplicitAtlas.Core`) of an implicit atlas on $`X`,
+with or without boundary ({name}`TauCeti.ImplicitAtlas`,
+{name (scope := "TauCeti.Topology.ImplicitAtlas.Boundary.Basic")}`TauCeti.ImplicitAtlasWithBoundary`):
+its thickenings $`X_I`, Kuranishi maps $`s_{\alpha}`, regular loci $`X_I^{\mathrm{reg}}` and
+footprint maps $`\psi_{IJ}`. For finite sets of indices $`I \subseteq J \subseteq B`, Pardon's
+*deformation space* $`D_{I,J,B}` consists of the triples $`(e, t, x)` with
+$`e \in E_B = \prod_{\alpha \in B} E_{\alpha}`, $`t \in \mathbb{R}^B` and $`x \in X_J` such that
 
-* `t_α ≥ 0` for every `α`, and `t_α = 0` for `α ∈ B \ I`;
-* `s_α(x) = t_α e_α` for every `α ∈ J`;
-* `ψ_SJ(x) ∈ X_S^reg`, where `S = {α ∈ B | t_α > 0}`.
+* $`t_{\alpha} \ge 0` for every $`\alpha`, and $`t_{\alpha} = 0` for $`\alpha \in B \setminus I`;
+* $`s_{\alpha}(x) = t_{\alpha} e_{\alpha}` for every $`\alpha \in J`;
+* $`\psi_{SJ}(x) \in X_S^{\mathrm{reg}}`, where $`S = \{\alpha \in B \mid t_{\alpha} > 0\}`.
 
-The set `S` (`TauCeti.ImplicitAtlas.positiveIndices`) is contained in `I`
-(`TauCeti.ImplicitAtlas.positiveIndices_subset`), and the equations force `s_α(x) = 0` for
-`α ∈ J \ S`, so that `x` lies in the domain of `ψ_SJ`
-(`TauCeti.ImplicitAtlas.mem_kuranishiZeroSet_positiveIndices`). The last condition puts `x` in the
-regular locus `X_J^reg` (`TauCeti.ImplicitAtlas.Core.mem_regLocus_of_mem_deformationSpace`). Over
-the part where `t` is positive, `D_(I,J,B)` is the zero set of the rescaled section `s_α / t_α -
-e_α`, while at `t_α = 0` the obstruction coordinate `e_α` becomes free: this interpolation is what
-the virtual cochain complexes of the atlas are built from.
+The set $`S` ({forward}`TauCeti.ImplicitAtlas.positiveIndices`) is contained in $`I`
+({forward}`TauCeti.ImplicitAtlas.positiveIndices_subset`), and the equations force
+$`s_{\alpha}(x) = 0` for $`\alpha \in J \setminus S`, so that $`x` lies in the domain of
+$`\psi_{SJ}` ({forward}`TauCeti.ImplicitAtlas.mem_kuranishiZeroSet_positiveIndices`). The last
+condition puts $`x` in the regular locus $`X_J^{\mathrm{reg}}`
+({forward}`TauCeti.ImplicitAtlas.Core.mem_regLocus_of_mem_deformationSpace`). Over the part where
+$`t` is positive, $`D_{I,J,B}` is the zero set of the rescaled section
+$`s_{\alpha} / t_{\alpha} - e_{\alpha}`, while at $`t_{\alpha} = 0` the obstruction coordinate
+$`e_{\alpha}` becomes free: this interpolation is what the virtual cochain complexes of the atlas
+are built from.
 
-This file defines `D_(I,J,B)` (`TauCeti.ImplicitAtlas.Core.deformationSpace`) as a subspace of
-`E_B × ℝ^B × X_J`, together with the structure that the virtual complexes use.
+This file defines $`D_{I,J,B}` ({forward}`TauCeti.ImplicitAtlas.Core.deformationSpace`) as a
+subspace of $`E_B \times \mathbb{R}^B \times X_J`, together with the structure that the virtual
+complexes use.
 
-* **The action of `Γ_B`** (`TauCeti.ImplicitAtlas.Core.deformationAction`): `g` acts on `E_B` by the
-  representations, trivially on `ℝ^B` and on `X_J` through the restriction `Γ_B → Γ_J`. It is a
-  homomorphism into the homeomorphisms of `D_(I,J,B)`, and makes `D_(I,J,B)` a space with a
-  continuous action of `Γ_B` (`TauCeti.ImplicitAtlas.Core.instMulActionDeformationSpace`).
-* **The supports** (`TauCeti.ImplicitAtlas.Core.deformationSupport`): for `K ⊆ X`, the set
-  `Z_K ⊆ D_(I,J,B)` of the points with `e = 0` and `ψ_∅J(x) ∈ K`. It is monotone in `K`
-  (`TauCeti.ImplicitAtlas.Core.deformationSupport_mono`), takes the empty set, unions and
-  intersections to the same (`TauCeti.ImplicitAtlas.Core.deformationSupport_empty`,
-  `TauCeti.ImplicitAtlas.Core.deformationSupport_union`,
-  `TauCeti.ImplicitAtlas.Core.deformationSupport_inter`), closed when `K` is
-  (`TauCeti.ImplicitAtlas.Core.isClosed_deformationSupport`), continuous along the compact
-  neighbourhoods of a compact `K` when `X` is locally compact Hausdorff
-  (`TauCeti.ImplicitAtlas.Core.exists_mem_compactNhds_disjoint_deformationSupport`), and invariant
-  under `Γ_B`
-  (`TauCeti.ImplicitAtlas.Core.deformationAction_mem_deformationSupport_iff`). For `I ⊆ J`, the
-  supports lie over the intersection `V_I ∩ V_J` of the regular footprints, and every point of
-  `V_I ∩ V_J` lies under one of them, so `Z_K` is nonempty exactly when `K` meets `V_I ∩ V_J`
-  (`TauCeti.ImplicitAtlas.Core.nonempty_deformationSupport_iff`).
-* **The comparison maps** (`TauCeti.ImplicitAtlas.Core.deformationMap`): for `I ⊆ I'`, `I ⊆ J'`,
-  `J' ⊆ J ⊆ B ⊆ B'`, the continuous map `D_(I,J,B) × E_(B' \ B) → D_(I',J',B')` that puts the new
-  obstruction coordinates in `E_(B' \ B)`, extends `t` by zero and applies `ψ_J'J` to `x`. These
-  maps compose (`TauCeti.ImplicitAtlas.Core.deformationMap_deformationMap`), the map from `(I, J,
-  B)` to itself is the identity (`TauCeti.ImplicitAtlas.Core.deformationMap_self`), they are
-  equivariant (`TauCeti.ImplicitAtlas.Core.deformationMap_deformationAction`) and are maps of pairs:
-  the image of `(p, e')` lies in `Z_K` exactly when `p ∈ Z_K` and `e' = 0`
-  (`TauCeti.ImplicitAtlas.Core.deformationMap_mem_deformationSupport_iff`). For `B = B'` they are
-  the arrows of the interval diagram of the virtual complex, and for `B ⊆ B'` they compare a finite
-  subatlas with a larger one.
+* *The action of $`\Gamma_B`* ({forward}`TauCeti.ImplicitAtlas.Core.deformationAction`): $`g` acts
+  on $`E_B` by the representations, trivially on $`\mathbb{R}^B` and on $`X_J` through the
+  restriction $`\Gamma_B \to \Gamma_J`. It is a homomorphism into the homeomorphisms of
+  $`D_{I,J,B}`, and makes $`D_{I,J,B}` a space with a continuous action of $`\Gamma_B`
+  ({forward}`TauCeti.ImplicitAtlas.Core.instMulActionDeformationSpace`).
+* *The supports* ({forward}`TauCeti.ImplicitAtlas.Core.deformationSupport`): for $`K \subseteq X`,
+  the set $`Z_K \subseteq D_{I,J,B}` of the points with $`e = 0` and $`\psi_{\emptyset J}(x) \in K`.
+  It is monotone in $`K` ({forward}`TauCeti.ImplicitAtlas.Core.deformationSupport_mono`), takes the
+  empty set, unions and intersections to the same
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationSupport_empty`,
+  {forward}`TauCeti.ImplicitAtlas.Core.deformationSupport_union`,
+  {forward}`TauCeti.ImplicitAtlas.Core.deformationSupport_inter`), closed when $`K` is
+  ({forward}`TauCeti.ImplicitAtlas.Core.isClosed_deformationSupport`), continuous along the compact
+  neighbourhoods of a compact $`K` when $`X` is locally compact Hausdorff
+  ({forward}`TauCeti.ImplicitAtlas.Core.exists_mem_compactNhds_disjoint_deformationSupport`), and
+  invariant under $`\Gamma_B`
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationAction_mem_deformationSupport_iff`). For
+  $`I \subseteq J`, the supports lie over the intersection $`V_I \cap V_J` of the regular
+  footprints, and every point of $`V_I \cap V_J` lies under one of them, so $`Z_K` is nonempty
+  exactly when $`K` meets $`V_I \cap V_J`
+  ({forward}`TauCeti.ImplicitAtlas.Core.nonempty_deformationSupport_iff`).
+* *The comparison maps* ({forward}`TauCeti.ImplicitAtlas.Core.deformationMap`): for
+  $`I \subseteq I'`, $`I \subseteq J'`, $`J' \subseteq J \subseteq B \subseteq B'`, the continuous
+  map $`D_{I,J,B} \times E_{B' \setminus B} \to D_{I',J',B'}` that puts the new obstruction
+  coordinates in $`E_{B' \setminus B}`, extends $`t` by zero and applies $`\psi_J'J` to $`x`. These
+  maps compose ({forward}`TauCeti.ImplicitAtlas.Core.deformationMap_deformationMap`), the map from
+  $`(I, J, B)` to itself is the identity
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationMap_self`), they are equivariant
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationMap_deformationAction`) and are maps of pairs:
+  the image of $`(p, e')` lies in $`Z_K` exactly when $`p \in Z_K` and $`e' = 0`
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationMap_mem_deformationSupport_iff`). For $`B = B'`
+  they are the arrows of the interval diagram of the virtual complex, and for $`B \subseteq B'` they
+  compare a finite subatlas with a larger one.
 
-Pardon's conditions `I ⊆ I' ⊆ J'` are relaxed to `I ⊆ I'` and `I ⊆ J'`, which is all the
-construction uses. Nothing here uses the local product model of the regular loci, so the
-deformation spaces of atlases with and without boundary are the same construction; the physical
-boundary piece of `D_(I,J,B)`, for atlases with boundary, is in
-`TauCeti.Topology.ImplicitAtlas.DeformationSpace.Boundary`. The corner charts
-exhibiting `D_(I,J,B)` as a topological manifold with corners, for an atlas without boundary
-(`TauCeti.ImplicitAtlas.exists_homeomorph_deformationSpace`) and its local compactness
-(`TauCeti.ImplicitAtlas.locallyCompactSpace_deformationSpace`) are in
-`TauCeti.Topology.ImplicitAtlas.DeformationSpace.Chart`.
+Pardon's conditions $`I \subseteq I' \subseteq J'` are relaxed to $`I \subseteq I'` and
+$`I \subseteq J'`, which is all the construction uses. Nothing here uses the local product model of
+the regular loci, so the deformation spaces of atlases with and without boundary are the same
+construction; the physical boundary piece of $`D_{I,J,B}`, for atlases with boundary, is in
+{module -checked}`TauCeti.Topology.ImplicitAtlas.DeformationSpace.Boundary`. The corner charts
+exhibiting $`D_{I,J,B}` as a topological manifold with corners, for an atlas without boundary
+({name (scope := "TauCeti.Topology.ImplicitAtlas.DeformationSpace.Chart")}`TauCeti.ImplicitAtlas.exists_homeomorph_deformationSpace`)
+and its local compactness
+({name (scope := "TauCeti.Topology.ImplicitAtlas.DeformationSpace.Chart")}`TauCeti.ImplicitAtlas.locallyCompactSpace_deformationSpace`)
+are in {module -checked}`TauCeti.Topology.ImplicitAtlas.DeformationSpace.Chart`.
 
 ## Checks
 
-* For `I = J = B = ∅`, the deformation space is the regular locus `X_∅^reg`
-  (`TauCeti.ImplicitAtlas.Core.mem_deformationSpace_empty_iff`) and `Z_K` is the part over `K`
-  (`TauCeti.ImplicitAtlas.Core.mem_deformationSupport_empty_iff`).
-* `D_(I,J,B)` is empty when the regular loci `X_S^reg` are empty for all `S ⊆ I`
-  (`TauCeti.ImplicitAtlas.Core.deformationSpace_eq_empty`).
+* For $`I = J = B = \emptyset`, the deformation space is the regular locus
+  $`X_{\emptyset}^{\mathrm{reg}}`
+  ({forward}`TauCeti.ImplicitAtlas.Core.mem_deformationSpace_empty_iff`) and $`Z_K` is the part over
+  $`K` ({forward}`TauCeti.ImplicitAtlas.Core.mem_deformationSupport_empty_iff`).
+* $`D_{I,J,B}` is empty when the regular loci $`X_S^{\mathrm{reg}}` are empty for all
+  $`S \subseteq I` ({forward}`TauCeti.ImplicitAtlas.Core.deformationSpace_eq_empty`).
 
-The deformation spaces of the atlas `s(x) = xᵐ` on a point are computed in
-`TauCeti.Topology.ImplicitAtlas.Examples`.
+The deformation spaces of the atlas $`s(x) = x^m` on a point are computed in
+{module -checked}`TauCeti.Topology.ImplicitAtlas.Examples`.
 
 ## References
 
@@ -101,8 +116,8 @@ namespace TauCeti.ImplicitAtlas
 
 variable {A : Type*}
 
-/-- The indices `S = {α ∈ B | t_α > 0}` at which a parameter `t ∈ ℝ^B` is positive, as a finite
-set of indices. -/
+/-- The indices $`S = \{\alpha \in B \mid t_{\alpha} > 0\}` at which a parameter
+$`t \in \mathbb{R}^B` is positive, as a finite set of indices. -/
 noncomputable def positiveIndices {B : Finset A} (t : B → ℝ) : Finset A :=
   (Finset.univ.filter fun α : B ↦ 0 < t α).map (Function.Embedding.subtype _)
 
@@ -111,16 +126,17 @@ theorem mem_positiveIndices {B : Finset A} {t : B → ℝ} {α : A} :
     α ∈ positiveIndices t ↔ ∃ h : α ∈ B, 0 < t ⟨α, h⟩ := by
   simp [positiveIndices]
 
-/-- If `t` vanishes off `I`, then `t` is positive only at indices of `I`. -/
+/-- If {lean}`t` vanishes off {lean}`I`, then {lean}`t` is positive only at indices of {lean}`I`. -/
 theorem positiveIndices_subset {I B : Finset A} {t : B → ℝ} (ht : ∀ α : B, α.val ∉ I → t α = 0) :
     positiveIndices t ⊆ I := fun α hα ↦ by
   obtain ⟨h, hpos⟩ := mem_positiveIndices.1 hα
   by_contra hI
   exact hpos.ne' (ht ⟨α, h⟩ hI)
 
-/-- The equations `s_α(x) = t_α e_α` with `t ≥ 0` force `s_α(x) = 0` wherever `t_α` is not
-positive, so `x` lies in the zero set `Z_SJ` for `S = {α | t_α > 0}`, the domain of the footprint
-map `ψ_SJ` of an implicit atlas with Kuranishi maps `s`. -/
+/-- The equations $`s_{\alpha}(x) = t_{\alpha} e_{\alpha}` with $`t \ge 0` force
+$`s_{\alpha}(x) = 0` wherever $`t_{\alpha}` is not positive, so {lean}`x` lies in the zero set
+$`Z_{SJ}` for $`S = \{\alpha \mid t_{\alpha} > 0\}`, the domain of the footprint map $`\psi_{SJ}` of
+an implicit atlas with Kuranishi maps {lean}`s`. -/
 theorem mem_kuranishiZeroSet_positiveIndices {T : Finset A → Type*} {E : A → Type*}
     [∀ α, AddCommMonoid (E α)] [∀ α, Module ℝ (E α)] {s : ∀ (J : Finset A) (α : J), T J → E α}
     {J B : Finset A} (hJB : J ⊆ B) {e : (α : B) → E α} {t : B → ℝ} {x : T J}
@@ -144,10 +160,12 @@ variable (𝒜 : ImplicitAtlas.Core Γ E ρ T act X)
 
 /-! ### The deformation space -/
 
-/-- **The deformation space** `D_(I,J,B)` of an implicit atlas (Pardon, Definition 4.2.1), for
-finite sets of indices `J ⊆ B` and `I`: the triples `(e, t, x) ∈ E_B × ℝ^B × X_J` with `t ≥ 0`,
-`t_α = 0` for `α ∉ I`, `s_α(x) = t_α e_α` for `α ∈ J`, and `ψ_SJ(x) ∈ X_S^reg` for the set
-`S = {α | t_α > 0}`. It carries the subspace topology of `E_B × ℝ^B × X_J`. -/
+/-- *The deformation space* $`D_{I,J,B}` of an implicit atlas (Pardon, Definition 4.2.1), for finite
+sets of indices $`J \subseteq B` and {lean}`I`: the triples
+$`(e, t, x) \in E_B \times \mathbb{R}^B \times X_J` with $`t \ge 0`, $`t_{\alpha} = 0` for
+$`\alpha \notin I`, $`s_{\alpha}(x) = t_{\alpha} e_{\alpha}` for $`\alpha \in J`, and
+$`\psi_{SJ}(x) \in X_S^{\mathrm{reg}}` for the set $`S = \{\alpha \mid t_{\alpha} > 0\}`. It carries
+the subspace topology of $`E_B \times \mathbb{R}^B \times X_J`. -/
 def deformationSpace (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     Set (((α : B) → E α) × (B → ℝ) × T J) :=
   {p | (∀ α, 0 ≤ p.2.1 α) ∧ (∀ α : B, α.val ∉ I → p.2.1 α = 0) ∧
@@ -158,7 +176,7 @@ def deformationSpace (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
 
 variable {𝒜}
 
-/-- Membership in the deformation space `D_(I,J,B)`. -/
+/-- Membership in the deformation space $`D_{I,J,B}`. -/
 theorem mem_deformationSpace {I J B : Finset A} {hJB : J ⊆ B}
     {p : ((α : B) → E α) × (B → ℝ) × T J} :
     p ∈ 𝒜.deformationSpace I hJB ↔ (∀ α, 0 ≤ p.2.1 α) ∧ (∀ α : B, α.val ∉ I → p.2.1 α = 0) ∧
@@ -168,18 +186,19 @@ theorem mem_deformationSpace {I J B : Finset A} {hJB : J ⊆ B}
         𝒜.footprintMap h ⟨p.2.2, hx⟩ ∈ 𝒜.regLocus (positiveIndices p.2.1) :=
   Iff.rfl
 
-/-- A point of `D_(I,J,B)` lies in the domain `Z_J'J` of `ψ_J'J` whenever `I ⊆ J'`: its
-obstruction parameters vanish off `I`. -/
+/-- A point of $`D_{I,J,B}` lies in the domain $`Z_J'J` of $`\psi_J'J` whenever $`I \subseteq J'`:
+its obstruction parameters vanish off {lean}`I`. -/
 theorem mem_kuranishiZeroSet_of_mem_deformationSpace {I J J' B : Finset A} {hJB : J ⊆ B}
     (hIJ' : I ⊆ J') {p : ((α : B) → E α) × (B → ℝ) × T J}
     (hp : p ∈ 𝒜.deformationSpace I hJB) : p.2.2 ∈ kuranishiZeroSet 𝒜.kuranishi J' J :=
   mem_kuranishiZeroSet.2 fun α hα ↦ by
     rw [hp.2.2.1 α, hp.2.1 ⟨α, hJB α.property⟩ fun hαI ↦ hα (hIJ' hαI), zero_smul]
 
-/-- A triple `(e, t, x)` lies in `D_(I,J,B)` as soon as `t ≥ 0` vanishes off `I`, the equations
-`s_α(x) = t_α e_α` hold, and `ψ_SJ(x) ∈ X_S^reg` for `S = {α | t_α > 0}`: the point `x` is
-automatically in the domain of `ψ_SJ` (`mem_kuranishiZeroSet_positiveIndices`), and `S ⊆ J` as
-soon as `I ⊆ J`. -/
+/-- A triple $`(e, t, x)` lies in $`D_{I,J,B}` as soon as $`t \ge 0` vanishes off {lean}`I`, the
+equations $`s_{\alpha}(x) = t_{\alpha} e_{\alpha}` hold, and $`\psi_{SJ}(x) \in X_S^{\mathrm{reg}}`
+for $`S = \{\alpha \mid t_{\alpha} > 0\}`: the point $`x` is automatically in the domain of
+$`\psi_{SJ}` ({name}`mem_kuranishiZeroSet_positiveIndices`), and $`S \subseteq J` as soon as
+$`I \subseteq J`. -/
 theorem mem_deformationSpace_of_footprintMap_mem {I J B : Finset A} (hIJ : I ⊆ J) (hJB : J ⊆ B)
     {p : ((α : B) → E α) × (B → ℝ) × T J} (ht : ∀ α, 0 ≤ p.2.1 α)
     (htI : ∀ α : B, α.val ∉ I → p.2.1 α = 0)
@@ -190,22 +209,22 @@ theorem mem_deformationSpace_of_footprintMap_mem {I J B : Finset A} (hIJ : I ⊆
     p ∈ 𝒜.deformationSpace I hJB :=
   ⟨ht, htI, hs, _, _, hreg⟩
 
-/-- The points of `D_(I,J,B)` lie over the regular locus `X_J^reg`. -/
+/-- The points of $`D_{I,J,B}` lie over the regular locus $`X_J^{\mathrm{reg}}`. -/
 theorem mem_regLocus_of_mem_deformationSpace {I J B : Finset A} {hJB : J ⊆ B}
     {p : ((α : B) → E α) × (B → ℝ) × T J} (hp : p ∈ 𝒜.deformationSpace I hJB) :
     p.2.2 ∈ 𝒜.regLocus J :=
   let ⟨_, _, _, h, hx, hreg⟩ := hp
   𝒜.mem_regLocus_of_footprintMap_mem h ⟨_, hx⟩ hreg
 
-/-- The deformation space `D_(I,J,B)` is empty if the regular loci `X_S^reg` are empty for all
-`S ⊆ I`. -/
+/-- The deformation space $`D_{I,J,B}` is empty if the regular loci $`X_S^{\mathrm{reg}}` are empty
+for all $`S \subseteq I`. -/
 theorem deformationSpace_eq_empty {I J B : Finset A} {hJB : J ⊆ B}
     (h : ∀ S ⊆ I, 𝒜.regLocus S = ∅) : 𝒜.deformationSpace I hJB = ∅ :=
   eq_empty_of_forall_notMem fun _ ⟨_, htI, _, _, _, hreg⟩ ↦ by
     rwa [h _ (positiveIndices_subset htI)] at hreg
 
-/-- Parameters at indices of `I` outside `J` vanish on `D_(I,J,B)`, since the positive indices of
-its points lie in `J`: so `D_(I ∩ J,J,B) = D_(I,J,B)`. -/
+/-- Parameters at indices of {lean}`I` outside {lean}`J` vanish on $`D_{I,J,B}`, since the positive
+indices of its points lie in {lean}`J`: so $`D_{I \cap J,J,B} = D_{I,J,B}`. -/
 theorem deformationSpace_inter_left (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     𝒜.deformationSpace (I ∩ J) hJB = 𝒜.deformationSpace I hJB := by
   ext p
@@ -217,12 +236,13 @@ theorem deformationSpace_inter_left (I : Finset A) {J B : Finset A} (hJB : J ⊆
       ⟨hαI, hSJ (mem_positiveIndices.2 ⟨α.property, hpos⟩)⟩)) (ht α)
   · exact htI α hαI
 
-/-! ### The action of `Γ_B` -/
+/-! ### The action of $`\Gamma_B` -/
 
 omit [DecidableEq A] [∀ α, Finite (Γ α)] [∀ α, FiniteDimensional ℝ (E α)]
   [∀ I, T2Space (T I)] in
-/-- The action of `g ∈ Γ_B` on `E_B × ℝ^B × X_J`: by the representations on `E_B`, trivially on
-`ℝ^B`, and on `X_J` through the restriction `Γ_B → Γ_J`. -/
+/-- The action of $`g \in \Gamma_B` on $`E_B \times \mathbb{R}^B \times X_J`: by the representations
+on $`E_B`, trivially on $`\mathbb{R}^B`, and on $`X_J` through the restriction
+$`\Gamma_B \to \Gamma_J`. -/
 private def deformationSMul (ρ : ∀ α, Representation ℝ (Γ α) (E α))
     (act : ∀ I : Finset A, ((α : I) → Γ α) →* (T I ≃ₜ T I)) {J B : Finset A} (hJB : J ⊆ B)
     (g : (α : B) → Γ α) (p : ((α : B) → E α) × (B → ℝ) × T J) :
@@ -253,7 +273,7 @@ private theorem continuous_deformationSMul {J B : Finset A} (hJB : J ⊆ B) (g :
       (continuous_snd.fst.prodMk ((act J _).continuous.comp continuous_snd.snd)))
 
 variable (𝒜) in
-/-- `D_(I,J,B)` is invariant under `Γ_B`. -/
+/-- $`D_{I,J,B}` is invariant under $`\Gamma_B`. -/
 private theorem deformationSMul_mem_deformationSpace {I J B : Finset A} {hJB : J ⊆ B}
     (g : (α : B) → Γ α) {p : ((α : B) → E α) × (B → ℝ) × T J}
     (hp : p ∈ 𝒜.deformationSpace I hJB) :
@@ -270,8 +290,8 @@ private theorem deformationSMul_mem_deformationSpace {I J B : Finset A} {hJB : J
     exact 𝒜.act_mem_regLocus _ _ _ hreg
 
 variable (𝒜) in
-/-- **The action of `Γ_B` on `D_(I,J,B)`** by homeomorphisms: `g` acts by the representations
-on `E_B`, trivially on `ℝ^B`, and on `X_J` through `Γ_B → Γ_J`. -/
+/-- *The action of $`\Gamma_B` on $`D_{I,J,B}`* by homeomorphisms: $`g` acts by the representations
+on $`E_B`, trivially on $`\mathbb{R}^B`, and on $`X_J` through $`\Gamma_B \to \Gamma_J`. -/
 def deformationAction (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     ((α : B) → Γ α) →* (𝒜.deformationSpace I hJB ≃ₜ 𝒜.deformationSpace I hJB) where
   toFun g :=
@@ -303,14 +323,14 @@ theorem val_deformationAction_apply {I J B : Finset A} {hJB : J ⊆ B} (g : (α 
       (fun α : B ↦ ρ α (g α) (p.val.1 α), p.val.2.1, act J (Finset.restrict₂ hJB g) p.val.2.2) :=
   (rfl)
 
-/-- `Γ_B` acts on the deformation space `D_(I,J,B)` by
-`TauCeti.ImplicitAtlas.Core.deformationAction`. -/
+/-- $`\Gamma_B` acts on the deformation space $`D_{I,J,B}` by
+{name}`TauCeti.ImplicitAtlas.Core.deformationAction`. -/
 instance instMulActionDeformationSpace (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     MulAction ((α : B) → Γ α) (𝒜.deformationSpace I hJB) :=
   MulAction.compHom _ (𝒜.deformationAction I hJB)
 
-/-- An element of `Γ_B` acts on `D_(I,J,B)` by the homeomorphism
-`TauCeti.ImplicitAtlas.Core.deformationAction`. -/
+/-- An element of $`\Gamma_B` acts on $`D_{I,J,B}` by the homeomorphism
+{name}`TauCeti.ImplicitAtlas.Core.deformationAction`. -/
 theorem deformationSpace_smul_def {I J B : Finset A} {hJB : J ⊆ B} (g : (α : B) → Γ α)
     (p : 𝒜.deformationSpace I hJB) : g • p = 𝒜.deformationAction I hJB g p :=
   (rfl)
@@ -322,15 +342,16 @@ instance (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
 /-! ### Supports -/
 
 variable (𝒜) in
-/-- The support `Z_K ⊆ D_(I,J,B)` of a subset `K ⊆ X`: the points `(e, t, x)` with `e = 0` and
-`ψ_∅J(x) ∈ K`. For `e = 0` the equations give `s_J(x) = 0`, so `ψ_∅J(x)` is defined. -/
+/-- The support $`Z_K \subseteq D_{I,J,B}` of a subset $`K \subseteq X`: the points $`(e, t, x)`
+with $`e = 0` and $`\psi_{\emptyset J}(x) \in K`. For $`e = 0` the equations give $`s_J(x) = 0`, so
+$`\psi_{\emptyset J}(x)` is defined. -/
 def deformationSupport (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) (K : Set X) :
     Set (𝒜.deformationSpace I hJB) :=
   {p | (p : ((α : B) → E α) × (B → ℝ) × T J).1 = 0 ∧
     ∃ hx : (p : ((α : B) → E α) × (B → ℝ) × T J).2.2 ∈ kuranishiZeroSet 𝒜.kuranishi ∅ J,
       𝒜.baseHomeomorph (𝒜.footprintMap (Finset.empty_subset J) ⟨_, hx⟩) ∈ K}
 
-/-- Membership in the support `Z_K ⊆ D_(I,J,B)`. -/
+/-- Membership in the support $`Z_K \subseteq D_{I,J,B}`. -/
 theorem mem_deformationSupport {I J B : Finset A} {hJB : J ⊆ B} {K : Set X}
     {p : 𝒜.deformationSpace I hJB} :
     p ∈ 𝒜.deformationSupport I hJB K ↔ p.val.1 = 0 ∧
@@ -338,14 +359,14 @@ theorem mem_deformationSupport {I J B : Finset A} {hJB : J ⊆ B} {K : Set X}
         𝒜.baseHomeomorph (𝒜.footprintMap (Finset.empty_subset J) ⟨_, hx⟩) ∈ K :=
   Iff.rfl
 
-/-- At a point of `D_(I,J,B)` with `e = 0`, all Kuranishi maps vanish. -/
+/-- At a point of $`D_{I,J,B}` with $`e = 0`, all Kuranishi maps vanish. -/
 theorem mem_kuranishiZeroSet_empty_of_eq_zero {I J B : Finset A} {hJB : J ⊆ B}
     {p : ((α : B) → E α) × (B → ℝ) × T J} (hp : p ∈ 𝒜.deformationSpace I hJB) (he : p.1 = 0) :
     p.2.2 ∈ kuranishiZeroSet 𝒜.kuranishi ∅ J :=
   mem_kuranishiZeroSet.2 fun α _ ↦ by rw [hp.2.2.1 α, he, Pi.zero_apply, smul_zero]
 
-/-- At a point of `D_(I,J,B)` with `e = 0`, membership in the support `Z_K` only asks for
-`ψ_∅J(x) ∈ K`. -/
+/-- At a point of $`D_{I,J,B}` with $`e = 0`, membership in the support $`Z_K` only asks for
+$`\psi_{\emptyset J}(x) \in K`. -/
 theorem mem_deformationSupport_iff_of_eq_zero {I J B : Finset A} {hJB : J ⊆ B} {K : Set X}
     {p : 𝒜.deformationSpace I hJB} (he : p.val.1 = 0) :
     p ∈ 𝒜.deformationSupport I hJB K ↔ 𝒜.baseHomeomorph
@@ -354,7 +375,7 @@ theorem mem_deformationSupport_iff_of_eq_zero {I J B : Finset A} {hJB : J ⊆ B}
         K :=
   ⟨fun ⟨_, _, hK⟩ ↦ hK, fun hK ↦ ⟨he, _, hK⟩⟩
 
-/-- The support `Z_K` is monotone in `K`. -/
+/-- The support $`Z_K` is monotone in {lean}`K`. -/
 theorem deformationSupport_mono {I J B : Finset A} {hJB : J ⊆ B} {K L : Set X} (h : K ⊆ L) :
     𝒜.deformationSupport I hJB K ⊆ 𝒜.deformationSupport I hJB L :=
   fun _ ⟨he, hx, hK⟩ ↦ ⟨he, hx, h hK⟩
@@ -385,8 +406,8 @@ theorem deformationSupport_inter {I J B : Finset A} {hJB : J ⊆ B} (K L : Set X
     fun _ ⟨⟨he, hx, h⟩, ⟨_, _, h'⟩⟩ ↦ ⟨he, hx, h, h'⟩
 
 variable (𝒜) in
-/-- The base point `ψ_∅J(x) ∈ X` of a point `(0, t, x)` of `D_(I,J,B)`, defined on the closed set
-of points with `e = 0`, where all Kuranishi maps vanish. -/
+/-- The base point $`\psi_{\emptyset J}(x) \in X` of a point $`(0, t, x)` of $`D_{I,J,B}`, defined
+on the closed set of points with $`e = 0`, where all Kuranishi maps vanish. -/
 private def supportBase (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     {p : 𝒜.deformationSpace I hJB | (p : ((α : B) → E α) × (B → ℝ) × T J).1 = 0} → X :=
   fun p ↦ 𝒜.baseHomeomorph (𝒜.footprintMap (Finset.empty_subset J)
@@ -405,7 +426,7 @@ private theorem isClosed_eq_zero (I : Finset A) {J B : Finset A} (hJB : J ⊆ B)
   isClosed_eq (continuous_fst.comp continuous_subtypeVal) continuous_const
 
 variable (𝒜) in
-/-- The support `Z_K` is the set of points with `e = 0` whose base point lies in `K`. -/
+/-- The support $`Z_K` is the set of points with $`e = 0` whose base point lies in {lean}`K`. -/
 private theorem deformationSupport_eq_image_preimage_supportBase (I : Finset A) {J B : Finset A}
     (hJB : J ⊆ B) (K : Set X) :
     𝒜.deformationSupport I hJB K = (↑) '' (supportBase 𝒜 I hJB ⁻¹' K) := by
@@ -413,18 +434,19 @@ private theorem deformationSupport_eq_image_preimage_supportBase (I : Finset A) 
   exact ⟨fun h ↦ ⟨⟨p, h.1⟩, (mem_deformationSupport_iff_of_eq_zero h.1).1 h, rfl⟩,
     fun ⟨q, hq, hqp⟩ ↦ hqp ▸ (mem_deformationSupport_iff_of_eq_zero q.property).2 hq⟩
 
-/-- The support `Z_K` of a closed set `K` is closed in `D_(I,J,B)`. It need not be compact. -/
+/-- The support $`Z_K` of a closed set {lean}`K` is closed in $`D_{I,J,B}`. It need not be compact.
+-/
 theorem isClosed_deformationSupport {I J B : Finset A} {hJB : J ⊆ B} {K : Set X}
     (hK : IsClosed K) : IsClosed (𝒜.deformationSupport I hJB K) := by
   rw [deformationSupport_eq_image_preimage_supportBase]
   exact (isClosed_eq_zero 𝒜 I hJB).isClosedMap_subtypeVal _
     (hK.preimage (continuous_supportBase 𝒜 I hJB))
 
-/-- **The supports are continuous along compact neighbourhoods.** On a locally compact Hausdorff
-space `X`, a compact subset `S` of `D_(I,J,B)` disjoint from the support `Z_K` of a compact set `K`
-is disjoint from the support `Z_L` of some compact neighbourhood `L` of `K`: the points of `S` with
-`e = 0` lie over a compact subset of `X` disjoint from `K`, which some compact neighbourhood of `K`
-misses. -/
+/-- *The supports are continuous along compact neighbourhoods.* On a locally compact Hausdorff space
+{lean}`X`, a compact subset {lean}`S` of $`D_{I,J,B}` disjoint from the support $`Z_K` of a compact
+set {lean}`K` is disjoint from the support $`Z_L` of some compact neighbourhood $`L` of {lean}`K`:
+the points of {lean}`S` with $`e = 0` lie over a compact subset of {lean}`X` disjoint from
+{lean}`K`, which some compact neighbourhood of {lean}`K` misses. -/
 theorem exists_mem_compactNhds_disjoint_deformationSupport [T2Space X] [LocallyCompactSpace X]
     {I J B : Finset A} {hJB : J ⊆ B} (K : TopologicalSpace.Compacts X)
     {S : Set (𝒜.deformationSpace I hJB)}
@@ -444,7 +466,7 @@ theorem exists_mem_compactNhds_disjoint_deformationSupport [T2Space X] [LocallyC
   obtain ⟨q, hqL, rfl⟩ := hpL
   exact Set.disjoint_left.1 hLC hqL ⟨q, hpS, rfl⟩
 
-/-- The supports are invariant under `Γ_B`. -/
+/-- The supports are invariant under $`\Gamma_B`. -/
 @[simp]
 theorem deformationAction_mem_deformationSupport_iff {I J B : Finset A} {hJB : J ⊆ B}
     {K : Set X} (g : (α : B) → Γ α) (p : 𝒜.deformationSpace I hJB) :
@@ -465,11 +487,12 @@ theorem deformationAction_mem_deformationSupport_iff {I J B : Finset A} {hJB : J
   · exact iff_of_false (fun h ↦ h0 (he.1 (mem_deformationSupport.1 h).1))
       fun h ↦ h0 (mem_deformationSupport.1 h).1
 
-/-! ### The supports lie over `V_I ∩ V_J` -/
+/-! ### The supports lie over $`V_I \cap V_J` -/
 
-/-- For `I ⊆ J`, a point `(e, t, x)` of `D_(I,J,B)` with `x` in the zero set `Z_∅J` lies over the
-intersection `V_I ∩ V_J` of the regular footprints. The point `x` is regular, and so is `ψ_IJ(x)`,
-because `ψ_SI(ψ_IJ(x)) = ψ_SJ(x)` is regular for `S = {α | t_α > 0} ⊆ I`. -/
+/-- For $`I \subseteq J`, a point $`(e, t, x)` of $`D_{I,J,B}` with $`x` in the zero set
+$`Z_{\emptyset J}` lies over the intersection $`V_I \cap V_J` of the regular footprints. The point
+$`x` is regular, and so is $`\psi_{IJ}(x)`, because $`\psi_{SI}(\psi_{IJ}(x)) = \psi_{SJ}(x)` is
+regular for $`S = \{\alpha \mid t_{\alpha} > 0\} \subseteq I`. -/
 theorem baseHomeomorph_footprintMap_mem_footprint_inter {I J B : Finset A} (hIJ : I ⊆ J)
     {hJB : J ⊆ B} {p : ((α : B) → E α) × (B → ℝ) × T J} (hp : p ∈ 𝒜.deformationSpace I hJB)
     (hx : p.2.2 ∈ kuranishiZeroSet 𝒜.kuranishi ∅ J) :
@@ -488,9 +511,9 @@ theorem baseHomeomorph_footprintMap_mem_footprint_inter {I J B : Finset A} (hIJ 
     exact hreg
   exact (𝒜.baseHomeomorph_footprintMap_mem_footprint_iff_of_subset hIJ ⟨_, hx⟩).2 hreg'
 
-/-- For `I ⊆ J ⊆ B`, every point `y` of `V_I ∩ V_J` lies under a point of the support
-`Z_{y} ⊆ D_(I,J,B)`: the point `(0, t, x)`, with `t` the indicator function of `I` and `x` a
-regular zero of `X_J` over `y`. -/
+/-- For $`I \subseteq J \subseteq B`, every point {lean}`y` of $`V_I \cap V_J` lies under a point of
+the support $`Z_y \subseteq D_{I,J,B}`: the point $`(0, t, x)`, with $`t` the indicator function of
+{lean}`I` and $`x` a regular zero of $`X_J` over {lean}`y`. -/
 theorem exists_mem_deformationSupport_singleton {I J B : Finset A} (hIJ : I ⊆ J) (hJB : J ⊆ B)
     {y : X} (hy : y ∈ 𝒜.footprint I ∩ 𝒜.footprint J) :
     ∃ p, p ∈ 𝒜.deformationSupport I hJB {y} := by
@@ -519,8 +542,8 @@ theorem exists_mem_deformationSupport_singleton {I J B : Finset A} (hIJ : I ⊆ 
     mem_deformationSpace_of_footprintMap_mem hIJ hJB ht htI hs (hregS _ hpos _ _)
   exact ⟨⟨_, hp⟩, (mem_deformationSupport_iff_of_eq_zero (p := ⟨_, hp⟩) rfl).2 rfl⟩
 
-/-- For `I ⊆ J ⊆ B`, the support `Z_K ⊆ D_(I,J,B)` of `K ⊆ X` is nonempty exactly when `K` meets
-`V_I ∩ V_J`. -/
+/-- For $`I \subseteq J \subseteq B`, the support $`Z_K \subseteq D_{I,J,B}` of $`K \subseteq X` is
+nonempty exactly when {lean}`K` meets $`V_I \cap V_J`. -/
 theorem nonempty_deformationSupport_iff {I J B : Finset A} (hIJ : I ⊆ J) (hJB : J ⊆ B)
     {K : Set X} :
     (𝒜.deformationSupport I hJB K).Nonempty ↔ (K ∩ (𝒜.footprint I ∩ 𝒜.footprint J)).Nonempty := by
@@ -531,8 +554,8 @@ theorem nonempty_deformationSupport_iff {I J B : Finset A} (hIJ : I ⊆ J) (hJB 
 
 /-! ### Comparison maps -/
 
-/-- The point `(e ⊕ e', t ⊕ 0, ψ_J'J(x))` built from `(e, t, x) ∈ D_(I,J,B)` and
-`e' ∈ E_(B' \ B)` lies in `D_(I',J',B')`. -/
+/-- The point $`(e \oplus e', t \oplus 0, \psi_J'J(x))` built from $`(e, t, x) \in D_{I,J,B}` and
+$`e' \in E_{B' \setminus B}` lies in $`D_{I',J',B'}`. -/
 private theorem extend_mem_deformationSpace {I I' J J' B B' : Finset A} (hII' : I ⊆ I')
     (hIJ' : I ⊆ J') (hJ'J : J' ⊆ J) (hJB : J ⊆ B) (hBB' : B ⊆ B')
     (p : 𝒜.deformationSpace I hJB) (e' : (α : ↥(B' \ B)) → E α) :
@@ -563,9 +586,10 @@ private theorem extend_mem_deformationSpace {I I' J J' B B' : Finset A} (hII' : 
     rwa [𝒜.footprintMap_footprintMap hSJ' hJ'J _ hx' hx]
 
 variable (𝒜) in
-/-- **The comparison map** `D_(I,J,B) × E_(B' \ B) → D_(I',J',B')` (Pardon, Section 4.2), for
-`I ⊆ I'`, `I ⊆ J'` and `J' ⊆ J ⊆ B ⊆ B'`: a point `(e, t, x)` and new obstruction coordinates
-`e' ∈ E_(B' \ B)` go to `(e ⊕ e', t ⊕ 0, ψ_J'J(x))`. -/
+/-- *The comparison map* $`D_{I,J,B} \times E_{B' \setminus B} \to D_{I',J',B'}` (Pardon, Section
+4.2), for $`I \subseteq I'`, $`I \subseteq J'` and $`J' \subseteq J \subseteq B \subseteq B'`: a
+point $`(e, t, x)` and new obstruction coordinates $`e' \in E_{B' \setminus B}` go to
+$`(e \oplus e', t \oplus 0, \psi_J'J(x))`. -/
 def deformationMap {I I' J J' B B' : Finset A} (hII' : I ⊆ I') (hIJ' : I ⊆ J') (hJ'J : J' ⊆ J)
     (hJB : J ⊆ B) (hBB' : B ⊆ B') (p : 𝒜.deformationSpace I hJB)
     (e' : (α : ↥(B' \ B)) → E α) : 𝒜.deformationSpace I' (hJ'J.trans (hJB.trans hBB')) :=
@@ -576,14 +600,14 @@ section DeformationMap
 variable {I I' J J' B B' : Finset A} {hII' : I ⊆ I'} {hIJ' : I ⊆ J'} {hJ'J : J' ⊆ J}
   {hJB : J ⊆ B} {hBB' : B ⊆ B'}
 
-/-- The obstruction coordinates of `deformationMap` are the old ones on `B`. -/
+/-- The obstruction coordinates of {name}`deformationMap` are the old ones on {lean}`B`. -/
 @[simp]
 theorem val_deformationMap_fst_of_mem (p : 𝒜.deformationSpace I hJB) (e' : (α : ↥(B' \ B)) → E α)
     (α : B') (hα : α.val ∈ B) :
     (𝒜.deformationMap hII' hIJ' hJ'J hJB hBB' p e').val.1 α = p.val.1 ⟨α, hα⟩ := by
   simp [deformationMap, hα]
 
-/-- The obstruction coordinates of `deformationMap` are the new ones on `B' \ B`. -/
+/-- The obstruction coordinates of {name}`deformationMap` are the new ones on {lean}`B' \ B`. -/
 @[simp]
 theorem val_deformationMap_fst_of_notMem (p : 𝒜.deformationSpace I hJB)
     (e' : (α : ↥(B' \ B)) → E α) (α : B') (hα : α.val ∉ B) :
@@ -591,21 +615,21 @@ theorem val_deformationMap_fst_of_notMem (p : 𝒜.deformationSpace I hJB)
       e' ⟨α, Finset.mem_sdiff.2 ⟨α.property, hα⟩⟩ := by
   simp [deformationMap, hα]
 
-/-- The parameters of `deformationMap` are the old ones on `B`. -/
+/-- The parameters of {name}`deformationMap` are the old ones on {lean}`B`. -/
 @[simp]
 theorem val_deformationMap_snd_fst_of_mem (p : 𝒜.deformationSpace I hJB)
     (e' : (α : ↥(B' \ B)) → E α) (α : B') (hα : α.val ∈ B) :
     (𝒜.deformationMap hII' hIJ' hJ'J hJB hBB' p e').val.2.1 α = p.val.2.1 ⟨α, hα⟩ := by
   simp [deformationMap, hα]
 
-/-- The parameters of `deformationMap` vanish on `B' \ B`. -/
+/-- The parameters of {name}`deformationMap` vanish on {lean}`B' \ B`. -/
 @[simp]
 theorem val_deformationMap_snd_fst_of_notMem (p : 𝒜.deformationSpace I hJB)
     (e' : (α : ↥(B' \ B)) → E α) (α : B') (hα : α.val ∉ B) :
     (𝒜.deformationMap hII' hIJ' hJ'J hJB hBB' p e').val.2.1 α = 0 := by
   simp [deformationMap, hα]
 
-/-- The thickening coordinate of `deformationMap` is `ψ_J'J(x)`. -/
+/-- The thickening coordinate of {name}`deformationMap` is $`\psi_J'J(x)`. -/
 @[simp]
 theorem val_deformationMap_snd_snd (p : 𝒜.deformationSpace I hJB) (e' : (α : ↥(B' \ B)) → E α) :
     (𝒜.deformationMap hII' hIJ' hJ'J hJB hBB' p e').val.2.2 =
@@ -640,10 +664,10 @@ theorem continuous_deformationMap :
   · exact (𝒜.continuous_footprintMap hJ'J).comp
       ((continuous_snd.snd.comp (continuous_subtypeVal.comp continuous_fst)).subtype_mk _)
 
-/-- The comparison maps compose: going from `(I, J, B)` to `(I', J', B')` and then to
-`(I'', J'', B'')` is the comparison map from `(I, J, B)` to `(I'', J'', B'')`, with the new
-obstruction coordinates on `B'' \ B` that restrict to the two given ones on `B' \ B` and on
-`B'' \ B'`. -/
+/-- The comparison maps compose: going from $`(I, J, B)` to $`(I', J', B')` and then to
+$`(I'', J'', B'')` is the comparison map from $`(I, J, B)` to $`(I'', J'', B'')`, with the new
+obstruction coordinates on {lean}`B'' \ B` that restrict to the two given ones on {lean}`B' \ B` and
+on {lean}`B'' \ B'`. -/
 theorem deformationMap_deformationMap {I'' J'' B'' : Finset A} (hI'I'' : I' ⊆ I'')
     (hI'J'' : I' ⊆ J'') (hJ''J' : J'' ⊆ J') (hB'B'' : B' ⊆ B'') (p : 𝒜.deformationSpace I hJB)
     (e₁ : (α : ↥(B' \ B)) → E α) (e₂ : (α : ↥(B'' \ B')) → E α)
@@ -665,7 +689,7 @@ theorem deformationMap_deformationMap {I'' J'' B'' : Finset A} (hI'I'' : I' ⊆ 
   · simp only [val_deformationMap_snd_snd]
     exact 𝒜.footprintMap_footprintMap hJ''J' hJ'J _ _ _
 
-/-- The comparison map from `(I, J, B)` to itself is the identity. -/
+/-- The comparison map from $`(I, J, B)` to itself is the identity. -/
 theorem deformationMap_self (hIJ : I ⊆ J) (p : 𝒜.deformationSpace I hJB)
     (e' : (α : ↥(B \ B)) → E α) :
     𝒜.deformationMap subset_rfl hIJ subset_rfl hJB subset_rfl p e' = p := by
@@ -675,8 +699,8 @@ theorem deformationMap_self (hIJ : I ⊆ J) (p : 𝒜.deformationSpace I hJB)
   · rw [val_deformationMap_snd_snd]
     exact 𝒜.footprintMap_self J _
 
-/-- The comparison maps are equivariant for `Γ_B'`, which acts on `D_(I,J,B)` through `Γ_B` and
-on `E_(B' \ B)` by the representations. -/
+/-- The comparison maps are equivariant for $`\Gamma_B'`, which acts on $`D_{I,J,B}` through
+$`\Gamma_B` and on $`E_{B' \setminus B}` by the representations. -/
 theorem deformationMap_deformationAction (g : (α : B') → Γ α) (p : 𝒜.deformationSpace I hJB)
     (e' : (α : ↥(B' \ B)) → E α) :
     𝒜.deformationMap hII' hIJ' hJ'J hJB hBB' (𝒜.deformationAction I hJB (Finset.restrict₂ hBB' g) p)
@@ -696,8 +720,8 @@ theorem deformationMap_deformationAction (g : (α : B') → Γ α) (p : 𝒜.def
     exact 𝒜.footprintMap_act hJ'J (Finset.restrict₂ hJB (Finset.restrict₂ hBB' g))
       ⟨p.val.2.2, mem_kuranishiZeroSet_of_mem_deformationSpace hIJ' p.property⟩ _
 
-/-- The comparison maps are maps of pairs: the image of `(p, e')` lies in the support `Z_K`
-exactly when `p ∈ Z_K` and `e' = 0`. -/
+/-- The comparison maps are maps of pairs: the image of $`(p, e')` lies in the support $`Z_K`
+exactly when $`p \in Z_K` and $`e' = 0`. -/
 @[simp]
 theorem deformationMap_mem_deformationSupport_iff {K : Set X} (p : 𝒜.deformationSpace I hJB)
     (e' : (α : ↥(B' \ B)) → E α) :
@@ -722,7 +746,8 @@ end DeformationMap
 
 /-! ### Checks -/
 
-/-- For `I = J = B = ∅`, the deformation space `D_(∅,∅,∅)` is the regular locus `X_∅^reg`. -/
+/-- For $`I = J = B = \emptyset`, the deformation space $`D_{\emptyset,\emptyset,\emptyset}` is the
+regular locus $`X_{\emptyset}^{\mathrm{reg}}`. -/
 theorem mem_deformationSpace_empty_iff
     {p : ((α : (∅ : Finset A)) → E α) × (↥(∅ : Finset A) → ℝ) × T ∅} :
     p ∈ 𝒜.deformationSpace ∅ (subset_refl ∅) ↔ p.2.2 ∈ 𝒜.regLocus ∅ := by
@@ -736,7 +761,8 @@ theorem mem_deformationSpace_empty_iff
     subset_refl _, mem_kuranishiZeroSet_self _ _, by rwa [𝒜.footprintMap_self]⟩⟩
   rwa [𝒜.footprintMap_self] at hreg
 
-/-- For `I = J = B = ∅`, the support `Z_K ⊆ D_(∅,∅,∅)` is the part of `X_∅^reg` over `K`. -/
+/-- For $`I = J = B = \emptyset`, the support $`Z_K \subseteq D_{\emptyset,\emptyset,\emptyset}` is
+the part of $`X_{\emptyset}^{\mathrm{reg}}` over {lean}`K`. -/
 theorem mem_deformationSupport_empty_iff {K : Set X}
     {p : 𝒜.deformationSpace ∅ (subset_refl (∅ : Finset A))} :
     p ∈ 𝒜.deformationSupport ∅ (subset_refl ∅) K ↔

@@ -9,50 +9,58 @@ public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Topology.Algebra.Group.Defs
 public import TauCeti.Topology.FiberBundle.MapFiber
 public import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local triviality of reductions of structure group
 
-Let `e` be a trivialization of a map `proj : Z → B` with model fibre a topological group `G`,
-equivariant for a right action of `G` on `Z` preserving `proj`: `e (z • g) = (proj z, (e z).2 * g)`
-over the base set of `e`. Let `H` be a subgroup of `G` and `S` a set of points of `Z` that the
-right action carries into itself by exactly the elements of `H`: for `p ∈ S`, `p • g ∈ S` if and
-only if `g ∈ H`. Such a set is a candidate reduction of the structure group to `H`.
+Let $`e` be a trivialization of a map $`\operatorname{proj} : Z \to B` with model fibre a
+topological group $`G`, equivariant for a right action of $`G` on $`Z` preserving
+$`\operatorname{proj}`: $`e(z \cdot g) = (\operatorname{proj}(z), e(z)_2 \cdot g)` over the base set
+of $`e`. Let $`H` be a subgroup of $`G` and $`S` a set of points of $`Z` that the right action
+carries into itself by exactly the elements of $`H`: for $`p \in S`, $`p \cdot g \in S` if and only
+if $`g \in H`. Such a set is a candidate reduction of the structure group to $`H`.
 
-If on an open subset `U` of the base set of `e` the points `e.symm (y, c y)` lie in `S` for a
-continuous correction `c : B → G`, then `S` is trivial over `U` with fibre `H`, equivariantly for
-the right action of `H`
-(`Bundle.Trivialization.exists_trivialization_of_continuousOn_symm_mem`): a point `p` of `S` over
-`y` goes to `(y, (c y)⁻¹ * (e p).2)`, and its second coordinate lies in `H`.
+If on an open subset $`U` of the base set of $`e` the points $`e^{-1}(y, c(y))` lie in $`S` for a
+continuous correction $`c : B \to G`, then $`S` is trivial over $`U` with fibre $`H`, equivariantly
+for the right action of $`H`
+({forward}`Bundle.Trivialization.exists_trivialization_of_continuousOn_symm_mem`): a point $`p` of
+$`S` over $`y` goes to $`(y, c(y)^{-1} \cdot e(p)_2)`, and its second coordinate lies in $`H`.
 
 This is the local step shared by reductions of the orthonormal frame bundle
-(`TauCeti.OrthonormalFrameBundle.exists_trivialization_of_continuousOn_smul_mem`) and of principal
-bundles (`TauCeti.PrincipalBundle.exists_trivialization_of_continuousOn_section_mem`).
+({name (scope := "TauCeti.Topology.VectorBundle.OrthonormalFrame.Reduction.Basic")}`TauCeti.OrthonormalFrameBundle.exists_trivialization_of_continuousOn_smul_mem`)
+and of principal bundles
+({name (scope := "TauCeti.Topology.FiberBundle.Principal.Reduction")}`TauCeti.PrincipalBundle.exists_trivialization_of_continuousOn_section_mem`).
 
-When such trivializations cover the base (`TauCeti.IsLocallyTrivialReduction proj H S`), the fibres
-of `S` over `B` (`TauCeti.MapFiber`) form a fibre bundle with fibre `H`
-(`TauCeti.IsLocallyTrivialReduction.fiberBundle`), and a principal `H`-bundle when the action of
-`G` on `Z` is an action preserving `proj` (`TauCeti.IsLocallyTrivialReduction.principalBundle`).
+When such trivializations cover the base ({forward}`TauCeti.IsLocallyTrivialReduction`
+$`\operatorname{proj}` $`H` $`S`), the fibres of $`S` over $`B` ({name}`TauCeti.MapFiber`) form a
+fibre bundle with fibre $`H` ({forward}`TauCeti.IsLocallyTrivialReduction.fiberBundle`), and a
+principal $`H`-bundle when the action of $`G` on $`Z` is an action preserving $`\operatorname{proj}`
+({forward}`TauCeti.IsLocallyTrivialReduction.principalBundle`).
 
 ## Main definitions
 
-* `TauCeti.reductionMulAction`: the right action of `H` on a set `S` that `H` carries into itself.
-* `TauCeti.IsLocallyTrivialReduction proj H S`: every point of the base lies in the base set of an
-  `H`-equivariant trivialization of `S`.
-* `TauCeti.IsLocallyTrivialReduction.atlas`, `TauCeti.IsLocallyTrivialReduction.fiberBundle`: the
-  atlas of chosen equivariant trivializations, and the fibre bundle of `S` it defines.
+* {forward}`TauCeti.reductionMulAction`: the right action of $`H` on a set $`S` that $`H` carries
+  into itself.
+* {forward}`TauCeti.IsLocallyTrivialReduction` $`\operatorname{proj}` $`H` $`S`: every point of the
+  base lies in the base set of an $`H`-equivariant trivialization of $`S`.
+* {forward}`TauCeti.IsLocallyTrivialReduction.atlas`,
+  {forward}`TauCeti.IsLocallyTrivialReduction.fiberBundle`: the atlas of chosen equivariant
+  trivializations, and the fibre bundle of $`S` it defines.
 
 ## Main results
 
-* `Bundle.Trivialization.exists_trivialization_of_continuousOn_symm_mem`: a set stable under
-  exactly a subgroup `H` is trivial with fibre `H`, equivariantly, wherever an equivariant
+* {forward}`Bundle.Trivialization.exists_trivialization_of_continuousOn_symm_mem`: a set stable
+  under exactly a subgroup $`H` is trivial with fibre $`H`, equivariantly, wherever an equivariant
   trivialization can be corrected into it continuously.
-* `TauCeti.IsLocallyTrivialReduction.principalBundle`: a locally trivial reduction is a principal
-  `H`-bundle.
+* {forward}`TauCeti.IsLocallyTrivialReduction.principalBundle`: a locally trivial reduction is a
+  principal $`H`-bundle.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience, 1963,
   Chapter I, §5 (reduction of the structure group).
 -/
 
@@ -68,7 +76,7 @@ variable {B Z G : Type*} [Group G] {H : Subgroup G}
 
 variable (H) in
 open scoped Classical in
-/-- An element of `G`, as an element of `H` when it is one, and `1` otherwise. -/
+/-- An element of {lean}`G`, as an element of {lean}`H` when it is one, and $`1` otherwise. -/
 private def toSubgroup (g : G) : H :=
   if h : g ∈ H then ⟨g, h⟩ else 1
 
@@ -80,8 +88,8 @@ variable [TopologicalSpace B] [TopologicalSpace Z] [TopologicalSpace G] [SMul G�
 
 variable (e c) in
 open scoped Classical in
-/-- The inverse map of `reductionTrivialization`: it sends `(y, h)` to `e.symm (y, c y * h)` when
-this lies in `S`, and to `p₀` otherwise. -/
+/-- The inverse map of {forward}`Bundle.Trivialization.reductionTrivialization`: it sends $`(y, h)`
+to $`e^{-1}(y, c(y) \cdot h)` when this lies in {lean}`S`, and to {lean}`p₀` otherwise. -/
 private def reductionTrivializationInv (p₀ : S) (q : B × H) : S :=
   if h : e.toOpenPartialHomeomorph.symm (q.1, c q.1 * q.2) ∈ S then ⟨_, h⟩ else p₀
 
@@ -92,14 +100,15 @@ variable (hproj : ∀ (g : G) (p : Z), proj (op g • p) = proj p)
 
 include hproj he hS hUe hcS
 
-/-- Over `U`, the fibre coordinate of a point of `S`, multiplied by the inverse correction, lies in
-`H`. -/
+/-- Over {lean}`U`, the fibre coordinate of a point of {lean}`S`, multiplied by the inverse
+correction, lies in {lean}`H`. -/
 private theorem inv_mul_mem {p : Z} (hp : proj p ∈ U) (h : p ∈ S) :
     (c (proj p))⁻¹ * (e p).2 ∈ H := by
   rw [← hS _ (hcS _ hp), e.op_smul_symm hproj he (hUe hp), mul_inv_cancel_left]
   rwa [e.symm_apply_mk_proj (e.mem_source.2 (hUe hp))]
 
-/-- Over `U`, the inverse of `e` at the correction times an element of `H` lies in `S`. -/
+/-- Over {lean}`U`, the inverse of {lean}`e` at the correction times an element of {lean}`H` lies in
+{lean}`S`. -/
 private theorem symm_mul_mem {y : B} (hy : y ∈ U) {g : G} (hg : g ∈ H) :
     e.toOpenPartialHomeomorph.symm (y, c y * g) ∈ S := by
   rw [← e.op_smul_symm hproj he (hUe hy)]
@@ -114,8 +123,9 @@ private theorem coe_reductionTrivializationInv (p₀ : S) {q : B × H} (hq : q.1
 variable [IsTopologicalGroup G] (hU : IsOpen U) (hc : ContinuousOn c U)
 
 variable (U) in
-/-- The trivialization of `S` over `U` with fibre `H`: a point `p` over `y` goes to
-`(y, (c y)⁻¹ * (e p).2)`. The point `p₀` of `S` is a junk value of the inverse off its target. -/
+/-- The trivialization of {lean}`S` over {lean}`U` with fibre {lean}`H`: a point $`p` over $`y` goes
+to $`(y, c(y)^{-1} \cdot e(p)_2)`. The point {lean}`p₀` of {lean}`S` is a junk value of the inverse
+off its target. -/
 private def reductionTrivialization (p₀ : S) : Trivialization H (fun p : S ↦ proj p) where
   toFun p := (proj p, toSubgroup H ((c (proj p))⁻¹ * (e p).2))
   invFun := reductionTrivializationInv e c p₀
@@ -168,11 +178,13 @@ private theorem reductionTrivialization_apply (p₀ p : S) :
   rfl
 
 include hU hc in
-/-- **Local triviality of a reduction of structure group.** Let `e` be a trivialization with model
-fibre a topological group `G`, equivariant for a right action of `G` preserving `proj`, and let `S`
-be carried into itself by exactly the elements of a subgroup `H`. If over an open subset `U` of
-the base set of `e` the points `e.symm (y, c y)` lie in `S` for a continuous `c : B → G`, then `S`
-is trivial over `U` with fibre `H`, by a trivialization equivariant for the right action of `H`. -/
+/-- *Local triviality of a reduction of structure group.* Let {lean}`e` be a trivialization with
+model fibre a topological group {lean}`G`, equivariant for a right action of {lean}`G` preserving
+{lean}`proj`, and let {lean}`S` be carried into itself by exactly the elements of a subgroup
+{lean}`H`. If over an open subset {lean}`U` of the base set of {lean}`e` the points
+$`e^{-1}(y, c(y))` lie in {lean}`S` for a continuous $`c : B \to G`, then {lean}`S` is trivial over
+{lean}`U` with fibre {lean}`H`, by a trivialization equivariant for the right action of {lean}`H`.
+-/
 theorem exists_trivialization_of_continuousOn_symm_mem {x : B} (hx : x ∈ U) :
     ∃ t : Trivialization H (fun p : S ↦ proj p),
       t.baseSet = U ∧ ∀ (g : H) (p : S) (hgp : op (g : G) • (p : Z) ∈ S),
@@ -199,30 +211,31 @@ section Action
 
 variable [MulAction Gᵐᵒᵖ Z]
 
-/-- The right action of a subgroup `H` on a set `S` that `H` carries into itself: the right action
-of `G`, restricted. -/
+/-- The right action of a subgroup {lean}`H` on a set {lean}`S` that {lean}`H` carries into itself:
+the right action of {lean}`G`, restricted. -/
 @[instance_reducible]
 def reductionMulAction (hS : ∀ p ∈ S, ∀ g ∈ H, op g • p ∈ S) : MulAction Hᵐᵒᵖ S where
   smul g p := ⟨op (g.unop : G) • (p : Z), hS p p.property _ g.unop.property⟩
   one_smul p := Subtype.ext (one_smul Gᵐᵒᵖ (p : Z))
   mul_smul g h p := Subtype.ext (mul_smul (op (g.unop : G)) (op (h.unop : G)) (p : Z))
 
-/-- The action of `g ∈ H` on a point of `S` is that of `g` on `Z`. -/
+/-- The action of $`g \in H` on a point of {lean}`S` is that of {lean}`g` on {lean}`Z`. -/
 @[simp]
 theorem coe_reductionMulAction_smul (hS : ∀ p ∈ S, ∀ g ∈ H, op g • p ∈ S) (g : Hᵐᵒᵖ) (p : S) :
     letI := reductionMulAction hS
     ((g • p : S) : Z) = op (g.unop : G) • (p : Z) :=
   (rfl)
 
-/-- The action of `g ∈ H` on a point `p` of `S` is the point `op g • p` of `S`, with any proof
-that it lies in `S`. -/
+/-- The action of $`g \in H` on a point {lean}`p` of {lean}`S` is the point $`op g \cdot p` of
+{lean}`S`, with any proof that it lies in {lean}`S`. -/
 theorem reductionMulAction_smul_eq_mk (hS : ∀ p ∈ S, ∀ g ∈ H, op g • p ∈ S) (g : H) (p : S)
     (hgp : op (g : G) • (p : Z) ∈ S) :
     letI := reductionMulAction hS
     op g • p = ⟨_, hgp⟩ :=
   Subtype.ext (coe_reductionMulAction_smul hS (op g) p)
 
-/-- The action of `H` on `S` preserves a map `proj` that the action of `G` preserves. -/
+/-- The action of {lean}`H` on {lean}`S` preserves a map {lean}`proj` that the action of {lean}`G`
+preserves. -/
 theorem proj_reductionMulAction_smul {proj : Z → B}
     (hproj : ∀ (g : Gᵐᵒᵖ) (z : Z), proj (g • z) = proj z) (hS : ∀ p ∈ S, ∀ g ∈ H, op g • p ∈ S)
     (g : Hᵐᵒᵖ) (p : S) :
@@ -238,15 +251,16 @@ section Predicate
 
 variable [SMul Gᵐᵒᵖ Z]
 
-/-- A set `S` of points of `Z` is a *locally trivial reduction* of `proj : Z → B` to a subgroup `H`
-when every point of the base lies in the base set of a trivialization of `S` with fibre `H` that
-turns the right action of `H` into right multiplication. -/
+/-- A set {lean}`S` of points of {lean}`Z` is a _locally trivial reduction_ of {lean}`proj : Z → B`
+to a subgroup {lean}`H` when every point of the base lies in the base set of a trivialization of
+{lean}`S` with fibre {lean}`H` that turns the right action of {lean}`H` into right multiplication.
+-/
 def IsLocallyTrivialReduction (proj : Z → B) (H : Subgroup G) (S : Set Z) : Prop :=
   ∀ b : B, ∃ t : Trivialization H (fun p : S ↦ proj p), b ∈ t.baseSet ∧
     ∀ (g : H) (p : S) (hgp : op (g : G) • (p : Z) ∈ S),
       proj p ∈ t.baseSet → t ⟨_, hgp⟩ = ((t p).1, (t p).2 * g)
 
-/-- Unfolds `TauCeti.IsLocallyTrivialReduction`. -/
+/-- Unfolds {name}`TauCeti.IsLocallyTrivialReduction`. -/
 theorem isLocallyTrivialReduction_iff {proj : Z → B} : IsLocallyTrivialReduction proj H S ↔
     ∀ b : B, ∃ t : Trivialization H (fun p : S ↦ proj p), b ∈ t.baseSet ∧
       ∀ (g : H) (p : S) (hgp : op (g : G) • (p : Z) ∈ S),
@@ -257,37 +271,38 @@ namespace IsLocallyTrivialReduction
 
 variable {proj : Z → B} (hS : IsLocallyTrivialReduction proj H S)
 
-/-- The atlas of `S` given by the chosen equivariant trivializations of a locally trivial
+/-- The atlas of {lean}`S` given by the chosen equivariant trivializations of a locally trivial
 reduction. -/
 def atlas : MapFiber.Atlas H (fun p : S ↦ proj p) :=
   MapFiber.Atlas.ofTrivAt
     (fun b ↦ (isLocallyTrivialReduction_iff.mp hS b).choose)
     (fun b ↦ (isLocallyTrivialReduction_iff.mp hS b).choose_spec.1)
 
-/-- The trivialization of the atlas at `b` is the chosen equivariant trivialization at `b`. -/
+/-- The trivialization of the atlas at {lean}`b` is the chosen equivariant trivialization at
+{lean}`b`. -/
 theorem atlas_trivAt (b : B) :
     hS.atlas.trivAt b = (isLocallyTrivialReduction_iff.mp hS b).choose := by
   simp [atlas]
 
-/-- The charts of the reduction atlas are the range of `hS.atlas.trivAt`. -/
+/-- The charts of the reduction atlas are the range of {lean}`hS.atlas.trivAt`. -/
 theorem atlas_charts : hS.atlas.charts = range hS.atlas.trivAt := by
   simp [atlas, MapFiber.Atlas.charts_ofTrivAt]
 
-/-- The trivializations of the atlas turn the action of `H` into right multiplication. -/
+/-- The trivializations of the atlas turn the action of {lean}`H` into right multiplication. -/
 theorem atlas_trivAt_mk_smul (b : B) (g : H) (p : S) (hgp : op (g : G) • (p : Z) ∈ S)
     (hp : proj p ∈ (hS.atlas.trivAt b).baseSet) :
     hS.atlas.trivAt b ⟨_, hgp⟩ = ((hS.atlas.trivAt b p).1, (hS.atlas.trivAt b p).2 * g) := by
   rw [hS.atlas_trivAt] at hp ⊢
   exact (isLocallyTrivialReduction_iff.mp hS b).choose_spec.2 g p hgp hp
 
-/-- **A locally trivial reduction is a fibre bundle** with fibre `H`: the fibres of `S` over the
-base, with the chosen trivializations as atlas. -/
+/-- *A locally trivial reduction is a fibre bundle* with fibre {lean}`H`: the fibres of {lean}`S`
+over the base, with the chosen trivializations as atlas. -/
 @[instance_reducible]
 def fiberBundle : FiberBundle H (MapFiber fun p : S ↦ proj p) :=
   hS.atlas.fiberBundle
 
-/-- The trivialization at `b` of the fibre bundle of a locally trivial reduction is the chosen
-equivariant trivialization of `S` at `b`, read on the fibres of `S`. -/
+/-- The trivialization at {lean}`b` of the fibre bundle of a locally trivial reduction is the chosen
+equivariant trivialization of {lean}`S` at {lean}`b`, read on the fibres of {lean}`S`. -/
 theorem trivializationAt_fiberBundle (b : B) :
     letI := hS.fiberBundle
     trivializationAt H (MapFiber fun p : S ↦ proj p) b = (hS.atlas.trivAt b).toMapFiber :=
@@ -301,8 +316,8 @@ namespace IsLocallyTrivialReduction
 
 variable [MulAction Gᵐᵒᵖ Z] {proj : Z → B} (hS : IsLocallyTrivialReduction proj H S)
 
-/-- **A locally trivial reduction is a principal `H`-bundle**, for a right action of `G` preserving
-`proj` that `H` carries `S` into. -/
+/-- *A locally trivial reduction is a principal {lean}`H`-bundle*, for a right action of {lean}`G`
+preserving {lean}`proj` that {lean}`H` carries {lean}`S` into. -/
 theorem principalBundle (hproj : ∀ (g : Gᵐᵒᵖ) (z : Z), proj (g • z) = proj z)
     (hSH : ∀ p ∈ S, ∀ g ∈ H, op g • p ∈ S) :
     letI := hS.fiberBundle

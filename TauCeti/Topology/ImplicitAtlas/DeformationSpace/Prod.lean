@@ -7,54 +7,66 @@ module
 
 public import TauCeti.Topology.ImplicitAtlas.DeformationSpace.Basic
 public import TauCeti.Topology.ImplicitAtlas.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deformation spaces of a product of implicit atlases
 
-Let `𝒜₁` and `𝒜₂` be the cores of implicit atlases on `X₁` and `X₂`, indexed by `A₁` and `A₂`, and
-let `𝒜₁.prod 𝒜₂` be the core of their product on `X₁ × X₂`, indexed by `A₁ ⊕ A₂`
-(`TauCeti.ImplicitAtlas.Core.prod`). A finite set `I ⊆ A₁ ⊕ A₂` is the pair of its left part
-`I₁ = I.toLeft` and its right part `I₂ = I.toRight`. This file proves that Pardon's deformation
-spaces (`TauCeti.ImplicitAtlas.Core.deformationSpace`) of the product atlas are the products of
-those of the factors:
+Let $`\mathcal{A}_1` and $`\mathcal{A}_2` be the cores of implicit atlases on $`X_1` and $`X_2`,
+indexed by $`A_1` and $`A_2`, and let $`\operatorname{prod}(\mathcal{A}_1, \mathcal{A}_2)` be the
+core of their product on $`X_1 \times X_2`, indexed by $`A_1 \oplus A_2`
+({name}`TauCeti.ImplicitAtlas.Core.prod`). A finite set $`I \subseteq A_1 \oplus A_2` is the pair of
+its left part $`I_1`, given by {name}`Finset.toLeft` of $`I` and its right part $`I_2`, given by
+{name}`Finset.toRight` of $`I`. This file proves that Pardon's deformation spaces
+({name}`TauCeti.ImplicitAtlas.Core.deformationSpace`) of the product atlas are the products of those
+of the factors:
 
-`D_(I,J,B) ≃ D¹_(I₁,J₁,B₁) × D²_(I₂,J₂,B₂)`
+$`D_{I,J,B} \simeq D^1_{I_1,J_1,B_1} \times D^2_{I_2,J_2,B_2}`
 
-(`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph`). A point `(e, t, x)` of
-`E_B × ℝ^B × X_J` is split into its left part `(e₁, t₁, x₁)` and its right part `(e₂, t₂, x₂)`:
-the obstruction coordinates and the parameters are split by `Equiv.piFinsetSum`, and the
-thickening `X_J` of the product atlas is `X₁_(J₁) × X₂_(J₂)`. Every condition defining `D_(I,J,B)`
-splits in the same way (`TauCeti.ImplicitAtlas.Core.mem_deformationSpace_prod_iff`):
+({forward}`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph`). A point $`(e, t, x)` of
+$`E_B \times \mathbb{R}^B \times X_J` is split into its left part $`(e_1, t_1, x_1)` and its right
+part $`(e_2, t_2, x_2)`: the obstruction coordinates and the parameters are split by
+{name}`Equiv.piFinsetSum`, and the thickening $`X_J` of the product atlas is
+$`{X_1}_{J_1} \times {X_2}_{J_2}`. Every condition defining $`D_{I,J,B}` splits in the same way
+({forward}`TauCeti.ImplicitAtlas.Core.mem_deformationSpace_prod_iff`):
 
-* `t ≥ 0`, `t_α = 0` off `I` and the equations `s_α(x) = t_α e_α` hold for the indices of each
-  factor separately;
-* the set `S = {α | t_α > 0}` has left part `S₁ = {a | (t₁)_a > 0}` and right part
-  `S₂ = {b | (t₂)_b > 0}` (`TauCeti.ImplicitAtlas.toLeft_positiveIndices`,
-  `TauCeti.ImplicitAtlas.toRight_positiveIndices`), the regular locus `X_S^reg` of the product is
-  `X₁_(S₁)^reg × X₂_(S₂)^reg` and its footprint map `ψ_SJ` is `ψ₁_(S₁J₁) × ψ₂_(S₂J₂)`, so the
-  regularity condition `ψ_SJ(x) ∈ X_S^reg` holds exactly when it holds in both factors.
+* $`t \ge 0`, $`t_{\alpha} = 0` off $`I` and the equations $`s_{\alpha}(x) = t_{\alpha} e_{\alpha}`
+  hold for the indices of each factor separately;
+* the set $`S = \{\alpha \mid t_{\alpha} > 0\}` has left part $`S_1 = \{a \mid (t_1)_a > 0\}` and
+  right part $`S_2 = \{b \mid (t_2)_b > 0\}`
+  ({forward}`TauCeti.ImplicitAtlas.toLeft_positiveIndices`,
+  {forward}`TauCeti.ImplicitAtlas.toRight_positiveIndices`), the regular locus $`X_S^{\mathrm{reg}}`
+  of the product is $`{X_1}_{S_1}^{\mathrm{reg}} \times {X_2}_{S_2}^{\mathrm{reg}}` and its
+  footprint map $`\psi_{SJ}` is $`{\psi_1}_{S_1J_1} \times {\psi_2}_{S_2J_2}`, so the regularity
+  condition $`\psi_{SJ}(x) \in X_S^{\mathrm{reg}}` holds exactly when it holds in both factors.
 
 The splitting carries the rest of the structure that the virtual cochain complexes are built
 from.
 
-* **Equivariance.** Under `Γ_B = Γ₁_(B₁) × Γ₂_(B₂)` (`MulEquiv.piFinsetSum`), the action of `Γ_B` on
-  `D_(I,J,B)` (`TauCeti.ImplicitAtlas.Core.deformationAction`) is the product of the actions of
-  `Γ₁_(B₁)` and `Γ₂_(B₂)` on the factors
-  (`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph_deformationAction`).
-* **Supports.** For `K₁ ⊆ X₁` and `K₂ ⊆ X₂`, a point lies in the support `Z_(K₁ × K₂)`
-  (`TauCeti.ImplicitAtlas.Core.deformationSupport`) exactly when its two parts lie in `Z_(K₁)` and
-  `Z_(K₂)` (`TauCeti.ImplicitAtlas.Core.mem_deformationSupport_prod_iff`): the obstruction
-  coordinate vanishes exactly when both parts do, and the footprint `ψ_∅J(x)` is the pair of the
-  footprints of the parts. So the deformation pair `(D, D \ Z_(K₁ × K₂))` is the product of pairs
-  `(D¹, D¹ \ Z_(K₁)) × (D², D² \ Z_(K₂))`, whose complement
-  `(D¹ \ Z_(K₁)) × D² ∪ D¹ × (D² \ Z_(K₂))` is the subspace of the relative Eilenberg–Zilber map
-  behind the product of virtual cochain complexes (Pardon, Definition 6.3.2).
-* **Comparison maps.** The comparison maps `D_(I,J,B) × E_(B' \ B) → D_(I',J',B')`
-  (`TauCeti.ImplicitAtlas.Core.deformationMap`), which give the interval arrows of the virtual
-  complexes and the comparison of a finite subatlas with a larger one, are the products of those
-  of the factors (`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph_deformationMap`): the
-  new obstruction coordinates `e' ∈ E_(B' \ B)` are split into their parts on
-  `B'₁ \ B₁` and `B'₂ \ B₂`.
+* *Equivariance.* Under $`\Gamma_B = {\Gamma_1}_{B_1} \times {\Gamma_2}_{B_2}`
+  ({name}`MulEquiv.piFinsetSum`), the action of $`\Gamma_B` on $`D_{I,J,B}`
+  ({name}`TauCeti.ImplicitAtlas.Core.deformationAction`) is the product of the actions of
+  $`{\Gamma_1}_{B_1}` and $`{\Gamma_2}_{B_2}` on the factors
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph_deformationAction`).
+* *Supports.* For $`K_1 \subseteq X_1` and $`K_2 \subseteq X_2`, a point lies in the support
+  $`Z_{K_1 \times K_2}` ({name}`TauCeti.ImplicitAtlas.Core.deformationSupport`) exactly when its two
+  parts lie in $`Z_{K_1}` and $`Z_{K_2}`
+  ({forward}`TauCeti.ImplicitAtlas.Core.mem_deformationSupport_prod_iff`): the obstruction
+  coordinate vanishes exactly when both parts do, and the footprint $`\psi_{\emptyset J}(x)` is the
+  pair of the footprints of the parts. So the deformation pair
+  $`(D, D \setminus Z_{K_1 \times K_2})` is the product of pairs
+  $`(D^1, D^1 \setminus Z_{K_1}) \times (D^2, D^2 \setminus Z_{K_2})`, whose complement
+  $`(D^1 \setminus Z_{K_1}) \times D^2 \cup D^1 \times (D^2 \setminus Z_{K_2})` is the subspace of
+  the relative Eilenberg–Zilber map behind the product of virtual cochain complexes (Pardon,
+  Definition 6.3.2).
+* *Comparison maps.* The comparison maps $`D_{I,J,B} \times E_{B' \setminus B} \to D_{I',J',B'}`
+  ({name}`TauCeti.ImplicitAtlas.Core.deformationMap`), which give the interval arrows of the virtual
+  complexes and the comparison of a finite subatlas with a larger one, are the products of those of
+  the factors ({forward}`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph_deformationMap`):
+  the new obstruction coordinates $`e' \in E_{B' \setminus B}` are split into their parts on
+  $`B'_1 \setminus B_1` and $`B'_2 \setminus B_2`.
 
 ## References
 
@@ -75,16 +87,18 @@ universe u v
 
 variable {A₁ A₂ : Type*}
 
-/-- The indices at which a parameter `t ∈ ℝ^B`, for a finite `B ⊆ A₁ ⊕ A₂`, is positive have as
-left part the indices at which the left part of `t` is positive. -/
+/-- The indices at which a parameter $`t \in \mathbb{R}^B`, for a finite
+$`B \subseteq A_1 \oplus A_2`, is positive have as left part the indices at which the left part of
+{lean}`t` is positive. -/
 theorem toLeft_positiveIndices {B : Finset (A₁ ⊕ A₂)} (t : B → ℝ) :
     (positiveIndices t).toLeft =
       positiveIndices ((Equiv.piFinsetSum (fun _ ↦ ℝ) B B.toLeft B.toRight) t).1 := by
   ext a
   simp only [mem_toLeft, mem_positiveIndices, Equiv.piFinsetSum_apply_fst]
 
-/-- The indices at which a parameter `t ∈ ℝ^B`, for a finite `B ⊆ A₁ ⊕ A₂`, is positive have as
-right part the indices at which the right part of `t` is positive. -/
+/-- The indices at which a parameter $`t \in \mathbb{R}^B`, for a finite
+$`B \subseteq A_1 \oplus A_2`, is positive have as right part the indices at which the right part of
+{lean}`t` is positive. -/
 theorem toRight_positiveIndices {B : Finset (A₁ ⊕ A₂)} (t : B → ℝ) :
     (positiveIndices t).toRight =
       positiveIndices ((Equiv.piFinsetSum (fun _ ↦ ℝ) B B.toLeft B.toRight) t).2 := by
@@ -109,8 +123,8 @@ namespace Core
 
 variable (𝒜₁ : ImplicitAtlas.Core Γ₁ E₁ ρ₁ T₁ act₁ X₁) (𝒜₂ : ImplicitAtlas.Core Γ₂ E₂ ρ₂ T₂ act₂ X₂)
 
-/-- The regularity condition `ψ_SJ(x) ∈ X_S^reg` of the product atlas holds exactly when it holds
-in both factors, for the left and right parts of `S`. -/
+/-- The regularity condition $`\psi_{SJ}(x) \in X_S^{\mathrm{reg}}` of the product atlas holds
+exactly when it holds in both factors, for the left and right parts of {lean}`S`. -/
 private theorem exists_footprintMap_mem_regLocus_prod_iff {S J : Finset (A₁ ⊕ A₂)}
     (x : T₁ J.toLeft × T₂ J.toRight) :
     (∃ (h : S ⊆ J) (hx : x ∈ kuranishiZeroSet (𝒜₁.prod 𝒜₂).kuranishi S J),
@@ -134,9 +148,10 @@ private theorem exists_footprintMap_mem_regLocus_prod_iff {S J : Finset (A₁ �
     rw [footprintMap_prod, regLocus_prod]
     exact ⟨hreg₁, hreg₂⟩
 
-/-- **Membership in a deformation space of a product atlas.** A point `(e, t, x)` of
-`E_B × ℝ^B × X_J`, for finite `I`, `J ⊆ B` in `A₁ ⊕ A₂`, lies in `D_(I,J,B)` exactly when its left
-part lies in `D¹_(I₁,J₁,B₁)` and its right part in `D²_(I₂,J₂,B₂)`. -/
+/-- *Membership in a deformation space of a product atlas.* A point $`(e, t, x)` of
+$`E_B \times \mathbb{R}^B \times X_J`, for finite {lean}`I`, $`J \subseteq B` in $`A_1 \oplus A_2`,
+lies in $`D_{I,J,B}` exactly when its left part lies in $`D^1_{I_1,J_1,B_1}` and its right part in
+$`D^2_{I_2,J_2,B_2}`. -/
 theorem mem_deformationSpace_prod_iff {I J B : Finset (A₁ ⊕ A₂)} {hJB : J ⊆ B}
     {p : ((α : B) → Sum.elim E₁ E₂ α) × (B → ℝ) × (T₁ J.toLeft × T₂ J.toRight)} :
     p ∈ (𝒜₁.prod 𝒜₂).deformationSpace I hJB ↔
@@ -172,8 +187,9 @@ theorem mem_deformationSpace_prod_iff {I J B : Finset (A₁ ⊕ A₂)} {hJB : J 
       · rw [kuranishi_prod, prodKuranishi_inr]
         exact hs₂ ⟨b, mem_toRight.2 h⟩
 
-/-- The coordinates `E_B × ℝ^B × X_J` of the deformation spaces of a product atlas, split into
-their left parts `E₁_(B₁) × ℝ^(B₁) × X₁_(J₁)` and their right parts `E₂_(B₂) × ℝ^(B₂) × X₂_(J₂)`. -/
+/-- The coordinates $`E_B \times \mathbb{R}^B \times X_J` of the deformation spaces of a product
+atlas, split into their left parts $`{E_1}_{B_1} \times \mathbb{R}^{B_1} \times {X_1}_{J_1}` and
+their right parts $`{E_2}_{B_2} \times \mathbb{R}^{B_2} \times {X_2}_{J_2}`. -/
 private def coordProdHomeomorph (B J : Finset (A₁ ⊕ A₂)) :
     ((α : B) → Sum.elim E₁ E₂ α) × (B → ℝ) × (T₁ J.toLeft × T₂ J.toRight) ≃ₜ
       (((a : B.toLeft) → E₁ a) × (B.toLeft → ℝ) × T₁ J.toLeft) ×
@@ -192,8 +208,8 @@ omit [DecidableEq A₁] [DecidableEq A₂] [∀ a, NormedSpace ℝ (E₁ a)] [�
   [∀ I, T2Space (T₁ I)] [∀ b, NormedSpace ℝ (E₂ b)] [∀ b, FiniteDimensional ℝ (E₂ b)]
   [∀ I, T2Space (T₂ I)]
 
-/-- `coordProdHomeomorph` splits the obstruction coordinates and the parameters by
-`Equiv.piFinsetSum`. -/
+/-- {name}`coordProdHomeomorph` splits the obstruction coordinates and the parameters by
+{name}`Equiv.piFinsetSum`. -/
 private theorem coordProdHomeomorph_apply (B J : Finset (A₁ ⊕ A₂))
     (p : ((α : B) → Sum.elim E₁ E₂ α) × (B → ℝ) × (T₁ J.toLeft × T₂ J.toRight)) :
     coordProdHomeomorph B J p =
@@ -206,8 +222,8 @@ private theorem coordProdHomeomorph_apply (B J : Finset (A₁ ⊕ A₂))
   -- `Homeomorph.prodProdProdComm` rearranges the factors by definition.
   rfl
 
-/-- The inverse of `coordProdHomeomorph` glues the obstruction coordinates and the parameters by
-the inverse of `Equiv.piFinsetSum`. -/
+/-- The inverse of {name}`coordProdHomeomorph` glues the obstruction coordinates and the parameters
+by the inverse of {name}`Equiv.piFinsetSum`. -/
 private theorem coordProdHomeomorph_symm_apply (B J : Finset (A₁ ⊕ A₂))
     (q : (((a : B.toLeft) → E₁ a) × (B.toLeft → ℝ) × T₁ J.toLeft) ×
       (((b : B.toRight) → E₂ b) × (B.toRight → ℝ) × T₂ J.toRight)) :
@@ -223,11 +239,12 @@ private theorem coordProdHomeomorph_symm_apply (B J : Finset (A₁ ⊕ A₂))
 
 end CoordProd
 
-/-- **The deformation spaces of a product atlas are products** (Pardon, Definitions 4.2.1 and
-6.3.1): for finite `I`, `J ⊆ B` in `A₁ ⊕ A₂`, splitting a point `(e, t, x)` into its left and
-right parts is a homeomorphism `D_(I,J,B) ≃ D¹_(I₁,J₁,B₁) × D²_(I₂,J₂,B₂)` onto the product of
-the deformation spaces of the factors at the left parts `I₁`, `J₁`, `B₁` and the right parts `I₂`,
-`J₂`, `B₂`. -/
+/-- *The deformation spaces of a product atlas are products* (Pardon, Definitions 4.2.1 and 6.3.1):
+for finite {lean}`I`, $`J \subseteq B` in $`A_1 \oplus A_2`, splitting a point $`(e, t, x)` into its
+left and right parts is a homeomorphism
+$`D_{I,J,B} \simeq D^1_{I_1,J_1,B_1} \times D^2_{I_2,J_2,B_2}` onto the product of the deformation
+spaces of the factors at the left parts $`I_1`, $`J_1`, $`B_1` and the right parts $`I_2`, $`J_2`,
+$`B_2`. -/
 def deformationSpaceProdHomeomorph (I : Finset (A₁ ⊕ A₂)) {J B : Finset (A₁ ⊕ A₂)}
     (hJB : J ⊆ B) :
     (𝒜₁.prod 𝒜₂).deformationSpace I hJB ≃ₜ
@@ -245,7 +262,7 @@ variable {I J B : Finset (A₁ ⊕ A₂)} {hJB : J ⊆ B}
 
 /-- The left part of a point of a deformation space of a product atlas: the left parts of its
 obstruction coordinates and of its parameters, and the first coordinate of its point of
-`X₁_(J₁) × X₂_(J₂)`. -/
+$`{X_1}_{J_1} \times {X_2}_{J_2}`. -/
 @[simp]
 theorem val_deformationSpaceProdHomeomorph_apply_fst (p : (𝒜₁.prod 𝒜₂).deformationSpace I hJB) :
     ((𝒜₁.deformationSpaceProdHomeomorph 𝒜₂ I hJB p).1 :
@@ -256,7 +273,7 @@ theorem val_deformationSpaceProdHomeomorph_apply_fst (p : (𝒜₁.prod 𝒜₂)
 
 /-- The right part of a point of a deformation space of a product atlas: the right parts of its
 obstruction coordinates and of its parameters, and the second coordinate of its point of
-`X₁_(J₁) × X₂_(J₂)`. -/
+$`{X_1}_{J_1} \times {X_2}_{J_2}`. -/
 @[simp]
 theorem val_deformationSpaceProdHomeomorph_apply_snd (p : (𝒜₁.prod 𝒜₂).deformationSpace I hJB) :
     ((𝒜₁.deformationSpaceProdHomeomorph 𝒜₂ I hJB p).2 :
@@ -265,9 +282,9 @@ theorem val_deformationSpaceProdHomeomorph_apply_snd (p : (𝒜₁.prod 𝒜₂)
         ((Equiv.piFinsetSum (fun _ ↦ ℝ) B B.toLeft B.toRight) p.val.2.1).2, p.val.2.2.2) :=
   congrArg Prod.snd (coordProdHomeomorph_apply B J p.val)
 
-/-- The inverse of `TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph` glues the
-obstruction coordinates and the parameters of the two parts and pairs their points of `X₁_(J₁)`
-and `X₂_(J₂)`. -/
+/-- The inverse of {name}`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph` glues the
+obstruction coordinates and the parameters of the two parts and pairs their points of $`{X_1}_{J_1}`
+and $`{X_2}_{J_2}`. -/
 @[simp]
 theorem val_deformationSpaceProdHomeomorph_symm_apply
     (q : 𝒜₁.deformationSpace I.toLeft (toLeft_subset_toLeft hJB) ×
@@ -278,10 +295,10 @@ theorem val_deformationSpaceProdHomeomorph_symm_apply
         q.1.val.2.2, q.2.val.2.2) :=
   coordProdHomeomorph_symm_apply B J (q.1.val, q.2.val)
 
-/-- **The splitting of a deformation space of a product atlas is equivariant**: under
-`Γ_B = Γ₁_(B₁) × Γ₂_(B₂)` (`Equiv.piFinsetSum`), the element of `Γ_B` glued from `g₁ ∈ Γ₁_(B₁)`
-and `g₂ ∈ Γ₂_(B₂)` acts on `D_(I,J,B)` as `g₁` acts on `D¹_(I₁,J₁,B₁)` and `g₂` on
-`D²_(I₂,J₂,B₂)`. -/
+/-- *The splitting of a deformation space of a product atlas is equivariant*: under
+$`\Gamma_B = {\Gamma_1}_{B_1} \times {\Gamma_2}_{B_2}` ({name}`Equiv.piFinsetSum`), the element of
+$`\Gamma_B` glued from $`g_1 \in {\Gamma_1}_{B_1}` and $`g_2 \in {\Gamma_2}_{B_2}` acts on
+$`D_{I,J,B}` as {lean}`g₁` acts on $`D^1_{I_1,J_1,B_1}` and {lean}`g₂` on $`D^2_{I_2,J_2,B_2}`. -/
 theorem deformationSpaceProdHomeomorph_deformationAction (g₁ : (a : B.toLeft) → Γ₁ a)
     (g₂ : (b : B.toRight) → Γ₂ b) (p : (𝒜₁.prod 𝒜₂).deformationSpace I hJB) :
     𝒜₁.deformationSpaceProdHomeomorph 𝒜₂ I hJB ((𝒜₁.prod 𝒜₂).deformationAction I hJB
@@ -301,9 +318,10 @@ theorem deformationSpaceProdHomeomorph_deformationAction (g₁ : (a : B.toLeft) 
   · exact congrArg (fun r : Representation ℝ (Γ₁ c) (E₁ c) ↦ r (g₁ c) _) (sumElimRep_inl ρ₁ ρ₂ c)
   · exact congrArg (fun r : Representation ℝ (Γ₂ c) (E₂ c) ↦ r (g₂ c) _) (sumElimRep_inr ρ₁ ρ₂ c)
 
-/-- **The supports of a product atlas are products**: for `K₁ ⊆ X₁` and `K₂ ⊆ X₂`, a point of
-`D_(I,J,B)` lies in the support `Z_(K₁ × K₂)` exactly when its left part lies in the support
-`Z_(K₁) ⊆ D¹_(I₁,J₁,B₁)` and its right part in `Z_(K₂) ⊆ D²_(I₂,J₂,B₂)`. -/
+/-- *The supports of a product atlas are products*: for $`K_1 \subseteq X_1` and
+$`K_2 \subseteq X_2`, a point of $`D_{I,J,B}` lies in the support $`Z_{K_1 \times K_2}` exactly when
+its left part lies in the support $`Z_{K_1} \subseteq D^1_{I_1,J_1,B_1}` and its right part in
+$`Z_{K_2} \subseteq D^2_{I_2,J_2,B_2}`. -/
 theorem mem_deformationSupport_prod_iff {K₁ : Set X₁} {K₂ : Set X₂}
     {p : (𝒜₁.prod 𝒜₂).deformationSpace I hJB} :
     p ∈ (𝒜₁.prod 𝒜₂).deformationSupport I hJB (K₁ ×ˢ K₂) ↔
@@ -331,11 +349,12 @@ theorem mem_deformationSupport_prod_iff {K₁ : Set X₁} {K₂ : Set X₂}
     rw [footprintMap_prod, baseHomeomorph_prod]
     exact ⟨hK₁, hK₂⟩
 
-/-- **The comparison maps of a product atlas are products**: for `I ⊆ I'`, `I ⊆ J'` and
-`J' ⊆ J ⊆ B ⊆ B'`, the comparison map `D_(I,J,B) × E_(B' \ B) → D_(I',J',B')`
-(`TauCeti.ImplicitAtlas.Core.deformationMap`) applied to the new obstruction coordinates glued
-from `e₁ ∈ E₁_(B'₁ \ B₁)` and `e₂ ∈ E₂_(B'₂ \ B₂)` is the pair of the comparison maps of the
-factors applied to `e₁` and to `e₂`. -/
+/-- *The comparison maps of a product atlas are products*: for $`I \subseteq I'`, $`I \subseteq J'`
+and $`J' \subseteq J \subseteq B \subseteq B'`, the comparison map
+$`D_{I,J,B} \times E_{B' \setminus B} \to D_{I',J',B'}`
+({name}`TauCeti.ImplicitAtlas.Core.deformationMap`) applied to the new obstruction coordinates glued
+from $`e_1 \in {E_1}_{B'_1 \setminus B_1}` and $`e_2 \in {E_2}_{B'_2 \setminus B_2}` is the pair of
+the comparison maps of the factors applied to {lean}`e₁` and to {lean}`e₂`. -/
 theorem deformationSpaceProdHomeomorph_deformationMap {I I' J J' B B' : Finset (A₁ ⊕ A₂)}
     {hII' : I ⊆ I'} {hIJ' : I ⊆ J'} {hJ'J : J' ⊆ J} {hJB : J ⊆ B} {hBB' : B ⊆ B'}
     (p : (𝒜₁.prod 𝒜₂).deformationSpace I hJB) (e₁ : (a : ↥(B'.toLeft \ B.toLeft)) → E₁ a)

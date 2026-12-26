@@ -7,37 +7,39 @@ module
 
 public import TauCeti.Topology.Homotopy.Extension.Basic
 public import TauCeti.Topology.Homotopy.MappingCylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The source of a map is a cofibration in its mapping cylinder
 
-The bottom face of the mapping cylinder of `f : C(X, Y)` has the homotopy extension property
-inside the mapping cylinder, so `TauCeti.MappingCylinder.incl` is a closed cofibration.  Together
-with `TauCeti.MappingCylinder.proj_comp_incl` and
-`TauCeti.MappingCylinder.homotopyEquiv` this factors an arbitrary continuous map as a closed
-cofibration followed by a homotopy equivalence.
+The bottom face of the mapping cylinder of $`f : C(X, Y)` has the homotopy extension property inside
+the mapping cylinder, so {name}`TauCeti.MappingCylinder.incl` is a closed cofibration. Together with
+{name}`TauCeti.MappingCylinder.proj_comp_incl` and {name}`TauCeti.MappingCylinder.homotopyEquiv`
+this factors an arbitrary continuous map as a closed cofibration followed by a homotopy equivalence.
 
 The retraction proving the property is assembled from a single retraction of the square
-`I × I`, in which the first coordinate is the height in the cylinder and the second is the time
-of the homotopy: the square is projected from the point `(1, 2)` onto the union of the side
-`{0} × I` with the bottom `I × {0}`.  Projecting from a point on the line of height `1` is what
-makes the retraction compatible with the gluing, since it keeps the whole top face at height `1`
-and merely resets its time to `0`, which is how the base of the mapping cylinder must move.  It
-is this last property that an abstract retraction, such as the one behind
-`TauCeti.hasHomotopyExtensionProperty_sphere_closedBall`, does not supply, so the square
-retraction is written out.
+$`I \times I`, in which the first coordinate is the height in the cylinder and the second is the
+time of the homotopy: the square is projected from the point $`(1, 2)` onto the union of the side
+$`\{0\} \times I` with the bottom $`I \times \{0\}`. Projecting from a point on the line of height
+$`1` is what makes the retraction compatible with the gluing, since it keeps the whole top face at
+height $`1` and merely resets its time to $`0`, which is how the base of the mapping cylinder must
+move. It is this last property that an abstract retraction, such as the one behind
+{name (scope := "TauCeti.Topology.Homotopy.Extension.Ball")}`TauCeti.hasHomotopyExtensionProperty_sphere_closedBall`,
+does not supply, so the square retraction is written out.
 
 ## Main results
 
-* `TauCeti.MappingCylinder.hasHomotopyExtensionProperty_range_incl`: **the source of `f` is a
-  closed cofibration in the mapping cylinder of `f`.**
+* {forward}`TauCeti.MappingCylinder.hasHomotopyExtensionProperty_range_incl`: *the source of $`f` is
+  a closed cofibration in the mapping cylinder of $`f`.*
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, the section "The Homotopy Extension Property", where the mapping cylinder is used
   to replace a map by a cofibration.
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.
 -/
 
 public section
@@ -55,14 +57,14 @@ variable {X : Type u} [TopologicalSpace X] {Y : Type v} [TopologicalSpace Y] {f 
 namespace MappingCylinder
 
 /-- The height coordinate of the retraction of the square onto the union of the side of height
-`0` and the bottom face of time `0`, by projection from the point of height `1` and time `2`.
+$`0` and the bottom face of time $`0`, by projection from the point of height $`1` and time $`2`.
 The first coordinate of the argument is the height, the second is the time. -/
 private def squareFst : I × I → ℝ := fun p =>
   if (p.2 : ℝ) ≤ 2 * (p.1 : ℝ) then (2 * (p.1 : ℝ) - p.2) / (2 - (p.2 : ℝ)) else 0
 
-/-- The time coordinate of the retraction described at `TauCeti.MappingCylinder.squareFst`.  The
-denominator is `1 - p.1` wherever this branch is used, and is truncated below at `1 / 2` only so
-that the formula is continuous on the whole square. -/
+/-- The time coordinate of the retraction described at {name}`TauCeti.MappingCylinder.squareFst`.
+The denominator is $`1 - p_1` wherever this branch is used, and is truncated below at $`1 / 2` only
+so that the formula is continuous on the whole square. -/
 private def squareSnd : I × I → ℝ := fun p =>
   if (p.2 : ℝ) ≤ 2 * (p.1 : ℝ) then 0
   else ((p.2 : ℝ) - 2 * (p.1 : ℝ)) / max (1 - (p.1 : ℝ)) (1 / 2)
@@ -115,8 +117,8 @@ private lemma continuous_squareSnd : Continuous fun p : I × I => squareSnd p :=
   exact continuous_const.if_le hd (by fun_prop) (by fun_prop) fun p hp => by
     rw [← hp, sub_self, zero_div]
 
-/-- The retraction of the square `I × I` onto the union of the side of height `0` with the
-bottom face of time `0`, by projection from the point of height `1` and time `2`. -/
+/-- The retraction of the square $`I \times I` onto the union of the side of height $`0` with the
+bottom face of time $`0`, by projection from the point of height $`1` and time $`2`. -/
 private def squareRetract (p : I × I) : I × I :=
   (⟨squareFst p, squareFst_mem p⟩, ⟨squareSnd p, squareSnd_mem p⟩)
 
@@ -127,7 +129,7 @@ private lemma squareRetract_snd (p : I × I) : ((squareRetract p).2 : ℝ) = squ
 private lemma continuous_squareRetract : Continuous squareRetract :=
   (continuous_squareFst.subtype_mk _).prodMk (continuous_squareSnd.subtype_mk _)
 
-/-- The retracted point lies on the side of height `0` or on the bottom face of time `0`. -/
+/-- The retracted point lies on the side of height $`0` or on the bottom face of time $`0`. -/
 private lemma squareRetract_mem (p : I × I) :
     (squareRetract p).2 = 0 ∨ (squareRetract p).1 = 0 := by
   by_cases h : (p.2 : ℝ) ≤ 2 * (p.1 : ℝ)
@@ -136,8 +138,8 @@ private lemma squareRetract_mem (p : I × I) :
   · refine Or.inr (Subtype.ext ?_)
     rw [squareRetract_fst, squareFst_def, ite_eq_right h, Set.Icc.coe_zero]
 
-/-- The projection point lies on the line of height `1`, so the whole top face keeps its height
-and only has its time reset to `0`. -/
+/-- The projection point lies on the line of height $`1`, so the whole top face keeps its height
+and only has its time reset to $`0`. -/
 private lemma squareRetract_top (t : I) : squareRetract (1, t) = (1, 0) := by
   have h4 : (t : ℝ) ≤ 1 := t.property.2
   have hle : ((((1 : I), t) : I × I).2 : ℝ) ≤ 2 * ((((1 : I), t) : I × I).1 : ℝ) := by
@@ -172,8 +174,9 @@ private lemma squareRetract_height_zero (t : I) : squareRetract (0, t) = (0, t) 
     · exact (le_antisymm h h3).symm
     · rw [sub_zero, sub_zero, max_eq_left (by norm_num : (1 : ℝ) / 2 ≤ 1), div_one]
 
-/-- The retraction of the cylinder over the mapping cylinder at time `t`: a point of the
-cylinder of `f` moves inside its own vertical square, while the base only has its time reset. -/
+/-- The retraction of the cylinder over the mapping cylinder at time {lean}`t`: a point of the
+cylinder of {lean}`f` moves inside its own vertical square, while the base only has its time reset.
+-/
 private def retractMap (f : C(X, Y)) (t : I) :
     C(MappingCylinder f, I × MappingCylinder f) :=
   lift ⟨fun q => ((squareRetract (q.1, t)).2, mkCyl f ((squareRetract (q.1, t)).1, q.2)),
@@ -205,8 +208,8 @@ private lemma continuous_retractMap :
   · simp only [retractMap_mkBase]
     exact continuous_const.prodMk ((mkBase f).continuous.comp continuous_snd)
 
-/-- **The source of `f` is a closed cofibration in the mapping cylinder of `f`**: the bottom face
-of the cylinder has the homotopy extension property inside the mapping cylinder. -/
+/-- *The source of {lean}`f` is a closed cofibration in the mapping cylinder of {lean}`f`*: the
+bottom face of the cylinder has the homotopy extension property inside the mapping cylinder. -/
 theorem hasHomotopyExtensionProperty_range_incl :
     HasHomotopyExtensionProperty (Set.range (incl f)) := by
   refine hasHomotopyExtensionProperty_of_retraction isClosed_range_incl

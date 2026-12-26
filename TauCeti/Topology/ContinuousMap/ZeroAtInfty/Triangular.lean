@@ -8,62 +8,69 @@ module
 public import TauCeti.Analysis.Normed.Group.NullFamily
 public import TauCeti.Analysis.Normed.Operator.Surjective
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Triangular perturbations of the identity of `C₀(ℕ, E)`
+# Triangular perturbations of the identity of $`C_0(\mathbb{N}, E)`
 
-Let `R` be a seminormed ring and `E` a complete ultrametric normed `R`-module with contractive
-action. A matrix `A` over `R` with null columns and bounded entries defines a continuous linear
-map `A.toZeroAtInftySMulCLM S` on the model space `C₀(ℕ, E)`, acting by `(A x) i = ∑ j, A i j • x j`
-(output index first). This file shows that `A` is an *isometric automorphism* as soon as
+Let $`R` be a seminormed ring and $`E` a complete ultrametric normed $`R`-module with contractive
+action. A matrix $`A` over $`R` with null columns and bounded entries defines a continuous linear
+map {name}`Matrix.toZeroAtInftySMulCLM` of $`A` and $`S` on the model space $`C_0(\mathbb{N}, E)`,
+acting by $`(A x)(i) = \sum_j A(i, j) \cdot x(j)` (output index first). This file shows that $`A` is
+an _isometric automorphism_ as soon as
 
 * every entry has norm at most one,
-* every diagonal entry is a unit `d` of `R` acting isometrically, `‖d • e‖ = ‖e‖` for all `e`, and
-* the entries strictly below the diagonal have norm at most a constant `c < 1`.
+* every diagonal entry is a unit $`d` of $`R` acting isometrically, $`\|d \cdot e\| = \|e\|` for all
+  $`e`, and
+* the entries strictly below the diagonal have norm at most a constant $`c < 1`.
 
-The isometry needs only that each entry below the diagonal has norm `< 1`, and holds for an
-arbitrary linearly ordered discrete index type: at the last coordinate where `x` attains its norm,
-the diagonal term of `(A x) i` strictly dominates all the others. For surjectivity, write `A` as
-its upper triangular part `U` plus a strictly lower triangular part of entries of norm at most
-`c`. The columns of `U` are finite, so back substitution solves `U x = y` for every finitely
-supported `y`; since `U` is an isometry its range is closed, hence `U` is onto. Then `U⁻¹ A` is
-within `max c 0 < 1` of the identity, so it is onto by the contraction principle
-(`TauCeti.surjective_of_norm_sub_apply_le`).
+The isometry needs only that each entry below the diagonal has norm $`< 1`, and holds for an
+arbitrary linearly ordered discrete index type: at the last coordinate where $`x` attains its norm,
+the diagonal term of $`(A x)(i)` strictly dominates all the others. For surjectivity, write $`A` as
+its upper triangular part $`U` plus a strictly lower triangular part of entries of norm at most
+$`c`. The columns of $`U` are finite, so back substitution solves $`U x = y` for every finitely
+supported $`y`; since $`U` is an isometry its range is closed, hence $`U` is onto. Then $`U^{-1} A`
+is within {forward_lean}`max c 0 < 1` of the identity, so it is onto by the contraction principle
+({name}`TauCeti.surjective_of_norm_sub_apply_le`).
 
-No torsion-freeness of `E` is needed. Under a contractive action, a unit `d` with `‖d‖ ≤ 1` and
-`‖d⁻¹‖ ≤ 1`, such as a unit of `ℤ_p`, acts isometrically on every such module.
-The map `Matrix.toZeroAtInftyCLM` on `C₀(ℕ, R)` itself, which multiplies by the entries on the
-right, is the action of the matrix over the opposite ring `Rᵐᵒᵖ`
-(`Matrix.toZeroAtInftySMulCLM_map_op`), so the same results hold for it, with the diagonal
-condition `‖r * d‖ = ‖r‖` for all `r`.
+No torsion-freeness of $`E` is needed. Under a contractive action, a unit $`d` with $`\|d\| \le 1`
+and $`\|d^{-1}\| \le 1`, such as a unit of $`\mathbb{Z}_p`, acts isometrically on every such module.
+The map {name}`Matrix.toZeroAtInftyCLM` on $`C_0(\mathbb{N}, R)` itself, which multiplies by the
+entries on the right, is the action of the matrix over the opposite ring $`R^{mop}`
+({name}`Matrix.toZeroAtInftySMulCLM_map_op`), so the same results hold for it, with the diagonal
+condition $`\|r \cdot d\| = \|r\|` for all $`r`.
 
 A matrix all of whose columns are finite satisfies the null-column hypothesis through
-`tendsto_nhds_of_eventually_eq`; the bidiagonal matrix `1 + ϖ S`, with `S` the shift and
-`‖ϖ‖ < 1`, is an example. The null-column hypothesis does not follow from the bounds on the
-entries: the matrix with constant entry `ϖ ≠ 0` below the diagonal has no null column.
+{name}`tendsto_nhds_of_eventually_eq`; the bidiagonal matrix $`1 + \varpi S`, with $`S` the shift
+and $`\|\varpi\| < 1`, is an example. The null-column hypothesis does not follow from the bounds on
+the entries: the matrix with constant entry $`\varpi \ne 0` below the diagonal has no null column.
 
 ## Main definitions
 
-* `Matrix.toZeroAtInftySMulLinearIsometryEquiv`: the isometric automorphism of `C₀(ℕ, E)` defined
-  by such a matrix.
-* `Matrix.toZeroAtInftyLinearIsometryEquiv`: the isometric automorphism of `C₀(ℕ, R)` defined by
-  such a matrix acting by right multiplication.
+* {forward}`Matrix.toZeroAtInftySMulLinearIsometryEquiv`: the isometric automorphism of
+  $`C_0(\mathbb{N}, E)` defined by such a matrix.
+* {forward}`Matrix.toZeroAtInftyLinearIsometryEquiv`: the isometric automorphism of
+  $`C_0(\mathbb{N}, R)` defined by such a matrix acting by right multiplication.
 
 ## Main results
 
-* `Matrix.norm_toZeroAtInftySMulCLM_apply`, `Matrix.isometry_toZeroAtInftySMulCLM`: the map defined
-  by a matrix with entries of norm at most one, isometrically acting diagonal and entries of norm
-  `< 1` below the diagonal preserves norms.
-* `Matrix.surjective_toZeroAtInftySMulCLM`: on `C₀(ℕ, E)` it is onto when moreover the diagonal
-  entries are units and the entries below the diagonal are bounded by some `c < 1`.
-* `Matrix.norm_toZeroAtInftyCLM_apply`, `Matrix.isometry_toZeroAtInftyCLM`,
-  `Matrix.surjective_toZeroAtInftyCLM`: the same results for `C₀(ℕ, R)`.
+* {forward}`Matrix.norm_toZeroAtInftySMulCLM_apply`,
+  {forward}`Matrix.isometry_toZeroAtInftySMulCLM`: the map defined by a matrix with entries of norm
+  at most one, isometrically acting diagonal and entries of norm $`< 1` below the diagonal preserves
+  norms.
+* {forward}`Matrix.surjective_toZeroAtInftySMulCLM`: on $`C_0(\mathbb{N}, E)` it is onto when
+  moreover the diagonal entries are units and the entries below the diagonal are bounded by some
+  $`c < 1`.
+* {forward}`Matrix.norm_toZeroAtInftyCLM_apply`, {forward}`Matrix.isometry_toZeroAtInftyCLM`,
+  {forward}`Matrix.surjective_toZeroAtInftyCLM`: the same results for $`C_0(\mathbb{N}, R)`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4 (Amice's theorem on
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4 (Amice's theorem on
   the basis of locally analytic functions).
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §10.
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §10.
 -/
 
 public section
@@ -80,10 +87,11 @@ variable {I R E : Type*} [TopologicalSpace I] [DiscreteTopology I] [LinearOrder 
   [IsUltrametricDist E] [CompleteSpace E]
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass R S E]
 
-/-- **Triangular isometries.** Let `A` be a matrix with null columns over a seminormed ring `R`
-whose entries have norm at most one, whose diagonal entries `d` act isometrically on a complete
-ultrametric normed `R`-module `E`, and whose entries strictly below the diagonal have norm less
-than one. Then the map `C₀(I, E) → C₀(I, E)` defined by `A` preserves norms. -/
+/-- *Triangular isometries.* Let {lean}`A` be a matrix with null columns over a seminormed ring
+{lean}`R` whose entries have norm at most one, whose diagonal entries $`d` act isometrically on a
+complete ultrametric normed {lean}`R`-module {lean}`E`, and whose entries strictly below the
+diagonal have norm less than one. Then the map $`C_0(I, E) \to C_0(I, E)` defined by {lean}`A`
+preserves norms. -/
 theorem norm_toZeroAtInftySMulCLM_apply (A : Matrix I I R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
     (hdiag : ∀ i (e : E), ‖A i i • e‖ = ‖e‖) (hlow : ∀ i j, j < i → ‖A i j‖ < 1)
@@ -117,8 +125,8 @@ theorem norm_toZeroAtInftySMulCLM_apply (A : Matrix I I R)
   calc ‖x‖ = ‖T x i₀‖ := by rw [hdom, hdiag, hi₀]
     _ ≤ ‖T x‖ := (T x).norm_coe_le_norm i₀
 
-/-- **Triangular isometries.** The map defined by a matrix as in
-`norm_toZeroAtInftySMulCLM_apply` is an isometry. -/
+/-- *Triangular isometries.* The map defined by a matrix as in
+{name}`norm_toZeroAtInftySMulCLM_apply` is an isometry. -/
 theorem isometry_toZeroAtInftySMulCLM (A : Matrix I I R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
     (hdiag : ∀ i (e : E), ‖A i i • e‖ = ‖e‖) (hlow : ∀ i j, j < i → ‖A i j‖ < 1) :
@@ -134,7 +142,7 @@ variable {R E : Type*} [SeminormedRing R] [NormedAddCommGroup E] [Module R E] [I
   (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass R S E]
 
 /-- Back substitution: for an upper triangular matrix with unit diagonal, every vector supported
-on `{0, …, n - 1}` is in the range of the map defined by the matrix. -/
+on $`\{0, \ldots, n - 1\}` is in the range of the map defined by the matrix. -/
 private theorem mem_range_toZeroAtInftySMulCLM_of_upper (A : Matrix ℕ ℕ R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
     (hunit : ∀ i, IsUnit (A i i)) (hupper : ∀ i j, j < i → A i j = 0) (n : ℕ) (y : C₀(ℕ, E))
@@ -153,7 +161,7 @@ private theorem mem_range_toZeroAtInftySMulCLM_of_upper (A : Matrix ℕ ℕ R)
     exact ⟨x + .single n e, by rw [map_add, hx, sub_add_cancel]⟩
 
 /-- An upper triangular matrix with entries of norm at most one and isometrically acting units on
-the diagonal defines a surjection of `C₀(ℕ, E)`. -/
+the diagonal defines a surjection of $`C_0(\mathbb{N}, E)`. -/
 private theorem surjective_toZeroAtInftySMulCLM_of_upper (A : Matrix ℕ ℕ R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
     (hunit : ∀ i, IsUnit (A i i)) (hdiag : ∀ i (e : E), ‖A i i • e‖ = ‖e‖)
@@ -173,11 +181,11 @@ private theorem surjective_toZeroAtInftySMulCLM_of_upper (A : Matrix ℕ ℕ R)
   rw [← Set.range_eq_univ, ← hclosed.closure_eq]
   exact (Dense.mono hsub dense_setOf_finite_support).closure_eq
 
-/-- **Triangular perturbations are onto.** Let `A` be a matrix with null columns over a
-seminormed ring `R`, whose entries have norm at most one, whose diagonal entries are units acting
-isometrically on a complete ultrametric normed `R`-module `E`, and whose entries strictly below
-the diagonal have norm at most `c < 1`. Then the map `C₀(ℕ, E) → C₀(ℕ, E)` defined by `A` is
-surjective. -/
+/-- *Triangular perturbations are onto.* Let {lean}`A` be a matrix with null columns over a
+seminormed ring {lean}`R`, whose entries have norm at most one, whose diagonal entries are units
+acting isometrically on a complete ultrametric normed {lean}`R`-module {lean}`E`, and whose entries
+strictly below the diagonal have norm at most $`c < 1`. Then the map
+$`C_0(\mathbb{N}, E) \to C_0(\mathbb{N}, E)` defined by {lean}`A` is surjective. -/
 theorem surjective_toZeroAtInftySMulCLM (A : Matrix ℕ ℕ R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
     (hunit : ∀ i, IsUnit (A i i)) (hdiag : ∀ i (e : E), ‖A i i • e‖ = ‖e‖) {c : ℝ} (hc : c < 1)
@@ -227,9 +235,9 @@ theorem surjective_toZeroAtInftySMulCLM (A : Matrix ℕ ℕ R)
   obtain ⟨x, hx⟩ := hv (V.symm y)
   exact ⟨x, V.symm.injective hx⟩
 
-/-- The isometric automorphism of `C₀(ℕ, E)` defined by a matrix with null columns, entries of
-norm at most one, isometrically acting units on the diagonal and entries of norm at most `c < 1`
-below the diagonal. -/
+/-- The isometric automorphism of $`C_0(\mathbb{N}, E)` defined by a matrix with null columns,
+entries of norm at most one, isometrically acting units on the diagonal and entries of norm at most
+$`c < 1` below the diagonal. -/
 noncomputable def toZeroAtInftySMulLinearIsometryEquiv (A : Matrix ℕ ℕ R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
     (hunit : ∀ i, IsUnit (A i i)) (hdiag : ∀ i (e : E), ‖A i i • e‖ = ‖e‖) {c : ℝ} (hc : c < 1)
@@ -238,7 +246,8 @@ noncomputable def toZeroAtInftySMulLinearIsometryEquiv (A : Matrix ℕ ℕ R)
       A.norm_toZeroAtInftySMulCLM_apply S hcol hle hdiag fun i j h ↦ (hlow i j h).trans_lt hc⟩
     (A.surjective_toZeroAtInftySMulCLM S hcol hle hunit hdiag hc hlow)
 
-/-- The automorphism `toZeroAtInftySMulLinearIsometryEquiv` is the map defined by the matrix. -/
+/-- The automorphism {name}`toZeroAtInftySMulLinearIsometryEquiv` is the map defined by the matrix.
+-/
 @[simp]
 theorem toZeroAtInftySMulLinearIsometryEquiv_apply (A : Matrix ℕ ℕ R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
@@ -250,7 +259,7 @@ theorem toZeroAtInftySMulLinearIsometryEquiv_apply (A : Matrix ℕ ℕ R)
 
 end Surjective
 
-/-! ### Right multiplication on `C₀(ℕ, R)` -/
+/-! ### Right multiplication on $`C_0(\mathbb{N}, R)` -/
 
 section Ring
 
@@ -263,10 +272,10 @@ private theorem tendsto_map_op {A : Matrix I I R}
     Tendsto (fun i ↦ A.map MulOpposite.op i j) cofinite (𝓝 0) := by
   simpa [Function.comp_def] using (MulOpposite.continuous_op.tendsto 0).comp (hcol j)
 
-/-- **Triangular isometries.** Let `A` be a matrix with null columns over a complete
-ultrametric normed ring whose entries have norm at most one, whose diagonal entries `d` satisfy
-`‖r * d‖ = ‖r‖`, and whose entries strictly below the diagonal have norm less than one. Then the
-map `C₀(I, R) → C₀(I, R)` defined by `A` preserves norms. -/
+/-- *Triangular isometries.* Let {lean}`A` be a matrix with null columns over a complete ultrametric
+normed ring whose entries have norm at most one, whose diagonal entries $`d` satisfy
+$`\|r \cdot d\| = \|r\|`, and whose entries strictly below the diagonal have norm less than one.
+Then the map $`C_0(I, R) \to C_0(I, R)` defined by {lean}`A` preserves norms. -/
 theorem norm_toZeroAtInftyCLM_apply [LinearOrder I] (A : Matrix I I R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
     (hdiag : ∀ i (r : R), ‖r * A i i‖ = ‖r‖) (hlow : ∀ i j, j < i → ‖A i j‖ < 1)
@@ -277,18 +286,19 @@ theorem norm_toZeroAtInftyCLM_apply [LinearOrder I] (A : Matrix I I R)
   exact (A.map MulOpposite.op).norm_toZeroAtInftySMulCLM_apply R (tendsto_map_op hcol) hle'
     (by simpa using hdiag) (by simpa [MulOpposite.norm_op] using hlow) x
 
-/-- **Triangular isometries.** The map defined by a matrix as in `norm_toZeroAtInftyCLM_apply` is
-an isometry. -/
+/-- *Triangular isometries.* The map defined by a matrix as in {name}`norm_toZeroAtInftyCLM_apply`
+is an isometry. -/
 theorem isometry_toZeroAtInftyCLM [LinearOrder I] (A : Matrix I I R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
     (hdiag : ∀ i (r : R), ‖r * A i i‖ = ‖r‖) (hlow : ∀ i j, j < i → ‖A i j‖ < 1) :
     Isometry (A.toZeroAtInftyCLM hcol ⟨1, hle⟩) :=
   AddMonoidHomClass.isometry_of_norm _ (A.norm_toZeroAtInftyCLM_apply hcol hle hdiag hlow)
 
-/-- **Triangular perturbations are onto.** Let `A` be a matrix with null columns over a complete
-ultrametric normed ring, whose entries have norm at most one, whose diagonal entries are
-units `d` with `‖r * d‖ = ‖r‖`, and whose entries strictly below the diagonal have norm at most
-`c < 1`. Then the map `C₀(ℕ, R) → C₀(ℕ, R)` defined by `A` is surjective. -/
+/-- *Triangular perturbations are onto.* Let {lean}`A` be a matrix with null columns over a complete
+ultrametric normed ring, whose entries have norm at most one, whose diagonal entries are units $`d`
+with $`\|r \cdot d\| = \|r\|`, and whose entries strictly below the diagonal have norm at most
+$`c < 1`. Then the map $`C_0(\mathbb{N}, R) \to C_0(\mathbb{N}, R)` defined by {lean}`A` is
+surjective. -/
 theorem surjective_toZeroAtInftyCLM (A : Matrix ℕ ℕ R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
     (hunit : ∀ i, IsUnit (A i i)) (hdiag : ∀ i (r : R), ‖r * A i i‖ = ‖r‖) {c : ℝ} (hc : c < 1)
@@ -300,9 +310,9 @@ theorem surjective_toZeroAtInftyCLM (A : Matrix ℕ ℕ R)
   exact (A.map MulOpposite.op).surjective_toZeroAtInftySMulCLM R (tendsto_map_op hcol) hle'
     (by simpa using hunit) (by simpa using hdiag) hc (by simpa [MulOpposite.norm_op] using hlow)
 
-/-- The isometric automorphism of `C₀(ℕ, R)` defined by a matrix with null columns, entries of
-norm at most one, units `d` with `‖r * d‖ = ‖r‖` on the diagonal and entries of norm at most
-`c < 1` below the diagonal. -/
+/-- The isometric automorphism of $`C_0(\mathbb{N}, R)` defined by a matrix with null columns,
+entries of norm at most one, units $`d` with $`\|r \cdot d\| = \|r\|` on the diagonal and entries of
+norm at most $`c < 1` below the diagonal. -/
 noncomputable def toZeroAtInftyLinearIsometryEquiv (A : Matrix ℕ ℕ R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)
     (hunit : ∀ i, IsUnit (A i i)) (hdiag : ∀ i (r : R), ‖r * A i i‖ = ‖r‖) {c : ℝ} (hc : c < 1)
@@ -311,7 +321,7 @@ noncomputable def toZeroAtInftyLinearIsometryEquiv (A : Matrix ℕ ℕ R)
       A.norm_toZeroAtInftyCLM_apply hcol hle hdiag fun i j h ↦ (hlow i j h).trans_lt hc⟩
     (A.surjective_toZeroAtInftyCLM hcol hle hunit hdiag hc hlow)
 
-/-- The automorphism `toZeroAtInftyLinearIsometryEquiv` is the map defined by the matrix. -/
+/-- The automorphism {name}`toZeroAtInftyLinearIsometryEquiv` is the map defined by the matrix. -/
 @[simp]
 theorem toZeroAtInftyLinearIsometryEquiv_apply (A : Matrix ℕ ℕ R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hle : ∀ i j, ‖A i j‖ ≤ 1)

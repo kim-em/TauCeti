@@ -10,42 +10,52 @@ public import TauCeti.Analysis.Normed.Lp.Shift
 public import TauCeti.Analysis.Normed.Module.Normalize
 
 import TauCeti.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractible unit spheres
 
 The unit sphere of a finite-dimensional real normed space is never contractible
-(`TauCeti.not_contractibleSpace_sphere`). In infinite dimensions it can be. This file gives a
-criterion and applies it to the sequence spaces `ℓ^p(ℕ, E)`.
+({name (scope := "TauCeti.AlgebraicTopology.Sphere.Contractible")}`TauCeti.not_contractibleSpace_sphere`).
+In infinite dimensions it can be. This file gives a criterion and applies it to the sequence spaces
+$`\mathcal{l}^p(\mathbb{N}, E)`.
 
-**The criterion** (`TauCeti.contractibleSpace_sphere_of_continuousLinearMap`). Let `S` be a
-continuous linear map of a real normed space `V` with no eigenvalue in `(-∞, 0]`, and let `e` be a
-vector outside the range of `S`. Then the unit sphere of `V` is contractible. The contraction is
-the concatenation of two straight-line homotopies, projected radially to the sphere:
+*The criterion* ({forward}`TauCeti.contractibleSpace_sphere_of_continuousLinearMap`). Let $`S` be a
+continuous linear map of a real normed space $`V` with no eigenvalue in $`(-\infty, 0]`, and let
+$`e` be a vector outside the range of $`S`. Then the unit sphere of $`V` is contractible. The
+contraction is the concatenation of two straight-line homotopies, projected radially to the sphere:
 
-* `x ↦ (1 - t) x + t S x` joins the identity to `x ↦ S x`. It never vanishes on the sphere: a zero
-  with `t > 0` would make `-(1 - t) / t ≤ 0` an eigenvalue of `S`, and `t = 0` gives `x`.
-* `x ↦ (1 - t) S x + t e` joins `x ↦ S x` to the constant `e`. It never vanishes on the sphere: a
-  zero with `t > 0` would put `e` in the range of `S`, and at `t = 0` the vector `S x` is nonzero
-  because `0` is not an eigenvalue.
+* $`x \mapsto (1 - t) x + t S x` joins the identity to $`x \mapsto S x`. It never vanishes on the
+  sphere: a zero with $`t > 0` would make $`-(1 - t) / t \le 0` an eigenvalue of $`S`, and $`t = 0`
+  gives $`x`.
+* $`x \mapsto (1 - t) S x + t e` joins $`x \mapsto S x` to the constant $`e`. It never vanishes on
+  the sphere: a zero with $`t > 0` would put $`e` in the range of $`S`, and at $`t = 0` the vector
+  $`S x` is nonzero because $`0` is not an eigenvalue.
 
-**Sequence spaces** (`lp.contractibleSpace_sphere`). For `1 ≤ p ≤ ∞` and a nontrivial real normed
-space `E`, the right shift `(x₀, x₁, …) ↦ (0, x₀, x₁, …)` of `ℓ^p(ℕ, E)` has no eigenvalue in
-`(-∞, 0]` (its eigenvalue equation `0 = c x₀`, `x_n = c x_{n+1}` forces `x = 0`), and the sequence
-`(v, 0, 0, …)` with `v ≠ 0` is not in its range. So the unit sphere of `ℓ^p(ℕ, E)` is contractible.
-For `p = 2` and `E = ℝ` this is the unit sphere `S^∞` of separable Hilbert space, whose quotient by
-the antipodal map is a model of `ℝP^∞` (`TauCeti.InfiniteRealProjectiveSpace`).
+*Sequence spaces* ({forward}`lp.contractibleSpace_sphere`). For $`1 \le p \le \infty` and a
+nontrivial real normed space $`E`, the right shift
+$`(x_0, x_1, \ldots) \mapsto (0, x_0, x_1, \ldots)` of $`\mathcal{l}^p(\mathbb{N}, E)` has no
+eigenvalue in $`(-\infty, 0]` (its eigenvalue equation $`0 = c x_0`, $`x_n = c x_{n+1}` forces
+$`x = 0`), and the sequence $`(v, 0, 0, \ldots)` with $`v \ne 0` is not in its range. So the unit
+sphere of $`\mathcal{l}^p(\mathbb{N}, E)` is contractible. For $`p = 2` and $`E = \mathbb{R}` this
+is the unit sphere $`S^{\infty}` of separable Hilbert space, whose quotient by the antipodal map is
+a model of $`\mathbb{R}P^{\infty}`
+({name (scope := "TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Infinite")}`TauCeti.InfiniteRealProjectiveSpace`).
 
 ## Main results
 
-* `TauCeti.contractibleSpace_sphere_of_continuousLinearMap`: the criterion.
-* `lp.contractibleSpace_sphere`: the unit sphere of `ℓ^p(ℕ, E)` is contractible.
+* {forward}`TauCeti.contractibleSpace_sphere_of_continuousLinearMap`: the criterion.
+* {forward}`lp.contractibleSpace_sphere`: the unit sphere of $`\mathcal{l}^p(\mathbb{N}, E)` is
+  contractible.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Example 1B.3, whose
-  contraction of `S^∞` (in the CW topology) through the shift `(x₀, x₁, …) ↦ (0, x₀, x₁, …)` and
-  then to `(1, 0, 0, …)` is the one used here.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Example 1B.3, whose
+  contraction of $`S^{\infty}` (in the CW topology) through the shift
+  $`(x_0, x_1, \ldots) \mapsto (0, x_0, x_1, \ldots)` and then to $`(1, 0, 0, \ldots)` is the one
+  used here.
 -/
 
 public section
@@ -59,9 +69,9 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **A criterion for a contractible unit sphere.** If a continuous linear map `S` of a real normed
-space `V` has no eigenvalue in `(-∞, 0]`, and some vector `e` is not in the range of `S`, then the
-unit sphere of `V` is contractible. -/
+/-- *A criterion for a contractible unit sphere.* If a continuous linear map {lean}`S` of a real
+normed space {lean}`V` has no eigenvalue in $`(-\infty, 0]`, and some vector {lean}`e` is not in the
+range of {lean}`S`, then the unit sphere of {lean}`V` is contractible. -/
 theorem contractibleSpace_sphere_of_continuousLinearMap (S : V →L[ℝ] V)
     (hS : ∀ c : ℝ, c ≤ 0 → ∀ x, S x = c • x → x = 0) {e : V} (he : ∀ x, S x ≠ e) :
     ContractibleSpace (sphere (0 : V) 1) := by
@@ -101,9 +111,9 @@ end TauCeti
 
 namespace lp
 
-/-- **The unit sphere of `ℓ^p(ℕ, E)` is contractible**, for `1 ≤ p ≤ ∞` and a nontrivial real
-normed space `E`. For `p = 2` and `E = ℝ` this is the unit sphere `S^∞` of separable Hilbert
-space. -/
+/-- *The unit sphere of $`\mathcal{l}^p(\mathbb{N}, E)` is contractible*, for $`1 \le p \le \infty`
+and a nontrivial real normed space {lean}`E`. For $`p = 2` and $`E = \mathbb{R}` this is the unit
+sphere $`S^{\infty}` of separable Hilbert space. -/
 instance contractibleSpace_sphere (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Nontrivial E] (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     ContractibleSpace (sphere (0 : ℓ^p(ℕ, E)) 1) := by

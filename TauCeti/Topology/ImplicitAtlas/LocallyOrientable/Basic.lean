@@ -9,33 +9,38 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.System
 public import TauCeti.RepresentationTheory.Pi.External
 public import TauCeti.Topology.Homeomorph.Action
 public import TauCeti.Topology.ImplicitAtlas.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally orientable implicit atlases
 
-At a regular zero `x` of an implicit atlas, that is a point of `X_I^reg` where every Kuranishi map
-`s_α`, `α ∈ I`, vanishes, two orientation lines meet: the local orientation line
-`o_x = Hₙ(X_I, X_I ∖ {x}; ℤ)` of the regular locus, a topological manifold of dimension
-`n = d + dim E_I`, and the orientation line `o_(E_I)` of the obstruction space
-`E_I = ∏_(α ∈ I) E_α`. The stabilizer of `x` in `Γ_I` acts on both: on `o_x` through the
-homeomorphisms of `X_I` it acts by, and on `o_(E_I)` by the sign of the determinant of its linear
-action (`Representation.orientation_eq_sign_det_smul`). Pardon calls the atlas *locally
-orientable* when every such stabilizer acts trivially on `o_x ⊗ o_(E_I)^∨`. This is the hypothesis
-under which the orientation lines `o_x ⊗ o_(E_I)^∨` of the charts descend to a rank-one local
-system on `X`, the virtual orientation sheaf in whose Čech cohomology the virtual fundamental
-class lives.
+At a regular zero $`x` of an implicit atlas, that is a point of $`X_I^{\mathrm{reg}}` where every
+Kuranishi map $`s_{\alpha}`, $`\alpha \in I`, vanishes, two orientation lines meet: the local
+orientation line $`o_x = H_n(X_I, X_I \setminus \{x\}; \mathbb{Z})` of the regular locus, a
+topological manifold of dimension $`n = d + \dim E_I`, and the orientation line $`o_{E_I}` of the
+obstruction space $`E_I = \prod_{\alpha \in I} E_{\alpha}`. The stabilizer of $`x` in $`\Gamma_I`
+acts on both: on $`o_x` through the homeomorphisms of $`X_I` it acts by, and on $`o_{E_I}` by the
+sign of the determinant of its linear action
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Representation")}`Representation.orientation_eq_sign_det_smul`).
+Pardon calls the atlas *locally orientable* when every such stabilizer acts trivially on
+$`o_x \otimes o_{E_I}^\vee`. This is the hypothesis under which the orientation lines
+$`o_x \otimes o_{E_I}^\vee` of the charts descend to a rank-one local system on $`X`, the virtual
+orientation sheaf in whose Čech cohomology the virtual fundamental class lives.
 
-Since the action on the dual line `o_(E_I)^∨` is by the same sign as on `o_(E_I)`, the condition
-says that `g` acts on `o_x` by `sign (det ρ_I(g))`. This is the form of the definition
-`TauCeti.ImplicitAtlas.IsLocallyOrientable`. The local homology is taken in `X_I`; by excision it
-is the local homology of the open subset `X_I^reg` at `x`. The sign of `det ρ_I(g)` is the product
-of the signs of `det ρ_α(g_α)` over `α ∈ I` (`Representation.det_externalPi`).
+Since the action on the dual line $`o_{E_I}^\vee` is by the same sign as on $`o_{E_I}`, the
+condition says that $`g` acts on $`o_x` by $`\operatorname{sign}(\det \rho_I(g))`. This is the form
+of the definition {forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable`. The local homology is taken
+in $`X_I`; by excision it is the local homology of the open subset $`X_I^{\mathrm{reg}}` at $`x`.
+The sign of $`\det \rho_I(g)` is the product of the signs of $`\det \rho_{\alpha}(g_{\alpha})` over
+$`\alpha \in I` ({name}`Representation.det_externalPi`).
 
 An atlas whose stabilizers at regular zeros are trivial is locally orientable
-(`TauCeti.ImplicitAtlas.isLocallyOrientable_of_forall_eq_one`); in particular one with trivial
-isotropy groups (`TauCeti.ImplicitAtlas.isLocallyOrientable_of_subsingleton`). The example atlases
-of `TauCeti.Topology.ImplicitAtlas.Examples` are treated in
-`TauCeti.Topology.ImplicitAtlas.LocallyOrientable.Examples`.
+({forward}`TauCeti.ImplicitAtlas.isLocallyOrientable_of_forall_eq_one`); in particular one with
+trivial isotropy groups ({forward}`TauCeti.ImplicitAtlas.isLocallyOrientable_of_subsingleton`). The
+example atlases of {module -checked}`TauCeti.Topology.ImplicitAtlas.Examples` are treated in
+{module -checked}`TauCeti.Topology.ImplicitAtlas.LocallyOrientable.Examples`.
 
 ## References
 
@@ -59,13 +64,13 @@ variable {A : Type*} [DecidableEq A] {Γ : A → Type*} [∀ α, Group (Γ α)] 
   {act : ∀ I : Finset A, ((α : I) → Γ α) →* (T I ≃ₜ T I)}
   {X : Type*} [TopologicalSpace X] {d : ℤ}
 
-/-- An implicit atlas is **locally orientable** (Pardon, Definition 4.1.2) when at every regular
-zero `x ∈ X_I^reg ∩ s_I⁻¹(0)` the stabilizer of `x` in `Γ_I` acts trivially on
-`o_x ⊗ o_(E_I)^∨`, where `o_x = Hₙ(X_I, X_I ∖ {x}; ℤ)` is the local orientation line of the
-regular locus, of dimension `n = d + dim E_I`, and `o_(E_I)` the orientation line of
-`E_I = ∏_(α ∈ I) E_α`. Equivalently, every `g` fixing `x` acts on `o_x` by the sign of the
-determinant of its action on `E_I`, which is the sign by which it acts on `o_(E_I)` and on its
-dual. -/
+/-- An implicit atlas is *locally orientable* (Pardon, Definition 4.1.2) when at every regular zero
+$`x \in X_I^{\mathrm{reg}} \cap s_I^{-1}(0)` the stabilizer of $`x` in $`\Gamma_I` acts trivially on
+$`o_x \otimes o_{E_I}^\vee`, where $`o_x = H_n(X_I, X_I \setminus \{x\}; \mathbb{Z})` is the local
+orientation line of the regular locus, of dimension $`n = d + \dim E_I`, and $`o_{E_I}` the
+orientation line of $`E_I = \prod_{\alpha \in I} E_{\alpha}`. Equivalently, every $`g` fixing $`x`
+acts on $`o_x` by the sign of the determinant of its action on $`E_I`, which is the sign by which it
+acts on $`o_{E_I}` and on its dual. -/
 def IsLocallyOrientable (𝒜 : ImplicitAtlas Γ E ρ T act X d) : Prop :=
   ∀ (I : Finset A) (x : T I), x ∈ 𝒜.regLocus I → x ∈ kuranishiZeroSet 𝒜.kuranishi ∅ I →
     ∀ (g : (α : I) → Γ α) (hg : act I g x = x) (n : ℕ),
@@ -75,7 +80,8 @@ def IsLocallyOrientable (𝒜 : ImplicitAtlas Γ E ρ T act X d) : Prop :=
         (SignType.sign (LinearMap.det (Representation.externalPi (fun α : I ↦ ρ α) g)) : ℤ) •
           𝟙 _
 
-/-- The defining property of `TauCeti.ImplicitAtlas.IsLocallyOrientable`, for use in other files. -/
+/-- The defining property of {name}`TauCeti.ImplicitAtlas.IsLocallyOrientable`, for use in other
+files. -/
 theorem isLocallyOrientable_iff {𝒜 : ImplicitAtlas Γ E ρ T act X d} :
     𝒜.IsLocallyOrientable ↔
       ∀ (I : Finset A) (x : T I), x ∈ 𝒜.regLocus I → x ∈ kuranishiZeroSet 𝒜.kuranishi ∅ I →
@@ -87,9 +93,9 @@ theorem isLocallyOrientable_iff {𝒜 : ImplicitAtlas Γ E ρ T act X d} :
               ℤ) • 𝟙 _ :=
   Iff.rfl
 
-/-- In a locally orientable atlas, an element `g` of `Γ_I` fixing a regular zero `x` acts on the
-local orientation line `Hₙ(X_I, X_I ∖ {x}; ℤ)`, `n = d + dim E_I`, by the sign of the determinant
-of its action on `E_I`. -/
+/-- In a locally orientable atlas, an element {lean}`g` of $`\Gamma_I` fixing a regular zero
+{lean}`x` acts on the local orientation line $`H_n(X_I, X_I \setminus \{x\}; \mathbb{Z})`,
+$`n = d + \dim E_I`, by the sign of the determinant of its action on $`E_I`. -/
 theorem IsLocallyOrientable.localHomologyMap_eq {𝒜 : ImplicitAtlas Γ E ρ T act X d}
     (h : 𝒜.IsLocallyOrientable) {I : Finset A} {x : T I} (hx : x ∈ 𝒜.regLocus I)
     (hx₀ : x ∈ kuranishiZeroSet 𝒜.kuranishi ∅ I) {g : (α : I) → Γ α} (hg : act I g x = x)

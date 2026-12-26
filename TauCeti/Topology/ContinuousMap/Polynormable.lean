@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 
+set_option doc.verso true
+
 /-!
 # Compact-open spaces of continuous maps are polynormable
 

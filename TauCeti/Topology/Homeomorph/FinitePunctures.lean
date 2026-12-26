@@ -12,6 +12,9 @@ import Mathlib.Topology.Compactness.LocallyCompact
 import Mathlib.Topology.DenseEmbedding
 import TauCeti.Topology.Continuum
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension across finite punctures
@@ -23,10 +26,10 @@ compact connected parameter space.
 Restriction identifies the marked-set stabilizer with the homeomorphisms of the complement.
 This lets a homeomorphism of the complement induce a permutation of the punctures, natural
 under homeomorphisms carrying one set of punctures onto another
-(`TauCeti.puncturePerm_homeoCongr`).
+({forward}`TauCeti.puncturePerm_homeoCongr`).
 
 In a connected space the complement of such a finite set of punctures is connected
-(`TauCeti.HasConnectedPunctureBasis.isConnected_compl`).
+({forward}`TauCeti.HasConnectedPunctureBasis.isConnected_compl`).
 -/
 
 public section
@@ -90,8 +93,8 @@ theorem HasConnectedPunctureBasis.dense_compl [T1Space X]
     exact hV.2.nonempty.mono (inter_subset_inter_left _ hVU)
   · exact subset_closure hp
 
-/-- **The complement of finitely many punctures is preconnected.** In a preconnected T1 space,
-a finite set `P` whose points have connected deleted neighbourhoods has preconnected
+/-- *The complement of finitely many punctures is preconnected.* In a preconnected T1 space,
+a finite set {lean}`P` whose points have connected deleted neighbourhoods has preconnected
 complement. -/
 theorem HasConnectedPunctureBasis.isPreconnected_compl [T1Space X] [PreconnectedSpace X]
     (hloc : HasConnectedPunctureBasis P) (hP : P.Finite) : IsPreconnected Pᶜ :=
@@ -99,8 +102,8 @@ theorem HasConnectedPunctureBasis.isPreconnected_compl [T1Space X] [Preconnected
     let ⟨V, ⟨hVn, _, hVc⟩, hVU⟩ := (hloc.hasBasis hp).mem_iff.1 hU
     ⟨V, hVn, hVU, hVc⟩
 
-/-- **The complement of finitely many punctures is connected.** In a connected space, a finite
-set `P` whose points have connected deleted neighbourhoods has connected complement. -/
+/-- *The complement of finitely many punctures is connected.* In a connected space, a finite
+set {lean}`P` whose points have connected deleted neighbourhoods has connected complement. -/
 theorem HasConnectedPunctureBasis.isConnected_compl [T1Space X] [ConnectedSpace X]
     (hloc : HasConnectedPunctureBasis P) (hP : P.Finite) : IsConnected Pᶜ :=
   ⟨(hloc.dense_compl hP).nonempty, hloc.isPreconnected_compl hP⟩
@@ -350,9 +353,10 @@ theorem puncturePerm_restrictComplHomeomorph [CompactSpace X] [T2Space X]
     puncturePerm hP hloc (restrictComplHomeomorph P f) = markedSetPerm P f := by
   rw [← restrictComplHomeomorphEquiv_apply hP hloc, puncturePerm_restrictComplHomeomorphEquiv]
 
-/-- **Puncture permutations are natural.** If `e : X ≃ₜ Y` carries the punctures `P` onto `Q`,
-the permutation of `Q` induced by the conjugate `e f e⁻¹` of a homeomorphism `f` of `X ∖ P` is
-the conjugate, by the bijection `P ≃ Q` given by `e`, of the permutation of `P` induced by `f`. -/
+/-- *Puncture permutations are natural.* If {lean}`e : X ≃ₜ Y` carries the punctures {lean}`P` onto
+{lean}`Q`, the permutation of {lean}`Q` induced by the conjugate $`e f e^{-1}` of a homeomorphism
+{lean}`f` of $`X \setminus P` is the conjugate, by the bijection $`P \simeq Q` given by {lean}`e`,
+of the permutation of {lean}`P` induced by {lean}`f`. -/
 theorem puncturePerm_homeoCongr {Y : Type*} [TopologicalSpace Y] [CompactSpace X] [T2Space X]
     [CompactSpace Y] [T2Space Y] {Q : Set Y} (hP : P.Finite) (hlocP : HasConnectedPunctureBasis P)
     (hQ : Q.Finite) (hlocQ : HasConnectedPunctureBasis Q) (e : X ≃ₜ Y)

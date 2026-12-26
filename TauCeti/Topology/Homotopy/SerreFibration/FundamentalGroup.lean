@@ -9,17 +9,20 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TauCeti.Topology.Homotopy.SerreFibration.Exact
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 import TauCeti.Topology.Homotopy.HomotopyGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental groups of Serre fibrations
 
 Exactness at π₁(B) gives surjectivity of the projection on fundamental groups when π₀(F)
-is trivial (`TauCeti.TopCat.surjective_fundamentalGroupMap_of_mem_serreFibrations`). Thus
+is trivial ({forward}`TauCeti.TopCat.surjective_fundamentalGroupMap_of_mem_serreFibrations`). Thus
 simple connectedness descends along a surjective Serre fibration with path-connected fibre
-(`TauCeti.TopCat.simplyConnectedSpace_base_of_mem_serreFibrations`).
+({forward}`TauCeti.TopCat.simplyConnectedSpace_base_of_mem_serreFibrations`).
 
 The corresponding results for locally trivial maps between arbitrary spaces are in
-`TauCeti.Topology.Homotopy.SerreFibration.TotalSpace`.
+{module -checked}`TauCeti.Topology.Homotopy.SerreFibration.TotalSpace`.
 -/
 
 public section

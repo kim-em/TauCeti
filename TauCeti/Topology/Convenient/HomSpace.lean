@@ -6,34 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Convenient.HomSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Comparison between `G`-probed mapping spaces and the compact-open topology
+# Comparison between $`G`-probed mapping spaces and the compact-open topology
 
-Given a family of topological spaces `G : ι → Type u`, Mathlib equips the type
-`ContinuousMapGeneratedBy G Y Z` of `G`-continuous maps `Y → Z` with the initial topology induced
-by precomposition along continuous maps `G i → Y` into compact-open mapping spaces `C(G i, Z)`.
+Given a family of topological spaces $`G : \iota \to \operatorname{Type} u`, Mathlib equips the type
+{name}`Topology.ContinuousMapGeneratedBy` $`G` $`Y` $`Z` of $`G`-continuous maps $`Y \to Z` with the
+initial topology induced by precomposition along continuous maps $`G i \to Y` into compact-open
+mapping spaces $`C(G(i), Z)`.
 
-This file compares `ContinuousMapGeneratedBy G Y Z` with the compact-open mapping space `C(Y, Z)`:
+This file compares {name}`Topology.ContinuousMapGeneratedBy` $`G` $`Y` $`Z` with the compact-open
+mapping space $`C(Y, Z)`:
 
-* Every continuous map `Y → Z` is `G`-continuous (`ContinuousMap.toContinuousMapGeneratedBy`), and
-  the resulting inclusion `C(Y, Z) → ContinuousMapGeneratedBy G Y Z` is continuous
-  (`ContinuousMap.continuous_toContinuousMapGeneratedBy`).
-* When `Y` is `G`-generated, `ContinuousMapGeneratedBy G Y Z` has the same underlying maps as
-  `C(Y, Z)` (`Topology.ContinuousMapGeneratedBy.toContinuousMap`,
-  `Topology.ContinuousMapGeneratedBy.equivContinuousMap`).
-* When, in addition, every compact subset of `Y` is the continuous image of a compact subset of
-  some generator `G i`, the two topologies coincide
-  (`Topology.ContinuousMapGeneratedBy.continuous_toContinuousMap`,
-  `Topology.ContinuousMapGeneratedBy.homeomorphContinuousMap`).
+* Every continuous map $`Y \to Z` is $`G`-continuous
+  ({forward}`ContinuousMap.toContinuousMapGeneratedBy`), and the resulting inclusion
+  $`C(Y, Z) \to \operatorname{ContinuousMapGeneratedBy}(G, Y, Z)` is continuous
+  ({forward}`ContinuousMap.continuous_toContinuousMapGeneratedBy`).
+* When $`Y` is $`G`-generated, {name}`Topology.ContinuousMapGeneratedBy` $`G` $`Y` $`Z` has the same
+  underlying maps as $`C(Y, Z)` ({forward}`Topology.ContinuousMapGeneratedBy.toContinuousMap`,
+  {forward}`Topology.ContinuousMapGeneratedBy.equivContinuousMap`).
+* When, in addition, every compact subset of $`Y` is the continuous image of a compact subset of
+  some generator $`G(i)`, the two topologies coincide
+  ({forward}`Topology.ContinuousMapGeneratedBy.continuous_toContinuousMap`,
+  {forward}`Topology.ContinuousMapGeneratedBy.homeomorphContinuousMap`).
 
 ## References
 
 * M. Escardó, J. Lawson, and A. Simpson, *Comparing Cartesian closed categories of (core)
   compactly generated spaces*, Topology Appl. 143 (2004), 105–145.
-* R. M. Vogt, *Convenient categories of topological spaces for homotopy theory*, Arch. Math.
+* R. M. Vogt, _Convenient categories of topological spaces for homotopy theory_, Arch. Math.
   (Basel) 22 (1971), 545–555.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Appendix, Propositions A.14–A.15.
 -/
 
@@ -48,7 +54,7 @@ variable {ι : Type t} {G : ι → Type u} [∀ i, TopologicalSpace (G i)]
 
 namespace ContinuousMap
 
-/-- Every continuous map `Y → Z` is `G`-continuous. -/
+/-- Every continuous map $`Y \to Z` is {lean}`G`-continuous. -/
 @[expose]
 def toContinuousMapGeneratedBy (G : ι → Type u) [∀ i, TopologicalSpace (G i)] (f : C(Y, Z)) :
     ContinuousMapGeneratedBy G Y Z :=
@@ -58,8 +64,8 @@ def toContinuousMapGeneratedBy (G : ι → Type u) [∀ i, TopologicalSpace (G i
 theorem toContinuousMapGeneratedBy_apply (f : C(Y, Z)) (y : Y) :
     f.toContinuousMapGeneratedBy G y = f y := rfl
 
-/-- The canonical inclusion from the compact-open mapping space `C(Y, Z)` to
-`ContinuousMapGeneratedBy G Y Z` is continuous. -/
+/-- The canonical inclusion from the compact-open mapping space $`C(Y, Z)` to
+{lean}`ContinuousMapGeneratedBy G Y Z` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_toContinuousMapGeneratedBy :
     Continuous (toContinuousMapGeneratedBy G : C(Y, Z) → ContinuousMapGeneratedBy G Y Z) :=
@@ -73,7 +79,8 @@ namespace Topology.ContinuousMapGeneratedBy
 theorem coe_mk (f : Y → Z) (hf : ContinuousGeneratedBy G f) :
     ⇑(ContinuousMapGeneratedBy.mk f hf) = f := (rfl)
 
-/-- When the source `Y` is `G`-generated, every `G`-continuous map `Y → Z` is continuous. -/
+/-- When the source {lean}`Y` is {lean}`G`-generated, every {lean}`G`-continuous map $`Y \to Z` is
+continuous. -/
 @[expose]
 def toContinuousMap [IsGeneratedBy G Y] (f : ContinuousMapGeneratedBy G Y Z) : C(Y, Z) :=
   ⟨f, (IsGeneratedBy.continuous_iff G f).2 f.prop⟩
@@ -86,7 +93,8 @@ theorem toContinuousMap_apply [IsGeneratedBy G Y] (f : ContinuousMapGeneratedBy 
 theorem coe_toContinuousMap [IsGeneratedBy G Y] (f : ContinuousMapGeneratedBy G Y Z) :
     (f.toContinuousMap : Y → Z) = f := rfl
 
-/-- When `Y` is `G`-generated, `G`-continuous maps `Y → Z` coincide with continuous maps `Y → Z`. -/
+/-- When {lean}`Y` is {lean}`G`-generated, {lean}`G`-continuous maps $`Y \to Z` coincide with
+continuous maps $`Y \to Z`. -/
 @[expose]
 def equivContinuousMap [IsGeneratedBy G Y] : ContinuousMapGeneratedBy G Y Z ≃ C(Y, Z) where
   toFun := toContinuousMap
@@ -102,9 +110,9 @@ theorem equivContinuousMap_apply [IsGeneratedBy G Y] (f : ContinuousMapGenerated
 theorem equivContinuousMap_symm_apply [IsGeneratedBy G Y] (f : C(Y, Z)) :
     (equivContinuousMap (G := G)).symm f = f.toContinuousMapGeneratedBy G := (rfl)
 
-/-- If every compact subset of `Y` is the image of a compact subset of some generator `G i` along a
-continuous map `G i → Y`, then `toContinuousMap` is continuous into the compact-open topology on
-`C(Y, Z)`. -/
+/-- If every compact subset of {lean}`Y` is the image of a compact subset of some generator $`G(i)`
+along a continuous map $`G i \to Y`, then {name}`toContinuousMap` is continuous into the
+compact-open topology on $`C(Y, Z)`. -/
 theorem continuous_toContinuousMap [IsGeneratedBy G Y]
     (hG : ∀ ⦃K : Set Y⦄, IsCompact K →
       ∃ (i : ι) (L : Set (G i)) (p : C(G i, Y)), IsCompact L ∧ p '' L = K) :
@@ -119,9 +127,10 @@ theorem continuous_toContinuousMap [IsGeneratedBy G Y]
   rw [hpre]
   exact (ContinuousMap.isOpen_setOfPred_mapsTo hL hU).preimage (continuous_precomp p)
 
-/-- When `Y` is `G`-generated and every compact subset of `Y` is the continuous image of a compact
-subset of some generator `G i`, the `G`-probed mapping space `ContinuousMapGeneratedBy G Y Z` is
-homeomorphic to `C(Y, Z)` with the compact-open topology. -/
+/-- When {lean}`Y` is {lean}`G`-generated and every compact subset of {lean}`Y` is the continuous
+image of a compact subset of some generator $`G(i)`, the {lean}`G`-probed mapping space
+{lean}`ContinuousMapGeneratedBy G Y Z` is homeomorphic to $`C(Y, Z)` with the compact-open topology.
+-/
 @[expose]
 def homeomorphContinuousMap [IsGeneratedBy G Y]
     (hG : ∀ ⦃K : Set Y⦄, IsCompact K →

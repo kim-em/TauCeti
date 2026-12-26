@@ -7,24 +7,29 @@ module
 
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
 public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summation of ultrametric null families
 
-In a complete ultrametric normed group, a family vanishing at infinity on a discrete index
-is unconditionally summable. Summation is a norm-decreasing continuous linear map
-`tsumCLM R : C₀(I, E) →L[R] E`, for any continuous scalar action. It is characterised by
-sending `single i x` to `x`, commutes with bounded coefficient maps, and is invariant under
-reindexing.
+In a complete ultrametric normed group, a family vanishing at infinity on a discrete index is
+unconditionally summable. Summation is a norm-decreasing continuous $`R`-linear map
+{forward}`ZeroAtInftyContinuousMap.tsumCLM` from $`C_0(I, E)` to $`E`, for any continuous scalar
+action. It is characterised by sending
+$`\operatorname{single}(i, x)` to $`x`, commutes with bounded coefficient maps, and is invariant
+under reindexing.
 
-For a null family on a product, `curryEquiv` and summation in the inner variable produce a
-null family in the outer variable. Summing that family gives the original double sum.
-The sup-norm decay in this statement is essential: pointwise decay of a family of null
-families does not imply summability in `C₀`.
+For a null family on a product, {forward_lean (ns := ZeroAtInftyContinuousMap)}`curryEquiv` and
+summation in the inner variable produce a null family in the outer variable. Summing that family
+gives the original double sum. The sup-norm decay in this statement is essential: pointwise decay of
+a family of null families does not imply summability in $`C_0`.
 
-The construction uses Mathlib's nonarchimedean summability criterion and ultrametric sum
-estimate, and the native `C₀` coefficient expansion `hasSum_single`. The bundled map
-parallels Mathlib's `lp.tsumCLM`, using null families rather than absolutely summable families.
+The construction uses Mathlib's nonarchimedean summability criterion and ultrametric sum estimate,
+and the native $`C_0` coefficient expansion {name}`hasSum_single`. The bundled map parallels
+Mathlib's {name (scope := "Mathlib.Analysis.Normed.Lp.lpSpace")}`lp.tsumCLM`, using null families
+rather than absolutely summable families.
 -/
 
 public section
@@ -69,18 +74,18 @@ noncomputable def tsumCLM : C₀(I, E) →L[R] E :=
 
 variable {R}
 
-/-- `tsumCLM` is unconditional summation. -/
+/-- {name}`tsumCLM` is unconditional summation. -/
 theorem tsumCLM_apply (f : C₀(I, E)) : tsumCLM R f = ∑' i, f i := (rfl)
 
 /-- Summation is norm-decreasing, also for empty indices and the zero module. -/
 theorem norm_tsumCLM_apply_le (f : C₀(I, E)) : ‖tsumCLM R f‖ ≤ ‖f‖ := by
   simpa only [tsumCLM_apply] using norm_tsum_le f
 
-/-- A uniform bound for summation, suitable for coefficientwise composition via `compLeft`. -/
+/-- A uniform bound for summation, suitable for coefficientwise composition via {name}`compLeft`. -/
 theorem tsumCLM_bound : ∃ C, ∀ f : C₀(I, E), ‖tsumCLM R f‖ ≤ C * ‖f‖ :=
   ⟨1, fun f ↦ by simpa only [one_mul] using norm_tsumCLM_apply_le (R := R) f⟩
 
-/-- The terms of a null family sum to its image under `tsumCLM`. -/
+/-- The terms of a null family sum to its image under {name}`tsumCLM`. -/
 theorem hasSum_tsumCLM (f : C₀(I, E)) : HasSum (fun i ↦ f i) (tsumCLM R f) := by
   simpa only [tsumCLM_apply] using f.summable.hasSum
 

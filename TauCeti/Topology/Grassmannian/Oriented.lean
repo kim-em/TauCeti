@@ -11,6 +11,9 @@ public import TauCeti.Topology.Grassmannian.Tautological
 public import TauCeti.Topology.SeparatedMap
 public import TauCeti.Topology.VectorBundle.Orientation.Proper
 public import TauCeti.Topology.VectorBundle.Orientation.Tautological
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite oriented real Grassmannians
@@ -18,7 +21,7 @@ public import TauCeti.Topology.VectorBundle.Orientation.Tautological
 For positive rank, the finite oriented Grassmannian is the orientation double cover of the
 existing real tautological bundle. Its tautological bundle is pulled back along the
 orientation-forgetting projection and has the orientation recorded by each point, supplied by
-`TauCeti.VectorBundleOrientationCover.tautologicalOrientation`. The construction uses the
+{name}`TauCeti.VectorBundleOrientationCover.tautologicalOrientation`. The construction uses the
 original finite Grassmannian and its original tautological bundle.
 
 The forgetting map is a proper two-sheeted covering, so this carrier is compact. When the
@@ -27,23 +30,26 @@ orientations of the whole space. Rank zero is excluded: its orientation cover ha
 over the one-point Grassmannian, whereas the canonically oriented rank-zero Grassmannian is
 conventionally a point. This carrier is therefore defined only for positive rank.
 
-A frame `f` spans an oriented plane `orientedFrameSpan f`: its span, oriented by the basis `f`.
-This is continuous, and acting on `f` by a matrix `A` keeps the oriented plane exactly when
-`det A > 0`, and otherwise reverses its orientation. On orthonormal frames it is surjective, and
-two orthonormal frames span the same oriented plane exactly when they differ by a special
-orthogonal matrix. Since orthonormal frames form a compact space and the oriented Grassmannian
-is Hausdorff, the oriented Grassmannian is homeomorphic to the orbit space of the orthonormal
-`r`-frames of `ℝᴺ` under the special orthogonal group `SO(r)`
-(`TauCeti.finiteOrientedGrassmannian.specialOrthogonalOrbitHomeomorph`). The group acts by left
-multiplication on the matrix whose rows are the frame vectors, so its orbits are the orbits of
-the right action of `SO(r)` on the `N × r` matrices whose columns are the frame vectors.
-Forgetting the orientation of `orientedFrameSpan f` gives the span of `f`, so this comparison
-lies over the description of the finite Grassmannian by orthonormal frames modulo the orthogonal
-group, `TauCeti.finiteGrassmannian.unitaryOrbitHomeomorph`.
+A frame $`f` spans an oriented plane
+{forward_lean (ns := TauCeti.finiteOrientedGrassmannian)}`orientedFrameSpan f`: its span, oriented
+by the basis $`f`. This is continuous, and acting on $`f` by a matrix $`A` keeps the oriented plane
+exactly when $`\det A > 0`, and otherwise reverses its orientation. On orthonormal frames it is
+surjective, and two orthonormal frames span the same oriented plane exactly when they differ by a
+special orthogonal matrix. Since orthonormal frames form a compact space and the oriented
+Grassmannian is Hausdorff, the oriented Grassmannian is homeomorphic to the orbit space of the
+orthonormal $`r`-frames of $`\mathbb{R}^N` under the special orthogonal group
+$`\operatorname{SO}(r)`
+({forward}`TauCeti.finiteOrientedGrassmannian.specialOrthogonalOrbitHomeomorph`). The group acts by
+left multiplication on the matrix whose rows are the frame vectors, so its orbits are the orbits of
+the right action of $`\operatorname{SO}(r)` on the $`N \times r` matrices whose columns are the
+frame vectors. Forgetting the orientation of
+{forward_lean (ns := TauCeti.finiteOrientedGrassmannian)}`orientedFrameSpan f` gives the span of
+$`f`, so this comparison lies over the description of the finite Grassmannian by orthonormal frames
+modulo the orthogonal group, {name}`TauCeti.finiteGrassmannian.unitaryOrbitHomeomorph`.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §§5, 9.
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §§5, 9.
 -/
 
 public section
@@ -99,7 +105,8 @@ instance : T2Space (finiteOrientedGrassmannian r N) :=
 
 open finiteGrassmannian
 
-/-- The oriented plane spanned by a frame: the span of `f`, oriented by the basis `f`. -/
+/-- The oriented plane spanned by a frame: the span of {lean}`f`, oriented by the basis {lean}`f`.
+-/
 noncomputable def orientedFrameSpan (f : finiteFullRankFrame ℝ r N) :
     finiteOrientedGrassmannian r N :=
   ⟨frameSpan f, (frameBasis f rfl).orientation⟩
@@ -110,7 +117,8 @@ theorem proj_orientedFrameSpan (f : finiteFullRankFrame ℝ r N) :
     (orientedFrameSpan f).proj = frameSpan f :=
   (rfl)
 
-/-- The oriented span of a frame `f`, written over any point `V` equal to the span of `f`. -/
+/-- The oriented span of a frame {lean}`f`, written over any point {lean}`V` equal to the span of
+{lean}`f`. -/
 theorem orientedFrameSpan_eq_mk (f : finiteFullRankFrame ℝ r N) {V : finiteGrassmannian ℝ r N}
     (hV : frameSpan f = V) : orientedFrameSpan f = ⟨V, (frameBasis f hV).orientation⟩ := by
   subst hV
@@ -123,7 +131,7 @@ theorem continuous_orientedFrameSpan :
   VectorBundleOrientationCover.continuous_mk_basis_orientation continuous_frameSpan _
     continuous_mk_frameBasis
 
-/-- Acting on a frame by a matrix `A` keeps its oriented span exactly when `det A > 0`. -/
+/-- Acting on a frame by a matrix {lean}`A` keeps its oriented span exactly when $`\det A > 0`. -/
 theorem orientedFrameSpan_smul_eq_iff (A : GL (Fin r) ℝ) (f : finiteFullRankFrame ℝ r N) :
     orientedFrameSpan (A • f) = orientedFrameSpan f ↔ 0 < (A : Matrix (Fin r) (Fin r) ℝ).det := by
   rw [orientedFrameSpan_eq_mk (A • f) (frameSpan_smul A f), orientedFrameSpan_eq_mk f rfl,

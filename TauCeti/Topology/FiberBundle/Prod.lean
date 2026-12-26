@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.FiberBundle.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibrewise product as a closed relation
 
-The total space of a fibrewise product has the topology induced from the product of total
-spaces, so a map into it is continuous exactly when its two components are
-(`FiberBundle.Prod.continuous_iff`); for a sum `Trivial B F₁ ×ᵇ E₂` with a trivial bundle, the
-trivial component may be read as a map to `F₁` (`FiberBundle.Prod.continuous_trivial_prod_iff`).
-Each component depends continuously on a vector. Its image consists exactly of pairs with equal
-base points. Over a Hausdorff base this gives a closed embedding, useful for properness of bundle
-actions. The induced topology also gives `Continuous.whitneySum_exchange` for exchanges of
-fibrewise products.
+The total space of a fibrewise product has the topology induced from the product of total spaces, so
+a map into it is continuous exactly when its two components are
+({forward}`FiberBundle.Prod.continuous_iff`); for a sum
+$`\operatorname{Trivial}(B, F_1) \times^b E_2` with a trivial bundle, the trivial component may be
+read as a map to $`F_1` ({forward}`FiberBundle.Prod.continuous_trivial_prod_iff`). Each component
+depends continuously on a vector. Its image consists exactly of pairs with equal base points. Over a
+Hausdorff base this gives a closed embedding, useful for properness of bundle actions. The induced
+topology also gives {forward}`Continuous.whitneySum_exchange` for exchanges of fibrewise products.
 -/
 
 public section
 
 open Bundle Set
 
-/-- On the source base set, `Trivialization.coordChange` for product trivializations
+/-- On the source base set, {name}`Trivialization.coordChange` for product trivializations
 is the pair of the transitions of the factors. -/
 @[simp]
 theorem Trivialization.coordChange_prod
@@ -62,17 +65,18 @@ theorem isEmbedding_diag :
   rcases h with ⟨rfl, rfl⟩
   rfl
 
-/-- **Continuity into a fibrewise product**: a map into the total space of `E₁ ×ᵇ E₂` is continuous
-exactly when its two components, read in the total spaces of `E₁` and `E₂`, are. -/
+/-- *Continuity into a fibrewise product*: a map into the total space of {lean}`E₁ ×ᵇ E₂` is
+continuous exactly when its two components, read in the total spaces of {lean}`E₁` and {lean}`E₂`,
+are. -/
 theorem continuous_iff {Z : Type*} [TopologicalSpace Z]
     {f : Z → TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)} :
     Continuous f ↔ Continuous (fun z ↦ (⟨(f z).proj, (f z).snd.1⟩ : TotalSpace F₁ E₁)) ∧
       Continuous (fun z ↦ (⟨(f z).proj, (f z).snd.2⟩ : TotalSpace F₂ E₂)) :=
   (isInducing_diag F₁ E₁ F₂ E₂).continuous_iff.trans continuous_prodMk
 
-/-- **Continuity into a sum with a trivial bundle**: a map into the total space of
-`Trivial B F₁ ×ᵇ E₂` is continuous exactly when its base point and its trivial component are
-continuous and its second component, read in the total space of `E₂`, is. -/
+/-- *Continuity into a sum with a trivial bundle*: a map into the total space of
+{lean}`Trivial B F₁ ×ᵇ E₂` is continuous exactly when its base point and its trivial component are
+continuous and its second component, read in the total space of {lean}`E₂`, is. -/
 theorem continuous_trivial_prod_iff [TopologicalSpace B] [TopologicalSpace F₁] {Z : Type*}
     [TopologicalSpace Z] {f : Z → TotalSpace (F₁ × F₂) (Trivial B F₁ ×ᵇ E₂)} :
     Continuous f ↔ Continuous (fun z ↦ (f z).proj) ∧ Continuous (fun z ↦ (f z).snd.1) ∧
@@ -88,8 +92,8 @@ variable {X FE FA FC FV FW : Type*}
   [TopologicalSpace (TotalSpace FC C)] [TopologicalSpace (TotalSpace FV V')]
   [TopologicalSpace (TotalSpace FW W)]
 
-/-- Unpack the second summand using `g`, then pair its first component with the original first
-summand and apply `f`. This exchange is continuous for the Whitney sum topologies. -/
+/-- Unpack the second summand using {lean}`g`, then pair its first component with the original first
+summand and apply {lean}`f`. This exchange is continuous for the Whitney sum topologies. -/
 theorem _root_.Continuous.whitneySum_exchange
     {f : ∀ x, D x × A x → V' x} {g : ∀ x, W x → D x × C x}
     (hf : Continuous (fun p : TotalSpace (FE × FA) (D ×ᵇ A) ↦

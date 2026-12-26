@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Sites.Coverage
 public import Mathlib.CategoryTheory.Sites.CoverPreserving
 public import Mathlib.CategoryTheory.Sites.Spaces
 
+set_option doc.verso true
+
 /-!
 # G-topologies and their sites
 
@@ -17,26 +19,29 @@ arbitrary unions to be admissible. Its covers are set-theoretic covers, stable u
 and composition. We use an order embedding into the subsets of the underlying space so that the
 same construction applies to bundled admissible opens as well as subtypes of sets.
 
-`GTopology.grothendieckTopology` constructs the site on the inclusion preorder of admissible
-opens. `GTopology.isSheaf_iff` identifies its sheaves with presheaves satisfying unique gluing
-on admissible covers, using Mathlib's matching families and sheaf categories throughout.
-A monotone map of admissible opens gives a cover-preserving functor of sites exactly when the
-image of every admissible cover is refined by an admissible cover
-(`GTopology.coverPreserving_functor_iff`).
-`GTopology.topological` recovers ordinary open covers, and its site is the usual open-set site.
+{name}`TauCeti.GTopology.grothendieckTopology` constructs the site on the inclusion preorder of
+admissible opens. {name}`TauCeti.GTopology.isSheaf_iff` identifies its sheaves with presheaves
+satisfying unique gluing on admissible covers, using Mathlib's matching families and sheaf
+categories throughout. A monotone map of admissible opens gives a cover-preserving functor of
+sites exactly when the image of every admissible cover is refined by an admissible cover
+({name}`TauCeti.GTopology.coverPreserving_functor_iff`).
+{name}`TauCeti.GTopology.topological` recovers ordinary open covers, and its site is the usual
+open-set site.
 
-A G-topology is *saturated* (`GTopology.Saturated`) if it satisfies the conditions (G0)–(G2) of
-[BGR, §9.1.2]: the empty set is admissible, admissibility of a subset can be checked on the
-members of an admissible cover, and a covering by admissible opens is admissible as soon as it is
-refined by an admissible cover. The G-topology of ordinary open covers is saturated
-(`GTopology.saturated_topological`). Admissibility of a covering family is local on an admissible
-cover (`GTopology.Saturated.covers_iff_restriction`), and a family containing an admissible cover
-is admissible (`GTopology.Saturated.covers_of_superset`). The admissible opens of any G-topology
-form a basis of the topology they generate (`GTopology.isTopologicalBasis_range`).
+A G-topology is _saturated_ ({name}`TauCeti.GTopology.Saturated`) if it satisfies the conditions
+(G0)–(G2) of \[BGR, §9.1.2\]: the empty set is admissible, admissibility of a subset can be
+checked on the members of an admissible cover, and a covering by admissible opens is admissible
+as soon as it is refined by an admissible cover. The G-topology of ordinary open covers is
+saturated ({name}`TauCeti.GTopology.saturated_topological`). Admissibility of a covering family
+is local on an admissible cover
+({name}`TauCeti.GTopology.Saturated.covers_iff_restriction`), and a family containing an
+admissible cover is admissible ({name}`TauCeti.GTopology.Saturated.covers_of_superset`). The
+admissible opens of any G-topology form a basis of the topology they generate
+({name}`TauCeti.GTopology.isTopologicalBasis_range`).
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§9.1.1 and 9.1.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§9.1.1 and 9.1.2.
 -/
 
 public section
@@ -48,7 +53,7 @@ open CategoryTheory Opposite
 universe u v w
 
 /-- Admissible covers on a family of subsets closed under finite intersections and containing
-the whole space. The family is represented by an order embedding `ι`, preserving intersections
+the whole space. The family is represented by an order embedding {lean}`ι`, preserving intersections
 and the largest open. Covering families are sets, so repetitions and indexing choices carry
 no additional data. -/
 @[ext]
@@ -78,7 +83,7 @@ section Presieve
 
 variable {B : Type v} [Preorder B]
 
-/-- The presieve whose arrows are the inclusions of members of `S` into `U`. -/
+/-- The presieve whose arrows are the inclusions of members of {lean}`S` into {lean}`U`. -/
 def coverPresieve (U : B) (S : Set B) : Presieve U := fun V _ ↦ V ∈ S
 
 @[simp]
@@ -90,7 +95,7 @@ end Presieve
 variable {X : Type u} {B : Type v} [SemilatticeInf B] [OrderTop B] {ι : B ↪o Set X}
   (G : GTopology ι)
 
-/-- A G-topology is saturated if it satisfies the conditions (G0)–(G2) of [BGR, §9.1.2]. The
+/-- A G-topology is saturated if it satisfies the conditions (G0)–(G2) of \[BGR, §9.1.2\]. The
 whole space is always admissible, so (G0) only asks for the empty set. -/
 structure Saturated : Prop where
   /-- (G0) The empty set is admissible. -/
@@ -105,8 +110,8 @@ structure Saturated : Prop where
     (∀ W ∈ R, ∃ W' ∈ S, W ≤ W') → G.Covers U S
 
 variable {G} in
-/-- In a saturated G-topology, a family of admissible opens contained in `U` is an admissible
-cover of `U` as soon as it contains one. -/
+/-- In a saturated G-topology, a family of admissible opens contained in {lean}`U` is an admissible
+cover of {lean}`U` as soon as it contains one. -/
 theorem Saturated.covers_of_superset (hG : G.Saturated) {U : B} {R S : Set B} (hR : G.Covers U R)
     (hRS : R ⊆ S) (hS : ∀ W ∈ S, W ≤ U) : G.Covers U S := by
   refine hG.covers_of_refinement (Set.Subset.antisymm ?_ ?_) hR fun W hW ↦ ⟨W, hRS hW, le_rfl⟩
@@ -116,9 +121,9 @@ theorem Saturated.covers_of_superset (hG : G.Saturated) {U : B} {R S : Set B} (h
     exact Set.sUnion_mono (Set.image_mono hRS)
 
 variable {G} in
-/-- In a saturated G-topology, a family of admissible opens contained in `V` covers `V`
+/-- In a saturated G-topology, a family of admissible opens contained in {lean}`V` covers {lean}`V`
 admissibly if and only if it does so after intersection with each member of an admissible
-cover of an ambient open `U`. -/
+cover of an ambient open {lean}`U`. -/
 theorem Saturated.covers_iff_restriction (hG : G.Saturated) {U V : B} {C S : Set B}
     (hC : G.Covers U C) (hVU : V ≤ U) :
     G.Covers V S ↔ (∀ W ∈ S, W ≤ V) ∧
@@ -164,7 +169,7 @@ section GeneratedTopology
 open TopologicalSpace Topology
 
 include G in
-/-- The admissible opens of `G` form a basis of the topology they generate. -/
+/-- The admissible opens of {lean}`G` form a basis of the topology they generate. -/
 theorem isTopologicalBasis_range :
     @IsTopologicalBasis X (generateFrom (Set.range ι)) (Set.range ι) :=
   @isTopologicalBasis_of_subbasis_of_finiteInter X (generateFrom _) _ rfl
@@ -238,7 +243,8 @@ theorem coverage_toGrothendieck : G.coverage.toGrothendieck = G.grothendieckTopo
     exact G.coverage.mem_toGrothendieck_sieves_of_superset hSR ⟨S, hS, rfl⟩
 
 /-- The site sheaf condition is precisely unique gluing of matching families on all admissible
-covers. `Presieve.IsSheafFor` is Mathlib's existence-and-uniqueness condition for amalgamations. -/
+covers. {name}`Presieve.IsSheafFor` is Mathlib's existence-and-uniqueness condition for
+amalgamations. -/
 theorem isSheaf_iff (P : Bᵒᵖ ⥤ Type w) :
     Presieve.IsSheaf G.grothendieckTopology P ↔
       ∀ (U : B) (S : Set B), G.Covers U S → Presieve.IsSheafFor P (coverPresieve U S) := by

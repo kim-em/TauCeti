@@ -7,32 +7,38 @@ module
 
 public import TauCeti.Topology.EMetricSpace.MetricCoupling
 import TauCeti.Topology.EMetricSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric couplings defined by bounded infima
 
-For a relation `C` between extended pseudometric spaces and an extended nonnegative real `η`,
+For a relation $`C` between extended pseudometric spaces and an extended nonnegative real $`\eta`,
 consider the cross distance
-`x, y ↦ ⨅ (p : X × Y) (_ : p ∈ C), edist x p.1 + η + edist p.2 y`.
+$`(x, y) \mapsto \inf_{p \in C} \operatorname{edist}(x, p_1) + \eta + \operatorname{edist}(p_2, y)`.
 If the extended distance between the within-carrier distances of any two related pairs is at most
-`2 * η`, this function is a metric coupling. At every pair in `C`, its value is exactly `η`.
+$`2 \cdot \eta`, this function is a metric coupling. At every pair in $`C`, its value is exactly
+$`\eta`.
 
-Neither result requires `C` to be total or nonempty, and both allow `η = 0` and `η = ∞`. In
-particular, the empty relation gives the constant-`∞` coupling. The construction supplies the
-distance-level ingredient for the correspondence criterion for Gromov–Hausdorff convergence.
+Neither result requires $`C` to be total or nonempty, and both allow $`\eta = 0` and
+$`\eta = \infty`. In particular, the empty relation gives the constant-$`\infty` coupling. The
+construction supplies the distance-level ingredient for the correspondence criterion for
+Gromov–Hausdorff convergence.
 
 ## Main results
 
-* `TauCeti.isMetricCoupling_biInf_of_edist_edist_le`: a pointwise extended-distance discrepancy
-  bound makes the bounded infimum a metric coupling.
-* `ENNReal.biInf_edist_add_add_edist_eq_of_mem`: the bounded infimum at a related pair is `η`.
+* {forward}`TauCeti.isMetricCoupling_biInf_of_edist_edist_le`: a pointwise extended-distance
+  discrepancy bound makes the bounded infimum a metric coupling.
+* {forward}`ENNReal.biInf_edist_add_add_edist_eq_of_mem`: the bounded infimum at a related pair is
+  $`\eta`.
 
 ## References
 
 * S. N. Evans, J. Pitman and A. Winter, *Rayleigh processes, real trees, and root growth with
   re-grafting*, Probab. Theory Related Fields 134 (2006), 81–126, arXiv:math/0402293v2,
   (2.12)–(2.13), p. 12.
-* G. Miermont, *Tessellations of random maps of arbitrary genus*, Ann. Sci. Éc. Norm. Supér. 42
+* G. Miermont, _Tessellations of random maps of arbitrary genus_, Ann. Sci. Éc. Norm. Supér. 42
   (2009), 725–781, arXiv:0712.3688v2, proof of Proposition 6, pp. 39–40.
 -/
 
@@ -47,8 +53,8 @@ universe u v
 
 namespace ENNReal
 
-/-- At a related pair, the bounded-infimum cross distance with offset `η` is exactly `η`. The
-upper bound comes from that pair; every term in the infimum is at least `η`. -/
+/-- At a related pair, the bounded-infimum cross distance with offset {lean}`η` is exactly
+{lean}`η`. The upper bound comes from that pair; every term in the infimum is at least {lean}`η`. -/
 @[simp]
 theorem biInf_edist_add_add_edist_eq_of_mem {A : Type*} {B : Type*}
     [PseudoEMetricSpace A] [PseudoEMetricSpace B] {C : Set (A × B)} {x : A} {y : B}
@@ -99,7 +105,7 @@ private theorem biInfCross_le_add_edist_right (C : Set (X × Y)) (η : ℝ≥0�
       exact edist_triangle p.val.2 y' y
     _ = (edist x p.val.1 + η + edist p.val.2 y') + edist y' y := by ac_rfl
 
-/-- Related pairs bound a within-`X` distance by two bounded-infimum cross distances. -/
+/-- Related pairs bound a within-{lean}`X` distance by two bounded-infimum cross distances. -/
 private theorem edist_le_biInfCross_add {C : Set (X × Y)} {η : ℝ≥0∞}
     (h : ∀ p ∈ C, ∀ q ∈ C, edist (edist p.1 q.1) (edist p.2 q.2) ≤ 2 * η)
     (x x' : X) (y : Y) :
@@ -110,7 +116,7 @@ private theorem edist_le_biInfCross_add {C : Set (X × Y)} {η : ℝ≥0∞}
     (h p.val p.property q.val q.property)
   exact edist_le_add_add_of_edist_le_add_two_mul x x' p.val.1 q.val.1 y p.val.2 q.val.2 hpq.1
 
-/-- Related pairs bound a within-`Y` distance by two bounded-infimum cross distances. -/
+/-- Related pairs bound a within-{lean}`Y` distance by two bounded-infimum cross distances. -/
 private theorem edist_le_biInfCross_add_right {C : Set (X × Y)} {η : ℝ≥0∞}
     (h : ∀ p ∈ C, ∀ q ∈ C, edist (edist p.1 q.1) (edist p.2 q.2) ≤ 2 * η)
     (x : X) (y y' : Y) :
@@ -139,10 +145,10 @@ private theorem isMetricCoupling_biInfCross {C : Set (X × Y)} {η : ℝ≥0∞}
   edist_left_le := edist_le_biInfCross_add h
   edist_right_le := edist_le_biInfCross_add_right h
 
-/-- **The bounded-infimum metric coupling.** If every two pairs in `C` have within-carrier
-extended distances whose extended distance apart is at most `2 * η`, then
-`x, y ↦ ⨅ p ∈ C, edist x p.1 + η + edist p.2 y` is a metric coupling. This needs neither
-totality of `C` nor finiteness or positivity of `η`. -/
+/-- *The bounded-infimum metric coupling.* If every two pairs in {lean}`C` have within-carrier
+extended distances whose extended distance apart is at most $`2 \cdot \eta`, then
+{lean}`fun (x : X) (y : Y) ↦ ⨅ p ∈ C, edist x p.1 + η + edist p.2 y` is a metric coupling. This
+needs neither totality of {lean}`C` nor finiteness or positivity of {lean}`η`. -/
 theorem isMetricCoupling_biInf_of_edist_edist_le {C : Set (X × Y)} {η : ℝ≥0∞}
     (h : ∀ p ∈ C, ∀ q ∈ C, edist (edist p.1 q.1) (edist p.2 q.2) ≤ 2 * η) :
     IsMetricCoupling

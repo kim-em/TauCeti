@@ -8,28 +8,31 @@ module
 public import Mathlib.Topology.Closure
 
 import Mathlib.Topology.ClusterPt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shrinking an open set to separate part of a non-accumulating set
 
-The open ambient set `V ⊇ K` shrinks to an open neighbourhood of `K` meeting `Z` in exactly
-`K ∩ Z` if and only if every point of `K` avoids the closure of `Z \ K`. This is the
-localization step for residue computations — a contour region is
-shrunk until the only singularities it contains are the intended ones.
+The open ambient set $`V \supseteq K` shrinks to an open neighbourhood of $`K` meeting $`Z` in
+exactly $`K \cap Z` if and only if every point of $`K` avoids the closure of $`Z \setminus K`. This
+is the localization step for residue computations — a contour region is shrunk until the only
+singularities it contains are the intended ones.
 
 ## Main declarations
 
-* `TauCeti.exists_isOpen_inter_eq_iff_notMem_closure` (with the accumulation-hypothesis
-  corollary `TauCeti.exists_isOpen_inter_eq_of_not_accPt`).
+* {forward}`TauCeti.exists_isOpen_inter_eq_iff_notMem_closure` (with the accumulation-hypothesis
+  corollary {forward}`TauCeti.exists_isOpen_inter_eq_of_not_accPt`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Inside an open ambient set `V ⊇ K`, `K` has an open neighbourhood `U ⊆ V` meeting `Z`
-exactly in `K ∩ Z` if and only if no point of `K` lies in the closure of `Z \ K`; for the
-reverse direction, remove that closure from `V`. -/
+/-- Inside an open ambient set $`V \supseteq K`, {lean}`K` has an open neighbourhood
+$`U \subseteq V` meeting {lean}`Z` exactly in $`K \cap Z` if and only if no point of {lean}`K` lies
+in the closure of {lean}`Z \ K`; for the reverse direction, remove that closure from {lean}`V`. -/
 theorem exists_isOpen_inter_eq_iff_notMem_closure {X : Type*} [TopologicalSpace X]
     {V Z K : Set X} (hV : IsOpen V) (hKV : K ⊆ V) :
     (∃ U : Set X, IsOpen U ∧ K ⊆ U ∧ U ⊆ V ∧ U ∩ Z = K ∩ Z) ↔
@@ -40,7 +43,7 @@ theorem exists_isOpen_inter_eq_iff_notMem_closure {X : Type*} [TopologicalSpace 
     exact hzK (hUZ.subset ⟨hzU, hzZ⟩).1
   · grind [subset_closure]
 
-/-- For an arbitrary ambient set the exact additional condition is that `K` lie
+/-- For an arbitrary ambient set the exact additional condition is that {lean}`K` lie
 in its interior. No separation axiom is needed. -/
 theorem exists_isOpen_inter_eq_iff {X : Type*} [TopologicalSpace X] {V Z K : Set X} :
     (∃ U : Set X, IsOpen U ∧ K ⊆ U ∧ U ⊆ V ∧ U ∩ Z = K ∩ Z) ↔
@@ -55,8 +58,8 @@ theorem exists_isOpen_inter_eq_iff {X : Type*} [TopologicalSpace X] {V Z K : Set
       (exists_isOpen_inter_eq_iff_notMem_closure isOpen_interior hi).mpr hK
     exact ⟨U, hU, hKU, hUi.trans interior_subset, he⟩
 
-/-- The separation under the stronger hypothesis that no point of `K` is an accumulation
-point of `Z` at all. -/
+/-- The separation under the stronger hypothesis that no point of {lean}`K` is an accumulation
+point of {lean}`Z` at all. -/
 theorem exists_isOpen_inter_eq_of_not_accPt {X : Type*} [TopologicalSpace X] {V Z K : Set X}
     (hV : IsOpen V) (hKV : K ⊆ V)
     (hacc : ∀ x ∈ K, ¬AccPt x (Filter.principal Z)) :

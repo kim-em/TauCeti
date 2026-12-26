@@ -7,29 +7,32 @@ module
 
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Diagonal
 public import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient kernels of operators on null sequences
 
-The coefficient kernel of an operator on `C₀(ℕ, R)` is the iterated formal series
-`∑ j, (∑ i, aᵢⱼ Xⁱ) Yʲ`, where `aᵢⱼ` is its matrix entry. The inner variable records output
-coordinates and the outer variable records input coordinates. This is a coefficient kernel,
-not an integral kernel: composition contracts the middle index by a convergent infinite sum,
-not by multiplication of formal series.
+The coefficient kernel of an operator on $`C_0(\mathbb{N}, R)` is the iterated formal series
+$`\sum_j \left(\sum_i a_{ij} X^i\right) Y^j`, where $`a_{ij}` is its matrix entry. The inner
+variable records output coordinates and the outer variable records input coordinates. This is a
+coefficient kernel, not an integral kernel: composition contracts the middle index by a convergent
+infinite sum, not by multiplication of formal series.
 
 Over complete ultrametric Tate rings, precisely the series with uniformly bounded coefficients
 and null output columns arise in this way. The kernel determines the operator, and its action
 and composition are unconditional coefficient sums. Bounded diagonal operators rescale the two
 coefficient indices; geometric diagonals correspond to formal rescaling of the variables.
 
-For columns `g hʲ`, the kernel satisfies `K(X,Y) (1 - h(X) Y) = g(X)`. The denominator is a
-formal unit regardless of the constant coefficient of `h`; analytic conditions for a bounded
+For columns $`g h^j`, the kernel satisfies $`K(X,Y) (1 - h(X) Y) = g(X)`. The denominator is a
+formal unit regardless of the constant coefficient of $`h`; analytic conditions for a bounded
 substitution operator are separate from this formal identity.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§2–3.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§2–3.
 -/
 
 public section
@@ -45,8 +48,8 @@ section SeminormedRing
 
 variable [SeminormedRing R]
 
-/-- The coefficient kernel `∑ j, (∑ i, aᵢⱼ Xⁱ) Yʲ` of an operator on null sequences.
-The inner coefficient index is the output coordinate. -/
+/-- The coefficient kernel $`\sum_j \left(\sum_i a_{ij} X^i\right) Y^j` of an operator on null
+sequences. The inner coefficient index is the output coordinate. -/
 noncomputable def coefficientKernel (u : C₀(ℕ, R) →L[R] C₀(ℕ, R)) :
     PowerSeries (PowerSeries R) :=
   PowerSeries.mk fun j ↦ PowerSeries.mk fun i ↦ u.matrixCoeff i j
@@ -75,7 +78,7 @@ theorem coefficientKernel_neg (u : C₀(ℕ, R) →L[R] C₀(ℕ, R)) :
   ext j i
   simp
 
-/-- The identity has kernel `∑ j, Xʲ Yʲ`, the formal inverse of `1 - X Y`. -/
+/-- The identity has kernel $`\sum_j X^j Y^j`, the formal inverse of {forward_lean}`1 - X Y`. -/
 @[simp]
 theorem coefficientKernel_one :
     (1 : C₀(ℕ, R) →L[R] C₀(ℕ, R)).coefficientKernel =
@@ -170,8 +173,8 @@ theorem coeff_coeff_coefficientKernel_diagonalCLM_comp
   rw [← ZeroAtInftyContinuousMap.smul_single_one, map_smul]
   simp [mul_comm, mul_left_comm]
 
-/-- Geometric diagonal rescaling is formal substitution `X ↦ a X`, `Y ↦ b Y` in the kernel.
-The given diagonals must be bounded, but they need not be invertible. -/
+/-- Geometric diagonal rescaling is formal substitution $`X \mapsto a X`, $`Y \mapsto b Y` in the
+kernel. The given diagonals must be bounded, but they need not be invertible. -/
 theorem coefficientKernel_diagonalCLM_comp_of_pow
     (u : C₀(ℕ, R) →L[R] C₀(ℕ, R)) (d e : ℕ →ᵇ R) (a b : R)
     (hd : ∀ i, d i = a ^ i) (he : ∀ j, e j = b ^ j) :
@@ -184,8 +187,8 @@ theorem coefficientKernel_diagonalCLM_comp_of_pow
     coeff_rescale, ← map_pow, coeff_C_mul, hd, he]
   ring
 
-/-- The kernel is `g(X)/(1 - h(X)Y)` exactly when the image of the `j`-th coordinate vector
-has coefficient series `g hʲ`. The rational expression is stated as a denominator identity;
+/-- The kernel is $`g(X)/(1 - h(X)Y)` exactly when the image of the $`j`-th coordinate vector
+has coefficient series $`g h^j`. The rational expression is stated as a denominator identity;
 no analytic substitution or convergence of the bivariate series is assumed. -/
 theorem coefficientKernel_mul_one_sub_eq_C_iff
     (u : C₀(ℕ, R) →L[R] C₀(ℕ, R)) (g h : PowerSeries R) :

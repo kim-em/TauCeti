@@ -14,36 +14,41 @@ public import Mathlib.Topology.Sets.Opens
 public import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.ContinuousMap.Glue.DisjointOpen
 import TauCeti.Topology.Neighborhoods
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lusternik–Schnirelmann categorical covers
 
-An open subset `U` of a topological space `X` is *categorical* if its inclusion into `X` is
-nullhomotopic. Only the inclusion has to contract inside `X`: `U` itself need not be
-contractible. A categorical cover of `A ⊆ X` of size `n` is a family of `n` categorical open
-subsets of `X` whose union contains `A` (`TauCeti.LSCategoricalCover`), and the unnormalized
-Lusternik–Schnirelmann category `TauCeti.lsCategoryCount X A : ℕ∞` is the least size of such a
-cover, or `⊤` if there is none. With this unnormalized convention the empty subset has count `0`
-and a contractible space, such as a one-point space, has count `1` on `univ`.
+An open subset $`U` of a topological space $`X` is _categorical_ if its inclusion into $`X` is
+nullhomotopic. Only the inclusion has to contract inside $`X`: $`U` itself need not be contractible.
+A categorical cover of $`A \subseteq X` of size $`n` is a family of $`n` categorical open subsets of
+$`X` whose union contains $`A` ({forward}`TauCeti.LSCategoricalCover`), and the unnormalized
+Lusternik–Schnirelmann category $`\operatorname{lsCategoryCount}(X, A)` in {lean}`ℕ∞`
+({name}`TauCeti.lsCategoryCount`) is the least size of such a cover, or {lean}`(⊤ : ℕ∞)` if there
+is none. With this unnormalized convention the empty subset has
+count $`0` and a contractible space, such as a one-point space, has count $`1` on
+{name (full := Set.univ)}`univ`.
 
-The count is monotone in `A`, subadditive on finite unions, and does not increase under
-deformations: if `g : X → X` is homotopic to the identity and maps `A` into `B`, then
-`lsCategoryCount X A ≤ lsCategoryCount X B` (`TauCeti.lsCategoryCount_le_of_homotopic_id`). The
-general form pulls covers back along any map with a left homotopy inverse
-(`TauCeti.LSCategoricalCover.comap`); it gives homotopy invariance of the count of the whole
-space and invariance under homeomorphisms. The deformation inequality is what bounds the
-category by the number of critical points of a smooth function on a compact manifold: deforming a
-sublevel down past a critical level along the gradient flow costs at most one categorical open per
-critical point on that level.
+The count is monotone in $`A`, subadditive on finite unions, and does not increase under
+deformations: if $`g : X \to X` is homotopic to the identity and maps $`A` into $`B`, then
+$`\operatorname{lsCategoryCount}(X, A) \le \operatorname{lsCategoryCount}(X, B)`
+({forward}`TauCeti.lsCategoryCount_le_of_homotopic_id`). The general form pulls covers back along
+any map with a left homotopy inverse ({forward}`TauCeti.LSCategoricalCover.comap`); it gives
+homotopy invariance of the count of the whole space and invariance under homeomorphisms. The
+deformation inequality is what bounds the category by the number of critical points of a smooth
+function on a compact manifold: deforming a sublevel down past a critical level along the gradient
+flow costs at most one categorical open per critical point on that level.
 
 The count is additive on finite disjoint unions. A nullhomotopy of the inclusion joins every point
-of a categorical open set to a single point, so such a set meets at most one summand, and the
-count of the whole union is the sum of the counts of the summands. On a manifold with several
-components, this lets the critical-point bound be computed one component at a time.
-Conversely, in a path-connected space the union of pairwise disjoint categorical open sets is
-categorical (`TauCeti.nullhomotopic_subtypeVal_iUnion`): the nullhomotopies of the pieces are
-continued along paths to a common point and glued. This is how the open cells of one dimension of
-a cell structure, thickened disjointly, make up a single member of a categorical cover.
+of a categorical open set to a single point, so such a set meets at most one summand, and the count
+of the whole union is the sum of the counts of the summands. On a manifold with several components,
+this lets the critical-point bound be computed one component at a time. Conversely, in a
+path-connected space the union of pairwise disjoint categorical open sets is categorical
+({forward}`TauCeti.nullhomotopic_subtypeVal_iUnion`): the nullhomotopies of the pieces are continued
+along paths to a common point and glued. This is how the open cells of one dimension of a cell
+structure, thickened disjointly, make up a single member of a categorical cover.
 
 Compact subsets of locally contractible spaces have finite categorical-cover count, even on
 an open neighborhood. Here local contractibility has Mathlib's meaning: small neighborhoods
@@ -52,46 +57,55 @@ its attainment give actual finite categorical covers of compact locally contract
 
 ## Main declarations
 
-* `TauCeti.nullhomotopic_subtypeVal_iUnion`: in a path-connected space, a union of pairwise
+* {forward}`TauCeti.nullhomotopic_subtypeVal_iUnion`: in a path-connected space, a union of pairwise
   disjoint open sets with nullhomotopic inclusions has nullhomotopic inclusion, and
-  `ContinuousMap.Nullhomotopic.pi`: a product of nullhomotopic maps is nullhomotopic.
-* `TauCeti.LSCategoricalCover X A n`: a cover of `A` by `n` open subsets of `X` with nullhomotopic
-  inclusions, with restriction `mono`, concatenation `append`, padding by empty opens `pad`,
-  pullback `comap`, and pushforward `map` along open embeddings.
-* `TauCeti.lsCategoryCount X A`: the least size of a categorical cover of `A`, attained when
-  finite (`TauCeti.nonempty_lsCategoricalCover_of_lsCategoryCount_eq`).
-* `TauCeti.lsCategoryCount_le_iff`: `lsCategoryCount X A ≤ n` exactly when `A` has a categorical
-  cover of size at most `n`, and `TauCeti.lsCategoryCount_lt_top_iff`: the count is finite exactly
-  when `A` has a categorical cover.
-* `TauCeti.lsCategoryCount_union_le` and `TauCeti.lsCategoryCount_biUnion_le`: subadditivity.
-* `TauCeti.lsCategoryCount_le_of_homotopic_id` and `TauCeti.lsCategoryCount_le_of_deformation`:
-  the deformation inequality, for a map homotopic to the identity and for the endpoint of a
-  deformation `[0, 1] × X → X` starting at the identity.
-* `TauCeti.exists_isOpen_superset_lsCategoryCount_le_encard`: in a locally contractible space every
-  set has an open neighbourhood whose count is at most its cardinality.
-* `ContinuousMap.HomotopyEquiv.lsCategoryCount_univ_eq` and `Homeomorph.lsCategoryCount_image`:
-  invariance under homotopy equivalences and homeomorphisms, and
-  `Topology.IsOpenEmbedding.lsCategoryCount_image`: invariance under open embeddings with closed
-  range, such as the inclusions of summands.
-* `TauCeti.lsCategoryCount_eq_zero` and `TauCeti.lsCategoryCount_pos`: the count vanishes exactly
-  on the empty set.
-* `TauCeti.lsCategoryCount_eq_sum_inter`: additivity over finitely many pairwise disjoint clopen
-  sets, and `TauCeti.lsCategoryCount_sigma`, `TauCeti.lsCategoryCount_univ_sigma`: the count of a
-  finite disjoint union is the sum of the counts of its summands, with
-  `TauCeti.lsCategoryCount_sum` and `TauCeti.lsCategoryCount_univ_sum` for `X ⊕ Y`.
-* `TauCeti.lsCategoryCount_univ_eq_finsum_connectedComponents`: the count of a space with
+  {forward}`ContinuousMap.Nullhomotopic.pi`: a product of nullhomotopic maps is nullhomotopic.
+* {forward}`TauCeti.LSCategoricalCover` of $`X`, $`A` and $`n`: a cover of $`A` by $`n` open subsets
+  of $`X` with nullhomotopic inclusions, with restriction
+  {forward (full := TauCeti.LSCategoricalCover.mono)}`mono`, concatenation
+  {forward (full := TauCeti.LSCategoricalCover.append)}`append`, padding by empty opens
+  {forward (full := TauCeti.LSCategoricalCover.pad)}`pad`, pullback
+  {forward (full := TauCeti.LSCategoricalCover.comap)}`comap`, and pushforward
+  {forward (full := TauCeti.LSCategoricalCover.map)}`map` along open embeddings.
+* {forward}`TauCeti.lsCategoryCount` of $`X` and $`A`: the least size of a categorical cover of
+  $`A`, attained when finite ({forward}`TauCeti.nonempty_lsCategoricalCover_of_lsCategoryCount_eq`).
+* {forward}`TauCeti.lsCategoryCount_le_iff`: $`\operatorname{lsCategoryCount}(X, A) \le n` exactly
+  when $`A` has a categorical cover of size at most $`n`, and
+  {forward}`TauCeti.lsCategoryCount_lt_top_iff`: the count is finite exactly when $`A` has a
+  categorical cover.
+* {forward}`TauCeti.lsCategoryCount_union_le` and {forward}`TauCeti.lsCategoryCount_biUnion_le`:
+  subadditivity.
+* {forward}`TauCeti.lsCategoryCount_le_of_homotopic_id` and
+  {forward}`TauCeti.lsCategoryCount_le_of_deformation`: the deformation inequality, for a map
+  homotopic to the identity and for the endpoint of a deformation $`[0, 1] \times X \to X` starting
+  at the identity.
+* {forward}`TauCeti.exists_isOpen_superset_lsCategoryCount_le_encard`: in a locally contractible
+  space every set has an open neighbourhood whose count is at most its cardinality.
+* {forward}`ContinuousMap.HomotopyEquiv.lsCategoryCount_univ_eq` and
+  {forward}`Homeomorph.lsCategoryCount_image`: invariance under homotopy equivalences and
+  homeomorphisms, and {forward}`Topology.IsOpenEmbedding.lsCategoryCount_image`: invariance under
+  open embeddings with closed range, such as the inclusions of summands.
+* {forward}`TauCeti.lsCategoryCount_eq_zero` and {forward}`TauCeti.lsCategoryCount_pos`: the count
+  vanishes exactly on the empty set.
+* {forward}`TauCeti.lsCategoryCount_eq_sum_inter`: additivity over finitely many pairwise disjoint
+  clopen sets, and {forward}`TauCeti.lsCategoryCount_sigma`,
+  {forward}`TauCeti.lsCategoryCount_univ_sigma`: the count of a finite disjoint union is the sum of
+  the counts of its summands, with {forward}`TauCeti.lsCategoryCount_sum` and
+  {forward}`TauCeti.lsCategoryCount_univ_sum` for $`X \oplus Y`.
+* {forward}`TauCeti.lsCategoryCount_univ_eq_finsum_connectedComponents`: the count of a space with
   finitely many components is the sum of the counts of its components.
-* `TauCeti.lsCategoryCount_preimage_subtypeVal`: a clopen subspace computes the counts of its
-  subsets as the ambient space does, and `TauCeti.lsCategoryCount_eq_sum_preimage_subtypeVal`,
-  `TauCeti.lsCategoryCount_univ_eq_sum_connectedComponents`: the count is the sum of the counts in
-  the subspaces of a finite clopen partition, for instance the connected components.
-* `TauCeti.lsCategoryCount_univ_of_contractibleSpace` and
-  `TauCeti.lsCategoryCount_eq_encard`: a contractible space has count `1`, and in a discrete space
-  the count of a set is its cardinality.
+* {forward}`TauCeti.lsCategoryCount_preimage_subtypeVal`: a clopen subspace computes the counts of
+  its subsets as the ambient space does, and
+  {forward}`TauCeti.lsCategoryCount_eq_sum_preimage_subtypeVal`,
+  {forward}`TauCeti.lsCategoryCount_univ_eq_sum_connectedComponents`: the count is the sum of the
+  counts in the subspaces of a finite clopen partition, for instance the connected components.
+* {forward}`TauCeti.lsCategoryCount_univ_of_contractibleSpace` and
+  {forward}`TauCeti.lsCategoryCount_eq_encard`: a contractible space has count $`1`, and in a
+  discrete space the count of a set is its cardinality.
 
 ## References
 
-* O. Cornea, G. Lupton, J. Oprea and D. Tanré, *Lusternik–Schnirelmann Category*, Mathematical
+* O. Cornea, G. Lupton, J. Oprea and D. Tanré, _Lusternik–Schnirelmann Category_, Mathematical
   Surveys and Monographs 103, American Mathematical Society, 2003, Chapter 1.
 -/
 
@@ -102,16 +116,16 @@ open scoped Function
 
 namespace TauCeti
 
-/-- A *categorical cover* of a subset `A` of a topological space `X` of size `n`: `n` open subsets
-of `X` covering `A`, each of whose inclusions into `X` is nullhomotopic. The open sets themselves
-need not be contractible. -/
+/-- A _categorical cover_ of a subset {lean}`A` of a topological space {lean}`X` of size {lean}`n`:
+{lean}`n` open subsets of {lean}`X` covering {lean}`A`, each of whose inclusions into {lean}`X` is
+nullhomotopic. The open sets themselves need not be contractible. -/
 @[ext]
 structure LSCategoricalCover (X : Type*) [TopologicalSpace X] (A : Set X) (n : ℕ) where
   /-- The open sets of the cover. -/
   opens : Fin n → Opens X
-  /-- The open sets of the cover contain `A`. -/
+  /-- The open sets of the cover contain {lean}`A`. -/
   subset_iUnion : A ⊆ ⋃ i, (opens i : Set X)
-  /-- The inclusion of each open set of the cover into `X` is nullhomotopic. -/
+  /-- The inclusion of each open set of the cover into {lean}`X` is nullhomotopic. -/
   nullhomotopic : ∀ i, (subtypeVal (opens i : Set X)).Nullhomotopic
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -179,7 +193,7 @@ namespace LSCategoricalCover
 
 variable {A B : Set X} {m n : ℕ}
 
-/-- A categorical cover of `B` is a categorical cover of every subset of `B`. -/
+/-- A categorical cover of {lean}`B` is a categorical cover of every subset of {lean}`B`. -/
 def mono (c : LSCategoricalCover X B n) (h : A ⊆ B) : LSCategoricalCover X A n where
   opens := c.opens
   subset_iUnion := h.trans c.subset_iUnion
@@ -195,13 +209,13 @@ def empty : LSCategoricalCover X ∅ 0 where
   subset_iUnion := empty_subset _
   nullhomotopic i := i.elim0
 
-/-- A set has a categorical cover of size `0` exactly when it is empty. -/
+/-- A set has a categorical cover of size $`0` exactly when it is empty. -/
 theorem nonempty_zero_iff : Nonempty (LSCategoricalCover X A 0) ↔ A = ∅ := by
   refine ⟨fun ⟨c⟩ ↦ ?_, fun h ↦ h ▸ ⟨empty⟩⟩
   simpa using c.subset_iUnion
 
-/-- A single open set with nullhomotopic inclusion containing `A` is a categorical cover of `A` of
-size `1`. -/
+/-- A single open set with nullhomotopic inclusion containing {lean}`A` is a categorical cover of
+{lean}`A` of size $`1`. -/
 def single (U : Opens X) (hA : A ⊆ U) (hU : (subtypeVal (U : Set X)).Nullhomotopic) :
     LSCategoricalCover X A 1 where
   opens _ := U
@@ -213,7 +227,8 @@ theorem single_opens (U : Opens X) (hA : A ⊆ U) (hU : (subtypeVal (U : Set X))
     (i : Fin 1) : (single U hA hU).opens i = U :=
   (rfl)
 
-/-- The concatenation of categorical covers of `A` and `B` is a categorical cover of `A ∪ B`. -/
+/-- The concatenation of categorical covers of {lean}`A` and {lean}`B` is a categorical cover of
+$`A \cup B`. -/
 def append (c : LSCategoricalCover X A m) (d : LSCategoricalCover X B n) :
     LSCategoricalCover X (A ∪ B) (m + n) where
   opens := Fin.append c.opens d.opens
@@ -256,9 +271,10 @@ theorem pad_opens_of_le [Nonempty X] (c : LSCategoricalCover X A m) (h : m ≤ n
     (hi : m ≤ (i : ℕ)) : (c.pad h).opens i = ⊥ := by
   simp [pad, hi.not_gt]
 
-/-- Pullback of categorical covers. Let `g : Y → X` have a left homotopy inverse `r : X → Y`, so
-that `r ∘ g` is homotopic to the identity of `Y`. If `g` maps `A ⊆ Y` into `B ⊆ X`, the preimages
-under `g` of a categorical cover of `B` form a categorical cover of `A`. -/
+/-- Pullback of categorical covers. Let $`g : Y \to X` have a left homotopy inverse $`r : X \to Y`,
+so that $`r \circ g` is homotopic to the identity of {lean}`Y`. If {lean}`g` maps $`A \subseteq Y`
+into $`B \subseteq X`, the preimages under {lean}`g` of a categorical cover of {lean}`B` form a
+categorical cover of {lean}`A`. -/
 def comap {A : Set Y} (c : LSCategoricalCover X B n) (g : C(Y, X)) (r : C(X, Y))
     (hrg : (r.comp g).Homotopic (ContinuousMap.id Y)) (hA : MapsTo g A B) :
     LSCategoricalCover Y A n where
@@ -285,8 +301,8 @@ theorem comap_opens {A : Set Y} (c : LSCategoricalCover X B n) (g : C(Y, X)) (r 
     (c.comap g r hrg hA).opens i = Opens.comap g (c.opens i) :=
   (rfl)
 
-/-- Pushforward of categorical covers along an open embedding `e : Y → X`: the images under `e` of
-a categorical cover of `A ⊆ Y` form a categorical cover of `e '' A`. -/
+/-- Pushforward of categorical covers along an open embedding $`e : Y \to X`: the images under
+{lean}`e` of a categorical cover of $`A \subseteq Y` form a categorical cover of $`e '' A`. -/
 def map {A : Set Y} (c : LSCategoricalCover Y A n) {e : Y → X} (he : IsOpenEmbedding e) :
     LSCategoricalCover X (e '' A) n where
   opens i := ⟨e '' c.opens i, he.isOpenMap _ (c.opens i).isOpen⟩
@@ -311,15 +327,16 @@ theorem map_opens {A : Set Y} (c : LSCategoricalCover Y A n) {e : Y → X} (he :
 end LSCategoricalCover
 
 variable (X) in
-/-- The unnormalized *Lusternik–Schnirelmann category* of a subset `A` of `X`: the least size of a
-categorical cover of `A`, or `⊤` if `A` has no finite categorical cover. The empty set has count
-`0`, and a contractible space, such as a one-point space, has count `1` on `univ`. -/
+/-- The unnormalized _Lusternik–Schnirelmann category_ of a subset {lean}`A` of {lean}`X`: the least
+size of a categorical cover of {lean}`A`, or {lean}`(⊤ : ℕ∞)` if {lean}`A` has no finite categorical
+cover. The empty set has count $`0`, and a contractible space, such as a one-point space, has count
+$`1` on {name}`univ`. -/
 noncomputable def lsCategoryCount (A : Set X) : ℕ∞ :=
   ⨅ (n : ℕ) (_ : Nonempty (LSCategoricalCover X A n)), (n : ℕ∞)
 
 variable {A B : Set X} {n : ℕ}
 
-/-- A categorical cover of size `n` bounds the Lusternik–Schnirelmann count by `n`. -/
+/-- A categorical cover of size {lean}`n` bounds the Lusternik–Schnirelmann count by {lean}`n`. -/
 theorem LSCategoricalCover.lsCategoryCount_le (c : LSCategoricalCover X A n) :
     lsCategoryCount X A ≤ n :=
   iInf₂_le n ⟨c⟩
@@ -335,30 +352,32 @@ theorem nonempty_lsCategoricalCover_of_lsCategoryCount_eq (h : lsCategoryCount X
       ↦ (k.val : ℕ∞)
     rwa [← Nat.cast_inj.mp (hk'.trans h)]
 
-/-- The Lusternik–Schnirelmann count of `A` is at most `n` exactly when `A` has a categorical
-cover of size at most `n`. -/
+/-- The Lusternik–Schnirelmann count of {lean}`A` is at most {lean}`n` exactly when {lean}`A` has a
+categorical cover of size at most {lean}`n`. -/
 theorem lsCategoryCount_le_iff :
     lsCategoryCount X A ≤ n ↔ ∃ m ≤ n, Nonempty (LSCategoricalCover X A m) := by
   refine ⟨fun h ↦ ?_, fun ⟨m, hm, ⟨c⟩⟩ ↦ c.lsCategoryCount_le.trans (by exact_mod_cast hm)⟩
   obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp (h.trans_lt (ENat.natCast_lt_top n)).ne
   exact ⟨m, by exact_mod_cast hm ▸ h, nonempty_lsCategoricalCover_of_lsCategoryCount_eq hm.symm⟩
 
-/-- On a nonempty space, `A` has a categorical cover of size `n` exactly when its
-Lusternik–Schnirelmann count is at most `n`. On an empty space only the size `0` occurs. -/
+/-- On a nonempty space, {lean}`A` has a categorical cover of size {lean}`n` exactly when its
+Lusternik–Schnirelmann count is at most {lean}`n`. On an empty space only the size $`0` occurs. -/
 theorem nonempty_lsCategoricalCover_iff [Nonempty X] :
     Nonempty (LSCategoricalCover X A n) ↔ lsCategoryCount X A ≤ n := by
   refine ⟨fun ⟨c⟩ ↦ c.lsCategoryCount_le, fun h ↦ ?_⟩
   obtain ⟨m, hm, ⟨c⟩⟩ := lsCategoryCount_le_iff.mp h
   exact ⟨c.pad hm⟩
 
-/-- The Lusternik–Schnirelmann count of `A` is finite exactly when `A` has a categorical cover. -/
+/-- The Lusternik–Schnirelmann count of {lean}`A` is finite exactly when {lean}`A` has a categorical
+cover. -/
 theorem lsCategoryCount_lt_top_iff :
     lsCategoryCount X A < ⊤ ↔ ∃ n, Nonempty (LSCategoricalCover X A n) := by
   refine ⟨fun h ↦ ?_, fun ⟨n, ⟨c⟩⟩ ↦ c.lsCategoryCount_le.trans_lt (ENat.natCast_lt_top n)⟩
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp h.ne
   exact ⟨n, nonempty_lsCategoricalCover_of_lsCategoryCount_eq hn.symm⟩
 
-/-- The Lusternik–Schnirelmann count of `A` is `⊤` exactly when `A` has no categorical cover. -/
+/-- The Lusternik–Schnirelmann count of {lean}`A` is {lean}`(⊤ : ℕ∞)` exactly when {lean}`A` has no
+categorical cover. -/
 theorem lsCategoryCount_eq_top_iff :
     lsCategoryCount X A = ⊤ ↔ ∀ n, IsEmpty (LSCategoricalCover X A n) := by
   simp only [← not_lt_top_iff, lsCategoryCount_lt_top_iff, not_exists, not_nonempty_iff]
@@ -371,7 +390,7 @@ theorem lsCategoryCount_mono (h : A ⊆ B) : lsCategoryCount X A ≤ lsCategoryC
 theorem lsCategoryCount_empty : lsCategoryCount X ∅ = 0 := by
   simpa using LSCategoricalCover.empty.lsCategoryCount_le (X := X)
 
-/-- Only the empty set has Lusternik–Schnirelmann count `0`. -/
+/-- Only the empty set has Lusternik–Schnirelmann count $`0`. -/
 @[simp]
 theorem lsCategoryCount_eq_zero : lsCategoryCount X A = 0 ↔ A = ∅ := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ lsCategoryCount_empty⟩
@@ -405,29 +424,31 @@ theorem lsCategoryCount_biUnion_le {ι : Type*} (s : Finset ι) (A : ι → Set 
     rw [Finset.set_biUnion_insert, Finset.sum_insert hi]
     exact lsCategoryCount_union_le.trans (add_le_add_right ih _)
 
-/-- Pullback inequality for the Lusternik–Schnirelmann count. If `g : Y → X` has a left homotopy
-inverse and maps `A` into `B`, then the count of `A` in `Y` is at most the count of `B` in `X`. -/
+/-- Pullback inequality for the Lusternik–Schnirelmann count. If $`g : Y \to X` has a left homotopy
+inverse and maps {lean}`A` into {lean}`B`, then the count of {lean}`A` in {lean}`Y` is at most the
+count of {lean}`B` in {lean}`X`. -/
 theorem lsCategoryCount_le_of_mapsTo {A : Set Y} (g : C(Y, X)) (r : C(X, Y))
     (hrg : (r.comp g).Homotopic (ContinuousMap.id Y)) (hA : MapsTo g A B) :
     lsCategoryCount Y A ≤ lsCategoryCount X B :=
   le_iInf₂ fun _ ⟨c⟩ ↦ (c.comap g r hrg hA).lsCategoryCount_le
 
 /-- Pushforward inequality for the Lusternik–Schnirelmann count along an open embedding
-`e : Y → X`: the count of `e '' A` in `X` is at most the count of `A` in `Y`. -/
+$`e : Y \to X`: the count of $`e '' A` in {lean}`X` is at most the count of {lean}`A` in {lean}`Y`.
+-/
 theorem _root_.Topology.IsOpenEmbedding.lsCategoryCount_image_le {e : Y → X}
     (he : IsOpenEmbedding e) (A : Set Y) : lsCategoryCount X (e '' A) ≤ lsCategoryCount Y A :=
   le_iInf₂ fun _ ⟨c⟩ ↦ (c.map he).lsCategoryCount_le
 
-/-- The deformation inequality: if `g : X → X` is homotopic to the identity and maps `A` into `B`,
-then the Lusternik–Schnirelmann count of `A` is at most that of `B`. -/
+/-- The deformation inequality: if $`g : X \to X` is homotopic to the identity and maps {lean}`A`
+into {lean}`B`, then the Lusternik–Schnirelmann count of {lean}`A` is at most that of {lean}`B`. -/
 theorem lsCategoryCount_le_of_homotopic_id (g : C(X, X))
     (hg : g.Homotopic (ContinuousMap.id X)) (hA : MapsTo g A B) :
     lsCategoryCount X A ≤ lsCategoryCount X B :=
   lsCategoryCount_le_of_mapsTo g (.id X) (by simpa using hg) hA
 
-/-- The deformation inequality for a deformation `Φ : [0, 1] × X → X` starting at the identity: if
-its endpoint `Φ (1, ·)` maps `A` into `B`, then the Lusternik–Schnirelmann count of `A` is at most
-that of `B`. -/
+/-- The deformation inequality for a deformation $`\Phi : [0, 1] \times X \to X` starting at the
+identity: if its endpoint $`\Phi (1, \cdot)` maps {lean}`A` into {lean}`B`, then the
+Lusternik–Schnirelmann count of {lean}`A` is at most that of {lean}`B`. -/
 theorem lsCategoryCount_le_of_deformation (Φ : C(unitInterval × X, X)) (h0 : ∀ x, Φ (0, x) = x)
     (hA : MapsTo (fun x ↦ Φ (1, x)) A B) : lsCategoryCount X A ≤ lsCategoryCount X B := by
   let g : C(X, X) := ⟨fun x ↦ Φ (1, x), by fun_prop⟩
@@ -435,7 +456,7 @@ theorem lsCategoryCount_le_of_deformation (Φ : C(unitInterval × X, X)) (h0 : �
     { toContinuousMap := Φ, map_zero_left := h0, map_one_left := fun _ ↦ rfl }
   exact lsCategoryCount_le_of_homotopic_id g ⟨F.symm⟩ hA
 
-/-- In a contractible space every open set is categorical, so every subset has count at most `1`.
+/-- In a contractible space every open set is categorical, so every subset has count at most $`1`.
 -/
 theorem lsCategoryCount_le_one [ContractibleSpace X] (A : Set X) : lsCategoryCount X A ≤ 1 := by
   have h := (id_nullhomotopic X).comp_left (subtypeVal (⊤ : Opens X))
@@ -464,7 +485,7 @@ theorem lsCategoryCount_univ_le_one_iff [Nonempty X] :
     (hid ▸ hnull.comp_left (Homeomorph.Set.univ X).symm.toContinuousMap)
 
 /-- In a locally contractible space every point has an open neighbourhood of
-Lusternik–Schnirelmann count at most `1`: the interior of a neighbourhood whose inclusion is
+Lusternik–Schnirelmann count at most $`1`: the interior of a neighbourhood whose inclusion is
 nullhomotopic. -/
 theorem exists_isOpen_mem_lsCategoryCount_le_one (hX : LocallyContractibleSpace X) (x : X) :
     ∃ U, IsOpen U ∧ x ∈ U ∧ lsCategoryCount X U ≤ 1 := by
@@ -476,9 +497,9 @@ theorem exists_isOpen_mem_lsCategoryCount_le_one (hX : LocallyContractibleSpace 
   exact_mod_cast
     (LSCategoricalCover.single ⟨interior V, isOpen_interior⟩ subset_rfl h).lsCategoryCount_le
 
-/-- In a locally contractible space every set `S` has an open neighbourhood whose
-Lusternik–Schnirelmann count is at most the cardinality of `S`: for finite `S`, the union of
-neighbourhoods of count at most `1` of its points. -/
+/-- In a locally contractible space every set {lean}`S` has an open neighbourhood whose
+Lusternik–Schnirelmann count is at most the cardinality of {lean}`S`: for finite {lean}`S`, the
+union of neighbourhoods of count at most $`1` of its points. -/
 theorem exists_isOpen_superset_lsCategoryCount_le_encard (hX : LocallyContractibleSpace X)
     (S : Set X) : ∃ U, IsOpen U ∧ S ⊆ U ∧ lsCategoryCount X U ≤ S.encard :=
   S.exists_isOpen_superset_le_encard (fun _ _ ↦ lsCategoryCount_mono) lsCategoryCount_empty
@@ -514,7 +535,7 @@ theorem lsCategoryCount_univ_lt_top [CompactSpace X] (hX : LocallyContractibleSp
     lsCategoryCount X univ < ⊤ :=
   isCompact_univ.lsCategoryCount_lt_top hX
 
-/-- A contractible space, in particular a point, has Lusternik–Schnirelmann count `1`. -/
+/-- A contractible space, in particular a point, has Lusternik–Schnirelmann count $`1`. -/
 @[simp]
 theorem lsCategoryCount_univ_of_contractibleSpace [ContractibleSpace X] :
     lsCategoryCount X univ = 1 :=
@@ -544,9 +565,9 @@ theorem lsCategoryCount_eq_encard [DiscreteTopology X] (A : Set X) :
       _ = n := by simp
 
 /-- The Lusternik–Schnirelmann count is additive over a finite family of pairwise disjoint clopen
-sets covering `A`. A categorical open set meeting one of these clopen sets lies inside it
-(`TauCeti.subset_of_nullhomotopic_of_isClopen`), so no open set of a categorical cover of `A`
-serves two of them. -/
+sets covering {lean}`A`. A categorical open set meeting one of these clopen sets lies inside it
+({name}`TauCeti.subset_of_nullhomotopic_of_isClopen`), so no open set of a categorical cover of
+{lean}`A` serves two of them. -/
 theorem lsCategoryCount_eq_sum_inter {ι : Type*} [Fintype ι] {C : ι → Set X}
     (hC : ∀ i, IsClopen (C i)) (hd : Pairwise (Disjoint on C)) (hA : A ⊆ ⋃ i, C i) :
     lsCategoryCount X A = ∑ i, lsCategoryCount X (A ∩ C i) := by
@@ -583,8 +604,8 @@ theorem lsCategoryCount_eq_sum_inter {ι : Type*} [Fintype ι] {C : ι → Set X
 
 section Clopen
 
-/-- On a clopen set `C`, the Lusternik–Schnirelmann count of a subset `A ⊆ C` is the same whether
-it is computed in the subspace `C` or in `X`. -/
+/-- On a clopen set {lean}`C`, the Lusternik–Schnirelmann count of a subset $`A \subseteq C` is the
+same whether it is computed in the subspace {lean}`C` or in {lean}`X`. -/
 theorem lsCategoryCount_preimage_subtypeVal {C : Set X} (hC : IsClopen C) (hA : A ⊆ C) :
     lsCategoryCount C (Subtype.val ⁻¹' A) = lsCategoryCount X A := by
   refine le_antisymm ?_ ?_
@@ -601,9 +622,9 @@ theorem lsCategoryCount_preimage_subtypeVal {C : Set X} (hC : IsClopen C) (hA : 
   · simpa [image_preimage_eq_of_subset (hA.trans Subtype.range_coe.superset)] using
       hC.isOpen.isOpenEmbedding_subtypeVal.lsCategoryCount_image_le (Subtype.val ⁻¹' A)
 
-/-- **Additivity over a finite clopen partition.** If finitely many pairwise disjoint clopen sets
-`C i` cover `A`, the Lusternik–Schnirelmann count of `A` is the sum of the counts of its parts,
-each computed in the subspace `C i`. -/
+/-- *Additivity over a finite clopen partition.* If finitely many pairwise disjoint clopen sets
+$`C(i)` cover {lean}`A`, the Lusternik–Schnirelmann count of {lean}`A` is the sum of the counts of
+its parts, each computed in the subspace $`C(i)`. -/
 theorem lsCategoryCount_eq_sum_preimage_subtypeVal {ι : Type*} [Fintype ι] {C : ι → Set X}
     (hC : ∀ i, IsClopen (C i)) (hd : Pairwise (Disjoint on C)) (hA : A ⊆ ⋃ i, C i) :
     lsCategoryCount X A = ∑ i, lsCategoryCount (C i) (Subtype.val ⁻¹' A) := by
@@ -612,7 +633,7 @@ theorem lsCategoryCount_eq_sum_preimage_subtypeVal {ι : Type*} [Fintype ι] {C 
   rw [← lsCategoryCount_preimage_subtypeVal (hC i) inter_subset_right, preimage_inter,
     Subtype.coe_preimage_self, inter_univ]
 
-/-- **The component sum formula.** The Lusternik–Schnirelmann count of a locally connected space
+/-- *The component sum formula.* The Lusternik–Schnirelmann count of a locally connected space
 with finitely many connected components is the sum of the counts of its components. -/
 theorem lsCategoryCount_univ_eq_sum_connectedComponents [LocallyConnectedSpace X]
     [Fintype (ConnectedComponents X)] :
@@ -671,8 +692,8 @@ theorem lsCategoryCount_image_sigmaMk (i : ι) (A : Set (Y i)) :
   IsOpenEmbedding.sigmaMk.lsCategoryCount_image isClosed_range_sigmaMk A
 
 /-- The Lusternik–Schnirelmann count of a subset of a finite disjoint union is the sum of the counts
-of its parts in the summands. Empty summands contribute `0`, and the sum is `⊤` as soon as one part
-has no finite categorical cover. -/
+of its parts in the summands. Empty summands contribute $`0`, and the sum is {lean}`(⊤ : ℕ∞)` as
+soon as one part has no finite categorical cover. -/
 theorem lsCategoryCount_sigma [Fintype ι] (A : Set (Σ i, Y i)) :
     lsCategoryCount (Σ i, Y i) A = ∑ i, lsCategoryCount (Y i) (Sigma.mk i ⁻¹' A) := by
   have hd : Pairwise (Disjoint on fun i ↦ range (Sigma.mk i : Y i → Σ i, Y i)) :=
@@ -693,22 +714,22 @@ end Sigma
 
 section Sum
 
-/-- A subset of the left summand of `X ⊕ Y` has the same Lusternik–Schnirelmann count in `X ⊕ Y`
-as in `X`. -/
+/-- A subset of the left summand of $`X \oplus Y` has the same Lusternik–Schnirelmann count in
+$`X \oplus Y` as in {lean}`X`. -/
 @[simp]
 theorem lsCategoryCount_image_inl (A : Set X) :
     lsCategoryCount (X ⊕ Y) (Sum.inl '' A) = lsCategoryCount X A :=
   IsOpenEmbedding.inl.lsCategoryCount_image isClosed_range_inl A
 
-/-- A subset of the right summand of `X ⊕ Y` has the same Lusternik–Schnirelmann count in `X ⊕ Y`
-as in `Y`. -/
+/-- A subset of the right summand of $`X \oplus Y` has the same Lusternik–Schnirelmann count in
+$`X \oplus Y` as in {lean}`Y`. -/
 @[simp]
 theorem lsCategoryCount_image_inr (A : Set Y) :
     lsCategoryCount (X ⊕ Y) (Sum.inr '' A) = lsCategoryCount Y A :=
   IsOpenEmbedding.inr.lsCategoryCount_image isClosed_range_inr A
 
-/-- The Lusternik–Schnirelmann count of a subset of `X ⊕ Y` is the sum of the counts of its parts
-in the two summands. -/
+/-- The Lusternik–Schnirelmann count of a subset of $`X \oplus Y` is the sum of the counts of its
+parts in the two summands. -/
 theorem lsCategoryCount_sum (A : Set (X ⊕ Y)) :
     lsCategoryCount (X ⊕ Y) A =
       lsCategoryCount X (Sum.inl ⁻¹' A) + lsCategoryCount Y (Sum.inr ⁻¹' A) := by
@@ -718,8 +739,8 @@ theorem lsCategoryCount_sum (A : Set (X ⊕ Y)) :
     isClopen_range_inr]) hd fun x _ ↦ by cases x <;> simp]
   simp [← image_preimage_eq_inter_range]
 
-/-- **The Lusternik–Schnirelmann count of a disjoint union** `X ⊕ Y` is the sum of the counts of
-`X` and `Y`. -/
+/-- *The Lusternik–Schnirelmann count of a disjoint union* $`X \oplus Y` is the sum of the counts of
+{lean}`X` and {lean}`Y`. -/
 @[simp]
 theorem lsCategoryCount_univ_sum :
     lsCategoryCount (X ⊕ Y) univ = lsCategoryCount X univ + lsCategoryCount Y univ := by
@@ -727,7 +748,7 @@ theorem lsCategoryCount_univ_sum :
 
 end Sum
 
-/-- **Component sum formula.** The Lusternik–Schnirelmann count of a space with finitely many
+/-- *Component sum formula.* The Lusternik–Schnirelmann count of a space with finitely many
 connected components is the sum of the counts of its components, each regarded as a space in its
 own right. -/
 theorem lsCategoryCount_univ_eq_finsum_connectedComponents [Finite (ConnectedComponents X)] :

@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Topology.Homotopy.Isotopy.Compact
 public import TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup.Ambient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient and topological mapping classes of compact manifolds
 
-Every ambient isotopy is an isotopy, so `Homeo₀(X)`, the final homeomorphisms of ambient
-isotopies, lies in the subgroup of homeomorphisms isotopic to the identity
-(`TauCeti.ambientIsotopicToIdSubgroup_le_isotopicToIdSubgroup`), and the identity of `X ≃ₜ X`
-induces a surjective homomorphism `Mod^±(X) → MappingClassGroupFull X`
-(`TauCeti.AmbientMappingClassGroup.toMappingClassGroupFull_surjective`); both hold for every space
-and live in `TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup.Ambient`. For a compact connected
-Hausdorff space charted on a finite-dimensional real normed space, every isotopy of a homeomorphism
-is ambient (`TauCeti.isotopic_iff_ambientIsotopic`), so the two subgroups agree
-(`TauCeti.ambientIsotopicToIdSubgroup_eq_isotopicToIdSubgroup`) and the homomorphism is an
-isomorphism (`TauCeti.ambientMappingClassGroupEquivMappingClassGroupFull`). This applies to closed
-surfaces and to the circle.
+Every ambient isotopy is an isotopy, so $`\operatorname{Homeo}_0(X)`, the final homeomorphisms of
+ambient isotopies, lies in the subgroup of homeomorphisms isotopic to the identity
+({name}`TauCeti.ambientIsotopicToIdSubgroup_le_isotopicToIdSubgroup`), and the identity of
+$`X \cong X` induces a surjective homomorphism $`\operatorname{Mod}^{\pm}(X) \to`
+{name}`TauCeti.MappingClassGroupFull` $`X`
+({name}`TauCeti.AmbientMappingClassGroup.toMappingClassGroupFull_surjective`); both hold for every
+space and live in {module}`TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup.Ambient`. For a
+compact connected Hausdorff space charted on a finite-dimensional real normed space, every isotopy
+of a homeomorphism is ambient ({name}`TauCeti.isotopic_iff_ambientIsotopic`), so the two subgroups
+agree ({forward}`TauCeti.ambientIsotopicToIdSubgroup_eq_isotopicToIdSubgroup`) and the homomorphism
+is an isomorphism ({forward}`TauCeti.ambientMappingClassGroupEquivMappingClassGroupFull`). This
+applies to closed surfaces and to the circle.
 
 ## Main definitions
 
-* `TauCeti.ambientMappingClassGroupEquivMappingClassGroupFull`:
-  `Mod^±(X) ≃* MappingClassGroupFull X` for a compact connected Hausdorff manifold without boundary.
+* {forward}`TauCeti.ambientMappingClassGroupEquivMappingClassGroupFull`:
+  $`\operatorname{Mod}^{\pm}(X) \simeq_{*}` {name}`TauCeti.MappingClassGroupFull` $`X` for a compact
+  connected Hausdorff manifold without boundary.
 
 ## Main results
 
-* `TauCeti.ambientIsotopicToIdSubgroup_eq_isotopicToIdSubgroup`: for a compact connected Hausdorff
-  manifold, isotopy to the identity is ambient.
-* `TauCeti.AmbientMappingClassGroup.toMappingClassGroupFull_bijective`: the comparison map is
-  bijective.
+* {forward}`TauCeti.ambientIsotopicToIdSubgroup_eq_isotopicToIdSubgroup`: for a compact connected
+  Hausdorff manifold, isotopy to the identity is ambient.
+* {forward}`TauCeti.AmbientMappingClassGroup.toMappingClassGroupFull_bijective`: the comparison map
+  is bijective.
 -/
 
 public section
@@ -48,9 +53,9 @@ variable (X : Type*) [TopologicalSpace X]
 
 include E
 
-/-- **Isotopy to the identity is ambient on a compact connected manifold.** If `X` is a compact
-connected Hausdorff space charted on a finite-dimensional real normed space `E`, a homeomorphism
-isotopic to the identity is the final homeomorphism of an ambient isotopy. -/
+/-- *Isotopy to the identity is ambient on a compact connected manifold.* If {lean}`X` is a compact
+connected Hausdorff space charted on a finite-dimensional real normed space {lean}`E`, a
+homeomorphism isotopic to the identity is the final homeomorphism of an ambient isotopy. -/
 theorem isotopicToIdSubgroup_le_ambientIsotopicToIdSubgroup :
     isotopicToIdSubgroup X ≤ ambientIsotopicToIdSubgroup X := fun f hf ↦ by
   have hiso : Isotopic (Homeomorph.refl X).toContinuousMap f.toContinuousMap := by
@@ -59,8 +64,8 @@ theorem isotopicToIdSubgroup_le_ambientIsotopicToIdSubgroup :
   exact mem_ambientIsotopicToIdSubgroup.2 ⟨Φ, Homeomorph.ext fun x ↦ by
     simpa [AmbientIsotopy.finalHomeomorph_apply] using DFunLike.congr_fun hΦ x⟩
 
-/-- On a compact connected Hausdorff manifold, `Homeo₀(X)` is the subgroup of homeomorphisms
-isotopic to the identity. -/
+/-- On a compact connected Hausdorff manifold, $`\operatorname{Homeo}_0(X)` is the subgroup of
+homeomorphisms isotopic to the identity. -/
 theorem ambientIsotopicToIdSubgroup_eq_isotopicToIdSubgroup :
     ambientIsotopicToIdSubgroup X = isotopicToIdSubgroup X :=
   le_antisymm ambientIsotopicToIdSubgroup_le_isotopicToIdSubgroup
@@ -75,9 +80,9 @@ theorem AmbientMappingClassGroup.toMappingClassGroupFull_bijective :
   rw [toMappingClassGroupFull_mk, ← MonoidHom.mem_ker, MappingClassGroupFull.ker_mk] at ha
   exact (QuotientGroup.eq_one_iff f).2 (isotopicToIdSubgroup_le_ambientIsotopicToIdSubgroup X E ha)
 
-/-- **`Mod^±(X) ≃* MappingClassGroupFull X`** for a compact connected Hausdorff space `X` charted
-on a finite-dimensional real normed space `E`: ambient isotopy classes of homeomorphisms are
-isotopy classes. -/
+/-- *$`\operatorname{Mod}^{\pm}(X) \simeq_{*}` {name}`TauCeti.MappingClassGroupFull` $`X`* for a
+compact connected Hausdorff space {lean}`X` charted on a finite-dimensional real normed space
+{lean}`E`: ambient isotopy classes of homeomorphisms are isotopy classes. -/
 def ambientMappingClassGroupEquivMappingClassGroupFull :
     AmbientMappingClassGroup X ≃* MappingClassGroupFull X :=
   MulEquiv.ofBijective _ (AmbientMappingClassGroup.toMappingClassGroupFull_bijective X E)

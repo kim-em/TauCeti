@@ -13,13 +13,15 @@ import TauCeti.Topology.Homotopy.Isotopy.Push
 import TauCeti.Topology.Homotopy.Isotopy.Restrict
 import TauCeti.Topology.Homotopy.Isotopy.Extend
 
+set_option doc.verso true
+
 /-!
 # Supported point motion in a topological chart
 
 A small radial push in a model ball moves the chart center to any sufficiently close point.
 Restrict the push to the chart target and extend the resulting ambient isotopy by the identity.
 This is the topological point-moving construction behind the homogeneity lemma
-(Milnor, *Topology from the Differentiable Viewpoint*, §4).
+(Milnor, _Topology from the Differentiable Viewpoint_, §4).
 -/
 
 public section

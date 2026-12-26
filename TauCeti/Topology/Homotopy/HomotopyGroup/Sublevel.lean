@@ -7,25 +7,32 @@ module
 
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
 public import TauCeti.Topology.Order.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of sublevels inside a globally bounded sublevel
 
-Let `f : X → β` take values in a preorder `β`, with `a ≤ b` and `f x ≤ b` for every `x : X`. Then
-`TauCeti.sublevelHomeomorphUniv` identifies the upper sublevel `{f ≤ b}` homeomorphically with `X`,
-carrying `TauCeti.sublevelInclusion f a b hab : {f ≤ a} ↪ {f ≤ b}` to the subtype inclusion
-`{f ≤ a} ↪ X`. Consequently, `{f ≤ a} ↪ X` and `{f ≤ a} ↪ {f ≤ b}` induce the same homotopy-group
-maps up to `HomotopyGroup.homeomorphEquiv`, and in particular one is surjective, injective, or
-bijective at a base point `x` if and only if the other is.
+Let $`f : X \to \beta` take values in a preorder $`\beta`, with $`a \le b` and $`f x \le b` for
+every $`x : X`. Then {name}`TauCeti.sublevelHomeomorphUniv` identifies the upper sublevel
+$`\{f \le b\}` homeomorphically with $`X`, carrying the inclusion
+{name}`TauCeti.sublevelInclusion` $`\{f \le a\} \hookrightarrow \{f \le b\}`
+to the subtype inclusion $`\{f \le a\} \hookrightarrow X`.
+Consequently, $`\{f \le a\} \hookrightarrow X` and $`\{f \le a\} \hookrightarrow \{f \le b\}`
+induce the same homotopy-group maps up to
+{name}`HomotopyGroup.homeomorphEquiv`, and in particular one is surjective, injective, or bijective
+at a base point $`x` if and only if the other is.
 
 ## Main results
 
-* `HomotopyGroup.map_subtypeVal_eq_homeomorphEquivOfEq_comp_sublevelInclusion`: factors the `π_N`
-  map of `{f ≤ a} ↪ X` through `{f ≤ a} ↪ {f ≤ b}` and `TauCeti.sublevelHomeomorphUniv`.
-* `HomotopyGroup.surjective_map_subtypeVal_iff_sublevelInclusion`,
-  `HomotopyGroup.injective_map_subtypeVal_iff_sublevelInclusion`,
-  `HomotopyGroup.bijective_map_subtypeVal_iff_sublevelInclusion`: equivalence of surjectivity,
-  injectivity, and bijectivity on `π_N`.
+* {forward}`HomotopyGroup.map_subtypeVal_eq_homeomorphEquivOfEq_comp_sublevelInclusion`: factors the
+  $`\pi_N` map of $`\{f \le a\} \hookrightarrow X` through
+  $`\{f \le a\} \hookrightarrow \{f \le b\}` and {name}`TauCeti.sublevelHomeomorphUniv`.
+* {forward}`HomotopyGroup.surjective_map_subtypeVal_iff_sublevelInclusion`,
+  {forward}`HomotopyGroup.injective_map_subtypeVal_iff_sublevelInclusion`,
+  {forward}`HomotopyGroup.bijective_map_subtypeVal_iff_sublevelInclusion`: equivalence of
+  surjectivity, injectivity, and bijectivity on $`\pi_N`.
 -/
 
 public section
@@ -37,9 +44,10 @@ namespace HomotopyGroup
 
 variable {N X β : Type*} [TopologicalSpace X] [Preorder β] {f : X → β} {a b : β}
 
-/-- When `f ≤ b` everywhere on `X`, the map on `π_N` induced by `{f ≤ a} ↪ X` is the map induced
-by `TauCeti.sublevelInclusion f a b hab : {f ≤ a} ↪ {f ≤ b}` followed by
-`HomotopyGroup.homeomorphEquivOfEq (TauCeti.sublevelHomeomorphUniv hfb) _`. -/
+/-- When $`f \le b` everywhere on {lean}`X`, the map on $`\pi_N` induced by
+$`\{f \le a\} \hookrightarrow X` is the map induced by {name}`TauCeti.sublevelInclusion` applied to
+$`f`, $`a`, $`b` and hab, the map $`\{f \le a\} \hookrightarrow \{f \le b\}` followed by
+{lean}`HomotopyGroup.homeomorphEquivOfEq (TauCeti.sublevelHomeomorphUniv hfb) _`. -/
 theorem map_subtypeVal_eq_homeomorphEquivOfEq_comp_sublevelInclusion (hab : a ≤ b)
     (hfb : ∀ x, f x ≤ b) (x : {x | f x ≤ a}) :
     map (N := N) (x := x) (ContinuousMap.subtypeVal {x | f x ≤ a}) rfl =
@@ -49,24 +57,27 @@ theorem map_subtypeVal_eq_homeomorphEquivOfEq_comp_sublevelInclusion (hab : a �
   simp only [Function.comp_apply, homeomorphEquivOfEq_apply, map_comp_apply]
   exact map_congr (coe_sublevelHomeomorphUniv_comp_sublevelInclusion hab hfb).symm _ _ p
 
-/-- When `f ≤ b` everywhere on `X`, `{f ≤ a} ↪ X` induces a surjection on `π_N` at `x` if and only
-if `TauCeti.sublevelInclusion f a b hab : {f ≤ a} ↪ {f ≤ b}` does. -/
+/-- When $`f \le b` everywhere on {lean}`X`, $`\{f \le a\} \hookrightarrow X` induces a surjection
+on $`\pi_N` at {lean}`x` if and only if {name}`TauCeti.sublevelInclusion` applied to $`f`, $`a`,
+$`b` and hab, the map $`\{f \le a\} \hookrightarrow \{f \le b\}` does. -/
 theorem surjective_map_subtypeVal_iff_sublevelInclusion (hab : a ≤ b) (hfb : ∀ x, f x ≤ b)
     (x : {x | f x ≤ a}) :
     Function.Surjective (map (N := N) (x := x) (ContinuousMap.subtypeVal {x | f x ≤ a}) rfl) ↔
       Function.Surjective (map (N := N) (x := x) (sublevelInclusion f a b hab) rfl) := by
   rw [map_subtypeVal_eq_homeomorphEquivOfEq_comp_sublevelInclusion hab hfb x, Equiv.comp_surjective]
 
-/-- When `f ≤ b` everywhere on `X`, `{f ≤ a} ↪ X` induces an injection on `π_N` at `x` if and only
-if `TauCeti.sublevelInclusion f a b hab : {f ≤ a} ↪ {f ≤ b}` does. -/
+/-- When $`f \le b` everywhere on {lean}`X`, $`\{f \le a\} \hookrightarrow X` induces an injection
+on $`\pi_N` at {lean}`x` if and only if {name}`TauCeti.sublevelInclusion` applied to $`f`, $`a`,
+$`b` and hab, the map $`\{f \le a\} \hookrightarrow \{f \le b\}` does. -/
 theorem injective_map_subtypeVal_iff_sublevelInclusion (hab : a ≤ b) (hfb : ∀ x, f x ≤ b)
     (x : {x | f x ≤ a}) :
     Function.Injective (map (N := N) (x := x) (ContinuousMap.subtypeVal {x | f x ≤ a}) rfl) ↔
       Function.Injective (map (N := N) (x := x) (sublevelInclusion f a b hab) rfl) := by
   rw [map_subtypeVal_eq_homeomorphEquivOfEq_comp_sublevelInclusion hab hfb x, Equiv.comp_injective]
 
-/-- When `f ≤ b` everywhere on `X`, `{f ≤ a} ↪ X` induces a bijection on `π_N` at `x` if and only
-if `TauCeti.sublevelInclusion f a b hab : {f ≤ a} ↪ {f ≤ b}` does. -/
+/-- When $`f \le b` everywhere on {lean}`X`, $`\{f \le a\} \hookrightarrow X` induces a bijection on
+$`\pi_N` at {lean}`x` if and only if {name}`TauCeti.sublevelInclusion` applied to $`f`, $`a`, $`b`
+and hab, the map $`\{f \le a\} \hookrightarrow \{f \le b\}` does. -/
 theorem bijective_map_subtypeVal_iff_sublevelInclusion (hab : a ≤ b) (hfb : ∀ x, f x ≤ b)
     (x : {x | f x ≤ a}) :
     Function.Bijective (map (N := N) (x := x) (ContinuousMap.subtypeVal {x | f x ≤ a}) rfl) ↔

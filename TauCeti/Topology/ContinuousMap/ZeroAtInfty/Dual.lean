@@ -9,49 +9,55 @@ public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
 public import Mathlib.Analysis.Normed.Lp.lpHolder
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Normed.Operator.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The continuous dual of `C₀(ι, E)` on a discrete index
+# The continuous dual of $`C_0(\iota, E)` on a discrete index
 
-On a discrete index type `ι`, over real or complex scalars, the pairing `∑' i, a i * f i`
-identifies absolutely summable families `a ∈ ℓ¹` with continuous linear functionals on
-`C₀(ι, 𝕜)`, isometrically. More generally, for a normed space `E`, the pairing `∑' i, φ i (f i)`
-identifies `ℓ¹(ι, E*)` isometrically with the continuous dual of `C₀(ι, E)`. In both cases the
-inverse records the action of a functional on coordinate vectors. The index type is arbitrary,
-including empty and uncountable types; no enumeration is chosen, and for `ι = ℕ` the scalar case
-is the classical identification `c₀* = ℓ¹`.
+On a discrete index type $`\iota`, over real or complex scalars, the pairing
+$`\sum_{i} a(i) \cdot f(i)` identifies absolutely summable families $`a \in \mathcal{l}^1` with
+continuous linear functionals on $`C_0(\iota, \mathbb{k})`, isometrically. More generally, for a
+normed space $`E`, the pairing $`\sum_{i} \varphi(i)(f(i))` identifies $`\mathcal{l}^1(\iota, E^*)`
+isometrically with the continuous dual of $`C_0(\iota, E)`. In both cases the inverse records the
+action of a functional on coordinate vectors. The index type is arbitrary, including empty and
+uncountable types; no enumeration is chosen, and for $`\iota = \mathbb{N}` the scalar case is the
+classical identification $`c_0^* = \mathcal{l}^1`.
 
-The vector-valued forward map restricts Mathlib's pairing `lp.dualPairing` between `ℓ¹` and `ℓ∞`
-along the isometric inclusion `ZeroAtInftyContinuousMap.toLpInfty` of `C₀(ι, E)` into `ℓ∞(ι, E)`,
-which is defined for an arbitrary topological space `α` and normed group `E`, and the scalar
-equivalence specializes `E = 𝕜` along `ContinuousLinearMap.toSpanSingletonLIE`. The scalar pairing
-is bilinear, including over complex scalars: the coefficients of a functional are its values on
-coordinate vectors, without conjugation.
+The vector-valued forward map restricts Mathlib's pairing {name}`lp.dualPairing` between
+$`\mathcal{l}^1` and $`\ell^\infty` along the isometric inclusion
+{forward}`ZeroAtInftyContinuousMap.toLpInfty` of $`C_0(\iota, E)` into $`\ell^\infty(\iota, E)`,
+which is defined for an arbitrary topological space $`\alpha` and normed group $`E`, and the scalar
+equivalence specializes $`E = \mathbb{k}` along {name}`ContinuousLinearMap.toSpanSingletonLIE`. The
+scalar pairing is bilinear, including over complex scalars: the coefficients of a functional are its
+values on coordinate vectors, without conjugation.
 
 ## Main declarations
 
-* `ZeroAtInftyContinuousMap.toLpInfty`: the inclusion of `C₀(α, E)` into `ℓ∞`, as a linear
-  isometry.
-* `ZeroAtInftyContinuousMap.hasSum_apply_single_one_mul`: every continuous linear functional on
-  `C₀(ι, 𝕜)` is given by its coordinate series.
-* `ZeroAtInftyContinuousMap.sum_norm_apply_single_le_of_forall_norm_le_one`,
-  `ZeroAtInftyContinuousMap.sum_norm_comp_singleCLM_le`, and
-  `ZeroAtInftyContinuousMap.sum_norm_apply_single_one_le`: the coordinate functionals or coordinate
-  values have finite partial sums of norms bounded by the norm of the functional.
-* `ZeroAtInftyContinuousMap.strongDualEquiv`: the isometric equivalence
-  `ℓ¹(ι, E*) ≃ₗᵢ C₀(ι, E)*`.
-* `ZeroAtInftyContinuousMap.dualEquiv`: the isometric equivalence `ℓ¹ ≃ₗᵢ C₀(ι, 𝕜)*`.
-* `ZeroAtInftyContinuousMap.norm_eq_tsum_norm_comp_singleCLM` and
-  `ZeroAtInftyContinuousMap.norm_eq_tsum_norm_apply_single_one`: the norm of a functional is the
-  sum of the norms of its coordinates.
-* `ZeroAtInftyContinuousMap.exists_forall_re_apply_eq_of_bddAbove`: a real functional on
-  `C₀(ι, ℝ)`, read along a bounded family of points of a Banach space, is the real part of
-  evaluation at a single point.
+* {forward}`ZeroAtInftyContinuousMap.toLpInfty`: the inclusion of $`C_0(\alpha, E)` into
+  $`\ell^\infty`, as a linear isometry.
+* {forward}`ZeroAtInftyContinuousMap.hasSum_apply_single_one_mul`: every continuous linear
+  functional on $`C_0(\iota, \mathbb{k})` is given by its coordinate series.
+* {forward}`ZeroAtInftyContinuousMap.sum_norm_apply_single_le_of_forall_norm_le_one`,
+  {forward}`ZeroAtInftyContinuousMap.sum_norm_comp_singleCLM_le`, and
+  {forward}`ZeroAtInftyContinuousMap.sum_norm_apply_single_one_le`: the coordinate functionals or
+  coordinate values have finite partial sums of norms bounded by the norm of the functional.
+* {forward}`ZeroAtInftyContinuousMap.strongDualEquiv`: the isometric equivalence
+  between $`\ell^1(\iota, E^*)` and $`C_0(\iota, E)^*`.
+* {forward}`ZeroAtInftyContinuousMap.dualEquiv`: the isometric linear equivalence
+  $`\ell^1 \simeq_{\ell i} C_0(\iota, \mathbb{k})^*`.
+* {forward}`ZeroAtInftyContinuousMap.norm_eq_tsum_norm_comp_singleCLM` and
+  {forward}`ZeroAtInftyContinuousMap.norm_eq_tsum_norm_apply_single_one`: the norm of a functional
+  is the sum of the norms of its coordinates.
+* {forward}`ZeroAtInftyContinuousMap.exists_forall_re_apply_eq_of_bddAbove`: a real functional on
+  $`C_0(\iota, \mathbb{R})`, read along a bounded family of points of a Banach space, is the real
+  part of evaluation at a single point.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1.
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, Chapter 4.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, Chapter 4.
 -/
 
 public section
@@ -67,7 +73,9 @@ section LpInfty
 variable (𝕜 : Type*) {α E : Type*} [TopologicalSpace α] [NormedAddCommGroup E] [NormedRing 𝕜]
   [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- The inclusion of `C₀(α, E)` into the bounded families `ℓ∞(α, E)`, as a linear isometry. -/
+/-- The inclusion of $`C_0(\alpha, E)` into the bounded families $`\ell^\infty(\alpha, E)`, as a
+linear isometry.
+-/
 def toLpInfty : C₀(α, E) →ₗᵢ[𝕜] lp (fun _ : α ↦ E) ∞ where
   toFun f := ⟨⇑f, memℓp_infty ⟨‖f‖, Set.forall_mem_range.2 (norm_coe_le_norm f)⟩⟩
   map_add' _ _ := rfl
@@ -78,7 +86,7 @@ def toLpInfty : C₀(α, E) →ₗᵢ[𝕜] lp (fun _ : α ↦ E) ∞ where
 
 variable {𝕜}
 
-/-- The inclusion of `C₀(α, E)` into `ℓ∞` does not change values. -/
+/-- The inclusion of $`C_0(\alpha, E)` into $`\ell^\infty` does not change values. -/
 @[simp]
 theorem toLpInfty_apply (f : C₀(α, E)) (x : α) : toLpInfty 𝕜 f x = f x :=
   (rfl)
@@ -89,7 +97,8 @@ section Series
 
 variable {𝕜 ι : Type*} [TopologicalSpace ι] [DiscreteTopology ι]
 
-/-- Every continuous linear functional on `C₀(ι, 𝕜)` is given by its coordinate series. -/
+/-- Every continuous linear functional on $`C_0(\iota, \mathbb{k})` is given by its coordinate
+series. -/
 theorem hasSum_apply_single_one_mul [SeminormedCommRing 𝕜] [DecidableEq ι]
     (Λ : StrongDual 𝕜 C₀(ι, 𝕜)) (f : C₀(ι, 𝕜)) :
     HasSum (fun i ↦ Λ (single i 1) * f i) (Λ f) := by
@@ -102,9 +111,9 @@ section Coordinates
 variable {𝕜 ι E : Type*} [TopologicalSpace ι] [DiscreteTopology ι] [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [DecidableEq ι]
 
-/-- Along any family of vectors in the closed unit ball of `E` on `s`, the values of a functional
-on `C₀(ι, E)` at the corresponding coordinate vectors have partial sum of norms over `s` bounded by
-`‖Λ‖`. -/
+/-- Along any family of vectors in the closed unit ball of {lean}`E` on {lean}`s`, the values of a
+functional on $`C_0(\iota, E)` at the corresponding coordinate vectors have partial sum of norms
+over {lean}`s` bounded by $`\|\Lambda\|`. -/
 theorem sum_norm_apply_single_le_of_forall_norm_le_one (Λ : StrongDual 𝕜 C₀(ι, E))
     (s : Finset ι) {v : ι → E} (hv : ∀ i ∈ s, ‖v i‖ ≤ 1) :
     ∑ i ∈ s, ‖Λ (single i (v i))‖ ≤ ‖Λ‖ := by
@@ -122,7 +131,7 @@ theorem sum_norm_apply_single_le_of_forall_norm_le_one (Λ : StrongDual 𝕜 C�
     _ ≤ ‖Λ‖ := mul_le_of_le_one_right (norm_nonneg Λ) hg
 
 /-- The finite partial sums of the norms of the coordinate functionals of a functional on
-`C₀(ι, E)` are bounded by its norm. -/
+$`C_0(\iota, E)` are bounded by its norm. -/
 theorem sum_norm_comp_singleCLM_le (Λ : StrongDual 𝕜 C₀(ι, E)) (s : Finset ι) :
     ∑ i ∈ s, ‖Λ.comp (singleCLM 𝕜 i)‖ ≤ ‖Λ‖ := by
   refine le_of_forall_pos_le_add fun ε hε ↦ ?_
@@ -152,12 +161,12 @@ theorem sum_norm_comp_singleCLM_le (Λ : StrongDual 𝕜 C₀(ι, E)) (s : Finse
     _ ≤ ‖Λ‖ + ε :=
         add_le_add (sum_norm_apply_single_le_of_forall_norm_le_one Λ s fun i _ ↦ hv1 i) hcard
 
-/-- The coordinate functionals of a functional on `C₀(ι, E)` have summable norms. -/
+/-- The coordinate functionals of a functional on $`C_0(\iota, E)` have summable norms. -/
 theorem summable_norm_comp_singleCLM (Λ : StrongDual 𝕜 C₀(ι, E)) :
     Summable fun i ↦ ‖Λ.comp (singleCLM 𝕜 i)‖ :=
   summable_of_sum_le (fun _ ↦ norm_nonneg _) (sum_norm_comp_singleCLM_le Λ)
 
-/-- The norm of a functional on `C₀(ι, E)` is the sum of the norms of its coordinate
+/-- The norm of a functional on $`C_0(\iota, E)` is the sum of the norms of its coordinate
 functionals. -/
 theorem norm_eq_tsum_norm_comp_singleCLM (Λ : StrongDual 𝕜 C₀(ι, E)) :
     ‖Λ‖ = ∑' i, ‖Λ.comp (singleCLM 𝕜 i)‖ := by
@@ -170,13 +179,13 @@ theorem norm_eq_tsum_norm_comp_singleCLM (Λ : StrongDual 𝕜 C₀(ι, E)) :
             (Λ.comp (singleCLM 𝕜 i)).le_opNorm_of_le (norm_coe_le_norm f i)
     _ = (∑' i, ‖Λ.comp (singleCLM 𝕜 i)‖) * ‖f‖ := tsum_mul_right
 
-/-- The finite partial sums of the norms of the coordinate values of a functional on `C₀(ι, 𝕜)`
-are bounded by its norm. -/
+/-- The finite partial sums of the norms of the coordinate values of a functional on
+$`C_0(\iota, \mathbb{k})` are bounded by its norm. -/
 theorem sum_norm_apply_single_one_le (Λ : StrongDual 𝕜 C₀(ι, 𝕜)) (s : Finset ι) :
     ∑ i ∈ s, ‖Λ (single i 1)‖ ≤ ‖Λ‖ :=
   sum_norm_apply_single_le_of_forall_norm_le_one Λ s fun _ _ ↦ norm_one.le
 
-/-- The coordinate values of a functional on `C₀(ι, 𝕜)` are absolutely summable. -/
+/-- The coordinate values of a functional on $`C_0(\iota, \mathbb{k})` are absolutely summable. -/
 theorem summable_norm_apply_single_one (Λ : StrongDual 𝕜 C₀(ι, 𝕜)) :
     Summable fun i ↦ ‖Λ (single i 1)‖ :=
   summable_of_sum_le (fun _ ↦ norm_nonneg _) (sum_norm_apply_single_one_le Λ)
@@ -190,7 +199,8 @@ variable {𝕜 ι E : Type*} [TopologicalSpace ι] [DiscreteTopology ι] [RCLike
 
 variable (𝕜 ι E) in
 /-- The isometric duality between absolutely summable families of continuous linear functionals on
-`E` and the continuous dual of `C₀(ι, E)`. It sends `φ` to the functional `f ↦ ∑' i, φ i (f i)`. -/
+{lean}`E` and the continuous dual of $`C_0(\iota, E)`. It sends $`\varphi` to the functional
+$`f \mapsto \sum_{i} \varphi(i)(f(i))`. -/
 def strongDualEquiv : lp (fun _ : ι ↦ StrongDual 𝕜 E) 1 ≃ₗᵢ[𝕜] StrongDual 𝕜 C₀(ι, E) := by
   classical
   have hid : ‖ContinuousLinearMap.id 𝕜 (StrongDual 𝕜 E)‖ ≤ ((1 : NNReal) : ℝ) := by
@@ -220,7 +230,8 @@ theorem strongDualEquiv_apply (φ : lp (fun _ : ι ↦ StrongDual 𝕜 E) 1) (f 
 
 variable [DecidableEq ι]
 
-/-- On a coordinate vector, the functional associated with a summable family `φ` applies `φ i`. -/
+/-- On a coordinate vector, the functional associated with a summable family {lean}`φ` applies
+{lean}`φ i`. -/
 @[simp]
 theorem strongDualEquiv_apply_single (φ : lp (fun _ : ι ↦ StrongDual 𝕜 E) 1) (i : ι) (x : E) :
     strongDualEquiv 𝕜 ι E φ (single i x) = φ i x := by
@@ -235,8 +246,8 @@ theorem strongDualEquiv_symm_apply (Λ : StrongDual 𝕜 C₀(ι, E)) (i : ι) :
     ((strongDualEquiv 𝕜 ι E).apply_symm_apply Λ)
   simpa only [ContinuousLinearMap.comp_apply, singleCLM_apply, strongDualEquiv_apply_single] using h
 
-/-- A single coordinate entry `lp.single 1 i g` in `ℓ¹(ι, E*)` corresponds to composing `g` with
-evaluation at `i`. -/
+/-- A single coordinate entry {lean}`lp.single (E := fun _ : ι ↦ StrongDual 𝕜 E) 1 i g` in
+$`\mathcal{l}^1(\iota, E^*)` corresponds to composing {lean}`g` with evaluation at {lean}`i`. -/
 @[simp]
 theorem strongDualEquiv_lp_single (g : StrongDual 𝕜 E) (i : ι) :
     strongDualEquiv 𝕜 ι E (lp.single (E := fun _ : ι ↦ StrongDual 𝕜 E) 1 i g) =
@@ -244,8 +255,9 @@ theorem strongDualEquiv_lp_single (g : StrongDual 𝕜 E) (i : ι) :
   refine continuousLinearMap_ext fun j x ↦ ?_
   by_cases hij : i = j <;> simp [lp.single_apply, single_apply, hij]
 
-/-- Composing a functional `g : StrongDual 𝕜 E` with evaluation at `i` corresponds to the single
-entry `lp.single 1 i g` in `ℓ¹(ι, E*)`. -/
+/-- Composing a functional {lean}`g : StrongDual 𝕜 E` with evaluation at {lean}`i` corresponds to
+the single entry {lean}`lp.single (E := fun _ : ι ↦ StrongDual 𝕜 E) 1 i g` in
+$`\mathcal{l}^1(\iota, E^*)`. -/
 @[simp]
 theorem strongDualEquiv_symm_comp_evalCLM (g : StrongDual 𝕜 E) (i : ι) :
     (strongDualEquiv 𝕜 ι E).symm (g.comp (evalCLM 𝕜 i)) =
@@ -260,7 +272,7 @@ variable {𝕜 ι : Type*} [TopologicalSpace ι] [DiscreteTopology ι] [RCLike �
 
 variable (𝕜 ι) in
 /-- The isometric duality between absolutely summable scalar families and the continuous dual of
-`C₀(ι, 𝕜)`. It sends `a` to the functional `f ↦ ∑' i, a i * f i`. -/
+$`C_0(\iota, \mathbb{k})`. It sends $`a` to the functional $`f \mapsto \sum_{i} a(i) \cdot f(i)`. -/
 def dualEquiv : lp (fun _ : ι ↦ 𝕜) 1 ≃ₗᵢ[𝕜] StrongDual 𝕜 C₀(ι, 𝕜) :=
   let e := ContinuousLinearMap.toSpanSingletonLIE 𝕜 𝕜
   ({ toFun a := ⟨fun i ↦ e (a i), (lp.memℓp a).mono' fun i ↦ (e.norm_map (a i)).le⟩
@@ -297,14 +309,16 @@ theorem dualEquiv_symm_apply (Λ : StrongDual 𝕜 C₀(ι, 𝕜)) (i : ι) :
     ((dualEquiv 𝕜 ι).apply_symm_apply Λ)
   rwa [dualEquiv_apply_single, mul_one] at h
 
-/-- The coordinate evaluations of `C₀(ι, 𝕜)` correspond to the unit vectors of `ℓ¹`. -/
+/-- The coordinate evaluations of $`C_0(\iota, \mathbb{k})` correspond to the unit vectors of
+$`\mathcal{l}^1`. -/
 @[simp]
 theorem dualEquiv_symm_evalCLM (i : ι) :
     (dualEquiv 𝕜 ι).symm (evalCLM 𝕜 i) = lp.single 1 i 1 := by
   ext j
   simp [lp.single_apply, single_apply, Pi.single_apply, eq_comm]
 
-/-- The norm of a functional on `C₀(ι, 𝕜)` is the sum of the norms of its coordinate values. -/
+/-- The norm of a functional on $`C_0(\iota, \mathbb{k})` is the sum of the norms of its coordinate
+values. -/
 theorem norm_eq_tsum_norm_apply_single_one (Λ : StrongDual 𝕜 C₀(ι, 𝕜)) :
     ‖Λ‖ = ∑' i, ‖Λ (single i 1)‖ := by
   rw [← (dualEquiv 𝕜 ι).symm.norm_map Λ, lp.norm_eq_tsum_rpow (by simp)]
@@ -317,10 +331,11 @@ section Representation
 variable {𝕜 ι E : Type*} [TopologicalSpace ι] [DiscreteTopology ι] [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 
-/-- A continuous linear functional `Λ` on `C₀(ι, ℝ)`, read along a bounded family `v` of points of
-a Banach space `E`, is the real part of evaluation at a single point `x` of `E`: for every
-`f : StrongDual 𝕜 E`, `re (f x) = Λ g` whenever `g` is the family of the real parts of `f` along
-`v`. The point is `∑' i, Λ (single i 1) • v i`. -/
+/-- A continuous linear functional {lean}`Λ` on $`C_0(\iota, \mathbb{R})`, read along a bounded
+family {lean}`v` of points of a Banach space {lean}`E`, is the real part of evaluation at a single
+point $`x` of {lean}`E`: for every $`f` in {lean}`StrongDual 𝕜 E`,
+$`\operatorname{re}(f(x)) = \Lambda(g)` whenever $`g` is the family of the real parts of $`f` along
+{lean}`v`. The point is $`\sum_{i} \Lambda(\operatorname{single}(i, 1)) \cdot v(i)`. -/
 theorem exists_forall_re_apply_eq_of_bddAbove {v : ι → E}
     (hv : BddAbove (Set.range fun i ↦ ‖v i‖)) (Λ : StrongDual ℝ C₀(ι, ℝ)) :
     ∃ x : E, ∀ (f : StrongDual 𝕜 E) (g : C₀(ι, ℝ)), (∀ i, g i = RCLike.re (f (v i))) →

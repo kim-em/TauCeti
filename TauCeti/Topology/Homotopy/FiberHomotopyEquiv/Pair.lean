@@ -8,11 +8,13 @@ module
 public import TauCeti.Topology.Category.TopPair
 public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 
+set_option doc.verso true
+
 /-!
 # Fibre homotopy equivalences and pairs
 
-A fibre homotopy equivalence over `B` induces maps and inverse homotopies of pairs of
-total spaces relative to the preimage of any subset of `B`. The homotopies stay over
+A fibre homotopy equivalence over $`B` induces maps and inverse homotopies of pairs of
+total spaces relative to the preimage of any subset of $`B`. The homotopies stay over
 the base and hence preserve these preimages at every time.
 -/
 
@@ -42,8 +44,8 @@ theorem preimagePairMap_fst :
   rw [preimagePairMap]
   exact TopPair.ofSubsetMap_fst (X := TopCat.of E) _ _
 
-/-- The composite `Φ⁻¹ ∘ Φ` on `E` is homotopic to the identity through maps preserving the
-preimage of any base subset, since the homotopy stays over the base. -/
+/-- The composite $`\Phi^{-1} \circ \Phi` on {lean}`E` is homotopic to the identity through maps
+preserving the preimage of any base subset, since the homotopy stays over the base. -/
 theorem invFun_comp_toFun_homotopicWith_mapsTo_preimage :
     (Φ.invFun.comp Φ.toFun).HomotopicWith (.id E) fun k ↦ Set.MapsTo k (p ⁻¹' S) (p ⁻¹' S) :=
   let H := Φ.left_inv.some

@@ -8,35 +8,41 @@ module
 public import Mathlib.Data.Set.UnionLift
 public import Mathlib.Topology.ContinuousMap.Defs
 public import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing continuous maps along two closed embeddings
 
-Let `i : X₁ → Y` and `j : X₂ → Y` be closed embeddings whose ranges cover `Y`. Continuous maps
-`a : C(X₁, Z)` and `b : C(X₂, Z)` that agree wherever `i x = j p` glue to a continuous map on `Y`,
-`ContinuousMap.glueClosedEmbeddings`, restricting to `a` along `i` and to `b` along `j`. It is the
-only such map (`ContinuousMap.eq_glueClosedEmbeddings`), since a continuous map on `Y` is
-determined by its restrictions to the two pieces (`ContinuousMap.ext_of_range_union_range`).
-Consequently two spaces covered by closed embeddings of the same two pieces, with the same points
-of the pieces identified, are homeomorphic (`Homeomorph.ofIsClosedEmbeddings`).
+Let $`i : X_1 \to Y` and $`j : X_2 \to Y` be closed embeddings whose ranges cover $`Y`. Continuous
+maps $`a : C(X_1, Z)` and $`b : C(X_2, Z)` that agree wherever $`i(x) = j(p)` glue to a continuous
+map on $`Y`, {forward}`ContinuousMap.glueClosedEmbeddings`, restricting to $`a` along $`i` and to
+$`b` along $`j`. It is the only such map ({forward}`ContinuousMap.eq_glueClosedEmbeddings`), since a
+continuous map on $`Y` is determined by its restrictions to the two pieces
+({forward}`ContinuousMap.ext_of_range_union_range`). Consequently two spaces covered by closed
+embeddings of the same two pieces, with the same points of the pieces identified, are homeomorphic
+({forward}`Homeomorph.ofIsClosedEmbeddings`).
 
 This is the universal property of a space recorded as the union of two closed pieces, as in
-`TauCeti.DehnFilling` and `TauCeti.SphereSurgery`. Mathlib's `ContinuousMap.liftCover` needs a
-cover by neighbourhoods of every point, which two closed sets need not be.
+{name (scope := "TauCeti.LowDimTopology.DehnSurgery.Filling")}`TauCeti.DehnFilling` and
+{name (scope := "TauCeti.Topology.Surgery.Basic")}`TauCeti.SphereSurgery`. Mathlib's
+{name (scope := "Mathlib.Topology.ContinuousMap.Basic")}`ContinuousMap.liftCover` needs a cover by
+neighbourhoods of every point, which two closed sets need not be.
 
 ## Main definitions
 
-* `ContinuousMap.glueClosedEmbeddings`: the glued map, with the evaluation lemmas
-  `ContinuousMap.glueClosedEmbeddings_apply_left` and
-  `ContinuousMap.glueClosedEmbeddings_apply_right`.
-* `Homeomorph.ofIsClosedEmbeddings`: the homeomorphism between two spaces glued from the same two
-  pieces along the same identifications.
+* {forward}`ContinuousMap.glueClosedEmbeddings`: the glued map, with the evaluation lemmas
+  {forward}`ContinuousMap.glueClosedEmbeddings_apply_left` and
+  {forward}`ContinuousMap.glueClosedEmbeddings_apply_right`.
+* {forward}`Homeomorph.ofIsClosedEmbeddings`: the homeomorphism between two spaces glued from the
+  same two pieces along the same identifications.
 
 ## Main results
 
-* `ContinuousMap.ext_of_range_union_range`: continuous maps agreeing along two maps whose ranges
-  cover are equal.
-* `ContinuousMap.eq_glueClosedEmbeddings`: uniqueness of the glued map.
+* {forward}`ContinuousMap.ext_of_range_union_range`: continuous maps agreeing along two maps whose
+  ranges cover are equal.
+* {forward}`ContinuousMap.eq_glueClosedEmbeddings`: uniqueness of the glued map.
 -/
 
 public section
@@ -49,7 +55,7 @@ namespace ContinuousMap
 
 variable {X₁ X₂ Y Z : Type*} [TopologicalSpace Y] {i : X₁ → Y} {j : X₂ → Y}
 
-/-- **Continuous maps agreeing along two maps whose ranges cover are equal.** -/
+/-- *Continuous maps agreeing along two maps whose ranges cover are equal.* -/
 theorem ext_of_range_union_range [TopologicalSpace Z] {f g : C(Y, Z)}
     (hij : range i ∪ range j = univ) (hi : ∀ x, f (i x) = g (i x)) (hj : ∀ p, f (j p) = g (j p)) :
     f = g := by
@@ -59,8 +65,9 @@ theorem ext_of_range_union_range [TopologicalSpace Z] {f g : C(Y, Z)}
 
 variable [TopologicalSpace X₁] [TopologicalSpace X₂]
 
-/-- The function underlying `ContinuousMap.glueClosedEmbeddings`: `a` on the range of `i` and `b`
-on the range of `j`, glued over the cover of `Y` by the two ranges. -/
+/-- The function underlying {forward}`ContinuousMap.glueClosedEmbeddings`: {lean}`a` on the range of
+{lean}`i` and {lean}`b` on the range of {lean}`j`, glued over the cover of {lean}`Y` by the two
+ranges. -/
 private def glueFun {a : X₁ → Z} {b : X₂ → Z} (hi : IsEmbedding i) (hj : IsEmbedding j)
     (hij : range i ∪ range j = univ) (hab : ∀ x p, i x = j p → a x = b p) : Y → Z :=
   liftCover (fun k ↦ cond k (range i) (range j))
@@ -90,9 +97,10 @@ private theorem glueFun_apply_right {a : X₁ → Z} {b : X₂ → Z} (hi : IsEm
 
 variable [TopologicalSpace Z]
 
-/-- **Gluing along two closed embeddings.** Continuous maps `a` and `b` on the sources of closed
-embeddings `i` and `j` whose ranges cover `Y`, agreeing wherever `i x = j p`, glue to a continuous
-map on `Y` (`ContinuousMap.eq_glueClosedEmbeddings`). -/
+/-- *Gluing along two closed embeddings.* Continuous maps {lean}`a` and {lean}`b` on the sources of
+closed embeddings {lean}`i` and {lean}`j` whose ranges cover {lean}`Y`, agreeing wherever
+$`i(x) = j(p)`, glue to a continuous map on {lean}`Y`
+({forward}`ContinuousMap.eq_glueClosedEmbeddings`). -/
 def glueClosedEmbeddings (a : C(X₁, Z)) (b : C(X₂, Z)) (hi : IsClosedEmbedding i)
     (hj : IsClosedEmbedding j) (hij : range i ∪ range j = univ)
     (hab : ∀ x p, i x = j p → a x = b p) : C(Y, Z) where
@@ -110,21 +118,21 @@ def glueClosedEmbeddings (a : C(X₁, Z)) (b : C(X₂, Z)) (hi : IsClosedEmbeddi
 variable (a : C(X₁, Z)) (b : C(X₂, Z)) (hi : IsClosedEmbedding i) (hj : IsClosedEmbedding j)
   (hij : range i ∪ range j = univ) (hab : ∀ x p, i x = j p → a x = b p)
 
-/-- The glued map restricts to `a` along `i`. -/
+/-- The glued map restricts to {lean}`a` along {lean}`i`. -/
 @[simp]
 theorem glueClosedEmbeddings_apply_left (x : X₁) :
     glueClosedEmbeddings a b hi hj hij hab (i x) = a x :=
   glueFun_apply_left hi.isEmbedding hj.isEmbedding hij hab x
 
-/-- The glued map restricts to `b` along `j`. -/
+/-- The glued map restricts to {lean}`b` along {lean}`j`. -/
 @[simp]
 theorem glueClosedEmbeddings_apply_right (p : X₂) :
     glueClosedEmbeddings a b hi hj hij hab (j p) = b p :=
   glueFun_apply_right hi.isEmbedding hj.isEmbedding hij hab p
 
 variable {a b hi hj hij hab} in
-/-- **Uniqueness of the glued map**: a continuous map on `Y` restricting to `a` along `i` and to
-`b` along `j` is `ContinuousMap.glueClosedEmbeddings`. -/
+/-- *Uniqueness of the glued map*: a continuous map on {lean}`Y` restricting to {lean}`a` along
+{lean}`i` and to {lean}`b` along {lean}`j` is {name}`ContinuousMap.glueClosedEmbeddings`. -/
 theorem eq_glueClosedEmbeddings {f : C(Y, Z)} (hfi : ∀ x, f (i x) = a x)
     (hfj : ∀ p, f (j p) = b p) : f = glueClosedEmbeddings a b hi hj hij hab :=
   ext_of_range_union_range hij (by simpa using hfi) (by simpa using hfj)
@@ -136,10 +144,10 @@ namespace Homeomorph
 variable {X₁ X₂ Y Y' : Type*} [TopologicalSpace X₁] [TopologicalSpace X₂] [TopologicalSpace Y]
   [TopologicalSpace Y'] {i : X₁ → Y} {j : X₂ → Y} {i' : X₁ → Y'} {j' : X₂ → Y'}
 
-/-- **Two spaces glued from the same closed pieces along the same identifications are
-homeomorphic.** If closed embeddings `i`, `j` cover `Y`, closed embeddings `i'`, `j'` cover `Y'`,
-and `i x = j p` exactly when `i' x = j' p`, then `Y ≃ₜ Y'`, by a homeomorphism carrying `i` to `i'`
-and `j` to `j'`. -/
+/-- *Two spaces glued from the same closed pieces along the same identifications are homeomorphic.*
+If closed embeddings {lean}`i`, {lean}`j` cover {lean}`Y`, closed embeddings {lean}`i'`, {lean}`j'`
+cover {lean}`Y'`, and $`i(x) = j(p)` exactly when $`i'(x) = j'(p)`, then {lean}`Y ≃ₜ Y'`, by a
+homeomorphism carrying {lean}`i` to {lean}`i'` and {lean}`j` to {lean}`j'`. -/
 def ofIsClosedEmbeddings (hi : IsClosedEmbedding i) (hj : IsClosedEmbedding j)
     (hij : range i ∪ range j = univ) (hi' : IsClosedEmbedding i') (hj' : IsClosedEmbedding j')
     (hij' : range i' ∪ range j' = univ) (h : ∀ x p, i x = j p ↔ i' x = j' p) : Y ≃ₜ Y' :=
@@ -160,27 +168,29 @@ variable (hi : IsClosedEmbedding i) (hj : IsClosedEmbedding j) (hij : range i �
   (hi' : IsClosedEmbedding i') (hj' : IsClosedEmbedding j') (hij' : range i' ∪ range j' = univ)
   (h : ∀ x p, i x = j p ↔ i' x = j' p)
 
-/-- The homeomorphism `Homeomorph.ofIsClosedEmbeddings` carries `i` to `i'`. -/
+/-- The homeomorphism {name}`Homeomorph.ofIsClosedEmbeddings` carries {lean}`i` to {lean}`i'`. -/
 @[simp]
 theorem ofIsClosedEmbeddings_apply_left (x : X₁) :
     ofIsClosedEmbeddings hi hj hij hi' hj' hij' h (i x) = i' x :=
   ContinuousMap.glueClosedEmbeddings_apply_left (Z := Y') ⟨i', hi'.continuous⟩
     ⟨j', hj'.continuous⟩ hi hj hij (fun x p ↦ (h x p).1) x
 
-/-- The homeomorphism `Homeomorph.ofIsClosedEmbeddings` carries `j` to `j'`. -/
+/-- The homeomorphism {name}`Homeomorph.ofIsClosedEmbeddings` carries {lean}`j` to {lean}`j'`. -/
 @[simp]
 theorem ofIsClosedEmbeddings_apply_right (p : X₂) :
     ofIsClosedEmbeddings hi hj hij hi' hj' hij' h (j p) = j' p :=
   ContinuousMap.glueClosedEmbeddings_apply_right (Z := Y') ⟨i', hi'.continuous⟩
     ⟨j', hj'.continuous⟩ hi hj hij (fun x p ↦ (h x p).1) p
 
-/-- The inverse of the homeomorphism `Homeomorph.ofIsClosedEmbeddings` carries `i'` to `i`. -/
+/-- The inverse of the homeomorphism {name}`Homeomorph.ofIsClosedEmbeddings` carries {lean}`i'` to
+{lean}`i`. -/
 @[simp]
 theorem ofIsClosedEmbeddings_symm_apply_left (x : X₁) :
     (ofIsClosedEmbeddings hi hj hij hi' hj' hij' h).symm (i' x) = i x :=
   (Homeomorph.symm_apply_eq _).2 (ofIsClosedEmbeddings_apply_left hi hj hij hi' hj' hij' h x).symm
 
-/-- The inverse of the homeomorphism `Homeomorph.ofIsClosedEmbeddings` carries `j'` to `j`. -/
+/-- The inverse of the homeomorphism {name}`Homeomorph.ofIsClosedEmbeddings` carries {lean}`j'` to
+{lean}`j`. -/
 @[simp]
 theorem ofIsClosedEmbeddings_symm_apply_right (p : X₂) :
     (ofIsClosedEmbeddings hi hj hij hi' hj' hij' h).symm (j' p) = j p :=

@@ -9,28 +9,32 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 public import TauCeti.Analysis.Normed.Module.Ball.Radial.PuncturedBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing a space off a point through a chart ball
 
-Let `e : X → V` be an open partial homeomorphism from a Hausdorff space to a proper real normed
-space, such as a finite-dimensional one, with `e b = 0` at a point `b` of its source, and let the
-closed ball of radius `r` about `0` lie in its target. Then the complement of `b` deforms,
-relative to the points outside the chart ball of radius `r`, into those points
-(`OpenPartialHomeomorph.exists_homotopyRel_compl_singleton`). Inside the chart, read through `e`,
-a point `y ≠ 0` with `‖y‖ < r` moves along its ray by the push `TauCeti.puncturedBallPush r` until
-it reaches the sphere of radius `r`; every other point stays fixed.
+Let $`e : X \to V` be an open partial homeomorphism from a Hausdorff space to a proper real normed
+space, such as a finite-dimensional one, with $`e(b) = 0` at a point $`b` of its source, and let the
+closed ball of radius $`r` about $`0` lie in its target. Then the complement of $`b` deforms,
+relative to the points outside the chart ball of radius $`r`, into those points
+({forward}`OpenPartialHomeomorph.exists_homotopyRel_compl_singleton`). Inside the chart, read
+through $`e`, a point $`y \ne 0` with $`\|y\| < r` moves along its ray by the push
+{name}`TauCeti.puncturedBallPush` of radius $`r` until it reaches the sphere of radius $`r`; every
+other point stays fixed.
 
-Here a point `x` lies outside the chart ball of radius `r` when either it is not in the source of
-`e` or `r ≤ ‖e x‖`. This is the shape of a sublevel set just below a nondegenerate strict maximum
-of a function on a manifold, read through a Morse chart, and of the lower skeleton of a CW complex
-with a single top cell, read through its characteristic map
-(`TauCeti.skeletonDiffCenterHomotopyRel`).
+Here a point $`x` lies outside the chart ball of radius $`r` when either it is not in the source of
+$`e` or $`r \le \|e x\|`. This is the shape of a sublevel set just below a nondegenerate strict
+maximum of a function on a manifold, read through a Morse chart, and of the lower skeleton of a CW
+complex with a single top cell, read through its characteristic map
+({name (scope := "TauCeti.Topology.CWComplex.Classical.Skeleton.Puncture")}`TauCeti.skeletonDiffCenterHomotopyRel`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.1, proof of Theorem 4.8, the deformation retraction of `Dᵏ ∖ {p}` onto `∂Dᵏ`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 4.1,
+  proof of Theorem 4.8, the deformation retraction of $`D^k \setminus \{p\}` onto $`\partial D^k`.
 -/
 
 public section
@@ -42,7 +46,7 @@ namespace OpenPartialHomeomorph
 variable {X V : Type*} [TopologicalSpace X] [NormedAddCommGroup V] [NormedSpace ℝ V]
   (e : OpenPartialHomeomorph X V) {b : X} {r : ℝ}
 
-/-- The radial push read through `e` on its source, and the identity elsewhere. -/
+/-- The radial push read through {lean}`e` on its source, and the identity elsewhere. -/
 private noncomputable def chartPush (r : ℝ) (q : I × X) : X :=
   open Classical in
   if q.2 ∈ e.source then e.symm (TauCeti.puncturedBallPush r q.1 (e q.2)) else q.2
@@ -55,7 +59,7 @@ private lemma chartPush_of_notMem {t : I} {x : X} (hx : x ∉ e.source) :
     chartPush e r (t, x) = x := by
   simp [chartPush, hx]
 
-/-- Outside the chart ball of radius `r`, the push is the identity. -/
+/-- Outside the chart ball of radius {lean}`r`, the push is the identity. -/
 private lemma chartPush_of_le_norm (t : I) {x : X} (hx : x ∈ e.source → r ≤ ‖e x‖) :
     chartPush e r (t, x) = x := by
   by_cases hxs : x ∈ e.source
@@ -73,7 +77,7 @@ private lemma puncturedBallPush_mem_target (hr : closedBall 0 r ⊆ e.target) (t
   · exact hr (mem_closedBall_zero_iff.2 ((TauCeti.norm_puncturedBallPush_le r t _).trans
       (max_le h.le le_rfl)))
 
-/-- Away from the closed chart ball of radius `r`, the push is the identity. -/
+/-- Away from the closed chart ball of radius {lean}`r`, the push is the identity. -/
 private lemma chartPush_of_notMem_image (t : I) {x : X}
     (hx : x ∉ e.symm '' closedBall 0 r) : chartPush e r (t, x) = x := by
   refine chartPush_of_le_norm e t fun hxs ↦ not_lt.1 fun h ↦ hx ⟨e x, ?_, e.left_inv hxs⟩
@@ -83,11 +87,11 @@ variable (hb : b ∈ e.source) (heb : e b = 0)
 include hb heb
 
 omit [NormedSpace ℝ V] in
-/-- A point of the chart other than `b` has nonzero coordinate. -/
+/-- A point of the chart other than {lean}`b` has nonzero coordinate. -/
 private lemma apply_ne_zero {x : X} (hxs : x ∈ e.source) (hx : x ≠ b) : e x ≠ 0 :=
   fun h ↦ hx (e.injOn hxs hb (h.trans heb.symm))
 
-/-- The push keeps points off `b`. -/
+/-- The push keeps points off {lean}`b`. -/
 private lemma chartPush_ne (hr : closedBall 0 r ⊆ e.target) (t : I) {x : X} (hx : x ≠ b) :
     chartPush e r (t, x) ≠ b := by
   by_cases hxs : x ∈ e.source
@@ -97,8 +101,8 @@ private lemma chartPush_ne (hr : closedBall 0 r ⊆ e.target) (t : I) {x : X} (h
     rw [← heb, ← h, e.right_inv (puncturedBallPush_mem_target hr t hxs)]
   · rwa [chartPush_of_notMem e hxs]
 
-/-- At time one, the push takes every point other than `b` outside the chart ball of radius
-`r`. -/
+/-- At time one, the push takes every point other than {lean}`b` outside the chart ball of radius
+{lean}`r`. -/
 private lemma le_norm_chartPush_one (hr : closedBall 0 r ⊆ e.target) {x : X} (hx : x ≠ b)
     (hxs : chartPush e r (1, x) ∈ e.source) : r ≤ ‖e (chartPush e r (1, x))‖ := by
   by_cases hxs' : x ∈ e.source
@@ -109,7 +113,7 @@ private lemma le_norm_chartPush_one (hr : closedBall 0 r ⊆ e.target) {x : X} (
 
 variable [T2Space X] [ProperSpace V]
 
-/-- The push is continuous on the complement of `b`. -/
+/-- The push is continuous on the complement of {lean}`b`. -/
 private lemma continuous_chartPush (hr : closedBall 0 r ⊆ e.target) :
     Continuous fun q : I × ({b}ᶜ : Set X) ↦ chartPush e r (q.1, q.2) := by
   refine continuous_iff_continuousAt.2 fun ⟨t, x⟩ ↦ ?_
@@ -142,14 +146,14 @@ private lemma continuous_chartPush (hr : closedBall 0 r ⊆ e.target) :
       ((hK.isOpen_compl.preimage continuous_subtypeVal).mem_nhds hxK)] with q hq
     exact (chartPush_of_notMem_image q.1 hq.2).symm
 
-/-- **The complement of a point deforms through a chart ball off the point.** Let `e : X → V` be an
+/-- *The complement of a point deforms through a chart ball off the point.* Let $`e : X \to V` be an
 open partial homeomorphism from a Hausdorff space to a proper real normed space, such as a
-finite-dimensional one, with `e b = 0` at a point `b` of its source, and let the closed ball of
-radius `r` about `0` lie in the target of `e`. Then the identity of `X ∖ {b}` is homotopic,
-relative to the points outside the chart ball of radius `r` (those `x` with `r ≤ ‖e x‖` whenever
-`x` lies in the source of `e`), to a map with values outside that chart ball. Inside the chart,
-read through `e`, a point `y ≠ 0` with `‖y‖ < r` moves along its ray by
-`TauCeti.puncturedBallPush r`. -/
+finite-dimensional one, with {lean}`e b = 0` at a point {lean}`b` of its source, and let the closed
+ball of radius {lean}`r` about $`0` lie in the target of {lean}`e`. Then the identity of
+$`X \setminus \{b\}` is homotopic, relative to the points outside the chart ball of radius {lean}`r`
+(those $`x` with $`r \le \|e x\|` whenever $`x` lies in the source of {lean}`e`), to a map with
+values outside that chart ball. Inside the chart, read through {lean}`e`, a point $`y \ne 0` with
+$`\|y\| < r` moves along its ray by {name}`TauCeti.puncturedBallPush` of radius $`r`. -/
 theorem exists_homotopyRel_compl_singleton (hr : closedBall 0 r ⊆ e.target) :
     ∃ (g : C(({b}ᶜ : Set X), ({b}ᶜ : Set X)))
       (_ : (ContinuousMap.id _).HomotopyRel g

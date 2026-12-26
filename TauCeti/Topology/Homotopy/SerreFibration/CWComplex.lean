@@ -9,57 +9,62 @@ public import TauCeti.Topology.CWComplex.Classical.Skeleton.Induction
 public import TauCeti.Topology.Homotopy.Cube.Radius
 public import TauCeti.Topology.Homotopy.Extension.CWComplex
 public import TauCeti.Topology.Homotopy.SerreFibration.RelativeCube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy lifting over CW complexes for Serre fibrations
 
 A Serre fibration is defined by lifting homotopies of disks. This file shows that it then lifts
-homotopies of every CW complex, relative to its base or to any of its skeleta: if `C` is a
-relative CW complex with base `D`, a homotopy `I × C → B` lifts along a Serre fibration
-`p : E → B` to a homotopy `I × C → E` extending any prescribed lift on `{0} × C ∪ I × D`
-(`TauCeti.TopCat.exists_lift_relCWComplex_of_mem_serreFibrations`), and likewise with `I × D`
-replaced by `I × skeletonLT C k`
-(`TauCeti.TopCat.exists_lift_skeletonLT_of_mem_serreFibrations`). In particular a Serre
+homotopies of every CW complex, relative to its base or to any of its skeleta: if $`C` is a relative
+CW complex with base $`D`, a homotopy $`I \times C \to B` lifts along a Serre fibration
+$`p : E \to B` to a homotopy $`I \times C \to E` extending any prescribed lift on
+$`\{0\} \times C \cup I \times D`
+({forward}`TauCeti.TopCat.exists_lift_relCWComplex_of_mem_serreFibrations`), and likewise with
+$`I \times D` replaced by $`I \times \operatorname{skeletonLT}(C, k)`
+({forward}`TauCeti.TopCat.exists_lift_skeletonLT_of_mem_serreFibrations`). In particular a Serre
 fibration has the homotopy lifting property with respect to every CW complex
-(`TauCeti.TopCat.hasHomotopyLiftingProperty_of_mem_serreFibrations`).
+({forward}`TauCeti.TopCat.hasHomotopyLiftingProperty_of_mem_serreFibrations`).
 
 The lift is built one skeleton at a time, exactly as homotopies are extended over a relative CW
 complex in the proof of the homotopy extension property.
 
-* **One cell.** The characteristic maps of Mathlib's classical CW complexes are defined on the
-  closed unit ball of the sup norm on `Fin n → ℝ`, which is the cube `Iⁿ` with its boundary
-  sphere the boundary of the cube (`TauCeti.cubeHomeomorphClosedBall`). So relative lifting for
-  the cube (`TauCeti.TopCat.exists_lift_openBox_of_mem_serreFibrations`) gives relative lifting
-  for the closed ball with a prescribed lift on its bottom and boundary cylinder
-  (`TauCeti.TopCat.exists_lift_closedBall_of_mem_serreFibrations`).
-* **One skeleton.** A lift over `I × skeletonLT C n` is extended over each closed `n`-cell through
-  its characteristic map, and these extensions glue to a lift over `I × skeletonLT C (n + 1)`
-  (`TauCeti.TopCat.exists_lift_skeletonLT_succ_of_mem_serreFibrations`), by the weak topology of
-  the complex (`TauCeti.exists_continuousMap_prod_skeletonLT_succ`).
-* **All skeleta.** The successive lifts restrict to one another, so they glue to a lift over
-  `I × C` (`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`).
+* *One cell.* The characteristic maps of Mathlib's classical CW complexes are defined on the closed
+  unit ball of the sup norm on {forward_lean}`Fin n → ℝ`, which is the cube $`I^n` with its boundary
+  sphere the boundary of the cube ({name}`TauCeti.cubeHomeomorphClosedBall`). So relative lifting
+  for the cube ({name}`TauCeti.TopCat.exists_lift_openBox_of_mem_serreFibrations`) gives relative
+  lifting for the closed ball with a prescribed lift on its bottom and boundary cylinder
+  ({forward}`TauCeti.TopCat.exists_lift_closedBall_of_mem_serreFibrations`).
+* *One skeleton.* A lift over $`I \times \operatorname{skeletonLT}(C, n)` is extended over each
+  closed $`n`-cell through its characteristic map, and these extensions glue to a lift over
+  $`I \times \operatorname{skeletonLT}(C, n + 1)`
+  ({forward}`TauCeti.TopCat.exists_lift_skeletonLT_succ_of_mem_serreFibrations`), by the weak
+  topology of the complex ({name}`TauCeti.exists_continuousMap_prod_skeletonLT_succ`).
+* *All skeleta.* The successive lifts restrict to one another, so they glue to a lift over
+  $`I \times C` ({name}`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`).
 
-No cell set or dimension is assumed finite, and the complex may be empty or have `0`-cells. The
+No cell set or dimension is assumed finite, and the complex may be empty or have $`0`-cells. The
 fibration only has to lift homotopies of disks in its own universe, while the complex can live in
 any universe.
 
 ## Main results
 
-* `TauCeti.TopCat.exists_lift_closedBall_of_mem_serreFibrations`: relative lifting over a closed
-  cell, with a prescribed lift on the bottom and boundary cylinder.
-* `TauCeti.TopCat.exists_lift_skeletonLT_of_mem_serreFibrations`: relative lifting over a
+* {forward}`TauCeti.TopCat.exists_lift_closedBall_of_mem_serreFibrations`: relative lifting over a
+  closed cell, with a prescribed lift on the bottom and boundary cylinder.
+* {forward}`TauCeti.TopCat.exists_lift_skeletonLT_of_mem_serreFibrations`: relative lifting over a
   relative CW complex, with a prescribed lift on the bottom and over a skeleton.
-* `TauCeti.TopCat.exists_lift_relCWComplex_of_mem_serreFibrations`: **a Serre fibration has the
-  relative homotopy lifting property with respect to every relative CW complex.**
-* `TauCeti.TopCat.hasHomotopyLiftingProperty_of_mem_serreFibrations`: a Serre fibration has the
-  homotopy lifting property with respect to every CW complex.
+* {forward}`TauCeti.TopCat.exists_lift_relCWComplex_of_mem_serreFibrations`: *a Serre fibration has
+  the relative homotopy lifting property with respect to every relative CW complex.*
+* {forward}`TauCeti.TopCat.hasHomotopyLiftingProperty_of_mem_serreFibrations`: a Serre fibration has
+  the homotopy lifting property with respect to every CW complex.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.2, Proposition 4.48 (a Serre fibration has the homotopy lifting property with respect
   to all CW pairs).
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I, Section 7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I, Section 7.
 -/
 
 public section
@@ -76,10 +81,11 @@ namespace TopCat
 
 variable {E B : _root_.TopCat.{u}} {p : E ⟶ B}
 
-/-- **Relative lifting over a closed cell.** A Serre fibration lifts a homotopy of the closed unit
-ball of the sup norm on `N → ℝ`, for a finite index type `N`, extending a prescribed lift on the
-bottom `{0} × closedBall 0 1` and on the boundary cylinder `I × sphere 0 1`. This closed ball is
-the domain of the characteristic maps of Mathlib's classical CW complexes. -/
+/-- *Relative lifting over a closed cell.* A Serre fibration lifts a homotopy of the closed unit
+ball of the sup norm on $`N \to \mathbb{R}`, for a finite index type {lean}`N`, extending a
+prescribed lift on the bottom $`\{0\} \times \operatorname{closedBall}(0, 1)` and on the boundary
+cylinder {lean}`I × sphere 0 1`. This closed ball is the domain of the characteristic maps of
+Mathlib's classical CW complexes. -/
 theorem exists_lift_closedBall_of_mem_serreFibrations (hp : serreFibrations p) {N : Type v}
     [Fintype N] (f : C(cylinderExtensionDomain
       (Subtype.val ⁻¹' sphere (0 : N → ℝ) 1 : Set (closedBall (0 : N → ℝ) 1)), E))
@@ -119,21 +125,23 @@ section Cell
 
 variable {n : ℕ}
 
-/-- The characteristic map of an `n`-cell, as a map into the skeleton `skeletonLT C (n + 1)`. -/
+/-- The characteristic map of an {lean}`n`-cell, as a map into the skeleton
+{lean}`skeletonLT C (n + 1)`. -/
 private def cellSkeletonMap (j : cell C n) :
     C(closedBall (0 : Fin n → ℝ) 1, (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X)) :=
   ⟨fun y ↦ ⟨map n j y, map_mem_skeletonLT_succ j (mem_closedBall_zero_iff.1 y.property)⟩,
     (continuous_map_closedBall j).subtype_mk _⟩
 
-/-- The characteristic map of an `n`-cell sends the boundary sphere into the `n`-skeleton. -/
+/-- The characteristic map of an {lean}`n`-cell sends the boundary sphere into the
+{lean}`n`-skeleton. -/
 private lemma cellSkeletonMap_mem_skeletonLT (j : cell C n) {y : closedBall (0 : Fin n → ℝ) 1}
     (hy : (y : Fin n → ℝ) ∈ sphere 0 1) : (cellSkeletonMap j y : X) ∈ (skeletonLT C n : Set X) :=
   cellFrontier_subset_skeletonLT n j ⟨y, hy, rfl⟩
 
-/-- **Lifting over one closed `n`-cell.** Let `k` be a map on the cylinder of the
-`(n + 1)`-skeleton that lifts `H` on the bottom and over the `n`-skeleton. Read through the
-characteristic map of an `n`-cell, `H` lifts over the closed cell to a map agreeing with `k` on the
-bottom and on the boundary cylinder. -/
+/-- *Lifting over one closed {lean}`n`-cell.* Let {lean}`k` be a map on the cylinder of the
+$`(n + 1)`-skeleton that lifts {lean}`H` on the bottom and over the {lean}`n`-skeleton. Read through
+the characteristic map of an {lean}`n`-cell, {lean}`H` lifts over the closed cell to a map agreeing
+with {lean}`k` on the bottom and on the boundary cylinder. -/
 private lemma exists_lift_cellSkeletonMap (hp : serreFibrations p) (j : cell C n)
     (k : C(I × (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X), E))
     (H : C(I × (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X), B))
@@ -162,9 +170,9 @@ private lemma exists_lift_cellSkeletonMap (hp : serreFibrations p) (j : cell C n
 
 end Cell
 
-/-- **Relative lifting over one skeleton.** A Serre fibration lifts a homotopy of
-`skeletonLT C (n + 1)` starting at a prescribed lift and extending a prescribed lift over
-`skeletonLT C n`. -/
+/-- *Relative lifting over one skeleton.* A Serre fibration lifts a homotopy of
+{lean}`skeletonLT C (n + 1)` starting at a prescribed lift and extending a prescribed lift over
+{lean}`skeletonLT C n`. -/
 theorem exists_lift_skeletonLT_succ_of_mem_serreFibrations (hp : serreFibrations p) (n : ℕ)
     (f : C((skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X), E))
     (H : C(I × (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X), B)) (hH : ∀ x, H (0, x) = p (f x))
@@ -216,9 +224,9 @@ variable {k : ℕ} {f : C(C, E)} {H : C(I × C, B)}
   {g : C(I × (Subtype.val ⁻¹' (skeletonLT C k : Set X) : Set C), E)}
 
 variable (k f H g) in
-/-- The solutions of the relative lifting problem `(f, H, g)` on the successive skeleta
-`skeletonLT C (k + j)`, each obtained from the previous one by
-`TauCeti.TopCat.exists_lift_skeletonLT_succ_of_mem_serreFibrations`. -/
+/-- The solutions of the relative lifting problem $`(f, H, g)` on the successive skeleta
+{lean}`skeletonLT C (k + j)`, each obtained from the previous one by
+{name}`TauCeti.TopCat.exists_lift_skeletonLT_succ_of_mem_serreFibrations`. -/
 private def liftSeq (hp : serreFibrations p) (hH : ∀ x, H (0, x) = p (f x))
     (hg : ∀ t a, p (g (t, a)) = H (t, a)) (hgf : ∀ a, g (0, a) = f a) : (j : ℕ) →
     {G : C(I × (skeletonLT C ((k + j : ℕ) : ℕ∞) : Set X), E) //
@@ -251,9 +259,9 @@ private lemma liftSeq_succ_apply {hp : serreFibrations p} {hH : ∀ x, H (0, x) 
 
 end Glue
 
-/-- **Relative lifting over a relative CW complex, relative to a skeleton.** A Serre fibration
-lifts a homotopy of a relative CW complex `C` starting at a prescribed lift and extending a
-prescribed lift over the skeleton `skeletonLT C k`. -/
+/-- *Relative lifting over a relative CW complex, relative to a skeleton.* A Serre fibration
+lifts a homotopy of a relative CW complex {lean}`C` starting at a prescribed lift and extending a
+prescribed lift over the skeleton {lean}`skeletonLT C k`. -/
 theorem exists_lift_skeletonLT_of_mem_serreFibrations (hp : serreFibrations p) (k : ℕ)
     (f : C(C, E)) (H : C(I × C, B)) (hH : ∀ x, H (0, x) = p (f x))
     (g : C(I × (Subtype.val ⁻¹' (skeletonLT C k : Set X) : Set C), E))
@@ -270,10 +278,11 @@ theorem exists_lift_skeletonLT_of_mem_serreFibrations (hp : serreFibrations p) (
   · obtain ⟨j, hj⟩ := exists_mem_skeletonLT_add k x.property
     exact (hG j 0 x hj).trans ((liftSeq k f H g hp hH hg hgf j).property.2 _)
 
-/-- **A Serre fibration has the relative homotopy lifting property with respect to every relative
-CW complex.** If `C` is a relative CW complex with base `D`, a homotopy `H : I × C → B` lifts along
-a Serre fibration `p` to a homotopy `G : I × C → E` with prescribed initial lift `f` and
-prescribed lift `g` over `I × D`, provided `f` and `g` agree at time `0`. -/
+/-- *A Serre fibration has the relative homotopy lifting property with respect to every relative CW
+complex.* If {lean}`C` is a relative CW complex with base {lean}`D`, a homotopy
+$`H : I \times C \to B` lifts along a Serre fibration {lean}`p` to a homotopy
+$`G : I \times C \to E` with prescribed initial lift {lean}`f` and prescribed lift {lean}`g` over
+$`I \times D`, provided {lean}`f` and {lean}`g` agree at time $`0`. -/
 theorem exists_lift_relCWComplex_of_mem_serreFibrations (hp : serreFibrations p) (f : C(C, E))
     (H : C(I × C, B)) (hH : ∀ x, H (0, x) = p (f x)) (g : C(I × (Subtype.val ⁻¹' D : Set C), E))
     (hg : ∀ t a, p (g (t, a)) = H (t, a)) (hgf : ∀ a, g (0, a) = f a) :
@@ -287,7 +296,7 @@ theorem exists_lift_relCWComplex_of_mem_serreFibrations (hp : serreFibrations p)
     fun a ↦ hgf _
   exact ⟨G, hGH, hGf, fun t a ↦ hGg t ⟨a, (hD _).2 a.property⟩⟩
 
-/-- **A Serre fibration has the homotopy lifting property with respect to every CW complex.** -/
+/-- *A Serre fibration has the homotopy lifting property with respect to every CW complex.* -/
 theorem hasHomotopyLiftingProperty_of_mem_serreFibrations (hp : serreFibrations p)
     [CWComplex C] : HasHomotopyLiftingProperty p C := by
   intro f H hH

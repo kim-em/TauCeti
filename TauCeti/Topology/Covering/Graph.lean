@@ -6,25 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Covering.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evenly covered points from continuous labellings of the fibres
 
-Let `P : B → X → Prop` be a relation and consider the projection `(b, x) ↦ b` from the subtype
-`{q : B × X // P q.1 q.2}` to `B`. Suppose that over an open set `U` of `B` its fibres are labelled
-continuously: there are maps `σ i : B → X`, indexed by a finite discrete type `ι` and continuous on
-`U`, which are pairwise distinct at every `b ∈ U` and whose values at `b` are exactly the `x` with
-`P b x`. Then over `U` the subtype is the disjoint union of the graphs of the `σ i`, and the
-projection is evenly covered, with fibre `ι`, at every point of `U`
-(`IsEvenlyCovered.subtype_fst_of_continuousOn`).
+Let {forward_lean}`(P : B → X → Prop)` be a relation and consider the projection $`(b, x) \mapsto b`
+from the subtype {forward_lean}`{q : B × X // (P : B → X → Prop) q.1 q.2}` to $`B`. Suppose that
+over an open set $`U` of $`B` its fibres are labelled continuously: there are maps
+$`\sigma i : B \to X`, indexed by a finite discrete type $`\iota` and continuous on $`U`, which are
+pairwise distinct at every $`b \in U` and whose values at $`b` are exactly the $`x` with $`P(b, x)`.
+Then over $`U` the subtype is the disjoint union of the graphs of the $`\sigma i`, and the
+projection is evenly covered, with fibre $`\iota`, at every point of $`U`
+({forward}`IsEvenlyCovered.subtype_fst_of_continuousOn`).
 
-The label of a point `(b, x)` over `U` is the unique `i` with `σ i b = x`. It is locally constant,
-because the `σ i` are continuous and pairwise distinct and `X` is Hausdorff, so the projection
-together with the label is a homeomorphism from the part of the subtype over `U` onto `U × ι`.
+The label of a point $`(b, x)` over $`U` is the unique $`i` with $`\sigma i b = x`. It is locally
+constant, because the $`\sigma i` are continuous and pairwise distinct and $`X` is Hausdorff, so the
+projection together with the label is a homeomorphism from the part of the subtype over $`U` onto
+$`U \times \iota`.
 
 This is how the roots of a family of separable polynomials
-(`TauCeti.Polynomial.isEvenlyCovered_fst_isRoot`) and the points of a family of unordered tuples
-without repeated points (`Sym.isEvenlyCovered_fst_mem`) form covering spaces.
+({name (scope := "TauCeti.Analysis.Polynomial.SimpleRoots.Covering")}`TauCeti.Polynomial.isEvenlyCovered_fst_isRoot`)
+and the points of a family of unordered tuples without repeated points
+({name (scope := "TauCeti.Topology.Sym.Incidence")}`Sym.isEvenlyCovered_fst_mem`) form covering
+spaces.
 -/
 
 public section
@@ -34,10 +41,11 @@ open Set
 variable {B X ι : Type*} [TopologicalSpace B] [TopologicalSpace X] [T2Space X]
   [TopologicalSpace ι] [DiscreteTopology ι] [Finite ι]
 
-/-- **Continuous labellings of the fibres give an evenly covered point.** If, over an open set `U`
-containing `b₀`, the `x` with `P b x` are exactly the values `σ i b` of maps `σ i` continuous on `U`
-and pairwise distinct at every `b ∈ U`, then the projection `(b, x) ↦ b` from the pairs with
-`P b x` is evenly covered at `b₀`, with fibre the finite discrete index type `ι`. -/
+/-- *Continuous labellings of the fibres give an evenly covered point.* If, over an open set
+{lean}`U` containing {lean}`b₀`, the $`x` with $`P(b, x)` are exactly the values $`\sigma i b` of
+maps $`\sigma i` continuous on {lean}`U` and pairwise distinct at every $`b \in U`, then the
+projection $`(b, x) \mapsto b` from the pairs with $`P(b, x)` is evenly covered at {lean}`b₀`, with
+fibre the finite discrete index type {lean}`ι`. -/
 theorem IsEvenlyCovered.subtype_fst_of_continuousOn {P : B → X → Prop} {U : Set B}
     (hU : IsOpen U) {b₀ : B} (hb₀ : b₀ ∈ U) {σ : ι → B → X} (hσc : ∀ i, ContinuousOn (σ i) U)
     (hσ : ∀ b ∈ U, Function.Injective (fun i => σ i b) ∧ ∀ x, P b x ↔ ∃ i, σ i b = x) :

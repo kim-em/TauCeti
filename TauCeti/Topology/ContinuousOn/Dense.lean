@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso true
+
 /-!
 # Extending local identities from locally dense sets
 
-Two maps into a Hausdorff space that agree near a point `x` within a set `s` whose closure is a
-neighbourhood of `x`, and that are continuous within `s` at every point near `x`, agree on a full
-neighbourhood of `x`. This is a germ-level analogue of `Set.EqOn.of_subset_closure`. For
+Two maps into a Hausdorff space that agree near a point $`x` within a set $`s` whose closure is a
+neighbourhood of $`x`, and that are continuous within $`s` at every point near $`x`, agree on a full
+neighbourhood of $`x`. This is a germ-level analogue of {name}`Set.EqOn.of_subset_closure`. For
 example, it extends identities across a coordinate hyperplane whose complement is dense.
 -/
 
@@ -20,9 +22,9 @@ public section
 
 open Topology
 
-/-- Maps into a Hausdorff space that agree near `x` within a set `s` whose closure is a
-neighbourhood of `x`, and that are continuous within `s` at every point near `x`, agree on a full
-neighbourhood of `x`. -/
+/-- Maps into a Hausdorff space that agree near {lean}`x` within a set {lean}`s` whose closure is a
+neighbourhood of {lean}`x`, and that are continuous within {lean}`s` at every point near {lean}`x`,
+agree on a full neighbourhood of {lean}`x`. -/
 theorem Filter.EventuallyEq.eventuallyEq_nhds_of_closure_mem_nhds {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y] {s : Set X} {x : X} {f g : X → Y}
     (hfg : f =ᶠ[𝓝[s] x] g) (hs : closure s ∈ 𝓝 x)

@@ -7,45 +7,54 @@ module
 
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
 import TauCeti.Data.Set.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero of functions vanishing at infinity along open embeddings
 
-Given an open embedding `e : X → Y` into an `R₁` space `Y`, every continuous function vanishing at
-infinity `f : C₀(X, R)` extends by `0` outside `Set.range e` to a continuous function vanishing at
-infinity `ZeroAtInftyContinuousMap.extendZero he f : C₀(Y, R)`. In the opposite direction, for any
-inducing map `e : X → Y` (with no separation or injectivity assumption), restricting a function
-`g : C₀(Y, R)` that vanishes outside `Set.range e` along `e` produces a function
-`ZeroAtInftyContinuousMap.restrictOfZeroOnComplRange he g hg : C₀(X, R)`.
+Given an open embedding $`e : X \to Y` into an $`R_1` space $`Y`, every continuous function
+vanishing at infinity $`f : C_0(X, R)` extends by $`0` outside {forward_lean}`Set.range e` to a
+continuous function vanishing at infinity $`\operatorname{extendZero}(he, f) : C_0(Y, R)` (see
+{forward}`ZeroAtInftyContinuousMap.extendZero`). In the opposite direction, for any inducing map
+$`e : X \to Y` (with no separation or injectivity assumption), restricting a
+function $`g : C_0(Y, R)` that vanishes outside {forward_lean}`Set.range e` along $`e` produces a
+function $`\operatorname{restrictOfZeroOnComplRange}(he, g, hg) : C_0(X, R)` (see
+{forward}`ZeroAtInftyContinuousMap.restrictOfZeroOnComplRange`).
 
-For an open embedding into an `R₁` space, together these operations give a bijection between
-`C₀(X, R)` and the subset `{g : C₀(Y, R) | ∀ y ∉ Set.range e, g y = 0}` of functions vanishing
-outside `Set.range e`; when `R` is a pointed pseudometric space, this identification is an isometry
-(and preserves the supremum norm when `R` is a seminormed additive commutative group). For instance,
-the open embeddings `(0, 1) ↪ (0, 1] ↪ [0, 1]` let one view `C₀((0, 1), A)` and `C₀((0, 1], A)` as
-the functions in `C₀((0, 1], A)` and `C([0, 1], A)` that vanish at the omitted endpoints, as used
-for cones and suspensions of C⋆-algebras.
+For an open embedding into an $`R_1` space, together these operations give a bijection between
+$`C_0(X, R)` and the subset
+$`\{g : C_0(Y, R) \mid \forall y \notin \operatorname{range}(e),\ g(y) = 0\}` of functions
+vanishing outside {forward_lean}`Set.range e`; when $`R` is a pointed pseudometric space, this
+identification is an isometry (and preserves the supremum norm when $`R` is a seminormed additive
+commutative group). For instance, the open embeddings
+$`(0, 1) \hookrightarrow (0, 1] \hookrightarrow [0, 1]` let one view
+$`C_0((0, 1), A)` and $`C_0((0, 1], A)` as the functions in $`C_0((0, 1], A)` and $`C([0, 1], A)`
+that vanish at the omitted endpoints, as used for cones and suspensions of C⋆-algebras.
 
 ## Main declarations
 
-* `ZeroAtInftyContinuousMap.extendZero`, `ZeroAtInftyContinuousMap.extendZero_id`, and
-  `ZeroAtInftyContinuousMap.extendZero_comp`: extend `f : C₀(X, R)` by `0` outside the range
-  of an open embedding `e : X → Y` into an `R₁` space `Y`, compatibly with identity and
-  composition.
-* `ZeroAtInftyContinuousMap.isometry_extendZero` and `ZeroAtInftyContinuousMap.norm_extendZero`:
-  extension by zero is an isometry for pointed pseudometric codomains and preserves the supremum
-  norm for seminormed additive commutative group codomains.
-* `ZeroAtInftyContinuousMap.extendZeroₗᵢ`: extension by zero along an open embedding
+* {forward}`ZeroAtInftyContinuousMap.extendZero`, {forward}`ZeroAtInftyContinuousMap.extendZero_id`,
+  and {forward}`ZeroAtInftyContinuousMap.extendZero_comp`: extend $`f : C_0(X, R)` by $`0` outside
+  the range of an open embedding $`e : X \to Y` into an $`R_1` space $`Y`, compatibly with identity
+  and composition.
+* {forward}`ZeroAtInftyContinuousMap.isometry_extendZero` and
+  {forward}`ZeroAtInftyContinuousMap.norm_extendZero`: extension by zero is an isometry for pointed
+  pseudometric codomains and preserves the supremum norm for seminormed additive commutative group
+  codomains.
+* {forward}`ZeroAtInftyContinuousMap.extendZeroₗᵢ`: extension by zero along an open embedding
   as a linear isometry.
-* `ZeroAtInftyContinuousMap.restrictOfZeroOnComplRange`,
-  `ZeroAtInftyContinuousMap.isometry_restrictOfZeroOnComplRange`,
-  `ZeroAtInftyContinuousMap.continuous_restrictOfZeroOnComplRange`, and
-  `ZeroAtInftyContinuousMap.norm_restrictOfZeroOnComplRange`: restrict `g : C₀(Y, R)` vanishing
-  outside `Set.range e` along an inducing map `e : X → Y` to `C₀(X, R)`, isometrically (and
-  continuously in families) for pointed pseudometric codomains and norm-preservingly for seminormed
-  additive commutative group codomains.
-* `ZeroAtInftyContinuousMap.range_extendZero`: the range of `extendZero he` is
-  `{g : C₀(Y, R) | ∀ y ∉ Set.range e, g y = 0}`.
+* {forward}`ZeroAtInftyContinuousMap.restrictOfZeroOnComplRange`,
+  {forward}`ZeroAtInftyContinuousMap.isometry_restrictOfZeroOnComplRange`,
+  {forward}`ZeroAtInftyContinuousMap.continuous_restrictOfZeroOnComplRange`, and
+  {forward}`ZeroAtInftyContinuousMap.norm_restrictOfZeroOnComplRange`: restrict $`g : C_0(Y, R)`
+  vanishing outside {forward_lean}`Set.range e` along an inducing map $`e : X \to Y` to
+  $`C_0(X, R)`, isometrically (and continuously in families) for pointed pseudometric codomains and
+  norm-preservingly for seminormed additive commutative group codomains.
+* {forward}`ZeroAtInftyContinuousMap.range_extendZero`: the range of
+  $`\operatorname{extendZero}(he)` is
+  $`\{g : C_0(Y, R) \mid \forall y \notin \operatorname{range}(e),\ g(y) = 0\}`.
 -/
 
 public section
@@ -57,8 +66,8 @@ namespace ZeroAtInftyContinuousMap
 
 section Ext
 
-/-- Two functions in `C₀(Y, R)` agreeing at every `e x` and vanishing outside `Set.range e` are
-equal. -/
+/-- Two functions in $`C_0(Y, R)` agreeing at every $`e(x)` and vanishing outside
+{lean}`Set.range e` are equal. -/
 theorem eq_of_apply_eq_of_zero_on_compl_range {X : Sort*} {Y R : Type*} [TopologicalSpace Y]
     [TopologicalSpace R] [Zero R] (e : X → Y) {g₁ g₂ : C₀(Y, R)}
     (h₁ : ∀ x, g₁ (e x) = g₂ (e x)) (h₂ : ∀ y ∉ range e, g₁ y = 0)
@@ -76,8 +85,8 @@ section Extend
 
 variable [R1Space Y] [Zero R] {e : X → Y}
 
-/-- Extend `f : C₀(X, R)` by `0` outside `Set.range e` along an open embedding `e : X → Y` into an
-`R₁` space `Y`. -/
+/-- Extend $`f : C_0(X, R)` by $`0` outside {lean}`Set.range e` along an open embedding
+$`e : X \to Y` into an $`R_1` space {lean}`Y`. -/
 noncomputable def extendZero (he : IsOpenEmbedding e) (f : C₀(X, R)) : C₀(Y, R) where
   toFun := Function.extend e f (0 : Y → R)
   continuous_toFun := continuous_iff_continuousAt.mpr fun y => by
@@ -110,13 +119,14 @@ theorem coe_extendZero (he : IsOpenEmbedding e) (f : C₀(X, R)) :
 @[simp] theorem extendZero_apply_of_notMem_range (he : IsOpenEmbedding e) (f : C₀(X, R)) {y : Y}
     (hy : y ∉ range e) : extendZero he f y = 0 := Function.extend_apply' f (0 : Y → R) y hy
 
-/-- Extending by zero along the identity open embedding `id` is the identity on `C₀(X, R)`. -/
+/-- Extending by zero along the identity open embedding {name}`id` is the identity on $`C_0(X, R)`.
+-/
 @[simp] theorem extendZero_id [R1Space X] (f : C₀(X, R)) :
     extendZero (Topology.IsOpenEmbedding.id (X := X)) f = f :=
   DFunLike.coe_injective (Function.extend_id f _)
 
-/-- Extending by zero along a composite open embedding `e₂ ∘ e₁` agrees with successive zero
-extensions along `e₁` and `e₂`. -/
+/-- Extending by zero along a composite open embedding $`e_2 \circ e_1` agrees with successive zero
+extensions along {lean}`e₁` and {lean}`e₂`. -/
 theorem extendZero_comp {Z : Type*} [TopologicalSpace Z] [R1Space Z] {e₁ : X → Y} {e₂ : Y → Z}
     (he₂ : IsOpenEmbedding e₂) (he₁ : IsOpenEmbedding e₁) (f : C₀(X, R)) :
     extendZero (he₂.comp he₁) f = extendZero he₂ (extendZero he₁ f) :=
@@ -143,8 +153,8 @@ section Restrict
 
 variable [Zero R] {e : X → Y}
 
-/-- Restrict `g : C₀(Y, R)` vanishing outside `Set.range e` along an inducing map `e : X → Y` to
-`C₀(X, R)`. -/
+/-- Restrict $`g : C_0(Y, R)` vanishing outside {lean}`Set.range e` along an inducing map
+$`e : X \to Y` to $`C_0(X, R)`. -/
 def restrictOfZeroOnComplRange (he : IsInducing e) (g : C₀(Y, R))
     (hg : ∀ y ∉ range e, g y = 0) : C₀(X, R) where
   toFun x := g (e x)
@@ -179,9 +189,9 @@ theorem restrictOfZeroOnComplRange_extendZero [R1Space Y] (he : IsOpenEmbedding 
   eq_of_apply_eq_of_zero_on_compl_range e (fun _ => by simp)
     (fun _ => extendZero_apply_of_notMem_range he _) hg
 
-/-- Along an open embedding `e : X → Y` into an `R₁` space, the range of `extendZero he` is
-the set of functions in `C₀(Y, R)` vanishing outside `Set.range e` (whose inverses are given by
-restriction along `he.isInducing`). -/
+/-- Along an open embedding $`e : X \to Y` into an $`R_1` space, the range of
+$`\operatorname{extendZero}(he)` is the set of functions in $`C_0(Y, R)` vanishing outside
+{lean}`Set.range e` (whose inverses are given by restriction along {lean}`he.isInducing`). -/
 theorem range_extendZero [R1Space Y] (he : IsOpenEmbedding e) :
     range (extendZero (R := R) he) = {g : C₀(Y, R) | ∀ y ∉ range e, g y = 0} :=
   Set.ext fun g => ⟨fun ⟨f, hf⟩ _ hy => hf ▸ extendZero_apply_of_notMem_range he f hy,
@@ -287,8 +297,8 @@ variable {X Y β : Type*} [TopologicalSpace X] [TopologicalSpace Y] [PseudoMetri
     (hg : ∀ y ∉ range e, g y = 0) :
     (restrictOfZeroOnComplRange he g hg).toBCF = g.toBCF.compContinuous ⟨e, he.continuous⟩ := (rfl)
 
-/-- Restricting two functions in `C₀(Y, β)` vanishing outside `Set.range e` along an inducing map
-`e` does not increase the supremum distance. -/
+/-- Restricting two functions in $`C_0(Y, \beta)` vanishing outside {lean}`Set.range e` along an
+inducing map {lean}`e` does not increase the supremum distance. -/
 theorem dist_restrictOfZeroOnComplRange_le (he : IsInducing e) (g₁ g₂ : C₀(Y, β))
     (hg₁ : ∀ y ∉ range e, g₁ y = 0) (hg₂ : ∀ y ∉ range e, g₂ y = 0) :
     dist (restrictOfZeroOnComplRange he g₁ hg₁) (restrictOfZeroOnComplRange he g₂ hg₂) ≤
@@ -298,8 +308,8 @@ theorem dist_restrictOfZeroOnComplRange_le (he : IsInducing e) (g₁ g₂ : C₀
   simpa using (BoundedContinuousFunction.lipschitz_compContinuous ⟨e, he.continuous⟩).dist_le_mul
     g₁.toBCF g₂.toBCF
 
-/-- The values of two functions in `C₀(Y, β)` vanishing outside `Set.range e` at a point `e x` are
-at most the supremum distance of their restrictions along `e` apart. -/
+/-- The values of two functions in $`C_0(Y, \beta)` vanishing outside {lean}`Set.range e` at a point
+{lean}`e x` are at most the supremum distance of their restrictions along {lean}`e` apart. -/
 theorem dist_apply_le_dist_restrictOfZeroOnComplRange (he : IsInducing e) (g₁ g₂ : C₀(Y, β))
     (hg₁ : ∀ y ∉ range e, g₁ y = 0) (hg₂ : ∀ y ∉ range e, g₂ y = 0) (x : X) :
     dist (g₁ (e x)) (g₂ (e x)) ≤
@@ -310,8 +320,9 @@ theorem dist_apply_le_dist_restrictOfZeroOnComplRange (he : IsInducing e) (g₁ 
       (f := (restrictOfZeroOnComplRange he g₁ hg₁).toBCF)
       (g := (restrictOfZeroOnComplRange he g₂ hg₂).toBCF) x
 
-/-- Restriction along an inducing map `e : X → Y` on the subtype of functions in `C₀(Y, β)`
-vanishing outside `Set.range e` preserves the supremum distance and is therefore an isometry. -/
+/-- Restriction along an inducing map $`e : X \to Y` on the subtype of functions in $`C_0(Y, \beta)`
+vanishing outside {lean}`Set.range e` preserves the supremum distance and is therefore an isometry.
+-/
 theorem isometry_restrictOfZeroOnComplRange (he : IsInducing e) :
     Isometry (fun g : {g : C₀(Y, β) | ∀ y ∉ range e, g y = 0} =>
       restrictOfZeroOnComplRange he g.val g.property) :=
@@ -325,8 +336,8 @@ theorem isometry_restrictOfZeroOnComplRange (he : IsInducing e) :
         exact dist_apply_le_dist_restrictOfZeroOnComplRange he _ _ g₁.property g₂.property x
       · simp [g₁.property y hy, g₂.property y hy, dist_nonneg])
 
-/-- Extension by zero along an open embedding `e : X → Y` into an `R₁` space preserves the sup
-distance and is therefore an isometry `C₀(X, β) → C₀(Y, β)`. -/
+/-- Extension by zero along an open embedding $`e : X \to Y` into an $`R_1` space preserves the sup
+distance and is therefore an isometry $`C_0(X, \beta) \to C_0(Y, \beta)`. -/
 theorem isometry_extendZero [R1Space Y] (he : IsOpenEmbedding e) :
     Isometry (extendZero (R := β) he) :=
   Isometry.of_dist_eq fun f g => by
@@ -335,8 +346,8 @@ theorem isometry_extendZero [R1Space Y] (he : IsOpenEmbedding e) :
       ⟨extendZero he g, fun _ => extendZero_apply_of_notMem_range he g⟩
     simpa only [restrictOfZeroOnComplRange_extendZero, Subtype.dist_eq] using h.symm
 
-/-- A continuous family `G : ι → C₀(Y, β)` vanishing outside `Set.range e` restricts continuously
-to `C₀(X, β)` along an inducing map `e : X → Y`. -/
+/-- A continuous family $`G : \iota \to C_0(Y, \beta)` vanishing outside {lean}`Set.range e`
+restricts continuously to $`C_0(X, \beta)` along an inducing map $`e : X \to Y`. -/
 theorem continuous_restrictOfZeroOnComplRange {ι : Type*} [TopologicalSpace ι] (he : IsInducing e)
     {G : ι → C₀(Y, β)} (hG_cont : Continuous G) (hG : ∀ i y, y ∉ range e → G i y = 0) :
     Continuous fun i => restrictOfZeroOnComplRange he (G i) (hG i) :=
@@ -349,15 +360,15 @@ section Normed
 variable {X Y E : Type*} [TopologicalSpace X] [TopologicalSpace Y] [SeminormedAddCommGroup E]
   {e : X → Y}
 
-/-- Extension by zero along an open embedding `e : X → Y` into an `R₁` space preserves the
+/-- Extension by zero along an open embedding $`e : X \to Y` into an $`R_1` space preserves the
 supremum norm. -/
 @[simp] theorem norm_extendZero [R1Space Y] (he : IsOpenEmbedding e) (f : C₀(X, E)) :
     ‖extendZero he f‖ = ‖f‖ :=
   (isometry_extendZero he).norm_map_of_map_zero (extendZero_zero he) f
 
-/-- Restriction along an inducing map `e : X → Y` of a function `g : C₀(Y, E)` vanishing outside
-`Set.range e` preserves the supremum norm (without requiring `e` to be injective or open, or `Y`
-to be `R₁`). -/
+/-- Restriction along an inducing map $`e : X \to Y` of a function $`g : C_0(Y, E)` vanishing
+outside {lean}`Set.range e` preserves the supremum norm (without requiring {lean}`e` to be injective
+or open, or {lean}`Y` to be $`R_1`). -/
 @[simp]
 theorem norm_restrictOfZeroOnComplRange (he : IsInducing e) (g : C₀(Y, E))
     (hg : ∀ y ∉ range e, g y = 0) :
@@ -381,7 +392,7 @@ noncomputable def extendZeroₗᵢ (he : IsOpenEmbedding e) : C₀(X, E) →ₗ�
   map_smul' := extendZero_smul he
   norm_map' := norm_extendZero he
 
-/-- The linear isometry for extension by zero agrees with `extendZero`. -/
+/-- The linear isometry for extension by zero agrees with {name}`extendZero`. -/
 @[simp] theorem extendZeroₗᵢ_apply (he : IsOpenEmbedding e) (f : C₀(X, E)) :
     extendZeroₗᵢ 𝕜 he f = extendZero he f := (rfl)
 

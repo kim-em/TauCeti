@@ -7,23 +7,24 @@ module
 
 public import TauCeti.Analysis.Normed.Module.Bases.Orthonormal
 
+set_option doc.verso true
+
 /-!
 # Cardinality invariance of nonarchimedean model spaces
 
-Over an ultrametric normed ring satisfying the strong rank condition,
-a continuous linear map with dense range from `C₀(I, R)` to `C₀(J, R)` implies
-`#J ≤ #I`. Consequently continuously linearly equivalent model spaces have
-equally many coordinates. The indices may be empty, finite, or infinite and
-may lie in different universes. Neither completeness nor a discrete value group
-is required.
+Over an ultrametric normed ring satisfying the strong rank condition, a continuous linear map with
+dense range from $`C_0(I, R)` to $`C_0(J, R)` implies {forward_lean}`Cardinal.mk J ≤ Cardinal.mk I`.
+Consequently continuously linearly equivalent model spaces have equally many coordinates. The
+indices may be empty, finite, or infinite and may lie in different universes. Neither completeness
+nor a discrete value group is required.
 
 These are special cases of the cardinality bounds for dense spanning families
-and orthonormal families in `TauCeti.Analysis.Normed.Module.Bases.Orthonormal`.
+and orthonormal families in {module}`TauCeti.Analysis.Normed.Module.Bases.Orthonormal`.
 The general results also apply to incomplete ultrametric modules.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
   Publ. Math. IHÉS 12 (1962), 69–85, §1.
 -/
 

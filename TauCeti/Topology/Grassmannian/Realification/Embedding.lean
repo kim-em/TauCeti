@@ -9,6 +9,8 @@ public import TauCeti.Topology.Grassmannian.Realification.Basic
 import TauCeti.Topology.Grassmannian.Orthonormal
 import TauCeti.Topology.Grassmannian.Plucker
 
+set_option doc.verso true
+
 /-!
 # The closed embedding of complex Grassmannians into real Grassmannians
 

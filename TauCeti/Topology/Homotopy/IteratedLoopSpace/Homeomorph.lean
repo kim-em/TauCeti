@@ -7,23 +7,36 @@ module
 
 public import TauCeti.Topology.Homotopy.GenLoop.Loop
 public import TauCeti.Topology.Homotopy.IteratedLoopSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated loop spaces as spaces of cube loops
 
-The `k`-fold iterated loop space `Ω^[k] X` of a based space, built from nested paths, is
-homeomorphic to Mathlib's space `Ω^ (Fin k) X x` of continuous maps `I^k → X` sending the boundary
-of the cube to the basepoint, by currying the cube directions one at a time. The homeomorphism
-carries the basepoint (the constant iterated loop) to the constant cube loop.
+The $`k`-fold iterated loop space $`\Omega^k X` of a based space, built from nested paths, is
+homeomorphic to Mathlib's space $`\Omega^{\operatorname{Fin}(k)}(X, x)` of continuous maps
+$`I^k \to X` sending the boundary of the cube to the basepoint, by currying the cube directions one
+at a time. The homeomorphism carries the basepoint (the constant iterated loop) to the constant cube
+loop.
 
 ## Main declarations
 
-* `TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph`:
-  `Ω^[k] X ≃ₜ Ω^ (Fin k) X x`, with `iteratedLoopSpaceHomeomorph_zero` and
-  `iteratedLoopSpaceHomeomorph_succ` its defining equations, and
-  `iteratedLoopSpaceHomeomorph_map` its naturality in `X`,
-  `iteratedLoopSpaceHomeomorph_zero_apply` and `iteratedLoopSpaceHomeomorph_succ_apply` its
-  values, and `iteratedLoopSpaceHomeomorph_one_apply` and `iteratedLoopSpaceHomeomorph_two_apply`
+* {forward}`TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph`: a homeomorphism
+  $`\Omega^k X \simeq_{t} \Omega^{\operatorname{Fin}(k)}(X, x)`, with
+  {forward (full := TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph_zero)}`iteratedLoopSpaceHomeomorph_zero`
+  and
+  {forward (full := TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph_succ)}`iteratedLoopSpaceHomeomorph_succ`
+  its defining equations, and
+  {forward (full := TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph_map)}`iteratedLoopSpaceHomeomorph_map`
+  its naturality in $`X`,
+  {forward (full := TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph_zero_apply)}`iteratedLoopSpaceHomeomorph_zero_apply`
+  and
+  {forward (full := TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph_succ_apply)}`iteratedLoopSpaceHomeomorph_succ_apply`
+  its values, and
+  {forward (full := TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph_one_apply)}`iteratedLoopSpaceHomeomorph_one_apply`
+  and
+  {forward (full := TauCeti.BasedTopologicalSpace.iteratedLoopSpaceHomeomorph_two_apply)}`iteratedLoopSpaceHomeomorph_two_apply`
   its values on loops and double loops.
 -/
 
@@ -41,9 +54,9 @@ namespace BasedTopologicalSpace
 -- `Ω^[0] X` is `X`, and `Ω^[k + 1] X` is `Ω^[k] (Ω X)` (the iterate recurses on its argument),
 -- whose carrier is `Path _ _` based at `Path.refl _`, the source of
 -- `GenLoop.genLoopLoopHomeomorph`.
-/-- The `k`-fold iterated loop space of a based space is homeomorphic to the space of
-generalized loops `Ω^ (Fin k) X x`: maps `I^k → X` sending the boundary of the cube to the
-basepoint. -/
+/-- The {lean}`k`-fold iterated loop space of a based space is homeomorphic to the space of
+generalized loops $`\Omega^{\operatorname{Fin}(k)}(X, x)`: maps $`I^k \to X` sending the boundary of
+the cube to the basepoint. -/
 noncomputable def iteratedLoopSpaceHomeomorph :
     (k : ℕ) → (X : BasedTopologicalSpace.{u}) →
       (X.iteratedLoopSpace k).carrier ≃ₜ GenLoop (Fin k) X.carrier X.basepoint
@@ -58,8 +71,8 @@ theorem iteratedLoopSpaceHomeomorph_zero (X : BasedTopologicalSpace.{u}) :
     iteratedLoopSpaceHomeomorph 0 X = (genLoopHomeoOfIsEmpty (Fin 0) X.basepoint).symm := by
   rw [iteratedLoopSpaceHomeomorph.eq_1]
 
-/-- The cube-loop homeomorphism for `k + 1` loops is the one for `k` loops of `Ω X`, followed by
-currying the last cube direction. -/
+/-- The cube-loop homeomorphism for $`k + 1` loops is the one for {lean}`k` loops of $`\Omega X`,
+followed by currying the last cube direction. -/
 @[simp]
 theorem iteratedLoopSpaceHomeomorph_succ (X : BasedTopologicalSpace.{u}) (k : ℕ) :
     iteratedLoopSpaceHomeomorph (k + 1) X =
@@ -91,8 +104,9 @@ theorem iteratedLoopSpaceHomeomorph_symm_const (k : ℕ) (X : BasedTopologicalSp
   (iteratedLoopSpaceHomeomorph k X).symm_apply_eq.2
     (iteratedLoopSpaceHomeomorph_basepoint k X).symm
 
-/-- **Naturality of the cube-loop homeomorphism**: a based map `f` acts on iterated loops
-`Ω^[k] f` and on cube loops by postcomposition compatibly with `iteratedLoopSpaceHomeomorph`. -/
+/-- *Naturality of the cube-loop homeomorphism*: a based map {lean}`f` acts on iterated loops
+$`\Omega^k f` and on cube loops by postcomposition compatibly with
+{name}`iteratedLoopSpaceHomeomorph`. -/
 @[simp]
 theorem iteratedLoopSpaceHomeomorph_map :
     (k : ℕ) → {X Y : BasedTopologicalSpace.{u}} → (f : Hom X Y) →
@@ -111,8 +125,9 @@ theorem iteratedLoopSpaceHomeomorph_map :
 
 -- `Ω^[0] X` is `X` by definitional unfolding of the exposed `iteratedLoopSpace`, so a point of
 -- `X` is an element of its carrier.
-/-- With no cube directions, the cube loop of a point `x` is constant at `x`: the inverse of
-Mathlib's `genLoopHomeoOfIsEmpty` sends a point to the constant generalized loop at it. -/
+/-- With no cube directions, the cube loop of a point {lean}`x` is constant at {lean}`x`: the
+inverse of Mathlib's {name}`genLoopHomeoOfIsEmpty` sends a point to the constant generalized loop at
+it. -/
 theorem iteratedLoopSpaceHomeomorph_zero_apply (X : BasedTopologicalSpace.{u}) (x : X.carrier)
     (t : Fin 0 → unitInterval) :
     iteratedLoopSpaceHomeomorph 0 X x t = x := by
@@ -122,8 +137,8 @@ theorem iteratedLoopSpaceHomeomorph_zero_apply (X : BasedTopologicalSpace.{u}) (
 
 -- `Ω^[k + 1] X` is `Ω^[k] (Ω X)` by definitional unfolding of the exposed `iteratedLoopSpace`, so
 -- the cube loop of `γ` in `k` directions of `Ω X` takes values in loops of `X`.
-/-- The cube loop of an iterated loop `γ` in `k + 1` directions is computed from its cube loop in
-`k` directions of `Ω X`: the last cube direction is the loop parameter. -/
+/-- The cube loop of an iterated loop {lean}`γ` in $`k + 1` directions is computed from its cube
+loop in {lean}`k` directions of $`\Omega X`: the last cube direction is the loop parameter. -/
 theorem iteratedLoopSpaceHomeomorph_succ_apply (X : BasedTopologicalSpace.{u}) (k : ℕ)
     (γ : (X.iteratedLoopSpace (k + 1)).carrier) (t : Fin (k + 1) → unitInterval) :
     iteratedLoopSpaceHomeomorph (k + 1) X γ t =
@@ -138,7 +153,8 @@ theorem iteratedLoopSpaceHomeomorph_succ_apply (X : BasedTopologicalSpace.{u}) (
 
 -- `Ω^[1] X` is `Ω X` by definitional unfolding of the exposed `iteratedLoopSpace`, so a loop is
 -- an element of its carrier.
-/-- A loop `γ`, read as a cube loop in one direction, takes the value `γ t₀` at `t₀`. -/
+/-- A loop {lean}`γ`, read as a cube loop in one direction, takes the value $`\gamma t_0` at $`t_0`.
+-/
 theorem iteratedLoopSpaceHomeomorph_one_apply (X : BasedTopologicalSpace.{u})
     (γ : Path X.basepoint X.basepoint) (t : Fin 1 → unitInterval) :
     iteratedLoopSpaceHomeomorph 1 X γ t = γ (t 0) :=
@@ -150,8 +166,9 @@ theorem iteratedLoopSpaceHomeomorph_one_apply (X : BasedTopologicalSpace.{u})
 
 -- `Ω^[2] X` is `Ω (Ω X)` by definitional unfolding of the exposed `iteratedLoopSpace`, so a double
 -- loop is an element of its carrier.
-/-- A double loop `γ`, read as a cube loop in two directions, takes the value `γ t₀ t₁` at
-`(t₀, t₁)`: the first coordinate is the loop parameter of the loop of loops. -/
+/-- A double loop {lean}`γ`, read as a cube loop in two directions, takes the value
+$`\gamma t_0 t_1` at $`(t_0, t_1)`: the first coordinate is the loop parameter of the loop of loops.
+-/
 theorem iteratedLoopSpaceHomeomorph_two_apply (X : BasedTopologicalSpace.{u})
     (γ : Path (Path.refl X.basepoint) (Path.refl X.basepoint)) (t : Fin 2 → unitInterval) :
     iteratedLoopSpaceHomeomorph 2 X γ t = γ (t 0) (t 1) :=

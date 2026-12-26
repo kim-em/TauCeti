@@ -8,13 +8,16 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported approximation of functions vanishing at infinity
 
-* `ZeroAtInftyContinuousMap.exists_compactlySupported_norm_sub_le`: on a locally compact regular
-  space, every `g : C₀(X, E)` is uniformly within `ε` of a compactly supported function, obtained by
-  cutting `g` off outside a compact set.
+* {forward}`ZeroAtInftyContinuousMap.exists_compactlySupported_norm_sub_le`: on a locally compact
+  regular space, every $`g : C_0(X, E)` is uniformly within $`\varepsilon` of a compactly supported
+  function, obtained by cutting $`g` off outside a compact set.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace ZeroAtInftyContinuousMap
 variable {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X] [RegularSpace X]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Every `g : C₀(X, E)` is uniformly within `ε` of a compactly supported function. -/
+/-- Every $`g : C_0(X, E)` is uniformly within {lean}`ε` of a compactly supported function. -/
 theorem exists_compactlySupported_norm_sub_le (g : C₀(X, E)) {ε : ℝ} (hε : 0 < ε) :
     ∃ h : C_c(X, E), ∀ x, ‖h x - g x‖ ≤ ε := by
   obtain ⟨K, hK, hKg⟩ := mem_cocompact.1 <|

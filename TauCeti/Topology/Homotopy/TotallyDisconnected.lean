@@ -7,27 +7,30 @@ module
 
 public import Mathlib.Topology.Homotopy.Equiv
 import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies and homotopy equivalences of totally disconnected spaces
 
-Paths in a totally disconnected space have equal endpoints, so evaluating a homotopy `H` between
-continuous maps `f, g : C(X, Y)` into a totally disconnected space `Y` at any point `x : X` shows
-`f x = g x`. Two continuous maps into a totally disconnected space are therefore homotopic if and
-only if they are equal (`ContinuousMap.homotopic_iff_eq_of_totallyDisconnectedSpace`).
+Paths in a totally disconnected space have equal endpoints, so evaluating a homotopy $`H` between
+continuous maps $`f, g : C(X, Y)` into a totally disconnected space $`Y` at any point $`x : X` shows
+$`f(x) = g(x)`. Two continuous maps into a totally disconnected space are therefore homotopic if and
+only if they are equal ({forward}`ContinuousMap.homotopic_iff_eq_of_totallyDisconnectedSpace`).
 
-Consequently, a homotopy equivalence `X ≃ₕ Y` between totally disconnected spaces has genuine
-two-sided inverses, hence upgrades to a homeomorphism `X ≃ₜ Y` with the same underlying maps
-(`ContinuousMap.HomotopyEquiv.toHomeomorphOfTotallyDisconnectedSpace`), inverse to
-`Homeomorph.toHomotopyEquiv`.
+Consequently, a homotopy equivalence $`X \simeq_{h} Y` between totally disconnected spaces has
+genuine two-sided inverses, hence upgrades to a homeomorphism $`X \simeq_{t} Y` with the same
+underlying maps ({forward}`ContinuousMap.HomotopyEquiv.toHomeomorphOfTotallyDisconnectedSpace`),
+inverse to {name}`Homeomorph.toHomotopyEquiv`.
 
 ## Main definitions and results
 
-* `ContinuousMap.Homotopic.eq_of_totallyDisconnectedSpace` and
-  `ContinuousMap.homotopic_iff_eq_of_totallyDisconnectedSpace`: homotopic continuous maps into a
-  totally disconnected space are equal.
-* `ContinuousMap.HomotopyEquiv.toHomeomorphOfTotallyDisconnectedSpace`: a homotopy equivalence
-  between totally disconnected spaces as a homeomorphism.
+* {forward}`ContinuousMap.Homotopic.eq_of_totallyDisconnectedSpace` and
+  {forward}`ContinuousMap.homotopic_iff_eq_of_totallyDisconnectedSpace`: homotopic continuous maps
+  into a totally disconnected space are equal.
+* {forward}`ContinuousMap.HomotopyEquiv.toHomeomorphOfTotallyDisconnectedSpace`: a homotopy
+  equivalence between totally disconnected spaces as a homeomorphism.
 -/
 
 public section
@@ -59,8 +62,8 @@ namespace HomotopyEquiv
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   [TotallyDisconnectedSpace X] [TotallyDisconnectedSpace Y] [TotallyDisconnectedSpace Z]
 
-/-- A homotopy equivalence `e : X ≃ₕ Y` between totally disconnected spaces as a homeomorphism
-`X ≃ₜ Y` with the same underlying forward and inverse maps. -/
+/-- A homotopy equivalence {lean}`e : X ≃ₕ Y` between totally disconnected spaces as a homeomorphism
+{lean}`X ≃ₜ Y` with the same underlying forward and inverse maps. -/
 def toHomeomorphOfTotallyDisconnectedSpace (e : X ≃ₕ Y) : X ≃ₜ Y where
   toFun := e
   invFun := e.symm

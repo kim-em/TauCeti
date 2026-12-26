@@ -31,9 +31,12 @@ reparametrization.
 
 ## Main definitions
 
-* `{forward_lean (ns := TauCeti)}`TauCeti.DenseOnCompacts S``: $`S` approximates every function continuous on a compact set.
-* `{forward_lean (ns := TauCeti)}`TauCeti.closureOnCompacts S``: the functions approximated by $`S` uniformly on compact sets.
-* `{forward_lean (ns := TauCeti)}`Submodule.closureOnCompacts p``: the same closure of a submodule, as a submodule.
+* {forward}`TauCeti.DenseOnCompacts` applied to $`S`: $`S` approximates every function
+  continuous on a compact set.
+* {forward_lean (ns := TauCeti)}`TauCeti.closureOnCompacts S`: the functions approximated by $`S`
+  uniformly on compact sets.
+* {forward}`Submodule.closureOnCompacts` applied to $`p`: the same closure of a submodule, as a
+  submodule.
 -/
 
 public section

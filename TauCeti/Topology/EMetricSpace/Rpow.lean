@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.MeanInequalitiesPow
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power bounds for extended distances
@@ -25,9 +28,11 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] [WeakPseudoEMetricSpace X]
 
-/-- **The split bound for a power of the distance.** For a nonnegative exponent `r`, the cost
-`edist x y ^ r` is bounded by `K * edist x₀ x ^ r + K * edist x₀ y ^ r` about any basepoint `x₀`,
-with the finite constant `K = ENNReal.LpAddConst (ENNReal.ofReal r)⁻¹`. -/
+/-- *The split bound for a power of the distance.* For a nonnegative exponent {lean}`r`, the cost
+{lean}`edist x y ^ r` is bounded by
+$`K \cdot \operatorname{edist}(x_0, x)^r + K \cdot \operatorname{edist}(x_0, y)^r` about any
+basepoint {lean}`x₀`, with the finite constant
+{forward_lean}`K = ENNReal.LpAddConst (ENNReal.ofReal r)⁻¹`. -/
 theorem edist_rpow_le_mul_edist_rpow_add_mul_edist_rpow {r : ℝ} (hr : 0 ≤ r) (x₀ x y : X) :
     edist x y ^ r ≤ ENNReal.LpAddConst (ENNReal.ofReal r)⁻¹ * edist x₀ x ^ r +
       ENNReal.LpAddConst (ENNReal.ofReal r)⁻¹ * edist x₀ y ^ r :=
@@ -39,8 +44,8 @@ theorem edist_rpow_le_mul_edist_rpow_add_mul_edist_rpow {r : ℝ} (hr : 0 ≤ r)
 
 end TauCeti
 
-/-- A bi-Lipschitz chart distorts the inverse distance kernel of order `q` by at most
-`(max K 1) ^ |q|`, including on the diagonal. -/
+/-- A bi-Lipschitz chart distorts the inverse distance kernel of order {lean}`q` by at most
+{lean}`(max K 1) ^ |q|`, including on the diagonal. -/
 theorem OpenPartialHomeomorph.inv_edist_rpow_le {X Y : Type*} [PseudoEMetricSpace X]
     [PseudoEMetricSpace Y] (e : OpenPartialHomeomorph X Y) {K : ℝ≥0}
     (he : LipschitzOnWith K e e.source) (hi : LipschitzOnWith K e.symm e.target)

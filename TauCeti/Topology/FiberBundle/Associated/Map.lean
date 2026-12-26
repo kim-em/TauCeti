@@ -7,30 +7,33 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Hom
 public import TauCeti.Topology.FiberBundle.Associated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of associated bundles
 
-An equivariant map `f : F →[G] F'` induces the fibrewise map `[p, v] ↦ [p, f v]`
-between bundles associated to the same principal bundle. This construction is functorial,
-continuous when `f` is continuous, and a homeomorphism when `f` is an equivariant homeomorphism.
-It applies to nonlinear fibre maps as well as to linear and conjugate-linear representation
-intertwiners. No choice of a global principal section is required. An equivariant embedding of
-fibres induces an embedding of associated total spaces
-(`TauCeti.AssociatedBundle.isEmbedding_totalSpaceMap`), so the bundle associated with an
+An equivariant map $`f` from $`F` to $`F'`, equivariant for the action of $`G`, induces the
+fibrewise map $`[p, v] \mapsto [p, f v]` between bundles associated to the same principal bundle.
+This construction is functorial, continuous when $`f` is continuous, and a homeomorphism when $`f`
+is an equivariant homeomorphism. It applies to nonlinear fibre maps as well as to linear and
+conjugate-linear representation intertwiners. No choice of a global principal section is required.
+An equivariant embedding of fibres induces an embedding of associated total spaces
+({forward}`TauCeti.AssociatedBundle.isEmbedding_totalSpaceMap`), so the bundle associated with an
 invariant subspace of the fibre is a subspace of the associated bundle. Its image consists of the
-classes `[p, v]` with `v` in the image of the fibre map
-(`TauCeti.AssociatedBundle.mk_mem_range_totalSpaceMap_iff`), so an equivariant closed embedding
-induces a closed embedding (`TauCeti.AssociatedBundle.isClosedEmbedding_totalSpaceMap`), and an
-equivariant open embedding an open embedding
-(`TauCeti.AssociatedBundle.isOpenEmbedding_totalSpaceMap`).
+classes $`[p, v]` with $`v` in the image of the fibre map
+({forward}`TauCeti.AssociatedBundle.mk_mem_range_totalSpaceMap_iff`), so an equivariant closed
+embedding induces a closed embedding
+({forward}`TauCeti.AssociatedBundle.isClosedEmbedding_totalSpaceMap`), and an equivariant open
+embedding an open embedding ({forward}`TauCeti.AssociatedBundle.isOpenEmbedding_totalSpaceMap`).
 
 The fibre maps use the existing glued carriers. Their formula in every preferred chart is
-`(b, v) ↦ (b, f v)`, so they preserve the original topologies and trivializations.
+$`(b, v) \mapsto (b, f v)`, so they preserve the original topologies and trivializations.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§10.7 and 10.9.
 -/
 
@@ -49,14 +52,14 @@ variable {G B : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace B]
   [TopologicalSpace F'] [MulAction G F'] [ContinuousSMul G F']
   [TopologicalSpace F''] [MulAction G F''] [ContinuousSMul G F'']
 
-/-- The fibre map induced by an equivariant map, characterized by `map_mk`. -/
+/-- The fibre map induced by an equivariant map, characterized by {forward}`map_mk`. -/
 def map (f : F →[G] F') {b : B} (v : AssociatedBundle G P F b) :
     AssociatedBundle G P F' b :=
   let p := (FiberBundle.homeomorphAt G P b).symm 1
   let e := Equiv.ofBijective (mk G p : F → AssociatedBundle G P F b) (mk_bijective p)
   mk G p (f (e.symm v))
 
-/-- An equivariant fibre map sends `[p, v]` to `[p, f v]` in any principal frame. -/
+/-- An equivariant fibre map sends $`[p, v]` to $`[p, f(v)]` in any principal frame. -/
 @[simp]
 theorem map_mk (f : F →[G] F') {b : B} (p : P b) (v : F) :
     map f (mk G p v) = mk G p (f v) := by
@@ -167,8 +170,8 @@ theorem isEmbedding_totalSpaceMap (f : F →[G] F') (hf : IsEmbedding f) :
   obtain ⟨g, rfl⟩ := totalSpaceMk_mk_eq_iff.1 hy
   exact ⟨(⟨p.proj, op g • p.snd⟩, g⁻¹ • v), by simp only [Prod.map_apply, id_eq, map_smul]⟩
 
-/-- A class `[p, v]` lies in the image of the map induced by an equivariant map `f` exactly when
-`v` lies in the image of `f`, whatever the frame `p`. -/
+/-- A class $`[p, v]` lies in the image of the map induced by an equivariant map {lean}`f` exactly
+when {lean}`v` lies in the image of {lean}`f`, whatever the frame {lean}`p`. -/
 theorem mk_mem_range_totalSpaceMap_iff (f : F →[G] F') {b : B} (p : P b) (v : F') :
     (⟨b, mk G p v⟩ : TotalSpace F' (AssociatedBundle G P F')) ∈
         Set.range (totalSpaceMap (P := P) f) ↔ v ∈ Set.range f := by
@@ -179,8 +182,8 @@ theorem mk_mem_range_totalSpaceMap_iff (f : F →[G] F') {b : B} (p : P b) (v : 
   rw [totalSpaceMap_mk, TotalSpace.mk_inj, mk_eq_mk_iff] at h
   exact ⟨(PrincipalBundle.division G q p)⁻¹ • u, by rw [map_smul, h, inv_smul_smul]⟩
 
-/-- The preimage of the image of the map induced by `f` under the class map `(p, v) ↦ [p, v]` is
-the set of pairs with `v` in the image of `f`. -/
+/-- The preimage of the image of the map induced by {lean}`f` under the class map
+$`(p, v) \mapsto [p, v]` is the set of pairs with $`v` in the image of {lean}`f`. -/
 private theorem preimage_range_totalSpaceMap (f : F →[G] F') :
     (fun x : TotalSpace G P × F' ↦
       (⟨x.1.proj, mk G x.1.snd x.2⟩ : TotalSpace F' (AssociatedBundle G P F'))) ⁻¹'
@@ -188,7 +191,7 @@ private theorem preimage_range_totalSpaceMap (f : F →[G] F') :
   Set.ext fun x ↦ mk_mem_range_totalSpaceMap_iff f x.1.snd x.2
 
 /-- The map induced by an equivariant map with closed image has closed image: it consists of the
-classes `[p, v]` with `v` in the image of the fibre map. -/
+classes $`[p, v]` with $`v` in the image of the fibre map. -/
 theorem isClosed_range_totalSpaceMap (f : F →[G] F') (hf : IsClosed (Set.range f)) :
     IsClosed (Set.range (totalSpaceMap (P := P) f)) := by
   rw [← (isOpenQuotientMap_totalSpaceMk_mk G P F').isQuotientMap.isClosed_preimage,
@@ -196,7 +199,7 @@ theorem isClosed_range_totalSpaceMap (f : F →[G] F') (hf : IsClosed (Set.range
   exact hf.preimage continuous_snd
 
 /-- The map induced by an equivariant map with open image has open image: it consists of the
-classes `[p, v]` with `v` in the image of the fibre map. -/
+classes $`[p, v]` with $`v` in the image of the fibre map. -/
 theorem isOpen_range_totalSpaceMap (f : F →[G] F') (hf : IsOpen (Set.range f)) :
     IsOpen (Set.range (totalSpaceMap (P := P) f)) := by
   rw [← (isOpenQuotientMap_totalSpaceMk_mk G P F').isQuotientMap.isOpen_preimage,

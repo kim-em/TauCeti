@@ -36,7 +36,7 @@ variable {ι X M F : Type*} [TopologicalSpace X] [CompactSpace X] [TopologicalSp
   [UniformSpace F]
 
 /-- *Convergence in $`C(X, M)` through an inducing map.* For compact {lean}`X` and an inducing map
-$`e : M \to F` into a uniform space, a family `g i` of continuous maps converges to {lean}`γ` in
+$`e : M \to F` into a uniform space, a family $`g(i)` of continuous maps converges to {lean}`γ` in
 $`C(X, M)` exactly when the maps $`e \circ g i` converge uniformly to $`e \circ \gamma`. -/
 theorem tendsto_iff_tendstoUniformly_comp {e : M → F} (he : IsInducing e) {l : Filter ι}
     {g : ι → C(X, M)} {γ : C(X, M)} :

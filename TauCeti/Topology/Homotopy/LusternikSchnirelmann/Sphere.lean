@@ -11,46 +11,49 @@ public import TauCeti.AlgebraicTopology.Sphere.Contractible
 public import TauCeti.AlgebraicTopology.Sphere.Puncture
 public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 public import TauCeti.Topology.Homotopy.LusternikSchnirelmann.CupLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lusternik–Schnirelmann category of spheres and their products
 
-The unit sphere `S` of a real normed space is covered by the two open sets obtained by removing a
-point `p` and its antipode `-p`. Each punctured sphere is contractible, so its inclusion into `S`
-is nullhomotopic, and `lsCategoryCount S univ ≤ 2`. When the space is nontrivial and
-finite-dimensional, `S` is not contractible, so the count is exactly `2` and the normalized
-category of `S` is `1`, including for the two-point zero-sphere.
+The unit sphere $`S` of a real normed space is covered by the two open sets obtained by removing a
+point $`p` and its antipode $`-p`. Each punctured sphere is contractible, so its inclusion into $`S`
+is nullhomotopic, and $`\operatorname{lsCategoryCount}(S, \operatorname{univ}) \le 2`. When the
+space is nontrivial and finite-dimensional, $`S` is not contractible, so the count is exactly $`2`
+and the normalized category of $`S` is $`1`, including for the two-point zero-sphere.
 
 For spheres of positive dimension the cup-length lower bound is attained: over every nontrivial
-commutative ring `R` the top cohomology class of the sphere is nonzero, so the cup length is `1`.
-For a product of `k` spheres of positive dimension, the cup product of the pullbacks of the top
-classes of the factors evaluates to `1` on a homology class built from homology cross products
-(`TopCat.singularKronecker_singularCup_fst_snd_singularHomologyCross`). So this product of `k`
-classes of positive degree is nonzero, and the cup length and the normalized category of the
-product are at least `k`. This lower bound needs no Künneth isomorphism, so it holds over every
+commutative ring $`R` the top cohomology class of the sphere is nonzero, so the cup length is $`1`.
+For a product of $`k` spheres of positive dimension, the cup product of the pullbacks of the top
+classes of the factors evaluates to $`1` on a homology class built from homology cross products
+({name}`TopCat.singularKronecker_singularCup_fst_snd_singularHomologyCross`). So this product of
+$`k` classes of positive degree is nonzero, and the cup length and the normalized category of the
+product are at least $`k`. This lower bound needs no Künneth isomorphism, so it holds over every
 nontrivial commutative ring. No upper bound for the category of a product is proved here.
 
 ## Main results
 
-* `TauCeti.lsCategoryCount_univ_sphere_le_two`: the unit sphere of any real normed space has a
-  categorical cover by two open sets.
-* `TauCeti.lsCategoryCount_univ_sphere` and `TauCeti.normalizedLSCategory_sphere`: the unit
-  sphere of a nontrivial finite-dimensional real normed space has count `2` and normalized
-  category `1`.
-* `TauCeti.lsCategoryCount_univ_sum_sphere` and `TauCeti.normalizedLSCategory_sum_sphere`: the
-  disjoint union of two such spheres has count `2 + 2 = 4` but normalized category `3`, not
-  `1 + 1`.
-* `TauCeti.lsCupLength_sphere`: a sphere of positive dimension has cup length `1` over every
-  nontrivial commutative ring.
-* `TauCeti.natCast_le_lsCupLength_pi_sphere` and
-  `TauCeti.natCast_le_normalizedLSCategory_pi_sphere`: a product of `k` spheres of positive
-  dimension has cup length and normalized category at least `k`.
+* {forward}`TauCeti.lsCategoryCount_univ_sphere_le_two`: the unit sphere of any real normed space
+  has a categorical cover by two open sets.
+* {forward}`TauCeti.lsCategoryCount_univ_sphere` and {forward}`TauCeti.normalizedLSCategory_sphere`:
+  the unit sphere of a nontrivial finite-dimensional real normed space has count $`2` and normalized
+  category $`1`.
+* {forward}`TauCeti.lsCategoryCount_univ_sum_sphere` and
+  {forward}`TauCeti.normalizedLSCategory_sum_sphere`: the disjoint union of two such spheres has
+  count $`2 + 2 = 4` but normalized category $`3`, not $`1 + 1`.
+* {forward}`TauCeti.lsCupLength_sphere`: a sphere of positive dimension has cup length $`1` over
+  every nontrivial commutative ring.
+* {forward}`TauCeti.natCast_le_lsCupLength_pi_sphere` and
+  {forward}`TauCeti.natCast_le_normalizedLSCategory_pi_sphere`: a product of $`k` spheres of
+  positive dimension has cup length and normalized category at least $`k`.
 
 ## References
 
-* O. Cornea, G. Lupton, J. Oprea and D. Tanré, *Lusternik–Schnirelmann Category*, Mathematical
+* O. Cornea, G. Lupton, J. Oprea and D. Tanré, _Lusternik–Schnirelmann Category_, Mathematical
   Surveys and Monographs 103, American Mathematical Society, 2003, Chapter 1.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, the cross product and the cohomology ring of a product of spheres.
 -/
 
@@ -69,7 +72,7 @@ section Sphere
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The unit sphere has a categorical cover by two open sets**: the complements of a point and
+/-- *The unit sphere has a categorical cover by two open sets*: the complements of a point and
 of its antipode, whose inclusions are nullhomotopic. This holds for every real normed space,
 including the trivial one, whose unit sphere is empty. -/
 theorem lsCategoryCount_univ_sphere_le_two : lsCategoryCount (sphere (0 : E) 1) univ ≤ 2 := by
@@ -90,7 +93,7 @@ theorem lsCategoryCount_univ_sphere_le_two : lsCategoryCount (sphere (0 : E) 1) 
   exact_mod_cast (LSCategoricalCover.mk U hcover hnull).lsCategoryCount_le
 
 /-- The unit sphere of a nontrivial finite-dimensional real normed space has
-Lusternik–Schnirelmann count `2`: it has a categorical cover by two open sets, and it is not
+Lusternik–Schnirelmann count $`2`: it has a categorical cover by two open sets, and it is not
 contractible. -/
 @[simp]
 theorem lsCategoryCount_univ_sphere [FiniteDimensional ℝ E] [Nontrivial E] :
@@ -101,7 +104,7 @@ theorem lsCategoryCount_univ_sphere [FiniteDimensional ℝ E] [Nontrivial E] :
   rw [← lsCategoryCount_univ_le_one_iff, not_le] at h
   exact Order.add_one_le_of_lt h
 
-/-- **The normalized Lusternik–Schnirelmann category of a sphere is `1`**, for the unit sphere of
+/-- *The normalized Lusternik–Schnirelmann category of a sphere is $`1`*, for the unit sphere of
 every nontrivial finite-dimensional real normed space, including the zero-sphere. -/
 @[simp]
 theorem normalizedLSCategory_sphere [FiniteDimensional ℝ E] [Nontrivial E] :
@@ -112,15 +115,15 @@ theorem normalizedLSCategory_sphere [FiniteDimensional ℝ E] [Nontrivial E] :
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E]
   [Nontrivial E] [FiniteDimensional ℝ E'] [Nontrivial E']
 
-/-- **Two disjoint spheres have Lusternik–Schnirelmann count `2 + 2 = 4`.** -/
+/-- *Two disjoint spheres have Lusternik–Schnirelmann count $`2 + 2 = 4`.* -/
 theorem lsCategoryCount_univ_sum_sphere :
     lsCategoryCount (sphere (0 : E) 1 ⊕ sphere (0 : E') 1) univ = 4 := by
   rw [lsCategoryCount_univ_sum, lsCategoryCount_univ_sphere, lsCategoryCount_univ_sphere]
   norm_num
 
-/-- **Two disjoint spheres have normalized category `3`**, although each sphere has normalized
-category `1` (`TauCeti.normalizedLSCategory_sphere`): normalized category is not additive over
-disjoint unions, since `1 + 1 ≠ 3`. -/
+/-- *Two disjoint spheres have normalized category $`3`*, although each sphere has normalized
+category $`1` ({name}`TauCeti.normalizedLSCategory_sphere`): normalized category is not additive
+over disjoint unions, since $`1 + 1 \ne 3`. -/
 theorem normalizedLSCategory_sum_sphere :
     normalizedLSCategory (sphere (0 : E) 1 ⊕ sphere (0 : E') 1) = 3 := by
   have : Nonempty (sphere (0 : E) 1) := (NormedSpace.sphere_nonempty.2 zero_le_one).to_subtype
@@ -138,8 +141,8 @@ attribute [local instance high] ModuleCat.hasColimitsOfShape
 
 variable (X : Type u) [TopologicalSpace X] (R : Type u) [CommRing R]
 
-/-- A nonzero product of `m` classes of positive degree, detected by a homology class on which it
-evaluates to `1`. -/
+/-- A nonzero product of {lean}`m` classes of positive degree, detected by a homology class on which
+it evaluates to $`1`. -/
 private def HasDetectedCupProduct (m : ℕ) : Prop :=
   ∃ (d : ℕ) (c : (TopCat.of X).singularCohomology (𝟙_ (ModuleCat.{u} R)) R
       (𝟙_ (ModuleCat.{u} R)) d)
@@ -226,8 +229,8 @@ end Detected
 
 /-! ### Cup length of spheres and of their products -/
 
-/-- **The cup length of a positive-dimensional sphere is `1`** over every nontrivial commutative
-ring: its top cohomology class is nonzero, and the normalized category `1` bounds the cup length
+/-- *The cup length of a positive-dimensional sphere is $`1`* over every nontrivial commutative
+ring: its top cohomology class is nonzero, and the normalized category $`1` bounds the cup length
 above. -/
 @[simp]
 theorem lsCupLength_sphere {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -242,17 +245,18 @@ section Products
 variable {k : ℕ} (E : Fin k → Type u) [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
   [∀ i, FiniteDimensional ℝ (E i)]
 
-/-- **The cup length of a product of `k` positive-dimensional spheres is at least `k`**, over every
-nontrivial commutative ring `R`: the cup product of the pullbacks of the top classes of the factors
-evaluates to `1` on a cross product of generators of the top homology of the factors. -/
+/-- *The cup length of a product of {lean}`k` positive-dimensional spheres is at least {lean}`k`*,
+over every nontrivial commutative ring {lean}`R`: the cup product of the pullbacks of the top
+classes of the factors evaluates to $`1` on a cross product of generators of the top homology of the
+factors. -/
 theorem natCast_le_lsCupLength_pi_sphere (hE : ∀ i, 2 ≤ finrank ℝ (E i)) (R : Type u)
     [CommRing R] [Nontrivial R] : (k : ℕ∞) ≤ lsCupLength ((i : Fin k) → sphere (0 : E i) 1) R := by
   cases k with
   | zero => simp
   | succ k => exact (hasDetectedCupProduct_pi_sphere R k E hE).le_lsCupLength
 
-/-- **The normalized Lusternik–Schnirelmann category of a product of `k` positive-dimensional
-spheres is at least `k`**, by the cup-length lower bound with integer coefficients. -/
+/-- *The normalized Lusternik–Schnirelmann category of a product of {lean}`k` positive-dimensional
+spheres is at least {lean}`k`*, by the cup-length lower bound with integer coefficients. -/
 theorem natCast_le_normalizedLSCategory_pi_sphere (hE : ∀ i, 2 ≤ finrank ℝ (E i)) :
     (k : ℕ∞) ≤ normalizedLSCategory ((i : Fin k) → sphere (0 : E i) 1) :=
   (natCast_le_lsCupLength_pi_sphere E hE (ULift.{u} ℤ)).trans lsCupLength_le_normalizedLSCategory

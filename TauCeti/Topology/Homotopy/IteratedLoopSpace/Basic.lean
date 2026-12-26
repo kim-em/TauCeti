@@ -8,22 +8,29 @@ module
 public import Mathlib.Topology.Path
 public import TauCeti.Topology.Category.BasedTopologicalSpace
 public import TauCeti.Topology.PathSpace.Loop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated loop spaces
 
-The loop space of a based topological space, as Mathlib's `Path x x` based at the constant loop,
-and its `k`-fold iterate, the fixed-interval model `Ω^[k] X = Ω (Ω^[k-1] X)`. The constructions
-here do not involve homotopy groups.
+The loop space of a based topological space, as Mathlib's {name}`Path` from $`x` to $`x` based at
+the constant loop, and its $`k`-fold iterate, the fixed-interval model
+{forward_lean}`Ω^[k] X = Ω (Ω^[k-1] X)`. The constructions here do not involve homotopy groups.
 
 ## Main declarations
 
-* `TauCeti.BasedTopologicalSpace.loopSpace`: the loop space `Ω X`, based at the constant loop.
-* `TauCeti.BasedTopologicalSpace.iteratedLoopSpace`: the `k`-fold iterated loop space `Ω^[k] X`,
-  with `iteratedLoopSpace_zero` and `iteratedLoopSpace_succ` its two defining equations.
-* `TauCeti.BasedTopologicalSpace.Hom.loopSpace` and
-  `TauCeti.BasedTopologicalSpace.Hom.iteratedLoopSpace`: the induced maps `Ω f` and `Ω^[k] f`,
-  given by postcomposition, compatible with identities and composition.
+* {forward}`TauCeti.BasedTopologicalSpace.loopSpace`: the loop space $`\Omega X`, based at the
+  constant loop.
+* {forward}`TauCeti.BasedTopologicalSpace.iteratedLoopSpace`: the $`k`-fold iterated loop space
+  $`\Omega^k X`, with
+  {forward_lean (ns := TauCeti.BasedTopologicalSpace.Hom)}`iteratedLoopSpace_zero` and
+  {forward_lean (ns := TauCeti.BasedTopologicalSpace.Hom)}`iteratedLoopSpace_succ` its two defining
+  equations.
+* {forward}`TauCeti.BasedTopologicalSpace.Hom.loopSpace` and
+  {forward}`TauCeti.BasedTopologicalSpace.Hom.iteratedLoopSpace`: the induced maps $`\Omega f` and
+  $`\Omega^k f`, given by postcomposition, compatible with identities and composition.
 -/
 
 public section
@@ -34,14 +41,15 @@ namespace TauCeti
 
 namespace BasedTopologicalSpace
 
-/-- The loop space `Ω X`: loops at the basepoint, based at the constant loop. -/
+/-- The loop space $`\Omega X`: loops at the basepoint, based at the constant loop. -/
 -- Exposed so that equivalences out of `iteratedLoopSpace` can be defined by recursion in other
 -- modules; users should go through `iteratedLoopSpace_zero` and `iteratedLoopSpace_succ`.
 @[expose] def loopSpace (X : BasedTopologicalSpace.{u}) : BasedTopologicalSpace.{u} where
   carrier := Path X.basepoint X.basepoint
   basepoint := Path.refl X.basepoint
 
-/-- The `k`-fold iterated loop space `Ω^[k] X`, the `k`-th iterate of `loopSpace` at `X`. -/
+/-- The $`k`-fold iterated loop space $`\Omega^k X`, the $`k`-th iterate of {name}`loopSpace` at
+$`X`. -/
 -- Exposed for the same reason as `loopSpace`. Defined by recursion peeling the innermost loop
 -- space, `Ω^[k + 1] X = Ω^[k] (Ω X)`, rather than as `loopSpace^[k] X`: since lean4#16694 the
 -- core `Nat.iterate` unfolds `f^[k + 1]` as `f ∘ f^[k]`, while the maps and homeomorphisms out of
@@ -55,22 +63,22 @@ namespace BasedTopologicalSpace
 theorem iteratedLoopSpace_zero (X : BasedTopologicalSpace.{u}) : X.iteratedLoopSpace 0 = X :=
   (rfl)
 
-/-- The `(k + 1)`-fold iterated loop space is the `k`-fold iterated loop space of the loop space:
-the defining recursion of `iteratedLoopSpace`. For the iterate form see
-`iteratedLoopSpace_eq_iterate` and `iteratedLoopSpace_succ'`. -/
+/-- The $`(k + 1)`-fold iterated loop space is the {lean}`k`-fold iterated loop space of the loop
+space: the defining recursion of {name}`iteratedLoopSpace`. For the iterate form see
+{forward}`iteratedLoopSpace_eq_iterate` and {forward}`iteratedLoopSpace_succ'`. -/
 @[simp]
 theorem iteratedLoopSpace_succ (X : BasedTopologicalSpace.{u}) (k : ℕ) :
     X.iteratedLoopSpace (k + 1) = X.loopSpace.iteratedLoopSpace k :=
   (rfl)
 
-/-- The iterated loop space is the `k`-th iterate of `loopSpace`. -/
+/-- The iterated loop space is the {lean}`k`-th iterate of {name}`loopSpace`. -/
 theorem iteratedLoopSpace_eq_iterate (X : BasedTopologicalSpace.{u}) (k : ℕ) :
     X.iteratedLoopSpace k = loopSpace^[k] X := by
   induction k generalizing X with
   | zero => rfl
   | succ k ih => rw [iteratedLoopSpace_succ, ih, Function.iterate_succ_apply]
 
-/-- The `(k + 1)`-fold iterated loop space is the loop space of the `k`-fold one. -/
+/-- The $`(k + 1)`-fold iterated loop space is the loop space of the {lean}`k`-fold one. -/
 theorem iteratedLoopSpace_succ' (X : BasedTopologicalSpace.{u}) (k : ℕ) :
     X.iteratedLoopSpace (k + 1) = (X.iteratedLoopSpace k).loopSpace := by
   rw [iteratedLoopSpace_eq_iterate, iteratedLoopSpace_eq_iterate, Function.iterate_succ_apply']
@@ -94,25 +102,26 @@ namespace Hom
 
 variable {X Y Z : BasedTopologicalSpace.{u}}
 
-/-- The map `Ω f : Ω X → Ω Y` induced by a based map `f`: postcomposition of loops with `f`,
-the based form of `ContinuousMap.loopMap`. -/
+/-- The map $`\Omega f : \Omega X \to \Omega Y` induced by a based map {lean}`f`: postcomposition of
+loops with {lean}`f`, the based form of {name}`ContinuousMap.loopMap`. -/
 def loopSpace (f : Hom X Y) : Hom X.loopSpace Y.loopSpace where
   toContinuousMap := f.toContinuousMap.loopMap f.map_basepoint
   map_basepoint := f.toContinuousMap.loopMap_refl f.map_basepoint
 
-/-- The underlying continuous map of `Ω f` is the loop map `ContinuousMap.loopMap` of `f`. -/
+/-- The underlying continuous map of $`\Omega f` is the loop map {name}`ContinuousMap.loopMap` of
+{lean}`f`. -/
 @[simp]
 theorem loopSpace_toContinuousMap (f : Hom X Y) :
     f.loopSpace.toContinuousMap = f.toContinuousMap.loopMap f.map_basepoint :=
   (rfl)
 
-/-- The induced loop map postcomposes loops with `f`, for a loop viewed as an element of the
-carrier of `ΩX`. -/
+/-- The induced loop map postcomposes loops with {lean}`f`, for a loop viewed as an element of the
+carrier of $`\Omega X`. -/
 theorem loopSpace_apply' (f : Hom X Y) (γ : X.loopSpace.carrier) (t : unitInterval) :
     f.loopSpace γ t = f (γ t) :=
   f.toContinuousMap.loopMap_apply f.map_basepoint γ t
 
-/-- The induced loop map postcomposes loops with `f`. -/
+/-- The induced loop map postcomposes loops with {lean}`f`. -/
 @[simp]
 theorem loopSpace_apply (f : Hom X Y) (γ : Path X.basepoint X.basepoint) (t : unitInterval) :
     @DFunLike.coe (Path Y.basepoint Y.basepoint) unitInterval (fun _ => Y.carrier) _
@@ -131,7 +140,7 @@ theorem loopSpace_comp (g : Hom Y Z) (f : Hom X Y) :
   DFunLike.ext _ _ fun γ => DFunLike.ext _ _ fun t => by
     simp only [loopSpace_apply', Hom.comp_apply]
 
-/-- The map `Ω^[k] f : Ω^[k] X → Ω^[k] Y` induced by a based map `f`. -/
+/-- The map $`\Omega^k f : \Omega^k X \to \Omega^k Y` induced by a based map $`f`. -/
 def iteratedLoopSpace : (k : ℕ) → {X Y : BasedTopologicalSpace.{u}} → Hom X Y →
     Hom (X.iteratedLoopSpace k) (Y.iteratedLoopSpace k)
   | 0, _, _, f => f

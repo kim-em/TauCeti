@@ -8,12 +8,14 @@ module
 public import TauCeti.Topology.FiberBundle.Principal.Equiv
 public import TauCeti.Topology.FiberBundle.Pullback
 
+set_option doc.verso true
+
 /-!
 # Pullbacks of principal-bundle equivalences
 
 A fibrewise equivariant equivalence pulls back along any map of bases. Its continuity follows
 from the universal property of the pullback topology. In particular this restricts equivalences
-to subsets of the base, by taking the map to be `Subtype.val`.
+to subsets of the base, by taking the map to be {name}`Subtype.val`.
 -/
 
 public section

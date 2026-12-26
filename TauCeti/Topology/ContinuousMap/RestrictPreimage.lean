@@ -8,16 +8,20 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.LocalAtTarget
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting maps over a base to preimages
 
-For continuous maps `p : E → B` and `q : E' → B`, a map `f : E → E'` over `B` (`q ∘ f = p`) carries
-the preimage `p⁻¹(S)` of a subset `S` of `B` into `q⁻¹(S)`. This file records the restriction
-`TauCeti.restrictPreimageMap S hf : C(p ⁻¹' S, q ⁻¹' S)` and its functoriality, and the
-restriction `TauCeti.restrictPreimageHomotopy` of a homotopy through maps over `B`. Restricting a
-closed embedding over `B` to the parts over `S` gives a closed embedding
-(`Topology.IsClosedEmbedding.restrictPreimageMap`).
+For continuous maps $`p : E \to B` and $`q : E' \to B`, a map $`f : E \to E'` over $`B`
+($`q \circ f = p`) carries the preimage $`p^{-1}(S)` of a subset $`S` of $`B` into $`q^{-1}(S)`.
+This file records the restriction {forward}`TauCeti.restrictPreimageMap` of $`f`, a continuous
+map $`p^{-1}(S) \to q^{-1}(S)`, and its functoriality, and the restriction
+{forward}`TauCeti.restrictPreimageHomotopy` of a homotopy through maps over $`B`. Restricting a
+closed embedding over $`B` to the parts over $`S` gives a closed embedding
+({forward}`Topology.IsClosedEmbedding.restrictPreimageMap`).
 -/
 
 public section
@@ -29,7 +33,8 @@ namespace TauCeti
 variable {E : Type u} {E' : Type u'} {E'' : Type u''} {B : Type v} [TopologicalSpace E]
   [TopologicalSpace E'] [TopologicalSpace E''] [TopologicalSpace B]
 
-/-- A map `f` over `B` restricts to a map between the preimages of a subset `S` of `B`. -/
+/-- A map {lean}`f` over {lean}`B` restricts to a map between the preimages of a subset {lean}`S` of
+{lean}`B`. -/
 def restrictPreimageMap {p : C(E, B)} {q : C(E', B)} (S : Set B) {f : C(E, E')}
     (hf : q.comp f = p) : C(p ⁻¹' S, q ⁻¹' S) :=
   ⟨fun e : p ⁻¹' S ↦ ⟨f e.val, by
@@ -53,8 +58,9 @@ theorem restrictPreimageMap_id {p : C(E, B)} (S : Set B) :
     restrictPreimageMap (f := .id E) S (ContinuousMap.comp_id p) = .id _ :=
   (rfl)
 
-/-- A homotopy between maps `f` and `g` over `B`, through maps over `B`, restricts to a homotopy
-between the restrictions of `f` and `g` to the preimages of a subset `S` of `B`. -/
+/-- A homotopy between maps {lean}`f` and {lean}`g` over {lean}`B`, through maps over {lean}`B`,
+restricts to a homotopy between the restrictions of {lean}`f` and {lean}`g` to the preimages of a
+subset {lean}`S` of {lean}`B`. -/
 def restrictPreimageHomotopy {p : C(E, B)} {q : C(E', B)} (S : Set B) {f g : C(E, E')}
     (H : f.Homotopy g) (hH : ∀ t e, q (H (t, e)) = p e) (hf : q.comp f = p)
     (hg : q.comp g = p) : (restrictPreimageMap S hf).Homotopy (restrictPreimageMap S hg) where
@@ -74,8 +80,8 @@ theorem coe_restrictPreimageHomotopy_apply {p : C(E, B)} {q : C(E', B)} (S : Set
 
 end TauCeti
 
-/-- The restriction of a closed embedding `f` over `B` to the preimages of a subset `S` of `B`
-(`TauCeti.restrictPreimageMap`) is a closed embedding. -/
+/-- The restriction of a closed embedding {lean}`f` over {lean}`B` to the preimages of a subset
+{lean}`S` of {lean}`B` ({name}`TauCeti.restrictPreimageMap`) is a closed embedding. -/
 theorem Topology.IsClosedEmbedding.restrictPreimageMap {E : Type u} {E' : Type u'} {B : Type v}
     [TopologicalSpace E] [TopologicalSpace E'] [TopologicalSpace B] {f : C(E, E')}
     (hf : IsClosedEmbedding f) {p : C(E, B)} {q : C(E', B)} (S : Set B) (hqf : q.comp f = p) :

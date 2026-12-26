@@ -18,95 +18,108 @@ import TauCeti.Geometry.Manifold.Boundary.Charts
 import TauCeti.Geometry.Manifold.Boundary.Invariance
 import TauCeti.Geometry.Manifold.Instances.Icc.Boundary
 import TauCeti.Topology.Homeomorph.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of implicit atlases
 
-This file constructs the basic examples of `TauCeti.ImplicitAtlas`, which are the test inputs
+This file constructs the basic examples of {name}`TauCeti.ImplicitAtlas`, which are the test inputs
 for the virtual fundamental class.
 
-* **The manifold atlas** (`TauCeti.ImplicitAtlas.ofChartedSpace`). A Hausdorff space charted on
-  `ℝⁿ` is an implicit atlas of virtual dimension `n` with an empty index set: the only thickening
-  is `X_∅ = X`, it is regular everywhere, and its charts give the product model. In particular
-  the regular locus of an atlas is part of its data and may be all of `X`. Everything except the
-  charts is `TauCeti.ImplicitAtlas.Core.ofIsEmpty`, shared with the atlas with boundary below. If
-  `X` is a smooth manifold, its smooth structure is a smooth enhancement of this atlas
-  (`TauCeti.ImplicitAtlas.isSmoothEnhancement_ofChartedSpace`).
-* **The manifold atlas with boundary** (`TauCeti.ImplicitAtlasWithBoundary.ofChartedSpace`). A
-  Hausdorff space charted on the half-space `EuclideanHalfSpace (n + 1)`, such as the interval
-  `[0, 1]`, is an implicit atlas with boundary of virtual dimension `n + 1` with an empty index set,
-  whose boundary is its manifold boundary. Every chart is a half-space chart, in which the
-  boundary is the hyperplane `x₀ = 0` (`ModelWithCorners.mem_boundary_euclideanHalfSpace_iff`).
-  Its restriction to the boundary is an implicit atlas of virtual dimension `n` on the boundary.
-* **The interval atlas** (`TauCeti.ImplicitAtlasWithBoundary.unitIntervalAtlas`). The interval
-  `[0, 1]` is an implicit atlas with boundary `{0, 1}` of virtual dimension `1` with an empty index
-  set: the manifold atlas with boundary of `[0, 1]`, whose manifold boundary is `{0, 1}`. Its
-  boundary restriction, an atlas of virtual dimension `0` on `{0, 1}`, is regular everywhere
-  (`TauCeti.ImplicitAtlasWithBoundary.regLocus_boundaryAtlas_unitIntervalAtlas`). Stratified by
-  `{0} < (0, 1) > {1}` (`TauCeti.unitIntervalStratum`), with the two endpoints as boundary faces,
-  it is a cell-like stratified atlas
-  (`TauCeti.ImplicitAtlasWithBoundary.unitIntervalCellLikeStratification`, Pardon,
+* *The manifold atlas* ({forward}`TauCeti.ImplicitAtlas.ofChartedSpace`). A Hausdorff space charted
+  on $`\mathbb{R}^n` is an implicit atlas of virtual dimension $`n` with an empty index set: the
+  only thickening is $`X_{\emptyset} = X`, it is regular everywhere, and its charts give the product
+  model. In particular the regular locus of an atlas is part of its data and may be all of $`X`.
+  Everything except the charts is {forward}`TauCeti.ImplicitAtlas.Core.ofIsEmpty`, shared with the
+  atlas with boundary below. If $`X` is a smooth manifold, its smooth structure is a smooth
+  enhancement of this atlas ({forward}`TauCeti.ImplicitAtlas.isSmoothEnhancement_ofChartedSpace`).
+* *The manifold atlas with boundary* ({forward}`TauCeti.ImplicitAtlasWithBoundary.ofChartedSpace`).
+  A Hausdorff space charted on the half-space {forward_lean}`EuclideanHalfSpace (n + 1)`, such as
+  the interval $`[0, 1]`, is an implicit atlas with boundary of virtual dimension $`n + 1` with an
+  empty index set, whose boundary is its manifold boundary. Every chart is a half-space chart, in
+  which the boundary is the hyperplane $`x_0 = 0`
+  ({name (full := TauCeti.ModelWithCorners.mem_boundary_euclideanHalfSpace_iff)}`ModelWithCorners.mem_boundary_euclideanHalfSpace_iff`).
+  Its restriction to the boundary is an implicit atlas of virtual dimension $`n` on the boundary.
+* *The interval atlas* ({forward}`TauCeti.ImplicitAtlasWithBoundary.unitIntervalAtlas`). The
+  interval $`[0, 1]` is an implicit atlas with boundary $`\{0, 1\}` of virtual dimension $`1` with
+  an empty index set: the manifold atlas with boundary of $`[0, 1]`, whose manifold boundary is
+  $`\{0, 1\}`. Its boundary restriction, an atlas of virtual dimension $`0` on $`\{0, 1\}`, is
+  regular everywhere
+  ({forward}`TauCeti.ImplicitAtlasWithBoundary.regLocus_boundaryAtlas_unitIntervalAtlas`).
+  Stratified by $`\{0\} < (0, 1) > \{1\}` ({name}`TauCeti.unitIntervalStratum`), with the two
+  endpoints as boundary faces, it is a cell-like stratified atlas
+  ({forward}`TauCeti.ImplicitAtlasWithBoundary.unitIntervalCellLikeStratification`, Pardon,
   Definition 6.1.6).
-* **Single-chart atlases on a point** (`TauCeti.ImplicitAtlas.pointAtlas`). Let a finite group
-  `Γ` act on a Hausdorff topological `n`-manifold `Y` and on a finite-dimensional real
-  representation `E`, and let `s : Y → E` be a continuous equivariant map whose only zero is
-  `y₀`. Then the point `X = {y₀}` carries an implicit atlas of virtual dimension `n - dim E`, with
-  one index `α`, group `Γ_α = Γ`, obstruction space `E_α = E`, thickening `X_α = Y` and Kuranishi
-  map `s_α = s`. The regular locus of `X_∅ = X` is empty, so the footprint `V_∅` is empty
-  (`TauCeti.ImplicitAtlas.footprint_pointAtlas_empty`, an instance of
-  `TauCeti.ImplicitAtlas.Core.footprint_eq_empty_of_regLocus_eq_empty`), while `X_α` is regular;
-  the zero set
-  `Z_∅α = {y₀}` (`TauCeti.ImplicitAtlas.kuranishiZeroSet_pointKuranishi_empty`) maps onto `X`, so
-  the footprint `V_α = X` covers. The thickenings are the subtypes `{y : Y // I = ∅ → y = y₀}`
-  (`TauCeti.ImplicitAtlas.PointThickening`): the point `{y₀}` for `I = ∅` and `Y` for `I = {α}`.
+* *Single-chart atlases on a point* ({forward}`TauCeti.ImplicitAtlas.pointAtlas`). Let a finite
+  group $`\Gamma` act on a Hausdorff topological $`n`-manifold $`Y` and on a finite-dimensional real
+  representation $`E`, and let $`s : Y \to E` be a continuous equivariant map whose only zero is
+  $`y_0`. Then the point $`X = \{y_0\}` carries an implicit atlas of virtual dimension
+  $`n - \dim E`, with one index $`\alpha`, group $`\Gamma_{\alpha} = \Gamma`, obstruction space
+  $`E_{\alpha} = E`, thickening $`X_{\alpha} = Y` and Kuranishi map $`s_{\alpha} = s`. The regular
+  locus of $`X_{\emptyset} = X` is empty, so the footprint $`V_{\emptyset}` is empty
+  ({forward}`TauCeti.ImplicitAtlas.footprint_pointAtlas_empty`, an instance of
+  {name}`TauCeti.ImplicitAtlas.Core.footprint_eq_empty_of_regLocus_eq_empty`), while $`X_{\alpha}`
+  is regular; the zero set $`Z_{\emptyset\alpha} = \{y_0\}`
+  ({forward}`TauCeti.ImplicitAtlas.kuranishiZeroSet_pointKuranishi_empty`) maps onto $`X`, so the
+  footprint $`V_{\alpha} = X` covers. The thickenings are the subtypes
+  $`\{y \in Y \mid I = \emptyset \to y = y_0\}` ({forward}`TauCeti.ImplicitAtlas.PointThickening`):
+  the point $`\{y_0\}` for $`I = \emptyset` and $`Y` for $`I = \{\alpha\}`.
 
 The single-chart atlases on a point realize the following test atlases.
 
-* **`s(x) = xᵐ` on `ℝ`** (`TauCeti.ImplicitAtlas.powAtlas`, Pardon, Example 2.3.2), with trivial
-  group, `E_α = ℝ` and `m ≥ 1`. For `m ≥ 2` the zero `0` of `s_α` is not transverse, so `X` is
-  not cut out transversally by `s_α`; the atlas describes it through the regular thickening `X_α`.
-  As `X_∅^reg` is empty, the deformation space `D_(∅,α,α)` is empty
-  (`TauCeti.ImplicitAtlas.deformationSpace_powAtlas_empty`), and `D_(α,α,α)` is
-  `{(e, t, x) | t > 0, xᵐ = t e}` (`TauCeti.ImplicitAtlas.mem_deformationSpace_powAtlas_iff`): the
-  points with `t = 0` are missing. Its support `Z_X` is the half-line `x = 0, e = 0, t > 0`,
-  without its endpoint (`TauCeti.ImplicitAtlas.mem_deformationSupport_powAtlas_iff`).
-* **`s(z) = zᵐ` on `ℂ`** (`TauCeti.ImplicitAtlas.complexPowAtlas`), the complex analogue, with
-  `X_α = E_α = ℂ`.
-* **The reflection atlas** (`TauCeti.ImplicitAtlas.reflectionAtlas`): `s(x) = xᵐ` on `X_α = ℝ`
-  for an even `m ≠ 0`, such as `s(x) = x²`, with `Γ_α = ℤˣ = {±1}` acting on `X_α` by `x ↦ ±x`
-  and trivially on `E_α = ℝ`. The regular point `0` of `X_α` is fixed by the reflection
-  (`TauCeti.ImplicitAtlas.coe_pointAct_unitsIntAction_neg_one`), which reverses the orientation of
-  `X_α` and preserves that of `E_α`.
-* **The odd reflection atlas** (`TauCeti.ImplicitAtlas.oddReflectionAtlas`): `s(x) = xᵐ` for an
-  odd `m`, such as `s(x) = x`, with `Γ_α = ℤˣ` acting by `x ↦ ±x` on both `X_α = ℝ` and
-  `E_α = ℝ` (`Representation.ofDistribMulAction`). The reflection reverses the orientations of
-  both.
-* **The atlas `s = 0` on a point** (`TauCeti.ImplicitAtlas.zeroAtlas`): an arbitrary finite group
-  `Γ_α` acting trivially on the point `X_α = ℝ⁰`, an arbitrary obstruction representation `E_α`
-  and `s_α = 0`, of virtual dimension `-dim E_α`. The next two atlases are instances of it.
-* **The ineffective point** (`TauCeti.ImplicitAtlas.ineffectivePointAtlas`): `Γ_α = ℤˣ` acting
-  trivially on the point `X_α = ℝ⁰`, with `E_α = 0`. The regular locus of `X_∅` cannot be all of
-  `X_∅`: in every implicit atlas with these thickenings and this action whose Kuranishi map
-  vanishes at the point (automatic when `E_α = 0`) it is empty, by the freeness of `Γ_α` over
-  `ψ_∅α⁻¹(X_∅^reg)`
-  (`TauCeti.ImplicitAtlas.regLocus_empty_eq_empty_of_kuranishi_eq_zero`). More generally, any
-  atlas whose `X_∅` and `X_α` are points, with `E_α = 0` and `Γ_α` nontrivial, has no regular
-  base (`TauCeti.ImplicitAtlas.Core.regLocus_empty_eq_empty_of_nontrivial`).
-* **A point of virtual dimension `-1`** (`TauCeti.ImplicitAtlas.obstructedPointAtlas`): the point
-  `X_α = ℝ⁰` with `E_α = ℝ` and `s_α = 0`. A nonempty space may carry an atlas of negative
-  virtual dimension, as long as some expected dimension `d + m_I` is nonnegative
-  (`TauCeti.ImplicitAtlas.isEmpty_of_forall_neg`).
+* *$`s(x) = x^m` on $`\mathbb{R}`* ({forward}`TauCeti.ImplicitAtlas.powAtlas`, Pardon, Example
+  2.3.2), with trivial group, $`E_{\alpha} = \mathbb{R}` and $`m \ge 1`. For $`m \ge 2` the zero
+  $`0` of $`s_{\alpha}` is not transverse, so $`X` is not cut out transversally by $`s_{\alpha}`;
+  the atlas describes it through the regular thickening $`X_{\alpha}`. As
+  $`X_{\emptyset}^{\mathrm{reg}}` is empty, the deformation space $`D_{\emptyset,\alpha,\alpha}` is
+  empty ({forward}`TauCeti.ImplicitAtlas.deformationSpace_powAtlas_empty`), and
+  $`D_{\alpha,\alpha,\alpha}` is $`\{(e, t, x) \mid t > 0,\ x^m = t e\}`
+  ({forward}`TauCeti.ImplicitAtlas.mem_deformationSpace_powAtlas_iff`): the points with $`t = 0` are
+  missing. Its support $`Z_X` is the half-line $`x = 0, e = 0, t > 0`, without its endpoint
+  ({forward}`TauCeti.ImplicitAtlas.mem_deformationSupport_powAtlas_iff`).
+* *$`s(z) = z^m` on $`\mathbb{C}`* ({forward}`TauCeti.ImplicitAtlas.complexPowAtlas`), the complex
+  analogue, with $`X_{\alpha} = E_{\alpha} = \mathbb{C}`.
+* *The reflection atlas* ({forward}`TauCeti.ImplicitAtlas.reflectionAtlas`): $`s(x) = x^m` on
+  $`X_{\alpha} = \mathbb{R}` for an even $`m \ne 0`, such as $`s(x) = x^2`, with
+  $`\Gamma_{\alpha} = \mathbb{Z}^\times = \{\pm 1\}` acting on $`X_{\alpha}` by $`x \mapsto \pm x`
+  and trivially on $`E_{\alpha} = \mathbb{R}`. The regular point $`0` of $`X_{\alpha}` is fixed by
+  the reflection ({forward}`TauCeti.ImplicitAtlas.coe_pointAct_unitsIntAction_neg_one`), which
+  reverses the orientation of $`X_{\alpha}` and preserves that of $`E_{\alpha}`.
+* *The odd reflection atlas* ({forward}`TauCeti.ImplicitAtlas.oddReflectionAtlas`): $`s(x) = x^m`
+  for an odd $`m`, such as $`s(x) = x`, with $`\Gamma_{\alpha} = \mathbb{Z}^x` acting by
+  $`x \mapsto \pm x` on both $`X_{\alpha} = \mathbb{R}` and $`E_{\alpha} = \mathbb{R}`
+  ({name}`Representation.ofDistribMulAction`). The reflection reverses the orientations of both.
+* *The atlas $`s = 0` on a point* ({forward}`TauCeti.ImplicitAtlas.zeroAtlas`): an arbitrary finite
+  group $`\Gamma_{\alpha}` acting trivially on the point $`X_{\alpha} = \mathbb{R}^0`, an arbitrary
+  obstruction representation $`E_{\alpha}` and $`s_{\alpha} = 0`, of virtual dimension
+  $`-\dim E_{\alpha}`. The next two atlases are instances of it.
+* *The ineffective point* ({forward}`TauCeti.ImplicitAtlas.ineffectivePointAtlas`):
+  $`\Gamma_{\alpha} = \mathbb{Z}^x` acting trivially on the point $`X_{\alpha} = \mathbb{R}^0`, with
+  $`E_{\alpha} = 0`. The regular locus of $`X_{\emptyset}` cannot be all of $`X_{\emptyset}`: in
+  every implicit atlas with these thickenings and this action whose Kuranishi map vanishes at the
+  point (automatic when $`E_{\alpha} = 0`) it is empty, by the freeness of $`\Gamma_{\alpha}` over
+  $`\psi_{\emptyset\alpha}^{-1}(X_{\emptyset}^{\mathrm{reg}})`
+  ({forward}`TauCeti.ImplicitAtlas.regLocus_empty_eq_empty_of_kuranishi_eq_zero`). More generally,
+  any atlas whose $`X_{\emptyset}` and $`X_{\alpha}` are points, with $`E_{\alpha} = 0` and
+  $`\Gamma_{\alpha}` nontrivial, has no regular base
+  ({name}`TauCeti.ImplicitAtlas.Core.regLocus_empty_eq_empty_of_nontrivial`).
+* *A point of virtual dimension $`-1`* ({forward}`TauCeti.ImplicitAtlas.obstructedPointAtlas`): the
+  point $`X_{\alpha} = \mathbb{R}^0` with $`E_{\alpha} = \mathbb{R}` and $`s_{\alpha} = 0`. A
+  nonempty space may carry an atlas of negative virtual dimension, as long as some expected
+  dimension $`d + m_I` is nonnegative ({name}`TauCeti.ImplicitAtlas.isEmpty_of_forall_neg`).
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, Example 2.3.2, §2.3.3 and
-  Definitions 3.1.1 and 3.2.1 (implicit atlases with boundary). The atlas `s(x) = xᵐ` on `ℝ`
-  is Pardon's Example 2.3.2, and `s(z) = zᵐ` on `ℂ` is its complex analogue. The ineffective
-  point, a trivial `ℤ/2` action on a point, is Pardon's example in §2.3.3 (p. 20). The
-  reflection atlases, the point of virtual dimension `-1` and the isotropy theorem are constructed
-  here as implicit atlases in the sense of Definition 3.1.1; they are not taken from a numbered
-  example of Pardon.
+  Definitions 3.1.1 and 3.2.1 (implicit atlases with boundary). The atlas $`s(x) = x^m` on
+  $`\mathbb{R}` is Pardon's Example 2.3.2, and $`s(z) = z^m` on $`\mathbb{C}` is its complex
+  analogue. The ineffective point, a trivial $`\mathbb{Z}/2` action on a point, is Pardon's example
+  in §2.3.3 (p. 20). The reflection atlases, the point of virtual dimension $`-1` and the isotropy
+  theorem are constructed here as implicit atlases in the sense of Definition 3.1.1; they are not
+  taken from a numbered example of Pardon.
 -/
 
 public section
@@ -126,10 +139,11 @@ variable {A : Type*} [IsEmpty A] [DecidableEq A] (Γ : A → Type*) [∀ α, Gro
   (ρ : ∀ α, Representation ℝ (Γ α) (E α)) (n : ℕ) (X : Type*) [TopologicalSpace X] [T2Space X]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
 
-/-- With an empty index set, a Hausdorff space `X` carries all the data and axioms of an implicit
-atlas except the local product model: its only thickening is `X_∅ = X`, regular everywhere, and its
-footprint maps are inclusions. The manifold atlases `TauCeti.ImplicitAtlas.ofChartedSpace` and
-`TauCeti.ImplicitAtlasWithBoundary.ofChartedSpace` extend it by their charts. -/
+/-- With an empty index set, a Hausdorff space {lean}`X` carries all the data and axioms of an
+implicit atlas except the local product model: its only thickening is $`X_{\emptyset} = X`, regular
+everywhere, and its footprint maps are inclusions. The manifold atlases
+{forward}`TauCeti.ImplicitAtlas.ofChartedSpace` and
+{forward}`TauCeti.ImplicitAtlasWithBoundary.ofChartedSpace` extend it by their charts. -/
 def Core.ofIsEmpty : ImplicitAtlas.Core Γ E ρ (fun _ ↦ X) (fun _ ↦ 1) X where
   baseHomeomorph := Homeomorph.refl X
   kuranishi _ α _ := (IsEmpty.false α.val).elim
@@ -163,13 +177,14 @@ def Core.ofIsEmpty : ImplicitAtlas.Core Γ E ρ (fun _ ↦ X) (fun _ ↦ 1) X wh
   exists_footprintMap_eq y :=
     ⟨∅, ⟨y, by simp⟩, mem_univ _, rfl⟩
 
-/-- The regular locus of `TauCeti.ImplicitAtlas.Core.ofIsEmpty` is the whole space. -/
+/-- The regular locus of {name}`TauCeti.ImplicitAtlas.Core.ofIsEmpty` is the whole space. -/
 @[simp]
 theorem Core.regLocus_ofIsEmpty (I : Finset A) : (Core.ofIsEmpty Γ E ρ X).regLocus I = univ :=
   (rfl)
 
-/-- **The manifold atlas.** A Hausdorff space charted on `ℝⁿ` is an implicit atlas of virtual
-dimension `n` with an empty index set, whose only thickening `X_∅ = X` is regular everywhere. -/
+/-- *The manifold atlas.* A Hausdorff space charted on $`\mathbb{R}^n` is an implicit atlas of
+virtual dimension {lean}`n` with an empty index set, whose only thickening $`X_{\emptyset} = X` is
+regular everywhere. -/
 noncomputable def ofChartedSpace :
     ImplicitAtlas Γ E ρ (fun _ ↦ X) (fun _ ↦ 1) X n where
   toCore := Core.ofIsEmpty Γ E ρ X
@@ -190,15 +205,15 @@ theorem footprint_ofChartedSpace (I : Finset A) : (ofChartedSpace Γ E ρ n X).f
   eq_univ_of_forall fun y ↦ (ofChartedSpace Γ E ρ n X).mem_footprint.2
     ⟨⟨y, by simp⟩, mem_univ _, rfl⟩
 
-/-- The charts of `X` on the regular loci `X_I^reg = X` of the manifold atlas, those of `X` viewed
-as an open subset of itself. -/
+/-- The charts of {lean}`X` on the regular loci $`X_I^{\mathrm{reg}} = X` of the manifold atlas,
+those of {lean}`X` viewed as an open subset of itself. -/
 noncomputable instance (I : Finset A) :
     ChartedSpace (EuclideanSpace ℝ (Fin n)) ((ofChartedSpace Γ E ρ n X).regLocus I) :=
   inferInstanceAs (ChartedSpace (EuclideanSpace ℝ (Fin n)) (⊤ : TopologicalSpace.Opens X))
 
-/-- **The smooth structure of a smooth manifold is a smooth enhancement of its manifold atlas.**
-For the atlas `ofChartedSpace` with an empty index set, a smooth structure on `X` gives a smooth
-enhancement whose regular loci carry the charts of `X`. -/
+/-- *The smooth structure of a smooth manifold is a smooth enhancement of its manifold atlas.* For
+the atlas {name}`ofChartedSpace` with an empty index set, a smooth structure on {lean}`X` gives a
+smooth enhancement whose regular loci carry the charts of {lean}`X`. -/
 theorem isSmoothEnhancement_ofChartedSpace [IsManifold (𝓡 n) ∞ X] :
     (ofChartedSpace Γ E ρ n X).IsSmoothEnhancement fun _ ↦ n where
   natCast_eq I _ := by simp [Finset.eq_empty_of_isEmpty I]
@@ -239,10 +254,10 @@ variable {A : Type*} [IsEmpty A] [DecidableEq A] (Γ : A → Type*) [∀ α, Gro
   (ρ : ∀ α, Representation ℝ (Γ α) (E α)) (n : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
 
-/-- **The manifold atlas with boundary.** A Hausdorff space charted on the half-space
-`EuclideanHalfSpace (n + 1)` is an implicit atlas with boundary of virtual dimension `n + 1`, whose
-boundary is its manifold boundary, with an empty index set. Its only thickening `X_∅ = M` is
-regular everywhere, and every chart is a half-space chart. -/
+/-- *The manifold atlas with boundary.* A Hausdorff space charted on the half-space
+{lean}`EuclideanHalfSpace (n + 1)` is an implicit atlas with boundary of virtual dimension $`n + 1`,
+whose boundary is its manifold boundary, with an empty index set. Its only thickening
+$`X_{\emptyset} = M` is regular everywhere, and every chart is a half-space chart. -/
 noncomputable def ofChartedSpace :
     ImplicitAtlasWithBoundary Γ E ρ (fun _ ↦ M) (fun _ ↦ 1) M ((𝓡∂ (n + 1)).boundary M)
       (n + 1 : ℕ) where
@@ -274,7 +289,7 @@ theorem regLocus_ofChartedSpace (I : Finset A) :
 
 end ChartedSpace
 
-/-! ### The interval `[0, 1]` -/
+/-! ### The interval $`[0, 1]` -/
 
 section UnitInterval
 
@@ -285,10 +300,10 @@ variable {A : Type*} [IsEmpty A] [DecidableEq A] (Γ : A → Type*) [∀ α, Gro
   [∀ α, NormedSpace ℝ (E α)] [∀ α, FiniteDimensional ℝ (E α)]
   (ρ : ∀ α, Representation ℝ (Γ α) (E α))
 
-/-- **The interval atlas.** The interval `[0, 1]` is an implicit atlas with boundary `{0, 1}` of
-virtual dimension `1` with an empty index set: the only thickening is `X_∅ = [0, 1]`, regular
-everywhere, and its half-space charts are those of the manifold atlas with boundary
-`TauCeti.ImplicitAtlasWithBoundary.ofChartedSpace`, whose manifold boundary is `{0, 1}`. -/
+/-- *The interval atlas.* The interval $`[0, 1]` is an implicit atlas with boundary $`\{0, 1\}` of
+virtual dimension $`1` with an empty index set: the only thickening is $`X_{\emptyset} = [0, 1]`,
+regular everywhere, and its half-space charts are those of the manifold atlas with boundary
+{name}`TauCeti.ImplicitAtlasWithBoundary.ofChartedSpace`, whose manifold boundary is $`\{0, 1\}`. -/
 noncomputable def unitIntervalAtlas :
     ImplicitAtlasWithBoundary Γ E ρ (fun _ ↦ unitInterval) (fun _ ↦ 1) unitInterval {0, 1} 1 where
   toCore := ImplicitAtlas.Core.ofIsEmpty Γ E ρ unitInterval
@@ -313,15 +328,16 @@ theorem boundary_unitIntervalAtlas (I : Finset A) :
     (unitIntervalAtlas Γ E ρ).boundary I = {0, 1} :=
   (rfl)
 
-/-- The boundary restriction of the interval atlas, an atlas of virtual dimension `1 - 1` on
-`{0, 1}`, is regular everywhere. -/
+/-- The boundary restriction of the interval atlas, an atlas of virtual dimension $`1 - 1` on
+$`\{0, 1\}`, is regular everywhere. -/
 theorem regLocus_boundaryAtlas_unitIntervalAtlas (I : Finset A) :
     (unitIntervalAtlas Γ E ρ).boundaryAtlas.regLocus I = univ := by
   simp
 
-/-- **The interval as a cell-like stratified atlas.** The interval atlas `[0, 1]`, stratified by
-`{0} < (0, 1) > {1}` (`TauCeti.unitIntervalStratum`, indexed by the subsets of `Bool` with dimension
-one less than their cardinality), with the proper subsets as boundary faces. -/
+/-- *The interval as a cell-like stratified atlas.* The interval atlas $`[0, 1]`, stratified by
+$`\{0\} < (0, 1) > \{1\}` ({name}`TauCeti.unitIntervalStratum`, indexed by the subsets of
+{name}`Bool` with dimension one less than their cardinality), with the proper subsets as boundary
+faces. -/
 noncomputable def unitIntervalCellLikeStratification :
     (unitIntervalAtlas Γ E ρ).CellLikeStratification (Set Bool) (fun P ↦ (P.ncard : ℤ) - 1)
       (LowerSet.Iio univ) where
@@ -344,7 +360,7 @@ noncomputable def unitIntervalCellLikeStratification :
       (Homeomorph.prodUnique unitInterval ((α : ↥(J \ I)) → E α)).symm.toOpenPartialHomeomorph,
       by simp, fun _ _ ↦ Subsingleton.elim _ _, fun y _ ↦ by simp⟩
 
-/-- The interval atlas is stratified by `TauCeti.unitIntervalStratum` in each thickening. -/
+/-- The interval atlas is stratified by {name}`TauCeti.unitIntervalStratum` in each thickening. -/
 @[simp]
 theorem stratum_unitIntervalCellLikeStratification (I : Finset A) :
     (unitIntervalCellLikeStratification Γ E ρ).stratum I = unitIntervalStratum :=
@@ -360,8 +376,9 @@ namespace TauCeti.ImplicitAtlas
 
 section Point
 
-/-- The thickenings of a single-chart atlas on a point (`TauCeti.ImplicitAtlas.pointAtlas`): the
-point `{y₀}` of `Y` for `I = ∅` and all of `Y` for `I = {α}`. -/
+/-- The thickenings of a single-chart atlas on a point
+({forward}`TauCeti.ImplicitAtlas.pointAtlas`): the point $`\{y_0\}` of {lean}`Y` for
+$`I = \emptyset` and all of {lean}`Y` for $`I = \{\alpha\}`. -/
 abbrev PointThickening (Y : Type*) (y₀ : Y) (I : Finset Unit) : Type _ :=
   {y : Y // I = ∅ → y = y₀}
 
@@ -372,18 +389,19 @@ private theorem eq_empty_of_notMem {I : Finset Unit} {α : Unit} (hα : α ∉ I
 variable {Γ : Type*} [Group Γ]
 
 variable (Γ) in
-/-- The component in `Γ` of an element `g` of `Γ_I = ∏_(α ∈ I) Γ`, for `I ⊆ {α}`: the value
-`g α` if `α ∈ I`, and `1` if `I = ∅`. -/
+/-- The component in {lean}`Γ` of an element $`g` of $`\Gamma_I = \prod_{\alpha \in I} \Gamma`, for
+$`I \subseteq \{\alpha\}`: the value $`g \alpha` if $`\alpha \in I`, and $`1` if $`I = \emptyset`.
+-/
 def pointComponent (I : Finset Unit) : ((α : I) → Γ) →* Γ :=
   if h : () ∈ I then Pi.evalMonoidHom (fun _ : I ↦ Γ) ⟨(), h⟩ else 1
 
-/-- The component of `g ∈ Γ_I` is its value at the index, when `α ∈ I`. -/
+/-- The component of $`g \in \Gamma_I` is its value at the index, when $`\alpha \in I`. -/
 @[simp]
 theorem pointComponent_of_mem {I : Finset Unit} (h : () ∈ I) (g : (α : I) → Γ) :
     pointComponent Γ I g = g ⟨(), h⟩ := by
   simp [pointComponent, h]
 
-/-- The component of the only element of `Γ_∅` is `1`. -/
+/-- The component of the only element of $`\Gamma_{\emptyset}` is $`1`. -/
 @[simp]
 theorem pointComponent_of_notMem {I : Finset Unit} (h : () ∉ I) (g : (α : I) → Γ) :
     pointComponent Γ I g = 1 := by
@@ -391,7 +409,7 @@ theorem pointComponent_of_notMem {I : Finset Unit} (h : () ∉ I) (g : (α : I) 
 
 variable {Y : Type*} {y₀ : Y}
 
-/-- The Kuranishi map `s_α = s : X_J → E` of a single-chart atlas on a point. -/
+/-- The Kuranishi map $`s_{\alpha} = s : X_J \to E` of a single-chart atlas on a point. -/
 def pointKuranishi {E : Type*} (y₀ : Y) (s : Y → E) (J : Finset Unit) (_ : J)
     (y : PointThickening Y y₀ J) : E :=
   s y
@@ -405,8 +423,8 @@ section ZeroSet
 
 variable {E : Type*} [Zero E] {s : Y → E}
 
-/-- If `y₀` is the only zero of `s`, a point of the zero set `Z_IJ` of a single-chart atlas on a
-point is `y₀` unless `α ∈ I`. -/
+/-- If {lean}`y₀` is the only zero of {lean}`s`, a point of the zero set $`Z_{IJ}` of a single-chart
+atlas on a point is {lean}`y₀` unless $`\alpha \in I`. -/
 theorem coe_eq_of_mem_kuranishiZeroSet_pointKuranishi (hs₀ : ∀ y, s y = 0 ↔ y = y₀)
     {I J : Finset Unit} (hI : () ∉ I) {y : PointThickening Y y₀ J}
     (hy : y ∈ kuranishiZeroSet (E := fun _ ↦ E) (pointKuranishi y₀ s) I J) : (y : Y) = y₀ := by
@@ -414,8 +432,8 @@ theorem coe_eq_of_mem_kuranishiZeroSet_pointKuranishi (hs₀ : ∀ y, s y = 0 �
   · exact (hs₀ _).1 (mem_kuranishiZeroSet.1 hy ⟨(), hJ⟩ hI)
   · exact y.property (eq_empty_of_notMem hJ)
 
-/-- If `y₀` is the only zero of `s`, the zero set `Z_∅J` of a single-chart atlas on a point is
-`{y₀}`. -/
+/-- If {lean}`y₀` is the only zero of {lean}`s`, the zero set $`Z_{\emptyset J}` of a single-chart
+atlas on a point is $`\{y_0\}`. -/
 theorem kuranishiZeroSet_pointKuranishi_empty (hs₀ : ∀ y, s y = 0 ↔ y = y₀) (J : Finset Unit) :
     kuranishiZeroSet (E := fun _ ↦ E) (pointKuranishi y₀ s) ∅ J =
       {y : PointThickening Y y₀ J | (y : Y) = y₀} := by
@@ -423,7 +441,7 @@ theorem kuranishiZeroSet_pointKuranishi_empty (hs₀ : ∀ y, s y = 0 ↔ y = y�
   exact ⟨coe_eq_of_mem_kuranishiZeroSet_pointKuranishi hs₀ (Finset.notMem_empty _),
     fun hy ↦ mem_kuranishiZeroSet.2 fun _ _ ↦ (hs₀ _).2 hy⟩
 
-/-- The footprint map of a single-chart atlas on a point keeps the point of `Y`. -/
+/-- The footprint map of a single-chart atlas on a point keeps the point of {lean}`Y`. -/
 private def pointFootprintMap (hs₀ : ∀ y, s y = 0 ↔ y = y₀) {I J : Finset Unit} (_ : I ⊆ J)
     (x : kuranishiZeroSet (E := fun _ ↦ E) (pointKuranishi y₀ s) I J) :
     PointThickening Y y₀ I :=
@@ -434,7 +452,7 @@ private theorem coe_pointFootprintMap (hs₀ : ∀ y, s y = 0 ↔ y = y₀) {I J
     (pointFootprintMap hs₀ h x : Y) = x.val.val :=
   rfl
 
-/-- A continuous section of `pointFootprintMap`, so that it is onto and a quotient map. -/
+/-- A continuous section of {name}`pointFootprintMap`, so that it is onto and a quotient map. -/
 private def pointSection (hs₀ : ∀ y, s y = 0 ↔ y = y₀) {I J : Finset Unit} (h : I ⊆ J)
     (y : PointThickening Y y₀ I) :
     kuranishiZeroSet (E := fun _ ↦ E) (pointKuranishi y₀ s) I J :=
@@ -459,9 +477,10 @@ end ZeroSet
 
 variable [TopologicalSpace Y]
 
-/-- The action of `Γ_I` on the thickening `X_I` of a single-chart atlas on a point, through an
-action `σ` of `Γ` on `Y` by homeomorphisms fixing `y₀`: on `X_α = Y` an element `g` acts by
-`σ (g α)`, and on `X_∅ = {y₀}` every element acts trivially. -/
+/-- The action of $`\Gamma_I` on the thickening $`X_I` of a single-chart atlas on a point, through
+an action {lean}`σ` of {lean}`Γ` on {lean}`Y` by homeomorphisms fixing {lean}`y₀`: on
+$`X_{\alpha} = Y` an element $`g` acts by $`\sigma(g(\alpha))`, and on $`X_{\emptyset} = \{y_0\}`
+every element acts trivially. -/
 def pointAct (σ : Γ →* (Y ≃ₜ Y)) (hσ : ∀ g, σ g y₀ = y₀) (I : Finset Unit) :
     ((α : I) → Γ) →* (PointThickening Y y₀ I ≃ₜ PointThickening Y y₀ I) where
   toFun g := (σ (pointComponent Γ I g)).subtype fun _ ↦ imp_congr_right fun _ ↦
@@ -475,14 +494,14 @@ theorem coe_pointAct_apply (σ : Γ →* (Y ≃ₜ Y)) (hσ : ∀ g, σ g y₀ =
     (pointAct σ hσ I g y : Y) = σ (pointComponent Γ I g) y :=
   (rfl)
 
-/-- The trivial action of `Γ` on `Y` induces the trivial action on every thickening. -/
+/-- The trivial action of {lean}`Γ` on {lean}`Y` induces the trivial action on every thickening. -/
 @[simp]
 theorem pointAct_one (hσ : ∀ g, (1 : Γ →* (Y ≃ₜ Y)) g y₀ = y₀) :
     pointAct (1 : Γ →* (Y ≃ₜ Y)) hσ = fun _ ↦ 1 := by
   ext I g y
   simp
 
-/-- A thickening at a nonempty index set is all of `Y`. -/
+/-- A thickening at a nonempty index set is all of {lean}`Y`. -/
 def pointThickeningHomeomorph {J : Finset Unit} (hJ : J.Nonempty) :
     PointThickening Y y₀ J ≃ₜ Y where
   toFun := Subtype.val
@@ -502,7 +521,8 @@ theorem coe_pointThickeningHomeomorph_symm_apply {J : Finset Unit} (hJ : J.Nonem
     ((pointThickeningHomeomorph (y₀ := y₀) hJ).symm y : Y) = y :=
   (rfl)
 
-/-- An equivariant map `s` whose only zero is `y₀` forces `y₀` to be a fixed point. -/
+/-- An equivariant map {lean}`s` whose only zero is {lean}`y₀` forces {lean}`y₀` to be a fixed
+point. -/
 theorem apply_eq_self_of_equivariant {E : Type*} [AddCommGroup E] [Module ℝ E]
     {ρ : Representation ℝ Γ E} {σ : Γ →* (Y ≃ₜ Y)} {s : Y → E} (hsσ : ∀ g y, s (σ g y) = ρ g (s y))
     (hs₀ : ∀ y, s y = 0 ↔ y = y₀) (g : Γ) : σ g y₀ = y₀ :=
@@ -511,15 +531,18 @@ theorem apply_eq_self_of_equivariant {E : Type*} [AddCommGroup E] [Module ℝ E]
 variable [Finite Γ] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [T2Space Y]
 
-/-- **Single-chart implicit atlas on a point.** Let a finite group `Γ` act on a Hausdorff
-topological `n`-manifold `Y` through `σ` and on a finite-dimensional real representation `E`
-through `ρ`, and let `s : Y → E` be a continuous equivariant map whose only zero is `y₀`. This is
-the implicit atlas of virtual dimension `d = n - dim E` on the point `X = {y₀}`, with one index
-`α`, group `Γ_α = Γ`, obstruction space `E_α = E`, thickening `X_α = Y` and Kuranishi map
-`s_α = s`. The regular locus of `X_∅ = X` is empty, while `X_α` is regular. The zero set
-`Z_∅α = {y₀}` (`TauCeti.ImplicitAtlas.kuranishiZeroSet_pointKuranishi_empty`) maps onto `X`, so
-the footprint `V_α = X` covers. Since `X_∅` has no regular point, `Γ` need not act freely: the
-point `y₀` is fixed by all of `Γ` (`TauCeti.ImplicitAtlas.apply_eq_self_of_equivariant`). -/
+/-- *Single-chart implicit atlas on a point.* Let a finite group {lean}`Γ` act on a Hausdorff
+topological {lean}`n`-manifold {lean}`Y` through {lean}`σ` and on a finite-dimensional real
+representation {lean}`E` through {lean}`ρ`, and let $`s : Y \to E` be a continuous equivariant map
+whose only zero is {lean}`y₀`. This is the implicit atlas of virtual dimension $`d = n - \dim E` on
+the point $`X = \{y_0\}`, with one index $`\alpha`, group $`\Gamma_{\alpha} = \Gamma`, obstruction
+space $`E_{\alpha} = E`, thickening $`X_{\alpha} = Y` and Kuranishi map $`s_{\alpha} = s`. The
+regular locus of $`X_{\emptyset} = X` is empty, while $`X_{\alpha}` is regular. The zero set
+$`Z_{\emptyset\alpha} = \{y_0\}`
+({name}`TauCeti.ImplicitAtlas.kuranishiZeroSet_pointKuranishi_empty`) maps onto $`X`, so the
+footprint $`V_{\alpha} = X` covers. Since $`X_{\emptyset}` has no regular point, {lean}`Γ` need not
+act freely: the point {lean}`y₀` is fixed by all of {lean}`Γ`
+({name}`TauCeti.ImplicitAtlas.apply_eq_self_of_equivariant`). -/
 noncomputable def pointAtlas (ρ : Representation ℝ Γ E) (σ : Γ →* (Y ≃ₜ Y)) (s : Y → E)
     (hs : Continuous s) (hsσ : ∀ g y, s (σ g y) = ρ g (s y)) (hs₀ : ∀ y, s y = 0 ↔ y = y₀) (n : ℕ)
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) Y] {d : ℤ} (hd : (n : ℤ) = d + Module.finrank ℝ E) :
@@ -592,29 +615,30 @@ variable (ρ : Representation ℝ Γ E) (σ : Γ →* (Y ≃ₜ Y)) (s : Y → E
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) Y] {d : ℤ}
   (hd : (n : ℤ) = d + Module.finrank ℝ E)
 
-/-- The regular locus of `X_I` in `TauCeti.ImplicitAtlas.pointAtlas` is everything for `I = {α}`
-and empty for `I = ∅`. -/
+/-- The regular locus of $`X_I` in {name}`TauCeti.ImplicitAtlas.pointAtlas` is everything for
+$`I = \{\alpha\}` and empty for $`I = \emptyset`. -/
 theorem regLocus_pointAtlas (I : Finset Unit) :
     (pointAtlas ρ σ s hs hsσ hs₀ n hd).regLocus I = {_y | I.Nonempty} :=
   (rfl)
 
-/-- The regular locus of `X_∅` in `TauCeti.ImplicitAtlas.pointAtlas` is empty. -/
+/-- The regular locus of $`X_{\emptyset}` in {name}`TauCeti.ImplicitAtlas.pointAtlas` is empty. -/
 @[simp]
 theorem regLocus_pointAtlas_empty : (pointAtlas ρ σ s hs hsσ hs₀ n hd).regLocus ∅ = ∅ := by
   simp [regLocus_pointAtlas]
 
-/-- The footprint `V_∅` of `TauCeti.ImplicitAtlas.pointAtlas` is empty, since the regular locus of
-`X_∅` is. So the footprints of the subsets of the empty set of indices do not cover the point. -/
+/-- The footprint $`V_{\emptyset}` of {name}`TauCeti.ImplicitAtlas.pointAtlas` is empty, since the
+regular locus of $`X_{\emptyset}` is. So the footprints of the subsets of the empty set of indices
+do not cover the point. -/
 @[simp]
 theorem footprint_pointAtlas_empty : (pointAtlas ρ σ s hs hsσ hs₀ n hd).footprint ∅ = ∅ :=
   Core.footprint_eq_empty_of_regLocus_eq_empty _ (regLocus_pointAtlas_empty ..)
 
-/-- The Kuranishi map of `TauCeti.ImplicitAtlas.pointAtlas` is `s`. -/
+/-- The Kuranishi map of {name}`TauCeti.ImplicitAtlas.pointAtlas` is {lean}`s`. -/
 @[simp]
 theorem kuranishi_pointAtlas : (pointAtlas ρ σ s hs hsσ hs₀ n hd).kuranishi = pointKuranishi y₀ s :=
   (rfl)
 
-/-- The footprint maps of `TauCeti.ImplicitAtlas.pointAtlas` keep the point of `Y`. -/
+/-- The footprint maps of {name}`TauCeti.ImplicitAtlas.pointAtlas` keep the point of {lean}`Y`. -/
 @[simp]
 theorem coe_footprintMap_pointAtlas {I J : Finset Unit} (h : I ⊆ J)
     (x : kuranishiZeroSet (E := fun _ : Unit ↦ E)
@@ -623,7 +647,7 @@ theorem coe_footprintMap_pointAtlas {I J : Finset Unit} (h : I ⊆ J)
       ((x : PointThickening Y y₀ J) : Y) :=
   (rfl)
 
-/-- The footprint `V_α` of `TauCeti.ImplicitAtlas.pointAtlas` is the whole point. -/
+/-- The footprint $`V_{\alpha}` of {name}`TauCeti.ImplicitAtlas.pointAtlas` is the whole point. -/
 @[simp]
 theorem footprint_pointAtlas_singleton :
     (pointAtlas ρ σ s hs hsσ hs₀ n hd).footprint {()} = univ :=
@@ -637,14 +661,15 @@ end Point
 
 section PointExamples
 
-/-- The real line with its global chart `ℝ ≃ₜ ℝ¹`. -/
+/-- The real line with its global chart $`\mathbb{R} \simeq_{t} \mathbb{R}^1`. -/
 @[instance_reducible]
 private noncomputable def realChartedSpace : ChartedSpace (EuclideanSpace ℝ (Fin 1)) ℝ :=
   OpenPartialHomeomorph.singletonChartedSpace
     ((Homeomorph.funUnique (Fin 1) ℝ).symm.trans
       (EuclideanSpace.equiv (Fin 1) ℝ).symm.toHomeomorph).toOpenPartialHomeomorph (by simp)
 
-/-- The complex line with its global chart `ℂ ≃ₜ ℝ²` in the basis `1, i`. -/
+/-- The complex line with its global chart $`\mathbb{C} \simeq_{t} \mathbb{R}^2` in the basis
+$`1, i`. -/
 @[instance_reducible]
 private noncomputable def complexChartedSpace : ChartedSpace (EuclideanSpace ℝ (Fin 2)) ℂ :=
   Complex.orthonormalBasisOneI.repr.toHomeomorph.toOpenPartialHomeomorph.singletonChartedSpace
@@ -652,10 +677,10 @@ private noncomputable def complexChartedSpace : ChartedSpace (EuclideanSpace ℝ
 
 variable {m : ℕ}
 
-/-- **Pardon's Example 2.3.2.** The implicit atlas of virtual dimension `0` on the point
-`X = {0}` with one index `α`, trivial group, obstruction space `E_α = ℝ`, thickening `X_α = ℝ`
-and Kuranishi map `s_α(x) = xᵐ`, `m ≠ 0`. The regular locus of `X_∅ = X` is empty and `X_α` is
-regular. -/
+/-- *Pardon's Example 2.3.2.* The implicit atlas of virtual dimension $`0` on the point $`X = \{0\}`
+with one index $`\alpha`, trivial group, obstruction space $`E_{\alpha} = \mathbb{R}`, thickening
+$`X_{\alpha} = \mathbb{R}` and Kuranishi map $`s_{\alpha}(x) = x^m`, $`m \ne 0`. The regular locus
+of $`X_{\emptyset} = X` is empty and $`X_{\alpha}` is regular. -/
 noncomputable def powAtlas (hm : m ≠ 0) :
     ImplicitAtlas (fun _ : Unit ↦ Unit) (fun _ ↦ ℝ) (fun _ ↦ Representation.trivial ℝ Unit ℝ)
       (PointThickening ℝ 0) (pointAct 1 fun _ ↦ rfl) (PointThickening ℝ 0 ∅) 0 :=
@@ -663,55 +688,57 @@ noncomputable def powAtlas (hm : m ≠ 0) :
   pointAtlas (Representation.trivial ℝ Unit ℝ) 1 (fun x : ℝ ↦ x ^ m) (continuous_pow m)
     (fun _ _ ↦ by simp) (fun _ ↦ pow_eq_zero_iff hm) 1 (by simp)
 
-/-- The Kuranishi map of `TauCeti.ImplicitAtlas.powAtlas` is `s_α(x) = xᵐ`. -/
+/-- The Kuranishi map of {name}`TauCeti.ImplicitAtlas.powAtlas` is $`s_{\alpha}(x) = x^m`. -/
 @[simp]
 theorem kuranishi_powAtlas (hm : m ≠ 0) :
     (powAtlas hm).kuranishi = pointKuranishi 0 fun x : ℝ ↦ x ^ m :=
   (rfl)
 
-/-- The regular locus of `X_I` in `TauCeti.ImplicitAtlas.powAtlas` is everything for `I = {α}`
-and empty for `I = ∅`. -/
+/-- The regular locus of $`X_I` in {name}`TauCeti.ImplicitAtlas.powAtlas` is everything for
+$`I = \{\alpha\}` and empty for $`I = \emptyset`. -/
 theorem regLocus_powAtlas (hm : m ≠ 0) (I : Finset Unit) :
     (powAtlas hm).regLocus I = {_x | I.Nonempty} :=
   (rfl)
 
-/-- The regular locus of `X_∅` in `TauCeti.ImplicitAtlas.powAtlas` is empty. -/
+/-- The regular locus of $`X_{\emptyset}` in {name}`TauCeti.ImplicitAtlas.powAtlas` is empty. -/
 @[simp]
 theorem regLocus_powAtlas_empty (hm : m ≠ 0) : (powAtlas hm).regLocus ∅ = ∅ :=
   letI := realChartedSpace
   regLocus_pointAtlas_empty ..
 
-/-- The footprint maps of `TauCeti.ImplicitAtlas.powAtlas` keep the real coordinate. -/
+/-- The footprint maps of {name}`TauCeti.ImplicitAtlas.powAtlas` keep the real coordinate. -/
 @[simp]
 theorem coe_footprintMap_powAtlas (hm : m ≠ 0) {I J : Finset Unit} (h : I ⊆ J)
     (x : kuranishiZeroSet (E := fun _ : Unit ↦ ℝ) (powAtlas hm).kuranishi I J) :
     ((powAtlas hm).footprintMap h x : ℝ) = ((x : PointThickening ℝ 0 J) : ℝ) :=
   (rfl)
 
-/-- The footprint `V_∅` of `TauCeti.ImplicitAtlas.powAtlas` is empty, since the regular locus of
-`X_∅` is. So the footprints of the subsets of the empty set of indices do not cover the point. -/
+/-- The footprint $`V_{\emptyset}` of {name}`TauCeti.ImplicitAtlas.powAtlas` is empty, since the
+regular locus of $`X_{\emptyset}` is. So the footprints of the subsets of the empty set of indices
+do not cover the point. -/
 @[simp]
 theorem footprint_powAtlas_empty (hm : m ≠ 0) : (powAtlas hm).footprint ∅ = ∅ :=
   letI := realChartedSpace
   footprint_pointAtlas_empty ..
 
-/-- The footprint `V_α` of `TauCeti.ImplicitAtlas.powAtlas` is the whole point. -/
+/-- The footprint $`V_{\alpha}` of {name}`TauCeti.ImplicitAtlas.powAtlas` is the whole point. -/
 @[simp]
 theorem footprint_powAtlas_singleton (hm : m ≠ 0) : (powAtlas hm).footprint {()} = univ :=
   letI := realChartedSpace
   footprint_pointAtlas_singleton ..
 
-/-! #### Deformation spaces of `powAtlas` -/
+/-! #### Deformation spaces of {forward}`powAtlas` -/
 
-/-- For the atlas `s(x) = xᵐ` on a point, whose `X_∅^reg` is empty, the deformation space
-`D_(∅,α,α)` is empty. -/
+/-- For the atlas $`s(x) = x^m` on a point, whose $`X_{\emptyset}^{\mathrm{reg}}` is empty, the
+deformation space $`D_{\emptyset,\alpha,\alpha}` is empty. -/
 theorem deformationSpace_powAtlas_empty (hm : m ≠ 0) :
     (powAtlas hm).deformationSpace ∅ (subset_refl (Finset.univ : Finset Unit)) = ∅ :=
   Core.deformationSpace_eq_empty fun S hS ↦ by
     rw [Finset.subset_empty.1 hS, regLocus_powAtlas_empty]
 
-/-- For the atlas `s(x) = xᵐ` on a point, the deformation space `D_(α,α,α)` is
-`{(e, t, x) | t > 0, xᵐ = t e}`. The points with `t = 0` are missing because `X_∅^reg = ∅`. -/
+/-- For the atlas $`s(x) = x^m` on a point, the deformation space $`D_{\alpha,\alpha,\alpha}` is
+$`\{(e, t, x) \mid t > 0,\ x^m = t e\}`. The points with $`t = 0` are missing because
+$`X_{\emptyset}^{\mathrm{reg}} = \emptyset`. -/
 theorem mem_deformationSpace_powAtlas_iff (hm : m ≠ 0)
     {p : ((α : (Finset.univ : Finset Unit)) → ℝ) × (↥(Finset.univ : Finset Unit) → ℝ) ×
       PointThickening ℝ 0 Finset.univ} :
@@ -735,8 +762,8 @@ theorem mem_deformationSpace_powAtlas_iff (hm : m ≠ 0)
     rw [regLocus_powAtlas]
     exact Finset.univ_nonempty
 
-/-- For the atlas `s(x) = xᵐ` on a point, the support `Z_X ⊆ D_(α,α,α)` is the half-line
-`x = 0`, `e = 0`, `t > 0`, which does not contain its endpoint `t = 0`. -/
+/-- For the atlas $`s(x) = x^m` on a point, the support $`Z_X \subseteq D_{\alpha,\alpha,\alpha}` is
+the half-line $`x = 0`, $`e = 0`, $`t > 0`, which does not contain its endpoint $`t = 0`. -/
 theorem mem_deformationSupport_powAtlas_iff (hm : m ≠ 0)
     {p : (powAtlas hm).deformationSpace Finset.univ (subset_refl (Finset.univ : Finset Unit))} :
     p ∈ (powAtlas hm).deformationSupport Finset.univ (subset_refl (Finset.univ : Finset Unit))
@@ -754,11 +781,12 @@ theorem mem_deformationSupport_powAtlas_iff (hm : m ≠ 0)
       (mul_eq_zero.1 hs.symm).resolve_left hpos.ne'
     exact ⟨he, Core.mem_kuranishiZeroSet_empty_of_eq_zero p.property he, mem_univ _⟩
 
-/-- The implicit atlas of virtual dimension `0` on the point `X = {0}` with one index `α`,
-trivial group, obstruction space `E_α = ℂ`, thickening `X_α = ℂ` and Kuranishi map
-`s_α(z) = zᵐ`, `m ≠ 0`, the complex analogue of `TauCeti.ImplicitAtlas.powAtlas`. Its zero is
-the zero of multiplicity `m` of a holomorphic function, which the virtual class counts with
-multiplicity `m` (Pardon, Example 2.3.2). -/
+/-- The implicit atlas of virtual dimension $`0` on the point $`X = \{0\}` with one index $`\alpha`,
+trivial group, obstruction space $`E_{\alpha} = \mathbb{C}`, thickening $`X_{\alpha} = \mathbb{C}`
+and Kuranishi map $`s_{\alpha}(z) = z^m`, $`m \ne 0`, the complex analogue of
+{name}`TauCeti.ImplicitAtlas.powAtlas`. Its zero is the zero of multiplicity {lean}`m` of a
+holomorphic function, which the virtual class counts with multiplicity {lean}`m` (Pardon, Example
+2.3.2). -/
 noncomputable def complexPowAtlas (hm : m ≠ 0) :
     ImplicitAtlas (fun _ : Unit ↦ Unit) (fun _ ↦ ℂ) (fun _ ↦ Representation.trivial ℝ Unit ℂ)
       (PointThickening ℂ 0) (pointAct 1 fun _ ↦ rfl) (PointThickening ℂ 0 ∅) 0 :=
@@ -766,39 +794,43 @@ noncomputable def complexPowAtlas (hm : m ≠ 0) :
   pointAtlas (Representation.trivial ℝ Unit ℂ) 1 (fun z : ℂ ↦ z ^ m) (continuous_pow m)
     (fun _ _ ↦ by simp) (fun _ ↦ pow_eq_zero_iff hm) 2 (by simp [Complex.finrank_real_complex])
 
-/-- The Kuranishi map of `TauCeti.ImplicitAtlas.complexPowAtlas` is `s_α(z) = zᵐ`. -/
+/-- The Kuranishi map of {name}`TauCeti.ImplicitAtlas.complexPowAtlas` is $`s_{\alpha}(z) = z^m`. -/
 @[simp]
 theorem kuranishi_complexPowAtlas (hm : m ≠ 0) :
     (complexPowAtlas hm).kuranishi = pointKuranishi 0 fun z : ℂ ↦ z ^ m :=
   (rfl)
 
-/-- The regular locus of `X_I` in `TauCeti.ImplicitAtlas.complexPowAtlas` is everything for
-`I = {α}` and empty for `I = ∅`. -/
+/-- The regular locus of $`X_I` in {name}`TauCeti.ImplicitAtlas.complexPowAtlas` is everything for
+$`I = \{\alpha\}` and empty for $`I = \emptyset`. -/
 theorem regLocus_complexPowAtlas (hm : m ≠ 0) (I : Finset Unit) :
     (complexPowAtlas hm).regLocus I = {_z | I.Nonempty} :=
   (rfl)
 
-/-- The regular locus of `X_∅` in `TauCeti.ImplicitAtlas.complexPowAtlas` is empty. -/
+/-- The regular locus of $`X_{\emptyset}` in {name}`TauCeti.ImplicitAtlas.complexPowAtlas` is empty.
+-/
 @[simp]
 theorem regLocus_complexPowAtlas_empty (hm : m ≠ 0) : (complexPowAtlas hm).regLocus ∅ = ∅ :=
   letI := complexChartedSpace
   regLocus_pointAtlas_empty ..
 
-/-- The footprint maps of `TauCeti.ImplicitAtlas.complexPowAtlas` keep the complex coordinate. -/
+/-- The footprint maps of {name}`TauCeti.ImplicitAtlas.complexPowAtlas` keep the complex coordinate.
+-/
 @[simp]
 theorem coe_footprintMap_complexPowAtlas (hm : m ≠ 0) {I J : Finset Unit} (h : I ⊆ J)
     (x : kuranishiZeroSet (E := fun _ : Unit ↦ ℂ) (complexPowAtlas hm).kuranishi I J) :
     ((complexPowAtlas hm).footprintMap h x : ℂ) = ((x : PointThickening ℂ 0 J) : ℂ) :=
   (rfl)
 
-/-- The footprint `V_α` of `TauCeti.ImplicitAtlas.complexPowAtlas` is the whole point. -/
+/-- The footprint $`V_{\alpha}` of {name}`TauCeti.ImplicitAtlas.complexPowAtlas` is the whole point.
+-/
 @[simp]
 theorem footprint_complexPowAtlas_singleton (hm : m ≠ 0) :
     (complexPowAtlas hm).footprint {()} = univ :=
   letI := complexChartedSpace
   footprint_pointAtlas_singleton ..
 
-/-- The action of `ℤˣ = {±1}` on `ℝ` by multiplication: `-1` acts by the reflection `x ↦ -x`. -/
+/-- The action of $`\mathbb{Z}^\times = \{\pm 1\}` on $`\mathbb{R}` by multiplication: $`-1` acts by
+the reflection $`x \mapsto -x`. -/
 noncomputable def unitsIntAction : ℤˣ →* (ℝ ≃ₜ ℝ) where
   toFun u := Homeomorph.mulLeft₀ ((u : ℤ) : ℝ) (by simp)
   map_one' := by ext; simp
@@ -808,14 +840,16 @@ noncomputable def unitsIntAction : ℤˣ →* (ℝ ≃ₜ ℝ) where
 theorem unitsIntAction_apply (u : ℤˣ) (x : ℝ) : unitsIntAction u x = (u : ℤ) * x :=
   (rfl)
 
-/-- **The reflection atlas.** The implicit atlas of virtual dimension `0` on the point
-`X = {0}` with one index `α`, group `Γ_α = ℤˣ = {±1}` acting on the thickening `X_α = ℝ` by the
-reflection `x ↦ -x` and trivially on the obstruction space `E_α = ℝ`, and the invariant
-Kuranishi map `s_α(x) = xᵐ` for an even `m ≠ 0`; the roadmap's test atlas is `m = 2`. The
-regular locus of `X_∅ = X` is empty and `X_α` is regular. The regular point `0` of `X_α` is fixed
-by the reflection (`TauCeti.ImplicitAtlas.coe_pointAct_unitsIntAction_neg_one`), so `Γ_α` does
-not act freely on `Z_∅α = {0}`, which the atlas allows since `ψ_∅α⁻¹(X_∅^reg)` is empty. The
-reflection reverses the orientation of `X_α` while acting trivially on `E_α`. -/
+/-- *The reflection atlas.* The implicit atlas of virtual dimension $`0` on the point $`X = \{0\}`
+with one index $`\alpha`, group $`\Gamma_{\alpha} = \mathbb{Z}^\times = \{\pm 1\}` acting on the
+thickening $`X_{\alpha} = \mathbb{R}` by the reflection $`x \mapsto -x` and trivially on the
+obstruction space $`E_{\alpha} = \mathbb{R}`, and the invariant Kuranishi map $`s_{\alpha}(x) = x^m`
+for an even $`m \ne 0`; the roadmap's test atlas is $`m = 2`. The regular locus of
+$`X_{\emptyset} = X` is empty and $`X_{\alpha}` is regular. The regular point $`0` of $`X_{\alpha}`
+is fixed by the reflection ({forward}`TauCeti.ImplicitAtlas.coe_pointAct_unitsIntAction_neg_one`),
+so $`\Gamma_{\alpha}` does not act freely on $`Z_{\emptyset\alpha} = \{0\}`, which the atlas allows
+since $`\psi_{\emptyset\alpha}^{-1}(X_{\emptyset}^{\mathrm{reg}})` is empty. The reflection reverses
+the orientation of $`X_{\alpha}` while acting trivially on $`E_{\alpha}`. -/
 noncomputable def reflectionAtlas (hm : Even m) (hm₀ : m ≠ 0) :
     ImplicitAtlas (fun _ : Unit ↦ ℤˣ) (fun _ ↦ ℝ) (fun _ ↦ Representation.trivial ℝ ℤˣ ℝ)
       (PointThickening ℝ 0) (pointAct unitsIntAction fun _ ↦ by simp) (PointThickening ℝ 0 ∅) 0 :=
@@ -825,26 +859,27 @@ noncomputable def reflectionAtlas (hm : Even m) (hm₀ : m ≠ 0) :
     (fun u _ ↦ by rcases Int.units_eq_one_or u with rfl | rfl <;> simp [hm.neg_pow])
     (fun _ ↦ pow_eq_zero_iff hm₀) 1 (by simp)
 
-/-- The Kuranishi map of `TauCeti.ImplicitAtlas.reflectionAtlas` is `s_α(x) = xᵐ`. -/
+/-- The Kuranishi map of {name}`TauCeti.ImplicitAtlas.reflectionAtlas` is $`s_{\alpha}(x) = x^m`. -/
 @[simp]
 theorem kuranishi_reflectionAtlas (hm : Even m) (hm₀ : m ≠ 0) :
     (reflectionAtlas hm hm₀).kuranishi = pointKuranishi 0 fun x : ℝ ↦ x ^ m :=
   (rfl)
 
-/-- The regular locus of `X_I` in `TauCeti.ImplicitAtlas.reflectionAtlas` is everything for
-`I = {α}` and empty for `I = ∅`. -/
+/-- The regular locus of $`X_I` in {name}`TauCeti.ImplicitAtlas.reflectionAtlas` is everything for
+$`I = \{\alpha\}` and empty for $`I = \emptyset`. -/
 theorem regLocus_reflectionAtlas (hm : Even m) (hm₀ : m ≠ 0) (I : Finset Unit) :
     (reflectionAtlas hm hm₀).regLocus I = {_x | I.Nonempty} :=
   (rfl)
 
-/-- The regular locus of `X_∅` in `TauCeti.ImplicitAtlas.reflectionAtlas` is empty. -/
+/-- The regular locus of $`X_{\emptyset}` in {name}`TauCeti.ImplicitAtlas.reflectionAtlas` is empty.
+-/
 @[simp]
 theorem regLocus_reflectionAtlas_empty (hm : Even m) (hm₀ : m ≠ 0) :
     (reflectionAtlas hm hm₀).regLocus ∅ = ∅ :=
   letI := realChartedSpace
   regLocus_pointAtlas_empty ..
 
-/-- The footprint maps of `TauCeti.ImplicitAtlas.reflectionAtlas` keep the real coordinate. -/
+/-- The footprint maps of {name}`TauCeti.ImplicitAtlas.reflectionAtlas` keep the real coordinate. -/
 @[simp]
 theorem coe_footprintMap_reflectionAtlas (hm : Even m) (hm₀ : m ≠ 0) {I J : Finset Unit}
     (h : I ⊆ J)
@@ -852,34 +887,37 @@ theorem coe_footprintMap_reflectionAtlas (hm : Even m) (hm₀ : m ≠ 0) {I J : 
     ((reflectionAtlas hm hm₀).footprintMap h x : ℝ) = ((x : PointThickening ℝ 0 J) : ℝ) :=
   (rfl)
 
-/-- The footprint `V_∅` of `TauCeti.ImplicitAtlas.reflectionAtlas` is empty, since the regular
-locus of `X_∅` is. -/
+/-- The footprint $`V_{\emptyset}` of {name}`TauCeti.ImplicitAtlas.reflectionAtlas` is empty, since
+the regular locus of $`X_{\emptyset}` is. -/
 @[simp]
 theorem footprint_reflectionAtlas_empty (hm : Even m) (hm₀ : m ≠ 0) :
     (reflectionAtlas hm hm₀).footprint ∅ = ∅ :=
   letI := realChartedSpace
   footprint_pointAtlas_empty ..
 
-/-- The footprint `V_α` of `TauCeti.ImplicitAtlas.reflectionAtlas` is the whole point. -/
+/-- The footprint $`V_{\alpha}` of {name}`TauCeti.ImplicitAtlas.reflectionAtlas` is the whole point.
+-/
 @[simp]
 theorem footprint_reflectionAtlas_singleton (hm : Even m) (hm₀ : m ≠ 0) :
     (reflectionAtlas hm hm₀).footprint {()} = univ :=
   letI := realChartedSpace
   footprint_pointAtlas_singleton ..
 
-/-- In `TauCeti.ImplicitAtlas.reflectionAtlas` the element `-1` of `Γ_α` acts on the thickening
-`X_α = ℝ` by the reflection `x ↦ -x`. -/
+/-- In {name}`TauCeti.ImplicitAtlas.reflectionAtlas` the element $`-1` of $`\Gamma_{\alpha}` acts on
+the thickening $`X_{\alpha} = \mathbb{R}` by the reflection $`x \mapsto -x`. -/
 theorem coe_pointAct_unitsIntAction_neg_one (hσ : ∀ u, unitsIntAction u 0 = 0)
     (x : PointThickening ℝ 0 {()}) :
     (pointAct unitsIntAction hσ {()} (fun _ ↦ -1) x : ℝ) = -x := by
   simp [pointComponent_of_mem (Finset.mem_singleton_self ())]
 
-/-- **The odd reflection atlas.** The implicit atlas of virtual dimension `0` on the point
-`X = {0}` with one index `α`, group `Γ_α = ℤˣ = {±1}` acting by `x ↦ ±x` both on the thickening
-`X_α = ℝ` and on the obstruction space `E_α = ℝ`, and the equivariant Kuranishi map
-`s_α(x) = xᵐ` for an odd `m`; `m = 1` gives the transverse section `s_α(x) = x`. As in
-`TauCeti.ImplicitAtlas.reflectionAtlas` the reflection fixes the regular point `0` of `X_α` and
-reverses the orientation of `X_α`, but here it reverses the orientation of `E_α` as well. -/
+/-- *The odd reflection atlas.* The implicit atlas of virtual dimension $`0` on the point
+$`X = \{0\}` with one index $`\alpha`, group $`\Gamma_{\alpha} = \mathbb{Z}^\times = \{\pm 1\}`
+acting by $`x \mapsto \pm x` both on the thickening $`X_{\alpha} = \mathbb{R}` and on the
+obstruction space $`E_{\alpha} = \mathbb{R}`, and the equivariant Kuranishi map
+$`s_{\alpha}(x) = x^m` for an odd {lean}`m`; $`m = 1` gives the transverse section
+$`s_{\alpha}(x) = x`. As in {name}`TauCeti.ImplicitAtlas.reflectionAtlas` the reflection fixes the
+regular point $`0` of $`X_{\alpha}` and reverses the orientation of $`X_{\alpha}`, but here it
+reverses the orientation of $`E_{\alpha}` as well. -/
 noncomputable def oddReflectionAtlas (hm : Odd m) :
     ImplicitAtlas (fun _ : Unit ↦ ℤˣ) (fun _ ↦ ℝ)
       (fun _ ↦ Representation.ofDistribMulAction ℝ ℤˣ ℝ) (PointThickening ℝ 0)
@@ -890,64 +928,71 @@ noncomputable def oddReflectionAtlas (hm : Odd m) :
     (fun u _ ↦ by rcases Int.units_eq_one_or u with rfl | rfl <;> simp [hm.neg_pow])
     (fun _ ↦ pow_eq_zero_iff hm.pos.ne') 1 (by simp)
 
-/-- The Kuranishi map of `TauCeti.ImplicitAtlas.oddReflectionAtlas` is `s_α(x) = xᵐ`. -/
+/-- The Kuranishi map of {name}`TauCeti.ImplicitAtlas.oddReflectionAtlas` is $`s_{\alpha}(x) = x^m`.
+-/
 @[simp]
 theorem kuranishi_oddReflectionAtlas (hm : Odd m) :
     (oddReflectionAtlas hm).kuranishi = pointKuranishi 0 fun x : ℝ ↦ x ^ m :=
   (rfl)
 
-/-- The regular locus of `X_I` in `TauCeti.ImplicitAtlas.oddReflectionAtlas` is everything for
-`I = {α}` and empty for `I = ∅`. -/
+/-- The regular locus of $`X_I` in {name}`TauCeti.ImplicitAtlas.oddReflectionAtlas` is everything
+for $`I = \{\alpha\}` and empty for $`I = \emptyset`. -/
 theorem regLocus_oddReflectionAtlas (hm : Odd m) (I : Finset Unit) :
     (oddReflectionAtlas hm).regLocus I = {_x | I.Nonempty} :=
   (rfl)
 
-/-- The regular locus of `X_∅` in `TauCeti.ImplicitAtlas.oddReflectionAtlas` is empty. -/
+/-- The regular locus of $`X_{\emptyset}` in {name}`TauCeti.ImplicitAtlas.oddReflectionAtlas` is
+empty. -/
 @[simp]
 theorem regLocus_oddReflectionAtlas_empty (hm : Odd m) :
     (oddReflectionAtlas hm).regLocus ∅ = ∅ :=
   letI := realChartedSpace
   regLocus_pointAtlas_empty ..
 
-/-- The footprint maps of `TauCeti.ImplicitAtlas.oddReflectionAtlas` keep the real coordinate. -/
+/-- The footprint maps of {name}`TauCeti.ImplicitAtlas.oddReflectionAtlas` keep the real coordinate.
+-/
 @[simp]
 theorem coe_footprintMap_oddReflectionAtlas (hm : Odd m) {I J : Finset Unit} (h : I ⊆ J)
     (x : kuranishiZeroSet (E := fun _ : Unit ↦ ℝ) (oddReflectionAtlas hm).kuranishi I J) :
     ((oddReflectionAtlas hm).footprintMap h x : ℝ) = ((x : PointThickening ℝ 0 J) : ℝ) :=
   (rfl)
 
-/-- The footprint `V_∅` of `TauCeti.ImplicitAtlas.oddReflectionAtlas` is empty, since the regular
-locus of `X_∅` is. -/
+/-- The footprint $`V_{\emptyset}` of {name}`TauCeti.ImplicitAtlas.oddReflectionAtlas` is empty,
+since the regular locus of $`X_{\emptyset}` is. -/
 @[simp]
 theorem footprint_oddReflectionAtlas_empty (hm : Odd m) :
     (oddReflectionAtlas hm).footprint ∅ = ∅ :=
   letI := realChartedSpace
   footprint_pointAtlas_empty ..
 
-/-- The footprint `V_α` of `TauCeti.ImplicitAtlas.oddReflectionAtlas` is the whole point. -/
+/-- The footprint $`V_{\alpha}` of {name}`TauCeti.ImplicitAtlas.oddReflectionAtlas` is the whole
+point. -/
 @[simp]
 theorem footprint_oddReflectionAtlas_singleton (hm : Odd m) :
     (oddReflectionAtlas hm).footprint {()} = univ :=
   letI := realChartedSpace
   footprint_pointAtlas_singleton ..
 
-/-! #### The atlas `s = 0` on a point -/
+/-! #### The atlas $`s = 0` on a point -/
 
 section Zero
 
 variable (Γ : Type*) [Group Γ] [Finite Γ] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] (ρ : Representation ℝ Γ E) {d : ℤ}
 
-/-- **The atlas `s = 0` on a point.** For a finite group `Γ` and a finite-dimensional real
-representation `ρ` of `Γ` on `E`, the implicit atlas of virtual dimension `d = -dim E` on the point
-`X = {0}` with one index `α`, isotropy group `Γ_α = Γ` acting trivially, obstruction space
-`E_α = E`, thickening `X_α = ℝ⁰`, a point, and Kuranishi map `s_α = 0`. The regular locus of
-`X_∅ = X` is empty and `X_α` is regular, a manifold of dimension `d + dim E = 0`.
+/-- *The atlas $`s = 0` on a point.* For a finite group {lean}`Γ` and a finite-dimensional real
+representation {lean}`ρ` of {lean}`Γ` on {lean}`E`, the implicit atlas of virtual dimension
+$`d = -\dim E` on the point $`X = \{0\}` with one index $`\alpha`, isotropy group
+$`\Gamma_{\alpha} = \Gamma` acting trivially, obstruction space $`E_{\alpha} = E`, thickening
+$`X_{\alpha} = \mathbb{R}^0`, a point, and Kuranishi map $`s_{\alpha} = 0`. The regular locus of
+$`X_{\emptyset} = X` is empty and $`X_{\alpha}` is regular, a manifold of dimension
+$`d + \dim E = 0`.
 
-For `E = ℝ` and `d = -1` it is `TauCeti.ImplicitAtlas.obstructedPointAtlas`, an atlas of negative
-virtual dimension on a nonempty space. For `E = 0`, `d = 0` and a nontrivial `Γ` it is the
-ineffective point, `TauCeti.ImplicitAtlas.ineffectivePointAtlas` for `Γ = ℤˣ`, whose base `X_∅`
-cannot be regular (`TauCeti.ImplicitAtlas.Core.regLocus_empty_eq_empty_of_nontrivial`). -/
+For $`E = \mathbb{R}` and $`d = -1` it is {forward}`TauCeti.ImplicitAtlas.obstructedPointAtlas`, an
+atlas of negative virtual dimension on a nonempty space. For $`E = 0`, $`d = 0` and a nontrivial
+{lean}`Γ` it is the ineffective point, {forward}`TauCeti.ImplicitAtlas.ineffectivePointAtlas` for
+$`\Gamma = \mathbb{Z}^x`, whose base $`X_{\emptyset}` cannot be regular
+({name}`TauCeti.ImplicitAtlas.Core.regLocus_empty_eq_empty_of_nontrivial`). -/
 noncomputable def zeroAtlas (hd : d + Module.finrank ℝ E = 0) :
     ImplicitAtlas (fun _ : Unit ↦ Γ) (fun _ ↦ E) (fun _ ↦ ρ)
       (PointThickening (EuclideanSpace ℝ (Fin 0)) 0) (pointAct 1 fun _ ↦ rfl)
@@ -957,32 +1002,32 @@ noncomputable def zeroAtlas (hd : d + Module.finrank ℝ E = 0) :
 
 variable {Γ ρ}
 
-/-- The Kuranishi map of `TauCeti.ImplicitAtlas.zeroAtlas` is `s_α = 0`. -/
+/-- The Kuranishi map of {name}`TauCeti.ImplicitAtlas.zeroAtlas` is $`s_{\alpha} = 0`. -/
 @[simp]
 theorem kuranishi_zeroAtlas (hd : d + Module.finrank ℝ E = 0) :
     (zeroAtlas Γ ρ hd).kuranishi = pointKuranishi 0 (0 : EuclideanSpace ℝ (Fin 0) → E) :=
   (rfl)
 
-/-- The regular locus of `X_I` in `TauCeti.ImplicitAtlas.zeroAtlas` is everything for `I = {α}`
-and empty for `I = ∅`. -/
+/-- The regular locus of $`X_I` in {name}`TauCeti.ImplicitAtlas.zeroAtlas` is everything for
+$`I = \{\alpha\}` and empty for $`I = \emptyset`. -/
 theorem regLocus_zeroAtlas (hd : d + Module.finrank ℝ E = 0) (I : Finset Unit) :
     (zeroAtlas Γ ρ hd).regLocus I = {_x | I.Nonempty} :=
   (rfl)
 
-/-- The regular locus of `X_∅` in `TauCeti.ImplicitAtlas.zeroAtlas` is empty. -/
+/-- The regular locus of $`X_{\emptyset}` in {name}`TauCeti.ImplicitAtlas.zeroAtlas` is empty. -/
 @[simp]
 theorem regLocus_zeroAtlas_empty (hd : d + Module.finrank ℝ E = 0) :
     (zeroAtlas Γ ρ hd).regLocus ∅ = ∅ :=
   regLocus_pointAtlas_empty ..
 
-/-- The footprint `V_∅` of `TauCeti.ImplicitAtlas.zeroAtlas` is empty, since the regular locus
-of `X_∅` is. -/
+/-- The footprint $`V_{\emptyset}` of {name}`TauCeti.ImplicitAtlas.zeroAtlas` is empty, since the
+regular locus of $`X_{\emptyset}` is. -/
 @[simp]
 theorem footprint_zeroAtlas_empty (hd : d + Module.finrank ℝ E = 0) :
     (zeroAtlas Γ ρ hd).footprint ∅ = ∅ :=
   footprint_pointAtlas_empty ..
 
-/-- The footprint `V_α` of `TauCeti.ImplicitAtlas.zeroAtlas` is the whole point. -/
+/-- The footprint $`V_{\alpha}` of {name}`TauCeti.ImplicitAtlas.zeroAtlas` is the whole point. -/
 @[simp]
 theorem footprint_zeroAtlas_singleton (hd : d + Module.finrank ℝ E = 0) :
     (zeroAtlas Γ ρ hd).footprint {()} = univ :=
@@ -990,13 +1035,15 @@ theorem footprint_zeroAtlas_singleton (hd : d + Module.finrank ℝ E = 0) :
 
 end Zero
 
-/-- **The ineffective point** (Pardon, §2.3.3). The implicit atlas of virtual dimension `0` on
-the point `X = {0}` with one index `α`, group `Γ_α = ℤˣ = {±1}` acting trivially, obstruction
-space `E_α = 0` and thickening `X_α = ℝ⁰`, a point. The regular locus of `X_∅ = X` is empty and
-`X_α` is regular. It has to be: in every atlas with these thickenings and this action whose
-Kuranishi map vanishes at the point, as it must for `E_α = 0`, `X_∅` has no regular point
-(`TauCeti.ImplicitAtlas.regLocus_empty_eq_empty_of_kuranishi_eq_zero`). It is the instance
-`Γ = ℤˣ`, `E = 0` of `TauCeti.ImplicitAtlas.zeroAtlas`. -/
+/-- *The ineffective point* (Pardon, §2.3.3). The implicit atlas of virtual dimension $`0` on the
+point $`X = \{0\}` with one index $`\alpha`, group
+$`\Gamma_{\alpha} = \mathbb{Z}^\times = \{\pm 1\}` acting trivially, obstruction space
+$`E_{\alpha} = 0` and thickening $`X_{\alpha} = \mathbb{R}^0`, a point. The regular locus of
+$`X_{\emptyset} = X` is empty and $`X_{\alpha}` is regular. It has to be: in every atlas with these
+thickenings and this action whose Kuranishi map vanishes at the point, as it must for
+$`E_{\alpha} = 0`, $`X_{\emptyset}` has no regular point
+({forward}`TauCeti.ImplicitAtlas.regLocus_empty_eq_empty_of_kuranishi_eq_zero`). It is the instance
+$`\Gamma = \mathbb{Z}^x`, $`E = 0` of {name}`TauCeti.ImplicitAtlas.zeroAtlas`. -/
 noncomputable def ineffectivePointAtlas :
     ImplicitAtlas (fun _ : Unit ↦ ℤˣ) (fun _ ↦ EuclideanSpace ℝ (Fin 0))
       (fun _ ↦ Representation.trivial ℝ ℤˣ (EuclideanSpace ℝ (Fin 0)))
@@ -1004,26 +1051,27 @@ noncomputable def ineffectivePointAtlas :
       (PointThickening (EuclideanSpace ℝ (Fin 0)) 0 ∅) 0 :=
   zeroAtlas ℤˣ (Representation.trivial ℝ ℤˣ (EuclideanSpace ℝ (Fin 0))) (by simp)
 
-/-- The Kuranishi map of `TauCeti.ImplicitAtlas.ineffectivePointAtlas` is zero. -/
+/-- The Kuranishi map of {name}`TauCeti.ImplicitAtlas.ineffectivePointAtlas` is zero. -/
 @[simp]
 theorem kuranishi_ineffectivePointAtlas :
     ineffectivePointAtlas.kuranishi =
       pointKuranishi 0 (0 : EuclideanSpace ℝ (Fin 0) → EuclideanSpace ℝ (Fin 0)) :=
   (rfl)
 
-/-- The regular locus of `X_I` in `TauCeti.ImplicitAtlas.ineffectivePointAtlas` is everything
-for `I = {α}` and empty for `I = ∅`. -/
+/-- The regular locus of $`X_I` in {name}`TauCeti.ImplicitAtlas.ineffectivePointAtlas` is everything
+for $`I = \{\alpha\}` and empty for $`I = \emptyset`. -/
 theorem regLocus_ineffectivePointAtlas (I : Finset Unit) :
     ineffectivePointAtlas.regLocus I = {_x | I.Nonempty} :=
   (rfl)
 
-/-- The regular locus of `X_∅` in `TauCeti.ImplicitAtlas.ineffectivePointAtlas` is empty. -/
+/-- The regular locus of $`X_{\emptyset}` in {name}`TauCeti.ImplicitAtlas.ineffectivePointAtlas` is
+empty. -/
 @[simp]
 theorem regLocus_ineffectivePointAtlas_empty : ineffectivePointAtlas.regLocus ∅ = ∅ :=
   regLocus_zeroAtlas_empty ..
 
-/-- The footprint maps of `TauCeti.ImplicitAtlas.ineffectivePointAtlas` keep the point of
-`ℝ⁰`. -/
+/-- The footprint maps of {name}`TauCeti.ImplicitAtlas.ineffectivePointAtlas` keep the point of
+$`\mathbb{R}^0`. -/
 @[simp]
 theorem coe_footprintMap_ineffectivePointAtlas {I J : Finset Unit} (h : I ⊆ J)
     (x : kuranishiZeroSet (E := fun _ : Unit ↦ EuclideanSpace ℝ (Fin 0))
@@ -1032,43 +1080,46 @@ theorem coe_footprintMap_ineffectivePointAtlas {I J : Finset Unit} (h : I ⊆ J)
       ((x : PointThickening (EuclideanSpace ℝ (Fin 0)) 0 J) : EuclideanSpace ℝ (Fin 0)) :=
   (rfl)
 
-/-- The footprint `V_α` of `TauCeti.ImplicitAtlas.ineffectivePointAtlas` is the whole point. -/
+/-- The footprint $`V_{\alpha}` of {name}`TauCeti.ImplicitAtlas.ineffectivePointAtlas` is the whole
+point. -/
 @[simp]
 theorem footprint_ineffectivePointAtlas_singleton : ineffectivePointAtlas.footprint {()} = univ :=
   footprint_zeroAtlas_singleton ..
 
-/-- **A point of negative virtual dimension.** The implicit atlas of virtual dimension `-1` on
-the point `X = {0}` with one index `α`, trivial group, obstruction space `E_α = ℝ`, thickening
-`X_α = ℝ⁰`, a point, and the zero Kuranishi map. The regular locus of `X_∅ = X` is empty and
-`X_α` is a manifold of dimension `d + dim E_α = 0`. So a nonempty space can carry an atlas of
-negative virtual dimension, although it carries none whose expected dimensions `d + m_I` are all
-negative (`TauCeti.ImplicitAtlas.isEmpty_of_forall_neg`). It is the instance `Γ = 1`, `E = ℝ`
-of `TauCeti.ImplicitAtlas.zeroAtlas`. -/
+/-- *A point of negative virtual dimension.* The implicit atlas of virtual dimension $`-1` on the
+point $`X = \{0\}` with one index $`\alpha`, trivial group, obstruction space
+$`E_{\alpha} = \mathbb{R}`, thickening $`X_{\alpha} = \mathbb{R}^0`, a point, and the zero Kuranishi
+map. The regular locus of $`X_{\emptyset} = X` is empty and $`X_{\alpha}` is a manifold of dimension
+$`d + \dim E_{\alpha} = 0`. So a nonempty space can carry an atlas of negative virtual dimension,
+although it carries none whose expected dimensions $`d + m_I` are all negative
+({name}`TauCeti.ImplicitAtlas.isEmpty_of_forall_neg`). It is the instance $`\Gamma = 1`,
+$`E = \mathbb{R}` of {name}`TauCeti.ImplicitAtlas.zeroAtlas`. -/
 noncomputable def obstructedPointAtlas :
     ImplicitAtlas (fun _ : Unit ↦ Unit) (fun _ ↦ ℝ) (fun _ ↦ Representation.trivial ℝ Unit ℝ)
       (PointThickening (EuclideanSpace ℝ (Fin 0)) 0) (pointAct 1 fun _ ↦ rfl)
       (PointThickening (EuclideanSpace ℝ (Fin 0)) 0 ∅) (-1) :=
   zeroAtlas Unit (Representation.trivial ℝ Unit ℝ) (by simp)
 
-/-- The Kuranishi map of `TauCeti.ImplicitAtlas.obstructedPointAtlas` is zero. -/
+/-- The Kuranishi map of {name}`TauCeti.ImplicitAtlas.obstructedPointAtlas` is zero. -/
 @[simp]
 theorem kuranishi_obstructedPointAtlas :
     obstructedPointAtlas.kuranishi = pointKuranishi 0 (0 : EuclideanSpace ℝ (Fin 0) → ℝ) :=
   (rfl)
 
-/-- The regular locus of `X_I` in `TauCeti.ImplicitAtlas.obstructedPointAtlas` is everything for
-`I = {α}` and empty for `I = ∅`. -/
+/-- The regular locus of $`X_I` in {name}`TauCeti.ImplicitAtlas.obstructedPointAtlas` is everything
+for $`I = \{\alpha\}` and empty for $`I = \emptyset`. -/
 theorem regLocus_obstructedPointAtlas (I : Finset Unit) :
     obstructedPointAtlas.regLocus I = {_x | I.Nonempty} :=
   (rfl)
 
-/-- The regular locus of `X_∅` in `TauCeti.ImplicitAtlas.obstructedPointAtlas` is empty. -/
+/-- The regular locus of $`X_{\emptyset}` in {name}`TauCeti.ImplicitAtlas.obstructedPointAtlas` is
+empty. -/
 @[simp]
 theorem regLocus_obstructedPointAtlas_empty : obstructedPointAtlas.regLocus ∅ = ∅ :=
   regLocus_zeroAtlas_empty ..
 
-/-- The footprint maps of `TauCeti.ImplicitAtlas.obstructedPointAtlas` keep the point of
-`ℝ⁰`. -/
+/-- The footprint maps of {name}`TauCeti.ImplicitAtlas.obstructedPointAtlas` keep the point of
+$`\mathbb{R}^0`. -/
 @[simp]
 theorem coe_footprintMap_obstructedPointAtlas {I J : Finset Unit} (h : I ⊆ J)
     (x : kuranishiZeroSet (E := fun _ : Unit ↦ ℝ) obstructedPointAtlas.kuranishi I J) :
@@ -1076,14 +1127,15 @@ theorem coe_footprintMap_obstructedPointAtlas {I J : Finset Unit} (h : I ⊆ J)
       ((x : PointThickening (EuclideanSpace ℝ (Fin 0)) 0 J) : EuclideanSpace ℝ (Fin 0)) :=
   (rfl)
 
-/-- The footprint `V_α` of `TauCeti.ImplicitAtlas.obstructedPointAtlas` is the whole point. -/
+/-- The footprint $`V_{\alpha}` of {name}`TauCeti.ImplicitAtlas.obstructedPointAtlas` is the whole
+point. -/
 @[simp]
 theorem footprint_obstructedPointAtlas_singleton : obstructedPointAtlas.footprint {()} = univ :=
   footprint_zeroAtlas_singleton ..
 
 end PointExamples
 
-/-! ### Nontrivial isotropy over `X_∅` -/
+/-! ### Nontrivial isotropy over $`X_{\emptyset}` -/
 
 section Isotropy
 
@@ -1093,14 +1145,17 @@ variable {Γ : Type*} [Group Γ] [Finite Γ] [Nontrivial Γ] {Y : Type*} [Topolo
   {ρ : ∀ α, Representation ℝ Γ (E α)} {X : Type*} [TopologicalSpace X] {d : ℤ}
   {σ : Γ →* (Y ≃ₜ Y)} {hσ : ∀ g, σ g y₀ = y₀}
 
-/-- **A nontrivial isotropy group forbids a regular `X_∅`.** Let a nontrivial finite group `Γ`
-act on the thickenings `X_∅ = {y₀}` and `X_α = Y` of a single-chart atlas on a point, through an
-action on `Y` fixing `y₀`. In every implicit atlas with these thickenings and this action whose
-Kuranishi map `s_α` vanishes at `y₀`, the regular locus of `X_∅` is empty. Indeed `y₀` lies in
-the zero set `Z_∅α` and is fixed by `Γ_α`, so a regular point of `X_∅` would contradict the
-freeness of `Γ_α` over `ψ_∅α⁻¹(X_∅^reg)`. This is why the regular loci of
-`TauCeti.ImplicitAtlas.reflectionAtlas` and `TauCeti.ImplicitAtlas.ineffectivePointAtlas` cannot
-be enlarged to all of `X_∅`. -/
+/-- *A nontrivial isotropy group forbids a regular $`X_{\emptyset}`.* Let a nontrivial finite group
+{lean}`Γ` act on the thickenings $`X_{\emptyset} = \{y_0\}` and $`X_{\alpha} = Y` of a single-chart
+atlas on a point, through an action on {lean}`Y` fixing {lean}`y₀`. In every implicit atlas with
+these thickenings and this action whose Kuranishi map $`s_{\alpha}` vanishes at {lean}`y₀`, the
+regular locus of $`X_{\emptyset}` is empty. Indeed {lean}`y₀` lies in the zero set
+$`Z_{\emptyset\alpha}` and is fixed by $`\Gamma_{\alpha}`, so a regular point of $`X_{\emptyset}`
+would contradict the freeness of $`\Gamma_{\alpha}` over
+$`\psi_{\emptyset\alpha}^{-1}(X_{\emptyset}^{\mathrm{reg}})`. This is why the regular loci of
+{name}`TauCeti.ImplicitAtlas.reflectionAtlas` and
+{name}`TauCeti.ImplicitAtlas.ineffectivePointAtlas` cannot be enlarged to all of $`X_{\emptyset}`.
+-/
 theorem regLocus_empty_eq_empty_of_kuranishi_eq_zero
     (𝒜 : ImplicitAtlas (fun _ : Unit ↦ Γ) E ρ (PointThickening Y y₀) (pointAct σ hσ) X d)
     (h₀ : 𝒜.kuranishi {()} ⟨(), Finset.mem_singleton_self _⟩

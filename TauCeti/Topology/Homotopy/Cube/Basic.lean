@@ -9,90 +9,101 @@ public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Homotopy.Contractible
 public import TauCeti.Topology.PiCurry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cube and its boundary
 
-Mathlib's higher homotopy groups `π_ n X x` are built from generalized loops `Ω^ N X x`,
-continuous maps `I^N → X` sending the cube boundary `Cube.boundary N`
-(`{y | ∃ i, y i = 0 ∨ y i = 1}`) to the base point. Reasoning about `π_ n` for `n ≥ 2`
-needs to know how the cube and, crucially, its *boundary* are connected: the boundary of an
-`n`-cube is the topological sphere `S^{n-1}`, which is connected precisely when `n ≥ 2`.
+Mathlib's higher homotopy groups $`\pi_n X x` are built from generalized loops $`\Omega^N X x`,
+continuous maps $`I^N \to X` sending the cube boundary {forward_lean}`Cube.boundary N`
+($`\{y \mid \exists i,\ y(i) = 0 \lor y(i) = 1\}`) to the base point. Reasoning about $`\pi_n` for
+$`n \ge 2` needs to know how the cube and, crucially, its _boundary_ are connected: the boundary of
+an $`n`-cube is the topological sphere $`S^{n-1}`, which is connected precisely when $`n \ge 2`.
 Mathlib records the cube boundary set but proves nothing about its connectivity.
 
 This file supplies that missing input:
 
-* the whole cube `I^N` is path connected (`TauCeti.isPathConnected_cube`);
+* the whole cube $`I^N` is path connected ({forward}`TauCeti.isPathConnected_cube`);
 * its boundary is path connected as soon as the index type has at least two elements
-  (`TauCeti.isPathConnected_cubeBoundary`).
+  ({forward}`TauCeti.isPathConnected_cubeBoundary`).
 
 It also records how the boundary of a cube with one extra direction splits, mirroring Mathlib's
-`Cube.boundary_sum_iff`: a point of `I^(Option N)` is on the boundary exactly when its `none`
-coordinate is `0` or `1` or its remaining coordinates are on the boundary of `I^N`
-(`Cube.boundary_option_iff`), and likewise for the first coordinate of `I^(Fin (n + 1))`
-(`Cube.boundary_fin_succ_iff`). This is how a cube `I × I^N` with a distinguished first direction,
-as used for relative homotopy groups, is compared with the absolute cube `I^(Option N)` along
-`TauCeti.piOptionEquivProdHomeomorph` (`TauCeti.piOptionEquivProdHomeomorph_symm_mem_boundary`),
-or with `I^(Fin (n + 1))` along `TauCeti.cubeSplitHomeomorph`
-(`TauCeti.cubeSplitHomeomorph_symm_mem_boundary`).
+{name}`Cube.boundary_sum_iff`: a point of $`I^{\operatorname{Option}(N)}` is on the boundary exactly
+when its {name}`none` coordinate is $`0` or $`1` or its remaining coordinates are on the boundary of
+$`I^N` ({forward}`Cube.boundary_option_iff`), and likewise for the first coordinate of
+$`I^{\operatorname{Fin}(n + 1)}` ({forward}`Cube.boundary_fin_succ_iff`). This is how a cube
+$`I \times I^N` with a distinguished first direction, as used for relative homotopy groups, is
+compared with the absolute cube $`I^{\operatorname{Option}(N)}` along
+{name}`TauCeti.piOptionEquivProdHomeomorph`
+({forward}`TauCeti.piOptionEquivProdHomeomorph_symm_mem_boundary`), or with
+$`I^{\operatorname{Fin}(n + 1)}` along {forward}`TauCeti.cubeSplitHomeomorph`
+({forward}`TauCeti.cubeSplitHomeomorph_symm_mem_boundary`).
 
-The resulting path-connectedness declarations expose `JoinedIn` witnesses through their
-`.joinedIn` methods, so callers can use the generic connectedness API directly.
+The resulting path-connectedness declarations expose {name}`JoinedIn` witnesses through their
+{name}`IsPathConnected.joinedIn` methods, so callers can use the generic connectedness API directly.
 
-The paths are elementary: a coordinate is dragged to `0` along the straight line
-`pathTowardZero`, and any boundary point is joined to the corner `0` in two phases that each
-keep one coordinate pinned at an endpoint, so the whole journey stays inside the boundary.
-The two-element hypothesis is exactly what lets the second phase pin a *different* coordinate
-at `0` while releasing the first.
+The paths are elementary: a coordinate is dragged to $`0` along the straight line
+{forward (full := TauCeti.pathTowardZero)}`pathTowardZero`, and any boundary point is joined to the
+corner $`0` in two phases that each keep one coordinate pinned at an endpoint, so the whole journey
+stays inside the boundary. The two-element hypothesis is exactly what lets the second phase pin a
+_different_ coordinate at $`0` while releasing the first.
 
 ## Main declarations
 
-* `TauCeti.pathTowardZero`: the straight-line path in `I` from `a` to `0`.
-* `TauCeti.cubeContraction`: the straight-line homotopy from the corner `0` to the identity; so
-  the cube is contractible.
-* `TauCeti.cubeLeftHalf`, `TauCeti.cubeRightHalf`: the affine maps of the cube onto its halves
-  `tᵢ ≤ 1/2` and `tᵢ ≥ 1/2`, along which `GenLoop.transAt i` concatenates.
-* `TauCeti.isPathConnected_cube`: `I^N` is path connected.
-* `TauCeti.zero_mem_cubeBoundary`: the corner `0` lies on the boundary.
-* `TauCeti.cubeBoundarySetoid`: the equivalence relation identifying all boundary points, whose
-  quotient is the cube modulo its boundary.
-* `TauCeti.isPathConnected_cubeBoundary`: for `[Nontrivial N]`, `Cube.boundary N` is path
-  connected.
-* `Cube.boundary_option_iff`, `Cube.boundary_fin_succ_iff`, `Cube.boundary_fin_two_iff`: the
-  boundaries of `I^(Option N)`, `I^(Fin (n + 1))`, and `I^(Fin 2)`.
-* `Cube.vecCons_comp_mem_boundary`: a reparametrization `(s, t) ↦ (g s, t)` of the square with
-  `g 0 = 0` and `g 1 = 1` sends the boundary into the boundary.
-* `Cube.append_mem_boundary_iff`, `Cube.preimage_appendHomeomorph_boundary`: the boundary of
-  `I^(Fin (m + n))` is `∂Iᵐ × Iⁿ ∪ Iᵐ × ∂Iⁿ`.
-* `Cube.snoc_mem_boundary_iff`: appending a last coordinate lands on the boundary of the cube
-  exactly when the first coordinates or the last one do.
-* `Cube.dense_boundary`: for an infinite index set the boundary of `I^N` is dense.
-* `Cube.boundary_eq_empty`: the boundary of the cube over an empty index type is empty.
-* `Cube.update_mem_boundary`: changing an endpoint coordinate of a boundary point to an endpoint
-  value stays on the boundary.
-* `TauCeti.piOptionEquivProdHomeomorph_symm_mem_boundary`: a point of `I × I^N` whose first
-  coordinate is `0` or `1`, or whose second lies on the boundary of `I^N`, is sent to the boundary
-  of `I^(Option N)`.
-* `TauCeti.Cube.prodBoundary`: the boundary of the cube `I × I^N`, matching the boundary of
-  `I^(Option N)` by `TauCeti.piOptionEquivProdHomeomorph_mem_prodBoundary_iff`.
-* `TauCeti.squareBoundary`, `TauCeti.squareBoundary_eq_preimage_cubeBoundary`,
-  `TauCeti.isClosed_squareBoundary`: the four sides of the unit square `I × I`, identified with
-  `Cube.boundary (Fin 2)`.
-* `TauCeti.Cube.update_mem_prodBoundary`: changing a coordinate of the second component of a
-  boundary point of `I × I^N`, keeping its endpoint values, stays on the boundary.
-* `GenLoop.ofProd`: a map `I × I^N → X` taking the value `x` on `TauCeti.Cube.prodBoundary N`,
-  read as a generalized loop in `Ω^ (Option N) X x`; conversely
-  `GenLoop.apply_symm_of_mem_prodBoundary` evaluates such a loop on that boundary.
-* `TauCeti.cubeSplitHomeomorph`: the homeomorphism `I^(Fin (n + 1)) ≃ₜ I × I^(Fin n)` splitting
-  off the first coordinate, matching the boundaries by
-  `TauCeti.cubeSplitHomeomorph_mem_prodBoundary_iff`.
+* {forward}`TauCeti.pathTowardZero`: the straight-line path in $`I` from $`a` to $`0`.
+* {forward}`TauCeti.cubeContraction`: the straight-line homotopy from the corner $`0` to the
+  identity; so the cube is contractible.
+* {forward}`TauCeti.cubeLeftHalf`, {forward}`TauCeti.cubeRightHalf`: the affine maps of the cube
+  onto its halves $`t_i \le 1/2` and $`t_i \ge 1/2`, along which {name}`GenLoop.transAt` $`i`
+  concatenates.
+* {forward}`TauCeti.isPathConnected_cube`: $`I^N` is path connected.
+* {forward}`TauCeti.zero_mem_cubeBoundary`: the corner $`0` lies on the boundary.
+* {forward}`TauCeti.cubeBoundarySetoid`: the equivalence relation identifying all boundary points,
+  whose quotient is the cube modulo its boundary.
+* {forward}`TauCeti.isPathConnected_cubeBoundary`: for {forward_lean}`[Nontrivial N]`,
+  {forward_lean}`Cube.boundary N` is path connected.
+* {forward}`Cube.boundary_option_iff`, {forward}`Cube.boundary_fin_succ_iff`,
+  {forward}`Cube.boundary_fin_two_iff`: the boundaries of $`I^{\operatorname{Option}(N)}`,
+  $`I^{\operatorname{Fin}(n + 1)}`, and $`I^{\operatorname{Fin}(2)}`.
+* {forward}`Cube.vecCons_comp_mem_boundary`: a reparametrization $`(s, t) \mapsto (g s, t)` of the
+  square with $`g(0) = 0` and $`g(1) = 1` sends the boundary into the boundary.
+* {forward}`Cube.append_mem_boundary_iff`, {forward}`Cube.preimage_appendHomeomorph_boundary`: the
+  boundary of $`I^{\operatorname{Fin}(m + n)}` is
+  $`\partial I^m \times I^n \cup I^m \times \partial I^n`.
+* {forward}`Cube.snoc_mem_boundary_iff`: appending a last coordinate lands on the boundary of the
+  cube exactly when the first coordinates or the last one do.
+* {forward}`Cube.dense_boundary`: for an infinite index set the boundary of $`I^N` is dense.
+* {forward}`Cube.boundary_eq_empty`: the boundary of the cube over an empty index type is empty.
+* {forward}`Cube.update_mem_boundary`: changing an endpoint coordinate of a boundary point to an
+  endpoint value stays on the boundary.
+* {forward}`TauCeti.piOptionEquivProdHomeomorph_symm_mem_boundary`: a point of $`I \times I^N` whose
+  first coordinate is $`0` or $`1`, or whose second lies on the boundary of $`I^N`, is sent to the
+  boundary of $`I^{\operatorname{Option}(N)}`.
+* {forward}`TauCeti.Cube.prodBoundary`: the boundary of the cube $`I \times I^N`, matching the
+  boundary of $`I^{\operatorname{Option}(N)}` by
+  {forward}`TauCeti.piOptionEquivProdHomeomorph_mem_prodBoundary_iff`.
+* {forward}`TauCeti.squareBoundary`, {forward}`TauCeti.squareBoundary_eq_preimage_cubeBoundary`,
+  {forward}`TauCeti.isClosed_squareBoundary`: the four sides of the unit square $`I \times I`,
+  identified with {lean}`Cube.boundary (Fin 2)`.
+* {forward}`TauCeti.Cube.update_mem_prodBoundary`: changing a coordinate of the second component of
+  a boundary point of $`I \times I^N`, keeping its endpoint values, stays on the boundary.
+* {forward}`GenLoop.ofProd`: a map $`I \times I^N \to X` taking the value $`x` on
+  {forward_lean}`TauCeti.Cube.prodBoundary N`, read as a generalized loop in
+  $`\Omega^{\operatorname{Option}(N)} X x`; conversely
+  {forward}`GenLoop.apply_symm_of_mem_prodBoundary` evaluates such a loop on that boundary.
+* {forward}`TauCeti.cubeSplitHomeomorph`: the homeomorphism
+  $`I^{\operatorname{Fin}(n + 1)} \simeq_{t} I \times I^{\operatorname{Fin}(n)}` splitting off the
+  first coordinate, matching the boundaries by
+  {forward}`TauCeti.cubeSplitHomeomorph_mem_prodBoundary_iff`.
 -/
 
 public section
 
 open scoped Topology unitInterval in
-/-- A point of the cube `I^(Option N)` lies on its boundary exactly when its `none` coordinate is
-`0` or `1`, or its remaining coordinates lie on the boundary of `I^N`. -/
+/-- A point of the cube {lean}`I^(Option N)` lies on its boundary exactly when its {name}`none`
+coordinate is $`0` or $`1`, or its remaining coordinates lie on the boundary of $`I^N`. -/
 theorem Cube.boundary_option_iff {N : Type*} {y : I^(Option N)} :
     y ∈ Cube.boundary (Option N) ↔
       (y none = 0 ∨ y none = 1) ∨ (fun k => y (some k)) ∈ Cube.boundary N := by
@@ -103,7 +114,7 @@ theorem Cube.boundary_option_iff {N : Type*} {y : I^(Option N)} :
     exacts [⟨none, h⟩, ⟨some k, hk⟩]
 
 open scoped Topology unitInterval in
-/-- Changing the coordinate `j` of a point on the boundary of `I^N` keeps it on the boundary,
+/-- Changing the coordinate {lean}`j` of a point on the boundary of $`I^N` keeps it on the boundary,
 provided an endpoint value of that coordinate is changed to an endpoint value. -/
 theorem Cube.update_mem_boundary {N : Type*} [DecidableEq N] {t : I^N}
     (ht : t ∈ Cube.boundary N) {j : N} {v : I} (hv : t j = 0 ∨ t j = 1 → v = 0 ∨ v = 1) :
@@ -122,7 +133,7 @@ theorem Cube.boundary_eq_empty {N : Type*} [IsEmpty N] : Cube.boundary N = ∅ :
 
 open scoped Topology unitInterval in
 /-- The boundary of a cube over a finite index type is closed: it is the finite union of the
-faces `{y | y i = 0}` and `{y | y i = 1}`. -/
+faces $`\{y \mid y(i) = 0\}` and $`\{y \mid y(i) = 1\}`. -/
 theorem Cube.isClosed_boundary {N : Type*} [Finite N] : IsClosed (Cube.boundary N) := by
   have h : Cube.boundary N = ⋃ i, ({y : I^N | y i = 0} ∪ {y | y i = 1}) := by
     ext y
@@ -133,8 +144,9 @@ theorem Cube.isClosed_boundary {N : Type*} [Finite N] : IsClosed (Cube.boundary 
       (isClosed_eq (continuous_apply i) continuous_const)
 
 open scoped Topology unitInterval in
-/-- A point of the cube `I^(Fin (n + 1))` lies on its boundary exactly when its first coordinate
-is `0` or `1`, or its remaining coordinates `Fin.tail y` lie on the boundary of `I^(Fin n)`. -/
+/-- A point of the cube {lean}`I^(Fin (n + 1))` lies on its boundary exactly when its first
+coordinate is $`0` or $`1`, or its remaining coordinates {lean}`Fin.tail y` lie on the boundary of
+{lean}`I^(Fin n)`. -/
 theorem Cube.boundary_fin_succ_iff {n : ℕ} {y : I^(Fin (n + 1))} :
     y ∈ Cube.boundary (Fin (n + 1)) ↔
       (y 0 = 0 ∨ y 0 = 1) ∨ Fin.tail y ∈ Cube.boundary (Fin n) := by
@@ -147,24 +159,24 @@ theorem Cube.boundary_fin_succ_iff {n : ℕ} {y : I^(Fin (n + 1))} :
     exacts [⟨0, h⟩, ⟨k.succ, hk⟩]
 
 open scoped Topology unitInterval in
-/-- A point of the cube `I^(Fin 1)` lies on its boundary exactly when its coordinate is `0` or
-`1`. -/
+/-- A point of the cube {lean}`I^(Fin 1)` lies on its boundary exactly when its coordinate is $`0`
+or $`1`. -/
 theorem Cube.boundary_fin_one_iff {y : I^(Fin 1)} :
     y ∈ Cube.boundary (Fin 1) ↔ y 0 = 0 ∨ y 0 = 1 := by
   rw [Cube.boundary_fin_succ_iff]
   simp
 
 open scoped Topology unitInterval in
-/-- A point of the cube `I^(Fin 2)` lies on its boundary exactly when either of its coordinates is
-`0` or `1`. -/
+/-- A point of the cube {lean}`I^(Fin 2)` lies on its boundary exactly when either of its
+coordinates is $`0` or $`1`. -/
 theorem Cube.boundary_fin_two_iff {y : I^(Fin 2)} :
     y ∈ Cube.boundary (Fin 2) ↔ y 0 = 0 ∨ y 0 = 1 ∨ y 1 = 0 ∨ y 1 = 1 := by
   rw [Cube.boundary_fin_succ_iff, Cube.boundary_fin_one_iff]
   simp [Fin.tail, or_assoc]
 
 open scoped unitInterval in
-/-- A reparametrization `(s, t) ↦ (g s, t)` of the square with `g 0 = 0` and `g 1 = 1` sends its
-boundary into its boundary. -/
+/-- A reparametrization $`(s, t) \mapsto (g s, t)` of the square with {lean}`g 0 = 0` and
+{lean}`g 1 = 1` sends its boundary into its boundary. -/
 theorem Cube.vecCons_comp_mem_boundary {g : I → I} (hg₀ : g 0 = 0) (hg₁ : g 1 = 1)
     {y : Fin 2 → I} (hy : y ∈ Cube.boundary (Fin 2)) :
     ![g (y 0), y 1] ∈ Cube.boundary (Fin 2) := by
@@ -175,9 +187,10 @@ theorem Cube.vecCons_comp_mem_boundary {g : I → I} (hg₀ : g 0 = 0) (hg₁ : 
   · simp [hy]
 
 open scoped Topology unitInterval in
-/-- A point `Fin.append x y` of the cube `I^(Fin (m + n))` lies on its boundary exactly when `x`
-lies on the boundary of `I^(Fin m)` or `y` lies on the boundary of `I^(Fin n)`. This is the
-`Fin`-indexed form of Mathlib's `Cube.boundary_sum_iff`. -/
+/-- A point {lean}`Fin.append x y` of the cube {lean}`I^(Fin (m + n))` lies on its boundary exactly
+when {lean}`x` lies on the boundary of {lean}`I^(Fin m)` or {lean}`y` lies on the boundary of
+{lean}`I^(Fin n)`. This is the {name}`Fin`-indexed form of Mathlib's {name}`Cube.boundary_sum_iff`.
+-/
 theorem Cube.append_mem_boundary_iff {m n : ℕ} {x : I^(Fin m)} {y : I^(Fin n)} :
     Fin.append x y ∈ Cube.boundary (Fin (m + n)) ↔
       x ∈ Cube.boundary (Fin m) ∨ y ∈ Cube.boundary (Fin n) := by
@@ -191,9 +204,9 @@ theorem Cube.append_mem_boundary_iff {m n : ℕ} {x : I^(Fin m)} {y : I^(Fin n)}
     · exact ⟨Fin.natAdd m i, by simpa using hi⟩
 
 open scoped Topology unitInterval in
-/-- **Appending a last coordinate to a point of the cube.** The point `Fin.snoc y t` of
-`I^(Fin (n + 1))` lies on its boundary exactly when `y` lies on the boundary of `I^(Fin n)` or `t`
-is `0` or `1`. -/
+/-- *Appending a last coordinate to a point of the cube.* The point {forward_lean}`Fin.snoc y t` of
+{lean}`I^(Fin (n + 1))` lies on its boundary exactly when {lean}`y` lies on the boundary of
+{lean}`I^(Fin n)` or {lean}`t` is $`0` or $`1`. -/
 theorem Cube.snoc_mem_boundary_iff {n : ℕ} {y : I^(Fin n)} {t : I} :
     (Fin.snoc y t : I^(Fin (n + 1))) ∈ Cube.boundary (Fin (n + 1)) ↔
       y ∈ Cube.boundary (Fin n) ∨ t = 0 ∨ t = 1 := by
@@ -201,9 +214,9 @@ theorem Cube.snoc_mem_boundary_iff {n : ℕ} {y : I^(Fin n)} {t : I} :
     Fin.snoc_last]
 
 open scoped Topology unitInterval in
-/-- **The boundary of a product of cubes**: under the homeomorphism
-`Fin.appendHomeomorph : I^(Fin m) × I^(Fin n) ≃ₜ I^(Fin (m + n))`, the boundary of `I^(Fin (m + n))`
-is `∂Iᵐ × Iⁿ ∪ Iᵐ × ∂Iⁿ`. -/
+/-- *The boundary of a product of cubes*: under the homeomorphism {name}`Fin.appendHomeomorph`
+from {lean}`I^(Fin m) × I^(Fin n)` to {lean}`I^(Fin (m + n))`, the boundary of
+{lean}`I^(Fin (m + n))` is $`\partial I^m \times I^n \cup I^m \times \partial I^n`. -/
 theorem Cube.preimage_appendHomeomorph_boundary (m n : ℕ) :
     Fin.appendHomeomorph (X := I) m n ⁻¹' Cube.boundary (Fin (m + n)) =
       Cube.boundary (Fin m) ×ˢ Set.univ ∪ Set.univ ×ˢ Cube.boundary (Fin n) := by
@@ -212,7 +225,7 @@ theorem Cube.preimage_appendHomeomorph_boundary (m n : ℕ) :
   exact Cube.append_mem_boundary_iff
 
 open scoped Topology unitInterval in
-/-- **The boundary of a cube indexed by an infinite set is dense.** -/
+/-- *The boundary of a cube indexed by an infinite set is dense.* -/
 theorem Cube.dense_boundary (N : Type*) [Infinite N] : Dense (Cube.boundary N) := fun y ↦ by
   -- A basic open set constrains only finitely many coordinates, so it meets the boundary through
   -- a free coordinate set to `0`.
@@ -232,8 +245,8 @@ open unitInterval
 
 variable {N : Type*}
 
-/-- The boundary of the cube `I × I^N`: the points whose first coordinate is `0` or `1`, or whose
-second coordinate lies on the boundary of `I^N`. -/
+/-- The boundary of the cube $`I \times I^N`: the points whose first coordinate is $`0` or $`1`, or
+whose second coordinate lies on the boundary of $`I^N`. -/
 def Cube.prodBoundary (N : Type*) : Set (I × I^N) :=
   {y | (y.1 = 0 ∨ y.1 = 1) ∨ y.2 ∈ Cube.boundary N}
 
@@ -249,7 +262,7 @@ theorem Cube.mk_mem_prodBoundary {s : I} {t : I^N} (h : s = 1 ∨ t ∈ Cube.bou
     ((s, t) : I × I^N) ∈ Cube.prodBoundary N :=
   h.elim (fun hs => .inl (.inr hs)) .inr
 
-/-- The boundary of the unit square `I × I`, consisting of its four sides. -/
+/-- The boundary of the unit square $`I \times I`, consisting of its four sides. -/
 def squareBoundary : Set (I × I) :=
   {p | p.1 = 0 ∨ p.1 = 1 ∨ p.2 = 0 ∨ p.2 = 1}
 
@@ -258,8 +271,8 @@ theorem mem_squareBoundary_iff {p : I × I} :
     p ∈ squareBoundary ↔ p.1 = 0 ∨ p.1 = 1 ∨ p.2 = 0 ∨ p.2 = 1 :=
   Iff.rfl
 
-/-- Under `Homeomorph.finTwoArrow.symm : I × I ≃ₜ I^(Fin 2)`, `TauCeti.squareBoundary` is the
-preimage of `Cube.boundary (Fin 2)`. -/
+/-- Under {lean}`Homeomorph.finTwoArrow.symm : I × I ≃ₜ I^(Fin 2)`, {name}`TauCeti.squareBoundary`
+is the preimage of {lean}`Cube.boundary (Fin 2)`. -/
 theorem squareBoundary_eq_preimage_cubeBoundary :
     squareBoundary = Homeomorph.finTwoArrow.symm ⁻¹' Cube.boundary (Fin 2) := by
   ext p
@@ -270,13 +283,14 @@ theorem squareBoundary_eq_preimage_cubeBoundary :
   have hp₁ : Homeomorph.finTwoArrow.symm p 1 = p.2 := congrArg Prod.snd hp
   rw [hp₀, hp₁]
 
-/-- The boundary of the unit square `I × I` is closed. -/
+/-- The boundary of the unit square $`I \times I` is closed. -/
 theorem isClosed_squareBoundary : IsClosed squareBoundary :=
   squareBoundary_eq_preimage_cubeBoundary ▸
     Cube.isClosed_boundary.preimage Homeomorph.finTwoArrow.symm.continuous
 
-/-- Changing the coordinate `j` of the second component of a point on the boundary of `I × I^N`
-keeps it on the boundary, provided an endpoint value of that coordinate is left unchanged. -/
+/-- Changing the coordinate {lean}`j` of the second component of a point on the boundary of
+$`I \times I^N` keeps it on the boundary, provided an endpoint value of that coordinate is left
+unchanged. -/
 theorem Cube.update_mem_prodBoundary [DecidableEq N] {j : N} {w : I × I^N}
     (hw : w ∈ Cube.prodBoundary N) {a : I} (ha : w.2 j = 0 ∨ w.2 j = 1 → a = w.2 j) :
     (w.1, Function.update w.2 j a) ∈ Cube.prodBoundary N := by
@@ -289,29 +303,30 @@ theorem Cube.update_mem_prodBoundary [DecidableEq N] {j : N} {w : I × I^N}
     rwa [Function.update_self, ha hi]
   · rwa [Function.update_of_ne hij]
 
-/-- `TauCeti.piOptionEquivProdHomeomorph` identifies the boundary of `I^(Option N)` with the
-boundary of `I × I^N`. -/
+/-- {name}`TauCeti.piOptionEquivProdHomeomorph` identifies the boundary of {lean}`I^(Option N)` with
+the boundary of $`I \times I^N`. -/
 theorem piOptionEquivProdHomeomorph_mem_prodBoundary_iff {y : I^(Option N)} :
     piOptionEquivProdHomeomorph (fun _ => I) y ∈ Cube.prodBoundary N ↔
       y ∈ Cube.boundary (Option N) := by
   simp [Cube.boundary_option_iff]
 
-/-- A point on the boundary of `I × I^N` corresponds to a point on the boundary of
-`I^(Option N)`. -/
+/-- A point on the boundary of $`I \times I^N` corresponds to a point on the boundary of
+{lean}`I^(Option N)`. -/
 theorem piOptionEquivProdHomeomorph_symm_mem_boundary {y : I × I^N}
     (h : y ∈ Cube.prodBoundary N) :
     (piOptionEquivProdHomeomorph fun _ : Option N => I).symm y ∈ Cube.boundary (Option N) :=
   piOptionEquivProdHomeomorph_mem_prodBoundary_iff.1 (by rwa [Homeomorph.apply_symm_apply])
 
-/-- A generalized loop on `I^(Option N)` takes its basepoint at every point `(s, t)` of `I × I^N`
-with `s = 0`, `s = 1` or `t` on the boundary of `I^N`. -/
+/-- A generalized loop on {lean}`I^(Option N)` takes its basepoint at every point $`(s, t)` of
+$`I \times I^N` with $`s = 0`, $`s = 1` or $`t` on the boundary of $`I^N`. -/
 theorem _root_.GenLoop.apply_symm_of_mem_prodBoundary {X : Type*} [TopologicalSpace X] {x : X}
     (γ : Ω^ (Option N) X x) {y : I × I^N} (hy : y ∈ Cube.prodBoundary N) :
     γ ((piOptionEquivProdHomeomorph fun _ => I).symm y) = x :=
   GenLoop.boundary γ _ (piOptionEquivProdHomeomorph_symm_mem_boundary hy)
 
-/-- A map `I × I^N → X` taking the value `x` on the boundary of `I × I^N`, read as a generalized
-loop on `I^(Option N)` through `TauCeti.piOptionEquivProdHomeomorph`. -/
+/-- A map $`I \times I^N \to X` taking the value {lean}`x` on the boundary of $`I \times I^N`, read
+as a generalized loop on {lean}`I^(Option N)` through {name}`TauCeti.piOptionEquivProdHomeomorph`.
+-/
 def _root_.GenLoop.ofProd {X : Type*} [TopologicalSpace X] {x : X} (c : C(I × I^N, X))
     (hc : ∀ y ∈ Cube.prodBoundary N, c y = x) : Ω^ (Option N) X x :=
   ⟨c.comp (piOptionEquivProdHomeomorph fun _ : Option N => I).toContinuousMap, fun _ hz =>
@@ -323,8 +338,8 @@ theorem _root_.GenLoop.ofProd_apply {X : Type*} [TopologicalSpace X] {x : X} (c 
     GenLoop.ofProd c hc z = c (piOptionEquivProdHomeomorph (fun _ => I) z) :=
   (rfl)
 
-/-- The homeomorphism `Iⁿ⁺¹ ≃ₜ I × Iⁿ` splitting a point into its first coordinate and the
-remaining ones, `Fin.consEquiv` as a homeomorphism. -/
+/-- The homeomorphism $`I^{n+1} \simeq_{t} I \times I^{n}` splitting a point into its first
+coordinate and the remaining ones, {name}`Fin.consEquiv` as a homeomorphism. -/
 def cubeSplitHomeomorph (n : ℕ) : (I^(Fin (n + 1))) ≃ₜ I × (I^(Fin n)) where
   toEquiv := (Fin.consEquiv fun _ ↦ I).symm
   continuous_toFun := (continuous_apply 0).prodMk continuous_id.finTail
@@ -340,21 +355,21 @@ theorem cubeSplitHomeomorph_symm_apply {n : ℕ} (x : I × (I^(Fin n))) :
     (cubeSplitHomeomorph n).symm x = Fin.cons x.1 x.2 :=
   (rfl)
 
-/-- `TauCeti.cubeSplitHomeomorph` identifies the boundary of `I^(Fin (n + 1))` with the boundary
-of `I × I^(Fin n)`. -/
+/-- {name}`TauCeti.cubeSplitHomeomorph` identifies the boundary of {lean}`I^(Fin (n + 1))` with the
+boundary of {lean}`I × I^(Fin n)`. -/
 theorem cubeSplitHomeomorph_mem_prodBoundary_iff {n : ℕ} {y : I^(Fin (n + 1))} :
     cubeSplitHomeomorph n y ∈ Cube.prodBoundary (Fin n) ↔ y ∈ Cube.boundary (Fin (n + 1)) :=
   Cube.boundary_fin_succ_iff.symm
 
-/-- A point on the boundary of `I × I^(Fin n)` corresponds to a point on the boundary of
-`I^(Fin (n + 1))`. -/
+/-- A point on the boundary of {lean}`I × I^(Fin n)` corresponds to a point on the boundary of
+{lean}`I^(Fin (n + 1))`. -/
 theorem cubeSplitHomeomorph_symm_mem_boundary {n : ℕ} {y : I × I^(Fin n)}
     (h : y ∈ Cube.prodBoundary (Fin n)) :
     (cubeSplitHomeomorph n).symm y ∈ Cube.boundary (Fin (n + 1)) :=
   cubeSplitHomeomorph_mem_prodBoundary_iff.1 (by rwa [Homeomorph.apply_symm_apply])
 
-/-- The straight-line path in the unit interval `I` from `a` to `0`, given by `t ↦ a * σ t`
-where `σ` is the interval symmetry `t ↦ 1 - t`. -/
+/-- The straight-line path in the unit interval $`I` from {lean}`a` to $`0`, given by
+{lean}`fun t ↦ a * σ t` where $`\sigma` is the interval symmetry $`t \mapsto 1 - t`. -/
 @[expose] def pathTowardZero (a : I) : Path a 0 where
   toFun t := a * σ t
   continuous_toFun := by
@@ -385,12 +400,12 @@ theorem cubeContraction_apply (N : Type*) (t : I) (x : N → I) (i : N) :
     cubeContraction N (t, x) i = Set.Icc.convexComb 0 (x i) t :=
   (rfl)
 
-/-- The straight-line contraction of the cube fixes its corner `0` at all times. -/
+/-- The straight-line contraction of the cube fixes its corner $`0` at all times. -/
 @[simp]
 theorem cubeContraction_apply_zero (N : Type*) (t : I) : cubeContraction N (t, 0) = 0 :=
   funext fun _ => by rw [cubeContraction_apply]; exact Set.Icc.convexComb_eq _ _
 
-/-- The cube `I^N` is contractible, by the straight-line contraction onto its corner `0`. -/
+/-- The cube $`I^N` is contractible, by the straight-line contraction onto its corner $`0`. -/
 instance (N : Type*) : ContractibleSpace (N → I) :=
   (contractible_iff_id_nullhomotopic _).2 ⟨fun _ ↦ 0, ⟨(cubeContraction N).symm⟩⟩
 
@@ -398,15 +413,15 @@ section Halves
 
 variable [DecidableEq N]
 
-/-- The affine map of the cube onto its half `tᵢ ≤ 1/2`, rescaling the `i`-th coordinate by
-`tᵢ ↦ tᵢ / 2`. -/
+/-- The affine map of the cube onto its half $`t_i \le 1/2`, rescaling the {lean}`i`-th coordinate
+by $`t_i \mapsto t_i / 2`. -/
 noncomputable def cubeLeftHalf (i : N) : C(I^N, I^N) where
   toFun y := Function.update y i ⟨(y i : ℝ) / 2, by linarith [nonneg (y i)],
     by linarith [le_one (y i)]⟩
   continuous_toFun := by fun_prop
 
-/-- The affine map of the cube onto its half `tᵢ ≥ 1/2`, rescaling the `i`-th coordinate by
-`tᵢ ↦ (tᵢ + 1) / 2`. -/
+/-- The affine map of the cube onto its half $`t_i \ge 1/2`, rescaling the {lean}`i`-th coordinate
+by $`t_i \mapsto (t_i + 1) / 2`. -/
 noncomputable def cubeRightHalf (i : N) : C(I^N, I^N) where
   toFun y := Function.update y i ⟨((y i : ℝ) + 1) / 2, by linarith [nonneg (y i)],
     by linarith [le_one (y i)]⟩
@@ -429,7 +444,7 @@ theorem coe_cubeRightHalf_apply_self (i : N) (y : I^N) :
 theorem cubeRightHalf_apply_of_ne {i j : N} (h : j ≠ i) (y : I^N) : cubeRightHalf i y j = y j := by
   simp [cubeRightHalf, h]
 
-/-- Restoring the `i`-th coordinate undoes `cubeLeftHalf i`. -/
+/-- Restoring the {lean}`i`-th coordinate undoes {lean}`cubeLeftHalf i`. -/
 @[simp]
 theorem update_cubeLeftHalf_self (i : N) (y : I^N) :
     Function.update (cubeLeftHalf i y) i (y i) = y := by
@@ -438,7 +453,7 @@ theorem update_cubeLeftHalf_self (i : N) (y : I^N) :
   · simp
   · simp [h]
 
-/-- Restoring the `i`-th coordinate undoes `cubeRightHalf i`. -/
+/-- Restoring the {lean}`i`-th coordinate undoes {lean}`cubeRightHalf i`. -/
 @[simp]
 theorem update_cubeRightHalf_self (i : N) (y : I^N) :
     Function.update (cubeRightHalf i y) i (y i) = y := by
@@ -449,18 +464,18 @@ theorem update_cubeRightHalf_self (i : N) (y : I^N) :
 
 end Halves
 
-/-- The cube `I^N` is path connected: every point is joined to the corner `0` by the pointwise
-product of the coordinate paths `pathTowardZero`. -/
+/-- The cube $`I^N` is path connected: every point is joined to the corner $`0` by the pointwise
+product of the coordinate paths {name}`pathTowardZero`. -/
 theorem isPathConnected_cube : IsPathConnected (Set.univ : Set (I^N)) :=
   ⟨fun _ => 0, Set.mem_univ _, fun {y} _ =>
     ⟨(Path.pi fun j => pathTowardZero (y j)).symm, fun _ => Set.mem_univ _⟩⟩
 
-/-- The corner `0` lies on the boundary of the cube (any coordinate is `0`). -/
+/-- The corner $`0` lies on the boundary of the cube (any coordinate is $`0`). -/
 theorem zero_mem_cubeBoundary [Nonempty N] : (0 : I^N) ∈ Cube.boundary N :=
   ⟨Classical.arbitrary N, Or.inl rfl⟩
 
 variable (N) in
-/-- The equivalence relation on the cube `I^N` identifying all points of its boundary with each
+/-- The equivalence relation on the cube $`I^N` identifying all points of its boundary with each
 other, and no other points.  The quotient is the cube modulo its boundary. -/
 def cubeBoundarySetoid : Setoid (I^N) where
   r y z := y = z ∨ y ∈ Cube.boundary N ∧ z ∈ Cube.boundary N
@@ -479,8 +494,8 @@ section Paths
 
 variable [DecidableEq N]
 
-/-- The path in `I^N` dragging every coordinate other than `i₀` to `0`, while holding the
-`i₀`-coordinate fixed at `y i₀`. Its endpoint is supported on `i₀`. -/
+/-- The path in $`I^N` dragging every coordinate other than {lean}`i₀` to $`0`, while holding the
+{lean}`i₀`-coordinate fixed at {lean}`y i₀`. Its endpoint is supported on {lean}`i₀`. -/
 private def cubeCollapseComplement (i₀ : N) (y : I^N) :
     Path y (Function.update (0 : I^N) i₀ (y i₀)) where
   toFun t := Function.update (fun j => pathTowardZero (y j) t) i₀ (y i₀)
@@ -498,8 +513,8 @@ private theorem cubeCollapseComplement_apply (i₀ : N) (y : I^N) (t : I) :
     cubeCollapseComplement i₀ y t
       = Function.update (fun j => pathTowardZero (y j) t) i₀ (y i₀) := rfl
 
-/-- The path in `I^N` dragging the `i₀`-coordinate from `a` to `0`, with every other
-coordinate held at `0`. It runs from the point supported on `i₀` back to the corner `0`. -/
+/-- The path in $`I^N` dragging the {lean}`i₀`-coordinate from {lean}`a` to $`0`, with every other
+coordinate held at $`0`. It runs from the point supported on {lean}`i₀` back to the corner $`0`. -/
 private def cubeCollapseCoord (i₀ : N) (a : I) : Path (Function.update (0 : I^N) i₀ a) 0 where
   toFun t := Function.update (0 : I^N) i₀ (pathTowardZero a t)
   continuous_toFun := continuous_const.update i₀ (pathTowardZero a).continuous
@@ -514,11 +529,11 @@ private theorem cubeCollapseCoord_apply (i₀ : N) (a t : I) :
 
 end Paths
 
-/-- The boundary of the cube `I^N` is path connected once the index type has at least two
-elements. Any boundary point `y`, extreme in some coordinate `i₀`, is joined to the corner `0`
-in two phases: first collapse every other coordinate to `0` (keeping `i₀` extreme), then
-collapse the `i₀`-coordinate (keeping a *different* coordinate `j₀` at `0`). The two-element
-hypothesis provides the index `j₀ ≠ i₀`. -/
+/-- The boundary of the cube $`I^N` is path connected once the index type has at least two
+elements. Any boundary point $`y`, extreme in some coordinate $`i_0`, is joined to the corner $`0`
+in two phases: first collapse every other coordinate to $`0` (keeping $`i_0` extreme), then
+collapse the $`i_0`-coordinate (keeping a _different_ coordinate $`j_0` at $`0`). The two-element
+hypothesis provides the index $`j_0 \ne i_0`. -/
 theorem isPathConnected_cubeBoundary [Nontrivial N] : IsPathConnected (Cube.boundary N) := by
   classical
   refine ⟨0, zero_mem_cubeBoundary, fun {y} hy => ?_⟩

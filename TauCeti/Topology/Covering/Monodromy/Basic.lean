@@ -7,39 +7,43 @@ module
 
 public import TauCeti.Topology.Covering.Category
 public import TauCeti.Topology.Homotopy.Monodromy.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monodromy functor on covering spaces
 
-For a fixed topological space `X`, a covering space over `X` determines its monodromy functor from
-the fundamental groupoid of `X` to types. A map of covering spaces restricts on every fibre and
+For a fixed topological space $`X`, a covering space over $`X` determines its monodromy functor from
+the fundamental groupoid of $`X` to types. A map of covering spaces restricts on every fibre and
 therefore induces a natural transformation of monodromy functors. This file assembles those object-
-and morphism-level constructions into a functor on `TauCeti.CoveringSpace X`.
+and morphism-level constructions into a functor on {forward_lean}`TauCeti.CoveringSpace X`.
 
-The resulting functor is faithful: a map over `X` is determined by all of its restrictions to the
+The resulting functor is faithful: a map over $`X` is determined by all of its restrictions to the
 fibres. Over a locally path-connected base, its fullness is proved in
-`TauCeti.Topology.Covering.Monodromy.Full`, and its restriction from connected covers to
-fibrewise pretransitive actions is packaged in
-`TauCeti.Topology.Covering.Monodromy.Connected`. Over a path-connected, locally path-connected,
-semilocally simply connected base a connected cover can moreover be reconstructed from its
-action, which makes the connected restriction an equivalence
-(`TauCeti.ConnectedCoveringSpace.monodromyEquivalence`); the essential image over a general base
-is the remaining topological content of the classification of covering spaces by
-fundamental-groupoid actions.
+{module -checked}`TauCeti.Topology.Covering.Monodromy.Full`, and its restriction from connected
+covers to fibrewise pretransitive actions is packaged in
+{module -checked}`TauCeti.Topology.Covering.Monodromy.Connected`. Over a path-connected, locally
+path-connected, semilocally simply connected base a connected cover can moreover be reconstructed
+from its action, which makes the connected restriction an equivalence
+({name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Classification.Monodromy.Equivalence")}`TauCeti.ConnectedCoveringSpace.monodromyEquivalence`);
+the essential image over a general base is the remaining topological content of the classification
+of covering spaces by fundamental-groupoid actions.
 
 ## Main declarations
 
-* `TauCeti.CoveringSpace.monodromyFunctor`: the functor from covering spaces over `X` to functors
-  from the fundamental groupoid of `X` to types.
-* `TauCeti.CoveringSpace.monodromyFunctor_map`: after transport along the object equations, the
-  functor maps a covering-space morphism to its induced monodromy natural transformation.
-* `TauCeti.CoveringSpace.monodromyFunctor_map_app`: the natural transformation induced by a map of
-  covering spaces, evaluated at a base point.
-* `TauCeti.CoveringSpace.monodromyFunctor_faithful`: monodromy is faithful on maps of covers.
+* {forward}`TauCeti.CoveringSpace.monodromyFunctor`: the functor from covering spaces over $`X` to
+  functors from the fundamental groupoid of $`X` to types.
+* {forward}`TauCeti.CoveringSpace.monodromyFunctor_map`: after transport along the object equations,
+  the functor maps a covering-space morphism to its induced monodromy natural transformation.
+* {forward}`TauCeti.CoveringSpace.monodromyFunctor_map_app`: the natural transformation induced by a
+  map of covering spaces, evaluated at a base point.
+* {forward}`TauCeti.CoveringSpace.monodromyFunctor_faithful`: monodromy is faithful on maps of
+  covers.
 
 ## References
 
-This file reuses Mathlib's object-level `IsCoveringMap.monodromyFunctor` and Tau Ceti's
+This file reuses Mathlib's object-level {name}`IsCoveringMap.monodromyFunctor` and Tau Ceti's
 functoriality of monodromy under maps of covering spaces.
 -/
 
@@ -53,13 +57,14 @@ namespace TauCeti.CoveringSpace
 
 variable {X : TopCat.{u}}
 
-/-- Monodromy as a functor from covering spaces over `X` to functors from the fundamental
-groupoid of `X` to types.
+/-- Monodromy as a functor from covering spaces over {lean}`X` to functors from the fundamental
+groupoid of {lean}`X` to types.
 
 A covering space is sent to its own monodromy functor, and a map of covering spaces to the natural
-transformation restricting that map to every fibre. Its object and map values are characterized
-by `monodromyFunctor_obj`, `monodromyFunctor_map`, and `monodromyFunctor_map_app`; the
-definition is `@[expose]`d so that those equations also hold by `rfl` in downstream modules. -/
+transformation restricting that map to every fibre. Its object and map values are characterized by
+{forward}`monodromyFunctor_obj`, {forward}`monodromyFunctor_map`, and
+{forward}`monodromyFunctor_map_app`; the definition is {attr}`@[expose]`d so that those equations
+also hold by {name}`rfl` in downstream modules. -/
 @[expose] noncomputable def monodromyFunctor (X : TopCat.{u}) :
     CoveringSpace X ⥤ (FundamentalGroupoid X ⥤ Type u) where
   obj p := p.isCoveringMap_proj.monodromyFunctor

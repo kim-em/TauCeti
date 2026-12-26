@@ -7,44 +7,50 @@ module
 
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Topology.Homotopy.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic sections of translation-invariant coverings
 
-Let `V` be a topological group which is simply connected and locally path-connected, such as a
-finite-dimensional real vector space, and let `E ⊆ V × Y` be a set whose projection `E → V` to the
-first factor is a covering map. By the lifting criterion
-(`IsCoveringMap.existsUnique_continuousMap_lifts`), the identity of `V` lifts through every point
-of `E`: every point of `E` lies on the graph of a continuous map `g : V → Y` whose graph is
-contained in `E` (`IsCoveringMap.exists_continuous_forall_prodMk_mem`), and two such maps that
-agree at one point are equal (`IsCoveringMap.eq_of_forall_prodMk_mem`). So `E` is the disjoint
-union of the graphs of these global sections, one through each point of a fibre.
+Let $`V` be a topological group which is simply connected and locally path-connected, such as a
+finite-dimensional real vector space, and let $`E \subseteq V \times Y` be a set whose projection
+$`E \to V` to the first factor is a covering map. By the lifting criterion
+({name}`IsCoveringMap.existsUnique_continuousMap_lifts`), the identity of $`V` lifts through every
+point of $`E`: every point of $`E` lies on the graph of a continuous map $`g : V \to Y` whose graph
+is contained in $`E` ({forward}`IsCoveringMap.exists_continuous_forall_prodMk_mem`), and two such
+maps that agree at one point are equal ({forward}`IsCoveringMap.eq_of_forall_prodMk_mem`). So $`E`
+is the disjoint union of the graphs of these global sections, one through each point of a fibre.
 
-Suppose that `E` is moreover invariant under the translations of the base by a subgroup `Λ ≤ V`,
-and that one fibre of `E` is finite. Translating a section by `ω ∈ Λ` gives another section, and
-by uniqueness there are only finitely many sections. Hence every section is periodic for a
-subgroup of finite index of `Λ` (`IsCoveringMap.exists_relIndex_ne_zero_forall_add_eq`): the
-subgroup of its periods in `Λ`, whose cosets correspond to its distinct translates. This step
-only uses that `V` is connected.
+Suppose that $`E` is moreover invariant under the translations of the base by a subgroup
+$`\Lambda \le V`, and that one fibre of $`E` is finite. Translating a section by
+$`\omega \in \Lambda` gives another section, and by uniqueness there are only finitely many
+sections. Hence every section is periodic for a subgroup of finite index of $`\Lambda`
+({forward}`IsCoveringMap.exists_relIndex_ne_zero_forall_add_eq`): the subgroup of its periods in
+$`\Lambda`, whose cosets correspond to its distinct translates. This step only uses that $`V` is
+connected.
 
-For `V = ℂ` and `Λ` a lattice, `E` is the preimage in `ℂ × Y` of a finite covering of the torus
-`ℂ ⧸ Λ` sitting inside `(ℂ ⧸ Λ) × Y`, and the subgroup of finite index is the lattice of a finite
-covering torus `ℂ ⧸ Λ'` over which each sheet of the covering becomes the graph of a map. This
-is how a curve in the normal bundle of a torus which covers the torus without branching is
+For $`V = \mathbb{C}` and $`\Lambda` a lattice, $`E` is the preimage in $`\mathbb{C} \times Y` of a
+finite covering of the torus $`\mathbb{C} / \Lambda` sitting inside
+$`(\mathbb{C} / \Lambda) \times Y`, and the subgroup of finite index is the lattice of a finite
+covering torus $`\mathbb{C} / \Lambda'` over which each sheet of the covering becomes the graph of a
+map. This is how a curve in the normal bundle of a torus which covers the torus without branching is
 turned into sections of the normal bundle pulled back to finite covers.
 
 ## Main results
 
-* `IsCoveringMap.exists_continuous_forall_prodMk_mem`: every point of `E` lies on the graph of a
-  continuous section whose graph is contained in `E`.
-* `IsCoveringMap.eq_of_forall_prodMk_mem`: two such sections which agree at one point are equal.
-* `IsCoveringMap.exists_relIndex_ne_zero_forall_add_eq`: if `E` is invariant under translation
-  by `Λ` and has a finite fibre, every such section is periodic for a subgroup of finite index of
-  `Λ`.
+* {forward}`IsCoveringMap.exists_continuous_forall_prodMk_mem`: every point of $`E` lies on the
+  graph of a continuous section whose graph is contained in $`E`.
+* {forward}`IsCoveringMap.eq_of_forall_prodMk_mem`: two such sections which agree at one point are
+  equal.
+* {forward}`IsCoveringMap.exists_relIndex_ne_zero_forall_add_eq`: if $`E` is invariant under
+  translation by $`\Lambda` and has a finite fibre, every such section is periodic for a subgroup of
+  finite index of $`\Lambda`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 1.3, Proposition 1.33 (the lifting criterion) and Proposition 1.34 (unique lifting).
 -/
 
@@ -56,10 +62,10 @@ namespace IsCoveringMap
 
 variable {V Y : Type*} [TopologicalSpace V] [TopologicalSpace Y] {E : Set (V × Y)}
 
-/-- **Global sections through every point.** If the projection to the first factor of a set
-`E ⊆ V × Y` is a covering map over a simply connected, locally path-connected space `V`, then
-every point `q ∈ E` lies on the graph of a continuous map `g : V → Y` whose graph is contained in
-`E`. -/
+/-- *Global sections through every point.* If the projection to the first factor of a set
+$`E \subseteq V \times Y` is a covering map over a simply connected, locally path-connected space
+{lean}`V`, then every point $`q \in E` lies on the graph of a continuous map $`g : V \to Y` whose
+graph is contained in {lean}`E`. -/
 theorem exists_continuous_forall_prodMk_mem [SimplyConnectedSpace V]
     [LocallyPathConnectedSpace V] (hE : IsCoveringMap fun q : E ↦ (q : V × Y).1) {q : V × Y}
     (hq : q ∈ E) : ∃ g : V → Y, Continuous g ∧ (∀ x, (x, g x) ∈ E) ∧ g q.1 = q.2 := by
@@ -70,9 +76,9 @@ theorem exists_continuous_forall_prodMk_mem [SimplyConnectedSpace V]
   refine ⟨fun x ↦ ((F x : E) : V × Y).2, by fun_prop, fun x ↦ hx x ▸ (F x).property, ?_⟩
   simp [hF₀]
 
-/-- **Uniqueness of sections.** If the projection to the first factor of a set `E ⊆ V × Y` is a
-covering map over a preconnected space `V`, two continuous maps `V → Y` whose graphs are
-contained in `E` and which agree at one point are equal. -/
+/-- *Uniqueness of sections.* If the projection to the first factor of a set
+$`E \subseteq V \times Y` is a covering map over a preconnected space {lean}`V`, two continuous maps
+$`V \to Y` whose graphs are contained in {lean}`E` and which agree at one point are equal. -/
 theorem eq_of_forall_prodMk_mem [PreconnectedSpace V]
     (hE : IsCoveringMap fun q : E ↦ (q : V × Y).1) {g₁ g₂ : V → Y} (h₁ : Continuous g₁)
     (h₂ : Continuous g₂) (hg₁ : ∀ x, (x, g₁ x) ∈ E) (hg₂ : ∀ x, (x, g₂ x) ∈ E) {x₀ : V}
@@ -84,11 +90,11 @@ theorem eq_of_forall_prodMk_mem [PreconnectedSpace V]
 
 variable [AddGroup V] [ContinuousAdd V]
 
-/-- **Sections of a translation-invariant covering are periodic.** Let `V` be a preconnected
-topological group, and let `E ⊆ V × Y` be a set whose projection to `V` is a covering map, with a
-finite fibre, and which is invariant under the translations of `V` by a subgroup `Λ`. Then every
-continuous map `g : V → Y` whose graph is contained in `E` is periodic for a subgroup of finite
-index of `Λ`. -/
+/-- *Sections of a translation-invariant covering are periodic.* Let {lean}`V` be a preconnected
+topological group, and let $`E \subseteq V \times Y` be a set whose projection to {lean}`V` is a
+covering map, with a finite fibre, and which is invariant under the translations of {lean}`V` by a
+subgroup {lean}`Λ`. Then every continuous map $`g : V \to Y` whose graph is contained in {lean}`E`
+is periodic for a subgroup of finite index of {lean}`Λ`. -/
 theorem exists_relIndex_ne_zero_forall_add_eq [PreconnectedSpace V]
     (hE : IsCoveringMap fun q : E ↦ (q : V × Y).1)
     {Λ : AddSubgroup V} (hΛ : ∀ ω ∈ Λ, ∀ q ∈ E, (q.1 + ω, q.2) ∈ E) {x₀ : V}

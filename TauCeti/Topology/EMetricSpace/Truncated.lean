@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The extended distance truncated at `1`
+# The extended distance truncated at $`1`
 
-An extended pseudometric `edist` may take the value `∞`, for instance the Riemannian distance
-between points of different components of a manifold. Truncating it at `1`, the function
-`(x, y) ↦ (min (edist x y) 1).toReal` is a real-valued pseudometric inducing the same topology
-(`TauCeti.PseudoEMetricSpace.truncatedPseudoMetricSpace`). Below `1` it agrees with `edist`, so
-statements about small distances transfer between the two
-(`TauCeti.PseudoEMetricSpace.edist_lt_ofReal_of_truncatedPseudoMetricSpace_dist_lt`).
+An extended pseudometric {name}`edist` may take the value $`\infty`, for instance the Riemannian
+distance between points of different components of a manifold. Truncating it at $`1`, the function
+$`(x, y) \mapsto \operatorname{toReal}(\min(\operatorname{edist}(x, y), 1))` is a real-valued
+pseudometric inducing the same topology
+({forward}`TauCeti.PseudoEMetricSpace.truncatedPseudoMetricSpace`). Below $`1` it agrees with
+{name}`edist`, so statements about small distances transfer between the two
+({forward}`TauCeti.PseudoEMetricSpace.edist_lt_ofReal_of_truncatedPseudoMetricSpace_dist_lt`).
 
 This lets results stated for pseudometric spaces be applied to extended pseudometric spaces whose
 distance is infinite between some points. It is not an instance: its extended distance is the
-truncated one, not the original `edist`.
+truncated one, not the original {name}`edist`.
 -/
 
 public section
@@ -31,8 +35,9 @@ namespace TauCeti.PseudoEMetricSpace
 
 variable (α : Type*) [PseudoEMetricSpace α]
 
-/-- The extended distance of `α` truncated at `1`, `(min (edist x y) 1).toReal`, as a pseudometric
-space structure. It induces the topology of `α`, and below `1` it agrees with `edist`. -/
+/-- The extended distance of {lean}`α` truncated at $`1`,
+{lean}`fun x y : α ↦ (min (edist x y) 1).toReal`, as a pseudometric space structure. It induces the
+topology of {lean}`α`, and below $`1` it agrees with {name}`edist`. -/
 abbrev truncatedPseudoMetricSpace : PseudoMetricSpace α :=
   .ofDistTopology (fun x y ↦ (min (edist x y) 1).toReal)
     (fun x ↦ by simp) (fun x y ↦ by rw [edist_comm])
@@ -61,13 +66,14 @@ abbrev truncatedPseudoMetricSpace : PseudoMetricSpace α :=
 
 variable {α}
 
-/-- The distance of `truncatedPseudoMetricSpace α` is the extended distance truncated at `1`. -/
+/-- The distance of {lean}`truncatedPseudoMetricSpace α` is the extended distance truncated at $`1`.
+-/
 theorem truncatedPseudoMetricSpace_dist (x y : α) :
     @dist α (truncatedPseudoMetricSpace α).toDist x y = (min (edist x y) 1).toReal :=
   rfl
 
-/-- Points within distance `ε ≤ 1` for `truncatedPseudoMetricSpace α` are within extended distance
-`ε`. -/
+/-- Points within distance $`\varepsilon \le 1` for {lean}`truncatedPseudoMetricSpace α` are within
+extended distance {lean}`ε`. -/
 theorem edist_lt_ofReal_of_truncatedPseudoMetricSpace_dist_lt {x y : α} {ε : ℝ} (hε : ε ≤ 1)
     (h : @dist α (truncatedPseudoMetricSpace α).toDist x y < ε) :
     edist x y < ENNReal.ofReal ε := by

@@ -11,33 +11,43 @@ public import TauCeti.Topology.Category.TopCat.MappingSpace
 public import TauCeti.Topology.Category.TopCat.Monoidal
 public import TauCeti.Topology.Convenient.Category
 public import TauCeti.Topology.Convenient.HomSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartesian closed structure on categories of generated spaces
 
-Given a family of topological spaces `G : ι → Type u`, Mathlib defines the full subcategory
-`GeneratedByTopCat G` of `G`-generated spaces in `TopCat` and the equivalent Escardó–Lawson–Simpson
-category `ContinuousGeneratedByCat G` of all spaces and `G`-continuous maps
-(`ContinuousMapGeneratedBy G Y Z`).
+Given a family of topological spaces $`G : \iota \to \operatorname{Type} u`, Mathlib defines the
+full subcategory {name}`GeneratedByTopCat` $`G` of $`G`-generated spaces in {name}`TopCat` and the
+equivalent Escardó–Lawson–Simpson category {name}`ContinuousGeneratedByCat` $`G` of all spaces and
+$`G`-continuous maps ({name}`Topology.ContinuousMapGeneratedBy` $`G`, $`Y`, $`Z`).
 
-This file equips both categories with chosen finite products (`CartesianMonoidalCategory` and
-`BraidedCategory`) and, when each `G i` is locally compact and each `G i × G j` is `G`-generated,
-with the `MonoidalClosed` structure induced by `Topology.ContinuousMapGeneratedBy.curryEquiv`:
+This file equips both categories with chosen finite products
+({name}`CategoryTheory.CartesianMonoidalCategory` and {name}`CategoryTheory.BraidedCategory`) and,
+when each $`G i` is locally compact and each $`G i \times G j` is $`G`-generated, with the
+{name}`CategoryTheory.MonoidalClosed` structure induced by
+{name}`Topology.ContinuousMapGeneratedBy.curryEquiv`:
 
-* In `ContinuousGeneratedByCat G`, the product is `Y × Z` and `(ihom Y).obj Z` is
-  `ContinuousMapGeneratedBy G Y Z`.
-* In `GeneratedByTopCat G`, the product is `WithGeneratedByTopology G (Y × Z)` and `(ihom Y).obj Z`
-  is `WithGeneratedByTopology G (ContinuousMapGeneratedBy G Y Z)`.
-* The canonical product comparison `CartesianMonoidalCategory.prodComparison toTopCat Y Z` in
-  `TopCat` is the generated-topology counit on `Y × Z`
-  (`GeneratedByTopCat.prodComparison_toTopCat`), so `Y ⊗ Z ≃ₜ Y × Z` whenever `Y × Z` is
-  `G`-generated (in particular whenever either factor is locally compact).
+* In {name}`ContinuousGeneratedByCat` $`G`, the product is $`Y \times Z` and
+  {name (full := CategoryTheory.ihom)}`ihom` of $`Y` applied on objects
+  ({name}`CategoryTheory.Functor.obj`) to $`Z` is {name}`Topology.ContinuousMapGeneratedBy` $`G`,
+  $`Y`, $`Z`.
+* In {name}`GeneratedByTopCat` $`G`, the product is {name}`Topology.WithGeneratedByTopology` $`G` of
+  $`Y \times Z` and {name (full := CategoryTheory.ihom)}`ihom` of $`Y` applied on objects
+  ({name}`CategoryTheory.Functor.obj`) to $`Z` is {name}`Topology.WithGeneratedByTopology` $`G` of
+  {name}`Topology.ContinuousMapGeneratedBy` $`G`, $`Y`, $`Z`.
+* The canonical product comparison {name}`CategoryTheory.CartesianMonoidalCategory.prodComparison`
+  of {name}`GeneratedByTopCat.toTopCat` at $`Y` and $`Z` in {name}`TopCat` is the generated-topology
+  counit on $`Y \times Z` ({forward}`GeneratedByTopCat.prodComparison_toTopCat`), so $`Y \otimes Z`
+  is homeomorphic to $`Y \times Z` whenever $`Y \times Z` is $`G`-generated (in particular whenever
+  either factor is locally compact).
 
 ## References
 
 * M. Escardó, J. Lawson, and A. Simpson, *Comparing Cartesian closed categories of (core)
   compactly generated spaces*, Topology Appl. 143 (2004), 105–145.
-* R. M. Vogt, *Convenient categories of topological spaces for homotopy theory*, Arch. Math.
+* R. M. Vogt, _Convenient categories of topological spaces for homotopy theory_, Arch. Math.
   (Basel) 22 (1971), 545–555.
 -/
 
@@ -53,30 +63,31 @@ namespace ContinuousGeneratedByCat
 
 variable {ι : Type t} {G : ι → Type u} [∀ i, TopologicalSpace (G i)]
 
-/-- `PUnit` is terminal in `ContinuousGeneratedByCat G`. -/
+/-- {name}`PUnit` is terminal in {lean}`ContinuousGeneratedByCat G`. -/
 @[expose]
 def isTerminalPUnit : IsTerminal (of (X := G) PUnit.{v + 1}) :=
   have : ∀ Y : ContinuousGeneratedByCat.{v} G, Unique (Y ⟶ of (X := G) PUnit.{v + 1}) := fun _ ↦
     ⟨⟨homMk (fun _ ↦ PUnit.unit) continuous_const.continuousGeneratedBy⟩, fun _ ↦ by ext⟩
   IsTerminal.ofUnique _
 
-/-- First projection from the binary product in `ContinuousGeneratedByCat G`. -/
+/-- First projection from the binary product in {lean}`ContinuousGeneratedByCat G`. -/
 @[expose]
 def prodFst (Y Z : ContinuousGeneratedByCat.{v} G) : of (X := G) (Y × Z) ⟶ Y :=
   homMk Prod.fst continuous_fst.continuousGeneratedBy
 
-/-- Second projection from the binary product in `ContinuousGeneratedByCat G`. -/
+/-- Second projection from the binary product in {lean}`ContinuousGeneratedByCat G`. -/
 @[expose]
 def prodSnd (Y Z : ContinuousGeneratedByCat.{v} G) : of (X := G) (Y × Z) ⟶ Z :=
   homMk Prod.snd continuous_snd.continuousGeneratedBy
 
-/-- The explicit binary product fan in `ContinuousGeneratedByCat G`, whose point is `Y × Z` with
-the ordinary product topology. -/
+/-- The explicit binary product fan in {lean}`ContinuousGeneratedByCat G`, whose point is
+$`Y \times Z` with the ordinary product topology. -/
 @[expose]
 def prodBinaryFan (Y Z : ContinuousGeneratedByCat.{v} G) : BinaryFan Y Z :=
   BinaryFan.mk (prodFst Y Z) (prodSnd Y Z)
 
-/-- The ordinary product `Y × Z` is a categorical binary product in `ContinuousGeneratedByCat G`. -/
+/-- The ordinary product $`Y \times Z` is a categorical binary product in
+{lean}`ContinuousGeneratedByCat G`. -/
 @[expose]
 def prodBinaryFanIsLimit (Y Z : ContinuousGeneratedByCat.{v} G) :
     IsLimit (prodBinaryFan Y Z) where
@@ -125,8 +136,8 @@ section Closed
 
 variable [∀ i, LocallyCompactSpace (G i)] [∀ i j, IsGeneratedBy G (G i × G j)]
 
-/-- The internal hom functor on `ContinuousGeneratedByCat G`, sending `Z` to the `G`-probed
-mapping space `ContinuousMapGeneratedBy G Y Z`. -/
+/-- The internal hom functor on {lean}`ContinuousGeneratedByCat G`, sending $`Z` to the
+{lean}`G`-probed mapping space {name}`Topology.ContinuousMapGeneratedBy` $`G`, $`Y`, $`Z`. -/
 @[expose, simps]
 def ihomFunctor (Y : ContinuousGeneratedByCat.{v} G) :
     ContinuousGeneratedByCat.{v} G ⥤ ContinuousGeneratedByCat.{v} G where
@@ -137,8 +148,8 @@ instance instFunLikeIhomFunctor (Y Z : ContinuousGeneratedByCat.{v} G) :
     FunLike ↑((ihomFunctor Y).obj Z) Y Z :=
   inferInstanceAs (FunLike (ContinuousMapGeneratedBy G Y Z) Y Z)
 
-/-- Currying equivalence `(Y ⊗ Z ⟶ T) ≃ (Z ⟶ (ihomFunctor Y).obj T)` in
-`ContinuousGeneratedByCat G`. -/
+/-- Currying equivalence {lean}`(Y ⊗ Z ⟶ T) ≃ (Z ⟶ (ihomFunctor Y).obj T)` in
+{lean}`ContinuousGeneratedByCat G`. -/
 def curryEquiv (Y Z T : ContinuousGeneratedByCat.{v} G) :
     (Y ⊗ Z ⟶ T) ≃ (Z ⟶ (ihomFunctor Y).obj T) where
   toFun f := ConcreteCategory.ofHom (ContinuousMapGeneratedBy.curryEquiv f.hom)
@@ -155,7 +166,8 @@ theorem curryEquiv_symm_apply {Y Z T : ContinuousGeneratedByCat.{v} G}
     (g : Z ⟶ (ihomFunctor Y).obj T) (p : ↑(Y ⊗ Z)) :
     (curryEquiv Y Z T).symm g p = g p.2 p.1 := (rfl)
 
-/-- `Y ⊗ -` is left adjoint to `ihomFunctor Y` in `ContinuousGeneratedByCat G`. -/
+/-- $`Y \otimes -` is left adjoint to {lean}`ihomFunctor Y` in {lean}`ContinuousGeneratedByCat G`.
+-/
 def tensorLeftAdjunction (Y : ContinuousGeneratedByCat.{v} G) : tensorLeft Y ⊣ ihomFunctor Y :=
   Adjunction.mkOfHomEquiv
     { homEquiv := curryEquiv Y
@@ -169,8 +181,8 @@ instance instFunLikeIhom (Y Z : ContinuousGeneratedByCat.{v} G) :
     FunLike ↑((ihom Y).obj Z) Y Z :=
   inferInstanceAs (FunLike (ContinuousMapGeneratedBy G Y Z) Y Z)
 
-/-- The hom-set bijection of the internal-hom adjunction on `ContinuousGeneratedByCat G` is
-`curryEquiv`. -/
+/-- The hom-set bijection of the internal-hom adjunction on {lean}`ContinuousGeneratedByCat G` is
+{name}`curryEquiv`. -/
 theorem ihom_adjunction_homEquiv (Y Z T : ContinuousGeneratedByCat.{v} G) :
     (ihom.adjunction Y).homEquiv Z T = curryEquiv Y Z T :=
   congrFun (congrFun (Adjunction.mkOfHomEquiv_homEquiv _) _) _
@@ -195,21 +207,21 @@ namespace GeneratedByTopCat
 
 variable {ι : Type t} {G : ι → Type u} [∀ i, TopologicalSpace (G i)]
 
-/-- `PUnit` is terminal in `GeneratedByTopCat G`. -/
+/-- {name}`PUnit` is terminal in {lean}`GeneratedByTopCat G`. -/
 @[expose]
 def isTerminalPUnit : IsTerminal (of (X := G) PUnit.{v + 1}) :=
   have : ∀ Y : GeneratedByTopCat.{v} G, Unique (Y ⟶ of (X := G) PUnit.{v + 1}) := fun _ ↦
     ⟨⟨ObjectProperty.homMk (TopCat.ofHom ⟨fun _ ↦ PUnit.unit, continuous_const⟩)⟩, fun _ ↦ by ext⟩
   IsTerminal.ofUnique _
 
-/-- First projection from the convenient product `WithGeneratedByTopology G (Y × Z)`. -/
+/-- First projection from the convenient product {lean}`WithGeneratedByTopology G (Y × Z)`. -/
 @[expose]
 def prodFst (Y Z : GeneratedByTopCat.{v} G) :
     of (X := G) (WithGeneratedByTopology G (Y × Z)) ⟶ Y :=
   ObjectProperty.homMk (TopCat.ofHom ⟨fun p ↦ (WithGeneratedByTopology.equiv p).1,
     continuous_fst.comp WithGeneratedByTopology.continuous_equiv⟩)
 
-/-- Second projection from the convenient product `WithGeneratedByTopology G (Y × Z)`. -/
+/-- Second projection from the convenient product {lean}`WithGeneratedByTopology G (Y × Z)`. -/
 @[expose]
 def prodSnd (Y Z : GeneratedByTopCat.{v} G) :
     of (X := G) (WithGeneratedByTopology G (Y × Z)) ⟶ Z :=
@@ -224,14 +236,14 @@ theorem prodFst_apply (Y Z : GeneratedByTopCat.{v} G) (p : WithGeneratedByTopolo
 theorem prodSnd_apply (Y Z : GeneratedByTopCat.{v} G) (p : WithGeneratedByTopology G (Y × Z)) :
     prodSnd Y Z p = (WithGeneratedByTopology.equiv p).2 := rfl
 
-/-- The explicit binary product fan in `GeneratedByTopCat G`, whose point is the generated
-refinement `WithGeneratedByTopology G (Y × Z)` of the ordinary topological product. -/
+/-- The explicit binary product fan in {lean}`GeneratedByTopCat G`, whose point is the generated
+refinement {lean}`WithGeneratedByTopology G (Y × Z)` of the ordinary topological product. -/
 @[expose]
 def prodBinaryFan (Y Z : GeneratedByTopCat.{v} G) : BinaryFan Y Z :=
   BinaryFan.mk (prodFst Y Z) (prodSnd Y Z)
 
-/-- The generated refinement `WithGeneratedByTopology G (Y × Z)` is a categorical binary product in
-`GeneratedByTopCat G`. -/
+/-- The generated refinement {lean}`WithGeneratedByTopology G (Y × Z)` is a categorical binary
+product in {lean}`GeneratedByTopCat G`. -/
 @[expose]
 def prodBinaryFanIsLimit (Y Z : GeneratedByTopCat.{v} G) : IsLimit (prodBinaryFan Y Z) where
   lift := fun S : BinaryFan Y Z ↦ ObjectProperty.homMk (TopCat.ofHom
@@ -335,8 +347,8 @@ section ProdComparison
 
 variable (Y Z : GeneratedByTopCat.{v} G)
 
-/-- The canonical product comparison `toTopCat.obj (Y ⊗ Z) ⟶ toTopCat.obj Y ⊗ toTopCat.obj Z` in
-`TopCat` is the generated-topology counit on `Y × Z`. -/
+/-- The canonical product comparison {lean}`toTopCat.obj (Y ⊗ Z) ⟶ toTopCat.obj Y ⊗ toTopCat.obj Z`
+in {name}`TopCat` is the generated-topology counit on $`Y \times Z`. -/
 theorem prodComparison_toTopCat :
     CartesianMonoidalCategory.prodComparison toTopCat Y Z =
       (adjCounit (X := G)).app (Y.obj ⊗ Z.obj) :=
@@ -350,13 +362,14 @@ theorem prodComparison_toTopCat_apply (p : ↑(Y ⊗ Z)) :
   rw [prodComparison_toTopCat]
   exact adjCounit_app_apply G (Y.obj ⊗ Z.obj) p
 
-/-- The convenient product `Y ⊗ Z` has the ordinary product topology if and only if `Y × Z` is
-`G`-generated. -/
+/-- The convenient product $`Y \otimes Z` has the ordinary product topology if and only if
+$`Y \times Z` is {lean}`G`-generated. -/
 theorem isIso_prodComparison_toTopCat_iff :
     IsIso (CartesianMonoidalCategory.prodComparison toTopCat Y Z) ↔ IsGeneratedBy G (Y × Z) := by
   rw [prodComparison_toTopCat]; exact isIso_adjCounit_app_iff G (Y.obj ⊗ Z.obj)
 
-/-- When `Y × Z` is `G`-generated, the product comparison in `TopCat` is an isomorphism. -/
+/-- When $`Y \times Z` is {lean}`G`-generated, the product comparison in {name}`TopCat` is an
+isomorphism. -/
 instance instIsIsoProdComparisonToTopCat [IsGeneratedBy G (Y × Z)] :
     IsIso (CartesianMonoidalCategory.prodComparison toTopCat Y Z) :=
   (isIso_prodComparison_toTopCat_iff Y Z).2 inferInstance
@@ -367,8 +380,8 @@ section Closed
 
 variable [∀ i, LocallyCompactSpace (G i)] [∀ i j, IsGeneratedBy G (G i × G j)]
 
-/-- The internal hom functor on `GeneratedByTopCat G`, sending `Z` to the `G`-generated refinement
-of `ContinuousMapGeneratedBy G Y Z`. -/
+/-- The internal hom functor on {lean}`GeneratedByTopCat G`, sending $`Z` to the {lean}`G`-generated
+refinement of {name}`Topology.ContinuousMapGeneratedBy` $`G`, $`Y`, $`Z`. -/
 @[expose, simps! obj]
 def ihomFunctor (Y : GeneratedByTopCat.{v} G) :
     GeneratedByTopCat.{v} G ⥤ GeneratedByTopCat.{v} G where
@@ -385,7 +398,7 @@ theorem ihomFunctor_map_apply {Y Z T : GeneratedByTopCat.{v} G} (p : Z ⟶ T)
       ((ihomFunctor Y).map p g)) y =
       p ((WithGeneratedByTopology.equiv (X := G) (Y := ContinuousMapGeneratedBy G Y Z) g) y) := rfl
 
-/-- Currying a morphism `Y ⊗ Z ⟶ T` in `GeneratedByTopCat G`. -/
+/-- Currying a morphism $`Y \otimes Z \longrightarrow T` in {lean}`GeneratedByTopCat G`. -/
 def curryHom {Y Z T : GeneratedByTopCat.{v} G} (f : Y ⊗ Z ⟶ T) : Z ⟶ (ihomFunctor Y).obj T :=
   let c := (ContinuousMapGeneratedBy.curryEquiv (X := G)
     { toFun p := f.hom.hom ((WithGeneratedByTopology.equiv (X := G) (Y := Y × Z)).symm p)
@@ -396,7 +409,7 @@ def curryHom {Y Z T : GeneratedByTopCat.{v} G} (f : Y ⊗ Z ⟶ T) : Z ⟶ (ihom
     ⟨(WithGeneratedByTopology.equiv (X := G) (Y := ContinuousMapGeneratedBy G Y T)).symm ∘ c,
       (IsGeneratedBy.equiv_symm_comp_continuous_iff (X := G) c).2 c.continuous⟩
 
-/-- Uncurrying a morphism `Z ⟶ (ihomFunctor Y).obj T` in `GeneratedByTopCat G`. -/
+/-- Uncurrying a morphism {lean}`Z ⟶ (ihomFunctor Y).obj T` in {lean}`GeneratedByTopCat G`. -/
 def uncurryHom {Y Z T : GeneratedByTopCat.{v} G} (g : Z ⟶ (ihomFunctor Y).obj T) : Y ⊗ Z ⟶ T :=
   let g₀ : C(Z, ContinuousMapGeneratedBy G Y T) :=
     ⟨WithGeneratedByTopology.equiv (X := G) (Y := ContinuousMapGeneratedBy G Y T) ∘ g.hom.hom,
@@ -420,7 +433,8 @@ theorem uncurryHom_apply {Y Z T : GeneratedByTopCat.{v} G} (g : Z ⟶ (ihomFunct
         (g (WithGeneratedByTopology.equiv (X := G) (Y := Y × Z) p).2))
         (WithGeneratedByTopology.equiv (X := G) (Y := Y × Z) p).1 := (rfl)
 
-/-- Currying equivalence `(Y ⊗ Z ⟶ T) ≃ (Z ⟶ (ihomFunctor Y).obj T)` in `GeneratedByTopCat G`. -/
+/-- Currying equivalence {lean}`(Y ⊗ Z ⟶ T) ≃ (Z ⟶ (ihomFunctor Y).obj T)` in
+{lean}`GeneratedByTopCat G`. -/
 def curryEquiv (Y Z T : GeneratedByTopCat.{v} G) :
     (Y ⊗ Z ⟶ T) ≃ (Z ⟶ (ihomFunctor Y).obj T) where
   toFun := curryHom
@@ -442,8 +456,8 @@ theorem curryEquiv_symm_apply {Y Z T : GeneratedByTopCat.{v} G}
     (g : Z ⟶ (ihomFunctor Y).obj T) :
     (curryEquiv Y Z T).symm g = uncurryHom g := (rfl)
 
-/-- Naturality of `curryEquiv.symm` in the source: precomposing with `f` corresponds to
-precomposing with `Y ◁ f`. -/
+/-- Naturality of {lean}`(curryEquiv Y Z T).symm` in the source: precomposing with {lean}`f`
+corresponds to precomposing with {lean}`Y ◁ f`. -/
 theorem curryEquiv_symm_comp {Y Z' Z T : GeneratedByTopCat.{v} G} (f : Z' ⟶ Z)
     (g : Z ⟶ (ihomFunctor Y).obj T) :
     (curryEquiv Y Z' T).symm (f ≫ g) = Y ◁ f ≫ (curryEquiv Y Z T).symm g := by
@@ -465,8 +479,8 @@ theorem curryEquiv_symm_comp {Y Z' Z T : GeneratedByTopCat.{v} G} (f : Z' ⟶ Z)
     _ = (Y ◁ f ≫ (curryEquiv Y Z T).symm g) p := by
         rw [CategoryTheory.comp_apply, curryEquiv_symm_apply, whiskerLeft_apply]
 
-/-- Naturality of `curryEquiv` in the target: postcomposing with `g` corresponds to postcomposing
-with `(ihomFunctor Y).map g`. -/
+/-- Naturality of {name}`curryEquiv` in the target: postcomposing with {lean}`g` corresponds to
+postcomposing with {lean}`(ihomFunctor Y).map g`. -/
 theorem curryEquiv_comp {Y Z T T' : GeneratedByTopCat.{v} G} (f : Y ⊗ Z ⟶ T) (g : T ⟶ T') :
     curryEquiv Y Z T' (f ≫ g) = curryEquiv Y Z T f ≫ (ihomFunctor Y).map g := by
   refine ConcreteCategory.hom_ext _ _ fun z ↦ ?_
@@ -484,7 +498,7 @@ theorem curryEquiv_comp {Y Z T T' : GeneratedByTopCat.{v} G} (f : Y ⊗ Z ⟶ T)
         rw [CategoryTheory.comp_apply, ihomFunctor_map_apply, curryEquiv_apply,
           equiv_curryHom_apply]
 
-/-- `Y ⊗ -` is left adjoint to `ihomFunctor Y` in `GeneratedByTopCat G`. -/
+/-- $`Y \otimes -` is left adjoint to {lean}`ihomFunctor Y` in {lean}`GeneratedByTopCat G`. -/
 def tensorLeftAdjunction (Y : GeneratedByTopCat.{v} G) : tensorLeft Y ⊣ ihomFunctor Y :=
   Adjunction.mkOfHomEquiv
     { homEquiv := curryEquiv Y
@@ -494,8 +508,8 @@ def tensorLeftAdjunction (Y : GeneratedByTopCat.{v} G) : tensorLeft Y ⊣ ihomFu
 instance instMonoidalClosed : MonoidalClosed (GeneratedByTopCat.{v} G) where
   closed Y := { rightAdj := ihomFunctor Y, adj := tensorLeftAdjunction Y }
 
-/-- The hom-set bijection of the internal-hom adjunction on `GeneratedByTopCat G` is
-`curryEquiv`. -/
+/-- The hom-set bijection of the internal-hom adjunction on {lean}`GeneratedByTopCat G` is
+{name}`curryEquiv`. -/
 theorem ihom_adjunction_homEquiv (Y Z T : GeneratedByTopCat.{v} G) :
     (ihom.adjunction Y).homEquiv Z T = curryEquiv Y Z T :=
   congrFun (congrFun (Adjunction.mkOfHomEquiv_homEquiv _) _) _
@@ -518,7 +532,8 @@ theorem uncurry_apply {Y Z T : GeneratedByTopCat.{v} G} (g : Z ⟶ (ihom Y).obj 
   rw [← MonoidalClosed.homEquiv_symm_apply_eq, ihom_adjunction_homEquiv]
   exact uncurryHom_apply g p
 
-/-- Evaluation in `GeneratedByTopCat G` applies the underlying `G`-continuous map to a point. -/
+/-- Evaluation in {lean}`GeneratedByTopCat G` applies the underlying {lean}`G`-continuous map to a
+point. -/
 @[simp]
 theorem ihom_ev_app_apply (Y Z : GeneratedByTopCat.{v} G) (p : ↑(Y ⊗ (ihom Y).obj Z)) :
     ConcreteCategory.hom (X := Y ⊗ (ihom Y).obj Z) (Y := Z) ((ihom.ev Y).app Z) p =
@@ -527,7 +542,8 @@ theorem ihom_ev_app_apply (Y Z : GeneratedByTopCat.{v} G) (p : ↑(Y ⊗ (ihom Y
         (WithGeneratedByTopology.equiv (X := G) (Y := Y × _) p).1 := by
   rw [← MonoidalClosed.uncurry_id_eq_ev, uncurry_apply]; rfl
 
-/-- Coevaluation in `GeneratedByTopCat G` sends `z` to the slice map `y ↦ (y, z)`. -/
+/-- Coevaluation in {lean}`GeneratedByTopCat G` sends {lean}`z` to the slice map
+$`y \mapsto (y, z)`. -/
 @[simp]
 theorem equiv_ihom_coev_app_apply (Y Z : GeneratedByTopCat.{v} G) (z : Z) (y : Y) :
     (WithGeneratedByTopology.equiv (X := G) (Y := ContinuousMapGeneratedBy G Y ↑(Y ⊗ Z))
@@ -536,8 +552,8 @@ theorem equiv_ihom_coev_app_apply (Y Z : GeneratedByTopCat.{v} G) (z : Z) (y : Y
       (WithGeneratedByTopology.equiv (X := G) (Y := Y × Z)).symm (y, z) := by
   rw [← MonoidalClosed.curry_id_eq_coev, equiv_curry_apply]; rfl
 
-/-- Canonical morphism from the `G`-generated refinement of the compact-open mapping space
-`C(Y, Z)` into the internal hom `(ihom Y).obj Z`. -/
+/-- Canonical morphism from the {lean}`G`-generated refinement of the compact-open mapping space
+$`C(Y, Z)` into the internal hom {lean}`(ihom Y).obj Z`. -/
 def compactOpenToIhom (Y Z : GeneratedByTopCat.{v} G) :
     of (X := G) (WithGeneratedByTopology G C(Y, Z)) ⟶ (ihom Y).obj Z :=
   (TopCat.toGeneratedByTopCat (X := G)).map <| TopCat.ofHom
@@ -558,7 +574,7 @@ theorem equiv_compactOpenToIhom_apply (Y Z : GeneratedByTopCat.{v} G)
         ContinuousMap.continuous_toContinuousMapGeneratedBy⟩) f
   simp [h]
 
-/-- `compactOpenToIhom Y` is natural in the target `Z`. -/
+/-- {lean}`compactOpenToIhom Y` is natural in the target {lean}`Z`. -/
 @[reassoc]
 theorem compactOpenToIhom_naturality (Y : GeneratedByTopCat.{v} G)
     {Z T : GeneratedByTopCat.{v} G} (f : Z ⟶ T) :
@@ -569,8 +585,8 @@ theorem compactOpenToIhom_naturality (Y : GeneratedByTopCat.{v} G)
     (WithGeneratedByTopology.equiv (X := G) (Y := ContinuousMapGeneratedBy G Y T)).injective <|
       DFunLike.ext _ _ fun _ ↦ rfl
 
-/-- When every compact subset of `Y` is the continuous image of a compact subset of some generator
-`G i`, `compactOpenToIhom Y Z` is an isomorphism in `GeneratedByTopCat G`. -/
+/-- When every compact subset of {lean}`Y` is the continuous image of a compact subset of some
+generator $`G i`, {lean}`compactOpenToIhom Y Z` is an isomorphism in {lean}`GeneratedByTopCat G`. -/
 theorem isIso_compactOpenToIhom (Y Z : GeneratedByTopCat.{v} G)
     (hG : ∀ ⦃K : Set Y⦄, IsCompact K →
       ∃ (i : ι) (L : Set (G i)) (p : C(G i, Y)), IsCompact L ∧ p '' L = K) :

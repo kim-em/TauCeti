@@ -10,21 +10,24 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional subalgebras of continuous functions
 
-An element `f` of a finite-dimensional subalgebra of `C(X, 𝕜)` satisfies a nonzero polynomial
-equation: the powers `f, f², f³, …` are linearly dependent. So `f` takes only finitely many
-values. If `X` is preconnected and `𝕜` is a T1 space, the range of `f` is a finite preconnected
-subset of `𝕜`, hence a point, and `f` is constant.
+An element $`f` of a finite-dimensional subalgebra of $`C(X, \mathbb{k})` satisfies a nonzero
+polynomial equation: the powers $`f, f^2, f^3, \ldots` are linearly dependent. So $`f` takes only
+finitely many values. If $`X` is preconnected and $`\mathbb{k}` is a T1 space, the range of $`f` is
+a finite preconnected subset of $`\mathbb{k}`, hence a point, and $`f` is constant.
 
 ## Main statements
 
-* `ContinuousMap.finite_range_of_mem_finiteDimensional`: elements of a finite-dimensional
-  subalgebra of `C(X, 𝕜)` have finite range.
-* `ContinuousMap.apply_eq_apply_of_mem_finiteDimensional`: on a preconnected space, with `𝕜` a
-  T1 space, they are constant.
+* {forward}`ContinuousMap.finite_range_of_mem_finiteDimensional`: elements of a finite-dimensional
+  subalgebra of $`C(X, \mathbb{k})` have finite range.
+* {forward}`ContinuousMap.apply_eq_apply_of_mem_finiteDimensional`: on a preconnected space, with
+  $`\mathbb{k}` a T1 space, they are constant.
 -/
 
 public section
@@ -34,8 +37,8 @@ namespace ContinuousMap
 variable {X 𝕜 : Type*} [TopologicalSpace X] [Field 𝕜] [TopologicalSpace 𝕜]
   [IsTopologicalRing 𝕜]
 
-/-- An element of a finite-dimensional subalgebra of `C(X, 𝕜)` takes finitely many values: its
-powers are linearly dependent, so its values are roots of a nonzero polynomial. -/
+/-- An element of a finite-dimensional subalgebra of $`C(X, \mathbb{k})` takes finitely many values:
+its powers are linearly dependent, so its values are roots of a nonzero polynomial. -/
 theorem finite_range_of_mem_finiteDimensional (S : NonUnitalSubalgebra 𝕜 C(X, 𝕜))
     [FiniteDimensional 𝕜 S] {f : C(X, 𝕜)} (hf : f ∈ S) : (Set.range f).Finite := by
   have hpow (k : ℕ) : f ^ (k + 1) ∈ S := by
@@ -55,8 +58,8 @@ theorem finite_range_of_mem_finiteDimensional (S : NonUnitalSubalgebra 𝕜 C(X,
   have := congrArg (fun h : S ↦ (h : C(X, 𝕜)) x) hsum
   simpa [P, Polynomial.eval_finsetSum] using this
 
-/-- On a preconnected space, with `𝕜` a T1 space, an element of a finite-dimensional subalgebra of
-`C(X, 𝕜)` is constant. -/
+/-- On a preconnected space, with {lean}`𝕜` a T1 space, an element of a finite-dimensional
+subalgebra of $`C(X, \mathbb{k})` is constant. -/
 theorem apply_eq_apply_of_mem_finiteDimensional [PreconnectedSpace X] [T1Space 𝕜]
     (S : NonUnitalSubalgebra 𝕜 C(X, 𝕜)) [FiniteDimensional 𝕜 S] {f : C(X, 𝕜)} (hf : f ∈ S)
     (x y : X) : f x = f y := by

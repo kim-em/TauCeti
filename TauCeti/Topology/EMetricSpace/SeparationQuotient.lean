@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.MetricSpace.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries and Lipschitz maps descend to separation quotients
 
-A map `f : X → Y` of pseudo-extended metric spaces that is uniformly continuous induces the map
-`SeparationQuotient.map f` of the separation quotients, which sends the class of `x` to the class
-of `f x`. Since the extended distance of two classes is that of any representatives
-(`SeparationQuotient.edist_mk`), the induced map inherits metric bounds from `f`:
+A map $`f : X \to Y` of pseudo-extended metric spaces that is uniformly continuous induces the map
+{name}`SeparationQuotient.map` applied to $`f` of the separation quotients, which sends the class of
+$`x` to the class of $`f(x)`. Since the extended distance of two classes is that of any
+representatives ({name}`SeparationQuotient.edist_mk`), the induced map inherits metric bounds from
+$`f`:
 
-* an isometry induces an isometry (`Isometry.separationQuotient_map`), in particular an injective
-  map of the quotients;
-* a map that is Lipschitz with constant `K` induces a map that is Lipschitz with constant `K`
-  (`LipschitzWith.separationQuotient_map`).
+* an isometry induces an isometry ({forward}`Isometry.separationQuotient_map`), in particular an
+  injective map of the quotients;
+* a map that is Lipschitz with constant $`K` induces a map that is Lipschitz with constant $`K`
+  ({forward}`LipschitzWith.separationQuotient_map`).
 -/
 
 public section
@@ -34,8 +38,8 @@ theorem Isometry.separationQuotient_map (hf : Isometry f) : Isometry (Separation
   surjective_mk.forall₂.2 fun x y ↦ by
     simp only [map_mk hf.uniformContinuous, edist_mk, hf.edist_eq]
 
-/-- A map of pseudo-extended metric spaces that is Lipschitz with constant `K` induces a map of
-their separation quotients that is Lipschitz with constant `K`. -/
+/-- A map of pseudo-extended metric spaces that is Lipschitz with constant {lean}`K` induces a map
+of their separation quotients that is Lipschitz with constant {lean}`K`. -/
 theorem LipschitzWith.separationQuotient_map {K : NNReal} (hf : LipschitzWith K f) :
     LipschitzWith K (SeparationQuotient.map f) :=
   surjective_mk.forall₂.2 fun x y ↦ by

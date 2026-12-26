@@ -8,22 +8,26 @@ module
 public import TauCeti.Topology.Compactification.OnePoint.Sphere
 public import TauCeti.Topology.Homotopy.Cube.OnePoint
 import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsing the boundary of the cube onto a sphere
 
-For `k ≥ 1`, the unit sphere `S^k ⊆ ℝ^(k+1)` is the quotient of the cube `I^k` by its boundary:
-the cube with its boundary collapsed is `OnePoint (Fin k → ℝ)` (`TauCeti.cubeToOnePoint`), which is
-homeomorphic to `S^k`, with `∞` at any prescribed basepoint
-(`TauCeti.onePointHomeomorphSphere`).
+For $`k \ge 1`, the unit sphere $`S^k \subseteq \mathbb{R}^{k+1}` is the quotient of the cube $`I^k`
+by its boundary: the cube with its boundary collapsed is {forward_lean}`OnePoint (Fin k → ℝ)`
+({name}`TauCeti.cubeToOnePoint`), which is homeomorphic to $`S^k`, with $`\infty` at any prescribed
+basepoint ({name}`TauCeti.onePointHomeomorphSphere`).
 
 ## Main declarations
 
-* `TauCeti.sphereCollapse`: the continuous map `I^k → S^k` collapsing the cube boundary to a given
-  basepoint of the sphere, a quotient map for `k ≥ 1` (`TauCeti.sphereCollapse_surjective`).
-* `TauCeti.isQuotientMap_prodMap_id_sphereCollapse`: for `k ≥ 1` and every space `P`, the map
-  `P × I^k → P × S^k` is a quotient map, so families of generalized loops parametrized by `P`
-  descend to maps `P × S^k → X`.
+* {forward}`TauCeti.sphereCollapse`: the continuous map $`I^k \to S^k` collapsing the cube boundary
+  to a given basepoint of the sphere, a quotient map for $`k \ge 1`
+  ({forward}`TauCeti.sphereCollapse_surjective`).
+* {forward}`TauCeti.isQuotientMap_prodMap_id_sphereCollapse`: for $`k \ge 1` and every space $`P`,
+  the map $`P \times I^k \to P \times S^k` is a quotient map, so families of generalized loops
+  parametrized by $`P` descend to maps $`P \times S^k \to X`.
 -/
 
 public section
@@ -37,15 +41,15 @@ namespace TauCeti
 
 variable (k : ℕ)
 
-/-- The map `I^k → S^k` collapsing the boundary of the cube to the basepoint `s₀`. It is a
-quotient map for `k ≥ 1`, when it is surjective. -/
+/-- The map $`I^k \to S^k` collapsing the boundary of the cube to the basepoint {lean}`s₀`. It is a
+quotient map for $`k \ge 1`, when it is surjective. -/
 def sphereCollapse (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) :
     C((Fin k → I), sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) :=
   (ContinuousMap.mk (onePointHomeomorphSphere k s₀)
     (onePointHomeomorphSphere k s₀).continuous).comp (cubeToOnePoint (Fin k))
 
-/-- The collapse onto the sphere is the collapse of the cube onto `OnePoint (Fin k → ℝ)` followed by
-the homeomorphism with the sphere. -/
+/-- The collapse onto the sphere is the collapse of the cube onto {lean}`OnePoint (Fin k → ℝ)`
+followed by the homeomorphism with the sphere. -/
 theorem sphereCollapse_apply (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1)
     (z : Fin k → I) :
     sphereCollapse k s₀ z = onePointHomeomorphSphere k s₀ (cubeToOnePoint (Fin k) z) := by
@@ -71,13 +75,13 @@ theorem eq_or_mem_boundary_of_sphereCollapse_eq
 
 variable [NeZero k] (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1)
 
-/-- The collapse map is surjective for `k ≥ 1`. -/
+/-- The collapse map is surjective for $`k \ge 1`. -/
 theorem sphereCollapse_surjective : Function.Surjective (sphereCollapse k s₀) := by
   have : Nonempty (Fin k) := ⟨⟨0, Nat.pos_of_neZero k⟩⟩
   exact (onePointHomeomorphSphere k s₀).surjective.comp cubeToOnePoint_surjective
 
-/-- For `k ≥ 1` and every space `P`, the product of the identity of `P` with the collapse
-`I^k → S^k` is a quotient map `P × I^k → P × S^k`. -/
+/-- For $`k \ge 1` and every space {lean}`P`, the product of the identity of {lean}`P` with the
+collapse $`I^k \to S^k` is a quotient map $`P \times I^k \to P \times S^k`. -/
 theorem isQuotientMap_prodMap_id_sphereCollapse (P : Type*) [TopologicalSpace P] :
     Topology.IsQuotientMap ((ContinuousMap.id P).prodMap (sphereCollapse k s₀)) :=
   (isProperMap_id.prodMap (sphereCollapse k s₀).continuous.isProperMap).isClosedMap.isQuotientMap

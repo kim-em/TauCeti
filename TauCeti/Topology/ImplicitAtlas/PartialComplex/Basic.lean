@@ -21,76 +21,82 @@ public import TauCeti.Topology.Category.TopPair.Action
 public import TauCeti.Topology.ImplicitAtlas.DeformationSpace.Basic
 import TauCeti.Algebra.BigOperators.Finset.SDiff
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The partial virtual complexes of an implicit atlas
 
-Let `𝒜` be an implicit atlas of virtual dimension `d` on `X`, with or without boundary, through
-its core `TauCeti.ImplicitAtlas.Core`, with isotropy groups `Γ_α` and
-obstruction representations `E_α`, and let `B` be a finite set of indices. For `I ⊆ J ⊆ B` and a
-subset `K ⊆ X`, Pardon's **partial virtual complex** is the complex of invariant relative chains
+Let $`\mathcal{A}` be an implicit atlas of virtual dimension $`d` on $`X`, with or without boundary,
+through its core {name}`TauCeti.ImplicitAtlas.Core`, with isotropy groups $`\Gamma_{\alpha}` and
+obstruction representations $`E_{\alpha}`, and let $`B` be a finite set of indices. For
+$`I \subseteq J \subseteq B` and a subset $`K \subseteq X`, Pardon's *partial virtual complex* is
+the complex of invariant relative chains
 
 `R_IJ(K)^q = C_(d + m_B - q)(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)`
 
-on the deformation space `D_(I,J,B)` (`TauCeti.ImplicitAtlas.Core.deformationSpace`) relative to the
-complement of the support `Z_K` of `K` (`TauCeti.ImplicitAtlas.Core.deformationSupport`), where
-`m_B = dim E_B`, with coefficients in the dual `o_(E_B)^∨` of the orientation line of
-`E_B = ⊕_(α ∈ B) E_α`, and invariant under `Γ_B = ∏_(α ∈ B) Γ_α`, which acts diagonally on the
-deformation space and on the coefficients. These complexes, glued over the finite poset of subsets
-of `B`, make up the virtual cochain complex of the atlas, from which its virtual fundamental class
-is defined.
+on the deformation space $`D_{I,J,B}` ({name}`TauCeti.ImplicitAtlas.Core.deformationSpace`) relative
+to the complement of the support $`Z_K` of $`K`
+({name}`TauCeti.ImplicitAtlas.Core.deformationSupport`), where $`m_B = \dim E_B`, with coefficients
+in the dual `o_(E_B)^∨` of the orientation line of `E_B = ⊕_(α ∈ B) E_α`, and invariant under
+$`\Gamma_B = \prod_{\alpha \in B} \Gamma_{\alpha}`, which acts diagonally on the deformation space
+and on the coefficients. These complexes, glued over the finite poset of subsets of $`B`, make up
+the virtual cochain complex of the atlas, from which its virtual fundamental class is defined.
 
-This file constructs them, for coefficients in a commutative ring `k`.
+This file constructs them, for coefficients in a commutative ring $`k`.
 
-* **The action on the deformation pairs.** `Γ_B` acts on `D_(I,J,B)` through
-  `TauCeti.ImplicitAtlas.Core.deformationAction`, and the supports `Z_K` are invariant, so it acts
-  on the pair `(D_(I,J,B), D_(I,J,B) ∖ Z_K)` (`TauCeti.ImplicitAtlas.Core.deformationPairFunctor`).
-  For `K ⊆ L` the identity of `D_(I,J,B)` restricts the pair of `L` to the pair of `K`, since
-  `Z_K ⊆ Z_L`, so the pairs form a K-presheaf
-  (`TauCeti.ImplicitAtlas.Core.deformationPairPresheaf`).
-* **The coefficients.** The dual orientation line `o_(E_B)^∨`, on which `g ∈ Γ_B` acts by the sign
-  of the determinant of `g` on `E_B`, is `Representation.dualOrientationLine` of the external
-  direct sum `E_B` (`Representation.externalPi`), named
-  `TauCeti.ImplicitAtlas.partialVirtualCoefficients`.
-* **The complexes.** The complex of invariant relative chains
-  `C(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)`, in its homological grading, is the limit
-  of the diagonal action `TopPair.diagonalChainAction`. Placing the chains of degree `n` in
-  cochain degree `d + m_B - n`, invariant chains become a functor of the pair with its action
-  (`TauCeti.ImplicitAtlas.invariantChainsFunctor`), and the complexes form a K-presheaf of cochain
-  complexes on `X`, `TauCeti.ImplicitAtlas.Core.partialVirtualComplex`, the invariant chains of the
-  K-presheaf of deformation pairs: for `K ⊆ L` the restriction `R_IJ(L) ⟶ R_IJ(K)` is induced by
-  the identity of `D_(I,J,B)`.
-* **Reindexing.** For `n + d = n'`, the invariant chains in the cochain degrees `n' - •` are the
-  native shift by `-d` of those in the degrees `n - •`, naturally in the pair, through the sign
-  `(-1)^(d (q - d))` in degree `q` (`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`). In
-  cohomology, in degree `q = n' - i`, it is `(-1)^(d q')`, `q' = n - i`, times the identity of the
-  homology of the invariant chains in dimension `i`, through the identifications of both
-  cohomologies with it
-  (`homologyMap_invariantChainsFunctorReindexIso_hom_app_comp_shiftIso_hom_app`).
-* **The interval arrows.** For `I ⊆ I' ⊆ J' ⊆ J ⊆ B`, the comparison map
-  `D_(I,J,B) ⟶ D_(I',J',B)` (`TauCeti.ImplicitAtlas.Core.deformationMap`) is an equivariant map of
-  pairs, so it induces a map of K-presheaves
-  (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexMap`). The interval arrow `R_IJ ⟶ R_I'J'` is
-  this map multiplied by `|Γ_(J ∖ J')|⁻¹` (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow`),
-  for coefficients in a commutative ring in which the orders of the isotropy groups are units, such
-  as a field of characteristic zero. The arrows are strictly functorial: the arrow of an interval to
-  itself is the identity (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow_self`), and the
-  arrows compose
-  (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow_comp_partialVirtualComplexArrow`), the
-  weights multiplying because `|Γ_(J ∖ J')| |Γ_(J' ∖ J'')| = |Γ_(J ∖ J'')|`. A single weight `w ≠ 1`
-  on every arrow would not compose, since a composite of two arrows would carry `w²`. So the partial
-  virtual complexes form an interval diagram on the subsets of `B`
-  (`TauCeti.ImplicitAtlas.Core.partialVirtualDiagram`), the input of the flag total
-  `TauCeti.IntervalDiagram.total`.
-* **The empty set.** The support of `∅` is empty, so the partial virtual complexes of `∅` are zero
-  (`TauCeti.ImplicitAtlas.Core.isZero_partialVirtualComplex_obj_of_coe_eq_empty`).
+* *The action on the deformation pairs.* $`\Gamma_B` acts on $`D_{I,J,B}` through
+  {name}`TauCeti.ImplicitAtlas.Core.deformationAction`, and the supports $`Z_K` are invariant, so it
+  acts on the pair $`(D_{I,J,B}, D_{I,J,B} \setminus Z_K)`
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationPairFunctor`). For $`K \subseteq L` the identity
+  of $`D_{I,J,B}` restricts the pair of $`L` to the pair of $`K`, since $`Z_K \subseteq Z_L`, so the
+  pairs form a K-presheaf ({forward}`TauCeti.ImplicitAtlas.Core.deformationPairPresheaf`).
+* *The coefficients.* The dual orientation line `o_(E_B)^∨`, on which $`g \in \Gamma_B` acts by the
+  sign of the determinant of $`g` on $`E_B`, is {name}`Representation.dualOrientationLine` of the
+  external direct sum $`E_B` ({name}`Representation.externalPi`), named
+  {forward}`TauCeti.ImplicitAtlas.partialVirtualCoefficients`.
+* *The complexes.* The complex of invariant relative chains
+  `C(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)`, in its homological grading, is the limit of the
+  diagonal action {name}`TopPair.diagonalChainAction`. Placing the chains of degree $`n` in cochain
+  degree $`d + m_B - n`, invariant chains become a functor of the pair with its action
+  ({forward}`TauCeti.ImplicitAtlas.invariantChainsFunctor`), and the complexes form a K-presheaf of
+  cochain complexes on $`X`, {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplex`, the
+  invariant chains of the K-presheaf of deformation pairs: for $`K \subseteq L` the restriction
+  `R_IJ(L) ⟶ R_IJ(K)` is induced by the identity of $`D_{I,J,B}`.
+* *Reindexing.* For $`n + d = n'`, the invariant chains in the cochain degrees $`n' - \cdot` are the
+  native shift by $`-d` of those in the degrees $`n - \cdot`, naturally in the pair, through the
+  sign $`(-1)^{d (q - d)}` in degree $`q`
+  ({forward}`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`). In cohomology, in degree
+  $`q = n' - i`, it is $`(-1)^{d q'}`, $`q' = n - i`, times the identity of the homology of the
+  invariant chains in dimension $`i`, through the identifications of both cohomologies with it
+  ({forward (full := TauCeti.ImplicitAtlas.homologyMap_invariantChainsFunctorReindexIso_hom_app_comp_shiftIso_hom_app)}`homologyMap_invariantChainsFunctorReindexIso_hom_app_comp_shiftIso_hom_app`).
+* *The interval arrows.* For $`I \subseteq I' \subseteq J' \subseteq J \subseteq B`, the comparison
+  map $`D_{I,J,B} \longrightarrow D_{I',J',B}` ({name}`TauCeti.ImplicitAtlas.Core.deformationMap`)
+  is an equivariant map of pairs, so it induces a map of K-presheaves
+  ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexMap`). The interval arrow
+  `R_IJ ⟶ R_I'J'` is this map multiplied by `|Γ_(J ∖ J')|⁻¹`
+  ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow`), for coefficients in a
+  commutative ring in which the orders of the isotropy groups are units, such as a field of
+  characteristic zero. The arrows are strictly functorial: the arrow of an interval to itself is the
+  identity ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow_self`), and the arrows
+  compose
+  ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow_comp_partialVirtualComplexArrow`),
+  the weights multiplying because
+  $`|\Gamma_{J \setminus J'}| |\Gamma_{J' \setminus J''}| = |\Gamma_{J \setminus J''}|`. A single
+  weight $`w \ne 1` on every arrow would not compose, since a composite of two arrows would carry
+  $`w^2`. So the partial virtual complexes form an interval diagram on the subsets of $`B`
+  ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualDiagram`), the input of the flag total
+  {name}`TauCeti.IntervalDiagram.total`.
+* *The empty set.* The support of `∅` is empty, so the partial virtual complexes of `∅` are zero
+  ({forward}`TauCeti.ImplicitAtlas.Core.isZero_partialVirtualComplex_obj_of_coe_eq_empty`).
 
-The complexes are built from the core of an atlas (`TauCeti.ImplicitAtlas.Core`), with the virtual
-dimension `d` as a parameter. For an implicit atlas without boundary the relative and absolute
-partial complexes of Pardon coincide. For an atlas with boundary
-(`TauCeti.ImplicitAtlasWithBoundary`) these are the relative partial complexes; the absolute
-ones, cones over the physical boundary pieces of the deformation spaces, are in
-`TauCeti.Topology.ImplicitAtlas.PartialComplex.Absolute`.
+The complexes are built from the core of an atlas ({name}`TauCeti.ImplicitAtlas.Core`), with the
+virtual dimension $`d` as a parameter. For an implicit atlas without boundary the relative and
+absolute partial complexes of Pardon coincide. For an atlas with boundary
+(`TauCeti.ImplicitAtlasWithBoundary`) these are the relative partial complexes; the absolute ones,
+cones over the physical boundary pieces of the deformation spaces, are in
+{module -checked}`TauCeti.Topology.ImplicitAtlas.PartialComplex.Absolute`.
 
 ## References
 
@@ -126,12 +132,12 @@ variable {B : Finset A} (Y : Type u) [TopologicalSpace Y] [MulAction ((α : B) �
   [ContinuousConstSMul ((α : B) → Γ α) Y] (Z : Compacts (TopCat.of X) →o Set Y)
   (hZ : ∀ (g : (α : B) → Γ α) (K : Compacts (TopCat.of X)), Set.MapsTo (g • ·) (Z K)ᶜ (Z K)ᶜ)
 
-/-- **The pairs along an equivariant family of supports.** For a space `Y` with a continuous action
-of `Γ_B` and a monotone family `K ↦ Z_K` of subsets of `Y`, indexed by the compact subsets of `X`,
-whose complements are invariant, the pairs `(Y, Y ∖ Z_K)` with the action of `Γ_B`, as a
-contravariant functor of `K`, whose restrictions are induced by the identity of `Y`. The
-deformation pairs of an implicit atlas are of this form
-(`TauCeti.ImplicitAtlas.Core.deformationPairPresheaf`). -/
+/-- *The pairs along an equivariant family of supports.* For a space {lean}`Y` with a continuous
+action of $`\Gamma_B` and a monotone family $`K \mapsto Z_K` of subsets of {lean}`Y`, indexed by the
+compact subsets of {lean}`X`, whose complements are invariant, the pairs $`(Y, Y \setminus Z_K)`
+with the action of $`\Gamma_B`, as a contravariant functor of $`K`, whose restrictions are induced
+by the identity of {lean}`Y`. The deformation pairs of an implicit atlas are of this form
+({forward}`TauCeti.ImplicitAtlas.Core.deformationPairPresheaf`). -/
 -- The body is exposed so that the values are definitionally the pairs `(Y, Y ∖ Z_K)`: maps of
 -- pairs out of and into them typecheck only then.
 @[expose, simps]
@@ -158,11 +164,12 @@ namespace Core
 
 variable (𝒜 : ImplicitAtlas.Core Γ E ρ T act X)
 
-/-! ### The action of `Γ_B` on the deformation pairs -/
+/-! ### The action of $`\Gamma_B` on the deformation pairs -/
 
-/-- **The deformation pair** `(D_(I,J,B), D_(I,J,B) ∖ Z_K)` of a subset `K ⊆ X`, with the action of
-`Γ_B`, as a functor `SingleObj Γ_B ⥤ TopPair`. The action preserves the complement of the support
-`Z_K`, since `Z_K` is invariant (`deformationAction_mem_deformationSupport_iff`). -/
+/-- *The deformation pair* $`(D_{I,J,B}, D_{I,J,B} \setminus Z_K)` of a subset $`K \subseteq X`,
+with the action of $`\Gamma_B`, as a functor `SingleObj Γ_B ⥤ TopPair`. The action preserves the
+complement of the support $`Z_K`, since $`Z_K` is invariant
+({name}`deformationAction_mem_deformationSupport_iff`). -/
 -- The body is exposed so that the values are definitionally the pairs `(D, D ∖ Z_K)`: the maps of
 -- pairs below, between these values, typecheck only then.
 @[expose]
@@ -172,8 +179,8 @@ def deformationPairFunctor (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) (K : 
     (𝒜.deformationSupport I hJB K)ᶜ fun g p hp ↦
       (deformationAction_mem_deformationSupport_iff g p).not.2 hp
 
-/-- The deformation pair functor is the action `TopPair.ofSubsetActionFunctor` of `Γ_B` on the pair
-`(D_(I,J,B), D_(I,J,B) ∖ Z_K)`. -/
+/-- The deformation pair functor is the action {name}`TopPair.ofSubsetActionFunctor` of $`\Gamma_B`
+on the pair $`(D_{I,J,B}, D_{I,J,B} \setminus Z_K)`. -/
 theorem deformationPairFunctor_def (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) (K : Set X) :
     𝒜.deformationPairFunctor I hJB K =
       TopPair.ofSubsetActionFunctor (TopCat.of (𝒜.deformationSpace I hJB)) _
@@ -181,7 +188,7 @@ theorem deformationPairFunctor_def (I : Finset A) {J B : Finset A} (hJB : J ⊆ 
           (deformationAction_mem_deformationSupport_iff g p).not.2 hp :=
   (rfl)
 
-/-- The deformation pair of `K` is the pair `(D_(I,J,B), D_(I,J,B) ∖ Z_K)`. -/
+/-- The deformation pair of {lean}`K` is the pair $`(D_{I,J,B}, D_{I,J,B} \setminus Z_K)`. -/
 @[simp]
 theorem deformationPairFunctor_obj (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) (K : Set X)
     (Y : SingleObj ((α : B) → Γ α)) :
@@ -190,8 +197,8 @@ theorem deformationPairFunctor_obj (I : Finset A) {J B : Finset A} (hJB : J ⊆ 
         (𝒜.deformationSupport I hJB K)ᶜ :=
   (rfl)
 
-/-- An element `g` of `Γ_B` acts on the deformation pair of `K` by the map of pairs induced by the
-homeomorphism `deformationAction g` of `D_(I,J,B)`. -/
+/-- An element {lean}`g` of $`\Gamma_B` acts on the deformation pair of {lean}`K` by the map of
+pairs induced by the homeomorphism $`\operatorname{deformationAction}(g)` of $`D_{I,J,B}`. -/
 theorem deformationPairFunctor_map (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) (K : Set X)
     (g : (α : B) → Γ α) :
     (𝒜.deformationPairFunctor I hJB K).map (X := SingleObj.star _) (Y := SingleObj.star _) g =
@@ -199,7 +206,8 @@ theorem deformationPairFunctor_map (I : Finset A) {J B : Finset A} (hJB : J ⊆ 
         fun p hp ↦ (deformationAction_mem_deformationSupport_iff g p).not.2 hp :=
   (rfl)
 
-/-- An element `g` of `Γ_B` acts on the deformation pair of `K` by `deformationAction g`. -/
+/-- An element {lean}`g` of $`\Gamma_B` acts on the deformation pair of {lean}`K` by
+$`\operatorname{deformationAction}(g)`. -/
 @[simp]
 theorem deformationPairFunctor_map_fst_apply (I : Finset A) {J B : Finset A} (hJB : J ⊆ B)
     (K : Set X) (g : (α : B) → Γ α) (p : 𝒜.deformationSpace I hJB) :
@@ -208,9 +216,10 @@ theorem deformationPairFunctor_map_fst_apply (I : Finset A) {J B : Finset A} (hJ
   (TopPair.ofSubsetActionFunctor_map_fst_apply (TopCat.of (𝒜.deformationSpace I hJB)) _ _ _ g
     p).trans (deformationSpace_smul_def g p)
 
-/-- **Restriction of the deformation pairs.** For `K ⊆ L`, the identity of `D_(I,J,B)` is an
-equivariant map of pairs `(D_(I,J,B), D_(I,J,B) ∖ Z_L) ⟶ (D_(I,J,B), D_(I,J,B) ∖ Z_K)`, since
-`Z_K ⊆ Z_L` (`deformationSupport_mono`). -/
+/-- *Restriction of the deformation pairs.* For $`K \subseteq L`, the identity of $`D_{I,J,B}` is an
+equivariant map of pairs
+$`(D_{I,J,B}, D_{I,J,B} \setminus Z_L) \longrightarrow (D_{I,J,B}, D_{I,J,B} \setminus Z_K)`, since
+$`Z_K \subseteq Z_L` ({name}`deformationSupport_mono`). -/
 def deformationPairRestriction (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) {K L : Set X}
     (h : K ⊆ L) : 𝒜.deformationPairFunctor I hJB L ⟶ 𝒜.deformationPairFunctor I hJB K where
   app _ := TopPair.ofSubsetMap (𝟙 _) fun _ hp ↦
@@ -223,7 +232,7 @@ def deformationPairRestriction (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) {
     exact TopPair.ofSubsetMap_comp_ofSubsetMap_eq (h := ConcreteCategory.hom_ext _ _ fun _ ↦ rfl) ..
 
 /-- The component of the restriction of the deformation pairs is the map of pairs induced by the
-identity of `D_(I,J,B)`. -/
+identity of $`D_{I,J,B}`. -/
 theorem deformationPairRestriction_app (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) {K L : Set X}
     (h : K ⊆ L) (Y : SingleObj ((α : B) → Γ α)) :
     (𝒜.deformationPairRestriction I hJB h).app Y =
@@ -231,18 +240,21 @@ theorem deformationPairRestriction_app (I : Finset A) {J B : Finset A} (hJB : J 
         (Set.compl_subset_compl.2 (deformationSupport_mono h)) :=
   (rfl)
 
-/-- The restriction of the deformation pairs is the identity on `D_(I,J,B)`. -/
+/-- The restriction of the deformation pairs is the identity on $`D_{I,J,B}`. -/
 @[simp]
 theorem deformationPairRestriction_app_fst_apply (I : Finset A) {J B : Finset A} (hJB : J ⊆ B)
     {K L : Set X} (h : K ⊆ L) (Y : SingleObj ((α : B) → Γ α)) (p : 𝒜.deformationSpace I hJB) :
     TopPair.Hom.fst ((𝒜.deformationPairRestriction I hJB h).app Y) p = p :=
   TopPair.ofSubsetMap_fst_apply (X := TopCat.of (𝒜.deformationSpace I hJB)) _ _ p
 
-/-- **The comparison of deformation pairs.** For `I ⊆ I' ⊆ J' ⊆ J ⊆ B`, the comparison map
-`D_(I,J,B) ⟶ D_(I',J',B)`, `(e, t, x) ↦ (e, t, ψ_J'J(x))`
-(`TauCeti.ImplicitAtlas.Core.deformationMap`, with no new obstruction coordinates), is an
-equivariant map of pairs `(D_(I,J,B), D_(I,J,B) ∖ Z_K) ⟶ (D_(I',J',B), D_(I',J',B) ∖ Z_K)`: a point
-outside `Z_K` goes to a point outside `Z_K` (`deformationMap_mem_deformationSupport_iff`). -/
+/-- *The comparison of deformation pairs.* For
+$`I \subseteq I' \subseteq J' \subseteq J \subseteq B`, the comparison map
+$`D_{I,J,B} \longrightarrow D_{I',J',B}`, $`(e, t, x) \mapsto (e, t, \psi_J'J(x))`
+({name}`TauCeti.ImplicitAtlas.Core.deformationMap`, with no new obstruction coordinates), is an
+equivariant map of pairs
+$`(D_{I,J,B}, D_{I,J,B} \setminus Z_K) \longrightarrow (D_{I',J',B}, D_{I',J',B} \setminus Z_K)`: a
+point outside $`Z_K` goes to a point outside $`Z_K`
+({name}`deformationMap_mem_deformationSupport_iff`). -/
 def deformationPairArrow {I I' J J' B : Finset A} (hII' : I ⊆ I') (hI'J' : I' ⊆ J')
     (hJ'J : J' ⊆ J) (hJB : J ⊆ B) (K : Set X) :
     𝒜.deformationPairFunctor I hJB K ⟶ 𝒜.deformationPairFunctor I' (hJ'J.trans hJB) K where
@@ -285,7 +297,7 @@ section PairLaws
 
 variable {𝒜} {I I' I'' J J' J'' B : Finset A}
 
-/-- The restriction of the deformation pairs along `K ⊆ K` is the identity. -/
+/-- The restriction of the deformation pairs along $`K \subseteq K` is the identity. -/
 @[simp]
 theorem deformationPairRestriction_refl (hJB : J ⊆ B) (K : Set X) :
     𝒜.deformationPairRestriction I hJB (subset_refl K) = 𝟙 _ := by
@@ -314,7 +326,7 @@ theorem deformationPairRestriction_comp_deformationPairArrow (hII' : I ⊆ I') (
   exact TopPair.ofSubsetMap_comp_ofSubsetMap_eq _ _ _ _ (ConcreteCategory.hom_ext _ _ fun _ ↦ rfl)
 
 /-- The comparison of a deformation pair with itself is the identity
-(`deformationMap_self`). -/
+({name}`deformationMap_self`). -/
 @[simp]
 theorem deformationPairArrow_self (hIJ : I ⊆ J) (hJB : J ⊆ B) (K : Set X) :
     𝒜.deformationPairArrow subset_rfl hIJ subset_rfl hJB K = 𝟙 _ := by
@@ -322,7 +334,7 @@ theorem deformationPairArrow_self (hIJ : I ⊆ J) (hJB : J ⊆ B) (K : Set X) :
   exact (TopPair.ofSubsetMap_fst _ _).trans
     (ConcreteCategory.hom_ext _ _ fun p ↦ deformationMap_self hIJ p 0)
 
-/-- Comparisons of deformation pairs compose (`deformationMap_deformationMap`). -/
+/-- Comparisons of deformation pairs compose ({name}`deformationMap_deformationMap`). -/
 @[reassoc (attr := simp)]
 theorem deformationPairArrow_comp_deformationPairArrow (hII' : I ⊆ I') (hI'J' : I' ⊆ J')
     (hJ'J : J' ⊆ J) (hI'I'' : I' ⊆ I'') (hI''J'' : I'' ⊆ J'') (hJ''J' : J'' ⊆ J')
@@ -339,7 +351,8 @@ end PairLaws
 
 /-! ### The deformation pairs as a K-presheaf -/
 
-/-- The support `Z_K ⊆ D_(I,J,B)` as a monotone function of the compact set `K ⊆ X`. -/
+/-- The support $`Z_K \subseteq D_{I,J,B}` as a monotone function of the compact set
+$`K \subseteq X`. -/
 -- The body is exposed so that its values are definitionally the supports `Z_K`: the values of
 -- `deformationPairPresheaf`, built from it, are the deformation pairs `deformationPairFunctor`
 -- only then, and the partial virtual complexes typecheck against those pairs.
@@ -354,17 +367,18 @@ theorem deformationSupportHom_apply (I : Finset A) {J B : Finset A} (hJB : J ⊆
     𝒜.deformationSupportHom I hJB K = 𝒜.deformationSupport I hJB K :=
   (rfl)
 
-/-- The supports `Z_K` have complements invariant under `Γ_B`
-(`deformationAction_mem_deformationSupport_iff`). -/
+/-- The supports $`Z_K` have complements invariant under $`\Gamma_B`
+({name}`deformationAction_mem_deformationSupport_iff`). -/
 theorem mapsTo_smul_compl_deformationSupportHom (I : Finset A) {J B : Finset A} (hJB : J ⊆ B)
     (g : (α : B) → Γ α) (K : Compacts (TopCat.of X)) :
     Set.MapsTo (g • ·) (𝒜.deformationSupportHom I hJB K)ᶜ (𝒜.deformationSupportHom I hJB K)ᶜ :=
   fun p hp ↦ (deformationAction_mem_deformationSupport_iff g p).not.2 hp
 
-/-- **The deformation pairs as a K-presheaf**: the deformation pairs `(D_(I,J,B), D_(I,J,B) ∖ Z_K)`
-with their actions of `Γ_B`, as a contravariant functor of the compact set `K ⊆ X`, with the
-restrictions `deformationPairRestriction`: the pairs along the invariant family of supports
-`K ↦ Z_K` (`TauCeti.ImplicitAtlas.supportPairPresheaf`). -/
+/-- *The deformation pairs as a K-presheaf*: the deformation pairs
+$`(D_{I,J,B}, D_{I,J,B} \setminus Z_K)` with their actions of $`\Gamma_B`, as a contravariant
+functor of the compact set $`K \subseteq X`, with the restrictions
+{name}`deformationPairRestriction`: the pairs along the invariant family of supports
+$`K \mapsto Z_K` ({name}`TauCeti.ImplicitAtlas.supportPairPresheaf`). -/
 -- The body is exposed so that the values are definitionally the deformation pairs: the partial
 -- virtual complex is defined through it, and its values typecheck against the pairs only then.
 @[expose]
@@ -373,8 +387,8 @@ def deformationPairPresheaf (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
   supportPairPresheaf (𝒜.deformationSpace I hJB) (𝒜.deformationSupportHom I hJB)
     (𝒜.mapsTo_smul_compl_deformationSupportHom I hJB)
 
-/-- The value of the K-presheaf of deformation pairs on a compact set `K` is the deformation pair
-of `K`. -/
+/-- The value of the K-presheaf of deformation pairs on a compact set {lean}`K` is the deformation
+pair of {lean}`K`. -/
 @[simp]
 theorem deformationPairPresheaf_obj (I : Finset A) {J B : Finset A} (hJB : J ⊆ B)
     (K : (Compacts (TopCat.of X))ᵒᵖ) :
@@ -399,16 +413,16 @@ section Complexes
 variable (k : Type u) [CommRing k]
 
 variable (ρ) in
-/-- The dual orientation line `o_(E_B)^∨` of the obstruction space `E_B`, as an action of `Γ_B` on
-a `k`-module: the coefficients of the partial virtual complexes. -/
+/-- The dual orientation line `o_(E_B)^∨` of the obstruction space $`E_B`, as an action of
+$`\Gamma_B` on a {lean}`k`-module: the coefficients of the partial virtual complexes. -/
 abbrev partialVirtualCoefficients (B : Finset A) : SingleObj ((α : B) → Γ α) ⥤ ModuleCat.{u} k :=
   (Representation.externalPi fun α : B ↦ ρ α).dualOrientationLine k
 
 variable (ρ) in
-/-- **The invariant relative chains with coefficients in the dual orientation line, in cochain
-degrees `n - •`**, as a functor of a pair with an action of `Γ_B`: a pair `P` goes to the complex
-`C(P; o_(E_B)^∨)^(Γ_B)` of the chains invariant under the diagonal action, placed in cochain degrees
-`n - •`, and an equivariant map of pairs to the induced map of invariant chains. -/
+/-- *The invariant relative chains with coefficients in the dual orientation line, in cochain
+degrees $`n - \cdot`*, as a functor of a pair with an action of $`\Gamma_B`: a pair $`P` goes to the
+complex `C(P; o_(E_B)^∨)^(Γ_B)` of the chains invariant under the diagonal action, placed in cochain
+degrees $`n - \cdot`, and an equivariant map of pairs to the induced map of invariant chains. -/
 -- The body is exposed so that the values are definitionally the extended limits: the statement of
 -- `invariantChainsFunctor_map`, a map between values, typechecks only then.
 @[expose]
@@ -418,8 +432,9 @@ def invariantChainsFunctor (B : Finset A) (n : ℤ) :
     (ComplexShape.embeddingUpIntLE n).extendFunctor _
 
 omit [DecidableEq A] [∀ α, Finite (Γ α)] in
-/-- The invariant chains of a pair `P` with an action of `Γ_B`, in cochain degrees `n - •`, are the
-extension to `ℤ` of the limit of the diagonal action on its chains. -/
+/-- The invariant chains of a pair {lean}`P` with an action of $`\Gamma_B`, in cochain degrees
+$`n - \cdot`, are the extension to $`\mathbb{Z}` of the limit of the diagonal action on its chains.
+-/
 @[simp]
 theorem invariantChainsFunctor_obj (B : Finset A) (n : ℤ)
     (P : SingleObj ((α : B) → Γ α) ⥤ TopPair.{u}) :
@@ -429,8 +444,8 @@ theorem invariantChainsFunctor_obj (B : Finset A) (n : ℤ)
   (rfl)
 
 omit [DecidableEq A] [∀ α, Finite (Γ α)] in
-/-- An equivariant map of pairs `τ : P ⟶ Q` induces the extension to `ℤ` of the map of limits
-induced by the equivariant chain map of `τ`. -/
+/-- An equivariant map of pairs $`\tau : P \longrightarrow Q` induces the extension to $`\mathbb{Z}`
+of the map of limits induced by the equivariant chain map of {lean}`τ`. -/
 theorem invariantChainsFunctor_map (B : Finset A) (n : ℤ)
     {P Q : SingleObj ((α : B) → Γ α) ⥤ TopPair.{u}} (τ : P ⟶ Q) :
     (invariantChainsFunctor ρ k B n).map τ = HomologicalComplex.extendMap (lim.map
@@ -439,8 +454,8 @@ theorem invariantChainsFunctor_map (B : Finset A) (n : ℤ)
   (rfl)
 
 omit [DecidableEq A] [∀ α, Finite (Γ α)] in
-/-- The invariant chains of a pair in the cochain degrees `n - •` are concentrated in the degrees
-`≤ n`, the image of `ComplexShape.embeddingUpIntLE n`. -/
+/-- The invariant chains of a pair in the cochain degrees $`n - \cdot` are concentrated in the
+degrees $`\le n`, the image of {lean}`ComplexShape.embeddingUpIntLE n`. -/
 instance isStrictlySupported_invariantChainsFunctor_obj (B : Finset A) (n : ℤ)
     (P : SingleObj ((α : B) → Γ α) ⥤ TopPair.{u}) :
     ((invariantChainsFunctor ρ k B n).obj P).IsStrictlySupported
@@ -450,9 +465,9 @@ instance isStrictlySupported_invariantChainsFunctor_obj (B : Finset A) (n : ℤ)
 
 variable (ρ) in
 omit [DecidableEq A] [∀ α, Finite (Γ α)] in
-/-- **The invariant chains of a pair whose subspace is everything vanish.** If the inclusion of the
-subspace of a pair `P` with an action of `Γ_B` is onto, as for the pair `(Y, Y)` or a pair of empty
-spaces, the relative chains of `P` vanish, and so do its invariant chains. -/
+/-- *The invariant chains of a pair whose subspace is everything vanish.* If the inclusion of the
+subspace of a pair {lean}`P` with an action of $`\Gamma_B` is onto, as for the pair $`(Y, Y)` or a
+pair of empty spaces, the relative chains of {lean}`P` vanish, and so do its invariant chains. -/
 theorem isZero_invariantChainsFunctor_obj_of_surjective (B : Finset A) (n : ℤ)
     {P : SingleObj ((α : B) → Γ α) ⥤ TopPair.{u}}
     (hP : Function.Surjective (P.obj (SingleObj.star _)).map) :
@@ -473,13 +488,13 @@ omit [DecidableEq A] [∀ α, Finite (Γ α)]
 
 variable (ρ)
 
-/-- **Reindexing the invariant chains** (Pardon, (4.2.12)). The invariant chains of a pair in the
-cochain degrees `n' - •` are the native shift by `-d` of the invariant chains in the degrees
-`n - •`, when `n + d = n'`, naturally in the pair: both have the invariant chains of dimension
-`n' - q` in degree `q`, and the comparison multiplies degree `q` by `(-1)^(d (q - d))`, which is
-`+1` in degree `d`. For the obstruction pair and `n = m_B` this is the comparison `T_B ≅ B_B[-d]`
-of the target `T_B^q = C_(d + m_B - q)(E_B, E_B ∖ 0; o_(E_B)^∨)^(Γ_B)` of the global obstruction
-trace with the shifted obstruction complex. -/
+/-- *Reindexing the invariant chains* (Pardon, (4.2.12)). The invariant chains of a pair in the
+cochain degrees $`n' - \cdot` are the native shift by $`-d` of the invariant chains in the degrees
+$`n - \cdot`, when $`n + d = n'`, naturally in the pair: both have the invariant chains of dimension
+$`n' - q` in degree $`q`, and the comparison multiplies degree $`q` by $`(-1)^{d (q - d)}`, which is
+$`+1` in degree {lean}`d`. For the obstruction pair and $`n = m_B` this is the comparison
+$`T_B \cong B_B[-d]` of the target `T_B^q = C_(d + m_B - q)(E_B, E_B ∖ 0; o_(E_B)^∨)^(Γ_B)` of the
+global obstruction trace with the shifted obstruction complex. -/
 def invariantChainsFunctorReindexIso (B : Finset A) {n n' : ℤ} (d : ℤ) (h : n + d = n') :
     invariantChainsFunctor ρ k B n' ≅
       invariantChainsFunctor ρ k B n ⋙ CategoryTheory.shiftFunctor (CochainComplex _ ℤ) (-d) :=
@@ -488,9 +503,9 @@ def invariantChainsFunctorReindexIso (B : Finset A) {n n' : ℤ} (d : ℤ) (h : 
     (CochainComplex.extendFunctorEmbeddingUpIntLEIsoShift (ModuleCat.{u} k) (-d)
       (by rw [← h, add_neg_cancel_right]))
 
-/-- The reindexing of the invariant chains of a pair `P` is `(-1)^d` times the comparison of the
-two readings of its invariant chains in shifted cochain degrees
-(`CochainComplex.extendFunctorEmbeddingUpIntLEIsoShift`). -/
+/-- The reindexing of the invariant chains of a pair {lean}`P` is $`(-1)^d` times the comparison of
+the two readings of its invariant chains in shifted cochain degrees
+({name}`CochainComplex.extendFunctorEmbeddingUpIntLEIsoShift`). -/
 theorem invariantChainsFunctorReindexIso_hom_app (B : Finset A) {n n' : ℤ} (d : ℤ)
     (h : n + d = n') (P : SingleObj ((α : B) → Γ α) ⥤ TopPair.{u}) :
     (invariantChainsFunctorReindexIso ρ k B d h).hom.app P =
@@ -499,9 +514,9 @@ theorem invariantChainsFunctorReindexIso_hom_app (B : Finset A) {n n' : ℤ} (d 
           (limit (TopPair.diagonalChainAction (partialVirtualCoefficients ρ k B) P)) :=
   (rfl)
 
-/-- In the degree `q = n' - i`, the reindexing of the invariant chains of a pair `P` is
-`(-1)^(d (q - d))` times the composite of the identifications of both terms with the invariant
-chains of dimension `i`. -/
+/-- In the degree $`q = n' - i`, the reindexing of the invariant chains of a pair {lean}`P` is
+$`(-1)^{d (q - d)}` times the composite of the identifications of both terms with the invariant
+chains of dimension {lean}`i`. -/
 theorem invariantChainsFunctorReindexIso_hom_app_f (B : Finset A) {n n' : ℤ} (d : ℤ)
     (h : n + d = n') (P : SingleObj ((α : B) → Γ α) ⥤ TopPair.{u}) {i : ℕ} {q : ℤ}
     (hq : (ComplexShape.embeddingUpIntLE n').f i = q)
@@ -521,11 +536,11 @@ theorem invariantChainsFunctorReindexIso_hom_app_f (B : Finset A) {n n' : ℤ} (
   -- (`invariantChainsFunctor_obj`).
   rfl
 
-/-- **The reindexing of the invariant chains in cohomology.** In the degree `q = n' - i`, the
-reindexing of the invariant chains of a pair `P`, followed by the identification of the cohomology
-of the shift (`(homologyFunctor _ (up ℤ) 0).shiftIso`), is `(-1)^(d q')`, `q' = n - i`, times the
-composite of the identifications of both cohomologies with the homology of the invariant chains in
-dimension `i`. -/
+/-- *The reindexing of the invariant chains in cohomology.* In the degree $`q = n' - i`, the
+reindexing of the invariant chains of a pair {lean}`P`, followed by the identification of the
+cohomology of the shift (`(homologyFunctor _ (up ℤ) 0).shiftIso`), is $`(-1)^{d q'}`, $`q' = n - i`,
+times the composite of the identifications of both cohomologies with the homology of the invariant
+chains in dimension {lean}`i`. -/
 theorem homologyMap_invariantChainsFunctorReindexIso_hom_app_comp_shiftIso_hom_app
     (B : Finset A) {n n' : ℤ} (d : ℤ) (h : n + d = n') (P : SingleObj ((α : B) → Γ α) ⥤ TopPair.{u})
     {i : ℕ} {q q' : ℤ} (hq : (ComplexShape.embeddingUpIntLE n').f i = q)
@@ -563,20 +578,22 @@ variable (k : Type u) [CommRing k] (d : ℤ)
 
 -- The body is exposed so that the values are definitionally the extended chain complexes: the
 -- statement of `partialVirtualComplexMap_app`, a map between values, typechecks only then.
-/-- **The partial virtual complex** `R_IJ` of an implicit atlas of virtual dimension `d`, for
-`I ⊆ J ⊆ B` (Pardon, Definition 4.2.5): the K-presheaf of cochain complexes on `X` whose value on a
-compact set `K` is `R_IJ(K)^q = C_(d + m_B - q)(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)`,
-`m_B = dim E_B`, with the restrictions induced by the identity of the deformation space. -/
+/-- *The partial virtual complex* `R_IJ` of an implicit atlas of virtual dimension {lean}`d`, for
+$`I \subseteq J \subseteq B` (Pardon, Definition 4.2.5): the K-presheaf of cochain complexes on
+{lean}`X` whose value on a compact set $`K` is
+`R_IJ(K)^q = C_(d + m_B - q)(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)`, $`m_B = \dim E_B`, with
+the restrictions induced by the identity of the deformation space. -/
 @[expose]
 def partialVirtualComplex (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     TopCat.KPresheaf (CochainComplex (ModuleCat.{u} k) ℤ) (TopCat.of X) :=
   𝒜.deformationPairPresheaf I hJB ⋙
     invariantChainsFunctor ρ k B (d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))
 
-/-- The value of the partial virtual complex on a compact set `K` is the complex of invariant
-relative chains of the deformation pair of `K`, the limit of the diagonal action of `Γ_B`, in
-cochain degrees `d + m_B - •`. It is stated with the limit, as `invariantChainsFunctor_obj` is, so
-that values and restrictions share one simp normal form. -/
+/-- The value of the partial virtual complex on a compact set {lean}`K` is the complex of invariant
+relative chains of the deformation pair of {lean}`K`, the limit of the diagonal action of
+$`\Gamma_B`, in cochain degrees $`d + m_B - \cdot`. It is stated with the limit, as
+{name}`invariantChainsFunctor_obj` is, so that values and restrictions share one simp normal form.
+-/
 @[simp]
 theorem partialVirtualComplex_obj (I : Finset A) {J B : Finset A} (hJB : J ⊆ B)
     (K : (Compacts (TopCat.of X))ᵒᵖ) :
@@ -593,8 +610,9 @@ theorem partialVirtualComplex_map (I : Finset A) {J B : Finset A} (hJB : J ⊆ B
       (𝒜.deformationPairRestriction I hJB (SetLike.coe_subset_coe.2 (leOfHom h.unop))) :=
   (rfl)
 
-/-- **The comparison of partial virtual complexes** `R_IJ ⟶ R_I'J'`, for `I ⊆ I' ⊆ J' ⊆ J ⊆ B`,
-induced by the comparison maps of the deformation pairs (`deformationPairArrow`), without weight. -/
+/-- *The comparison of partial virtual complexes* `R_IJ ⟶ R_I'J'`, for
+$`I \subseteq I' \subseteq J' \subseteq J \subseteq B`, induced by the comparison maps of the
+deformation pairs ({name}`deformationPairArrow`), without weight. -/
 def partialVirtualComplexMap {I I' J J' B : Finset A} (hII' : I ⊆ I') (hI'J' : I' ⊆ J')
     (hJ'J : J' ⊆ J) (hJB : J ⊆ B) :
     𝒜.partialVirtualComplex k d I hJB ⟶ 𝒜.partialVirtualComplex k d I' (hJ'J.trans hJB) where
@@ -607,8 +625,8 @@ def partialVirtualComplexMap {I I' J J' B : Finset A} (hII' : I ⊆ I') (hI'J' :
 
 variable {𝒜 k d} {I I' I'' J J' J'' B : Finset A}
 
-/-- The component at `K` of the comparison of partial virtual complexes is the map of invariant
-relative chains induced by the comparison of the deformation pairs of `K`. -/
+/-- The component at {lean}`K` of the comparison of partial virtual complexes is the map of
+invariant relative chains induced by the comparison of the deformation pairs of {lean}`K`. -/
 theorem partialVirtualComplexMap_app (hII' : I ⊆ I') (hI'J' : I' ⊆ J') (hJ'J : J' ⊆ J)
     (hJB : J ⊆ B) (K : (Compacts (TopCat.of X))ᵒᵖ) :
     (𝒜.partialVirtualComplexMap k d hII' hI'J' hJ'J hJB).app K =
@@ -637,8 +655,8 @@ theorem partialVirtualComplexMap_comp_partialVirtualComplexMap (hII' : I ⊆ I')
     (deformationPairArrow_comp_deformationPairArrow hII' hI'J' hJ'J hI'I'' hI''J'' hJ''J' hJB
       (K.unop : Set X))
 
-/-- **The partial virtual complex of the empty set is zero.** The support `Z_∅` is empty, so the
-deformation pair of `∅` is `(D_(I,J,B), D_(I,J,B))`, whose relative chains vanish. -/
+/-- *The partial virtual complex of the empty set is zero.* The support `Z_∅` is empty, so the
+deformation pair of `∅` is $`(D_{I,J,B}, D_{I,J,B})`, whose relative chains vanish. -/
 theorem isZero_partialVirtualComplex_obj_of_coe_eq_empty (hJB : J ⊆ B)
     {K : (Compacts (TopCat.of X))ᵒᵖ} (hK : (K.unop : Set X) = ∅) :
     IsZero ((𝒜.partialVirtualComplex k d I hJB).obj K) := by
@@ -660,11 +678,12 @@ section Arrows
 
 variable (k : Type u) [CommRing k] (hΓ : ∀ α, IsUnit (Nat.card (Γ α) : k)) (d : ℤ)
 
-/-- **The interval arrow** `R_IJ ⟶ R_I'J'` of the partial virtual complexes, for
-`I ⊆ I' ⊆ J' ⊆ J ⊆ B` (Pardon, Definition 4.2.6): the comparison induced by the comparison maps
-of the deformation pairs, multiplied by `|Γ_(J ∖ J')|⁻¹ = ∏_(α ∈ J ∖ J') |Γ_α|⁻¹`, for coefficients
-in a commutative ring `k` in which the orders `|Γ_α|` of the isotropy groups are units (`hΓ`), as in
-a field of characteristic zero. -/
+/-- *The interval arrow* `R_IJ ⟶ R_I'J'` of the partial virtual complexes, for
+$`I \subseteq I' \subseteq J' \subseteq J \subseteq B` (Pardon, Definition 4.2.6): the comparison
+induced by the comparison maps of the deformation pairs, multiplied by
+`|Γ_(J ∖ J')|⁻¹ = ∏_(α ∈ J ∖ J') |Γ_α|⁻¹`, for coefficients in a commutative ring {lean}`k` in which
+the orders $`|\Gamma_{\alpha}|` of the isotropy groups are units ({lean}`hΓ`), as in a field of
+characteristic zero. -/
 def partialVirtualComplexArrow {I I' J J' B : Finset A} (hII' : I ⊆ I') (hI'J' : I' ⊆ J')
     (hJ'J : J' ⊆ J) (hJB : J ⊆ B) :
     𝒜.partialVirtualComplex k d I hJB ⟶ 𝒜.partialVirtualComplex k d I' (hJ'J.trans hJB) :=
@@ -679,16 +698,18 @@ theorem partialVirtualComplexArrow_def (hII' : I ⊆ I') (hI'J' : I' ⊆ J') (hJ
       (↑(∏ α ∈ J \ J', (hΓ α).unit)⁻¹ : k) • 𝒜.partialVirtualComplexMap k d hII' hI'J' hJ'J hJB :=
   (rfl)
 
-/-- **The interval arrow of an interval to itself is the identity**: its weight is
+/-- *The interval arrow of an interval to itself is the identity*: its weight is
 `|Γ_∅|⁻¹ = 1`. -/
 @[simp]
 theorem partialVirtualComplexArrow_self (hIJ : I ⊆ J) (hJB : J ⊆ B) :
     𝒜.partialVirtualComplexArrow k hΓ d subset_rfl hIJ subset_rfl hJB = 𝟙 _ := by
   simp [partialVirtualComplexArrow_def]
 
-/-- **The interval arrows compose**, for `I ⊆ I' ⊆ I'' ⊆ J'' ⊆ J' ⊆ J ⊆ B`: the comparisons
-compose, and the weights multiply, since `J ∖ J''` is the disjoint union of `J ∖ J'` and
-`J' ∖ J''`, so that `|Γ_(J ∖ J')| |Γ_(J' ∖ J'')| = |Γ_(J ∖ J'')|`. -/
+/-- *The interval arrows compose*, for
+$`I \subseteq I' \subseteq I'' \subseteq J'' \subseteq J' \subseteq J \subseteq B`: the comparisons
+compose, and the weights multiply, since $`J \setminus J''` is the disjoint union of
+$`J \setminus J'` and $`J' \setminus J''`, so that
+$`|\Gamma_{J \setminus J'}| |\Gamma_{J' \setminus J''}| = |\Gamma_{J \setminus J''}|`. -/
 @[reassoc (attr := simp)]
 theorem partialVirtualComplexArrow_comp_partialVirtualComplexArrow (hII' : I ⊆ I')
     (hI'J' : I' ⊆ J') (hJ'J : J' ⊆ J) (hI'I'' : I' ⊆ I'') (hI''J'' : I'' ⊆ J'')
@@ -700,11 +721,11 @@ theorem partialVirtualComplexArrow_comp_partialVirtualComplexArrow (hII' : I ⊆
     Finset.prod_sdiff_mul_prod_sdiff hJ'J hJ''J']
 
 variable (𝒜 k d) in
-/-- **The interval diagram of partial virtual complexes** of a finite set `B` of indices (Pardon,
-Definition 4.2.6): the partial virtual complex `R_IJ` on each interval `I ⊆ J` of subsets of `B`,
-and the weighted interval arrow `R_IJ ⟶ R_I'J'` on each inclusion of intervals
-`I ⊆ I' ⊆ J' ⊆ J`. Its flag total (`TauCeti.IntervalDiagram.total`) is the virtual cochain
-complex of the atlas. -/
+/-- *The interval diagram of partial virtual complexes* of a finite set {lean}`B` of indices
+(Pardon, Definition 4.2.6): the partial virtual complex `R_IJ` on each interval $`I \subseteq J` of
+subsets of {lean}`B`, and the weighted interval arrow `R_IJ ⟶ R_I'J'` on each inclusion of intervals
+$`I \subseteq I' \subseteq J' \subseteq J`. Its flag total ({name}`TauCeti.IntervalDiagram.total`)
+is the virtual cochain complex of the atlas. -/
 -- The body is exposed so that the values are definitionally the partial virtual complexes: the
 -- statement of `partialVirtualDiagram_map`, a map between values, typechecks only then.
 @[expose]
@@ -718,8 +739,8 @@ def partialVirtualDiagram (B : Finset A) :
   map_comp _ _ :=
     (partialVirtualComplexArrow_comp_partialVirtualComplexArrow hΓ _ _ _ _ _ _ _).symm
 
-/-- The value of the interval diagram on an interval `I ⊆ J` of subsets of `B` is the partial
-virtual complex `R_IJ`. -/
+/-- The value of the interval diagram on an interval $`I \subseteq J` of subsets of {lean}`B` is the
+partial virtual complex `R_IJ`. -/
 @[simp]
 theorem partialVirtualDiagram_obj (B : Finset A) (x : (NonemptyInterval (Set.Iic B))ᵒᵖ) :
     (𝒜.partialVirtualDiagram k hΓ d B).obj x =

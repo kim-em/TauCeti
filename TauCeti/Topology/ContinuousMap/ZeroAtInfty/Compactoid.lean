@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Analysis.Normed.Module.Compactoid
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compactoid subsets of the model spaces `C₀(I, K)`
+# Compactoid subsets of the model spaces $`C_0(I, K)`
 
-For a discrete index `I` and a normed field `K`, a subset `S` of the model space
-`C₀(I, K)` is compactoid exactly when it is bounded and its coordinates decay uniformly: for every
-`ε > 0` there is a finite `T ⊆ I` with `‖x i‖ < ε` for all `x ∈ S` and `i ∉ T`
-(`TauCeti.isCompactoidSet_iff_isBounded_and_exists_finset_forall_norm_lt`).
+For a discrete index $`I` and a normed field $`K`, a subset $`S` of the model space $`C_0(I, K)` is
+compactoid exactly when it is bounded and its coordinates decay uniformly: for every
+$`\varepsilon > 0` there is a finite $`T \subseteq I` with $`\|x i\| < \varepsilon` for all
+$`x \in S` and $`i \notin T`
+({forward}`TauCeti.isCompactoidSet_iff_isBounded_and_exists_finset_forall_norm_lt`).
 
 Applied to the image of the closed unit ball under an operator between model spaces, uniform
 coordinate decay is decay of the row norms of its matrix, so this is the set-level half of the
@@ -23,9 +27,9 @@ Neither completeness, nor discreteness of the valuation, nor the ultrametric ine
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §3.
-* W. H. Schikhof, *Banach spaces over nonarchimedean valued fields*, Topology Proceedings **24**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §3.
+* W. H. Schikhof, _Banach spaces over nonarchimedean valued fields_, Topology Proceedings *24*
   (1999), 547–581, §2.15.
 -/
 
@@ -42,8 +46,9 @@ section NormedField
 
 variable [NormedField K]
 
-/-- The coordinates of a compactoid subset of `C₀(I, K)` decay uniformly: for every `ε > 0` there
-is a finite `T` with `‖x i‖ < ε` for all `x ∈ S` and `i ∉ T`. -/
+/-- The coordinates of a compactoid subset of $`C_0(I, K)` decay uniformly: for every
+$`\varepsilon > 0` there is a finite $`T` with $`\|x i\| < \varepsilon` for all $`x \in S` and
+$`i \notin T`. -/
 theorem IsCompactoidSet.exists_finset_forall_norm_lt {S : Set C₀(I, K)}
     (hS : IsCompactoidSet K S) {ε : ℝ} (hε : 0 < ε) :
     ∃ T : Finset I, ∀ x ∈ S, ∀ i ∉ T, ‖x i‖ < ε := by
@@ -72,9 +77,9 @@ theorem IsCompactoidSet.exists_finset_forall_norm_lt {S : Set C₀(I, K)}
         ((norm_coe_le_norm _ i).trans_lt hx) (hsum.trans hnδ.le)
     _ = ε := add_halves ε
 
-/-- **Compactoid subsets of `C₀(I, K)`**: a set is compactoid if and only if it is bounded and its
-coordinates decay uniformly, i.e. for every `ε > 0` there is a finite `T` with `‖x i‖ < ε` for all
-`x ∈ S` and `i ∉ T`. -/
+/-- *Compactoid subsets of $`C_0(I, K)`*: a set is compactoid if and only if it is bounded and its
+coordinates decay uniformly, i.e. for every $`\varepsilon > 0` there is a finite $`T` with
+$`\|x i\| < \varepsilon` for all $`x \in S` and $`i \notin T`. -/
 theorem isCompactoidSet_iff_isBounded_and_exists_finset_forall_norm_lt {S : Set C₀(I, K)} :
     IsCompactoidSet K S ↔
       Bornology.IsBounded S ∧ ∀ ε : ℝ, 0 < ε → ∃ T : Finset I, ∀ x ∈ S, ∀ i ∉ T, ‖x i‖ < ε := by

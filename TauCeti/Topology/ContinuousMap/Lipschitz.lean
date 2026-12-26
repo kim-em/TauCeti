@@ -9,42 +9,48 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lipschitz seminorm on continuous functions
 
-On a metric space `X`, the Lipschitz seminorm of a function `f` is Mathlib's Hölder seminorm
-`eHolderNorm 1 f` in `ℝ≥0∞`: it is the least Lipschitz constant of `f`
-(`TauCeti.eHolderNorm_one_le_coe_iff`), the supremum of the difference quotients
-`d(f x, f y) / d(x, y)` (`eHolderNorm_eq_iSup`), and `∞` exactly when `f` is not Lipschitz. By
-Kantorovich–Rubinstein duality, the distance it induces between probability measures on a compact
-metric space is the `1`-Wasserstein distance.
+On a metric space $`X`, the Lipschitz seminorm of a function $`f` is Mathlib's Hölder seminorm
+$`\operatorname{eHolderNorm}(1, f)` in $`\mathbb{R}\ge0\infty`: it is the least Lipschitz constant
+of $`f` ({name}`TauCeti.eHolderNorm_one_le_coe_iff`), the supremum of the difference quotients
+$`d(f(x), f(y)) / d(x, y)` ({name}`eHolderNorm_eq_iSup`), and $`\infty` exactly when $`f` is not
+Lipschitz. By Kantorovich–Rubinstein duality, the distance it induces between probability measures
+on a compact metric space is the $`1`-Wasserstein distance.
 
-This file proves the properties of this seminorm that concern the metric of `X` and the space of
+This file proves the properties of this seminorm that concern the metric of $`X` and the space of
 continuous functions on it.
 
-* It recovers the metric: the distance between two points is the supremum of `d(f x, f y)` over
-  the bounded continuous real functions `f` with Lipschitz seminorm at most `1`, attained by
-  `z ↦ min (d(z, x)) (d(x, y))`. The witnesses are bounded, which matters on a noncompact space,
-  where continuous functions need not be.
+* It recovers the metric: the distance between two points is the supremum of $`d(f(x), f(y))` over
+  the bounded continuous real functions $`f` with Lipschitz seminorm at most $`1`, attained by
+  $`z \mapsto \min (d(z, x)) (d(x, y))`. The witnesses are bounded, which matters on a noncompact
+  space, where continuous functions need not be.
 * On a compact metric space its finite domain, the Lipschitz functions, is a star subalgebra of
-  `C(X, 𝕜)` for `RCLike 𝕜`. It separates points, so it is dense by the Stone–Weierstrass theorem.
+  $`C(X, \mathbb{k})` for {forward_lean}`RCLike 𝕜`. It separates points, so it is dense by the
+  Stone–Weierstrass theorem.
 
-The algebraic laws of the seminorm are Mathlib's `eHolderNorm_add_le`, `eHolderNorm_smul` and
-`eHolderNorm_eq_zero`, together with the star invariance `TauCeti.eHolderNorm_star` and the
-Leibniz estimate `TauCeti.eHolderNorm_mul_le`; its lower semicontinuity is
-`TauCeti.lowerSemicontinuous_eHolderNorm`.
+The algebraic laws of the seminorm are Mathlib's {name}`eHolderNorm_add_le`,
+{name}`eHolderNorm_smul` and {name}`eHolderNorm_eq_zero`, together with the star invariance
+{name}`TauCeti.eHolderNorm_star` and the Leibniz estimate {name}`TauCeti.eHolderNorm_mul_le`; its
+lower semicontinuity is {name}`TauCeti.lowerSemicontinuous_eHolderNorm`.
 
 ## Main declarations
 
-* `TauCeti.edist_eq_iSup_eHolderNorm_one_le_one`: the distance formula.
-* `TauCeti.lipschitzStarSubalgebra 𝕜 X`: the Lipschitz functions in `C(X, 𝕜)`.
-* `TauCeti.dense_lipschitzStarSubalgebra`: the Lipschitz functions are dense in `C(X, 𝕜)`.
+* {forward}`TauCeti.edist_eq_iSup_eHolderNorm_one_le_one`: the distance formula.
+* {forward}`TauCeti.lipschitzStarSubalgebra` of $`\mathbb{k}` and $`X`: the Lipschitz functions in
+  $`C(X, \mathbb{k})`.
+* {forward}`TauCeti.dense_lipschitzStarSubalgebra`: the Lipschitz functions are dense in
+  $`C(X, \mathbb{k})`.
 
 ## References
 
-* M. A. Rieffel, *Metrics on state spaces*, Doc. Math. 4 (1999), 559–600, §8.
-* N. Weaver, *Lipschitz algebras*, World Scientific, 1999.
+* M. A. Rieffel, _Metrics on state spaces_, Doc. Math. 4 (1999), 559–600, §8.
+* N. Weaver, _Lipschitz algebras_, World Scientific, 1999.
 -/
 
 public section
@@ -60,9 +66,9 @@ variable {𝕜 X : Type*}
 
 section DistanceFormula
 
-/-- For two points `x` and `y` of a pseudometric space, the bounded continuous real function
-`z ↦ min (d(z, x)) (d(x, y))` is `1`-Lipschitz, vanishes at `x` and takes the value `d(x, y)` at
-`y`. -/
+/-- For two points {lean}`x` and {lean}`y` of a pseudometric space, the bounded continuous real
+function $`z \mapsto \min (d(z, x)) (d(x, y))` is $`1`-Lipschitz, vanishes at {lean}`x` and takes
+the value $`d(x, y)` at {lean}`y`. -/
 theorem exists_boundedContinuousFunction_lipschitzWith_one_eq_dist [PseudoMetricSpace X] (x y : X) :
     ∃ f : X →ᵇ ℝ, LipschitzWith 1 f ∧ f x = 0 ∧ f y = dist x y := by
   refine ⟨BoundedContinuousFunction.ofNormedAddCommGroup (fun z ↦ min (dist z x) (dist x y))
@@ -71,10 +77,10 @@ theorem exists_boundedContinuousFunction_lipschitzWith_one_eq_dist [PseudoMetric
     exact min_le_right _ _
   · simpa using (LipschitzWith.dist_left x).min (LipschitzWith.const (α := X) (dist x y))
 
-/-- **The distance formula.** The extended distance between two points of a metric space is the
-supremum of `edist (f x) (f y)` over the bounded continuous real functions `f` with Lipschitz
-seminorm `eHolderNorm 1 f ≤ 1`. The supremum is attained, by the function of
-`exists_boundedContinuousFunction_lipschitzWith_one_eq_dist`. -/
+/-- *The distance formula.* The extended distance between two points of a metric space is the
+supremum of $`\operatorname{edist}(f(x), f(y))` over the bounded continuous real functions $`f` with
+Lipschitz seminorm $`\operatorname{eHolderNorm}(1, f) \le 1`. The supremum is attained, by the
+function of {name}`exists_boundedContinuousFunction_lipschitzWith_one_eq_dist`. -/
 theorem edist_eq_iSup_eHolderNorm_one_le_one [MetricSpace X] (x y : X) :
     edist x y = ⨆ (f : X →ᵇ ℝ) (_ : eHolderNorm 1 ⇑f ≤ 1), edist (f x) (f y) := by
   refine le_antisymm ?_ (iSup₂_le fun f hf ↦ ?_)
@@ -92,10 +98,11 @@ section LipschitzStarSubalgebra
 variable (𝕜 X)
 variable [RCLike 𝕜] [MetricSpace X] [CompactSpace X]
 
-/-- The Lipschitz functions in `C(X, 𝕜)` on a compact metric space, as a star subalgebra: the
-finite domain of the Lipschitz seminorm `eHolderNorm 1`, whose members are exactly the Lipschitz
-functions (`mem_lipschitzStarSubalgebra`). Compactness makes the functions bounded, so that the
-Leibniz estimate `eHolderNorm_mul_le` keeps products of Lipschitz functions Lipschitz. -/
+/-- The Lipschitz functions in $`C(X, \mathbb{k})` on a compact metric space, as a star subalgebra:
+the finite domain of the Lipschitz seminorm $`\operatorname{eHolderNorm}(1)`, whose members are
+exactly the Lipschitz functions ({forward}`mem_lipschitzStarSubalgebra`). Compactness makes the
+functions bounded, so that the Leibniz estimate {name}`eHolderNorm_mul_le` keeps products of
+Lipschitz functions Lipschitz. -/
 def lipschitzStarSubalgebra : StarSubalgebra 𝕜 C(X, 𝕜) where
   carrier := {f | eHolderNorm 1 ⇑f ≠ ∞}
   mul_mem' {f g} hf hg := by
@@ -125,8 +132,8 @@ theorem mem_lipschitzStarSubalgebra {f : C(X, 𝕜)} :
 
 variable (𝕜 X)
 
-/-- The Lipschitz functions separate the points of a compact metric space: `z ↦ d(z, x)` vanishes
-at `x` and nowhere else. -/
+/-- The Lipschitz functions separate the points of a compact metric space: $`z \mapsto d(z, x)`
+vanishes at {lean}`x` and nowhere else. -/
 theorem lipschitzStarSubalgebra_separatesPoints :
     (lipschitzStarSubalgebra 𝕜 X).SeparatesPoints := by
   intro x y hxy
@@ -135,14 +142,14 @@ theorem lipschitzStarSubalgebra_separatesPoints :
   · simpa [Function.comp_def] using RCLike.lipschitzWith_one_ofReal.comp (LipschitzWith.dist_left x)
   · simpa [eq_comm (a := (0 : 𝕜)), dist_eq_zero] using hxy.symm
 
-/-- **The Lipschitz functions are dense** in the continuous functions on a compact metric space,
+/-- *The Lipschitz functions are dense* in the continuous functions on a compact metric space,
 by the Stone–Weierstrass theorem. -/
 theorem lipschitzStarSubalgebra_topologicalClosure :
     (lipschitzStarSubalgebra 𝕜 X).topologicalClosure = ⊤ :=
   ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints _
     (lipschitzStarSubalgebra_separatesPoints 𝕜 X)
 
-/-- **The Lipschitz functions are dense** in the continuous functions on a compact metric space:
+/-- *The Lipschitz functions are dense* in the continuous functions on a compact metric space:
 the finite domain of the Lipschitz seminorm is dense. -/
 theorem dense_lipschitzStarSubalgebra : Dense (lipschitzStarSubalgebra 𝕜 X : Set C(X, 𝕜)) := by
   rw [dense_iff_closure_eq, ← StarSubalgebra.topologicalClosure_coe,

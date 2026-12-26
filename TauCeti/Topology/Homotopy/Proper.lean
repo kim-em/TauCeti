@@ -8,39 +8,49 @@ module
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.Maps.Proper.Basic
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper homotopies and proper homotopy equivalences
 
-A homotopy `F : f₀ ≃ f₁` is *proper* when its underlying map `I × X → Y` on the whole cylinder is
-proper (`IsProperMap F`). Each slice `F.curry t` — in particular both endpoints `f₀` and `f₁` — is
-then proper, and properness is preserved by constant homotopies, reversal, concatenation, and
-horizontal composition.
+A homotopy $`F : f_0 \simeq f_1` is _proper_ when its underlying map $`I \times X \to Y` on the
+whole cylinder is proper ({name}`IsProperMap` $`F`). Each slice {name}`ContinuousMap.Homotopy.curry`
+of $`F` at $`t` — in particular both endpoints $`f_0` and $`f_1` — is then proper, and properness is
+preserved by constant homotopies, reversal, concatenation, and horizontal composition.
 
-A continuous map `f : X → Y` is a *proper homotopy equivalence*
-(`ContinuousMap.HasProperHomotopyInverse`) if it is proper and has a proper homotopy inverse
-`g : Y → X` for which both homotopies `g ∘ f ≃ id` and `f ∘ g ≃ id` are proper on `I × X` and
-`I × Y`. These are the equivalences of the proper homotopy category, in which invariants at
-infinity such as ends and simple connectivity at infinity live. Proper homotopy equivalences
-contain homeomorphisms (`Homeomorph.hasProperHomotopyInverse`), are closed under composition
-(`ContinuousMap.HasProperHomotopyInverse.comp`) and inverse selection
-(`ContinuousMap.HasProperHomotopyInverse.exists_symm`), and are invariant under proper homotopy
-(`ContinuousMap.HasProperHomotopyInverse.iff_of_homotopy`). No separation or local compactness
-assumption is required.
+A continuous map $`f : X \to Y` is a _proper homotopy equivalence_
+({forward}`ContinuousMap.HasProperHomotopyInverse`) if it is proper and has a proper homotopy
+inverse $`g : Y \to X` for which both homotopies $`g \circ f \simeq id` and $`f \circ g \simeq id`
+are proper on $`I \times X` and $`I \times Y`. These are the equivalences of the proper homotopy
+category, in which invariants at infinity such as ends and simple connectivity at infinity live.
+Proper homotopy equivalences contain homeomorphisms
+({forward}`Homeomorph.hasProperHomotopyInverse`), are closed under composition
+({forward}`ContinuousMap.HasProperHomotopyInverse.comp`) and inverse selection
+({forward}`ContinuousMap.HasProperHomotopyInverse.exists_symm`), and are invariant under proper
+homotopy ({forward}`ContinuousMap.HasProperHomotopyInverse.iff_of_homotopy`). No separation or local
+compactness assumption is required.
 
 ## Main declarations
 
-* `ContinuousMap.Homotopy.isProperMap_curry`, `ContinuousMap.Homotopy.isProperMap_refl_iff`,
-  `ContinuousMap.Homotopy.isProperMap_symm_iff`, `ContinuousMap.Homotopy.isProperMap_trans_iff`,
-  `ContinuousMap.Homotopy.isProperMap_comp`: closure of proper homotopies under slicing, constant
-  homotopies, reversal, concatenation, and horizontal composition, with relative counterparts in
-  `ContinuousMap.HomotopyRel`.
-* `ContinuousMap.HasProperHomotopyInverse`: proper homotopy equivalences, with `id`, `exists_symm`,
-  `comp`, `of_homotopy`, `iff_of_homotopy`, and `of_deformationRetraction`.
+* {forward}`ContinuousMap.Homotopy.isProperMap_curry`,
+  {forward}`ContinuousMap.Homotopy.isProperMap_refl_iff`,
+  {forward}`ContinuousMap.Homotopy.isProperMap_symm_iff`,
+  {forward}`ContinuousMap.Homotopy.isProperMap_trans_iff`,
+  {forward}`ContinuousMap.Homotopy.isProperMap_comp`: closure of proper homotopies under slicing,
+  constant homotopies, reversal, concatenation, and horizontal composition, with relative
+  counterparts in {name}`ContinuousMap.HomotopyRel`.
+* {forward}`ContinuousMap.HasProperHomotopyInverse`: proper homotopy equivalences, with {name}`id`,
+  {forward (full := ContinuousMap.HasProperHomotopyInverse.exists_symm)}`exists_symm`,
+  {forward (full := ContinuousMap.HasProperHomotopyInverse.comp)}`comp`,
+  {forward (full := ContinuousMap.HasProperHomotopyInverse.of_homotopy)}`of_homotopy`,
+  {forward (full := ContinuousMap.HasProperHomotopyInverse.iff_of_homotopy)}`iff_of_homotopy`, and
+  {forward (full := ContinuousMap.HasProperHomotopyInverse.of_deformationRetraction)}`of_deformationRetraction`.
 
 ## References
 
-* F. T. Farrell, L. R. Taylor, J. B. Wagoner, *The Whitehead theorem in the proper category*,
+* F. T. Farrell, L. R. Taylor, J. B. Wagoner, _The Whitehead theorem in the proper category_,
   Compositio Math. 27 (1973), 1–23, §1.
 -/
 
@@ -59,7 +69,7 @@ section Basic
 
 variable {f₀ f₁ f₂ g₀ g₁ : C(X, Y)}
 
-/-- Every time slice `F.curry t` of a proper homotopy `F : I × X → Y` is proper. -/
+/-- Every time slice {lean}`F.curry t` of a proper homotopy $`F : I \times X \to Y` is proper. -/
 theorem isProperMap_curry (F : Homotopy f₀ f₁) (hF : IsProperMap F) (t : I) :
     IsProperMap (F.curry t) := by
   have h : (F.curry t : X → Y) = F ∘ Prod.mk t := by ext x; simp
@@ -74,7 +84,7 @@ theorem isProperMap_left (F : Homotopy f₀ f₁) (hF : IsProperMap F) : IsPrope
 theorem isProperMap_right (F : Homotopy f₀ f₁) (hF : IsProperMap F) : IsProperMap f₁ := by
   simpa using F.isProperMap_curry hF 1
 
-/-- The constant homotopy on `f` is proper if and only if `f` is proper. -/
+/-- The constant homotopy on {lean}`f` is proper if and only if {lean}`f` is proper. -/
 @[simp]
 theorem isProperMap_refl_iff {f : C(X, Y)} : IsProperMap (Homotopy.refl f) ↔ IsProperMap f := by
   refine ⟨(Homotopy.refl f).isProperMap_left, fun hf ↦ ?_⟩
@@ -101,7 +111,8 @@ theorem isProperMap_cast_iff {F : Homotopy f₀ f₁} (h₀ : f₀ = g₀) (h₁
   have h : (F.cast h₀ h₁ : I × X → Y) = F := by ext ⟨t, x⟩; simp
   rw [h]
 
-/-- Homeomorphism of `I × X` onto the lower half `{p | p.1 ≤ 1 / 2}` of the cylinder. -/
+/-- Homeomorphism of $`I \times X` onto the lower half {lean}`{p : I × X | (p.1 : ℝ) ≤ 1 / 2}` of
+the cylinder. -/
 @[simps!]
 private noncomputable def leftHalfHomeomorph (X : Type*) [TopologicalSpace X] :
     I × X ≃ₜ {p : I × X // (p.1 : ℝ) ≤ 1 / 2} where
@@ -120,7 +131,8 @@ private noncomputable def leftHalfHomeomorph (X : Type*) [TopologicalSpace X] :
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- The concatenation `F.trans G` is proper if and only if both `F` and `G` are proper. -/
+/-- The concatenation {lean}`F.trans G` is proper if and only if both {lean}`F` and {lean}`G` are
+proper. -/
 @[simp]
 theorem isProperMap_trans_iff {F : Homotopy f₀ f₁} {G : Homotopy f₁ f₂} :
     IsProperMap (F.trans G) ↔ IsProperMap F ∧ IsProperMap G := by
@@ -194,7 +206,7 @@ namespace HomotopyRel
 
 variable {f₀ f₁ f₂ g₀ g₁ : C(X, Y)} {S : Set X}
 
-/-- The constant relative homotopy on `f` is proper if and only if `f` is proper. -/
+/-- The constant relative homotopy on {lean}`f` is proper if and only if {lean}`f` is proper. -/
 @[simp]
 theorem isProperMap_refl_iff {f : C(X, Y)} :
     IsProperMap (HomotopyRel.refl f S) ↔ IsProperMap f := by
@@ -237,9 +249,9 @@ theorem isProperMap_compContinuousMap {F : f₀.HomotopyRel f₁ S} {g : C(Y, Z)
 
 end HomotopyRel
 
-/-- A continuous map `f : X → Y` is a **proper homotopy equivalence** if it is proper and has a
-proper homotopy inverse `g`, with both homotopies `g ∘ f ≃ id` and `f ∘ g ≃ id` proper as maps
-`I × X → X` and `I × Y → Y`. -/
+/-- A continuous map $`f : X \to Y` is a *proper homotopy equivalence* if it is proper and has a
+proper homotopy inverse $`g`, with both homotopies $`g \circ f \simeq id` and $`f \circ g \simeq id`
+proper as maps $`I \times X \to X` and $`I \times Y \to Y`. -/
 def HasProperHomotopyInverse (f : C(X, Y)) : Prop :=
   IsProperMap f ∧ ∃ g : C(Y, X), IsProperMap g ∧
     ∃ H : Homotopy (g.comp f) (ContinuousMap.id X), ∃ H' : Homotopy (f.comp g) (ContinuousMap.id Y),
@@ -247,8 +259,8 @@ def HasProperHomotopyInverse (f : C(X, Y)) : Prop :=
 
 namespace HasProperHomotopyInverse
 
-/-- A proper map with a proper inverse `g` up to proper homotopies `g ∘ f ≃ id` and
-`f ∘ g ≃ id` is a proper homotopy equivalence. -/
+/-- A proper map with a proper inverse {lean}`g` up to proper homotopies $`g \circ f \simeq id` and
+$`f \circ g \simeq id` is a proper homotopy equivalence. -/
 theorem intro {f : C(X, Y)} (hf : IsProperMap f) (g : C(Y, X)) (hg : IsProperMap g)
     (H : Homotopy (g.comp f) (ContinuousMap.id X)) (H' : Homotopy (f.comp g) (ContinuousMap.id Y))
     (hH : IsProperMap H) (hH' : IsProperMap H') : f.HasProperHomotopyInverse :=
@@ -258,16 +270,16 @@ theorem intro {f : C(X, Y)} (hf : IsProperMap f) (g : C(Y, X)) (hg : IsProperMap
 theorem isProperMap {f : C(X, Y)} (hf : f.HasProperHomotopyInverse) : IsProperMap f :=
   hf.1
 
-/-- A proper homotopy equivalence has a proper homotopy inverse `g`, with proper homotopies
-`g ∘ f ≃ id` and `f ∘ g ≃ id`. -/
+/-- A proper homotopy equivalence has a proper homotopy inverse $`g`, with proper homotopies
+$`g \circ f \simeq id` and $`f \circ g \simeq id`. -/
 theorem exists_inverse {f : C(X, Y)} (hf : f.HasProperHomotopyInverse) :
     ∃ g : C(Y, X), IsProperMap g ∧
       ∃ H : Homotopy (g.comp f) (ContinuousMap.id X),
         ∃ H' : Homotopy (f.comp g) (ContinuousMap.id Y), IsProperMap H ∧ IsProperMap H' :=
   hf.2
 
-/-- A proper homotopy equivalence `f` is a homotopy equivalence: forgetting properness gives a
-homotopy equivalence whose forward map is `f`. -/
+/-- A proper homotopy equivalence {lean}`f` is a homotopy equivalence: forgetting properness gives a
+homotopy equivalence whose forward map is {lean}`f`. -/
 theorem exists_homotopyEquiv {f : C(X, Y)} (hf : f.HasProperHomotopyInverse) :
     ∃ e : X ≃ₕ Y, (e : X → Y) = f := by
   obtain ⟨g, -, H, H', -, -⟩ := hf.exists_inverse
@@ -282,7 +294,7 @@ theorem exists_symm {f : C(X, Y)} (hf : f.HasProperHomotopyInverse) :
   obtain ⟨g, hg, H, H', hH, hH'⟩ := hf.exists_inverse
   exact ⟨g, .intro hg f hf.isProperMap H' H hH' hH, H, H', hH, hH'⟩
 
-/-- **Proper homotopy equivalences compose.** -/
+/-- *Proper homotopy equivalences compose.* -/
 theorem comp {f : C(X, Y)} {g : C(Y, Z)} (hg : g.HasProperHomotopyInverse)
     (hf : f.HasProperHomotopyInverse) : (g.comp f).HasProperHomotopyInverse := by
   obtain ⟨f', hf', Hf, Hf', hHf, hHf'⟩ := hf.exists_inverse
@@ -307,7 +319,7 @@ theorem comp {f : C(X, Y)} {g : C(Y, Z)} (hg : g.HasProperHomotopyInverse)
     (L₁.trans Hf) (R₁.trans Hg') (Homotopy.isProperMap_trans hL₁ hHf)
     (Homotopy.isProperMap_trans hR₁ hHg')
 
-/-- Proper homotopy equivalence transports along a proper homotopy `F : f ≃ f'`. -/
+/-- Proper homotopy equivalence transports along a proper homotopy $`F : f \simeq f'`. -/
 theorem of_homotopy {f f' : C(X, Y)} (hf : f.HasProperHomotopyInverse) (F : Homotopy f f')
     (hF : IsProperMap F) : f'.HasProperHomotopyInverse := by
   obtain ⟨g, hg, H, H', hH, hH'⟩ := hf.exists_inverse
@@ -326,9 +338,10 @@ theorem iff_of_homotopy {f f' : C(X, Y)} (F : Homotopy f f') (hF : IsProperMap F
   ⟨fun hf ↦ hf.of_homotopy F hF,
     fun hf' ↦ hf'.of_homotopy F.symm (Homotopy.isProperMap_symm hF)⟩
 
-/-- **A proper deformation retraction gives a proper homotopy equivalence.** If `i : C(Y, X)`
-admits a left inverse `r : C(X, Y)` together with a proper homotopy `K` from `i.comp r` to `id_X`,
-then both `i` and `r` are automatically proper and `i` has a proper homotopy inverse. -/
+/-- *A proper deformation retraction gives a proper homotopy equivalence.* If $`i : C(Y, X)` admits
+a left inverse $`r : C(X, Y)` together with a proper homotopy {lean}`K` from {lean}`i.comp r` to
+$`id_X`, then both {lean}`i` and {lean}`r` are automatically proper and {lean}`i` has a proper
+homotopy inverse. -/
 theorem of_deformationRetraction {i : C(Y, X)} {r : C(X, Y)} (hri : Function.LeftInverse r i)
     {K : (i.comp r).Homotopy (ContinuousMap.id X)} (hK : IsProperMap K) :
     i.HasProperHomotopyInverse := by
@@ -350,7 +363,7 @@ end HasProperHomotopyInverse
 end ContinuousMap
 
 /-- A homeomorphism is a proper homotopy equivalence, with constant homotopies: these are the
-projections `I × X → X` and `I × Y → Y`, which are proper as `I` is compact. -/
+projections $`I \times X \to X` and $`I \times Y \to Y`, which are proper as $`I` is compact. -/
 theorem Homeomorph.hasProperHomotopyInverse {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] (e : X ≃ₜ Y) : e.toContinuousMap.HasProperHomotopyInverse :=
   ContinuousMap.HasProperHomotopyInverse.of_deformationRetraction (r := e.symm.toContinuousMap)

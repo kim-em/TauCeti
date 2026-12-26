@@ -6,33 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.GTopology.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pasting G-topologies
 
-Let `X` be covered by subsets `P i`, each carrying a G-topology `G i` that satisfies (G0)–(G2).
-Following [BGR, §9.1.3], the *pasted* G-topology `GTopology.paste` on `X` has as admissible opens
-the subsets `V` of `X` whose trace `V ∩ P i` is admissible in every piece
-(`GTopology.PastedOpens`), and a covering of such a `V` is admissible when its trace on every piece
-is an admissible cover there. It satisfies (G0)–(G2) (`GTopology.saturated_paste`), and each
-inclusion `P i → X` is a continuous map of G-topologies (`GTopology.pasteInclusion`).
+Let $`X` be covered by subsets $`P i`, each carrying a G-topology $`G i` that satisfies (G0)–(G2).
+Following \[BGR, §9.1.3\], the _pasted_ G-topology
+{forward (full := TauCeti.GTopology.paste)}`GTopology.paste` on $`X` has as admissible opens the
+subsets $`V` of $`X` whose trace $`V \cap P i` is admissible in every piece
+({forward (full := TauCeti.GTopology.PastedOpens)}`GTopology.PastedOpens`), and a covering of such a
+$`V` is admissible when its trace on every piece is an admissible cover there. It satisfies
+(G0)–(G2) ({forward (full := TauCeti.GTopology.saturated_paste)}`GTopology.saturated_paste`), and
+each inclusion $`P i \to X` is a continuous map of G-topologies
+({forward (full := TauCeti.GTopology.pasteInclusion)}`GTopology.pasteInclusion`).
 
-The pieces are *compatible* (`GTopology.PasteCompatible`) when every overlap `P i ∩ P j` is
-admissible in `P i` and the G-topologies induced on it by `G i` and `G j` coincide. Then each
-`P i` is an admissible open of the pasted G-topology (`GTopology.PasteCompatible.piece`), the
-pieces form an admissible cover of `X` (`GTopology.PasteCompatible.paste_covers_top_range_piece`),
-and the pasted G-topology induces `G i` on `P i`. A subset of `P i` is admissible exactly when it
-is admissible in `G i` (`GTopology.PasteCompatible.mem_range_pastedOpensEmbedding_iff_of_subset`),
-and likewise for covers (`GTopology.PasteCompatible.paste_covers_iff_of_le`). Conversely, any
-G-topology on `X` satisfying (G0)–(G2) with these three properties has the same admissible opens
-and covers as the pasted one (`GTopology.exists_orderIso_paste`).
+The pieces are _compatible_
+({forward (full := TauCeti.GTopology.PasteCompatible)}`GTopology.PasteCompatible`) when every
+overlap $`P i \cap P j` is admissible in $`P i` and the G-topologies induced on it by $`G i` and
+$`G j` coincide. Then each $`P i` is an admissible open of the pasted G-topology
+({forward (full := TauCeti.GTopology.PasteCompatible.piece)}`GTopology.PasteCompatible.piece`), the
+pieces form an admissible cover of $`X`
+({forward (full := TauCeti.GTopology.PasteCompatible.paste_covers_top_range_piece)}`GTopology.PasteCompatible.paste_covers_top_range_piece`),
+and the pasted G-topology induces $`G i` on $`P i`. A subset of $`P i` is admissible exactly when it
+is admissible in $`G i`
+({forward (full := TauCeti.GTopology.PasteCompatible.mem_range_pastedOpensEmbedding_iff_of_subset)}`GTopology.PasteCompatible.mem_range_pastedOpensEmbedding_iff_of_subset`),
+and likewise for covers
+({forward (full := TauCeti.GTopology.PasteCompatible.paste_covers_iff_of_le)}`GTopology.PasteCompatible.paste_covers_iff_of_le`).
+Conversely, any G-topology on $`X` satisfying (G0)–(G2) with these three properties has the same
+admissible opens and covers as the pasted one
+({forward (full := TauCeti.GTopology.exists_orderIso_paste)}`GTopology.exists_orderIso_paste`).
 
 This is how the G-topology of a rigid space is obtained from those of the affinoid spaces in an
 admissible cover.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §9.1.3.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §9.1.3.
 -/
 
 public section
@@ -48,11 +60,11 @@ namespace GTopology
 variable {X : Type u} {I : Type w} {P : I → Set X} {B : I → Type v}
   [∀ i, SemilatticeInf (B i)] [∀ i, OrderTop (B i)] {ι : ∀ i, B i ↪o Set (P i)}
 
-/-- The admissible opens of the G-topology obtained by pasting the G-topologies `G i` on the
-pieces `P i`: the subsets of `X` whose trace on every piece is admissible. The G-topologies enter
+/-- The admissible opens of the G-topology obtained by pasting the G-topologies $`G i` on the pieces
+$`P i`: the subsets of {lean}`X` whose trace on every piece is admissible. The G-topologies enter
 only through their intersection axiom, which makes this family closed under intersections. -/
 structure PastedOpens (G : ∀ i, GTopology (ι i)) where
-  /-- The underlying subset of `X`. -/
+  /-- The underlying subset of {lean}`X`. -/
   carrier : Set X
   /-- The trace on every piece is admissible. -/
   preimage_mem_range' : ∀ i, ((↑) : P i → X) ⁻¹' carrier ∈ range (ι i)
@@ -110,8 +122,8 @@ instance : SemilatticeInf (PastedOpens G) :=
 instance : OrderTop (PastedOpens G) :=
   OrderTop.lift ((↑) : PastedOpens G → Set X) (fun _ _ ↦ SetLike.coe_subset_coe.mp) coe_top
 
-/-- The trace `P i ∩ V` of a pasted admissible open `V`, as an admissible open of the piece
-`P i`. -/
+/-- The trace {lean}`P i ∩ V` of a pasted admissible open {lean}`V`, as an admissible open of the
+piece {lean}`P i`. -/
 noncomputable def toPiece (i : I) (V : PastedOpens G) : B i :=
   (V.preimage_mem_range i).choose
 
@@ -144,7 +156,7 @@ theorem toPiece_le_toPiece_iff {i : I} {V W : PastedOpens G} :
 theorem toPiece_mono (i : I) : Monotone (toPiece (G := G) i) := fun _ _ h ↦
   toPiece_le_toPiece_iff.mpr (inter_subset_inter_right _ (SetLike.coe_subset_coe.mpr h))
 
-/-- On pieces covering `X`, pasted admissible opens are compared piecewise. -/
+/-- On pieces covering {lean}`X`, pasted admissible opens are compared piecewise. -/
 theorem le_of_forall_toPiece_le (hP : ⋃ i, P i = univ) {V W : PastedOpens G}
     (h : ∀ i, toPiece i V ≤ toPiece i W) : V ≤ W := by
   refine SetLike.coe_subset_coe.mp fun x hx ↦ ?_
@@ -165,16 +177,16 @@ def pastedOpensEmbedding : PastedOpens G ↪o Set X :=
 theorem pastedOpensEmbedding_apply (V : PastedOpens G) : pastedOpensEmbedding G V = V :=
   (rfl)
 
-/-- A subset of `X` is a pasted admissible open exactly when its trace on every piece is
+/-- A subset of {lean}`X` is a pasted admissible open exactly when its trace on every piece is
 admissible. -/
 theorem mem_range_pastedOpensEmbedding_iff {V : Set X} :
     V ∈ range (pastedOpensEmbedding G) ↔ ∀ i, ((↑) : P i → X) ⁻¹' V ∈ range (ι i) :=
   ⟨fun ⟨W, hW⟩ ↦ hW ▸ W.preimage_mem_range, fun h ↦ ⟨⟨V, h⟩, rfl⟩⟩
 
-/-- The G-topology obtained by pasting G-topologies satisfying (G0)–(G2) on pieces `P i` covering
-`X` [BGR, §9.1.3]. Its admissible opens are the subsets of `X` whose trace on every piece is
-admissible, and a covering family is admissible when its trace on every piece is an admissible
-cover. -/
+/-- The G-topology obtained by pasting G-topologies satisfying (G0)–(G2) on pieces $`P i` covering
+{lean}`X` \[BGR, §9.1.3\]. Its admissible opens are the subsets of {lean}`X` whose trace on every
+piece is admissible, and a covering family is admissible when its trace on every piece is an
+admissible cover. -/
 def paste (hP : ⋃ i, P i = univ) (hG : ∀ i, (G i).Saturated) :
     GTopology (pastedOpensEmbedding G) where
   map_top := rfl
@@ -255,18 +267,19 @@ theorem pasteInclusion_comap (i : I) : (pasteInclusion G hP hG i).comap = toPiec
   (rfl)
 
 variable (G) in
-/-- The compatibility condition for pasting [BGR, §9.1.3]. Every overlap `P i ∩ P j` is admissible
-in `P i`, and the G-topologies induced on it by `G i` and `G j` coincide: a subset of the overlap
-is admissible in `P i` exactly when it is admissible in `P j`, and an admissible cover in `P i` of
-an admissible open of the overlap is an admissible cover in `P j`. Subsets of the pieces are
-compared through their images in `X`. -/
+/-- The compatibility condition for pasting \[BGR, §9.1.3\]. Every overlap $`P i \cap P j` is
+admissible in $`P i`, and the G-topologies induced on it by $`G i` and $`G j` coincide: a subset of
+the overlap is admissible in $`P i` exactly when it is admissible in $`P j`, and an admissible cover
+in $`P i` of an admissible open of the overlap is an admissible cover in $`P j`. Subsets of the
+pieces are compared through their images in {lean}`X`. -/
 structure PasteCompatible : Prop where
-  /-- The overlap `P i ∩ P j` is admissible in `P i`. -/
+  /-- The overlap {lean}`P i ∩ P j` is admissible in {lean}`P i`. -/
   preimage_mem_range : ∀ i j, ((↑) : P i → X) ⁻¹' P j ∈ range (ι i)
-  /-- A subset of the overlap admissible in `P i` is admissible in `P j`. -/
+  /-- A subset of the overlap admissible in {lean}`P i` is admissible in {lean}`P j`. -/
   preimage_mem_range_of_subset : ∀ i j {V : Set X}, V ⊆ P i → V ⊆ P j →
     ((↑) : P i → X) ⁻¹' V ∈ range (ι i) → ((↑) : P j → X) ⁻¹' V ∈ range (ι j)
-  /-- An admissible cover in `P i` of an admissible open of the overlap is admissible in `P j`. -/
+  /-- An admissible cover in {lean}`P i` of an admissible open of the overlap is admissible in
+  {lean}`P j`. -/
   covers : ∀ i j {U : B i} {S : Set (B i)} {U' : B j} {S' : Set (B j)}, (G i).Covers U S →
     ((↑) : P j → X) '' ι j U' = ((↑) : P i → X) '' ι i U →
     (fun W ↦ ((↑) : P j → X) '' ι j W) '' S' = (fun W ↦ ((↑) : P i → X) '' ι i W) '' S →
@@ -277,7 +290,7 @@ namespace PasteCompatible
 variable (hc : PasteCompatible G)
 include hc
 
-/-- A piece `P i`, as an admissible open of the pasted G-topology. -/
+/-- A piece {lean}`P i`, as an admissible open of the pasted G-topology. -/
 def piece (i : I) : PastedOpens G :=
   ⟨P i, fun j ↦ hc.preimage_mem_range j i⟩
 
@@ -290,15 +303,15 @@ theorem toPiece_piece_self (i : I) : toPiece i (hc.piece i) = ⊤ := by
   rw [toPiece_eq_iff, (G i).map_top, coe_piece, Subtype.coe_preimage_self]
 
 variable (hP hG) in
-/-- The pieces form an admissible cover of `X` in the pasted G-topology. -/
+/-- The pieces form an admissible cover of {lean}`X` in the pasted G-topology. -/
 theorem paste_covers_top_range_piece : (paste G hP hG).Covers ⊤ (range hc.piece) := fun i ↦ by
   rw [toPiece_top]
   refine (hG i).covers_of_superset ((G i).identity ⊤) ?_ fun _ _ ↦ le_top
   rw [singleton_subset_iff]
   exact ⟨hc.piece i, mem_range_self i, hc.toPiece_piece_self i⟩
 
-/-- The pasted G-topology induces `G i` on the piece `P i`: a subset of `P i` is a pasted
-admissible open exactly when it is admissible in `G i`. -/
+/-- The pasted G-topology induces {lean}`G i` on the piece {lean}`P i`: a subset of {lean}`P i` is a
+pasted admissible open exactly when it is admissible in {lean}`G i`. -/
 theorem mem_range_pastedOpensEmbedding_iff_of_subset {i : I} {V : Set X} (hV : V ⊆ P i) :
     V ∈ range (pastedOpensEmbedding G) ↔ ((↑) : P i → X) ⁻¹' V ∈ range (ι i) := by
   rw [mem_range_pastedOpensEmbedding_iff]
@@ -311,8 +324,9 @@ theorem mem_range_pastedOpensEmbedding_iff_of_subset {i : I} {V : Set X} (hV : V
   have h' := hc.preimage_mem_range_of_subset i j (inter_subset_left.trans hV) inter_subset_right hVj
   rwa [Subtype.preimage_coe_inter_self] at h'
 
-/-- The pasted G-topology induces `G i` on the piece `P i`: a family of pasted admissible opens
-contained in `P i` covers `U ⊆ P i` exactly when its traces cover in `G i`. -/
+/-- The pasted G-topology induces {lean}`G i` on the piece {lean}`P i`: a family of pasted
+admissible opens contained in {lean}`P i` covers $`U \subseteq P i` exactly when its traces cover in
+{lean}`G i`. -/
 theorem paste_covers_iff_of_le {i : I} {U : PastedOpens G} {S : Set (PastedOpens G)}
     (hU : U ≤ hc.piece i) (hS : ∀ W ∈ S, W ≤ hc.piece i) :
     (paste G hP hG).Covers U S ↔ (G i).Covers (toPiece i U) (toPiece i '' S) := by
@@ -342,10 +356,11 @@ theorem paste_covers_iff_of_le {i : I} {U : PastedOpens G} {S : Set (PastedOpens
 end PasteCompatible
 
 variable (hP hG) in
-/-- **Uniqueness of the pasted G-topology** [BGR, §9.1.3]. Let `G'` be a G-topology on `X`
-satisfying (G0)–(G2), in which every piece `P i` is an admissible open `U i`, the pieces form an
-admissible cover of `X`, and `G'` induces `G i` on `P i`. Then the admissible opens of `G'` are
-the pasted admissible opens, and its admissible covers are those of the pasted G-topology. -/
+/-- *Uniqueness of the pasted G-topology* \[BGR, §9.1.3\]. Let {lean}`G'` be a G-topology on
+{lean}`X` satisfying (G0)–(G2), in which every piece $`P i` is an admissible open $`U i`, the pieces
+form an admissible cover of {lean}`X`, and {lean}`G'` induces $`G i` on $`P i`. Then the admissible
+opens of {lean}`G'` are the pasted admissible opens, and its admissible covers are those of the
+pasted G-topology. -/
 theorem exists_orderIso_paste {B' : Type*} [SemilatticeInf B'] [OrderTop B'] {ι' : B' ↪o Set X}
     {G' : GTopology ι'} (hG' : G'.Saturated) (U : I → B') (hU : ∀ i, ι' (U i) = P i)
     (hUcov : G'.Covers ⊤ (range U))

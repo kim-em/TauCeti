@@ -8,47 +8,57 @@ module
 public import TauCeti.Topology.ImplicitAtlas.Boundary.Basic
 public import TauCeti.Topology.ImplicitAtlas.Prod
 import TauCeti.Geometry.Manifold.Boundary.Corner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of implicit atlases with boundary
 
-Let `𝒜₁` be an implicit atlas with boundary of virtual dimension `d₁` on `(X₁, ∂X₁)`, indexed by
-`A₁`, and `𝒜₂` one of virtual dimension `d₂` on `(X₂, ∂X₂)`, indexed by `A₂`. Their *product*
-`𝒜₁.prod 𝒜₂` (`TauCeti.ImplicitAtlasWithBoundary.prod`, Pardon, Definition 6.3.1) is an implicit
-atlas with boundary of virtual dimension `d₁ + d₂` on `X₁ × X₂`, indexed by `A₁ ⊕ A₂`, with
-boundary
+Let $`\mathcal{A}_1` be an implicit atlas with boundary of virtual dimension $`d_1` on
+$`(X_1, \partial X_1)`, indexed by $`A_1`, and $`\mathcal{A}_2` one of virtual dimension $`d_2` on
+$`(X_2, \partial X_2)`, indexed by $`A_2`. Their _product_
+$`\operatorname{prod}(\mathcal{A}_1, \mathcal{A}_2)`
+({forward}`TauCeti.ImplicitAtlasWithBoundary.prod`, Pardon, Definition 6.3.1) is an implicit atlas
+with boundary of virtual dimension $`d_1 + d_2` on $`X_1 \times X_2`, indexed by $`A_1 \oplus A_2`,
+with boundary
 
-`∂(X₁ × X₂) = ∂X₁ × X₂ ∪ X₁ × ∂X₂`.
+$`\partial(X_1 \times X_2) = \partial X_1 \times X_2 \cup X_1 \times \partial X_2`.
 
-Its data and all axioms but the boundaries and the local product models are those of the product
-of the underlying atlases, `TauCeti.ImplicitAtlas.Core.prod`: at a finite `I ⊆ A₁ ⊕ A₂` the
-thickening is `X₁_(I₁) × X₂_(I₂)`, for the left and right parts `I₁ = I.toLeft` and
-`I₂ = I.toRight` of `I`. Its boundary there is `∂X₁_(I₁) × X₂_(I₂) ∪ X₁_(I₁) × ∂X₂_(I₂)`, which is
+Its data and all axioms but the boundaries and the local product models are those of the product of
+the underlying atlases, {name}`TauCeti.ImplicitAtlas.Core.prod`: at a finite
+$`I \subseteq A_1 \oplus A_2` the thickening is $`{X_1}_{I_1} \times {X_2}_{I_2}`, for the left and
+right parts $`I_1` (the {name}`Finset.toLeft` of $`I`) and $`I_2` of $`I`. Its boundary there is
+$`\partial{X_1}_{I_1} \times {X_2}_{I_2} \cup {X_1}_{I_1} \times \partial{X_2}_{I_2}`, which is
 closed, invariant and compatible with the footprint maps because the boundaries of the factors are.
 
 The local product models of the product are built from those of the factors by
-`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_prod`, in four cases according to whether the
-models of the factors are Euclidean spaces, away from the boundary, or half-spaces:
+{name}`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_prod`, in four cases according to whether
+the models of the factors are Euclidean spaces, away from the boundary, or half-spaces:
 
-* `ℝ^(n₁) × ℝ^(n₂) = ℝ^(n₁ + n₂)`, away from the boundary of the product;
-* `ℝ^(n₁) × H^(n₂ + 1) ≅ H^(n₁ + n₂ + 1)` and `H^(n₁ + 1) × ℝ^(n₂) ≅ H^(n₁ + n₂ + 1)`, by linear
-  rearrangements of the coordinates (`TauCeti.euclideanSpaceProdEuclideanHalfSpaceHomeomorph`,
-  `TauCeti.euclideanHalfSpaceProdEuclideanSpaceHomeomorph`) which keep the normal coordinate of the
-  half-space factor, so that the boundary of the product is that of the half-space factor;
-* `H^(n₁ + 1) × H^(n₂ + 1) ≅ H^(n₁ + n₂ + 2)` at a corner, by the homeomorphism
-  `TauCeti.euclideanHalfSpaceProdEuclideanHalfSpaceHomeomorph`, which smooths the corner by
-  `(x₀, y₀) ↦ (2 x₀ y₀, x₀² - y₀²)` in the two normal coordinates and so carries the union of the
-  two boundary faces onto the boundary hyperplane.
+* $`\mathbb{R}^{n_1} \times \mathbb{R}^{n_2} = \mathbb{R}^{n_1 + n_2}`, away from the boundary of
+  the product;
+* $`\mathbb{R}^{n_1} \times H^{n_2 + 1} \cong H^{n_1 + n_2 + 1}` and
+  $`H^{n_1 + 1} \times \mathbb{R}^{n_2} \cong H^{n_1 + n_2 + 1}`, by linear rearrangements of the
+  coordinates ({name}`TauCeti.euclideanSpaceProdEuclideanHalfSpaceHomeomorph`,
+  {name}`TauCeti.euclideanHalfSpaceProdEuclideanSpaceHomeomorph`) which keep the normal coordinate
+  of the half-space factor, so that the boundary of the product is that of the half-space factor;
+* $`H^{n_1 + 1} \times H^{n_2 + 1} \cong H^{n_1 + n_2 + 2}` at a corner, by the homeomorphism
+  {name}`TauCeti.euclideanHalfSpaceProdEuclideanHalfSpaceHomeomorph`, which smooths the corner by
+  $`(x_0, y_0) \mapsto (2 x_0 y_0, x_0^2 - y_0^2)` in the two normal coordinates and so carries the
+  union of the two boundary faces onto the boundary hyperplane.
 
-The atlas with boundary forgets the corners of the product: the faces `∂X₁ × X₂`, `X₁ × ∂X₂` and
-their intersection `∂X₁ × ∂X₂` are recorded by a cell-like stratification
-(`TauCeti.ImplicitAtlasWithBoundary.CellLikeStratification`) on top of this atlas: the product of
-cell-like stratifications of the factors is one
-(`TauCeti.ImplicitAtlasWithBoundary.CellLikeStratification.prod`).
+The atlas with boundary forgets the corners of the product: the faces $`\partial X_1 \times X_2`,
+$`X_1 \times \partial X_2` and their intersection $`\partial X_1 \times \partial X_2` are recorded
+by a cell-like stratification
+({name (scope := "TauCeti.Topology.ImplicitAtlas.CellLike.Basic")}`TauCeti.ImplicitAtlasWithBoundary.CellLikeStratification`)
+on top of this atlas: the product of cell-like stratifications of the factors is one
+({name (scope := "TauCeti.Topology.ImplicitAtlas.CellLike.Prod")}`TauCeti.ImplicitAtlasWithBoundary.CellLikeStratification.prod`).
 
 ## Main definitions
 
-* `TauCeti.ImplicitAtlasWithBoundary.prod`: the product of two implicit atlases with boundary.
+* {forward}`TauCeti.ImplicitAtlasWithBoundary.prod`: the product of two implicit atlases with
+  boundary.
 
 ## References
 
@@ -79,14 +89,16 @@ variable {A₁ A₂ : Type*} [DecidableEq A₁] [DecidableEq A₂]
   {act₂ : ∀ I : Finset A₂, ((b : I) → Γ₂ b) →* (T₂ I ≃ₜ T₂ I)}
   {X₂ : Type*} [TopologicalSpace X₂] {bd₂ : Set X₂} {d₂ : ℤ}
 
-/-- The **product** of implicit atlases with boundary `𝒜₁` of virtual dimension `d₁` on
-`(X₁, ∂X₁)`, indexed by `A₁`, and `𝒜₂` of virtual dimension `d₂` on `(X₂, ∂X₂)`, indexed by `A₂`:
-an implicit atlas with boundary of virtual dimension `d₁ + d₂` on `X₁ × X₂` with boundary
-`∂X₁ × X₂ ∪ X₁ × ∂X₂`, indexed by `A₁ ⊕ A₂` (Pardon, Definition 6.3.1). Its data and all axioms
-but the boundaries and the local product models are `TauCeti.ImplicitAtlas.Core.prod`; its
-boundaries are `∂X₁_(I₁) × X₂_(I₂) ∪ X₁_(I₁) × ∂X₂_(I₂)`, and at a corner its local product model
-is the product of two half-space models, identified with a half-space by
-`TauCeti.euclideanHalfSpaceProdEuclideanHalfSpaceHomeomorph`. -/
+/-- The *product* of implicit atlases with boundary {lean}`𝒜₁` of virtual dimension {lean}`d₁` on
+$`(X_1, \partial X_1)`, indexed by {lean}`A₁`, and {lean}`𝒜₂` of virtual dimension {lean}`d₂` on
+$`(X_2, \partial X_2)`, indexed by {lean}`A₂`: an implicit atlas with boundary of virtual dimension
+$`d_1 + d_2` on $`X_1 \times X_2` with boundary
+$`\partial X_1 \times X_2 \cup X_1 \times \partial X_2`, indexed by $`A_1 \oplus A_2` (Pardon,
+Definition 6.3.1). Its data and all axioms but the boundaries and the local product models are
+{name}`TauCeti.ImplicitAtlas.Core.prod`; its boundaries are
+$`\partial{X_1}_{I_1} \times {X_2}_{I_2} \cup {X_1}_{I_1} \times \partial{X_2}_{I_2}`, and at a
+corner its local product model is the product of two half-space models, identified with a half-space
+by {name}`TauCeti.euclideanHalfSpaceProdEuclideanHalfSpaceHomeomorph`. -/
 noncomputable def prod (𝒜₁ : ImplicitAtlasWithBoundary Γ₁ E₁ ρ₁ T₁ act₁ X₁ bd₁ d₁)
     (𝒜₂ : ImplicitAtlasWithBoundary Γ₂ E₂ ρ₂ T₂ act₂ X₂ bd₂ d₂) :
     ImplicitAtlasWithBoundary (Sum.elim Γ₁ Γ₂) (Sum.elim E₁ E₂) (ImplicitAtlas.sumElimRep ρ₁ ρ₂)
@@ -168,13 +180,15 @@ variable (𝒜₁ : ImplicitAtlasWithBoundary Γ₁ E₁ ρ₁ T₁ act₁ X₁ 
 theorem toCore_prod : (𝒜₁.prod 𝒜₂).toCore = 𝒜₁.toCore.prod 𝒜₂.toCore :=
   (rfl)
 
-/-- The boundary of a thickening of the product is `∂X₁_(I₁) × X₂_(I₂) ∪ X₁_(I₁) × ∂X₂_(I₂)`. -/
+/-- The boundary of a thickening of the product is
+$`\partial{X_1}_{I_1} \times {X_2}_{I_2} \cup {X_1}_{I_1} \times \partial{X_2}_{I_2}`. -/
 @[simp]
 theorem boundary_prod (I : Finset (A₁ ⊕ A₂)) :
     (𝒜₁.prod 𝒜₂).boundary I = 𝒜₁.boundary I.toLeft ×ˢ univ ∪ univ ×ˢ 𝒜₂.boundary I.toRight :=
   (rfl)
 
-/-- The footprint map `ψ_IJ` of the product is `ψ₁_(I₁J₁) × ψ₂_(I₂J₂)`. -/
+/-- The footprint map $`\psi_{IJ}` of the product is $`{\psi_1}_{I_1J_1} \times {\psi_2}_{I_2J_2}`.
+-/
 @[simp]
 theorem footprintMap_prod {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (x : kuranishiZeroSet (𝒜₁.prod 𝒜₂).kuranishi I J) :

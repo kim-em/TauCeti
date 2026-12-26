@@ -8,22 +8,25 @@ module
 public import TauCeti.Topology.ContinuousMap.ApplyProdMk
 public import TauCeti.Topology.Homotopy.Lifting.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifting from zero-set strong deformation retracts
 
-Let `A ⊆ Y` be the zero set of a continuous `u : Y → I` and a strong deformation retract of `Y`.
-A map with homotopy lifting for `Y` has the right lifting property against the inclusion `A → Y`:
-a compatible lift on `A` extends to `Y`, with its prescribed values retained exactly.
+Let $`A \subseteq Y` be the zero set of a continuous $`u : Y \to I` and a strong deformation retract
+of $`Y`. A map with homotopy lifting for $`Y` has the right lifting property against the inclusion
+$`A \to Y`: a compatible lift on $`A` extends to $`Y`, with its prescribed values retained exactly.
 
-Writing `h` for the deformation, the homotopy `(t, y) ↦ h (1 - min 1 (t / u y), y)` runs from
-the retraction to `y` by time `u y`. Its continuity at `A` follows from the compactness argument
-`ContinuousMap.continuous_apply_prodMk_of_fixed`. Evaluating an ordinary homotopy lift at time
-`u y` gives the extension. No regular lifting function or separation hypothesis is needed.
+Writing $`h` for the deformation, the homotopy $`(t, y) \mapsto h (1 - \min 1 (t / u y), y)` runs
+from the retraction to $`y` by time $`u(y)`. Its continuity at $`A` follows from the compactness
+argument {name}`ContinuousMap.continuous_apply_prodMk_of_fixed`. Evaluating an ordinary homotopy
+lift at time $`u(y)` gives the extension. No regular lifting function or separation hypothesis is
+needed.
 
 ## References
 
-* A. Strøm, *Note on cofibrations II*, Math. Scand. 22 (1968), 130–142.
-* J. P. May, *A Concise Course in Algebraic Topology*, Chapters 6 and 7.
+* A. Strøm, _Note on cofibrations II_, Math. Scand. 22 (1968), 130–142.
+* J. P. May, _A Concise Course in Algebraic Topology_, Chapters 6 and 7.
 -/
 
 public section
@@ -36,11 +39,11 @@ namespace TauCeti
 
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
 
-/-- **Fixed-data relative lifting.** Let `A ⊆ Y` be the zero set of a continuous `u : Y → I` and
-a strong deformation retract of `Y`, with retraction `r`. Then a map `p` with homotopy lifting
-for `Y` lifts every commutative square from the inclusion `A → Y` to `p`: given `f : A → E` and
-`g : Y → B` with
-`p ∘ f = g` on `A`, there is a lift `ℓ : Y → E` of `g` restricting to `f` on `A`. -/
+/-- *Fixed-data relative lifting.* Let $`A \subseteq Y` be the zero set of a continuous
+$`u : Y \to I` and a strong deformation retract of {lean}`Y`, with retraction {lean}`r`. Then a map
+{lean}`p` with homotopy lifting for {lean}`Y` lifts every commutative square from the inclusion
+$`A \to Y` to {lean}`p`: given $`f : A \to E` and $`g : Y \to B` with $`p \circ f = g` on {lean}`A`,
+there is a lift $`\mathcal{l} : Y \to E` of {lean}`g` restricting to {lean}`f` on {lean}`A`. -/
 theorem HasHomotopyLiftingProperty.zeroSetSDR_liftingInclusion {Y : Type w}
     [TopologicalSpace Y] (hp : HasHomotopyLiftingProperty p Y) {A : Set Y}
     (u : C(Y, I)) (hu : ∀ y, u y = 0 ↔ y ∈ A) (r : C(Y, A))

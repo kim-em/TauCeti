@@ -11,20 +11,28 @@ public import TauCeti.Topology.VectorBundle.HomotopyInvariance
 public import Mathlib.CategoryTheory.IsomorphismClasses
 import TauCeti.LinearAlgebra.Finsupp.LMapDomain
 import TauCeti.Topology.Category.TopCat.Limits.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal vector bundle classification over paracompact bases
 
-Over `RCLike 𝕜`, homotopy classes of maps `C(X, infiniteGrassmannian 𝕜 k)` from a paracompact `R₁`
-space `X` classify rank-`k` `𝕜`-vector bundles over `X` up to isomorphism via pullback of
-`Tautological 𝕜 k` (`homotopic_iff_exists_continuousLinearEquiv_pullback`, `tautologicalCore`,
-`classificationEquiv`). Ambient-endomorphism homotopies and homotopy uniqueness of classifying maps
-(`homotopic_id_mapContinuousMap`, `homotopic_classifyContinuousMap`) hold over any nontrivially
-normed `ℝ`-algebra field.
+Over {forward_lean}`RCLike 𝕜`, homotopy classes of maps
+$`C(X, \operatorname{infiniteGrassmannian}(\mathbb{k}, k))` from a paracompact $`R_1` space $`X`
+classify rank-$`k` $`\mathbb{k}`-vector bundles over $`X` up to isomorphism via pullback of
+$`\operatorname{Tautological}(\mathbb{k}, k)`
+({forward (full := TauCeti.infiniteGrassmannian.homotopic_iff_exists_continuousLinearEquiv_pullback)}`homotopic_iff_exists_continuousLinearEquiv_pullback`,
+{forward (full := TauCeti.infiniteGrassmannian.tautologicalCore)}`tautologicalCore`,
+{forward (full := TauCeti.infiniteGrassmannian.classificationEquiv)}`classificationEquiv`).
+Ambient-endomorphism homotopies and homotopy uniqueness of classifying maps
+({forward (full := TauCeti.infiniteGrassmannian.homotopic_id_mapContinuousMap)}`homotopic_id_mapContinuousMap`,
+{forward (full := TauCeti.IsClassifyingCoordinates.homotopic_classifyContinuousMap)}`homotopic_classifyContinuousMap`)
+hold over any nontrivially normed $`\mathbb{R}`-algebra field.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §5; A. Hatcher, *Vector Bundles*, §1.2.
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §5; A. Hatcher, _Vector Bundles_, §1.2.
 -/
 
 public noncomputable section
@@ -155,9 +163,9 @@ private theorem homotopic_id_of_stage_isClassifyingCoordinates
         strictMono_odd.injective strictMono_odd.id_le) (.refl f)).symm)
 end Normed
 
-/-- Over `[NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]`, any injective linear endomorphism
-`φ : (ℕ →₀ 𝕜) →ₗ[𝕜] (ℕ →₀ 𝕜)` induces a self-map of `infiniteGrassmannian 𝕜 k` homotopic to the
-identity. -/
+/-- Over {lean}`NontriviallyNormedField 𝕜` with {lean}`NormedAlgebra ℝ 𝕜`, any injective linear
+endomorphism {lean}`φ : (ℕ →₀ 𝕜) →ₗ[𝕜] (ℕ →₀ 𝕜)` induces a self-map of
+{lean}`infiniteGrassmannian 𝕜 k` homotopic to the identity. -/
 theorem homotopic_id_mapContinuousMap
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] {k : ℕ}
     (φ : (ℕ →₀ 𝕜) →ₗ[𝕜] (ℕ →₀ 𝕜)) (hφ : Injective φ) :
@@ -168,8 +176,8 @@ theorem homotopic_id_mapContinuousMap
       (FiberBundle.continuous_proj (Fin k → 𝕜) _) φ hφ)
     fun W ↦ hφ.comp (Tautological.subtype_injective W)
 
-/-- Over `[NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]`, any two families of classifying
-coordinates on the same vector bundle `E` induce homotopic classifying maps. -/
+/-- Over {lean}`NontriviallyNormedField 𝕜` with {lean}`NormedAlgebra ℝ 𝕜`, any two families of
+classifying coordinates on the same vector bundle {lean}`E` induce homotopic classifying maps. -/
 theorem _root_.TauCeti.IsClassifyingCoordinates.homotopic_classifyContinuousMap
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] {X : Type*} [TopologicalSpace X]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
@@ -197,8 +205,8 @@ theorem _root_.TauCeti.IsClassifyingCoordinates.homotopic_classifyContinuousMap
     (hmid.trans (ContinuousMap.Homotopic.comp
       (homotopic_id_mapContinuousMap (k := k) φ₁ hφ₁) (.refl _)).symm)
 
-/-- Over `[NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]`, classifying coordinates on
-`Tautological 𝕜 k` induce a classifying map homotopic to `id`. -/
+/-- Over {lean}`NontriviallyNormedField 𝕜` with {lean}`NormedAlgebra ℝ 𝕜`, classifying coordinates
+on {lean}`Tautological 𝕜 k` induce a classifying map homotopic to {name}`id`. -/
 theorem homotopic_id_classifyContinuousMap_tautological
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] {k : ℕ}
     {j : ∀ W, Tautological 𝕜 k W →ₗ[𝕜] (ℕ →₀ 𝕜)}
@@ -208,8 +216,8 @@ theorem homotopic_id_classifyContinuousMap_tautological
   homotopic_id_of_stage_isClassifyingCoordinates j (fun _ ↦ by simp)
     (fun n ↦ hj.pullback (toInfiniteContinuousMap (𝕜 := 𝕜) (k := k) (n := n))) hj.injective
 
-/-- Over `RCLike 𝕜`, if the pullbacks of `Tautological 𝕜 k` along `f₀, f₁` admit a continuous
-fibrewise linear equivalence, then `f₀` and `f₁` are homotopic. -/
+/-- Over {lean}`RCLike 𝕜`, if the pullbacks of {lean}`Tautological 𝕜 k` along $`f_0, f_1` admit a
+continuous fibrewise linear equivalence, then {lean}`f₀` and {lean}`f₁` are homotopic. -/
 theorem homotopic_of_continuousLinearEquiv_pullback
     {𝕜 : Type*} [RCLike 𝕜] {X : Type*} [TopologicalSpace X] {k : ℕ}
     {f₀ f₁ : C(X, infiniteGrassmannian 𝕜 k)}
@@ -235,8 +243,8 @@ theorem homotopic_of_continuousLinearEquiv_pullback
   exact (ContinuousMap.Homotopic.comp hc (.refl f₀)).trans
     (hmid.trans (ContinuousMap.Homotopic.comp hc (.refl f₁)).symm)
 
-/-- Over `RCLike 𝕜` and paracompact `R₁` `X`, `f₀, f₁` are homotopic iff their pullbacks of
-`Tautological 𝕜 k` are continuously fibrewise linearly equivalent. -/
+/-- Over {lean}`RCLike 𝕜` and paracompact $`R_1` {lean}`X`, $`f_0, f_1` are homotopic iff their
+pullbacks of {lean}`Tautological 𝕜 k` are continuously fibrewise linearly equivalent. -/
 theorem homotopic_iff_exists_continuousLinearEquiv_pullback
     {𝕜 : Type*} [RCLike 𝕜] {X : Type*} [TopologicalSpace X] [ParacompactSpace X] [R1Space X]
     {k : ℕ} {f₀ f₁ : C(X, infiniteGrassmannian 𝕜 k)} :
@@ -255,11 +263,13 @@ open FiniteRankBundleCore (ofBundle ofBundleIso pullback_ofBundle pullbackOfBund
 section CoreComparisons
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {X : Type*} [TopologicalSpace X]
 variable (𝕜) in
-/-- `Tautological 𝕜 k` as an object of `FiniteRankBundleCore 𝕜 (infiniteGrassmannian 𝕜 k)`. -/
+/-- {lean}`Tautological 𝕜 k` as an object of
+{lean}`FiniteRankBundleCore 𝕜 (infiniteGrassmannian 𝕜 k)`. -/
 abbrev tautologicalCore (k : ℕ) : FiniteRankBundleCore 𝕜 (infiniteGrassmannian 𝕜 k) :=
   ofBundle 𝕜 k (Tautological 𝕜 k)
 
-/-- Continuous fibrewise linear equivalences of `Tautological` pullbacks yield core isomorphisms. -/
+/-- Continuous fibrewise linear equivalences of {name}`Tautological` pullbacks yield core
+isomorphisms. -/
 theorem nonempty_pullback_iso_of_continuousLinearEquiv_pullback [CompleteSpace 𝕜] {k : ℕ}
     {f₀ f₁ : C(X, infiniteGrassmannian 𝕜 k)}
     (Φ : ∀ x, Tautological 𝕜 k (f₀ x) ≃L[𝕜] Tautological 𝕜 k (f₁ x))
@@ -271,7 +281,8 @@ theorem nonempty_pullback_iso_of_continuousLinearEquiv_pullback [CompleteSpace �
   exact ⟨ofBundleIso (E₀ := (f₀ : _ → _) *ᵖ (Tautological 𝕜 k))
     (E₁ := (f₁ : _ → _) *ᵖ (Tautological 𝕜 k)) Φ hΦ⟩
 
-/-- Core isomorphisms of `tautologicalCore` pullbacks yield continuous fibrewise equivalences. -/
+/-- Core isomorphisms of {name}`tautologicalCore` pullbacks yield continuous fibrewise equivalences.
+-/
 theorem exists_continuousLinearEquiv_pullback_of_pullback_iso {k : ℕ}
     {f₀ f₁ : C(X, infiniteGrassmannian 𝕜 k)}
     (α : (tautologicalCore 𝕜 k).pullback f₀ ≅ (tautologicalCore 𝕜 k).pullback f₁) :
@@ -287,7 +298,9 @@ section OfClassifying
 variable [CompleteSpace 𝕜] {k : ℕ} {A : FiniteRankBundleCore 𝕜 X} (hA : A.rank = k)
   {j : ∀ x, A.core.Fiber x →ₗ[𝕜] (ℕ →₀ 𝕜)}
   (hj : IsClassifyingCoordinates 𝕜 (Fin A.rank → 𝕜) A.core.Fiber j)
-/-- Classifying coordinates on `A` identify `(tautologicalCore 𝕜 k).pullback` with `A`. -/
+/-- Classifying coordinates on {lean}`A` identify the pullback of {name}`tautologicalCore`
+$`\mathbb{k}`, $`k` with {lean}`A`.
+-/
 def tautologicalPullbackIsoOfClassifyingCoordinates :
     (tautologicalCore 𝕜 k).pullback
       (hj.classifyContinuousMap ((Module.finrank_fin_fun 𝕜).trans hA)) ≅ A :=
@@ -318,8 +331,8 @@ def tautologicalPullbackIsoOfClassifyingCoordinates :
       ContinuousLinearEquiv.symm_trans_apply _ _ v
 end OfClassifying
 
-/-- Over a paracompact normal base, every rank-`k` core is isomorphic to a `tautologicalCore`
-pullback. -/
+/-- Over a paracompact normal base, every rank-{lean}`k` core is isomorphic to a
+{name}`tautologicalCore` pullback. -/
 theorem exists_pullback_tautologicalCore_iso [CompleteSpace 𝕜] [NormedAlgebra ℝ 𝕜]
     [ParacompactSpace X] [NormalSpace X] {k : ℕ} (A : FiniteRankBundleCore 𝕜 X) (hA : A.rank = k) :
     ∃ f : C(X, infiniteGrassmannian 𝕜 k), Nonempty ((tautologicalCore 𝕜 k).pullback f ≅ A) :=
@@ -358,8 +371,9 @@ private theorem continuous_toInfiniteTautologicalEquiv (k n : ℕ) :
         p.proj (toInfiniteTautologicalEquiv p.proj p.snd) :=
   (toInfiniteTautologicalHomeomorph 𝕜 k n).continuous.congr toInfiniteTautologicalHomeomorph_apply
 
-/-- Over `RCLike 𝕜`, pulling back `tautologicalCore 𝕜 k` along `toInfiniteContinuousMap` is
-isomorphic to `ofBundle 𝕜 k (finiteGrassmannian.Tautological 𝕜 k n)`. -/
+/-- Over {lean}`RCLike 𝕜`, pulling back {lean}`tautologicalCore 𝕜 k` along
+{name}`toInfiniteContinuousMap` is isomorphic to
+{lean}`ofBundle 𝕜 k (finiteGrassmannian.Tautological 𝕜 k n)`. -/
 def _root_.TauCeti.finiteGrassmannian.pullbackTautologicalCoreIso (k n : ℕ) :
     (tautologicalCore 𝕜 k).pullback (toInfiniteContinuousMap (𝕜 := 𝕜) (k := k) (n := n)) ≅
       ofBundle 𝕜 k (finiteGrassmannian.Tautological 𝕜 k n) :=
@@ -407,8 +421,8 @@ def _root_.TauCeti.finiteGrassmannian.pullbackTautologicalCoreIso (k n : ℕ) :
 
 section Paracompact
 variable [ParacompactSpace X] [R1Space X]
-/-- Over `RCLike 𝕜` and paracompact `R₁` `X`, `f₀, f₁` are homotopic iff their pulled-back
-`tautologicalCore`s are isomorphic. -/
+/-- Over {lean}`RCLike 𝕜` and paracompact $`R_1` {lean}`X`, $`f_0, f_1` are homotopic iff their
+pulled-back {name}`tautologicalCore`s are isomorphic. -/
 theorem homotopic_iff_nonempty_pullback_iso {k : ℕ} {f₀ f₁ : C(X, infiniteGrassmannian 𝕜 k)} :
     f₀.Homotopic f₁ ↔
       Nonempty ((tautologicalCore 𝕜 k).pullback f₀ ≅ (tautologicalCore 𝕜 k).pullback f₁) :=
@@ -416,8 +430,9 @@ theorem homotopic_iff_nonempty_pullback_iso {k : ℕ} {f₀ f₁ : C(X, infinite
     ⟨fun ⟨Φ, hΦ⟩ ↦ nonempty_pullback_iso_of_continuousLinearEquiv_pullback Φ hΦ,
      fun ⟨α⟩ ↦ exists_continuousLinearEquiv_pullback_of_pullback_iso α⟩
 variable (𝕜 X) in
-/-- **Universal vector bundle classification (`BO(k)` / `BU(k)`):** bijection from homotopy classes
-`[X, infiniteGrassmannian 𝕜 k]` to rank-`k` core isomorphism classes over paracompact `R₁` `X`. -/
+/-- *Universal vector bundle classification ($`BO(k)` / $`BU(k)`):* bijection from homotopy classes
+$`[X, \operatorname{infiniteGrassmannian}(\mathbb{k}, k)]` to rank-{lean}`k` core isomorphism
+classes over paracompact $`R_1` {lean}`X`. -/
 def classificationEquiv (k : ℕ) :
     Quotient ⟨ContinuousMap.Homotopic (X := X) (Y := infiniteGrassmannian 𝕜 k),
         ContinuousMap.Homotopic.equivalence⟩ ≃
@@ -434,7 +449,8 @@ def classificationEquiv (k : ℕ) :
 @[simp] theorem classificationEquiv_mk (k : ℕ) (f : C(X, infiniteGrassmannian 𝕜 k)) :
     classificationEquiv 𝕜 X k (Quotient.mk _ f) =
       Quotient.mk _ ⟨(tautologicalCore 𝕜 k).pullback f, rfl⟩ := (rfl)
-/-- `(classificationEquiv 𝕜 X k).symm` sends `[A]` to `[hj.classifyContinuousMap ...]`. -/
+/-- {lean}`(classificationEquiv 𝕜 X k).symm` sends $`[A]` to the homotopy class of the classifying
+map of {lean}`hj`. -/
 theorem classificationEquiv_symm_mk_of_isClassifyingCoordinates
     {k : ℕ} (A : {A : FiniteRankBundleCore 𝕜 X // A.rank = k})
     {j : ∀ x, A.val.core.Fiber x →ₗ[𝕜] (ℕ →₀ 𝕜)}
@@ -444,35 +460,40 @@ theorem classificationEquiv_symm_mk_of_isClassifyingCoordinates
   (classificationEquiv 𝕜 X k).injective <| by
     rw [Equiv.apply_symm_apply, classificationEquiv_mk]
     exact Quotient.sound ⟨(tautologicalPullbackIsoOfClassifyingCoordinates A.property hj).symm⟩
-/-- Any constant map into `infiniteGrassmannian 𝕜 k` classifies `FiniteRankBundleCore.trivial`. -/
+/-- Any constant map into {lean}`infiniteGrassmannian 𝕜 k` classifies
+{name}`FiniteRankBundleCore.trivial`. -/
 theorem classificationEquiv_const (k : ℕ) (W : infiniteGrassmannian 𝕜 k) :
     classificationEquiv 𝕜 X k (Quotient.mk _ (ContinuousMap.const X W)) =
       Quotient.mk _ ⟨FiniteRankBundleCore.trivial 𝕜 X k, rfl⟩ :=
   congrArg (Quotient.mk _) (Subtype.ext ((tautologicalCore 𝕜 k).pullback_const W))
-/-- `(classificationEquiv 𝕜 X k).symm` sends `trivial 𝕜 X k` to `[const X (basepoint 𝕜 k)]`. -/
+/-- {lean}`(classificationEquiv 𝕜 X k).symm` sends {lean}`FiniteRankBundleCore.trivial 𝕜 X k` to
+{lean}`[const X (basepoint 𝕜 k)]`. -/
 @[simp] theorem classificationEquiv_symm_trivial (k : ℕ) :
     (classificationEquiv 𝕜 X k).symm (Quotient.mk _ ⟨FiniteRankBundleCore.trivial 𝕜 X k, rfl⟩) =
       Quotient.mk _ (ContinuousMap.const X (basepoint 𝕜 k)) :=
   (classificationEquiv 𝕜 X k).injective <| by rw [Equiv.apply_symm_apply, classificationEquiv_const]
 end Paracompact
-/-- The identity map of `infiniteGrassmannian 𝕜 k` classifies `tautologicalCore 𝕜 k`. -/
+/-- The identity map of {lean}`infiniteGrassmannian 𝕜 k` classifies {lean}`tautologicalCore 𝕜 k`. -/
 theorem classificationEquiv_id (k : ℕ) :
     classificationEquiv 𝕜 (infiniteGrassmannian 𝕜 k) k (Quotient.mk _ (ContinuousMap.id _)) =
       Quotient.mk _ ⟨tautologicalCore 𝕜 k, rfl⟩ :=
   congrArg (Quotient.mk _) (Subtype.ext (tautologicalCore 𝕜 k).pullback_id)
-/-- `(classificationEquiv _ _ k).symm` sends `tautologicalCore 𝕜 k` to `[id]`. -/
+/-- the inverse ({name}`Equiv.symm`) of {name}`classificationEquiv` at rank {lean}`k` sends
+{lean}`tautologicalCore 𝕜 k` to $`[\operatorname{id}]`.
+-/
 @[simp] theorem classificationEquiv_symm_tautologicalCore (k : ℕ) :
     (classificationEquiv 𝕜 (infiniteGrassmannian 𝕜 k) k).symm
       (Quotient.mk _ ⟨tautologicalCore 𝕜 k, rfl⟩) = Quotient.mk _ (ContinuousMap.id _) :=
   (classificationEquiv 𝕜 (infiniteGrassmannian 𝕜 k) k).injective <| by
     rw [Equiv.apply_symm_apply, classificationEquiv_id]
-/-- `finiteGrassmannian.toInfiniteContinuousMap` classifies `finiteGrassmannian.Tautological`. -/
+/-- {name}`finiteGrassmannian.toInfiniteContinuousMap` classifies
+{name}`finiteGrassmannian.Tautological`. -/
 theorem classificationEquiv_toInfiniteContinuousMap (k n : ℕ) :
     classificationEquiv 𝕜 (finiteGrassmannian 𝕜 k n) k (Quotient.mk _ toInfiniteContinuousMap) =
       Quotient.mk _ ⟨ofBundle 𝕜 k (finiteGrassmannian.Tautological 𝕜 k n), rfl⟩ :=
   Quotient.sound ⟨finiteGrassmannian.pullbackTautologicalCoreIso k n⟩
-/-- `(classificationEquiv _ _ k).symm` sends `finiteGrassmannian.Tautological` to
-`[toInfiniteContinuousMap]`. -/
+/-- the inverse ({name}`Equiv.symm`) of {name}`classificationEquiv` at rank {lean}`k` sends
+{name}`finiteGrassmannian.Tautological` to the homotopy class of {name}`toInfiniteContinuousMap`. -/
 @[simp] theorem classificationEquiv_symm_finiteTautological (k n : ℕ) :
     (classificationEquiv 𝕜 (finiteGrassmannian 𝕜 k n) k).symm
       (Quotient.mk _ ⟨ofBundle 𝕜 k (finiteGrassmannian.Tautological 𝕜 k n), rfl⟩) =
@@ -482,13 +503,14 @@ theorem classificationEquiv_toInfiniteContinuousMap (k n : ℕ) :
 section Naturality
 variable {X' : Type*} [TopologicalSpace X'] [ParacompactSpace X] [R1Space X]
   [ParacompactSpace X'] [R1Space X'] (g : C(X', X)) (k : ℕ)
-/-- Naturality of `classificationEquiv` under pullback along `g : C(X', X)`. -/
+/-- Naturality of {name}`classificationEquiv` under pullback along $`g : C(X', X)`. -/
 theorem classificationEquiv_comp (f : C(X, infiniteGrassmannian 𝕜 k)) :
     classificationEquiv 𝕜 X' k (Quotient.mk _ (f.comp g)) =
       pullbackRankClass g k (classificationEquiv 𝕜 X k (Quotient.mk _ f)) := by
   rw [classificationEquiv_mk, classificationEquiv_mk, pullbackRankClass_mk]
   exact congrArg (Quotient.mk _) (Subtype.ext ((tautologicalCore 𝕜 k).pullback_comp g f).symm)
-/-- Naturality of `(classificationEquiv 𝕜 X k).symm` under `pullbackRankClass g k`. -/
+/-- Naturality of {lean}`(classificationEquiv 𝕜 X k).symm` under
+$`\operatorname{pullbackRankClass}(g, k)`. -/
 theorem classificationEquiv_symm_pullbackRankClass
     (c : FiniteRankBundleCore.RankClass 𝕜 X k) :
     (classificationEquiv 𝕜 X' k).symm (pullbackRankClass g k c) =

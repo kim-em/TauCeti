@@ -10,18 +10,21 @@ public import TauCeti.Topology.Grassmannian.Basic
 import Mathlib.RingTheory.AlgebraTower
 import TauCeti.LinearAlgebra.Complex.Finrank
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realification of finite Grassmannians
 
-Forgetting complex scalars sends a complex `r`-plane in `ℂ^N` to a real `2r`-plane in
-`ℝ^(2N)`. We use `TauCeti.complexPiEquivRealPi` to place the real and imaginary parts of
-each coordinate next to one another. On frames the map likewise replaces each vector `v`
-by the consecutive pair `v, I • v`, using `TauCeti.complexToRealFamily`.
+Forgetting complex scalars sends a complex $`r`-plane in $`\mathbb{C}^N` to a real $`2r`-plane in
+$`\mathbb{R}^{2N}`. We use {name}`TauCeti.complexPiEquivRealPi` to place the real and imaginary
+parts of each coordinate next to one another. On frames the map likewise replaces each vector $`v`
+by the consecutive pair $`v, I \cdot v`, using {name}`TauCeti.complexToRealFamily`.
 
 The frame map descends along the frame-span quotients as in
-`TauCeti.finiteGrassmannian.continuous_map`. Its image consists of the real planes
-preserved by multiplication by `I` in complex coordinates.
+{name (scope := "TauCeti.Topology.Grassmannian.Map")}`TauCeti.finiteGrassmannian.continuous_map`.
+Its image consists of the real planes preserved by multiplication by $`I` in complex coordinates.
 -/
 
 public section
@@ -70,7 +73,7 @@ noncomputable def realify (V : finiteGrassmannian ℂ r N) :
     rw [LinearEquiv.finrank_map_eq, V.val.finrank_restrictScalars_real, V.property]⟩
 
 /-- The realified plane is the coordinate image of the restriction of scalars.
-Use `mem_realify` to simplify membership. -/
+Use {forward}`mem_realify` to simplify membership. -/
 theorem coe_realify (V : finiteGrassmannian ℂ r N) :
     V.realify.val =
       (V.val.restrictScalars ℝ).map (complexPiEquivRealPi N).toLinearEquiv.toLinearMap :=
@@ -107,7 +110,7 @@ theorem realify_injective : Function.Injective (realify : finiteGrassmannian ℂ
   simpa only [coe_realify] using congrArg Subtype.val h
 
 /-- A real plane comes from a complex plane exactly when it is closed under multiplication
-by `I` in complex coordinates. -/
+by $`I` in complex coordinates. -/
 theorem mem_range_realify (W : finiteGrassmannian ℝ (2 * r) (2 * N)) :
     W ∈ range (realify : finiteGrassmannian ℂ r N → _) ↔
       ∀ z, complexPiEquivRealPi N z ∈ W.val → complexPiEquivRealPi N (Complex.I • z) ∈ W.val := by

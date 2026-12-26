@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.GenLoop.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphisms of spaces of generalized loops
 
-Mathlib's bijection `genLoopEquivOfUnique` between the generalized loops indexed by a singleton and
-the loop space `Ω X x` is continuous both ways for the compact-open topologies. A homeomorphism
-`e : X ≃ₜ Y` with `e x = y` also induces, by postcomposition, a homeomorphism of the spaces of
-generalized loops `Ω^ N X x ≃ₜ Ω^ N Y y`.
+Mathlib's bijection {name}`genLoopEquivOfUnique` between the generalized loops indexed by a
+singleton and the loop space $`\Omega X x` is continuous both ways for the compact-open topologies.
+A homeomorphism $`e : X \simeq_t Y` with $`e(x) = y` also induces, by postcomposition, a
+homeomorphism of the spaces of generalized loops $`\Omega^{N} X x \simeq_t \Omega^{N} Y y`.
 
 ## Main declarations
 
-* `GenLoop.genLoopEquivOfUnique_apply`, `GenLoop.genLoopEquivOfUnique_symm_apply`: evaluation of
-  Mathlib's bijection `genLoopEquivOfUnique` and its inverse.
-* `GenLoop.homeomorphOfUnique`: `Ω^ N X x ≃ₜ Ω X x` for `N` a singleton.
-* `Homeomorph.genLoopHomeomorph`: `Ω^ N X x ≃ₜ Ω^ N Y y` from `e : X ≃ₜ Y` with `e x = y`.
+* {forward}`GenLoop.genLoopEquivOfUnique_apply`, {forward}`GenLoop.genLoopEquivOfUnique_symm_apply`:
+  evaluation of Mathlib's bijection {name}`genLoopEquivOfUnique` and its inverse.
+* {forward}`GenLoop.homeomorphOfUnique`: $`\Omega^{N} X x \simeq_t \Omega X x` for $`N` a singleton.
+* {forward}`Homeomorph.genLoopHomeomorph`: $`\Omega^{N} X x \simeq_t \Omega^{N} Y y` from
+  $`e : X \simeq_t Y` with $`e(x) = y`.
 -/
 
 public section
@@ -31,21 +35,23 @@ namespace GenLoop
 
 variable {N X : Type*} [TopologicalSpace X] {x : X}
 
-/-- Mathlib's `genLoopEquivOfUnique` reads a one-dimensional generalized loop along the diagonal. -/
+/-- Mathlib's {name}`genLoopEquivOfUnique` reads a one-dimensional generalized loop along the
+diagonal. -/
 @[simp]
 theorem genLoopEquivOfUnique_apply (N : Type*) [Unique N] (p : Ω^ N X x) (t : I) :
     genLoopEquivOfUnique N p t = p fun _ => t :=
   (rfl)
 
-/-- The inverse of Mathlib's `genLoopEquivOfUnique` evaluates a loop at the only coordinate of a
-cube. -/
+/-- The inverse of Mathlib's {name}`genLoopEquivOfUnique` evaluates a loop at the only coordinate of
+a cube. -/
 @[simp]
 theorem genLoopEquivOfUnique_symm_apply (N : Type*) [Unique N] (γ : Ω X x) (t : I^N) :
     (genLoopEquivOfUnique N).symm γ t = γ (t default) :=
   (rfl)
 
-/-- Mathlib's bijection `genLoopEquivOfUnique` between the one-dimensional generalized loops at
-`x` and the loop space `Ω X x`, upgraded to a homeomorphism for the compact-open topologies. -/
+/-- Mathlib's bijection {name}`genLoopEquivOfUnique` between the one-dimensional generalized loops
+at {lean}`x` and the loop space {lean}`Ω X x`, upgraded to a homeomorphism for the compact-open
+topologies. -/
 def homeomorphOfUnique (N : Type*) [Unique N] : Ω^ N X x ≃ₜ Ω X x where
   toEquiv := genLoopEquivOfUnique N
   continuous_toFun := Path.continuous_uncurry_iff.1 <|
@@ -65,7 +71,7 @@ theorem homeomorphOfUnique_symm_apply (N : Type*) [Unique N] (γ : Ω X x) (t : 
     (homeomorphOfUnique N).symm γ t = γ (t default) :=
   by rw [homeomorphOfUnique.eq_1]; rfl
 
-/-- The homeomorphism of `GenLoop.homeomorphOfUnique` is based: it carries the constant
+/-- The homeomorphism of {name}`GenLoop.homeomorphOfUnique` is based: it carries the constant
 generalized loop to the constant path. -/
 @[simp]
 theorem homeomorphOfUnique_const (N : Type*) [Unique N] :
@@ -76,8 +82,8 @@ section Map
 
 variable {Y : Type*} [TopologicalSpace Y] {y : Y}
 
-/-- A homeomorphism `e : X ≃ₜ Y` with `e x = y` induces, by postcomposition, a homeomorphism of
-the spaces of generalized loops `Ω^ N X x ≃ₜ Ω^ N Y y`. -/
+/-- A homeomorphism {lean}`e : X ≃ₜ Y` with {lean}`e x = y` induces, by postcomposition, a
+homeomorphism of the spaces of generalized loops {lean}`Ω^ N X x ≃ₜ Ω^ N Y y`. -/
 def _root_.Homeomorph.genLoopHomeomorph (e : X ≃ₜ Y) (h : e x = y) : Ω^ N X x ≃ₜ Ω^ N Y y where
   toFun := map ⟨e, e.continuous⟩ h
   invFun := map ⟨e.symm, e.symm.continuous⟩ (e.symm_apply_eq.mpr h.symm)
@@ -88,7 +94,8 @@ def _root_.Homeomorph.genLoopHomeomorph (e : X ≃ₜ Y) (h : e x = y) : Ω^ N X
   continuous_toFun := continuous_map _ h
   continuous_invFun := continuous_map _ _
 
-/-- The inverse of `Homeomorph.genLoopHomeomorph e` is `Homeomorph.genLoopHomeomorph e.symm`. -/
+/-- The inverse of {lean}`Homeomorph.genLoopHomeomorph e` is
+{lean}`Homeomorph.genLoopHomeomorph e.symm`. -/
 theorem _root_.Homeomorph.genLoopHomeomorph_symm (e : X ≃ₜ Y) (h : e x = y) :
     (Homeomorph.genLoopHomeomorph e h : Ω^ N X x ≃ₜ Ω^ N Y y).symm =
       Homeomorph.genLoopHomeomorph e.symm (e.symm_apply_eq.mpr h.symm) := by
@@ -100,15 +107,15 @@ theorem _root_.Homeomorph.genLoopHomeomorph_apply (e : X ≃ₜ Y) (h : e x = y)
     Homeomorph.genLoopHomeomorph e h p t = e (p t) :=
   map_apply ⟨e, e.continuous⟩ h p t
 
-/-- The homeomorphism `Homeomorph.genLoopHomeomorph e` is based: it carries the constant
+/-- The homeomorphism {lean}`Homeomorph.genLoopHomeomorph e` is based: it carries the constant
 generalized loop to the constant generalized loop. -/
 @[simp]
 theorem _root_.Homeomorph.genLoopHomeomorph_const (e : X ≃ₜ Y) (h : e x = y) :
     Homeomorph.genLoopHomeomorph e h (_root_.GenLoop.const : Ω^ N X x) = _root_.GenLoop.const :=
   map_const ⟨e, e.continuous⟩ h
 
-/-- The inverse of `Homeomorph.genLoopHomeomorph e` also carries the constant generalized loop to
-the constant generalized loop. -/
+/-- The inverse of {lean}`Homeomorph.genLoopHomeomorph e` also carries the constant generalized loop
+to the constant generalized loop. -/
 @[simp]
 theorem _root_.Homeomorph.genLoopHomeomorph_symm_const (e : X ≃ₜ Y) (h : e x = y) :
     (Homeomorph.genLoopHomeomorph e h).symm (_root_.GenLoop.const : Ω^ N Y y) =

@@ -8,64 +8,79 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.LinearCombination
 public import TauCeti.Topology.MetricSpace.Ultra.ContinuousMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices of continuous linear maps between model spaces
 
-Let `R` be a seminormed ring and `I`, `J` discrete index types. A continuous linear map
-`u : C₀(J, R) →L[R] C₀(I, R)` between the model spaces of nonarchimedean functional analysis has
-the matrix (only the input index `J` needs to be discrete for the definition)
+Let $`R` be a seminormed ring and $`I`, $`J` discrete index types. A continuous linear map $`u` from
+$`C_0(J, R)` to $`C_0(I, R)` over $`R` between the model spaces of nonarchimedean functional
+analysis has the matrix (only the input index $`J` needs to be discrete for the definition)
 
-`u.matrixCoeff i j = (u (single j 1)) i`,
+$`\operatorname{matrixCoeff}(u)(i, j) = u(\operatorname{single}(j, 1))(i)`,
 
-with the output index first, as for Mathlib's `LinearMap.toMatrix'`: the columns of the matrix are
-the images of the coordinate vectors. This file develops the dictionary between such maps and
+with the output index first, as for Mathlib's {name}`LinearMap.toMatrix'`: the columns of the matrix
+are the images of the coordinate vectors. This file develops the dictionary between such maps and
 their matrices.
 
-* Every column tends to zero along the cofinite filter (`tendsto_matrixCoeff_cofinite`), and over
-  a ring with a multiplicative pseudo-uniformiser every entry is bounded by the operator norm
-  (`norm_matrixCoeff_le`), so convergence in operator norm gives uniform convergence of the
-  entries (`tendstoUniformly_matrixCoeff_of_tendsto`).
-* The value of `u` is given by the convergent matrix action: `(u x) i = ∑ j, A i j * x j` over a
-  commutative ring (`hasSum_matrixCoeff_mul`), and the matrix of a composite is the convergent
-  matrix product (`hasSum_matrixCoeff_comp`).
-* A map is determined by its matrix (`matrixCoeff_injective`). Conversely a matrix with null
-  columns and bounded entries over a complete ultrametric ring is the matrix of the map
-  `Matrix.toZeroAtInftyCLM` (`matrixCoeff_toZeroAtInftyCLM`), which acts by the same convergent
-  sums (`hasSum_toZeroAtInftyCLM_apply`). Over Tate scalars this characterises the matrices of
-  continuous linear maps (`mem_range_matrixCoeff_iff`).
-* Over an ultrametric ring a bound `C` on the entries gives `‖u x‖ ≤ C * ‖x‖`
-  (`norm_apply_le_of_forall_norm_matrixCoeff_le`), so the operator norm is bounded by the supremum
-  of the entries, and over Tate scalars it equals that supremum
-  (`ringOpNorm_eq_iSup_norm_matrixCoeff`), which is Mathlib's operator norm over a nontrivially
-  normed field (`opNorm_eq_iSup_norm_matrixCoeff`).
-* For finite index types the matrix is the usual matrix of the underlying linear map
-  `R ^ J → R ^ I` (`matrixCoeff_eq_toMatrix'`).
-* A matrix over `R` with null columns and bounded entries also acts on the module-valued model
-  space `C₀(J, E)` of a complete ultrametric normed `R`-module `E` with contractive action, by
-  `(A x) i = ∑ j, A i j • x j` (`Matrix.toZeroAtInftySMulCLM`). This is linear over every
-  semiring acting on `E` compatibly with `R`, and a bound `C` on the entries bounds it by `C`
-  (`Matrix.norm_toZeroAtInftySMulCLM_apply_le`). The map `Matrix.toZeroAtInftyCLM`, which
-  multiplies by the entries on the right, is the case of the matrix over the opposite ring `Rᵐᵒᵖ`
-  acting on `R` (`Matrix.toZeroAtInftySMulCLM_map_op`).
+* Every column tends to zero along the cofinite filter
+  ({forward (full := ContinuousLinearMap.tendsto_matrixCoeff_cofinite)}`tendsto_matrixCoeff_cofinite`),
+  and over a ring with a multiplicative pseudo-uniformiser every entry is bounded by the operator
+  norm ({forward (full := ContinuousLinearMap.norm_matrixCoeff_le)}`norm_matrixCoeff_le`), so
+  convergence in operator norm gives uniform convergence of the entries
+  ({forward (full := ContinuousLinearMap.tendstoUniformly_matrixCoeff_of_tendsto)}`tendstoUniformly_matrixCoeff_of_tendsto`).
+* The value of $`u` is given by the convergent matrix action: $`u(x)(i) = \sum_j A(i, j) \, x(j)`
+  over a commutative ring
+  ({forward (full := ContinuousLinearMap.hasSum_matrixCoeff_mul)}`hasSum_matrixCoeff_mul`), and the
+  matrix of a composite is the convergent matrix product
+  ({forward (full := ContinuousLinearMap.hasSum_matrixCoeff_comp)}`hasSum_matrixCoeff_comp`).
+* A map is determined by its matrix
+  ({forward (full := ContinuousLinearMap.matrixCoeff_injective)}`matrixCoeff_injective`). Conversely
+  a matrix with null columns and bounded entries over a complete ultrametric ring is the matrix of
+  the map {forward}`Matrix.toZeroAtInftyCLM`
+  ({forward (full := ContinuousLinearMap.matrixCoeff_toZeroAtInftyCLM)}`matrixCoeff_toZeroAtInftyCLM`),
+  which acts by the same convergent sums
+  ({forward (full := ContinuousLinearMap.hasSum_toZeroAtInftyCLM_apply)}`hasSum_toZeroAtInftyCLM_apply`).
+  Over Tate scalars this characterises the matrices of continuous linear maps
+  ({forward (full := ContinuousLinearMap.mem_range_matrixCoeff_iff)}`mem_range_matrixCoeff_iff`).
+* Over an ultrametric ring a bound $`C` on the entries gives $`\|u(x)\| \le C \|x\|`
+  ({forward (full := ContinuousLinearMap.norm_apply_le_of_forall_norm_matrixCoeff_le)}`norm_apply_le_of_forall_norm_matrixCoeff_le`),
+  so the operator norm is bounded by the supremum of the entries, and over Tate scalars it equals
+  that supremum
+  ({forward (full := ContinuousLinearMap.ringOpNorm_eq_iSup_norm_matrixCoeff)}`ringOpNorm_eq_iSup_norm_matrixCoeff`),
+  which is Mathlib's operator norm over a nontrivially normed field
+  ({forward (full := ContinuousLinearMap.opNorm_eq_iSup_norm_matrixCoeff)}`opNorm_eq_iSup_norm_matrixCoeff`).
+* For finite index types the matrix is the usual matrix of the underlying linear map $`R^J \to R^I`
+  ({forward (full := ContinuousLinearMap.matrixCoeff_eq_toMatrix')}`matrixCoeff_eq_toMatrix'`).
+* A matrix over $`R` with null columns and bounded entries also acts on the module-valued model
+  space $`C_0(J, E)` of a complete ultrametric normed $`R`-module $`E` with contractive action, by
+  $`(A x)(i) = \sum_j A(i, j) \bullet x(j)` ({forward}`Matrix.toZeroAtInftySMulCLM`). This is linear
+  over every semiring acting on $`E` compatibly with $`R`, and a bound $`C` on the entries bounds it
+  by $`C` ({forward}`Matrix.norm_toZeroAtInftySMulCLM_apply_le`). The map
+  {forward}`Matrix.toZeroAtInftyCLM`, which multiplies by the entries on the right, is the case of
+  the matrix over the opposite ring $`R^{mop}` acting on $`R`
+  ({forward}`Matrix.toZeroAtInftySMulCLM_map_op`).
 
-Decay of the rows `i ↦ ⨆ j, ‖A i j‖`, which is uniform in the input index, is a strictly stronger
-condition than decay of each column: over a nonzero norm-one ring, the identity of `C₀(ℕ, R)` has
-null columns, but every row has norm one.
+Decay of the rows $`i \mapsto \sup_j \|A(i, j)\|`, which is uniform in the input index, is a
+strictly stronger condition than decay of each column: over a nonzero norm-one ring, the identity of
+$`C_0(\mathbb{N}, R)` has null columns, but every row has norm one.
 
 ## Main definitions
 
-* `ContinuousLinearMap.matrixCoeff`: the matrix of a continuous linear map between model spaces.
-* `Matrix.toZeroAtInftyCLM`: the continuous linear map defined by a matrix with null columns and
-  bounded entries.
-* `Matrix.toZeroAtInftySMulCLM`: the continuous linear map `C₀(J, E) → C₀(I, E)` defined by such a
-  matrix acting on module-valued null families.
+* {forward}`ContinuousLinearMap.matrixCoeff`: the matrix of a continuous linear map between model
+  spaces.
+* {forward}`Matrix.toZeroAtInftyCLM`: the continuous linear map defined by a matrix with null
+  columns and bounded entries.
+* {forward}`Matrix.toZeroAtInftySMulCLM`: the continuous linear map $`C_0(J, E) \to C_0(I, E)`
+  defined by such a matrix acting on module-valued null families.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
   Publ. Math. IHÉS 12 (1962), 69–85, §§2–3.
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §10.
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §10.
 -/
 
 public section
@@ -84,9 +99,10 @@ section SeminormedRing
 
 variable [SeminormedRing R]
 
-/-- The **matrix** of a continuous linear map `u : C₀(J, R) →L[R] C₀(I, R)` between model spaces:
-its entry in row `i` and column `j` is the `i`-th coordinate of the image of the coordinate vector
-`single j 1`. Rows are indexed by output coordinates. -/
+/-- The *matrix* of a continuous linear map {lean}`u : C₀(J, R) →L[R] C₀(I, R)` between model
+spaces: its entry in row $`i` and column $`j` is the $`i`-th coordinate of the image of the
+coordinate vector {name (full := ZeroAtInftyContinuousMap.single)}`single` at $`j` with value $`1`.
+Rows are indexed by output coordinates. -/
 noncomputable def matrixCoeff (u : C₀(J, R) →L[R] C₀(I, R)) : Matrix I J R :=
   Matrix.of fun i j ↦ u (ZeroAtInftyContinuousMap.single j 1) i
 
@@ -129,14 +145,15 @@ theorem matrixCoeff_id : (ContinuousLinearMap.id R C₀(J, R)).matrixCoeff = 1 :
 theorem matrixCoeff_one : (1 : C₀(J, R) →L[R] C₀(J, R)).matrixCoeff = 1 :=
   matrixCoeff_id
 
-/-- **Null columns**: each column of the matrix of a continuous linear map tends to zero along
+/-- *Null columns*: each column of the matrix of a continuous linear map tends to zero along
 the cofinite filter. -/
 theorem tendsto_matrixCoeff_cofinite [DiscreteTopology I] (u : C₀(J, R) →L[R] C₀(I, R)) (j : J) :
     Tendsto (fun i ↦ u.matrixCoeff i j) cofinite (𝓝 0) :=
   (u (ZeroAtInftyContinuousMap.single j 1)).tendsto_cofinite
 
-/-- **The matrix action**: the `i`-th coordinate of `u x` is the unconditional sum of the
-`x j * u.matrixCoeff i j`. Over a commutative ring this is `hasSum_matrixCoeff_mul`. -/
+/-- *The matrix action*: the {lean}`i`-th coordinate of {lean}`u x` is the unconditional sum of the
+{lean}`fun j ↦ x j * u.matrixCoeff i j`. Over a commutative ring this is
+{forward}`hasSum_matrixCoeff_mul`. -/
 theorem hasSum_mul_matrixCoeff (u : C₀(J, R) →L[R] C₀(I, R)) (x : C₀(J, R)) (i : I) :
     HasSum (fun j ↦ x j * u.matrixCoeff i j) (u x i) := by
   simpa [matrixCoeff_apply] using ((hasSum_smul_single_one x).mapL u).mapL (evalCLM R i)
@@ -172,22 +189,22 @@ theorem matrixCoeff_smul (c : R) (u : C₀(J, R) →L[R] C₀(I, R)) :
     (c • u).matrixCoeff = c • u.matrixCoeff :=
   (rfl)
 
-/-- **The matrix action** over a commutative ring: the `i`-th coordinate of `u x` is the
-unconditional sum `∑ j, u.matrixCoeff i j * x j`. -/
+/-- *The matrix action* over a commutative ring: the {lean}`i`-th coordinate of {lean}`u x` is the
+unconditional sum {lean}`∑' j, u.matrixCoeff i j * x j`. -/
 theorem hasSum_matrixCoeff_mul (u : C₀(J, R) →L[R] C₀(I, R)) (x : C₀(J, R)) (i : I) :
     HasSum (fun j ↦ u.matrixCoeff i j * x j) (u x i) := by
   simpa only [mul_comm] using u.hasSum_mul_matrixCoeff x i
 
-/-- **The matrix of a composite** is the product of the matrices, an unconditionally convergent
+/-- *The matrix of a composite* is the product of the matrices, an unconditionally convergent
 sum over the middle index. -/
 theorem hasSum_matrixCoeff_comp [TopologicalSpace K] [DiscreteTopology K] [DecidableEq K]
     (u : C₀(J, R) →L[R] C₀(I, R)) (v : C₀(K, R) →L[R] C₀(J, R)) (i : I) (k : K) :
     HasSum (fun j ↦ u.matrixCoeff i j * v.matrixCoeff j k) ((u.comp v).matrixCoeff i k) :=
   u.hasSum_matrixCoeff_mul (v (ZeroAtInftyContinuousMap.single k 1)) i
 
-/-- For finite index types, the matrix of `u` is the matrix, in the sense of
-`LinearMap.toMatrix'`, of the linear map `R ^ J → R ^ I` obtained by identifying each model space
-with the space of all families. -/
+/-- For finite index types, the matrix of {lean}`u` is the matrix, in the sense of
+{name}`LinearMap.toMatrix'`, of the linear map $`R^J \to R^I` obtained by identifying each model
+space with the space of all families. -/
 theorem matrixCoeff_eq_toMatrix' [DiscreteTopology I] [Fintype I] [Fintype J]
     (u : C₀(J, R) →L[R] C₀(I, R)) :
     u.matrixCoeff = LinearMap.toMatrix' ((equivFunOnFintype R R).toLinearEquiv.toLinearMap ∘ₗ
@@ -217,8 +234,8 @@ theorem matrixCoeff_inj {u v : C₀(J, R) →L[R] C₀(I, R)} : u.matrixCoeff = 
 
 variable [IsUltrametricDist R]
 
-/-- Over an ultrametric ring, a uniform bound `C` on the entries of the matrix of `u` gives the
-uniform bound `‖u x‖ ≤ C * ‖x‖`. No pseudo-uniformiser is needed. -/
+/-- Over an ultrametric ring, a uniform bound {lean}`C` on the entries of the matrix of {lean}`u`
+gives the uniform bound {lean}`‖u x‖ ≤ C * ‖x‖`. No pseudo-uniformiser is needed. -/
 theorem norm_apply_le_of_forall_norm_matrixCoeff_le (u : C₀(J, R) →L[R] C₀(I, R)) {C : ℝ}
     (hC : 0 ≤ C) (h : ∀ i j, ‖u.matrixCoeff i j‖ ≤ C) (x : C₀(J, R)) : ‖u x‖ ≤ C * ‖x‖ := by
   refine (norm_le (by positivity)).2 fun i ↦ ?_
@@ -228,22 +245,22 @@ theorem norm_apply_le_of_forall_norm_matrixCoeff_le (u : C₀(J, R) →L[R] C₀
   rw [mul_comm C]
   exact mul_le_mul (norm_coe_le_norm x j) (h i j) (norm_nonneg _) (norm_nonneg _)
 
-/-- Over an ultrametric ring, a uniform bound `C` on the entries of the matrix bounds the operator
-norm. -/
+/-- Over an ultrametric ring, a uniform bound {lean}`C` on the entries of the matrix bounds the
+operator norm. -/
 theorem ringOpNorm_le_of_forall_norm_matrixCoeff_le (u : C₀(J, R) →L[R] C₀(I, R)) {C : ℝ}
     (hC : 0 ≤ C) (h : ∀ i j, ‖u.matrixCoeff i j‖ ≤ C) : ‖u‖ ≤ C :=
   ringOpNorm_le_bound u hC (u.norm_apply_le_of_forall_norm_matrixCoeff_le hC h)
 
 variable [TauCeti.NormedRing.IsTate R]
 
-/-- Over ultrametric Tate scalars, `‖u‖ ≤ C` exactly when every entry of the matrix of `u` has
-norm at most `C`. -/
+/-- Over ultrametric Tate scalars, $`\|u\| \le C` exactly when every entry of the matrix of
+{lean}`u` has norm at most {lean}`C`. -/
 theorem ringOpNorm_le_iff_forall_norm_matrixCoeff_le {u : C₀(J, R) →L[R] C₀(I, R)} {C : ℝ}
     (hC : 0 ≤ C) : ‖u‖ ≤ C ↔ ∀ i j, ‖u.matrixCoeff i j‖ ≤ C :=
   ⟨fun h i j ↦ (u.norm_matrixCoeff_le i j).trans h,
     u.ringOpNorm_le_of_forall_norm_matrixCoeff_le hC⟩
 
-/-- **The sup-entry norm**: over ultrametric Tate scalars, the operator norm of a map between
+/-- *The sup-entry norm*: over ultrametric Tate scalars, the operator norm of a map between
 model spaces is the supremum of the norms of the entries of its matrix. -/
 theorem ringOpNorm_eq_iSup_norm_matrixCoeff (u : C₀(J, R) →L[R] C₀(I, R)) :
     ‖u‖ = ⨆ p : I × J, ‖u.matrixCoeff p.1 p.2‖ := by
@@ -270,8 +287,8 @@ theorem matrixCoeff_mul (u v : C₀(J, R) →L[R] C₀(J, R)) (i j : J) :
     (u * v).matrixCoeff i j = ∑' k, u.matrixCoeff i k * v.matrixCoeff k j :=
   u.matrixCoeff_comp v i j
 
-/-- If the rows of `w` outside a finite set `F` vanish, the block of `w ^ k` on `F` is the
-`k`-th power of the block of `w` on `F`. -/
+/-- If the rows of {lean}`w` outside a finite set {lean}`F` vanish, the block of $`w^k` on {lean}`F`
+is the {lean}`k`-th power of the block of {lean}`w` on {lean}`F`. -/
 theorem submatrix_matrixCoeff_pow {w : C₀(J, R) →L[R] C₀(J, R)} {F : Finset J}
     (hw : ∀ i ∉ F, ∀ j, w.matrixCoeff i j = 0) (k : ℕ) :
     (w ^ k).matrixCoeff.submatrix (Subtype.val : F → J) (Subtype.val : F → J) =
@@ -286,9 +303,10 @@ theorem submatrix_matrixCoeff_pow {w : C₀(J, R) →L[R] C₀(J, R)} {F : Finse
       tsum_eq_sum (s := F) fun l hl ↦ by simp [hw l hl], ← Finset.sum_coe_sort F]
     simp
 
-/-- For a finite set `S` of output coordinates and any polynomial `Q`, the block on `S` of the
-matrix of `Q(π_S ∘ u)` is `Q(A)`, where `A` is the block of `u` on `S`: the rows of `π_S ∘ u`
-outside `S` vanish, so the products of matrices only involve indices in `S`. -/
+/-- For a finite set {lean}`S` of output coordinates and any polynomial {lean}`Q`, the block on
+{lean}`S` of the matrix of $`Q(\pi_S \circ u)` is $`Q(A)`, where $`A` is the block of {lean}`u` on
+{lean}`S`: the rows of $`\pi_S \circ u` outside {lean}`S` vanish, so the products of matrices only
+involve indices in {lean}`S`. -/
 theorem submatrix_matrixCoeff_aeval_indicatorCLM_comp (S : Finset J)
     (u : C₀(J, R) →L[R] C₀(J, R)) (Q : Polynomial R) :
     (Polynomial.aeval ((indicatorCLM R (S : Set J)).comp u) Q).matrixCoeff.submatrix
@@ -319,10 +337,10 @@ namespace Matrix
 variable [DiscreteTopology I] [NormedRing R] [IsUltrametricDist R] [CompleteSpace R]
 
 omit [DecidableEq J] in
-/-- The continuous linear map `C₀(J, R) →L[R] C₀(I, R)` defined by a matrix `A` whose columns
-tend to zero along the cofinite filter and whose entries are uniformly bounded, over a complete
-ultrametric normed ring. It sends `x` to the family `i ↦ ∑ j, x j * A i j`, and its matrix is `A`
-(`ContinuousLinearMap.matrixCoeff_toZeroAtInftyCLM`). -/
+/-- The continuous linear map {lean}`C₀(J, R) →L[R] C₀(I, R)` defined by a matrix {lean}`A` whose
+columns tend to zero along the cofinite filter and whose entries are uniformly bounded, over a
+complete ultrametric normed ring. It sends $`x` to the family $`i \mapsto \sum_j x(j) \, A(i, j)`,
+and its matrix is {lean}`A` ({forward}`ContinuousLinearMap.matrixCoeff_toZeroAtInftyCLM`). -/
 noncomputable def toZeroAtInftyCLM (A : Matrix I J R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hbdd : ∃ C, ∀ i j, ‖A i j‖ ≤ C) :
     C₀(J, R) →L[R] C₀(I, R) :=
@@ -332,8 +350,9 @@ noncomputable def toZeroAtInftyCLM (A : Matrix I J R)
     rintro _ ⟨j, rfl⟩
     exact (norm_le (le_max_right C 0)).2 fun i ↦ by simpa using (hC i j).trans (le_max_left C 0)⟩
 
-/-- The map defined by a matrix `A` sends the coordinate vector `single j r` to `r` times the
-`j`-th column of `A`. -/
+/-- The map defined by a matrix {lean}`A` sends the coordinate vector
+{lean}`ZeroAtInftyContinuousMap.single j r` to {lean}`r` times the {lean}`j`-th column of {lean}`A`.
+-/
 @[simp]
 theorem toZeroAtInftyCLM_single_apply (A : Matrix I J R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hbdd : ∃ C, ∀ i j, ‖A i j‖ ≤ C)
@@ -349,7 +368,8 @@ open scoped TauCeti.RingOpNorm
 
 variable [DiscreteTopology I] [NormedRing R] [IsUltrametricDist R] [CompleteSpace R]
 
-/-- The matrix of the map defined by a matrix `A` with null columns and bounded entries is `A`. -/
+/-- The matrix of the map defined by a matrix {lean}`A` with null columns and bounded entries is
+{lean}`A`. -/
 @[simp]
 theorem matrixCoeff_toZeroAtInftyCLM (A : Matrix I J R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hbdd : ∃ C, ∀ i j, ‖A i j‖ ≤ C) :
@@ -358,8 +378,8 @@ theorem matrixCoeff_toZeroAtInftyCLM (A : Matrix I J R)
   simp [matrixCoeff_apply, Matrix.toZeroAtInftyCLM]
 
 omit [DecidableEq J] in
-/-- The map defined by a matrix `A` with null columns and bounded entries sends `x` to the family
-of unconditional sums `i ↦ ∑ j, x j * A i j`. -/
+/-- The map defined by a matrix {lean}`A` with null columns and bounded entries sends {lean}`x` to
+the family of unconditional sums $`i \mapsto \sum_j x(j) \, A(i, j)`. -/
 theorem hasSum_toZeroAtInftyCLM_apply (A : Matrix I J R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hbdd : ∃ C, ∀ i j, ‖A i j‖ ≤ C)
     (x : C₀(J, R)) (i : I) :
@@ -375,10 +395,10 @@ theorem toZeroAtInftyCLM_matrixCoeff [TauCeti.NormedRing.IsTate R]
       ⟨‖u‖, u.norm_matrixCoeff_le⟩ = u :=
   matrixCoeff_injective (matrixCoeff_toZeroAtInftyCLM _ _ _)
 
-/-- **Matrices of continuous linear maps**: over a complete ultrametric ring with a multiplicative
-pseudo-uniformiser, a matrix is the matrix of a continuous linear map `C₀(J, R) →L[R] C₀(I, R)`
-exactly when its columns tend to zero along the cofinite filter and its entries are uniformly
-bounded. -/
+/-- *Matrices of continuous linear maps*: over a complete ultrametric ring with a multiplicative
+pseudo-uniformiser, a matrix is the matrix of a continuous linear map
+{lean}`C₀(J, R) →L[R] C₀(I, R)` exactly when its columns tend to zero along the cofinite filter and
+its entries are uniformly bounded. -/
 theorem mem_range_matrixCoeff_iff [TauCeti.NormedRing.IsTate R] {A : Matrix I J R} :
     A ∈ Set.range (matrixCoeff : (C₀(J, R) →L[R] C₀(I, R)) → Matrix I J R) ↔
       (∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) ∧ ∃ C, ∀ i j, ‖A i j‖ ≤ C := by
@@ -388,7 +408,7 @@ theorem mem_range_matrixCoeff_iff [TauCeti.NormedRing.IsTate R] {A : Matrix I J 
 
 end ContinuousLinearMap
 
-/-- **The sup-entry norm** over a nontrivially normed ultrametric field: Mathlib's operator norm of
+/-- *The sup-entry norm* over a nontrivially normed ultrametric field: Mathlib's operator norm of
 a map between model spaces is the supremum of the norms of the entries of its matrix. -/
 theorem ContinuousLinearMap.opNorm_eq_iSup_norm_matrixCoeff {𝕜 : Type*}
     [NontriviallyNormedField 𝕜] [IsUltrametricDist 𝕜] (u : C₀(J, 𝕜) →L[𝕜] C₀(I, 𝕜)) :
@@ -407,8 +427,8 @@ section SeminormedRing
 
 variable [SeminormedRing R] [Module R E] [IsBoundedSMul R E]
 
-/-- The `j`-th column of a matrix with null columns, multiplied by `e`, as an element of
-`C₀(I, E)`. -/
+/-- The {lean}`j`-th column of a matrix with null columns, multiplied by {lean}`e`, as an element of
+$`C_0(I, E)`. -/
 private def smulColumn (A : Matrix I J R) (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0))
     (j : J) (e : E) : C₀(I, E) :=
   mkOfDiscrete (fun i ↦ A i j • e) (by simpa using (hcol j).smul_const e)
@@ -452,11 +472,12 @@ private theorem summable_smulColumn (A : Matrix I J R)
 
 variable (S : Type*) [Semiring S] [Module S E] [ContinuousConstSMul S E] [SMulCommClass R S E]
 
-/-- The continuous linear map `C₀(J, E) →L[S] C₀(I, E)` defined by a matrix `A` over `R` whose
-columns tend to zero along the cofinite filter and whose entries are uniformly bounded, for a
-complete ultrametric normed `R`-module `E` with contractive action. It sends `x` to the family
-`i ↦ ∑ j, A i j • x j` (`Matrix.hasSum_toZeroAtInftySMulCLM_apply`), and it is linear over every
-semiring `S` whose action on `E` commutes with that of `R`. -/
+/-- The continuous linear map {lean}`C₀(J, E) →L[S] C₀(I, E)` defined by a matrix {lean}`A` over
+{lean}`R` whose columns tend to zero along the cofinite filter and whose entries are uniformly
+bounded, for a complete ultrametric normed {lean}`R`-module {lean}`E` with contractive action. It
+sends $`x` to the family $`i \mapsto \sum_j A(i, j) \bullet x(j)`
+({forward}`Matrix.hasSum_toZeroAtInftySMulCLM_apply`), and it is linear over every semiring
+{lean}`S` whose action on {lean}`E` commutes with that of {lean}`R`. -/
 noncomputable def toZeroAtInftySMulCLM (A : Matrix I J R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hbdd : ∃ C, ∀ i j, ‖A i j‖ ≤ C) :
     C₀(J, E) →L[S] C₀(I, E) :=
@@ -487,8 +508,8 @@ private theorem toZeroAtInftySMulCLM_eq_tsum (A : Matrix I J R)
     (x : C₀(J, E)) : A.toZeroAtInftySMulCLM S hcol hbdd x = ∑' j, smulColumn A hcol j (x j) :=
   (rfl)
 
-/-- The map defined by a matrix `A` with null columns and bounded entries sends `x` to the family
-of unconditional sums `i ↦ ∑ j, A i j • x j`. -/
+/-- The map defined by a matrix {lean}`A` with null columns and bounded entries sends {lean}`x` to
+the family of unconditional sums $`i \mapsto \sum_j A(i, j) \bullet x(j)`. -/
 theorem hasSum_toZeroAtInftySMulCLM_apply (A : Matrix I J R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hbdd : ∃ C, ∀ i j, ‖A i j‖ ≤ C)
     (x : C₀(J, E)) (i : I) :
@@ -497,15 +518,16 @@ theorem hasSum_toZeroAtInftySMulCLM_apply (A : Matrix I J R)
   simpa using
     (summable_smulColumn A hcol hbdd x).hasSum.mapL (ZeroAtInftyContinuousMap.evalCLM S i)
 
-/-- The coordinates of the map defined by a matrix `A`. -/
+/-- The coordinates of the map defined by a matrix {lean}`A`. -/
 theorem toZeroAtInftySMulCLM_apply (A : Matrix I J R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hbdd : ∃ C, ∀ i j, ‖A i j‖ ≤ C)
     (x : C₀(J, E)) (i : I) :
     A.toZeroAtInftySMulCLM S hcol hbdd x i = ∑' j, A i j • x j :=
   (A.hasSum_toZeroAtInftySMulCLM_apply S hcol hbdd x i).tsum_eq.symm
 
-/-- The map defined by a matrix `A` sends the coordinate vector `single j e` to the `j`-th column
-of `A` multiplied by `e`. -/
+/-- The map defined by a matrix {lean}`A` sends the coordinate vector
+{lean}`ZeroAtInftyContinuousMap.single j e` to the {lean}`j`-th column of {lean}`A` multiplied by
+{lean}`e`. -/
 @[simp]
 theorem toZeroAtInftySMulCLM_single_apply [DecidableEq J] (A : Matrix I J R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hbdd : ∃ C, ∀ i j, ‖A i j‖ ≤ C)
@@ -515,7 +537,7 @@ theorem toZeroAtInftySMulCLM_single_apply [DecidableEq J] (A : Matrix I J R)
     simp [ZeroAtInftyContinuousMap.single_eq_of_ne hk]]
   simp
 
-/-- A bound `C` on the entries of `A` gives `‖A x‖ ≤ C * ‖x‖`. -/
+/-- A bound {lean}`C` on the entries of {lean}`A` gives $`\|A x\| \le C \|x\|`. -/
 theorem norm_toZeroAtInftySMulCLM_apply_le (A : Matrix I J R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hbdd : ∃ C, ∀ i j, ‖A i j‖ ≤ C)
     {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ i j, ‖A i j‖ ≤ C) (x : C₀(J, E)) :
@@ -540,9 +562,10 @@ end SeminormedRing
 
 variable [NormedRing R] [IsUltrametricDist R] [CompleteSpace R]
 
-/-- Right multiplication by the entries of `A` is the action of `A` through the opposite ring: the
-map `Matrix.toZeroAtInftyCLM` of a matrix over a complete ultrametric normed ring `R` is the map
-defined by the matrix `A.map MulOpposite.op` over `Rᵐᵒᵖ`, acting on `R`. -/
+/-- Right multiplication by the entries of {lean}`A` is the action of {lean}`A` through the opposite
+ring: the map {name}`Matrix.toZeroAtInftyCLM` of a matrix over a complete ultrametric normed ring
+{lean}`R` is the map defined by the matrix {lean}`A.map MulOpposite.op` over $`R^{mop}`, acting on
+{lean}`R`. -/
 theorem toZeroAtInftySMulCLM_map_op (A : Matrix I J R)
     (hcol : ∀ j, Tendsto (fun i ↦ A i j) cofinite (𝓝 0)) (hbdd : ∃ C, ∀ i j, ‖A i j‖ ≤ C)
     (hcol' : ∀ j, Tendsto (fun i ↦ A.map MulOpposite.op i j) cofinite (𝓝 0))

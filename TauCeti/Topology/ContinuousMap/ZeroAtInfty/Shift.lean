@@ -9,20 +9,23 @@ public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
 public import TauCeti.Analysis.LocallyConvex.WeakOperatorTopology
 import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 
+set_option doc.verso true
+
 /-!
 # Unilateral shifts on null sequences
 
-On `C₀(ℕ, E)` the right shift inserts a zero and the left shift drops the first coordinate.
-Their powers illustrate the failure of joint sequential continuity of multiplication in the
-weak operator topology for nonzero normed spaces over ℝ or ℂ. Both sequences are
-weak-operator null, yet the
-left powers times the right powers give the identity. In reverse order the products are
-strongly null tail projections.
+On $`C_0(\mathbb{N}, E)` the right shift inserts a zero and the left shift drops the first
+coordinate. Their powers illustrate the failure of joint sequential continuity of multiplication in
+the weak operator topology for nonzero normed spaces over ℝ or ℂ. Both sequences are weak-operator
+null, yet the left powers times the right powers give the identity. In reverse order the products
+are strongly null tail projections.
 
-The forward powers even send each functional to zero in dual norm by precomposition.
-The exact norm is the tail of the series in `norm_eq_tsum_norm_comp_singleCLM`, the
-vector-valued version of the duality between null and absolutely summable sequences.
-The operator conventions follow `lp.rightShift` and `lp.leftShift`.
+The forward powers even send each functional to zero in dual norm by precomposition. The exact norm
+is the tail of the series in
+{name (full := ZeroAtInftyContinuousMap.norm_eq_tsum_norm_comp_singleCLM)}`norm_eq_tsum_norm_comp_singleCLM`,
+the vector-valued version of the duality between null and absolutely summable sequences. The
+operator conventions follow {name (scope := "TauCeti.Analysis.Normed.Lp.Shift")}`lp.rightShift` and
+{name (scope := "TauCeti.Analysis.Normed.Lp.Shift")}`lp.leftShift`.
 -/
 
 public section
@@ -135,7 +138,7 @@ theorem rightShift_pow_apply_add (m : ℕ) (f : C₀(ℕ, E)) (i : ℕ) :
   simpa only [mul_apply_eq_comp, leftShift_pow_apply, one_apply_eq_self] using
     congr($(leftShift_pow_mul_rightShift_pow (E := E) 𝕜 m) f i)
 
-/-- A forward power inserts `m` zeros before the original sequence. -/
+/-- A forward power inserts {lean}`m` zeros before the original sequence. -/
 theorem rightShift_pow_apply (m : ℕ) (f : C₀(ℕ, E)) (i : ℕ) :
     (rightShift 𝕜 E ^ m) f i = if i < m then 0 else f (i - m) := by
   split
@@ -167,7 +170,7 @@ theorem rightShift_pow_single (m i : ℕ) (x : E) :
   | zero => simp
   | succ m ih => simp [pow_succ', mul_apply_eq_comp, ih, add_assoc]
 
-/-- The product in the other order projects onto the coordinates from `m` onwards. -/
+/-- The product in the other order projects onto the coordinates from {lean}`m` onwards. -/
 theorem rightShift_pow_mul_leftShift_pow (m : ℕ) :
     rightShift 𝕜 E ^ m * leftShift 𝕜 E ^ m = indicatorCLM 𝕜 (Set.Ici m) := by
   ext f i
@@ -212,7 +215,7 @@ section Dual
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- Precomposing a functional with the forward shift to power `m` drops the first `m`
+/-- Precomposing a functional with the forward shift to power {lean}`m` drops the first {lean}`m`
 terms of its dual norm series. -/
 theorem norm_comp_rightShift_pow (φ : StrongDual 𝕜 C₀(ℕ, E)) (m : ℕ) :
     ‖φ.comp (rightShift 𝕜 E ^ m)‖ = ∑' i, ‖φ.comp (singleCLM 𝕜 (i + m))‖ := by

@@ -8,27 +8,31 @@ module
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.ContinuousMap.Defs
 public import Mathlib.Topology.Homeomorph.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending maps of an open piece by the identity
 
-Let `j : Y → X` be an open embedding. A continuous family of self-maps of `Y` which fixes the
-points of `j ⁻¹' V`, for an open neighbourhood `V` of the complement of the range of `j`, extends
-by the identity to a continuous family of self-maps of `X` which fixes every point of `V`.
+Let $`j : Y \to X` be an open embedding. A continuous family of self-maps of $`Y` which fixes the
+points of {forward_lean}`j ⁻¹' V`, for an open neighbourhood $`V` of the complement of the range of
+$`j`, extends by the identity to a continuous family of self-maps of $`X` which fixes every point of
+$`V`.
 
-Let `χ : Z → Y` be an open embedding, for instance a chart onto an open subset of `Y`, and let `Λ`
-be a homeomorphism of `Z` that moves only points lying over a closed subset `C` of `Y` contained in
-the image of `χ`. Transporting `Λ` along `χ` and extending by the identity off `C` gives a
-homeomorphism of `Y`. This is how a homeomorphism written down in coordinates is made global: the
-closedness of `C` is what makes the identity extension continuous at the frontier of the image of
-`χ`.
+Let $`\chi : Z \to Y` be an open embedding, for instance a chart onto an open subset of $`Y`, and
+let $`\Lambda` be a homeomorphism of $`Z` that moves only points lying over a closed subset $`C` of
+$`Y` contained in the image of $`\chi`. Transporting $`\Lambda` along $`\chi` and extending by the
+identity off $`C` gives a homeomorphism of $`Y`. This is how a homeomorphism written down in
+coordinates is made global: the closedness of $`C` is what makes the identity extension continuous
+at the frontier of the image of $`\chi`.
 
 ## Main results
 
-* `Topology.IsOpenEmbedding.exists_continuousMap_extend_id`: a continuous family of self-maps of
-  `Y` extended along `j` by the identity.
-* `Topology.IsOpenEmbedding.exists_homeomorph_extend`: the homeomorphism of `Y` extending `Λ`
-  along `χ` by the identity.
+* {forward}`Topology.IsOpenEmbedding.exists_continuousMap_extend_id`: a continuous family of
+  self-maps of $`Y` extended along $`j` by the identity.
+* {forward}`Topology.IsOpenEmbedding.exists_homeomorph_extend`: the homeomorphism of $`Y` extending
+  $`\Lambda` along $`\chi` by the identity.
 -/
 
 public section
@@ -37,11 +41,11 @@ open Set Filter Topology
 
 namespace Topology.IsOpenEmbedding
 
-/-- **A family of self-maps of an open piece extends by the identity.** Let `j : Y → X` be an open
-embedding and `G : Z × Y → Y` a continuous family of self-maps of `Y`. If `V` is an open set
-containing the points outside the range of `j` and every `G z` fixes the points of `j ⁻¹' V`, then
-the family transported along `j` extends to a continuous family of self-maps of `X` that fixes
-every point of `V`. -/
+/-- *A family of self-maps of an open piece extends by the identity.* Let $`j : Y \to X` be an open
+embedding and $`G : Z \times Y \to Y` a continuous family of self-maps of {lean}`Y`. If {lean}`V` is
+an open set containing the points outside the range of {lean}`j` and every $`G(z, \cdot)` fixes the
+points of {lean}`j ⁻¹' V`, then the family transported along {lean}`j` extends to a continuous
+family of self-maps of {lean}`X` that fixes every point of {lean}`V`. -/
 theorem exists_continuousMap_extend_id {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {j : Y → X} (hj : IsOpenEmbedding j) {Z : Type*} [TopologicalSpace Z]
     {V : Set X} (hV : IsOpen V) (hjV : (range j)ᶜ ⊆ V) (G : C(Z × Y, Y))
@@ -69,9 +73,10 @@ theorem exists_continuousMap_extend_id {X Y : Type*} [TopologicalSpace X] [Topol
 
 variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] {χ : Z → Y} {C : Set Y}
 
-/-- A homeomorphism `Λ` of `Z`, moving only points whose images under the open embedding `χ` lie in
-a closed set `C ⊆ range χ`, extends along `χ` by the identity to a homeomorphism of `Y`: one that
-agrees with `Λ` read through `χ` and fixes every point off `C`. -/
+/-- A homeomorphism {lean}`Λ` of {lean}`Z`, moving only points whose images under the open embedding
+{lean}`χ` lie in a closed set {lean}`C ⊆ range χ`, extends along {lean}`χ` by the identity to a
+homeomorphism of {lean}`Y`: one that agrees with {lean}`Λ` read through {lean}`χ` and fixes every
+point off {lean}`C`. -/
 theorem exists_homeomorph_extend (hχ : IsOpenEmbedding χ) (Λ : Z ≃ₜ Z) (hC : IsClosed C)
     (hCχ : C ⊆ range χ) (hΛ : ∀ z, χ z ∉ C → Λ z = z) :
     ∃ H : Y ≃ₜ Y, (∀ z, H (χ z) = χ (Λ z)) ∧ ∀ y ∉ C, H y = y := by

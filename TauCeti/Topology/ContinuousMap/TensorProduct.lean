@@ -11,19 +11,24 @@ public import Mathlib.Topology.UniformSpace.ProdApproximation
 public import TauCeti.Algebra.Star.TensorProductLift
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.Topology.Separation.CompletelyRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The star homomorphism `C(X) ⊗ C(Y) → C(X × Y)`
+# The star homomorphism $`C(X) \otimes C(Y) \to C(X \times Y)`
 
-For topological spaces `X` and `Y` and a topological commutative star ring `R`,
-`TauCeti.continuousMapTensorHom R X Y : C(X, R) ⊗[R] C(Y, R) →⋆ₙₐ[R] C(X × Y, R)` sends
-`f ⊗ g` to `(x, y) ↦ f x * g y`. It is the star homomorphism version of Mathlib's linear map
-`ContinuousMap.tensorHom` (`TauCeti.coe_continuousMapTensorHom`).
+For topological spaces $`X` and $`Y` and a topological commutative star ring $`R`, the
+non-unital star $`R`-algebra homomorphism {forward}`TauCeti.continuousMapTensorHom` (at $`R`,
+$`X`, $`Y`) from $`C(X, R) \otimes_R C(Y, R)` to $`C(X \times Y, R)` sends
+$`f \otimes g` to $`(x, y) \mapsto f(x) g(y)`. It is the star homomorphism version of Mathlib's
+linear map {name}`ContinuousMap.tensorHom` ({forward}`TauCeti.coe_continuousMapTensorHom`).
 
-For compact Hausdorff `X` and `Y` and `RCLike 𝕜`, the Stone–Weierstrass theorem shows that it
-has dense range (`TauCeti.denseRange_continuousMapTensorHom`), and therefore so does Mathlib's
-`ContinuousMap.tensorHom` (`ContinuousMap.denseRange_tensorHom_of_rclike`); Mathlib proves the
-latter for a totally disconnected `X` (`ContinuousMap.denseRange_tensorHom`).
+For compact Hausdorff $`X` and $`Y` and {forward_lean}`RCLike 𝕜`, the Stone–Weierstrass theorem
+shows that it has dense range ({forward}`TauCeti.denseRange_continuousMapTensorHom`), and therefore
+so does Mathlib's {name}`ContinuousMap.tensorHom`
+({forward}`ContinuousMap.denseRange_tensorHom_of_rclike`); Mathlib proves the latter for a totally
+disconnected $`X` ({name}`ContinuousMap.denseRange_tensorHom`).
 -/
 
 public section
@@ -38,8 +43,8 @@ variable (R : Type*) [CommRing R] [StarRing R] [TopologicalSpace R] [IsTopologic
   [ContinuousStar R]
 variable (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The star homomorphism `C(X, R) ⊗[R] C(Y, R) → C(X × Y, R)`,
-`f ⊗ g ↦ ((x, y) ↦ f x * g y)`. -/
+/-- The star homomorphism $`C(X, R) \otimes_{R} C(Y, R) \to C(X \times Y, R)`,
+$`f \otimes g \mapsto ((x, y) \mapsto f(x) g(y))`. -/
 def continuousMapTensorHom : C(X, R) ⊗[R] C(Y, R) →⋆ₙₐ[R] C(X × Y, R) :=
   Algebra.TensorProduct.liftNonUnitalStarAlgHom
     (ContinuousMap.compStarAlgHom' R R (ContinuousMap.fst : C(X × Y, X))).toNonUnitalStarAlgHom
@@ -48,7 +53,8 @@ def continuousMapTensorHom : C(X, R) ⊗[R] C(Y, R) →⋆ₙₐ[R] C(X × Y, R)
 
 variable {R X Y}
 
-/-- `TauCeti.continuousMapTensorHom` is Mathlib's linear map `ContinuousMap.tensorHom`. -/
+/-- {name}`TauCeti.continuousMapTensorHom` is Mathlib's linear map {name}`ContinuousMap.tensorHom`.
+-/
 theorem coe_continuousMapTensorHom :
     ⇑(continuousMapTensorHom R X Y) =
       ⇑(ContinuousMap.tensorHom : C(X, R) ⊗[R] C(Y, R) →ₗ[R] C(X × Y, R)) := by
@@ -65,7 +71,8 @@ theorem continuousMapTensorHom_tmul_apply (f : C(X, R)) (g : C(Y, R)) (p : X × 
 variable {𝕜 : Type*} [RCLike 𝕜]
 variable [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y]
 
-/-- **Stone–Weierstrass**: the functions `(x, y) ↦ Σ fᵢ x * gᵢ y` are dense in `C(X × Y, 𝕜)`. -/
+/-- *Stone–Weierstrass*: the functions $`(x, y) \mapsto \sum_i f_i(x) g_i(y)` are dense in
+$`C(X \times Y, \mathbb{k})`. -/
 theorem denseRange_continuousMapTensorHom : DenseRange (continuousMapTensorHom 𝕜 X Y) := by
   let S : StarSubalgebra 𝕜 C(X × Y, 𝕜) :=
     (continuousMapTensorHom 𝕜 X Y).range.toStarSubalgebra
@@ -87,8 +94,8 @@ theorem denseRange_continuousMapTensorHom : DenseRange (continuousMapTensorHom �
   simp only [StarSubalgebra.topologicalClosure_coe, StarSubalgebra.coe_top] at this
   exact this
 
-/-- Mathlib's linear map `ContinuousMap.tensorHom : C(X, 𝕜) ⊗[𝕜] C(Y, 𝕜) → C(X × Y, 𝕜)` has
-dense range for compact Hausdorff `X` and `Y`. -/
+/-- Mathlib's linear map {lean}`(ContinuousMap.tensorHom : C(X, 𝕜) ⊗[𝕜] C(Y, 𝕜) → C(X × Y, 𝕜))` has
+dense range for compact Hausdorff {lean}`X` and {lean}`Y`. -/
 theorem _root_.ContinuousMap.denseRange_tensorHom_of_rclike :
     DenseRange (ContinuousMap.tensorHom : C(X, 𝕜) ⊗[𝕜] C(Y, 𝕜) → C(X × Y, 𝕜)) :=
   coe_continuousMapTensorHom (R := 𝕜) (X := X) (Y := Y) ▸ denseRange_continuousMapTensorHom

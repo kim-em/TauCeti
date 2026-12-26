@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.Homotopy.MappingPath.Fiber
 
+set_option doc.verso true
+
 /-!
 # Functoriality of mapping-path fibres
 
@@ -25,7 +27,7 @@ with postcomposition of paths.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.7.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.7.
 -/
 
 public section
@@ -43,8 +45,8 @@ variable {B'' : Type u''} {K'' : Type v''} [TopologicalSpace B''] [TopologicalSp
 variable {f : C(B, K)} {f' : C(B', K')} {f'' : C(B'', K'')}
 variable {k : K} {k' : K'} {k'' : K''}
 
-/-- A commutative square carrying `k` to `k'` acts on mapping-path fibres by applying the
-source map and postcomposing the path. -/
+/-- A commutative square carrying {lean}`k` to {lean}`k'` acts on mapping-path fibres by applying
+the source map and postcomposing the path. -/
 def map (a : C(B, B')) (b : C(K, K')) (h : b.comp f = f'.comp a) (hk : b k = k') :
     C(MappingPathFiber f k, MappingPathFiber f' k') :=
   ⟨fun p ↦ ⟨(a p.val.1, b.comp p.val.2),
@@ -131,7 +133,7 @@ variable (A : a₀.Homotopy a₁) (H : b₀.Homotopy b₁)
 variable (hs : ∀ t x, H (t, f x) = f' (A (t, x))) (hk : ∀ t, H (t, k) = k')
 
 /-- A continuous homotopy of commutative squares fixing the endpoint induces a homotopy of
-mapping-path fibre maps. The path at time `t` is postcomposed with the time-`t` target map. -/
+mapping-path fibre maps. The path at time $`t` is postcomposed with the time-$`t` target map. -/
 def mapHomotopy :
     ContinuousMap.Homotopy
       (map (f := f) (f' := f') (k := k) (k' := k') a₀ b₀

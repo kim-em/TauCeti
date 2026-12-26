@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed graphs and continuity on a set
 
-A function whose graph over a set `s` is closed relative to `s ×ˢ K`, for a compact set `K`
-containing its values on `s`, is continuous on `s`. This is the relative form of Mathlib's
-`continuous_of_isClosed_graph`; it identifies a bounded single-valued closure of a graph with a
-continuous function.
-In the other direction, `TauCeti.isClosed_graphOn_of_continuousOn` shows that the graph of a map
-`f` on `s` is closed when `j ∘ f` extends, for a continuous injection `j` into a Hausdorff space,
-to a map continuous on a closed set `F ⊇ s` that sends `F \ s` outside the range of `j`.
-Conversely, `ContinuousOn.closure_graphOn_inter` recovers a continuous function's graph from its
-restriction to a relatively dense subset. This permits extending a description of a graph
+A function whose graph over a set $`s` is closed relative to {forward_lean}`s ×ˢ K`, for a compact
+set $`K` containing its values on $`s`, is continuous on $`s`. This is the relative form of
+Mathlib's {name}`continuous_of_isClosed_graph`; it identifies a bounded single-valued closure of a
+graph with a continuous function. In the other direction,
+{forward}`TauCeti.isClosed_graphOn_of_continuousOn` shows that the graph of a map $`f` on $`s` is
+closed when $`j \circ f` extends, for a continuous injection $`j` into a Hausdorff space, to a map
+continuous on a closed set $`F \supseteq s` that sends $`F \setminus s` outside the range of $`j`.
+Conversely, {forward}`ContinuousOn.closure_graphOn_inter` recovers a continuous function's graph
+from its restriction to a relatively dense subset. This permits extending a description of a graph
 across an exceptional locus without making any choices of values there.
 -/
 
@@ -30,10 +33,10 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- A function whose graph over `s` is closed in `s ×ˢ K`, for a compact set `K` into which it maps
-`s`, is continuous on `s`. The hypothesis on the graph holds in particular when the graph is closed
-in `X × Y`; conversely, for Hausdorff `Y` it holds for every function continuous on `s`, by
-`ContinuousOn.closure_graphOn_inter`. -/
+/-- A function whose graph over {lean}`s` is closed in {lean}`s ×ˢ K`, for a compact set {lean}`K`
+into which it maps {lean}`s`, is continuous on {lean}`s`. The hypothesis on the graph holds in
+particular when the graph is closed in $`X \times Y`; conversely, for Hausdorff {lean}`Y` it holds
+for every function continuous on {lean}`s`, by {forward}`ContinuousOn.closure_graphOn_inter`. -/
 theorem continuousOn_of_closure_graphOn_inter_subset {f : X → Y} {s : Set X} {K : Set Y}
     (hf : closure (s.graphOn f) ∩ s ×ˢ K ⊆ s.graphOn f) (hK : IsCompact K)
     (hfK : MapsTo f s K) : ContinuousOn f s := by
@@ -51,14 +54,15 @@ theorem continuousOn_of_closure_graphOn_inter_subset {f : X → Y} {s : Set X} {
     exact hf ⟨closure_mono (image_preimage_subset e _) hp, p.1.property, p.2.property⟩
   exact continuousOn_iff_continuous_domRestrict.mpr (continuous_subtypeVal.comp hF)
 
-/-- **The graph of a map that extends beyond its domain is closed.** Let `j : Y → Z` be a
-continuous injection into a Hausdorff space, and `F` a closed subset of `X` containing `s`. If `f`
-followed by `j` extends from `s` to a map `c` continuous on `F` which sends the points of `F`
-outside `s` outside the image of `j`, then the graph of `f` on `s` is closed in `X × Y`.
+/-- *The graph of a map that extends beyond its domain is closed.* Let $`j : Y \to Z` be a
+continuous injection into a Hausdorff space, and {lean}`F` a closed subset of {lean}`X` containing
+{lean}`s`. If {lean}`f` followed by {lean}`j` extends from {lean}`s` to a map {lean}`c` continuous
+on {lean}`F` which sends the points of {lean}`F` outside {lean}`s` outside the image of {lean}`j`,
+then the graph of {lean}`f` on {lean}`s` is closed in $`X \times Y`.
 
-This is the situation of a collar `(s, t) ↦ φ_t(s)`, `t < 0`, of the boundary `S` of a manifold
-with boundary `W` by the backward flow of an outward vector field, with `Y` the interior of `W` and
-`F = S × (-∞, 0]`. -/
+This is the situation of a collar $`(s, t) \mapsto \varphi_t(s)`, $`t < 0`, of the boundary $`S` of
+a manifold with boundary $`W` by the backward flow of an outward vector field, with {lean}`Y` the
+interior of $`W` and $`F = S \times (-\infty, 0]`. -/
 theorem isClosed_graphOn_of_continuousOn {Z : Type*} [TopologicalSpace Z] [T2Space Z]
     {j : Y → Z} (hj : Continuous j) (hj' : Function.Injective j) {f : X → Y} {s F : Set X}
     {c : X → Z} (hF : IsClosed F) (hc : ContinuousOn c F) (hsF : s ⊆ F)
@@ -86,8 +90,9 @@ end TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- A continuous function on `s` is recovered from its graph on a relatively dense subset `t`:
-the graph closure, restricted back to points over `s`, is exactly its graph on `s`. -/
+/-- A continuous function on {lean}`s` is recovered from its graph on a relatively dense subset
+{lean}`t`: the graph closure, restricted back to points over {lean}`s`, is exactly its graph on
+{lean}`s`. -/
 theorem ContinuousOn.closure_graphOn_inter [T2Space Y] {f : X → Y} {s t : Set X}
     (hf : ContinuousOn f s) (hts : t ⊆ s) (hst : s ⊆ closure t) :
     closure (t.graphOn f) ∩ (s ×ˢ univ) = s.graphOn f := by

@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Topology.EMetricSpace.RVariation.Complete
 public import Mathlib.Topology.ContinuousMap.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Banach space of continuous paths of finite `p`-variation
+# The Banach space of continuous paths of finite $`p`-variation
 
-Let `T` be a linearly ordered topological space of times with a base point `a`, let `E` be a normed
-group and let `1 ≤ p < ∞`. The continuous paths `X : T → E` of finite `p`-variation form the space
-`TauCeti.PVariationSpace p a E`, with the norm `‖X a‖ + V_p(X)`, where `V_p` is
-`TauCeti.rEVariationOn p` on all of `T`. It is a normed group, a normed space over every normed
-field acting on `E`, and it is complete when `E` is. For `T = Set.Icc a b` with `a ≤ b` and the base
-point `a`, this is Lyons–Caruana–Lévy, *Differential Equations Driven by Rough Paths*, Lecture Notes
-in Mathematics 1908, Springer 2007, Proposition 1.7, p. 5.
+Let $`T` be a linearly ordered topological space of times with a base point $`a`, let $`E` be a
+normed group and let $`1 \le p < \infty`. The continuous paths $`X : T \to E` of finite
+$`p`-variation form the space {name}`TauCeti.PVariationSpace` of $`p`, $`a` and $`E`, with the norm
+$`\|X a\| + V_p(X)`, where $`V_p` is {name}`TauCeti.rEVariationOn` with exponent $`p` on all of
+$`T`. It is a normed group, a normed space over every normed field acting on $`E`, and it is
+complete when $`E` is. For $`T = [a, b]` (the interval {name}`Set.Icc` from $`a` to $`b`) with
+$`a \le b` and the base point $`a`, this is Lyons–Caruana–Lévy, _Differential Equations Driven by
+Rough Paths_, Lecture Notes in Mathematics 1908, Springer 2007, Proposition 1.7, p. 5.
 
-A path given as a function `f` on a larger time set, continuous and of finite `p`-variation on a
-subset `s`, defines an element of the space over the subtype `s`
-(`TauCeti.PVariationSpace.ofContinuousOn`), with norm `‖f a‖ + V_p(f; s)`.
+A path given as a function $`f` on a larger time set, continuous and of finite $`p`-variation on a
+subset $`s`, defines an element of the space over the subtype $`s`
+({forward}`TauCeti.PVariationSpace.ofContinuousOn`), with norm $`\|f(a)\| + V_p(f; s)`.
 
 ## Main declarations
 
-* `TauCeti.PVariationSpace`: the continuous paths of finite `p`-variation.
-* `TauCeti.PVariationSpace.norm_def`: `‖X‖ = ‖X a‖ + (rEVariationOn p X univ).toReal`;
-  `TauCeti.PVariationSpace.enorm_def` and `TauCeti.PVariationSpace.edist_def` are the versions in
-  `ℝ≥0∞`.
-* `TauCeti.PVariationSpace.instNormedAddCommGroup`, `TauCeti.PVariationSpace.instNormedSpace`,
-  `TauCeti.PVariationSpace.instCompleteSpace`: the Banach space structure.
-* `TauCeti.PVariationSpace.norm_apply_le_norm`: the norm bounds every value of the path.
-* `TauCeti.PVariationSpace.inclusionL`: for `p ≤ q`, the inclusion of the paths of finite
-  `p`-variation into those of finite `q`-variation, a continuous linear map that does not increase
-  the norm.
-* `TauCeti.PVariationSpace.ofContinuousOn`: the element of the space over `s` given by a function
-  continuous and of finite `p`-variation on `s`.
+* {forward}`TauCeti.PVariationSpace`: the continuous paths of finite $`p`-variation.
+* {forward}`TauCeti.PVariationSpace.norm_def`:
+  $`\|X\| = \|X(a)\| + \operatorname{toReal}(\operatorname{rEVariationOn}(p, X, \operatorname{univ}))`;
+  {forward}`TauCeti.PVariationSpace.enorm_def` and {forward}`TauCeti.PVariationSpace.edist_def` are
+  the versions in $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.PVariationSpace.instNormedAddCommGroup`,
+  {forward}`TauCeti.PVariationSpace.instNormedSpace`,
+  {forward}`TauCeti.PVariationSpace.instCompleteSpace`: the Banach space structure.
+* {forward}`TauCeti.PVariationSpace.norm_apply_le_norm`: the norm bounds every value of the path.
+* {forward}`TauCeti.PVariationSpace.inclusionL`: for $`p \le q`, the inclusion of the paths of
+  finite $`p`-variation into those of finite $`q`-variation, a continuous linear map that does not
+  increase the norm.
+* {forward}`TauCeti.PVariationSpace.ofContinuousOn`: the element of the space over $`s` given by a
+  function continuous and of finite $`p`-variation on $`s`.
 
 ## Implementation notes
 
-`PVariationSpace` is a structure rather than a subtype of `C(T, E)`, because a subtype would
-inherit the compact-open topology. The base point `a` is a parameter of the type: the norm depends
-on it, although the set of paths does not.
+{forward (full := TauCeti.PVariationSpace)}`PVariationSpace` is a structure rather than a subtype of
+$`C(T, E)`, because a subtype would inherit the compact-open topology. The base point $`a` is a
+parameter of the type: the norm depends on it, although the set of paths does not.
 -/
 
 public section
@@ -54,12 +60,13 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The space of continuous paths `X : T → E` of finite `p`-variation on a linearly ordered
-topological space `T`. For `1 ≤ p` it carries the norm `‖X a‖ + V_p(X)`, which depends on the base
-point `a`. -/
+/-- The space of continuous paths $`X : T \to E` of finite {lean}`p`-variation on a linearly ordered
+topological space {lean}`T`. For $`1 \le p` it carries the norm $`\|X a\| + V_p(X)`, which depends
+on the base point {lean}`a`. -/
 structure PVariationSpace {T : Type*} [LinearOrder T] [TopologicalSpace T] (p : ℝ≥0) (a : T)
     (E : Type*) [SeminormedAddCommGroup E] extends C(T, E) where
-  /-- The path has finite `p`-variation. Use `PVariationSpace.rEVariationOn_ne_top`. -/
+  /-- The path has finite {lean}`p`-variation. Use {forward}`PVariationSpace.rEVariationOn_ne_top`.
+-/
   rEVariationOn_ne_top' : rEVariationOn p toFun univ ≠ ⊤
 
 namespace PVariationSpace
@@ -80,7 +87,7 @@ instance instFunLike : FunLike (PVariationSpace p a E) T E where
 instance instContinuousMapClass : ContinuousMapClass (PVariationSpace p a E) T E where
   map_continuous X := X.continuous_toFun
 
-/-- Two paths of finite `p`-variation are equal when they agree at every time. -/
+/-- Two paths of finite {lean}`p`-variation are equal when they agree at every time. -/
 @[ext]
 theorem ext {X Y : PVariationSpace p a E} (h : ∀ t, X t = Y t) : X = Y := DFunLike.ext _ _ h
 
@@ -91,7 +98,7 @@ theorem coe_toContinuousMap (X : PVariationSpace p a E) : ⇑X.toContinuousMap =
 theorem coe_mk (X : C(T, E)) (hX : rEVariationOn p X univ ≠ ⊤) :
     ⇑(⟨X, hX⟩ : PVariationSpace p a E) = X := rfl
 
-/-- An element of the space has finite `p`-variation. -/
+/-- An element of the space has finite {lean}`p`-variation. -/
 theorem rEVariationOn_ne_top (X : PVariationSpace p a E) : rEVariationOn p X univ ≠ ⊤ :=
   X.rEVariationOn_ne_top'
 
@@ -107,11 +114,11 @@ theorem coe_zero : ⇑(0 : PVariationSpace p a E) = 0 := (rfl)
 @[simp]
 theorem coe_neg (X : PVariationSpace p a E) : ⇑(-X) = -X := (rfl)
 
-/-- The norm `‖X a‖ + V_p(X)` of a continuous path of finite `p`-variation. -/
+/-- The norm $`\|X a\| + V_p(X)` of a continuous path of finite {lean}`p`-variation. -/
 instance instNorm : Norm (PVariationSpace p a E) where
   norm X := ‖X a‖ + (rEVariationOn p X univ).toReal
 
-/-- The norm is the norm of the value at the base point plus the `p`-variation. -/
+/-- The norm is the norm of the value at the base point plus the {lean}`p`-variation. -/
 theorem norm_def (X : PVariationSpace p a E) :
     ‖X‖ = ‖X a‖ + (rEVariationOn p X univ).toReal := (rfl)
 
@@ -140,7 +147,7 @@ instance instAddCommGroup : AddCommGroup (PVariationSpace p a E) where
 theorem coe_sub (X Y : PVariationSpace p a E) : ⇑(X - Y) = X - Y := by
   rw [sub_eq_add_neg, coe_add, coe_neg, sub_eq_add_neg]
 
-/-- The map from paths of finite `p`-variation to functions, as an additive homomorphism. -/
+/-- The map from paths of finite {lean}`p`-variation to functions, as an additive homomorphism. -/
 def coeAddMonoidHom : PVariationSpace p a E →+ (T → E) where
   toFun := (⇑)
   map_zero' := coe_zero
@@ -180,7 +187,8 @@ instance instModule : Module 𝕜 (PVariationSpace p a E) :=
 
 end Module
 
-/-- The norm `‖X a‖ + V_p(X)` makes the paths of finite `p`-variation a seminormed group. -/
+/-- The norm $`\|X a\| + V_p(X)` makes the paths of finite {lean}`p`-variation a seminormed group.
+-/
 instance instSeminormedAddCommGroup : SeminormedAddCommGroup (PVariationSpace p a E) :=
   AddGroupSeminorm.toSeminormedAddCommGroup
     { toFun := norm
@@ -199,20 +207,20 @@ instance instSeminormedAddCommGroup : SeminormedAddCommGroup (PVariationSpace p 
           _ = ‖X‖ + ‖Y‖ := add_add_add_comm _ _ _ _
       neg' X := by simp [norm_def] }
 
-/-- The norm in `ℝ≥0∞`: `‖X‖ₑ = ‖X a‖ₑ + V_p(X)`. -/
+/-- The norm in $`\mathbb{R}\ge0\infty`: $`\|X\|_e = \|X(a)\|_e + V_p(X)`. -/
 theorem enorm_def (X : PVariationSpace p a E) :
     ‖X‖ₑ = ‖X a‖ₑ + rEVariationOn p X univ := by
   rw [← ofReal_norm, norm_def, ENNReal.ofReal_add (norm_nonneg _) ENNReal.toReal_nonneg,
     ofReal_norm, ENNReal.ofReal_toReal X.rEVariationOn_ne_top]
 
 /-- The distance of two paths is the distance of their values at the base point plus the
-`p`-variation of their difference. -/
+{lean}`p`-variation of their difference. -/
 theorem edist_def (X Y : PVariationSpace p a E) :
     edist X Y = edist (X a) (Y a) + rEVariationOn p (⇑X - ⇑Y) univ := by
   rw [eDist_eq_eNorm_sub, enorm_def, eDist_eq_eNorm_sub, coe_sub, Pi.sub_apply]
 
 /-- Two paths are at every time at most as far apart as in the space of paths of finite
-`p`-variation. -/
+{lean}`p`-variation. -/
 theorem edist_apply_le_edist (X Y : PVariationSpace p a E) (t : T) :
     edist (X t) (Y t) ≤ edist X Y := by
   rw [edist_def]
@@ -228,14 +236,14 @@ private theorem norm_smul_eq {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜
     norm_def]
   simp [mul_add]
 
-/-- The continuous paths of finite `p`-variation form a normed space. -/
+/-- The continuous paths of finite {lean}`p`-variation form a normed space. -/
 instance instNormedSpace {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 E] :
     NormedSpace 𝕜 (PVariationSpace p a E) where
   norm_smul_le c X := by exact (norm_smul_eq c X).le
 
-/-- **The Banach space of paths of finite `p`-variation** (Lyons–Caruana–Lévy, Proposition 1.7):
-the continuous paths of finite `p`-variation with values in a complete normed group are complete
-for the norm `‖X a‖ + V_p(X)`. -/
+/-- *The Banach space of paths of finite {lean}`p`-variation* (Lyons–Caruana–Lévy, Proposition 1.7):
+the continuous paths of finite {lean}`p`-variation with values in a complete normed group are
+complete for the norm $`\|X a\| + V_p(X)`. -/
 instance instCompleteSpace [CompleteSpace E] : CompleteSpace (PVariationSpace p a E) := by
   refine EMetric.complete_of_cauchySeq_tendsto fun X hX ↦ ?_
   obtain ⟨Y, hunif, hY⟩ := exists_tendstoUniformlyOn_and_tendsto_rEVariationOn_sub
@@ -250,13 +258,13 @@ instance instCompleteSpace [CompleteSpace E] : CompleteSpace (PVariationSpace p 
   refine ⟨⟨⟨Y, hcont⟩, hfin⟩, tendsto_iff_edist_tendsto_0.2 ?_⟩
   simpa only [edist_def, coe_mk, ContinuousMap.coe_mk] using hY
 
-/-- For `p ≤ q`, the `q`-variation of a path is at most its `p`-variation. -/
+/-- For $`p \le q`, the {lean}`q`-variation of a path is at most its {lean}`p`-variation. -/
 private theorem rEVariationOn_le_of_le (hpq : p ≤ q) (X : PVariationSpace p a E) :
     rEVariationOn q X univ ≤ rEVariationOn p X univ :=
   rEVariationOn_anti coe_ne_zero (ENNReal.coe_le_coe.2 hpq) ENNReal.coe_ne_top X univ
 
-/-- For `p ≤ q`, a path of finite `q`-variation with the same values as a path `X` of finite
-`p`-variation has norm at most `‖X‖`. -/
+/-- For $`p \le q`, a path of finite {lean}`q`-variation with the same values as a path {lean}`X` of
+finite {lean}`p`-variation has norm at most $`\|X\|`. -/
 private theorem norm_le_of_coe_eq (hpq : p ≤ q) {X : PVariationSpace p a E}
     {Y : PVariationSpace q a E} (h : ⇑Y = ⇑X) : ‖Y‖ ≤ ‖X‖ := by
   rw [norm_def, norm_def, h]
@@ -269,8 +277,8 @@ section Inclusion
 
 variable [Fact (1 ≤ p)] [Fact (1 ≤ q)] (𝕜 : Type*) [NormedField 𝕜] [NormedSpace 𝕜 E]
 
-/-- For `p ≤ q`, the inclusion of the continuous paths of finite `p`-variation into those of finite
-`q`-variation, as a continuous linear map. -/
+/-- For $`p \le q`, the inclusion of the continuous paths of finite {lean}`p`-variation into those
+of finite {lean}`q`-variation, as a continuous linear map. -/
 def inclusionL (hpq : p ≤ q) :
     PVariationSpace p a E →L[𝕜] PVariationSpace q a E :=
   LinearMap.mkContinuous
@@ -285,7 +293,7 @@ def inclusionL (hpq : p ≤ q) :
 theorem coe_inclusionL (hpq : p ≤ q) (X : PVariationSpace p a E) :
     ⇑(inclusionL 𝕜 hpq X) = X := (rfl)
 
-/-- The inclusion for increasing `p` does not increase the norm. -/
+/-- The inclusion for increasing {lean}`p` does not increase the norm. -/
 theorem norm_inclusionL_apply_le (hpq : p ≤ q) (X : PVariationSpace p a E) :
     ‖inclusionL 𝕜 hpq X‖ ≤ ‖X‖ :=
   norm_le_of_coe_eq hpq (coe_inclusionL 𝕜 hpq X)
@@ -296,8 +304,8 @@ section OfContinuousOn
 
 variable {s : Set T} {b : s} {f : T → E}
 
-/-- A function that is continuous and of finite `p`-variation on `s`, as a path on the subtype
-`s`. -/
+/-- A function that is continuous and of finite {lean}`p`-variation on {lean}`s`, as a path on the
+subtype {lean}`s`. -/
 def ofContinuousOn (f : T → E) (hf : ContinuousOn f s) (hfin : rEVariationOn p f s ≠ ⊤) :
     PVariationSpace p b E :=
   ⟨⟨s.domRestrict f, hf.domRestrict⟩, (rEVariationOn_domRestrict p f s).trans_ne hfin⟩
@@ -310,7 +318,7 @@ theorem ofContinuousOn_apply (hf : ContinuousOn f s) (hfin : rEVariationOn p f s
 theorem coe_ofContinuousOn (hf : ContinuousOn f s) (hfin : rEVariationOn p f s ≠ ⊤) :
     ⇑(ofContinuousOn f hf hfin : PVariationSpace p b E) = s.domRestrict f := (rfl)
 
-/-- The norm of the path on `s` given by `f` is `‖f b‖ + V_p(f; s)`. -/
+/-- The norm of the path on {lean}`s` given by {lean}`f` is $`\|f(b)\| + V_p(f; s)`. -/
 theorem norm_ofContinuousOn (hf : ContinuousOn f s)
     (hfin : rEVariationOn p f s ≠ ⊤) :
     ‖(ofContinuousOn f hf hfin : PVariationSpace p b E)‖ =
@@ -321,7 +329,7 @@ end OfContinuousOn
 
 end Seminormed
 
-/-- For a normed group `E`, the norm `‖X a‖ + V_p(X)` separates paths. -/
+/-- For a normed group {lean}`E`, the norm $`\|X a\| + V_p(X)` separates paths. -/
 instance instNormedAddCommGroup [NormedAddCommGroup E] [Fact (1 ≤ p)] :
     NormedAddCommGroup (PVariationSpace p a E) :=
   NormedAddCommGroup.ofSeparation fun X hX ↦

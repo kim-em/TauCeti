@@ -10,64 +10,71 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 
 import TauCeti.Topology.Homotopy.HomotopyGroup.PathComponent
 import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-point change for higher homotopy groups
 
-A path `γ` from `x` to `y` induces an isomorphism `π_n(X, x) ≃* π_n(X, y)`. This file proves
-it, in the form
-`TauCeti.homotopyGroupMulEquivOfPath : HomotopyGroup N X x ≃* HomotopyGroup N X y` for a finite
-nonempty index type `N`, together with its functoriality: transport along a constant path is
-the identity, transport along a concatenation is the composite, and transport depends only on
-the homotopy class of the path.
+A path $`\gamma` from $`x` to $`y` induces an isomorphism $`\pi_n(X, x) \simeq_{*} \pi_n(X, y)`.
+This file proves it, in the form {forward}`TauCeti.homotopyGroupMulEquivOfPath` :
+$`\operatorname{HomotopyGroup}(N, X, x) \simeq_{*} \operatorname{HomotopyGroup}(N, X, y)` for a
+finite nonempty index type $`N`, together with its functoriality: transport along a constant path is
+the identity, transport along a concatenation is the composite, and transport depends only on the
+homotopy class of the path.
 
 The construction of the transported generalized loop and the key canonicity statement — a
-homotopy of generalized loops whose boundary traces `γ` ends at the transported loop, up to
+homotopy of generalized loops whose boundary traces $`\gamma` ends at the transported loop, up to
 homotopy relative to the cube boundary — are in
-`TauCeti/Topology/Homotopy/HomotopyGroup/Collar.lean`. Canonicity is what makes all four
-properties routine: each is obtained by exhibiting *some* homotopy along the relevant path and
-then invoking `TauCeti.GenLoop.HomotopyAlong.homotopic_transport`. The homotopies are:
+{module}`TauCeti.Topology.Homotopy.HomotopyGroup.Collar`. Canonicity is what makes all four
+properties routine: each is obtained by exhibiting _some_ homotopy along the relevant path and
+then invoking {name}`TauCeti.GenLoop.HomotopyAlong.homotopic_transport`. The homotopies are:
 
 * concatenating two collar homotopies in the time direction, for the concatenation law;
 * the constant homotopy, for the constant path;
-* concatenating two collar homotopies in the `i`-th cube direction, for multiplicativity.
+* concatenating two collar homotopies in the $`i`-th cube direction, for multiplicativity.
 
-Two statements are instead proved by deforming the *outer* half of the collar directly, using
-the file-local `transportFamily`, the collar attached to a continuous family: that transport
-respects homotopy of generalized loops, which is what makes it descend to homotopy groups, and
-that it only depends on the homotopy class of the path.
+Two statements are instead proved by deforming the _outer_ half of the collar directly, using the
+file-local {forward}`TauCeti.GenLoop.transportFamily`, the collar attached to a continuous family:
+that transport respects homotopy of generalized loops, which is what makes it descend to homotopy
+groups, and that it only depends on the homotopy class of the path.
 
-The group structure enters only through Mathlib's `HomotopyGroup.mul_spec`, which computes a
-product as the class of a concatenation `GenLoop.transAt i` in any cube direction `i`.
+The group structure enters only through Mathlib's {name}`HomotopyGroup.mul_spec`, which computes a
+product as the class of a concatenation {name}`GenLoop.transAt` in any cube direction $`i`.
 
 ## Main declarations
 
-* `TauCeti.homotopyGroupTransport`: transport of homotopy classes along a path, with
-  `TauCeti.homotopyGroupTransport_refl`, `TauCeti.homotopyGroupTransport_trans` and
-  `TauCeti.homotopyGroupTransport_congr`.
-* `TauCeti.homotopyGroupEquivOfPath`: transport is a bijection, with inverse the transport
-  along the reversed path, with `TauCeti.homotopyGroupEquivOfPath_apply`,
-  `TauCeti.homotopyGroupEquivOfPath_symm_apply` and the same four functoriality laws
-  `TauCeti.homotopyGroupEquivOfPath_refl`, `TauCeti.homotopyGroupEquivOfPath_trans`,
-  `TauCeti.homotopyGroupEquivOfPath_congr` and `TauCeti.homotopyGroupEquivOfPath_symm`, and
-  its naturality `TauCeti.map_homotopyGroupEquivOfPath` in the space, also along a path homotopic
-  to the image path (`TauCeti.map_homotopyGroupTransport_of_homotopic`). In particular whether a
+* {forward}`TauCeti.homotopyGroupTransport`: transport of homotopy classes along a path, with
+  {forward}`TauCeti.homotopyGroupTransport_refl`, {forward}`TauCeti.homotopyGroupTransport_trans`
+  and {forward}`TauCeti.homotopyGroupTransport_congr`.
+* {forward}`TauCeti.homotopyGroupEquivOfPath`: transport is a bijection, with inverse the transport
+  along the reversed path, with {forward}`TauCeti.homotopyGroupEquivOfPath_apply`,
+  {forward}`TauCeti.homotopyGroupEquivOfPath_symm_apply` and the same four functoriality laws
+  {forward}`TauCeti.homotopyGroupEquivOfPath_refl`,
+  {forward}`TauCeti.homotopyGroupEquivOfPath_trans`,
+  {forward}`TauCeti.homotopyGroupEquivOfPath_congr` and
+  {forward}`TauCeti.homotopyGroupEquivOfPath_symm`, and its naturality
+  {forward}`TauCeti.map_homotopyGroupEquivOfPath` in the space, also along a path homotopic to the
+  image path ({forward}`TauCeti.map_homotopyGroupTransport_of_homotopic`). In particular whether a
   map induces bijections on homotopy groups does not depend on the base point within a path
-  component (`ContinuousMap.bijective_map_iff_of_path`), and neither does whether it induces
-  surjections or injections (`ContinuousMap.surjective_map_iff_of_path`,
-  `ContinuousMap.injective_map_iff_of_path`).
-* `TauCeti.homotopyGroupMulEquivOfPath`: **a path from `x` to `y` induces a group isomorphism
-  `HomotopyGroup N X x ≃* HomotopyGroup N X y`.**
-* `TauCeti.nonempty_homotopyGroupMulEquiv`: on a path-connected space, all the homotopy groups
-  in a fixed dimension are isomorphic; in particular one of them is trivial exactly when all are
-  (`TauCeti.subsingleton_homotopyGroup_of_pathConnectedSpace`), and in positive dimension triviality
-  at `x` implies triviality on `pathComponent x` at every point
-  (`TauCeti.subsingleton_homotopyGroup_pathComponent`).
+  component ({forward}`ContinuousMap.bijective_map_iff_of_path`), and neither does whether it
+  induces surjections or injections ({forward}`ContinuousMap.surjective_map_iff_of_path`,
+  {forward}`ContinuousMap.injective_map_iff_of_path`).
+* {forward}`TauCeti.homotopyGroupMulEquivOfPath`: *a path from $`x` to $`y` induces a group
+  isomorphism
+  $`\operatorname{HomotopyGroup}(N, X, x) \simeq_{*} \operatorname{HomotopyGroup}(N, X, y)`.*
+* {forward}`TauCeti.nonempty_homotopyGroupMulEquiv`: on a path-connected space, all the homotopy
+  groups in a fixed dimension are isomorphic; in particular one of them is trivial exactly when all
+  are ({forward}`TauCeti.subsingleton_homotopyGroup_of_pathConnectedSpace`), and in positive
+  dimension triviality at $`x` implies triviality on $`\operatorname{pathComponent}(x)` at every
+  point ({forward}`TauCeti.subsingleton_homotopyGroup_pathComponent`).
 
 ## References
 
 This is the higher-dimensional analogue of Mathlib's
-`FundamentalGroup.fundamentalGroupMulEquivOfPath`; see Hatcher, *Algebraic Topology*, Section 4.1.
+{name}`FundamentalGroup.fundamentalGroupMulEquivOfPath`; see Hatcher, _Algebraic Topology_, Section
+4.1.
 -/
 
 public section
@@ -82,9 +89,9 @@ variable {N : Type*} [Fintype N] {X : Type*} [TopologicalSpace X] {x y : X}
 
 /-! ### The collar of a continuous family -/
 
-/-- The collar of a continuous family: `TauCeti.collar` at the constant radius `1 / 2`, so that
-each member of the family is transported exactly as in
-`TauCeti.GenLoop.transport_apply_eq`. -/
+/-- The collar of a continuous family: {name}`TauCeti.collar` at the constant radius $`1 / 2`, so
+that each member of the family is transported exactly as in
+{name}`TauCeti.GenLoop.transport_apply_eq`. -/
 private def transportFamily {P : Type*} [TopologicalSpace P] (F : C(P × (I^N), X))
     (G : C(P × I, X)) (hFG : ∀ p, ∀ z ∈ Cube.boundary N, F (p, z) = G (p, 0)) :
     C(P × (I^N), X) :=
@@ -99,8 +106,8 @@ private theorem transportFamily_apply {P : Type*} [TopologicalSpace P] (F : C(P 
   rw [transportFamily, collar_apply]
   norm_num
 
-/-- At a parameter where the family restricts to `f` and the path family restricts to `γ`, the
-collar of the family is the transport of `f` along `γ`. -/
+/-- At a parameter where the family restricts to {lean}`f` and the path family restricts to
+{lean}`γ`, the collar of the family is the transport of {lean}`f` along {lean}`γ`. -/
 private theorem transportFamily_apply_eq_transport {P : Type*} [TopologicalSpace P]
     (F : C(P × (I^N), X)) (G : C(P × I, X))
     (hFG : ∀ p, ∀ z ∈ Cube.boundary N, F (p, z) = G (p, 0)) {p : P} {γ : Path x y}
@@ -209,8 +216,8 @@ theorem homotopic_transport_transport_symm (γ : Path x y) (f : Ω^ N X y) :
 /-! ### Transport and concatenation of generalized loops -/
 
 omit [Fintype N] in
-/-- Evaluating Mathlib's concatenation of two generalized loops in the `i`-th cube direction:
-by definition it is the half-and-half split of the `i`-th coordinate. -/
+/-- Evaluating Mathlib's concatenation of two generalized loops in the {lean}`i`-th cube direction:
+by definition it is the half-and-half split of the {lean}`i`-th coordinate. -/
 private theorem transAt_apply [DecidableEq N] (i : N) (f g : Ω^ N X x) (z : I^N) :
     _root_.GenLoop.transAt i f g z =
       if ((z i : I) : ℝ) ≤ 1 / 2
@@ -218,10 +225,10 @@ private theorem transAt_apply [DecidableEq N] (i : N) (f g : Ω^ N X x) (z : I^N
         else g (Function.update z i (Set.projIcc (0 : ℝ) 1 zero_le_one (2 * z i - 1))) :=
   rfl
 
-/-- Concatenating two homotopies along the same path in the `i`-th cube direction, as a homotopy
-between the concatenated generalized loops. This is the underlying homotopy of
-`TauCeti.GenLoop.HomotopyAlong.transAt`, split off so that `transAtHomotopy_apply` can expose
-its values. -/
+/-- Concatenating two homotopies along the same path in the {lean}`i`-th cube direction, as a
+homotopy between the concatenated generalized loops. This is the underlying homotopy of
+{forward}`TauCeti.GenLoop.HomotopyAlong.transAt`, split off so that
+{forward}`TauCeti.GenLoop.transAtHomotopy_apply` can expose its values. -/
 private def transAtHomotopy [DecidableEq N] (i : N) {γ : Path x y} {f f' : Ω^ N X x}
     {g g' : Ω^ N X y} (h₁ : HomotopyAlong γ f g) (h₂ : HomotopyAlong γ f' g') :
     ContinuousMap.Homotopy (_root_.GenLoop.transAt i f f' : C(I^N, X))
@@ -259,7 +266,7 @@ private def transAtHomotopy [DecidableEq N] (i : N) {γ : Path x y} {f f' : Ω^ 
     · exact h₂.map_one_left _
 
 omit [Fintype N] in
-/-- Evaluating the concatenated homotopy: it is the half-and-half split of the `i`-th
+/-- Evaluating the concatenated homotopy: it is the half-and-half split of the {lean}`i`-th
 coordinate. -/
 private theorem transAtHomotopy_apply [DecidableEq N] (i : N) {γ : Path x y} {f f' : Ω^ N X x}
     {g g' : Ω^ N X y} (h₁ : HomotopyAlong γ f g) (h₂ : HomotopyAlong γ f' g') (t : I) (z : I^N) :
@@ -271,7 +278,7 @@ private theorem transAtHomotopy_apply [DecidableEq N] (i : N) {γ : Path x y} {f
           Function.update z i (Set.projIcc (0 : ℝ) 1 zero_le_one (2 * z i - 1))) :=
   rfl
 
-/-- Concatenating two homotopies along the *same* path, in the `i`-th cube direction, gives a
+/-- Concatenating two homotopies along the _same_ path, in the {lean}`i`-th cube direction, gives a
 homotopy along that path between the concatenated generalized loops. -/
 def HomotopyAlong.transAt [DecidableEq N] (i : N) {γ : Path x y} {f f' : Ω^ N X x}
     {g g' : Ω^ N X y} (h₁ : HomotopyAlong γ f g) (h₂ : HomotopyAlong γ f' g') :
@@ -429,7 +436,7 @@ theorem homotopyGroupEquivOfPath_symm (γ : Path x y) :
   ext a
   rw [homotopyGroupEquivOfPath_symm_apply, homotopyGroupEquivOfPath_apply]
 
-/-- **Naturality of base-point change.** The map induced by a continuous map commutes with
+/-- *Naturality of base-point change.* The map induced by a continuous map commutes with
 base-point change, along the image path. -/
 theorem map_homotopyGroupEquivOfPath {Y : Type*} [TopologicalSpace Y] (F : C(X, Y))
     (γ : Path x y) (a : HomotopyGroup N X x) :
@@ -440,9 +447,10 @@ theorem map_homotopyGroupEquivOfPath {Y : Type*} [TopologicalSpace Y] (F : C(X, 
   rw [homotopyGroupEquivOfPath_mk, HomotopyGroup.map_mk, HomotopyGroup.map_mk,
     homotopyGroupEquivOfPath_mk, GenLoop.map_transport]
 
-/-- **Naturality of transport, up to homotopy of the image path.** If the image under `F` of a path
-`γ` from `x` to `y` is homotopic to a path `P` from `F x` to `z`, its end point read as `z` through
-`hz : F y = z`, then the map induced by `F` sends transport along `γ` to transport along `P`. -/
+/-- *Naturality of transport, up to homotopy of the image path.* If the image under {lean}`F` of a
+path {lean}`γ` from {lean}`x` to {lean}`y` is homotopic to a path {lean}`P` from {lean}`F x` to
+{lean}`z`, its end point read as {lean}`z` through {lean}`hz : F y = z`, then the map induced by
+{lean}`F` sends transport along {lean}`γ` to transport along {lean}`P`. -/
 theorem map_homotopyGroupTransport_of_homotopic {Y : Type*} [TopologicalSpace Y] (F : C(X, Y))
     (γ : Path x y) {z : Y} (hz : F y = z) {P : Path (F x) z}
     (h : (γ.map F.continuous).Homotopic (P.cast rfl hz)) (a : HomotopyGroup N X x) :
@@ -452,10 +460,10 @@ theorem map_homotopyGroupTransport_of_homotopic {Y : Type*} [TopologicalSpace Y]
   rw [← homotopyGroupEquivOfPath_apply, map_homotopyGroupEquivOfPath,
     homotopyGroupEquivOfPath_apply, homotopyGroupTransport_congr h, Path.cast_rfl_rfl]
 
-/-- Transport after the map induced by a continuous map does not depend on how the image of the
-base point is named. If `f₁ = f₂` send `x` to `y₁` and to `y₂`, with `y₂ = y₁`, then the image of
-`a` under `f₂`, transported along `γ` recast to start at `y₂`, is the image of `a` under `f₁`
-transported along `γ`. -/
+/-- Transport after the map induced by a continuous map does not depend on how the image of the base
+point is named. If $`f_1 = f_2` send {lean}`x` to {lean}`y₁` and to {lean}`y₂`, with $`y_2 = y_1`,
+then the image of {lean}`a` under {lean}`f₂`, transported along {lean}`γ` recast to start at
+{lean}`y₂`, is the image of {lean}`a` under {lean}`f₁` transported along {lean}`γ`. -/
 theorem homotopyGroupTransport_cast_map {Y : Type*} [TopologicalSpace Y] {f₁ f₂ : C(X, Y)}
     (hf : f₁ = f₂) {y₁ y₂ z : Y} (h₁ : f₁ x = y₁) (h₂ : f₂ x = y₂) (γ : Path y₁ z)
     (hy : y₂ = y₁) (a : HomotopyGroup N X x) :
@@ -504,8 +512,8 @@ theorem _root_.ContinuousMap.injective_map_iff_of_path [Finite N] {Y : Type*} [T
     funext (map_homotopyGroupEquivOfPath F γ)
   rw [← Equiv.injective_comp (homotopyGroupEquivOfPath γ), h, Equiv.comp_injective]
 
-/-- **Base-point change for higher homotopy groups.** A path from `x` to `y` induces a group
-isomorphism between the homotopy groups based at `x` and at `y`. -/
+/-- *Base-point change for higher homotopy groups.* A path from {lean}`x` to {lean}`y` induces a
+group isomorphism between the homotopy groups based at {lean}`x` and at {lean}`y`. -/
 def homotopyGroupMulEquivOfPath [Nonempty N] [DecidableEq N] (γ : Path x y) :
     HomotopyGroup N X x ≃* HomotopyGroup N X y where
   toEquiv := homotopyGroupEquivOfPath γ
@@ -592,8 +600,9 @@ theorem subsingleton_homotopyGroup_of_pathConnectedSpace [Finite N] [PathConnect
   (homotopyGroupEquivOfPath (PathConnectedSpace.somePath y x)).subsingleton
 
 omit [Fintype N] in
-/-- In positive dimension, if `π_N(X, x)` is trivial, then `π_N(pathComponent x, z)` is trivial at
-every point `z` of the path component of `x`. -/
+/-- In positive dimension, if $`\pi_N(X, x)` is trivial, then
+$`\pi_N(\operatorname{pathComponent}(x), z)` is trivial at every point {lean}`z` of the path
+component of {lean}`x`. -/
 theorem subsingleton_homotopyGroup_pathComponent [Finite N] [Nonempty N]
     (h : Subsingleton (HomotopyGroup N X x)) (z : pathComponent x) :
     Subsingleton (HomotopyGroup N (pathComponent x) z) :=

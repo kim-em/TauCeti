@@ -7,35 +7,40 @@ module
 
 public import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 public import TauCeti.Topology.Homotopy.Monodromy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basepoint change for the subgroup recovered by a cover
 
-Let `p : E → X` be a covering map, let `γ : Path x₀ x₁`, and let `e₀` lie over `x₀`. The
-lifted endpoint `hp.monodromy ⟦γ⟧ e₀` lies over `x₁`, and the subgroup recovered from that
-pointed lift is the transport of the subgroup recovered from `e₀` along `γ`:
+Let $`p : E \to X` be a covering map, let $`\gamma : \operatorname{Path}(x_0, x_1)`, and let $`e_0`
+lie over $`x_0`. The lifted endpoint $`\operatorname{monodromy}([\gamma], e_0)`
+({name}`IsCoveringMap.monodromy`) lies over $`x_1`, and the subgroup recovered from that pointed
+lift is the transport of the subgroup recovered from $`e_0` along $`\gamma`:
 
-```text
+```
   im (p_* : π₁(E, hp.monodromy ⟦γ⟧ e₀) → π₁(X, x₁))
     = γ_* (im (p_* : π₁(E, e₀) → π₁(X, x₀))).
 ```
 
-Here `p_*` denotes the induced map on fundamental groups and `γ_*` denotes the
-basepoint-change isomorphism induced by `γ`; the displayed equality is an equality of
+Here $`p_*` denotes the induced map on fundamental groups and $`\gamma_*` denotes the
+basepoint-change isomorphism induced by $`\gamma`; the displayed equality is an equality of
 image subgroups.
 
 The proof combines Mathlib's path-conjugation isomorphism for fundamental groups with its
 path-lifting and monodromy API, packaged for recovered subgroups in
-`TauCeti.Topology.Homotopy.Monodromy.Basic`. The convention is the usual one from Hatcher,
-*Algebraic Topology*, Section 1.3.
+{module}`TauCeti.Topology.Homotopy.Monodromy.Basic`. The convention is the usual one from Hatcher,
+_Algebraic Topology_, Section 1.3.
 
-For a quotient covering map `p : E → X` by a group `G`, Mathlib reads a loop class at `x₀` as
-an element of `Gᵐᵒᵖ` through a lift `e₀` of `x₀`
-(`IsQuotientCoveringMap.fundamentalGroupToMulOpposite`, and
-`IsQuotientCoveringMap.fundamentalGroupEquiv` for simply connected `E`). Changing the basepoint
-along `γ` and the lift to `hp.isCoveringMap.monodromy ⟦γ⟧ e₀` does not change this element
-(`IsQuotientCoveringMap.fundamentalGroupEquiv_fundamentalGroupMulEquivOfPath`, with additive
-versions). When `G` is commutative the lift does not matter, so this gives the basepoint
+For a quotient covering map $`p : E \to X` by a group $`G`, Mathlib reads a loop class at $`x_0` as
+an element of $`G^{mop}` through a lift $`e_0` of $`x_0`
+({name}`IsQuotientCoveringMap.fundamentalGroupToMulOpposite`, and
+{name}`IsQuotientCoveringMap.fundamentalGroupEquiv` for simply connected $`E`). Changing the
+basepoint along $`\gamma` and the lift to $`\operatorname{monodromy}([\gamma], e_0)`
+({name}`IsCoveringMap.monodromy`) does not change this element
+({forward}`IsQuotientCoveringMap.fundamentalGroupEquiv_fundamentalGroupMulEquivOfPath`, with
+additive versions). When $`G` is commutative the lift does not matter, so this gives the basepoint
 independence of the winding number of the circle and of the lattice of a torus.
 -/
 
@@ -48,9 +53,9 @@ open TauCeti
 variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
   {p : E → X} {x₀ x₁ : X}
 
-/-- **Monodromy after basepoint change.** Monodromy along the transport back along `γ` of a loop
-class `g` at `x₁` is monodromy along `g`, conjugated by monodromy along `γ`: lift `γ`, then go
-around `g`, then return along `γ`. -/
+/-- *Monodromy after basepoint change.* Monodromy along the transport back along {lean}`γ` of a loop
+class {lean}`g` at {lean}`x₁` is monodromy along {lean}`g`, conjugated by monodromy along {lean}`γ`:
+lift {lean}`γ`, then go around {lean}`g`, then return along {lean}`γ`. -/
 theorem monodromy_fundamentalGroupMulEquivOfPath_symm_apply
     (hp : IsCoveringMap p) (γ : Path x₀ x₁) (g : FundamentalGroup X x₁) (e₀ : p ⁻¹' {x₀}) :
     hp.monodromy ((FundamentalGroup.fundamentalGroupMulEquivOfPath γ).symm g).toPath e₀ =
@@ -58,9 +63,9 @@ theorem monodromy_fundamentalGroupMulEquivOfPath_symm_apply
   rw [FundamentalGroup.fundamentalGroupMulEquivOfPath_symm_apply, hp.monodromy_trans_apply,
     hp.monodromy_trans_apply, coveringFiberEquiv_symm_apply]
 
-/-- The monodromy permutation of the transport back along `γ` of a loop class `g` is the monodromy
-permutation of `g`, transported from the fibre over `x₁` to the fibre over `x₀` by monodromy along
-`γ`. -/
+/-- The monodromy permutation of the transport back along {lean}`γ` of a loop class {lean}`g` is the
+monodromy permutation of {lean}`g`, transported from the fibre over {lean}`x₁` to the fibre over
+{lean}`x₀` by monodromy along {lean}`γ`. -/
 theorem monodromyPerm_fundamentalGroupMulEquivOfPath_symm
     (hp : IsCoveringMap p) (γ : Path x₀ x₁) (g : FundamentalGroup X x₁) :
     hp.monodromyPerm x₀ ((FundamentalGroup.fundamentalGroupMulEquivOfPath γ).symm g) =
@@ -70,11 +75,11 @@ theorem monodromyPerm_fundamentalGroupMulEquivOfPath_symm
     IsCoveringMap.coe_monodromyPerm, IsCoveringMap.coe_monodromyPerm,
     hp.monodromy_fundamentalGroupMulEquivOfPath_symm_apply]
 
-/-- **Conjugation law for monodromy along a path.** A class `g` at `x₁` fixes the endpoint
-`hp.monodromy ⟦γ⟧ e₀` of the lift of `γ` exactly when its transport back along `γ` fixes the
-starting point `e₀`. This is the path-level statement behind
-`IsCoveringMap.range_mapOfEq_monodromy_path`: transporting the recovered subgroup along `γ`
-amounts to conjugating the classes that the monodromy action fixes. -/
+/-- *Conjugation law for monodromy along a path.* A class {lean}`g` at {lean}`x₁` fixes the endpoint
+{lean}`hp.monodromy ⟦γ⟧ e₀` of the lift of {lean}`γ` exactly when its transport back along {lean}`γ`
+fixes the starting point {lean}`e₀`. This is the path-level statement behind
+{forward}`IsCoveringMap.range_mapOfEq_monodromy_path`: transporting the recovered subgroup along
+{lean}`γ` amounts to conjugating the classes that the monodromy action fixes. -/
 theorem monodromy_eq_self_iff_fundamentalGroupMulEquivOfPath_symm_apply
     (hp : IsCoveringMap p) (γ : Path x₀ x₁) (e₀ : p ⁻¹' {x₀})
     (g : FundamentalGroup X x₁) :
@@ -114,9 +119,9 @@ namespace IsQuotientCoveringMap
 variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
   {p : E → X} {x₀ x₁ : X} {G : Type*} [Group G] [MulAction G E]
 
-/-- **Basepoint change for the deck-group reading of loops.** Reading a loop class `g` at `x₀`
-through the lift `e₀`, or its basepoint change along `γ` through the transported lift
-`hp.isCoveringMap.monodromy ⟦γ⟧ e₀`, gives the same group element. -/
+/-- *Basepoint change for the deck-group reading of loops.* Reading a loop class {lean}`g` at
+{lean}`x₀` through the lift {lean}`e₀`, or its basepoint change along {lean}`γ` through the
+transported lift {lean}`hp.isCoveringMap.monodromy ⟦γ⟧ e₀`, gives the same group element. -/
 theorem fundamentalGroupToMulOpposite_fundamentalGroupMulEquivOfPath
     (hp : IsQuotientCoveringMap p G) (γ : Path x₀ x₁) (e₀ : p ⁻¹' {x₀})
     (g : FundamentalGroup X x₀) :
@@ -134,9 +139,9 @@ theorem fundamentalGroupToMulOpposite_fundamentalGroupMulEquivOfPath
     Subtype.ext (hp.unop_fundamentalGroupToMulOpposite_smul).symm
   rw [← h, he, hp.monodromy_toPermFiber, toPermFiber_apply_apply_coe]
 
-/-- **Basepoint change for the fundamental group of the base.** For a simply connected cover, the
-identification `π₁(X, x) ≃* Gᵐᵒᵖ` through a lift is compatible with changing the basepoint along
-a path `γ` and transporting the lift along `γ`. -/
+/-- *Basepoint change for the fundamental group of the base.* For a simply connected cover, the
+identification $`\pi_1(X, x) \simeq_{*} G^{mop}` through a lift is compatible with changing the
+basepoint along a path {lean}`γ` and transporting the lift along {lean}`γ`. -/
 theorem fundamentalGroupEquiv_fundamentalGroupMulEquivOfPath [SimplyConnectedSpace E]
     (hp : IsQuotientCoveringMap p G) (γ : Path x₀ x₁) (e₀ : p ⁻¹' {x₀})
     (g : FundamentalGroup X x₀) :
@@ -152,8 +157,8 @@ namespace IsAddQuotientCoveringMap
 variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
   {p : E → X} {x₀ x₁ : X} {G : Type*} [AddGroup G] [AddAction G E]
 
-/-- **Basepoint change for the deck-group reading of loops**, additive version of
-`IsQuotientCoveringMap.fundamentalGroupToMulOpposite_fundamentalGroupMulEquivOfPath`. -/
+/-- *Basepoint change for the deck-group reading of loops*, additive version of
+{name}`IsQuotientCoveringMap.fundamentalGroupToMulOpposite_fundamentalGroupMulEquivOfPath`. -/
 theorem fundamentalGroupToMulOpposite_fundamentalGroupMulEquivOfPath
     (hp : IsAddQuotientCoveringMap p G) (γ : Path x₀ x₁) (e₀ : p ⁻¹' {x₀})
     (g : FundamentalGroup X x₀) :
@@ -162,8 +167,8 @@ theorem fundamentalGroupToMulOpposite_fundamentalGroupMulEquivOfPath
       hp.fundamentalGroupToMulOpposite e₀ g :=
   hp.toMultiplicative.fundamentalGroupToMulOpposite_fundamentalGroupMulEquivOfPath γ e₀ g
 
-/-- **Basepoint change for the fundamental group of the base**, additive version of
-`IsQuotientCoveringMap.fundamentalGroupEquiv_fundamentalGroupMulEquivOfPath`. -/
+/-- *Basepoint change for the fundamental group of the base*, additive version of
+{name}`IsQuotientCoveringMap.fundamentalGroupEquiv_fundamentalGroupMulEquivOfPath`. -/
 theorem fundamentalGroupEquiv_fundamentalGroupMulEquivOfPath [SimplyConnectedSpace E]
     (hp : IsAddQuotientCoveringMap p G) (γ : Path x₀ x₁) (e₀ : p ⁻¹' {x₀})
     (g : FundamentalGroup X x₀) :

@@ -15,25 +15,29 @@ import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Normed.Module.Normalize
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 import TauCeti.Topology.JordanCurve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A punctured star-convex set retracts onto a sphere about the puncture
 
-Let `V` be a subset of a real normed space which is star-convex about a point `p`, and let the
-sphere `sphere p r` of some radius `r > 0` lie in `V`. Then `V \ {p}` deformation retracts onto
-that sphere. The retraction is the radial projection `z ↦ p + (r / ‖z - p‖) • (z - p)`, and the
-homotopy is the straight line from it to the identity. Every point of such a segment has the form
-`p + c • (z - p)` with `c > 0` lying between `1` and `r / ‖z - p‖`, so it lies either on the
-segment from `p` to `z` or on the segment from `p` to the radial projection of `z`; star-convexity
-keeps both segments in `V`, and `c > 0` keeps them off `p`.
+Let $`V` be a subset of a real normed space which is star-convex about a point $`p`, and let the
+sphere $`\operatorname{sphere}(p, r)` of some radius $`r > 0` lie in $`V`. Then $`V \setminus \{p\}`
+deformation retracts onto that sphere. The retraction is the radial projection
+$`z \mapsto p + (r / \|z - p\|) \cdot (z - p)`, and the homotopy is the straight line from it to the
+identity. Every point of such a segment has the form $`p + c \cdot (z - p)` with $`c > 0` lying
+between $`1` and $`r / \|z - p\|`, so it lies either on the segment from $`p` to $`z` or on the
+segment from $`p` to the radial projection of $`z`; star-convexity keeps both segments in $`V`, and
+$`c > 0` keeps them off $`p`.
 
-In particular the inclusion of the sphere into `V \ {p}` is a homotopy equivalence. For an open
-convex subset of `ℂ` this is the reduction of the fundamental group of a punctured convex domain
-to that of a circle.
+In particular the inclusion of the sphere into $`V \setminus \{p\}` is a homotopy equivalence. For
+an open convex subset of $`\mathbb{C}` this is the reduction of the fundamental group of a punctured
+convex domain to that of a circle.
 
-In real dimension greater than one, this also gives path connectedness of `V \ {p}`.
-For subsets of `ℂ`, the file records the direction map
-`z ↦ (z - p) / ‖z - p‖` to the unit circle and the loop going once around the puncture of a
+In real dimension greater than one, this also gives path connectedness of $`V \setminus \{p\}`.
+For subsets of $`\mathbb{C}`, the file records the direction map
+$`z \mapsto (z - p) / \|z - p\|` to the unit circle and the loop going once around the puncture of a
 punctured ball.
 
 Connectedness and openness alone do not suffice: a punctured annulus is connected and open but is
@@ -41,29 +45,33 @@ not homotopy equivalent to a circle.
 
 ## Main declarations
 
-* `StarConvex.sphereHomotopyEquiv`: the inclusion `sphere p r → V \ {p}` as a homotopy
-  equivalence, with the radial projection as homotopy inverse
-  (`StarConvex.coe_sphereHomotopyEquiv_apply`, `StarConvex.coe_sphereHomotopyEquiv_symm_apply`).
-* `StarConvex.radialHomotopy`: the straight-line deformation from the radial projection to the
-  identity, fixing the included sphere pointwise throughout.
-* `TauCeti.complRadialProjection`: the radial projection `Kᶜ → sphere p r`, the restriction of
-  `TauCeti.radialProjectionToSphere` when `p ∈ K` and `r > 0`.
-* `TauCeti.complSingletonHomotopyEquivSphere`: the complement of a point `y` of a real normed
-  space is homotopy equivalent to the unit sphere, by radial projection about `y` followed by
-  translation by `-y`.
-* `Complex.directionFrom`: the direction map `z ↦ (z - p) / ‖z - p‖` from `V \ {p}` to the unit
-  circle, for `V ⊆ ℂ`.
-* `StarConvex.pathConnectedSpace_diff_singleton`: in real dimension greater than one, a
-  punctured star-convex set containing a sphere about the puncture is path connected.
-  Punctured balls are handled by `TauCeti.isPathConnected_ball_sdiff_singleton` in
-  `TauCeti.Analysis.Normed.Module.Connected`.
-* `Complex.loopAround`: the loop `t ↦ p + (z - p) e^{2πit}` going once around the puncture of
-  `ball p R \ {p}`.
+* {forward}`StarConvex.sphereHomotopyEquiv`: the inclusion
+  $`\operatorname{sphere}(p, r) \to V \setminus \{p\}` as a homotopy equivalence, with the radial
+  projection as homotopy inverse ({forward}`StarConvex.coe_sphereHomotopyEquiv_apply`,
+  {forward}`StarConvex.coe_sphereHomotopyEquiv_symm_apply`).
+* {forward}`StarConvex.radialHomotopy`: the straight-line deformation from the radial projection to
+  the identity, fixing the included sphere pointwise throughout.
+* {forward}`TauCeti.complRadialProjection`: the radial projection
+  $`K^c \to \operatorname{sphere}(p, r)`, the restriction of
+  {forward}`TauCeti.radialProjectionToSphere` when $`p \in K` and $`r > 0`.
+* {forward}`TauCeti.complSingletonHomotopyEquivSphere`: the complement of a point $`y` of a real
+  normed space is homotopy equivalent to the unit sphere, by radial projection about $`y` followed
+  by translation by $`-y`.
+* {forward}`Complex.directionFrom`: the direction map $`z \mapsto (z - p) / \|z - p\|` from
+  $`V \setminus \{p\}` to the unit circle, for $`V \subseteq \mathbb{C}`.
+* {forward}`StarConvex.pathConnectedSpace_diff_singleton`: in real dimension greater than one, a
+  punctured star-convex set containing a sphere about the puncture is path connected. Punctured
+  balls are handled by
+  {name (scope := "TauCeti.Analysis.Normed.Module.Connected")}`TauCeti.isPathConnected_ball_sdiff_singleton`
+  in {module -checked}`TauCeti.Analysis.Normed.Module.Connected`.
+* {forward}`Complex.loopAround`: the loop $`t \mapsto p + (z - p) e^{2\pi i t}` going once around
+  the puncture of $`\operatorname{ball}(p, R) \setminus \{p\}`.
 
 ## References
 
-The radial deformation retraction is the standard one; compare Hatcher, *Algebraic Topology*,
-Chapter 0, where `ℝⁿ \ {0}` is deformation retracted onto the unit sphere by the same formula.
+The radial deformation retraction is the standard one; compare Hatcher, _Algebraic Topology_,
+Chapter 0, where $`\mathbb{R}^n \setminus \{0\}` is deformation retracted onto the unit sphere by
+the same formula.
 -/
 
 public section
@@ -79,12 +87,12 @@ section PseudoMetricSpace
 
 variable {X : Type*} [PseudoMetricSpace X] {V : Set X} {p : X} {r : ℝ}
 
-/-- The inclusion of a sphere of nonzero radius into `V \ {p}`. -/
+/-- The inclusion of a sphere of nonzero radius into {lean}`V \ {p}`. -/
 def sphereInclusionDiffSingleton (hr : r ≠ 0) (hS : sphere p r ⊆ V) :
     C(sphere p r, ↥(V \ {p})) :=
   ContinuousMap.inclusion fun _ hz ↦ ⟨hS hz, ne_of_mem_sphere hz hr⟩
 
-/-- The inclusion of the sphere into `V \ {p}` does not move points. -/
+/-- The inclusion of the sphere into {lean}`V \ {p}` does not move points. -/
 @[simp]
 theorem coe_sphereInclusionDiffSingleton_apply (hr : r ≠ 0) (hS : sphere p r ⊆ V)
     (x : sphere p r) : (sphereInclusionDiffSingleton hr hS x : X) = x :=
@@ -96,9 +104,9 @@ section NormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {V K : Set E} {p : E} {r : ℝ}
 
-/-- A point `p + c • (z - p)` with `c > 0` below `1` or below `r / ‖z - p‖` stays in `V \ {p}`:
-it lies on the segment from `p` to `z`, or on the segment from `p` to the radial projection of
-`z` onto `sphere p r`. -/
+/-- A point $`p + c \cdot (z - p)` with $`c > 0` below $`1` or below $`r / \|z - p\|` stays in
+{lean}`V \ {p}`: it lies on the segment from {lean}`p` to {lean}`z`, or on the segment from
+{lean}`p` to the radial projection of {lean}`z` onto {lean}`sphere p r`. -/
 private theorem add_smul_sub_mem_diff (hV : StarConvex ℝ p V) (hr : 0 < r)
     (hS : sphere p r ⊆ V) {z : E} (hz : z ∈ V \ {p}) {c : ℝ} (hc₀ : 0 < c)
     (hc : c ≤ 1 ∨ c ≤ r / ‖z - p‖) : p + c • (z - p) ∈ V \ {p} := by
@@ -120,7 +128,7 @@ private theorem add_smul_sub_mem_diff (hV : StarConvex ℝ p V) (hr : 0 < r)
   · have h0 : c • (z - p) = 0 := by simpa using h
     exact hzp ((smul_eq_zero.mp h0).resolve_left hc₀.ne')
 
-/-- Radial projection of `V \ {p}` onto the sphere `sphere p r`. -/
+/-- Radial projection of {lean}`V \ {p}` onto the sphere {lean}`sphere p r`. -/
 def radialProjectionToSphere (hr : 0 < r) : C(↥(V \ {p}), sphere p r) where
   toFun z := ⟨p + (r / ‖(z : E) - p‖) • ((z : E) - p), by
     have hd : 0 < ‖(z : E) - p‖ := norm_pos_iff.mpr (sub_ne_zero.mpr z.property.2)
@@ -135,25 +143,27 @@ def radialProjectionToSphere (hr : 0 < r) : C(↥(V \ {p}), sphere p r) where
           (sub_ne_zero.mpr z.property.2)).smul
         hsub)
 
-/-- The radial projection onto `sphere p r` is `z ↦ p + (r / ‖z - p‖) • (z - p)`. -/
+/-- The radial projection onto {lean}`sphere p r` is $`z \mapsto p + (r / \|z - p\|) \cdot (z - p)`.
+-/
 @[simp]
 theorem coe_radialProjectionToSphere_apply (hr : 0 < r) (z : ↥(V \ {p})) :
     (radialProjectionToSphere hr z : E) = p + (r / ‖(z : E) - p‖) • ((z : E) - p) :=
   (rfl)
 
-/-- Radial projection from `Kᶜ` to the sphere `sphere p r`, for `p ∈ K` and `r > 0`: the
-restriction of `TauCeti.radialProjectionToSphere` along `Kᶜ ⊆ univ ∖ {p}`. -/
+/-- Radial projection from $`K^c` to the sphere {lean}`sphere p r`, for $`p \in K` and $`r > 0`: the
+restriction of {name}`TauCeti.radialProjectionToSphere` along {lean}`Kᶜ ⊆ univ \ {p}`. -/
 def complRadialProjection (hp : p ∈ K) (hr : 0 < r) : C(↥Kᶜ, sphere p r) :=
   (radialProjectionToSphere (V := univ) hr).comp
     (ContinuousMap.inclusion fun _ hz ↦ ⟨mem_univ _, fun h ↦ hz (mem_singleton_iff.1 h ▸ hp)⟩)
 
-/-- The radial projection onto `sphere p r` is `z ↦ p + (r / ‖z - p‖) • (z - p)`. -/
+/-- The radial projection onto {lean}`sphere p r` is $`z \mapsto p + (r / \|z - p\|) \cdot (z - p)`.
+-/
 @[simp]
 theorem coe_complRadialProjection_apply (hp : p ∈ K) (hr : 0 < r) (z : ↥Kᶜ) :
     (complRadialProjection hp hr z : E) = p + (r / ‖(z : E) - p‖) • ((z : E) - p) :=
   coe_radialProjectionToSphere_apply hr _
 
-/-- The straight-line homotopy from the radial projection to the identity of `V \ {p}`. -/
+/-- The straight-line homotopy from the radial projection to the identity of {lean}`V \ {p}`. -/
 def _root_.StarConvex.radialHomotopy (hV : StarConvex ℝ p V) (hr : 0 < r)
     (hS : sphere p r ⊆ V) :
     ((sphereInclusionDiffSingleton hr.ne' hS).comp (radialProjectionToSphere hr)).Homotopy
@@ -206,10 +216,10 @@ theorem _root_.StarConvex.radialHomotopy_apply_sphereInclusion
     div_self hr.ne']
   simp
 
-/-- **A punctured star-convex set is homotopy equivalent to a sphere about the puncture.** If `V`
-is star-convex about `p` and contains the sphere `sphere p r` with `r > 0`, then the inclusion
-`sphere p r → V \ {p}` is a homotopy equivalence; its homotopy inverse is the radial projection
-`z ↦ p + (r / ‖z - p‖) • (z - p)`. -/
+/-- *A punctured star-convex set is homotopy equivalent to a sphere about the puncture.* If
+{lean}`V` is star-convex about {lean}`p` and contains the sphere {lean}`sphere p r` with $`r > 0`,
+then the inclusion $`\operatorname{sphere}(p, r) \to V \setminus \{p\}` is a homotopy equivalence;
+its homotopy inverse is the radial projection $`z \mapsto p + (r / \|z - p\|) \cdot (z - p)`. -/
 def _root_.StarConvex.sphereHomotopyEquiv (hV : StarConvex ℝ p V) (hr : 0 < r)
     (hS : sphere p r ⊆ V) : ContinuousMap.HomotopyEquiv (sphere p r) ↥(V \ {p}) where
   toFun := sphereInclusionDiffSingleton hr.ne' hS
@@ -224,13 +234,14 @@ def _root_.StarConvex.sphereHomotopyEquiv (hV : StarConvex ℝ p V) (hr : 0 < r)
     simp
   right_inv := ⟨hV.radialHomotopy hr hS⟩
 
-/-- The homotopy equivalence `StarConvex.sphereHomotopyEquiv` is the inclusion of the sphere. -/
+/-- The homotopy equivalence {name}`StarConvex.sphereHomotopyEquiv` is the inclusion of the sphere.
+-/
 @[simp]
 theorem _root_.StarConvex.coe_sphereHomotopyEquiv_apply (hV : StarConvex ℝ p V) (hr : 0 < r)
     (hS : sphere p r ⊆ V) (x : sphere p r) : (hV.sphereHomotopyEquiv hr hS x : E) = x :=
   (rfl)
 
-/-- The homotopy inverse of `StarConvex.sphereHomotopyEquiv` is the radial projection onto the
+/-- The homotopy inverse of {name}`StarConvex.sphereHomotopyEquiv` is the radial projection onto the
 sphere. -/
 @[simp]
 theorem _root_.StarConvex.coe_sphereHomotopyEquiv_symm_apply (hV : StarConvex ℝ p V)
@@ -238,17 +249,17 @@ theorem _root_.StarConvex.coe_sphereHomotopyEquiv_symm_apply (hV : StarConvex �
     ((hV.sphereHomotopyEquiv hr hS).symm z : E) = p + (r / ‖(z : E) - p‖) • ((z : E) - p) :=
   (rfl)
 
-/-- The complement of a point `y` of a real normed space is homotopy equivalent to the unit
-sphere: the inclusion of `sphere y 1` into `E ∖ {y}` is a homotopy equivalence, and translation
-by `-y` carries `sphere y 1` onto the unit sphere. -/
+/-- The complement of a point {lean}`y` of a real normed space is homotopy equivalent to the unit
+sphere: the inclusion of {lean}`sphere y 1` into $`E \setminus \{y\}` is a homotopy equivalence, and
+translation by $`-y` carries {lean}`sphere y 1` onto the unit sphere. -/
 def complSingletonHomotopyEquivSphere (y : E) :
     ContinuousMap.HomotopyEquiv ({y}ᶜ : Set E) (sphere (0 : E) 1) :=
   ((Homeomorph.setCongr (compl_eq_univ_sdiff {y})).toHomotopyEquiv.trans
     ((starConvex_univ y).sphereHomotopyEquiv one_pos (subset_univ _)).symm).trans
     ((Homeomorph.subRight y).subtype fun z ↦ by simp [mem_sphere_iff_norm]).toHomotopyEquiv
 
-/-- The homotopy equivalence `TauCeti.complSingletonHomotopyEquivSphere` is radial projection
-about `y` onto `sphere y 1`, followed by translation by `-y`. -/
+/-- The homotopy equivalence {name}`TauCeti.complSingletonHomotopyEquivSphere` is radial projection
+about {lean}`y` onto {lean}`sphere y 1`, followed by translation by $`-y`. -/
 @[simp]
 theorem coe_complSingletonHomotopyEquivSphere_apply (y : E) (z : ({y}ᶜ : Set E)) :
     (complSingletonHomotopyEquivSphere y z : E) = ‖(z : E) - y‖⁻¹ • ((z : E) - y) := by
@@ -256,8 +267,8 @@ theorem coe_complSingletonHomotopyEquivSphere_apply (y : E) (z : ({y}ᶜ : Set E
   -- `Homeomorph.setCongr` has no evaluation lemma; it does not move points.
   rfl
 
-/-- The homotopy inverse of `TauCeti.complSingletonHomotopyEquivSphere` is translation by `y`,
-carrying the unit sphere onto `sphere y 1 ⊆ E ∖ {y}`. -/
+/-- The homotopy inverse of {name}`TauCeti.complSingletonHomotopyEquivSphere` is translation by
+{lean}`y`, carrying the unit sphere onto {lean}`sphere y 1 ⊆ (univ \ {y} : Set E)`. -/
 @[simp]
 theorem coe_complSingletonHomotopyEquivSphere_symm_apply (y : E) (z : sphere (0 : E) 1) :
     ((complSingletonHomotopyEquivSphere y).symm z : E) = z + y := by
@@ -279,8 +290,9 @@ section Complex
 
 variable {V : Set ℂ} {p : ℂ} {r R : ℝ}
 
-/-- The direction `(z - p) / ‖z - p‖` of a point `z` of `V \ {p}` seen from `p`, as a point of the
-unit circle: the normalization `TauCeti.normalizeToSphere` of `z - p`, read in `Circle`. -/
+/-- The direction $`(z - p) / \|z - p\|` of a point $`z` of {lean}`V \ {p}` seen from {lean}`p`, as
+a point of the unit circle: the normalization {name}`TauCeti.normalizeToSphere` of $`z - p`, read in
+{name}`Circle`. -/
 def _root_.Complex.directionFrom (p : ℂ) (V : Set ℂ) : C(↥(V \ {p}), Circle) :=
   (sphereCircleHomeomorph 0 one_pos).toContinuousMap.comp
     (normalizeToSphere (fun z : ↥(V \ {p}) ↦ (z : ℂ) - p) (by fun_prop)
@@ -299,8 +311,9 @@ private theorem add_mul_exp_mem_ball_diff_singleton {z : ℂ} (hz : z ∈ ball p
   · simpa [mem_ball, dist_eq_norm, Complex.norm_exp_ofReal_mul_I] using hz.1
   · simp [hzp, Complex.exp_ne_zero]
 
-/-- The loop `t ↦ p + (z - p) e^{2πit}` based at `z`, going once counterclockwise around `p` along
-the circle through `z`, in the punctured ball `ball p R \ {p}`. -/
+/-- The loop $`t \mapsto p + (z - p) e^{2\pi i t}` based at {lean}`z`, going once counterclockwise
+around {lean}`p` along the circle through {lean}`z`, in the punctured ball {lean}`ball p R \ {p}`.
+-/
 def _root_.Complex.loopAround (p : ℂ) (z : ↥(ball p R \ {p})) : Path z z where
   toFun t := ⟨p + (z - p) * Complex.exp (↑(2 * Real.pi * t) * Complex.I),
     add_mul_exp_mem_ball_diff_singleton z.property _⟩

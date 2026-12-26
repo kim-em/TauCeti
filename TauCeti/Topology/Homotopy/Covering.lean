@@ -7,57 +7,61 @@ module
 
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 public import Mathlib.Topology.Homotopy.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering maps, lifting criteria, and fundamental-group monodromy
 
 This file records generic covering-space consequences of Mathlib's path-lifting and
-monodromy API. For a covering map `p : E → X` whose total space is simply connected,
-choosing a lift `e` over `x` identifies `π₁(X, x)` with the fibre over `x` by sending a
-loop class to its monodromy translate of `e`.
+monodromy API. For a covering map $`p : E \to X` whose total space is simply connected,
+choosing a lift $`e` over $`x` identifies $`\pi_1(X, x)` with the fibre over $`x` by sending a
+loop class to its monodromy translate of $`e`.
 
 It also records that a covering map is injective on fundamental groups — the
-fundamental-group form of Mathlib's `IsCoveringMap.injective_path_homotopic_map`, which states
+fundamental-group form of Mathlib's {name}`IsCoveringMap.injective_path_homotopic_map`, which states
 the same injectivity for the Hom-sets of the fundamental groupoid. Dually, a covering map of a
 path-connected space onto a simply connected space is injective: a path joining two points of a
 fibre projects to a loop, which is null-homotopic, so its lift is a loop as well. The same
 argument applies within one path component of an arbitrary total space.
 
-It also records the lifting criterion in a subgroup form. Mathlib already proves the
-fundamental result `IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le`: a map
-`f : A → X` lifts through a covering map `p : E → X`, with prescribed basepoint lift `e₀`, when
-`f_* π₁(A, a₀)` is contained in `p_* π₁(E, e₀)`. The classification of covers often inserts
-an intermediate subgroup `H ≤ π₁(X, f a₀)`: one first proves `f_* π₁(A, a₀) ≤ H`, and
-separately identifies `H` as a subgroup of the image of `p_*`.
+It also records the lifting criterion in a subgroup form. Mathlib already proves the fundamental
+result {name}`IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le`: a map $`f : A \to X`
+lifts through a covering map $`p : E \to X`, with prescribed basepoint lift $`e_0`, when
+$`f_* \pi_1(A, a_0)` is contained in $`p_* \pi_1(E, e_0)`. The classification of covers often
+inserts an intermediate subgroup $`H \le \pi_1(X, f a_0)`: one first proves
+$`f_* \pi_1(A, a_0) \le H`, and separately identifies $`H` as a subgroup of the image of $`p_*`.
 
 ## Main declarations
 
-* `IsCoveringMap.map_injective` and `IsCoveringMap.mapOfEq_injective`: a
+* {forward}`IsCoveringMap.map_injective` and {forward}`IsCoveringMap.mapOfEq_injective`: a
   covering map is injective on fundamental groups.
-* `IsCoveringMap.eq_of_joined`: over a simply connected space, two points of the total space
-  that are joined by a path and lie over the same point are equal.
-* `IsCoveringMap.coe_monodromy_inv_mk`: monodromy along the inverse of a path class is the
+* {forward}`IsCoveringMap.eq_of_joined`: over a simply connected space, two points of the total
+  space that are joined by a path and lie over the same point are equal.
+* {forward}`IsCoveringMap.coe_monodromy_inv_mk`: monodromy along the inverse of a path class is the
   endpoint of the lift of the reversed path.
-* `IsCoveringMap.injective`: a covering map from a path-connected space to a simply connected
-  space is injective.
-* `IsCoveringMapOn.injective_of_range_subset`: the same for a covering map over a set, when its
-  range lies in a simply connected subset of that set.
-* `IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le_subgroup`: lift when
-  `f_* π₁(A, a₀) ≤ H ≤ p_* π₁(E, e₀)`.
-* `IsCoveringMap.existsUnique_continuousMap_lifts_of_subsingleton_fundamentalGroup`: lift when
-  the source fundamental group is subsingleton.
-* `IsCoveringMap.fundamentalGroupEquivFiber`: the monodromy bijection
-  `FundamentalGroup X x ≃ p ⁻¹' {x}`, `γ ↦ monodromy γ e`.
-* `IsCoveringMap.fundamentalGroupEquivFiber_apply_symm_apply`: the inverse sends a
+* {forward}`IsCoveringMap.injective`: a covering map from a path-connected space to a simply
+  connected space is injective.
+* {forward}`IsCoveringMapOn.injective_of_range_subset`: the same for a covering map over a set, when
+  its range lies in a simply connected subset of that set.
+* {forward}`IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le_subgroup`: lift when
+  $`f_* \pi_1(A, a_0) \le H \le p_* \pi_1(E, e_0)`.
+* {forward}`IsCoveringMap.existsUnique_continuousMap_lifts_of_subsingleton_fundamentalGroup`: lift
+  when the source fundamental group is subsingleton.
+* {forward}`IsCoveringMap.fundamentalGroupEquivFiber`: the monodromy bijection
+  $`\operatorname{FundamentalGroup}(X, x) \simeq p^{-1}(\{x\})`,
+  $`\gamma \mapsto \operatorname{monodromy}(\gamma, e)`.
+* {forward}`IsCoveringMap.fundamentalGroupEquivFiber_apply_symm_apply`: the inverse sends a
   fibre point to the loop class whose monodromy translate of the chosen lift is that point.
 
 ## References
 
 This builds directly on Junyan Xu's covering-space lifting and monodromy API in
-`Mathlib.Topology.Homotopy.Lifting`. The subgroup lifting criterion is a thin wrapper around
-Mathlib's `IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le`, and uses the
+{module}`Mathlib.Topology.Homotopy.Lifting`. The subgroup lifting criterion is a thin wrapper around
+Mathlib's {name}`IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le`, and uses the
 trivial-source fundamental-group range lemmas from
-`TauCeti.AlgebraicTopology.FundamentalGroup.Basic`. -/
+{module}`TauCeti.AlgebraicTopology.FundamentalGroup.Basic`. -/
 
 public section
 
@@ -69,8 +73,8 @@ variable {A : Type*} [TopologicalSpace A]
 open _root_.FundamentalGroup
 
 /-- A covering map induces an injective map on fundamental groups. This is the fundamental-group
-form of Mathlib's `IsCoveringMap.injective_path_homotopic_map`, which states the same injectivity
-for every Hom-set of the fundamental groupoid. -/
+form of Mathlib's {name}`IsCoveringMap.injective_path_homotopic_map`, which states the same
+injectivity for every Hom-set of the fundamental groupoid. -/
 theorem _root_.IsCoveringMap.map_injective (hp : _root_.IsCoveringMap p) (e : E) :
     Function.Injective (_root_.FundamentalGroup.map ⟨p, hp.continuous⟩ e) := by
   intro δ δ' h
@@ -78,17 +82,17 @@ theorem _root_.IsCoveringMap.map_injective (hp : _root_.IsCoveringMap p) (e : E)
   simpa only [FundamentalGroup.map_apply_asHom] using congrArg CategoryTheory.End.asHom h
 
 /-- A covering map induces an injective map on fundamental groups, in the form transported along
-an equality `p e = x` of basepoints.
+an equality {lean}`p e = x` of basepoints.
 
-Combined with `MonoidHom.ofInjective`, this exhibits the image subgroup `p_* π₁(E, e)` as a copy
-of `π₁(E, e)`. -/
+Combined with {name}`MonoidHom.ofInjective`, this exhibits the image subgroup $`p_* \pi_1(E, e)` as
+a copy of $`\pi_1(E, e)`. -/
 theorem _root_.IsCoveringMap.mapOfEq_injective
     (hp : _root_.IsCoveringMap p) {e : E} (he : p e = x) :
     Function.Injective (_root_.FundamentalGroup.mapOfEq ⟨p, hp.continuous⟩ he) :=
   (CategoryTheory.eqToIso (congrArg FundamentalGroupoid.mk he)).conj.injective.comp
     (IsCoveringMap.map_injective hp e)
 
-/-- **Points joined by a path over a simply connected space are equal if their images are.**
+/-- *Points joined by a path over a simply connected space are equal if their images are.*
 Two points of the total space of a covering map of a simply connected space that are joined by a
 path and lie over the same point coincide. -/
 theorem _root_.IsCoveringMap.eq_of_joined [SimplyConnectedSpace X] (hp : IsCoveringMap p)
@@ -105,9 +109,9 @@ theorem _root_.IsCoveringMap.eq_of_joined [SimplyConnectedSpace X] (hp : IsCover
   rw [hδ, hrefl] at key
   simpa [γ] using key.symm
 
-/-- **Monodromy along a reversed path**: the monodromy of the inverse of the class of a path `γ`
-from `x` to `y` sends a point `e` over `y` to the endpoint of the lift of `γ.symm` starting at
-`e`. -/
+/-- *Monodromy along a reversed path*: the monodromy of the inverse of the class of a path {lean}`γ`
+from {lean}`x` to {lean}`y` sends a point {lean}`e` over {lean}`y` to the endpoint of the lift of
+{lean}`γ.symm` starting at {lean}`e`. -/
 theorem _root_.IsCoveringMap.coe_monodromy_inv_mk (hp : IsCoveringMap p) {y : X} (γ : Path x y)
     (e : p ⁻¹' {y}) :
     (hp.monodromy (CategoryTheory.inv (Path.Homotopic.Quotient.mk γ :
@@ -117,14 +121,14 @@ theorem _root_.IsCoveringMap.coe_monodromy_inv_mk (hp : IsCoveringMap p) {y : X}
   rw [← CategoryTheory.Groupoid.inv_eq_inv]
   exact hp.monodromy_eq_apply_one (hp.liftPath_lifts ..) (hp.liftPath_zero ..)
 
-/-- **A covering map from a path-connected space to a simply connected space is injective.** -/
+/-- *A covering map from a path-connected space to a simply connected space is injective.* -/
 theorem _root_.IsCoveringMap.injective [PathConnectedSpace E] [SimplyConnectedSpace X]
     (hp : IsCoveringMap p) : Function.Injective p := fun e₀ e₁ h ↦
   hp.eq_of_joined (PathConnectedSpace.joined e₀ e₁) h
 
-/-- **A covering map whose range lies in a simply connected part of its base is injective.**
-If `p : E → X` is a covering map over `s`, its total space is path-connected, and its range lies
-in a simply connected subset `t ⊆ s`, then `p` is injective. -/
+/-- *A covering map whose range lies in a simply connected part of its base is injective.* If
+$`p : E \to X` is a covering map over {lean}`s`, its total space is path-connected, and its range
+lies in a simply connected subset $`t \subseteq s`, then {lean}`p` is injective. -/
 theorem _root_.IsCoveringMapOn.injective_of_range_subset [PathConnectedSpace E] {s t : Set X}
     (hp : IsCoveringMapOn p s) (hts : t ⊆ s) [SimplyConnectedSpace t]
     (hpt : Set.range p ⊆ t) : Function.Injective p := by
@@ -136,11 +140,11 @@ theorem _root_.IsCoveringMapOn.injective_of_range_subset [PathConnectedSpace E] 
     (a₁ := ⟨e₀, hpre ▸ Set.mem_univ _⟩) (a₂ := ⟨e₁, hpre ▸ Set.mem_univ _⟩) (Subtype.ext h)
 
 /-- The lifting criterion for a covering map, with the subgroup inclusion factored through an
-intermediate subgroup `H ≤ π₁(X, f a₀)`.
+intermediate subgroup $`H \le \pi_1(X, f a_0)`.
 
-This is the form used when a cover is known to have recovered subgroup `H`: to lift `f`, it
-suffices to show that `f_* π₁(A, a₀)` lies in `H`, and that `H` is contained in the image of
-`p_* π₁(E, e₀)`. -/
+This is the form used when a cover is known to have recovered subgroup {lean}`H`: to lift {lean}`f`,
+it suffices to show that $`f_* \pi_1(A, a_0)` lies in {lean}`H`, and that {lean}`H` is contained in
+the image of $`p_* \pi_1(E, e_0)`. -/
 theorem _root_.IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le_subgroup
     (hp : _root_.IsCoveringMap p) [PathConnectedSpace A] [LocallyPathConnectedSpace A]
     {f : C(A, X)} {a₀ : A} {e₀ : E} (he : p e₀ = f a₀)
@@ -150,8 +154,8 @@ theorem _root_.IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le_subgro
     ∃! F : C(A, E), F a₀ = e₀ ∧ p ∘ F = f :=
   hp.existsUnique_continuousMap_lifts_of_range_le he (hfH.trans hHp)
 
-/-- The lifting criterion when the source fundamental group at `a₀` is subsingleton. In this
-case the induced subgroup `f_* π₁(A, a₀)` is trivial. -/
+/-- The lifting criterion when the source fundamental group at {lean}`a₀` is subsingleton. In this
+case the induced subgroup $`f_* \pi_1(A, a_0)` is trivial. -/
 theorem _root_.IsCoveringMap.existsUnique_continuousMap_lifts_of_subsingleton_fundamentalGroup
     (hp : _root_.IsCoveringMap p) [PathConnectedSpace A] [LocallyPathConnectedSpace A]
     {f : C(A, X)} {a₀ : A} {e₀ : E}
@@ -161,8 +165,8 @@ theorem _root_.IsCoveringMap.existsUnique_continuousMap_lifts_of_subsingleton_fu
     rw [FundamentalGroup.map_range_eq_bot_of_subsingleton f]
     exact bot_le
 
-/-- Choosing a basepoint lift `e` in the fibre over `x` identifies the fundamental group of
-the base with that fibre, via `γ ↦ monodromy γ e`. -/
+/-- Choosing a basepoint lift {lean}`e` in the fibre over {lean}`x` identifies the fundamental group
+of the base with that fibre, via $`\gamma \mapsto \operatorname{monodromy}(\gamma, e)`. -/
 noncomputable def _root_.IsCoveringMap.fundamentalGroupEquivFiber [SimplyConnectedSpace E]
     (hp : IsCoveringMap p) (e : p ⁻¹' {x}) :
     FundamentalGroup X x ≃ p ⁻¹' {x} :=
@@ -199,7 +203,7 @@ noncomputable def _root_.IsCoveringMap.fundamentalGroupEquivFiber [SimplyConnect
           exact (eq_of_heq (Path.Homotopic.Quotient.cast_heq _ _)).symm) }
 
 /-- The general fibre equivalence sends a loop class to the monodromy translate of the chosen
-lift, as an equality in the total space `E`. -/
+lift, as an equality in the total space {lean}`E`. -/
 lemma _root_.IsCoveringMap.fundamentalGroupEquivFiber_apply_coe [SimplyConnectedSpace E]
     (hp : IsCoveringMap p) (e : p ⁻¹' {x}) (γ : FundamentalGroup X x) :
     (IsCoveringMap.fundamentalGroupEquivFiber hp e γ : E) = (hp.monodromy γ.toPath e : E) :=

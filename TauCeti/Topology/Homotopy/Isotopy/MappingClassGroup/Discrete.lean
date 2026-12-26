@@ -9,32 +9,36 @@ public import TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup.Ambient
 public import TauCeti.Topology.Homeomorph.Discrete
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Data.Finite.Perm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient mapping classes of a discrete space
 
 In a totally disconnected space, for instance a discrete space, every point stays put along an
-ambient isotopy, because the track `t ↦ Φ (t, x)` of a point is a continuous map from the
-connected unit interval, so its range is a single point. Hence only the identity is ambient
-isotopic to the identity, and the ambient mapping class group of a totally disconnected space is
-its group of homeomorphisms. For a discrete space these are the permutations of the points
-(`Homeomorph.mulEquivPermOfDiscreteTopology`). A finite discrete space with `n` points therefore
-has `n!` mapping classes: for the two-point space the swap is not isotopic to the identity, and
-the group has two elements; for a one-point space it is trivial.
+ambient isotopy, because the track $`t \mapsto \Phi (t, x)` of a point is a continuous map from the
+connected unit interval, so its range is a single point. Hence only the identity is ambient isotopic
+to the identity, and the ambient mapping class group of a totally disconnected space is its group of
+homeomorphisms. For a discrete space these are the permutations of the points
+({name}`Homeomorph.mulEquivPermOfDiscreteTopology`). A finite discrete space with $`n` points
+therefore has $`n!` mapping classes: for the two-point space the swap is not isotopic to the
+identity, and the group has two elements; for a one-point space it is trivial.
 
 ## Main results
 
-* `TauCeti.AmbientIsotopy.apply_eq_of_totallyDisconnectedSpace`: an ambient isotopy of a totally
-  disconnected space fixes every point at all times.
-* `TauCeti.ambientIsotopicToIdSubgroup_eq_bot_of_totallyDisconnectedSpace`: only the identity is
-  ambient isotopic to the identity in a totally disconnected space.
-* `TauCeti.ambientMappingClassGroupEquivOfTotallyDisconnectedSpace`: the ambient mapping class
-  group of a totally disconnected space is its homeomorphism group.
-* `TauCeti.ambientMappingClassGroupEquivPermOfDiscreteTopology`: the ambient mapping class group
-  of a discrete space is its permutation group.
-* `TauCeti.natCard_ambientMappingClassGroup_of_discreteTopology`: a finite discrete space with
-  `n` points has `n!` mapping classes.
-* `TauCeti.natCard_ambientMappingClassGroup_bool`: the two-point space has two mapping classes.
+* {forward}`TauCeti.AmbientIsotopy.apply_eq_of_totallyDisconnectedSpace`: an ambient isotopy of a
+  totally disconnected space fixes every point at all times.
+* {forward}`TauCeti.ambientIsotopicToIdSubgroup_eq_bot_of_totallyDisconnectedSpace`: only the
+  identity is ambient isotopic to the identity in a totally disconnected space.
+* {forward}`TauCeti.ambientMappingClassGroupEquivOfTotallyDisconnectedSpace`: the ambient mapping
+  class group of a totally disconnected space is its homeomorphism group.
+* {forward}`TauCeti.ambientMappingClassGroupEquivPermOfDiscreteTopology`: the ambient mapping class
+  group of a discrete space is its permutation group.
+* {forward}`TauCeti.natCard_ambientMappingClassGroup_of_discreteTopology`: a finite discrete space
+  with $`n` points has $`n!` mapping classes.
+* {forward}`TauCeti.natCard_ambientMappingClassGroup_bool`: the two-point space has two mapping
+  classes.
 -/
 
 public section
@@ -118,13 +122,13 @@ theorem ambientMappingClassGroupEquivPermOfDiscreteTopology_symm_apply (e : Equi
     Homeomorph.mulEquivPermOfDiscreteTopology_symm_apply,
     ambientMappingClassGroupEquivOfTotallyDisconnectedSpace_symm_apply]
 
-/-- **A finite discrete space with `n` points has `n!` mapping classes.** -/
+/-- *A finite discrete space with $`n` points has $`n!` mapping classes.* -/
 theorem natCard_ambientMappingClassGroup_of_discreteTopology [Finite X] :
     Nat.card (AmbientMappingClassGroup X) = (Nat.card X).factorial := by
   rw [Nat.card_congr (ambientMappingClassGroupEquivPermOfDiscreteTopology X).toEquiv,
     Nat.card_perm]
 
-/-- **The two-point space has two mapping classes**: the identity and the swap, which is not
+/-- *The two-point space has two mapping classes*: the identity and the swap, which is not
 ambient isotopic to the identity. -/
 theorem natCard_ambientMappingClassGroup_bool : Nat.card (AmbientMappingClassGroup Bool) = 2 := by
   rw [natCard_ambientMappingClassGroup_of_discreteTopology, Nat.card_eq_fintype_card,

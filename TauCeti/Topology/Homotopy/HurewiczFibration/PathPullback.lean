@@ -8,23 +8,27 @@ module
 public import TauCeti.Topology.Homotopy.HurewiczFibration.Basic
 public import Mathlib.Topology.Homotopy.Equiv
 
+set_option doc.verso true
+
 /-!
 # Fibres of a Hurewicz fibration along a path
 
-For a continuous path `α : C(I, B)`, `PathPullback p α` is the pullback of `p : C(E, B)`
-along `α`. If `p` is a Hurewicz fibration, the inclusion of the fibre over `α a` into this
-pullback is a homotopy equivalence for every `a : I`. Its inverse is obtained by lifting
-the contraction of the interval to `a`, with the whole pullback as parameter space.
+For a continuous path $`\alpha : C(I, B)`, $`\operatorname{PathPullback}(p, \alpha)` is the pullback
+of $`p : C(E, B)` along $`\alpha`. If $`p` is a Hurewicz fibration, the inclusion of the fibre over
+$`\alpha a` into this pullback is a homotopy equivalence for every $`a : I`. Its inverse is obtained
+by lifting the contraction of the interval to $`a`, with the whole pullback as parameter space.
 
 Consequently any two fibres along the supplied path are homotopy equivalent. In particular,
-`PathPullback.fiberHomotopyEquiv hp 0 1` compares the endpoint fibres, with forward map
-`toFiber hp 1 ∘ inclusion 0` and reverse map `toFiber hp 0 ∘ inclusion 1`.
-These are ordinary, unbased homotopy equivalences: lifting need not fix constant paths.
-No nonemptiness hypothesis is needed, and the equivalence depends on the supplied path.
+{forward}`PathPullback.fiberHomotopyEquiv` applied to hp, $`0` and $`1` compares the endpoint
+fibres, with forward map {forward}`PathPullback.toFiber` (for hp, at $`1`) composed with
+{forward}`PathPullback.inclusion` at $`0` and reverse map {forward}`PathPullback.toFiber` (for hp,
+at $`0`) composed with {forward}`PathPullback.inclusion` at $`1`. These are ordinary, unbased
+homotopy equivalences: lifting need not fix constant paths. No nonemptiness hypothesis is needed,
+and the equivalence depends on the supplied path.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.2.
+* A. Hatcher, _Algebraic Topology_, Section 4.2.
 -/
 
 public section
@@ -37,7 +41,7 @@ namespace TauCeti
 
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B]
 
-/-- The pullback of `p` along a continuous path `α`, with its subspace topology. -/
+/-- The pullback of {lean}`p` along a continuous path {lean}`α`, with its subspace topology. -/
 abbrev PathPullback (p : C(E, B)) (α : C(I, B)) :=
   {x : I × E // α x.1 = p x.2}
 
@@ -53,7 +57,7 @@ def projection : C(PathPullback p α, I) :=
 theorem projection_apply (x : PathPullback p α) : projection x = x.val.1 :=
   (rfl)
 
-/-- The inclusion into the path pullback of the fibre over `α a`. -/
+/-- The inclusion into the path pullback of the fibre over {lean}`α a`. -/
 def inclusion (a : I) : C(p ⁻¹' {α a}, PathPullback p α) :=
   ⟨fun x ↦ ⟨(a, x.val), x.property.symm⟩, by fun_prop⟩
 
@@ -94,7 +98,7 @@ private theorem contractionLift_one_projection (hp : IsHurewiczFibration.{u} p) 
   simpa only [Set.Icc.convexComb_one, projection_apply] using
     projection_contractionLift hp a (1, x)
 
-/-- A homotopy inverse of the fibre inclusion, obtained by lifting contraction to `a`.
+/-- A homotopy inverse of the fibre inclusion, obtained by lifting contraction to {lean}`a`.
 This map need not be a strict retraction, since constant paths need not have constant lifts. -/
 noncomputable def toFiber (hp : IsHurewiczFibration.{u} p) (a : I) :
     C(PathPullback p α, p ⁻¹' {α a}) :=
@@ -104,7 +108,7 @@ noncomputable def toFiber (hp : IsHurewiczFibration.{u} p) (a : I) :
     by fun_prop⟩
 
 /-- The homotopy inverse of the fibre inclusion is the end of a lift, starting at the identity,
-of the contraction of the interval to `a`. -/
+of the contraction of the interval to {lean}`a`. -/
 theorem exists_toFiber_eq_lift (hp : IsHurewiczFibration.{u} p) (a : I) :
     ∃ G : C(I × PathPullback p α, PathPullback p α), (∀ x, G (0, x) = x) ∧
       (∀ s x, projection (G (s, x)) = Set.Icc.convexComb (projection x) a s) ∧
@@ -160,9 +164,10 @@ theorem inclusionHomotopyEquiv_symm_apply (hp : IsHurewiczFibration.{u} p) (a : 
     (x : PathPullback p α) : (inclusionHomotopyEquiv hp a).symm x = toFiber hp a x :=
   (rfl)
 
-/-- Fibres at any two times of a supplied path are homotopy equivalent. The forward map is
-the inclusion at `a` followed by contraction to `b`; the reverse uses the opposite contractions.
-Taking `a = 0` and `b = 1` gives transport between the endpoint fibres, including empty fibres. -/
+/-- Fibres at any two times of a supplied path are homotopy equivalent. The forward map is the
+inclusion at {lean}`a` followed by contraction to {lean}`b`; the reverse uses the opposite
+contractions. Taking $`a = 0` and $`b = 1` gives transport between the endpoint fibres, including
+empty fibres. -/
 noncomputable def fiberHomotopyEquiv (hp : IsHurewiczFibration.{u} p) (a b : I) :
     ContinuousMap.HomotopyEquiv (p ⁻¹' {α a}) (p ⁻¹' {α b}) :=
   (inclusionHomotopyEquiv hp a).trans (inclusionHomotopyEquiv hp b).symm

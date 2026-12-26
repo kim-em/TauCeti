@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
 import TauCeti.Topology.Homotopy.HomotopyGroup.TransAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversing the loops of a double loop
 
-A double loop `β`, a loop at the constant loop in the loop space `Ω X x`, represents an element of
-`π₂(X, x)` through `HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv`: the class of its square
-`(s, t) ↦ β s t`. Reversing each loop of `β`, `s ↦ (β s).symm`, is again a double loop, because
-the reverse of the constant loop is the constant loop. Its square is `(s, t) ↦ β s (1 - t)`, the
-square of `β` run backwards in the loop direction, so its class is the inverse
-(`HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv_fromPath_mk_map_symm`): pointwise reversal of
-loops acts on `π₂(X, x)` as inversion. This is the sign by which reversing the boundary loop of a
-disc changes the spheres glued to it.
+A double loop $`\beta`, a loop at the constant loop in the loop space $`\Omega X x`, represents an
+element of $`\pi_2(X, x)` through {name}`HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv`: the class
+of its square $`(s, t) \mapsto \beta s t`. Reversing each loop of $`\beta`,
+$`s \mapsto \operatorname{symm}(\beta s)`, is again a double loop, because the reverse of the
+constant loop is the constant loop. Its square is $`(s, t) \mapsto \beta s (1 - t)`, the square of
+$`\beta` run backwards in the loop direction, so its class is the inverse
+({forward}`HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv_fromPath_mk_map_symm`): pointwise
+reversal of loops acts on $`\pi_2(X, x)` as inversion. This is the sign by which reversing the
+boundary loop of a disc changes the spheres glued to it.
 
 ## Main results
 
-* `HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv_fromPath_mk_map_symm`: reversing each loop of a
-  double loop inverts its class in `π₂(X, x)`.
+* {forward}`HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv_fromPath_mk_map_symm`: reversing each
+  loop of a double loop inverts its class in $`\pi_2(X, x)`.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter III (the group
-  structure of `π_n` in any cube direction).
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter III (the group
+  structure of $`\pi_n` in any cube direction).
 -/
 
 public section
@@ -39,10 +43,12 @@ namespace HomotopyGroup
 
 variable {X : Type*} [TopologicalSpace X] {x : X}
 
-/-- **Reversing the loops of a double loop inverts its class in `π₂(X, x)`.** For a double loop
-`β`, a loop at the constant loop in `Ω X x`, the double loop `s ↦ (β s).symm` of reversed loops,
-which is again based at the constant loop, has square `(s, t) ↦ β s (1 - t)`, the reversal of the
-square of `β` in its second coordinate. -/
+/-- *Reversing the loops of a double loop inverts its class in $`\pi_2(X, x)`.* For a double loop
+{lean}`β`, a loop at the constant loop in {lean}`Ω X x`, the double loop
+$`s \mapsto \operatorname{symm}(\beta s)` of reversed loops, which is again based at the constant
+loop, has square $`(s, t) \mapsto \beta s (1 - t)`, the reversal of the square of {lean}`β` in its
+second coordinate.
+-/
 theorem fundamentalGroupLoopSpaceMulEquiv_fromPath_mk_map_symm (β : Ω (Ω X x) (Path.refl x)) :
     fundamentalGroupLoopSpaceMulEquiv
         (FundamentalGroup.fromPath

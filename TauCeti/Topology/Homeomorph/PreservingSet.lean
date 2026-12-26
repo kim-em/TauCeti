@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfStabilizer
 public import Mathlib.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphisms preserving a marked set
@@ -17,15 +20,16 @@ homeomorphisms of their complement.
 
 ## Main declarations
 
-* `TauCeti.homeomorphPreservingSet`: the subgroup of homeomorphisms preserving a marked set.
-* `TauCeti.restrictComplHomeomorph`: the restriction to the complement of the marked set.
-* `TauCeti.markedSetPerm`: the induced permutation of the marked set.
+* {forward}`TauCeti.homeomorphPreservingSet`: the subgroup of homeomorphisms preserving a marked
+  set.
+* {forward}`TauCeti.restrictComplHomeomorph`: the restriction to the complement of the marked set.
+* {forward}`TauCeti.markedSetPerm`: the induced permutation of the marked set.
 
 ## Main results
 
-* `TauCeti.mem_homeomorphPreservingSet_of_apply_eq`, `TauCeti.markedSetPerm_eq_of_apply_eq`: a
-  homeomorphism acting on the marked set as a permutation `σ` of it preserves the marked set and
-  induces `σ`.
+* {forward}`TauCeti.mem_homeomorphPreservingSet_of_apply_eq`,
+  {forward}`TauCeti.markedSetPerm_eq_of_apply_eq`: a homeomorphism acting on the marked set as a
+  permutation $`\sigma` of it preserves the marked set and induces $`\sigma`.
 -/
 
 public section
@@ -83,7 +87,7 @@ theorem coe_markedSetPerm_apply (f : homeomorphPreservingSet P) (x : P) :
   simp only [markedSetPerm, MulAction.toPermHom_apply, MulAction.toPerm_apply,
     SMul.smul_stabilizer_def, Homeomorph.smul_def]
 
-/-- A homeomorphism acting on the marked set as a permutation `σ` of it preserves the marked
+/-- A homeomorphism acting on the marked set as a permutation {lean}`σ` of it preserves the marked
 set. -/
 theorem mem_homeomorphPreservingSet_of_apply_eq {f : X ≃ₜ X} {σ : Equiv.Perm P}
     (hf : ∀ p : P, f p = σ p) : f ∈ homeomorphPreservingSet P := by
@@ -97,7 +101,8 @@ theorem mem_homeomorphPreservingSet_of_apply_eq {f : X ≃ₜ X} {σ : Equiv.Per
     refine ⟨σ.symm ⟨x, hx⟩, (σ.symm ⟨x, hx⟩).property, ?_⟩
     rw [hf, Equiv.apply_symm_apply]
 
-/-- A marked homeomorphism acting on the marked set as a permutation `σ` of it induces `σ`. -/
+/-- A marked homeomorphism acting on the marked set as a permutation {lean}`σ` of it induces
+{lean}`σ`. -/
 theorem markedSetPerm_eq_of_apply_eq {f : homeomorphPreservingSet P} {σ : Equiv.Perm P}
     (hf : ∀ p : P, f.val p = σ p) : markedSetPerm P f = σ := by
   ext p

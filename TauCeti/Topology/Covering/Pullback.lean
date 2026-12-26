@@ -10,48 +10,55 @@ public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.Homotopy.Lifting
 public import TauCeti.Data.Set.Prod
 public import TauCeti.Topology.Constructions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling a covering map back along a continuous map
 
-Let `g : Z → Y` be a covering map and `f : X → Y` a continuous map. The fibre product
-`X ×_Y Z = {(x, z) | f x = g z}` (Mathlib's `Function.Pullback f g`), with the subspace topology
-of `X × Z`, projects to `X` by `Function.Pullback.fst`, and that projection is again a covering map
-whose fibre over `x` is the fibre of `g` over `f x`. If `H : g ⁻¹' U ≃ₜ U × I` trivialises `g` over
-an open `U ∋ f x`, then `(x', z) ↦ (x', (H z).2)` trivialises the projection over `f ⁻¹' U`.
+Let $`g : Z \to Y` be a covering map and $`f : X \to Y` a continuous map. The fibre product
+$`X \times_Y Z = \{(x, z) \mid f(x) = g(z)\}` (Mathlib's {forward_lean}`Function.Pullback f g`),
+with the subspace topology of $`X \times Z`, projects to $`X` by {name}`Function.Pullback.fst`, and
+that projection is again a covering map whose fibre over $`x` is the fibre of $`g` over $`f(x)`. If
+$`H : g^{-1}(U) \simeq_{t} U \times I` trivialises $`g` over an open $`U \ni f x`, then
+$`(x', z) \mapsto (x', \operatorname{pr}_2(H(z)))` trivialises the projection over
+{forward_lean}`f ⁻¹' U`.
 
-The relative version is what produces covers from equations: for `n ≠ 0` the power map
-`y ↦ y ^ n` is a covering of `ℂ` over `ℂ ∖ {0}`, so for a continuous `h : X → ℂ` without zeros
-the curve `{(x, y) | h x = y ^ n}` is a covering of `X`.
+The relative version is what produces covers from equations: for $`n \ne 0` the power map
+$`y \mapsto y^n` is a covering of $`\mathbb{C}` over $`\mathbb{C} \setminus \{0\}`, so for a
+continuous $`h : X \to \mathbb{C}` without zeros the curve $`\{(x, y) \mid h(x) = y^n\}` is a
+covering of $`X`.
 
-Pulling a covering back along a homotopy equivalence `e : A ≃ₕ B` does not change the homotopy
-type of the total space: the projection `A ×_B E → E` is a homotopy equivalence. With
-`φ : A → B`, `ψ : B → A` and homotopies `φ ∘ ψ ≃ id` and `ψ ∘ φ ≃ id`, the homotopy inverse sends
-`e ∈ E` to `ψ (p e)` together with the end of the lift at `e` of the path from `p e` to
-`φ (ψ (p e))`. That this is a right homotopy inverse follows from the lifted homotopy. For the other
-side, the same construction for the pulled-back covering `A ×_B E → A` and the map `ψ` gives a right
-homotopy inverse of the projection `B ×_A (A ×_B E) → A ×_B E`; following a path forwards and back
-returns to its start by uniqueness of lifts, and the two one-sided inverses combine. Only the
-homotopy lifting property of coverings and uniqueness of path lifts are used; no compatibility
+Pulling a covering back along a homotopy equivalence $`e : A \simeq_{h} B` does not change the
+homotopy type of the total space: the projection $`A \times_B E \to E` is a homotopy equivalence.
+With $`\varphi : A \to B`, $`\psi : B \to A` and homotopies $`\varphi \circ \psi \simeq id` and
+$`\psi \circ \varphi \simeq id`, the homotopy inverse sends $`e \in E` to $`\psi(p(e))` together
+with the end of the lift at $`e` of the path from $`p(e)` to $`\varphi(\psi(p(e)))`. That this is a
+right homotopy inverse follows from the lifted homotopy. For the other side, the same construction
+for the pulled-back covering $`A \times_B E \to A` and the map $`\psi` gives a right homotopy
+inverse of the projection $`B \times_A (A \times_B E) \to A \times_B E`; following a path forwards
+and back returns to its start by uniqueness of lifts, and the two one-sided inverses combine. Only
+the homotopy lifting property of coverings and uniqueness of path lifts are used; no compatibility
 between the two homotopies is needed.
 
 ## Main results
 
-* `IsEvenlyCovered.pullback_fst`: a point evenly covered by `g` pulls back to evenly covered points
-  of the projection, with the same fibre.
-* `IsCoveringMap.pullback_fst`: the pullback of a covering map is a covering map.
-* `IsCoveringMapOn.pullback_fst`: the pullback of a map that is a covering over `s` is a covering
-  over the preimage of `s`.
-* `IsCoveringMapOn.isCoveringMap_pullback_fst`: the pullback of a map that is a covering over `s`
-  along a map into `s` is a covering map.
-* `IsCoveringMap.pullbackHomotopyEquiv`: the pullback of a covering map along a homotopy
+* {forward}`IsEvenlyCovered.pullback_fst`: a point evenly covered by $`g` pulls back to evenly
+  covered points of the projection, with the same fibre.
+* {forward}`IsCoveringMap.pullback_fst`: the pullback of a covering map is a covering map.
+* {forward}`IsCoveringMapOn.pullback_fst`: the pullback of a map that is a covering over $`s` is a
+  covering over the preimage of $`s`.
+* {forward}`IsCoveringMapOn.isCoveringMap_pullback_fst`: the pullback of a map that is a covering
+  over $`s` along a map into $`s` is a covering map.
+* {forward}`IsCoveringMap.pullbackHomotopyEquiv`: the pullback of a covering map along a homotopy
   equivalence has homotopy equivalent total space.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (covering spaces and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (covering spaces and
   their lifting properties, Proposition 1.30 for homotopy lifting).
-* J. P. May, *A Concise Course in Algebraic Topology*, University of Chicago Press, 1999,
+* J. P. May, _A Concise Course in Algebraic Topology_, University of Chicago Press, 1999,
   Chapter 7 (fibrations; the pullback of a fibration along a homotopy equivalence).
 -/
 
@@ -62,8 +69,9 @@ open Function
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] {f : X → Y}
   {g : Z → Y}
 
-/-- If `f x` is evenly covered by `g` with fibre `I`, then `x` is evenly covered with fibre `I` by
-the projection `X ×_Y Z → X` of the fibre product of `f` and `g`. -/
+/-- If {lean}`f x` is evenly covered by {lean}`g` with fibre {lean}`I`, then {lean}`x` is evenly
+covered with fibre {lean}`I` by the projection $`X \times_Y Z \to X` of the fibre product of
+{lean}`f` and {lean}`g`. -/
 theorem IsEvenlyCovered.pullback_fst {I : Type*} [TopologicalSpace I] {x : X} (hf : Continuous f)
     (h : IsEvenlyCovered g (f x) I) :
     IsEvenlyCovered (Pullback.fst : f.Pullback g → X) x I := by
@@ -103,20 +111,22 @@ theorem IsEvenlyCovered.pullback_fst {I : Type*} [TopologicalSpace I] {x : X} (h
           (continuous_subtypeVal.comp hl) },
     fun _ ↦ rfl⟩
 
-/-- **The pullback of a covering map is a covering map**: for a covering map `g : Z → Y` and a
-continuous `f : X → Y`, the projection `X ×_Y Z → X` of the fibre product is a covering map. -/
+/-- *The pullback of a covering map is a covering map*: for a covering map $`g : Z \to Y` and a
+continuous $`f : X \to Y`, the projection $`X \times_Y Z \to X` of the fibre product is a covering
+map. -/
 theorem IsCoveringMap.pullback_fst (hg : IsCoveringMap g) (hf : Continuous f) :
     IsCoveringMap (Pullback.fst : f.Pullback g → X) :=
   fun x ↦ ((hg (f x)).pullback_fst hf).to_isEvenlyCovered_preimage
 
-/-- If `g : Z → Y` is a covering map over `s` and `f : X → Y` is continuous, then the projection
-`X ×_Y Z → X` of the fibre product is a covering map over `f ⁻¹' s`. -/
+/-- If $`g : Z \to Y` is a covering map over {lean}`s` and $`f : X \to Y` is continuous, then the
+projection $`X \times_Y Z \to X` of the fibre product is a covering map over {lean}`f ⁻¹' s`. -/
 theorem IsCoveringMapOn.pullback_fst {s : Set Y} (hg : IsCoveringMapOn g s) (hf : Continuous f) :
     IsCoveringMapOn (Pullback.fst : f.Pullback g → X) (f ⁻¹' s) :=
   fun x hx ↦ ((hg (f x) hx).pullback_fst hf).to_isEvenlyCovered_preimage
 
-/-- If `g : Z → Y` is a covering map over `s` and the continuous map `f : X → Y` takes values in
-`s`, then the projection `X ×_Y Z → X` of the fibre product is a covering map. -/
+/-- If $`g : Z \to Y` is a covering map over {lean}`s` and the continuous map $`f : X \to Y` takes
+values in {lean}`s`, then the projection $`X \times_Y Z \to X` of the fibre product is a covering
+map. -/
 theorem IsCoveringMapOn.isCoveringMap_pullback_fst {s : Set Y} (hg : IsCoveringMapOn g s)
     (hf : Continuous f) (hfs : ∀ x, f x ∈ s) :
     IsCoveringMap (Pullback.fst : f.Pullback g → X) :=
@@ -133,8 +143,8 @@ namespace IsCoveringMap
 variable {E B A : Type*} [TopologicalSpace E] [TopologicalSpace B] [TopologicalSpace A]
   {p : E → B} (hp : IsCoveringMap p) {φ : C(A, B)} {ψ : C(B, A)}
 
-/-- The lift, starting at the identity of `E`, of the homotopy `H` run backwards from `p`
-to `φ ∘ ψ ∘ p`. -/
+/-- The lift, starting at the identity of {lean}`E`, of the homotopy {lean}`H` run backwards from
+{lean}`p` to $`\varphi \circ \psi \circ p`. -/
 private noncomputable def revLift (H : (φ.comp ψ).Homotopy (.id B)) : C(I × E, E) :=
   hp.liftHomotopy
     (H.symm.toContinuousMap.comp ((ContinuousMap.id I).prodMap ⟨p, hp.continuous⟩))
@@ -152,16 +162,16 @@ private theorem revLift_one (H : (φ.comp ψ).Homotopy (.id B)) (e : E) :
     p (hp.revLift H (1, e)) = φ (ψ (p e)) := by
   rw [hp.revLift_lifts, symm_one, H.apply_zero, ContinuousMap.comp_apply]
 
-/-- The homotopy inverse of the projection `A ×_B E → E`: a point `e` goes to `ψ (p e)`,
-together with the endpoint of the lift at `e` of the path `H` from `p e` back to
-`φ (ψ (p e))`. -/
+/-- The homotopy inverse of the projection $`A \times_B E \to E`: a point $`e` goes to
+$`\psi(p(e))`, together with the endpoint of the lift at $`e` of the path {lean}`H` from $`p(e)`
+back to $`\varphi(\psi(p(e)))`. -/
 private noncomputable def pullbackInv (H : (φ.comp ψ).Homotopy (.id B)) :
     C(E, Pullback φ p) where
   toFun e := ⟨(ψ (p e), hp.revLift H (1, e)), (hp.revLift_one H e).symm⟩
   continuous_toFun := ((ψ.continuous.comp hp.continuous).prodMk
     ((hp.revLift H).continuous.comp (continuous_const.prodMk continuous_id))).subtype_mk _
 
-/-- The projection `A ×_B E → E` is a left homotopy inverse of `pullbackInv`. -/
+/-- The projection $`A \times_B E \to E` is a left homotopy inverse of {name}`pullbackInv`. -/
 private theorem homotopic_pullbackSnd_comp_pullbackInv (H : (φ.comp ψ).Homotopy (.id B)) :
     ((pullbackSnd φ p).comp (hp.pullbackInv H)).Homotopic (.id E) :=
   ⟨{ toContinuousMap :=
@@ -169,8 +179,8 @@ private theorem homotopic_pullbackSnd_comp_pullbackInv (H : (φ.comp ψ).Homotop
      map_zero_left e := by simp [pullbackInv, Pullback.snd]
      map_one_left e := by simp [hp.revLift_zero] }⟩
 
-/-- The lift of the homotopy `H`, run forwards along the first coordinate of the iterated fibre
-product `B ×_A (A ×_B E)`, starting at its last coordinate. -/
+/-- The lift of the homotopy {lean}`H`, run forwards along the first coordinate of the iterated
+fibre product $`B \times_A (A \times_B E)`, starting at its last coordinate. -/
 private noncomputable def fwdLift (H : (φ.comp ψ).Homotopy (.id B)) :
     C(I × Pullback ψ (Pullback.fst : Pullback φ p → A), E) :=
   hp.liftHomotopy (H.toContinuousMap.comp ((ContinuousMap.id I).prodMap (pullbackFst ψ _)))
@@ -189,18 +199,20 @@ private theorem fwdLift_zero (H : (φ.comp ψ).Homotopy (.id B))
     hp.fwdLift H (0, x) = x.snd.snd :=
   (hp.liftHomotopy_zero _ _ _ x : hp.fwdLift H (0, x) = _).trans (by simp)
 
-/-- The endpoint of `fwdLift`. -/
+/-- The endpoint of {name}`fwdLift`. -/
 private noncomputable def fwdEnd (H : (φ.comp ψ).Homotopy (.id B)) :
     C(Pullback ψ (Pullback.fst : Pullback φ p → A), E) :=
   (hp.fwdLift H).comp ((ContinuousMap.const _ 1).prodMk (.id _))
 
-/-- The map `E → B ×_A (A ×_B E)` sending `e` to `(p e, pullbackInv e)`. -/
+/-- The map $`E \to B \times_A (A \times_B E)` sending $`e` to
+$`(p(e), \operatorname{pullbackInv}(e))`. -/
 private noncomputable def pullbackInvLift (H : (φ.comp ψ).Homotopy (.id B)) :
     C(E, Pullback ψ (Pullback.fst : Pullback φ p → A)) where
   toFun e := ⟨(p e, hp.pullbackInv H e), rfl⟩
   continuous_toFun := (hp.continuous.prodMk (hp.pullbackInv H).continuous).subtype_mk _
 
-/-- The last coordinate of `pullbackInvLift e` is `pullbackInv e`. -/
+/-- The last coordinate of {name}`pullbackInvLift` applied to $`e` is {name}`pullbackInv` applied to
+$`e`. -/
 private theorem pullbackSnd_comp_pullbackInvLift (H : (φ.comp ψ).Homotopy (.id B)) :
     (pullbackSnd ψ (Pullback.fst : Pullback φ p → A)).comp (hp.pullbackInvLift H) =
       hp.pullbackInv H := by
@@ -209,8 +221,8 @@ private theorem pullbackSnd_comp_pullbackInvLift (H : (φ.comp ψ).Homotopy (.id
   rw [ContinuousMap.comp_apply, coe_pullbackSnd]
   rfl
 
-/-- Following `H` forwards and then backwards returns to the start: `pullbackInvLift` is a left
-inverse of `fwdEnd`. -/
+/-- Following {lean}`H` forwards and then backwards returns to the start: {name}`pullbackInvLift` is
+a left inverse of {name}`fwdEnd`. -/
 private theorem pullbackInvLift_comp_fwdEnd (H : (φ.comp ψ).Homotopy (.id B)) :
     (hp.pullbackInvLift H).comp (hp.fwdEnd H) = .id _ := by
   ext1 x
@@ -226,7 +238,7 @@ private theorem pullbackInvLift_comp_fwdEnd (H : (φ.comp ψ).Homotopy (.id B)) 
     rw [congr_fun hpath 1, symm_one, hp.fwdLift_zero]
   exact Pullback.ext hb (Pullback.ext ((congrArg ψ hb).trans x.property) he)
 
-/-- The projection `A ×_B E → E` is a right homotopy inverse of `pullbackInv`. -/
+/-- The projection $`A \times_B E \to E` is a right homotopy inverse of {name}`pullbackInv`. -/
 private theorem homotopic_pullbackInv_comp_pullbackSnd (H : (φ.comp ψ).Homotopy (.id B))
     (K : (ψ.comp φ).Homotopy (.id A)) :
     ((hp.pullbackInv H).comp (pullbackSnd φ p)).Homotopic (.id (Pullback φ p)) := by
@@ -252,9 +264,9 @@ private theorem homotopic_pullbackInv_comp_pullbackSnd (H : (φ.comp ψ).Homotop
     ContinuousMap.id_comp]
   exact h₁
 
-/-- **Pulling a covering back along a homotopy equivalence.** If `p : E → B` is a covering map
-and `e : A ≃ₕ B` is a homotopy equivalence, then the projection `A ×_B E → E` from the fibre
-product of `e` and `p` is a homotopy equivalence. -/
+/-- *Pulling a covering back along a homotopy equivalence.* If $`p : E \to B` is a covering map and
+{lean}`e : A ≃ₕ B` is a homotopy equivalence, then the projection $`A \times_B E \to E` from the
+fibre product of {lean}`e` and {lean}`p` is a homotopy equivalence. -/
 noncomputable def pullbackHomotopyEquiv (e : A ≃ₕ B) : Pullback e p ≃ₕ E where
   toFun := pullbackSnd e p
   invFun := hp.pullbackInv e.right_inv.some
@@ -266,8 +278,8 @@ theorem coe_pullbackHomotopyEquiv (e : A ≃ₕ B) :
     ⇑(hp.pullbackHomotopyEquiv e) = Pullback.snd :=
   coe_pullbackSnd _ _
 
-/-- The first coordinate of the homotopy inverse of the projection `A ×_B E → E` at `x` is
-`e.symm (p x)`. -/
+/-- The first coordinate of the homotopy inverse of the projection $`A \times_B E \to E` at
+{lean}`x` is {lean}`e.symm (p x)`. -/
 @[simp]
 theorem pullbackHomotopyEquiv_symm_apply_fst (e : A ≃ₕ B) (x : E) :
     ((hp.pullbackHomotopyEquiv e).symm x).fst = e.symm (p x) :=

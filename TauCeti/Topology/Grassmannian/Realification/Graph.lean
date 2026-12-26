@@ -11,6 +11,8 @@ public import TauCeti.Topology.Grassmannian.Map
 import TauCeti.LinearAlgebra.LinearMap.RestrictScalars
 import TauCeti.LinearAlgebra.Prod.Graph
 
+set_option doc.verso true
+
 /-!
 # Coordinate graph charts under Grassmannian realification
 
@@ -24,10 +26,10 @@ namespace TauCeti
 namespace finiteGrassmannian
 
 /-- After reindexing the ambient coordinates by distributivity, scalar forgetting sends the
-graph of `A` to the graph of right multiplication by `A` expressed in interleaved real
-coordinates. The matrix is obtained by reindexing `(A.transpose.realify).transpose`.
-Its block for an entry with real part `a` and imaginary part `b` is `[[a, b], [-b, a]]`.
-`Matrix.realify` uses the column-vector block `[[a, -b], [b, a]]`. -/
+graph of {lean}`A` to the graph of right multiplication by {lean}`A` expressed in interleaved real
+coordinates. The matrix is obtained by reindexing {lean}`(A.transpose.realify).transpose`.
+Its block for an entry with real part $`a` and imaginary part $`b` is $`[[a, b], [-b, a]]`.
+{name}`Matrix.realify` uses the column-vector block $`[[a, -b], [b, a]]`. -/
 @[simp] theorem map_realify_graph {r q : ℕ} (A : Matrix (Fin r) (Fin q) ℂ) :
     map (LinearEquiv.funCongrLeft ℝ ℝ (finCongr (Nat.mul_add 2 r q).symm)).toLinearMap
       (LinearEquiv.funCongrLeft ℝ ℝ (finCongr (Nat.mul_add 2 r q).symm)).injective

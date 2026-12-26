@@ -10,47 +10,52 @@ public import Mathlib.Topology.Algebra.IsOpenUnits
 public import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.Basic
 public import TauCeti.Topology.Compactness.Compact
 public import TauCeti.Topology.Homotopy.LocallyContractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally equiconnected spaces
 
-A space `X` is **locally equiconnected** if nearby points can be joined by short paths depending
-continuously on their endpoints: there are an open neighbourhood `W` of the diagonal in `X × X`
-and a map `l : X × X → I → X`, continuous on `W × I`, such that for `(x, y) ∈ W` the path
-`t ↦ l (x, y) t` runs from `x` to `y`, and `l (x, x)` is the constant path at `x`
-(`TauCeti.IsEquiconnecting`, `TauCeti.LocallyEquiconnectedSpace`). This is Fox's notion; it is
-the structure behind the local contractibility of absolute neighbourhood retracts.
+A space $`X` is *locally equiconnected* if nearby points can be joined by short paths depending
+continuously on their endpoints: there are an open neighbourhood $`W` of the diagonal in
+$`X \times X` and a map $`l : X \times X \to I \to X`, continuous on $`W \times I`, such that for
+$`(x, y) \in W` the path $`t \mapsto l (x, y) t` runs from $`x` to $`y`, and $`l(x, x)` is the
+constant path at $`x` ({forward}`TauCeti.IsEquiconnecting`,
+{forward}`TauCeti.LocallyEquiconnectedSpace`). This is Fox's notion; it is the structure behind the
+local contractibility of absolute neighbourhood retracts.
 
-Unlike local contractibility, local equiconnectedness is a single uniform piece of data, and so
-it passes to mapping spaces out of a compact, locally compact space
-(`TauCeti.Topology.Homotopy.LocallyEquiconnected.MappingSpace`). In particular the free loop
-space of a closed manifold is locally path-connected and semilocally simply connected, which are
-the hypotheses of covering space theory.
+Unlike local contractibility, local equiconnectedness is a single uniform piece of data, and so it
+passes to mapping spaces out of a compact, locally compact space
+({module -checked}`TauCeti.Topology.Homotopy.LocallyEquiconnected.MappingSpace`). In particular the
+free loop space of a closed manifold is locally path-connected and semilocally simply connected,
+which are the hypotheses of covering space theory.
 
 This file proves:
 
 * a locally equiconnected space is locally contractible in the classical sense
-  (`TauCeti.LocallyEquiconnectedSpace.locallyContractibleSpace`), hence locally path-connected
-  and semilocally simply connected (instances);
+  ({forward}`TauCeti.LocallyEquiconnectedSpace.locallyContractibleSpace`), hence locally
+  path-connected and semilocally simply connected (instances);
 * neighbourhood retracts of locally equiconnected spaces are locally equiconnected
-  (`TauCeti.LocallyEquiconnectedSpace.of_retract`): if `e : Y → X` is continuous and
-  `r : X → Y` is continuous on an open set `U ⊇ range e` with `r ∘ e = id`, then `Y` is locally
-  equiconnected. Consequently so are homeomorphic copies
-  (`Homeomorph.locallyEquiconnectedSpace`), open subsets (`IsOpen.locallyEquiconnectedSpace`)
-  and spaces with an open embedding into one (`Topology.IsOpenEmbedding.locallyEquiconnectedSpace`);
+  ({forward}`TauCeti.LocallyEquiconnectedSpace.of_retract`): if $`e : Y \to X` is continuous and
+  $`r : X \to Y` is continuous on an open set $`U \supseteq \operatorname{range}(e)` with
+  $`r \circ e = id`, then $`Y` is locally equiconnected. Consequently so are homeomorphic copies
+  ({forward}`Homeomorph.locallyEquiconnectedSpace`), open subsets
+  ({forward}`IsOpen.locallyEquiconnectedSpace`) and spaces with an open embedding into one
+  ({forward}`Topology.IsOpenEmbedding.locallyEquiconnectedSpace`);
 * subsingletons and real topological vector spaces, through straight segments, are locally
   equiconnected, and so are the units of a locally equiconnected monoid with open units.
 
 ## Main definitions
 
-* `TauCeti.IsEquiconnecting W l`: `l` is an equiconnecting map on the neighbourhood `W` of the
-  diagonal.
-* `TauCeti.LocallyEquiconnectedSpace X`: `X` admits an equiconnecting map.
+* {forward}`TauCeti.IsEquiconnecting` $`W` $`l`: $`l` is an equiconnecting map on the neighbourhood
+  $`W` of the diagonal.
+* {forward}`TauCeti.LocallyEquiconnectedSpace` $`X`: $`X` admits an equiconnecting map.
 
 ## References
 
-* R. H. Fox, *On fibre spaces. II*, Bull. Amer. Math. Soc. 49 (1943), 733–735.
-* J. Dugundji, *Locally equiconnected spaces and absolute neighborhood retracts*, Fund. Math. 57
+* R. H. Fox, _On fibre spaces. II_, Bull. Amer. Math. Soc. 49 (1943), 733–735.
+* J. Dugundji, _Locally equiconnected spaces and absolute neighborhood retracts_, Fund. Math. 57
   (1965), 187–193.
 -/
 
@@ -62,25 +67,26 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- `l` is an **equiconnecting map** on `W`: `W` is an open neighbourhood of the diagonal of
-`X × X`, `l` is continuous on `W × I`, the path `l p` runs from `p.1` to `p.2` for `p ∈ W`, and
-`l (x, x)` is the constant path at `x`. Outside `W` the values of `l` are irrelevant. -/
+/-- {lean}`l` is an *equiconnecting map* on {lean}`W`: {lean}`W` is an open neighbourhood of the
+diagonal of $`X \times X`, {lean}`l` is continuous on $`W \times I`, the path $`l(p)` runs from the
+first component of $`p` to the second component of $`p` for $`p \in W`, and $`l(x, x)` is the
+constant path at $`x`. Outside {lean}`W` the values of {lean}`l` are irrelevant. -/
 structure IsEquiconnecting (W : Set (X × X)) (l : X × X → I → X) : Prop where
-  /-- The domain `W` is open. -/
+  /-- The domain {lean}`W` is open. -/
   isOpen : IsOpen W
-  /-- The domain `W` contains the diagonal. -/
+  /-- The domain {lean}`W` contains the diagonal. -/
   diagonal_subset : diagonal X ⊆ W
   /-- The connecting paths depend continuously on their endpoints and time. -/
   continuousOn : ContinuousOn (uncurry l) (W ×ˢ univ)
-  /-- The connecting path of `p ∈ W` starts at `p.1`. -/
+  /-- The connecting path of $`p \in W` starts at {lean}`p.1`. -/
   apply_zero : ∀ p ∈ W, l p 0 = p.1
-  /-- The connecting path of `p ∈ W` ends at `p.2`. -/
+  /-- The connecting path of $`p \in W` ends at {lean}`p.2`. -/
   apply_one : ∀ p ∈ W, l p 1 = p.2
   /-- The connecting path from a point to itself is constant. -/
   apply_self : ∀ x t, l (x, x) t = x
 
 variable (X) in
-/-- A space is **locally equiconnected** if it admits an equiconnecting map: nearby points are
+/-- A space is *locally equiconnected* if it admits an equiconnecting map: nearby points are
 joined by paths depending continuously on their endpoints, with constant paths on the diagonal. -/
 class LocallyEquiconnectedSpace : Prop where
   /-- There is an equiconnecting map. -/
@@ -94,8 +100,8 @@ variable {W : Set (X × X)} {l : X × X → I → X}
 theorem mk_self_mem (h : IsEquiconnecting W l) (x : X) : (x, x) ∈ W :=
   h.diagonal_subset (mem_diagonal x)
 
-/-- Connecting paths between `W`-close endpoints varying continuously on `s`, at times varying
-continuously on `s`, vary continuously on `s`. -/
+/-- Connecting paths between {lean}`W`-close endpoints varying continuously on {lean}`s`, at times
+varying continuously on {lean}`s`, vary continuously on {lean}`s`. -/
 theorem continuousOn_comp (h : IsEquiconnecting W l) {Z : Type*} [TopologicalSpace Z]
     {f g : Z → X} {τ : Z → I} {s : Set Z} (hf : ContinuousOn f s) (hg : ContinuousOn g s)
     (hτ : ContinuousOn τ s) (hW : ∀ z ∈ s, (f z, g z) ∈ W) :
@@ -103,15 +109,15 @@ theorem continuousOn_comp (h : IsEquiconnecting W l) {Z : Type*} [TopologicalSpa
   h.continuousOn.comp (f := fun z => ((f z, g z), τ z)) ((hf.prodMk hg).prodMk hτ)
     fun z hz => ⟨hW z hz, trivial⟩
 
-/-- Connecting paths between continuously varying `W`-close endpoints, at a continuously varying
-time, vary continuously. -/
+/-- Connecting paths between continuously varying {lean}`W`-close endpoints, at a continuously
+varying time, vary continuously. -/
 theorem continuous_comp (h : IsEquiconnecting W l) {Z : Type*} [TopologicalSpace Z]
     {f g : Z → X} {τ : Z → I} (hf : Continuous f) (hg : Continuous g) (hτ : Continuous τ)
     (hW : ∀ z, (f z, g z) ∈ W) : Continuous fun z => l (f z, g z) (τ z) :=
   continuousOn_univ.mp <| h.continuousOn_comp hf.continuousOn hg.continuousOn hτ.continuousOn
     fun z _ => hW z
 
-/-- The pairs in `W` whose connecting path stays in an open set `U` form an open set. -/
+/-- The pairs in {lean}`W` whose connecting path stays in an open set {lean}`U` form an open set. -/
 theorem isOpen_inter_setOf_forall_mem (h : IsEquiconnecting W l) {U : Set X} (hU : IsOpen U) :
     IsOpen (W ∩ {p | ∀ t, l p t ∈ U}) := by
   have hO := h.continuousOn.isOpen_inter_preimage (h.isOpen.prod isOpen_univ) hU
@@ -119,9 +125,9 @@ theorem isOpen_inter_setOf_forall_mem (h : IsEquiconnecting W l) {U : Set X} (hU
   ext p
   simp +contextual [iff_def]
 
-/-- A locally equiconnected space is locally contractible in the classical sense: the points
-joined to `x` by connecting paths inside `U` form a neighbourhood of `x`, and the connecting paths
-contract its inclusion into `U` onto `x`. -/
+/-- A locally equiconnected space is locally contractible in the classical sense: the points joined
+to {lean}`x` by connecting paths inside {lean}`U` form a neighbourhood of {lean}`x`, and the
+connecting paths contract its inclusion into {lean}`U` onto {lean}`x`. -/
 theorem locallyContractibleSpace (h : IsEquiconnecting W l) : LocallyContractibleSpace X := by
   intro x U hU
   obtain ⟨U', hU'U, hU', hxU'⟩ := mem_nhds_iff.mp hU
@@ -173,9 +179,9 @@ instance (priority := 100) [LocallyEquiconnectedSpace X] : LocallyPathConnectedS
 instance (priority := 100) [LocallyEquiconnectedSpace X] : SemilocallySimplyConnectedSpace X :=
   .of_locallyContractibleSpace locallyContractibleSpace
 
-/-- **Neighbourhood retracts.** If `e : Y → X` is continuous, and `r : X → Y` is continuous on an
-open neighbourhood `U` of the image of `e` with `r ∘ e = id`, then `Y` is locally equiconnected
-whenever `X` is. -/
+/-- *Neighbourhood retracts.* If $`e : Y \to X` is continuous, and $`r : X \to Y` is continuous on
+an open neighbourhood {lean}`U` of the image of {lean}`e` with $`r \circ e = id`, then {lean}`Y` is
+locally equiconnected whenever {lean}`X` is. -/
 theorem of_retract [LocallyEquiconnectedSpace X] {e : Y → X} (he : Continuous e) {r : X → Y}
     {U : Set X} (hU : IsOpen U) (heU : range e ⊆ U) (hr : ContinuousOn r U)
     (hre : ∀ y, r (e y) = y) : LocallyEquiconnectedSpace Y :=

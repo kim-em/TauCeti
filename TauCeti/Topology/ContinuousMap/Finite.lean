@@ -7,17 +7,20 @@ module
 
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.Topology.ContinuousMap.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous maps on a finite space form a finite module
 
-If `Y` is a finite topological space and `M` is a finite module over a Noetherian ring `R`, then
-`C(Y, M)` is a finite `R`-module: it embeds linearly into the finite module `Y → M`. In particular,
-over a field, `C(Y, M)` is finite-dimensional when `M` is.
+If $`Y` is a finite topological space and $`M` is a finite module over a Noetherian ring $`R`, then
+$`C(Y, M)` is a finite $`R`-module: it embeds linearly into the finite module $`Y \to M`. In
+particular, over a field, $`C(Y, M)` is finite-dimensional when $`M` is.
 
 ## Main statements
 
-* `ContinuousMap.instModuleFiniteOfFinite`: `C(Y, M)` is a finite `R`-module.
+* {forward}`ContinuousMap.instModuleFiniteOfFinite`: $`C(Y, M)` is a finite $`R`-module.
 -/
 
 public section

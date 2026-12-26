@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
 
+set_option doc.verso true
+
 /-!
 # Restriction of ambient isotopies
 

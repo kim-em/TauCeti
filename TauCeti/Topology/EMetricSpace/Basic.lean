@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Floor.Semifield
 public import Mathlib.Topology.EMetricSpace.Basic
 public import Mathlib.Topology.EMetricSpace.Weak
 import Mathlib.Topology.MetricSpace.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic extended-metric inequalities
@@ -16,35 +19,35 @@ import Mathlib.Topology.MetricSpace.Isometry
 This file collects bounds in weak extended pseudometric spaces, a comparison of distance kernels
 in pseudometric spaces, and a criterion for uniform convergence from extended-distance bounds.
 
-* The polygon inequality `edist_le_Ico_sum_edist` of Mathlib bounds the distance between two terms
-  of a sequence by the sum of the steps between them when the first index is the smaller. Here the
-  two indices may come in either order, and the indices may be the ceilings of scaled times, as for
-  the piecewise constant interpolant of a time discretization.
+* The polygon inequality {name}`edist_le_Ico_sum_edist` of Mathlib bounds the distance between two
+  terms of a sequence by the sum of the steps between them when the first index is the smaller. Here
+  the two indices may come in either order, and the indices may be the ceilings of scaled times, as
+  for the piecewise constant interpolant of a time discretization.
 * A one-sided bound on the discrepancy between two within-carrier distances controls an extended
   distance by two cross terms, each including an extended radius.
-* Two points lying in open extended balls `Metric.eball p r₁` and `Metric.eball p r₂` about a
-  common center `p` have extended distance strictly less than `r₁ + r₂` (and strictly less than
-  `2 * r` when `r₁ = r₂ = r`).
-* In pseudometric spaces, the extended distance between two `edist` values equals the extended
-  distance between the corresponding real `dist` values.
+* Two points lying in open extended balls $`\operatorname{eball}(p, r_1)` and
+  $`\operatorname{eball}(p, r_2)` about a common center $`p` have extended distance strictly less
+  than $`r_1 + r_2` (and strictly less than $`2 \cdot r` when $`r_1 = r_2 = r`).
+* In pseudometric spaces, the extended distance between two {name}`edist` values equals the extended
+  distance between the corresponding real {name}`dist` values.
 
 ## Main results
 
-* `TauCeti.tendstoUniformlyOn_of_edist_le`: a common extended-distance bound that tends to
+* {forward}`TauCeti.tendstoUniformlyOn_of_edist_le`: a common extended-distance bound that tends to
   zero gives uniform convergence on a set.
-* `TauCeti.edist_edist_edist_eq_edist_dist`: the real and extended distance kernels have the
-  same pairwise discrepancy.
+* {forward}`TauCeti.edist_edist_edist_eq_edist_dist`: the real and extended distance kernels have
+  the same pairwise discrepancy.
 
-* `TauCeti.edist_le_Ico_min_max_sum_edist`: the distance between two terms of a sequence is at most
-  the sum of the steps taken between them, whichever index is larger.
-* `TauCeti.edist_ceil_div_le_Ico_sum_edist`: the same for the terms at the ceilings of `a / τ` and
-  `b / τ`.
-* `TauCeti.edist_le_add_add_of_edist_le_add_two_mul`: a one-sided discrepancy bound controls an
-  extended distance by two cross terms with an extended radius.
-* `TauCeti.edist_lt_add_of_mem_eball`: two points in `Metric.eball p r₁` and `Metric.eball p r₂`
-  lie at extended distance strictly less than `r₁ + r₂`.
-* `TauCeti.edist_lt_two_mul_of_mem_eball`: any two points in `Metric.eball p r` lie at extended
-  distance strictly less than `2 * r`.
+* {forward}`TauCeti.edist_le_Ico_min_max_sum_edist`: the distance between two terms of a sequence is
+  at most the sum of the steps taken between them, whichever index is larger.
+* {forward}`TauCeti.edist_ceil_div_le_Ico_sum_edist`: the same for the terms at the ceilings of
+  $`a / \tau` and $`b / \tau`.
+* {forward}`TauCeti.edist_le_add_add_of_edist_le_add_two_mul`: a one-sided discrepancy bound
+  controls an extended distance by two cross terms with an extended radius.
+* {forward}`TauCeti.edist_lt_add_of_mem_eball`: two points in $`\operatorname{eball}(p, r_1)` and
+  $`\operatorname{eball}(p, r_2)` lie at extended distance strictly less than $`r_1 + r_2`.
+* {forward}`TauCeti.edist_lt_two_mul_of_mem_eball`: any two points in $`\operatorname{eball}(p, r)`
+  lie at extended distance strictly less than $`2 \cdot r`.
 -/
 
 public section
@@ -67,7 +70,7 @@ theorem tendstoUniformlyOn_of_edist_le {ι α Y : Type*} [PseudoEMetricSpace Y]
 
 variable {X : Type*} [TopologicalSpace X] [WeakPseudoEMetricSpace X]
 
-/-- **The polygon inequality for two indices in either order.** The distance between two terms of
+/-- *The polygon inequality for two indices in either order.* The distance between two terms of
 a sequence is at most the sum of the steps taken between them. -/
 theorem edist_le_Ico_min_max_sum_edist (f : ℕ → X) (m n : ℕ) :
     edist (f m) (f n) ≤ ∑ i ∈ Finset.Ico (min m n) (max m n), edist (f i) (f (i + 1)) := by
@@ -76,8 +79,8 @@ theorem edist_le_Ico_min_max_sum_edist (f : ℕ → X) (m n : ℕ) :
   · rw [edist_comm]
     simpa [min_eq_right h, max_eq_left h] using edist_le_Ico_sum_edist f h
 
-/-- The distance between the terms of a sequence at the ceilings of `a / τ` and `b / τ` is at most
-the sum of the steps taken between them. -/
+/-- The distance between the terms of a sequence at the ceilings of $`a / \tau` and $`b / \tau` is
+at most the sum of the steps taken between them. -/
 theorem edist_ceil_div_le_Ico_sum_edist {K : Type*} [Semifield K] [LinearOrder K]
     [IsStrictOrderedRing K] [FloorSemiring K] {τ : K} (hτ : 0 ≤ τ) (U : ℕ → X) (a b : K) :
     edist (U ⌈a / τ⌉₊) (U ⌈b / τ⌉₊) ≤
@@ -90,8 +93,9 @@ theorem edist_ceil_div_le_Ico_sum_edist {K : Type*} [Semifield K] [LinearOrder K
   exact edist_le_Ico_min_max_sum_edist U _ _
 
 /-- A one-sided discrepancy bound controls an extended distance by two cross terms. If
-`edist p₁ q₁ ≤ edist p₂ q₂ + 2 * η`, then `edist a a'` is at most the sum of the cross terms
-through `p₁`, `p₂` and through `q₁`, `q₂`, with each cross term including an extra radius `η`. -/
+{lean}`edist p₁ q₁ ≤ edist p₂ q₂ + 2 * η`, then {lean}`edist a a'` is at most the sum of the cross
+terms through {lean}`p₁`, {lean}`p₂` and through {lean}`q₁`, {lean}`q₂`, with each cross term
+including an extra radius {lean}`η`. -/
 theorem edist_le_add_add_of_edist_le_add_two_mul {A B : Type*}
     [PseudoEMetricSpace A] [PseudoEMetricSpace B] {η : ℝ≥0∞}
     (a a' p₁ q₁ : A) (b p₂ q₂ : B) (h : edist p₁ q₁ ≤ edist p₂ q₂ + 2 * η) :
@@ -108,15 +112,16 @@ theorem edist_le_add_add_of_edist_le_add_two_mul {A B : Type*}
       rw [two_mul, edist_comm q₁ a']
       ac_rfl
 
-/-- Two points in open extended balls `Metric.eball p r₁` and `Metric.eball p r₂` about a common
-center lie at extended distance strictly less than `r₁ + r₂`. -/
+/-- Two points in open extended balls {lean}`Metric.eball p r₁` and {lean}`Metric.eball p r₂` about
+a common center lie at extended distance strictly less than $`r_1 + r_2`. -/
 theorem edist_lt_add_of_mem_eball {p x y : X} {r₁ r₂ : ℝ≥0∞}
     (hx : x ∈ Metric.eball p r₁) (hy : y ∈ Metric.eball p r₂) :
     edist x y < r₁ + r₂ :=
   (edist_triangle_right x y p).trans_lt
     (ENNReal.add_lt_add (Metric.mem_eball.1 hx) (Metric.mem_eball.1 hy))
 
-/-- Any two points of `Metric.eball p r` lie at extended distance strictly less than `2 * r`. -/
+/-- Any two points of {lean}`Metric.eball p r` lie at extended distance strictly less than
+$`2 \cdot r`. -/
 theorem edist_lt_two_mul_of_mem_eball {p x y : X} {r : ℝ≥0∞}
     (hx : x ∈ Metric.eball p r) (hy : y ∈ Metric.eball p r) :
     edist x y < 2 * r :=

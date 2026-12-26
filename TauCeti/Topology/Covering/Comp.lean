@@ -7,30 +7,33 @@ module
 
 public import Mathlib.Topology.Covering.Basic
 public import TauCeti.Topology.Maps.FiniteSheets
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composites of covering maps
 
-A composite of two covering maps need not be a covering map, but it is one as soon as the second
-map has finite fibres. This holds pointwise: if `x` is evenly covered by `q : Y → X` with finite
-fibre and every point over `x` is evenly covered by `p : E → Y`, then `x` is evenly covered by
-`q ∘ p`. Over an evenly covered neighbourhood `U` of `x` for `q`, the finitely many sheets of `q`
-over `U` each contain a point over `x`; each such point has an evenly covered neighbourhood for
-`p`. Since there are finitely many sheets, `U` can be shrunk to
-an open `W ∋ x` whose lifts to the sheets all land in those neighbourhoods. Each sheet of `p` over
-the part of a sheet of `q` above `W` is then mapped homeomorphically onto `W` by `q ∘ p`.
+A composite of two covering maps need not be a covering map, but it is one as soon as the second map
+has finite fibres. This holds pointwise: if $`x` is evenly covered by $`q : Y \to X` with finite
+fibre and every point over $`x` is evenly covered by $`p : E \to Y`, then $`x` is evenly covered by
+$`q \circ p`. Over an evenly covered neighbourhood $`U` of $`x` for $`q`, the finitely many sheets
+of $`q` over $`U` each contain a point over $`x`; each such point has an evenly covered
+neighbourhood for $`p`. Since there are finitely many sheets, $`U` can be shrunk to an open
+$`W \ni x` whose lifts to the sheets all land in those neighbourhoods. Each sheet of $`p` over the
+part of a sheet of $`q` above $`W` is then mapped homeomorphically onto $`W` by $`q \circ p`.
 
 No separation axiom is needed. The argument goes through the description of an evenly covered
-neighbourhood by its sheets, `IsEvenlyCovered.exists_sheets`, and Mathlib's
-`IsOpen.trivializationDiscrete`, which rebuilds a trivialization from such sheets.
+neighbourhood by its sheets, {forward}`IsEvenlyCovered.exists_sheets`, and Mathlib's
+{name}`IsOpen.trivializationDiscrete`, which rebuilds a trivialization from such sheets.
 
 ## Main results
 
-* `IsEvenlyCovered.exists_sheets`: an evenly covered neighbourhood is the disjoint union of open
-  sheets, one for each element of the fibre type, each mapped homeomorphically onto it.
-* `IsEvenlyCovered.comp`: a point evenly covered, with finite fibre, by the second map, all of
-  whose lifts are evenly covered by the first map, is evenly covered by the composite.
-* `IsCoveringMap.comp`: a covering map followed by a covering map with finite fibres is a
+* {forward}`IsEvenlyCovered.exists_sheets`: an evenly covered neighbourhood is the disjoint union of
+  open sheets, one for each element of the fibre type, each mapped homeomorphically onto it.
+* {forward}`IsEvenlyCovered.comp`: a point evenly covered, with finite fibre, by the second map, all
+  of whose lifts are evenly covered by the first map, is evenly covered by the composite.
+* {forward}`IsCoveringMap.comp`: a covering map followed by a covering map with finite fibres is a
   covering map.
 -/
 
@@ -42,11 +45,11 @@ variable {E Y X : Type*} [TopologicalSpace E] [TopologicalSpace Y] [TopologicalS
 
 namespace IsEvenlyCovered
 
-/-- An evenly covered neighbourhood is the disjoint union of its **sheets**: if `x` is evenly
-covered by `f` with fibre `I`, then some open `U ∋ x` has preimage the union of pairwise disjoint
-open sets `S i`, one for each `i : I`, each of which `f` maps homeomorphically onto `U`: `f` is
-injective on `S i` with image `U`, and a subset `W ⊆ U` is open exactly when its preimage in
-`S i` is. -/
+/-- An evenly covered neighbourhood is the disjoint union of its *sheets*: if {lean}`x` is evenly
+covered by {lean}`f` with fibre {lean}`I`, then some open $`U \ni x` has preimage the union of
+pairwise disjoint open sets $`S(i)`, one for each $`i : I`, each of which {lean}`f` maps
+homeomorphically onto $`U`: {lean}`f` is injective on $`S(i)` with image $`U`, and a subset
+$`W \subseteq U` is open exactly when its preimage in $`S(i)` is. -/
 theorem exists_sheets {f : E → X} {x : X} {I : Type*}
     [TopologicalSpace I] (h : IsEvenlyCovered f x I) :
     ∃ U : Set X, x ∈ U ∧ IsOpen U ∧ ∃ S : I → Set E, (∀ i, IsOpen (S i)) ∧
@@ -85,9 +88,9 @@ theorem exists_sheets {f : E → X} {x : X} {I : Type*}
     rintro ⟨_, a, -, rfl⟩
     exact a.property
 
-/-- **Evenly covered points compose along finite fibres.** If `x` is evenly covered by `q` with
-finite fibre `I`, and every point of `Y` over `x` is evenly covered by `p`, then `x` is evenly
-covered by `q ∘ p`. -/
+/-- *Evenly covered points compose along finite fibres.* If {lean}`x` is evenly covered by {lean}`q`
+with finite fibre {lean}`I`, and every point of {lean}`Y` over {lean}`x` is evenly covered by
+{lean}`p`, then {lean}`x` is evenly covered by $`q \circ p`. -/
 theorem comp {q : Y → X} {p : E → Y} {x : X} {I : Type*}
     [TopologicalSpace I] [Finite I] (hq : IsEvenlyCovered q x I)
     (hp : ∀ y, q y = x → IsEvenlyCovered p y (p ⁻¹' {y})) :
@@ -150,7 +153,7 @@ end IsEvenlyCovered
 
 namespace IsCoveringMap
 
-/-- **A covering map followed by a covering map with finite fibres is a covering map.** -/
+/-- *A covering map followed by a covering map with finite fibres is a covering map.* -/
 theorem comp {q : Y → X} {p : E → Y} (hq : IsCoveringMap q)
     (hp : IsCoveringMap p) (hfin : ∀ x, (q ⁻¹' {x}).Finite) : IsCoveringMap (q ∘ p) := fun x ↦
   have := (hfin x).to_subtype

@@ -8,22 +8,24 @@ module
 public import TauCeti.Topology.MetricSpace.ContinuousRadius
 public import TauCeti.Topology.UnitInterval
 
+set_option doc.verso true
+
 /-!
 # Locally terminating subdivisions of a cylinder
 
-Given an open neighbourhood `W` of all triples `(x, t, t)` in `X × I × I`, choose a positive
-continuous step size `δ` and continuous times `t_n(x,t) = min(t, n δ(x) / 2)`. Every successive
-pair of times lies in `W`. Near each base point, one finite number of steps suffices for
-**every** endpoint `t` and all nearby base points, even when `X` is noncompact.
+Given an open neighbourhood $`W` of all triples $`(x, t, t)` in $`X \times I \times I`, choose a
+positive continuous step size $`\delta` and continuous times $`t_n(x,t) = \min(t, n \delta(x) / 2)`.
+Every successive pair of times lies in $`W`. Near each base point, one finite number of steps
+suffices for *every* endpoint $`t` and all nearby base points, even when $`X` is noncompact.
 
-For a family of local bundle transports invertible on `W` and equal to the identity on the
+For a family of local bundle transports invertible on $`W` and equal to the identity on the
 diagonal, these times make all later transport factors identities locally. They provide the
 subdivision needed to compose local transports without assuming a globally positive step
 size. This file does not construct the local bundle transports or their composition.
 
-The construction uses Mathlib's `Set.Icc.addNSMul`, with its endpoint clipping, followed by
+The construction uses Mathlib's {name}`Set.Icc.addNSMul`, with its endpoint clipping, followed by
 minimum with the desired endpoint. Continuous radii come from the parameterized diagonal
-neighbourhood theorem in `TauCeti.Topology.MetricSpace.ContinuousRadius`.
+neighbourhood theorem in {module}`TauCeti.Topology.MetricSpace.ContinuousRadius`.
 -/
 
 public section
@@ -35,7 +37,7 @@ namespace TauCeti
 variable {X : Type*} [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X]
 
 /-- A diagonal neighbourhood admits continuous cylinder subdivisions with the prescribed
-clipped-time formula and the radius property for all pairs within distance `δ x`.
+clipped-time formula and the radius property for all pairs within distance $`\delta x`.
 Successive times stay in the neighbourhood, and the sequence is
 stationary at the desired endpoint locally uniformly in both the base and the endpoint. -/
 theorem exists_continuous_cylinder_subdivision {W : Set (X × I × I)} (hW : IsOpen W)

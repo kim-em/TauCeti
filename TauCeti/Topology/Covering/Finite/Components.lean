@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Connected.CardComponents
 public import TauCeti.Topology.Covering.Proper
 
+set_option doc.verso true
+
 /-!
 # Components of finite covers
 
@@ -16,7 +18,7 @@ finitely many connected components in its total space. This reduces componentwis
 finitely many connected pieces, without compactness assumptions. The base may be disconnected,
 and the map need not be surjective; no piece is asserted to cover the whole base surjectively.
 
-Adapted from Riccardo Brasca's `ForTauCeti` formalization in
+Adapted from Riccardo Brasca's ForTauCeti formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/e965b7833fd9d435ce18a25c7624dc8866c7acf2/ForTauCeti/Topology/Covering/FiniteComponents.lean).
 -/
 

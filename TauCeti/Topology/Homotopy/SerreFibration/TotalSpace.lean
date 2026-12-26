@@ -13,61 +13,69 @@ public import TauCeti.Topology.Homotopy.SerreFibration.Exact
 public import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
 import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 import TauCeti.Topology.Homotopy.SerreFibration.FundamentalGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectivity of the total space of a Serre fibration
 
-Let `p : E → B` be a Serre fibration (`TauCeti.TopCat.serreFibrations`) and `F = p⁻¹(b)` a fibre.
-The exact homotopy sequence `π_k(F) → π_k(E) → π_k(B)` bounds the homotopy of the total space by
-that of the base and of the fibre: if `π_k(B, b)` and `π_k(F, e)` are trivial, then so is
-`π_k(E, e)` (`TauCeti.TopCat.subsingleton_homotopyGroup_of_mem_serreFibrations`), for homotopy
-groups indexed by any finite type. In degree zero this says that `E` is path-connected when `B` and
-`F` are (`TauCeti.TopCat.pathConnectedSpace_of_mem_serreFibrations`, in
-`TauCeti.Topology.Homotopy.SerreFibration.Basic`).
+Let $`p : E \to B` be a Serre fibration ({name}`TauCeti.TopCat.serreFibrations`) and
+$`F = p^{-1}(b)` a fibre. The exact homotopy sequence $`\pi_k(F) \to \pi_k(E) \to \pi_k(B)` bounds
+the homotopy of the total space by that of the base and of the fibre: if $`\pi_k(B, b)` and
+$`\pi_k(F, e)` are trivial, then so is $`\pi_k(E, e)`
+({forward}`TauCeti.TopCat.subsingleton_homotopyGroup_of_mem_serreFibrations`), for homotopy groups
+indexed by any finite type. In degree zero this says that $`E` is path-connected when $`B` and $`F`
+are ({name}`TauCeti.TopCat.pathConnectedSpace_of_mem_serreFibrations`, in
+{module}`TauCeti.Topology.Homotopy.SerreFibration.Basic`).
 
-So the total space of a fibration whose base and one fibre are `n`-connected is `n`-connected, at
-every base point of `E` (`TauCeti.TopCat.forall_subsingleton_homotopyGroup_of_mem_serreFibrations`),
-and simply connected when the base and one fibre are
-(`TauCeti.TopCat.simplyConnectedSpace_of_mem_serreFibrations`). The hypotheses are on a single
-fibre: over a path-connected base every point of `E` is joined to it.
+So the total space of a fibration whose base and one fibre are $`n`-connected is $`n`-connected, at
+every base point of $`E`
+({forward}`TauCeti.TopCat.forall_subsingleton_homotopyGroup_of_mem_serreFibrations`), and simply
+connected when the base and one fibre are
+({forward}`TauCeti.TopCat.simplyConnectedSpace_of_mem_serreFibrations`). The hypotheses are on a
+single fibre: over a path-connected base every point of $`E` is joined to it.
 
-A locally trivial map `p : E → B` with fibre `F` is a Serre fibration
-(`TauCeti.hasHomotopyLiftingProperty_cube_of_exists_trivialization`) whose fibres are homeomorphic
-to `F`. Lifting `E` and `B` to a common universe, the same bounds hold for `p` with hypotheses on
-the base and on `F`, with `E`, `B` and `F` in arbitrary universes
-(`TauCeti.subsingleton_homotopyGroup_of_exists_trivialization` and its consequences). In particular
-the total space of a fibre bundle is path-connected, `n`-connected or simply connected when its base
-and its model fibre are. For instance a sphere bundle with fibre `Sⁿ`, `n ≥ 2`, over a simply
-connected base has a simply connected total space, since `Sⁿ` is simply connected
-(`TauCeti.simplyConnectedSpace_sphere_euclideanSpace`); this is how Barraud, Damian, Humilière and
-Oancea see that the sphere bundles of their Proposition 6.23 are simply connected, so that
-orientation local systems over them are trivial.
+A locally trivial map $`p : E \to B` with fibre $`F` is a Serre fibration
+({name}`TauCeti.hasHomotopyLiftingProperty_cube_of_exists_trivialization`) whose fibres are
+homeomorphic to $`F`. Lifting $`E` and $`B` to a common universe, the same bounds hold for $`p` with
+hypotheses on the base and on $`F`, with $`E`, $`B` and $`F` in arbitrary universes
+({forward}`TauCeti.subsingleton_homotopyGroup_of_exists_trivialization` and its consequences). In
+particular the total space of a fibre bundle is path-connected, $`n`-connected or simply connected
+when its base and its model fibre are. For instance a sphere bundle with fibre $`S^n`, $`n \ge 2`,
+over a simply connected base has a simply connected total space, since $`S^n` is simply connected
+({name (scope := "TauCeti.AlgebraicTopology.Sphere.SimplyConnected")}`TauCeti.simplyConnectedSpace_sphere_euclideanSpace`);
+this is how Barraud, Damian, Humilière and Oancea see that the sphere bundles of their Proposition
+6.23 are simply connected, so that orientation local systems over them are trivial.
 
 ## Main results
 
-* `TauCeti.TopCat.subsingleton_homotopyGroup_of_mem_serreFibrations`: `π_N(E, e)` is trivial when
-  `π_N(B, b)` and `π_N(p⁻¹(b), e)` are.
-* `TauCeti.TopCat.forall_subsingleton_homotopyGroup_of_mem_serreFibrations`: the total space is
-  `n`-connected when the base and one fibre are.
-* `TauCeti.TopCat.simplyConnectedSpace_of_mem_serreFibrations`: the total space is simply
+* {forward}`TauCeti.TopCat.subsingleton_homotopyGroup_of_mem_serreFibrations`: $`\pi_N(E, e)` is
+  trivial when $`\pi_N(B, b)` and $`\pi_N(p^{-1}(b), e)` are.
+* {forward}`TauCeti.TopCat.forall_subsingleton_homotopyGroup_of_mem_serreFibrations`: the total
+  space is $`n`-connected when the base and one fibre are.
+* {forward}`TauCeti.TopCat.simplyConnectedSpace_of_mem_serreFibrations`: the total space is simply
   connected when the base and one fibre are.
-* `TauCeti.surjective_fundamentalGroupMap_of_exists_trivialization`: the projection of a locally
-  trivial map with path-connected model fibre induces a surjection on fundamental groups.
-* `TauCeti.simplyConnectedSpace_base_of_exists_trivialization`: simple connectedness descends
-  along a locally trivial map with path-connected model fibre. The corresponding Serre fibration
-  base-descent result is in `TauCeti.Topology.Homotopy.SerreFibration.FundamentalGroup`.
-* `TauCeti.subsingleton_homotopyGroup_of_exists_trivialization`,
-  `TauCeti.pathConnectedSpace_of_exists_trivialization`,
-  `TauCeti.forall_subsingleton_homotopyGroup_of_exists_trivialization`,
-  `TauCeti.simplyConnectedSpace_of_exists_trivialization`: the same for a locally trivial map, with
-  hypotheses on the base and the model fibre.
-* `FiberBundle.subsingleton_homotopyGroup_totalSpace`, `FiberBundle.pathConnectedSpace_totalSpace`,
-  `FiberBundle.forall_subsingleton_homotopyGroup_totalSpace`,
-  `FiberBundle.simplyConnectedSpace_totalSpace`: the same for the total space of a fibre bundle.
+* {forward}`TauCeti.surjective_fundamentalGroupMap_of_exists_trivialization`: the projection of a
+  locally trivial map with path-connected model fibre induces a surjection on fundamental groups.
+* {forward}`TauCeti.simplyConnectedSpace_base_of_exists_trivialization`: simple connectedness
+  descends along a locally trivial map with path-connected model fibre. The corresponding Serre
+  fibration base-descent result is in
+  {module}`TauCeti.Topology.Homotopy.SerreFibration.FundamentalGroup`.
+* {forward}`TauCeti.subsingleton_homotopyGroup_of_exists_trivialization`,
+  {forward}`TauCeti.pathConnectedSpace_of_exists_trivialization`,
+  {forward}`TauCeti.forall_subsingleton_homotopyGroup_of_exists_trivialization`,
+  {forward}`TauCeti.simplyConnectedSpace_of_exists_trivialization`: the same for a locally trivial
+  map, with hypotheses on the base and the model fibre.
+* {forward}`FiberBundle.subsingleton_homotopyGroup_totalSpace`,
+  {forward}`FiberBundle.pathConnectedSpace_totalSpace`,
+  {forward}`FiberBundle.forall_subsingleton_homotopyGroup_totalSpace`,
+  {forward}`FiberBundle.simplyConnectedSpace_totalSpace`: the same for the total space of a fibre
+  bundle.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4.41.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 6.23.
@@ -84,11 +92,11 @@ namespace TauCeti.TopCat
 
 variable {E B : TopCat.{u}} {p : E ⟶ B}
 
-/-- **The homotopy of the total space is bounded by that of the base and of a fibre.** Let
-`p : E → B` be a Serre fibration and `e` a point of the fibre over `b`. If `π_N(B, b)` and
-`π_N(p⁻¹(b), e)` are trivial, for a finite index type `N`, then so is `π_N(E, e)`. For empty `N`
-this is path-connectedness; otherwise it is exactness of `π_N(p⁻¹(b)) → π_N(E) → π_N(B)` at
-`π_N(E)`. -/
+/-- *The homotopy of the total space is bounded by that of the base and of a fibre.* Let
+$`p : E \to B` be a Serre fibration and {lean}`e` a point of the fibre over {lean}`b`. If
+$`\pi_N(B, b)` and $`\pi_N(p^{-1}(b), e)` are trivial, for a finite index type {lean}`N`, then so is
+$`\pi_N(E, e)`. For empty {lean}`N` this is path-connectedness; otherwise it is exactness of
+$`\pi_N(p^{-1}(b)) \to \pi_N(E) \to \pi_N(B)` at $`\pi_N(E)`. -/
 theorem subsingleton_homotopyGroup_of_mem_serreFibrations (hp : serreFibrations p) {b : B}
     (e : p.fiber b) {N : Type*} [Finite N] (hB : Subsingleton (HomotopyGroup N B b))
     (hF : Subsingleton (HomotopyGroup N (p.fiber b) e)) : Subsingleton (HomotopyGroup N E e.val)
@@ -105,11 +113,12 @@ theorem subsingleton_homotopyGroup_of_mem_serreFibrations (hp : serreFibrations 
     -- Since `π_N(F, e)` is trivial, `p` is injective on `π_N(E, e)`.
     exact (injective_homotopyGroupMap_of_subsingleton (N := N) hp (e := e)).subsingleton
 
-/-- **The total space of a fibration with `n`-connected base and fibre is `n`-connected.** Let
-`p : E → B` be a Serre fibration and `e` a point of the fibre over `b`. If `π_k(B, b)` and
-`π_k(p⁻¹(b), e)` are trivial for every `k ≤ n`, then `π_k(E, x)` is trivial for every `k ≤ n` and
-every point `x` of `E`, not only for the points of the fibre over `b`: `E` is path-connected, and
-homotopy groups at points joined by a path are in bijection. -/
+/-- *The total space of a fibration with {lean}`n`-connected base and fibre is {lean}`n`-connected.*
+Let $`p : E \to B` be a Serre fibration and {lean}`e` a point of the fibre over {lean}`b`. If
+$`\pi_k(B, b)` and $`\pi_k(p^{-1}(b), e)` are trivial for every $`k \le n`, then $`\pi_k(E, x)` is
+trivial for every $`k \le n` and every point {lean}`x` of {lean}`E`, not only for the points of the
+fibre over {lean}`b`: {lean}`E` is path-connected, and homotopy groups at points joined by a path
+are in bijection. -/
 theorem forall_subsingleton_homotopyGroup_of_mem_serreFibrations (hp : serreFibrations p)
     {b : B} (e : p.fiber b) {n : ℕ} (hB : ∀ k ≤ n, Subsingleton (π_ k B b))
     (hF : ∀ k ≤ n, Subsingleton (π_ k (p.fiber b) e)) :
@@ -120,9 +129,9 @@ theorem forall_subsingleton_homotopyGroup_of_mem_serreFibrations (hp : serreFibr
   exact subsingleton_homotopyGroup_of_pathConnectedSpace
     (subsingleton_homotopyGroup_of_mem_serreFibrations hp e (hB k hk) (hF k hk))
 
-/-- **The total space is simply connected when the base and one fibre are.** For a Serre fibration
-`p : E → B` over a simply connected base whose fibre over `b` is simply connected, the total space
-`E` is simply connected. -/
+/-- *The total space is simply connected when the base and one fibre are.* For a Serre fibration
+$`p : E \to B` over a simply connected base whose fibre over {lean}`b` is simply connected, the
+total space {lean}`E` is simply connected. -/
 theorem simplyConnectedSpace_of_mem_serreFibrations (hp : serreFibrations p) (b : B)
     [SimplyConnectedSpace B] [SimplyConnectedSpace (p.fiber b)] : SimplyConnectedSpace E := by
   have := pathConnectedSpace_of_mem_serreFibrations hp b
@@ -142,8 +151,8 @@ namespace TauCeti
 variable {E : Type u} {B : Type v} {F : Type*} [TopologicalSpace E] [TopologicalSpace B]
   [TopologicalSpace F] {p : E → B}
 
-/-- A locally trivial map `p : E → B`, as a morphism of `TopCat` between the lifts of `E` and `B`
-to a common universe. -/
+/-- A locally trivial map $`p : E \to B`, as a morphism of {name}`TopCat` between the lifts of
+{lean}`E` and {lean}`B` to a common universe. -/
 private noncomputable def uliftHom (h : ∀ b, ∃ e : Trivialization F p, b ∈ e.baseSet) :
     _root_.TopCat.of (ULift.{v} E) ⟶ _root_.TopCat.of (ULift.{u} B) :=
   _root_.TopCat.ofHom ⟨ULift.up ∘ p ∘ ULift.down, continuous_uliftUp.comp
@@ -158,8 +167,8 @@ private theorem mem_serreFibrations_uliftHom (h : ∀ b, ∃ e : Trivialization 
       (continuous_of_forall_exists_trivialization h)).comp
       (Homeomorph.ulift.hasHomotopyLiftingProperty _) Homeomorph.ulift.continuous
 
-/-- The fibre of the lift `uliftHom h` over a point `b` of the base set of a trivialization is
-homeomorphic to the model fibre `F`. -/
+/-- The fibre of the lift {lean}`uliftHom h` over a point {lean}`b` of the base set of a
+trivialization is homeomorphic to the model fibre {lean}`F`. -/
 private noncomputable def uliftHomFiberHomeomorph
     (h : ∀ b, ∃ e : Trivialization F p, b ∈ e.baseSet) {b : B} {e : Trivialization F p}
     (hb : b ∈ e.baseSet) : (uliftHom h).fiber (ULift.up b) ≃ₜ F :=
@@ -232,11 +241,11 @@ theorem simplyConnectedSpace_base_of_exists_trivialization [PathConnectedSpace F
     ⟨p, continuous_of_forall_exists_trivialization h⟩ hs x
     (surjective_fundamentalGroupMap_of_exists_trivialization h x)
 
-/-- **The homotopy of the total space of a locally trivial map is bounded by that of the base and
-of the fibre.** Let `p : E → B` be a map for which every point of the base lies in the base set of
-a trivialization with fibre `F`, and let `x` be a point of `E`. If `π_N(B, p x)` is trivial and
-`π_N(F, y)` is trivial at every point `y`, for a finite index type `N`, then `π_N(E, x)` is
-trivial. -/
+/-- *The homotopy of the total space of a locally trivial map is bounded by that of the base and of
+the fibre.* Let $`p : E \to B` be a map for which every point of the base lies in the base set of a
+trivialization with fibre {lean}`F`, and let {lean}`x` be a point of {lean}`E`. If $`\pi_N(B, p x)`
+is trivial and $`\pi_N(F, y)` is trivial at every point $`y`, for a finite index type {lean}`N`,
+then $`\pi_N(E, x)` is trivial. -/
 theorem subsingleton_homotopyGroup_of_exists_trivialization
     (h : ∀ b, ∃ e : Trivialization F p, b ∈ e.baseSet) (x : E) {N : Type*} [Finite N]
     (hB : Subsingleton (HomotopyGroup N B (p x)))
@@ -255,8 +264,8 @@ theorem subsingleton_homotopyGroup_of_exists_trivialization
   exact (HomotopyGroup.homeomorphEquiv (N := N) (Homeomorph.ulift.{v} (X := E))
     (ULift.up x)).symm.subsingleton
 
-/-- **The total space of a locally trivial map is path-connected when the base and the fibre
-are.** -/
+/-- *The total space of a locally trivial map is path-connected when the base and the fibre
+are.* -/
 theorem pathConnectedSpace_of_exists_trivialization
     (h : ∀ b, ∃ e : Trivialization F p, b ∈ e.baseSet) [PathConnectedSpace B]
     [PathConnectedSpace F] : PathConnectedSpace E := by
@@ -269,11 +278,11 @@ theorem pathConnectedSpace_of_exists_trivialization
       ((pathConnectedSpace_iff_subsingleton_homotopyGroup_zero (p x)).1 ‹_›)
       fun y ↦ (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero y).1 ‹_›)
 
-/-- **The total space of a locally trivial map with `n`-connected base and fibre is
-`n`-connected.** Let `p : E → B` be a map for which every point of the base lies in the base set
-of a trivialization with fibre `F`. If `π_k(B, b)` is trivial for every `k ≤ n`, and the homotopy
-groups `π_k` of `F` are trivial at every point for every `k ≤ n`, then the homotopy groups `π_k`
-of `E` are trivial at every point for every `k ≤ n`. -/
+/-- *The total space of a locally trivial map with {lean}`n`-connected base and fibre is
+{lean}`n`-connected.* Let $`p : E \to B` be a map for which every point of the base lies in the base
+set of a trivialization with fibre {lean}`F`. If $`\pi_k(B, b)` is trivial for every $`k \le n`, and
+the homotopy groups $`\pi_k` of {lean}`F` are trivial at every point for every $`k \le n`, then the
+homotopy groups $`\pi_k` of {lean}`E` are trivial at every point for every $`k \le n`. -/
 theorem forall_subsingleton_homotopyGroup_of_exists_trivialization
     (h : ∀ b, ∃ e : Trivialization F p, b ∈ e.baseSet) (b : B) {n : ℕ}
     (hB : ∀ k ≤ n, Subsingleton (π_ k B b)) (hF : ∀ k ≤ n, ∀ y : F, Subsingleton (π_ k F y)) :
@@ -284,8 +293,8 @@ theorem forall_subsingleton_homotopyGroup_of_exists_trivialization
   exact subsingleton_homotopyGroup_of_exists_trivialization h x
     (subsingleton_homotopyGroup_of_pathConnectedSpace (hB k hk)) (hF k hk)
 
-/-- **The total space of a locally trivial map is simply connected when the base and the fibre
-are.** -/
+/-- *The total space of a locally trivial map is simply connected when the base and the fibre
+are.* -/
 theorem simplyConnectedSpace_of_exists_trivialization
     (h : ∀ b, ∃ e : Trivialization F p, b ∈ e.baseSet) [SimplyConnectedSpace B]
     [SimplyConnectedSpace F] : SimplyConnectedSpace E := by
@@ -306,9 +315,10 @@ namespace FiberBundle
 variable {B F : Type*} [TopologicalSpace B] [TopologicalSpace F] {E : B → Type*}
   [TopologicalSpace (TotalSpace F E)] [∀ b, TopologicalSpace (E b)] [FiberBundle F E]
 
-/-- **The homotopy of the total space of a fibre bundle is bounded by that of the base and of the
-fibre.** If `π_N(B, x.proj)` is trivial and `π_N(F, y)` is trivial at every point `y`, for a finite
-index type `N`, then `π_N(TotalSpace F E, x)` is trivial. -/
+/-- *The homotopy of the total space of a fibre bundle is bounded by that of the base and of the
+fibre.* If $`\pi_N(B, \operatorname{proj}(x))` is trivial and $`\pi_N(F, y)` is trivial at every
+point $`y`, for a finite index type {lean}`N`, then $`\pi_N(\operatorname{TotalSpace}(F, E), x)` is
+trivial. -/
 theorem subsingleton_homotopyGroup_totalSpace (x : TotalSpace F E) {N : Type*} [Finite N]
     (hB : Subsingleton (HomotopyGroup N B x.proj))
     (hF : ∀ y : F, Subsingleton (HomotopyGroup N F y)) :
@@ -316,24 +326,24 @@ theorem subsingleton_homotopyGroup_totalSpace (x : TotalSpace F E) {N : Type*} [
   TauCeti.subsingleton_homotopyGroup_of_exists_trivialization
     (exists_trivialization_mem_baseSet F E) x hB hF
 
-/-- **The total space of a fibre bundle with path-connected base and fibre is path-connected.** -/
+/-- *The total space of a fibre bundle with path-connected base and fibre is path-connected.* -/
 instance pathConnectedSpace_totalSpace [PathConnectedSpace B] [PathConnectedSpace F] :
     PathConnectedSpace (TotalSpace F E) :=
   TauCeti.pathConnectedSpace_of_exists_trivialization (exists_trivialization_mem_baseSet F E)
 
-/-- **The total space of a fibre bundle with `n`-connected base and fibre is `n`-connected.** If
-`π_k(B, b)` is trivial for every `k ≤ n`, and the homotopy groups `π_k` of the model fibre `F` are
-trivial at every point for every `k ≤ n`, then the homotopy groups `π_k` of the total space are
-trivial at every point for every `k ≤ n`. -/
+/-- *The total space of a fibre bundle with {lean}`n`-connected base and fibre is
+{lean}`n`-connected.* If $`\pi_k(B, b)` is trivial for every $`k \le n`, and the homotopy groups
+$`\pi_k` of the model fibre {lean}`F` are trivial at every point for every $`k \le n`, then the
+homotopy groups $`\pi_k` of the total space are trivial at every point for every $`k \le n`. -/
 theorem forall_subsingleton_homotopyGroup_totalSpace (b : B) {n : ℕ}
     (hB : ∀ k ≤ n, Subsingleton (π_ k B b)) (hF : ∀ k ≤ n, ∀ y : F, Subsingleton (π_ k F y)) :
     ∀ k ≤ n, ∀ x : TotalSpace F E, Subsingleton (π_ k (TotalSpace F E) x) :=
   TauCeti.forall_subsingleton_homotopyGroup_of_exists_trivialization
     (exists_trivialization_mem_baseSet F E) b hB hF
 
-/-- **The total space of a fibre bundle with simply connected base and fibre is simply
-connected.** For instance, for `n ≥ 2` the total space of a fibre bundle with fibre the sphere
-`Sⁿ` over a simply connected base is simply connected. -/
+/-- *The total space of a fibre bundle with simply connected base and fibre is simply
+connected.* For instance, for $`n \ge 2` the total space of a fibre bundle with fibre the sphere
+$`S^n` over a simply connected base is simply connected. -/
 instance simplyConnectedSpace_totalSpace [SimplyConnectedSpace B] [SimplyConnectedSpace F] :
     SimplyConnectedSpace (TotalSpace F E) :=
   TauCeti.simplyConnectedSpace_of_exists_trivialization (exists_trivialization_mem_baseSet F E)

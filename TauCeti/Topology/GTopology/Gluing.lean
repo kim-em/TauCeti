@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.GTopology.Restrict
 import Mathlib.Data.Set.UnionLift
 
+set_option doc.verso true
+
 /-!
 # Gluing continuous maps of G-topologies
 
@@ -17,12 +19,12 @@ of an admissible cover are continuous. Compatible continuous maps on such a cove
 unique continuous map. Only the source G-topology must be saturated.
 
 These are the local-to-global statements needed to paste maps of spaces equipped with
-G-topologies. The underlying function is glued by Mathlib's `Set.liftCover`; its preimages
+G-topologies. The underlying function is glued by Mathlib's {name}`Set.liftCover`; its preimages
 are admissible by (G1), and its preservation of covers follows from (G2).
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§9.1.1–9.1.3.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§9.1.1–9.1.3.
 -/
 
 public section

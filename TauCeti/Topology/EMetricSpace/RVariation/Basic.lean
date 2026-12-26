@@ -15,70 +15,87 @@ import Mathlib.Analysis.MeanInequalitiesPow
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `r`-variation of a function
+# The $`r`-variation of a function
 
-For a function `f : α → E` from a linear order to a space with an extended distance, and an
-exponent `r : ℝ≥0∞`, the `r`-variation `rEVariationOn r f s` of `f` on a set `s` is
+For a function $`f : \alpha \to E` from a linear order to a space with an extended distance, and an
+exponent $`r : \mathbb{R}\ge0\infty`, the $`r`-variation $`\operatorname{rEVariationOn}(r, f, s)` of
+$`f` on a set $`s` is
 
-* for `0 < r < ∞`, the supremum over finite monotone sequences `u` in `s` of
-  `(∑ i < n, edist (f (u (i + 1))) (f (u i)) ^ r) ^ r⁻¹`;
-* for `r = ∞`, the oscillation `⨆ x y ∈ s, edist (f x) (f y)`;
-* for `r = 0`, the supremum over monotone sequences `t` in `s` of the number of indices `i` with
-  `edist (f (t (i + 1))) (f (t i)) ≠ 0`. In an extended metric space these are the indices at
-  which the value of `f` changes; for a general `EDist` a point can have nonzero distance to
-  itself, so even a constant function can have infinite `0`-variation.
+* for $`0 < r < \infty`, the supremum over finite monotone sequences $`u` in $`s` of
+  $`\left(\sum_{i < n} \operatorname{edist}(f(u(i + 1)), f(u(i)))^r\right)^{r^{-1}}`;
+* for $`r = \infty`, the oscillation $`\sup_{x, y \in s} \operatorname{edist}(f(x), f(y))`;
+* for $`r = 0`, the supremum over monotone sequences $`t` in $`s` of the number of indices $`i` with
+  $`\operatorname{edist}(f(t(i + 1)), f(t(i))) \ne 0`. In an extended metric space these are the
+  indices at which the value of $`f` changes; for a general {name}`EDist` a point can have nonzero
+  distance to itself, so even a constant function can have infinite $`0`-variation.
 
-It takes values in `ℝ≥0∞`, so that it is defined for every function. When `E` carries Mathlib's
-`[TopologicalSpace E] [WeakPseudoEMetricSpace E]`, which `eVariationOn` requires, the `1`-variation
-is the total variation `eVariationOn`. The definition generalizes the `p`-variation of rough path
-theory (Lyons–Caruana–Lévy, *Differential Equations Driven by Rough Paths*, Definition 1.5, p. 4),
-which is given there for `1 ≤ p < ∞` and paths on an interval, to every exponent `r : ℝ≥0∞`, every
-linear order `α` and every `EDist` on `E`.
-The definition, its name and the antitonicity in `r` follow Mathlib PR #38055
-(`rEVariationOn`).
+It takes values in $`\mathbb{R}\ge0\infty`, so that it is defined for every function. When $`E`
+carries Mathlib's {name}`TopologicalSpace` and {name}`WeakPseudoEMetricSpace` instances on $`E`,
+which {name}`eVariationOn` requires, the $`1`-variation is the total variation {name}`eVariationOn`.
+The definition generalizes the $`p`-variation of rough path theory (Lyons–Caruana–Lévy,
+_Differential Equations Driven by Rough Paths_, Definition 1.5, p. 4), which is given there for
+$`1 \le p < \infty` and paths on an interval, to every exponent $`r : \mathbb{R}\ge0\infty`, every
+linear order $`\alpha` and every {name}`EDist` on $`E`. The definition, its name and the
+antitonicity in $`r` follow Mathlib PR
+#38055 ({forward (full := TauCeti.rEVariationOn)}`rEVariationOn`).
 
 ## Main definitions and results
 
-* `TauCeti.rEVariationOn r f s`: the `r`-variation of `f` on `s`.
-* `TauCeti.rEVariationOn_zero`, `TauCeti.rEVariationOn_top`,
-  `TauCeti.rEVariationOn_of_ne_zero_of_ne_top`: the three cases of the definition.
-* `TauCeti.rEVariationOn.sum_le`: for `0 < r < ∞`, the powered sum
-  `(∑ i < n, edist (f (u (i + 1))) (f (u i)) ^ r) ^ r⁻¹` of the first `n` increments along a
-  monotone sequence `u` in `s` is bounded by the `r`-variation.
-* `TauCeti.rEVariationOn_le_iff`: for `0 < r < ∞`, the `r`-variation is at most `C` if and only
-  if every such powered sum along a monotone sequence in `s` is at most `C`.
-* `TauCeti.rEVariationOn.mono`: the `r`-variation is monotone in the set.
-* `TauCeti.rEVariationOn_domRestrict`: the `r`-variation of `f` on `s` is the `r`-variation of the
-  restriction of `f` to the subtype `s`.
-* `TauCeti.rEVariationOn_const`, `TauCeti.rEVariationOn_zero_fun`: the `r`-variation of a
-  constant function, in particular of the zero function, vanishes.
-* `TauCeti.rEVariationOn_one`: for `[TopologicalSpace E] [WeakPseudoEMetricSpace E]`, the
-  `1`-variation is `eVariationOn`.
-* `TauCeti.rEVariationOn_anti`: the `r`-variation is antitone in `r ∈ (0, ∞)`; this
-  generalizes Lyons–Caruana–Lévy, Lemma 1.6(2), pp. 4–5, stated there for `1 ≤ r` and paths on
-  an interval.
-* `TauCeti.rEVariationOn_le_eVariationOn`: for `[TopologicalSpace E] [WeakPseudoEMetricSpace E]`
-  and every `1 ≤ r`, including the oscillation case `r = ∞`, the `r`-variation is at most the
-  total variation.
-* `TauCeti.rEVariationOn.edist_le`: for `r ≠ 0`, the distance between two values of `f` on `s` is at
-  most the `r`-variation of `f` on `s`.
-* `TauCeti.rEVariationOn_le_of_tendsto`: a common variation bound passes to pointwise limits.
-* `TauCeti.rEVariationOn.sub_le`, `TauCeti.rEVariationOn.add_le`: for finite `p ≥ 1`, the
-  `p`-variation of a difference and of a sum is bounded by the sum of the two variations.
-* `TauCeti.rEVariationOn_neg`: the `r`-variation is invariant under negation.
-* `TauCeti.rEVariationOn_const_smul`: for `r ≠ 0`, the `r`-variation is absolutely homogeneous.
-* `TauCeti.rEVariationOn.edist_le_edist_add`: for `r ≠ 0`, two paths are uniformly close on `s` when
-  they are close at one point of `s` and the `r`-variation of their difference on `s` is small.
+* {forward}`TauCeti.rEVariationOn` applied to $`r`, $`f`, $`s`: the $`r`-variation of $`f` on $`s`.
+* {forward}`TauCeti.rEVariationOn_zero`, {forward}`TauCeti.rEVariationOn_top`,
+  {forward}`TauCeti.rEVariationOn_of_ne_zero_of_ne_top`: the three cases of the definition.
+* {forward}`TauCeti.rEVariationOn.sum_le`: for $`0 < r < \infty`, the powered sum
+  $`\left(\sum_{i < n} \operatorname{edist}(f(u(i + 1)), f(u(i)))^r\right)^{r^{-1}}` of the first
+  $`n` increments along a monotone sequence $`u` in $`s` is bounded by the $`r`-variation.
+* {forward}`TauCeti.rEVariationOn_le_iff`: for $`0 < r < \infty`, the $`r`-variation is at most $`C`
+  if and only if every such powered sum along a monotone sequence in $`s` is at most $`C`.
+* {forward}`TauCeti.rEVariationOn.mono`: the $`r`-variation is monotone in the set.
+* {forward}`TauCeti.rEVariationOn_domRestrict`: the $`r`-variation of $`f` on $`s` is the
+  $`r`-variation of the restriction of $`f` to the subtype $`s`.
+* {forward}`TauCeti.rEVariationOn_const`, {forward}`TauCeti.rEVariationOn_zero_fun`: the
+  $`r`-variation of a constant function, in particular of the zero function, vanishes.
+* {forward}`TauCeti.rEVariationOn_one`: for {name}`TopologicalSpace` and
+  {name}`WeakPseudoEMetricSpace` instances on $`E`, the $`1`-variation is {name}`eVariationOn`.
+* {forward}`TauCeti.rEVariationOn_anti`: the $`r`-variation is antitone in $`r \in (0, \infty)`;
+  this generalizes Lyons–Caruana–Lévy, Lemma 1.6(2), pp. 4–5, stated there for $`1 \le r` and paths
+  on an interval.
+* {forward}`TauCeti.rEVariationOn_le_eVariationOn`: for {name}`TopologicalSpace` and
+  {name}`WeakPseudoEMetricSpace` instances on $`E` and every $`1 \le r`, including the oscillation
+  case $`r = \infty`, the $`r`-variation is at most the total variation.
+* {forward}`TauCeti.rEVariationOn.edist_le`: for $`r \ne 0`, the distance between two values of $`f`
+  on $`s` is at most the $`r`-variation of $`f` on $`s`.
+* {forward}`TauCeti.rEVariationOn_le_of_tendsto`: a common variation bound passes to pointwise
+  limits.
+* {forward}`TauCeti.rEVariationOn.sub_le`, {forward}`TauCeti.rEVariationOn.add_le`: for finite
+  $`p \ge 1`, the $`p`-variation of a difference and of a sum is bounded by the sum of the two
+  variations.
+* {forward}`TauCeti.rEVariationOn_neg`: the $`r`-variation is invariant under negation.
+* {forward}`TauCeti.rEVariationOn_const_smul`: for $`r \ne 0`, the $`r`-variation is absolutely
+  homogeneous.
+* {forward}`TauCeti.rEVariationOn.edist_le_edist_add`: for $`r \ne 0`, two paths are uniformly close
+  on $`s` when they are close at one point of $`s` and the $`r`-variation of their difference on
+  $`s` is small.
 
 ## Implementation notes
 
-The definition, `rEVariationOn_zero`, `rEVariationOn_top`, `rEVariationOn_of_ne_zero_of_ne_top`,
-`rEVariationOn.sum_le`, `rEVariationOn_le_iff`, `rEVariationOn.mono`, `rEVariationOn_domRestrict`
-and `rEVariationOn_anti` need only an extended distance `[EDist E]` on `E`. The two comparisons with
-`eVariationOn`, `rEVariationOn_one` and `rEVariationOn_le_eVariationOn`, take
-`[TopologicalSpace E] [WeakPseudoEMetricSpace E]`, the instances of `eVariationOn`.
+The definition, {forward (full := TauCeti.rEVariationOn_zero)}`rEVariationOn_zero`,
+{forward (full := TauCeti.rEVariationOn_top)}`rEVariationOn_top`,
+{forward (full := TauCeti.rEVariationOn_of_ne_zero_of_ne_top)}`rEVariationOn_of_ne_zero_of_ne_top`,
+{forward (full := TauCeti.rEVariationOn.sum_le)}`rEVariationOn.sum_le`,
+{forward (full := TauCeti.rEVariationOn_le_iff)}`rEVariationOn_le_iff`,
+{forward (full := TauCeti.rEVariationOn.mono)}`rEVariationOn.mono`,
+{forward (full := TauCeti.rEVariationOn_domRestrict)}`rEVariationOn_domRestrict` and
+{forward (full := TauCeti.rEVariationOn_anti)}`rEVariationOn_anti` need only an extended distance
+{forward_lean}`[EDist E]` on $`E`. The two comparisons with {name}`eVariationOn`,
+{forward (full := TauCeti.rEVariationOn_one)}`rEVariationOn_one` and
+{forward (full := TauCeti.rEVariationOn_le_eVariationOn)}`rEVariationOn_le_eVariationOn`, take
+{name}`TopologicalSpace` and {name}`WeakPseudoEMetricSpace` instances on $`E`, the instances of
+{name}`eVariationOn`.
 -/
 
 public section
@@ -91,12 +108,13 @@ section EDist
 
 variable {α E : Type*} [LinearOrder α] [EDist E]
 
-/-- The `r`-variation of `f` on `s`, in `ℝ≥0∞`. For `0 < r < ∞` it is the supremum over finite
-monotone sequences `u` in `s` of `(∑ i < n, edist (f (u (i + 1))) (f (u i)) ^ r) ^ r⁻¹`; at
-`r = ⊤` it is the oscillation `⨆ x y ∈ s, edist (f x) (f y)`, and at `r = 0` the supremum over
-monotone sequences `t` in `s` of the number of indices `i` with
-`edist (f (t (i + 1))) (f (t i)) ≠ 0` (in an extended metric space, the indices at which the
-value of `f` changes). -/
+/-- The {lean}`r`-variation of {lean}`f` on {lean}`s`, in $`\mathbb{R}\ge0\infty`. For
+$`0 < r < \infty` it is the supremum over finite monotone sequences $`u` in {lean}`s` of
+$`\left(\sum_{i < n} \operatorname{edist}(f(u(i + 1)), f(u(i)))^r\right)^{r^{-1}}`; at $`r = \top`
+it is the oscillation $`\sup_{x, y \in s} \operatorname{edist}(f(x), f(y))`, and at $`r = 0` the
+supremum over monotone sequences $`t` in {lean}`s` of the number of indices $`i` with
+$`\operatorname{edist}(f(t(i + 1)), f(t(i))) \ne 0` (in an extended metric space, the indices at
+which the value of {lean}`f` changes). -/
 noncomputable def rEVariationOn (r : ℝ≥0∞) (f : α → E) (s : Set α) : ℝ≥0∞ :=
   if r = 0 then ⨆ p : { t : ℕ → α // Monotone t ∧ ∀ i, t i ∈ s },
     ((Function.support fun i : ℕ ↦ edist (f (p.val (i + 1))) (f (p.val i))).encard : ℝ≥0∞)
@@ -104,21 +122,23 @@ noncomputable def rEVariationOn (r : ℝ≥0∞) (f : α → E) (s : Set α) : �
   else ⨆ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s },
     (∑ i ∈ Finset.range p.1, edist (f (p.2.val (i + 1))) (f (p.2.val i)) ^ r.toReal) ^ r.toReal⁻¹
 
-/-- The `0`-variation is the supremum over monotone sequences `t` in `s` of the number of indices
-`i` with `edist (f (t (i + 1))) (f (t i)) ≠ 0`. -/
+/-- The $`0`-variation is the supremum over monotone sequences $`t` in {lean}`s` of the number of
+indices $`i` with $`\operatorname{edist}(f(t(i + 1)), f(t(i))) \ne 0`. -/
 theorem rEVariationOn_zero (f : α → E) (s : Set α) :
     rEVariationOn 0 f s = ⨆ p : { t : ℕ → α // Monotone t ∧ ∀ i, t i ∈ s },
       ((Function.support fun i : ℕ ↦ edist (f (p.val (i + 1))) (f (p.val i))).encard : ℝ≥0∞) := by
   simp [rEVariationOn]
 
-/-- The `⊤`-variation is the oscillation `⨆ x y ∈ s, edist (f x) (f y)`. -/
+/-- The {lean}`(⊤ : ℝ≥0∞)`-variation is the oscillation
+$`\sup_{x, y \in s} \operatorname{edist}(f(x), f(y))`. -/
 theorem rEVariationOn_top (f : α → E) (s : Set α) :
     rEVariationOn ⊤ f s = ⨆ j : s × s, edist (f j.1) (f j.2) := by
   simp [rEVariationOn]
 
-/-- For `0 < r < ∞`, the `r`-variation is the supremum over finite monotone sequences `u` in `s`
-of the powered sum `(∑ i < n, edist (f (u (i + 1))) (f (u i)) ^ r) ^ r⁻¹` of the first `n`
-increments of `f` along `u`. -/
+/-- For $`0 < r < \infty`, the {lean}`r`-variation is the supremum over finite monotone sequences
+$`u` in {lean}`s` of the powered sum
+$`\left(\sum_{i < n} \operatorname{edist}(f(u(i + 1)), f(u(i)))^r\right)^{r^{-1}}` of the first $`n`
+increments of {lean}`f` along $`u`. -/
 theorem rEVariationOn_of_ne_zero_of_ne_top {r : ℝ≥0∞} (hr : r ≠ 0) (hr' : r ≠ ⊤) (f : α → E)
     (s : Set α) :
     rEVariationOn r f s = ⨆ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s },
@@ -126,9 +146,10 @@ theorem rEVariationOn_of_ne_zero_of_ne_top {r : ℝ≥0∞} (hr : r ≠ 0) (hr' 
         r.toReal⁻¹ := by
   simp [rEVariationOn, hr, hr']
 
-/-- For `0 < r < ∞`, the powered sum `(∑ i < n, edist (f (u (i + 1))) (f (u i)) ^ r) ^ r⁻¹` of
-the first `n` increments of `f` along a monotone sequence `u` in `s` is at most the
-`r`-variation of `f` on `s`. -/
+/-- For $`0 < r < \infty`, the powered sum
+$`\left(\sum_{i < n} \operatorname{edist}(f(u(i + 1)), f(u(i)))^r\right)^{r^{-1}}` of the first
+{lean}`n` increments of {lean}`f` along a monotone sequence {lean}`u` in {lean}`s` is at most the
+{lean}`r`-variation of {lean}`f` on {lean}`s`. -/
 theorem rEVariationOn.sum_le {r : ℝ≥0∞} (hr : r ≠ 0) (hr' : r ≠ ⊤) (f : α → E) {s : Set α}
     (n : ℕ) {u : ℕ → α} (hu : Monotone u) (us : ∀ i, u i ∈ s) :
     (∑ i ∈ Finset.range n, edist (f (u (i + 1))) (f (u i)) ^ r.toReal) ^ r.toReal⁻¹ ≤
@@ -136,9 +157,11 @@ theorem rEVariationOn.sum_le {r : ℝ≥0∞} (hr : r ≠ 0) (hr' : r ≠ ⊤) (
   rw [rEVariationOn_of_ne_zero_of_ne_top hr hr']
   exact le_iSup_of_le (n, ⟨u, hu, us⟩) le_rfl
 
-/-- For `0 < r < ∞`, the `r`-variation of `f` on `s` is at most `C` if and only if the powered
-sum `(∑ i < n, edist (f (u (i + 1))) (f (u i)) ^ r) ^ r⁻¹` of the first `n` increments of `f`
-along every monotone sequence `u` in `s` is at most `C`, for every `n`. -/
+/-- For $`0 < r < \infty`, the {lean}`r`-variation of {lean}`f` on {lean}`s` is at most {lean}`C` if
+and only if the powered sum
+$`\left(\sum_{i < n} \operatorname{edist}(f(u(i + 1)), f(u(i)))^r\right)^{r^{-1}}` of the first $`n`
+increments of {lean}`f` along every monotone sequence $`u` in {lean}`s` is at most {lean}`C`, for
+every $`n`. -/
 theorem rEVariationOn_le_iff {r : ℝ≥0∞} (hr : r ≠ 0) (hr' : r ≠ ⊤) {f : α → E} {s : Set α}
     {C : ℝ≥0∞} :
     rEVariationOn r f s ≤ C ↔ ∀ (n : ℕ) (u : ℕ → α), Monotone u → (∀ i, u i ∈ s) →
@@ -147,7 +170,7 @@ theorem rEVariationOn_le_iff {r : ℝ≥0∞} (hr : r ≠ 0) (hr' : r ≠ ⊤) {
   exact ⟨fun h n u hu us ↦ h (n, ⟨u, hu, us⟩),
     fun h p ↦ h p.1 p.2.val p.2.property.1 p.2.property.2⟩
 
-/-- The `r`-variation is monotone in the set. -/
+/-- The {lean}`r`-variation is monotone in the set. -/
 theorem rEVariationOn.mono (r : ℝ≥0∞) (f : α → E) {s t : Set α} (hst : t ⊆ s) :
     rEVariationOn r f t ≤ rEVariationOn r f s := by
   unfold rEVariationOn
@@ -158,8 +181,8 @@ theorem rEVariationOn.mono (r : ℝ≥0∞) (f : α → E) {s t : Set α} (hst :
   · exact iSup_le fun p ↦
       le_iSup_of_le (p.1, ⟨p.2.val, p.2.property.1, fun i ↦ hst (p.2.property.2 i)⟩) le_rfl
 
-/-- The `r`-variation of `f` on `s` is the `r`-variation of the restriction of `f` to the subtype
-`s`. -/
+/-- The {lean}`r`-variation of {lean}`f` on {lean}`s` is the {lean}`r`-variation of the restriction
+of {lean}`f` to the subtype {lean}`s`. -/
 @[simp]
 theorem rEVariationOn_domRestrict (r : ℝ≥0∞) (f : α → E) (s : Set α) :
     rEVariationOn r (s.domRestrict f) Set.univ = rEVariationOn r f s := by
@@ -179,9 +202,9 @@ theorem rEVariationOn_domRestrict (r : ℝ≥0∞) (f : α → E) (s : Set α) :
         (p.1, ⟨fun i ↦ ⟨p.2.val i, p.2.property.2 i⟩, p.2.property.1, fun _ ↦ Set.mem_univ _⟩)
         le_rfl)
 
-/-- **Monotonicity in the exponent.** For `0 < r ≤ r' < ∞`, the `r'`-variation is at most the
-`r`-variation. This generalizes Lyons–Caruana–Lévy, Lemma 1.6(2), pp. 4–5, which is stated
-for `1 ≤ r` and paths on an interval. -/
+/-- *Monotonicity in the exponent.* For $`0 < r \le r' < \infty`, the {lean}`r'`-variation is at
+most the {lean}`r`-variation. This generalizes Lyons–Caruana–Lévy, Lemma 1.6(2), pp. 4–5, which is
+stated for $`1 \le r` and paths on an interval. -/
 theorem rEVariationOn_anti {r r' : ℝ≥0∞} (hr : r ≠ 0) (hrr' : r ≤ r') (hr' : r' ≠ ⊤)
     (f : α → E) (s : Set α) : rEVariationOn r' f s ≤ rEVariationOn r f s := by
   have hr'0 : r' ≠ 0 := (pos_iff_ne_zero.2 hr |>.trans_le hrr').ne'
@@ -201,12 +224,12 @@ section WeakPseudoEMetricSpace
 
 variable {α E : Type*} [LinearOrder α] [TopologicalSpace E] [WeakPseudoEMetricSpace E]
 
-/-- The `1`-variation is Mathlib's total variation `eVariationOn`. -/
+/-- The $`1`-variation is Mathlib's total variation {name}`eVariationOn`. -/
 @[simp]
 theorem rEVariationOn_one (f : α → E) (s : Set α) : rEVariationOn 1 f s = eVariationOn f s := by
   simp [rEVariationOn, eVariationOn]
 
-/-- For `1 ≤ r`, the `r`-variation is at most the total variation `eVariationOn`. -/
+/-- For $`1 \le r`, the {lean}`r`-variation is at most the total variation {name}`eVariationOn`. -/
 theorem rEVariationOn_le_eVariationOn {r : ℝ≥0∞} (hr : 1 ≤ r) (f : α → E) (s : Set α) :
     rEVariationOn r f s ≤ eVariationOn f s := by
   rcases eq_or_ne r ⊤ with rfl | hr'
@@ -220,7 +243,7 @@ open Set
 open Filter Topology
 open scoped NNReal
 
-/-- The `r`-variation of a constant function vanishes. -/
+/-- The {lean}`r`-variation of a constant function vanishes. -/
 @[simp]
 theorem rEVariationOn_const {α E : Type*} [LinearOrder α] [PseudoEMetricSpace E] (r : ℝ≥0∞)
     (c : E) (s : Set α) : rEVariationOn r (fun _ ↦ c) s = 0 := by
@@ -230,15 +253,15 @@ theorem rEVariationOn_const {α E : Type*} [LinearOrder α] [PseudoEMetricSpace 
   · simp [rEVariationOn_top]
   · simp [rEVariationOn_of_ne_zero_of_ne_top hr hr', ENNReal.toReal_pos hr hr']
 
-/-- The `r`-variation of the zero function vanishes. -/
+/-- The {lean}`r`-variation of the zero function vanishes. -/
 @[simp]
 theorem rEVariationOn_zero_fun {α E : Type*} [LinearOrder α] [PseudoEMetricSpace E] [Zero E]
     (r : ℝ≥0∞) (s : Set α) : rEVariationOn r (0 : α → E) s = 0 := by
   rw [Pi.zero_def]
   exact rEVariationOn_const r 0 s
 
-/-- For `r ≠ 0`, the distance between two values of `f` on `s` is at most the `r`-variation of `f`
-on `s`. -/
+/-- For $`r \ne 0`, the distance between two values of {lean}`f` on {lean}`s` is at most the
+{lean}`r`-variation of {lean}`f` on {lean}`s`. -/
 theorem rEVariationOn.edist_le {α E : Type*} [LinearOrder α] [PseudoEMetricSpace E] {r : ℝ≥0∞}
     (hr : r ≠ 0) (f : α → E) {s : Set α} {x y : α} (hx : x ∈ s) (hy : y ∈ s) :
     edist (f x) (f y) ≤ rEVariationOn r f s := by
@@ -255,8 +278,8 @@ theorem rEVariationOn.edist_le {α E : Type*} [LinearOrder α] [PseudoEMetricSpa
     (fun i ↦ by split_ifs <;> assumption)
   simpa [ENNReal.rpow_rpow_inv hr0] using h
 
-/-- For `r ≠ 0`, a bound on variation passes to a pointwise limit. In particular, bounded families
-of paths cannot acquire larger variation in the limit. -/
+/-- For $`r \ne 0`, a bound on variation passes to a pointwise limit. In particular, bounded
+families of paths cannot acquire larger variation in the limit. -/
 theorem rEVariationOn_le_of_tendsto {α E ι : Type*} [LinearOrder α] [PseudoEMetricSpace E]
     {l : Filter ι} [NeBot l] {r : ℝ≥0∞} (hr : r ≠ 0)
     {f : ι → α → E} {g : α → E} {s : Set α} {C : ℝ≥0∞}
@@ -300,19 +323,22 @@ theorem rEVariationOn.sub_le {α E : Type*} [LinearOrder α] [SeminormedAddCommG
     _ ≤ _ := add_le_add (rEVariationOn.sum_le hr ENNReal.coe_ne_top f n hu hus)
       (rEVariationOn.sum_le hr ENNReal.coe_ne_top g n hu hus)
 
-/-- The `r`-variation is invariant under negation. -/
+/-- The {lean}`r`-variation is invariant under negation. -/
 @[simp]
 theorem rEVariationOn_neg {α E : Type*} [LinearOrder α] [SeminormedAddCommGroup E] (r : ℝ≥0∞)
     (f : α → E) (s : Set α) : rEVariationOn r (-f) s = rEVariationOn r f s := by
   simp only [rEVariationOn, Pi.neg_apply, edist_neg_neg]
 
-/-- For finite `p ≥ 1`, the `p`-variation of a sum is bounded by the sum of the variations. -/
+/-- For finite $`p \ge 1`, the {lean}`p`-variation of a sum is bounded by the sum of the variations.
+-/
 theorem rEVariationOn.add_le {α E : Type*} [LinearOrder α] [SeminormedAddCommGroup E]
     {p : ℝ≥0} (hp : 1 ≤ p) (f g : α → E) (s : Set α) :
     rEVariationOn p (f + g) s ≤ rEVariationOn p f s + rEVariationOn p g s := by
   simpa using rEVariationOn.sub_le hp f (-g) s
 
-/-- For `r ≠ 0` the `r`-variation is absolutely homogeneous: `V_r(c f; s) = ‖c‖ V_r(f; s)`. -/
+/-- For $`r \ne 0` the {lean}`r`-variation is absolutely homogeneous:
+$`V_r(c f; s) = \|c\| V_r(f; s)`.
+-/
 @[simp]
 theorem rEVariationOn_const_smul {α E 𝕜 : Type*} [LinearOrder α] [SeminormedAddCommGroup E]
     [SeminormedRing 𝕜] [Module 𝕜 E] [NormSMulClass 𝕜 E] {r : ℝ≥0∞} (hr : r ≠ 0) (c : 𝕜)
@@ -329,9 +355,10 @@ theorem rEVariationOn_const_smul {α E 𝕜 : Type*} [LinearOrder α] [Seminorme
   simp_rw [ENNReal.mul_rpow_of_nonneg _ _ hr0.le, ← Finset.mul_sum]
   rw [ENNReal.mul_rpow_of_nonneg _ _ (inv_nonneg.2 hr0.le), ENNReal.rpow_rpow_inv hr0.ne']
 
-/-- For `r ≠ 0`, the distance between two paths at a point of `s` is at most their distance at a
-base point `a ∈ s` plus the `r`-variation of their difference on `s`. Hence paths that are close for
-`edist (f a) (g a) + rEVariationOn r (f - g) s` are uniformly close on `s`. -/
+/-- For $`r \ne 0`, the distance between two paths at a point of {lean}`s` is at most their distance
+at a base point $`a \in s` plus the {lean}`r`-variation of their difference on {lean}`s`. Hence
+paths that are close for {lean}`edist (f a) (g a) + rEVariationOn r (f - g) s` are uniformly close
+on {lean}`s`. -/
 theorem rEVariationOn.edist_le_edist_add {α E : Type*} [LinearOrder α] [SeminormedAddCommGroup E]
     {r : ℝ≥0∞} (hr : r ≠ 0) (f g : α → E) {s : Set α} {a x : α} (ha : a ∈ s) (hx : x ∈ s) :
     edist (f x) (g x) ≤ edist (f a) (g a) + rEVariationOn r (f - g) s := by

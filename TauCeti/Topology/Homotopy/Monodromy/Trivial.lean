@@ -8,33 +8,38 @@ module
 public import Mathlib.Topology.Homotopy.Lifting
 
 import TauCeti.Topology.Homotopy.Monodromy.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covers with trivial monodromy
 
-Two kinds of covering map have trivial monodromy representation at a point `x`.
+Two kinds of covering map have trivial monodromy representation at a point $`x`.
 
-* A cover whose fibre over `x` has at most one point, whether it is empty or a single point: the
+* A cover whose fibre over $`x` has at most one point, whether it is empty or a single point: the
   permutation group of such a fibre is trivial.
-* The trivial cover `X × F → X` by the first projection. Each `x ↦ (x, i)` is a continuous
-  section, so the lift of a path `γ` starting at `(x, i)` is `t ↦ (γ t, i)`: monodromy keeps the
-  second coordinate and only moves the base point. The projection is a covering map when `F` is
-  discrete (`TauCeti.isCoveringMap_fst`).
+* The trivial cover $`X \times F \to X` by the first projection. Each $`x \mapsto (x, i)` is a
+  continuous section, so the lift of a path $`\gamma` starting at $`(x, i)` is
+  $`t \mapsto (\gamma t, i)`: monodromy keeps the second coordinate and only moves the base point.
+  The projection is a covering map when $`F` is discrete
+  ({name (scope := "TauCeti.Topology.Covering.Prod")}`TauCeti.isCoveringMap_fst`).
 
 Every covering map is locally of the second kind, by definition, so these are the base cases
 against which the monodromy of a general cover is compared.
 
 ## Main results
 
-* `IsCoveringMap.monodromyPerm_eq_one_of_subsingleton`: a fibre with at most one point has trivial
-  monodromy.
-* `IsCoveringMap.coe_monodromy_fst`: monodromy of the trivial cover keeps the second coordinate.
-* `IsCoveringMap.monodromyPerm_fst_eq_one`: the trivial cover has trivial monodromy
+* {forward}`IsCoveringMap.monodromyPerm_eq_one_of_subsingleton`: a fibre with at most one point has
+  trivial monodromy.
+* {forward}`IsCoveringMap.coe_monodromy_fst`: monodromy of the trivial cover keeps the second
+  coordinate.
+* {forward}`IsCoveringMap.monodromyPerm_fst_eq_one`: the trivial cover has trivial monodromy
   representation.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3.
 -/
 
 public section
@@ -43,7 +48,7 @@ namespace IsCoveringMap
 
 variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
 
-/-- **Edge case: a fibre with at most one point has trivial monodromy.** This covers both an empty
+/-- *Edge case: a fibre with at most one point has trivial monodromy.* This covers both an empty
 fibre and a fibre with a single point. -/
 @[simp] theorem monodromyPerm_eq_one_of_subsingleton {p : E → X} (hp : IsCoveringMap p) (x : X)
     [Subsingleton (p ⁻¹' {x})] : hp.monodromyPerm x = 1 :=
@@ -51,8 +56,9 @@ fibre and a fibre with a single point. -/
 
 variable {F : Type*} [TopologicalSpace F]
 
-/-- **Monodromy of the trivial cover.** For the first projection `X × F → X`, transporting a point
-`(x, i)` of the fibre over `x` along a path class from `x` to `y` gives `(y, i)`. -/
+/-- *Monodromy of the trivial cover.* For the first projection $`X \times F \to X`, transporting a
+point $`(x, i)` of the fibre over {lean}`x` along a path class from {lean}`x` to {lean}`y` gives
+$`(y, i)`. -/
 @[simp] theorem coe_monodromy_fst (hp : IsCoveringMap (Prod.fst : X × F → X)) {x y : X}
     (a : Path.Homotopic.Quotient x y) (e : (Prod.fst : X × F → X) ⁻¹' {x}) :
     (hp.monodromy a e : X × F) = (y, (e : X × F).2) := by
@@ -61,7 +67,7 @@ variable {F : Type*} [TopologicalSpace F]
   exact congrArg Subtype.val
     (hp.monodromy_section (s := fun x' ↦ (x', i)) (by fun_prop) (fun _ ↦ rfl) a)
 
-/-- **The trivial cover has trivial monodromy representation.** -/
+/-- *The trivial cover has trivial monodromy representation.* -/
 @[simp] theorem monodromyPerm_fst_eq_one (hp : IsCoveringMap (Prod.fst : X × F → X)) (x : X) :
     hp.monodromyPerm x = 1 := by
   refine MonoidHom.ext fun γ ↦ Equiv.ext fun e ↦ Subtype.ext ?_

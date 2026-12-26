@@ -8,41 +8,47 @@ module
 public import TauCeti.Topology.Homotopy.Isotopy.PointMotion
 public import Mathlib.LinearAlgebra.Dimension.Basic
 import TauCeti.Geometry.Manifold.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneity of connected topological manifolds
 
-For any two points `p` and `q` of a preconnected open subset `W` of a finite-dimensional
-Hausdorff topological manifold `M`, some ambient isotopy of `M` which fixes every point outside a
-compact subset of `W` at all times carries `p` to `q`. In particular the homeomorphisms of a
+For any two points $`p` and $`q` of a preconnected open subset $`W` of a finite-dimensional
+Hausdorff topological manifold $`M`, some ambient isotopy of $`M` which fixes every point outside a
+compact subset of $`W` at all times carries $`p` to $`q`. In particular the homeomorphisms of a
 connected manifold that are ambient isotopic to the identity act transitively on it.
 
-Near a point, `TauCeti.AmbientIsotopy.exists_final_eq_of_mem_nhds` moves it to every point of a
-neighbourhood by a supported ambient isotopy. Supported ambient isotopies compose and invert, so
-the points reachable from a given point form an open and closed subset of `W`. This is the
-topological counterpart of `TauCeti.exists_diffeotopy_final_apply_eq_of_isPreconnected`.
+Near a point, {name}`TauCeti.AmbientIsotopy.exists_final_eq_of_mem_nhds` moves it to every point of
+a neighbourhood by a supported ambient isotopy. Supported ambient isotopies compose and invert, so
+the points reachable from a given point form an open and closed subset of $`W`. This is the
+topological counterpart of
+{name (scope := "TauCeti.Geometry.Diffeomorphism.Diffeotopy.Homogeneity")}`TauCeti.exists_diffeotopy_final_apply_eq_of_isPreconnected`.
 
 ## Main results
 
-* `TauCeti.AmbientIsotopy.exists_final_eq_of_isPreconnected`: a point of a preconnected open set
-  `W` is carried to any other point of `W` by an ambient isotopy fixing everything outside a
-  compact subset of `W`.
-* `TauCeti.AmbientIsotopy.exists_final_eq`: a point of a connected manifold is carried to any
-  other point by a compactly supported ambient isotopy.
-* `TauCeti.AmbientIsotopy.exists_final_comp_eq_of_isPreconnected`: in real dimension greater than
-  one, two finite configurations of distinct labelled points of a preconnected open set `W` are
-  matched by an ambient isotopy fixing everything outside a compact subset of `W`.
+* {forward}`TauCeti.AmbientIsotopy.exists_final_eq_of_isPreconnected`: a point of a preconnected
+  open set $`W` is carried to any other point of $`W` by an ambient isotopy fixing everything
+  outside a compact subset of $`W`.
+* {forward}`TauCeti.AmbientIsotopy.exists_final_eq`: a point of a connected manifold is carried to
+  any other point by a compactly supported ambient isotopy.
+* {forward}`TauCeti.AmbientIsotopy.exists_final_comp_eq_of_isPreconnected`: in real dimension
+  greater than one, two finite configurations of distinct labelled points of a preconnected open set
+  $`W` are matched by an ambient isotopy fixing everything outside a compact subset of $`W`.
 
-The configuration version matches the labels one at a time: after matching a finite subset, the
-next label is moved inside `W` minus the already matched target points, which is still
-preconnected in real dimension greater than one
-(`TauCeti.isPreconnected_sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank`). It is the topological
-counterpart of `TauCeti.exists_diffeotopy_final_comp_eq_of_isPreconnected`, and in particular
-realizes every permutation of a finite set of points by a homeomorphism isotopic to the identity.
+The configuration version matches the labels one at a time: after matching a finite subset, the next
+label is moved inside $`W` minus the already matched target points, which is still preconnected in
+real dimension greater than one
+({name}`TauCeti.isPreconnected_sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank`). It is the topological
+counterpart of
+{name (scope := "TauCeti.Geometry.Diffeomorphism.Diffeotopy.Configuration")}`TauCeti.exists_diffeotopy_final_comp_eq_of_isPreconnected`,
+and in particular realizes every permutation of a finite set of points by a homeomorphism isotopic
+to the identity.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint* (1965), §4, Homogeneity Lemma.
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_ (1965), §4, Homogeneity Lemma.
 -/
 
 public section
@@ -51,9 +57,10 @@ open Set Topology
 
 namespace TauCeti.AmbientIsotopy
 
-/-- **Homogeneity lemma.** For two points `p` and `q` of a preconnected open subset `W` of a
-finite-dimensional Hausdorff topological manifold, some ambient isotopy fixing every point outside
-a compact subset of `W` at all times has final map sending `p` to `q`. -/
+/-- *Homogeneity lemma.* For two points {lean}`p` and {lean}`q` of a preconnected open subset
+{lean}`W` of a finite-dimensional Hausdorff topological manifold, some ambient isotopy fixing every
+point outside a compact subset of {lean}`W` at all times has final map sending {lean}`p` to
+{lean}`q`. -/
 theorem exists_final_eq_of_isPreconnected
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [T2Space M] [ChartedSpace E M] {W : Set M} (hW : IsOpen W)
@@ -76,9 +83,9 @@ theorem exists_final_eq_of_isPreconnected
     exact ⟨Φ.symm, K, hK, hKW, by rw [← hab, symm_final_final],
       fun t x hx ↦ eqOn_id_symm (fun t _ hx ↦ hΦK t _ hx) t hx⟩
 
-/-- **Homogeneity lemma.** For two points `p` and `q` of a connected finite-dimensional Hausdorff
-topological manifold, some ambient isotopy fixing every point outside a compact set at all times
-has final map sending `p` to `q`. -/
+/-- *Homogeneity lemma.* For two points {lean}`p` and {lean}`q` of a connected finite-dimensional
+Hausdorff topological manifold, some ambient isotopy fixing every point outside a compact set at all
+times has final map sending {lean}`p` to {lean}`q`. -/
 theorem exists_final_eq
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [T2Space M] [ChartedSpace E M] [PreconnectedSpace M]
@@ -90,10 +97,10 @@ theorem exists_final_eq
       (mem_univ q)
   exact ⟨Φ, K, hK, hpq, hfix⟩
 
-/-- **Moving finite configurations.** In a finite-dimensional Hausdorff topological manifold of
-real dimension greater than one, two configurations indexed by a finite set, each injective on
-that set and contained in a preconnected open set `W`, are matched by an ambient isotopy fixing
-every point outside a compact subset of `W` at all times. Source and target may overlap. -/
+/-- *Moving finite configurations.* In a finite-dimensional Hausdorff topological manifold of real
+dimension greater than one, two configurations indexed by a finite set, each injective on that set
+and contained in a preconnected open set {lean}`W`, are matched by an ambient isotopy fixing every
+point outside a compact subset of {lean}`W` at all times. Source and target may overlap. -/
 theorem exists_final_eqOn_of_isPreconnected {ι : Type*}
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [T2Space M] [ChartedSpace E M] (hdim : 1 < Module.rank ℝ E)
@@ -137,10 +144,10 @@ theorem exists_final_eqOn_of_isPreconnected {ι : Type*}
         simpa only [final_apply] using hΨL 1 (g i) fun hiL ↦ (hLW hiL).2 ⟨i, hi, rfl⟩
     · exact eqOn_id_trans (fun t _ hx ↦ hΦK t _ hx) (fun t _ hx ↦ hΨL t _ hx) t hx
 
-/-- **Moving finite ordered configurations.** In a finite-dimensional Hausdorff topological
+/-- *Moving finite ordered configurations.* In a finite-dimensional Hausdorff topological
 manifold of real dimension greater than one, two finite ordered configurations of distinct points
-of a preconnected open set `W` are related by an ambient isotopy fixing every point outside a
-compact subset of `W` at all times. -/
+of a preconnected open set {lean}`W` are related by an ambient isotopy fixing every point outside a
+compact subset of {lean}`W` at all times. -/
 theorem exists_final_comp_eq_of_isPreconnected {ι : Type*} [Finite ι]
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [T2Space M] [ChartedSpace E M] (hdim : 1 < Module.rank ℝ E)

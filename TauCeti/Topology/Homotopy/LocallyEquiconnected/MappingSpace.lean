@@ -7,36 +7,42 @@ module
 
 public import TauCeti.Topology.Homotopy.LocallyEquiconnected.Basic
 public import TauCeti.Topology.MappingSpace.FreeLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping spaces into locally equiconnected spaces
 
-Let `K` be a compact space and `X` a locally equiconnected space with `LocallyCompactPair K X`
-(for instance `K` locally compact, such as `S¹`), with an equiconnecting map `l` on a
-neighbourhood `W` of the diagonal. Two maps `f, g : K → X` that are pointwise `W`-close are
-joined by the pointwise path `t ↦ (k ↦ l (f k, g k) t)`. By compactness of `K` the pointwise
-`W`-close pairs form a neighbourhood of the diagonal of the compact-open mapping space `C(K, X)`,
-and the pointwise path depends continuously on `(f, g, t)`. So `C(K, X)` is locally
-equiconnected (`TauCeti.instLocallyEquiconnectedSpaceContinuousMap`), and in particular locally
-path-connected and semilocally simply connected.
+Let $`K` be a compact space and $`X` a locally equiconnected space with
+{name}`LocallyCompactPair` for $`K` and $`X` (for instance $`K` locally compact, such as $`S^1`),
+with an equiconnecting map $`l` on a neighbourhood $`W` of the diagonal. Two maps $`f, g : K \to X`
+that are pointwise $`W`-close are joined by the pointwise path
+$`t \mapsto (k \mapsto l(f(k), g(k))(t))`. By compactness of $`K` the
+pointwise $`W`-close pairs form a neighbourhood of the diagonal of the compact-open mapping space
+$`C(K, X)`, and the pointwise path depends continuously on $`(f, g, t)`. So $`C(K, X)` is locally
+equiconnected ({forward}`TauCeti.instLocallyEquiconnectedSpaceContinuousMap`), and in particular
+locally path-connected and semilocally simply connected.
 
-For the free loop space `C(S¹, X)` this makes the path components open, so the contractible free
-loops `𝓛₀X` form an open subspace (`TauCeti.isOpen_contractibleLoops`), which is again locally
-equiconnected. Hence `𝓛₀X` is locally path-connected and semilocally simply connected, the
-hypotheses under which every subgroup of its fundamental group has a corresponding covering space
-(`TauCeti.UniversalCover.subgroupCover`). Capped Floer theory uses such a covering of `𝓛₀X`,
-whose fibres are the classes of caps of a loop.
+For the free loop space $`C(S^1, X)` this makes the path components open, so the contractible free
+loops $`\mathcal{L}_0X` form an open subspace ({name}`TauCeti.isOpen_contractibleLoops`), which is
+again locally equiconnected. Hence $`\mathcal{L}_0X` is locally path-connected and semilocally
+simply connected, the hypotheses under which every subgroup of its fundamental group has a
+corresponding covering space
+({name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Classification.Existence")}`TauCeti.UniversalCover.subgroupCover`).
+Capped Floer theory uses such a covering of $`\mathcal{L}_0X`, whose fibres are the classes of caps
+of a loop.
 
 ## Main results
 
-* `TauCeti.instLocallyEquiconnectedSpaceContinuousMap`: `C(K, X)` is locally equiconnected for
-  compact `K` and locally equiconnected `X` with `LocallyCompactPair K X`.
-* `TauCeti.locallyEquiconnectedSpace_contractibleLoops`: the contractible free loops of a
+* {forward}`TauCeti.instLocallyEquiconnectedSpaceContinuousMap`: $`C(K, X)` is locally equiconnected
+  for compact $`K` and locally equiconnected $`X` with {name}`LocallyCompactPair` for $`K` and $`X`.
+* {forward}`TauCeti.locallyEquiconnectedSpace_contractibleLoops`: the contractible free loops of a
   locally equiconnected space form a locally equiconnected space.
 
 ## References
 
-* R. H. Fox, *On fibre spaces. II*, Bull. Amer. Math. Soc. 49 (1943), 733–735.
+* R. H. Fox, _On fibre spaces. II_, Bull. Amer. Math. Soc. 49 (1943), 733–735.
 -/
 
 public section
@@ -47,9 +53,9 @@ namespace TauCeti
 
 variable {K X : Type*} [TopologicalSpace K] [TopologicalSpace X]
 
-/-- Mapping spaces `C(K, X)` out of a compact space `K` into a locally equiconnected space `X`
-with `LocallyCompactPair K X` (for instance `K` locally compact, such as `S¹`) are locally
-equiconnected, through pointwise connecting paths. -/
+/-- Mapping spaces $`C(K, X)` out of a compact space {lean}`K` into a locally equiconnected space
+{lean}`X` with {lean}`LocallyCompactPair K X` (for instance {lean}`K` locally compact, such as
+$`S^1`) are locally equiconnected, through pointwise connecting paths. -/
 instance instLocallyEquiconnectedSpaceContinuousMap [CompactSpace K] [LocallyCompactPair K X]
     [LocallyEquiconnectedSpace X] : LocallyEquiconnectedSpace C(K, X) := by
   classical
@@ -85,9 +91,9 @@ instance instLocallyEquiconnectedSpaceContinuousMap [CompactSpace K] [LocallyCom
     ext k
     simp [hf, L, h.apply_self]
 
-/-- The contractible free loops `𝓛₀X` of a locally equiconnected space form a locally
-equiconnected space; in particular `𝓛₀X` is locally path-connected and semilocally simply
-connected. -/
+/-- The contractible free loops $`\mathcal{L}_0X` of a locally equiconnected space form a locally
+equiconnected space; in particular $`\mathcal{L}_0X` is locally path-connected and semilocally
+simply connected. -/
 instance locallyEquiconnectedSpace_contractibleLoops [LocallyEquiconnectedSpace X] :
     LocallyEquiconnectedSpace (contractibleLoops X) :=
   (isOpen_contractibleLoops X).locallyEquiconnectedSpace

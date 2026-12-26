@@ -9,45 +9,54 @@ public import TauCeti.Analysis.Matrix.EuclideanLin
 public import TauCeti.Topology.Algebra.OrthogonalGroup
 public import TauCeti.Topology.Grassmannian.SphereBundle.Basic
 import TauCeti.Geometry.Sphere.Equator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit maps of the rotation group on the sphere
 
-The special orthogonal group `SO(N)` acts on the unit sphere `S^{N-1}` of `ℝᴺ` by
-matrix-vector multiplication (`Matrix.coe_specialUnitaryGroup_smul_unitSphere`). For a point `x₀`
-of the sphere, this file proves that the orbit map `g ↦ g • x₀` has continuous local sections and
-that its fibre over `x₀`, the stabilizer of `x₀`, is path-connected.
+The special orthogonal group $`\operatorname{SO}(N)` acts on the unit sphere $`S^{N-1}` of
+$`\mathbb{R}^N` by matrix-vector multiplication
+({name}`Matrix.coe_specialUnitaryGroup_smul_unitSphere`). For a point $`x_0` of the sphere, this
+file proves that the orbit map $`g \mapsto g \cdot x_0` has continuous local sections and that its
+fibre over $`x_0`, the stabilizer of $`x_0`, is path-connected.
 
-* **Local sections.** For `N ≥ 2`, every point `y` of the sphere has an open neighbourhood with a
+* *Local sections.* For $`N \ge 2`, every point $`y` of the sphere has an open neighbourhood with a
   continuous section of the orbit map
-  (`TauCeti.exists_continuousOn_specialOrthogonalGroup_smul_eq`). For a unit vector `c ≠ -x₀`, the
-  rotation `TauCeti.sphereRotation x₀ c` takes `x₀` to `c`, and the rotations
-  `TauCeti.sphereRotation c z` take `c` to `z ≠ -c`, continuously in `z`; their product is a
-  section over the complement of `-c`, which contains `y` when `c ≠ -y`. Such a `c` exists: `x₀`
-  itself unless `y = -x₀`, and otherwise any point other than `±x₀`.
-* **Connected stabilizers.** For every `N`, the stabilizer of `x₀` is path-connected
-  (`TauCeti.isPathConnected_setOf_specialOrthogonalGroup_smul_eq`). For `N = 1 + n ≥ 2` it is
-  conjugate to the stabilizer of the first coordinate vector, the orbit of which is the evaluation
-  map `TauCeti.specialOrthogonalSphereMap` (`TauCeti.specialOrthogonalSphereMap_eq_smul`); that
-  stabilizer is the image of the path-connected group `SO(n)` under `B ↦ diag(1, B)`
-  (`TauCeti.specialOrthogonalSphereFiberHomeomorph`). For `N ≤ 1` the group `SO(N)` is trivial.
+  ({forward}`TauCeti.exists_continuousOn_specialOrthogonalGroup_smul_eq`). For a unit vector
+  $`c \ne -x_0`, the rotation {forward_lean}`TauCeti.sphereRotation x₀ c` takes $`x_0` to $`c`, and
+  the rotations {forward_lean}`TauCeti.sphereRotation c z` take $`c` to $`z \ne -c`, continuously in
+  $`z`; their product is a section over the complement of $`-c`, which contains $`y` when
+  $`c \ne -y`. Such a $`c` exists: $`x_0` itself unless $`y = -x_0`, and otherwise any point other
+  than $`\pm x_0`.
+* *Connected stabilizers.* For every $`N`, the stabilizer of $`x_0` is path-connected
+  ({forward}`TauCeti.isPathConnected_setOf_specialOrthogonalGroup_smul_eq`). For $`N = 1 + n \ge 2`
+  it is conjugate to the stabilizer of the first coordinate vector, the orbit of which is the
+  evaluation map {name}`TauCeti.specialOrthogonalSphereMap`
+  ({forward}`TauCeti.specialOrthogonalSphereMap_eq_smul`); that stabilizer is the image of the
+  path-connected group $`\operatorname{SO}(n)` under $`B \mapsto \operatorname{diag}(1, B)`
+  ({name}`TauCeti.specialOrthogonalSphereFiberHomeomorph`). For $`N \le 1` the group
+  $`\operatorname{SO}(N)` is trivial.
 
 These are the hypotheses on the orbit map of a group action in the abundance criterion
-`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`, which turns a class of
-the group over a multiple of the fundamental class of the sphere into classes of maps of 2-spheres
-living over the fundamental class.
+{name (scope := "TauCeti.AlgebraicTopology.Sphere.Abundant.Action")}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`,
+which turns a class of the group over a multiple of the fundamental class of the sphere into classes
+of maps of 2-spheres living over the fundamental class.
 
 ## Main results
 
-* `TauCeti.exists_continuousOn_specialOrthogonalGroup_smul_eq`: local sections of the orbit map.
-* `TauCeti.specialOrthogonalSphereMap_eq_smul`: the evaluation map `SO(1 + n) → Sⁿ` on the first
-  coordinate vector is the orbit map of that vector.
-* `TauCeti.isPathConnected_setOf_specialOrthogonalGroup_smul_eq`: the stabilizers are
+* {forward}`TauCeti.exists_continuousOn_specialOrthogonalGroup_smul_eq`: local sections of the orbit
+  map.
+* {forward}`TauCeti.specialOrthogonalSphereMap_eq_smul`: the evaluation map
+  $`\operatorname{SO}(1 + n) \to S^n` on the first coordinate vector is the orbit map of that
+  vector.
+* {forward}`TauCeti.isPathConnected_setOf_specialOrthogonalGroup_smul_eq`: the stabilizers are
   path-connected.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §4.2.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §4.2.
 -/
 
 public section
@@ -58,9 +67,10 @@ namespace TauCeti
 
 variable {N : ℕ}
 
-/-- **Local sections of the orbit maps of the rotation group on the sphere.** For `N ≥ 2` and
-points `x₀`, `y` of the unit sphere of `ℝᴺ`, there is an open neighbourhood `U` of `y` and a map
-`s : U → SO(N)`, continuous on `U`, with `s z • x₀ = z` for every `z ∈ U`. -/
+/-- *Local sections of the orbit maps of the rotation group on the sphere.* For $`N \ge 2` and
+points {lean}`x₀`, {lean}`y` of the unit sphere of $`\mathbb{R}^N`, there is an open neighbourhood
+$`U` of {lean}`y` and a map $`s : U \to \operatorname{SO}(N)`, continuous on $`U`, with
+$`s z \cdot x_0 = z` for every $`z \in U`. -/
 theorem exists_continuousOn_specialOrthogonalGroup_smul_eq (hN : 2 ≤ N)
     (x₀ y : sphere (0 : EuclideanSpace ℝ (Fin N)) 1) :
     ∃ U : Set (sphere (0 : EuclideanSpace ℝ (Fin N)) 1), IsOpen U ∧ y ∈ U ∧
@@ -76,18 +86,18 @@ theorem exists_continuousOn_specialOrthogonalGroup_smul_eq (hN : 2 ≤ N)
     (continuousOn_sphereRotation c).mul continuousOn_const, fun z hz ↦ ?_⟩
   rw [mul_smul, sphereRotation_smul hcx, sphereRotation_smul hz]
 
-/-- The evaluation map `SO(1 + n) → Sⁿ` on the first coordinate vector is the orbit map of the
-first coordinate vector. -/
+/-- The evaluation map $`\operatorname{SO}(1 + n) \to S^n` on the first coordinate vector is the
+orbit map of the first coordinate vector. -/
 theorem specialOrthogonalSphereMap_eq_smul {n : ℕ} (A : specialOrthogonalGroup (Fin (1 + n)) ℝ) :
     specialOrthogonalSphereMap n A = A • specialOrthogonalSphereMap n 1 :=
   Subtype.ext <| by
     simp [coe_specialUnitaryGroup_smul_unitSphere, coe_specialOrthogonalSphereMap,
       ← col_mul_eq_mulVec_col]
 
-/-- **The stabilizers of the rotation group on the sphere are path-connected.** For a point `x₀`
-of the unit sphere of `ℝᴺ`, the rotations of `ℝᴺ` fixing `x₀` form a path-connected subset of
-`SO(N)`: for `N ≥ 2` they are conjugate to `SO(N - 1)`, and for `N ≤ 1` the group `SO(N)` is
-trivial. -/
+/-- *The stabilizers of the rotation group on the sphere are path-connected.* For a point {lean}`x₀`
+of the unit sphere of $`\mathbb{R}^N`, the rotations of $`\mathbb{R}^N` fixing {lean}`x₀` form a
+path-connected subset of $`\operatorname{SO}(N)`: for $`N \ge 2` they are conjugate to
+$`\operatorname{SO}(N - 1)`, and for $`N \le 1` the group $`\operatorname{SO}(N)` is trivial. -/
 theorem isPathConnected_setOf_specialOrthogonalGroup_smul_eq
     (x₀ : sphere (0 : EuclideanSpace ℝ (Fin N)) 1) :
     IsPathConnected {g : specialOrthogonalGroup (Fin N) ℝ | g • x₀ = x₀} := by

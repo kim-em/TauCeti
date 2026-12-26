@@ -9,63 +9,74 @@ public import Mathlib.Topology.Algebra.Field
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collared tracks
 
-A *concordance* between two embeddings `f g : M → N` is an embedding of `M × [0, 1]` into
-`N × [0, 1]` restricting to `f` and `g` on the two ends. To avoid manifolds with boundary, Tau Ceti
-records a concordance in *collared form*: as a map `F : M × ℝ → N × ℝ` which is the product
-`f × id` for all times `t ≤ ε` and the product `g × id` for all times `t ≥ 1 - ε`, for some positive
-collar width `ε`, and which maps the open slab `M × (0, 1)` into the open slab `N × (0, 1)`. Two
-such tracks with a common middle embedding can be run one after the other, and the uniform collars
-are what make the seam invisible: on a whole open slab around it both tracks are the same product
-`g × id`.
+A _concordance_ between two embeddings $`f g : M \to N` is an embedding of $`M \times [0, 1]` into
+$`N \times [0, 1]` restricting to $`f` and $`g` on the two ends. To avoid manifolds with boundary,
+Tau Ceti records a concordance in _collared form_: as a map
+$`F : M \times \mathbb{R} \to N \times \mathbb{R}` which is the product $`f \times id` for all times
+$`t \le \varepsilon` and the product $`g \times id` for all times $`t \ge 1 - \varepsilon`, for some
+positive collar width $`\varepsilon`, and which maps the open slab $`M \times (0, 1)` into the open
+slab $`N \times (0, 1)`. Two such tracks with a common middle embedding can be run one after the
+other, and the uniform collars are what make the seam invisible: on a whole open slab around it both
+tracks are the same product $`g \times id`.
 
-This file isolates these end conditions on the bare map, `TauCeti.IsCollaredTrack f g F`, and
-develops everything about a concordance that does not depend on the regularity asked of its
-track — smooth, locally flat or merely topological. That is: the end conditions imply that the
-track is the appropriate product for all `t ≤ 0` and all `t ≥ 1` and that it moves no time level
-across `0` or `1`; the product `f × id` is a track from `f` to `f`; a track can be pushed forward
-along a map of the target or pulled back along a map of the source, and followed by an injective
-map of `N × ℝ` fixing everything outside a compact subset of the open slab; time can be reflected
-(`TauCeti.reverseTime`), giving a track from `g` to `f`; and two tracks can be stacked
-(`TauCeti.stack`), the first run at triple speed on `[0, 1/3]` and the second at triple speed on
-`[2/3, 1]`, giving a track from `f` to `h`. The stacked track is glued from two open slabs, and it
-is an embedding as soon as the two tracks are, because the pieces are embeddings and the seam lies
-in the product region.
+This file isolates these end conditions on the bare map,
+{forward_lean}`TauCeti.IsCollaredTrack f g F`, and develops everything about a concordance that does
+not depend on the regularity asked of its track — smooth, locally flat or merely topological. That
+is: the end conditions imply that the track is the appropriate product for all $`t \le 0` and all
+$`t \ge 1` and that it moves no time level across $`0` or $`1`; the product $`f \times id` is a
+track from $`f` to $`f`; a track can be pushed forward along a map of the target or pulled back
+along a map of the source, and followed by an injective map of $`N \times \mathbb{R}` fixing
+everything outside a compact subset of the open slab; time can be reflected
+({forward}`TauCeti.reverseTime`), giving a track from $`g` to $`f`; and two tracks can be stacked
+({forward}`TauCeti.stack`), the first run at triple speed on $`[0, 1/3]` and the second at triple
+speed on $`[2/3, 1]`, giving a track from $`f` to $`h`. The stacked track is glued from two open
+slabs, and it is an embedding as soon as the two tracks are, because the pieces are embeddings and
+the seam lies in the product region.
 
 ## Main definitions
 
-* `TauCeti.IsCollaredTrack f g F`: the end conditions of a collared track from `f` to `g`.
-* `TauCeti.conjTime F a b`: the conjugate of `F` by the affine change of time `t ↦ a * t + b`.
-* `TauCeti.reverseTime F`: the track run backwards, time being reflected in `1 / 2`.
-* `TauCeti.stack F G`: the first track at triple speed until time `1 / 2`, then the second.
+* {forward_lean}`TauCeti.IsCollaredTrack f g F`: the end conditions of a collared track from $`f` to
+  $`g`.
+* {forward_lean}`TauCeti.conjTime F a b`: the conjugate of $`F` by the affine change of time
+  $`t \mapsto a \cdot t + b`.
+* {forward_lean}`TauCeti.reverseTime F`: the track run backwards, time being reflected in $`1 / 2`.
+* {forward_lean}`TauCeti.stack F G`: the first track at triple speed until time $`1 / 2`, then the
+  second.
 
 ## Main results
 
-* `TauCeti.IsCollaredTrack.snd_apply_lt_iff`, `TauCeti.IsCollaredTrack.lt_snd_apply_iff` and
-  `TauCeti.IsCollaredTrack.snd_apply_mem_Ioo_iff`: a collared track preserves the comparison of
-  the time coordinate with any level outside `(0, 1)`.
-* `TauCeti.isCollaredTrack_prodMap_id`, `TauCeti.IsCollaredTrack.reverseTime` and
-  `TauCeti.IsCollaredTrack.stack`: the constant, reversed and stacked tracks are collared tracks.
-* `TauCeti.IsCollaredTrack.comp_of_isCompact`: a collared track followed by an injective map of
-  `N × ℝ` which fixes everything outside a compact subset of the open slab is a collared track
-  between the same maps.
-* `TauCeti.IsCollaredTrack.isEmbedding_stack`: the stack of two collared tracks which are
+* {forward}`TauCeti.IsCollaredTrack.snd_apply_lt_iff`,
+  {forward}`TauCeti.IsCollaredTrack.lt_snd_apply_iff` and
+  {forward}`TauCeti.IsCollaredTrack.snd_apply_mem_Ioo_iff`: a collared track preserves the
+  comparison of the time coordinate with any level outside $`(0, 1)`.
+* {forward}`TauCeti.isCollaredTrack_prodMap_id`, {forward}`TauCeti.IsCollaredTrack.reverseTime` and
+  {forward}`TauCeti.IsCollaredTrack.stack`: the constant, reversed and stacked tracks are collared
+  tracks.
+* {forward}`TauCeti.IsCollaredTrack.comp_of_isCompact`: a collared track followed by an injective
+  map of $`N \times \mathbb{R}` which fixes everything outside a compact subset of the open slab is
+  a collared track between the same maps.
+* {forward}`TauCeti.IsCollaredTrack.isEmbedding_stack`: the stack of two collared tracks which are
   topological embeddings is a topological embedding.
-* `TauCeti.IsCollaredTrack.isClosedEmbedding`: a continuous injective collared track with compact
-  source and Hausdorff target is a closed embedding.
-* `TauCeti.IsCollaredTrack.snd_apply_mem_Icc_iff`: a collared track meets the closed slab
-  `N × [0, 1]` exactly over `M × [0, 1]`.
-* `TauCeti.IsCollaredTrack.exists_pos_range_inter_snd_le` and
-  `TauCeti.IsCollaredTrack.exists_pos_range_inter_le_snd`: over a compact source, the image of a
-  continuous collared track is the cylinder over the image of `f` at all heights at most some
-  `ε > 0`, and the cylinder over the image of `g` at all heights at least `1 - ε`.
+* {forward}`TauCeti.IsCollaredTrack.isClosedEmbedding`: a continuous injective collared track with
+  compact source and Hausdorff target is a closed embedding.
+* {forward}`TauCeti.IsCollaredTrack.snd_apply_mem_Icc_iff`: a collared track meets the closed slab
+  $`N \times [0, 1]` exactly over $`M \times [0, 1]`.
+* {forward}`TauCeti.IsCollaredTrack.exists_pos_range_inter_snd_le` and
+  {forward}`TauCeti.IsCollaredTrack.exists_pos_range_inter_le_snd`: over a compact source, the image
+  of a continuous collared track is the cylinder over the image of $`f` at all heights at most some
+  $`\varepsilon > 0`, and the cylinder over the image of $`g` at all heights at least
+  $`1 - \varepsilon`.
 
 ## References
 
-* J. F. P. Hudson, *Concordance, isotopy, and diffeotopy*, Ann. of Math. 91 (1970), 425–448.
+* J. F. P. Hudson, _Concordance, isotopy, and diffeotopy_, Ann. of Math. 91 (1970), 425–448.
 -/
 
 public section
@@ -78,44 +89,46 @@ open Set Filter Topology
 
 variable {M M' N P : Type*}
 
-/-- A map `F : M × ℝ → N × ℝ` is a **collared track** from `f` to `g` when it is the product
-`f × id` for all times `t ≤ ε` and the product `g × id` for all times `t ≥ 1 - ε`, for some positive
-collar width `ε`, and maps the open slab `M × (0, 1)` into the open slab `N × (0, 1)`. These are the
-end conditions of a concordance in collared form, whatever regularity is asked of the track. -/
+/-- A map $`F : M \times \mathbb{R} \to N \times \mathbb{R}` is a *collared track* from {lean}`f` to
+{lean}`g` when it is the product $`f \times id` for all times $`t \le \varepsilon` and the product
+$`g \times id` for all times $`t \ge 1 - \varepsilon`, for some positive collar width
+$`\varepsilon`, and maps the open slab $`M \times (0, 1)` into the open slab $`N \times (0, 1)`.
+These are the end conditions of a concordance in collared form, whatever regularity is asked of the
+track. -/
 structure IsCollaredTrack (f g : M → N) (F : M × ℝ → N × ℝ) : Prop where
-  /-- The track is the product of `f` with the identity on a collar of the initial end. -/
+  /-- The track is the product of {lean}`f` with the identity on a collar of the initial end. -/
   exists_pos_apply_eq_left : ∃ ε : ℝ, 0 < ε ∧ ∀ (x : M) (t : ℝ), t ≤ ε → F (x, t) = (f x, t)
-  /-- The track is the product of `g` with the identity on a collar of the final end. -/
+  /-- The track is the product of {lean}`g` with the identity on a collar of the final end. -/
   exists_pos_apply_eq_right : ∃ ε : ℝ, 0 < ε ∧ ∀ (x : M) (t : ℝ), 1 - ε ≤ t → F (x, t) = (g x, t)
-  /-- The track maps the open slab `M × (0, 1)` into the open slab `N × (0, 1)`. -/
+  /-- The track maps the open slab $`M \times (0, 1)` into the open slab $`N \times (0, 1)`. -/
   snd_apply_mem_Ioo (x : M) (t : ℝ) (ht : t ∈ Ioo 0 1) : (F (x, t)).2 ∈ Ioo 0 1
 
 namespace IsCollaredTrack
 
 variable {f g h : M → N} {F G : M × ℝ → N × ℝ}
 
-/-- A collared track is the product of its initial map with the identity for `t ≤ 0`. -/
+/-- A collared track is the product of its initial map with the identity for $`t \le 0`. -/
 theorem apply_of_nonpos (hF : IsCollaredTrack f g F) (x : M) {t : ℝ} (ht : t ≤ 0) :
     F (x, t) = (f x, t) := by
   obtain ⟨ε, hε, hF⟩ := hF.exists_pos_apply_eq_left
   exact hF x t (ht.trans hε.le)
 
-/-- A collared track is the product of its final map with the identity for `1 ≤ t`. -/
+/-- A collared track is the product of its final map with the identity for $`1 \le t`. -/
 theorem apply_of_one_le (hF : IsCollaredTrack f g F) (x : M) {t : ℝ} (ht : 1 ≤ t) :
     F (x, t) = (g x, t) := by
   obtain ⟨ε, hε, hF⟩ := hF.exists_pos_apply_eq_right
   exact hF x t (by linarith)
 
-/-- At time `0` a collared track is its initial map. -/
+/-- At time $`0` a collared track is its initial map. -/
 theorem apply_zero (hF : IsCollaredTrack f g F) (x : M) : F (x, 0) = (f x, 0) :=
   hF.apply_of_nonpos x le_rfl
 
-/-- At time `1` a collared track is its final map. -/
+/-- At time $`1` a collared track is its final map. -/
 theorem apply_one (hF : IsCollaredTrack f g F) (x : M) : F (x, 1) = (g x, 1) :=
   hF.apply_of_one_le x le_rfl
 
-/-- Near both of its ends the arc `t ↦ F (z₀, t)` of a collared track from `f` to `g`, with
-`g z₀ = f z₀`, is the straight line `t ↦ (f z₀, t)`. -/
+/-- Near both of its ends the arc $`t \mapsto F (z_0, t)` of a collared track from {lean}`f` to
+{lean}`g`, with {lean}`g z₀ = f z₀`, is the straight line $`t \mapsto (f z_0, t)`. -/
 theorem exists_pos_apply_eq_line (hF : IsCollaredTrack f g F) {z₀ : M} (hz₀ : g z₀ = f z₀) :
     ∃ ε₀ > 0, ∃ ε₁ > 0, ∀ t, t ≤ ε₀ ∨ 1 - ε₁ ≤ t → F (z₀, t) = (f z₀, t) := by
   obtain ⟨ε₀, hε₀, hF₀⟩ := hF.exists_pos_apply_eq_left
@@ -125,8 +138,8 @@ theorem exists_pos_apply_eq_line (hF : IsCollaredTrack f g F) {z₀ : M} (hz₀ 
   · exact hF₀ z₀ t ht
   · rw [hF₁ z₀ t ht, hz₀]
 
-/-- A collared track moves no time outside the open interval `(0, 1)` and keeps times inside it,
-so it preserves the comparison of time with any level `c ∉ (0, 1)`. -/
+/-- A collared track moves no time outside the open interval $`(0, 1)` and keeps times inside it,
+so it preserves the comparison of time with any level $`c \notin (0, 1)`. -/
 theorem snd_apply_lt_iff (hF : IsCollaredTrack f g F) (x : M) {t c : ℝ} (hc : c ∉ Ioo 0 1) :
     (F (x, t)).2 < c ↔ t < c := by
   rcases le_or_gt t 0 with ht | ht
@@ -136,7 +149,8 @@ theorem snd_apply_lt_iff (hF : IsCollaredTrack f g F) (x : M) {t c : ℝ} (hc : 
   have := hF.snd_apply_mem_Ioo x t ⟨ht, ht'⟩
   grind
 
-/-- A collared track preserves the comparison of time with any level `c ∉ (0, 1)` from below. -/
+/-- A collared track preserves the comparison of time with any level $`c \notin (0, 1)` from below.
+-/
 theorem lt_snd_apply_iff (hF : IsCollaredTrack f g F) (x : M) {t c : ℝ} (hc : c ∉ Ioo 0 1) :
     c < (F (x, t)).2 ↔ c < t := by
   rcases le_or_gt t 0 with ht | ht
@@ -146,20 +160,20 @@ theorem lt_snd_apply_iff (hF : IsCollaredTrack f g F) (x : M) {t c : ℝ} (hc : 
   have := hF.snd_apply_mem_Ioo x t ⟨ht, ht'⟩
   grind
 
-/-- A collared track maps `M × (0, 1)` into `N × (0, 1)` and nothing else there. -/
+/-- A collared track maps $`M \times (0, 1)` into $`N \times (0, 1)` and nothing else there. -/
 theorem snd_apply_mem_Ioo_iff (hF : IsCollaredTrack f g F) (x : M) {t : ℝ} :
     (F (x, t)).2 ∈ Ioo 0 1 ↔ t ∈ Ioo 0 1 := by
   simp only [mem_Ioo, hF.lt_snd_apply_iff x left_notMem_Ioo,
     hF.snd_apply_lt_iff x right_notMem_Ioo]
 
-/-- A collared track meets the closed slab `N × [0, 1]` exactly over `M × [0, 1]`. -/
+/-- A collared track meets the closed slab $`N \times [0, 1]` exactly over $`M \times [0, 1]`. -/
 theorem snd_apply_mem_Icc_iff (hF : IsCollaredTrack f g F) (x : M) {t : ℝ} :
     (F (x, t)).2 ∈ Icc 0 1 ↔ t ∈ Icc 0 1 := by
   simp only [mem_Icc, ← not_lt, hF.snd_apply_lt_iff x left_notMem_Ioo,
     hF.lt_snd_apply_iff x right_notMem_Ioo]
 
-/-- Pushing a collared track from `f` to `g` forward along a map `e` of the target gives a
-collared track from `e ∘ f` to `e ∘ g`. -/
+/-- Pushing a collared track from {lean}`f` to {lean}`g` forward along a map {lean}`e` of the target
+gives a collared track from $`e \circ f` to $`e \circ g`. -/
 theorem prodMap_id_comp (hF : IsCollaredTrack f g F) (e : N → P) :
     IsCollaredTrack (e ∘ f) (e ∘ g) (Prod.map e id ∘ F) where
   exists_pos_apply_eq_left := by
@@ -170,8 +184,8 @@ theorem prodMap_id_comp (hF : IsCollaredTrack f g F) (e : N → P) :
     exact ⟨ε, hε, fun x t ht => by simp [hF x t ht]⟩
   snd_apply_mem_Ioo x t ht := by simpa using hF.snd_apply_mem_Ioo x t ht
 
-/-- Pulling a collared track from `f` to `g` back along a map `e` of the source gives a collared
-track from `f ∘ e` to `g ∘ e`. -/
+/-- Pulling a collared track from {lean}`f` to {lean}`g` back along a map {lean}`e` of the source
+gives a collared track from $`f \circ e` to $`g \circ e`. -/
 theorem comp_prodMap_id (hF : IsCollaredTrack f g F) (e : M' → M) :
     IsCollaredTrack (f ∘ e) (g ∘ e) (F ∘ Prod.map e id) where
   exists_pos_apply_eq_left := by
@@ -182,9 +196,10 @@ theorem comp_prodMap_id (hF : IsCollaredTrack f g F) (e : M' → M) :
     exact ⟨ε, hε, fun x t ht => by simp [hF (e x) t ht]⟩
   snd_apply_mem_Ioo x t ht := by simpa using hF.snd_apply_mem_Ioo (e x) t ht
 
-/-- Following a collared track from `f` to `g` by an injective map `ψ` of `N × ℝ` which fixes every
-point outside a compact subset `C` of the open slab `N × (0, 1)` gives a collared track from `f` to
-`g`: compactness keeps `C` away from the two ends of the slab, where the track is untouched. -/
+/-- Following a collared track from {lean}`f` to {lean}`g` by an injective map {lean}`ψ` of
+$`N \times \mathbb{R}` which fixes every point outside a compact subset {lean}`C` of the open slab
+$`N \times (0, 1)` gives a collared track from {lean}`f` to {lean}`g`: compactness keeps {lean}`C`
+away from the two ends of the slab, where the track is untouched. -/
 theorem comp_of_isCompact [TopologicalSpace N] (hF : IsCollaredTrack f g F)
     {ψ : N × ℝ → N × ℝ} (hψ : Function.Injective ψ) {C : Set (N × ℝ)} (hC : IsCompact C)
     (hCslab : ∀ q ∈ C, q.2 ∈ Ioo 0 1) (hψC : ∀ q ∉ C, ψ q = q) :
@@ -214,7 +229,7 @@ theorem comp_of_isCompact [TopologicalSpace N] (hF : IsCollaredTrack f g F)
 
 end IsCollaredTrack
 
-/-- The product `f × id` is a collared track from `f` to itself. -/
+/-- The product $`f \times id` is a collared track from {lean}`f` to itself. -/
 theorem isCollaredTrack_prodMap_id (f : M → N) : IsCollaredTrack f f (Prod.map f id) where
   exists_pos_apply_eq_left := ⟨1, one_pos, fun _ _ _ => by simp⟩
   exists_pos_apply_eq_right := ⟨1, one_pos, fun _ _ _ => by simp⟩
@@ -222,8 +237,9 @@ theorem isCollaredTrack_prodMap_id (f : M → N) : IsCollaredTrack f f (Prod.map
 
 /-! ### Affine changes of time -/
 
-/-- The conjugate of a map `F : M × ℝ → N × ℝ` by the affine change of time `t ↦ a * t + b`: run
-`F` at the time `a * t + b` and read the resulting time back through the inverse change. -/
+/-- The conjugate of a map $`F : M \times \mathbb{R} \to N \times \mathbb{R}` by the affine change
+of time $`t \mapsto a \cdot t + b`: run {lean}`F` at the time $`a \cdot t + b` and read the
+resulting time back through the inverse change. -/
 def conjTime (F : M × ℝ → N × ℝ) (a b : ℝ) (p : M × ℝ) : N × ℝ :=
   ((F (p.1, a * p.2 + b)).1, ((F (p.1, a * p.2 + b)).2 - b) / a)
 
@@ -232,8 +248,9 @@ theorem conjTime_apply (F : M × ℝ → N × ℝ) (a b : ℝ) (x : M) (t : ℝ)
     conjTime F a b (x, t) = ((F (x, a * t + b)).1, ((F (x, a * t + b)).2 - b) / a) :=
   (rfl)
 
-/-- For `a ≠ 0` the affine change of time is a homeomorphism of the line, and the conjugate track
-is the conjugate of `F` by the corresponding self-homeomorphisms of `M × ℝ` and `N × ℝ`. -/
+/-- For $`a \ne 0` the affine change of time is a homeomorphism of the line, and the conjugate track
+is the conjugate of {lean}`F` by the corresponding self-homeomorphisms of $`M \times \mathbb{R}` and
+$`N \times \mathbb{R}`. -/
 theorem conjTime_eq_comp [TopologicalSpace M] [TopologicalSpace N] (F : M × ℝ → N × ℝ) {a : ℝ}
     (b : ℝ) (ha : a ≠ 0) :
     conjTime F a b = ((Homeomorph.refl N).prodCongr (affineHomeomorph a b ha).symm) ∘ F ∘
@@ -241,11 +258,11 @@ theorem conjTime_eq_comp [TopologicalSpace M] [TopologicalSpace N] (F : M × ℝ
   funext ⟨x, t⟩
   refine Prod.ext ?_ ?_ <;> simp [conjTime]
 
-/-- Reversing a track: reflect time in `1 / 2`, so that the track is run backwards. -/
+/-- Reversing a track: reflect time in $`1 / 2`, so that the track is run backwards. -/
 def reverseTime (F : M × ℝ → N × ℝ) : M × ℝ → N × ℝ :=
   conjTime F (-1) 1
 
-/-- Reversing time is conjugation by the reflection `t ↦ -t + 1`. -/
+/-- Reversing time is conjugation by the reflection $`t \mapsto -t + 1`. -/
 theorem reverseTime_def (F : M × ℝ → N × ℝ) : reverseTime F = conjTime F (-1) 1 :=
   (rfl)
 
@@ -261,7 +278,8 @@ theorem reverseTime_reverseTime (F : M × ℝ → N × ℝ) : reverseTime (rever
   funext ⟨x, t⟩
   simp
 
-/-- The reversed track of a collared track from `f` to `g` is a collared track from `g` to `f`. -/
+/-- The reversed track of a collared track from {lean}`f` to {lean}`g` is a collared track from
+{lean}`g` to {lean}`f`. -/
 theorem IsCollaredTrack.reverseTime {f g : M → N} {F : M × ℝ → N × ℝ}
     (hF : IsCollaredTrack f g F) : IsCollaredTrack g f (reverseTime F) where
   exists_pos_apply_eq_left := by
@@ -281,18 +299,18 @@ theorem IsCollaredTrack.reverseTime {f g : M → N} {F : M × ℝ → N × ℝ}
 
 /-! ### Stacking tracks -/
 
-/-- The stack of two tracks: the first track run at triple speed until time `1 / 2`, the second
-track run at triple speed afterwards. For collared tracks with a common middle map `g` both are
-the product `g × id` on the slab `[1/3, 2/3]`, so the seam at `1 / 2` is invisible. -/
+/-- The stack of two tracks: the first track run at triple speed until time $`1 / 2`, the second
+track run at triple speed afterwards. For collared tracks with a common middle map $`g` both are
+the product $`g \times id` on the slab $`[1/3, 2/3]`, so the seam at $`1 / 2` is invisible. -/
 def stack (F G : M × ℝ → N × ℝ) (p : M × ℝ) : N × ℝ :=
   if p.2 ≤ 1 / 2 then conjTime F 3 0 p else conjTime G 3 (-2) p
 
-/-- Until time `1 / 2` the stacked track runs the first track at triple speed. -/
+/-- Until time $`1 / 2` the stacked track runs the first track at triple speed. -/
 theorem stack_apply_of_le (F G : M × ℝ → N × ℝ) (x : M) {t : ℝ} (ht : t ≤ 1 / 2) :
     stack F G (x, t) = ((F (x, 3 * t)).1, (F (x, 3 * t)).2 / 3) := by
   simp only [stack, ht, ↓reduceIte, conjTime_apply, add_zero, sub_zero]
 
-/-- After time `1 / 2` the stacked track runs the second track at triple speed. -/
+/-- After time $`1 / 2` the stacked track runs the second track at triple speed. -/
 theorem stack_apply_of_lt (F G : M × ℝ → N × ℝ) (x : M) {t : ℝ} (ht : 1 / 2 < t) :
     stack F G (x, t) = ((G (x, 3 * t - 2)).1, ((G (x, 3 * t - 2)).2 + 2) / 3) := by
   simp only [stack, not_le.2 ht, ↓reduceIte, conjTime_apply, sub_neg_eq_add, ← sub_eq_add_neg]
@@ -301,7 +319,7 @@ namespace IsCollaredTrack
 
 variable {f g h : M → N} {F G : M × ℝ → N × ℝ}
 
-/-- Before time `2 / 3` the stack of two collared tracks is the first track at triple speed. -/
+/-- Before time $`2 / 3` the stack of two collared tracks is the first track at triple speed. -/
 theorem stack_eqOn_lower (hF : IsCollaredTrack f g F) (hG : IsCollaredTrack g h G) :
     EqOn (stack F G) (conjTime F 3 0) {p | p.2 < 2 / 3} := by
   rintro ⟨x, t⟩ (ht : t < 2 / 3)
@@ -313,7 +331,7 @@ theorem stack_eqOn_lower (hF : IsCollaredTrack f g F) (hG : IsCollaredTrack g h 
     congr 1
     ring
 
-/-- After time `1 / 3` the stack of two collared tracks is the second track at triple speed. -/
+/-- After time $`1 / 3` the stack of two collared tracks is the second track at triple speed. -/
 theorem stack_eqOn_upper (hF : IsCollaredTrack f g F) (hG : IsCollaredTrack g h G) :
     EqOn (stack F G) (conjTime G 3 (-2)) {p | 1 / 3 < p.2} := by
   rintro ⟨x, t⟩ (ht : 1 / 3 < t)
@@ -325,7 +343,7 @@ theorem stack_eqOn_upper (hF : IsCollaredTrack f g F) (hG : IsCollaredTrack g h 
     ring
   · rw [stack_apply_of_lt F G x ht']
 
-/-- The stacked track preserves the comparison of time with the level `2 / 3`. -/
+/-- The stacked track preserves the comparison of time with the level $`2 / 3`. -/
 theorem snd_stack_lt_iff (hF : IsCollaredTrack f g F) (hG : IsCollaredTrack g h G) (p : M × ℝ) :
     (stack F G p).2 < 2 / 3 ↔ p.2 < 2 / 3 := by
   obtain ⟨x, t⟩ := p
@@ -337,7 +355,7 @@ theorem snd_stack_lt_iff (hF : IsCollaredTrack f g F) (hG : IsCollaredTrack g h 
     have := hG.snd_apply_lt_iff x (t := 3 * t - 2) left_notMem_Ioo
     grind
 
-/-- The stacked track preserves the comparison of time with the level `1 / 3`. -/
+/-- The stacked track preserves the comparison of time with the level $`1 / 3`. -/
 theorem lt_snd_stack_iff (hF : IsCollaredTrack f g F) (hG : IsCollaredTrack g h G) (p : M × ℝ) :
     1 / 3 < (stack F G p).2 ↔ 1 / 3 < p.2 := by
   obtain ⟨x, t⟩ := p
@@ -349,8 +367,8 @@ theorem lt_snd_stack_iff (hF : IsCollaredTrack f g F) (hG : IsCollaredTrack g h 
     have := hG.lt_snd_apply_iff x (t := 3 * t - 2) (c := -1) fun h => by linarith [h.1]
     grind
 
-/-- The stack of a collared track from `f` to `g` and one from `g` to `h` is a collared track from
-`f` to `h`. -/
+/-- The stack of a collared track from {lean}`f` to {lean}`g` and one from {lean}`g` to {lean}`h` is
+a collared track from {lean}`f` to {lean}`h`. -/
 theorem stack (hF : IsCollaredTrack f g F) (hG : IsCollaredTrack g h G) :
     IsCollaredTrack f h (TauCeti.stack F G) where
   exists_pos_apply_eq_left := by
@@ -430,8 +448,8 @@ theorem isEmbedding_stack (hF : IsCollaredTrack f g F) (hG : IsCollaredTrack g h
       rw [heq]
       exact hG3.comp IsEmbedding.subtypeVal
 
-/-- A continuous injective collared track with compact source `M` and Hausdorff target `N` is a
-closed embedding. -/
+/-- A continuous injective collared track with compact source {lean}`M` and Hausdorff target
+{lean}`N` is a closed embedding. -/
 theorem isClosedEmbedding [CompactSpace M] [T2Space N]
     (hF : IsCollaredTrack f g F) (hc : Continuous F) (hinj : Function.Injective F) :
     IsClosedEmbedding F := by
@@ -454,11 +472,12 @@ theorem isClosedEmbedding [CompactSpace M] [T2Space N]
   exact .of_continuous_injective_isClosedMap hc hinj
     (isProperMap_of_comp_of_t2 hc continuous_snd hproper).isClosedMap
 
-/-- Over a compact source, the image of a continuous collared track from `f` is the cylinder over
-the image of `f` up to some positive height `ε`: its points of height at most `ε` are exactly the
-points of `range f ×ˢ Iic ε`. The collar width of the track alone does not give this, since points
-of the middle of the track may come down to low heights; compactness keeps them above a positive
-height. -/
+/-- Over a compact source, the image of a continuous collared track from {lean}`f` is the cylinder
+over the image of {lean}`f` up to some positive height $`\varepsilon`: its points of height at most
+$`\varepsilon` are exactly the points of
+$`\operatorname{range}(f) \times \operatorname{Iic}(\varepsilon)`. The collar width of the track
+alone does not give this, since points of the middle of the track may come down to low heights;
+compactness keeps them above a positive height. -/
 theorem exists_pos_range_inter_snd_le [CompactSpace M] (hF : IsCollaredTrack f g F)
     (hc : Continuous F) :
     ∃ ε > 0, range F ∩ {p | p.2 ≤ ε} = range f ×ˢ Iic ε := by
@@ -488,9 +507,10 @@ theorem exists_pos_range_inter_snd_le [CompactSpace M] (hF : IsCollaredTrack f g
   · rintro ⟨⟨x, rfl⟩, hs⟩
     exact ⟨⟨(x, s), hF₀ x s (hs.trans (min_le_left _ _))⟩, hs⟩
 
-/-- Over a compact source, the image of a continuous collared track to `g` is the cylinder over
-the image of `g` from some height `1 - ε`, `ε > 0`, on: its points of height at least `1 - ε` are
-exactly the points of `range g ×ˢ Ici (1 - ε)`. -/
+/-- Over a compact source, the image of a continuous collared track to {lean}`g` is the cylinder
+over the image of {lean}`g` from some height $`1 - \varepsilon`, $`\varepsilon > 0`, on: its points
+of height at least $`1 - \varepsilon` are exactly the points of
+{forward_lean}`range g ×ˢ Ici (1 - ε)`. -/
 theorem exists_pos_range_inter_le_snd [CompactSpace M] (hF : IsCollaredTrack f g F)
     (hc : Continuous F) :
     ∃ ε > 0, range F ∩ {p | 1 - ε ≤ p.2} = range g ×ˢ Ici (1 - ε) := by

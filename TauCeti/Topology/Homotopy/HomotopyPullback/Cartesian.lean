@@ -9,47 +9,56 @@ public import TauCeti.Topology.Homotopy.HomotopyPullback.Basic
 public import TauCeti.Topology.Homotopy.HurewiczFibration.WeakHomotopyEquivalence
 public import TauCeti.Topology.Homotopy.MappingPath.Homotopy
 public import TauCeti.Topology.Homotopy.SerreFibration.MappingPath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy-cartesian squares and fibration pullbacks
 
-A homotopy-commutative square `H : (p.comp α).Homotopy (h.comp p')` (`E' → E` over `B' → B`)
-is **homotopy-cartesian** (`ContinuousMap.Homotopy.IsHomotopyCartesian`) when
-`HomotopyPullback.lift α p' H : C(E', HomotopyPullback p h)` is a weak homotopy equivalence; strict
-squares (`TauCeti.IsHomotopyCartesian`, `CategoryTheory.CommSq.IsHomotopyCartesian`) specialize via
-`HomotopyPullback.liftStrict`.
+A homotopy-commutative square $`H`, a {name}`ContinuousMap.Homotopy` from $`p \circ \alpha` to
+$`h \circ p'` ($`E' \to E` over $`B' \to B`) is *homotopy-cartesian*
+({forward}`ContinuousMap.Homotopy.IsHomotopyCartesian`) when the map
+{name (full := TauCeti.HomotopyPullback.lift)}`HomotopyPullback.lift`
+$`(\alpha, p', H) : E' \to \operatorname{HomotopyPullback}(p, h)` is a weak homotopy equivalence;
+strict squares ({forward}`TauCeti.IsHomotopyCartesian`,
+{forward}`CategoryTheory.CommSq.IsHomotopyCartesian`) specialize via
+{name (full := TauCeti.HomotopyPullback.liftStrict)}`HomotopyPullback.liftStrict`.
 
-Factoring `lift α p' H` up to homotopy through `MappingPathSpace p'` yields a map over `B'` between
-Hurewicz fibrations, showing across arbitrary universes that `H` is homotopy-cartesian iff
-`H.mappingPathFiberSqMap b' : MappingPathFiber p' b' → MappingPathFiber p (h b')` is a weak
-homotopy equivalence for every `b' : B'`. From this we deduce homotopy base change of weak homotopy
-equivalences and strict-vs.-homotopy pullback comparisons along Hurewicz and Serre fibrations.
+Factoring $`\operatorname{lift}(\alpha, p', H)` up to homotopy through
+{name (full := TauCeti.MappingPathSpace)}`MappingPathSpace` of $`p'` yields a map over $`B'` between
+Hurewicz fibrations, showing across arbitrary universes that $`H` is homotopy-cartesian iff
+$`\operatorname{mappingPathFiberSqMap}(H, b') : \operatorname{MappingPathFiber}(p', b') \to \operatorname{MappingPathFiber}(p, h(b'))`
+is a weak homotopy equivalence for every $`b' : B'`. From this we deduce homotopy base change of
+weak homotopy equivalences and strict-vs.-homotopy pullback comparisons along Hurewicz and Serre
+fibrations.
 
 ## Main declarations
 
-* `ContinuousMap.Homotopy.IsHomotopyCartesian`, `TauCeti.IsHomotopyCartesian`,
-  `CategoryTheory.CommSq.IsHomotopyCartesian`: homotopy-cartesian squares.
-* `ContinuousMap.Homotopy.isHomotopyCartesian_iff_forall_mappingPathFiber`,
-  `TauCeti.isHomotopyCartesian_iff_forall_mappingPathFiber`,
-  `TauCeti.isHomotopyCartesian_fiber_iff_ofFiber`: mapping-path fibre criteria.
-* `TauCeti.HomotopyPullback.isWeakHomotopyEquivalence_fst_of_right`,
-  `ContinuousMap.Homotopy.isHomotopyCartesian_iff_top_of_bot`: homotopy base change of weak
+* {forward}`ContinuousMap.Homotopy.IsHomotopyCartesian`, {forward}`TauCeti.IsHomotopyCartesian`,
+  {forward}`CategoryTheory.CommSq.IsHomotopyCartesian`: homotopy-cartesian squares.
+* {forward}`ContinuousMap.Homotopy.isHomotopyCartesian_iff_forall_mappingPathFiber`,
+  {forward}`TauCeti.isHomotopyCartesian_iff_forall_mappingPathFiber`,
+  {forward}`TauCeti.isHomotopyCartesian_fiber_iff_ofFiber`: mapping-path fibre criteria.
+* {forward}`TauCeti.HomotopyPullback.isWeakHomotopyEquivalence_fst_of_right`,
+  {forward}`ContinuousMap.Homotopy.isHomotopyCartesian_iff_top_of_bot`: homotopy base change of weak
   homotopy equivalences.
-* `TauCeti.IsHurewiczFibration.isWeakHomotopyEquivalence_ofPullback_left`,
-  `TauCeti.TopCat.isWeakHomotopyEquivalence_ofPullback_of_left`,
-  `CategoryTheory.CommSq.isHomotopyCartesian_iff_forall_fiberMap`,
-  `CategoryTheory.CommSq.isHomotopyCartesian_iff_lift`,
-  `CategoryTheory.CommSq.isHomotopyCartesian_iff_pullbackLift_of_right`,
-  `CategoryTheory.CommSq.isHomotopyCartesian_iff_pullbackLift_of_bot`,
-  `CategoryTheory.IsPullback.isHomotopyCartesian_of_right`,
-  `CategoryTheory.IsPullback.isHomotopyCartesian_of_bot`: Hurewicz and Serre fibration squares.
+* {forward}`TauCeti.IsHurewiczFibration.isWeakHomotopyEquivalence_ofPullback_left`,
+  {forward}`TauCeti.TopCat.isWeakHomotopyEquivalence_ofPullback_of_left`,
+  {forward}`CategoryTheory.CommSq.isHomotopyCartesian_iff_forall_fiberMap`,
+  {forward}`CategoryTheory.CommSq.isHomotopyCartesian_iff_lift`,
+  {forward}`CategoryTheory.CommSq.isHomotopyCartesian_iff_pullbackLift_of_right`,
+  {forward}`CategoryTheory.CommSq.isHomotopyCartesian_iff_pullbackLift_of_bot`,
+  {forward}`CategoryTheory.IsPullback.isHomotopyCartesian_of_right`,
+  {forward}`CategoryTheory.IsPullback.isHomotopyCartesian_of_bot`: Hurewicz and Serre fibration
+  squares.
 
 ## References
 
-* M. Mather, *Pull-backs in homotopy theory*, Canadian Journal of Mathematics 28 (1976), 225–263.
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Mathematics 341, Springer, 1973, §1.
-* A. Hatcher, *Algebraic Topology*, Proposition 4.65.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapters I.7 and IV.8.
+* M. Mather, _Pull-backs in homotopy theory_, Canadian Journal of Mathematics 28 (1976), 225–263.
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Mathematics 341, Springer, 1973, §1.
+* A. Hatcher, _Algebraic Topology_, Proposition 4.65.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapters I.7 and IV.8.
 -/
 
 public section
@@ -63,22 +72,22 @@ namespace TauCeti.HomotopyPullback
 variable {A : Type u} {B : Type v} {C : Type u'}
   [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C]
 
-/-- `HomotopyPullback.swap` is a weak homotopy equivalence. -/
+/-- {name}`HomotopyPullback.swap` is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_swap (f : C(A, B)) (g : C(C, B)) :
     (swap f g).IsWeakHomotopyEquivalence :=
   coe_swapHomeomorph f g ▸ (swapHomeomorph f g).isWeakHomotopyEquivalence
 
-/-- Swapping the two legs preserves and reflects whether `HomotopyPullback.ofPullback` is a weak
-homotopy equivalence. -/
+/-- Swapping the two legs preserves and reflects whether {name}`HomotopyPullback.ofPullback` is a
+weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_ofPullback_comm_iff (f : C(A, B)) (g : C(C, B)) :
     (ofPullback g f).IsWeakHomotopyEquivalence ↔ (ofPullback f g).IsWeakHomotopyEquivalence := by
   rw [← Homeomorph.isWeakHomotopyEquivalence_comp_comp_iff (Homeomorph.pullbackComm ⇑f ⇑g)
     (swapHomeomorph g f) (ofPullback g f), coe_swapHomeomorph,
     swap_comp_ofPullback_comp_pullbackComm]
 
-/-- **Homotopy base change preserves weak homotopy equivalences (right leg).** If `g : C(C, B)` is
-a weak homotopy equivalence, then for any continuous map `f : C(A, B)` the projection
-`fst f g : C(HomotopyPullback f g, A)` is a weak homotopy equivalence. -/
+/-- *Homotopy base change preserves weak homotopy equivalences (right leg).* If $`g : C(C, B)` is
+a weak homotopy equivalence, then for any continuous map $`f : C(A, B)` the projection
+{lean}`fst f g : C(HomotopyPullback f g, A)` is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_fst_of_right (f : C(A, B)) {g : C(C, B)}
     (hg : g.IsWeakHomotopyEquivalence) : (fst f g).IsWeakHomotopyEquivalence := by
   have hend : (MappingPathSpace.endpoint g).IsWeakHomotopyEquivalence :=
@@ -106,9 +115,9 @@ theorem isWeakHomotopyEquivalence_fst_of_right (f : C(A, B)) {g : C(C, B)}
   exact (Homeomorph.isWeakHomotopyEquivalence_comp_comp_iff eDom eCod _).mp
     (hconj ▸ hend_fib (f a))
 
-/-- **Homotopy base change preserves weak homotopy equivalences (left leg).** If `f : C(A, B)` is
-a weak homotopy equivalence, then for any continuous map `g : C(C, B)` the projection
-`snd f g : C(HomotopyPullback f g, C)` is a weak homotopy equivalence. -/
+/-- *Homotopy base change preserves weak homotopy equivalences (left leg).* If $`f : C(A, B)` is
+a weak homotopy equivalence, then for any continuous map $`g : C(C, B)` the projection
+{lean}`snd f g : C(HomotopyPullback f g, C)` is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_snd_of_left {f : C(A, B)} (hf : f.IsWeakHomotopyEquivalence)
     (g : C(C, B)) : (snd f g).IsWeakHomotopyEquivalence := by
   rw [← fst_comp_swap f g]
@@ -126,17 +135,19 @@ variable {E : Type u} {B : Type v} {E' : Type u'} {B' : Type v'}
   [TopologicalSpace E] [TopologicalSpace B] [TopologicalSpace E'] [TopologicalSpace B']
   {α : C(E', E)} {p : C(E, B)} {p' : C(E', B')} {h : C(B', B)}
 
-/-- A homotopy-commutative square `H : (p.comp α).Homotopy (h.comp p')` is
-**homotopy-cartesian** if the induced map
-`HomotopyPullback.lift α p' H : C(E', HomotopyPullback p h)` is a weak homotopy equivalence. -/
+/-- A homotopy-commutative square {lean}`H : (p.comp α).Homotopy (h.comp p')` is
+*homotopy-cartesian* if the induced map
+{lean}`HomotopyPullback.lift α p' H : C(E', HomotopyPullback p h)` is a weak homotopy equivalence.
+-/
 def IsHomotopyCartesian (H : (p.comp α).Homotopy (h.comp p')) : Prop :=
   (HomotopyPullback.lift α p' H).IsWeakHomotopyEquivalence
 
 theorem isHomotopyCartesian_iff (H : (p.comp α).Homotopy (h.comp p')) :
     H.IsHomotopyCartesian ↔ (HomotopyPullback.lift α p' H).IsWeakHomotopyEquivalence := Iff.rfl
 
-/-- Reversing the square `H` swaps the two legs of `HomotopyPullback p h` via `swapHomeomorph`, so
-`H.symm` is homotopy-cartesian when `H` is. -/
+/-- Reversing the square {lean}`H` swaps the two legs of {lean}`HomotopyPullback p h` via
+{name (full := TauCeti.HomotopyPullback.swapHomeomorph)}`HomotopyPullback.swapHomeomorph`, so
+{lean}`H.symm` is homotopy-cartesian when {lean}`H` is. -/
 theorem IsHomotopyCartesian.symm {H : (p.comp α).Homotopy (h.comp p')}
     (hH : H.IsHomotopyCartesian) : H.symm.IsHomotopyCartesian := by
   rw [IsHomotopyCartesian, ← HomotopyPullback.swap_comp_lift α p' H]
@@ -148,9 +159,11 @@ theorem isHomotopyCartesian_symm_iff (H : (p.comp α).Homotopy (h.comp p')) :
 
 /-! ### Mapping-path fibre characterization -/
 
-/-- The map over `B'` from `MappingPathSpace p'` to `HomotopyPullback p h` induced by
-`H : (p.comp α).Homotopy (h.comp p')`, sending `(e', γ')` with `γ' 0 = p' e'` to
-`(α e', γ' 1, (H.evalAt e').trans (γ'.map h))`. -/
+/-- The map over {lean}`B'` from {lean}`MappingPathSpace p'` to {lean}`HomotopyPullback p h` induced
+by {lean}`H : (p.comp α).Homotopy (h.comp p')`, sending $`(e', \gamma')` with $`\gamma' 0 = p' e'`
+to
+$`(\alpha(e'), \gamma'(1), \operatorname{trans}(\operatorname{evalAt}(H, e'), \operatorname{map}(\gamma', h)))`.
+-/
 private noncomputable def mappingPathReplacementLift (H : (p.comp α).Homotopy (h.comp p')) :
     C(MappingPathSpace p', HomotopyPullback p h) where
   toFun q := ⟨(α q.val.1, q.val.2 1,
@@ -176,8 +189,9 @@ private theorem snd_comp_mappingPathReplacementLift (H : (p.comp α).Homotopy (h
     (HomotopyPullback.snd p h).comp H.mappingPathReplacementLift =
       MappingPathSpace.endpoint p' := by ext : 1; simp [mappingPathReplacementLift_val]
 
-/-- Precomposing `H.mappingPathReplacementLift` with `MappingPathSpace.incl p'` appends a constant
-path to `H.evalAt e'`, so it is homotopic to `HomotopyPullback.lift α p' H`. -/
+/-- Precomposing {lean}`H.mappingPathReplacementLift` with {lean}`MappingPathSpace.incl p'` appends
+a constant path to $`\operatorname{evalAt}(H, e')`, so it is homotopic to
+{lean}`HomotopyPullback.lift α p' H`. -/
 private theorem lift_homotopic_mappingPathReplacementLift_comp_incl
     (H : (p.comp α).Homotopy (h.comp p')) :
     (HomotopyPullback.lift α p' H).Homotopic
@@ -210,11 +224,11 @@ private theorem lift_homotopic_mappingPathReplacementLift_comp_incl
         simp [HomotopyPullback.pathMap_apply, mappingPathReplacementLift_val, h1,
           Path.trans_apply] }⟩
 
-/-- **Mapping-path fibre characterization of homotopy-cartesian squares.** A homotopy-commutative
-square `H : (p.comp α).Homotopy (h.comp p')` between spaces in arbitrary universes is
-homotopy-cartesian if and only if, for every `b' : B'`, the induced map
-`H.mappingPathFiberSqMap b' : MappingPathFiber p' b' → MappingPathFiber p (h b')` on mapping-path
-fibres is a weak homotopy equivalence. -/
+/-- *Mapping-path fibre characterization of homotopy-cartesian squares.* A homotopy-commutative
+square {lean}`H : (p.comp α).Homotopy (h.comp p')` between spaces in arbitrary universes is
+homotopy-cartesian if and only if, for every $`b' : B'`, the induced map
+$`\operatorname{mappingPathFiberSqMap}(H, b') : \operatorname{MappingPathFiber}(p', b') \to \operatorname{MappingPathFiber}(p, h(b'))`
+on mapping-path fibres is a weak homotopy equivalence. -/
 theorem isHomotopyCartesian_iff_forall_mappingPathFiber (H : (p.comp α).Homotopy (h.comp p')) :
     H.IsHomotopyCartesian ↔
       ∀ b' : B', (H.mappingPathFiberSqMap b').IsWeakHomotopyEquivalence := by
@@ -242,18 +256,18 @@ theorem isHomotopyCartesian_iff_forall_mappingPathFiber (H : (p.comp α).Homotop
   rw [hconj]
   exact (Homeomorph.isWeakHomotopyEquivalence_comp_comp_iff eX eY _).symm
 
-/-- When the bottom map `h : C(B', B)` of `H : (p.comp α).Homotopy (h.comp p')` is a weak homotopy
-equivalence, the square is homotopy-cartesian if and only if the top map `α : C(E', E)` is a weak
-homotopy equivalence. -/
+/-- When the bottom map $`h : C(B', B)` of {lean}`H : (p.comp α).Homotopy (h.comp p')` is a weak
+homotopy equivalence, the square is homotopy-cartesian if and only if the top map
+$`\alpha : C(E', E)` is a weak homotopy equivalence. -/
 theorem isHomotopyCartesian_iff_top_of_bot (H : (p.comp α).Homotopy (h.comp p'))
     (hh : h.IsWeakHomotopyEquivalence) : H.IsHomotopyCartesian ↔ α.IsWeakHomotopyEquivalence := by
   rw [isHomotopyCartesian_iff,
     ← (HomotopyPullback.isWeakHomotopyEquivalence_fst_of_right p hh).postcomp_iff,
     HomotopyPullback.fst_comp_lift]
 
-/-- When the right vertical map `p : C(E, B)` of `H : (p.comp α).Homotopy (h.comp p')` is a weak
-homotopy equivalence, the square is homotopy-cartesian if and only if the left vertical map
-`p' : C(E', B')` is a weak homotopy equivalence. -/
+/-- When the right vertical map $`p : C(E, B)` of {lean}`H : (p.comp α).Homotopy (h.comp p')` is a
+weak homotopy equivalence, the square is homotopy-cartesian if and only if the left vertical map
+$`p' : C(E', B')` is a weak homotopy equivalence. -/
 theorem isHomotopyCartesian_iff_left_of_right (H : (p.comp α).Homotopy (h.comp p'))
     (hp : p.IsWeakHomotopyEquivalence) : H.IsHomotopyCartesian ↔ p'.IsWeakHomotopyEquivalence := by
   rw [← isHomotopyCartesian_symm_iff]; exact H.symm.isHomotopyCartesian_iff_top_of_bot hp
@@ -282,8 +296,8 @@ variable {E : Type u} {B : Type v} {E' : Type u'} {B' : Type v'}
   [TopologicalSpace E] [TopologicalSpace B] [TopologicalSpace E'] [TopologicalSpace B']
   {α : C(E', E)} {p : C(E, B)} {p' : C(E', B')} {h : C(B', B)}
 
-/-- A strictly commuting square `hcomm : p.comp α = h.comp p'` of continuous maps is
-**homotopy-cartesian** if its constant-path lift `HomotopyPullback.liftStrict hcomm` is a weak
+/-- A strictly commuting square {lean}`hcomm : p.comp α = h.comp p'` of continuous maps is
+*homotopy-cartesian* if its constant-path lift {lean}`HomotopyPullback.liftStrict hcomm` is a weak
 homotopy equivalence. -/
 def IsHomotopyCartesian (hcomm : p.comp α = h.comp p') : Prop :=
   (HomotopyPullback.liftStrict hcomm).IsWeakHomotopyEquivalence
@@ -307,10 +321,10 @@ theorem isHomotopyCartesian_symm_iff (hcomm : p.comp α = h.comp p') :
     IsHomotopyCartesian hcomm.symm ↔ IsHomotopyCartesian hcomm :=
   ⟨IsHomotopyCartesian.symm, IsHomotopyCartesian.symm⟩
 
-/-- **Strict-square mapping-path fibre criterion.** A strictly commuting square
-`hcomm : p.comp α = h.comp p'` is homotopy-cartesian if and only if the induced map
-`MappingPathFiber.map α h hcomm.symm rfl` on mapping-path fibres is a weak homotopy equivalence
-over every `b' : B'`. -/
+/-- *Strict-square mapping-path fibre criterion.* A strictly commuting square
+{lean}`hcomm : p.comp α = h.comp p'` is homotopy-cartesian if and only if the induced map
+{lean}`MappingPathFiber.map α h hcomm.symm rfl` on mapping-path fibres is a weak homotopy
+equivalence over every $`b' : B'`. -/
 theorem isHomotopyCartesian_iff_forall_mappingPathFiber (hcomm : p.comp α = h.comp p') :
     IsHomotopyCartesian hcomm ↔
       ∀ b' : B', (MappingPathFiber.map α h hcomm.symm rfl :
@@ -321,15 +335,15 @@ theorem isHomotopyCartesian_iff_forall_mappingPathFiber (hcomm : p.comp α = h.c
   have hhom := ContinuousMap.Homotopy.mappingPathFiberSqMap_refl_homotopic_map hcomm b'
   exact ⟨fun hf ↦ hf.of_homotopic hhom, fun hf ↦ hf.of_homotopic hhom.symm⟩
 
-/-- For any map `p : C(E, B)`, the square `p ∘ id = id ∘ p` is homotopy-cartesian. -/
+/-- For any map $`p : C(E, B)`, the square $`p \circ id = id \circ p` is homotopy-cartesian. -/
 theorem isHomotopyCartesian_id_horiz (p : C(E, B)) :
     IsHomotopyCartesian (p.comp_id.trans p.id_comp.symm) :=
   (isHomotopyCartesian_iff_homotopy _).mpr <|
     ContinuousMap.Homotopy.isHomotopyCartesian_of_horiz _ .id .id
 
-/-- **Point-inclusion specialization.** Any commuting square from the strict fibre `p ⁻¹' {b}` over
-a one-point space `B'` with `h default = b` is homotopy-cartesian if and only if
-`MappingPathFiber.ofFiber p b` is a weak homotopy equivalence. -/
+/-- *Point-inclusion specialization.* Any commuting square from the strict fibre {lean}`p ⁻¹' {b}`
+over a one-point space {lean}`B'` with {lean}`h default = b` is homotopy-cartesian if and only if
+{lean}`MappingPathFiber.ofFiber p b` is a weak homotopy equivalence. -/
 theorem isHomotopyCartesian_fiber_iff_ofFiber [Unique B']
     {p : C(E, B)} {h : C(B', B)} {b : B} (hb : h default = b) {p' : C(↥(p ⁻¹' {b}), B')}
     (hcomm : p.comp ⟨Subtype.val, continuous_subtypeVal⟩ = h.comp p') :
@@ -348,9 +362,9 @@ namespace IsHurewiczFibration
 variable {A : Type u} {B : Type v} {C : Type u'}
   [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C]
 
-/-- When `p : C(A, B)` is a Hurewicz fibration in any lifting universe, the constant-path
-comparison `HomotopyPullback.ofPullback p g` from the strict pullback `(⇑p).Pullback ⇑g` to
-`HomotopyPullback p g` is a weak homotopy equivalence. -/
+/-- When $`p : C(A, B)` is a Hurewicz fibration in any lifting universe, the constant-path
+comparison {lean}`HomotopyPullback.ofPullback p g` from the strict pullback {lean}`(⇑p).Pullback ⇑g`
+to {lean}`HomotopyPullback p g` is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_ofPullback_left {p : C(A, B)} (hp : IsHurewiczFibration.{v'} p)
     (g : C(C, B)) : (HomotopyPullback.ofPullback p g).IsWeakHomotopyEquivalence := by
   have hp_snd : IsHurewiczFibration.{v'} (ContinuousMap.pullbackSnd ⇑p ⇑g) := by
@@ -383,8 +397,8 @@ theorem isWeakHomotopyEquivalence_ofPullback_left {p : C(A, B)} (hp : IsHurewicz
   exact (Homeomorph.isWeakHomotopyEquivalence_comp_comp_iff eDom eCod _).mp
     (hconj ▸ hp.isWeakHomotopyEquivalence_ofFiber (g c))
 
-/-- When `q : C(C, B)` is a Hurewicz fibration in any lifting universe,
-`HomotopyPullback.ofPullback f q` is a weak homotopy equivalence. -/
+/-- When $`q : C(C, B)` is a Hurewicz fibration in any lifting universe,
+{lean}`HomotopyPullback.ofPullback f q` is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_ofPullback_right (f : C(A, B)) {q : C(C, B)}
     (hq : IsHurewiczFibration.{v'} q) :
     (HomotopyPullback.ofPullback f q).IsWeakHomotopyEquivalence :=
@@ -395,7 +409,7 @@ end IsHurewiczFibration
 
 end TauCeti
 
-/-! ### Homotopy-cartesian squares and Serre fibrations in `TopCat` -/
+/-! ### Homotopy-cartesian squares and Serre fibrations in {name}`TopCat` -/
 
 namespace CategoryTheory.CommSq
 
@@ -403,8 +417,8 @@ open TauCeti TauCeti.TopCat
 
 variable {E B E' B' : TopCat.{u}} {α : E' ⟶ E} {p' : E' ⟶ B'} {p : E ⟶ B} {h : B' ⟶ B}
 
-/-- A commutative square `sq : CommSq α p' p h` in `TopCat` is **homotopy-cartesian** if its
-underlying square `p.hom.comp α.hom = h.hom.comp p'.hom` is homotopy-cartesian. -/
+/-- A commutative square {lean}`sq : CommSq α p' p h` in {name}`TopCat` is *homotopy-cartesian* if
+its underlying square {lean}`p.hom.comp α.hom = h.hom.comp p'.hom` is homotopy-cartesian. -/
 def IsHomotopyCartesian (sq : CommSq α p' p h) : Prop := TauCeti.IsHomotopyCartesian sq.hom_comp_eq
 
 theorem isHomotopyCartesian_iff (sq : CommSq α p' p h) :
@@ -416,10 +430,10 @@ theorem IsHomotopyCartesian.flip {sq : CommSq α p' p h} (hsq : sq.IsHomotopyCar
 theorem isHomotopyCartesian_flip_iff (sq : CommSq α p' p h) :
     sq.flip.IsHomotopyCartesian ↔ sq.IsHomotopyCartesian := TauCeti.isHomotopyCartesian_symm_iff _
 
-/-- **Strict-fibre criterion for squares of Serre fibrations.** When `p` and `p'` are Serre
-fibrations in `TopCat`, a commutative square `sq : CommSq α p' p h` is homotopy-cartesian if and
-only if the induced map `sq.fiberMap b'` on strict fibres is a weak homotopy equivalence for every
-`b' : B'`. -/
+/-- *Strict-fibre criterion for squares of Serre fibrations.* When {lean}`p` and {lean}`p'` are
+Serre fibrations in {name}`TopCat`, a commutative square {lean}`sq : CommSq α p' p h` is
+homotopy-cartesian if and only if the induced map {lean}`sq.fiberMap` at $`b'` on strict fibres is a
+weak homotopy equivalence for every $`b' : B'`. -/
 theorem isHomotopyCartesian_iff_forall_fiberMap (sq : CommSq α p' p h)
     (hp : serreFibrations p) (hp' : serreFibrations p') :
     sq.IsHomotopyCartesian ↔ ∀ b' : B', (sq.fiberMap b').hom.IsWeakHomotopyEquivalence := by
@@ -434,9 +448,9 @@ theorem isHomotopyCartesian_iff_forall_fiberMap (sq : CommSq α p' p h)
   rw [← (isWeakHomotopyEquivalence_ofFiber hp' b').precomp_iff, hsq_of,
     (isWeakHomotopyEquivalence_ofFiber hp (h b')).postcomp_iff]
 
-/-- Relative to any homotopy-cartesian pullback square `hpb : IsPullback β q p h`, a commutative
-square `sq : CommSq α p' p h` in `TopCat` is homotopy-cartesian if and only if the induced cone map
-`hpb.lift α p' sq.w` is a weak homotopy equivalence. -/
+/-- Relative to any homotopy-cartesian pullback square {lean}`hpb : IsPullback β q p h`, a
+commutative square {lean}`sq : CommSq α p' p h` in {name}`TopCat` is homotopy-cartesian if and only
+if the induced cone map {lean}`hpb.lift α p' sq.w` is a weak homotopy equivalence. -/
 theorem isHomotopyCartesian_iff_lift {P : _root_.TopCat.{u}} {β : P ⟶ E} {q : P ⟶ B'}
     (sq : CommSq α p' p h) (hpb : IsPullback β q p h) (hhpb : hpb.toCommSq.IsHomotopyCartesian) :
     sq.IsHomotopyCartesian ↔ (hpb.lift α p' sq.w).hom.IsWeakHomotopyEquivalence := by
@@ -447,9 +461,10 @@ theorem isHomotopyCartesian_iff_lift {P : _root_.TopCat.{u}} {β : P ⟶ E} {q :
   rw [isHomotopyCartesian_iff, TauCeti.isHomotopyCartesian_iff, ← hcomp]
   exact hhpb.postcomp_iff
 
-/-- When the right vertical map `p : E ⟶ B` is a Serre fibration, a commutative square
-`sq : CommSq α p' p h` in `TopCat` is homotopy-cartesian if and only if the induced map into the
-strict pullback `TopCat.pullbackCone h p` is a weak homotopy equivalence. -/
+/-- When the right vertical map $`p : E \longrightarrow B` is a Serre fibration, a commutative
+square {lean}`sq : CommSq α p' p h` in {name}`TopCat` is homotopy-cartesian if and only if the
+induced map into the strict pullback {lean}`TopCat.pullbackCone h p` is a weak homotopy equivalence.
+-/
 theorem isHomotopyCartesian_iff_pullbackLift_of_right (sq : CommSq α p' p h)
     (hp : serreFibrations p) :
     sq.IsHomotopyCartesian ↔
@@ -465,9 +480,9 @@ theorem isHomotopyCartesian_iff_pullbackLift_of_right (sq : CommSq α p' p h)
       ((hc.lift_snd α p' sq.w).trans (by simp)) ((hc.lift_fst α p' sq.w).trans (by simp))
   exact hlift ▸ sq.isHomotopyCartesian_iff_lift hc hcanon
 
-/-- When the bottom map `h : B' ⟶ B` is a Serre fibration, a commutative square
-`sq : CommSq α p' p h` in `TopCat` is homotopy-cartesian if and only if the induced map into the
-strict pullback `TopCat.pullbackCone p h` is a weak homotopy equivalence. -/
+/-- When the bottom map $`h : B' \longrightarrow B` is a Serre fibration, a commutative square
+{lean}`sq : CommSq α p' p h` in {name}`TopCat` is homotopy-cartesian if and only if the induced map
+into the strict pullback {lean}`TopCat.pullbackCone p h` is a weak homotopy equivalence. -/
 theorem isHomotopyCartesian_iff_pullbackLift_of_bot (sq : CommSq α p' p h)
     (hh : serreFibrations h) :
     sq.IsHomotopyCartesian ↔
@@ -484,9 +499,9 @@ open TauCeti TauCeti.TopCat
 
 variable {P E B B' : _root_.TopCat.{u}} {α : P ⟶ E} {p' : P ⟶ B'} {p : E ⟶ B} {h : B' ⟶ B}
 
-/-- **Pullback along a Serre fibration is homotopy-cartesian (right vertical map).** Any
-categorical pullback square `IsPullback α p' p h` in `TopCat` whose right vertical map `p` is a
-Serre fibration is homotopy-cartesian. -/
+/-- *Pullback along a Serre fibration is homotopy-cartesian (right vertical map).* Any categorical
+pullback square {lean}`IsPullback α p' p h` in {name}`TopCat` whose right vertical map {lean}`p` is
+a Serre fibration is homotopy-cartesian. -/
 theorem isHomotopyCartesian_of_right (hpb : IsPullback α p' p h) (hp : serreFibrations p) :
     hpb.toCommSq.IsHomotopyCartesian := by
   have : IsIso ((_root_.TopCat.pullbackConeIsLimit h p).lift
@@ -495,9 +510,9 @@ theorem isHomotopyCartesian_of_right (hpb : IsPullback α p' p h) (hp : serreFib
   exact (hpb.toCommSq.isHomotopyCartesian_iff_pullbackLift_of_right hp).mpr
     ((mem_weakEquivalences_iff _).1 (weakEquivalences.of_isIso _))
 
-/-- **Pullback along a Serre fibration is homotopy-cartesian (bottom map).** Any categorical
-pullback square `IsPullback α p' p h` in `TopCat` whose bottom map `h` is a Serre fibration is
-homotopy-cartesian. -/
+/-- *Pullback along a Serre fibration is homotopy-cartesian (bottom map).* Any categorical pullback
+square {lean}`IsPullback α p' p h` in {name}`TopCat` whose bottom map {lean}`h` is a Serre fibration
+is homotopy-cartesian. -/
 theorem isHomotopyCartesian_of_bot (hpb : IsPullback α p' p h) (hh : serreFibrations h) :
     hpb.toCommSq.IsHomotopyCartesian := (hpb.flip.isHomotopyCartesian_of_right hh).flip
 
@@ -505,10 +520,11 @@ end CategoryTheory.IsPullback
 
 namespace TauCeti.TopCat
 
-/-- **Strict-to-homotopy pullback comparison along a Serre fibration (left leg).** When
-`p : A ⟶ B` is a Serre fibration in `TopCat` and `g : C ⟶ B` is any morphism, the constant-path
-map `HomotopyPullback.ofPullback p.hom g.hom` from `(⇑p.hom).Pullback ⇑g.hom` to
-`HomotopyPullback p.hom g.hom` is a weak homotopy equivalence. -/
+/-- *Strict-to-homotopy pullback comparison along a Serre fibration (left leg).* When
+$`p : A \longrightarrow B` is a Serre fibration in {name}`TopCat` and $`g : C \longrightarrow B` is
+any morphism, the constant-path map {lean}`HomotopyPullback.ofPullback p.hom g.hom` from
+{lean}`(⇑p.hom).Pullback ⇑g.hom` to {lean}`HomotopyPullback p.hom g.hom` is a weak homotopy
+equivalence. -/
 theorem isWeakHomotopyEquivalence_ofPullback_of_left {A B C : _root_.TopCat.{u}}
     {p : A ⟶ B} (hp : serreFibrations p) (g : C ⟶ B) :
     (HomotopyPullback.ofPullback p.hom g.hom).IsWeakHomotopyEquivalence := by
@@ -520,9 +536,9 @@ theorem isWeakHomotopyEquivalence_ofPullback_of_left {A B C : _root_.TopCat.{u}}
   exact hcomp ▸ (hc.isHomotopyCartesian_of_right hp).comp
     (Homeomorph.pullbackComm ⇑p.hom ⇑g.hom).isWeakHomotopyEquivalence
 
-/-- **Strict-to-homotopy pullback comparison along a Serre fibration (right leg).** When
-`q : C ⟶ B` is a Serre fibration in `TopCat` and `f : A ⟶ B` is any morphism,
-`HomotopyPullback.ofPullback f.hom q.hom` is a weak homotopy equivalence. -/
+/-- *Strict-to-homotopy pullback comparison along a Serre fibration (right leg).* When
+$`q : C \longrightarrow B` is a Serre fibration in {name}`TopCat` and $`f : A \longrightarrow B` is
+any morphism, {lean}`HomotopyPullback.ofPullback f.hom q.hom` is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_ofPullback_of_right {A B C : _root_.TopCat.{u}}
     (f : A ⟶ B) {q : C ⟶ B} (hq : serreFibrations q) :
     (HomotopyPullback.ofPullback f.hom q.hom).IsWeakHomotopyEquivalence :=

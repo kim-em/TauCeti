@@ -8,16 +8,21 @@ module
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 public import Mathlib.Analysis.RCLike.ContinuousMap
 public import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps on compactly supported continuous functions
 
-Order and `nnrealPart` lemmas for Mathlib's `CompactlySupportedContinuousMap.toReal`, the map
-`C_c(X, ℝ≥0) → C_c(X, ℝ)`: it sends `0` to `0`, it is an order embedding, and on nonnegative
-functions it is inverse to `CompactlySupportedContinuousMap.nnrealPart`.
+Order and {name (full := CompactlySupportedContinuousMap.nnrealPart)}`nnrealPart` lemmas for
+Mathlib's {name}`CompactlySupportedContinuousMap.toReal`, the map
+$`C_c(X, \mathbb{R}\ge0) \to C_c(X, \mathbb{R})`: it sends $`0` to $`0`, it is an order embedding,
+and on nonnegative functions it is inverse to {name}`CompactlySupportedContinuousMap.nnrealPart`.
 
-`CompactlySupportedContinuousMap.realToRCLike` views a compactly supported real function as a
-compactly supported `𝕜`-valued function, the `C_c` form of `ContinuousMap.realToRCLike`.
+{forward}`CompactlySupportedContinuousMap.realToRCLike` views a compactly supported real function as
+a compactly supported $`\mathbb{k}`-valued function, the $`C_c` form of
+{name}`ContinuousMap.realToRCLike`.
 
 The forgetful map from compactly supported to continuous functions preserves
 addition and constant scalar multiplication whenever those operations are defined.
@@ -25,16 +30,16 @@ addition and constant scalar multiplication whenever those operations are define
 On a linearly ordered domain, a compactly supported continuous function is dominated by a
 constant multiple of the indicator of a closed interval.
 
-A real linear functional on `C_c(X, F)` bounded above by `C` on functions of norm at most one
-supported in a set `K` satisfies `|L f| ≤ C * c` for every nonnegative `c` and every function `f`
-supported in `K` with pointwise norm at most `c`
-(`CompactlySupportedContinuousMap.abs_le_mul_of_forall_le`).
+A real linear functional on $`C_c(X, F)` bounded above by $`C` on functions of norm at most one
+supported in a set $`K` satisfies $`|L(f)| \le C \cdot c` for every nonnegative $`c` and every
+function $`f` supported in $`K` with pointwise norm at most $`c`
+({forward}`CompactlySupportedContinuousMap.abs_le_mul_of_forall_le`).
 
-A compactly supported continuous function on `X` extends by zero along an open embedding
-`e : X → Y` into an `R₁` space to a compactly supported continuous function on `Y`
-(`CompactlySupportedContinuousMap.extendZero`). Every compactly supported continuous function on
-`Y` whose support lies in the range of `e` arises this way
-(`CompactlySupportedContinuousMap.exists_extendZero_eq`), and conversely the support of an
+A compactly supported continuous function on $`X` extends by zero along an open embedding
+$`e : X \to Y` into an $`R_1` space to a compactly supported continuous function on $`Y`
+({forward}`CompactlySupportedContinuousMap.extendZero`). Every compactly supported continuous
+function on $`Y` whose support lies in the range of $`e` arises this way
+({forward}`CompactlySupportedContinuousMap.exists_extendZero_eq`), and conversely the support of an
 extension by zero is the image of the original support. The extension by zero is injective and
 preserves zero, addition and scalar multiplication.
 -/
@@ -63,19 +68,19 @@ theorem toContinuousMap_smul {R Y : Type*} [TopologicalSpace Y]
     (r • f).toContinuousMap = r • f.toContinuousMap :=
   rfl
 
-/-- `toReal` sends the zero function to the zero function. -/
+/-- {name}`toReal` sends the zero function to the zero function. -/
 @[simp]
 lemma toReal_zero : (0 : C_c(X, ℝ≥0)).toReal = 0 := by
   ext x
   simp
 
-/-- `toReal` is an order embedding. -/
+/-- {name}`toReal` is an order embedding. -/
 @[simp]
 lemma toReal_le_toReal_iff {f g : C_c(X, ℝ≥0)} : f.toReal ≤ g.toReal ↔ f ≤ g := by
   simp [le_def]
 
-/-- On a nonnegative function, `toReal` is a left inverse of `nnrealPart`; compare
-`nnrealPart_toReal_eq`. -/
+/-- On a nonnegative function, {name}`toReal` is a left inverse of {name}`nnrealPart`; compare
+{name}`nnrealPart_toReal_eq`. -/
 lemma toReal_nnrealPart_of_nonneg {f : C_c(X, ℝ)} (hf : 0 ≤ f) :
     f.nnrealPart.toReal = f := by
   ext x
@@ -85,7 +90,7 @@ section RCLike
 
 variable (𝕜 : Type*) [RCLike 𝕜]
 
-/-- A compactly supported real function as a compactly supported `𝕜`-valued function. -/
+/-- A compactly supported real function as a compactly supported {lean}`𝕜`-valued function. -/
 def realToRCLike (f : C_c(X, ℝ)) : C_c(X, 𝕜) where
   toContinuousMap := ContinuousMap.realToRCLike 𝕜 f.toContinuousMap
   hasCompactSupport' := f.hasCompactSupport.comp_left (g := ((↑) : ℝ → 𝕜)) RCLike.ofReal_zero
@@ -120,9 +125,9 @@ theorem exists_enorm_le_indicator (f : C_c(X, E)) :
 
 end Order
 
-/-- A one-sided bound of a real linear functional `L` by `C` on functions of norm at most one
-supported in `K` bounds `|L f|` by `C * c` whenever `0 ≤ c` and `f` is supported in `K` with
-pointwise norm at most `c`. -/
+/-- A one-sided bound of a real linear functional {lean}`L` by {lean}`C` on functions of norm at
+most one supported in {lean}`K` bounds {lean}`|L f|` by $`C \cdot c` whenever $`0 \le c` and
+{lean}`f` is supported in {lean}`K` with pointwise norm at most {lean}`c`. -/
 theorem abs_le_mul_of_forall_le {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℝ F]
     {L : C_c(X, F) →ₗ[ℝ] ℝ} {K : Set X} {C : ℝ}
     (hK : ∀ f : C_c(X, F), tsupport f ⊆ K → (∀ x, ‖f x‖ ≤ 1) → L f ≤ C)
@@ -165,7 +170,8 @@ section Zero
 variable [Zero β]
 
 /-- The extension by zero of a compactly supported continuous function along an open embedding
-`e` into an `R₁` space: it agrees with `f` on the range of `e` and vanishes off it. -/
+{lean}`e` into an $`R_1` space: it agrees with {lean}`f` on the range of {lean}`e` and vanishes off
+it. -/
 noncomputable def extendZero (he : IsOpenEmbedding e) (f : C_c(X, β)) : C_c(Y, β) where
   toFun := Function.extend e f 0
   continuous_toFun := continuous_of_tsupport fun y hy ↦ by
@@ -179,12 +185,12 @@ noncomputable def extendZero (he : IsOpenEmbedding e) (f : C_c(X, β)) : C_c(Y, 
   hasCompactSupport' := (f.hasCompactSupport.image he.continuous).closure_of_subset
     (Function.support_extend_zero_subset.trans (image_mono subset_closure))
 
-/-- The extension by zero is `Function.extend e f 0`. -/
+/-- The extension by zero is {lean}`Function.extend e f 0`. -/
 theorem coe_extendZero (he : IsOpenEmbedding e) (f : C_c(X, β)) :
     ⇑(f.extendZero he) = Function.extend e f 0 :=
   (rfl)
 
-/-- The extension by zero agrees with `f` along the embedding. -/
+/-- The extension by zero agrees with {lean}`f` along the embedding. -/
 @[simp]
 theorem extendZero_apply (he : IsOpenEmbedding e) (f : C_c(X, β)) (x : X) :
     f.extendZero he (e x) = f x :=
@@ -196,9 +202,9 @@ theorem extendZero_apply_of_notMem_range (he : IsOpenEmbedding e) (f : C_c(X, β
     (hy : y ∉ range e) : f.extendZero he y = 0 :=
   Function.extend_apply' _ _ _ hy
 
-/-- A compactly supported continuous function whose support lies in the range of an open
-embedding `e` is the extension by zero of a compactly supported continuous function on the domain
-of `e`. -/
+/-- A compactly supported continuous function whose support lies in the range of an open embedding
+{lean}`e` is the extension by zero of a compactly supported continuous function on the domain of
+{lean}`e`. -/
 theorem exists_extendZero_eq (he : IsOpenEmbedding e) (g : C_c(Y, β))
     (hg : tsupport g ⊆ range e) : ∃ f : C_c(X, β), f.extendZero he = g := by
   have hc : HasCompactSupport (g ∘ e) :=
@@ -224,8 +230,8 @@ theorem tsupport_extendZero (he : IsOpenEmbedding e) (f : C_c(X, β)) :
   refine ⟨x, ?_, rfl⟩
   rwa [← (isClosed_tsupport f).closure_eq, he.isInducing.closure_eq_preimage_closure_image]
 
-/-- A compactly supported continuous function on `Y` is an extension by zero along `e` if and
-only if its topological support lies in the range of `e`. -/
+/-- A compactly supported continuous function on {lean}`Y` is an extension by zero along {lean}`e`
+if and only if its topological support lies in the range of {lean}`e`. -/
 theorem exists_extendZero_eq_iff (he : IsOpenEmbedding e) (g : C_c(Y, β)) :
     (∃ f : C_c(X, β), f.extendZero he = g) ↔ tsupport g ⊆ range e := by
   refine ⟨?_, exists_extendZero_eq he g⟩

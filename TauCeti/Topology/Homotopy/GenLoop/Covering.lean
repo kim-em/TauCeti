@@ -8,36 +8,43 @@ module
 public import Mathlib.Topology.Homotopy.Lifting
 public import TauCeti.Topology.Homotopy.GenLoop.Map
 import TauCeti.Topology.Homotopy.Cube.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized loops in a covering space
 
-Let `p : E → X` be a covering map and `e : E`. In dimension at least two, that is, for a
-nontrivial index type `N`, postcomposition with `p` is a homeomorphism
-`Ω^ N E e ≃ₜ Ω^ N X (p e)` of the spaces of generalized loops, with their compact-open topologies
-(`IsCoveringMap.genLoopHomeomorph`). On homotopy classes this is the isomorphism
-`IsCoveringMap.homotopyGroupMulEquiv` of higher homotopy groups; here it holds at the level of
-spaces, so, for instance, the double loop space of a space is contractible as soon as that of a
-covering space is.
+Let $`p : E \to X` be a covering map and $`e : E`. In dimension at least two, that is, for a
+nontrivial index type $`N`, postcomposition with $`p` is a homeomorphism
+$`\Omega^{N}(E, e) \simeq_{t} \Omega^{N}(X, p(e))` of the spaces of generalized loops, with their
+compact-open topologies ({forward}`IsCoveringMap.genLoopHomeomorph`). On homotopy classes this is
+the isomorphism
+{name (scope := "TauCeti.Topology.Homotopy.HomotopyGroup.Covering")}`IsCoveringMap.homotopyGroupMulEquiv`
+of higher homotopy groups; here it holds at the level of spaces, so, for instance, the double loop
+space of a space is contractible as soon as that of a covering space is.
 
-The inverse lifts a generalized loop `γ` in `X`. Shrinking the cube radially onto its corner `0`
-turns `γ` into the homotopy `(t, y) ↦ γ (t • y)`, which starts at the constant map `p e`. Lifting
-this homotopy for all loops at once, with the loop `γ` itself as an extra parameter, gives a lift
-that depends continuously on `γ`. The lift is constant at `e` on the cube boundary, because there
-it takes values in the discrete fibre over `p e` and the boundary is connected; this is where the
-second coordinate supplied by `Nontrivial N` is used. In dimension one the statement fails: a loop
-in the base lifts to a path whose endpoint need not return to `e`.
+The inverse lifts a generalized loop $`\gamma` in $`X`. Shrinking the cube radially onto its corner
+$`0` turns $`\gamma` into the homotopy $`(t, y) \mapsto \gamma (t \cdot y)`, which starts at the
+constant map $`p(e)`. Lifting this homotopy for all loops at once, with the loop $`\gamma` itself as
+an extra parameter, gives a lift that depends continuously on $`\gamma`. The lift is constant at
+$`e` on the cube boundary, because there it takes values in the discrete fibre over $`p(e)` and the
+boundary is connected; this is where the second coordinate supplied by {forward_lean}`Nontrivial N`
+is used. In dimension one the statement fails: a loop in the base lifts to a path whose endpoint
+need not return to $`e`.
 
 ## Main declarations
 
-* `IsCoveringMap.genLoopHomeomorph`: the homeomorphism `Ω^ N E e ≃ₜ Ω^ N X (p e)` for
-  `[Nontrivial N]`, given by postcomposition with `p`.
-* `IsCoveringMap.genLoopHomeomorph_apply`, `IsCoveringMap.apply_genLoopHomeomorph_symm_apply`:
-  the homeomorphism postcomposes with `p`, and its inverse lifts along `p`.
+* {forward}`IsCoveringMap.genLoopHomeomorph`: the homeomorphism
+  $`\Omega^{N}(E, e) \simeq_{t} \Omega^{N}(X, p(e))` for {forward_lean}`[Nontrivial N]`, given by
+  postcomposition with $`p`.
+* {forward}`IsCoveringMap.genLoopHomeomorph_apply`,
+  {forward}`IsCoveringMap.apply_genLoopHomeomorph_symm_apply`: the homeomorphism postcomposes with
+  $`p`, and its inverse lifts along $`p`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.30 (homotopy
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.30 (homotopy
   lifting for covering spaces) and Proposition 4.1.
 -/
 
@@ -51,9 +58,9 @@ namespace IsCoveringMap
 
 variable (hp : IsCoveringMap p) (e : E)
 
-/-- The generalized loops in `X` at `p e`, precomposed with the straight-line contraction of the
-cube onto its corner `0`: the homotopy `(t, (γ, y)) ↦ γ (t • y)`, with the loop `γ` as a
-parameter. -/
+/-- The generalized loops in {lean}`X` at {lean}`p e`, precomposed with the straight-line
+contraction of the cube onto its corner $`0`: the homotopy
+$`(t, (\gamma, y)) \mapsto \gamma (t \cdot y)`, with the loop $`\gamma` as a parameter. -/
 private def genLoopFamily : C(I × (Ω^ N X (p e) × I^N), X) :=
   ⟨fun q => q.2.1 (TauCeti.cubeContraction N (q.1, q.2.2)),
     (continuous_fst.comp continuous_snd).eval (by fun_prop)⟩
@@ -64,13 +71,14 @@ private theorem genLoopFamily_apply (t : I) (q : Ω^ N X (p e) × I^N) :
   rfl
 
 omit [TopologicalSpace E] in
-/-- The family `genLoopFamily` starts at the constant map `p e`. -/
+/-- The family {name}`genLoopFamily` starts at the constant map {lean}`p e`. -/
 private theorem genLoopFamily_zero [Nonempty N] (q : Ω^ N X (p e) × I^N) :
     genLoopFamily e (0, q) = p e := by
   rw [genLoopFamily_apply, ContinuousMap.Homotopy.apply_zero]
   exact GenLoop.boundary q.1 0 TauCeti.zero_mem_cubeBoundary
 
-/-- The lift of `genLoopFamily` along the covering map, starting at the constant map `e`. -/
+/-- The lift of {name}`genLoopFamily` along the covering map, starting at the constant map
+{lean}`e`. -/
 private noncomputable def genLoopFamilyLift [Nonempty N] : C(I × (Ω^ N X (p e) × I^N), E) :=
   hp.liftHomotopy (genLoopFamily e) (.const _ e) (genLoopFamily_zero e)
 
@@ -78,8 +86,8 @@ private theorem apply_genLoopFamilyLift [Nonempty N] (q : I × (Ω^ N X (p e) ×
     p (genLoopFamilyLift hp e q) = genLoopFamily e q :=
   congrFun (hp.liftHomotopy_lifts _ _ _) q
 
-/-- The lifts of all generalized loops at `p e`, as one continuous map into `C(I^N, E)`: the end
-`t = 1` of the lifted homotopy. -/
+/-- The lifts of all generalized loops at {lean}`p e`, as one continuous map into $`C(I^N, E)`: the
+end $`t = 1` of the lifted homotopy. -/
 private noncomputable def genLoopLiftCurry [Nonempty N] : C(Ω^ N X (p e), C(I^N, E)) :=
   ContinuousMap.curry ((genLoopFamilyLift hp e).comp ⟨fun q => (1, q), by fun_prop⟩)
 
@@ -92,8 +100,8 @@ private theorem apply_genLoopLiftCurry [Nonempty N] (γ : Ω^ N X (p e)) (y : I^
   rw [genLoopLiftCurry_apply, apply_genLoopFamilyLift hp e, genLoopFamily_apply,
     ContinuousMap.Homotopy.apply_one, ContinuousMap.id_apply]
 
-/-- The lift of a generalized loop is `e` at the corner `0` of the cube: there the lifted
-homotopy lifts a constant path starting at `e`. -/
+/-- The lift of a generalized loop is {lean}`e` at the corner $`0` of the cube: there the lifted
+homotopy lifts a constant path starting at {lean}`e`. -/
 private theorem genLoopLiftCurry_zero [Nonempty N] (γ : Ω^ N X (p e)) :
     genLoopLiftCurry hp e γ 0 = e := by
   have hconst := hp.const_of_comp (g := fun t : I => genLoopFamilyLift hp e (t, γ, 0))
@@ -102,9 +110,9 @@ private theorem genLoopLiftCurry_zero [Nonempty N] (γ : Ω^ N X (p e)) :
         TauCeti.cubeContraction_apply_zero]) 1 0
   exact hconst.trans (hp.liftHomotopy_zero _ _ (genLoopFamily_zero e) _)
 
-/-- The lift is constant at `e` on the cube boundary: there it takes values in the discrete fibre
-over `p e`, the boundary is connected since `N` has two coordinates, and it contains the corner
-`0`, where the lift is `e`. -/
+/-- The lift is constant at {lean}`e` on the cube boundary: there it takes values in the discrete
+fibre over {lean}`p e`, the boundary is connected since {lean}`N` has two coordinates, and it
+contains the corner $`0`, where the lift is {lean}`e`. -/
 private theorem genLoopLiftCurry_of_mem_boundary [Nontrivial N] (γ : Ω^ N X (p e)) {y : I^N}
     (hy : y ∈ Cube.boundary N) : genLoopLiftCurry hp e γ y = e := by
   have : PreconnectedSpace (Cube.boundary N) := isPreconnected_iff_preconnectedSpace.1
@@ -116,7 +124,7 @@ private theorem genLoopLiftCurry_of_mem_boundary [Nontrivial N] (γ : Ω^ N X (p
     ⟨y, hy⟩ ⟨0, TauCeti.zero_mem_cubeBoundary⟩
   exact hconst.trans (genLoopLiftCurry_zero hp e γ)
 
-/-- The lift of a generalized loop at `p e` to a generalized loop at `e`. -/
+/-- The lift of a generalized loop at {lean}`p e` to a generalized loop at {lean}`e`. -/
 private noncomputable def genLoopLift [Nontrivial N] (γ : Ω^ N X (p e)) : Ω^ N E e :=
   ⟨genLoopLiftCurry hp e γ, fun _ hy => genLoopLiftCurry_of_mem_boundary hp e γ hy⟩
 
@@ -131,10 +139,11 @@ private theorem apply_genLoopLift [Nontrivial N] (γ : Ω^ N X (p e)) (y : I^N) 
     p (genLoopLift hp e γ y) = γ y := by
   rw [genLoopLift_apply, apply_genLoopLiftCurry hp e]
 
-/-- **Postcomposition with a covering map is a homeomorphism of spaces of generalized loops** in
-dimension at least two: for a covering map `p : E → X` and a nontrivial index type `N`,
-`γ ↦ p ∘ γ` is a homeomorphism `Ω^ N E e ≃ₜ Ω^ N X (p e)` for the compact-open topologies. Its
-inverse lifts a generalized loop in `X` to the unique lift starting at `e`. -/
+/-- *Postcomposition with a covering map is a homeomorphism of spaces of generalized loops* in
+dimension at least two: for a covering map $`p : E \to X` and a nontrivial index type {lean}`N`,
+$`\gamma \mapsto p \circ \gamma` is a homeomorphism {lean}`Ω^ N E e ≃ₜ Ω^ N X (p e)` for the
+compact-open topologies. Its inverse lifts a generalized loop in {lean}`X` to the unique lift
+starting at {lean}`e`. -/
 noncomputable def genLoopHomeomorph [Nontrivial N] : Ω^ N E e ≃ₜ Ω^ N X (p e) where
   toFun := GenLoop.map ⟨p, hp.continuous⟩ rfl
   invFun := genLoopLift hp e
@@ -151,14 +160,14 @@ noncomputable def genLoopHomeomorph [Nontrivial N] : Ω^ N E e ≃ₜ Ω^ N X (p
   continuous_toFun := GenLoop.continuous_map _ _
   continuous_invFun := continuous_genLoopLift hp e
 
-/-- The homeomorphism `IsCoveringMap.genLoopHomeomorph` postcomposes with the covering map. -/
+/-- The homeomorphism {name}`IsCoveringMap.genLoopHomeomorph` postcomposes with the covering map. -/
 @[simp]
 theorem genLoopHomeomorph_apply [Nontrivial N] (F : Ω^ N E e) (y : I^N) :
     hp.genLoopHomeomorph e F y = p (F y) :=
   GenLoop.map_apply _ _ F y
 
-/-- The inverse of `IsCoveringMap.genLoopHomeomorph` lifts a generalized loop along the covering
-map. -/
+/-- The inverse of {name}`IsCoveringMap.genLoopHomeomorph` lifts a generalized loop along the
+covering map. -/
 theorem apply_genLoopHomeomorph_symm_apply [Nontrivial N] (γ : Ω^ N X (p e)) (y : I^N) :
     p ((hp.genLoopHomeomorph e).symm γ y) = γ y :=
   apply_genLoopLift hp e γ y

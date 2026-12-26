@@ -11,6 +11,8 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 import TauCeti.Topology.ContinuousOn.Extension
 import TauCeti.Topology.Metrizable.WeightedCoordinates
 
+set_option doc.verso true
+
 /-!
 # Metrizability of Milnor's universal bundle
 

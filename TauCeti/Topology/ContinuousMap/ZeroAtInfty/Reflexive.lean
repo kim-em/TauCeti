@@ -12,35 +12,40 @@ public import TauCeti.Analysis.Normed.Module.Bases.Reflexive
 public import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basis
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `c₀` is not reflexive
+# $`c_0` is not reflexive
 
-Over real or complex scalars, on an infinite discrete index type `ι`, the space `C₀(ι, 𝕜)` of
-families vanishing at infinity is not reflexive. Through the duality `C₀(ι, 𝕜)* = ℓ¹`, summing the
-coordinates of a functional is a continuous functional on the dual. It takes the value `1` on
-every coordinate evaluation, so it is not evaluation at an element of `C₀(ι, 𝕜)`.
+Over real or complex scalars, on an infinite discrete index type $`\iota`, the space
+$`C_0(\iota, \mathbb{k})` of families vanishing at infinity is not reflexive. Through the duality
+$`C_0(\iota, \mathbb{k})^* = \mathcal{l}^1`, summing the coordinates of a functional is a continuous
+functional on the dual. It takes the value $`1` on every coordinate evaluation, so it is not
+evaluation at an element of $`C_0(\iota, \mathbb{k})`.
 
 The unit coordinate vectors tend to zero weakly, but not in norm, along the cofinite filter: every
-functional on `C₀(ι, 𝕜)` has summable coordinate values, while every coordinate vector has norm
-`1`. For `ι = ℕ` the coordinate basis is shrinking, since its coordinate functionals correspond to
-the unit vectors of `ℓ¹`. By James's basis criterion it is therefore not boundedly complete.
+functional on $`C_0(\iota, \mathbb{k})` has summable coordinate values, while every coordinate
+vector has norm $`1`. For $`\iota = \mathbb{N}` the coordinate basis is shrinking, since its
+coordinate functionals correspond to the unit vectors of $`\mathcal{l}^1`. By James's basis
+criterion it is therefore not boundedly complete.
 
 ## Main results
 
-* `ZeroAtInftyContinuousMap.not_surjective_inclusionInDoubleDual`: `c₀` is not reflexive.
-* `ZeroAtInftyContinuousMap.tendsto_toWeakSpace_single_one_cofinite`: the unit coordinate vectors
-  are weakly null.
-* `ZeroAtInftyContinuousMap.not_tendsto_single_cofinite` (in `ZeroAtInfty.Discrete`): they are
-  not norm null.
-* `ZeroAtInftyContinuousMap.isShrinking_toSchauderBasis_unconditionalBasis` and
-  `ZeroAtInftyContinuousMap.not_isBoundedlyComplete_toSchauderBasis_unconditionalBasis`: the
-  coordinate basis of `c₀` is shrinking but not boundedly complete.
+* {forward}`ZeroAtInftyContinuousMap.not_surjective_inclusionInDoubleDual`: $`c_0` is not reflexive.
+* {forward}`ZeroAtInftyContinuousMap.tendsto_toWeakSpace_single_one_cofinite`: the unit coordinate
+  vectors are weakly null.
+* {name}`ZeroAtInftyContinuousMap.not_tendsto_single_cofinite` (in
+  {module}`TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete`): they are not norm null.
+* {forward}`ZeroAtInftyContinuousMap.isShrinking_toSchauderBasis_unconditionalBasis` and
+  {forward}`ZeroAtInftyContinuousMap.not_isBoundedlyComplete_toSchauderBasis_unconditionalBasis`:
+  the coordinate basis of $`c_0` is shrinking but not boundedly complete.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapters 1 and 3.
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §4.4.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapters 1 and 3.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §4.4.
 -/
 
 public section
@@ -56,7 +61,8 @@ variable {𝕜 ι : Type*} [TopologicalSpace ι] [DiscreteTopology ι]
 
 variable [RCLike 𝕜]
 
-/-- The unit coordinate vectors of `C₀(ι, 𝕜)` tend weakly to zero along the cofinite filter. -/
+/-- The unit coordinate vectors of $`C_0(\iota, \mathbb{k})` tend weakly to zero along the cofinite
+filter. -/
 theorem tendsto_toWeakSpace_single_one_cofinite [DecidableEq ι] :
     Tendsto (fun i : ι ↦ toWeakSpace 𝕜 C₀(ι, 𝕜) (single i 1)) cofinite
       (𝓝 (toWeakSpace 𝕜 C₀(ι, 𝕜) 0)) := by
@@ -64,7 +70,7 @@ theorem tendsto_toWeakSpace_single_one_cofinite [DecidableEq ι] :
   simpa [← dualEquiv_symm_apply] using
     (lp.memℓp ((dualEquiv 𝕜 ι).symm Λ)).summable_of_one.tendsto_cofinite_zero
 
-/-- On an infinite discrete index type, `C₀(ι, 𝕜)` is not reflexive. -/
+/-- On an infinite discrete index type, $`C_0(\iota, \mathbb{k})` is not reflexive. -/
 theorem not_surjective_inclusionInDoubleDual [Infinite ι] :
     ¬ Surjective (inclusionInDoubleDual 𝕜 C₀(ι, 𝕜)) := by
   classical
@@ -80,7 +86,7 @@ theorem not_surjective_inclusionInDoubleDual [Infinite ι] :
   rw [(funext hone : ⇑f = fun _ ↦ 1)] at hlim
   exact one_ne_zero (tendsto_const_nhds_iff.1 hlim)
 
-/-- The coordinate basis of `c₀` is shrinking: the coordinate evaluations span a dense subspace
+/-- The coordinate basis of $`c_0` is shrinking: the coordinate evaluations span a dense subspace
 of the dual. -/
 theorem isShrinking_toSchauderBasis_unconditionalBasis :
     (unconditionalBasis (ι := ℕ) (𝕜 := 𝕜)).toSchauderBasis.IsShrinking := by
@@ -96,7 +102,7 @@ theorem isShrinking_toSchauderBasis_unconditionalBasis :
     (GeneralSchauderBasis.dense_span _)).mono
     (Submodule.image_span_subset_span (dualEquiv 𝕜 ℕ).toLinearEquiv.toLinearMap _)
 
-/-- The coordinate basis of `c₀` is not boundedly complete. -/
+/-- The coordinate basis of $`c_0` is not boundedly complete. -/
 theorem not_isBoundedlyComplete_toSchauderBasis_unconditionalBasis :
     ¬ (unconditionalBasis (ι := ℕ) (𝕜 := 𝕜)).toSchauderBasis.IsBoundedlyComplete := fun h ↦
   -- A shrinking and boundedly complete basis would make `c₀` reflexive.

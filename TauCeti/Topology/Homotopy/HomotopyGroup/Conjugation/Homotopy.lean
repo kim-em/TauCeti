@@ -8,40 +8,45 @@ module
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Conjugation.Basic
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating loops along a homotopy of paths
 
-Conjugation by a path `p` from `x` to `y` moves a loop `ℓ` at `x` to the loop
-`p.conjLoop ℓ = p⁻¹ ⬝ (ℓ ⬝ p)` at `y` (`Path.conjLoop`). This file compares conjugation by two
-homotopic paths. A homotopy `H` relative to the end points from `p` to `p'` conjugates by the path
-`H.eval s` at time `s`, which is a homotopy `Path.Homotopy.conjLoop H` from `p.conjLoop` to
-`p'.conjLoop` as maps `Ω X x → Ω X y`. Its trace at a loop `ℓ` is a path of loops at `y` from
-`p.conjLoop ℓ` to `p'.conjLoop ℓ`.
+Conjugation by a path $`p` from $`x` to $`y` moves a loop $`\mathcal{l}` at $`x` to the loop
+$`\operatorname{conjLoop}_p(\ell) = p^{-1} \cdot (\ell \cdot p)` at $`y` ({name}`Path.conjLoop`).
+This file compares conjugation by two homotopic paths. A homotopy $`H` relative to the end points
+from $`p` to $`p'` conjugates by the path $`H(s, \cdot)` at time $`s`, which is a homotopy
+{forward}`Path.Homotopy.conjLoop` applied to $`H` from {name}`Path.conjLoop` of $`p` to
+{name}`Path.conjLoop` of $`p'` as maps $`\Omega X x \to \Omega X y`. Its trace at a loop
+$`\mathcal{l}` is a path of loops at $`y` from $`\operatorname{conjLoop}_p(\ell)` to
+$`\operatorname{conjLoop}_{p'}(\ell)`.
 
-At the constant loop, conjugation by `p` is contracted to the constant loop at `y` along
-`Path.conjLoopContraction p`. The contractions for `p` and `p'` differ exactly by the trace of
-`H.conjLoop` at the constant loop: in the fundamental groupoid of `Ω X y`, that trace followed by
-the contraction for `p'` is the contraction for `p`
-(`Path.Homotopy.mk_evalAt_conjLoop_comp_mk_conjLoopContraction`). Together with the naturality of
-the traces of a homotopy, this computes how transport of discs along a path, conjugation followed
-by the contraction, changes when the path moves within its homotopy class, which is how the cap
-classes of orbits glued along the seams of a pair of pants are seen not to depend on the seams
-within their homotopy classes.
+At the constant loop, conjugation by $`p` is contracted to the constant loop at $`y` along
+{name}`Path.conjLoopContraction` for $`p`. The contractions for $`p` and $`p'` differ exactly by the
+trace of $`\operatorname{conjLoop}(H)` at the constant loop: in the fundamental groupoid of
+$`\Omega X y`, that trace followed by the contraction for $`p'` is the contraction for $`p`
+({forward}`Path.Homotopy.mk_evalAt_conjLoop_comp_mk_conjLoopContraction`). Together with the
+naturality of the traces of a homotopy, this computes how transport of discs along a path,
+conjugation followed by the contraction, changes when the path moves within its homotopy class,
+which is how the cap classes of orbits glued along the seams of a pair of pants are seen not to
+depend on the seams within their homotopy classes.
 
 ## Main definitions
 
-* `Path.Homotopy.conjLoop`: conjugation along a homotopy of paths, a homotopy between the two
-  conjugation maps of loops.
+* {forward}`Path.Homotopy.conjLoop`: conjugation along a homotopy of paths, a homotopy between the
+  two conjugation maps of loops.
 
 ## Main results
 
-* `Path.Homotopy.mk_evalAt_conjLoop_comp_mk_conjLoopContraction`: the trace at the constant loop
-  compares the contractions of the conjugated constant loops.
+* {forward}`Path.Homotopy.mk_evalAt_conjLoop_comp_mk_conjLoopContraction`: the trace at the constant
+  loop compares the contractions of the conjugated constant loops.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.1, on the action of paths on higher homotopy groups,
+* A. Hatcher, _Algebraic Topology_, Section 4.1, on the action of paths on higher homotopy groups,
   which only depends on the homotopy class of the path.
 -/
 
@@ -58,9 +63,9 @@ variable {X : Type*} [TopologicalSpace X] {x y : X} {p p' : Path x y}
 
 namespace Homotopy
 
-/-- **Conjugation along a homotopy of paths.** A homotopy `H` relative to the end points from `p`
-to `p'` gives a homotopy from conjugation of loops by `p` to conjugation by `p'`, which at time
-`s` conjugates by the path `H.eval s`. -/
+/-- *Conjugation along a homotopy of paths.* A homotopy {lean}`H` relative to the end points from
+{lean}`p` to {lean}`p'` gives a homotopy from conjugation of loops by {lean}`p` to conjugation by
+{lean}`p'`, which at time $`s` conjugates by the path {name}`Path.Homotopy.eval` of $`H` at $`s`. -/
 def conjLoop (H : Path.Homotopy p p') : p.conjLoop.Homotopy p'.conjLoop where
   toFun z := (H.eval z.1).conjLoop z.2
   continuous_toFun := continuous_uncurry_iff.1 <| conjLoop_continuous_family
@@ -85,10 +90,10 @@ theorem conjLoop_refl (p : Path x y) :
   ext ⟨s, ℓ⟩ t
   simp [h]
 
-/-- **The contractions of homotopic conjugations.** For a homotopy `H` relative to the end points
-from `p` to `p'`, the trace at the constant loop of conjugation along `H` followed by the
-contraction `Path.conjLoopContraction p'` is the contraction `Path.conjLoopContraction p`, in the
-fundamental groupoid of `Ω X y`. -/
+/-- *The contractions of homotopic conjugations.* For a homotopy {lean}`H` relative to the end
+points from {lean}`p` to {lean}`p'`, the trace at the constant loop of conjugation along {lean}`H`
+followed by the contraction {lean}`Path.conjLoopContraction p'` is the contraction
+{lean}`Path.conjLoopContraction p`, in the fundamental groupoid of {lean}`Ω X y`. -/
 @[reassoc (attr := simp)]
 theorem mk_evalAt_conjLoop_comp_mk_conjLoopContraction (H : Path.Homotopy p p') :
     FundamentalGroupoid.fromPath (Homotopic.Quotient.mk (H.conjLoop.evalAt (Path.refl x))) ≫

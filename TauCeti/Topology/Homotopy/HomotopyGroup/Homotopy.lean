@@ -8,18 +8,21 @@ module
 public import TauCeti.Topology.Homotopy.GenLoop.Homotopic
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy of generalized loops
 
-Mathlib defines `GenLoop.Homotopic`, homotopy of generalized loops relative to the cube
-boundary, and separately topologises `Ω^ N X x` with the compact-open topology, but does not
-relate the two. This file proves that they agree: two generalized loops are homotopic relative
-to the cube boundary exactly when they are joined by a path in `Ω^ N X x`. Currying a homotopy
-`I × I^N → X` gives the path, and uncurrying a path gives the homotopy; the boundary condition
-is automatic in both directions, because every generalized loop is constant at `x` on the cube
-boundary. In the one-dimensional case this is transported across Mathlib's bijection
-`genLoopEquivOfUnique` between one-dimensional generalized loops and paths, where homotopy
+Mathlib defines {name}`GenLoop.Homotopic`, homotopy of generalized loops relative to the cube
+boundary, and separately topologises $`\Omega^N X x` with the compact-open topology, but does not
+relate the two. This file proves that they agree: two generalized loops are homotopic relative to
+the cube boundary exactly when they are joined by a path in $`\Omega^N X x`. Currying a homotopy
+$`I \times I^N \to X` gives the path, and uncurrying a path gives the homotopy; the boundary
+condition is automatic in both directions, because every generalized loop is constant at $`x` on the
+cube boundary. In the one-dimensional case this is transported across Mathlib's bijection
+{name}`genLoopEquivOfUnique` between one-dimensional generalized loops and paths, where homotopy
 relative to the cube boundary becomes homotopy of paths.
 
 The file also treats homotopies in the base space: a homotopy between based maps must remain
@@ -30,16 +33,16 @@ homomorphisms in positive dimensions.
 
 ## Main declarations
 
-* `GenLoop.homotopic_iff_joined`: **homotopy relative to the cube boundary is path
-  connectedness in `Ω^ N X x`.**
-* `GenLoop.homotopic_genLoopEquivOfUnique_iff`: for a singleton index type, homotopy relative
-  to the cube boundary is homotopy of the corresponding paths.
-* `HomotopyGroup.map_eq_of_homotopicRel`: pointed-homotopic maps induce the same map on
+* {name}`GenLoop.homotopic_iff_joined`: *homotopy relative to the cube boundary is path
+  connectedness in $`\Omega^N X x`.*
+* {forward}`GenLoop.homotopic_genLoopEquivOfUnique_iff`: for a singleton index type, homotopy
+  relative to the cube boundary is homotopy of the corresponding paths.
+* {forward}`HomotopyGroup.map_eq_of_homotopicRel`: pointed-homotopic maps induce the same map on
   homotopy groups.
-* `FundamentalGroup.mapOfEq_eq_of_homotopicRel`: pointed-homotopic maps induce the same
+* {forward}`FundamentalGroup.mapOfEq_eq_of_homotopicRel`: pointed-homotopic maps induce the same
   homomorphism of fundamental groups.
-* `FundamentalGroup.mapOfEq_apply_eq_self_of_homotopicRel`: a self-map pointed-homotopic to the
-  identity induces the identity of the fundamental group.
+* {forward}`FundamentalGroup.mapOfEq_apply_eq_self_of_homotopicRel`: a self-map pointed-homotopic to
+  the identity induces the identity of the fundamental group.
 -/
 
 public section
@@ -52,10 +55,11 @@ namespace GenLoop
 variable {N X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {x : X} {y : Y}
 
-/-- Homotopy of one-dimensional generalized loops relative to the cube boundary is homotopy of
-the paths they correspond to under Mathlib's bijection `genLoopEquivOfUnique`. Both sides say
-that the two classes agree in a quotient, and `homotopyGroupEquivFundamentalGroupOfUnique`
-identifies `HomotopyGroup N X x` with `FundamentalGroup X x` by exactly this bijection. -/
+/-- Homotopy of one-dimensional generalized loops relative to the cube boundary is homotopy of the
+paths they correspond to under Mathlib's bijection {name}`genLoopEquivOfUnique`. Both sides say that
+the two classes agree in a quotient, and {name}`homotopyGroupEquivFundamentalGroupOfUnique`
+identifies {lean}`HomotopyGroup N X x` with {lean}`FundamentalGroup X x` by exactly this bijection.
+-/
 theorem homotopic_genLoopEquivOfUnique_iff [Unique N] {p q : Ω^ N X x} :
     (genLoopEquivOfUnique N p).Homotopic (genLoopEquivOfUnique N q) ↔
       _root_.GenLoop.Homotopic p q :=

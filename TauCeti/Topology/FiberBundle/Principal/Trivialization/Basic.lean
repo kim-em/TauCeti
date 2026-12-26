@@ -11,6 +11,8 @@ public import TauCeti.Topology.FiberBundle.Trivialization
 public import TauCeti.Topology.VectorBundle.Trivialization
 public import Mathlib.Topology.ContinuousMap.Algebra
 
+set_option doc.verso true
+
 /-!
 # Global trivializations of principal bundles
 
@@ -20,15 +22,15 @@ each fibre, and the division map supplies the group coordinate. With a reference
 all others are uniquely obtained by left multiplication by a continuous group-valued map.
 The multiplication is on the left even though the principal action is on the right.
 
-Global trivializations bundle native `Bundle.Trivialization` data with equivariance and a full
+Global trivializations bundle native {name}`Bundle.Trivialization` data with equivariance and a full
 base set; fibre equivalences and the total-space homeomorphism are derived from that data.
 The correspondence retains actual trivializations and sections, not their homotopy classes, and
 requires neither a connected structure group nor separation assumptions on the base.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, third edition, Chapter 4, §§2–3.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry I*, Chapter I, §5.
+* D. Husemoller, _Fibre Bundles_, third edition, Chapter 4, §§2–3.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry I_, Chapter I, §5.
 -/
 
 public section
@@ -267,7 +269,7 @@ section Gauge
 
 variable [IsTopologicalGroup G]
 
-/-- Change the coordinates by left multiplication by a continuous gauge `a`. -/
+/-- Change the coordinates by left multiplication by a continuous gauge {lean}`a`. -/
 def gauge (a : C(B, G)) : GlobalTrivialization G P :=
   ofEquiv (fun b ↦ (τ.equivAt b).trans (Equiv.mulLeft (a b)))
     (τ.continuous_toFun.fst.prodMk
@@ -289,7 +291,7 @@ theorem equivAt_gauge_symm_apply (a : C(B, G)) (b : B) (g : G) :
   apply ((τ.gauge a).equivAt b).injective
   simp
 
-/-- Changing coordinates by `a` moves the selected section by the inverse right action. -/
+/-- Changing coordinates by {lean}`a` moves the selected section by the inverse right action. -/
 @[simp]
 theorem sectionValue_gauge (a : C(B, G)) (b : B) :
     (τ.gauge a).sectionValue b = op ((a b)⁻¹) • τ.sectionValue b := by
@@ -301,14 +303,14 @@ theorem gauge_one : τ.gauge 1 = τ := by
   ext b p
   simp
 
-/-- Applying `a` and then `c` is the single gauge change by `c * a`;
+/-- Applying {lean}`a` and then {lean}`c` is the single gauge change by $`c \cdot a`;
 later gauges multiply on the left. -/
 @[simp]
 theorem gauge_gauge (a c : C(B, G)) : (τ.gauge a).gauge c = τ.gauge (c * a) := by
   ext b p
   simp [mul_assoc]
 
-/-- The transition gauge from `τ` to `υ`, evaluated on the section of `τ`. -/
+/-- The transition gauge from {lean}`τ` to {lean}`υ`, evaluated on the section of {lean}`τ`. -/
 def transition : C(B, G) :=
   ⟨fun b ↦ υ.equivAt b (τ.sectionValue b),
     (υ.continuous_toFun.comp τ.continuous_sectionValue).snd⟩
@@ -358,7 +360,8 @@ theorem gaugeEquiv_apply (a : C(B, G)) : τ.gaugeEquiv a = τ.gauge a :=
 theorem gaugeEquiv_symm_apply : τ.gaugeEquiv.symm υ = τ.transition υ :=
   (rfl)
 
-/-- Changing reference from `τ` through `υ` composes the transition gauges on the left. -/
+/-- Changing reference from {lean}`τ` through {lean}`υ` composes the transition gauges on the left.
+-/
 @[simp]
 theorem transition_mul_transition (ρ : GlobalTrivialization G P) :
     υ.transition ρ * τ.transition υ = τ.transition ρ := by
@@ -447,7 +450,7 @@ theorem pullback_gauge (a : C(B, G)) :
 end Pullback
 
 /-- A global trivialization is an equivalence of principal bundles with the product bundle: over
-`b` it is the group coordinate `τ.equivAt b`. -/
+$`b` it is the group coordinate {lean}`τ.equivAt` at $`b`. -/
 def toPrincipalEquiv : PrincipalBundle.Equiv G P (Bundle.Trivial B G) where
   toEquiv := τ.equivAt
   continuous_toFun := (Bundle.Trivial.homeomorphProd B G).symm.continuous.comp τ.continuous_toFun

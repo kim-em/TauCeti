@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.FiberBundle.Principal.Trivialization.Basic
 public import Mathlib.Topology.Homotopy.Basic
 
+set_option doc.verso true
+
 /-!
 # Homotopies of principal-bundle trivializations
 
@@ -24,8 +26,8 @@ trivializations in clutching constructions.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, third edition, Chapter 4, §§2–3.
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.2 (homotopies of clutching data).
+* D. Husemoller, _Fibre Bundles_, third edition, Chapter 4, §§2–3.
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.2 (homotopies of clutching data).
 -/
 
 public section
@@ -69,7 +71,7 @@ theorem ext {H H' : Homotopy τ υ} (h : ∀ t, H.toFun t = H'.toFun t) : H = H'
 
 variable [IsTopologicalGroup G] (ρ : GlobalTrivialization G P)
 
-/-- Read a homotopy of trivializations as the homotopy of its transition gauges from `ρ`. -/
+/-- Read a homotopy of trivializations as the homotopy of its transition gauges from {lean}`ρ`. -/
 def toGaugeHomotopy (H : Homotopy τ υ) :
     ContinuousMap.Homotopy (ρ.transition τ) (ρ.transition υ) where
   toFun x := (H.toFun x.1).equivAt x.2 (ρ.sectionValue x.2)
@@ -113,14 +115,14 @@ def ofGaugeHomotopy
       ((F.continuous.comp (continuous_fst.prodMk continuous_snd.fst)).inv.mul
         continuous_snd.snd))
 
-/-- The trivialization at time `t` is the gauge change specified by that time slice. -/
+/-- The trivialization at time {lean}`t` is the gauge change specified by that time slice. -/
 theorem ofGaugeHomotopy_toFun
     (F : ContinuousMap.Homotopy (ρ.transition τ) (ρ.transition υ)) (t : I) :
     (ofGaugeHomotopy ρ F).toFun t = ρ.gauge
       ⟨fun b ↦ F (t, b), F.continuous.comp (continuous_const.prodMk continuous_id)⟩ :=
   (rfl)
 
-/-- The coordinates at time `t` multiply the reference coordinates on the left. -/
+/-- The coordinates at time {lean}`t` multiply the reference coordinates on the left. -/
 @[simp]
 theorem equivAt_ofGaugeHomotopy
     (F : ContinuousMap.Homotopy (ρ.transition τ) (ρ.transition υ)) (t : I) (b : B) (p : P b) :
@@ -156,8 +158,8 @@ end Homotopy
 
 variable [IsTopologicalGroup G]
 
-/-- A homotopy of trivializations fixed over `S`: every fibre coordinate over `S` agrees with
-the initial trivialization throughout the homotopy. -/
+/-- A homotopy of trivializations fixed over {lean}`S`: every fibre coordinate over {lean}`S` agrees
+with the initial trivialization throughout the homotopy. -/
 abbrev HomotopyRel (τ υ : GlobalTrivialization G P) (S : Set B) :=
   {H : Homotopy τ υ // ∀ t b, b ∈ S → ∀ p : P b,
     (H.toFun t).equivAt b p = τ.equivAt b p}

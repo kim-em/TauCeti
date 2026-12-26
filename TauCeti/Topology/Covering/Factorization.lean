@@ -8,35 +8,37 @@ module
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Covering.Basic
 import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A map of covering spaces with locally connected target is a covering map
 
-Let `p : E → X` and `q : F → X` be covering maps and let `g : E → F` be a continuous map over
-`X`, that is, `q ∘ g = p`. This file proves that `g` is itself a covering map as soon as `F` is
-locally connected.
+Let $`p : E \to X` and $`q : F \to X` be covering maps and let $`g : E \to F` be a continuous map
+over $`X`, that is, $`q \circ g = p`. This file proves that $`g` is itself a covering map as soon as
+$`F` is locally connected.
 
-The proof is the standard sheet comparison. Around a point `f₀` of `F`, choose a connected open
-neighbourhood in `F` whose image `V` lies inside the intersection of evenly covered
-neighbourhoods for `p` and `q`, and trivialize both projections over `V`. A sheet of `p` over `V`
-is the image of `V` under
-`v ↦ tp.symm (v, i)`, so it is connected, and the sheet index of its image under `g` is a
-continuous map from `V` to a discrete space, hence constant. So `g` carries each sheet of `p`
-over `V` onto a single sheet of `q`, and injectively, because `p = q ∘ g` is injective on it.
-The sheet `W` of `q` through `f₀` is therefore evenly covered by `g`, with fibre the set of
-sheets of `p` that land in `W`.
+The proof is the standard sheet comparison. Around a point $`f_0` of $`F`, choose a connected open
+neighbourhood in $`F` whose image $`V` lies inside the intersection of evenly covered neighbourhoods
+for $`p` and $`q`, and trivialize both projections over $`V`. A sheet of $`p` over $`V` is the image
+of $`V` under $`v \mapsto \operatorname{tp}^{-1}(v, i)`, so it is connected, and the sheet index of
+its image under $`g` is a continuous map from $`V` to a discrete space, hence constant. So $`g`
+carries each sheet of $`p` over $`V` onto a single sheet of $`q`, and injectively, because
+$`p = q \circ g` is injective on it. The sheet $`W` of $`q` through $`f_0` is therefore evenly
+covered by $`g`, with fibre the set of sheets of $`p` that land in $`W`.
 
-Local connectedness of `F` produces the connected neighbourhood whose open, connected image is
-`V`. It is used exactly once, to make the sheet index locally constant.
+Local connectedness of $`F` produces the connected neighbourhood whose open, connected image is
+$`V`. It is used exactly once, to make the sheet index locally constant.
 
-Neither total space is assumed connected and `g` is not assumed surjective. That is consistent
-because `IsCoveringMap` allows empty fibres: over a sheet of `q` missed by `g` the fibre of `g`
-is empty.
+Neither total space is assumed connected and $`g` is not assumed surjective. That is consistent
+because {name}`IsCoveringMap` allows empty fibres: over a sheet of $`q` missed by $`g` the fibre of
+$`g` is empty.
 
 ## Main declarations
 
-* `IsCoveringMap.of_comp_eq`: **a continuous map between covering spaces, with locally connected
-  target and commuting with the projections, is a covering map.**
+* {forward}`IsCoveringMap.of_comp_eq`: *a continuous map between covering spaces, with locally
+  connected target and commuting with the projections, is a covering map.*
 -/
 
 public section
@@ -48,11 +50,12 @@ open Bundle Set Topology
 variable {E F X : Type*} [TopologicalSpace E] [TopologicalSpace F] [TopologicalSpace X]
   {p : E → X} {q : F → X} {g : E → F}
 
-/-- The evenly covered neighbourhood of `f₀` for a map `g` over `X` between two trivialized
-projections, cut out by a connected open set `V` of the base lying inside both base sets.
+/-- The evenly covered neighbourhood of {lean}`f₀` for a map {lean}`g` over {lean}`X` between two
+trivialized projections, cut out by a connected open set {lean}`V` of the base lying inside both
+base sets.
 
-The neighbourhood is the sheet of `q` over `V` through `f₀`, and the fibre over it is the set of
-sheet indices of `p` that `g` sends into that sheet. -/
+The neighbourhood is the sheet of {lean}`q` over {lean}`V` through {lean}`f₀`, and the fibre over it
+is the set of sheet indices of {lean}`p` that {lean}`g` sends into that sheet. -/
 private theorem isEvenlyCovered_of_trivialization (hq : Continuous q) (hg : Continuous g)
     (hqg : ∀ e, q (g e) = p e) {I J : Type*} [TopologicalSpace I] [DiscreteTopology I]
     [TopologicalSpace J] [DiscreteTopology J] (tp : Trivialization I p) (tq : Trivialization J q)
@@ -100,12 +103,12 @@ private theorem isEvenlyCovered_of_trivialization (hq : Continuous q) (hg : Cont
         · exact tp.mem_target.mpr (hVsub wi.1.property.1).1 },
     fun _ => rfl⟩
 
-/-- **A map of covering spaces with locally connected target is a covering map.** If `p : E → X`
-and `q : F → X` are covering maps and `g : E → F` is continuous with `q ∘ g = p`, then `g` is a
-covering map provided `F` is locally connected.
+/-- *A map of covering spaces with locally connected target is a covering map.* If $`p : E \to X`
+and $`q : F \to X` are covering maps and $`g : E \to F` is continuous with $`q \circ g = p`, then
+{lean}`g` is a covering map provided {lean}`F` is locally connected.
 
-Neither total space needs to be connected and `g` need not be surjective; the fibre of `g` over
-a point outside its range is empty, which `IsCoveringMap` permits. -/
+Neither total space needs to be connected and {lean}`g` need not be surjective; the fibre of
+{lean}`g` over a point outside its range is empty, which {name}`IsCoveringMap` permits. -/
 theorem _root_.IsCoveringMap.of_comp_eq [LocallyConnectedSpace F] (hp : IsCoveringMap p)
     (hq : IsCoveringMap q) (hg : Continuous g) (hgp : q ∘ g = p) : IsCoveringMap g := by
   have hqg : ∀ e, q (g e) = p e := congrFun hgp

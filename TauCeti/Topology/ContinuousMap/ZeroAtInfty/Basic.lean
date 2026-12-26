@@ -8,47 +8,56 @@ module
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar actions, pointwise operators, and reindexing on `C₀(α, β)`
+# Scalar actions, pointwise operators, and reindexing on $`C_0(\alpha, \beta)`
 
-Mathlib equips the space `C₀(α, β)` of continuous functions vanishing at infinity with the sup
-distance and, for normed fields, with a normed-space structure. This file supplies the structure
-needed for scalar actions beyond normed fields, together with pointwise operators and reindexing
-equivalences:
+Mathlib equips the space $`C_0(\alpha, \beta)` of continuous functions vanishing at infinity with
+the sup distance and, for normed fields, with a normed-space structure. This file supplies the
+structure needed for scalar actions beyond normed fields, together with pointwise operators and
+reindexing equivalences:
 
-* `ZeroAtInftyContinuousMap.instIsBoundedSMul`: a bounded scalar action on `β` induces one on
-  `C₀(α, β)`, so for instance `C₀(α, R)` is a module with contractive action over a seminormed
-  ring `R`;
-* `ZeroAtInftyContinuousMap.instDistribMulAction`: a distributive monoid action on an
-  additive topological monoid `β` where each fixed scalar acts continuously induces a distributive
-  monoid action on `C₀(α, β)`;
-* `ZeroAtInftyContinuousMap.instContinuousConstSMul`: a distributive scalar action on an
-  additive uniform group `β` where each fixed scalar acts continuously induces continuous
-  fixed-scalar multiplication on `C₀(α, β)`;
-* `ZeroAtInftyContinuousMap.smulConst`: the function `x ↦ f x • b` vanishing at infinity, for a
-  scalar function `f : C₀(α, 𝕜)` and a fixed vector `b`;
-* `ZeroAtInftyContinuousMap.norm_le` and `ZeroAtInftyContinuousMap.norm_eq_iSup_norm`: the norm
-  on `C₀(α, β)` is the supremum of the pointwise norms, so a uniformly `r`-close function stays
-  pointwise `r`-close (`ZeroAtInftyContinuousMap.add_apply_mem_ball_add_apply`);
-* `ZeroAtInftyContinuousMap.evalCLM`: evaluation at a point as a continuous linear map over an
-  arbitrary semiring of scalars;
-* `ZeroAtInftyContinuousMap.toBCFₗᵢ`: the inclusion into bounded continuous functions as a linear
-  isometry;
-* `ZeroAtInftyContinuousMap.compLeftFamily`: a strongly continuous family `u : α → E →L[R] F` of
-  continuous linear maps with a uniform bound `‖u x e‖ ≤ C * ‖e‖` acts pointwise as a continuous
-  linear map `C₀(α, E) →L[R] C₀(α, F)`, by `f ↦ (x ↦ u x (f x))`;
-* `ZeroAtInftyContinuousMap.compLeft`: its constant case, the postcomposition with one continuous
-  linear map `u : E →L[R] F` with a uniform bound `‖u e‖ ≤ C * ‖e‖`;
-* `ZeroAtInftyContinuousMap.congrLeft` and `ZeroAtInftyContinuousMap.congrLeftStarAlgEquiv`: a
-  homeomorphism `α ≃ₜ β` induces a linear isometry equivalence `C₀(α, E) ≃ₗᵢ[R] C₀(β, E)` and a
-  norm-preserving star-algebra equivalence `C₀(α, δ) ≃⋆ₐ[R] C₀(β, δ)`;
-* `ContinuousMap.isometry_liftZeroAtInfty` and `ContinuousMap.liftZeroAtInftyStarAlgEquiv`: on a
-  compact space `α`, lifting `C(α, A)` to `C₀(α, A)` is an isometric star-algebra equivalence.
+* {forward}`ZeroAtInftyContinuousMap.instIsBoundedSMul`: a bounded scalar action on $`\beta` induces
+  one on $`C_0(\alpha, \beta)`, so for instance $`C_0(\alpha, R)` is a module with contractive
+  action over a seminormed ring $`R`;
+* {forward}`ZeroAtInftyContinuousMap.instDistribMulAction`: a distributive monoid action on an
+  additive topological monoid $`\beta` where each fixed scalar acts continuously induces a
+  distributive monoid action on $`C_0(\alpha, \beta)`;
+* {forward}`ZeroAtInftyContinuousMap.instContinuousConstSMul`: a distributive scalar action on an
+  additive uniform group $`\beta` where each fixed scalar acts continuously induces continuous
+  fixed-scalar multiplication on $`C_0(\alpha, \beta)`;
+* {forward}`ZeroAtInftyContinuousMap.smulConst`: the function $`x \mapsto f x \cdot b` vanishing at
+  infinity, for a scalar function $`f : C_0(\alpha, \mathbb{k})` and a fixed vector $`b`;
+* {forward}`ZeroAtInftyContinuousMap.norm_le` and
+  {forward}`ZeroAtInftyContinuousMap.norm_eq_iSup_norm`: the norm on $`C_0(\alpha, \beta)` is the
+  supremum of the pointwise norms, so a uniformly $`r`-close function stays pointwise $`r`-close
+  ({forward}`ZeroAtInftyContinuousMap.add_apply_mem_ball_add_apply`);
+* {forward}`ZeroAtInftyContinuousMap.evalCLM`: evaluation at a point as a continuous linear map over
+  an arbitrary semiring of scalars;
+* {forward}`ZeroAtInftyContinuousMap.toBCFₗᵢ`: the inclusion into bounded continuous functions as a
+  linear isometry;
+* {forward}`ZeroAtInftyContinuousMap.compLeftFamily`: a strongly continuous family $`u`, indexed by
+  $`\alpha`, with values continuous $`R`-linear maps from $`E` to $`F`, of continuous linear maps
+  with a uniform bound $`\|u(x)(e)\| \le C \cdot \|e\|` acts pointwise as a continuous linear map
+  from $`C_0(\alpha, E)` to $`C_0(\alpha, F)` over $`R`, by $`f \mapsto (x \mapsto u(x)(f(x)))`;
+* {forward}`ZeroAtInftyContinuousMap.compLeft`: its constant case, the postcomposition with one
+  continuous linear map $`u` from $`E` to $`F` over $`R` with a uniform bound
+  $`\|u(e)\| \le C \cdot \|e\|`;
+* {forward}`ZeroAtInftyContinuousMap.congrLeft` and
+  {forward}`ZeroAtInftyContinuousMap.congrLeftStarAlgEquiv`: a homeomorphism between $`\alpha` and
+  $`\beta` induces a linear isometry equivalence
+  $`C_0(\alpha, E) \simeq_{li}[R] C_0(\beta, E)` and a norm-preserving
+  star-algebra equivalence $`C_0(\alpha, \delta) \simeq_{\star a}[R] C_0(\beta, \delta)`;
+* {forward}`ContinuousMap.isometry_liftZeroAtInfty` and
+  {forward}`ContinuousMap.liftZeroAtInftyStarAlgEquiv`: on a compact space $`\alpha`, lifting
+  $`C(\alpha, A)` to $`C_0(\alpha, A)` is an isometric star-algebra equivalence.
 
-With `α` discrete these are the basic structures of the model space `C₀(I, R)` of
+With $`\alpha` discrete these are the basic structures of the model space $`C_0(I, R)` of
 nonarchimedean functional analysis over normed rings; its coordinate structure is developed in
-`TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete`.
+{module -checked}`TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete`.
 -/
 
 public section
@@ -63,8 +72,8 @@ section PseudoMetric
 
 variable [PseudoMetricSpace β] [Zero β]
 
-/-- A bounded scalar action on `β` induces a bounded scalar action on `C₀(α, β)`. In particular
-`C₀(α, R)` has a contractive scalar action of a seminormed ring `R`. -/
+/-- A bounded scalar action on {lean}`β` induces a bounded scalar action on $`C_0(\alpha, \beta)`.
+In particular $`C_0(\alpha, R)` has a contractive scalar action of a seminormed ring $`R`. -/
 instance instIsBoundedSMul {𝕜 : Type*} [PseudoMetricSpace 𝕜] [Zero 𝕜] [SMulZeroClass 𝕜 β]
     [IsBoundedSMul 𝕜 β] : IsBoundedSMul 𝕜 C₀(α, β) where
   dist_smul_pair' c f g := dist_smul_pair c f.toBCF g.toBCF
@@ -73,7 +82,7 @@ instance instIsBoundedSMul {𝕜 : Type*} [PseudoMetricSpace 𝕜] [Zero 𝕜] [
 end PseudoMetric
 
 /-- A distributive monoid action on an additive topological monoid in which each fixed scalar acts
-continuously induces a pointwise distributive monoid action on `C₀(α, β)`. -/
+continuously induces a pointwise distributive monoid action on $`C_0(\alpha, \beta)`. -/
 instance instDistribMulAction [TopologicalSpace β] [AddMonoid β] [ContinuousAdd β]
     {R : Type*} [Monoid R] [DistribMulAction R β] [ContinuousConstSMul R β] :
     DistribMulAction R C₀(α, β) :=
@@ -92,7 +101,7 @@ instance (priority := 90) instContinuousConstSMul
       (uniformContinuous_const_smul r).comp_tendstoUniformly <|
         tendsto_iff_tendstoUniformly.1 Filter.tendsto_id
 
-/-- A scalar acting injectively on `β` acts injectively on `C₀(α, β)`. -/
+/-- A scalar acting injectively on {lean}`β` acts injectively on $`C_0(\alpha, \beta)`. -/
 theorem _root_.IsSMulRegular.zeroAtInftyContinuousMap [TopologicalSpace β] [Zero β] {M : Type*}
     [SMulZeroClass M β] [ContinuousConstSMul M β] {r : M} (hr : IsSMulRegular β r) :
     IsSMulRegular C₀(α, β) r :=
@@ -103,7 +112,8 @@ section SMulConst
 variable [TopologicalSpace β] [Zero β] {𝕜 : Type*} [TopologicalSpace 𝕜] [Zero 𝕜]
   [SMulWithZero 𝕜 β] [ContinuousSMul 𝕜 β]
 
-/-- The function `x ↦ f x • b` in `C₀(α, β)`, for `f : C₀(α, 𝕜)` and `b : β`. -/
+/-- The function $`x \mapsto f x \cdot b` in $`C_0(\alpha, \beta)`, for
+$`f : C_0(\alpha, \mathbb{k})` and $`b : \beta`. -/
 def smulConst (f : C₀(α, 𝕜)) (b : β) : C₀(α, β) where
   toFun x := f x • b
   continuous_toFun := f.continuous.smul continuous_const
@@ -125,7 +135,7 @@ variable [SeminormedAddCommGroup β]
 theorem norm_coe_le_norm (f : C₀(α, β)) (x : α) : ‖f x‖ ≤ ‖f‖ :=
   f.toBCF.norm_coe_le_norm x
 
-/-- The norm of a function vanishing at infinity is bounded by `C ≥ 0` exactly when each of its
+/-- The norm of a function vanishing at infinity is bounded by $`C \ge 0` exactly when each of its
 values is. -/
 theorem norm_le {f : C₀(α, β)} {C : ℝ} (hC : 0 ≤ C) : ‖f‖ ≤ C ↔ ∀ x, ‖f x‖ ≤ C :=
   f.toBCF.norm_le hC
@@ -134,8 +144,8 @@ theorem norm_le {f : C₀(α, β)} {C : ℝ} (hC : 0 ≤ C) : ‖f‖ ≤ C ↔ 
 theorem norm_eq_iSup_norm (f : C₀(α, β)) : ‖f‖ = ⨆ x, ‖f x‖ :=
   f.toBCF.norm_eq_iSup_norm
 
-/-- If `a` is uniformly `r`-close to `a₀`, then, for any function `γ`, `γ x + a x` is `r`-close to
-`γ x + a₀ x`. -/
+/-- If {lean}`a` is uniformly {lean}`r`-close to {lean}`a₀`, then, for any function {lean}`γ`,
+{lean}`γ x + a x` is {lean}`r`-close to {lean}`γ x + a₀ x`. -/
 theorem add_apply_mem_ball_add_apply {γ : α → β} {a a₀ : C₀(α, β)} {r : ℝ} (h : ‖a - a₀‖ < r)
     (x : α) : γ x + a x ∈ Metric.ball (γ x + a₀ x) r := by
   rw [Metric.mem_ball, dist_eq_norm, add_sub_add_left_eq_sub, ← _root_.sub_apply]
@@ -148,14 +158,14 @@ section Eval
 variable [PseudoMetricSpace β] [AddCommMonoid β] [ContinuousAdd β]
   (𝕜 : Type*) [Semiring 𝕜] [Module 𝕜 β] [ContinuousConstSMul 𝕜 β]
 
-/-- Evaluation at a point, as a continuous linear map `C₀(α, β) →L[𝕜] β`. -/
+/-- Evaluation at a point, as a continuous linear map {lean}`C₀(α, β) →L[𝕜] β`. -/
 def evalCLM (x : α) : C₀(α, β) →L[𝕜] β where
   toFun f := f x
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   cont := (continuous_eval_const (F := α →ᵇ β) x).comp isometry_toBCF.continuous
 
-/-- `evalCLM 𝕜 x` evaluates at `x`. -/
+/-- {name}`evalCLM` applied to {lean}`𝕜` and {lean}`x` evaluates at {lean}`x`. -/
 @[simp]
 theorem evalCLM_apply (x : α) (f : C₀(α, β)) : evalCLM 𝕜 x f = f x := (rfl)
 
@@ -166,15 +176,15 @@ section ToBCF
 variable [SeminormedAddCommGroup β] (𝕜 : Type*) [PseudoMetricSpace 𝕜] [Semiring 𝕜] [Module 𝕜 β]
   [IsBoundedSMul 𝕜 β]
 
-/-- The inclusion `ZeroAtInftyContinuousMap.toBCF` of functions vanishing at infinity into bounded
-continuous functions, as a linear isometry `C₀(α, β) →ₗᵢ[𝕜] (α →ᵇ β)`. -/
+/-- The inclusion {name}`ZeroAtInftyContinuousMap.toBCF` of functions vanishing at infinity into
+bounded continuous functions, as a linear isometry {lean}`C₀(α, β) →ₗᵢ[𝕜] (α →ᵇ β)`. -/
 def toBCFₗᵢ : C₀(α, β) →ₗᵢ[𝕜] α →ᵇ β where
   toFun := toBCF
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   norm_map' _ := norm_toBCF_eq_norm
 
-/-- `toBCFₗᵢ 𝕜` is the inclusion `ZeroAtInftyContinuousMap.toBCF`. -/
+/-- {name}`toBCFₗᵢ` over {lean}`𝕜` is the inclusion {name}`ZeroAtInftyContinuousMap.toBCF`. -/
 @[simp]
 theorem toBCFₗᵢ_apply (f : C₀(α, β)) : toBCFₗᵢ 𝕜 f = f.toBCF := (rfl)
 
@@ -195,10 +205,11 @@ theorem norm_comp_toCocompactMap (f : C₀(β, E)) (e : α ≃ₜ β) :
 variable [Semiring R] [Module R E] [ContinuousConstSMul R E]
   [SeminormedAddCommGroup F] [Module R F] [ContinuousConstSMul R F]
 
-/-- **Pointwise action of a strongly continuous family.** A family `u : α → E →L[R] F` of
-continuous linear maps that is strongly continuous (`x ↦ u x e` is continuous for every `e`) and
-uniformly bounded by `‖u x e‖ ≤ C * ‖e‖` acts on `C₀(α, E)` by `f ↦ (x ↦ u x (f x))`, giving a
-continuous linear map `C₀(α, E) →L[R] C₀(α, F)`. Its constant case is `compLeft`. -/
+/-- *Pointwise action of a strongly continuous family.* A family {lean}`u : α → E →L[R] F` of
+continuous linear maps that is strongly continuous ($`x \mapsto u x e` is continuous for every $`e`)
+and uniformly bounded by $`\|u(x)(e)\| \le C \cdot \|e\|` acts on $`C_0(\alpha, E)` by
+$`f \mapsto (x \mapsto u(x)(f(x)))`, giving a continuous linear map {lean}`C₀(α, E) →L[R] C₀(α, F)`.
+Its constant case is {forward}`compLeft`. -/
 def compLeftFamily (u : α → E →L[R] F) (hu : ∀ e, Continuous fun x => u x e)
     (hC : ∃ C, ∀ x e, ‖u x e‖ ≤ C * ‖e‖) : C₀(α, E) →L[R] C₀(α, F) :=
   let L : C₀(α, E) →ₗ[R] C₀(α, F) :=
@@ -221,13 +232,13 @@ def compLeftFamily (u : α → E →L[R] F) (hu : ∀ e, Continuous fun x => u x
       exact mul_le_mul (le_max_left C 0) (norm_coe_le_norm f x) (norm_nonneg _)
         (le_max_right C 0) }
 
-/-- `compLeftFamily u hu hC` applies `u x` at each point `x`. -/
+/-- {lean}`compLeftFamily u hu hC` applies {lean}`u x` at each point {lean}`x`. -/
 @[simp]
 theorem compLeftFamily_apply (u : α → E →L[R] F) (hu : ∀ e, Continuous fun x => u x e)
     (hC : ∃ C, ∀ x e, ‖u x e‖ ≤ C * ‖e‖) (f : C₀(α, E)) (x : α) :
     compLeftFamily u hu hC f x = u x (f x) := (rfl)
 
-/-- A uniform bound `C` for the family `u` is also a bound for its pointwise action. -/
+/-- A uniform bound {lean}`C` for the family {lean}`u` is also a bound for its pointwise action. -/
 theorem norm_compLeftFamily_apply_le (u : α → E →L[R] F) (hu : ∀ e, Continuous fun x => u x e)
     (hC : ∃ C, ∀ x e, ‖u x e‖ ≤ C * ‖e‖) {C : ℝ} (hCu : ∀ x e, ‖u x e‖ ≤ C * ‖e‖)
     (f : C₀(α, E)) : ‖compLeftFamily u hu hC f‖ ≤ C * ‖f‖ := by
@@ -241,31 +252,32 @@ theorem norm_compLeftFamily_apply_le (u : α → E →L[R] F) (hu : ∀ e, Conti
     rw [h0, mul_zero]
     exact (norm_le le_rfl).2 fun x ↦ by simpa [hf x] using (hCu x (f x))
 
-/-- **Pointwise action of a bounded coefficient map.** A continuous linear map
-`u : E →L[R] F` with a uniform bound `‖u x‖ ≤ C * ‖x‖` acts on `C₀(α, E)` by postcomposition,
-giving a continuous linear map `C₀(α, E) →L[R] C₀(α, F)`: the constant case of
-`compLeftFamily`. -/
+/-- *Pointwise action of a bounded coefficient map.* A continuous linear map {lean}`u : E →L[R] F`
+with a uniform bound $`\|u(x)\| \le C \cdot \|x\|` acts on $`C_0(\alpha, E)` by postcomposition,
+giving a continuous linear map {lean}`C₀(α, E) →L[R] C₀(α, F)`: the constant case of
+{name}`compLeftFamily`.
+-/
 def compLeft (u : E →L[R] F) (hu : ∃ C, ∀ x, ‖u x‖ ≤ C * ‖x‖) : C₀(α, E) →L[R] C₀(α, F) :=
   compLeftFamily (fun _ => u) (fun _ => continuous_const) (hu.imp fun _ hC _ => hC)
 
-/-- `compLeft u hu` applies `u` pointwise. -/
+/-- {name}`compLeft` applied to {lean}`u` and {lean}`hu` applies {lean}`u` pointwise. -/
 @[simp]
 theorem compLeft_apply (u : E →L[R] F) (hu : ∃ C, ∀ x, ‖u x‖ ≤ C * ‖x‖) (f : C₀(α, E)) (x : α) :
     compLeft u hu f x = u (f x) := (rfl)
 
-/-- Postcomposing with the zero operator gives the zero operator on `C₀(α, E)`. -/
+/-- Postcomposing with the zero operator gives the zero operator on $`C_0(\alpha, E)`. -/
 @[simp]
 theorem compLeft_zero (h0 : ∃ C, ∀ x, ‖(0 : E →L[R] F) x‖ ≤ C * ‖x‖) :
     compLeft (α := α) (0 : E →L[R] F) h0 = 0 := by
   ext; simp
 
-/-- `compLeft` is additive in the bounded operator. -/
+/-- {name}`compLeft` is additive in the bounded operator. -/
 theorem compLeft_add (u v : E →L[R] F) (hu : ∃ C, ∀ x, ‖u x‖ ≤ C * ‖x‖)
     (hv : ∃ C, ∀ x, ‖v x‖ ≤ C * ‖x‖) (huv : ∃ C, ∀ x, ‖(u + v) x‖ ≤ C * ‖x‖) :
     compLeft (α := α) (u + v) huv = compLeft u hu + compLeft v hv := by
   ext; simp
 
-/-- `compLeft` commutes with scalar multiplication in the bounded operator. -/
+/-- {name}`compLeft` commutes with scalar multiplication in the bounded operator. -/
 theorem compLeft_smul {S : Type*} [Semiring S] [Module S F]
     [SMulCommClass R S F] [ContinuousConstSMul S F] (s : S) (u : E →L[R] F)
     (hu : ∃ C, ∀ x, ‖u x‖ ≤ C * ‖x‖) (hsu : ∃ C, ∀ x, ‖(s • u) x‖ ≤ C * ‖x‖) :
@@ -278,7 +290,8 @@ theorem compLeft_comp {G : Type*} [SeminormedAddCommGroup G] [Module R G] [Conti
     (hu : ∃ C, ∀ x, ‖u x‖ ≤ C * ‖x‖) (hvu : ∃ C, ∀ x, ‖v.comp u x‖ ≤ C * ‖x‖) :
     compLeft (α := α) (v.comp u) hvu = (compLeft v hv).comp (compLeft u hu) := (rfl)
 
-/-- A uniform bound `C` for `u` is also a uniform bound for its coordinatewise action. -/
+/-- A uniform bound {lean}`C` for {lean}`u` is also a uniform bound for its coordinatewise action.
+-/
 theorem norm_compLeft_apply_le (u : E →L[R] F) {C : ℝ}
     (hC : ∀ x, ‖u x‖ ≤ C * ‖x‖) (f : C₀(α, E)) : ‖compLeft u ⟨C, hC⟩ f‖ ≤ C * ‖f‖ :=
   norm_compLeftFamily_apply_le _ _ _ (fun _ => hC) f
@@ -291,9 +304,10 @@ theorem exists_norm_compLeft_apply_le (u : E →L[R] F) (hu : ∃ C, ∀ x, ‖u
   exact (hC x).trans (mul_le_mul_of_nonneg_right (le_max_left C 0) (norm_nonneg x))
 
 variable (R E) in
-/-- **Reindexing along a homeomorphism.** A homeomorphism `e : α ≃ₜ β` identifies `C₀(α, E)` with
-`C₀(β, E)` isometrically, by `f ↦ f ∘ e.symm`. For discrete index types, any equivalence `e` gives
-such a homeomorphism `e.toHomeomorphOfDiscrete`. -/
+/-- *Reindexing along a homeomorphism.* A homeomorphism {lean}`e : α ≃ₜ β` identifies
+$`C_0(\alpha, E)` with $`C_0(\beta, E)` isometrically, by $`f \mapsto f \circ e^{-1}`. For discrete
+index types, any equivalence {lean}`e` gives such a homeomorphism
+{name}`Equiv.toHomeomorphOfDiscrete` of $`e`. -/
 def congrLeft (e : α ≃ₜ β) : C₀(α, E) ≃ₗᵢ[R] C₀(β, E) where
   toFun f := f.comp e.symm.toCocompactMap
   invFun f := f.comp e.toCocompactMap
@@ -303,12 +317,12 @@ def congrLeft (e : α ≃ₜ β) : C₀(α, E) ≃ₗᵢ[R] C₀(β, E) where
   map_smul' _ _ := rfl
   norm_map' f := norm_comp_toCocompactMap f e.symm
 
-/-- `congrLeft R E e f` is `f ∘ e.symm`. -/
+/-- {lean}`congrLeft R E e f` is {lean}`f ∘ e.symm`. -/
 @[simp]
 theorem congrLeft_apply (e : α ≃ₜ β) (f : C₀(α, E)) (y : β) :
     congrLeft R E e f y = f (e.symm y) := (rfl)
 
-/-- The inverse of reindexing along `e` is reindexing along `e.symm`. -/
+/-- The inverse of reindexing along {lean}`e` is reindexing along {lean}`e.symm`. -/
 @[simp]
 theorem congrLeft_symm (e : α ≃ₜ β) : (congrLeft R E e).symm = congrLeft R E e.symm := (rfl)
 
@@ -331,8 +345,8 @@ section StarFunctoriality
 variable {R β γ δ : Type*} [TopologicalSpace β] [TopologicalSpace γ] [TopologicalSpace δ]
 
 variable (R δ) in
-/-- Reindexing `C₀(α, δ)` along a homeomorphism `e : α ≃ₜ β` as a star-algebra equivalence
-`f ↦ f ∘ e.symm`, matching `ZeroAtInftyContinuousMap.congrLeft`. -/
+/-- Reindexing $`C_0(\alpha, \delta)` along a homeomorphism {lean}`e : α ≃ₜ β` as a star-algebra
+equivalence $`f \mapsto f \circ e^{-1}`, matching {name}`ZeroAtInftyContinuousMap.congrLeft`. -/
 def congrLeftStarAlgEquiv [NonUnitalNonAssocSemiring δ] [IsTopologicalSemiring δ]
     [StarAddMonoid δ] [ContinuousStar δ] [SMulZeroClass R δ] [ContinuousConstSMul R δ]
     (e : α ≃ₜ β) : C₀(α, δ) ≃⋆ₐ[R] C₀(β, δ) where
@@ -345,21 +359,22 @@ def congrLeftStarAlgEquiv [NonUnitalNonAssocSemiring δ] [IsTopologicalSemiring 
   map_mul' _ _ := rfl
   map_star' _ := rfl
 
-/-- `congrLeftStarAlgEquiv R δ e f` evaluates as `f (e.symm y)`. -/
+/-- {lean}`congrLeftStarAlgEquiv R δ e f` evaluates as {lean}`f (e.symm y)`. -/
 @[simp]
 theorem congrLeftStarAlgEquiv_apply [NonUnitalNonAssocSemiring δ] [IsTopologicalSemiring δ]
     [StarAddMonoid δ] [ContinuousStar δ] [SMulZeroClass R δ] [ContinuousConstSMul R δ]
     (e : α ≃ₜ β) (f : C₀(α, δ)) (y : β) :
     congrLeftStarAlgEquiv R δ e f y = f (e.symm y) := (rfl)
 
-/-- The inverse of `congrLeftStarAlgEquiv R δ e` is `congrLeftStarAlgEquiv R δ e.symm`. -/
+/-- The inverse of {lean}`congrLeftStarAlgEquiv R δ e` is {lean}`congrLeftStarAlgEquiv R δ e.symm`.
+-/
 @[simp]
 theorem congrLeftStarAlgEquiv_symm [NonUnitalNonAssocSemiring δ] [IsTopologicalSemiring δ]
     [StarAddMonoid δ] [ContinuousStar δ] [SMulZeroClass R δ] [ContinuousConstSMul R δ]
     (e : α ≃ₜ β) :
     (congrLeftStarAlgEquiv R δ e).symm = congrLeftStarAlgEquiv R δ e.symm := (rfl)
 
-/-- Reindexing along `Homeomorph.refl α` is the identity star-algebra equivalence. -/
+/-- Reindexing along {lean}`Homeomorph.refl α` is the identity star-algebra equivalence. -/
 @[simp]
 theorem congrLeftStarAlgEquiv_refl [NonUnitalNonAssocSemiring δ] [IsTopologicalSemiring δ]
     [StarAddMonoid δ] [ContinuousStar δ] [SMulZeroClass R δ] [ContinuousConstSMul R δ] :
@@ -372,7 +387,7 @@ theorem congrLeftStarAlgEquiv_trans [NonUnitalNonAssocSemiring δ] [IsTopologica
     congrLeftStarAlgEquiv R δ (e.trans e') =
       (congrLeftStarAlgEquiv R δ e).trans (congrLeftStarAlgEquiv R δ e') := (rfl)
 
-/-- Reindexing `C₀` along a homeomorphism preserves the supremum norm. -/
+/-- Reindexing $`C_0` along a homeomorphism preserves the supremum norm. -/
 @[simp]
 theorem norm_congrLeftStarAlgEquiv {E : Type*} [NonUnitalSeminormedRing E] [StarAddMonoid E]
     [ContinuousStar E] [SMulZeroClass R E] [ContinuousConstSMul R E]
@@ -390,7 +405,8 @@ section CompactLift
 
 variable {R α β E A : Type*} [TopologicalSpace α] [CompactSpace α]
 
-/-- On a compact space, `ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty` is an isometry. -/
+/-- On a compact space, {name}`ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty` is an
+isometry. -/
 theorem isometry_liftZeroAtInfty [PseudoMetricSpace β] [Zero β] :
     Isometry (ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty : C(α, β) → C₀(α, β)) :=
   Isometry.of_dist_eq fun f g ↦ by
@@ -402,7 +418,7 @@ theorem isometry_liftZeroAtInfty [PseudoMetricSpace β] [Zero β] :
     rw [← ZeroAtInftyContinuousMap.dist_toBCF_eq_dist, h, h,
       BoundedContinuousFunction.dist_mkOfCompact]
 
-/-- On a compact space, `ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty` preserves the
+/-- On a compact space, {name}`ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty` preserves the
 supremum norm. -/
 @[simp]
 theorem norm_liftZeroAtInfty [SeminormedAddCommGroup E] (f : C(α, E)) :
@@ -410,8 +426,8 @@ theorem norm_liftZeroAtInfty [SeminormedAddCommGroup E] (f : C(α, E)) :
   isometry_liftZeroAtInfty.norm_map_of_map_zero (by ext; simp) f
 
 variable (R α A) in
-/-- On a compact space `α`, `C(α, A)` and `C₀(α, A)` are canonically isomorphic as star
-algebras via `ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty`. -/
+/-- On a compact space {lean}`α`, $`C(\alpha, A)` and $`C_0(\alpha, A)` are canonically isomorphic
+as star algebras via {name}`ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty`. -/
 def liftZeroAtInftyStarAlgEquiv [NonUnitalNonAssocSemiring A] [TopologicalSpace A]
     [IsTopologicalSemiring A] [StarAddMonoid A] [ContinuousStar A] [SMulZeroClass R A]
     [ContinuousConstSMul R A] : C(α, A) ≃⋆ₐ[R] C₀(α, A) where
@@ -421,8 +437,8 @@ def liftZeroAtInftyStarAlgEquiv [NonUnitalNonAssocSemiring A] [TopologicalSpace 
   map_mul' _ _ := rfl
   map_star' _ := rfl
 
-/-- As a map, `liftZeroAtInftyStarAlgEquiv R α A` is
-`ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty`. -/
+/-- As a map, {lean}`liftZeroAtInftyStarAlgEquiv R α A` is
+{name}`ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty`. -/
 @[simp]
 theorem coe_liftZeroAtInftyStarAlgEquiv [NonUnitalNonAssocSemiring A] [TopologicalSpace A]
     [IsTopologicalSemiring A] [StarAddMonoid A] [ContinuousStar A] [SMulZeroClass R A]
@@ -430,7 +446,8 @@ theorem coe_liftZeroAtInftyStarAlgEquiv [NonUnitalNonAssocSemiring A] [Topologic
     ⇑(liftZeroAtInftyStarAlgEquiv R α A) =
       ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty := (rfl)
 
-/-- The inverse of `liftZeroAtInftyStarAlgEquiv R α A` forgets the zero-at-infinity witness. -/
+/-- The inverse of {lean}`liftZeroAtInftyStarAlgEquiv R α A` forgets the zero-at-infinity witness.
+-/
 @[simp]
 theorem liftZeroAtInftyStarAlgEquiv_symm_apply [NonUnitalNonAssocSemiring A]
     [TopologicalSpace A] [IsTopologicalSemiring A] [StarAddMonoid A] [ContinuousStar A]

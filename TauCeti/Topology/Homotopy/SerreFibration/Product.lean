@@ -8,55 +8,63 @@ module
 public import TauCeti.Topology.Category.TopCat.Trivialization
 public import TauCeti.Topology.Homotopy.SerreFibration.Basic
 public import TauCeti.Topology.Homotopy.SerreFibration.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact homotopy sequence of a product projection
 
-The projection `B × F → B` (`CartesianMonoidalCategory.fst B F`) is a Serre fibration
-(`TauCeti.TopCat.mem_serreFibrations_fst`). Its fibre over `b` is `F`, through `(b, f) ↦ f`
-(`TauCeti.TopCat.fstFiberHomeomorph`), and the fibre inclusion is the slice `f ↦ (b, f)`
-(`TopCat.prodFiberInclusion`). This file
-computes its exact homotopy sequence
+The projection $`B \times F \to B`
+({name (full := CategoryTheory.CartesianMonoidalCategory.fst)}`CartesianMonoidalCategory.fst`
+applied to $`B` and $`F`) is a Serre fibration ({name}`TauCeti.TopCat.mem_serreFibrations_fst`). Its
+fibre over $`b` is $`F`, through $`(b, f) \mapsto f` ({name}`TauCeti.TopCat.fstFiberHomeomorph`),
+and the fibre inclusion is the slice $`f \mapsto (b, f)` ({name}`TopCat.prodFiberInclusion`). This
+file computes its exact homotopy sequence
 
-`⋯ → π_{n+1}(B, b) → π_n(F, f) → π_n(B × F, (b, f)) → π_n(B, b) → ⋯`.
+$`\cdots \to \pi_{n+1}(B, b) \to \pi_n(F, f) \to \pi_n(B \times F, (b, f)) \to \pi_n(B, b) \to \cdots`.
 
-* **The boundary map vanishes.** The slice `b' ↦ (b', f)` is a section of the projection through
-  `(b, f)`. Read through the boundary lifts of the exact sequence, a generalized loop `γ` of `B` at
-  `b` has the boundary lift `(γ, f)`, which is at `(b, f)` on the bottom face and over the boundary
-  of the cube, so its top face is the constant loop. Hence the boundary map
-  `∂ : π_{n+1}(B, b) → π_n(F, f)` is trivial (`TauCeti.TopCat.fibrationBoundary_fst`, and
-  `TauCeti.TopCat.fibrationBoundaryOfHomeomorph_fst` with the fibre read as `F`).
-* **The sequence splits.** The slice `f' ↦ (b, f')` induces an injection
-  `π_n(F, f) → π_n(B × F, (b, f))`, split by the second projection
-  (`TauCeti.TopCat.injective_homotopyGroupMap_prodFiberInclusion`), and the projection induces a
-  surjection `π_n(B × F, (b, f)) → π_n(B, b)`, split by the slice `b' ↦ (b', f)`
-  (`TauCeti.TopCat.surjective_homotopyGroupMap_fst`). By exactness of the fibration sequence, the
-  image of the first is the kernel of the second
-  (`TauCeti.TopCat.mem_range_homotopyGroupMap_prodFiberInclusion_iff`). So the long exact sequence
-  breaks into the split short exact sequences `π_n(F) ↪ π_n(B × F) ↠ π_n(B)`, of groups in
-  positive degrees and of pointed sets in degree zero. They are the two coordinates of the
-  product decomposition `HomotopyGroup.prodEquiv`.
+* *The boundary map vanishes.* The slice $`b' \mapsto (b', f)` is a section of the projection
+  through $`(b, f)`. Read through the boundary lifts of the exact sequence, a generalized loop
+  $`\gamma` of $`B` at $`b` has the boundary lift $`(\gamma, f)`, which is at $`(b, f)` on the
+  bottom face and over the boundary of the cube, so its top face is the constant loop. Hence the
+  boundary map $`\partial : \pi_{n+1}(B, b) \to \pi_n(F, f)` is trivial
+  ({forward}`TauCeti.TopCat.fibrationBoundary_fst`, and
+  {forward}`TauCeti.TopCat.fibrationBoundaryOfHomeomorph_fst` with the fibre read as $`F`).
+* *The sequence splits.* The slice $`f' \mapsto (b, f')` induces an injection
+  $`\pi_n(F, f) \to \pi_n(B \times F, (b, f))`, split by the second projection
+  ({forward}`TauCeti.TopCat.injective_homotopyGroupMap_prodFiberInclusion`), and the projection
+  induces a surjection $`\pi_n(B \times F, (b, f)) \to \pi_n(B, b)`, split by the slice
+  $`b' \mapsto (b', f)` ({forward}`TauCeti.TopCat.surjective_homotopyGroupMap_fst`). By exactness of
+  the fibration sequence, the image of the first is the kernel of the second
+  ({forward}`TauCeti.TopCat.mem_range_homotopyGroupMap_prodFiberInclusion_iff`). So the long exact
+  sequence breaks into the split short exact sequences
+  $`\pi_n(F) \hookrightarrow \pi_n(B \times F) \twoheadrightarrow \pi_n(B)`, of groups in positive
+  degrees and of pointed sets in degree zero. They are the two coordinates of the product
+  decomposition
+  {name (scope := "TauCeti.Topology.Homotopy.HomotopyGroup.Product")}`HomotopyGroup.prodEquiv`.
 
-The condition on the sides of the cube in a boundary lift is needed for the boundary map to land
-in based classes. A lift of `γ` prescribed only on the bottom face `{0} × I^N` may move the point
-of `F` along any path starting at `f`. If that path ends at a point `f' ≠ f`, the top face of the
-lift sends the boundary of `I^N` to `(b, f')`, off the base point `(b, f)`, so it is not a
-generalized loop at the base point (`TauCeti.TopCat.exists_lift_fst_apply_one_ne`).
+The condition on the sides of the cube in a boundary lift is needed for the boundary map to land in
+based classes. A lift of $`\gamma` prescribed only on the bottom face $`\{0\} \times I^N` may move
+the point of $`F` along any path starting at $`f`. If that path ends at a point $`f' \ne f`, the top
+face of the lift sends the boundary of $`I^N` to $`(b, f')`, off the base point $`(b, f)`, so it is
+not a generalized loop at the base point ({forward}`TauCeti.TopCat.exists_lift_fst_apply_one_ne`).
 
 ## Main results
 
-* `TauCeti.TopCat.fibrationBoundary_fst`, `TauCeti.TopCat.fibrationBoundaryOfHomeomorph_fst`: the
-  boundary maps of the projection are trivial.
-* `TauCeti.TopCat.injective_homotopyGroupMap_prodFiberInclusion`,
-  `TauCeti.TopCat.surjective_homotopyGroupMap_fst`,
-  `TauCeti.TopCat.mem_range_homotopyGroupMap_prodFiberInclusion_iff`: the split short exact
-  sequences `π_n(F) ↪ π_n(B × F) ↠ π_n(B)`.
-* `TauCeti.TopCat.exists_lift_fst_apply_one_ne`: a lift prescribed only on the bottom face need
-  not have a based top face.
+* {forward}`TauCeti.TopCat.fibrationBoundary_fst`,
+  {forward}`TauCeti.TopCat.fibrationBoundaryOfHomeomorph_fst`: the boundary maps of the projection
+  are trivial.
+* {forward}`TauCeti.TopCat.injective_homotopyGroupMap_prodFiberInclusion`,
+  {forward}`TauCeti.TopCat.surjective_homotopyGroupMap_fst`,
+  {forward}`TauCeti.TopCat.mem_range_homotopyGroupMap_prodFiberInclusion_iff`: the split short exact
+  sequences $`\pi_n(F) \hookrightarrow \pi_n(B \times F) \twoheadrightarrow \pi_n(B)`.
+* {forward}`TauCeti.TopCat.exists_lift_fst_apply_one_ne`: a lift prescribed only on the bottom face
+  need not have a based top face.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 4.41 and its proof.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 4.41 and its proof.
 -/
 
 public section
@@ -74,14 +82,16 @@ variable {B F : TopCat.{u}} {N : Type*}
 
 /-! ### The boundary map
 
-The carrier of `B ⊗ F` in `TopCat` is the product `B × F` (Mathlib's `TopCat.prodBinaryFan`), on
-which `fst B F` and `snd B F` are the two coordinate projections and `lift g h` is `x ↦ (g x, h x)`.
-The proofs below use this by `rfl` and through `Prod.ext` at the types `B` and `F`, as Mathlib's
-`TopCat.tensor_apply` does.
+The carrier of $`B \otimes F` in {name}`TopCat` is the product $`B \times F` (Mathlib's
+{name}`TopCat.prodBinaryFan`), on which {lean}`fst B F` and {lean}`snd B F` are the two coordinate
+projections, and {name (full := CategoryTheory.CartesianMonoidalCategory.lift)}`lift` applied to
+$`g` and $`h` is $`x \mapsto (g x, h x)`. The proofs below use this by {name}`rfl` and through
+{name}`Prod.ext` at the types $`B` and $`F`, as Mathlib's {name}`TopCat.tensor_apply` does.
 -/
 
-/-- **The boundary maps of a product projection vanish.** The boundary map of `B × F → B` at a
-point `e` of the fibre over `b` sends every class of `π_{n+1}(B, b)` to the trivial class. -/
+/-- *The boundary maps of a product projection vanish.* The boundary map of $`B \times F \to B` at a
+point {lean}`e` of the fibre over {lean}`b` sends every class of $`\pi_{n+1}(B, b)` to the trivial
+class. -/
 @[simp]
 theorem fibrationBoundary_fst [Finite N] {b : B} (e : (fst B F).fiber b)
     (a : HomotopyGroup (Option N) B b) :
@@ -91,9 +101,9 @@ theorem fibrationBoundary_fst [Finite N] {b : B} (e : (fst B F).fiber b)
     (s := lift (𝟙 B) (TopCat.const (snd B F e.val))) (lift_fst _ _)
     (Prod.ext (α := B) (β := F) e.property.symm rfl) a
 
-/-- **The boundary maps of a product projection vanish, read in `F`.** The boundary map
-`π_{n+1}(B, b) → π_n(F, f)` of the projection `B × F → B`, with its fibre over `b` identified with
-`F`, sends every class to the class of the constant loop. -/
+/-- *The boundary maps of a product projection vanish, read in {lean}`F`.* The boundary map
+$`\pi_{n+1}(B, b) \to \pi_n(F, f)` of the projection $`B \times F \to B`, with its fibre over
+{lean}`b` identified with {lean}`F`, sends every class to the class of the constant loop. -/
 theorem fibrationBoundaryOfHomeomorph_fst [Finite N] {b : B} {e : (fst B F).fiber b} {f : F}
     (he : fstFiberHomeomorph F b e = f) (a : HomotopyGroup (Option N) B b) :
     fibrationBoundaryOfHomeomorph N mem_serreFibrations_fst (fstFiberHomeomorph F b) he a =
@@ -103,8 +113,8 @@ theorem fibrationBoundaryOfHomeomorph_fst [Finite N] {b : B} {e : (fst B F).fibe
 
 /-! ### The split short exact sequences -/
 
-/-- **The fibre injects.** The slice `f' ↦ (b, f')` induces an injection
-`π_n(F, f) → π_n(B × F, (b, f))` in every degree, split by the second projection. -/
+/-- *The fibre injects.* The slice $`f' \mapsto (b, f')` induces an injection
+$`\pi_n(F, f) \to \pi_n(B \times F, (b, f))` in every degree, split by the second projection. -/
 theorem injective_homotopyGroupMap_prodFiberInclusion (b : B) (f : F) :
     Function.Injective (HomotopyGroup.map (N := N) (x := f)
       (TopCat.prodFiberInclusion B F b).hom rfl) :=
@@ -114,8 +124,9 @@ theorem injective_homotopyGroupMap_prodFiberInclusion (b : B) (f : F) :
     fun a ↦ HomotopyGroup.map_map_of_comp_eq_id _ _ rfl _
       (congrArg _root_.TopCat.Hom.hom (TopCat.prodFiberInclusion_snd B F b)) a
 
-/-- **The projection is surjective on homotopy groups.** The projection `B × F → B` induces a
-surjection `π_n(B × F, (b, f)) → π_n(B, b)` in every degree, split by the slice `b' ↦ (b', f)`. -/
+/-- *The projection is surjective on homotopy groups.* The projection $`B \times F \to B` induces a
+surjection $`\pi_n(B \times F, (b, f)) \to \pi_n(B, b)` in every degree, split by the slice
+$`b' \mapsto (b', f)`. -/
 theorem surjective_homotopyGroupMap_fst (b : B) (f : F) :
     Function.Surjective (HomotopyGroup.map (N := N)
       (x := TopCat.prodFiberInclusion B F b f) (fst B F).hom
@@ -125,8 +136,9 @@ theorem surjective_homotopyGroupMap_fst (b : B) (f : F) :
     (s := lift (𝟙 B) (TopCat.const f)) (lift_fst _ _)
     (TopCat.prodFiberInclusion_apply B F b f).symm
 
-/-- **Exactness at `π_n(B × F)`.** A class of `π_n(B × F, (b, f))` comes from the fibre `F`, through
-the slice `f' ↦ (b, f')`, exactly when its projection to `π_n(B, b)` is trivial. -/
+/-- *Exactness at $`\pi_n(B \times F)`.* A class of $`\pi_n(B \times F, (b, f))` comes from the
+fibre {lean}`F`, through the slice $`f' \mapsto (b, f')`, exactly when its projection to
+$`\pi_n(B, b)` is trivial. -/
 theorem mem_range_homotopyGroupMap_prodFiberInclusion_iff [Finite N] (b : B) (f : F)
     {d : HomotopyGroup N ↑(B ⊗ F) (TopCat.prodFiberInclusion B F b f)} :
     d ∈ range (HomotopyGroup.map (N := N) (TopCat.prodFiberInclusion B F b).hom rfl) ↔
@@ -141,11 +153,12 @@ theorem mem_range_homotopyGroupMap_prodFiberInclusion_iff [Finite N] (b : B) (f 
 
 /-! ### Lifts prescribed on the bottom face only -/
 
-/-- **A lift prescribed only on the bottom face need not be based on its top face.** If a point
-`f'` of `F` other than `f` is joined to `f`, then every generalized loop `γ` of `B` at `b` in
-dimension at least two (`N` nonempty, so that `I^N` has boundary points) has a lift along the
-projection `B × F → B` which is at `(b, f)` on the bottom face `{0} × I^N`, but whose top face
-sends a point of the boundary of `I^N` off `(b, f)`. -/
+/-- *A lift prescribed only on the bottom face need not be based on its top face.* If a point
+{lean}`f'` of {lean}`F` other than {lean}`f` is joined to {lean}`f`, then every generalized loop
+{lean}`γ` of {lean}`B` at {lean}`b` in dimension at least two ({lean}`N` nonempty, so that $`I^N`
+has boundary points) has a lift along the projection $`B \times F \to B` which is at $`(b, f)` on
+the bottom face $`\{0\} \times I^N`, but whose top face sends a point of the boundary of $`I^N` off
+$`(b, f)`. -/
 theorem exists_lift_fst_apply_one_ne [Nonempty N] {b : B} {f f' : F} (h : Joined f f')
     (hf' : f' ≠ f) (γ : Ω^ (Option N) B b) :
     ∃ G : C(I × I^N, ↑(B ⊗ F)),

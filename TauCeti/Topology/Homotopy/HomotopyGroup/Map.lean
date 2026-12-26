@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.GenLoop.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of homotopy groups
 
-Mathlib defines the quotient `HomotopyGroup N X x` of the generalized loop space, and this file
-supplies the map induced by a based continuous map (postcomposition of generalized loops, in
-`TauCeti.Topology.Homotopy.GenLoop.Map`) on homotopy classes: it respects identity and composition,
-handles constant maps and subsingleton targets, and is a monoid homomorphism in positive
-dimensions. In dimension one it is Mathlib's induced map `FundamentalGroup.mapOfEq` of fundamental
-groups, read through `HomotopyGroup.pi1EquivFundamentalGroup`, so in particular one is bijective
-exactly when the other is. Every homotopy group of a subsingleton space is itself a subsingleton
-(`HomotopyGroup.subsingleton_of_subsingleton`).
+Mathlib defines the quotient {name}`HomotopyGroup` $`N`, $`X`, $`x` of the generalized loop space,
+and this file supplies the map induced by a based continuous map (postcomposition of generalized
+loops, in {module}`TauCeti.Topology.Homotopy.GenLoop.Map`) on homotopy classes: it respects identity
+and composition, handles constant maps and subsingleton targets, and is a monoid homomorphism in
+positive dimensions. In dimension one it is Mathlib's induced map {name}`FundamentalGroup.mapOfEq`
+of fundamental groups, read through {name}`HomotopyGroup.pi1EquivFundamentalGroup`, so in particular
+one is bijective exactly when the other is. Every homotopy group of a subsingleton space is itself a
+subsingleton ({forward}`HomotopyGroup.subsingleton_of_subsingleton`).
 
-The covering-map isomorphisms on `π_n` for `n ≥ 2`
-(`TauCeti.Topology.Homotopy.HomotopyGroup.Covering`) are stated with it.
+The covering-map isomorphisms on $`\pi_n` for $`n \ge 2`
+({module -checked}`TauCeti.Topology.Homotopy.HomotopyGroup.Covering`) are stated with it.
 -/
 
 public section
@@ -33,9 +36,9 @@ namespace HomotopyGroup
 variable {N X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   {x : X} {y : Y} {z : Z}
 
-/-- In positive dimensions, the class of the constant generalized loop is the identity element.
-This is `HomotopyGroup.one_def` oriented towards `1`, so that `1` is the simp normal form for
-the constant-map results below. -/
+/-- In positive dimensions, the class of the constant generalized loop is the identity element. This
+is {name}`HomotopyGroup.one_def` oriented towards $`1`, so that $`1` is the simp normal form for the
+constant-map results below. -/
 @[simp]
 theorem mk_const_eq_one [DecidableEq N] [Nonempty N] :
     (⟦(_root_.GenLoop.const : Ω^ N X x)⟧ : HomotopyGroup N X x) = (1 : HomotopyGroup N X x) :=
@@ -91,9 +94,10 @@ theorem map_apply_of_subsingleton [Subsingleton Y] (f : C(X, Y)) (hf : f x = y)
 /-- In positive dimensions, a constant continuous map sends every homotopy class to the
 identity.
 
-This is not a `simp` lemma: the positive-dimensional normal form is already reached by
-`map_continuousMap_const_apply` followed by `mk_const_eq_one`, so a separate `⟦const⟧`-keyed
-`= 1` rule would be redundant. It is kept as an explicit rewrite. -/
+This is not a {tactic}`simp` lemma: the positive-dimensional normal form is already reached by
+{name}`map_continuousMap_const_apply` followed by {name}`mk_const_eq_one`, so a separate
+{lean}`(⟦GenLoop.const⟧ : HomotopyGroup N X x)`-keyed $`= 1` rule would be redundant. It is kept as
+an explicit rewrite. -/
 theorem map_continuousMap_const_apply_eq_one [DecidableEq N] [Nonempty N]
     (y : Y) (hy : (ContinuousMap.const X y) x = y) (a : HomotopyGroup N X x) :
     map (x := x) (ContinuousMap.const X y) hy a = 1 :=
@@ -102,9 +106,9 @@ theorem map_continuousMap_const_apply_eq_one [DecidableEq N] [Nonempty N]
 /-- In positive dimensions, a based map into a subsingleton space sends every homotopy class
 to the identity.
 
-This is not a `simp` lemma: the positive-dimensional normal form is already reached by
-`map_apply_of_subsingleton` followed by `mk_const_eq_one`, so a separate composite `= 1` rule
-would be redundant. It is kept as an explicit rewrite. -/
+This is not a {tactic}`simp` lemma: the positive-dimensional normal form is already reached by
+{name}`map_apply_of_subsingleton` followed by {name}`mk_const_eq_one`, so a separate composite
+$`= 1` rule would be redundant. It is kept as an explicit rewrite. -/
 theorem map_apply_eq_one_of_subsingleton [DecidableEq N] [Nonempty N] [Subsingleton Y]
     (f : C(X, Y)) (hf : f x = y) (a : HomotopyGroup N X x) :
     map (N := N) f hf a = 1 :=
@@ -121,8 +125,8 @@ theorem map_id_apply (a : HomotopyGroup N X x) :
     rfl
 
 /-- Any quantity depending on a base point and a homotopy class at that point takes the same value
-on a class as on its image under `HomotopyGroup.map` of the identity, which only renames the base
-point along an equality of points. -/
+on a class as on its image under {name}`HomotopyGroup.map` of the identity, which only renames the
+base point along an equality of points. -/
 theorem apply_map_id {α : Sort*} {x' : X} (f : ∀ x', HomotopyGroup N X x' → α)
     (h : ContinuousMap.id X x = x') (a : HomotopyGroup N X x) :
     f x' (map (ContinuousMap.id X) h a) = f x a := by
@@ -149,56 +153,56 @@ theorem map_comp_map (g : C(Y, Z)) (hg : g y = z) (f : C(X, Y)) (hf : f x = y) :
     map (N := N) g hg ∘ map f hf = map (g.comp f) (by simp [hf, hg]) :=
   funext (map_comp_apply g hg f hf)
 
-/-- The induced map `HomotopyGroup.map` depends only on the underlying continuous map, not on the
-chosen proof of the basepoint equation. -/
+/-- The induced map {name}`HomotopyGroup.map` depends only on the underlying continuous map, not on
+the chosen proof of the basepoint equation. -/
 theorem map_congr {f₁ f₂ : C(X, Y)} (hfe : f₁ = f₂) (h₁ : f₁ x = y) (h₂ : f₂ x = y)
     (a : HomotopyGroup N X x) :
     map f₁ h₁ a = map f₂ h₂ a := by
   subst hfe
   rfl
 
-/-- Whether `HomotopyGroup.map` is surjective depends only on the underlying continuous map, not on
-the presentation of the target basepoint or its proof. -/
+/-- Whether {name}`HomotopyGroup.map` is surjective depends only on the underlying continuous map,
+not on the presentation of the target basepoint or its proof. -/
 theorem surjective_map_congr {f₁ f₂ : C(X, Y)} {y₁ y₂ : Y} (hfe : f₁ = f₂) (h₁ : f₁ x = y₁)
     (h₂ : f₂ x = y₂) :
     Function.Surjective (map (N := N) f₁ h₁) ↔ Function.Surjective (map (N := N) f₂ h₂) := by
   subst hfe h₁ h₂
   rfl
 
-/-- Whether `HomotopyGroup.map` is injective depends only on the underlying continuous map, not on
-the presentation of the target basepoint or its proof. -/
+/-- Whether {name}`HomotopyGroup.map` is injective depends only on the underlying continuous map,
+not on the presentation of the target basepoint or its proof. -/
 theorem injective_map_congr {f₁ f₂ : C(X, Y)} {y₁ y₂ : Y} (hfe : f₁ = f₂) (h₁ : f₁ x = y₁)
     (h₂ : f₂ x = y₂) :
     Function.Injective (map (N := N) f₁ h₁) ↔ Function.Injective (map (N := N) f₂ h₂) := by
   subst hfe h₁ h₂
   rfl
 
-/-- Whether `HomotopyGroup.map` identifies two classes depends only on the underlying continuous
-map, not on the presentation of the target basepoint or its proof. -/
+/-- Whether {name}`HomotopyGroup.map` identifies two classes depends only on the underlying
+continuous map, not on the presentation of the target basepoint or its proof. -/
 theorem map_eq_map_congr {f₁ f₂ : C(X, Y)} {y₁ y₂ : Y} (hfe : f₁ = f₂) (h₁ : f₁ x = y₁)
     (h₂ : f₂ x = y₂) {a b : HomotopyGroup N X x} :
     map f₁ h₁ a = map f₁ h₁ b ↔ map f₂ h₂ a = map f₂ h₂ b := by
   subst hfe h₁ h₂
   rfl
 
-/-- Whether `HomotopyGroup.map` is bijective depends only on the underlying continuous map, not on
-the presentation of the target basepoint or its proof. -/
+/-- Whether {name}`HomotopyGroup.map` is bijective depends only on the underlying continuous map,
+not on the presentation of the target basepoint or its proof. -/
 theorem bijective_map_congr {f₁ f₂ : C(X, Y)} {y₁ y₂ : Y} (hfe : f₁ = f₂) (h₁ : f₁ x = y₁)
     (h₂ : f₂ x = y₂) :
     Function.Bijective (map (N := N) f₁ h₁) ↔ Function.Bijective (map (N := N) f₂ h₂) := by
   subst hfe h₁ h₂
   rfl
 
-/-- Composition law for a commuting triangle: if `g ∘ f = h`, then the composite of the maps
-induced by `f` and `g` on homotopy classes is the map induced by `h`. -/
+/-- Composition law for a commuting triangle: if $`g \circ f = h`, then the composite of the maps
+induced by {lean}`f` and {lean}`g` on homotopy classes is the map induced by {lean}`h`. -/
 theorem map_comp_map_of_comp_eq {g : C(Y, Z)} {f : C(X, Y)} {h : C(X, Z)} (hgf : g.comp f = h)
     (hg : g y = z) (hf : f x = y) (hh : h x = z) :
     map (N := N) g hg ∘ map f hf = map h hh := by
   subst hgf
   exact map_comp_map g hg f hf
 
-/-- If `g ∘ f` is the identity, then the induced map of `g` undoes the induced map of `f` on
-homotopy classes. -/
+/-- If $`g \circ f` is the identity, then the induced map of {lean}`g` undoes the induced map of
+{lean}`f` on homotopy classes. -/
 theorem map_map_of_comp_eq_id (g : C(Y, X)) (f : C(X, Y)) (hf : f x = y) (hg : g y = x)
     (hgf : g.comp f = ContinuousMap.id X) (a : HomotopyGroup N X x) :
     map g hg (map f hf a) = a := by
@@ -236,9 +240,9 @@ theorem mapHom_apply [DecidableEq N] [Nonempty N] (f : C(X, Y)) (hf : f x = y)
 /-- In positive dimensions, a constant continuous map induces the trivial homomorphism on
 homotopy groups.
 
-This is not a `simp` lemma: baking the basepoint proof `rfl` into the statement forces the
-target basepoint to be `(ContinuousMap.const X y) x` rather than `y`, so `simp` cannot close
-even its own statement. Use it as an explicit rewrite. -/
+This is not a {tactic}`simp` lemma: baking the basepoint proof {name}`rfl` into the statement forces
+the target basepoint to be {lean}`(ContinuousMap.const X y) x` rather than {lean}`y`, so
+{tactic}`simp` cannot close even its own statement. Use it as an explicit rewrite. -/
 theorem mapHom_continuousMap_const_eq_one [DecidableEq N] [Nonempty N] (y : Y) :
     mapHom (N := N) (x := x) (ContinuousMap.const X y) rfl = 1 := by
   ext a
@@ -286,7 +290,8 @@ theorem map_inv [DecidableEq N] [Nonempty N] (f : C(X, Y)) (hf : f x = y)
   (mapHom f hf).map_inv a
 
 /-- In dimension one, the induced map on homotopy groups is the induced map on fundamental groups,
-under Mathlib's identification `pi1EquivFundamentalGroup` of `π_1` with the fundamental group. -/
+under Mathlib's identification {name}`pi1EquivFundamentalGroup` of $`\pi_1` with the fundamental
+group. -/
 @[simp]
 theorem pi1EquivFundamentalGroup_map (f : C(X, Y)) (hf : f x = y) (a : π_ 1 X x) :
     pi1EquivFundamentalGroup (map f hf a) =
@@ -300,8 +305,8 @@ theorem pi1EquivFundamentalGroup_map (f : C(X, Y)) (hf : f x = y) (a : π_ 1 X x
   simp [genLoopEquivOfUnique, GenLoop.map_apply]
 
 /-- In dimension one, the induced map on homotopy groups is the induced map on fundamental groups,
-under Mathlib's group isomorphism `pi1MulEquivFundamentalGroup` of `π_1` with the fundamental
-group. -/
+under Mathlib's group isomorphism {name}`pi1MulEquivFundamentalGroup` of $`\pi_1` with the
+fundamental group. -/
 @[simp]
 theorem pi1MulEquivFundamentalGroup_map (f : C(X, Y)) (hf : f x = y) (a : π_ 1 X x) :
     pi1MulEquivFundamentalGroup (map f hf a) =

@@ -10,60 +10,75 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.Topology.Grassmannian.Map
 public import TauCeti.Topology.Grassmannian.Orthonormal
 public import TauCeti.Topology.VectorBundle.IdempotentRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tautological bundle of a finite Grassmannian and its orthogonal complement
 
-Let `𝕜` be `ℝ` or `ℂ` (more generally `RCLike 𝕜`). A point `V` of the finite Grassmannian
-`TauCeti.finiteGrassmannian 𝕜 r N` is an `r`-dimensional subspace of `Fin N → 𝕜`; transported
-along the native coordinate identification `WithLp.toLp 2`, it is the subspace
-`V.toEuclidean` of `EuclideanSpace 𝕜 (Fin N)`. The orthogonal projections
-`V.toEuclidean.starProjection` form a continuous family of idempotent operators on
-`EuclideanSpace 𝕜 (Fin N)` (`TauCeti.finiteGrassmannian.continuous_starProjection_toEuclidean`).
-Continuity is checked on orthonormal frames: the finite Grassmannian carries the quotient
-topology of the span map on orthonormal frames, and for an orthonormal frame `f` the projection
-onto its span is `x ↦ ∑ i, ⟪f i, x⟫ • f i` (`Orthonormal.starProjection_apply_eq_sum`).
+Let $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}` (more generally {forward_lean}`RCLike 𝕜`). A
+point $`V` of the finite Grassmannian
+{name}`TauCeti.finiteGrassmannian` of $`\mathbb{k}`, $`r` and $`N` is an $`r`-dimensional
+subspace of {forward_lean}`Fin N → 𝕜`; transported along the native coordinate identification
+{lean}`WithLp.toLp 2`, it is the subspace
+{forward}`TauCeti.finiteGrassmannian.toEuclidean` of $`V` in
+{forward_lean}`EuclideanSpace 𝕜 (Fin N)`. The orthogonal projections
+{name}`Submodule.starProjection` of {forward}`TauCeti.finiteGrassmannian.toEuclidean` of $`V` form a
+continuous family of idempotent operators on {forward_lean}`EuclideanSpace 𝕜 (Fin N)`
+({forward}`TauCeti.finiteGrassmannian.continuous_starProjection_toEuclidean`). Continuity is checked
+on orthonormal frames: the finite Grassmannian carries the quotient topology of the span map on
+orthonormal frames, and for an orthonormal frame $`f` the projection onto its span is
+$`x \mapsto \sum_i \langle f(i), x \rangle \cdot f(i)`
+({name}`Orthonormal.starProjection_apply_eq_sum`).
 
 The image bundle of this family of projections is the tautological bundle
-`TauCeti.finiteGrassmannian.Tautological 𝕜 r N`: its fibre over `V` is the range of the
-orthogonal projection onto `V`, which is `V.toEuclidean` itself (Mathlib's
-`Submodule.range_starProjection`). The complementary projections `1 - p` give the orthogonal
-complement bundle `TauCeti.finiteGrassmannian.TautologicalOrthogonal 𝕜 r N`, whose fibre over `V`
-is `V.toEuclideanᗮ` (`TauCeti.finiteGrassmannian.range_one_sub_starProjection_toEuclidean`).
-They are topological vector bundles of ranks `r` and `N - r`, with model fibres `Fin r → 𝕜` and
-`Fin (N - r) → 𝕜` and with the topology of subspaces of the trivial bundle
-`finiteGrassmannian 𝕜 r N × EuclideanSpace 𝕜 (Fin N)`. Adding the two components identifies their
+{forward}`TauCeti.finiteGrassmannian.Tautological` of $`\mathbb{k}`, $`r` and $`N`: its fibre over
+$`V` is the range of the orthogonal projection onto $`V`, which is
+{forward}`TauCeti.finiteGrassmannian.toEuclidean` of $`V` itself
+(Mathlib's {name}`Submodule.range_starProjection`). The complementary projections $`1 - p` give the
+orthogonal complement bundle
+{forward}`TauCeti.finiteGrassmannian.TautologicalOrthogonal` of $`\mathbb{k}`, $`r` and $`N`,
+whose fibre over $`V` is the orthogonal complement of
+{forward}`TauCeti.finiteGrassmannian.toEuclidean` of $`V`
+({forward}`TauCeti.finiteGrassmannian.range_one_sub_starProjection_toEuclidean`). They are
+topological vector bundles of ranks $`r` and $`N - r`, with model fibres {forward_lean}`Fin r → 𝕜`
+and {forward_lean}`Fin (N - r) → 𝕜` and with the topology of subspaces of the trivial bundle, the
+product of {name}`TauCeti.finiteGrassmannian` of $`\mathbb{k}`, $`r` and $`N` with
+{forward_lean}`EuclideanSpace 𝕜 (Fin N)`. Adding the two components identifies their
 direct sum with that trivial bundle
-(`TauCeti.finiteGrassmannian.tautologicalProdOrthogonalHomeomorph`): `γ ⊕ γ⊥ ≅ 𝕜ᴺ`.
-A frame spanning `V` is a basis of the fibre over `V`
-(`TauCeti.finiteGrassmannian.frameBasis`), and its vectors vary continuously with the frame in
-the total space (`TauCeti.finiteGrassmannian.continuous_mk_frameBasis`).
-These are the bundles whose pullbacks along maps into finite Grassmannians represent vector
-bundles in the classification of bundles over compact bases; that classification is not proved
-here.
+({forward}`TauCeti.finiteGrassmannian.tautologicalProdOrthogonalHomeomorph`):
+$`\gamma \oplus \gamma^\perp \cong \mathbb{k}^N`. A frame spanning $`V` is a basis of the fibre over
+$`V` ({forward}`TauCeti.finiteGrassmannian.frameBasis`), and its vectors vary continuously with the
+frame in the total space ({forward}`TauCeti.finiteGrassmannian.continuous_mk_frameBasis`). These are
+the bundles whose pullbacks along maps into finite Grassmannians represent vector bundles in the
+classification of bundles over compact bases; that classification is not proved here.
 
-The bundle structures are those of `TauCeti.rangeFiberBundle` and `TauCeti.rangeVectorBundle`,
-and the direct-sum comparison is `TauCeti.rangeProdRangeOneSubHomeomorph`, applied to this
-continuous family of projections.
+The bundle structures are those of {name}`TauCeti.rangeFiberBundle` and
+{name}`TauCeti.rangeVectorBundle`, and the direct-sum comparison is
+{name}`TauCeti.rangeProdRangeOneSubHomeomorph`, applied to this continuous family of projections.
 
 ## Main definitions
 
-* `TauCeti.finiteGrassmannian.toEuclidean`: a point of the Grassmannian as a subspace of
-  `EuclideanSpace 𝕜 (Fin N)`.
-* `TauCeti.finiteGrassmannian.mapEuclidean`: the image of a point under a linear automorphism
-  of `EuclideanSpace 𝕜 (Fin N)`, read on `Fin N → 𝕜` through `TauCeti.finiteGrassmannian.map`.
-* `TauCeti.finiteGrassmannian.Tautological`: the tautological bundle `γ`.
-* `TauCeti.finiteGrassmannian.TautologicalOrthogonal`: its orthogonal complement `γ⊥`.
-* `TauCeti.finiteGrassmannian.tautologicalProdOrthogonalHomeomorph`: `γ ⊕ γ⊥` is homeomorphic to
-  the trivial bundle with fibre `EuclideanSpace 𝕜 (Fin N)`, linearly on each fibre.
-* `TauCeti.finiteGrassmannian.frameBasis`: the basis of a fibre of `γ` given by a frame spanning
-  it.
+* {forward}`TauCeti.finiteGrassmannian.toEuclidean`: a point of the Grassmannian as a subspace of
+  {forward_lean}`EuclideanSpace 𝕜 (Fin N)`.
+* {forward}`TauCeti.finiteGrassmannian.mapEuclidean`: the image of a point under a linear
+  automorphism of {forward_lean}`EuclideanSpace 𝕜 (Fin N)`, read on {forward_lean}`Fin N → 𝕜`
+  through {name}`TauCeti.finiteGrassmannian.map`.
+* {forward}`TauCeti.finiteGrassmannian.Tautological`: the tautological bundle $`\gamma`.
+* {forward}`TauCeti.finiteGrassmannian.TautologicalOrthogonal`: its orthogonal complement
+  $`\gamma\bot`.
+* {forward}`TauCeti.finiteGrassmannian.tautologicalProdOrthogonalHomeomorph`:
+  $`\gamma \oplus \gamma\bot` is homeomorphic to the trivial bundle with fibre
+  {forward_lean}`EuclideanSpace 𝕜 (Fin N)`, linearly on each fibre.
+* {forward}`TauCeti.finiteGrassmannian.frameBasis`: the basis of a fibre of $`\gamma` given by a
+  frame spanning it.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §5, for the tautological bundle
-  `γ^r(ℝ^N)` over the Grassmannian and its orthogonal complement.
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.2, where local triviality of the tautological
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §5, for the tautological bundle
+  $`\gamma^r(\mathbb{R}^N)` over the Grassmannian and its orthogonal complement.
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.2, where local triviality of the tautological
   bundle is likewise proved with orthogonal projections.
 -/
 
@@ -77,8 +92,9 @@ namespace finiteGrassmannian
 
 variable {𝕜 : Type*} [RCLike 𝕜] {r N : ℕ}
 
-/-- A point `V` of the finite Grassmannian, an `r`-dimensional subspace of `Fin N → 𝕜`,
-transported to a subspace of `EuclideanSpace 𝕜 (Fin N)` by the coordinate identification. -/
+/-- A point {lean}`V` of the finite Grassmannian, an {lean}`r`-dimensional subspace of
+{lean}`Fin N → 𝕜`, transported to a subspace of {lean}`EuclideanSpace 𝕜 (Fin N)` by the coordinate
+identification. -/
 def toEuclidean (V : finiteGrassmannian 𝕜 r N) : Submodule 𝕜 (EuclideanSpace 𝕜 (Fin N)) :=
   V.val.comap (WithLp.linearEquiv 2 𝕜 (Fin N → 𝕜)).toLinearMap
 
@@ -91,8 +107,8 @@ theorem toEuclidean_injective :
   refine Subtype.ext <| Submodule.ext fun x ↦ ?_
   simpa using SetLike.ext_iff.1 h (WithLp.toLp 2 x)
 
-/-- Every `r`-dimensional subspace of `EuclideanSpace 𝕜 (Fin N)` is the transport of a point of the
-finite Grassmannian. -/
+/-- Every {lean}`r`-dimensional subspace of {lean}`EuclideanSpace 𝕜 (Fin N)` is the transport of a
+point of the finite Grassmannian. -/
 theorem exists_toEuclidean_eq {U : Submodule 𝕜 (EuclideanSpace 𝕜 (Fin N))}
     (hU : finrank 𝕜 U = r) : ∃ V : finiteGrassmannian 𝕜 r N, V.toEuclidean = U := by
   refine ⟨⟨U.map (WithLp.linearEquiv 2 𝕜 (Fin N → 𝕜)).toLinearMap,
@@ -101,16 +117,16 @@ theorem exists_toEuclidean_eq {U : Submodule 𝕜 (EuclideanSpace 𝕜 (Fin N))}
   rw [mem_toEuclidean, Submodule.mem_map_equiv]
   simp
 
-/-- The image of a point `V` of the finite Grassmannian under a linear automorphism `O` of
-`EuclideanSpace 𝕜 (Fin N)`: `TauCeti.finiteGrassmannian.map` of `O` read on `Fin N → 𝕜` through
-the coordinate identification `WithLp.linearEquiv`. In coordinates it is `O(V)`
-(`TauCeti.finiteGrassmannian.toEuclidean_mapEuclidean`). -/
+/-- The image of a point {lean}`V` of the finite Grassmannian under a linear automorphism {lean}`O`
+of {lean}`EuclideanSpace 𝕜 (Fin N)`: {name}`TauCeti.finiteGrassmannian.map` of {lean}`O` read on
+{lean}`Fin N → 𝕜` through the coordinate identification {name}`WithLp.linearEquiv`. In coordinates
+it is $`O(V)` ({forward}`TauCeti.finiteGrassmannian.toEuclidean_mapEuclidean`). -/
 noncomputable def mapEuclidean (O : EuclideanSpace 𝕜 (Fin N) ≃ₗ[𝕜] EuclideanSpace 𝕜 (Fin N))
     (V : finiteGrassmannian 𝕜 r N) : finiteGrassmannian 𝕜 r N :=
   V.map ((WithLp.linearEquiv 2 𝕜 (Fin N → 𝕜)).symm ≪≫ₗ O ≪≫ₗ
     WithLp.linearEquiv 2 𝕜 (Fin N → 𝕜)).toLinearMap (LinearEquiv.injective _)
 
-/-- Read in coordinates, `V.mapEuclidean O` is the image `O(V)`. -/
+/-- Read in coordinates, {lean}`V.mapEuclidean O` is the image $`O(V)`. -/
 @[simp]
 theorem toEuclidean_mapEuclidean
     (O : EuclideanSpace 𝕜 (Fin N) ≃ₗ[𝕜] EuclideanSpace 𝕜 (Fin N))
@@ -128,8 +144,8 @@ theorem mapEuclidean_refl (V : finiteGrassmannian 𝕜 r N) :
   convert map_id V
   exact LinearMap.ext fun x ↦ by simp
 
-/-- Moving a point of the finite Grassmannian by `O` and then by `O'` is moving it by the
-composite `O.trans O'`. -/
+/-- Moving a point of the finite Grassmannian by {lean}`O` and then by {lean}`O'` is moving it by
+the composite {lean}`O.trans O'`. -/
 theorem mapEuclidean_trans
     (O O' : EuclideanSpace 𝕜 (Fin N) ≃ₗ[𝕜] EuclideanSpace 𝕜 (Fin N))
     (V : finiteGrassmannian 𝕜 r N) :
@@ -137,35 +153,36 @@ theorem mapEuclidean_trans
   apply toEuclidean_injective
   simp [← Submodule.map_comp]
 
-/-- Moving a point of the finite Grassmannian by `O⁻¹` and then by `O` gives it back. -/
+/-- Moving a point of the finite Grassmannian by $`O^{-1}` and then by {lean}`O` gives it back. -/
 @[simp]
 theorem mapEuclidean_mapEuclidean_symm
     (O : EuclideanSpace 𝕜 (Fin N) ≃ₗ[𝕜] EuclideanSpace 𝕜 (Fin N))
     (V : finiteGrassmannian 𝕜 r N) : (V.mapEuclidean O.symm).mapEuclidean O = V := by
   rw [← mapEuclidean_trans, LinearEquiv.symm_trans_self, mapEuclidean_refl]
 
-/-- Moving a point of the finite Grassmannian by `O` and then by `O⁻¹` gives it back. -/
+/-- Moving a point of the finite Grassmannian by {lean}`O` and then by $`O^{-1}` gives it back. -/
 @[simp]
 theorem mapEuclidean_symm_mapEuclidean
     (O : EuclideanSpace 𝕜 (Fin N) ≃ₗ[𝕜] EuclideanSpace 𝕜 (Fin N))
     (V : finiteGrassmannian 𝕜 r N) : (V.mapEuclidean O).mapEuclidean O.symm = V := by
   rw [← mapEuclidean_trans, LinearEquiv.self_trans_symm, mapEuclidean_refl]
 
-/-- The transported subspace still has dimension `r`. -/
+/-- The transported subspace still has dimension {lean}`r`. -/
 @[simp] theorem finrank_toEuclidean (V : finiteGrassmannian 𝕜 r N) :
     finrank 𝕜 V.toEuclidean = r := by
   rw [toEuclidean, Submodule.comap_equiv_eq_map_symm]
   exact ((WithLp.linearEquiv 2 𝕜 (Fin N → 𝕜)).symm.finrank_map_eq V.val).trans V.property
 
-/-- The orthogonal complement of `V` in `EuclideanSpace 𝕜 (Fin N)` has dimension `N - r`. -/
+/-- The orthogonal complement of {lean}`V` in {lean}`EuclideanSpace 𝕜 (Fin N)` has dimension
+$`N - r`. -/
 @[simp] theorem finrank_orthogonal_toEuclidean (V : finiteGrassmannian 𝕜 r N) :
     finrank 𝕜 V.toEuclideanᗮ = N - r := by
   have h := V.toEuclidean.finrank_add_finrank_orthogonal
   rw [finrank_toEuclidean, finrank_euclideanSpace_fin] at h
   omega
 
-/-- The span of a frame, transported to `EuclideanSpace 𝕜 (Fin N)`, is the span of the transported
-vectors. -/
+/-- The span of a frame, transported to {lean}`EuclideanSpace 𝕜 (Fin N)`, is the span of the
+transported vectors. -/
 theorem toEuclidean_frameSpan (f : finiteFullRankFrame 𝕜 r N) :
     (frameSpan f).toEuclidean =
       Submodule.span 𝕜 (range fun i ↦ (WithLp.toLp 2 (f.val i) : EuclideanSpace 𝕜 (Fin N))) := by
@@ -194,16 +211,16 @@ theorem range_one_sub_starProjection_toEuclidean (V : finiteGrassmannian 𝕜 r 
     (1 - V.toEuclidean.starProjection).range = V.toEuclideanᗮ := by
   simp
 
-/-- The complementary projections `1 - p` depend continuously on the point of the Grassmannian. -/
+/-- The complementary projections $`1 - p` depend continuously on the point of the Grassmannian. -/
 theorem continuous_one_sub_starProjection_toEuclidean :
     Continuous fun V : finiteGrassmannian 𝕜 r N ↦ 1 - V.toEuclidean.starProjection :=
   continuous_const.sub continuous_starProjection_toEuclidean
 
 variable (𝕜 r N)
 
-/-- The **tautological bundle** `γ` over the finite Grassmannian: its fibre over `V` is the range
-of the orthogonal projection onto `V`, that is, `V` itself as a subspace of
-`EuclideanSpace 𝕜 (Fin N)` (`Submodule.range_starProjection`). -/
+/-- The *tautological bundle* $`\gamma` over the finite Grassmannian: its fibre over $`V` is the
+range of the orthogonal projection onto $`V`, that is, $`V` itself as a subspace of
+{lean}`EuclideanSpace 𝕜 (Fin N)` ({name}`Submodule.range_starProjection`). -/
 abbrev Tautological : finiteGrassmannian 𝕜 r N → Type _ :=
   fun V ↦ V.toEuclidean.starProjection.range
 
@@ -223,20 +240,21 @@ noncomputable def tautologicalEquiv (V : finiteGrassmannian 𝕜 r N) :
 
 /-- The fibres of the tautological bundle are finite-dimensional and Hausdorff, so their subspace
 topology is the module topology. With it, a linear equivalence onto a fibre is continuous
-(`LinearEquiv.toContinuousLinearEquivOfIsModuleTopology`). -/
+({name (scope := "TauCeti.Topology.Algebra.Module.ModuleTopology")}`LinearEquiv.toContinuousLinearEquivOfIsModuleTopology`).
+-/
 instance (V : finiteGrassmannian 𝕜 r N) : IsModuleTopology 𝕜 (Tautological 𝕜 r N V) :=
   isModuleTopologyOfFiniteDimensional
 
-/-- The orthogonal complement `γ⊥` of the tautological bundle over the finite Grassmannian: its
-fibre over `V` is the range of `1 - p`, for `p` the orthogonal projection onto `V`, that is, the
-orthogonal complement of `V` in `EuclideanSpace 𝕜 (Fin N)`
-(`TauCeti.finiteGrassmannian.range_one_sub_starProjection_toEuclidean`). -/
+/-- The orthogonal complement $`\gamma\bot` of the tautological bundle over the finite Grassmannian:
+its fibre over $`V` is the range of $`1 - p`, for $`p` the orthogonal projection onto $`V`, that is,
+the orthogonal complement of $`V` in {lean}`EuclideanSpace 𝕜 (Fin N)`
+({name}`TauCeti.finiteGrassmannian.range_one_sub_starProjection_toEuclidean`). -/
 abbrev TautologicalOrthogonal : finiteGrassmannian 𝕜 r N → Type _ :=
   fun V ↦ (1 - V.toEuclidean.starProjection).range
 
 /- The fibre dimensions are computed through `LinearEquiv.ofEq`: neither `simp` nor `rw` can
 rewrite the submodule inside the dependent type `↥(p V).range`. -/
-/-- Every fibre of the tautological bundle is isomorphic to the model fibre `Fin r → 𝕜`. -/
+/-- Every fibre of the tautological bundle is isomorphic to the model fibre {lean}`Fin r → 𝕜`. -/
 theorem nonempty_continuousLinearEquiv_tautological (V : finiteGrassmannian 𝕜 r N) :
     Nonempty ((Fin r → 𝕜) ≃L[𝕜] Tautological 𝕜 r N V) :=
   FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq <| (finrank_fin_fun 𝕜).trans <|
@@ -244,45 +262,46 @@ theorem nonempty_continuousLinearEquiv_tautological (V : finiteGrassmannian 𝕜
       (LinearEquiv.ofEq _ _ (Submodule.range_starProjection _)).finrank_eq.symm
 
 /-- Every fibre of the orthogonal complement of the tautological bundle is isomorphic to the model
-fibre `Fin (N - r) → 𝕜`. -/
+fibre {lean}`Fin (N - r) → 𝕜`. -/
 theorem nonempty_continuousLinearEquiv_tautologicalOrthogonal (V : finiteGrassmannian 𝕜 r N) :
     Nonempty ((Fin (N - r) → 𝕜) ≃L[𝕜] TautologicalOrthogonal 𝕜 r N V) :=
   FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq <| (finrank_fin_fun 𝕜).trans <|
     (finrank_orthogonal_toEuclidean V).symm.trans
       (LinearEquiv.ofEq _ _ (range_one_sub_starProjection_toEuclidean V)).finrank_eq.symm
 
-/-- The tautological bundle is a fibre bundle with model fibre `Fin r → 𝕜`, its total space
-carrying the topology of a subspace of `finiteGrassmannian 𝕜 r N × EuclideanSpace 𝕜 (Fin N)`. -/
+/-- The tautological bundle is a fibre bundle with model fibre {lean}`Fin r → 𝕜`, its total space
+carrying the topology of a subspace of {lean}`finiteGrassmannian 𝕜 r N × EuclideanSpace 𝕜 (Fin N)`.
+-/
 noncomputable instance : FiberBundle (Fin r → 𝕜) (Tautological 𝕜 r N) :=
   rangeFiberBundle continuous_starProjection_toEuclidean
     (fun V ↦ V.toEuclidean.isIdempotentElem_starProjection)
     (nonempty_continuousLinearEquiv_tautological 𝕜 r N)
 
-/-- The tautological bundle is a topological vector bundle of rank `r`. -/
+/-- The tautological bundle is a topological vector bundle of rank {lean}`r`. -/
 instance : VectorBundle 𝕜 (Fin r → 𝕜) (Tautological 𝕜 r N) :=
   rangeVectorBundle continuous_starProjection_toEuclidean
     (fun V ↦ V.toEuclidean.isIdempotentElem_starProjection)
     (nonempty_continuousLinearEquiv_tautological 𝕜 r N)
 
 /-- The orthogonal complement of the tautological bundle is a fibre bundle with model fibre
-`Fin (N - r) → 𝕜`, its total space carrying the topology of a subspace of
-`finiteGrassmannian 𝕜 r N × EuclideanSpace 𝕜 (Fin N)`. -/
+{lean}`Fin (N - r) → 𝕜`, its total space carrying the topology of a subspace of
+{lean}`finiteGrassmannian 𝕜 r N × EuclideanSpace 𝕜 (Fin N)`. -/
 noncomputable instance : FiberBundle (Fin (N - r) → 𝕜) (TautologicalOrthogonal 𝕜 r N) :=
   rangeFiberBundle continuous_one_sub_starProjection_toEuclidean
     (fun V ↦ V.toEuclidean.isIdempotentElem_starProjection.one_sub)
     (nonempty_continuousLinearEquiv_tautologicalOrthogonal 𝕜 r N)
 
 /-- The orthogonal complement of the tautological bundle is a topological vector bundle of rank
-`N - r`. -/
+$`N - r`. -/
 instance : VectorBundle 𝕜 (Fin (N - r) → 𝕜) (TautologicalOrthogonal 𝕜 r N) :=
   rangeVectorBundle continuous_one_sub_starProjection_toEuclidean
     (fun V ↦ V.toEuclidean.isIdempotentElem_starProjection.one_sub)
     (nonempty_continuousLinearEquiv_tautologicalOrthogonal 𝕜 r N)
 
-/-- **The tautological bundle and its orthogonal complement sum to a trivial bundle**:
-`γ ⊕ γ⊥ ≅ 𝕜ᴺ`. Adding the two components is a homeomorphism from the total space of the direct
-sum onto `finiteGrassmannian 𝕜 r N × EuclideanSpace 𝕜 (Fin N)`, over the identity of the
-Grassmannian and linear on each fibre. -/
+/-- *The tautological bundle and its orthogonal complement sum to a trivial bundle*:
+$`\gamma \oplus \gamma^\perp \cong \mathbb{k}^N`. Adding the two components is a homeomorphism from
+the total space of the direct sum onto {lean}`finiteGrassmannian 𝕜 r N × EuclideanSpace 𝕜 (Fin N)`,
+over the identity of the Grassmannian and linear on each fibre. -/
 noncomputable def tautologicalProdOrthogonalHomeomorph :
     TotalSpace ((Fin r → 𝕜) × (Fin (N - r) → 𝕜))
         (Tautological 𝕜 r N ×ᵇ TautologicalOrthogonal 𝕜 r N) ≃ₜ
@@ -295,7 +314,8 @@ variable {𝕜 r N}
 /- The two evaluation lemmas are not `simp` lemmas, for the reason given at
 `TauCeti.rangeProdRangeOneSubHomeomorph_apply`: `simp` would rewrite inside the fibre types. -/
 
-/-- The comparison `γ ⊕ γ⊥ ≅ 𝕜ᴺ` adds the two components of a vector of the direct sum. -/
+/-- The comparison $`\gamma \oplus \gamma^\perp \cong \mathbb{k}^N` adds the two components of a
+vector of the direct sum. -/
 theorem tautologicalProdOrthogonalHomeomorph_apply
     (v : TotalSpace ((Fin r → 𝕜) × (Fin (N - r) → 𝕜))
       (Tautological 𝕜 r N ×ᵇ TautologicalOrthogonal 𝕜 r N)) :
@@ -303,8 +323,8 @@ theorem tautologicalProdOrthogonalHomeomorph_apply
       (v.proj, (v.snd.1 : EuclideanSpace 𝕜 (Fin N)) + v.snd.2) :=
   rangeProdRangeOneSubHomeomorph_apply _ _ _ _ v
 
-/-- The inverse of `γ ⊕ γ⊥ ≅ 𝕜ᴺ` splits a vector by the orthogonal projections onto `V` and onto
-its orthogonal complement. -/
+/-- The inverse of $`\gamma \oplus \gamma^\perp \cong \mathbb{k}^N` splits a vector by the
+orthogonal projections onto $`V` and onto its orthogonal complement. -/
 theorem tautologicalProdOrthogonalHomeomorph_symm_apply
     (q : finiteGrassmannian 𝕜 r N × EuclideanSpace 𝕜 (Fin N)) :
     (tautologicalProdOrthogonalHomeomorph 𝕜 r N).symm q =
@@ -312,9 +332,9 @@ theorem tautologicalProdOrthogonalHomeomorph_symm_apply
         (1 - q.1.toEuclidean.starProjection).rangeRestrict q.2)⟩ :=
   rangeProdRangeOneSubHomeomorph_symm_apply _ _ _ _ q
 
-/-- A frame `f` spanning `V` is a basis of the fibre of the tautological bundle over `V`. The
-point `V` is a parameter, with a proof `hV` that `f` spans it, so that frames with the same
-span give bases of the same fibre type. -/
+/-- A frame {lean}`f` spanning {lean}`V` is a basis of the fibre of the tautological bundle over
+{lean}`V`. The point {lean}`V` is a parameter, with a proof {lean}`hV` that {lean}`f` spans it, so
+that frames with the same span give bases of the same fibre type. -/
 noncomputable def frameBasis (f : finiteFullRankFrame 𝕜 r N) {V : finiteGrassmannian 𝕜 r N}
     (hV : frameSpan f = V) : Basis (Fin r) 𝕜 (Tautological 𝕜 r N V) :=
   basisOfLinearIndependentOfCardEqFinrank'
@@ -325,14 +345,15 @@ noncomputable def frameBasis (f : finiteFullRankFrame 𝕜 r N) {V : finiteGrass
       (finrank_toEuclidean V).symm.trans
         (LinearEquiv.ofEq _ _ (Submodule.range_starProjection _)).finrank_eq.symm
 
-/-- The vectors of `frameBasis f hV` are the vectors of the frame `f`. -/
+/-- The vectors of {lean}`frameBasis f hV` are the vectors of the frame {lean}`f`. -/
 @[simp]
 theorem coe_frameBasis_apply (f : finiteFullRankFrame 𝕜 r N) {V : finiteGrassmannian 𝕜 r N}
     (hV : frameSpan f = V) (i : Fin r) :
     (frameBasis f hV i : EuclideanSpace 𝕜 (Fin N)) = WithLp.toLp 2 (f.val i) := by
   simp [frameBasis]
 
-/-- Acting on a frame by a matrix `A` changes the basis of the tautological fibre by `A`. -/
+/-- Acting on a frame by a matrix {lean}`A` changes the basis of the tautological fibre by
+{lean}`A`. -/
 theorem frameBasis_smul_apply (A : GL (Fin r) 𝕜) (f : finiteFullRankFrame 𝕜 r N)
     {V : finiteGrassmannian 𝕜 r N} (hV : frameSpan f = V) (hV' : frameSpan (A • f) = V)
     (j : Fin r) :
@@ -340,8 +361,8 @@ theorem frameBasis_smul_apply (A : GL (Fin r) 𝕜) (f : finiteFullRankFrame �
   ext1
   simp [WithLp.toLp_sum, WithLp.toLp_smul]
 
-/-- The determinant of the basis given by `A • f` against the basis given by `f` is the
-determinant of `A`. -/
+/-- The determinant of the basis given by $`A \cdot f` against the basis given by {lean}`f` is the
+determinant of {lean}`A`. -/
 theorem det_frameBasis_smul (A : GL (Fin r) 𝕜) (f : finiteFullRankFrame 𝕜 r N)
     {V : finiteGrassmannian 𝕜 r N} (hV : frameSpan f = V) (hV' : frameSpan (A • f) = V) :
     (frameBasis f hV).det (frameBasis (A • f) hV') = (A : Matrix (Fin r) (Fin r) 𝕜).det := by

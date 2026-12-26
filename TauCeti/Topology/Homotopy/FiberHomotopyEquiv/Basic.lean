@@ -8,51 +8,58 @@ module
 public import Mathlib.Topology.Homotopy.Equiv
 public import TauCeti.Topology.ContinuousMap.RestrictPreimage
 public import TauCeti.Topology.Constructions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre homotopy equivalences
 
-For maps `p : E → B` and `q : E' → B`, a **fibre homotopy equivalence** from `p` to `q` is a pair
-of maps `f : E → E'` and `g : E' → E` over `B` (`q ∘ f = p`, `p ∘ g = q`) whose two composites are
-homotopic to the identities through maps over `B` (`ContinuousMap.HomotopicWith` with the predicate
-"over `B`").  Since every stage of such a homotopy maps each fibre into itself, a fibre homotopy
-equivalence restricts to a homotopy equivalence of the fibres over each point
-(`TauCeti.FiberHomotopyEquiv.fiber`).
+For maps $`p : E \to B` and $`q : E' \to B`, a *fibre homotopy equivalence* from $`p` to $`q` is a
+pair of maps $`f : E \to E'` and $`g : E' \to E` over $`B` ($`q \circ f = p`, $`p \circ g = q`)
+whose two composites are homotopic to the identities through maps over $`B`
+({name}`ContinuousMap.HomotopicWith` with the predicate "over $`B`"). Since every stage of such a
+homotopy maps each fibre into itself, a fibre homotopy equivalence restricts to a homotopy
+equivalence of the fibres over each point ({forward}`TauCeti.FiberHomotopyEquiv.fiber`).
 
 ## Main definitions
 
-* `TauCeti.FiberHomotopyEquiv p q`: fibre homotopy equivalences from `p` to `q`.
-* `TauCeti.fiberMap`: the map of fibres induced by a map over `B`, the case `S = {b}` of
-  `TauCeti.restrictPreimageMap`.
-* `TauCeti.restrictPreimageHomotopyWith`: a homotopy over `B` restricted to the preimages of a
-  subset `S` of `B`.
-* `TauCeti.FiberHomotopyEquiv.refl`, `TauCeti.FiberHomotopyEquiv.symm`,
-  `TauCeti.FiberHomotopyEquiv.trans`: identity, symmetry, and composition of fibre homotopy
+* {forward}`TauCeti.FiberHomotopyEquiv` $`p` $`q`: fibre homotopy equivalences from $`p` to $`q`.
+* {forward}`TauCeti.fiberMap`: the map of fibres induced by a map over $`B`, the case $`S = \{b\}`
+  of {name}`TauCeti.restrictPreimageMap`.
+* {forward}`TauCeti.restrictPreimageHomotopyWith`: a homotopy over $`B` restricted to the preimages
+  of a subset $`S` of $`B`.
+* {forward}`TauCeti.FiberHomotopyEquiv.refl`, {forward}`TauCeti.FiberHomotopyEquiv.symm`,
+  {forward}`TauCeti.FiberHomotopyEquiv.trans`: identity, symmetry, and composition of fibre homotopy
   equivalences.
-* `TauCeti.FiberHomotopyEquiv.ofHomeomorph`: a homeomorphism over `B` as a fibre homotopy
+* {forward}`TauCeti.FiberHomotopyEquiv.ofHomeomorph`: a homeomorphism over $`B` as a fibre homotopy
   equivalence.
-* `TauCeti.FiberHomotopyEquiv.compBase`: postcomposing the base projections with `b : C(B, B')`.
-* `TauCeti.FiberHomotopyEquiv.restrictPreimage`: the fibre homotopy equivalence over a subset `S`
-  of `B` between the preimages of `S`.
-* `TauCeti.FiberHomotopyEquiv.pullback`: base change along `f : A → B` to a fibre homotopy
-  equivalence over `A`.
-* `TauCeti.FiberHomotopyEquiv.fiber`: the homotopy equivalence of the fibres over a point.
-* `TauCeti.FiberHomotopyEquiv.toHomotopyEquiv`: the underlying homotopy equivalence of the total
-  spaces.
+* {forward}`TauCeti.FiberHomotopyEquiv.compBase`: postcomposing the base projections with
+  $`b : C(B, B')`.
+* {forward}`TauCeti.FiberHomotopyEquiv.restrictPreimage`: the fibre homotopy equivalence over a
+  subset $`S` of $`B` between the preimages of $`S`.
+* {forward}`TauCeti.FiberHomotopyEquiv.pullback`: base change along $`f : A \to B` to a fibre
+  homotopy equivalence over $`A`.
+* {forward}`TauCeti.FiberHomotopyEquiv.fiber`: the homotopy equivalence of the fibres over a point.
+* {forward}`TauCeti.FiberHomotopyEquiv.toHomotopyEquiv`: the underlying homotopy equivalence of the
+  total spaces.
 
 ## Main results
 
-* `ContinuousMap.homotopic_of_fiber`: a homotopy of maps to the total space staying over one point
-  is a homotopy of maps into the fiber.
+* {forward}`ContinuousMap.homotopic_of_fiber`: a homotopy of maps to the total space staying over
+  one point is a homotopy of maps into the fiber.
 
 ## Implementation notes
 
-The fibres are stated as subtypes `{e // p e = b}`, while the general restriction to preimages
-(`TauCeti.restrictPreimageMap`, `TauCeti.restrictPreimageHomotopyWith`,
-`TauCeti.FiberHomotopyEquiv.restrictPreimage`) is stated over `↥(p ⁻¹' S)`. For `S = {b}` the two
-types are definitionally equal: `↥(p ⁻¹' {b})` is `{e // e ∈ p ⁻¹' {b}}`, and unfolding
-`Set.preimage`, set membership and `Set.singleton` reduces `e ∈ p ⁻¹' {b}` to `p e = b`. The
-fibre declarations (`fiberMap`, `fiberHomotopy`, `FiberHomotopyEquiv.fiber`) and their lemmas use
+The fibres are stated as subtypes $`\{e \mid p(e) = b\}`, while the general restriction to preimages
+({name}`TauCeti.restrictPreimageMap`, {forward}`TauCeti.restrictPreimageHomotopyWith`,
+{forward}`TauCeti.FiberHomotopyEquiv.restrictPreimage`) is stated over {forward_lean}`↥(p ⁻¹' S)`.
+For $`S = \{b\}` the two types are definitionally equal: {forward_lean}`↥(p ⁻¹' {b})` is
+{forward_lean}`{e // e ∈ p ⁻¹' {b}}`, and unfolding {name}`Set.preimage`, set membership and
+{name}`Set.singleton` reduces {forward_lean}`e ∈ p ⁻¹' {b}` to $`p(e) = b`. The fibre declarations
+({forward (full := TauCeti.fiberMap)}`fiberMap`,
+{forward (full := TauCeti.fiberHomotopy)}`fiberHomotopy`,
+{forward (full := TauCeti.FiberHomotopyEquiv.fiber)}`FiberHomotopyEquiv.fiber`) and their lemmas use
 this equality to be literally the singleton cases of the general ones, with no transport.
 -/
 
@@ -67,27 +74,27 @@ namespace TauCeti
 variable {E : Type u} {E' : Type u'} {E'' : Type u''} {B : Type v} [TopologicalSpace E]
   [TopologicalSpace E'] [TopologicalSpace E''] [TopologicalSpace B]
 
-/-- A **fibre homotopy equivalence** from `p : E → B` to `q : E' → B`: maps over `B` in both
-directions whose composites are homotopic to the identities through maps over `B`. -/
+/-- A *fibre homotopy equivalence* from $`p : E \to B` to $`q : E' \to B`: maps over {lean}`B` in
+both directions whose composites are homotopic to the identities through maps over {lean}`B`. -/
 structure FiberHomotopyEquiv (p : C(E, B)) (q : C(E', B)) where
-  /-- The forward map, over `B`. -/
+  /-- The forward map, over {lean}`B`. -/
   toFun : C(E, E')
-  /-- The backward map, over `B`. -/
+  /-- The backward map, over {lean}`B`. -/
   invFun : C(E', E)
-  /-- The forward map lies over `B`. -/
+  /-- The forward map lies over {lean}`B`. -/
   comp_toFun : q.comp toFun = p
-  /-- The backward map lies over `B`. -/
+  /-- The backward map lies over {lean}`B`. -/
   comp_invFun : p.comp invFun = q
-  /-- The composite on `E` is homotopic to the identity through maps over `B`. -/
+  /-- The composite on {lean}`E` is homotopic to the identity through maps over {lean}`B`. -/
   left_inv : (invFun.comp toFun).HomotopicWith (.id E) fun f ↦ p.comp f = p
-  /-- The composite on `E'` is homotopic to the identity through maps over `B`. -/
+  /-- The composite on {lean}`E'` is homotopic to the identity through maps over {lean}`B`. -/
   right_inv : (toFun.comp invFun).HomotopicWith (.id E') fun f ↦ q.comp f = q
 
 theorem apply_of_comp_eq {p : C(E, B)} {q : C(E', B)} {f : C(E, E')} (hf : q.comp f = p)
     {b : B} (e : {e // p e = b}) : q (f e) = b := by
   rw [← ContinuousMap.comp_apply, hf, e.property]
 
-/-- The map of fibres over `b` induced by a map `f` over `B`. -/
+/-- The map of fibres over {lean}`b` induced by a map {lean}`f` over {lean}`B`. -/
 -- The body has type `C(p ⁻¹' {b}, q ⁻¹' {b})`, definitionally equal to the stated type; see the
 -- implementation notes in the module docstring.
 def fiberMap {p : C(E, B)} {q : C(E', B)} (f : C(E, E')) (hf : q.comp f = p) (b : B) :
@@ -113,8 +120,8 @@ theorem apply_homotopyWith {p : C(E, B)} {f₀ f₁ : C(E, E)}
     (H : HomotopyWith f₀ f₁ fun f ↦ p.comp f = p) (t : I) (e : E) : p (H (t, e)) = p e :=
   congr($(H.prop' t) e)
 
-/-- A homotopy through maps over `B` restricts to a homotopy through maps over `S` between the
-restrictions to the preimage of `S`. -/
+/-- A homotopy through maps over {lean}`B` restricts to a homotopy through maps over {lean}`S`
+between the restrictions to the preimage of {lean}`S`. -/
 def restrictPreimageHomotopyWith {p : C(E, B)} (S : Set B) {f₀ f₁ : C(E, E)}
     (H : HomotopyWith f₀ f₁ fun f ↦ p.comp f = p) (h₀ : p.comp f₀ = p) (h₁ : p.comp f₁ = p) :
     HomotopyWith (restrictPreimageMap S h₀) (restrictPreimageMap S h₁)
@@ -124,7 +131,8 @@ def restrictPreimageHomotopyWith {p : C(E, B)} (S : Set B) {f₀ f₁ : C(E, E)}
     (congrArg p (coe_restrictPreimageHomotopy_apply S _ _ h₀ h₁ (t, e))).trans
       (apply_homotopyWith H t e)
 
-/-- A homotopy through maps over `B` restricts to a homotopy of the induced maps of the fibres. -/
+/-- A homotopy through maps over {lean}`B` restricts to a homotopy of the induced maps of the
+fibres. -/
 def fiberHomotopy {p : C(E, B)} {f₀ f₁ : C(E, E)}
     (H : HomotopyWith f₀ f₁ fun f ↦ p.comp f = p) (h₀ : p.comp f₀ = p) (h₁ : p.comp f₁ = p)
     (b : B) : Homotopy (fiberMap f₀ h₀ b) (fiberMap f₁ h₁ b) :=
@@ -136,8 +144,8 @@ section
 
 variable {p : C(E, B)} {q : C(E', B)} (Φ : FiberHomotopyEquiv p q)
 
-/-- Forgetting that the maps and homotopies lie over `B`, a fibre homotopy equivalence is a
-**homotopy equivalence of the total spaces**. -/
+/-- Forgetting that the maps and homotopies lie over {lean}`B`, a fibre homotopy equivalence is a
+*homotopy equivalence of the total spaces*. -/
 def toHomotopyEquiv : HomotopyEquiv E E' where
   toFun := Φ.toFun
   invFun := Φ.invFun
@@ -154,7 +162,7 @@ theorem toHomotopyEquiv_symm_apply (e' : E') : Φ.toHomotopyEquiv.symm e' = Φ.i
 
 end
 
-/-- The identity fibre homotopy equivalence of `p : C(E, B)`. -/
+/-- The identity fibre homotopy equivalence of $`p : C(E, B)`. -/
 def refl (p : C(E, B)) : FiberHomotopyEquiv p p where
   toFun := .id E
   invFun := .id E
@@ -196,8 +204,8 @@ theorem symm_symm {p : C(E, B)} {q : C(E', B)} (Φ : FiberHomotopyEquiv p q) :
     Φ.symm.symm = Φ :=
   (rfl)
 
-/-- A homeomorphism `e : E ≃ₜ E'` commuting with the projections to `B` is a fibre homotopy
-equivalence. -/
+/-- A homeomorphism {lean}`e : E ≃ₜ E'` commuting with the projections to {lean}`B` is a fibre
+homotopy equivalence. -/
 def ofHomeomorph {p : C(E, B)} {q : C(E', B)} (e : E ≃ₜ E')
     (he : q.comp e.toContinuousMap = p) : FiberHomotopyEquiv p q where
   toFun := e.toContinuousMap
@@ -239,7 +247,7 @@ private theorem homotopicWith_comp_conj {p : C(E, B)} {q : C(E', B)} {r : C(E'',
       have h3 : q (Φ.toFun e) = p e := congr($(Φ.comp_toFun) e)
       exact h1.trans (h2.trans h3) }⟩
 
-/-- Composition of fibre homotopy equivalences over `B`. -/
+/-- Composition of fibre homotopy equivalences over {lean}`B`. -/
 @[trans]
 def trans {p : C(E, B)} {q : C(E', B)} {r : C(E'', B)}
     (Φ : FiberHomotopyEquiv p q) (Ψ : FiberHomotopyEquiv q r) : FiberHomotopyEquiv p r where
@@ -262,8 +270,8 @@ theorem trans_invFun {p : C(E, B)} {q : C(E', B)} {r : C(E'', B)}
     (Φ.trans Ψ).invFun = Φ.invFun.comp Ψ.invFun :=
   (rfl)
 
-/-- Postcomposing both base projections with `b : C(B, B')` carries a fibre homotopy equivalence
-over `B` to one over `B'`. -/
+/-- Postcomposing both base projections with $`b : C(B, B')` carries a fibre homotopy equivalence
+over {lean}`B` to one over {lean}`B'`. -/
 def compBase {B' : Type*} [TopologicalSpace B'] {p : C(E, B)} {q : C(E', B)}
     (b : C(B, B')) (Φ : FiberHomotopyEquiv p q) :
     FiberHomotopyEquiv (b.comp p) (b.comp q) where
@@ -292,8 +300,9 @@ theorem compBase_invFun {B' : Type*} [TopologicalSpace B'] {p : C(E, B)} {q : C(
 
 section RestrictPreimage
 
-/-- A fibre homotopy equivalence over `B` restricts to a **fibre homotopy equivalence over a
-subset** `S` of `B`, between the preimages `p⁻¹(S)` and `q⁻¹(S)` projecting to `S`. -/
+/-- A fibre homotopy equivalence over {lean}`B` restricts to a *fibre homotopy equivalence over a
+subset* {lean}`S` of {lean}`B`, between the preimages $`p^{-1}(S)` and $`q^{-1}(S)` projecting to
+{lean}`S`. -/
 def restrictPreimage {p : C(E, B)} {q : C(E', B)} (Φ : FiberHomotopyEquiv p q) (S : Set B) :
     FiberHomotopyEquiv (p.restrictPreimage S) (q.restrictPreimage S) where
   toFun := restrictPreimageMap S Φ.comp_toFun
@@ -329,8 +338,8 @@ theorem coe_restrictPreimage_invFun_apply {p : C(E, B)} {q : C(E', B)}
     ((Φ.restrictPreimage S).invFun e' : E) = Φ.invFun e' :=
   coe_restrictPreimageMap S Φ.comp_invFun e'
 
-/-- A fibre homotopy equivalence restricts to a **homotopy equivalence of the fibres** over each
-point of the base: the case `S = {b}` of `restrictPreimage`. -/
+/-- A fibre homotopy equivalence restricts to a *homotopy equivalence of the fibres* over each
+point of the base: the case $`S = \{b\}` of {name}`restrictPreimage`. -/
 def fiber {p : C(E, B)} {q : C(E', B)} (Φ : FiberHomotopyEquiv p q) (b : B) :
     HomotopyEquiv {e // p e = b} {e' // q e' = b} :=
   (Φ.restrictPreimage {b}).toHomotopyEquiv
@@ -362,8 +371,8 @@ private theorem homotopicWith_pullback {A : Type*} [TopologicalSpace A] {p : C(E
       map_one_left x := Subtype.ext (Prod.ext rfl (H.apply_one x.val.2))
       prop' _ := ContinuousMap.ext fun _ ↦ by simp [Function.Pullback.fst] }
 
-/-- Base change along `f : A → B` carries a fibre homotopy equivalence over `B` to one over
-`A`. -/
+/-- Base change along $`f : A \to B` carries a fibre homotopy equivalence over {lean}`B` to one over
+{lean}`A`. -/
 def pullback {A : Type*} [TopologicalSpace A] {p : C(E, B)} {q : C(E', B)}
     (f : A → B) (Φ : FiberHomotopyEquiv p q) :
     FiberHomotopyEquiv (ContinuousMap.pullbackFst f (⇑p))
@@ -405,8 +414,8 @@ end TauCeti
 
 namespace ContinuousMap
 
-/-- A homotopy of maps to the total space of a map `p`, staying over a fixed point `b`, gives a
-homotopy of maps into the fiber over `b`. -/
+/-- A homotopy of maps to the total space of a map {lean}`p`, staying over a fixed point {lean}`b`,
+gives a homotopy of maps into the fiber over {lean}`b`. -/
 theorem homotopic_of_fiber {E B Y : Type*} [TopologicalSpace E]
     [TopologicalSpace Y] {p : E → B} {b : B} (f g : C(Y, p ⁻¹' {b}))
     (K : C(Y × I, E)) (h₀ : ∀ y, K (y, 0) = f y) (h₁ : ∀ y, K (y, 1) = g y)
